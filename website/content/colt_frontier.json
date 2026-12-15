@@ -1,0 +1,157 @@
+{
+  "version": 1,
+  "reviewed": "2026-12-15",
+  "problems": [
+    {
+      "id": "heavy-tails",
+      "area": "Bandits",
+      "title": "Learning without a tail scale",
+      "source": "Genalti & Metelli · COLT 2025 · PMLR 291, pp. 1–5",
+      "paper": "v291/genalti25a",
+      "question": "How much regret does ignorance of the moment bound cost? Which assumptions could recover the oracle rate?",
+      "model": "One reward per pull, K stochastic arms, horizon T. Each absolute raw moment of order 1 + ε is at most u. Start with ε fixed and known, u unknown.",
+      "follow": "2607.29460v1",
+      "effect": "Trade-off",
+      "result": "Parameter-Free Heavy-Tailed Bandits",
+      "upper": "Scheduled exploration targets the trade-off up to logs. With both parameters hidden, the paper reports sublinear regret for each fixed ε.",
+      "lower": "With ε fixed, hiding u forces a trade-off between instance-dependent and worst-case regret. Uniform sublinearity over all ε is a different demand.",
+      "gap": "The authors address questions 1 and 2. A weakest structural assumption for oracle performance needs separate investigation.",
+      "attack": "Trace every input of the exploration clock. Can two environments sharing a history cause different decisions purely through u?",
+      "challenge": "Hide a large reward behind a rare event and bound the cost of sampling enough to see it.",
+      "leaf": "Show that the scheduled exploration times agree on equal observed histories for two different hidden moment scales.",
+      "trap": "A bound on a clipping bias may contain u. The policy must not read it.",
+      "declaration": "BanditRLProof.HeavyTail.power_threshold_bias_term",
+      "local": "Algebra for the bias of a power threshold. No adaptive policy follows.",
+      "watch": [
+        "mathlib",
+        "colombo-code"
+      ]
+    },
+    {
+      "id": "kernel-rl",
+      "area": "RL",
+      "title": "Where does kernel RL pay for states?",
+      "source": "Vakili · COLT 2024 · PMLR 247, pp. 5340–5344",
+      "paper": "v247/vakili24a",
+      "question": "Which episode exponent is unavoidable for online episodic reinforcement learning with kernels?",
+      "model": "Focus on the follow-up’s continuous Sobolev class with adversarial initial states, observed rewards and transitions. T counts episodes. Smoothness ν, dimensions dₛ and dₐ and other parameters stay fixed.",
+      "follow": "2610.34045v2",
+      "effect": "Special case",
+      "result": "Minimax Regret for Sobolev Kernel-Based Reinforcement Learning",
+      "upper": "SOVI separates first-action choice from continuation estimation. The reported exponent is the larger of the two terms below.",
+      "lower": "The authors report matching episode dependence from action selection and learning across states for this Sobolev class.",
+      "formula": "eₐ = (ν + dₐ)/(2ν + dₐ)   ·   eᵦ = (ν + dₐ + 3dₛ/2)/(2ν + dₐ + 2dₛ)",
+      "gap": "Matching exponents within this model leave the transfer to general kernels and the joint dependence on other parameters unaudited.",
+      "attack": "Separate the first decision from future value errors before trying to control the kernel estimates.",
+      "challenge": "Compare a single-state restriction with a family where the initial state varies across episodes.",
+      "leaf": "For positive dimensions and ν, check exactly when the state term exceeds the action term by clearing both denominators.",
+      "trap": "Finite tabular counts do not control an infinite-dimensional function class.",
+      "declaration": "BanditRLProof.FiniteHorizonRL.TransitionCountSummary.measurable_aggregateVisitCount",
+      "local": "Measurable tabular counts only. No Sobolev approximation guarantee.",
+      "case": "tabular-finite-horizon-rl-ucbvi",
+      "watch": [
+        "mathlib",
+        "openai-math"
+      ]
+    },
+    {
+      "id": "private-contexts",
+      "area": "Bandits",
+      "title": "What does privacy cost per decision?",
+      "source": "Azize & Basu · COLT 2024 · PMLR 247, pp. 5306–5311",
+      "paper": "v247/azize24a",
+      "question": "How much regret is added by joint differential privacy in linear contextual bandits?",
+      "model": "Context before each action, reward for the chosen action. Changing one user’s data must protect the action transcript exposed to other users. Track dimension, action count, horizon and both privacy parameters.",
+      "follow": "2611.40126v1",
+      "effect": "Model audit",
+      "result": "Adversarial Contextual Bandits via Private Online Confidence Oracles",
+      "upper": "Saha et al. report an additive privacy cost polylogarithmic in the horizon for linear models with adversarial contexts.",
+      "lower": "The COLT comparison includes a privacy term of order d/(ε + δ) in its lower bound. This is the historical baseline.",
+      "gap": "Compare adjacency, action sets and privacy parameters before inferring a matching rate. Horizon dependence alone cannot settle the question.",
+      "attack": "Identify exactly which noisy statistics a future recommendation can access.",
+      "challenge": "Change one user’s context and reward, then test what the remaining action transcript can reveal.",
+      "leaf": "Define deletion of the protected user’s action from a finite transcript and prove invariance under changing that action alone.",
+      "trap": "Deleting an output coordinate does not remove its influence on future decisions or establish privacy.",
+      "declaration": "BanditRLProof.OFUL.measurable_canonicalHistoryTrajectorySumRangeAllGap",
+      "local": "Measurability of a trajectory gap. No privacy mechanism.",
+      "case": "finite-action-linear-contextual",
+      "watch": [
+        "mathlib",
+        "colombo-code"
+      ]
+    },
+    {
+      "id": "fixed-budget",
+      "area": "Bandits",
+      "title": "Can one allocation match every oracle?",
+      "source": "Qin · COLT 2022 · PMLR 178, pp. 5650–5654",
+      "paper": "v178/open-problem-qin22a",
+      "question": "Can one policy match the best static error exponent on every instance with a unique best arm?",
+      "model": "Choose arms adaptively for exactly T pulls, then recommend one. Compare exponential decay of error to a means-aware static allocation. The follow-up below takes K ≥ 3 and one-parameter natural exponential families.",
+      "follow": "2607.11635v1",
+      "effect": "Negative result",
+      "result": "Fundamental Limitations of Fixed-Budget Best-Arm Identification",
+      "upper": "The follow-up bounds the achievable error exponent on some instance by 1/(1 + log(K)/8) times the static oracle’s exponent.",
+      "lower": "In error-probability terms this is an impossibility result. A matching attainable guarantee is not supplied by this card.",
+      "gap": "The reported obstruction concerns a single policy across instances. Keep two-arm cases and fixed-confidence stopping separate.",
+      "attack": "For a static allocation, derive the error event from two empirical means before considering an adaptive rule.",
+      "challenge": "Seek alternative instances that require incompatible sample allocations under the same policy.",
+      "leaf": "For two positive deterministic sample counts, derive the variance of the difference of independent unit-variance Gaussian sample means.",
+      "trap": "Convergence of allocation proportions alone gives no exponential control on atypical allocations.",
+      "declaration": "BanditRLProof.LowerBounds.gaussianIIDSampleMeanLaw",
+      "local": "Fixed-sample Gaussian law only. The nearby Wiki case changes the stopping rule.",
+      "case": "fixed-confidence-best-arm-identification",
+      "watch": [
+        "colombo-lean",
+        "openai-math",
+        "mathlib"
+      ]
+    }
+  ],
+  "upstreams": [
+    {
+      "id": "colombo-code",
+      "repo": "Colombo-frontier/Colombo_Code",
+      "pin": "34cb2f84bdc760f00467d41b8fd6f761c1cdadf7",
+      "branch": "main",
+      "path": "colombo_sensorium/Complexity_altas/data/settings",
+      "license": "Apache-2.0 · LICENSE",
+      "toolchain": "Research software · no Lean import",
+      "role": "Compare feedback and resource fields before adapting a setting profile.",
+      "mode": "design"
+    },
+    {
+      "id": "colombo-lean",
+      "repo": "Colombo-frontier/Colombo_Lean",
+      "pin": "00bdc02a4c602e4069f6de67484baa0848effad5",
+      "branch": "main",
+      "path": "problems/2610.03633/Bilevel/HellingerTesting.lean",
+      "license": "No blanket grant · README and third-party notices",
+      "toolchain": "Lean 4.19.0 · project 2610.03633 only",
+      "role": "Reference for testing arguments. Check the experiment and obtain rights before any reuse. No copying.",
+      "mode": "reference-only"
+    },
+    {
+      "id": "openai-math",
+      "repo": "openai/math",
+      "pin": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+      "branch": "main",
+      "path": "lean/OAI/Probability",
+      "license": "Apache-2.0 · lean/LICENSE",
+      "toolchain": "Lean 4.34.1 · lean/lean-toolchain",
+      "role": "Screen probability and information tools against the existing intake. No direct bandit route at this pin.",
+      "mode": "candidate"
+    },
+    {
+      "id": "mathlib",
+      "repo": "leanprover-community/mathlib4",
+      "pin": "5e932f97dd25535344f80f9dd8da3aab83df0fe6",
+      "branch": "master",
+      "path": "Mathlib/Probability",
+      "license": "Apache-2.0 · LICENSE",
+      "toolchain": "Lean 4.29.1 · local Lake lock",
+      "role": "Check probability, conditioning and moment APIs against the pinned local toolchain before proposing an upgrade.",
+      "mode": "locked dependency"
+    }
+  ]
+}

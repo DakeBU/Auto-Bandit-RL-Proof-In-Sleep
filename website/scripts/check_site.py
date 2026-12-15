@@ -752,6 +752,19 @@ def main() -> int:
                   "banditrlbench/lean/index.html"):
         if not (output / route).is_file():
             errors.append(f"benchmark reader missing: {route}")
+    from colt_frontier import PAGE, load as load_colt, packet as colt_packet
+    atlas = output / PAGE
+    if not atlas.exists() or 'href="banditrlwiki/colt/index.html">COLT problem atlas</a>' not in home:
+        errors.append("Missing COLT atlas or homepage entry")
+    else:
+        records = load_colt()
+        page = atlas.read_text(encoding="utf-8")
+        for problem in records["problems"]:
+            key = problem["id"]
+            task = atlas.with_name(key + ".json")
+            if (page.count(f'id="{key}"') != 1 or f'href="{key}.json"' not in page
+                    or not task.is_file() or json.loads(task.read_text(encoding="utf-8")) != colt_packet(records, key)):
+                errors.append(f"Missing or stale COLT problem or packet {key}")
     manifest_path = output / "site-manifest.json"
     if not manifest_path.exists():
         errors.append("missing site-manifest.json")
