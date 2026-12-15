@@ -825,6 +825,7 @@ def layout(
         ("banditrlwiki", "Bound & Source Atlas", "banditrlwiki/index.html"),
         ("banditrlwiki-frontier-problems", "Frontier · open problems", "banditrlwiki/frontier-problems/index.html"),
         ("banditrlwiki-frontier", "Lean formalization frontier", "banditrlwiki/frontier/index.html"),
+        ("colt-atlas", "COLT problem atlas", "banditrlwiki/colt/index.html"),
         ("banditrlwiki-frontier-topics", "Frontier topics", "banditrlwiki/frontier-topics/index.html"),
         ("functor-hypergraph", "Functor Hypergraph", "functor-hypergraph/index.html"),
         ("banditrlwiki-papers", "Paper index", "banditrlwiki/papers/index.html"),
@@ -934,6 +935,7 @@ def layout(
                     "banditrlwiki-technique-map",
                     "banditrlwiki-frontier-problems",
                     "banditrlwiki-frontier",
+                    "colt-atlas",
                     "banditrlwiki-frontier-topics",
                     "functor-hypergraph",
                     "banditrlwiki-papers",
@@ -2348,6 +2350,7 @@ def build_index(
   <div class="hero-actions">
     <a class="button primary" href="{href_from(page_path, 'books/index.html')}">Explore the Books</a>
     <a class="button primary" href="{href_from(page_path, 'banditrlbench/index.html')}">Explore BanditRLBench</a>
+    <a class="button" href="{href_from(page_path, 'banditrlwiki/colt/index.html')}">COLT problem atlas</a>
     <a class="button" href="{href_from(page_path, 'lean-graph/index.html')}">Lean Graph</a>
     <a class="button" href="{href_from(page_path, 'functor-hypergraph/index.html')}">Functor Hypergraph</a>
   </div>
@@ -4097,10 +4100,16 @@ def build_banditrlwiki(
             )
         return "".join(cards)
 
+    from colt_frontier import build as build_colt
+    build_colt(output, decl_by_name, verified, generated_at, layout, write_page, declaration_href)
     topics_index = "banditrlwiki/frontier-topics/index.html"
 
     def render_research_projects(page: str) -> str:
-        cards = []
+        cards = [f"""
+<article class="info-card"><p class="panel-kicker">Literature and proof tasks</p>
+<h3><a href="{href_from(page, 'banditrlwiki/colt/index.html')}">COLT problem atlas</a></h3>
+<p>Compare original questions with follow-up claims, challenge an algorithm with a hard instance and download the next proof task.</p>
+<a href="{href_from(page, 'banditrlwiki/colt/index.html#sources')}">See upstream changes →</a></article>"""]
         for project in active_research_projects:
             cards.append(f"""
 <article class="info-card" data-wiki-research-project id="research-{html.escape(project['id'])}">
