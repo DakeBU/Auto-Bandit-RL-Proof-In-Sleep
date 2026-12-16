@@ -52,6 +52,8 @@ This repository has two connected contributions:
 
 `BanditRLProof` remains the mature internal Lean namespace. **BanditRLlib** is the public library and website name; renaming the namespace would unnecessarily break existing code.
 
+[License and reuse scope](https://dakebu.github.io/Auto-Bandit-RL-Proof-In-Sleep/attribution/#license) · [Apache 2.0 text](LICENSE) · [Scope and exceptions](LICENSE_SCOPE.md)
+
 ## 📰 News
 
 - **2026-12-15 — [COLT problem atlas](https://dakebu.github.io/Auto-Bandit-RL-Proof-In-Sleep/banditrlwiki/colt/).** Compare original questions with later bounds, [take a proof task](research-wiki/colt/) or [inspect upstream changes](https://github.com/DakeBU/Auto-Bandit-RL-Proof-In-Sleep/actions/workflows/colt-watch.yml).
