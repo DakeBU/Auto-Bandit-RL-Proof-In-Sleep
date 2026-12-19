@@ -780,4 +780,12 @@ import BanditRLProof.OnlineAdaptiveOSD
 import BanditRLProof.OnlineAdaptiveBenchmark
 import BanditRLProof.OnlineWeightedPotential
 import BanditRLProof.OnlineUnboundedOGD
+import BanditRLProof.OnlineGammaEstimates
+import BanditRLProof.OnlineGammaDerivatives
+import BanditRLProof.OnlineGammaIntegralEstimates
+import BanditRLProof.OnlineGammaSimplex
+import BanditRLProof.OnlineGammaSimplexBasic
+import BanditRLProof.OnlineGammaSimplexCurvature
+import BanditRLProof.OnlineGammaSimplexGeometry
+import BanditRLProof.OnlineGammaSimplexMaximum
 import BanditRLProof.ConfidenceIntervals

@@ -183,4 +183,7 @@ import Tests.OnlineAdaptivePotentialCanary
 import Tests.OnlineAdaptiveOSDCanary
 import Tests.OnlineWeightedPotentialCanary
 import Tests.OnlineUnboundedOGDCanary
+import Tests.OnlineGammaEstimatesCanary
+import Tests.OnlineGammaSimplexCanary
+import Tests.OnlineConvexSimplexMaximumCanary
 import Tests.ConfidenceIntervalsCanary
