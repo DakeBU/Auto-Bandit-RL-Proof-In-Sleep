@@ -5022,8 +5022,10 @@ def build_lean_graph(
             for edge in edges
             if edge["source"] in included_ids and edge["target"] in included_ids
         ]
+        # The branch viewer treats absent gaps and settings as empty lists.
+        # Keep the complete schema in graph.json and the canonical registry.
         sliced_nodes = [
-            nodes[node_id]
+            {k: v for k, v in nodes[node_id].items() if k not in ("missing", "settings") or v != []}
             if node_id in full_ids
             else compact_graph_node(nodes[node_id])
             for node_id in nodes
