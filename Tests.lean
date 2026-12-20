@@ -254,3 +254,4 @@ import Tests.OnlineLeaderBalance
 import Tests.OnlineKTPenalty
 import Tests.BellmanResidual
 import Tests.OptimalDesign
+import Tests.FixedRegression

@@ -14146,6 +14146,191 @@
         "BanditRLProof.ExperimentDesign.tight_weights",
         "BanditRLProof.ExperimentDesign.face_size"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.gram_pair",
+      "title": "Read the empirical norm",
+      "chapter": "rl-fixed-regression",
+      "featured": false,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The moment measures average squared predictions.",
+      "math": "v^\\top Mv=\\frac1n\\sum_i(v^\\top x_i)^2",
+      "intuition": "Expand each outer product before summing.",
+      "why": "Independent sub-Gaussian noise gives a sharp radius in the empirical prediction norm. The proof integrates one-dimensional estimates using a Gaussian identity from the OFUL analysis.",
+      "position": "Read the empirical norm",
+      "proof_idea": "Expand each outer product before summing.",
+      "lean_notes": "The formal identity allows two different vectors.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.moment"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.gram_pd",
+      "title": "Use invertibility",
+      "chapter": "rl-fixed-regression",
+      "featured": false,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "An invertible empirical moment is positive definite.",
+      "math": "M\\succ0",
+      "intuition": "First show its quadratic form is nonnegative.",
+      "why": "Independent sub-Gaussian noise gives a sharp radius in the empirical prediction norm. The proof integrates one-dimensional estimates using a Gaussian identity from the OFUL analysis.",
+      "position": "Use invertibility",
+      "proof_idea": "First show its quadratic form is nonnegative.",
+      "lean_notes": "The inverse will set the covariance of the Gaussian prior.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.gram_pair"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.response_loss",
+      "title": "Cancel the signal",
+      "chapter": "rl-fixed-regression",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Prediction error depends only on the averaged noise score.",
+      "math": "L=b^\\top M^{-1}b",
+      "intuition": "Apply the normal equations and cancel the true coefficient.",
+      "why": "Independent sub-Gaussian noise gives a sharp radius in the empirical prediction norm. The proof integrates one-dimensional estimates using a Gaussian identity from the OFUL analysis.",
+      "position": "Cancel the signal",
+      "proof_idea": "Apply the normal equations and cancel the true coefficient.",
+      "lean_notes": "The score includes the factor one over n as required by the theorem statement.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.moment",
+        "BanditRLProof.FixedRegression.cross",
+        "BanditRLProof.FixedRegression.estimate",
+        "BanditRLProof.FixedRegression.loss"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.direction",
+      "title": "Control a fixed direction",
+      "chapter": "rl-fixed-regression",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The scaled noise score in a fixed direction has a compensated exponential moment at most one.",
+      "math": "\\mathbb E e^{S_z-V_z/2}\\le1",
+      "intuition": "Multiply the noise moment bounds using independence.",
+      "why": "Independent sub-Gaussian noise gives a sharp radius in the empirical prediction norm. The proof integrates one-dimensional estimates using a Gaussian identity from the OFUL analysis.",
+      "position": "Control a fixed direction",
+      "proof_idea": "Multiply the noise moment bounds using independence.",
+      "lean_notes": "The variance proxy depends on the direction through the empirical moment.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.gram_pair"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.mix_bound",
+      "title": "Reuse the Gaussian integral",
+      "chapter": "rl-fixed-regression",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "Averaging over directions preserves the upper bound.",
+      "math": "\\mathbb E\\int e^{S_z-V_z/2}dP(z)\\le1",
+      "intuition": "Exchange the two nonnegative integrals. Evaluate the Gaussian integral using the OFUL library.",
+      "why": "Independent sub-Gaussian noise gives a sharp radius in the empirical prediction norm. The proof integrates one-dimensional estimates using a Gaussian identity from the OFUL analysis.",
+      "position": "Reuse the Gaussian integral",
+      "proof_idea": "Exchange the two nonnegative integrals. Evaluate the Gaussian integral using the OFUL library.",
+      "lean_notes": "The prior precision is positive definite. The quadratic penalty is positive semidefinite.",
+      "dependencies": [
+        "BanditRLProof.OFUL.lintegral_gaussianQuadraticExponentialENNReal_multivariateGaussian_zero_inv"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.tilt_value",
+      "title": "Simplify the determinant ratio",
+      "chapter": "rl-fixed-regression",
+      "featured": false,
+      "teaching_order": 6,
+      "source_match": "consumer",
+      "plain": "Proportional precision and penalty matrices yield an explicit logarithmic cost.",
+      "math": "\\frac{\\det M}{\\det((1+c)M)}=(1+c)^{-d}",
+      "intuition": "Scale the determinant and inverse separately.",
+      "why": "Independent sub-Gaussian noise gives a sharp radius in the empirical prediction norm. The proof integrates one-dimensional estimates using a Gaussian identity from the OFUL analysis.",
+      "position": "Simplify the determinant ratio",
+      "proof_idea": "Scale the determinant and inverse separately.",
+      "lean_notes": "The full identity also evaluates the score term.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.moment"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.mix_score",
+      "title": "Evaluate the mixture",
+      "chapter": "rl-fixed-regression",
+      "featured": true,
+      "teaching_order": 7,
+      "source_match": "consumer",
+      "plain": "The scaled quadratic error minus its determinant cost has an exponential moment at most one.",
+      "math": "\\mathbb E e^{Z}\\le1",
+      "intuition": "Match the variance proxy of the direction bound to a multiple of the moment.",
+      "why": "Independent sub-Gaussian noise gives a sharp radius in the empirical prediction norm. The proof integrates one-dimensional estimates using a Gaussian identity from the OFUL analysis.",
+      "position": "Evaluate the mixture",
+      "proof_idea": "Match the variance proxy of the direction bound to a multiple of the moment.",
+      "lean_notes": "The statistic is measurable up to null sets.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.gram_pd",
+        "BanditRLProof.FixedRegression.direction",
+        "BanditRLProof.FixedRegression.mix_bound",
+        "BanditRLProof.FixedRegression.tilt_value"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.confidence",
+      "title": "Spend the failure budget once",
+      "chapter": "rl-fixed-regression",
+      "featured": false,
+      "teaching_order": 8,
+      "source_match": "consumer",
+      "plain": "A single exponential bound yields the confidence event.",
+      "math": "\\Pr[Z\\le\\log(1/\\delta)]\\ge1-\\delta",
+      "intuition": "Apply Markov to the nonnegative exponential.",
+      "why": "Independent sub-Gaussian noise gives a sharp radius in the empirical prediction norm. The proof integrates one-dimensional estimates using a Gaussian identity from the OFUL analysis.",
+      "position": "Spend the failure budget once",
+      "proof_idea": "Apply Markov to the nonnegative exponential.",
+      "lean_notes": "Only the exponential expectation and measurability up to null sets are needed.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.radius",
+      "title": "Balance the two terms",
+      "chapter": "rl-fixed-regression",
+      "featured": true,
+      "teaching_order": 9,
+      "source_match": "consumer",
+      "plain": "Balancing the scale gives the sum of the two square roots.",
+      "math": "c=\\sqrt{2\\log(1/\\delta)/d}",
+      "intuition": "Bound the logarithmic cost by the scale and complete a square.",
+      "why": "Independent sub-Gaussian noise gives a sharp radius in the empirical prediction norm. The proof integrates one-dimensional estimates using a Gaussian identity from the OFUL analysis.",
+      "position": "Balance the two terms",
+      "proof_idea": "Bound the logarithmic cost by the scale and complete a square.",
+      "lean_notes": "This step uses positive dimension and noise scale.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.fixed_design",
+      "title": "Bound prediction error",
+      "chapter": "rl-fixed-regression",
+      "featured": true,
+      "teaching_order": 10,
+      "source_match": "closest-source",
+      "plain": "With probability at least one minus δ the empirical prediction norm obeys the displayed bound and the squared error obeys its square.",
+      "math": "\\sqrt L\\le\\frac{\\sigma}{\\sqrt n}(\\sqrt d+\\sqrt{2u})",
+      "intuition": "Use the mixture, the confidence event and the radius calculation with u equal to log of the reciprocal failure probability.",
+      "why": "Independent sub-Gaussian noise gives a sharp radius in the empirical prediction norm. The proof integrates one-dimensional estimates using a Gaussian identity from the OFUL analysis.",
+      "position": "Bound prediction error",
+      "proof_idea": "Use the mixture, the confidence event and the radius calculation with u equal to log of the reciprocal failure probability.",
+      "lean_notes": "The theorem includes zero noise and dimension zero. It does not bound prediction at arbitrary new features.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.response_loss",
+        "BanditRLProof.FixedRegression.mix_score",
+        "BanditRLProof.FixedRegression.confidence",
+        "BanditRLProof.FixedRegression.radius"
+      ]
     }
   ]
 }

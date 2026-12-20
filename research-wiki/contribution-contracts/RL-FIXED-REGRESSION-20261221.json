@@ -1,0 +1,205 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-FIXED-REGRESSION-20261221",
+  "route": "reinforcement-learning/appendix-a/fixed-regression",
+  "frontier_cell": "rl-fixed-regression",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Appendix A, Theorem A.10, printed p. 191 / PDF p. 203",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=203"
+  },
+  "target": "Recover both conclusions of Theorem A.10 on one event with the printed normalization and constants.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/FixedRegression.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.FixedRegression.gram_pair",
+    "BanditRLProof.FixedRegression.gram_pd",
+    "BanditRLProof.FixedRegression.response_loss",
+    "BanditRLProof.FixedRegression.direction",
+    "BanditRLProof.FixedRegression.mix_bound",
+    "BanditRLProof.FixedRegression.tilt_value",
+    "BanditRLProof.FixedRegression.mix_score",
+    "BanditRLProof.FixedRegression.confidence",
+    "BanditRLProof.FixedRegression.radius",
+    "BanditRLProof.FixedRegression.fixed_design"
+  ],
+  "source_assumptions": [
+    "Fixed finite design with positive row count, invertible empirical second moment, independent mean-zero sub-Gaussian noises with common scale sigma.",
+    "A failure probability strictly between zero and one."
+  ],
+  "representation": [
+    "Index rows and coordinates from zero. Use the raw noise exponential bound for all real tilts with proxy sigma squared. This entails centering.",
+    "The empirical moment and feature-response average both divide by the actual number of rows. The prediction loss is the squared empirical norm. Both bounds are asserted on one event."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "The OFUL Gaussian evaluated mixture is reusable without a sequential bandit process. The shared concentration modules and mathlib supply independent sub-Gaussian sums."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.OFUL.lintegral_gaussianQuadraticExponentialENNReal_multivariateGaussian_zero_inv",
+      "ProbabilityTheory.HasSubgaussianMGF.sum_of_iIndepFun",
+      "MeasureTheory.lintegral_lintegral_swap",
+      "Matrix.inv_smul"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.FixedRegression.gram_pair",
+      "BanditRLProof.FixedRegression.gram_pd",
+      "BanditRLProof.FixedRegression.response_loss",
+      "BanditRLProof.FixedRegression.direction",
+      "BanditRLProof.FixedRegression.mix_bound",
+      "BanditRLProof.FixedRegression.tilt_value",
+      "BanditRLProof.FixedRegression.mix_score",
+      "BanditRLProof.FixedRegression.confidence",
+      "BanditRLProof.FixedRegression.radius",
+      "BanditRLProof.FixedRegression.fixed_design",
+      "BanditRLProof.FixedRegression.moment",
+      "BanditRLProof.FixedRegression.cross",
+      "BanditRLProof.FixedRegression.estimate",
+      "BanditRLProof.FixedRegression.loss"
+    ],
+    "known_consumers": [
+      "Tests.RegressionCanary.noiseless",
+      "BanditRLProof.FixedRegression.fixed_design"
+    ],
+    "planned_consumers": [
+      "Rescale from the actual observation count to the nominal budget and combine with the design and residual lemmas for stagewise LSVI."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Use deterministic Gaussian prior precision equal to the empirical moment. The proof works with the centered MGF directly and preserves both constants."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-fixed-regression",
+    "blind_decoder": "Independent neutral_b reconstructed the normalized empirical norm, noise proxy sigma squared, all fixed designs with invertible moment, and both exact inequalities on one event. Dimension and noise scale may vanish. Packet SHA256 values 099c13e540c7aed6a1983eb972f836aff9789b3777d0d45e80da685836d46c79",
+    "source_reviewer": "Independent rl_source accepted Theorem A.10 on printed p.191, including the centering obligation under the raw exponential bound. The theorem statement controls normalization when the explanatory line omits the factor.",
+    "remaining_semantic_delta": "Index rows and coordinates from zero. Use the raw noise exponential bound for all real tilts with proxy sigma squared. This entails centering. The empirical moment and feature-response average both divide by the actual number of rows. The prediction loss is the squared empirical norm. Both bounds are asserted on one event."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The exact OFUL integral applies to deterministic positive definite precision and positive semidefinite penalty. No adaptive-design result or general transport certificate is inferred.",
+    "focus_targets": [
+      "BanditRLProof.FixedRegression.gram_pair",
+      "BanditRLProof.FixedRegression.gram_pd",
+      "BanditRLProof.FixedRegression.response_loss",
+      "BanditRLProof.FixedRegression.direction",
+      "BanditRLProof.FixedRegression.mix_bound",
+      "BanditRLProof.FixedRegression.tilt_value",
+      "BanditRLProof.FixedRegression.mix_score",
+      "BanditRLProof.FixedRegression.confidence",
+      "BanditRLProof.FixedRegression.radius",
+      "BanditRLProof.FixedRegression.fixed_design"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: How does fixed-design regression control prediction error?",
+    "banditrlwiki": "no-change-with-reason: finite Bandit model unaffected.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "Theorem A.10 as stated for fixed rows. The empirical norm is not an unrestricted prediction or parameter bound. Neither adapted covariates nor singular designs are covered. The proof uses the normalized averages in the theorem statement.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.FixedRegression",
+      "python -B -m unittest tools.test_book_registry",
+      "Three identical scalar rows and responses 3,4,2 give estimate 3 for true coefficient 2. The prediction loss is 1, whereas the unnormalized noise sum is 3. The budget-two moment is 3/2. A second test covers any invertible noiseless design."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/FixedRegression.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-fixed-regression:099c13e540c7aed6a1983eb972f836aff9789b3777d0d45e80da685836d46c79"
+      ],
+      "expected_information_gain": "Recover both conclusions of Theorem A.10 on one event with the printed normalization and constants.",
+      "shared_verified_context_digest": "099c13e540c7aed6a1983eb972f836aff9789b3777d0d45e80da685836d46c79"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Use the normalized estimator definition to turn prediction loss into an inverse-moment quadratic of the averaged noise.",
+      "selection_reason": "Use deterministic Gaussian prior precision equal to the empirical moment. The proof works with the centered MGF directly and preserves both constants."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 10,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Theorem A.10, both conclusions"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.FixedRegression.gram_pair",
+        "BanditRLProof.FixedRegression.gram_pd",
+        "BanditRLProof.FixedRegression.response_loss",
+        "BanditRLProof.FixedRegression.direction",
+        "BanditRLProof.FixedRegression.mix_bound",
+        "BanditRLProof.FixedRegression.tilt_value",
+        "BanditRLProof.FixedRegression.mix_score",
+        "BanditRLProof.FixedRegression.confidence",
+        "BanditRLProof.FixedRegression.radius",
+        "BanditRLProof.FixedRegression.fixed_design"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

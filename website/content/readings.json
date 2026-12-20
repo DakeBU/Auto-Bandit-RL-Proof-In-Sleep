@@ -22461,6 +22461,305 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=52"
         }
       ]
+    },
+    {
+      "slug": "rl-fixed-regression",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Appendix A, Theorem A.10",
+        "pages": "printed p. 191 / PDF p. 203",
+        "pdf_page": 203,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=203"
+      },
+      "notation": [
+        {
+          "term": "n, d",
+          "meaning": "Actual number of observations and number of coordinates."
+        },
+        {
+          "term": "M",
+          "meaning": "Empirical second moment, divided by n."
+        },
+        {
+          "term": "b",
+          "meaning": "Average feature times noise."
+        },
+        {
+          "term": "L",
+          "meaning": "Squared error in the empirical prediction norm."
+        },
+        {
+          "term": "σ, δ",
+          "meaning": "Noise scale and allowed failure probability."
+        }
+      ],
+      "algorithm": {
+        "title": "Fit a fixed design",
+        "kind": "Fixed-design least squares",
+        "steps": [
+          {
+            "title": "Form the moment",
+            "detail": "Average the outer products of the fixed rows.",
+            "math": "M=\\frac1n\\sum_i x_i x_i^\\top",
+            "fallback": "Invertibility is required."
+          },
+          {
+            "title": "Form the right hand side",
+            "detail": "Use the same row count for the responses.",
+            "math": "a=\\frac1n\\sum_i y_i x_i",
+            "fallback": "The responses include signal and noise."
+          },
+          {
+            "title": "Solve for the coefficients",
+            "detail": "Measure the error on the design rows.",
+            "math": "\\widehat\\theta=M^{-1}a",
+            "fallback": "The proof controls the empirical norm of the coefficient error."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.FixedRegression.response_loss",
+        "BanditRLProof.FixedRegression.direction",
+        "BanditRLProof.FixedRegression.mix_bound",
+        "BanditRLProof.FixedRegression.mix_score",
+        "BanditRLProof.FixedRegression.confidence",
+        "BanditRLProof.FixedRegression.radius",
+        "BanditRLProof.FixedRegression.fixed_design"
+      ],
+      "source_theorems": [
+        {
+          "label": "Cancel the signal",
+          "pages": "printed 191 / PDF 203",
+          "pdf_page": 203,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=203",
+          "math": "L=b^\\top M^{-1}b",
+          "fallback": "Prediction error depends only on the averaged noise score.",
+          "plain": "Prediction error depends only on the averaged noise score.",
+          "relationship": "Apply the normal equations and cancel the true coefficient.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fixed covariates, a positive number of rows, an invertible empirical second moment, and independent noises with centered exponential moments bounded by the same variance proxy.",
+            "assumptions": "Invertible moment and linear signal plus noise.",
+            "parameters": "Any realized noise vector.",
+            "guarantee": "Prediction error depends only on the averaged noise score.",
+            "evaluation": "Empirical prediction norm and its square on the same event."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The score includes the factor one over n as required by the theorem statement."
+          }
+        },
+        {
+          "label": "Control a fixed direction",
+          "pages": "printed 191 / PDF 203",
+          "pdf_page": 203,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=203",
+          "math": "\\mathbb E e^{S_z-V_z/2}\\le1",
+          "fallback": "The scaled noise score in a fixed direction has a compensated exponential moment at most one.",
+          "plain": "The scaled noise score in a fixed direction has a compensated exponential moment at most one.",
+          "relationship": "Multiply the noise moment bounds using independence.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fixed covariates, a positive number of rows, an invertible empirical second moment, and independent noises with centered exponential moments bounded by the same variance proxy.",
+            "assumptions": "Independent noises with common sub-Gaussian proxy.",
+            "parameters": "Any fixed direction and scale.",
+            "guarantee": "The scaled noise score in a fixed direction has a compensated exponential moment at most one.",
+            "evaluation": "Empirical prediction norm and its square on the same event."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The variance proxy depends on the direction through the empirical moment."
+          }
+        },
+        {
+          "label": "Reuse the Gaussian integral",
+          "pages": "printed 191 / PDF 203",
+          "pdf_page": 203,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=203",
+          "math": "\\mathbb E\\int e^{S_z-V_z/2}dP(z)\\le1",
+          "fallback": "Averaging over directions preserves the upper bound.",
+          "plain": "Averaging over directions preserves the upper bound.",
+          "relationship": "Exchange the two nonnegative integrals. Evaluate the Gaussian integral using the OFUL library.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fixed covariates, a positive number of rows, an invertible empirical second moment, and independent noises with centered exponential moments bounded by the same variance proxy.",
+            "assumptions": "A measurable score up to null sets and one bound per direction.",
+            "parameters": "Gaussian directions.",
+            "guarantee": "Averaging over directions preserves the upper bound.",
+            "evaluation": "Empirical prediction norm and its square on the same event."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The prior precision is positive definite. The quadratic penalty is positive semidefinite."
+          }
+        },
+        {
+          "label": "Evaluate the mixture",
+          "pages": "printed 191 / PDF 203",
+          "pdf_page": 203,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=203",
+          "math": "\\mathbb E e^{Z}\\le1",
+          "fallback": "The scaled quadratic error minus its determinant cost has an exponential moment at most one.",
+          "plain": "The scaled quadratic error minus its determinant cost has an exponential moment at most one.",
+          "relationship": "Match the variance proxy of the direction bound to a multiple of the moment.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fixed covariates, a positive number of rows, an invertible empirical second moment, and independent noises with centered exponential moments bounded by the same variance proxy.",
+            "assumptions": "Fixed invertible design with independent sub-Gaussian noise.",
+            "parameters": "Compatible positive tilt and score scales.",
+            "guarantee": "The scaled quadratic error minus its determinant cost has an exponential moment at most one.",
+            "evaluation": "Empirical prediction norm and its square on the same event."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The statistic is measurable up to null sets."
+          }
+        },
+        {
+          "label": "Spend the failure budget once",
+          "pages": "printed 191 / PDF 203",
+          "pdf_page": 203,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=203",
+          "math": "\\Pr[Z\\le\\log(1/\\delta)]\\ge1-\\delta",
+          "fallback": "A single exponential bound yields the confidence event.",
+          "plain": "A single exponential bound yields the confidence event.",
+          "relationship": "Apply Markov to the nonnegative exponential.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fixed covariates, a positive number of rows, an invertible empirical second moment, and independent noises with centered exponential moments bounded by the same variance proxy.",
+            "assumptions": "Exponential expectation at most one.",
+            "parameters": "Positive failure parameter.",
+            "guarantee": "A single exponential bound yields the confidence event.",
+            "evaluation": "Empirical prediction norm and its square on the same event."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "Only the exponential expectation and measurability up to null sets are needed."
+          }
+        },
+        {
+          "label": "Balance the two terms",
+          "pages": "printed 191 / PDF 203",
+          "pdf_page": 203,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=203",
+          "math": "c=\\sqrt{2\\log(1/\\delta)/d}",
+          "fallback": "Balancing the scale gives the sum of the two square roots.",
+          "plain": "Balancing the scale gives the sum of the two square roots.",
+          "relationship": "Bound the logarithmic cost by the scale and complete a square.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fixed covariates, a positive number of rows, an invertible empirical second moment, and independent noises with centered exponential moments bounded by the same variance proxy.",
+            "assumptions": "A bound on the tilted statistic.",
+            "parameters": "Positive dimension, row count and scale.",
+            "guarantee": "Balancing the scale gives the sum of the two square roots.",
+            "evaluation": "Empirical prediction norm and its square on the same event."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "This step uses positive dimension and noise scale."
+          }
+        },
+        {
+          "label": "Bound prediction error",
+          "pages": "printed 191 / PDF 203",
+          "pdf_page": 203,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=203",
+          "math": "\\sqrt L\\le\\frac{\\sigma}{\\sqrt n}(\\sqrt d+\\sqrt{2u})",
+          "fallback": "With probability at least one minus δ the empirical prediction norm obeys the displayed bound and the squared error obeys its square.",
+          "plain": "With probability at least one minus δ the empirical prediction norm obeys the displayed bound and the squared error obeys its square.",
+          "relationship": "Use the mixture, the confidence event and the radius calculation with u equal to log of the reciprocal failure probability.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Fixed covariates, a positive number of rows, an invertible empirical second moment, and independent noises with centered exponential moments bounded by the same variance proxy.",
+            "assumptions": "Fixed invertible design, independent centered sub-Gaussian noise.",
+            "parameters": "Positive row count and failure probability strictly between zero and one.",
+            "guarantee": "With probability at least one minus δ the empirical prediction norm obeys the displayed bound and the squared error obeys its square.",
+            "evaluation": "Empirical prediction norm and its square on the same event."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The theorem includes zero noise and dimension zero. It does not bound prediction at arbitrary new features."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Three rows expose a missing factor",
+        "intro": "Take three identical scalar features equal to one, a true coefficient of two and observed responses three, four and two.",
+        "steps": [
+          {
+            "title": "Compute the fit",
+            "detail": "The moment is one. The average response gives the fitted coefficient.",
+            "math": "\\widehat\\theta=(3+4+2)/3=3",
+            "fallback": "The coefficient error is one."
+          },
+          {
+            "title": "Check the noise score",
+            "detail": "The three residuals at the true coefficient are one, two and zero.",
+            "math": "b=(1+2+0)/3=1",
+            "fallback": "Using the sum alone would give an error of three."
+          },
+          {
+            "title": "Change the budget denominator",
+            "detail": "If a nominal budget of two produced three rows after rounding, the budget-normalized moment differs.",
+            "math": "M_{\\rm budget}=\\frac32 M",
+            "fallback": "Rescale the norm by the square root of this factor."
+          }
+        ],
+        "takeaway": "Use the row count for both averages before converting to a nominal sampling budget.",
+        "boundary": "These deterministic observations test the arithmetic. They do not estimate a failure probability."
+      },
+      "proof_bridge": {
+        "title": "From a direction to a simultaneous bound",
+        "summary": "Each fixed direction has a sub-Gaussian exponential bound. A Gaussian integral already used for linear bandits converts the family into one quadratic estimate.",
+        "steps": [
+          {
+            "title": "Choose a scale",
+            "detail": "Balance the confidence cost with the dimension. Handle zero dimension and zero noise separately.",
+            "math": "u=\\log(1/\\delta),\\quad c=\\sqrt{2u/d}",
+            "fallback": "Both quantities are positive in the main case."
+          },
+          {
+            "title": "Integrate over directions",
+            "detail": "Use a prior with covariance equal to the inverse empirical moment. The two matrices in the determinant ratio are proportional.",
+            "math": "\\frac{\\det M}{\\det((1+c)M)}=(1+c)^{-d}",
+            "fallback": "The only random term left depends on the prediction loss."
+          },
+          {
+            "title": "Bound the exponential once",
+            "detail": "The logarithm costs at most its positive increment. One event gives the norm and its square.",
+            "math": "nL\\le\\sigma^2(\\sqrt d+\\sqrt{2u})^2",
+            "fallback": "The failure budget is spent once."
+          }
+        ],
+        "boundary": "A fixed design and independent centered noises are essential inputs here. Adaptive rows call for a different concentration argument."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Using the actual row count in LSVI",
+          "pages": "printed p. 41 / PDF p. 53",
+          "pdf_page": 53,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=53"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "D-optimal sampling and the nominal budget",
+          "pages": "printed p. 39 / PDF p. 51",
+          "pdf_page": 51,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=51"
+        }
+      ]
     }
   ]
 }
