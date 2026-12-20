@@ -11237,6 +11237,243 @@
           "url": "https://arxiv.org/pdf/1912.13213v10#page=225"
         }
       ]
+    },
+    {
+      "slug": "online-kt-rate",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv:1912.13213v10",
+        "sections": "Section 13.4, equation (13.2) and the separate replacement bound",
+        "pages": "printed p. 216 / PDF p. 228",
+        "pdf_page": 228,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=228"
+      },
+      "notation": [
+        {
+          "term": "E, L",
+          "meaning": "A finite-dimensional real inner-product space. Every loss on the horizon is globally L-Lipschitz, with L positive."
+        },
+        {
+          "term": "t, T",
+          "meaning": "The displayed rounds run from 1 through T. In Lean the index is t − 1. The horizon can be zero."
+        },
+        {
+          "term": "u, r",
+          "meaning": "The comparator is any point u. Its radius r is its norm. A nonzero comparator gives the unit direction u/r."
+        },
+        {
+          "term": "ε, R",
+          "meaning": "The initial scalar wealth ε is positive. R is cumulative played loss minus cumulative loss at the fixed comparator."
+        }
+      ],
+      "algorithm": {
+        "title": "The unchanged prediction rule",
+        "kind": "Euclidean online convex optimization",
+        "steps": [
+          {
+            "title": "Predict on the unit ball and the line",
+            "detail": "Begin with direction zero. The scalar KT learner reads the preceding slopes and starts with wealth ε. Its scale z can have either sign.",
+            "math": "\\|v_t\\|\\le1,\\qquad x_t=z_tv_t",
+            "fallback": "Both predictions precede the current feedback."
+          },
+          {
+            "title": "Send the two linear losses",
+            "detail": "Take a supporting functional at the play. The direction learner receives that functional. Evaluating it at the direction gives the scalar slope.",
+            "math": "g_t\\in\\partial\\ell_t(x_t),\\qquad s_t=g_t(v_t)",
+            "fallback": "The subgradient inequality holds against every comparison point."
+          },
+          {
+            "title": "Keep the prescribed step",
+            "detail": "Identify the functional with its Riesz vector. Take a subgradient step and project back onto the closed unit ball.",
+            "math": "\\eta_t=\\frac{\\sqrt2}{2L\\sqrt t},\\qquad v_{t+1}=\\Pi_B(v_t-\\eta_t g_t^\\sharp)",
+            "fallback": "The update is the same one used by the counterexample."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineKTRate.bound_support",
+        "BanditRL.OnlineKTRate.scalar_bound",
+        "BanditRL.OnlineKTRate.direction_bound",
+        "BanditRL.OnlineKTRate.replacement"
+      ],
+      "source_theorems": [
+        {
+          "label": "A replacement for (13.2)",
+          "pages": "printed 216 / PDF 228",
+          "pdf_page": 228,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=228",
+          "math": "\\begin{aligned}r&=\\|u\\|,\\\\R_T(u)&\\le Lr\\left(\\sqrt{\\log(1+erT/\\epsilon)}+\\tfrac52\\right)\\sqrt{2T}+L\\epsilon .\\end{aligned}",
+          "fallback": "The new bound holds for every comparator on every compatible feedback stream. When every loss admits supports everywhere, it also holds for the causal selection rule.",
+          "plain": "The new bound holds for every comparator on every compatible feedback stream. When every loss admits supports everywhere, it also holds for the causal selection rule.",
+          "relationship": "Add the scalar bound and the radius times the direction bound. The zero comparator uses no normalization. On the empty horizon regret is zero.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A real finite-dimensional inner-product space with unrestricted plays and unit-ball directions.",
+            "assumptions": "Global Lipschitz bound and a global supporting functional at each play. The recursive construction uses supports everywhere on the horizon.",
+            "parameters": "L and ε are positive. The initial direction is zero. The comparator is arbitrary.",
+            "regret": "Cumulative played loss minus cumulative comparator loss on the indicated stream.",
+            "guarantee": "The new bound holds for every comparator on every compatible feedback stream. When every loss admits supports everywhere, it also holds for the causal selection rule."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived replacement bound",
+            "boundary": "Equation (13.2) in v10 uses 1 where this independently derived result uses 5/2. The causal selection rule reads the whole current loss after the play."
+          }
+        },
+        {
+          "label": "A support is bounded",
+          "pages": "printed 216 / PDF 228",
+          "pdf_page": 228,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=228",
+          "math": "\\|g_t\\|_\\star\\le L",
+          "fallback": "A supporting functional at a played point of a globally Lipschitz loss has dual norm at most L.",
+          "plain": "A supporting functional at a played point of a globally Lipschitz loss has dual norm at most L.",
+          "relationship": "Apply the two inequalities at opposite increments. Use the operator norm characterization.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A real finite-dimensional inner-product space with unrestricted plays and unit-ball directions.",
+            "assumptions": "Global Lipschitz bound and a global supporting functional at each play. The recursive construction uses supports everywhere on the horizon.",
+            "parameters": "L and ε are positive. The initial direction is zero. The comparator is arbitrary.",
+            "regret": "Cumulative played loss minus cumulative comparator loss on the indicated stream.",
+            "guarantee": "A supporting functional at a played point of a globally Lipschitz loss has dual norm at most L."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Supporting result",
+            "boundary": "No differentiability or unique support is needed."
+          }
+        },
+        {
+          "label": "The scalar guarantee",
+          "pages": "printed 216 / PDF 228",
+          "pdf_page": 228,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=228",
+          "math": "A_T(r)\\le rL\\sqrt{2T\\log(1+erT/\\epsilon)}+\\epsilon L",
+          "fallback": "For positive horizons, scalar KT pays the initial wealth term and a logarithmic term at radius r.",
+          "plain": "For positive horizons, scalar KT pays the initial wealth term and a logarithmic term at radius r.",
+          "relationship": "Prefix invariance identifies the history rule with the shared KT predictor. Apply its regret theorem to the linear losses of slopes s.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A real finite-dimensional inner-product space with unrestricted plays and unit-ball directions.",
+            "assumptions": "Global Lipschitz bound and a global supporting functional at each play. The recursive construction uses supports everywhere on the horizon.",
+            "parameters": "L and ε are positive. The initial direction is zero. The comparator is arbitrary.",
+            "regret": "Cumulative played loss minus cumulative comparator loss on the indicated stream.",
+            "guarantee": "For positive horizons, scalar KT pays the initial wealth term and a logarithmic term at radius r."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Supporting result",
+            "boundary": "The scalar comparator r is nonnegative even when predictions are negative."
+          }
+        },
+        {
+          "label": "The direction guarantee",
+          "pages": "printed 216 / PDF 228",
+          "pdf_page": 228,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=228",
+          "math": "D_T(v)\\le\\tfrac52 L\\sqrt{2T},\\qquad \\|v\\|\\le1",
+          "fallback": "Projected subgradient descent on the unit ball has this bound against every feasible direction for T positive.",
+          "plain": "Projected subgradient descent on the unit ball has this bound against every feasible direction for T positive.",
+          "relationship": "Use the actual projected iterates and the Riesz norm identity in the variable-step inequality. Insert the diameter and the sum estimates.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A real finite-dimensional inner-product space with unrestricted plays and unit-ball directions.",
+            "assumptions": "Global Lipschitz bound and a global supporting functional at each play. The recursive construction uses supports everywhere on the horizon.",
+            "parameters": "L and ε are positive. The initial direction is zero. The comparator is arbitrary.",
+            "regret": "Cumulative played loss minus cumulative comparator loss on the indicated stream.",
+            "guarantee": "Projected subgradient descent on the unit ball has this bound against every feasible direction for T positive."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Supporting result",
+            "boundary": "The diameter is at most two, including in dimension zero."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two bounds on one sequence",
+        "intro": "Use the same one-dimensional instance as the counterexample to (13.2).",
+        "steps": [
+          {
+            "title": "Fix one trajectory",
+            "detail": "Take the previous lesson’s 512 linear losses with L and ε equal to one and comparator 100. The two Lean implementations give identical plays at every index.",
+            "math": "r\\sqrt{2T}=100\\cdot32=3200",
+            "fallback": "Run python tools/replay_ol_132.py to reproduce the losses."
+          },
+          {
+            "title": "Change only the allowance",
+            "detail": "Replacing 1 by 5/2 adds exactly 4,800 to the bound. Every KT term stays fixed.",
+            "math": "(5/2-1)\\cdot3200=4800",
+            "fallback": "The original upper estimate was about 14,213.605."
+          },
+          {
+            "title": "Bracket actual regret",
+            "detail": "The shared example test verifies the strict lower comparison and the replacement upper comparison. These displayed values are rounded.",
+            "math": "14213.605 < 15006.857 \\le 19013.605",
+            "fallback": "The witness excludes the printed coefficient. It does not determine the best possible one."
+          }
+        ],
+        "takeaway": "The replacement holds for this sequence and all admissible inputs in the theorem.",
+        "boundary": "A sufficient allowance need not be the smallest one."
+      },
+      "proof_bridge": {
+        "title": "Why the diameter matters",
+        "summary": "Two terms in the variable-step bound contribute to the new coefficient.",
+        "steps": [
+          {
+            "title": "Control both feedback streams",
+            "detail": "Test the support inequality at the play plus and minus an arbitrary increment. Lipschitz continuity bounds both signs. The direction is in the unit ball.",
+            "math": "|g_t(y)|\\le L\\|y\\|,\\qquad |s_t|\\le L",
+            "fallback": "This supplies the gradient bound used by both algorithms."
+          },
+          {
+            "title": "Use the diameter",
+            "detail": "After the first round the direction can be anywhere in the ball. Its distance to the comparator direction can reach two. The decreasing-step potential estimate uses a uniform distance bound.",
+            "math": "\\frac{2^2}{2\\eta_T}=2L\\sqrt{2T}",
+            "fallback": "The initial distance alone does not bound the later distances."
+          },
+          {
+            "title": "Sum the squared-gradient costs",
+            "detail": "Apply the inverse-square-root sum bound to the remaining term. Together the two contributions give the coefficient 5/2.",
+            "math": "\\frac{L^2}{2}\\sum_{t=1}^T\\eta_t\\le\\frac{L}{2}\\sqrt{2T}",
+            "fallback": "The negative terminal-distance term can only improve this estimate."
+          },
+          {
+            "title": "Combine the learners",
+            "detail": "For positive r apply Theorem 12.16 to the scalar comparator r and direction u/r. At zero use the scalar bound directly.",
+            "math": "R_T(u)\\le A_T(r)+rD_T(u/r),\\qquad R_T(0)\\le L\\epsilon",
+            "fallback": "Here A and D are the scalar and direction regrets on their linear losses."
+          }
+        ],
+        "boundary": "These are Euclidean guarantees. The p-norm application requires separate geometry."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Algorithm 2.2",
+          "pages": "printed p. 20 / PDF p. 32",
+          "pdf_page": 32,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=32"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Algorithm 12.3 and Theorem 12.16",
+          "pages": "printed p. 203 / PDF p. 215",
+          "pdf_page": 215,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=215"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Algorithm 13.2",
+          "pages": "printed p. 213 / PDF p. 225",
+          "pdf_page": 225,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=225"
+        }
+      ]
     }
   ]
 }

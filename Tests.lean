@@ -202,6 +202,7 @@ import Tests.OnlineFenchelCanary
 import Tests.OnlineLambertCanary
 import Tests.OnlineKTCoordinateCanary
 import Tests.OnlineKTWitnessCanary
+import Tests.OnlineKTRateCanary
 import Tests.OnlineGammaPropertiesCanary
 import Tests.OnlineConvexSimplexMaximumCanary
 import Tests.ConfidenceIntervalsCanary

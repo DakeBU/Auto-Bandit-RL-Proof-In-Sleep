@@ -809,6 +809,7 @@ import BanditRLProof.OnlineFenchel
 import BanditRLProof.OnlineLambert
 import BanditRLProof.OnlineKTCoordinate
 import BanditRLProof.OnlineKTCounterexample
+import BanditRLProof.OnlineKTRate
 import BanditRLProof.OnlineKTWealthBasic
 import BanditRLProof.OnlineKTInterpolation
 import BanditRLProof.OnlineKTExponentialLower

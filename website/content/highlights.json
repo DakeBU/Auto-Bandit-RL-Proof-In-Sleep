@@ -10059,6 +10059,86 @@
         "BanditRL.OnlineKT.ScalarWitness.gradients",
         "BanditRL.OnlineSubgradientDescent.iterate_mem"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineKTRate.bound_support",
+      "title": "A support is bounded",
+      "chapter": "online-kt-rate",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A supporting functional at a played point of a globally Lipschitz loss has dual norm at most L.",
+      "math": "\\|g_t\\|_\\star\\le L",
+      "intuition": "Apply the two inequalities at opposite increments. Use the operator norm characterization.",
+      "why": "Keep the trajectory in Section 13.4 fixed and account for both contributions to the bound.",
+      "position": "A support is bounded",
+      "proof_idea": "Apply the two inequalities at opposite increments. Use the operator norm characterization.",
+      "lean_notes": "No differentiability or unique support is needed.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineKTRate.scalar_bound",
+      "title": "The scalar guarantee",
+      "chapter": "online-kt-rate",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "For positive horizons, scalar KT pays the initial wealth term and a logarithmic term at radius r.",
+      "math": "A_T(r)\\le rL\\sqrt{2T\\log(1+erT/\\epsilon)}+\\epsilon L",
+      "intuition": "Prefix invariance identifies the history rule with the shared KT predictor. Apply its regret theorem to the linear losses of slopes s.",
+      "why": "Keep the trajectory in Section 13.4 fixed and account for both contributions to the bound.",
+      "position": "The scalar guarantee",
+      "proof_idea": "Prefix invariance identifies the history rule with the shared KT predictor. Apply its regret theorem to the linear losses of slopes s.",
+      "lean_notes": "The scalar comparator r is nonnegative even when predictions are negative.",
+      "dependencies": [
+        "BanditRL.OnlineKTRate.scale_eq",
+        "BanditRL.OnlineKT.ktPredict_regret",
+        "BanditRL.OnlineMagnitudeDirection.slope_bound"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineKTRate.direction_bound",
+      "title": "The direction guarantee",
+      "chapter": "online-kt-rate",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Projected subgradient descent on the unit ball has this bound against every feasible direction for T positive.",
+      "math": "D_T(v)\\le\\tfrac52 L\\sqrt{2T},\\qquad \\|v\\|\\le1",
+      "intuition": "Use the actual projected iterates and the Riesz norm identity in the variable-step inequality. Insert the diameter and the sum estimates.",
+      "why": "Keep the trajectory in Section 13.4 fixed and account for both contributions to the bound.",
+      "position": "The direction guarantee",
+      "proof_idea": "Use the actual projected iterates and the Riesz norm identity in the variable-step inequality. Insert the diameter and the sum estimates.",
+      "lean_notes": "The diameter is at most two, including in dimension zero.",
+      "dependencies": [
+        "BanditRL.OnlineKTRate.direction_eq",
+        "BanditRL.OnlineKTRate.norm_current",
+        "BanditRL.OnlineKTRate.diameter_term",
+        "BanditRL.OnlineKTRate.eta_sum",
+        "BanditRL.OnlineSubgradientDescent.regret_variable_bound"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineKTRate.replacement",
+      "title": "A replacement for (13.2)",
+      "chapter": "online-kt-rate",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The new bound holds for every comparator on every compatible feedback stream. When every loss admits supports everywhere, it also holds for the causal selection rule.",
+      "math": "\\begin{aligned}r&=\\|u\\|,\\\\R_T(u)&\\le Lr\\left(\\sqrt{\\log(1+erT/\\epsilon)}+\\tfrac52\\right)\\sqrt{2T}+L\\epsilon .\\end{aligned}",
+      "intuition": "Add the scalar bound and the radius times the direction bound. The zero comparator uses no normalization. On the empty horizon regret is zero.",
+      "why": "Keep the trajectory in Section 13.4 fixed and account for both contributions to the bound.",
+      "position": "A replacement for (13.2)",
+      "proof_idea": "Add the scalar bound and the radius times the direction bound. The zero comparator uses no normalization. On the empty horizon regret is zero.",
+      "lean_notes": "Equation (13.2) in v10 uses 1 where this independently derived result uses 5/2. The causal selection rule reads the whole current loss after the play.",
+      "dependencies": [
+        "BanditRL.OnlineKTRate.bound_support",
+        "BanditRL.OnlineKTRate.scalar_bound",
+        "BanditRL.OnlineKTRate.direction_bound",
+        "BanditRL.OnlineMagnitudeDirection.split_regret",
+        "BanditRL.OnlineMagnitudeDirection.finite_supports"
+      ]
     }
   ]
 }

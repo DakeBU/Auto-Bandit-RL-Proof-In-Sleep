@@ -1,0 +1,49 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv:1912.13213v10",
+    "anchor": "Section 13.4 equation (13.2), printed 216. Separate replacement using Algorithms 2.2, 12.3 and 13.2 and Theorem 12.16.",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=228"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Finite-dimensional real inner-product space.",
+    "The initial wealth ε is positive.",
+    "The Lipschitz constant L is positive.",
+    "Each loss is globally L-Lipschitz for t < T.",
+    "Each supplied functional supports the played loss globally at its play.",
+    "For the recursive branch only, a continuous supporting functional exists at each point on each required round."
+  ],
+  "representation": [
+    "The source coefficient 1 is replaced by 5/2. This theorem is independent of the invalid printed bound.",
+    "The inner product identifies continuous linear feedback with the direction update vector.",
+    "The initial direction is zero. Both histories use rounds before t only. The schedule at zero-based index n uses n + 1.",
+    "Classical selection sees the current whole loss after play. The empty horizon and zero comparator are included."
+  ],
+  "signatures": {
+    "BanditRL.OnlineKTRate.bound_support": {
+      "header": "theorem bound_support {L : ℝ} (hL : 0 < L) (loss : E → ℝ) (x : E) (f : E →L[ℝ] ℝ)\n    (hl : ∀ y z, |loss y - loss z| ≤ L * ‖y-z‖)\n    (hf : ∀ y, loss x + f (y-x) ≤ loss y) : ‖f‖ ≤ L",
+      "sha256": "9a06877c96e7a09ece4d204cc815d857daadaa34819c260fb54e55d792419492"
+    },
+    "BanditRL.OnlineKTRate.scalar_bound": {
+      "header": "theorem scalar_bound (ε L : ℝ) (hε : 0 < ε) (hL : 0 < L) (D : Direction E)\n    (g : ℕ → E →L[ℝ] ℝ) (T : ℕ) (hT : 0 < T) (hb : ∀ t < T, ‖g t‖ ≤ L)\n    (r : ℝ) (hr : 0 ≤ r) :\n    comparatorRegret (scalarLoss D g) (scale D (kt ε L) g) r T ≤\n      r * L * Real.sqrt (2 * (T : ℝ) *\n        Real.log (1 + Real.exp 1 * r * (T : ℝ) / ε)) + ε * L",
+      "sha256": "13c82d1fe2ee9ae533edb37e73fcc794720787c83cc59ac977faf4fbeaaeb1ae"
+    },
+    "BanditRL.OnlineKTRate.direction_bound": {
+      "header": "theorem direction_bound {L : ℝ} (hL : 0 < L) (g : ℕ → E →L[ℝ] ℝ) (T : ℕ)\n    (hT : 0 < T) (hb : ∀ t < T, ‖g t‖ ≤ L) (u : E) (hu : ‖u‖ ≤ 1) :\n    comparatorRegret (directionLoss g) (direction (osd L) g) u T ≤\n      (5/2) * L * Real.sqrt (2 * (T:ℝ))",
+      "sha256": "c8e7d9dddee8f12d89a0716a27c5e805c17f45bb15de02e3bd43c94f2dab29f4"
+    },
+    "BanditRL.OnlineKTRate.replacement": {
+      "header": "theorem replacement :\n  ∀ (ε L : ℝ), 0 < ε → 0 < L → ∀ (T : ℕ) (loss : ℕ → E → ℝ),\n  (∀ t < T, ∀ x y, |loss t x - loss t y| ≤ L * ‖x - y‖) →\n  (∀ (g : ℕ → E →L[ℝ] ℝ),\n    (∀ t < T, ∀ v, loss t (play (osd L) (kt ε L) g t) +\n       g t (v - play (osd L) (kt ε L) g t) ≤ loss t v) →\n    ∀ u, comparatorRegret loss (play (osd L) (kt ε L) g) u T ≤ guarantee ε L T ‖u‖) ∧\n  ((∀ t < T, ∀ x, ∃ f : E →L[ℝ] ℝ, ∀ v, loss t x + f (v - x) ≤ loss t v) →\n    ∀ u, comparatorRegret loss\n      (play (osd L) (kt ε L) (runFeedback (osd L) (kt ε L) loss)) u T ≤ guarantee ε L T ‖u‖)",
+      "sha256": "35e3748841dd47bb032d5c422e883d0893f88341e71b026bed0c46fc29f26afd"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineKTRateRules.lean": "ce7d450ba8f870b33e9c3920cc60a779d3a80c4673ae26a96778c46ba0d7442e",
+    "BanditRLProof/OnlineKTRateSchedule.lean": "7352cd48a5ffaca5c064829e021ef1682a19bfd033036072f0ffb3a9bdc84dd0",
+    "BanditRLProof/OnlineKTRate.lean": "b6c58d266b634d60bb4588737b244125591aec648cb064c4e4c22834abfb1a07"
+  },
+  "blind_packet_sha256": "1eeb548098afb75e902661b9b171015c30bcae573a5dddbafc0705445324a654",
+  "correspondence": "The theorem states both reviewed branches explicitly. Its proposition and the six algorithm and rate definitions match the blind packet."
+}
