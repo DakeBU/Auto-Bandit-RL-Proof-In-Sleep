@@ -13813,6 +13813,123 @@
         "BanditRL.OnlineKT.ktPredict_regret",
         "BanditRL.OnlineLearning.Leader.play"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.StageControl.residual_step",
+      "title": "Average the next error",
+      "chapter": "rl-bellman-residual",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A next-value discrepancy bounded by B adds at most B to the residual.",
+      "math": "|Q_h-Z_h|\\le B+\\eta",
+      "intuition": "Bound the expectation of the difference and then apply the triangle inequality.",
+      "why": "A uniform one-step error controls both the optimal table and the return of the greedy policy. Comparing each to the same estimate gives a policy loss linear in the horizon. A tie can attain the bound.",
+      "position": "Average the next error",
+      "proof_idea": "Bound the expectation of the difference and then apply the triangle inequality.",
+      "lean_notes": "The comparison value is integrable. Measurability and a bounded difference give integrability of the estimate.",
+      "dependencies": [
+        "BanditRLProof.StageControl.runQ_step"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.StageControl.sup_error",
+      "title": "Pass to state values",
+      "chapter": "rl-bellman-residual",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Maximizing over actions cannot enlarge the largest error.",
+      "math": "|\\sup q-\\sup b|\\le B",
+      "intuition": "Each table is bounded above by the other envelope plus B.",
+      "why": "A uniform one-step error controls both the optimal table and the return of the greedy policy. Comparing each to the same estimate gives a policy loss linear in the horizon. A tie can attain the bound.",
+      "position": "Pass to state values",
+      "proof_idea": "Each table is bounded above by the other envelope plus B.",
+      "lean_notes": "The estimate needs no exact maximizer in this step.",
+      "dependencies": [
+        "BanditRLProof.StageControl.envelope_bounds"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.StageControl.opt_residual",
+      "title": "Compare optimal tables",
+      "chapter": "rl-bellman-residual",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "Every estimated entry differs from the optimal entry by at most one residual per remaining decision.",
+      "math": "|Q_h-Q_h^*|\\le(H-h)\\eta",
+      "intuition": "Start at the common zero terminal table and apply the previous two inequalities.",
+      "why": "A uniform one-step error controls both the optimal table and the return of the greedy policy. Comparing each to the same estimate gives a policy loss linear in the horizon. A tie can attain the bound.",
+      "position": "Compare optimal tables",
+      "proof_idea": "Start at the common zero terminal table and apply the previous two inequalities.",
+      "lean_notes": "The guarantee includes the terminal date.",
+      "dependencies": [
+        "BanditRLProof.StageControl.residual_step",
+        "BanditRLProof.StageControl.sup_error",
+        "BanditRLProof.StageControl.switch_seed",
+        "BanditRLProof.StageControl.bell_bounds"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.StageControl.greedy_residual",
+      "title": "Evaluate the greedy rule",
+      "chapter": "rl-bellman-residual",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The same error budget compares the estimate to the return of the actual greedy policy.",
+      "math": "|U_h-V_h^f|\\le(H-h)\\eta",
+      "intuition": "Use the selected action to read the estimated envelope and integrate the true continuation of the policy.",
+      "why": "A uniform one-step error controls both the optimal table and the return of the greedy policy. Comparing each to the same estimate gives a policy loss linear in the horizon. A tie can attain the bound.",
+      "position": "Evaluate the greedy rule",
+      "proof_idea": "Use the selected action to read the estimated envelope and integrate the true continuation of the policy.",
+      "lean_notes": "Any given measurable deterministic greedy rule is allowed.",
+      "dependencies": [
+        "BanditRLProof.StageControl.residual_step",
+        "BanditRLProof.StageControl.dated_value",
+        "BanditRLProof.StageControl.runQ_step"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.StageControl.residual_bound",
+      "title": "Tighten the policy guarantee",
+      "chapter": "rl-bellman-residual",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "The two comparisons give a linear bound and imply the printed quadratic one.",
+      "math": "V_0^*-V_0^f\\le2H\\eta\\le2H^2\\eta",
+      "intuition": "Use the initial estimated envelope as a common reference.",
+      "why": "A uniform one-step error controls both the optimal table and the return of the greedy policy. Comparing each to the same estimate gives a policy loss linear in the horizon. A tie can attain the bound.",
+      "position": "Tighten the policy guarantee",
+      "proof_idea": "Use the initial estimated envelope as a common reference.",
+      "lean_notes": "The Lean statement includes the table bound, both policy bounds and the zero horizon.",
+      "dependencies": [
+        "BanditRLProof.StageControl.opt_residual",
+        "BanditRLProof.StageControl.greedy_residual"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.StageControl.finite_residual",
+      "title": "Construct a measurable rule",
+      "chapter": "rl-bellman-residual",
+      "featured": true,
+      "teaching_order": 6,
+      "source_match": "consumer",
+      "plain": "A measurable greedy rule with the linear bound exists when the action set is finite.",
+      "math": "\\exists f:\\ V_0^*-V_0^f\\le2H\\eta",
+      "intuition": "Maximize at each date, then use measurable selection and the general policy estimate.",
+      "why": "A uniform one-step error controls both the optimal table and the return of the greedy policy. Comparing each to the same estimate gives a policy loss linear in the horizon. A tie can attain the bound.",
+      "position": "Construct a measurable rule",
+      "proof_idea": "Maximize at each date, then use measurable selection and the general policy estimate.",
+      "lean_notes": "The state space need not be finite.",
+      "dependencies": [
+        "BanditRLProof.StageControl.residual_bound",
+        "BanditRLProof.StageControl.measurable_choice",
+        "BanditRLProof.StageControl.measurable_envelope",
+        "BanditRLProof.StageControl.countable_actions"
+      ]
     }
   ]
 }

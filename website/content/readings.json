@@ -21895,6 +21895,277 @@
           "url": "https://arxiv.org/pdf/1912.13213v10#page=225"
         }
       ]
+    },
+    {
+      "slug": "rl-bellman-residual",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section 3.2.4, Lemma 3.3",
+        "pages": "printed p. 40 / PDF p. 52",
+        "pdf_page": 52,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=52"
+      },
+      "notation": [
+        {
+          "term": "H, h",
+          "meaning": "H decisions in all. Date h has H minus h decisions left."
+        },
+        {
+          "term": "Q, U",
+          "meaning": "Estimated table and its state envelope, the supremum over actions."
+        },
+        {
+          "term": "η",
+          "meaning": "A nonnegative upper bound on every absolute Bellman residual."
+        },
+        {
+          "term": "f",
+          "meaning": "A measurable greedy state rule for the estimated table, with ties allowed."
+        }
+      ],
+      "algorithm": {
+        "title": "Check the table from its terminal date",
+        "kind": "Finite-horizon residuals",
+        "steps": [
+          {
+            "title": "Check the boundary",
+            "detail": "After the last reward there is no continuation in either table.",
+            "math": "Q_H=Q_H^*=0",
+            "fallback": "The terminal error is zero."
+          },
+          {
+            "title": "Compute one backup",
+            "detail": "Use the next estimated envelope under the true transition law. Compare to the estimate at this date.",
+            "math": "|Q_h-r_h-P_h U_{h+1}|\\le\\eta",
+            "fallback": "The bound must hold at every pair."
+          },
+          {
+            "title": "Choose any maximizing action",
+            "detail": "The current greedy rule attains the estimated envelope. It need not maximize the true table.",
+            "math": "Q_h(s,f_h(s))=U_h(s)",
+            "fallback": "For finite actions, measurable estimated tables suffice to construct a rule."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.StageControl.residual_step",
+        "BanditRLProof.StageControl.sup_error",
+        "BanditRLProof.StageControl.opt_residual",
+        "BanditRLProof.StageControl.greedy_residual",
+        "BanditRLProof.StageControl.residual_bound",
+        "BanditRLProof.StageControl.finite_residual"
+      ],
+      "source_theorems": [
+        {
+          "label": "Average the next error",
+          "pages": "printed 40 / PDF 52",
+          "pdf_page": 52,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=52",
+          "math": "|Q_h-Z_h|\\le B+\\eta",
+          "fallback": "A next-value discrepancy bounded by B adds at most B to the residual.",
+          "plain": "A next-value discrepancy bounded by B adds at most B to the residual.",
+          "relationship": "Bound the expectation of the difference and then apply the triangle inequality.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite horizon, measurable transitions, known stage rewards in [0,1], nonempty actions and zero terminal tables. Optimal envelopes are measurable with measurable uniformly near-optimal choices. Estimated envelopes are measurable.",
+            "assumptions": "A probability transition law and a uniform next-value discrepancy.",
+            "parameters": "One pair and one date.",
+            "guarantee": "A next-value discrepancy bounded by B adds at most B to the residual.",
+            "evaluation": "Optimal table error and greedy policy loss in a finite horizon."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The comparison value is integrable. Measurability and a bounded difference give integrability of the estimate."
+          }
+        },
+        {
+          "label": "Pass to state values",
+          "pages": "printed 40 / PDF 52",
+          "pdf_page": 52,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=52",
+          "math": "|\\sup q-\\sup b|\\le B",
+          "fallback": "Maximizing over actions cannot enlarge the largest error.",
+          "plain": "Maximizing over actions cannot enlarge the largest error.",
+          "relationship": "Each table is bounded above by the other envelope plus B.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite horizon, measurable transitions, known stage rewards in [0,1], nonempty actions and zero terminal tables. Optimal envelopes are measurable with measurable uniformly near-optimal choices. Estimated envelopes are measurable.",
+            "assumptions": "The reference table is bounded and nonnegative.",
+            "parameters": "A nonempty action set.",
+            "guarantee": "Maximizing over actions cannot enlarge the largest error.",
+            "evaluation": "Optimal table error and greedy policy loss in a finite horizon."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The estimate needs no exact maximizer in this step."
+          }
+        },
+        {
+          "label": "Compare optimal tables",
+          "pages": "printed 40 / PDF 52",
+          "pdf_page": 52,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=52",
+          "math": "|Q_h-Q_h^*|\\le(H-h)\\eta",
+          "fallback": "Every estimated entry differs from the optimal entry by at most one residual per remaining decision.",
+          "plain": "Every estimated entry differs from the optimal entry by at most one residual per remaining decision.",
+          "relationship": "Start at the common zero terminal table and apply the previous two inequalities.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Finite horizon, measurable transitions, known stage rewards in [0,1], nonempty actions and zero terminal tables. Optimal envelopes are measurable with measurable uniformly near-optimal choices. Estimated envelopes are measurable.",
+            "assumptions": "Regular optimal data and measurable estimated envelopes.",
+            "parameters": "Every state and action pair.",
+            "guarantee": "Every estimated entry differs from the optimal entry by at most one residual per remaining decision.",
+            "evaluation": "Optimal table error and greedy policy loss in a finite horizon."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The guarantee includes the terminal date."
+          }
+        },
+        {
+          "label": "Evaluate the greedy rule",
+          "pages": "printed 40 / PDF 52",
+          "pdf_page": 52,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=52",
+          "math": "|U_h-V_h^f|\\le(H-h)\\eta",
+          "fallback": "The same error budget compares the estimate to the return of the actual greedy policy.",
+          "plain": "The same error budget compares the estimate to the return of the actual greedy policy.",
+          "relationship": "Use the selected action to read the estimated envelope and integrate the true continuation of the policy.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite horizon, measurable transitions, known stage rewards in [0,1], nonempty actions and zero terminal tables. Optimal envelopes are measurable with measurable uniformly near-optimal choices. Estimated envelopes are measurable.",
+            "assumptions": "The rule attains each preterminal estimate maximum.",
+            "parameters": "Every initial history and state.",
+            "guarantee": "The same error budget compares the estimate to the return of the actual greedy policy.",
+            "evaluation": "Optimal table error and greedy policy loss in a finite horizon."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "Any given measurable deterministic greedy rule is allowed."
+          }
+        },
+        {
+          "label": "Tighten the policy guarantee",
+          "pages": "printed 40 / PDF 52",
+          "pdf_page": 52,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=52",
+          "math": "V_0^*-V_0^f\\le2H\\eta\\le2H^2\\eta",
+          "fallback": "The two comparisons give a linear bound and imply the printed quadratic one.",
+          "plain": "The two comparisons give a linear bound and imply the printed quadratic one.",
+          "relationship": "Use the initial estimated envelope as a common reference.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite horizon, measurable transitions, known stage rewards in [0,1], nonempty actions and zero terminal tables. Optimal envelopes are measurable with measurable uniformly near-optimal choices. Estimated envelopes are measurable.",
+            "assumptions": "The assumptions of both comparisons.",
+            "parameters": "Every greedy choice and starting state.",
+            "guarantee": "The two comparisons give a linear bound and imply the printed quadratic one.",
+            "evaluation": "Optimal table error and greedy policy loss in a finite horizon."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The Lean statement includes the table bound, both policy bounds and the zero horizon."
+          }
+        },
+        {
+          "label": "Construct a measurable rule",
+          "pages": "printed 40 / PDF 52",
+          "pdf_page": 52,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=52",
+          "math": "\\exists f:\\ V_0^*-V_0^f\\le2H\\eta",
+          "fallback": "A measurable greedy rule with the linear bound exists when the action set is finite.",
+          "plain": "A measurable greedy rule with the linear bound exists when the action set is finite.",
+          "relationship": "Maximize at each date, then use measurable selection and the general policy estimate.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite horizon, measurable transitions, known stage rewards in [0,1], nonempty actions and zero terminal tables. Optimal envelopes are measurable with measurable uniformly near-optimal choices. Estimated envelopes are measurable.",
+            "assumptions": "Finite nonempty actions and measurable estimates.",
+            "parameters": "All starting states together.",
+            "guarantee": "A measurable greedy rule with the linear bound exists when the action set is finite.",
+            "evaluation": "Optimal table error and greedy policy loss in a finite horizon."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The state space need not be finite."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A tie that attains the linear bound",
+        "intro": "One state always returns to itself. Two actions pay zero and one. Give both actions the same estimate, half the number of decisions left.",
+        "steps": [
+          {
+            "title": "Back up both actions",
+            "detail": "Each backup uses the same next envelope. The two errors have opposite signs.",
+            "math": "Q_h-P_h U_{h+1}=1/2",
+            "fallback": "Subtract either reward. The absolute residual is exactly one half."
+          },
+          {
+            "title": "Follow a greedy tie",
+            "detail": "Always take the zero-reward action. It maximizes the estimated table at every date.",
+            "math": "V_0^f=0,\\qquad V_0^*=H",
+            "fallback": "The optimal policy earns one each time."
+          },
+          {
+            "title": "Compare the two bounds",
+            "detail": "With ten steps, the printed bound is one hundred. The linear bound and the actual loss are ten.",
+            "math": "H=2H\\eta\\quad(\\eta=1/2)",
+            "fallback": "The same construction works at every positive horizon."
+          }
+        ],
+        "takeaway": "No smaller universal coefficient in front of H times the residual works for every greedy selector.",
+        "boundary": "Always choosing the other action also respects the tie and earns the optimum. The example concerns the worst allowed choice."
+      },
+      "proof_bridge": {
+        "title": "Use the estimated value twice",
+        "summary": "Both quantities of interest can be compared directly to the estimated envelope. Each comparison accumulates at most one residual per date.",
+        "steps": [
+          {
+            "title": "Compare to the optimum",
+            "detail": "Expectation preserves a uniform error bound. Taking a supremum over actions does too.",
+            "math": "|U_h-V_h^*|\\le(H-h)\\eta",
+            "fallback": "This step does not need a maximizing action for the estimate."
+          },
+          {
+            "title": "Compare to deployment",
+            "detail": "Along a greedy action the estimate equals its own envelope. Use the same induction against the return of the selected rule.",
+            "math": "|U_h-V_h^f|\\le(H-h)\\eta",
+            "fallback": "There is no second sum over earlier dates."
+          },
+          {
+            "title": "Combine the two errors",
+            "detail": "Insert the common estimated envelope at the starting state.",
+            "math": "V_0^*-V_0^f\\le2H\\eta\\le2H^2\\eta",
+            "fallback": "The second inequality also holds for zero steps."
+          }
+        ],
+        "boundary": "The linear improvement is derived here. The printed policy guarantee is quadratic. Neither calculation requires a feature model or proves a bound on regression noise."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Section 3.2, least-squares value iteration",
+          "pages": "printed p. 39 / PDF p. 51",
+          "pdf_page": 51,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=51"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Finite-horizon dynamic programming",
+          "pages": "printed p. 10 / PDF p. 22",
+          "pdf_page": 22,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=22"
+        }
+      ]
     }
   ]
 }

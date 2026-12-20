@@ -252,3 +252,4 @@ import Tests.QueryLowerBound
 import Tests.OnlineBinaryBets
 import Tests.OnlineLeaderBalance
 import Tests.OnlineKTPenalty
+import Tests.BellmanResidual
