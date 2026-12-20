@@ -9803,6 +9803,203 @@
           "url": "https://arxiv.org/pdf/1912.13213v10#page=222"
         }
       ]
+    },
+    {
+      "slug": "online-fenchel",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv:1912.13213v10",
+        "sections": "Theorem 13.5",
+        "pages": "printed pp. 211–212 / PDF pp. 223–224",
+        "pdf_page": 223,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=223"
+      },
+      "notation": [
+        {
+          "term": "f, f*",
+          "meaning": "A potential and its Fenchel conjugate. Proper means finite somewhere and never equal to negative infinity."
+        },
+        {
+          "term": "xₜ, gₜ",
+          "meaning": "Two arbitrary vectors on round t. No constraint ties them to a particular algorithm."
+        },
+        {
+          "term": "z, R",
+          "meaning": "Negative sum of the g vectors and negative cumulative linear loss, respectively."
+        },
+        {
+          "term": "u",
+          "meaning": "A fixed comparison vector. The right side must hold for every such vector on the same sequence."
+        }
+      ],
+      "algorithm": {
+        "title": "Two tests for the same sequence",
+        "kind": "Online linear optimization",
+        "steps": [
+          {
+            "title": "Accumulate a pair",
+            "detail": "Take arbitrary finite sequences in a real Euclidean space. The two statistics use the same rounds.",
+            "math": "z=-\\sum_{t<T}g_t,\\qquad R=-\\sum_{t<T}\\langle g_t,x_t\\rangle",
+            "fallback": "Negate both the gradient sum and cumulative linear loss."
+          },
+          {
+            "title": "Change the comparator",
+            "detail": "Changing u leaves the two statistics fixed.",
+            "math": "\\sum_{t<T}\\langle g_t,x_t-u\\rangle=\\langle z,u\\rangle-R",
+            "fallback": "The linear regret is the pairing of z and u minus reward."
+          },
+          {
+            "title": "Check the guarantee",
+            "detail": "For proper closed convex f the two tests give the same answer.",
+            "math": "f(z)\\le R\\ \\iff\\ \\forall u,\\ \\langle z,u\\rangle-R\\le f^*(u)",
+            "fallback": "Reward dominates the potential exactly when all comparator bounds hold."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.fenchelConjugate",
+        "BanditRL.OnlineConvex.fenchel_biconjugate",
+        "BanditRL.OnlineConvex.regret_reward_iff"
+      ],
+      "source_theorems": [
+        {
+          "label": "Definition 6.12",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=80",
+          "math": "f^*(u)=\\sup_{v\\in E}\\{\\langle u,v\\rangle-f(v)\\}",
+          "fallback": "Take the largest extended-real value of a pairing minus the potential, in the sense of a supremum.",
+          "plain": "Take the largest extended-real value of a pairing minus the potential, in the sense of a supremum.",
+          "relationship": "At a point of infinite cost the difference contributes negative infinity. The supremum need never be attained.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Real inner product space with extended-real potentials.",
+            "assumptions": "Any extended-real function.",
+            "parameters": "Every evaluation point.",
+            "regret": "Convex analysis ingredient.",
+            "guarantee": "Take the largest extended-real value of a pairing minus the potential, in the sense of a supremum."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Compiled definition",
+            "boundary": "The definition also works in arbitrary real inner product spaces. Both theorems below assume finite dimension."
+          }
+        },
+        {
+          "label": "Theorem 6.13 · proper-input recovery",
+          "pages": "printed 69 / PDF 81",
+          "pdf_page": 81,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=81",
+          "math": "f^{**}(z)=f(z)\\quad(z\\in E)",
+          "fallback": "A proper closed convex function equals its biconjugate at every point.",
+          "plain": "A proper closed convex function equals its biconjugate at every point.",
+          "relationship": "Any real height below the epigraph has a strictly better affine minorant there. Its slope supplies a competitor in the second supremum.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Real inner product space with extended-real potentials.",
+            "assumptions": "Finite dimension. No negative infinity, a finite witness, closed real sublevels and convex real epigraph.",
+            "parameters": "Every evaluation point.",
+            "regret": "Convex analysis ingredient.",
+            "guarantee": "A proper closed convex function equals its biconjugate at every point."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Compiled result",
+            "boundary": "Only the proper-input recovery clause is formalized here. Closed means all real sublevels are closed. Convexity is expressed using the epigraph."
+          }
+        },
+        {
+          "label": "Theorem 13.5",
+          "pages": "printed 211–212 / PDF 223–224",
+          "pdf_page": 224,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=224",
+          "math": "f\\!\\left(-\\sum_{t<T}g_t\\right)\\le-\\sum_{t<T}\\langle g_t,x_t\\rangle\\ \\iff\\ \\forall u\\in E,\\ \\sum_{t<T}\\langle g_t,x_t-u\\rangle\\le f^*(u)",
+          "fallback": "Reward dominates the potential exactly when the conjugate bounds linear regret for all comparators.",
+          "plain": "Reward dominates the potential exactly when the conjugate bounds linear regret for all comparators.",
+          "relationship": "Evaluate at the negative gradient sum in the forward direction. Take a supremum over comparators in the reverse direction and apply recovery.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Real inner product space with extended-real potentials.",
+            "assumptions": "Finite dimension. No negative infinity, a finite witness, closed real sublevels and convex real epigraph.",
+            "parameters": "Two finite sequences, a common horizon and every fixed comparator.",
+            "regret": "Linear loss difference on one sequence.",
+            "guarantee": "Reward dominates the potential exactly when the conjugate bounds linear regret for all comparators."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Compiled result",
+            "boundary": "One fixed pair of streams supplies the first T rounds. Empty prefixes are allowed. An infinite conjugate value makes that individual comparator bound automatic."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A potential finite at one point",
+        "intro": "Tests.OnlineFenchelCanary checks both signs of the reward and recovery outside the domain.",
+        "steps": [
+          {
+            "title": "Make only one point feasible",
+            "detail": "Set the cost to zero at −1 and positive infinity everywhere else. Only one point contributes to the conjugate.",
+            "math": "f=\\delta_{\\{-1\\}},\\qquad f^*(u)=-u",
+            "fallback": "The conjugate of the singleton indicator is minus u."
+          },
+          {
+            "title": "Test one round",
+            "detail": "Choose gradient 1 and prediction −2. The reward is 2 at the feasible point.",
+            "math": "z=-1,\\quad f(z)=0\\le 2,\\quad -2-u\\le -u",
+            "fallback": "Every real comparator passes."
+          },
+          {
+            "title": "Reverse the reward sign",
+            "detail": "Use the same gradient and prediction 1. Reward falls to −1 and the bound fails.",
+            "math": "0\\not\\le -1,\\qquad 1-u\\not\\le -u",
+            "fallback": "The two conditions fail together."
+          },
+          {
+            "title": "Check the empty prefix",
+            "detail": "The empty prefix gives z=0 outside the effective domain. The comparator 1 already fails.",
+            "math": "f(0)=+\\infty,\\qquad R=0,\\qquad 0\\not\\le f^*(1)=-1",
+            "fallback": "At a point outside the domain no finite reward suffices."
+          }
+        ],
+        "takeaway": "The reverse implication detects an impossible reward bound even when the potential is infinite.",
+        "boundary": "This scalar example illustrates an equivalence in every finite dimension."
+      },
+      "proof_bridge": {
+        "title": "Where closedness enters",
+        "summary": "The forward inequality uses the supremum directly. The converse recovers the function from its affine lower bounds.",
+        "steps": [
+          {
+            "title": "Forward implication",
+            "detail": "Evaluate the defining supremum at z and use the reward lower bound.",
+            "math": "\\langle z,u\\rangle-R\\le\\langle u,z\\rangle-f(z)\\le f^*(u)",
+            "fallback": "The supremum dominates this choice of point."
+          },
+          {
+            "title": "Reverse implication",
+            "detail": "Rearrange the bound for each u, then take the supremum over all u.",
+            "math": "\\sup_u\\{\\langle z,u\\rangle-f^*(u)\\}\\le R",
+            "fallback": "All affine lower bounds evaluated at z are at most R."
+          },
+          {
+            "title": "Recover the potential",
+            "detail": "Separate (z,r) below the closed epigraph. An inclined separator gives an affine minorant directly. For a vertical separator, tilt a global affine minorant until it exceeds r at z.",
+            "math": "r<f(z)\\ \\Longrightarrow\\ \\exists a,b,\\quad r<\\langle a,z\\rangle+b,\\quad \\forall y,\\ \\langle a,y\\rangle+b\\le f(y)",
+            "fallback": "Affine lower bounds approach the value at every point, including an infinite one."
+          }
+        ],
+        "boundary": "The recovery argument uses properness even in the vertical case. This page makes no claim for improper functions."
+      },
+      "companions": [
+        {
+          "title": "Fenchel conjugates",
+          "authors": "Francesco Orabona",
+          "sections": "Definition 6.12 and the recovery clause of Theorem 6.13",
+          "pages": "printed pp. 68–69 / PDF pp. 80–81",
+          "pdf_page": 80,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=80"
+        }
+      ]
     }
   ]
 }

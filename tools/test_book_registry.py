@@ -18,7 +18,7 @@ ONLINE_LEARNING_ROUTES = {
     "online-first-order", "online-foundations", "online-ftl-failure",
     "online-gamma-curvature-estimates", "online-gamma-properties", "online-gamma-simplex",
     "online-guessing-ogd", "online-guessing-osd", "online-hinge", "online-huber",
-    "online-jensen", "online-kt-endpoints", "online-kt-wealth", "online-kt-oco", "online-linearization", "online-lipschitz",
+    "online-jensen", "online-kt-endpoints", "online-kt-wealth", "online-kt-oco", "online-fenchel", "online-linearization", "online-lipschitz",
     "online-minorant", "online-normal-cone", "online-ogd", "online-optimal-step",
     "online-optimality", "online-osd", "online-osd-policy", "online-strong-monotonicity",
     "online-subgradient-absolute", "online-subgradient-basic",

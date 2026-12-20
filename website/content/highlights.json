@@ -9502,6 +9502,61 @@
         "BanditRL.OnlineConvex.SourceSubdifferential",
         "BanditRL.OnlineLearning.comparatorRegret"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.fenchelConjugate",
+      "title": "Definition 6.12",
+      "chapter": "online-fenchel",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "source-proof-step",
+      "plain": "Take the largest extended-real value of a pairing minus the potential, in the sense of a supremum.",
+      "math": "f^*(u)=\\sup_{v\\in E}\\{\\langle u,v\\rangle-f(v)\\}",
+      "intuition": "At a point of infinite cost the difference contributes negative infinity. The supremum need never be attained.",
+      "why": "Translate between a reward and simultaneous comparator guarantees.",
+      "position": "Definition 6.12",
+      "proof_idea": "At a point of infinite cost the difference contributes negative infinity. The supremum need never be attained.",
+      "lean_notes": "The definition also works in arbitrary real inner product spaces. Both theorems below assume finite dimension.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.fenchel_biconjugate",
+      "title": "Theorem 6.13 · proper-input recovery",
+      "chapter": "online-fenchel",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "source-proof-step",
+      "plain": "A proper closed convex function equals its biconjugate at every point.",
+      "math": "f^{**}(z)=f(z)\\quad(z\\in E)",
+      "intuition": "Any real height below the epigraph has a strictly better affine minorant there. Its slope supplies a competitor in the second supremum.",
+      "why": "Translate between a reward and simultaneous comparator guarantees.",
+      "position": "Theorem 6.13 · proper-input recovery",
+      "proof_idea": "Any real height below the epigraph has a strictly better affine minorant there. Its slope supplies a competitor in the second supremum.",
+      "lean_notes": "Only the proper-input recovery clause is formalized here. Closed means all real sublevels are closed. Convexity is expressed using the epigraph.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.fenchelConjugate",
+        "BanditRL.OnlineConvex.convex_affine_minorant",
+        "BanditRL.OnlineConvex.sourceClosed_iff_lowerSemicontinuous"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.regret_reward_iff",
+      "title": "Theorem 13.5",
+      "chapter": "online-fenchel",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "source-proof-step",
+      "plain": "Reward dominates the potential exactly when the conjugate bounds linear regret for all comparators.",
+      "math": "f\\!\\left(-\\sum_{t<T}g_t\\right)\\le-\\sum_{t<T}\\langle g_t,x_t\\rangle\\ \\iff\\ \\forall u\\in E,\\ \\sum_{t<T}\\langle g_t,x_t-u\\rangle\\le f^*(u)",
+      "intuition": "Evaluate at the negative gradient sum in the forward direction. Take a supremum over comparators in the reverse direction and apply recovery.",
+      "why": "Translate between a reward and simultaneous comparator guarantees.",
+      "position": "Theorem 13.5",
+      "proof_idea": "Evaluate at the negative gradient sum in the forward direction. Take a supremum over comparators in the reverse direction and apply recovery.",
+      "lean_notes": "One fixed pair of streams supplies the first T rounds. Empty prefixes are allowed. An infinite conjugate value makes that individual comparator bound automatic.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.fenchelConjugate",
+        "BanditRL.OnlineConvex.fenchel_biconjugate"
+      ]
     }
   ]
 }
