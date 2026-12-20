@@ -20540,6 +20540,277 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=40"
         }
       ]
+    },
+    {
+      "slug": "rl-horizon-counterexample",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section 2.3.2, counterexample to Theorem 2.8",
+        "pages": "printed p. 28 / PDF p. 40",
+        "pdf_page": 40,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=40"
+      },
+      "notation": [
+        {
+          "term": "N, H",
+          "meaning": "N calls per row at each stage. The horizon H is eight times N plus one."
+        },
+        {
+          "term": "q",
+          "meaning": "The probability of staying live when taking one of the N risky actions."
+        },
+        {
+          "term": "vₖ, wₖ",
+          "meaning": "True optimal value and the true value of always taking risks when live with k steps left."
+        },
+        {
+          "term": "L, R",
+          "meaning": "L is the logarithm of 8c(N+1). For risk one quarter, R is the printed error radius."
+        }
+      ],
+      "algorithm": {
+        "title": "Find a different apparent safe bet at each date",
+        "kind": "Finite-horizon counterexample",
+        "steps": [
+          {
+            "title": "Set the stakes",
+            "detail": "The dead state absorbs and pays zero. In the live state action zero earns half and stays live. Each other action pays one but risks death.",
+            "math": "q=1-1/(2N)",
+            "fallback": "There are N risky actions and one safe action."
+          },
+          {
+            "title": "Look for a clean row",
+            "detail": "A single risky action may have no failures in the sample. All N risky actions have independent records.",
+            "math": "q^N\\ge1/2",
+            "fallback": "The probability that every risky action shows a failure is at most two to the power minus N."
+          },
+          {
+            "title": "Repeat at every stage",
+            "detail": "On the event E there is a clean risky row at each date. Choose one separately at each date.",
+            "math": "\\Pr(E^c)\\le H\\,2^{-N}",
+            "fallback": "The chosen policy receives one per live step in the fitted model."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.StageControl.Hazard.block_prob",
+        "BanditRLProof.StageControl.Hazard.stage_prob",
+        "BanditRLProof.StageControl.Hazard.success",
+        "BanditRLProof.StageControl.Hazard.greedy",
+        "BanditRLProof.StageControl.Hazard.route_loss",
+        "BanditRLProof.StageControl.horizon_results"
+      ],
+      "source_theorems": [
+        {
+          "label": "Miss an individual risk",
+          "pages": "printed 27 / PDF 39",
+          "pdf_page": 39,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=39",
+          "math": "q^N\\ge1/2",
+          "fallback": "The chance of seeing N successes in one risky row is at least a half.",
+          "plain": "The chance of seeing N successes in one risky row is at least a half.",
+          "relationship": "Use the product law and the Bernoulli inequality.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Time-dependent empirical transitions, independent samples from each state-action-stage triple, deterministic rewards in [0,1] and zero terminal value. The true transitions in this example are stationary.",
+            "assumptions": "A live risky action and independent calls.",
+            "parameters": "One action at one stage.",
+            "guarantee": "The chance of seeing N successes in one risky row is at least a half.",
+            "evaluation": "Time-dependent empirical planning after a forced initial action."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Counterexample",
+            "boundary": "The risk is one divided by twice N."
+          }
+        },
+        {
+          "label": "Choose from N actions",
+          "pages": "printed 27 / PDF 39",
+          "pdf_page": 39,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=39",
+          "math": "\\Pr(\\mathrm{miss})\\le2^{-N}",
+          "fallback": "A stage fails the search only if all risky rows show a failure.",
+          "plain": "A stage fails the search only if all risky rows show a failure.",
+          "relationship": "Multiply the individual failure probabilities across actions.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Time-dependent empirical transitions, independent samples from each state-action-stage triple, deterministic rewards in [0,1] and zero terminal value. The true transitions in this example are stationary.",
+            "assumptions": "Independent action blocks.",
+            "parameters": "N risky actions.",
+            "guarantee": "A stage fails the search only if all risky rows show a failure.",
+            "evaluation": "Time-dependent empirical planning after a forced initial action."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Counterexample",
+            "boundary": "The stage index remains fixed here."
+          }
+        },
+        {
+          "label": "Find a route through all stages",
+          "pages": "printed 27 / PDF 39",
+          "pdf_page": 39,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=39",
+          "math": "\\Pr(E)\\ge3/4",
+          "fallback": "One event supplies a clean risky action at every stage.",
+          "plain": "One event supplies a clean risky action at every stage.",
+          "relationship": "Take the union over missed stages and keep the deterministic rows exact.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Time-dependent empirical transitions, independent samples from each state-action-stage triple, deterministic rewards in [0,1] and zero terminal value. The true transitions in this example are stationary.",
+            "assumptions": "H times two to the minus N at most one quarter.",
+            "parameters": "The complete product experiment.",
+            "guarantee": "One event supplies a clean risky action at every stage.",
+            "evaluation": "Time-dependent empirical planning after a forced initial action."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Counterexample",
+            "boundary": "The choices may depend on the observed table."
+          }
+        },
+        {
+          "label": "Verify empirical optimality",
+          "pages": "printed 28 / PDF 40",
+          "pdf_page": 40,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=40",
+          "math": "V_k^{\\pi,\\mathrm{fit}}=V_k^{*,\\mathrm{fit}}",
+          "fallback": "The selected rule is optimal at all states and all forced pairs.",
+          "plain": "The selected rule is optimal at all states and all forced pairs.",
+          "relationship": "Every selected live row realizes the entire remaining reward budget. All actions tie in the dead state.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Time-dependent empirical transitions, independent samples from each state-action-stage triple, deterministic rewards in [0,1] and zero terminal value. The true transitions in this example are stationary.",
+            "assumptions": "Exact deterministic rows and a clean risky row at each date.",
+            "parameters": "Any remaining number of steps through H.",
+            "guarantee": "The selected rule is optimal at all states and all forced pairs.",
+            "evaluation": "Time-dependent empirical planning after a forced initial action."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Counterexample",
+            "boundary": "The selector is deterministic and can vary by date."
+          }
+        },
+        {
+          "label": "Deploy with the true dynamics",
+          "pages": "printed 28 / PDF 40",
+          "pdf_page": 40,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=40",
+          "math": "Q_0^*(x)-Q_0^\\pi(x)\\ge2N",
+          "fallback": "The selected rule loses at least twice N at a common safe starting pair.",
+          "plain": "The selected rule loses at least twice N at a common safe starting pair.",
+          "relationship": "The true optimum can always stay safe. The selected rule has expected future value at most twice N.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Time-dependent empirical transitions, independent samples from each state-action-stage triple, deterministic rewards in [0,1] and zero terminal value. The true transitions in this example are stationary.",
+            "assumptions": "Only risky actions after the first step.",
+            "parameters": "The live state and safe initial action.",
+            "guarantee": "The selected rule loses at least twice N at a common safe starting pair.",
+            "evaluation": "Time-dependent empirical planning after a forced initial action."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Counterexample",
+            "boundary": "The safe move is forced only at the first step."
+          }
+        },
+        {
+          "label": "Refute a universal constant",
+          "pages": "printed 28 / PDF 40",
+          "pdf_page": 40,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=40",
+          "math": "\\forall c>0\\quad\\exists N:\\ R<2N",
+          "fallback": "With probability at least three quarters both displayed inequalities fail at the same pair for one exact fitted optimizer.",
+          "plain": "With probability at least three quarters both displayed inequalities fail at the same pair for one exact fitted optimizer.",
+          "relationship": "Choose N so the radius is small relative to N and the event probability is high.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Time-dependent empirical transitions, independent samples from each state-action-stage triple, deterministic rewards in [0,1] and zero terminal value. The true transitions in this example are stationary.",
+            "assumptions": "Any proposed positive constant.",
+            "parameters": "Risk one quarter, two states and N plus one actions.",
+            "guarantee": "With probability at least three quarters both displayed inequalities fail at the same pair for one exact fitted optimizer.",
+            "evaluation": "Time-dependent empirical planning after a forced initial action."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Counterexample",
+            "boundary": "The number of actions grows with N. The quantifier over the constant is universal."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "One common start, three different returns",
+        "intro": "Use 256 samples per row, 257 actions, 2049 stages and risk one quarter. Start live and force action zero. Every comparison then has the same initial half unit and 2048 steps left.",
+        "steps": [
+          {
+            "title": "Solve the true model",
+            "detail": "Compare the safe and risky updates starting at zero.",
+            "math": "v_{k+1}=\\max(1/2+v_k,1+qv_k)",
+            "fallback": "The true optimum at the forced pair is about 1103.23."
+          },
+          {
+            "title": "Fit and deploy",
+            "detail": "The fitted policy expects a live successor at every step. Its actual value follows a geometric sum.",
+            "math": "w_{k+1}=1+qw_k",
+            "fallback": "The empirical optimum is 2048.50. The policy earns about 503.16 in the true model."
+          },
+          {
+            "title": "Check the printed radius",
+            "detail": "For c equal to one the logarithm is less than eight. The printed radius is about 414.76.",
+            "math": "R<14343/32<512",
+            "fallback": "The table error is about 945.27 and the policy loss about 600.07."
+          }
+        ],
+        "takeaway": "Both discrepancies exceed the radius at one forced pair. That suffices to violate the two maximum-norm bounds.",
+        "boundary": "The numerical case tests one constant. The general proof chooses a sample size after the proposed constant is fixed."
+      },
+      "proof_bridge": {
+        "title": "Why no fixed constant works",
+        "summary": "The event probability approaches one. The two discrepancies grow at least linearly in N.",
+        "steps": [
+          {
+            "title": "Bound true returns",
+            "detail": "Induct using the two Bellman updates. The safe action supplies the lower bound.",
+            "math": "k/2\\le v_k\\le k/2+N,\\quad w_k\\le2N",
+            "fallback": "Both statements hold for every remaining horizon."
+          },
+          {
+            "title": "Compare on E",
+            "detail": "After the forced action, the empirical optimum earns the full eight N units.",
+            "math": "8N-v_{8N}\\ge3N,\\quad v_{8N}-w_{8N}\\ge2N",
+            "fallback": "The same sample event gives both strict failures once the radius is below twice N."
+          },
+          {
+            "title": "Increase the sample size",
+            "detail": "For any fixed positive c, L divided by N tends to zero while H divided by N tends to eight.",
+            "math": "R=cH(\\sqrt{L/N}+L/N)",
+            "fallback": "The radius divided by N tends to zero. The event can be made to have probability at least three quarters."
+          }
+        ],
+        "boundary": "The result concerns the printed stagewise plug-in estimator. It supplies a failing exact empirical optimizer. It does not assert failure for every tie-breaking rule or rule out a different estimator that pools observations across time."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Section 1.2, finite horizon",
+          "pages": "printed p. 9 / PDF p. 21",
+          "pdf_page": 21,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=21"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Section 2.3.2, independent calls",
+          "pages": "printed p. 27 / PDF p. 39",
+          "pdf_page": 39,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=39"
+        }
+      ]
     }
   ]
 }

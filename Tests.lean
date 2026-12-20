@@ -247,3 +247,4 @@ import Tests.PlanningTransfer
 import Tests.FixedDirectionCheck
 import Tests.FittedDirectionCheck
 import Tests.DiscountedSampleBound
+import Tests.HorizonCounterexample

@@ -13233,6 +13233,119 @@
         "BanditRLProof.DiscountedRL.lower_selector",
         "BanditRLProof.DiscountedRL.mixed_le_top"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.StageControl.Hazard.block_prob",
+      "title": "Miss an individual risk",
+      "chapter": "rl-horizon-counterexample",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The chance of seeing N successes in one risky row is at least a half.",
+      "math": "q^N\\ge1/2",
+      "intuition": "Use the product law and the Bernoulli inequality.",
+      "why": "A fresh empirical table at each stage gives the planner many opportunities to choose a risk that went unobserved. A two-state example violates the printed value bound and the policy guarantee for an arbitrary empirical optimizer.",
+      "position": "Miss an individual risk",
+      "proof_idea": "Use the product law and the Bernoulli inequality.",
+      "lean_notes": "The risk is one divided by twice N.",
+      "dependencies": [
+        "BanditRLProof.StageControl.Hazard.live_prob"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.StageControl.Hazard.stage_prob",
+      "title": "Choose from N actions",
+      "chapter": "rl-horizon-counterexample",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "A stage fails the search only if all risky rows show a failure.",
+      "math": "\\Pr(\\mathrm{miss})\\le2^{-N}",
+      "intuition": "Multiply the individual failure probabilities across actions.",
+      "why": "A fresh empirical table at each stage gives the planner many opportunities to choose a risk that went unobserved. A two-state example violates the printed value bound and the policy guarantee for an arbitrary empirical optimizer.",
+      "position": "Choose from N actions",
+      "proof_idea": "Multiply the individual failure probabilities across actions.",
+      "lean_notes": "The stage index remains fixed here.",
+      "dependencies": [
+        "BanditRLProof.StageControl.Hazard.block_prob"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.StageControl.Hazard.success",
+      "title": "Find a route through all stages",
+      "chapter": "rl-horizon-counterexample",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "One event supplies a clean risky action at every stage.",
+      "math": "\\Pr(E)\\ge3/4",
+      "intuition": "Take the union over missed stages and keep the deterministic rows exact.",
+      "why": "A fresh empirical table at each stage gives the planner many opportunities to choose a risk that went unobserved. A two-state example violates the printed value bound and the policy guarantee for an arbitrary empirical optimizer.",
+      "position": "Find a route through all stages",
+      "proof_idea": "Take the union over missed stages and keep the deterministic rows exact.",
+      "lean_notes": "The choices may depend on the observed table.",
+      "dependencies": [
+        "BanditRLProof.StageControl.Hazard.stage_prob",
+        "BanditRLProof.StageControl.Hazard.accurate_ae"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.StageControl.Hazard.greedy",
+      "title": "Verify empirical optimality",
+      "chapter": "rl-horizon-counterexample",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The selected rule is optimal at all states and all forced pairs.",
+      "math": "V_k^{\\pi,\\mathrm{fit}}=V_k^{*,\\mathrm{fit}}",
+      "intuition": "Every selected live row realizes the entire remaining reward budget. All actions tie in the dead state.",
+      "why": "A fresh empirical table at each stage gives the planner many opportunities to choose a risk that went unobserved. A two-state example violates the printed value bound and the policy guarantee for an arbitrary empirical optimizer.",
+      "position": "Verify empirical optimality",
+      "proof_idea": "Every selected live row realizes the entire remaining reward budget. All actions tie in the dead state.",
+      "lean_notes": "The selector is deterministic and can vary by date.",
+      "dependencies": [
+        "BanditRLProof.StageControl.Hazard.fitted_live",
+        "BanditRLProof.StageControl.Hazard.seen",
+        "BanditRLProof.StageControl.finite_optimum"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.StageControl.Hazard.route_loss",
+      "title": "Deploy with the true dynamics",
+      "chapter": "rl-horizon-counterexample",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "The selected rule loses at least twice N at a common safe starting pair.",
+      "math": "Q_0^*(x)-Q_0^\\pi(x)\\ge2N",
+      "intuition": "The true optimum can always stay safe. The selected rule has expected future value at most twice N.",
+      "why": "A fresh empirical table at each stage gives the planner many opportunities to choose a risk that went unobserved. A two-state example violates the printed value bound and the policy guarantee for an arbitrary empirical optimizer.",
+      "position": "Deploy with the true dynamics",
+      "proof_idea": "The true optimum can always stay safe. The selected rule has expected future value at most twice N.",
+      "lean_notes": "The safe move is forced only at the first step.",
+      "dependencies": [
+        "BanditRLProof.StageControl.Hazard.route_bounds",
+        "BanditRLProof.StageControl.Hazard.live_bounds"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.StageControl.horizon_results",
+      "title": "Refute a universal constant",
+      "chapter": "rl-horizon-counterexample",
+      "featured": true,
+      "teaching_order": 6,
+      "source_match": "consumer",
+      "plain": "With probability at least three quarters both displayed inequalities fail at the same pair for one exact fitted optimizer.",
+      "math": "\\forall c>0\\quad\\exists N:\\ R<2N",
+      "intuition": "Choose N so the radius is small relative to N and the event probability is high.",
+      "why": "A fresh empirical table at each stage gives the planner many opportunities to choose a risk that went unobserved. A two-state example violates the printed value bound and the policy guarantee for an arbitrary empirical optimizer.",
+      "position": "Refute a universal constant",
+      "proof_idea": "Choose N so the radius is small relative to N and the event probability is high.",
+      "lean_notes": "The number of actions grows with N. The quantifier over the constant is universal.",
+      "dependencies": [
+        "BanditRLProof.StageControl.Hazard.choose_size",
+        "BanditRLProof.StageControl.witness_of_size"
+      ]
     }
   ]
 }
