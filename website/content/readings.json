@@ -22166,6 +22166,301 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=22"
         }
       ]
+    },
+    {
+      "slug": "rl-optimal-design",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section 3.2.3, Lemma 3.1",
+        "pages": "printed p. 39 / PDF p. 51",
+        "pdf_page": 51,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=51"
+      },
+      "notation": [
+        {
+          "term": "v",
+          "meaning": "A feature vector for one state and action."
+        },
+        {
+          "term": "M",
+          "meaning": "Average outer product of the selected features under the sampling weights."
+        },
+        {
+          "term": "L(v)",
+          "meaning": "The quadratic form of the inverse second moment at v, also called leverage."
+        },
+        {
+          "term": "d",
+          "meaning": "Positive dimension of the feature space."
+        }
+      ],
+      "algorithm": {
+        "title": "Audit a proposed design",
+        "kind": "Optimal sampling designs",
+        "steps": [
+          {
+            "title": "Build the second moment",
+            "detail": "Put the chosen weight on each sampled pair. The weights are positive on the listed points and sum to one.",
+            "math": "M=\\sum_i p_i v_i v_i^\\top",
+            "fallback": "A singular moment fails the test."
+          },
+          {
+            "title": "Check all possible features",
+            "detail": "A rare feature can have high leverage even if the sampled points all pass.",
+            "math": "L(v)=v^\\top M^{-1}v\\le d",
+            "fallback": "Use the whole feature image."
+          },
+          {
+            "title": "Check the average",
+            "detail": "The weighted average leverage equals the dimension. Every positive-weight point must attain the bound in a passing design.",
+            "math": "\\sum_i p_i L(v_i)=d",
+            "fallback": "Use the trace of the inverse times the moment."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.ExperimentDesign.scalar_criterion",
+        "BanditRLProof.ExperimentDesign.no_design",
+        "BanditRLProof.ExperimentDesign.leverage_cap",
+        "BanditRLProof.ExperimentDesign.optimal_moment",
+        "BanditRLProof.ExperimentDesign.tight_weights",
+        "BanditRLProof.ExperimentDesign.face_size",
+        "BanditRLProof.ExperimentDesign.compact_design"
+      ],
+      "source_theorems": [
+        {
+          "label": "Characterize the scalar case",
+          "pages": "printed 39 / PDF 51",
+          "pdf_page": 51,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=51",
+          "math": "\\exists\\rho\\iff\\exists z:\\ 0<v_z^2=\\max_x v_x^2",
+          "fallback": "A scalar design exists exactly when the feature square attains a positive maximum.",
+          "plain": "A scalar design exists exactly when the feature square attains a positive maximum.",
+          "relationship": "A point at least as large as the mean must then maximize. Conversely sample a maximizer.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The scalar test allows any measurable real feature. The repaired design uses a compact spanning feature image in positive dimension. The input set may be infinite.",
+            "assumptions": "A measurable real feature.",
+            "parameters": "All probability measures.",
+            "guarantee": "A scalar design exists exactly when the feature square attains a positive maximum.",
+            "evaluation": "Positive definiteness, support size and leverage over the full feature image."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The condition concerns every input, including points outside the support."
+          }
+        },
+        {
+          "label": "Find a state that fails",
+          "pages": "printed 39 / PDF 51",
+          "pdf_page": 51,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=51",
+          "math": "\\forall\\rho\\ \\exists n:\\ L(v_n)>1",
+          "fallback": "Every probability law fails on some state of the self-loop model.",
+          "plain": "Every probability law fails on some state of the self-loop model.",
+          "relationship": "Move one step beyond a feature whose square reaches the mean.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The scalar test allows any measurable real feature. The repaired design uses a compact spanning feature image in positive dimension. The input set may be infinite.",
+            "assumptions": "Countably many states, one action and positive bounded features.",
+            "parameters": "Any probability law.",
+            "guarantee": "Every probability law fails on some state of the self-loop model.",
+            "evaluation": "Positive definiteness, support size and leverage over the full feature image."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The moment is positive. The backup with zero reward preserves the coefficient."
+          }
+        },
+        {
+          "label": "Test a trial measurement",
+          "pages": "printed 39 / PDF 51",
+          "pdf_page": 51,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=51",
+          "math": "L(v)\\le d",
+          "fallback": "Every feasible outer product obeys the leverage bound at an invertible determinant maximizer.",
+          "plain": "Every feasible outer product obeys the leverage bound at an invertible determinant maximizer.",
+          "relationship": "Renormalize a trial mixture and compare the right slopes.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The scalar test allows any measurable real feature. The repaired design uses a compact spanning feature image in positive dimension. The input set may be infinite.",
+            "assumptions": "Convex feasibility and a positive definite maximizer.",
+            "parameters": "All feasible trial features.",
+            "guarantee": "Every feasible outer product obeys the leverage bound at an invertible determinant maximizer.",
+            "evaluation": "Positive definiteness, support size and leverage over the full feature image."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "This argument does not require compactness once the maximizer is supplied."
+          }
+        },
+        {
+          "label": "Maximize the determinant",
+          "pages": "printed 39 / PDF 51",
+          "pdf_page": 51,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=51",
+          "math": "\\det M=\\max_{A\\in K}\\det A",
+          "fallback": "A positive definite maximizing moment exists and controls every feature.",
+          "plain": "A positive definite maximizing moment exists and controls every feature.",
+          "relationship": "Use compactness for existence and the basis mixture for strict positivity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The scalar test allows any measurable real feature. The repaired design uses a compact spanning feature image in positive dimension. The input set may be infinite.",
+            "assumptions": "Compact spanning feature image.",
+            "parameters": "Positive dimension.",
+            "guarantee": "A positive definite maximizing moment exists and controls every feature.",
+            "evaluation": "Positive definiteness, support size and leverage over the full feature image."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "Here K denotes the moment hull."
+          }
+        },
+        {
+          "label": "Locate all retained points",
+          "pages": "printed 39 / PDF 51",
+          "pdf_page": 51,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=51",
+          "math": "p_i>0\\Rightarrow L(v_i)=d",
+          "fallback": "A sparse affinely independent representation uses only points at the cap.",
+          "plain": "A sparse affinely independent representation uses only points at the cap.",
+          "relationship": "The weighted sum of the deficits vanishes. Every retained deficit is nonnegative.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The scalar test allows any measurable real feature. The repaired design uses a compact spanning feature image in positive dimension. The input set may be infinite.",
+            "assumptions": "Positive definite moment and pointwise leverage cap.",
+            "parameters": "All atoms of the chosen representation.",
+            "guarantee": "A sparse affinely independent representation uses only points at the cap.",
+            "evaluation": "Positive definiteness, support size and leverage over the full feature image."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "Remove zero weights before concluding equality."
+          }
+        },
+        {
+          "label": "Count the symmetric coordinates",
+          "pages": "printed 39 / PDF 51",
+          "pdf_page": 51,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=51",
+          "math": "|S|\\le d(d+1)/2",
+          "fallback": "The affine support on the trace hyperplane fits in the dimension of symmetric matrices.",
+          "plain": "The affine support on the trace hyperplane fits in the dimension of symmetric matrices.",
+          "relationship": "Apply the trace constraint to a linear dependence and invoke affine independence.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The scalar test allows any measurable real feature. The repaired design uses a compact spanning feature image in positive dimension. The input set may be infinite.",
+            "assumptions": "Symmetric matrices at the same positive trace pairing.",
+            "parameters": "One unordered pair per coordinate.",
+            "guarantee": "The affine support on the trace hyperplane fits in the dimension of symmetric matrices.",
+            "evaluation": "Positive definiteness, support size and leverage over the full feature image."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The positive dimension lets us divide by the common trace."
+          }
+        },
+        {
+          "label": "Recover a design on the original inputs",
+          "pages": "printed 39 / PDF 51",
+          "pdf_page": 51,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=51",
+          "math": "M\\succ0,\\quad\\sup_v L(v)\\le d",
+          "fallback": "A compact spanning feature image has a design with at most d(d+1)/2 points and leverage at most d.",
+          "plain": "A compact spanning feature image has a design with at most d(d+1)/2 points and leverage at most d.",
+          "relationship": "Lift each retained outer product to one original pair.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The scalar test allows any measurable real feature. The repaired design uses a compact spanning feature image in positive dimension. The input set may be infinite.",
+            "assumptions": "Positive dimension and compact spanning feature image.",
+            "parameters": "Every input, sampled or unseen.",
+            "guarantee": "A compact spanning feature image has a design with at most d(d+1)/2 points and leverage at most d.",
+            "evaluation": "Positive definiteness, support size and leverage over the full feature image."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "Compactness is added to the printed statement. Only the weights on the displayed finite set are used."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "One more state breaks the certificate",
+        "intro": "A single action leaves state n unchanged and always pays zero. Backing up a linear value leaves its coefficient unchanged. The positive scalar features approach one.",
+        "steps": [
+          {
+            "title": "Truncate the state list",
+            "detail": "At state N the squared feature is largest among the first N plus one states.",
+            "math": "v_n=1-\\frac1{n+2}",
+            "fallback": "A point mass at N passes on this list."
+          },
+          {
+            "title": "Query the next state",
+            "detail": "The new state has a larger squared feature than the entire design moment.",
+            "math": "L(v_{N+1})=\\frac{v_{N+1}^2}{v_N^2}>1",
+            "fallback": "This happens for every cutoff."
+          },
+          {
+            "title": "Allow an arbitrary distribution",
+            "detail": "At least one feature square reaches or exceeds the mean. Its successor is strictly larger.",
+            "math": "v_n^2\\ge M\\ \\Rightarrow\\ v_{n+1}^2>M",
+            "fallback": "An infinite support cannot save this design."
+          }
+        ],
+        "takeaway": "A bounded full-rank feature class can be Bellman complete and still lack any exact design.",
+        "boundary": "The example leaves open the performance of LSVI when a design is provided."
+      },
+      "proof_bridge": {
+        "title": "A compact image restores the support cap",
+        "summary": "The set of moments is a convex hull in a finite-dimensional real vector space. Compactness gives a maximizer and a spanning basis gives a positive determinant.",
+        "steps": [
+          {
+            "title": "Mix in a trial feature",
+            "detail": "Add a nonnegative multiple of its outer product and divide by the new total mass. Maximality bounds the determinant ratio.",
+            "math": "1+tL(v)\\le(1+t)^d",
+            "fallback": "The right derivative at zero yields the leverage bound."
+          },
+          {
+            "title": "Remove zero weights",
+            "detail": "Use an affinely independent mixture. Positive weights all lie on the same trace hyperplane.",
+            "math": "\\mathrm{tr}(M^{-1}A)=d",
+            "fallback": "On this hyperplane any linear dependence has coefficients summing to zero."
+          },
+          {
+            "title": "Count independent entries",
+            "detail": "A symmetric matrix is determined by the unordered index pairs, including the diagonal.",
+            "math": "|S|\\le d(d+1)/2",
+            "fallback": "Choose one original input for each retained outer product."
+          }
+        ],
+        "boundary": "Compactness is a sufficient repair. The scalar case only needs attainment of a positive maximum of the squared feature. This proof supplies an existence result."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Linear features and Bellman completeness",
+          "pages": "printed p. 37 / PDF p. 49",
+          "pdf_page": 49,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=49"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Using the fitted tables",
+          "pages": "printed p. 40 / PDF p. 52",
+          "pdf_page": 52,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=52"
+        }
+      ]
     }
   ]
 }

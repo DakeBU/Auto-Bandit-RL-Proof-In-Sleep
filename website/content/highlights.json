@@ -13930,6 +13930,222 @@
         "BanditRLProof.StageControl.measurable_envelope",
         "BanditRLProof.StageControl.countable_actions"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.ExperimentDesign.scalar_criterion",
+      "title": "Characterize the scalar case",
+      "chapter": "rl-optimal-design",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A scalar design exists exactly when the feature square attains a positive maximum.",
+      "math": "\\exists\\rho\\iff\\exists z:\\ 0<v_z^2=\\max_x v_x^2",
+      "intuition": "A point at least as large as the mean must then maximize. Conversely sample a maximizer.",
+      "why": "A design that passes every sampled state can fail on the next one. Boundedness alone leaves this gap in Lemma 3.1. A compact spanning feature image restores the leverage bound and the stated support size.",
+      "position": "Characterize the scalar case",
+      "proof_idea": "A point at least as large as the mean must then maximize. Conversely sample a maximizer.",
+      "lean_notes": "The condition concerns every input, including points outside the support.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.ExperimentDesign.no_design",
+      "title": "Find a state that fails",
+      "chapter": "rl-optimal-design",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Every probability law fails on some state of the self-loop model.",
+      "math": "\\forall\\rho\\ \\exists n:\\ L(v_n)>1",
+      "intuition": "Move one step beyond a feature whose square reaches the mean.",
+      "why": "A design that passes every sampled state can fail on the next one. Boundedness alone leaves this gap in Lemma 3.1. A compact spanning feature image restores the leverage bound and the stated support size.",
+      "position": "Find a state that fails",
+      "proof_idea": "Move one step beyond a feature whose square reaches the mean.",
+      "lean_notes": "The moment is positive. The backup with zero reward preserves the coefficient.",
+      "dependencies": [
+        "BanditRLProof.ExperimentDesign.sample"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.ExperimentDesign.compact_hull",
+      "title": "Keep the moment set compact",
+      "chapter": "rl-optimal-design",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The convex hull of a compact set stays compact in finite dimension.",
+      "math": "\\mathrm{conv}(K)\\ \\text{is compact}",
+      "intuition": "Parameterize mixtures of bounded length by compact products of points and weights.",
+      "why": "A design that passes every sampled state can fail on the next one. Boundedness alone leaves this gap in Lemma 3.1. A compact spanning feature image restores the leverage bound and the stated support size.",
+      "position": "Keep the moment set compact",
+      "proof_idea": "Parameterize mixtures of bounded length by compact products of points and weights.",
+      "lean_notes": "The length bound comes from affine independence.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.ExperimentDesign.semidefinite",
+      "title": "Keep moments nonnegative",
+      "chapter": "rl-optimal-design",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "Every mixture of the outer products has a nonnegative quadratic form.",
+      "math": "M\\succeq0",
+      "intuition": "Positive semidefiniteness is preserved by convex mixtures.",
+      "why": "A design that passes every sampled state can fail on the next one. Boundedness alone leaves this gap in Lemma 3.1. A compact spanning feature image restores the leverage bound and the stated support size.",
+      "position": "Keep moments nonnegative",
+      "proof_idea": "Positive semidefiniteness is preserved by convex mixtures.",
+      "lean_notes": "A single feature may still give a singular moment.",
+      "dependencies": [
+        "BanditRLProof.ExperimentDesign.atom"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.ExperimentDesign.seed",
+      "title": "Find an invertible starting point",
+      "chapter": "rl-optimal-design",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "Uniform weights on a spanning basis yield a positive definite moment.",
+      "math": "\\exists M:\\ M\\succ0",
+      "intuition": "Some basis vector has a nonzero inner product with each nonzero test vector.",
+      "why": "A design that passes every sampled state can fail on the next one. Boundedness alone leaves this gap in Lemma 3.1. A compact spanning feature image restores the leverage bound and the stated support size.",
+      "position": "Find an invertible starting point",
+      "proof_idea": "Some basis vector has a nonzero inner product with each nonzero test vector.",
+      "lean_notes": "Only finitely many basis elements are needed.",
+      "dependencies": [
+        "BanditRLProof.ExperimentDesign.semidefinite"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.ExperimentDesign.det_step",
+      "title": "Measure the gain from a trial point",
+      "chapter": "rl-optimal-design",
+      "featured": true,
+      "teaching_order": 6,
+      "source_match": "consumer",
+      "plain": "Adding a rank-one moment changes the determinant by a linear factor.",
+      "math": "\\frac{\\det(M+tvv^\\top)}{\\det M}=1+tL(v)",
+      "intuition": "The matrix determinant lemma reduces the correction to one scalar.",
+      "why": "A design that passes every sampled state can fail on the next one. Boundedness alone leaves this gap in Lemma 3.1. A compact spanning feature image restores the leverage bound and the stated support size.",
+      "position": "Measure the gain from a trial point",
+      "proof_idea": "The matrix determinant lemma reduces the correction to one scalar.",
+      "lean_notes": "The denominator is strictly positive.",
+      "dependencies": [
+        "BanditRLProof.ExperimentDesign.atom"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.ExperimentDesign.slope_cap",
+      "title": "Read the slope at zero",
+      "chapter": "rl-optimal-design",
+      "featured": true,
+      "teaching_order": 7,
+      "source_match": "consumer",
+      "plain": "A line through one below the power curve on the right has slope at most d.",
+      "math": "1+ta\\le(1+t)^d\\Rightarrow a\\le d",
+      "intuition": "Pass to the limit of positive difference quotients.",
+      "why": "A design that passes every sampled state can fail on the next one. Boundedness alone leaves this gap in Lemma 3.1. A compact spanning feature image restores the leverage bound and the stated support size.",
+      "position": "Read the slope at zero",
+      "proof_idea": "Pass to the limit of positive difference quotients.",
+      "lean_notes": "The inequality is required for every positive t.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.ExperimentDesign.leverage_cap",
+      "title": "Test a trial measurement",
+      "chapter": "rl-optimal-design",
+      "featured": true,
+      "teaching_order": 8,
+      "source_match": "consumer",
+      "plain": "Every feasible outer product obeys the leverage bound at an invertible determinant maximizer.",
+      "math": "L(v)\\le d",
+      "intuition": "Renormalize a trial mixture and compare the right slopes.",
+      "why": "A design that passes every sampled state can fail on the next one. Boundedness alone leaves this gap in Lemma 3.1. A compact spanning feature image restores the leverage bound and the stated support size.",
+      "position": "Test a trial measurement",
+      "proof_idea": "Renormalize a trial mixture and compare the right slopes.",
+      "lean_notes": "This argument does not require compactness once the maximizer is supplied.",
+      "dependencies": [
+        "BanditRLProof.ExperimentDesign.det_step",
+        "BanditRLProof.ExperimentDesign.slope_cap"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.ExperimentDesign.optimal_moment",
+      "title": "Maximize the determinant",
+      "chapter": "rl-optimal-design",
+      "featured": true,
+      "teaching_order": 9,
+      "source_match": "consumer",
+      "plain": "A positive definite maximizing moment exists and controls every feature.",
+      "math": "\\det M=\\max_{A\\in K}\\det A",
+      "intuition": "Use compactness for existence and the basis mixture for strict positivity.",
+      "why": "A design that passes every sampled state can fail on the next one. Boundedness alone leaves this gap in Lemma 3.1. A compact spanning feature image restores the leverage bound and the stated support size.",
+      "position": "Maximize the determinant",
+      "proof_idea": "Use compactness for existence and the basis mixture for strict positivity.",
+      "lean_notes": "Here K denotes the moment hull.",
+      "dependencies": [
+        "BanditRLProof.ExperimentDesign.compact_hull",
+        "BanditRLProof.ExperimentDesign.seed",
+        "BanditRLProof.ExperimentDesign.semidefinite",
+        "BanditRLProof.ExperimentDesign.leverage_cap"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.ExperimentDesign.tight_weights",
+      "title": "Locate all retained points",
+      "chapter": "rl-optimal-design",
+      "featured": true,
+      "teaching_order": 10,
+      "source_match": "consumer",
+      "plain": "A sparse affinely independent representation uses only points at the cap.",
+      "math": "p_i>0\\Rightarrow L(v_i)=d",
+      "intuition": "The weighted sum of the deficits vanishes. Every retained deficit is nonnegative.",
+      "why": "A design that passes every sampled state can fail on the next one. Boundedness alone leaves this gap in Lemma 3.1. A compact spanning feature image restores the leverage bound and the stated support size.",
+      "position": "Locate all retained points",
+      "proof_idea": "The weighted sum of the deficits vanishes. Every retained deficit is nonnegative.",
+      "lean_notes": "Remove zero weights before concluding equality.",
+      "dependencies": [
+        "BanditRLProof.ExperimentDesign.optimal_moment"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.ExperimentDesign.face_size",
+      "title": "Count the symmetric coordinates",
+      "chapter": "rl-optimal-design",
+      "featured": true,
+      "teaching_order": 11,
+      "source_match": "consumer",
+      "plain": "The affine support on the trace hyperplane fits in the dimension of symmetric matrices.",
+      "math": "|S|\\le d(d+1)/2",
+      "intuition": "Apply the trace constraint to a linear dependence and invoke affine independence.",
+      "why": "A design that passes every sampled state can fail on the next one. Boundedness alone leaves this gap in Lemma 3.1. A compact spanning feature image restores the leverage bound and the stated support size.",
+      "position": "Count the symmetric coordinates",
+      "proof_idea": "Apply the trace constraint to a linear dependence and invoke affine independence.",
+      "lean_notes": "The positive dimension lets us divide by the common trace.",
+      "dependencies": [
+        "BanditRLProof.ExperimentDesign.tight_weights"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.ExperimentDesign.compact_design",
+      "title": "Recover a design on the original inputs",
+      "chapter": "rl-optimal-design",
+      "featured": true,
+      "teaching_order": 12,
+      "source_match": "consumer",
+      "plain": "A compact spanning feature image has a design with at most d(d+1)/2 points and leverage at most d.",
+      "math": "M\\succ0,\\quad\\sup_v L(v)\\le d",
+      "intuition": "Lift each retained outer product to one original pair.",
+      "why": "A design that passes every sampled state can fail on the next one. Boundedness alone leaves this gap in Lemma 3.1. A compact spanning feature image restores the leverage bound and the stated support size.",
+      "position": "Recover a design on the original inputs",
+      "proof_idea": "Lift each retained outer product to one original pair.",
+      "lean_notes": "Compactness is added to the printed statement. Only the weights on the displayed finite set are used.",
+      "dependencies": [
+        "BanditRLProof.ExperimentDesign.optimal_moment",
+        "BanditRLProof.ExperimentDesign.tight_weights",
+        "BanditRLProof.ExperimentDesign.face_size"
+      ]
     }
   ]
 }
