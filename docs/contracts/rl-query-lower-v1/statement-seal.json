@@ -1,0 +1,53 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 2.3.1, Theorem 2.7 for a fixed query budget, printed p. 27 / PDF p. 39",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=39"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Finite state and action sets with a generative simulator, deterministic rewards in [0,1] and discount below one.",
+    "Every model in a fixed class must have maximum entry error at most epsilon with probability at least one minus delta."
+  ],
+  "representation": [
+    "At least two states, a nonempty finite action set and discount at least one half. Use every kernel with the same known reward, zero at state zero and one elsewhere.",
+    "Fixed budget t+1. Markov kernels for adaptive choices given the full transcript and a randomized final report. Positive tolerance below 1/64, risk below 1/8192 and c equal to 1/8192."
+  ],
+  "signatures": {
+    "BanditRLProof.DiscountedRL.Query.gap": {
+      "header": "theorem gap [NeZero a] (x : Pair m a) (hx : x.1 ≠ 0)\n    (u v : Pair m a → Set.Icc (0:ℝ) 1)\n    (hu : ∀ y, (u y).val = γ) (hv : (v x).val = boost γ ε)\n    (hg : 1/2 ≤ γ) (hlt : γ < 1) (he : 0 < ε) (he' : ε < 1/64) :\n    2*ε < topQ (world v) gain γ x - topQ (world u) gain γ x",
+      "sha256": "3a43f3fd98e319e41ab868d46672ef34d04f00df5a374d80ec5f73e57102ffe4"
+    },
+    "BanditRLProof.DiscountedRL.Query.bit_cost": {
+      "header": "theorem bit_cost (hg : 1/2 ≤ γ) (hlt : γ < 1) (he : 0 < ε) (he' : ε < 1/64) :\n    let q := boost γ ε\n    γ*Real.log (γ/q) + (1-γ)*Real.log ((1-γ)/(1-q)) ≤ 4096*ε^2*(1-γ)^3",
+      "sha256": "478f19e43dedcc8735d6b6e232af67791e895412c71e4bf254813a008cd5fd20"
+    },
+    "BanditRLProof.DiscountedRL.Query.compare_laws": {
+      "header": "theorem compare_laws (hd : 0 < δ) (ha : accurate γ ε δ alg report)\n    (P H : Kernel (Pair m a) (Fin (m+1))) [IsMarkovKernel P] [IsMarkovKernel H]\n    (x : Pair m a) (hx : 2*ε < topQ H gain γ x - topQ P gain γ x) :\n    ENNReal.ofReal (Real.log ((1/8192)/δ)) ≤ InformationTheory.klDiv\n      (canonicalBanditHistoryMeasure alg (oracle P) t)\n      (canonicalBanditHistoryMeasure alg (oracle H) t)",
+      "sha256": "90aad829b492e77b33f5ac149f2be2da4062b81572a8b2b35e5f297c86a46346"
+    },
+    "BanditRLProof.DiscountedRL.Query.local_history": {
+      "header": "theorem local_history (x : Pair m a) (hx : x.1 ≠ 0)\n    (u v : Pair m a → Set.Icc (0:ℝ) 1)\n    (hu : (u x).val = γ) (hv : (v x).val = boost γ ε)\n    (same : ∀ y, y ≠ x → u y = v y)\n    (hg : 1/2 ≤ γ) (hlt : γ < 1) (he : 0 < ε) (he' : ε < 1/64) (t : ℕ) :\n    klDiv (canonicalBanditHistoryMeasure alg (oracle (world u)) t)\n      (canonicalBanditHistoryMeasure alg (oracle (world v)) t) ≤\n    canonicalRealizedExpectedPullCountThrough alg (oracle (world u)) t (finProdFinEquiv x) *\n      ENNReal.ofReal (4096*ε^2*(1-γ)^3)",
+      "sha256": "92ec1b7ace538921598fc5c6f04ca7f87c23328017150fa269fd520c22be276b"
+    },
+    "BanditRLProof.DiscountedRL.Query.account": {
+      "header": "theorem account (c : Arm m a → ℝ≥0∞) (L D : ℝ)\n    (hs : ∑ i, c i = (t:ℝ≥0∞)+1) (hl : 0 ≤ L) (hd : 0 ≤ D)\n    (h : ∀ y, ENNReal.ofReal L ≤ c (index y) * ENNReal.ofReal D) :\n    (m:ℝ)*a*L ≤ ((t:ℝ)+1)*D",
+      "sha256": "4672668bf402b7eab4cb5abfd93406f501a4be2c64b27d4c7e2d12ff6fbf21d4"
+    },
+    "BanditRLProof.DiscountedRL.Query.query_lower": {
+      "header": "theorem query_lower :\n  ∀ (m a t : ℕ), 0 < m → 0 < a →\n  ∀ γ ε δ : ℝ, 1/2 ≤ γ → γ < 1 → 0 < ε → ε < 1/64 → 0 < δ → δ < 1/8192 →\n  ∀ (alg : Thompson.HistoryAlgorithm (Arm m a) (Fin (m+1)))\n    (report : Kernel (Trace m a t) (Pair m a → ℝ)) [IsMarkovKernel report],\n    accurate γ ε δ alg report →\n    (1/8192:ℝ) * (m+1) * a / (1-γ)^3 * (Real.log ((1/8192)/δ) / ε^2) ≤ (t:ℝ)+1",
+      "sha256": "b8198e4a1dd72098dcea9bd2553b63dbfd357a1ee38a6b99003e360645a033eb"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/QueryLowerBound.lean": "449d5822f65d27fe6738d5b1b1c0d4435c77b4480ea640bf02063c3202914eb5"
+  },
+  "blind_packet_sha256": "38f4b7d856bd81f2ad6e667f4cd154b3b8362eec4d94bd3de992adba7cc44e48",
+  "packet_digests": [
+    "38f4b7d856bd81f2ad6e667f4cd154b3b8362eec4d94bd3de992adba7cc44e48"
+  ],
+  "reviewed_statement": "abbrev Pair (m a : ℕ) := Fin (m+1) × Fin a\nabbrev Arm (m a : ℕ) := Fin ((m+1)*a)\nabbrev Trace (m a t : ℕ) := History.FinitePairHistory (Arm m a) (Fin (m+1)) t\n\ndef gain {m a : ℕ} (x : Pair m a) : ℝ := if x.1 = 0 then 0 else 1\n\ndef oracle {m a : ℕ} (P : Kernel (Pair m a) (Fin (m+1))) :\n    Kernel (Arm m a) (Fin (m+1)) :=\n  ⟨fun i => P (finProdFinEquiv.symm i),measurable_of_countable _⟩\n\ninstance {m a : ℕ} (P : Kernel (Pair m a) (Fin (m+1))) [IsMarkovKernel P] :\n    IsMarkovKernel (oracle P) := by\n  constructor\n  intro i\n  change IsProbabilityMeasure (P (finProdFinEquiv.symm i))\n  infer_instance\n\ndef accurate {m a t : ℕ} (γ ε δ : ℝ)\n    (alg : Thompson.HistoryAlgorithm (Arm m a) (Fin (m+1)))\n    (report : Kernel (Trace m a t) (Pair m a → ℝ)) [IsMarkovKernel report] : Prop :=\n  ∀ (P : Kernel (Pair m a) (Fin (m+1))) [IsMarkovKernel P],\n    let μ := canonicalBanditHistoryMeasure alg (oracle P) t\n    1-δ ≤ (μ ⊗ₘ report).real {z | ‖z.2 - topQ P gain γ‖ ≤ ε}\n\ndef queryTarget : Prop :=\n  ∀ (m a t : ℕ), 0 < m → 0 < a →\n  ∀ γ ε δ : ℝ, 1/2 ≤ γ → γ < 1 → 0 < ε → ε < 1/64 → 0 < δ → δ < 1/8192 →\n  ∀ (alg : Thompson.HistoryAlgorithm (Arm m a) (Fin (m+1)))\n    (report : Kernel (Trace m a t) (Pair m a → ℝ)) [IsMarkovKernel report],\n    accurate γ ε δ alg report →\n    (1/8192:ℝ) * (m+1) * a / (1-γ)^3 * (Real.log ((1/8192)/δ) / ε^2) ≤ (t:ℝ)+1",
+  "correspondence": "Use the printed dependence with a common constant. State count is m plus one, action count a, positive query count t plus one. The class is independent of epsilon, delta and the algorithm."
+}

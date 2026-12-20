@@ -248,3 +248,4 @@ import Tests.FixedDirectionCheck
 import Tests.FittedDirectionCheck
 import Tests.DiscountedSampleBound
 import Tests.HorizonCounterexample
+import Tests.QueryLowerBound

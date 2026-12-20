@@ -13346,6 +13346,123 @@
         "BanditRLProof.StageControl.Hazard.choose_size",
         "BanditRLProof.StageControl.witness_of_size"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.Query.gap",
+      "title": "Separate optimal values",
+      "chapter": "rl-query-lower",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The changed row forces a gap wider than the diameter of an accuracy interval.",
+      "math": "Q^*_{\\rm alt}(x)-Q^*(x)>2\\epsilon",
+      "intuition": "Use the baseline Bellman equality and the option of repeating the improved move.",
+      "why": "A model change at just one state and action can move the optimal value beyond twice the allowed error. A uniformly accurate estimator must gather enough information at every such pair, even if it chooses queries adaptively.",
+      "position": "Separate optimal values",
+      "proof_idea": "Use the baseline Bellman equality and the option of repeating the improved move.",
+      "lean_notes": "The changed state is live.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.Query.world_step",
+        "BanditRLProof.DiscountedRL.Query.jump"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.Query.bit_cost",
+      "title": "Bound one response",
+      "chapter": "rl-query-lower",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "One changed response conveys little information near discount one.",
+      "math": "d(p,q)\\le4096\\epsilon^2(1-\\gamma)^3",
+      "intuition": "Bound the logarithms by their tangents and use the lower bound on the remaining failure chance.",
+      "why": "A model change at just one state and action can move the optimal value beyond twice the allowed error. A uniformly accurate estimator must gather enough information at every such pair, even if it chooses queries adaptively.",
+      "position": "Bound one response",
+      "proof_idea": "Bound the logarithms by their tangents and use the lower bound on the remaining failure chance.",
+      "lean_notes": "The divergence is taken from the baseline to the alternative.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.Query.bits",
+        "BanditRLProof.DiscountedRL.Query.boost_bounds"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.Query.compare_laws",
+      "title": "Test with the output",
+      "chapter": "rl-query-lower",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The transcript laws must be distinguishable.",
+      "math": "D(P_T\\Vert Q_T)\\ge\\log(c/\\delta)",
+      "intuition": "Test membership in the accuracy region of the alternative.",
+      "why": "A model change at just one state and action can move the optimal value beyond twice the allowed error. A uniformly accurate estimator must gather enough information at every such pair, even if it chooses queries adaptively.",
+      "position": "Test with the output",
+      "proof_idea": "Test membership in the accuracy region of the alternative.",
+      "lean_notes": "The same observation and reporting rules apply in both models.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.Query.joint_test"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.Query.local_history",
+      "title": "Charge a single row",
+      "chapter": "rl-query-lower",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The expected number of baseline visits to the changed row controls the transcript divergence.",
+      "math": "D(P_T\\Vert Q_T)\\le\\mathbb E_P[N_x]d_0",
+      "intuition": "All other response laws coincide, so their relative entropies vanish.",
+      "why": "A model change at just one state and action can move the optimal value beyond twice the allowed error. A uniformly accurate estimator must gather enough information at every such pair, even if it chooses queries adaptively.",
+      "position": "Charge a single row",
+      "proof_idea": "All other response laws coincide, so their relative entropies vanish.",
+      "lean_notes": "The constant d₀ is the previous bound on the binary divergence.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.Query.toss_cost",
+        "BanditRLProof.DiscountedRL.Query.bit_cost",
+        "BanditRLProof.LowerBounds.banditHistoryRelativeEntropy_eq_expectedPulls_sum"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.Query.account",
+      "title": "Add the demands",
+      "chapter": "rl-query-lower",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "Multiply the information requirement L per row by the number of live pairs.",
+      "math": "(S-1)A L\\le T d_0",
+      "intuition": "Embed the live pairs into the complete finite query set and sum their expected counts.",
+      "why": "A model change at just one state and action can move the optimal value beyond twice the allowed error. A uniformly accurate estimator must gather enough information at every such pair, even if it chooses queries adaptively.",
+      "position": "Add the demands",
+      "proof_idea": "Embed the live pairs into the complete finite query set and sum their expected counts.",
+      "lean_notes": "L is the logarithmic factor.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.Query.index"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.Query.query_lower",
+      "title": "Count all queries",
+      "chapter": "rl-query-lower",
+      "featured": true,
+      "teaching_order": 6,
+      "source_match": "closest-source",
+      "plain": "Every uniformly accurate estimator needs at least this many calls.",
+      "math": "T\\ge\\frac{cSA\\log(c/\\delta)}{(1-\\gamma)^3\\epsilon^2}",
+      "intuition": "Use the same baseline for each comparison. The live rows make up at least half the table.",
+      "why": "A model change at just one state and action can move the optimal value beyond twice the allowed error. A uniformly accurate estimator must gather enough information at every such pair, even if it chooses queries adaptively.",
+      "position": "Count all queries",
+      "proof_idea": "Use the same baseline for each comparison. The live rows make up at least half the table.",
+      "lean_notes": "The proof covers randomized adaptive sampling and a randomized report with a positive fixed budget.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.Query.gap",
+        "BanditRLProof.DiscountedRL.Query.compare_laws",
+        "BanditRLProof.DiscountedRL.Query.local_history",
+        "BanditRLProof.DiscountedRL.Query.account",
+        "BanditRLProof.DiscountedRL.Query.normalize",
+        "BanditRLProof.LowerBounds.sum_canonicalRealizedExpectedPullCountThrough_general"
+      ]
     }
   ]
 }

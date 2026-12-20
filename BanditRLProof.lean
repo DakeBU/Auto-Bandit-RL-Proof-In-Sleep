@@ -861,3 +861,4 @@ import BanditRLProof.RL.FixedDirectionCheck
 import BanditRLProof.RL.FittedDirectionCheck
 import BanditRLProof.RL.DiscountedSampleBound
 import BanditRLProof.RL.HorizonCounterexample
+import BanditRLProof.RL.QueryLowerBound

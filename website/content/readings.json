@@ -20811,6 +20811,277 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=39"
         }
       ]
+    },
+    {
+      "slug": "rl-query-lower",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section 2.3.1, Theorem 2.7 for a fixed query budget",
+        "pages": "printed p. 27 / PDF p. 39",
+        "pdf_page": 39,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=39"
+      },
+      "notation": [
+        {
+          "term": "S, A",
+          "meaning": "Numbers of states and actions. State zero is absorbing in the hard instances."
+        },
+        {
+          "term": "p, q",
+          "meaning": "Survival chances in the baseline row and its alternative."
+        },
+        {
+          "term": "T, Nₓ",
+          "meaning": "Total calls and calls at a given pair x. Lean numbers the calls from zero through t inclusive."
+        },
+        {
+          "term": "c, ε, δ",
+          "meaning": "c equals 1/8192. The maximum entry error tolerance is below 1/64 and the allowed failure probability is below c. Both are positive."
+        }
+      ],
+      "algorithm": {
+        "title": "Change a single simulator response law",
+        "kind": "Discounted query lower bound",
+        "steps": [
+          {
+            "title": "Start with identical rows",
+            "detail": "At a live state earn one unit and survive at that state with probability p. Otherwise enter state zero and earn nothing thereafter.",
+            "math": "p=\\gamma,\\qquad Q^*(x)=1/(1-\\gamma p)",
+            "fallback": "All actions tie at every live state in the baseline."
+          },
+          {
+            "title": "Improve one pair",
+            "detail": "Select one live state and action. Increase its survival probability by an amount that leaves at least half the original chance of failure.",
+            "math": "q=p+32\\epsilon(1-\\gamma)^2",
+            "fallback": "All other transition laws stay fixed."
+          },
+          {
+            "title": "Repeat the improved move",
+            "detail": "In the alternative, always choosing this action at its state already separates the two table entries.",
+            "math": "Q^*_{\\rm alt}(x)-Q^*(x)>2\\epsilon",
+            "fallback": "No reported table can satisfy both error tolerances."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.DiscountedRL.Query.gap",
+        "BanditRLProof.DiscountedRL.Query.bit_cost",
+        "BanditRLProof.DiscountedRL.Query.compare_laws",
+        "BanditRLProof.DiscountedRL.Query.local_history",
+        "BanditRLProof.DiscountedRL.Query.account",
+        "BanditRLProof.DiscountedRL.Query.query_lower"
+      ],
+      "source_theorems": [
+        {
+          "label": "Separate optimal values",
+          "pages": "printed 27 / PDF 39",
+          "pdf_page": 39,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=39",
+          "math": "Q^*_{\\rm alt}(x)-Q^*(x)>2\\epsilon",
+          "fallback": "The changed row forces a gap wider than the diameter of an accuracy interval.",
+          "plain": "The changed row forces a gap wider than the diameter of an accuracy interval.",
+          "relationship": "Use the baseline Bellman equality and the option of repeating the improved move.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At least two states, one or more actions and a discount from one half up to but excluding one. Rewards are known. Each query returns an independent successor conditional on the selected pair. The positive total query budget is fixed.",
+            "assumptions": "The baseline uses the discount as its survival probability.",
+            "parameters": "A single live pair x.",
+            "guarantee": "The changed row forces a gap wider than the diameter of an accuracy interval.",
+            "evaluation": "Maximum absolute error over all entries of the discounted optimal action-value table."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The changed state is live."
+          }
+        },
+        {
+          "label": "Bound one response",
+          "pages": "printed 27 / PDF 39",
+          "pdf_page": 39,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=39",
+          "math": "d(p,q)\\le4096\\epsilon^2(1-\\gamma)^3",
+          "fallback": "One changed response conveys little information near discount one.",
+          "plain": "One changed response conveys little information near discount one.",
+          "relationship": "Bound the logarithms by their tangents and use the lower bound on the remaining failure chance.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At least two states, one or more actions and a discount from one half up to but excluding one. Rewards are known. Each query returns an independent successor conditional on the selected pair. The positive total query budget is fixed.",
+            "assumptions": "The accuracy and discount ranges above.",
+            "parameters": "Two possible successor states.",
+            "guarantee": "One changed response conveys little information near discount one.",
+            "evaluation": "Maximum absolute error over all entries of the discounted optimal action-value table."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The divergence is taken from the baseline to the alternative."
+          }
+        },
+        {
+          "label": "Test with the output",
+          "pages": "printed 27 / PDF 39",
+          "pdf_page": 39,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=39",
+          "math": "D(P_T\\Vert Q_T)\\ge\\log(c/\\delta)",
+          "fallback": "The transcript laws must be distinguishable.",
+          "plain": "The transcript laws must be distinguishable.",
+          "relationship": "Test membership in the accuracy region of the alternative.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At least two states, one or more actions and a discount from one half up to but excluding one. Rewards are known. Each query returns an independent successor conditional on the selected pair. The positive total query budget is fixed.",
+            "assumptions": "Uniform accuracy and a separated coordinate.",
+            "parameters": "A randomized report of the whole table.",
+            "guarantee": "The transcript laws must be distinguishable.",
+            "evaluation": "Maximum absolute error over all entries of the discounted optimal action-value table."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The same observation and reporting rules apply in both models."
+          }
+        },
+        {
+          "label": "Charge a single row",
+          "pages": "printed 27 / PDF 39",
+          "pdf_page": 39,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=39",
+          "math": "D(P_T\\Vert Q_T)\\le\\mathbb E_P[N_x]d_0",
+          "fallback": "The expected number of baseline visits to the changed row controls the transcript divergence.",
+          "plain": "The expected number of baseline visits to the changed row controls the transcript divergence.",
+          "relationship": "All other response laws coincide, so their relative entropies vanish.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At least two states, one or more actions and a discount from one half up to but excluding one. Rewards are known. Each query returns an independent successor conditional on the selected pair. The positive total query budget is fixed.",
+            "assumptions": "All rows except x are unchanged.",
+            "parameters": "Any adaptive query rule.",
+            "guarantee": "The expected number of baseline visits to the changed row controls the transcript divergence.",
+            "evaluation": "Maximum absolute error over all entries of the discounted optimal action-value table."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The constant d₀ is the previous bound on the binary divergence."
+          }
+        },
+        {
+          "label": "Add the demands",
+          "pages": "printed 27 / PDF 39",
+          "pdf_page": 39,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=39",
+          "math": "(S-1)A L\\le T d_0",
+          "fallback": "Multiply the information requirement L per row by the number of live pairs.",
+          "plain": "Multiply the information requirement L per row by the number of live pairs.",
+          "relationship": "Embed the live pairs into the complete finite query set and sum their expected counts.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At least two states, one or more actions and a discount from one half up to but excluding one. Rewards are known. Each query returns an independent successor conditional on the selected pair. The positive total query budget is fixed.",
+            "assumptions": "Nonnegative costs and fixed total expected count.",
+            "parameters": "All live pairs.",
+            "guarantee": "Multiply the information requirement L per row by the number of live pairs.",
+            "evaluation": "Maximum absolute error over all entries of the discounted optimal action-value table."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "L is the logarithmic factor."
+          }
+        },
+        {
+          "label": "Count all queries",
+          "pages": "printed 27 / PDF 39",
+          "pdf_page": 39,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=39",
+          "math": "T\\ge\\frac{cSA\\log(c/\\delta)}{(1-\\gamma)^3\\epsilon^2}",
+          "fallback": "Every uniformly accurate estimator needs at least this many calls.",
+          "plain": "Every uniformly accurate estimator needs at least this many calls.",
+          "relationship": "Use the same baseline for each comparison. The live rows make up at least half the table.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "At least two states, one or more actions and a discount from one half up to but excluding one. Rewards are known. Each query returns an independent successor conditional on the selected pair. The positive total query budget is fixed.",
+            "assumptions": "The fixed model class and positive error and risk ranges above.",
+            "parameters": "T is t plus one.",
+            "guarantee": "Every uniformly accurate estimator needs at least this many calls.",
+            "evaluation": "Maximum absolute error over all entries of the discounted optimal action-value table."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The proof covers randomized adaptive sampling and a randomized report with a positive fixed budget."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A budget of 23 calls",
+        "intro": "Two states, one action, discount one half, tolerance 1/128 and risk 1/32768. The reward is known. Even in this case the simulator must reveal how long the live state lasts.",
+        "steps": [
+          {
+            "title": "Compute the two chances",
+            "detail": "The absorbing state never changes. The live row differs by one sixteenth.",
+            "math": "p=1/2,\\quad q=9/16",
+            "fallback": "The table contains one informative entry."
+          },
+          {
+            "title": "Compare returns",
+            "detail": "Solve the geometric series under each law.",
+            "math": "32/23-4/3=4/69>1/64",
+            "fallback": "The two intervals of acceptable reports are disjoint."
+          },
+          {
+            "title": "Evaluate the budget",
+            "detail": "The bound gives more than 44 calls. Even the simpler inequality for the logarithm shown here rules out 23.",
+            "math": "T\\ge32\\log 4\\ge24",
+            "fallback": "The Lean test uses last index 22 for 23 calls."
+          }
+        ],
+        "takeaway": "A method that is accurate on every model in this class cannot stop after just 23 queries.",
+        "boundary": "The lower bound gives a necessary budget. It gives no assurance that 45 calls would suffice."
+      },
+      "proof_bridge": {
+        "title": "Account for the information from each row",
+        "summary": "A randomized final report uses the same kernel in both models. A test based on that report must still get all its information from the transcript.",
+        "steps": [
+          {
+            "title": "Test the two models",
+            "detail": "Accept the alternative when the report lies within its tolerance. Either model then has error at most the allowed failure probability.",
+            "math": "D(P_T\\Vert Q_T)\\ge\\log(c/\\delta)",
+            "fallback": "P and Q here denote transcript laws."
+          },
+          {
+            "title": "Count changed observations",
+            "detail": "The bandit history identity weights each query by the divergence of its response laws. Only the changed row contributes.",
+            "math": "D(P_T\\Vert Q_T)=\\mathbb E_P[N_x]\\,d(p,q)",
+            "fallback": "The binary divergence d is at most 4096 times the squared tolerance times the cubed discount gap."
+          },
+          {
+            "title": "Use the same baseline",
+            "detail": "Each live pair has a separate alternative. All expected counts are taken in the baseline.",
+            "math": "\\sum_{x\\ {\\rm live}}\\mathbb E_P[N_x]\\le T",
+            "fallback": "At least half the pairs are live. This accounts for the factor of two in the final constant."
+          }
+        ],
+        "boundary": "A fixed class contains every transition kernel with this common reward. The particular alternatives used in the proof may depend on the tolerance. The conclusion concerns estimates of the entire optimal table."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Section 2.3.1, upper bound",
+          "pages": "printed p. 26 / PDF p. 38",
+          "pdf_page": 38,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=38"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Section 2.5, lower bound attribution",
+          "pages": "printed p. 33 / PDF p. 45",
+          "pdf_page": 45,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=45"
+        }
+      ]
     }
   ]
 }
