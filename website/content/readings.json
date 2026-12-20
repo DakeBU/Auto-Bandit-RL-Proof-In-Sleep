@@ -9393,8 +9393,9 @@
           "contract": {
             "model": "Scalar real coins, positive initial wealth, natural round indices.",
             "assumptions": "For t≥1, |x|≤t−1 and every real |c|≤1, including both endpoints.",
-            "parameters": "The future tail is unrestricted.",
-            "guarantee": "F_t(x+c)\\leq(1+cx/t)F_{t-1}(x)"
+            "parameters": "x is the prefix before round t. The next coin is c. Initial wealth ε is positive.",
+            "guarantee": "F_t(x+c)\\leq(1+cx/t)F_{t-1}(x)",
+            "regret": "One potential step is controlled by the actual wealth multiplier."
           },
           "local_status": {
             "status": "compiled",
@@ -9413,10 +9414,11 @@
           "relationship": "Splitting the last term from the finite sum gives the successor identity, also at n=0. No bound on the coins is needed for this identity.",
           "statement_provenance": "derived-support",
           "contract": {
-            "model": "Scalar real coins, positive initial wealth, natural round indices.",
+            "model": "A sequence of real coins indexed from zero and its finite prefix sums.",
             "assumptions": "Sₙ uses indices 0 through n−1. The new coin is cₙ.",
-            "parameters": "The future tail is unrestricted.",
-            "guarantee": "S_0=0,\\qquad S_{n+1}=S_n+c_n"
+            "parameters": "n counts the coins already played. No wealth parameter enters this identity.",
+            "guarantee": "S_0=0,\\qquad S_{n+1}=S_n+c_n",
+            "regret": "The prefix fixes which information is available for the next bet."
           },
           "local_status": {
             "status": "compiled",
@@ -9437,8 +9439,9 @@
           "contract": {
             "model": "Scalar real coins, positive initial wealth, natural round indices.",
             "assumptions": "For n≥0 the only coin hypotheses are |cᵢ|≤1 for i<n.",
-            "parameters": "The future tail is unrestricted.",
-            "guarantee": "F_n(S_n)\\le W_n,\\qquad W_{n+1}=W_n(1+c_n S_n/(n+1))"
+            "parameters": "Start with ε > 0 and impose the unit bound only through the first n rounds.",
+            "guarantee": "F_n(S_n)\\le W_n,\\qquad W_{n+1}=W_n(1+c_n S_n/(n+1))",
+            "regret": "This is a pathwise lower bound on wealth. The reduction to regret is separate."
           },
           "local_status": {
             "status": "compiled",
@@ -9459,8 +9462,9 @@
           "contract": {
             "model": "Scalar real coins, positive initial wealth, natural round indices.",
             "assumptions": "For n≥1, ε>0 and |x|≤n, including x=−n and x=n.",
-            "parameters": "The future tail is unrestricted.",
-            "guarantee": "\\varepsilon\\exp\\!\\left(x^2/(2n)-\\tfrac12\\log n-1\\right)\\le F_n(x)"
+            "parameters": "x is a real argument. Both endpoint values are allowed at every positive integer n.",
+            "guarantee": "\\varepsilon\\exp\\!\\left(x^2/(2n)-\\tfrac12\\log n-1\\right)\\le F_n(x)",
+            "regret": "The exponential expression bounds the potential from below before any choice of coins."
           },
           "local_status": {
             "status": "compiled",
@@ -9481,8 +9485,9 @@
           "contract": {
             "model": "Scalar real coins, positive initial wealth, natural round indices.",
             "assumptions": "For T≥1 and ε>0, every played real coin lies in [−1,1]. Coins at indices i≥T are unrestricted.",
-            "parameters": "The future tail is unrestricted.",
-            "guarantee": "W_T\\ge F_T(S_T)\\ge\\varepsilon\\exp\\!\\left(S_T^2/(2T)-\\tfrac12\\log T-1\\right)"
+            "parameters": "The initial wealth is ε and S_T is the sum of the first T coins.",
+            "guarantee": "W_T\\ge F_T(S_T)\\ge\\varepsilon\\exp\\!\\left(S_T^2/(2T)-\\tfrac12\\log T-1\\right)",
+            "regret": "The guarantee concerns realized wealth. A comparator regret bound requires a further duality argument."
           },
           "local_status": {
             "status": "compiled",
@@ -9496,8 +9501,14 @@
         "intro": "Both calculations are checked in Tests.OnlineKTWealthCanary using the public library root.",
         "steps": [
           {
-            "title": "A fractional coin, then a loss",
-            "detail": "Start with ε=2 and play 1/2 then −1. The first multiplier is 1 and the second is 3/4. Every later coin equals 7, outside the played-coin unit interval. The two-round theorem only tests indices 0 and 1.",
+            "title": "Choose the fraction before seeing the coin",
+            "detail": "Start with wealth 2. The first fraction is zero. After observing 1/2 on the first round, the second fraction uses only that observation.",
+            "math": "\\beta_1=0,\\quad W_1=2,\\quad S_1=1/2,\\quad \\beta_2=S_1/2=1/4",
+            "fallback": "The second stake is one quarter of wealth 2, or one half. The second coin has yet to be observed."
+          },
+          {
+            "title": "Settle the second bet",
+            "detail": "The second coin is −1. The multiplier is 3/4, leaving wealth 3/2. Even if every later coin equals 7, only indices 0 and 1 enter the hypothesis at horizon two.",
             "math": "S_2=-1/2,\\quad W_2=3/2\\ge F_2(-1/2)\\ge 2e^{1/16-(\\log 2)/2-1}",
             "fallback": "At t=1 interpolation also gives F₁(1/2)≤F₀(0)=2."
           },
@@ -9508,7 +9519,7 @@
             "fallback": "The square contributes one to the exponent and cancels the terminal minus one."
           }
         ],
-        "takeaway": "Only the played prefix enters the bound; zero-mass endpoints retain the displayed constants.",
+        "takeaway": "Only the played prefix enters the bound. The same constants apply at either zero-mass endpoint.",
         "boundary": "These two-round examples illustrate the finite-prefix guarantee. The separate reduction to regret needs additional arguments."
       },
       "proof_bridge": {
