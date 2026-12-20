@@ -849,3 +849,6 @@ import BanditRLProof.RL.EmpiricalDeviation
 import BanditRLProof.RL.GenerativeSampling
 import BanditRLProof.RL.ComponentBounds
 import BanditRLProof.RL.DirectionalPlanning
+import BanditRLProof.RL.ReturnVariance
+import BanditRLProof.RL.VarianceChain
+import BanditRLProof.RL.WeightedDeviations

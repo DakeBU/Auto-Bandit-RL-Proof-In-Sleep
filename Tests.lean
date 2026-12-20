@@ -236,3 +236,6 @@ import Tests.EmpiricalDeviation
 import Tests.GenerativeSampling
 import Tests.ComponentBounds
 import Tests.DirectionalPlanning
+import Tests.ReturnVariance
+import Tests.VarianceChain
+import Tests.WeightedDeviations

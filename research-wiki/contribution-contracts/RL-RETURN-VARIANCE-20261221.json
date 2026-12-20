@@ -1,0 +1,188 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-RETURN-VARIANCE-20261221",
+  "route": "reinforcement-learning/chapter-2/return-variance",
+  "frontier_cell": "rl-return-variance",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 2.4.1, Lemma 2.11 and Equation (2.1), deterministic case and randomized correction, printed p. 29 / PDF p. 41",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=41"
+  },
+  "target": "Prove the return variance identity for deterministic stationary policies and a separate corrected identity and lower bound for randomized stationary policies.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/ReturnVariance.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.DiscountedRL.paths_shift",
+    "BanditRLProof.DiscountedRL.pair_spread",
+    "BanditRLProof.DiscountedRL.tail_factor",
+    "BanditRLProof.DiscountedRL.total_spread",
+    "BanditRLProof.DiscountedRL.variance_results"
+  ],
+  "source_assumptions": [
+    "Finite state and action sets with deterministic rewards in [0,1] and discount in [0,1).",
+    "A stationary Markov policy. The return starts at a forced pair and uses the infinite trajectory law."
+  ],
+  "representation": [
+    "Measurable singletons give finite tables. The printed equation holds for deterministic stationary rules.",
+    "The randomized extension is a separate correction. Variance of the next action value conditional on the successor state contributes a nonnegative term."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "DiscountedPath.marginal_shift and paths_average, DiscountedReturn.pathReturn_integrable, stationary_consistency, table_integrable and projective uniqueness."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.DiscountedRL.marginal_shift",
+      "BanditRLProof.DiscountedRL.paths_average",
+      "BanditRLProof.DiscountedRL.pathReturn_integrable",
+      "BanditRLProof.DiscountedRL.stationary_consistency",
+      "BanditRLProof.DiscountedRL.table_integrable"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.DiscountedRL.returnVariance",
+      "BanditRLProof.DiscountedRL.rowVariance",
+      "BanditRLProof.DiscountedRL.selectionVariance",
+      "BanditRLProof.DiscountedRL.tailSpread",
+      "BanditRLProof.DiscountedRL.paths_shift",
+      "BanditRLProof.DiscountedRL.tail_factor",
+      "BanditRLProof.DiscountedRL.tail_decomposition",
+      "BanditRLProof.DiscountedRL.total_spread"
+    ],
+    "known_consumers": [
+      "BanditRLProof.DiscountedRL.chain_results",
+      "BanditRLProof.DiscountedRL.tail_lower",
+      "Tests.VarianceScope.equality_iff",
+      "Tests.VarianceScope.point_mass"
+    ],
+    "planned_consumers": [
+      "Stationary variance bounds in empirical models."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Use one shared decomposition of the restarted variance to prove both the corrected identity and the later lower bound."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-return-variance",
+    "blind_decoder": "Independent neutral_b recovered the full trajectory variance, action correction, one-sided lower bound and deterministic specialization. Packet SHA256 values ee6750f30e9fb1bc9ea9fa1aadd2f490c6261636462d3d8183b838c6fe887d74",
+    "source_reviewer": "Independent rl_source checked pp. 4–5, 21–22 and 29, including the randomized policy scope, and accepted the correction separately.",
+    "remaining_semantic_delta": "Measurable singletons give finite tables. The printed equation holds for deterministic stationary rules. The randomized extension is a separate correction. Variance of the next action value conditional on the successor state contributes a nonnegative term."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "Path laws and state-action averages use the same transition kernel.",
+    "focus_targets": [
+      "BanditRLProof.DiscountedRL.paths_shift",
+      "BanditRLProof.DiscountedRL.pair_spread",
+      "BanditRLProof.DiscountedRL.tail_factor",
+      "BanditRLProof.DiscountedRL.total_spread",
+      "BanditRLProof.DiscountedRL.variance_results"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Where does randomness enter the discounted return?",
+    "banditrlwiki": "no-change-with-reason: finite Bandit model unaffected.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "Equation (2.1) holds for deterministic stationary policies. The randomized-policy equality includes an additional term. No claim for general history policies or stochastic immediate rewards.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.ReturnVariance",
+      "python -B -m unittest tools.test_book_registry",
+      "The positive-discount test characterizes equality by zero expected action spread. The deterministic test uses the point-mass specialization."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/ReturnVariance.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-return-variance:ee6750f30e9fb1bc9ea9fa1aadd2f490c6261636462d3d8183b838c6fe887d74"
+      ],
+      "expected_information_gain": "Prove the return variance identity for deterministic stationary policies and a separate corrected identity and lower bound for randomized stationary policies.",
+      "shared_verified_context_digest": "ee6750f30e9fb1bc9ea9fa1aadd2f490c6261636462d3d8183b838c6fe887d74"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Shift all prefixes to identify the successor path law. Separate the initial deterministic reward.",
+      "selection_reason": "Use one shared decomposition of the restarted variance to prove both the corrected identity and the later lower bound."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 5,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Lemma 2.11 deterministic specialization",
+        "Equation (2.1) randomized correction"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.DiscountedRL.paths_shift",
+        "BanditRLProof.DiscountedRL.pair_spread",
+        "BanditRLProof.DiscountedRL.tail_factor",
+        "BanditRLProof.DiscountedRL.total_spread",
+        "BanditRLProof.DiscountedRL.variance_results"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

@@ -12411,6 +12411,223 @@
         "BanditRLProof.DiscountedRL.component_bounds",
         "BanditRLProof.DiscountedRL.simulation"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.paths_shift",
+      "title": "Restart the trajectory",
+      "chapter": "rl-return-variance",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Dropping the first coordinate advances the initial law by one transition.",
+      "math": "T_\\#\\operatorname{Paths}(K,\\mu)=\\operatorname{Paths}(K,K\\mu)",
+      "intuition": "Check each prefix and apply uniqueness of the projective limit.",
+      "why": "A random action can change the return even after the successor state is known. The two terms printed in Equation (2.1) suffice for deterministic policies. A randomized policy can contribute a third term.",
+      "position": "Restart the trajectory",
+      "proof_idea": "Check each prefix and apply uniqueness of the projective limit.",
+      "lean_notes": "T removes the first coordinate.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.marginal_shift",
+        "BanditRLProof.DiscountedRL.paths"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.pair_spread",
+      "title": "Separate action selection",
+      "chapter": "rl-return-variance",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The variance of the next action value includes the conditional action spread.",
+      "math": "\\operatorname{Var}_{K(x)} Q=v(x)+(Pd)(x)",
+      "intuition": "Expand the centered square inside the state average.",
+      "why": "A random action can change the return even after the successor state is known. The two terms printed in Equation (2.1) suffice for deterministic policies. A randomized policy can contribute a third term.",
+      "position": "Separate action selection",
+      "proof_idea": "Expand the centered square inside the state average.",
+      "lean_notes": "The centering value is the mean successor value.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.transition_average",
+        "BanditRLProof.DiscountedRL.centered_second",
+        "BanditRLProof.DiscountedRL.stationary_consistency"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.tail_factor",
+      "title": "Move the clock forward",
+      "chapter": "rl-return-variance",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The immediate reward is fixed, so the variance scales by the square of the discount.",
+      "math": "U(x)=\\gamma^2 F(x)",
+      "intuition": "Split the discounted series and restart the remaining path.",
+      "why": "A random action can change the return even after the successor state is known. The two terms printed in Equation (2.1) suffice for deterministic policies. A randomized policy can contribute a third term.",
+      "position": "Move the clock forward",
+      "proof_idea": "Split the discounted series and restart the remaining path.",
+      "lean_notes": "No division by the discount is needed.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.return_split",
+        "BanditRLProof.DiscountedRL.paths_average",
+        "BanditRLProof.DiscountedRL.stationary_consistency"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.total_spread",
+      "title": "Corrected variance equation",
+      "chapter": "rl-return-variance",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The corrected recursion accounts for the state, the action and the continuation.",
+      "math": "U=\\gamma^2(v+KU+Pd)",
+      "intuition": "Combine the two conditional variance decompositions.",
+      "why": "A random action can change the return even after the successor state is known. The two terms printed in Equation (2.1) suffice for deterministic policies. A randomized policy can contribute a third term.",
+      "position": "Corrected variance equation",
+      "proof_idea": "Combine the two conditional variance decompositions.",
+      "lean_notes": "Pd may be positive even for deterministic transitions.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.tail_factor",
+        "BanditRLProof.DiscountedRL.tail_decomposition"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.variance_results",
+      "title": "Lemma 2.11 · Deterministic scope",
+      "chapter": "rl-return-variance",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "The printed expression is a lower bound in general and an equality for deterministic stationary rules.",
+      "math": "R\\le U,\\qquad U_{\\rm det}=R_{\\rm det}",
+      "intuition": "The additional term is nonnegative and vanishes for a point mass.",
+      "why": "A random action can change the return even after the successor state is known. The two terms printed in Equation (2.1) suffice for deterministic policies. A randomized policy can contribute a third term.",
+      "position": "Lemma 2.11 · Deterministic scope",
+      "proof_idea": "The additional term is nonnegative and vanishes for a point mass.",
+      "lean_notes": "Only the deterministic specialization recovers the equation without an extra condition.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.total_spread",
+        "BanditRLProof.DiscountedRL.deterministic_consistency"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.chain_results",
+      "title": "A strict failure of Equation (2.1)",
+      "chapter": "rl-variance-chain",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The printed right side and the actual trajectory variance differ.",
+      "math": "\\begin{gathered}Q(0,0)=1/4,\\\\ R(0,0)=0,\\\\ U(0,0)=1/16.\\end{gathered}",
+      "intuition": "Apply stationary consistency and the corrected variance identity at all three states.",
+      "why": "In a three-state chain the next state is known, but the next action is a fair coin. The return variance is one sixteenth while both terms in Equation (2.1) vanish.",
+      "position": "A strict failure of Equation (2.1)",
+      "proof_idea": "Apply stationary consistency and the corrected variance identity at all three states.",
+      "lean_notes": "The proof fixes the Boolean action false, written as zero.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.shortChain",
+        "BanditRLProof.DiscountedRL.coinChoice",
+        "BanditRLProof.DiscountedRL.middlePay",
+        "BanditRLProof.DiscountedRL.total_spread",
+        "BanditRLProof.DiscountedRL.stationary_consistency"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.tail_range",
+      "title": "Bound the variance after one step",
+      "chapter": "rl-weighted-deviations",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A restarted return and its mean both lie in the same bounded interval.",
+      "math": "0\\le F\\le B^2",
+      "intuition": "Bound their distance by the interval length before integrating its square.",
+      "why": "A bound on the variance of one whole return controls a discounted sum of local standard deviations. The resulting horizon factor grows to the power three halves, even for stationary randomized policies.",
+      "position": "Bound the variance after one step",
+      "proof_idea": "Bound their distance by the interval length before integrating its square.",
+      "lean_notes": "The next pair is drawn from the transition law.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.return_square",
+        "BanditRLProof.DiscountedRL.actionValue_bounds",
+        "BanditRLProof.DiscountedRL.stationary_consistency"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.tail_lower",
+      "title": "A one-sided recursion",
+      "chapter": "rl-weighted-deviations",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The tail variance can only be larger when the action choice contributes uncertainty.",
+      "math": "v+\\gamma^2KF\\le F",
+      "intuition": "Apply the shared decomposition and discard the nonnegative action term.",
+      "why": "A bound on the variance of one whole return controls a discounted sum of local standard deviations. The resulting horizon factor grows to the power three halves, even for stationary randomized policies.",
+      "position": "A one-sided recursion",
+      "proof_idea": "Apply the shared decomposition and discard the nonnegative action term.",
+      "lean_notes": "The estimate includes zero discount.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.tail_decomposition",
+        "BanditRLProof.DiscountedRL.tail_factor"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.average_square",
+      "title": "One-step Jensen inequality",
+      "chapter": "rl-weighted-deviations",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Averaging before squaring cannot increase the second moment.",
+      "math": "(\\mathbb E W)^2\\le\\mathbb E W^2",
+      "intuition": "Expand the centered square under a probability row.",
+      "why": "A bound on the variance of one whole return controls a discounted sum of local standard deviations. The resulting horizon factor grows to the power three halves, even for stationary randomized policies.",
+      "position": "One-step Jensen inequality",
+      "proof_idea": "Expand the centered square under a probability row.",
+      "lean_notes": "The table can have either sign.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.centered_second"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.weighted_square",
+      "title": "Compare scaled squares",
+      "chapter": "rl-weighted-deviations",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "A common upper solution controls the norm of the weighted sum.",
+      "math": "\\|w\\|_\\infty\\le\\sqrt{2/(1-\\gamma)^3}",
+      "intuition": "Use the one-step square estimate and discounted comparison.",
+      "why": "A bound on the variance of one whole return controls a discounted sum of local standard deviations. The resulting horizon factor grows to the power three halves, even for stationary randomized policies.",
+      "position": "Compare scaled squares",
+      "proof_idea": "Use the one-step square estimate and discounted comparison.",
+      "lean_notes": "The formal conclusion is the resulting norm bound.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.average_square",
+        "BanditRLProof.DiscountedRL.discounted_compare"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.spread_results",
+      "title": "Lemma 2.12 · Weighted deviations",
+      "chapter": "rl-weighted-deviations",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "closest-source",
+      "plain": "Both bounds hold simultaneously for the same stationary policy.",
+      "math": "\\begin{gathered}\\|U\\|_\\infty\\le\\gamma^2 B^2,\\\\ \\|(I-\\gamma K)^{-1}\\sqrt v\\|_\\infty\\le\\sqrt{2 B^3}.\\end{gathered}",
+      "intuition": "Apply the square comparison to the solution of the discounted linear system.",
+      "why": "A bound on the variance of one whole return controls a discounted sum of local standard deviations. The resulting horizon factor grows to the power three halves, even for stationary randomized policies.",
+      "position": "Lemma 2.12 · Weighted deviations",
+      "proof_idea": "Apply the square comparison to the solution of the discounted linear system.",
+      "lean_notes": "The package also exposes the three intermediate tail inequalities.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.tail_range",
+        "BanditRLProof.DiscountedRL.tail_factor",
+        "BanditRLProof.DiscountedRL.tail_lower",
+        "BanditRLProof.DiscountedRL.weighted_square",
+        "BanditRLProof.DiscountedRL.fixedPoint_iff_resolvent"
+      ]
     }
   ]
 }

@@ -18103,6 +18103,651 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=37"
         }
       ]
+    },
+    {
+      "slug": "rl-return-variance",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section 2.4.1, Lemma 2.11 and Equation (2.1), deterministic case and randomized correction",
+        "pages": "printed p. 29 / PDF p. 41",
+        "pdf_page": 41,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=41"
+      },
+      "notation": [
+        {
+          "term": "P, K",
+          "meaning": "P samples a successor state. K then draws an action there under the stationary policy."
+        },
+        {
+          "term": "Q, V",
+          "meaning": "Expected return from a forced pair and from a state with its action sampled."
+        },
+        {
+          "term": "U, F",
+          "meaning": "Variance from the forced pair and variance with the clock restarted at the next random pair."
+        },
+        {
+          "term": "v, d",
+          "meaning": "Variance of the next state value and conditional variance of the selected action value."
+        }
+      ],
+      "algorithm": {
+        "title": "Condition in two stages",
+        "kind": "Return variance",
+        "steps": [
+          {
+            "title": "Fix the initial pair",
+            "detail": "Its immediate reward is known. All uncertainty lies in the continuation G′ beginning at the next pair.",
+            "math": "G=r(x)+\\gamma G^\\prime,\\qquad U=\\gamma^2 F",
+            "fallback": "At zero discount the current return is deterministic."
+          },
+          {
+            "title": "Reveal the next pair",
+            "detail": "The conditional mean is the action value Q at that pair. The conditional variance averages to KU.",
+            "math": "F=KU+\\operatorname{Var}_{Y\\sim K(x)}Q(Y)",
+            "fallback": "The clock in F starts at the next pair."
+          },
+          {
+            "title": "Reveal only the next state",
+            "detail": "Conditional on this state the mean of Q is V. Variation around that mean is d. The variance of V under the transition row is v.",
+            "math": "\\operatorname{Var}_{K(x)}Q=v(x)+(Pd)(x)",
+            "fallback": "Each contribution is nonnegative."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.DiscountedRL.paths_shift",
+        "BanditRLProof.DiscountedRL.pair_spread",
+        "BanditRLProof.DiscountedRL.tail_factor",
+        "BanditRLProof.DiscountedRL.total_spread",
+        "BanditRLProof.DiscountedRL.variance_results"
+      ],
+      "source_theorems": [
+        {
+          "label": "Restart the trajectory",
+          "pages": "printed 29 / PDF 41",
+          "pdf_page": 41,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=41",
+          "math": "T_\\#\\operatorname{Paths}(K,\\mu)=\\operatorname{Paths}(K,K\\mu)",
+          "fallback": "Dropping the first coordinate advances the initial law by one transition.",
+          "plain": "Dropping the first coordinate advances the initial law by one transition.",
+          "relationship": "Check each prefix and apply uniqueness of the projective limit.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite discrete states and actions, a stationary Markov policy, deterministic rewards in [0,1] and discount γ in [0,1). The first state-action pair is fixed.",
+            "assumptions": "Finite homogeneous Markov chain with any initial probability law.",
+            "parameters": "The same transition kernel is used at each time.",
+            "guarantee": "Dropping the first coordinate advances the initial law by one transition.",
+            "evaluation": "Discounted returns from forced state-action pairs."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "T removes the first coordinate."
+          }
+        },
+        {
+          "label": "Separate action selection",
+          "pages": "printed 29 / PDF 41",
+          "pdf_page": 41,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=41",
+          "math": "\\operatorname{Var}_{K(x)} Q=v(x)+(Pd)(x)",
+          "fallback": "The variance of the next action value includes the conditional action spread.",
+          "plain": "The variance of the next action value includes the conditional action spread.",
+          "relationship": "Expand the centered square inside the state average.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite discrete states and actions, a stationary Markov policy, deterministic rewards in [0,1] and discount γ in [0,1). The first state-action pair is fixed.",
+            "assumptions": "Stationary randomized policy.",
+            "parameters": "A fixed current pair.",
+            "guarantee": "The variance of the next action value includes the conditional action spread.",
+            "evaluation": "Discounted returns from forced state-action pairs."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The centering value is the mean successor value."
+          }
+        },
+        {
+          "label": "Move the clock forward",
+          "pages": "printed 29 / PDF 41",
+          "pdf_page": 41,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=41",
+          "math": "U(x)=\\gamma^2 F(x)",
+          "fallback": "The immediate reward is fixed, so the variance scales by the square of the discount.",
+          "plain": "The immediate reward is fixed, so the variance scales by the square of the discount.",
+          "relationship": "Split the discounted series and restart the remaining path.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite discrete states and actions, a stationary Markov policy, deterministic rewards in [0,1] and discount γ in [0,1). The first state-action pair is fixed.",
+            "assumptions": "Deterministic bounded reward.",
+            "parameters": "Zero discount is allowed.",
+            "guarantee": "The immediate reward is fixed, so the variance scales by the square of the discount.",
+            "evaluation": "Discounted returns from forced state-action pairs."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "No division by the discount is needed."
+          }
+        },
+        {
+          "label": "Corrected variance equation",
+          "pages": "printed 29 / PDF 41",
+          "pdf_page": 41,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=41",
+          "math": "U=\\gamma^2(v+KU+Pd)",
+          "fallback": "The corrected recursion accounts for the state, the action and the continuation.",
+          "plain": "The corrected recursion accounts for the state, the action and the continuation.",
+          "relationship": "Combine the two conditional variance decompositions.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite discrete states and actions, a stationary Markov policy, deterministic rewards in [0,1] and discount γ in [0,1). The first state-action pair is fixed.",
+            "assumptions": "Finite stationary randomized policy.",
+            "parameters": "Every forced initial pair.",
+            "guarantee": "The corrected recursion accounts for the state, the action and the continuation.",
+            "evaluation": "Discounted returns from forced state-action pairs."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "Pd may be positive even for deterministic transitions."
+          }
+        },
+        {
+          "label": "Lemma 2.11 · Deterministic scope",
+          "pages": "printed 29 / PDF 41",
+          "pdf_page": 41,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=41",
+          "math": "R\\le U,\\qquad U_{\\rm det}=R_{\\rm det}",
+          "fallback": "The printed expression is a lower bound in general and an equality for deterministic stationary rules.",
+          "plain": "The printed expression is a lower bound in general and an equality for deterministic stationary rules.",
+          "relationship": "The additional term is nonnegative and vanishes for a point mass.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite discrete states and actions, a stationary Markov policy, deterministic rewards in [0,1] and discount γ in [0,1). The first state-action pair is fixed.",
+            "assumptions": "Common deterministic reward and a stationary policy.",
+            "parameters": "All initial pairs, including actions the policy never chooses.",
+            "guarantee": "The printed expression is a lower bound in general and an equality for deterministic stationary rules.",
+            "evaluation": "Discounted returns from forced state-action pairs."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "Only the deterministic specialization recovers the equation without an extra condition."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two states with different action spreads",
+        "intro": "From the forced initial pair each of two states is equally likely. In the first state the two equiprobable actions pay zero and one. In the other state both pay zero. All later rewards vanish. Take discount one half.",
+        "steps": [
+          {
+            "title": "Average within states",
+            "detail": "The successor state values are one half and zero. Their variance is one sixteenth.",
+            "math": "v=1/16",
+            "fallback": "The mean next reward is one quarter."
+          },
+          {
+            "title": "Average the conditional variances",
+            "detail": "Only the first state contributes. The fair action there has variance one quarter.",
+            "math": "Pd=(1/2)(1/4)=1/8,\\qquad KU=0",
+            "fallback": "The reward is known once the pair is fixed."
+          },
+          {
+            "title": "Discount the total variance",
+            "detail": "The current return equals one half with probability one quarter and zero otherwise.",
+            "math": "U=\\tfrac14(1/16+1/8)=3/64",
+            "fallback": "Keeping only state variation would give one sixty-fourth."
+          }
+        ],
+        "takeaway": "The state can tell us the mean reward without telling us which action will be selected.",
+        "boundary": "For a positive discount the printed expression is exact precisely when the expected conditional action variance vanishes. Actions with identical values may still be randomized."
+      },
+      "proof_bridge": {
+        "title": "Recover the recursion on infinite trajectories",
+        "summary": "The source leaves the proof as an exercise. The formalization first identifies the law of the shifted trajectory and then uses the second moment twice.",
+        "steps": [
+          {
+            "title": "Shift the path",
+            "detail": "All finite prefixes of the shifted law match those of a chain started from the successor distribution. Uniqueness identifies the whole law.",
+            "math": "(X_1,X_2,\\ldots)\\sim\\operatorname{Paths}(K,K(x))",
+            "fallback": "Single-time marginals alone would leave temporal correlations unknown."
+          },
+          {
+            "title": "Change the center",
+            "detail": "For each forced successor pair, expand the squared deviation around its own mean before averaging over that pair.",
+            "math": "\\mathbb E[(Z-a)^2]=\\operatorname{Var}(Z)+(\\mathbb EZ-a)^2",
+            "fallback": "Bounded discounted reward makes both moments integrable."
+          },
+          {
+            "title": "Specialize the action law",
+            "detail": "The printed right side R omits the expected action variance. A point mass gives zero conditional action variance.",
+            "math": "R=\\gamma^2(v+KU),\\qquad U=R+\\gamma^2 Pd",
+            "fallback": "For randomized actions R is always a lower bound."
+          }
+        ],
+        "boundary": "The correction concerns stationary randomization. Optimality is unnecessary. The companion chain gives a strict counterexample to the unrestricted reading."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Stationary policies and Bellman consistency",
+          "pages": "printed p. 4 / PDF p. 16",
+          "pdf_page": 16,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=16"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Weighted deviations",
+          "pages": "printed p. 30 / PDF p. 42",
+          "pdf_page": 42,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=42"
+        }
+      ]
+    },
+    {
+      "slug": "rl-variance-chain",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section 2.4.1, counterexample to the randomized reading of Equation (2.1)",
+        "pages": "printed p. 29 / PDF p. 41",
+        "pdf_page": 41,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=41"
+      },
+      "notation": [
+        {
+          "term": "S, A",
+          "meaning": "States zero, one and two. Actions false and true."
+        },
+        {
+          "term": "G",
+          "meaning": "Discounted return starting with action false at state zero."
+        },
+        {
+          "term": "U, R",
+          "meaning": "Actual return variance and the two terms in the printed recursion added together."
+        },
+        {
+          "term": "d",
+          "meaning": "Variance over actions at a given state."
+        }
+      ],
+      "algorithm": {
+        "title": "Construct a single random decision",
+        "kind": "Policy counterexample",
+        "steps": [
+          {
+            "title": "Fix the state path",
+            "detail": "Both actions lead to the same successor at every state. State two is absorbing.",
+            "math": "0\\to1\\to2\\to2\\to\\cdots",
+            "fallback": "There is no transition uncertainty."
+          },
+          {
+            "title": "Flip one fair coin",
+            "detail": "The policy chooses false at states zero and two. The unique visit to state one draws a fair action.",
+            "math": "\\pi(\\mathrm{true}\\mid 1)=1/2",
+            "fallback": "The forced initial action has probability one."
+          },
+          {
+            "title": "Pay once",
+            "detail": "Only action true at state one pays one. The first and all subsequent rewards outside state one vanish.",
+            "math": "G=\\tfrac12\\mathbf 1\\{A_1=\\mathrm{true}\\}",
+            "fallback": "The sole possible payment is discounted once."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.DiscountedRL.chain_results"
+      ],
+      "source_theorems": [
+        {
+          "label": "A strict failure of Equation (2.1)",
+          "pages": "printed 29 / PDF 41",
+          "pdf_page": 41,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=41",
+          "math": "\\begin{gathered}Q(0,0)=1/4,\\\\ R(0,0)=0,\\\\ U(0,0)=1/16.\\end{gathered}",
+          "fallback": "The printed right side and the actual trajectory variance differ.",
+          "plain": "The printed right side and the actual trajectory variance differ.",
+          "relationship": "Apply stationary consistency and the corrected variance identity at all three states.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Three states, Boolean actions, discount one half and deterministic rewards. Only the middle state uses a randomized policy.",
+            "assumptions": "A stationary random action at state one, with deterministic rewards and transitions.",
+            "parameters": "Three states and discount one half.",
+            "guarantee": "The printed right side and the actual trajectory variance differ.",
+            "evaluation": "Discounted returns from forced state-action pairs."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The proof fixes the Boolean action false, written as zero."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Compute both sides at the same starting pair",
+        "intro": "Hold the model, policy, rewards and discount fixed. The two possible returns are zero and one half.",
+        "steps": [
+          {
+            "title": "Compute the mean",
+            "detail": "The fair action yields the positive return with probability one half.",
+            "math": "\\mathbb E G=(0+1/2)/2=1/4",
+            "fallback": "This is the action value of the starting pair."
+          },
+          {
+            "title": "Compute the variance",
+            "detail": "Subtract the squared mean from the mean square.",
+            "math": "U=\\tfrac18-\\tfrac1{16}=\\tfrac1{16}",
+            "fallback": "Either return is a quarter away from its mean."
+          },
+          {
+            "title": "Evaluate the printed expression",
+            "detail": "The next state has no variation. Once the action there is fixed, every remaining reward is known.",
+            "math": "R=(1/2)^2(0+0)=0",
+            "fallback": "Both terms vanish on the very same initial pair."
+          }
+        ],
+        "takeaway": "Specifying the next state leaves one fair action unresolved.",
+        "boundary": "The deterministic equation remains valid when every action choice is fixed."
+      },
+      "proof_bridge": {
+        "title": "Locate the missing one sixteenth",
+        "summary": "The proof evaluates the infinite return and variance equations from the absorbing state backwards.",
+        "steps": [
+          {
+            "title": "Start at the absorbing state",
+            "detail": "Every future reward there is zero. The discounted equations force both moments to vanish.",
+            "math": "Q(2,\\mathrm{false})=U(2,\\mathrm{false})=0",
+            "fallback": "A fixed action in state one then leaves no future randomness."
+          },
+          {
+            "title": "Compare the two actions",
+            "detail": "Their values in state one are zero and one. The state value is one half.",
+            "math": "d(1)=\\tfrac12-(1/2)^2=1/4",
+            "fallback": "This is the spread before an action is selected."
+          },
+          {
+            "title": "Return to the initial pair",
+            "detail": "The next state is one with probability one. Multiply its action variance by the squared discount.",
+            "math": "U-R=\\gamma^2 d(1)=\\tfrac1{16}",
+            "fallback": "The corrected stationary recursion agrees with the direct computation."
+          }
+        ],
+        "boundary": "The policy definition on printed pages 4–5 allows randomization. The example tests that interpretation of the phrase any policy."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Policy definitions",
+          "pages": "printed p. 4 / PDF p. 16",
+          "pdf_page": 16,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=16"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Stationary consistency",
+          "pages": "printed p. 5 / PDF p. 17",
+          "pdf_page": 17,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=17"
+        }
+      ]
+    },
+    {
+      "slug": "rl-weighted-deviations",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section 2.4.1, Lemma 2.12 and the preceding return variance bound",
+        "pages": "printed p. 29 / PDF p. 41",
+        "pdf_page": 41,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=41"
+      },
+      "notation": [
+        {
+          "term": "K, B",
+          "meaning": "The transition on pairs under the policy and the effective horizon B equal to one over one minus the discount."
+        },
+        {
+          "term": "v",
+          "meaning": "Variance of the next state value in each transition row."
+        },
+        {
+          "term": "U, F",
+          "meaning": "Return variance from the forced current pair and variance with the clock restarted at the next random pair."
+        },
+        {
+          "term": "w",
+          "meaning": "Discounted sum of local standard deviations starting at each pair."
+        }
+      ],
+      "algorithm": {
+        "title": "Propagate the local deviations",
+        "kind": "Weighted deviations",
+        "steps": [
+          {
+            "title": "Find the local input",
+            "detail": "For each current pair, compute the variance of the next state value. Take square roots separately in each row.",
+            "math": "v=P(V^2)-(PV)^2",
+            "fallback": "The square is taken before or after averaging as indicated."
+          },
+          {
+            "title": "Solve the discounted equation",
+            "detail": "Starting with the local standard deviation, add the discounted expected sum from the next pair.",
+            "math": "w=\\sqrt v+\\gamma Kw",
+            "fallback": "The solution is unique because the discount is below one."
+          },
+          {
+            "title": "Control the largest coordinate",
+            "detail": "The return variance limits how much uncertainty can accumulate along a trajectory.",
+            "math": "\\|w\\|_\\infty\\le\\sqrt{2B^3}",
+            "fallback": "Bounding each standard deviation by B separately would give B squared."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.DiscountedRL.tail_range",
+        "BanditRLProof.DiscountedRL.tail_lower",
+        "BanditRLProof.DiscountedRL.average_square",
+        "BanditRLProof.DiscountedRL.weighted_square",
+        "BanditRLProof.DiscountedRL.spread_results"
+      ],
+      "source_theorems": [
+        {
+          "label": "Bound the variance after one step",
+          "pages": "printed 29 / PDF 41",
+          "pdf_page": 41,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=41",
+          "math": "0\\le F\\le B^2",
+          "fallback": "A restarted return and its mean both lie in the same bounded interval.",
+          "plain": "A restarted return and its mean both lie in the same bounded interval.",
+          "relationship": "Bound their distance by the interval length before integrating its square.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite state-action tables and a stationary Markov policy. Each reward is fixed by the current pair and lies in [0,1]. The discount is in [0,1).",
+            "assumptions": "Bounded deterministic reward.",
+            "parameters": "Every forced initial pair.",
+            "guarantee": "A restarted return and its mean both lie in the same bounded interval.",
+            "evaluation": "Discounted returns from forced state-action pairs."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The next pair is drawn from the transition law."
+          }
+        },
+        {
+          "label": "A one-sided recursion",
+          "pages": "printed 29 / PDF 41",
+          "pdf_page": 41,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=41",
+          "math": "v+\\gamma^2KF\\le F",
+          "fallback": "The tail variance can only be larger when the action choice contributes uncertainty.",
+          "plain": "The tail variance can only be larger when the action choice contributes uncertainty.",
+          "relationship": "Apply the shared decomposition and discard the nonnegative action term.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite state-action tables and a stationary Markov policy. Each reward is fixed by the current pair and lies in [0,1]. The discount is in [0,1).",
+            "assumptions": "Stationary randomized policy.",
+            "parameters": "All transition rows.",
+            "guarantee": "The tail variance can only be larger when the action choice contributes uncertainty.",
+            "evaluation": "Discounted returns from forced state-action pairs."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The estimate includes zero discount."
+          }
+        },
+        {
+          "label": "One-step Jensen inequality",
+          "pages": "printed 30 / PDF 42",
+          "pdf_page": 42,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=42",
+          "math": "(\\mathbb E W)^2\\le\\mathbb E W^2",
+          "fallback": "Averaging before squaring cannot increase the second moment.",
+          "plain": "Averaging before squaring cannot increase the second moment.",
+          "relationship": "Expand the centered square under a probability row.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite state-action tables and a stationary Markov policy. Each reward is fixed by the current pair and lies in [0,1]. The discount is in [0,1).",
+            "assumptions": "Finite probability space.",
+            "parameters": "Any real table.",
+            "guarantee": "Averaging before squaring cannot increase the second moment.",
+            "evaluation": "Discounted returns from forced state-action pairs."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The table can have either sign."
+          }
+        },
+        {
+          "label": "Compare scaled squares",
+          "pages": "printed 30 / PDF 42",
+          "pdf_page": 42,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=42",
+          "math": "\\|w\\|_\\infty\\le\\sqrt{2/(1-\\gamma)^3}",
+          "fallback": "A common upper solution controls the norm of the weighted sum.",
+          "plain": "A common upper solution controls the norm of the weighted sum.",
+          "relationship": "Use the one-step square estimate and discounted comparison.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite state-action tables and a stationary Markov policy. Each reward is fixed by the current pair and lies in [0,1]. The discount is in [0,1).",
+            "assumptions": "Nonnegative local variance and a bounded supersolution for the squared discount.",
+            "parameters": "A stochastic kernel and discount below one.",
+            "guarantee": "A common upper solution controls the norm of the weighted sum.",
+            "evaluation": "Discounted returns from forced state-action pairs."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The formal conclusion is the resulting norm bound."
+          }
+        },
+        {
+          "label": "Lemma 2.12 · Weighted deviations",
+          "pages": "printed 29 / PDF 41",
+          "pdf_page": 41,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=41",
+          "math": "\\begin{gathered}\\|U\\|_\\infty\\le\\gamma^2 B^2,\\\\ \\|(I-\\gamma K)^{-1}\\sqrt v\\|_\\infty\\le\\sqrt{2 B^3}.\\end{gathered}",
+          "fallback": "Both bounds hold simultaneously for the same stationary policy.",
+          "plain": "Both bounds hold simultaneously for the same stationary policy.",
+          "relationship": "Apply the square comparison to the solution of the discounted linear system.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Finite state-action tables and a stationary Markov policy. Each reward is fixed by the current pair and lies in [0,1]. The discount is in [0,1).",
+            "assumptions": "Finite discrete tables with stationary randomized actions.",
+            "parameters": "Discount in [0,1), including zero.",
+            "guarantee": "Both bounds hold simultaneously for the same stationary policy.",
+            "evaluation": "Discounted returns from forced state-action pairs."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The package also exposes the three intermediate tail inequalities."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two equally likely successors",
+        "intro": "There is one action. The next state is a fresh fair bit from either state. The immediate reward equals the current bit.",
+        "steps": [
+          {
+            "title": "Subtract the state values",
+            "detail": "Both states have the same continuation. Only the current reward differs.",
+            "math": "V(1)-V(0)=1",
+            "fallback": "This difference holds at every discount."
+          },
+          {
+            "title": "Compute the local variance",
+            "detail": "The two possible successors differ in value by one and are equally likely.",
+            "math": "v(x)=1/4,\\quad\\sqrt{v(x)}=1/2",
+            "fallback": "Every row has the same standard deviation."
+          },
+          {
+            "title": "Sum the constant deviations",
+            "detail": "A stochastic row preserves a constant. Solve the scalar discounted equation.",
+            "math": "w(x)=\\frac{1}{2(1-\\gamma)}",
+            "fallback": "At discount one half the exact answer is one."
+          }
+        ],
+        "takeaway": "At zero discount the current return is fixed but the local standard deviation is still one half.",
+        "boundary": "Dividing the current variance by the squared discount would lose the zero-discount case. F is defined directly from the successor law."
+      },
+      "proof_bridge": {
+        "title": "Compare two tables of squares",
+        "summary": "The printed proof uses two discounted inverses. This proof applies Jensen to one transition at a time and uses a comparison inequality that survives randomized actions.",
+        "steps": [
+          {
+            "title": "Bound the remaining return",
+            "detail": "A full return lies in the interval from zero to B. The next-pair variance bounds the local variance plus the expected continuation variance.",
+            "math": "v+\\gamma^2 KF\\le F\\le B^2",
+            "fallback": "Dropping the nonnegative action variance gives the first inequality."
+          },
+          {
+            "title": "Square the equation for w",
+            "detail": "Set p equal to the scaled square. Use the square of a mean being at most the mean square and complete the square in the cross term.",
+            "math": "p=(1-\\gamma)w^2\\le v+\\gamma Kp",
+            "fallback": "The one-step expectation is taken under the same policy."
+          },
+          {
+            "title": "Construct an upper solution",
+            "detail": "For q equal to B squared plus the discounted tail variance, the Bellman residual dominates v. Discounted comparison gives the claim.",
+            "math": "q=B^2+\\gamma F,\\qquad p\\le q\\le2B^2",
+            "fallback": "Divide by one minus the discount and take square roots."
+          }
+        ],
+        "boundary": "The argument uses only the lower bound from the corrected variance recursion. The policy need not be deterministic or optimal."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Proof of the weighted deviation estimate",
+          "pages": "printed p. 30 / PDF p. 42",
+          "pdf_page": 42,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=42"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Stationary transition matrix",
+          "pages": "printed p. 5 / PDF p. 17",
+          "pdf_page": 17,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=17"
+        }
+      ]
     }
   ]
 }

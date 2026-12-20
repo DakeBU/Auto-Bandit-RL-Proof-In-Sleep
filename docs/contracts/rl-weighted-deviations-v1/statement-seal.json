@@ -1,0 +1,49 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 2.4.1, Lemma 2.12 and the preceding return variance bound, printed p. 29 / PDF p. 41",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=41"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Finite state and action sets with deterministic rewards in [0,1] and discount in [0,1).",
+    "A stationary Markov policy. The return starts at a forced pair and uses the infinite trajectory law."
+  ],
+  "representation": [
+    "Measurable singletons and decidable equality implement finite kernels and matrices.",
+    "The restarted variance is defined directly at the next pair, so the proof also covers zero discount. It uses the valid inequality for randomized policies."
+  ],
+  "signatures": {
+    "BanditRLProof.DiscountedRL.tail_range": {
+      "header": "theorem tail_range (hr : ∀ x, r x ∈ Set.Icc 0 1) (hγ : 0 ≤ γ) (hlt : γ < 1) (x : S × A) :\n    tailSpread P π r γ x ∈ Set.Icc 0 ((1-γ)⁻¹ ^ 2)",
+      "sha256": "021e7a473b17925521416854ce92f4f155b20e5743cf346a44c2ca01ab5d0c5d"
+    },
+    "BanditRLProof.DiscountedRL.tail_lower": {
+      "header": "theorem tail_lower (hr : ∀ x, r x ∈ Set.Icc 0 1) (hγ : 0 ≤ γ) (hlt : γ < 1) (x : S × A) :\n    rowVariance P (stateValue P π r γ) x +\n      γ^2 * (∫ y, tailSpread P π r γ y ∂transition P π x) ≤ tailSpread P π r γ x",
+      "sha256": "953452dde37198ba59ca812c63c01d4ca0335d4ef882aef0493c8ab38626eaea"
+    },
+    "BanditRLProof.DiscountedRL.average_square": {
+      "header": "theorem average_square (ν : Measure X) [IsProbabilityMeasure ν] (w : X → ℝ) :\n    (∫ y, w y ∂ν)^2 ≤ ∫ y, (w y)^2 ∂ν",
+      "sha256": "0b1d2e1dfe4d7dc3bb4cd6418435a22e105670426e9737b5dd2c7f3a64d1aeb5"
+    },
+    "BanditRLProof.DiscountedRL.weighted_square": {
+      "header": "theorem weighted_square (K : Kernel X X) [IsMarkovKernel K] {γ : ℝ}\n    (hγ : 0 ≤ γ) (hlt : γ < 1) (v U w : X → ℝ)\n    (hv : ∀ x, 0 ≤ v x) (hb : ∀ x, U x ≤ (1-γ)⁻¹ ^ 2)\n    (hu : ∀ x, v x + γ^2 * (∫ y, U y ∂K x) ≤ U x)\n    (hw : ∀ x, w x = Real.sqrt (v x) + γ * ∫ y, w y ∂K x) :\n    ‖w‖ ≤ Real.sqrt (2 / (1-γ)^3)",
+      "sha256": "0bd22e5359489dfbc39848af885167593e0f6f3d10739e2d3d8c3a5bdf5ddecf"
+    },
+    "BanditRLProof.DiscountedRL.spread_results": {
+      "header": "theorem spread_results :\n  (∀ x, r x ∈ Set.Icc 0 1) → 0 ≤ γ → γ < 1 →\n  (∀ x, tailSpread P π r γ x ∈ Set.Icc 0 ((1-γ)⁻¹ ^ 2)) ∧\n  (∀ x, returnVariance P π r γ x = γ^2 * tailSpread P π r γ x) ∧\n  (∀ x, rowVariance P (stateValue P π r γ) x +\n    γ^2 * (∫ y, tailSpread P π r γ y ∂transition P π x) ≤ tailSpread P π r γ x) ∧\n  ‖returnVariance P π r γ‖ ≤ γ^2 / (1-γ)^2 ∧\n  ‖(1 - γ • policyMatrix P π)⁻¹ *ᵥ\n    (fun x => Real.sqrt (rowVariance P (stateValue P π r γ) x))‖ ≤ Real.sqrt (2 / (1-γ)^3)",
+      "sha256": "be750f9d1821362ded99f44f71cd1f987d25edac736eb3454c6d6eae1e90c13f"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/WeightedDeviations.lean": "3f06a5427dd08f76a34d56666cf4b5728550d59c1aadbf0d96d7553d13031d5e"
+  },
+  "blind_packet_sha256": "00c78815abf56231c8ce42931efa915760e9444055541de62f21e451092b3110",
+  "packet_digests": [
+    "00c78815abf56231c8ce42931efa915760e9444055541de62f21e451092b3110"
+  ],
+  "reviewed_statement": "def spreadTarget : Prop :=\n  (∀ x, r x ∈ Set.Icc 0 1) → 0 ≤ γ → γ < 1 →\n  (∀ x, tailSpread P π r γ x ∈ Set.Icc 0 ((1-γ)⁻¹ ^ 2)) ∧\n  (∀ x, returnVariance P π r γ x = γ^2 * tailSpread P π r γ x) ∧\n  (∀ x, rowVariance P (stateValue P π r γ) x +\n    γ^2 * (∫ y, tailSpread P π r γ y ∂transition P π x) ≤ tailSpread P π r γ x) ∧\n  ‖returnVariance P π r γ‖ ≤ γ^2 / (1-γ)^2 ∧\n  ‖(1 - γ • policyMatrix P π)⁻¹ *ᵥ\n    (fun x => Real.sqrt (rowVariance P (stateValue P π r γ) x))‖ ≤ Real.sqrt (2 / (1-γ)^3)",
+  "correspondence": "Reconstruct the sealed conjunctions with the exported declarations. The corrected identity, its finite counterexample and the weighted deviation estimate have separate frozen statements and reviews."
+}
