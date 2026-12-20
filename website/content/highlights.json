@@ -12252,6 +12252,165 @@
         "BanditRLProof.DiscountedRL.sign_budget",
         "BanditRLProof.DiscountedRL.transfer_results"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.optimal_pair",
+      "title": "Optimality after a forced action",
+      "chapter": "rl-component-bounds",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A state-optimal selector also attains every optimal action value.",
+      "math": "V_P^f=V_P^\\star\\ \\Longrightarrow\\ Q_P^f=Q_P^\\star",
+      "intuition": "Substitute the optimal continuation value in the Bellman equation.",
+      "why": "Evaluate one signed error vector under two policies. The true optimizer gives the upper bound on the difference of optimal action values. The optimizer of the second model gives the lower bound.",
+      "position": "Optimality after a forced action",
+      "proof_idea": "Substitute the optimal continuation value in the Bellman equation.",
+      "lean_notes": "The initial action is fixed before following f.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.candidate_exists",
+        "BanditRLProof.DiscountedRL.stationary_consistency"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.shift_step",
+      "title": "One propagation step",
+      "chapter": "rl-component-bounds",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The propagated error satisfies a linear Bellman equation.",
+      "math": "w_h=\\gamma u+\\gamma M_hw_h",
+      "intuition": "Apply the fixed-point identity to the signed input.",
+      "why": "Evaluate one signed error vector under two policies. The true optimizer gives the upper bound on the difference of optimal action values. The optimizer of the second model gives the lower bound.",
+      "position": "One propagation step",
+      "proof_idea": "Apply the fixed-point identity to the signed input.",
+      "lean_notes": "The propagation matrix uses the second kernel.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.propagatedShift",
+        "BanditRLProof.DiscountedRL.fixedPoint_iff_resolvent",
+        "BanditRLProof.DiscountedRL.policyMatrix_stochastic"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.component_bounds",
+      "title": "Lemma 2.5 · Two-sided comparison",
+      "chapter": "rl-component-bounds",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "Both bounds hold pointwise for any two optimal selectors.",
+      "math": "w_g\\le Q_P^\\star-Q_H^\\star\\le w_f",
+      "intuition": "Compare f in both models, then propagate the one-step inequality under g.",
+      "why": "Evaluate one signed error vector under two policies. The true optimizer gives the upper bound on the difference of optimal action values. The optimizer of the second model gives the lower bound.",
+      "position": "Lemma 2.5 · Two-sided comparison",
+      "proof_idea": "Compare f in both models, then propagate the one-step inequality under g.",
+      "lean_notes": "The second kernel can be any realized empirical model.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.optimal_pair",
+        "BanditRLProof.DiscountedRL.shift_step",
+        "BanditRLProof.DiscountedRL.simulation",
+        "BanditRLProof.DiscountedRL.policy_order",
+        "BanditRLProof.DiscountedRL.policy_gap"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.direction_event",
+      "title": "One bounded direction",
+      "chapter": "rl-directional-planning",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "All rows have absolute error at most D on a single event for one fixed statistic.",
+      "math": "\\Pr(E)\\ge1-2m e^{-ND^2/2}",
+      "intuition": "Apply the one-sided bound to both signs and take the finite union.",
+      "why": "Estimating the optimal action values only requires concentration along one fixed state value function. Two tails per row cover the errors in both optimal tables and the evaluation of a true optimizer in the sampled model.",
+      "position": "One bounded direction",
+      "proof_idea": "Apply the one-sided bound to both signs and take the finite union.",
+      "lean_notes": "The function is fixed before taking the event.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.upper_average",
+        "BanditRLProof.DiscountedRL.row_average",
+        "BanditRLProof.DiscountedRL.sampledKernel"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.direction_budget",
+      "title": "Pay for two tails per row",
+      "chapter": "rl-directional-planning",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The failure budget is exactly δ after substituting D.",
+      "math": "D=\\sqrt{2\\log(2m/\\delta)/N}",
+      "intuition": "Square the threshold and cancel the exponential against the logarithm.",
+      "why": "Estimating the optimal action values only requires concentration along one fixed state value function. Two tails per row cover the errors in both optimal tables and the evaluation of a true optimizer in the sampled model.",
+      "position": "Pay for two tails per row",
+      "proof_idea": "Square the threshold and cancel the exponential against the logarithm.",
+      "lean_notes": "The actual failure probability may be smaller.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.optimal_scaled",
+      "title": "Normalize the true value",
+      "chapter": "rl-directional-planning",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The scaled optimum is a bounded statistic.",
+      "math": "|(1-\\gamma)V_P^\\star(s)|\\le1",
+      "intuition": "Use a stationary maximizer and the discounted return bounds.",
+      "why": "Estimating the optimal action values only requires concentration along one fixed state value function. Two tails per row cover the errors in both optimal tables and the evaluation of a true optimizer in the sampled model.",
+      "position": "Normalize the true value",
+      "proof_idea": "Use a stationary maximizer and the discounted return bounds.",
+      "lean_notes": "The argument does not condition on the empirical model.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.optimal_rule",
+        "BanditRLProof.DiscountedRL.actionValue_bounds",
+        "BanditRLProof.DiscountedRL.deterministic_consistency"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.propagated_bound",
+      "title": "Propagate one signed input",
+      "chapter": "rl-directional-planning",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The same error bound holds for either selector.",
+      "math": "\\|w_h\\|_\\infty\\le\\gamma D/(1-\\gamma)^2",
+      "intuition": "Apply the inverse bound to a fixed policy matrix before comparing coordinates.",
+      "why": "Estimating the optimal action values only requires concentration along one fixed state value function. Two tails per row cover the errors in both optimal tables and the evaluation of a true optimizer in the sampled model.",
+      "position": "Propagate one signed input",
+      "proof_idea": "Apply the inverse bound to a fixed policy matrix before comparing coordinates.",
+      "lean_notes": "No entrywise maximum of two inverse matrices is needed.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.resolvent_bound",
+        "BanditRLProof.DiscountedRL.propagatedShift"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.crude_results",
+      "title": "Proposition 2.4 · Two estimates",
+      "chapter": "rl-directional-planning",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "closest-source",
+      "plain": "Both estimates hold with probability at least one minus δ, simultaneously for every true optimal selector f.",
+      "math": "\\begin{gathered}\\|Q_P^\\star-Q_H^\\star\\|_\\infty\\le\\Delta,\\\\\\|Q_P^\\star-Q_H^f\\|_\\infty\\le\\Delta.\\end{gathered}",
+      "intuition": "Use the component bounds for the optimal tables and the simulation identity for fixed-policy evaluation.",
+      "why": "Estimating the optimal action values only requires concentration along one fixed state value function. Two tails per row cover the errors in both optimal tables and the evaluation of a true optimizer in the sampled model.",
+      "position": "Proposition 2.4 · Two estimates",
+      "proof_idea": "Use the component bounds for the optimal tables and the simulation identity for fixed-policy evaluation.",
+      "lean_notes": "The second term evaluates f under H.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.direction_event",
+        "BanditRLProof.DiscountedRL.direction_budget",
+        "BanditRLProof.DiscountedRL.optimal_scaled",
+        "BanditRLProof.DiscountedRL.propagated_bound",
+        "BanditRLProof.DiscountedRL.component_bounds",
+        "BanditRLProof.DiscountedRL.simulation"
+      ]
     }
   ]
 }

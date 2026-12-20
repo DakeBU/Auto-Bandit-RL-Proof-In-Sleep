@@ -1,0 +1,177 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-COMPONENT-BOUNDS-20261221",
+  "route": "reinforcement-learning/chapter-2/component-bounds",
+  "frontier_cell": "rl-component-bounds",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 2.2, Lemma 2.5, printed p. 25 / PDF p. 37",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=37"
+  },
+  "target": "Prove both componentwise bounds of Lemma 2.5 for arbitrary choices of the two deterministic stationary optimizers.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/ComponentBounds.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.DiscountedRL.optimal_pair",
+    "BanditRLProof.DiscountedRL.shift_step",
+    "BanditRLProof.DiscountedRL.component_bounds"
+  ],
+  "source_assumptions": [
+    "Finite discrete state and nonempty action sets. Common deterministic reward in [0,1] and discount in [0,1).",
+    "Two deterministic stationary selectors, each optimal in its respective model. Any tie choice is allowed."
+  ],
+  "representation": [
+    "Measurable singletons and decidable equality support kernels and finite matrices. Any second kernel includes the empirical realization.",
+    "State optimality suffices by optimal_pair. The optimal tables retain the suprema over history policies."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "ModelTransfer.simulation, PlanningImprovement.policy_order, fixed_policy_step, policy_gap, stationary_consistency and the discounted resolvent identity."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.DiscountedRL.simulation",
+      "BanditRLProof.DiscountedRL.policy_gap",
+      "BanditRLProof.DiscountedRL.fixed_policy_step",
+      "BanditRLProof.DiscountedRL.policy_order",
+      "BanditRLProof.DiscountedRL.fixedPoint_iff_resolvent",
+      "BanditRLProof.DiscountedRL.rowShift"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.DiscountedRL.propagatedShift",
+      "BanditRLProof.DiscountedRL.optimal_pair",
+      "BanditRLProof.DiscountedRL.shift_step",
+      "BanditRLProof.DiscountedRL.component_bounds"
+    ],
+    "known_consumers": [
+      "BanditRLProof.DiscountedRL.crude_results",
+      "Tests.CompareCanary.strict_bounds"
+    ],
+    "planned_consumers": [
+      "Variance-sensitive propagation for the optimal value table."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Use the existing simulation identity for the upper side and policy_order for the lower side."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-component-bounds",
+    "blind_decoder": "Independent neutral_b recovered the two selector orientations, the common true value vector and the zero-discount case. Packet SHA256 values f4ef126d5f0ec2478444df90563ed876b5825477b008e58065c6b7e41962766d",
+    "source_reviewer": "Independent rl_source checked p. 25 and optimality on p. 6, including the equivalence of state optimality and joint optimality under stationarity.",
+    "remaining_semantic_delta": "Measurable singletons and decidable equality support kernels and finite matrices. Any second kernel includes the empirical realization. State optimality suffices by optimal_pair. The optimal tables retain the suprema over history policies."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The propagation operator and the forced-action values use the same finite kernel semantics.",
+    "focus_targets": [
+      "BanditRLProof.DiscountedRL.optimal_pair",
+      "BanditRLProof.DiscountedRL.shift_step",
+      "BanditRLProof.DiscountedRL.component_bounds"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Which optimal policy gives each side of the error bound?",
+    "banditrlwiki": "no-change-with-reason: finite Bandit model unaffected.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "Pointwise inequalities for deterministic stationary optimal selectors. No statistical premise or probability guarantee.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.ComponentBounds",
+      "python -B -m unittest tools.test_book_registry",
+      "Two states and two actions with opposite optimal selectors give the strict ordering zero, one half, one at the same forced initial pair."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/ComponentBounds.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-component-bounds:f4ef126d5f0ec2478444df90563ed876b5825477b008e58065c6b7e41962766d"
+      ],
+      "expected_information_gain": "Prove both componentwise bounds of Lemma 2.5 for arbitrary choices of the two deterministic stationary optimizers.",
+      "shared_verified_context_digest": "f4ef126d5f0ec2478444df90563ed876b5825477b008e58065c6b7e41962766d"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Express the difference between evaluating the true optimizer in the two models via the simulation identity.",
+      "selection_reason": "Use the existing simulation identity for the upper side and policy_order for the lower side."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 3,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Lemma 2.5 upper bound",
+        "Lemma 2.5 lower bound"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.DiscountedRL.optimal_pair",
+        "BanditRLProof.DiscountedRL.shift_step",
+        "BanditRLProof.DiscountedRL.component_bounds"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

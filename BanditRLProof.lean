@@ -847,3 +847,5 @@ import BanditRLProof.RL.PerformanceDifference
 import BanditRLProof.RL.ModelTransfer
 import BanditRLProof.RL.EmpiricalDeviation
 import BanditRLProof.RL.GenerativeSampling
+import BanditRLProof.RL.ComponentBounds
+import BanditRLProof.RL.DirectionalPlanning

@@ -17657,6 +17657,452 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=202"
         }
       ]
+    },
+    {
+      "slug": "rl-component-bounds",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section 2.2, Lemma 2.5",
+        "pages": "printed p. 25 / PDF p. 37",
+        "pdf_page": 37,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=37"
+      },
+      "notation": [
+        {
+          "term": "P, H",
+          "meaning": "True transition kernel and a second model, such as one fitted to data."
+        },
+        {
+          "term": "f, g",
+          "meaning": "Deterministic stationary optimizers of P and H respectively."
+        },
+        {
+          "term": "Q, V",
+          "meaning": "Optimal action values after a forced pair and optimal state values when marked with a star."
+        },
+        {
+          "term": "Mₕ",
+          "meaning": "Transition matrix on state-action pairs under H followed by selector h."
+        }
+      ],
+      "algorithm": {
+        "title": "Compare two optimal tables",
+        "kind": "Optimal control",
+        "steps": [
+          {
+            "title": "Choose a single value function",
+            "detail": "Score both successor laws using the true optimal state values. The difference is indexed by the current pair.",
+            "math": "u=(P-H)V_P^\\star",
+            "fallback": "Keep the order P minus H throughout."
+          },
+          {
+            "title": "Propagate in the second model",
+            "detail": "Follow selector h after each transition under H. Repeat with each optimizer.",
+            "math": "w_h=\\gamma(I-\\gamma M_h)^{-1}u",
+            "fallback": "The signed input u stays fixed."
+          },
+          {
+            "title": "Read the inequalities by coordinate",
+            "detail": "The same two policies bound the difference at every initial pair.",
+            "math": "w_g\\le Q_P^\\star-Q_H^\\star\\le w_f",
+            "fallback": "A common optimizer makes the two bounds coincide."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.DiscountedRL.optimal_pair",
+        "BanditRLProof.DiscountedRL.shift_step",
+        "BanditRLProof.DiscountedRL.component_bounds"
+      ],
+      "source_theorems": [
+        {
+          "label": "Optimality after a forced action",
+          "pages": "printed 25 / PDF 37",
+          "pdf_page": 37,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=37",
+          "math": "V_P^f=V_P^\\star\\ \\Longrightarrow\\ Q_P^f=Q_P^\\star",
+          "fallback": "A state-optimal selector also attains every optimal action value.",
+          "plain": "A state-optimal selector also attains every optimal action value.",
+          "relationship": "Substitute the optimal continuation value in the Bellman equation.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Two finite transition kernels share the same deterministic rewards in [0,1] and the same discount in [0,1). The action set is nonempty.",
+            "assumptions": "State optimality at every state.",
+            "parameters": "Deterministic stationary selector.",
+            "guarantee": "A state-optimal selector also attains every optimal action value.",
+            "evaluation": "Discounted returns from forced state-action pairs."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The initial action is fixed before following f."
+          }
+        },
+        {
+          "label": "One propagation step",
+          "pages": "printed 25 / PDF 37",
+          "pdf_page": 37,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=37",
+          "math": "w_h=\\gamma u+\\gamma M_hw_h",
+          "fallback": "The propagated error satisfies a linear Bellman equation.",
+          "plain": "The propagated error satisfies a linear Bellman equation.",
+          "relationship": "Apply the fixed-point identity to the signed input.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Two finite transition kernels share the same deterministic rewards in [0,1] and the same discount in [0,1). The action set is nonempty.",
+            "assumptions": "Any real state table and selector.",
+            "parameters": "Discount strictly below one.",
+            "guarantee": "The propagated error satisfies a linear Bellman equation.",
+            "evaluation": "Discounted returns from forced state-action pairs."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The propagation matrix uses the second kernel."
+          }
+        },
+        {
+          "label": "Lemma 2.5 · Two-sided comparison",
+          "pages": "printed 25 / PDF 37",
+          "pdf_page": 37,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=37",
+          "math": "w_g\\le Q_P^\\star-Q_H^\\star\\le w_f",
+          "fallback": "Both bounds hold pointwise for any two optimal selectors.",
+          "plain": "Both bounds hold pointwise for any two optimal selectors.",
+          "relationship": "Compare f in both models, then propagate the one-step inequality under g.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Two finite transition kernels share the same deterministic rewards in [0,1] and the same discount in [0,1). The action set is nonempty.",
+            "assumptions": "Each rule attains its own optimal state values.",
+            "parameters": "Finite tables with a common reward and discount.",
+            "guarantee": "Both bounds hold pointwise for any two optimal selectors.",
+            "evaluation": "Discounted returns from forced state-action pairs."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The second kernel can be any realized empirical model."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Opposite actions reach the same rewarding state",
+        "intro": "States and actions are zero and one. The current state is the reward. The discount is one half. In P the next state equals the action. In H the next state is one minus the action.",
+        "steps": [
+          {
+            "title": "Pick the better action",
+            "detail": "The true optimizer always chooses one. The optimizer in H always chooses zero. Both reach state one on the next step.",
+            "math": "V_P^\\star=V_H^\\star=(1,2)",
+            "fallback": "The values agree even though the policies disagree."
+          },
+          {
+            "title": "Force action one at state zero",
+            "detail": "In P the next state is one. In H it is zero. The immediate reward is zero in both models.",
+            "math": "Q_P^\\star(0,1)=1,\\quad Q_H^\\star(0,1)=1/2",
+            "fallback": "The signed difference is positive."
+          },
+          {
+            "title": "Check both sides",
+            "detail": "Action one gives a local shift of one and action zero a shift of minus one. After the forced step the selected action determines every later shift.",
+            "math": "w_g(0,1)=0<1/2<1=w_f(0,1)",
+            "fallback": "Swapping the policies reverses a strict inequality."
+          }
+        ],
+        "takeaway": "Identical optimal state values can hide different action values.",
+        "boundary": "When the discount vanishes, the initial reward is the whole action value and both propagated shifts vanish."
+      },
+      "proof_bridge": {
+        "title": "Keep track of the action chosen after the first step",
+        "summary": "Write the upper bound as a fixed-policy comparison. The lower bound also has to account for the cost of using the second optimizer in the first model.",
+        "steps": [
+          {
+            "title": "Use f twice",
+            "detail": "The second optimizer can only improve the second table compared with following f.",
+            "math": "Q_P^\\star-Q_H^\\star\\le Q_P^f-Q_H^f=w_f",
+            "fallback": "The last equality is the simulation identity."
+          },
+          {
+            "title": "Evaluate the true table at g",
+            "detail": "Choosing g in the true model can leave a nonnegative gap at the next state.",
+            "math": "Q_P^\\star(s,g(s))\\le V_P^\\star(s)",
+            "fallback": "Replacing the chosen action value by the maximum lowers the residual."
+          },
+          {
+            "title": "Carry the inequality forward",
+            "detail": "With D the difference of optimal tables, the one-step residual is at least the discounted shift. Discounted comparison yields the lower bound.",
+            "math": "D\\ge\\gamma u+\\gamma M_gD\\ \\Longrightarrow\\ D\\ge w_g",
+            "fallback": "Both sides use transitions from H."
+          }
+        ],
+        "boundary": "The argument accepts every deterministic stationary tie choice. It does not require transition estimates to be accurate."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Uniform transfer",
+          "pages": "printed p. 22 / PDF p. 34",
+          "pdf_page": 34,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=34"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Estimation of the optimal table",
+          "pages": "printed p. 24 / PDF p. 36",
+          "pdf_page": 36,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=36"
+        }
+      ]
+    },
+    {
+      "slug": "rl-directional-planning",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section 2.2, Proposition 2.4",
+        "pages": "printed p. 24 / PDF p. 36",
+        "pdf_page": 36,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=36"
+      },
+      "notation": [
+        {
+          "term": "P, H",
+          "meaning": "True transition kernel and the kernel of observed frequencies."
+        },
+        {
+          "term": "m, N",
+          "meaning": "Number of state-action pairs and number of observations per pair."
+        },
+        {
+          "term": "δ, D",
+          "meaning": "Allowed failure probability and dimensionless deviation threshold."
+        },
+        {
+          "term": "Δ, f",
+          "meaning": "Error tolerance from the bound and a deterministic stationary optimizer in P."
+        }
+      ],
+      "algorithm": {
+        "title": "Estimate optimal action values",
+        "kind": "Model-based planning",
+        "steps": [
+          {
+            "title": "Estimate each transition row",
+            "detail": "Count how often each next state occurs for a given state-action pair x.",
+            "math": "H_x(s)=\\frac{1}{N}\\sum_{i=1}^N\\mathbf 1\\{X_{x,i}=s\\}",
+            "fallback": "The rows may share randomness."
+          },
+          {
+            "title": "Plan in the empirical model",
+            "detail": "Find the optimal action values of the frequency model. The calculation needs no knowledge of the true optimal policy.",
+            "math": "Q_H^\\star=r+\\gamma H V_H^\\star",
+            "fallback": "The estimate refers to exact optimal values."
+          },
+          {
+            "title": "Compute a tolerance",
+            "detail": "Use the same risk δ across all m pairs. With probability at least one minus δ, the maximum absolute error is at most Δ.",
+            "math": "\\Delta=\\frac{\\gamma}{(1-\\gamma)^2}\\sqrt{\\frac{2\\log(2m/\\delta)}{N}}",
+            "fallback": "This tolerance can be loose for a particular model."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.DiscountedRL.direction_event",
+        "BanditRLProof.DiscountedRL.direction_budget",
+        "BanditRLProof.DiscountedRL.optimal_scaled",
+        "BanditRLProof.DiscountedRL.propagated_bound",
+        "BanditRLProof.DiscountedRL.crude_results"
+      ],
+      "source_theorems": [
+        {
+          "label": "One bounded direction",
+          "pages": "printed 26 / PDF 38",
+          "pdf_page": 38,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=38",
+          "math": "\\Pr(E)\\ge1-2m e^{-ND^2/2}",
+          "fallback": "All rows have absolute error at most D on a single event for one fixed statistic.",
+          "plain": "All rows have absolute error at most D on a single event for one fixed statistic.",
+          "relationship": "Apply the one-sided bound to both signs and take the finite union.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite nonempty states and actions. Each row has N independent successor samples from its true law. The models share deterministic rewards in [0,1] and a discount in [0,1).",
+            "assumptions": "Within-row independence with the correct marginal laws.",
+            "parameters": "Nonnegative D and statistic bounded in absolute value by one.",
+            "guarantee": "All rows have absolute error at most D on a single event for one fixed statistic.",
+            "evaluation": "Discounted returns from forced state-action pairs."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The function is fixed before taking the event."
+          }
+        },
+        {
+          "label": "Pay for two tails per row",
+          "pages": "printed 26 / PDF 38",
+          "pdf_page": 38,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=38",
+          "math": "D=\\sqrt{2\\log(2m/\\delta)/N}",
+          "fallback": "The failure budget is exactly δ after substituting D.",
+          "plain": "The failure budget is exactly δ after substituting D.",
+          "relationship": "Square the threshold and cancel the exponential against the logarithm.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite nonempty states and actions. Each row has N independent successor samples from its true law. The models share deterministic rewards in [0,1] and a discount in [0,1).",
+            "assumptions": "Positive sample count and at least one row.",
+            "parameters": "Risk strictly between zero and one.",
+            "guarantee": "The failure budget is exactly δ after substituting D.",
+            "evaluation": "Discounted returns from forced state-action pairs."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The actual failure probability may be smaller."
+          }
+        },
+        {
+          "label": "Normalize the true value",
+          "pages": "printed 26 / PDF 38",
+          "pdf_page": 38,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=38",
+          "math": "|(1-\\gamma)V_P^\\star(s)|\\le1",
+          "fallback": "The scaled optimum is a bounded statistic.",
+          "plain": "The scaled optimum is a bounded statistic.",
+          "relationship": "Use a stationary maximizer and the discounted return bounds.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite nonempty states and actions. Each row has N independent successor samples from its true law. The models share deterministic rewards in [0,1] and a discount in [0,1).",
+            "assumptions": "Common rewards in the unit interval.",
+            "parameters": "Every starting state.",
+            "guarantee": "The scaled optimum is a bounded statistic.",
+            "evaluation": "Discounted returns from forced state-action pairs."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The argument does not condition on the empirical model."
+          }
+        },
+        {
+          "label": "Propagate one signed input",
+          "pages": "printed 26 / PDF 38",
+          "pdf_page": 38,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=38",
+          "math": "\\|w_h\\|_\\infty\\le\\gamma D/(1-\\gamma)^2",
+          "fallback": "The same error bound holds for either selector.",
+          "plain": "The same error bound holds for either selector.",
+          "relationship": "Apply the inverse bound to a fixed policy matrix before comparing coordinates.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite nonempty states and actions. Each row has N independent successor samples from its true law. The models share deterministic rewards in [0,1] and a discount in [0,1).",
+            "assumptions": "The scaled shift has norm at most D.",
+            "parameters": "Any deterministic stationary selector.",
+            "guarantee": "The same error bound holds for either selector.",
+            "evaluation": "Discounted returns from forced state-action pairs."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "No entrywise maximum of two inverse matrices is needed."
+          }
+        },
+        {
+          "label": "Proposition 2.4 · Two estimates",
+          "pages": "printed 24 / PDF 36",
+          "pdf_page": 36,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=36",
+          "math": "\\begin{gathered}\\|Q_P^\\star-Q_H^\\star\\|_\\infty\\le\\Delta,\\\\\\|Q_P^\\star-Q_H^f\\|_\\infty\\le\\Delta.\\end{gathered}",
+          "fallback": "Both estimates hold with probability at least one minus δ, simultaneously for every true optimal selector f.",
+          "plain": "Both estimates hold with probability at least one minus δ, simultaneously for every true optimal selector f.",
+          "relationship": "Use the component bounds for the optimal tables and the simulation identity for fixed-policy evaluation.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Finite nonempty states and actions. Each row has N independent successor samples from its true law. The models share deterministic rewards in [0,1] and a discount in [0,1).",
+            "assumptions": "Every row has independent samples with the correct law.",
+            "parameters": "N positive and risk strictly between zero and one.",
+            "guarantee": "Both estimates hold with probability at least one minus δ, simultaneously for every true optimal selector f.",
+            "evaluation": "Discounted returns from forced state-action pairs."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The second term evaluates f under H."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Do 100 observations per row suffice?",
+        "intro": "Two states, one action, reward equal to the current state and discount one half. Both rows use the same sequence of 100 fair bits. Seek error below one half with confidence at least three quarters.",
+        "steps": [
+          {
+            "title": "Compare sufficient sample counts",
+            "detail": "The uniform row method of Proposition 2.1 with constant two gives a threshold above 709. The bound here is strictly below one half when N exceeds 32 times the natural logarithm of 16.",
+            "math": "N_{\\rm uniform}\\ge710,\\qquad N_{\\rm optimal}\\ge89",
+            "fallback": "These are sufficient integer budgets for the two guarantees."
+          },
+          {
+            "title": "Use the available observations",
+            "detail": "Substitute m equal to two, risk one quarter and N equal to 100.",
+            "math": "\\Delta=2\\sqrt{2\\log(16)/100}\\approx0.471",
+            "fallback": "The estimate certifies the requested accuracy."
+          },
+          {
+            "title": "Check how conservative the bound is",
+            "detail": "With the same fraction p of ones in both rows, solving the two Bellman equations gives the empirical values p and one plus p. Only the two constant samples reach error one half.",
+            "math": "\\Pr(|p-1/2|\\ge1/2)=2^{1-N}",
+            "fallback": "In this particular model three shared observations per row already suffice."
+          }
+        ],
+        "takeaway": "A sample budget that misses a sufficient condition for uniform estimation can still certify the optimal table.",
+        "boundary": "The exact three-sample calculation uses identical empirical rows. A single available action leaves no policy choice to evaluate."
+      },
+      "proof_bridge": {
+        "title": "Keep the direction independent of the data",
+        "summary": "The true optimal state value is unknown to the planner but fixed in the analysis. Normalize it before applying the one-sided tail estimate.",
+        "steps": [
+          {
+            "title": "Normalize the value function",
+            "detail": "The largest possible discounted sum of unit rewards equals the effective horizon.",
+            "math": "v=(1-\\gamma)V_P^\\star,\\qquad 0\\le v\\le1",
+            "fallback": "The same v is used for every sample outcome."
+          },
+          {
+            "title": "Test both signs",
+            "detail": "The two tails of each empirical average control its absolute deviation. A union over m rows yields one event.",
+            "math": "\\Pr(\\|(P-H)v\\|_\\infty>D)\\le2m e^{-ND^2/2}",
+            "fallback": "Choose D to make the right side equal to δ."
+          },
+          {
+            "title": "Bound each side separately",
+            "detail": "Apply the inverse norm bound to the two vectors in Lemma 2.5. The simulation identity gives the second estimate for f.",
+            "math": "\\|w_h\\|_\\infty\\le\\gamma D/(1-\\gamma)^2",
+            "fallback": "The estimates hold even when the empirical optimizer depends on the sample."
+          }
+        ],
+        "boundary": "The second estimate follows a true optimizer in the empirical model. It does not assess the learned policy in the true model."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Uniform planning guarantee",
+          "pages": "printed p. 22 / PDF p. 34",
+          "pdf_page": 34,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=34"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Two-sided comparison",
+          "pages": "printed p. 25 / PDF p. 37",
+          "pdf_page": 37,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=37"
+        }
+      ]
     }
   ]
 }

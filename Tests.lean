@@ -234,3 +234,5 @@ import Tests.PerformanceDifference
 import Tests.ModelTransfer
 import Tests.EmpiricalDeviation
 import Tests.GenerativeSampling
+import Tests.ComponentBounds
+import Tests.DirectionalPlanning
