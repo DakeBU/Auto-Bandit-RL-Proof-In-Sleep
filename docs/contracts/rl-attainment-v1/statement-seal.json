@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft of June 27, 2026",
+    "anchor": "Section 1.2, printed pp. 9–10. Boundary example for Theorem 1.9, equation (1.6) and equation (1.7).",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=22"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "The horizon is two decisions.",
+    "The initial state is the only state.",
+    "Both transitions return that state.",
+    "The action set is the natural numbers with all singletons measurable.",
+    "The first reward is zero.",
+    "The second reward is one minus the reciprocal of the selected action plus one in the denominator.",
+    "Terminal reward is zero.",
+    "The policy may randomize using the whole history."
+  ],
+  "representation": [
+    "The singleton state and deterministic transitions reduce the trajectory expectation to two nested action integrals.",
+    "The inner integral takes the first action as given, even off support. The outer integral samples the first action.",
+    "The last reward is the last-stage action value. It has no maximizing action. The stage-zero expression in (1.7) therefore lacks a required maximum.",
+    "No policy attains the supremum in (1.6). Conditional optimality when an exact greedy selector exists is unaffected. No nonuniqueness claim follows."
+  ],
+  "signatures": {
+    "BanditRLProof.FiniteHorizonRL.TwoRounds.mean": {
+      "header": "theorem mean {g : ℕ → ℝ} (h : ∀ n, 0 ≤ g n ∧ g n < 1)\n    (μ : Measure ℕ) [IsProbabilityMeasure μ] :\n    0 ≤ (∫ n, g n ∂μ) ∧ (∫ n, g n ∂μ) < 1",
+      "sha256": "94eb06386df9f53ebb593ad58ce64967c303f0d2d76eee2e6d935c1946979501"
+    },
+    "BanditRLProof.FiniteHorizonRL.TwoRounds.exact_sup": {
+      "header": "theorem exact_sup {I : Type*} [Nonempty I] (g : I → ℝ) (h : ∀ i, g i < 1)\n    (hit : ∀ n, ∃ i, g i = payoff n) : (⨆ i, g i) = 1",
+      "sha256": "65955247e1cb5fb631684b6e8b3c9ee796025bb1804ec4d315a6a120352aaa35"
+    },
+    "BanditRLProof.FiniteHorizonRL.TwoRounds.nonattainment": {
+      "header": "theorem nonattainment :\n  (∀ a, payoff a ∈ Set.Icc (0 : ℝ) 1) ∧\n  (∀ a, payoff a < payoff (a+1)) ∧\n  (⨆ a, payoff a) = 1 ∧\n  (∀ π a, afterFirst π a < 1) ∧\n  (∀ a, (⨆ π, afterFirst π a) = 1) ∧\n  (∀ π, total π < 1) ∧\n  (⨆ π, total π) = 1 ∧\n  (¬ ∃ a, ∀ b, payoff b ≤ payoff a) ∧\n  (¬ ∃ π, ∀ ρ, total ρ ≤ total π)",
+      "sha256": "a9ff8e9bbe2d5fa1e30938a04d3565f3ddce12fe43904976961bad74853912f7"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/TwoRoundNonattainment.lean": "3aa95808b14f3e57c3456f69a6ed6bb44ed2c7cbfa26da1cf31e7e5054568867"
+  },
+  "blind_packet_sha256": "bb17ff80d86cb001c200ae1e1bf8fd7f824084cf8ef5863de1e20a3cadaea58f",
+  "correspondence": "The reviewed proposition is expanded in the header. Policy, payoff and both value definitions match the independent packet."
+}

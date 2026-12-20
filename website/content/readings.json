@@ -11719,6 +11719,205 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=20"
         }
       ]
+    },
+    {
+      "slug": "rl-attainment",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section 1.2, Theorem 1.9 and equations (1.6)–(1.7)",
+        "pages": "printed pp. 9–10 / PDF pp. 21–22",
+        "pdf_page": 22,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=22"
+      },
+      "notation": [
+        {
+          "term": "S, A, H",
+          "meaning": "One state stays fixed. Actions are natural numbers starting at zero. There are two decisions and no terminal reward."
+        },
+        {
+          "term": "a, b",
+          "meaning": "The first action a earns zero. Only the second action b earns a reward."
+        },
+        {
+          "term": "π",
+          "meaning": "The policy chooses a probability law at each history. It can condition its second decision on the first action."
+        },
+        {
+          "term": "C, J",
+          "meaning": "C is the expected reward after a forced first action. J averages C under the initial action distribution."
+        }
+      ],
+      "algorithm": {
+        "title": "Two actions in sequence",
+        "kind": "Finite-horizon control with infinite actions",
+        "steps": [
+          {
+            "title": "Keep the first action",
+            "detail": "The state never changes. The action is the only new information after the first decision.",
+            "math": "a\\sim\\pi_{\\varnothing},\\qquad r_0(a)=0",
+            "fallback": "A forced first action can also be fixed directly."
+          },
+          {
+            "title": "Choose a second action",
+            "detail": "Draw a natural number using the distribution at the recorded history. Each larger action is strictly better.",
+            "math": "b\\sim\\pi_{[a]},\\qquad p(b)=1-\\frac1{b+1}",
+            "fallback": "All rewards lie between zero and one."
+          },
+          {
+            "title": "Average in order",
+            "detail": "Average the final reward at the chosen first action. Then average that continuation over the first draw.",
+            "math": "\\begin{gathered}C_\\pi(a)=\\int p(b)\\,d\\pi_{[a]}(b),\\\\ J_\\pi=\\int C_\\pi(a)\\,d\\pi_\\varnothing(a).\\end{gathered}",
+            "fallback": "These are the two stages of the full trajectory law."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.FiniteHorizonRL.TwoRounds.mean",
+        "BanditRLProof.FiniteHorizonRL.TwoRounds.exact_sup",
+        "BanditRLProof.FiniteHorizonRL.TwoRounds.nonattainment"
+      ],
+      "source_theorems": [
+        {
+          "label": "Strict shortfall after averaging",
+          "pages": "printed 10 / PDF 22",
+          "pdf_page": 22,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=22",
+          "math": "\\begin{gathered}0\\le g(n)<1\\quad(\\forall n)\\\\\\Longrightarrow\\quad 0\\le\\int g\\,d\\mu<1.\\end{gathered}",
+          "fallback": "Every probability distribution on the natural numbers gives a mean strictly below one if every value is in [0,1).",
+          "plain": "Every probability distribution on the natural numbers gives a mean strictly below one if every value is in [0,1).",
+          "relationship": "The nonnegative gap is integrable, with support equal to the entire space.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Natural numbers with any probability law.",
+            "assumptions": "All values belong to [0,1).",
+            "parameters": "One probability measure.",
+            "evaluation": "Action average.",
+            "guarantee": "Every probability distribution on the natural numbers gives a mean strictly below one if every value is in [0,1)."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Supporting result",
+            "boundary": "No uniform lower bound on the gap is needed."
+          }
+        },
+        {
+          "label": "Approaching the supremum",
+          "pages": "printed 10 / PDF 22",
+          "pdf_page": 22,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=22",
+          "math": "\\begin{gathered}g(i)<1,\\quad \\forall n\\ \\exists i,\\ g(i)=p(n)\\\\\\Longrightarrow\\quad\\sup_i g(i)=1.\\end{gathered}",
+          "fallback": "If all values are below one and the range contains every reward p(n), the supremum is one.",
+          "plain": "If all values are below one and the range contains every reward p(n), the supremum is one.",
+          "relationship": "For each positive tolerance, take n large enough that its reciprocal gap is smaller.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Real values indexed by a nonempty set.",
+            "assumptions": "Each value is strictly below one. The range contains every p(n).",
+            "parameters": "Rewards p(n) approach one.",
+            "evaluation": "Least upper bound.",
+            "guarantee": "If all values are below one and the range contains every reward p(n), the supremum is one."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Supporting result",
+            "boundary": "This is a least-upper-bound calculation. It applies separately to rewards, forced starts and policy returns."
+          }
+        },
+        {
+          "label": "Theorem 1.9 · a missing maximum",
+          "pages": "printed 10 / PDF 22",
+          "pdf_page": 22,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=22",
+          "math": "\\begin{gathered}\\forall a,\\quad\\sup_\\pi C_\\pi(a)=1,\\\\\\sup_\\pi J_\\pi=1,\\qquad\\forall\\pi,\\ J_\\pi<1,\\\\ \\forall b,\\quad p(b)<p(b+1).\\end{gathered}",
+          "fallback": "No action maximizes the last reward and no policy maximizes the return. Even after fixing the first action, the supremum is one and every policy earns less.",
+          "plain": "No action maximizes the last reward and no policy maximizes the return. Even after fixing the first action, the supremum is one and every policy earns less.",
+          "relationship": "Twice use strictness under averaging. Constant second actions come arbitrarily close to one.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Two decisions, one constant state and countably infinite actions.",
+            "assumptions": "Policies can randomize given the full observed history.",
+            "parameters": "Reward zero first, then one minus the reciprocal of the next positive integer.",
+            "evaluation": "Forced first action and sampled first action.",
+            "guarantee": "No action maximizes the last reward and no policy maximizes the return. Even after fixing the first action, the supremum is one and every policy earns less."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Infinite-action counterexample",
+            "boundary": "Equation (1.6) has no maximizing policy here. In (1.7) the stage-zero right side asks for a missing maximum. Optimality conditional on a greedy selector is unaffected."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "How close can you get?",
+        "intro": "The payoffs give concrete choices at any desired tolerance.",
+        "steps": [
+          {
+            "title": "Try a fixed action",
+            "detail": "Choose the same second action for every possible first action. Increasing it from 9 to 99 shrinks the shortfall tenfold.",
+            "math": "p(9)=0.9,\\qquad p(99)=0.99",
+            "fallback": "The first action can be anything."
+          },
+          {
+            "title": "Try a policy with memory",
+            "detail": "Choose zero first, then repeat the first action. Its ordinary return is zero. Forcing 99 first gives a different return even though the state never changes.",
+            "math": "J_\\pi=0,\\qquad C_\\pi(99)=0.99",
+            "fallback": "The regression test evaluates the forced action outside the initial support."
+          },
+          {
+            "title": "Ask for a better policy",
+            "detail": "The shortfall of any given policy is positive. Pick a large enough fixed second action to make its reciprocal shortfall smaller.",
+            "math": "\\frac1{n+1}<1-J_\\pi",
+            "fallback": "That deterministic second decision beats the proposed policy."
+          }
+        ],
+        "takeaway": "Any proposed return can be improved.",
+        "boundary": "A target of exactly one remains impossible."
+      },
+      "proof_bridge": {
+        "title": "Why randomization does not recover a maximum",
+        "summary": "The difference between an action reward and one is strictly positive everywhere.",
+        "steps": [
+          {
+            "title": "Rule out a perfect random draw",
+            "detail": "The gap from one is positive at every action. Its support has probability one, so the expectation is positive.",
+            "math": "\\int\\frac1{b+1}\\,d\\mu(b)>0",
+            "fallback": "No distribution on the natural numbers earns one."
+          },
+          {
+            "title": "Apply the same reasoning twice",
+            "detail": "Apply strictness to the second decision after each possible first action. Apply it again to the first draw.",
+            "math": "C_\\pi(a)<1,\\qquad J_\\pi<1",
+            "fallback": "Averaging over a history cannot restore the missing maximum."
+          },
+          {
+            "title": "Locate the missing maximum",
+            "detail": "The terminal value is zero. With one decision left the action value equals its reward. The preceding equation asks for a maximum over those rewards.",
+            "math": "\\sup_b Q_1^\\star(b)=1",
+            "fallback": "An action maximizing the last reward does not exist. The example leaves uniqueness with an attained maximum undecided."
+          }
+        ],
+        "boundary": "In this example replacing each maximum by a supremum gives the right values. A general theorem needs separate hypotheses."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Finite-horizon model",
+          "pages": "printed p. 9 / PDF p. 21",
+          "pdf_page": 21,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=21"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Theorem 1.7 with finite actions",
+          "pages": "printed p. 6 / PDF p. 18",
+          "pdf_page": 18,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=18"
+        }
+      ]
     }
   ]
 }

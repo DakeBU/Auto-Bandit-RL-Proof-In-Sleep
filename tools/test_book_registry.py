@@ -150,6 +150,17 @@ class BookRegistryTests(unittest.TestCase):
             self.assertIn(key, optimal)
             self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
 
+    def test_two_round_nonattainment_has_its_own_infinite_action_scope(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        route = by_id["teaching:rl-attainment"]
+        self.assertTrue(route.isdisjoint(by_id["teaching:finite-horizon-rl"]))
+        for name in ("payoff", "afterFirst", "total", "mean", "exact_sup", "nonattainment"):
+            key = "declaration:BanditRLProof.FiniteHorizonRL.TwoRounds." + name
+            self.assertIn(key, route)
+            self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
     def test_stationary_rl_preserves_shared_finite_horizon_membership(self):
         registry = self.registry()
         nodes = membership_index(registry)
