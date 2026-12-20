@@ -9402,7 +9402,8 @@
       "dependencies": [
         "BanditRL.OnlineEntropy.KLBoundary.scaled_binary_use",
         "BanditRL.OnlineGamma.log_gamma_ratio_dimension_two",
-        "BanditRL.OnlineGamma.simplexGammaProduct_le_vertex_and_value"
+        "BanditRL.OnlineGamma.simplexGammaProduct_le_vertex_and_value",
+        "BanditRL.OnlineKT.ktPotential_kl_lower"
       ]
     },
     {
@@ -13462,6 +13463,122 @@
         "BanditRLProof.DiscountedRL.Query.account",
         "BanditRLProof.DiscountedRL.Query.normalize",
         "BanditRLProof.LowerBounds.sum_canonicalRealizedExpectedPullCountThrough_general"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineKT.feasible",
+      "title": "Test the bankroll constraint",
+      "chapter": "online-binary-bets",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A fraction is feasible exactly when no bounded outcome produces a negative factor.",
+      "math": "|z|\\le1\\iff\\forall |u|\\le1,\\ 1+zu\\ge0",
+      "intuition": "Use the two endpoints to prove necessity.",
+      "why": "A bettor who sees all the outcomes can pick a single fixed fraction in hindsight. KT chooses each fraction using only the preceding outcomes. Compare their final wealth on every binary sequence.",
+      "position": "Test the bankroll constraint",
+      "proof_idea": "Use the two endpoints to prove necessity.",
+      "lean_notes": "Remark 13.1 gives the forward implication. The converse is additional.",
+      "dependencies": [
+        "BanditRL.OnlineKT.fixedFactor"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineKT.outcome_counts",
+      "title": "Group the factors",
+      "chapter": "online-binary-bets",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The two counts determine every fixed-fraction payoff.",
+      "math": "a+b=T,\\qquad a-b=C",
+      "intuition": "A new outcome increments exactly one count.",
+      "why": "A bettor who sees all the outcomes can pick a single fixed fraction in hindsight. KT chooses each fraction using only the preceding outcomes. Compare their final wealth on every binary sequence.",
+      "position": "Group the factors",
+      "proof_idea": "A new outcome increments exactly one count.",
+      "lean_notes": "No requirement that both signs occur.",
+      "dependencies": [
+        "BanditRL.OnlineKT.fixedFactor",
+        "BanditRL.OnlineKT.ktPrefix_succ"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineKT.peak_power",
+      "title": "Compare the two powers",
+      "chapter": "online-binary-bets",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The signed mean is a maximizing fraction.",
+      "math": "F(z)\\le F(C/T)",
+      "intuition": "Apply the single-count envelope twice and cancel the exponents.",
+      "why": "A bettor who sees all the outcomes can pick a single fixed fraction in hindsight. KT chooses each fraction using only the preceding outcomes. Compare their final wealth on every binary sequence.",
+      "position": "Compare the two powers",
+      "proof_idea": "Apply the single-count envelope twice and cancel the exponents.",
+      "lean_notes": "This arithmetic step takes counts as its input.",
+      "dependencies": [
+        "BanditRL.OnlineKT.power_tangent"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineKT.best_identity",
+      "title": "Evaluate the optimum",
+      "chapter": "online-binary-bets",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The value at the signed mean is the exponential of a scaled divergence.",
+      "math": "F(C/T)=e^{TD}",
+      "intuition": "Use one logarithm for each observed sign.",
+      "why": "A bettor who sees all the outcomes can pick a single fixed fraction in hindsight. KT chooses each fraction using only the preceding outcomes. Compare their final wealth on every binary sequence.",
+      "position": "Evaluate the optimum",
+      "proof_idea": "Use one logarithm for each observed sign.",
+      "lean_notes": "When the count vanishes its power contributes one.",
+      "dependencies": [
+        "BanditRL.OnlineKT.optimal_identity",
+        "BanditRL.OnlineKT.outcome_counts"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineKT.binary_peak",
+      "title": "Find the best fixed bet",
+      "chapter": "online-binary-bets",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "closest-source",
+      "plain": "The best fraction attains the closed product and the exponential lower bound.",
+      "math": "\\max_{|z|\\le1}F(z)=F(C/T)\\ge e^{C^2/(2T)}",
+      "intuition": "Combine the product comparison and the closed binary relative entropy inequality.",
+      "why": "A bettor who sees all the outcomes can pick a single fixed fraction in hindsight. KT chooses each fraction using only the preceding outcomes. Compare their final wealth on every binary sequence.",
+      "position": "Find the best fixed bet",
+      "proof_idea": "Combine the product comparison and the closed binary relative entropy inequality.",
+      "lean_notes": "The exact powers in the Lean statement include the convention that zero to the zeroth power is one.",
+      "dependencies": [
+        "BanditRL.OnlineKT.peak_power",
+        "BanditRL.OnlineKT.best_identity",
+        "BanditRL.OnlineKT.signed_prefix",
+        "BanditRL.OnlineEntropy.KLBoundary.scaled_binary_use"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineKT.kt_binary_log",
+      "title": "Compare log wealth",
+      "chapter": "online-binary-bets",
+      "featured": true,
+      "teaching_order": 6,
+      "source_match": "closest-source",
+      "plain": "KT loses at most half the logarithm of the horizon plus one in log wealth.",
+      "math": "\\log W\\ge\\log(\\epsilon F(C/T))-\\tfrac12\\log T-1",
+      "intuition": "Use the precise relative entropy estimate before the quadratic relaxation.",
+      "why": "A bettor who sees all the outcomes can pick a single fixed fraction in hindsight. KT chooses each fraction using only the preceding outcomes. Compare their final wealth on every binary sequence.",
+      "position": "Compare log wealth",
+      "proof_idea": "Use the precise relative entropy estimate before the quadratic relaxation.",
+      "lean_notes": "The two wealth values inside the logarithms are strictly positive.",
+      "dependencies": [
+        "BanditRL.OnlineKT.binary_peak",
+        "BanditRL.OnlineKT.best_identity",
+        "BanditRL.OnlineKT.ktPotential_kl_lower",
+        "BanditRL.OnlineKT.ktPotential_le_wealth"
       ]
     }
   ]

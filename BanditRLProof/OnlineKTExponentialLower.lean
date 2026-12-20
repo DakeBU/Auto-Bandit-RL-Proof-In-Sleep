@@ -113,9 +113,10 @@ private theorem ktPotential_pos_and_log (ε : ℝ) (hε : 0 < ε) (n : ℕ)
       Real.log_mul Real.pi_pos.ne' hgn.ne', Real.log_pow]
     ring
 
-theorem ktPotential_exp_lower (ε : ℝ) (hε : 0 < ε) (n : ℕ) (hn : 1 ≤ n)
+/-- Retain the exact binary divergence before applying the quadratic bound. -/
+theorem ktPotential_kl_lower (ε : ℝ) (hε : 0 < ε) (n : ℕ) (hn : 1 ≤ n)
     (x : ℝ) (hx : |x| ≤ (n : ℝ)) :
-  ε * Real.exp (x^2 / (2 * (n : ℝ)) - Real.log (n : ℝ) / 2 - 1) ≤ ktPotential ε n x := by
+  ε * Real.exp ((n:ℝ) * BanditRLProof.KLUCB.bernoulliKLCore (1/2+x/(2*n)) (1/2) - Real.log (n : ℝ) / 2 - 1) ≤ ktPotential ε n x := by
   let N : ℝ := (n : ℝ)
   let u : ℝ := (N + x) / 2
   let v : ℝ := (N - x) / 2
@@ -129,11 +130,10 @@ theorem ktPotential_exp_lower (ε : ℝ) (hε : 0 < ε) (n : ℕ) (hn : 1 ≤ n)
   have hs : u + v = N := by dsimp [u, v]; ring
   have hp : u / N = 1 / 2 + x / (2 * N) := by
     dsimp [u]
-    field_simp [hN0.ne'] <;> ring
+    field_simp [hN0.ne']
   have hpair := gamma_pair_log_lower N u v hN hu hv hs
   have hidentity := binary_scaled_log_identity N u v hN0 hu hv hs
-  have hKL := BanditRL.OnlineEntropy.KLBoundary.scaled_binary_use N x hN hx
-  rw [← hp] at hKL
+  rw [hp] at hidentity
   have hratio := BanditRL.OnlineGamma.log_gamma_ratio_dimension_two n hn
   have hR : Real.log (Real.sqrt Real.pi * Real.Gamma (N + 1) /
       (Real.Gamma 1 * Real.Gamma (N + 1 / 2))) ≤ Real.log N / 2 + 1 := by
@@ -146,15 +146,20 @@ theorem ktPotential_exp_lower (ε : ℝ) (hε : 0 < ε) (n : ℕ) (hn : 1 ≤ n)
     Real.log (ktPotential ε n x) = Real.log ε + N * Real.log 2 +
       Real.log (Real.Gamma (u + 1 / 2)) + Real.log (Real.Gamma (v + 1 / 2)) -
       Real.log Real.pi - Real.log (Real.Gamma (N + 1)) at hF
-  have hlog : Real.log ε + (x^2 / (2 * N) - Real.log N / 2 - 1) ≤
+  have hlog : Real.log ε + (N * BanditRLProof.KLUCB.bernoulliKLCore (1/2+x/(2*N)) (1/2) - Real.log N / 2 - 1) ≤
       Real.log (ktPotential ε n x) := by
-    linarith [hpair, hidentity, hKL, hR, hpre, hF.2]
-  calc
-    ε * Real.exp (x^2 / (2 * (n : ℝ)) - Real.log (n : ℝ) / 2 - 1) =
-        Real.exp (Real.log ε + (x^2 / (2 * N) - Real.log N / 2 - 1)) := by
-      rw [Real.exp_add, Real.exp_log hε]
-    _ ≤ Real.exp (Real.log (ktPotential ε n x)) := Real.exp_le_exp.mpr hlog
-    _ = ktPotential ε n x := Real.exp_log hF.1
+    linarith [hpair, hidentity, hR, hpre, hF.2]
+  have z := Real.exp_le_exp.mpr hlog
+  rw [Real.exp_add,Real.exp_log hε,Real.exp_log hF.1] at z
+  exact z
+
+theorem ktPotential_exp_lower (ε : ℝ) (hε : 0 < ε) (n : ℕ) (hn : 1 ≤ n)
+    (x : ℝ) (hx : |x| ≤ (n : ℝ)) :
+  ε * Real.exp (x^2 / (2 * (n : ℝ)) - Real.log (n : ℝ) / 2 - 1) ≤ ktPotential ε n x := by
+  apply le_trans _ (ktPotential_kl_lower ε hε n hn x hx)
+  have h := BanditRL.OnlineEntropy.KLBoundary.scaled_binary_use n x (by exact_mod_cast hn) hx
+  exact mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr
+    (sub_le_sub (sub_le_sub h le_rfl) le_rfl)) hε.le
 
 end
 end BanditRL.OnlineKT

@@ -249,3 +249,4 @@ import Tests.FittedDirectionCheck
 import Tests.DiscountedSampleBound
 import Tests.HorizonCounterexample
 import Tests.QueryLowerBound
+import Tests.OnlineBinaryBets

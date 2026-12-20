@@ -21082,6 +21082,277 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=45"
         }
       ]
+    },
+    {
+      "slug": "online-binary-bets",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 13.1, Remark 13.1, Theorem 13.2 and Lemma 13.3",
+        "pages": "printed p. 207 / PDF p. 219",
+        "pdf_page": 219,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=219"
+      },
+      "notation": [
+        {
+          "term": "C, T",
+          "meaning": "The signed sum and the number of outcomes."
+        },
+        {
+          "term": "a, b",
+          "meaning": "Counts of positive and negative outcomes."
+        },
+        {
+          "term": "F, W",
+          "meaning": "F is the final multiplier of a fixed fraction. W is final KT wealth."
+        },
+        {
+          "term": "ε, D",
+          "meaning": "The initial wealth and the binary relative entropy of the observed frequencies against equal probabilities."
+        }
+      ],
+      "algorithm": {
+        "title": "Two ways to choose a fraction",
+        "kind": "Best fixed bet",
+        "steps": [
+          {
+            "title": "Choose once in hindsight",
+            "detail": "After seeing all outcomes, select one fraction z to use for every round.",
+            "math": "F(z)=(1+z)^a(1-z)^b",
+            "fallback": "A factor of zero can wipe out the entire bankroll."
+          },
+          {
+            "title": "Find the empirical fraction",
+            "detail": "For binary outcomes the signed mean is a best fixed fraction. An absent sign contributes a factor of one.",
+            "math": "z_*=(a-b)/T=C/T",
+            "fallback": "The endpoints are allowed."
+          },
+          {
+            "title": "Play online",
+            "detail": "KT sees only earlier outcomes. It divides their sum by the current round number.",
+            "math": "\\beta_t=C_{t-1}/t",
+            "fallback": "The first bet is always zero."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineKT.feasible",
+        "BanditRL.OnlineKT.outcome_counts",
+        "BanditRL.OnlineKT.peak_power",
+        "BanditRL.OnlineKT.best_identity",
+        "BanditRL.OnlineKT.binary_peak",
+        "BanditRL.OnlineKT.kt_binary_log"
+      ],
+      "source_theorems": [
+        {
+          "label": "Test the bankroll constraint",
+          "pages": "printed 207 / PDF 219",
+          "pdf_page": 219,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=219",
+          "math": "|z|\\le1\\iff\\forall |u|\\le1,\\ 1+zu\\ge0",
+          "fallback": "A fraction is feasible exactly when no bounded outcome produces a negative factor.",
+          "plain": "A fraction is feasible exactly when no bounded outcome produces a negative factor.",
+          "relationship": "Use the two endpoints to prove necessity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A positive initial bankroll and at least one round. Outcomes are minus one or one. A fixed fraction lies in the closed interval from minus one to one.",
+            "assumptions": "One round and any bounded real outcome.",
+            "parameters": "A real fraction.",
+            "guarantee": "A fraction is feasible exactly when no bounded outcome produces a negative factor.",
+            "evaluation": "Terminal wealth on a fixed outcome sequence."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "Remark 13.1 gives the forward implication. The converse is additional."
+          }
+        },
+        {
+          "label": "Group the factors",
+          "pages": "printed 209 / PDF 221",
+          "pdf_page": 221,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=221",
+          "math": "a+b=T,\\qquad a-b=C",
+          "fallback": "The two counts determine every fixed-fraction payoff.",
+          "plain": "The two counts determine every fixed-fraction payoff.",
+          "relationship": "A new outcome increments exactly one count.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A positive initial bankroll and at least one round. Outcomes are minus one or one. A fixed fraction lies in the closed interval from minus one to one.",
+            "assumptions": "Binary outcomes.",
+            "parameters": "Any finite prefix.",
+            "guarantee": "The two counts determine every fixed-fraction payoff.",
+            "evaluation": "Terminal wealth on a fixed outcome sequence."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "No requirement that both signs occur."
+          }
+        },
+        {
+          "label": "Compare the two powers",
+          "pages": "printed 209 / PDF 221",
+          "pdf_page": 221,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=221",
+          "math": "F(z)\\le F(C/T)",
+          "fallback": "The signed mean is a maximizing fraction.",
+          "plain": "The signed mean is a maximizing fraction.",
+          "relationship": "Apply the single-count envelope twice and cancel the exponents.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A positive initial bankroll and at least one round. Outcomes are minus one or one. A fixed fraction lies in the closed interval from minus one to one.",
+            "assumptions": "Nonnegative integer counts summing to a positive horizon.",
+            "parameters": "Any feasible fraction.",
+            "guarantee": "The signed mean is a maximizing fraction.",
+            "evaluation": "Terminal wealth on a fixed outcome sequence."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "This arithmetic step takes counts as its input."
+          }
+        },
+        {
+          "label": "Evaluate the optimum",
+          "pages": "printed 209 / PDF 221",
+          "pdf_page": 221,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=221",
+          "math": "F(C/T)=e^{TD}",
+          "fallback": "The value at the signed mean is the exponential of a scaled divergence.",
+          "plain": "The value at the signed mean is the exponential of a scaled divergence.",
+          "relationship": "Use one logarithm for each observed sign.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A positive initial bankroll and at least one round. Outcomes are minus one or one. A fixed fraction lies in the closed interval from minus one to one.",
+            "assumptions": "Positive horizon and binary outcomes.",
+            "parameters": "Both endpoints included.",
+            "guarantee": "The value at the signed mean is the exponential of a scaled divergence.",
+            "evaluation": "Terminal wealth on a fixed outcome sequence."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "When the count vanishes its power contributes one."
+          }
+        },
+        {
+          "label": "Find the best fixed bet",
+          "pages": "printed 209 / PDF 221",
+          "pdf_page": 221,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=221",
+          "math": "\\max_{|z|\\le1}F(z)=F(C/T)\\ge e^{C^2/(2T)}",
+          "fallback": "The best fraction attains the closed product and the exponential lower bound.",
+          "plain": "The best fraction attains the closed product and the exponential lower bound.",
+          "relationship": "Combine the product comparison and the closed binary relative entropy inequality.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A positive initial bankroll and at least one round. Outcomes are minus one or one. A fixed fraction lies in the closed interval from minus one to one.",
+            "assumptions": "Positive horizon and binary outcomes.",
+            "parameters": "The signed sum C.",
+            "guarantee": "The best fraction attains the closed product and the exponential lower bound.",
+            "evaluation": "Terminal wealth on a fixed outcome sequence."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The exact powers in the Lean statement include the convention that zero to the zeroth power is one."
+          }
+        },
+        {
+          "label": "Compare log wealth",
+          "pages": "printed 207 / PDF 219",
+          "pdf_page": 219,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=219",
+          "math": "\\log W\\ge\\log(\\epsilon F(C/T))-\\tfrac12\\log T-1",
+          "fallback": "KT loses at most half the logarithm of the horizon plus one in log wealth.",
+          "plain": "KT loses at most half the logarithm of the horizon plus one in log wealth.",
+          "relationship": "Use the precise relative entropy estimate before the quadratic relaxation.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A positive initial bankroll and at least one round. Outcomes are minus one or one. A fixed fraction lies in the closed interval from minus one to one.",
+            "assumptions": "Positive capital and horizon, binary outcomes.",
+            "parameters": "A single fixed fraction in hindsight.",
+            "guarantee": "KT loses at most half the logarithm of the horizon plus one in log wealth.",
+            "evaluation": "Terminal wealth on a fixed outcome sequence."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The two wealth values inside the logarithms are strictly positive."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Compare two rounds",
+        "intro": "Start with one unit. The first outcome is negative. KT bets nothing on it and then bets half its bankroll on another negative result.",
+        "steps": [
+          {
+            "title": "Two negative outcomes",
+            "detail": "The fixed fraction minus one doubles the money twice. The opposite bet loses everything.",
+            "math": "F(-1)=4,\\quad F(1)=0",
+            "fallback": "KT ends with three halves."
+          },
+          {
+            "title": "One outcome of each sign",
+            "detail": "A fixed fraction loses its square. The best fraction is zero.",
+            "math": "F(z)=1-z^2\\le1",
+            "fallback": "KT ends with one half."
+          },
+          {
+            "title": "Check the gap",
+            "detail": "On the first path the advantage of hindsight is a ratio of eight thirds. On the second it is two.",
+            "math": "\\log(8/3)<1+\\tfrac12\\log 2",
+            "fallback": "Both gaps satisfy the same logarithmic bound."
+          }
+        ],
+        "takeaway": "KT loses money on the balanced path. The guarantee limits the log gap to a fixed comparator.",
+        "boundary": "The maximum is positive because the zero fraction preserves all capital. This does not make every fixed bet safe from ruin."
+      },
+      "proof_bridge": {
+        "title": "Keep the exact relative entropy",
+        "summary": "The proof of the bounded-coin wealth estimate already contains the crucial comparison before the final quadratic estimate.",
+        "steps": [
+          {
+            "title": "Bound each power",
+            "detail": "For the positive count a, use the exponential tangent at its optimal factor y. Handle a equal to zero without dividing by it.",
+            "math": "x^a\\le y^a e^{Tx/2-a}",
+            "fallback": "Here Ty equals twice the count and x is nonnegative. The negative count works the same way."
+          },
+          {
+            "title": "Cancel the two costs",
+            "detail": "The candidate factors sum to two. The two counts sum to the horizon.",
+            "math": "T(1+z)/2+T(1-z)/2-a-b=0",
+            "fallback": "Multiplication leaves only the optimal factors."
+          },
+          {
+            "title": "Reuse the Gamma comparison",
+            "detail": "The Gamma potential keeps the full binary divergence up to a logarithmic cost.",
+            "math": "W\\ge\\epsilon e^{TD-\\frac12\\log T-1}",
+            "fallback": "Taking logs now compares KT to the exact maximum."
+          }
+        ],
+        "boundary": "The maximum and the log comparison require binary outcomes. The one-step nonnegativity test works on the whole continuous interval. The comparison does not allow the hindsight fraction to vary from round to round."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Algorithm 13.1, the online update",
+          "pages": "printed p. 208 / PDF p. 220",
+          "pdf_page": 220,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=220"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Lemma 13.3, the fixed comparator",
+          "pages": "printed p. 209 / PDF p. 221",
+          "pdf_page": 221,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=221"
+        }
+      ]
     }
   ]
 }
