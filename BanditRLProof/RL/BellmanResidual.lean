@@ -157,7 +157,7 @@ section
 variable {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]
     {M : Model S A} {H : ℕ} {η : ℝ} {Q : ℕ → S × A → ℝ}
 
-/-- Measurable tables on a finite nonempty action set admit a greedy rule with the linear guarantee. -/
+/-- Measurable tables on a finite nonempty action set yield a greedy rule with the linear guarantee. -/
 theorem finite_residual [Nonempty A] [Finite A] (hn : 0 ≤ η)
     (hm : ∀ h ≤ H, Measurable (Q h))
     (hz : ∀ x, Q H x = 0)
