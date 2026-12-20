@@ -2,7 +2,7 @@
 Orabona, arXiv:1912.13213v10, Algorithm 13.3 and Theorem 13.9 (PDF p.227).
 The real Euclidean space supplies the pairing. The norm on the underlying
 function is the maximum absolute coordinate. The vector loss need only
-admit the supplied global support at each prediction. It can couple coordinates.
+have the supplied global support at each prediction. It can couple coordinates.
 -/
 import BanditRLProof.OnlineKTOCO
 import Mathlib.Analysis.InnerProductSpace.PiL2
