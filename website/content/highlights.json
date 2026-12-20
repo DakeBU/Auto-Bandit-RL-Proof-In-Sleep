@@ -9982,6 +9982,83 @@
         "BanditRL.OnlineMagnitudeDirection.directionLoss",
         "BanditRL.OnlineMagnitudeDirection.play"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineKT.ScalarWitness.printed_upper",
+      "title": "Threshold in (13.2)",
+      "chapter": "online-kt-counterexample",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "counterexample-step",
+      "plain": "The proposed upper bound evaluates to less than 14,401.",
+      "math": "3200(\\sqrt{\\ln(51200e+1)}+1)+1<14401",
+      "intuition": "Use Real.exp_one_gt_d9 and Real.exp_one_lt_three to bound the logarithm by 12. Then use monotonicity of the square root.",
+      "why": "Test equation (13.2) on the specified projected algorithm with known linear losses.",
+      "position": "Threshold in (13.2)",
+      "proof_idea": "Use Real.exp_one_gt_d9 and Real.exp_one_lt_three to bound the logarithm by 12. Then use monotonicity of the square root.",
+      "lean_notes": "This evaluates the proposed right side at one comparator and horizon.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineKT.ScalarWitness.violation",
+      "title": "A strict gap on the recurrence",
+      "chapter": "online-kt-counterexample",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "counterexample-step",
+      "plain": "The recurrence exceeds the printed threshold with all slopes bounded by one.",
+      "math": "B<\\sum_{t=1}^{512}g_t(z_t v_t-100)",
+      "intuition": "Induct on the length of the real trajectory. Each checked root and interval operation preserves containment. Kernel reduction verifies the 512 resulting steps.",
+      "why": "Test equation (13.2) on the specified projected algorithm with known linear losses.",
+      "position": "A strict gap on the recurrence",
+      "proof_idea": "Induct on the length of the real trajectory. Each checked root and interval operation preserves containment. Kernel reduction verifies the 512 resulting steps.",
+      "lean_notes": "The recurrence still needs to be identified with the shared algorithms.",
+      "dependencies": [
+        "BanditRL.OnlineKT.ScalarWitness.covers",
+        "BanditRL.OnlineKT.ScalarWitness.printed_upper",
+        "BanditRL.OnlineKT.ScalarWitness.gradients"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineKT.ScalarWitness.track",
+      "title": "Match the shared learners",
+      "chapter": "online-kt-counterexample",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "counterexample-step",
+      "plain": "For every prefix, the state records the direction, cumulative scalar slopes, cumulative scalar losses and actual regret.",
+      "math": "r_n=\\sum_{t=1}^{n}g_t(x_t-100)",
+      "intuition": "Use the variational condition to identify interval projection. The affine loss has a unique subgradient. Substitute the KT update and expand the two regret sums.",
+      "why": "Test equation (13.2) on the specified projected algorithm with known linear losses.",
+      "position": "Match the shared learners",
+      "proof_idea": "Use the variational condition to identify interval projection. The affine loss has a unique subgradient. Substitute the KT update and expand the two regret sums.",
+      "lean_notes": "The induction starts at zero. Only the direction is constrained to the unit ball.",
+      "dependencies": [
+        "BanditRL.OnlineKT.ScalarWitness.next_direction",
+        "BanditRL.OnlineKT.ktPredict_update",
+        "BanditRL.OnlineLearning.comparatorRegret_eq_sum"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineKT.ScalarWitness.algorithm_violation",
+      "title": "Counterexample to equation (13.2)",
+      "chapter": "online-kt-counterexample",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "source-counterexample",
+      "plain": "The losses are globally 1-Lipschitz with exact affine supports. Under the prescribed OSD and KT rules, regret strictly exceeds the claimed upper bound.",
+      "math": "\\begin{aligned}R_{512}(100)&>3200\\big(\\sqrt{\\ln(51200e+1)}+1\\big)+1,\\\\ |g_t|&\\le1,\\quad |s_t|\\le1.\\end{aligned}",
+      "intuition": "Transfer the strict inequality to comparatorRegret using the prefix identity. Verify Lipschitz continuity by factoring the loss difference and use projection feasibility to bound the scalar slopes.",
+      "why": "Test equation (13.2) on the specified projected algorithm with known linear losses.",
+      "position": "Counterexample to equation (13.2)",
+      "proof_idea": "Transfer the strict inequality to comparatorRegret using the prefix identity. Verify Lipschitz continuity by factoring the loss difference and use projection feasibility to bound the scalar slopes.",
+      "lean_notes": "The sign of the final inequality contradicts the printed guarantee for this specific algorithm. Theorem 12.16 and the scalar KT bound are unaffected.",
+      "dependencies": [
+        "BanditRL.OnlineKT.ScalarWitness.track",
+        "BanditRL.OnlineKT.ScalarWitness.violation",
+        "BanditRL.OnlineKT.ScalarWitness.gradients",
+        "BanditRL.OnlineSubgradientDescent.iterate_mem"
+      ]
     }
   ]
 }

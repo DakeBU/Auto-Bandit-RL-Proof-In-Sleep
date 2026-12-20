@@ -1,0 +1,57 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv:1912.13213v10",
+    "anchor": "Section 13.4 equation (13.2), printed 216. Algorithms 2.2, 12.3 and 13.2 on printed pages 20, 203 and 213.",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=228"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Real one-dimensional linear losses.",
+    "Global Lipschitz constant one.",
+    "Everywhere subdifferentiable.",
+    "OSD starts at zero.",
+    "OSD projects onto the closed unit ball.",
+    "The one-based step size is √2/(2√t).",
+    "KT has initial wealth one.",
+    "The KT slope scale is one.",
+    "The comparator is 100.",
+    "The horizon is 512."
+  ],
+  "representation": [
+    "The source states an upper bound for every comparator. Its specialization is contradicted by a strict lower bound.",
+    "The signed prediction is unrestricted. Only the direction lies in the unit ball.",
+    "The shared library uses zero-based time. The recurrence uses printed round t = n+1.",
+    "Support and feasibility hold for all rounds. Only the regret comparison uses the fixed horizon."
+  ],
+  "signatures": {
+    "BanditRL.OnlineKT.ScalarWitness.printed_upper": {
+      "header": "theorem printed_upper :\n    100 * (Real.sqrt (Real.log (Real.exp 1 * 100 * 512 + 1)) + 1) * Real.sqrt (2 * 512) + 1 <\n      14401",
+      "sha256": "0f43eaff803f866f14c4fce2695790537adc202905391b64e7aaa92e766938c3"
+    },
+    "BanditRL.OnlineKT.ScalarWitness.violation": {
+      "header": "theorem violation :\n  (∀ t : ℕ, 1 ≤ t → t ≤ 512 → |g t| ≤ 1) ∧\n  100 * (Real.sqrt (Real.log (Real.exp 1 * 100 * 512 + 1)) + 1) * Real.sqrt (2 * 512) + 1 <\n    (run 512).r",
+      "sha256": "799e8fb7280b88887bda36dc0db1bcce9800c550b756b51e65185b73efede197"
+    },
+    "BanditRL.OnlineKT.ScalarWitness.track": {
+      "header": "theorem track (n : ℕ) :\n    (run n).v = vPlay n ∧\n    (run n).a = ∑ i ∈ range n, slopes i ∧\n    (run n).b = ∑ i ∈ range n, slopes i * ktPredict 1 1 slopes i ∧\n    (run n).r = comparatorRegret losses xPlay 100 n",
+      "sha256": "ee9471c6dc37f86b68dda082a86eab30a0bc120cac2c015693d27ddd44d678be"
+    },
+    "BanditRL.OnlineKT.ScalarWitness.algorithm_violation": {
+      "header": "theorem algorithm_violation :\n  (∀ n : ℕ, ∀ x y : ℝ, |losses n x - losses n y| ≤ |x - y|) ∧\n  (∀ n : ℕ, ∀ x y : ℝ, losses n x + g (n+1) * (y - x) = losses n y) ∧\n  (∀ n : ℕ, |vPlay n| ≤ 1 ∧ |slopes n| ≤ 1) ∧\n  100 * (Real.sqrt (Real.log (Real.exp 1 * 100 * 512 + 1)) + 1) * Real.sqrt (2 * 512) + 1 <\n    comparatorRegret losses xPlay 100 512",
+      "sha256": "cf83e9a5c107b9306f8ace473726b88fb589fae32ff1d6c747b79d721e8313af"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineKTWitnessInterval.lean": "7ca1f050c8785fe1fbc2d3911aa8dbafb56c4fb9e31571e0d8895ef6342a63b2",
+    "BanditRLProof/OnlineKTWitnessRoots.lean": "416899ffb4a00ceb9f3864662f2937a3fe79f70d051b5016bc4887b40e7d77d8",
+    "BanditRLProof/OnlineKTWitnessCertificate.lean": "88042e45261fc3c45b73e54aaee293fd53f991c49ae0ec35a0add86163ebbea3",
+    "BanditRLProof/OnlineKTCounterexample.lean": "163ec1f4d2e75087bd148e0c8eccc56e9072e246658803e9c53597a9376e6e1f"
+  },
+  "blind_packets_sha256": [
+    "457d4b443ace2e485fb6be614d3f5340ee4afc7512108cabeb567df5f2126649",
+    "72a80755ddbd212d867ef2356f8091ee226c83098a9a5d202890da92e27409a1"
+  ],
+  "correspondence": "Both source-facing conclusions are exact expansions of the reviewed target propositions. Loss, recurrence, domain, schedule and prediction definitions are unchanged inside a library namespace. The computed integer certificate replaces per-step data."
+}

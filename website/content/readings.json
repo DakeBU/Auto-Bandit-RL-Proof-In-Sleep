@@ -11006,6 +11006,237 @@
           "url": "https://arxiv.org/pdf/1912.13213v10#page=228"
         }
       ]
+    },
+    {
+      "slug": "online-kt-counterexample",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv:1912.13213v10",
+        "sections": "Section 13.4, equation (13.2)",
+        "pages": "printed p. 216 / PDF p. 228",
+        "pdf_page": 228,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=228"
+      },
+      "notation": [
+        {
+          "term": "t, T",
+          "meaning": "The printed rounds are 1 through 512. The shared learners use index n = t − 1."
+        },
+        {
+          "term": "gₜ, ℓₜ",
+          "meaning": "Each loss is linear with slope gₜ of absolute value at most one. All slopes are fixed in advance."
+        },
+        {
+          "term": "vₜ, zₜ",
+          "meaning": "Projected subgradient descent chooses the direction in [−1, 1]. The KT scalar is unrestricted. Their product is the play."
+        },
+        {
+          "term": "u, ε, L",
+          "meaning": "The comparator is 100 and both the initial wealth and Lipschitz constant are one."
+        }
+      ],
+      "algorithm": {
+        "title": "The printed algorithm on a fixed input",
+        "kind": "Projected subgradient descent and KT",
+        "steps": [
+          {
+            "title": "Choose the losses in advance",
+            "detail": "Set the first two slopes to one. Through round 354, use one on even rounds and the negative root on the remaining odd rounds. Use −1 on every later round.",
+            "math": "g_t=\\begin{cases}-1&t>354,\\\\1&t\\le354,\\ t\\le2\\text{ or }t\\text{ even},\\\\-\\sqrt{t/(t+1)}&\\text{otherwise}.\\end{cases}",
+            "fallback": "Each loss sends x to the product of its slope and x."
+          },
+          {
+            "title": "Play before observing the slope",
+            "detail": "Start the direction at zero. KT sees only past scalar slopes. Use the scalar prediction times the direction, then evaluate the new slope on the direction.",
+            "math": "\\begin{aligned}z_t&=-\\frac{\\sum_{i<t}s_i}{t}\\Big(1-\\sum_{i<t}s_i z_i\\Big),\\\\x_t&=z_tv_t,\\qquad s_t=g_tv_t.\\end{aligned}",
+            "fallback": "The scalar term uses its own preceding linear losses."
+          },
+          {
+            "title": "Update the direction",
+            "detail": "Use the step size on printed page 216. The unique subgradient is the linear slope. Projection clips the next direction to the interval.",
+            "math": "v_{t+1}=\\operatorname{clip}_{[-1,1]}(v_t-g_t/\\sqrt{2t})",
+            "fallback": "The direction learner receives the original slope."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineKT.ScalarWitness.printed_upper",
+        "BanditRL.OnlineKT.ScalarWitness.violation",
+        "BanditRL.OnlineKT.ScalarWitness.track",
+        "BanditRL.OnlineKT.ScalarWitness.algorithm_violation"
+      ],
+      "source_theorems": [
+        {
+          "label": "Counterexample to equation (13.2)",
+          "pages": "printed 216 / PDF 228",
+          "pdf_page": 228,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=228",
+          "math": "\\begin{aligned}R_{512}(100)&>3200\\big(\\sqrt{\\ln(51200e+1)}+1\\big)+1,\\\\ |g_t|&\\le1,\\quad |s_t|\\le1.\\end{aligned}",
+          "fallback": "The losses are globally 1-Lipschitz with exact affine supports. Under the prescribed OSD and KT rules, regret strictly exceeds the claimed upper bound.",
+          "plain": "The losses are globally 1-Lipschitz with exact affine supports. Under the prescribed OSD and KT rules, regret strictly exceeds the claimed upper bound.",
+          "relationship": "Transfer the strict inequality to comparatorRegret using the prefix identity. Verify Lipschitz continuity by factoring the loss difference and use projection feasibility to bound the scalar slopes.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "One-dimensional Euclidean OSD on the unit ball with an unconstrained KT scale.",
+            "assumptions": "The displayed sequence defines linear, globally 1-Lipschitz losses. Both algorithms act before seeing the next feedback.",
+            "parameters": "Initial direction zero, L = ε = 1, comparator 100. The terminal horizon is 512.",
+            "regret": "Cumulative played loss minus cumulative comparator loss. The source claims R ≤ B.",
+            "guarantee": "The losses are globally 1-Lipschitz with exact affine supports. Under the prescribed OSD and KT rules, regret strictly exceeds the claimed upper bound."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Counterexample",
+            "boundary": "The sign of the final inequality contradicts the printed guarantee for this specific algorithm. Theorem 12.16 and the scalar KT bound are unaffected."
+          }
+        },
+        {
+          "label": "Threshold in (13.2)",
+          "pages": "printed 216 / PDF 228",
+          "pdf_page": 228,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=228",
+          "math": "3200(\\sqrt{\\ln(51200e+1)}+1)+1<14401",
+          "fallback": "The proposed upper bound evaluates to less than 14,401.",
+          "plain": "The proposed upper bound evaluates to less than 14,401.",
+          "relationship": "Use Real.exp_one_gt_d9 and Real.exp_one_lt_three to bound the logarithm by 12. Then use monotonicity of the square root.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "One-dimensional Euclidean OSD on the unit ball with an unconstrained KT scale.",
+            "assumptions": "The displayed sequence defines linear, globally 1-Lipschitz losses. Both algorithms act before seeing the next feedback.",
+            "parameters": "Initial direction zero, L = ε = 1, comparator 100. The terminal horizon is 512.",
+            "regret": "Cumulative played loss minus cumulative comparator loss. The source claims R ≤ B.",
+            "guarantee": "The proposed upper bound evaluates to less than 14,401."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Supporting result",
+            "boundary": "This evaluates the proposed right side at one comparator and horizon."
+          }
+        },
+        {
+          "label": "A strict gap on the recurrence",
+          "pages": "printed 216 / PDF 228",
+          "pdf_page": 228,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=228",
+          "math": "B<\\sum_{t=1}^{512}g_t(z_t v_t-100)",
+          "fallback": "The recurrence exceeds the printed threshold with all slopes bounded by one.",
+          "plain": "The recurrence exceeds the printed threshold with all slopes bounded by one.",
+          "relationship": "Induct on the length of the real trajectory. Each checked root and interval operation preserves containment. Kernel reduction verifies the 512 resulting steps.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "One-dimensional Euclidean OSD on the unit ball with an unconstrained KT scale.",
+            "assumptions": "The displayed sequence defines linear, globally 1-Lipschitz losses. Both algorithms act before seeing the next feedback.",
+            "parameters": "Initial direction zero, L = ε = 1, comparator 100. The terminal horizon is 512.",
+            "regret": "Cumulative played loss minus cumulative comparator loss. The source claims R ≤ B.",
+            "guarantee": "The recurrence exceeds the printed threshold with all slopes bounded by one."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Supporting result",
+            "boundary": "The recurrence still needs to be identified with the shared algorithms."
+          }
+        },
+        {
+          "label": "Match the shared learners",
+          "pages": "printed 216 / PDF 228",
+          "pdf_page": 228,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=228",
+          "math": "r_n=\\sum_{t=1}^{n}g_t(x_t-100)",
+          "fallback": "For every prefix, the state records the direction, cumulative scalar slopes, cumulative scalar losses and actual regret.",
+          "plain": "For every prefix, the state records the direction, cumulative scalar slopes, cumulative scalar losses and actual regret.",
+          "relationship": "Use the variational condition to identify interval projection. The affine loss has a unique subgradient. Substitute the KT update and expand the two regret sums.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "One-dimensional Euclidean OSD on the unit ball with an unconstrained KT scale.",
+            "assumptions": "The displayed sequence defines linear, globally 1-Lipschitz losses. Both algorithms act before seeing the next feedback.",
+            "parameters": "Initial direction zero, L = ε = 1, comparator 100. The terminal horizon is 512.",
+            "regret": "Cumulative played loss minus cumulative comparator loss. The source claims R ≤ B.",
+            "guarantee": "For every prefix, the state records the direction, cumulative scalar slopes, cumulative scalar losses and actual regret."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Supporting result",
+            "boundary": "The induction starts at zero. Only the direction is constrained to the unit ball."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Where the allowance runs out",
+        "intro": "Numerical values below are rounded. The source proposes that regret cannot exceed B.",
+        "steps": [
+          {
+            "title": "Measure both losses",
+            "detail": "Run python tools/replay_ol_132.py from the repository root. Add --trace for one CSV row per round. This decimal replay updates KT wealth multiplicatively.",
+            "math": "R\\approx-472.059-(-15478.916)=15006.857",
+            "fallback": "The comparator pays a more negative loss."
+          },
+          {
+            "title": "Apply Theorem 12.16",
+            "detail": "The linear losses give equality in the split. Compare the scalar to 100 and the direction to +1.",
+            "math": "R\\approx8751.364+100(62.55493)",
+            "fallback": "The scalar term remains below its allowance of about 11013.605."
+          },
+          {
+            "title": "Check the printed direction term",
+            "detail": "Its coefficient is 32. After multiplying by 100, the excess from direction outweighs the slack in the scalar estimate.",
+            "math": "R-B\\approx15006.857-14213.605=793.252",
+            "fallback": "The exact Lean comparison uses interval arithmetic independently of the decimal replay."
+          }
+        ],
+        "takeaway": "The direction regret exceeds 32 by more than 30. Weighting by the comparator norm magnifies this error.",
+        "boundary": "This test concerns the Euclidean algorithm and schedule on page 216."
+      },
+      "proof_bridge": {
+        "title": "How to certify a strict gap",
+        "summary": "Use the alternating prefix to position the direction and bound every update from both sides.",
+        "steps": [
+          {
+            "title": "Keep the direction near the left endpoint",
+            "detail": "The first two updates reach −1. For the subsequent odd t through 353, the step to the right is exactly undone by the next step.",
+            "math": "\\frac{1}{\\sqrt{2t}}\\sqrt{\\frac{t}{t+1}}=\\frac{1}{\\sqrt{2(t+1)}}",
+            "fallback": "At round 355 the direction is still −1. The last 158 slopes favor positive decisions."
+          },
+          {
+            "title": "Enclose the actual trajectory",
+            "detail": "Carry the direction, sum of scalar slopes, scalar loss and regret in closed intervals. Check both ends of each square root by squaring. Use all four endpoint products and round outward.",
+            "math": "Q=10^{32},\\qquad k^2b\\le Q^2a\\le(k+1)^2b",
+            "fallback": "This puts the square root of a divided by b between k/Q and (k+1)/Q for positive b and nonnegative k."
+          },
+          {
+            "title": "Compare exact inequalities",
+            "detail": "The kernel checks all updates and the lower endpoint. Since 2.71 < e < 3, the logarithm is below 12. Its square root is below 7/2.",
+            "math": "\\begin{aligned}B&=3200(\\sqrt{\\ln(51200e+1)}+1)+1,\\\\ B&<14401<15005<R_{512}(100).\\end{aligned}",
+            "fallback": "The strict violation survives a gap greater than 604 even with these loose estimates."
+          }
+        ],
+        "boundary": "The exact certificate establishes the strict violation. The rounded size of the gap comes from a separate calculation."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Algorithm 2.2",
+          "pages": "printed p. 20 / PDF p. 32",
+          "pdf_page": 32,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=32"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Algorithm 12.3 and Theorem 12.16",
+          "pages": "printed p. 203 / PDF p. 215",
+          "pdf_page": 215,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=215"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Algorithm 13.2",
+          "pages": "printed p. 213 / PDF p. 225",
+          "pdf_page": 225,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=225"
+        }
+      ]
     }
   ]
 }
