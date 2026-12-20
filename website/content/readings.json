@@ -13777,6 +13777,428 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=18"
         }
       ]
+    },
+    {
+      "slug": "rl-stage-dates",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section 1.3.3, equation (1.8) and greedy policies",
+        "pages": "printed p. 15 / PDF p. 27",
+        "pdf_page": 27,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=27"
+      },
+      "notation": [
+        {
+          "term": "h, H",
+          "meaning": "The first date is zero. The last decision is at H minus one. There is no decision at H."
+        },
+        {
+          "term": "n, k",
+          "meaning": "With n decisions remaining, the library reads entry k equal to n minus one."
+        },
+        {
+          "term": "Q, V",
+          "meaning": "Q fixes the first state and action. V takes the action supremum. The return sums rewards without discounting."
+        },
+        {
+          "term": "p",
+          "meaning": "The fixed past, newest pair first. A rule can randomize and use this history."
+        }
+      ],
+      "algorithm": {
+        "title": "Run the recursion in calendar order",
+        "kind": "Backward induction",
+        "steps": [
+          {
+            "title": "Choose the terminal table",
+            "detail": "After the final decision there are no rewards left.",
+            "math": "Q_H(s,a)=0",
+            "fallback": "This terminal value applies even to a prescribed pair."
+          },
+          {
+            "title": "Read the correct row",
+            "detail": "At date h the same index selects the reward, transition and action rule.",
+            "math": "n=H-h,\\quad k=H-1-h",
+            "fallback": "Reversing the rewards alone changes the process."
+          },
+          {
+            "title": "Compute one earlier table",
+            "detail": "For each first action, average the best continuation under its own transition.",
+            "math": "Q_h(x)=r_h(x)+P_hV_{h+1}(x)",
+            "fallback": "The supremum is a maximum for finite actions."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.StageControl.switch_seed",
+        "BanditRLProof.StageControl.greedy_dates",
+        "BanditRLProof.StageControl.finite_dates"
+      ],
+      "source_theorems": [
+        {
+          "label": "(1.8) · Two initializations",
+          "pages": "printed 15 / PDF 27",
+          "pdf_page": 27,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=27",
+          "math": "\\begin{gathered}Q_H=0,\\quad Q_{H-1}=r_{H-1},\\\\Q_h=D_{H-1-h}\\quad(h<H).\\end{gathered}",
+          "fallback": "Initializing with zero at the terminal date or the last reward at the last decision gives equal tables at every decision date.",
+          "plain": "Initializing with zero at the terminal date or the last reward at the last decision gives equal tables at every decision date.",
+          "relationship": "Unfold the first backup and induct on the remaining updates.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A known time-dependent model with measurable rewards in [0,1], probability transitions, a positive horizon and a nonempty action space.",
+            "assumptions": "Nonempty actions.",
+            "parameters": "The source takes H positive.",
+            "guarantee": "Initializing with zero at the terminal date or the last reward at the last decision gives equal tables at every decision date.",
+            "evaluation": "Expected undiscounted continuation from a fixed past."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The formal recursion uses the action supremum. Without measurability this is an equality of expressions only."
+          }
+        },
+        {
+          "label": "A conditional guarantee for general actions",
+          "pages": "printed 15 / PDF 27",
+          "pdf_page": 27,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=27",
+          "math": "\\begin{gathered}Q_h^f=\\max_\\pi Q_h^\\pi,\\\\V_h^f=\\max_\\pi V_h^\\pi.\\end{gathered}",
+          "fallback": "A measurable exact maximizing rule attains the optimal state and forced-action returns simultaneously.",
+          "plain": "A measurable exact maximizing rule attains the optimal state and forced-action returns simultaneously.",
+          "relationship": "Reverse the action dates and use the stage comparison for all history-dependent randomized rules.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A known time-dependent model with measurable rewards in [0,1], probability transitions, a positive horizon and a nonempty action space.",
+            "assumptions": "Measurable value envelopes and a measurable exact maximizing rule.",
+            "parameters": "Each date and fixed past, including the terminal date.",
+            "guarantee": "A measurable exact maximizing rule attains the optimal state and forced-action returns simultaneously.",
+            "evaluation": "Expected undiscounted continuation from a fixed past."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "This repaired statement assumes the selector is given. It does not assert existence."
+          }
+        },
+        {
+          "label": "Finite actions and all measurable tie choices",
+          "pages": "printed 15 / PDF 27",
+          "pdf_page": 27,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=27",
+          "math": "V_h(s)=\\max_a Q_h(s,a)",
+          "fallback": "A measurable maximizing rule exists. Every measurable choice among tied maxima is optimal for both kinds of starts.",
+          "plain": "A measurable maximizing rule exists. Every measurable choice among tied maxima is optimal for both kinds of starts.",
+          "relationship": "Take a finite maximum, select measurably, and apply the preceding guarantee.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A known time-dependent model with measurable rewards in [0,1], probability transitions, a positive horizon and a nonempty action space.",
+            "assumptions": "Finite nonempty actions and a positive horizon.",
+            "parameters": "All dates from zero through H.",
+            "guarantee": "A measurable maximizing rule exists. Every measurable choice among tied maxima is optimal for both kinds of starts.",
+            "evaluation": "Expected undiscounted continuation from a fixed past."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Finite actions",
+            "boundary": "The state space can be infinite. On finite discrete states every tie choice is measurable."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A late tie and an early decision",
+        "intro": "There are two states and two dates. At date zero action j moves to state j. At date one the state stays fixed.",
+        "steps": [
+          {
+            "title": "Start at the last reward",
+            "detail": "Both actions pay one half at state 0 and one at state 1.",
+            "math": "V_1(0)=1/2,\\quad V_1(1)=1",
+            "fallback": "Either action is optimal at the final date."
+          },
+          {
+            "title": "Go back one date",
+            "detail": "Action 0 pays one quarter immediately. Action 1 pays zero immediately.",
+            "math": "Q_0(s,0)=1/4+1/2=3/4",
+            "fallback": "Moving to state 0 sacrifices the larger continuation."
+          },
+          {
+            "title": "Choose the best first action",
+            "detail": "Moving to state 1 earns the larger reward on the last date.",
+            "math": "Q_0(s,1)=0+1=1",
+            "fallback": "The optimal first decision is the same for either final tie choice."
+          }
+        ],
+        "takeaway": "The final tie changes the action taken but leaves the earlier table unchanged.",
+        "boundary": "With one date and natural-number actions paying 1 − 1/(a + 1) for action a, every action can be improved. The supremum one is never earned."
+      },
+      "proof_bridge": {
+        "title": "From the last reward to an optimal rule",
+        "summary": "The stage library measures time remaining. Translate the data before invoking its simultaneous optimality result.",
+        "steps": [
+          {
+            "title": "Match the first update",
+            "detail": "The integral of the terminal zero function vanishes. A run seeded directly with the last reward skips that update.",
+            "math": "D_0=r_{H-1}=Q_{H-1}",
+            "fallback": "This also covers a single decision."
+          },
+          {
+            "title": "Continue the equality",
+            "detail": "Induct on the number of earlier updates. The two rows and the continuation table now agree at every step.",
+            "math": "D_{H-1-h}=Q_h\\quad(h<H)",
+            "fallback": "The date H itself still uses the terminal zero."
+          },
+          {
+            "title": "Attain both values",
+            "detail": "A measurable exact greedy choice is within every positive tolerance. With measurable envelopes this supplies regularity. Apply the history-policy upper bound and the matching greedy lower bound.",
+            "math": "Q_h^{f}=Q_h,\\quad V_h^{f}=V_h",
+            "fallback": "The same choice attains both bounds after every fixed history, even one unreachable from the initial state."
+          }
+        ],
+        "boundary": "On general spaces, equality of recursion expressions alone does not guarantee measurable expectation or an attained maximum."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Time-dependent models",
+          "pages": "printed p. 9 / PDF p. 21",
+          "pdf_page": 21,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=21"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Finite-horizon optimality",
+          "pages": "printed p. 10 / PDF p. 22",
+          "pdf_page": 22,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=22"
+        }
+      ]
+    },
+    {
+      "slug": "online-quantile",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 13.6, Remark 13.13",
+        "pages": "printed p. 218 / PDF p. 230",
+        "pdf_page": 230,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=230"
+      },
+      "notation": [
+        {
+          "term": "d, T",
+          "meaning": "The number of experts and the number of observed rounds."
+        },
+        {
+          "term": "L, σ",
+          "meaning": "L is cumulative loss. The permutation σ lists experts from smallest loss to largest, in any order among ties."
+        },
+        {
+          "term": "k, j",
+          "meaning": "The target rank k starts at one. The corresponding Lean position j starts at zero."
+        },
+        {
+          "term": "π, u",
+          "meaning": "The uniform prior on all experts and the comparator uniform on the first k."
+        }
+      ],
+      "algorithm": {
+        "title": "Choose the comparator after observing the losses",
+        "kind": "Ranking cumulative losses",
+        "steps": [
+          {
+            "title": "Rank the experts",
+            "detail": "Sum each expert’s losses over the same rounds used to evaluate the learner.",
+            "math": "L_i=\\sum_{t=1}^T g_{t,i}",
+            "fallback": "Smaller loss means an earlier rank."
+          },
+          {
+            "title": "Round up",
+            "detail": "A fraction between one over d and one always gives a valid rank.",
+            "math": "k=\\lceil\\epsilon d\\rceil,\\quad j=k-1",
+            "fallback": "Rounding down could discard part of the requested fraction."
+          },
+          {
+            "title": "Give the first k equal weights",
+            "detail": "Assign zero elsewhere. These weights sum to one.",
+            "math": "u_{\\sigma(i)}=1/k\\quad(0\\le i<k)",
+            "fallback": "This comparator is used in the analysis after the predictions have been made."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineExperts.valid_rank",
+        "BanditRL.OnlineExperts.prefix_KL",
+        "BanditRL.OnlineExperts.prefix_comparison",
+        "BanditRL.OnlineExperts.quantile_transfer"
+      ],
+      "source_theorems": [
+        {
+          "label": "Remark 13.13 · A valid position",
+          "pages": "printed 218 / PDF 230",
+          "pdf_page": 230,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=230",
+          "math": "1\\le\\lceil\\epsilon d\\rceil\\le d",
+          "fallback": "The desired one-based rank corresponds to a valid zero-based position.",
+          "plain": "The desired one-based rank corresponds to a valid zero-based position.",
+          "relationship": "Use the lower and upper bounds on the requested fraction.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At least two experts, linear losses and predictions in the probability simplex. The prior is uniform.",
+            "assumptions": "At least two experts.",
+            "parameters": "A fraction from 1/d through 1.",
+            "guarantee": "The desired one-based rank corresponds to a valid zero-based position.",
+            "regret": "Cumulative loss difference against a fixed comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The proof includes both endpoints."
+          }
+        },
+        {
+          "label": "Exact cost of the prefix",
+          "pages": "printed 218 / PDF 230",
+          "pdf_page": 230,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=230",
+          "math": "D(u\\Vert\\pi)=\\log(d/k)",
+          "fallback": "The uniform prefix pays the logarithm of the ratio of the two support sizes.",
+          "plain": "The uniform prefix pays the logarithm of the ratio of the two support sizes.",
+          "relationship": "Factor out the common log ratio on the prefix and use the unit mass.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "At least two experts, linear losses and predictions in the probability simplex. The prior is uniform.",
+            "assumptions": "Uniform prior over all experts.",
+            "parameters": "Any permutation and valid rank.",
+            "guarantee": "The uniform prefix pays the logarithm of the ratio of the two support sizes.",
+            "regret": "Cumulative loss difference against a fixed comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Zero comparator coordinates contribute zero."
+          }
+        },
+        {
+          "label": "Cutoff versus average",
+          "pages": "printed 218 / PDF 230",
+          "pdf_page": 230,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=230",
+          "math": "R_{(k)}\\le R(u)",
+          "fallback": "The cutoff regret is bounded by regret against the prefix comparator.",
+          "plain": "The cutoff regret is bounded by regret against the prefix comparator.",
+          "relationship": "Exchange the finite sums over time and experts, then compare cumulative losses inside the prefix.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "At least two experts, linear losses and predictions in the probability simplex. The prior is uniform.",
+            "assumptions": "The permutation sorts cumulative losses.",
+            "parameters": "Any rank on the same observed stream.",
+            "guarantee": "The cutoff regret is bounded by regret against the prefix comparator.",
+            "regret": "Cumulative loss difference against a fixed comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Any valid ordering of ties works."
+          }
+        },
+        {
+          "label": "Remark 13.13 · Quantile guarantee",
+          "pages": "printed 218 / PDF 230",
+          "pdf_page": 230,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=230",
+          "math": "\\begin{gathered}R_{(k)}\\le R(u)\\le F(\\log(d/k))\\\\{}\\le F(\\log(1/\\epsilon)).\\end{gathered}",
+          "fallback": "The same comparator guarantee bounds regret at the requested quantile.",
+          "plain": "The same comparator guarantee bounds regret at the requested quantile.",
+          "relationship": "Combine the average comparison, exact divergence and rounded-rank inequality.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "At least two experts, linear losses and predictions in the probability simplex. The prior is uniform.",
+            "assumptions": "A nondecreasing KL guarantee for all simplex comparators.",
+            "parameters": "Any allowed fraction and any valid sorting permutation.",
+            "guarantee": "The same comparator guarantee bounds regret at the requested quantile.",
+            "regret": "Cumulative loss difference against a fixed comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The Lean helper only needs monotonicity on nonnegative inputs. It does not construct the online learner."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A tie across the cutoff",
+        "intro": "Four experts lose 0, 2, 2 and 6 on one round. The learner predicts uniformly and loses 5/2.",
+        "steps": [
+          {
+            "title": "Find the rank",
+            "detail": "Choose three eighths of the experts. The cutoff passes through the tied pair.",
+            "math": "k=\\lceil(3/8)4\\rceil=2",
+            "fallback": "Either tied expert can appear second."
+          },
+          {
+            "title": "Compare against the cutoff",
+            "detail": "The second and third experts incur identical loss.",
+            "math": "R_{(2)}=R_{(3)}=5/2-2=1/2",
+            "fallback": "Regret can remain unchanged as the target rank increases."
+          },
+          {
+            "title": "Compare against the prefix",
+            "detail": "The first two experts lose one on average. Their uniform comparator pays a divergence of log two.",
+            "math": "R(u)=5/2-1=3/2",
+            "fallback": "The prefix regret can strictly exceed the cutoff regret."
+          }
+        ],
+        "takeaway": "An upper bound on the prefix regret is also valid against the expert at the cutoff.",
+        "boundary": "A single best expert costs log d. Including everyone recovers the prior and costs zero."
+      },
+      "proof_bridge": {
+        "title": "Why the logarithm involves the fraction",
+        "summary": "Fix a horizon and one loss stream. Suppose every comparator satisfies the same nondecreasing bound F applied to its divergence from the uniform prior.",
+        "steps": [
+          {
+            "title": "Average the leading losses",
+            "detail": "Every loss in the prefix is at most the loss at the cutoff. Subtracting from the learner’s total reverses the comparison.",
+            "math": "R_{(k)}\\le R(u)",
+            "fallback": "Equality of losses is allowed."
+          },
+          {
+            "title": "Evaluate the logarithm",
+            "detail": "Only the k positive weights contribute and each is d over k times its prior weight.",
+            "math": "D(u\\Vert\\pi)=\\log(d/k)",
+            "fallback": "The prior has no zero coordinates."
+          },
+          {
+            "title": "Use the exact rounding direction",
+            "detail": "Because k is at least the requested fraction times d, the ratio is at most the reciprocal fraction. Apply monotonicity.",
+            "math": "F(\\log(d/k))\\le F(\\log(1/\\epsilon))",
+            "fallback": "Only nonnegative arguments of F are needed."
+          }
+        ],
+        "boundary": "The final expression can still depend on the number of experts through F itself."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Combining online learners and the start of expert advice",
+          "pages": "printed p. 217 / PDF p. 229",
+          "pdf_page": 229,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=229"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The betting reduction",
+          "pages": "printed p. 219 / PDF p. 231",
+          "pdf_page": 231,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=231"
+        }
+      ]
     }
   ]
 }

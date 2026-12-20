@@ -10795,6 +10795,135 @@
         "BanditRLProof.DiscountedRL.deterministic_rows",
         "BanditRLProof.DiscountedRL.action_lift"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.StageControl.switch_seed",
+      "title": "(1.8) · Two initializations",
+      "chapter": "rl-stage-dates",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "Initializing with zero at the terminal date or the last reward at the last decision gives equal tables at every decision date.",
+      "math": "\\begin{gathered}Q_H=0,\\quad Q_{H-1}=r_{H-1},\\\\Q_h=D_{H-1-h}\\quad(h<H).\\end{gathered}",
+      "intuition": "Unfold the first backup and induct on the remaining updates.",
+      "why": "Starting at zero after the last decision gives exactly the same earlier action values as starting with the last reward. To turn values into a policy, check that each best action can be selected measurably.",
+      "position": "(1.8) · Two initializations",
+      "proof_idea": "Unfold the first backup and induct on the remaining updates.",
+      "lean_notes": "The formal recursion uses the action supremum. Without measurability this is an equality of expressions only.",
+      "dependencies": [
+        "BanditRLProof.StageControl.bell"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.StageControl.greedy_dates",
+      "title": "A conditional guarantee for general actions",
+      "chapter": "rl-stage-dates",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "A measurable exact maximizing rule attains the optimal state and forced-action returns simultaneously.",
+      "math": "\\begin{gathered}Q_h^f=\\max_\\pi Q_h^\\pi,\\\\V_h^f=\\max_\\pi V_h^\\pi.\\end{gathered}",
+      "intuition": "Reverse the action dates and use the stage comparison for all history-dependent randomized rules.",
+      "why": "Starting at zero after the last decision gives exactly the same earlier action values as starting with the last reward. To turn values into a policy, check that each best action can be selected measurably.",
+      "position": "A conditional guarantee for general actions",
+      "proof_idea": "Reverse the action dates and use the stage comparison for all history-dependent randomized rules.",
+      "lean_notes": "This repaired statement assumes the selector is given. It does not assert existence.",
+      "dependencies": [
+        "BanditRLProof.StageControl.finite_optimum",
+        "BanditRLProof.StageControl.policy_upper"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.StageControl.finite_dates",
+      "title": "Finite actions and all measurable tie choices",
+      "chapter": "rl-stage-dates",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "A measurable maximizing rule exists. Every measurable choice among tied maxima is optimal for both kinds of starts.",
+      "math": "V_h(s)=\\max_a Q_h(s,a)",
+      "intuition": "Take a finite maximum, select measurably, and apply the preceding guarantee.",
+      "why": "Starting at zero after the last decision gives exactly the same earlier action values as starting with the last reward. To turn values into a policy, check that each best action can be selected measurably.",
+      "position": "Finite actions and all measurable tie choices",
+      "proof_idea": "Take a finite maximum, select measurably, and apply the preceding guarantee.",
+      "lean_notes": "The state space can be infinite. On finite discrete states every tie choice is measurable.",
+      "dependencies": [
+        "BanditRLProof.StageControl.finite_selector",
+        "BanditRLProof.StageControl.countable_actions",
+        "BanditRLProof.StageControl.greedy_dates"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineExperts.valid_rank",
+      "title": "Remark 13.13 · A valid position",
+      "chapter": "online-quantile",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The desired one-based rank corresponds to a valid zero-based position.",
+      "math": "1\\le\\lceil\\epsilon d\\rceil\\le d",
+      "intuition": "Use the lower and upper bounds on the requested fraction.",
+      "why": "A single comparator bound can control many ranks. Give equal weight to the leading experts and compute the exact cost of concentrating on that prefix.",
+      "position": "Remark 13.13 · A valid position",
+      "proof_idea": "Use the lower and upper bounds on the requested fraction.",
+      "lean_notes": "The proof includes both endpoints.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineExperts.prefix_KL",
+      "title": "Exact cost of the prefix",
+      "chapter": "online-quantile",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The uniform prefix pays the logarithm of the ratio of the two support sizes.",
+      "math": "D(u\\Vert\\pi)=\\log(d/k)",
+      "intuition": "Factor out the common log ratio on the prefix and use the unit mass.",
+      "why": "A single comparator bound can control many ranks. Give equal weight to the leading experts and compute the exact cost of concentrating on that prefix.",
+      "position": "Exact cost of the prefix",
+      "proof_idea": "Factor out the common log ratio on the prefix and use the unit mass.",
+      "lean_notes": "Zero comparator coordinates contribute zero.",
+      "dependencies": [
+        "BanditRL.OnlineExperts.prefix_mem"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineExperts.prefix_comparison",
+      "title": "Cutoff versus average",
+      "chapter": "online-quantile",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "The cutoff regret is bounded by regret against the prefix comparator.",
+      "math": "R_{(k)}\\le R(u)",
+      "intuition": "Exchange the finite sums over time and experts, then compare cumulative losses inside the prefix.",
+      "why": "A single comparator bound can control many ranks. Give equal weight to the leading experts and compute the exact cost of concentrating on that prefix.",
+      "position": "Cutoff versus average",
+      "proof_idea": "Exchange the finite sums over time and experts, then compare cumulative losses inside the prefix.",
+      "lean_notes": "Any valid ordering of ties works.",
+      "dependencies": [
+        "BanditRL.OnlineExperts.prefix_mem"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineExperts.quantile_transfer",
+      "title": "Remark 13.13 · Quantile guarantee",
+      "chapter": "online-quantile",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "closest-source",
+      "plain": "The same comparator guarantee bounds regret at the requested quantile.",
+      "math": "\\begin{gathered}R_{(k)}\\le R(u)\\le F(\\log(d/k))\\\\{}\\le F(\\log(1/\\epsilon)).\\end{gathered}",
+      "intuition": "Combine the average comparison, exact divergence and rounded-rank inequality.",
+      "why": "A single comparator bound can control many ranks. Give equal weight to the leading experts and compute the exact cost of concentrating on that prefix.",
+      "position": "Remark 13.13 · Quantile guarantee",
+      "proof_idea": "Combine the average comparison, exact divergence and rounded-rank inequality.",
+      "lean_notes": "The Lean helper only needs monotonicity on nonnegative inputs. It does not construct the online learner.",
+      "dependencies": [
+        "BanditRL.OnlineExperts.prefix_comparison",
+        "BanditRL.OnlineExperts.prefix_KL",
+        "BanditRL.OnlineExperts.ceil_log"
+      ]
     }
   ]
 }

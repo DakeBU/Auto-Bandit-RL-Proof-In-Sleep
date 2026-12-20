@@ -218,3 +218,5 @@ import Tests.OnlineMixed
 import Tests.PlanningFlow
 import Tests.PlanningDual
 import Tests.PlanningRoute
+import Tests.StageDates
+import Tests.OnlineQuantile
