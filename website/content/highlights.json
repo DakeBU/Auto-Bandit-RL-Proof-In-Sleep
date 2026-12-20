@@ -10535,6 +10535,130 @@
       "dependencies": [
         "BanditRLProof.DiscountedRL.improvement_contraction"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.recurrence_optimal",
+      "title": "What a repeated policy proves",
+      "chapter": "rl-policy-stopping",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "From the first occurrence of a repeated policy onward, every rule attains both optimal values.",
+      "math": "\\begin{gathered}i<j,\\ p_i=p_j,\\ n\\ge i\\\\ \\Longrightarrow\\quad Q_n=Q^\\star,\\ V^{p_n}=V^\\star.\\end{gathered}",
+      "intuition": "Contraction makes the table error zero. The repeated rule is itself greedy for the optimal table.",
+      "why": "A repeated policy certifies optimality. Whether the policy keeps changing depends on how the algorithm chooses between tied actions.",
+      "position": "What a repeated policy proves",
+      "proof_idea": "Contraction makes the table error zero. The repeated rule is itself greedy for the optimal table.",
+      "lean_notes": "This additional conclusion permits fresh tie choices at each update. The rules may cycle among optima.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.fixed_selector_stop",
+      "title": "Finite termination with fixed ties",
+      "chapter": "rl-policy-stopping",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The prefix through k has distinct policies. Its last rule is optimal and every later rule equals it.",
+      "math": "\\begin{gathered}\\exists k<N,\\quad p_k\\ \\mathrm{optimal},\\\\ \\forall n\\ge k,\\quad p_n=p_k.\\end{gathered}",
+      "intuition": "Take the earliest rule that occurs again. At its return it equals the fixed selection from the optimal table.",
+      "why": "A repeated policy certifies optimality. Whether the policy keeps changing depends on how the algorithm chooses between tied actions.",
+      "position": "Finite termination with fixed ties",
+      "proof_idea": "Take the earliest rule that occurs again. At its return it equals the fixed selection from the optimal table.",
+      "lean_notes": "This formalizes the unnumbered stopping argument under the fixed convention. Certification uses at most k + 1 updates.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.recurrence_optimal"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.primal_least",
+      "title": "A pointwise least vector",
+      "chapter": "rl-primal",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "The optimal state value is feasible and is no larger than any feasible vector in any coordinate.",
+      "math": "\\begin{gathered}V^\\star\\in\\mathcal F,\\\\ v\\in\\mathcal F\\Rightarrow V^\\star\\le v.\\end{gathered}",
+      "intuition": "Compare the optimal action values with the proposed state bound lifted to every pair.",
+      "why": "The optimal value is below every feasible vector at every state. A weighted objective can overlook a strict difference at a state with zero weight.",
+      "position": "A pointwise least vector",
+      "proof_idea": "Compare the optimal action values with the proposed state bound lifted to every pair.",
+      "lean_notes": "The feasible set contains exactly the vectors satisfying every state-action inequality.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.primal_optimum",
+      "title": "Minimization and uniqueness",
+      "chapter": "rl-primal",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The optimal value minimizes every initial-distribution objective. Full support makes it the unique minimizer.",
+      "math": "\\begin{gathered}C_\\mu(V^\\star)=\\min_{v\\in\\mathcal F} C_\\mu(v),\\\\ \\mu(s)>0\\ (\\forall s)\\Rightarrow\\\\ \\arg\\min_{v\\in\\mathcal F} C_\\mu(v)=\\{V^\\star\\}.\\end{gathered}",
+      "intuition": "Sum coordinatewise comparisons with nonnegative weights. Any strict inequality becomes visible under full support.",
+      "why": "The optimal value is below every feasible vector at every state. A weighted objective can overlook a strict difference at a state with zero weight.",
+      "position": "Minimization and uniqueness",
+      "proof_idea": "Sum coordinatewise comparisons with nonnegative weights. Any strict inequality becomes visible under full support.",
+      "lean_notes": "Only uniqueness needs strictly positive weights.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.primal_least"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineMixed.mixed_play",
+      "title": "A shared strict history",
+      "chapter": "online-mixed",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The two strict-history policies produce the same sum as running the original algorithms on the entire feedback stream.",
+      "math": "x_t=A_t+B_t",
+      "intuition": "Each learner depends only on entries before t, so padding the rest by zeros has no effect.",
+      "why": "One learner scales a direction. Another bets on each coordinate. Adding their predictions gives a single action that competes with the better of two regret bounds.",
+      "position": "A shared strict history",
+      "proof_idea": "Each learner depends only on entries before t, so padding the rest by zeros has no effect.",
+      "lean_notes": "This identity covers every round, including times beyond the horizon of the regret guarantee.",
+      "dependencies": [
+        "BanditRL.OnlineMixed.radial_run",
+        "BanditRL.OnlineMixed.axes_run"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineMixed.component_rates",
+      "title": "Two linear regret guarantees",
+      "chapter": "online-mixed",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The radial and coordinate learners satisfy their respective bounds on a single stream.",
+      "math": "L_A(u)\\le G,\\quad L_B(u)\\le H",
+      "intuition": "The linear surrogate has the same supporting vector everywhere. Use Euclidean descent and scalar KT for one bound and independent coordinate KT for the other.",
+      "why": "One learner scales a direction. Another bets on each coordinate. Adding their predictions gives a single action that competes with the better of two regret bounds.",
+      "position": "Two linear regret guarantees",
+      "proof_idea": "The linear surrogate has the same supporting vector everywhere. Use Euclidean descent and scalar KT for one bound and independent coordinate KT for the other.",
+      "lean_notes": "Here L with a learner subscript denotes its realized linear regret. The coefficient 5/2 comes from a separate sufficient estimate.",
+      "dependencies": [
+        "BanditRL.OnlineMixed.radial_run",
+        "BanditRL.OnlineMixed.axes_run"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineMixed.mixed_regret",
+      "title": "Example 13.12 · supported losses",
+      "chapter": "online-mixed",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The sum pays at most one common origin allowance above the better of the two bounds.",
+      "math": "R_T(u)\\le C+\\min\\{G,H\\}",
+      "intuition": "Use the global supporting inequality at the sum. Compare both endpoint splits of the comparator.",
+      "why": "One learner scales a direction. Another bets on each coordinate. Adding their predictions gives a single action that competes with the better of two regret bounds.",
+      "position": "Example 13.12 · supported losses",
+      "proof_idea": "Use the global supporting inequality at the sum. Compare both endpoint splits of the comparator.",
+      "lean_notes": "The source gives a qualitative example. This concrete version uses the corrected Euclidean guarantee and the support at each actual play.",
+      "dependencies": [
+        "BanditRL.OnlineMixed.component_rates"
+      ]
     }
   ]
 }

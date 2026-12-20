@@ -212,3 +212,6 @@ import Tests.FiniteHorizonNonattainment
 import Tests.StageControl
 import Tests.OnlineCombine
 import Tests.PlanningImprovement
+import Tests.PlanningStop
+import Tests.PlanningPrimal
+import Tests.OnlineMixed

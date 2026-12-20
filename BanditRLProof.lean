@@ -826,3 +826,6 @@ import BanditRLProof.RL.TwoRoundNonattainment
 import BanditRLProof.RL.StageSelection
 import BanditRLProof.OnlineCombine
 import BanditRLProof.RL.PlanningImprovement
+import BanditRLProof.RL.PlanningStop
+import BanditRLProof.RL.PlanningPrimal
+import BanditRLProof.OnlineMixed

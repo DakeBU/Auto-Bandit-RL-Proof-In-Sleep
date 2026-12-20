@@ -12810,6 +12810,551 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=17"
         }
       ]
+    },
+    {
+      "slug": "rl-policy-stopping",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section 1.3.2, exact policy iteration and the fixed tie convention on p. 8",
+        "pages": "printed p. 15 / PDF p. 27",
+        "pdf_page": 27,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=27"
+      },
+      "notation": [
+        {
+          "term": "pₖ",
+          "meaning": "The deterministic stationary rule after k greedy updates, starting at any rule p₀."
+        },
+        {
+          "term": "Q, V",
+          "meaning": "Q forces an initial pair. V uses the policy immediately. Optimal values range over all randomized history policies. Both count the first reward."
+        },
+        {
+          "term": "G",
+          "meaning": "A fixed function taking a table to a greedy rule. Equal tables always return the same rule."
+        },
+        {
+          "term": "N, γ",
+          "meaning": "There are N possible rules and the discount γ is less than one."
+        }
+      ],
+      "algorithm": {
+        "title": "Stop at the first unchanged update",
+        "kind": "Discounted planning with a known model",
+        "steps": [
+          {
+            "title": "Evaluate the current rule",
+            "detail": "Compute the exact action value after each possible starting pair.",
+            "math": "Q_k=Q^{p_k}",
+            "fallback": "The evaluation includes all future visits."
+          },
+          {
+            "title": "Use the same tie convention",
+            "detail": "Choose a maximizing action at each state from this table. For example, pick the first maximizer in a fixed order.",
+            "math": "p_{k+1}=G(Q_k)",
+            "fallback": "Using the same function on each visit is important."
+          },
+          {
+            "title": "Compare the rules",
+            "detail": "When two successive rules agree, return the current one. This test itself takes one update.",
+            "math": "p_{k+1}=p_k",
+            "fallback": "In a finite table model the test succeeds within N updates."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.DiscountedRL.recurrence_optimal",
+        "BanditRLProof.DiscountedRL.fixed_selector_stop"
+      ],
+      "source_theorems": [
+        {
+          "label": "What a repeated policy proves",
+          "pages": "printed 15 / PDF 27",
+          "pdf_page": 27,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=27",
+          "math": "\\begin{gathered}i<j,\\ p_i=p_j,\\ n\\ge i\\\\ \\Longrightarrow\\quad Q_n=Q^\\star,\\ V^{p_n}=V^\\star.\\end{gathered}",
+          "fallback": "From the first occurrence of a repeated policy onward, every rule attains both optimal values.",
+          "plain": "From the first occurrence of a repeated policy onward, every rule attains both optimal values.",
+          "relationship": "Contraction makes the table error zero. The repeated rule is itself greedy for the optimal table.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Known finite model with a nonempty action set, probability transitions, rewards between zero and one and discount in [0,1).",
+            "assumptions": "Exact evaluation followed by any greedy action at each state.",
+            "parameters": "Any two equal rules at distinct iteration indices.",
+            "guarantee": "From the first occurrence of a repeated policy onward, every rule attains both optimal values.",
+            "evaluation": "Discounted value from a state or a specified pair."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "This additional conclusion permits fresh tie choices at each update. The rules may cycle among optima."
+          }
+        },
+        {
+          "label": "Finite termination with fixed ties",
+          "pages": "printed 15 / PDF 27",
+          "pdf_page": 27,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=27",
+          "math": "\\begin{gathered}\\exists k<N,\\quad p_k\\ \\mathrm{optimal},\\\\ \\forall n\\ge k,\\quad p_n=p_k.\\end{gathered}",
+          "fallback": "The prefix through k has distinct policies. Its last rule is optimal and every later rule equals it.",
+          "plain": "The prefix through k has distinct policies. Its last rule is optimal and every later rule equals it.",
+          "relationship": "Take the earliest rule that occurs again. At its return it equals the fixed selection from the optimal table.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Known finite model with a nonempty action set, probability transitions, rewards between zero and one and discount in [0,1).",
+            "assumptions": "Every update uses one fixed greedy selector G.",
+            "parameters": "Any start and all nonnegative iteration indices.",
+            "guarantee": "The prefix through k has distinct policies. Its last rule is optimal and every later rule equals it.",
+            "evaluation": "Discounted value from a state or a specified pair."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Finite tables",
+            "boundary": "This formalizes the unnumbered stopping argument under the fixed convention. Certification uses at most k + 1 updates."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Why compare the rules at zero discount?",
+        "intro": "One state has two actions with rewards zero and one. The initial rule always chooses the first action. With discount zero, future rewards do not contribute.",
+        "steps": [
+          {
+            "title": "Force the initial action",
+            "detail": "Both policies give the same optimal action values because the first action has already been specified.",
+            "math": "Q_0=Q^\\star=(0,1)",
+            "fallback": "The old rule still earns zero when it chooses for itself."
+          },
+          {
+            "title": "Choose greedily once",
+            "detail": "The second action is strictly better. The state value changes although the action values agree.",
+            "math": "V^{p_0}=0,\\quad V^{p_1}=1",
+            "fallback": "The updated policy attains both optima."
+          },
+          {
+            "title": "Confirm stability",
+            "detail": "The second update chooses the second action again. There are precisely two possible rules.",
+            "math": "p_0\\ne p_1=p_2,\\quad N=2",
+            "fallback": "Here the last update allowed by the counting bound is needed."
+          }
+        ],
+        "takeaway": "A rule can have optimal forced-start values before it makes optimal decisions.",
+        "boundary": "With both rewards zero, varying the tie choice can alternate forever between two optimal rules."
+      },
+      "proof_bridge": {
+        "title": "A repetition leaves no room for positive error",
+        "summary": "Let the maximum gap between the optimal table and the evaluated table at k be eₖ.",
+        "steps": [
+          {
+            "title": "Contract the gap",
+            "detail": "One improvement shrinks the error by at least the discount factor in the sense of this upper bound.",
+            "math": "e_{k+1}\\le\\gamma e_k",
+            "fallback": "This also holds if the rule does not change."
+          },
+          {
+            "title": "Compare the endpoints",
+            "detail": "A repeated policy has the same table on both visits. The intervening contraction forces the first error to vanish.",
+            "math": "e_i=e_j\\le\\gamma e_i,\\quad i<j",
+            "fallback": "At the second visit the rule was selected from an optimal table, so it attains the state optimum too."
+          },
+          {
+            "title": "Count distinct rules",
+            "detail": "Among N + 1 policies at least two coincide. The earliest recurring rule equals the fixed choice for the optimal table.",
+            "math": "N=|A|^{|S|}",
+            "fallback": "Every subsequent rule is the same fixed choice."
+          }
+        ],
+        "boundary": "Arbitrary ties still give optimality on repetition. Stabilization uses a fixed selector."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Fixed greedy choice",
+          "pages": "printed p. 8 / PDF p. 20",
+          "pdf_page": 20,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=20"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Policy improvement",
+          "pages": "printed p. 14 / PDF p. 26",
+          "pdf_page": 26,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=26"
+        }
+      ]
+    },
+    {
+      "slug": "rl-primal",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section 1.3.4, The Primal LP",
+        "pages": "printed p. 16 / PDF p. 28",
+        "pdf_page": 28,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=28"
+      },
+      "notation": [
+        {
+          "term": "v, V★",
+          "meaning": "A real variable per state and the optimal expected discounted return from that state."
+        },
+        {
+          "term": "P, γ",
+          "meaning": "A transition row averages over the next state. The discount lies between zero inclusive and one exclusive."
+        },
+        {
+          "term": "μ, C",
+          "meaning": "The initial state distribution gives the weights in the linear objective C. Full support means every state has positive weight."
+        }
+      ],
+      "algorithm": {
+        "title": "Build the primal program",
+        "kind": "Discounted planning with a known model",
+        "steps": [
+          {
+            "title": "Choose the variables",
+            "detail": "Assign one real number to every state. There is no separate variable for each action.",
+            "math": "v\\in\\mathbb R^{|S|}",
+            "fallback": "All actions at a state constrain the same variable."
+          },
+          {
+            "title": "Constrain every action",
+            "detail": "The current value must cover the immediate reward plus the discounted average of the next values.",
+            "math": "v(s)\\ge r(s,a)+\\gamma P_{s,a}v",
+            "fallback": "This is a finite set of linear inequalities."
+          },
+          {
+            "title": "Minimize the weighted value",
+            "detail": "Use the starting probabilities as nonnegative coefficients.",
+            "math": "C_\\mu(v)=\\sum_s\\mu(s)v(s)",
+            "fallback": "Weights can vanish unless full support is imposed."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.DiscountedRL.primal_least",
+        "BanditRLProof.DiscountedRL.primal_optimum"
+      ],
+      "source_theorems": [
+        {
+          "label": "A pointwise least vector",
+          "pages": "printed 16 / PDF 28",
+          "pdf_page": 28,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=28",
+          "math": "\\begin{gathered}V^\\star\\in\\mathcal F,\\\\ v\\in\\mathcal F\\Rightarrow V^\\star\\le v.\\end{gathered}",
+          "fallback": "The optimal state value is feasible and is no larger than any feasible vector in any coordinate.",
+          "plain": "The optimal state value is feasible and is no larger than any feasible vector in any coordinate.",
+          "relationship": "Compare the optimal action values with the proposed state bound lifted to every pair.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Known finite model with a nonempty action set, probability transitions, rewards between zero and one and discount in [0,1).",
+            "assumptions": "All constraints hold for the proposed vector.",
+            "parameters": "All states, with no initial distribution required.",
+            "guarantee": "The optimal state value is feasible and is no larger than any feasible vector in any coordinate.",
+            "evaluation": "Discounted value from a state or a specified pair."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Finite tables",
+            "boundary": "The feasible set contains exactly the vectors satisfying every state-action inequality."
+          }
+        },
+        {
+          "label": "Minimization and uniqueness",
+          "pages": "printed 16 / PDF 28",
+          "pdf_page": 28,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=28",
+          "math": "\\begin{gathered}C_\\mu(V^\\star)=\\min_{v\\in\\mathcal F} C_\\mu(v),\\\\ \\mu(s)>0\\ (\\forall s)\\Rightarrow\\\\ \\arg\\min_{v\\in\\mathcal F} C_\\mu(v)=\\{V^\\star\\}.\\end{gathered}",
+          "fallback": "The optimal value minimizes every initial-distribution objective. Full support makes it the unique minimizer.",
+          "plain": "The optimal value minimizes every initial-distribution objective. Full support makes it the unique minimizer.",
+          "relationship": "Sum coordinatewise comparisons with nonnegative weights. Any strict inequality becomes visible under full support.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Known finite model with a nonempty action set, probability transitions, rewards between zero and one and discount in [0,1).",
+            "assumptions": "An initial probability distribution. Full support for the uniqueness clause.",
+            "parameters": "Any real feasible vector.",
+            "guarantee": "The optimal value minimizes every initial-distribution objective. Full support makes it the unique minimizer.",
+            "evaluation": "Discounted value from a state or a specified pair."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Finite tables",
+            "boundary": "Only uniqueness needs strictly positive weights."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two distinct minimizing vectors",
+        "intro": "Two states each loop to themselves. Each has one action with zero reward. The discount is one half.",
+        "steps": [
+          {
+            "title": "Simplify feasibility",
+            "detail": "Each state constrains only its own coordinate.",
+            "math": "v(s)\\ge v(s)/2\\iff v(s)\\ge0",
+            "fallback": "Every nonnegative vector is feasible."
+          },
+          {
+            "title": "Put all weight on the first state",
+            "detail": "The objective ignores the second coordinate.",
+            "math": "\\mu=(1,0),\\quad C_\\mu(v)=v_1",
+            "fallback": "Zero is a lower bound on the objective."
+          },
+          {
+            "title": "Compare two feasible vectors",
+            "detail": "Changing only the second coordinate leaves the objective at its minimum.",
+            "math": "C_\\mu(0,0)=C_\\mu(0,1)=0",
+            "fallback": "Only the zero vector is pointwise least."
+          }
+        ],
+        "takeaway": "A least feasible vector can coexist with several minimizers.",
+        "boundary": "Full support suffices for uniqueness. The example does not establish necessity for every model."
+      },
+      "proof_bridge": {
+        "title": "From local inequalities to the objective",
+        "summary": "Evaluate a deterministic optimal rule under the same transition probabilities as the constraints.",
+        "steps": [
+          {
+            "title": "Check feasibility",
+            "detail": "The optimal state value is the maximum over the optimal action values.",
+            "math": "V^\\star(s)=\\max_a Q^\\star(s,a)",
+            "fallback": "Hence it covers every action backup."
+          },
+          {
+            "title": "Compare against any feasible vector",
+            "detail": "Under an optimal rule, each constraint upper-bounds one step followed by the proposed continuation. Discounted comparison controls every starting state.",
+            "math": "V^\\star(s)\\le v(s)",
+            "fallback": "This argument does not require positive objective weights."
+          },
+          {
+            "title": "Weight the gaps",
+            "detail": "A strict gap at a positive-weight state raises the objective. Other coordinates cannot offset it.",
+            "math": "\\sum_s\\mu(s)(v(s)-V^\\star(s))\\ge0",
+            "fallback": "Full support therefore forces equality at every coordinate for a minimizer."
+          }
+        ],
+        "boundary": "The order argument works for real inputs. The computational discussion in the book also considers rational bit lengths."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Optimality and greedy policies",
+          "pages": "printed p. 8 / PDF p. 20",
+          "pdf_page": 20,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=20"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The dual objective",
+          "pages": "printed p. 17 / PDF p. 29",
+          "pdf_page": 29,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=29"
+        }
+      ]
+    },
+    {
+      "slug": "online-mixed",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 13.5, Example 13.12 and the following OCO observation",
+        "pages": "printed p. 217 / PDF p. 229",
+        "pdf_page": 229,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=229"
+      },
+      "notation": [
+        {
+          "term": "a, b",
+          "meaning": "Positive initial wealth a for the radial KT rule and b per coordinate for the coordinate KT rules."
+        },
+        {
+          "term": "L, M",
+          "meaning": "Positive upper bounds on the Euclidean norm and largest absolute coordinate of each feedback vector."
+        },
+        {
+          "term": "G, H",
+          "meaning": "The radial bound G uses the Euclidean comparator norm. The coordinate bound H uses the sum of absolute coordinates and the largest absolute coordinate."
+        },
+        {
+          "term": "g, u",
+          "meaning": "Both learners see the same feedback vector after play. The comparator u is any fixed vector."
+        }
+      ],
+      "algorithm": {
+        "title": "Add predictions before observing feedback",
+        "kind": "Shared online feedback",
+        "steps": [
+          {
+            "title": "Scale a direction",
+            "detail": "Start at zero and use projected descent on the unit ball. Feed the inner product with each current direction to scalar KT. Its next scalar multiplies the next direction.",
+            "math": "\\begin{gathered}A_t=z_t v_t,\\quad y_t=\\langle g_t,v_t\\rangle,\\\\ \\eta_t=\\frac{\\sqrt2}{2L\\sqrt{t+1}}.\\end{gathered}",
+            "fallback": "Round indices start at zero. The direction step uses the feedback only after play."
+          },
+          {
+            "title": "Run a learner per coordinate",
+            "detail": "Each coordinate uses its own scalar KT history and the same coordinate bound M.",
+            "math": "B_{t,i}=\\mathrm{KT}_{b,M}(g_{<t,i})",
+            "fallback": "The coordinate costs add over d learners."
+          },
+          {
+            "title": "Ask for one supporting vector",
+            "detail": "Play the sum, then send both learners the vector supporting the loss at that sum.",
+            "math": "x_t=A_t+B_t,\\quad g_t\\in\\partial\\ell_t(x_t)",
+            "fallback": "Neither learner needs a separate support at its own prediction."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineMixed.mixed_play",
+        "BanditRL.OnlineMixed.component_rates",
+        "BanditRL.OnlineMixed.mixed_regret"
+      ],
+      "source_theorems": [
+        {
+          "label": "A shared strict history",
+          "pages": "printed 217 / PDF 229",
+          "pdf_page": 229,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=229",
+          "math": "x_t=A_t+B_t",
+          "fallback": "The two strict-history policies produce the same sum as running the original algorithms on the entire feedback stream.",
+          "plain": "The two strict-history policies produce the same sum as running the original algorithms on the entire feedback stream.",
+          "relationship": "Each learner depends only on entries before t, so padding the rest by zeros has no effect.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Two deterministic online linear learners on a common vector stream in Euclidean dimension d.",
+            "assumptions": "Identical past vectors for both policies.",
+            "parameters": "Any round t.",
+            "guarantee": "The two strict-history policies produce the same sum as running the original algorithms on the entire feedback stream.",
+            "regret": "Cumulative loss difference against a fixed comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "This identity covers every round, including times beyond the horizon of the regret guarantee."
+          }
+        },
+        {
+          "label": "Two linear regret guarantees",
+          "pages": "printed 217 / PDF 229",
+          "pdf_page": 229,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=229",
+          "math": "L_A(u)\\le G,\\quad L_B(u)\\le H",
+          "fallback": "The radial and coordinate learners satisfy their respective bounds on a single stream.",
+          "plain": "The radial and coordinate learners satisfy their respective bounds on a single stream.",
+          "relationship": "The linear surrogate has the same supporting vector everywhere. Use Euclidean descent and scalar KT for one bound and independent coordinate KT for the other.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Two deterministic online linear learners on a common vector stream in Euclidean dimension d.",
+            "assumptions": "Positive parameters and both norm bounds through T.",
+            "parameters": "Any comparator and horizon.",
+            "guarantee": "The radial and coordinate learners satisfy their respective bounds on a single stream.",
+            "regret": "Cumulative loss difference against a fixed comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "Here L with a learner subscript denotes its realized linear regret. The coefficient 5/2 comes from a separate sufficient estimate."
+          }
+        },
+        {
+          "label": "Example 13.12 · supported losses",
+          "pages": "printed 217 / PDF 229",
+          "pdf_page": 229,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=229",
+          "math": "R_T(u)\\le C+\\min\\{G,H\\}",
+          "fallback": "The sum pays at most one common origin allowance above the better of the two bounds.",
+          "plain": "The sum pays at most one common origin allowance above the better of the two bounds.",
+          "relationship": "Use the global supporting inequality at the sum. Compare both endpoint splits of the comparator.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Two deterministic online linear learners on a common vector stream in Euclidean dimension d.",
+            "assumptions": "The feedback supports each loss at the sum and obeys both norm bounds.",
+            "parameters": "Any comparator and horizon.",
+            "guarantee": "The sum pays at most one common origin allowance above the better of the two bounds.",
+            "regret": "Cumulative loss difference against a fixed comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The source gives a qualitative example. This concrete version uses the corrected Euclidean guarantee and the support at each actual play."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Balancing the fees in four dimensions",
+        "intro": "Take Euclidean bound two and coordinate bound one. Give the radial rule one half unit of wealth and each of the four coordinate rules one quarter.",
+        "steps": [
+          {
+            "title": "Compute the two fees",
+            "detail": "The dimension factor is paid only in the coordinate component.",
+            "math": "La=1,\\quad dbM=1",
+            "fallback": "A common allowance of one covers both learners."
+          },
+          {
+            "title": "Inspect the second prediction",
+            "detail": "The initial direction is zero, so the first radial slope vanishes. The first coordinate updates already respond to the observed vector.",
+            "math": "x_0=0,\\qquad x_{1,i}=-g_{0,i}/8",
+            "fallback": "The learners cannot use the current feedback before they play."
+          },
+          {
+            "title": "Compare with zero",
+            "detail": "Both bounds at zero equal one. The combination pays the smaller bound plus one common allowance.",
+            "math": "R_T(0)\\le1+\\min(1,1)=2",
+            "fallback": "The same constants work at every horizon."
+          }
+        ],
+        "takeaway": "A per-coordinate budget allows explicit control of the price of combining predictors.",
+        "boundary": "The comparison uses the shared realized feedback. Separate runs with different subgradients could behave differently."
+      },
+      "proof_bridge": {
+        "title": "Calculate both bounds before taking their minimum",
+        "summary": "Write r for the Euclidean norm of u and h for its maximum absolute coordinate. The action at time t is unchanged if future entries are padded with zeros.",
+        "steps": [
+          {
+            "title": "Apply the Euclidean estimate",
+            "detail": "Use the bound proved for the actual projected descent step. The direction term uses the corrected coefficient 5/2.",
+            "math": "\\begin{gathered}D=\\sqrt{\\log(1+erT/a)},\\\\ G=Lr(D+5/2)\\sqrt{2T}+La.\\end{gathered}",
+            "fallback": "The correction to equation (13.2) is essential for this instantiation."
+          },
+          {
+            "title": "Apply the coordinate estimate",
+            "detail": "Theorem 13.9 bounds the sum of scalar regrets by an expression involving the one-norm.",
+            "math": "\\begin{gathered}J=\\sqrt{2T\\log(1+ehT/b)},\\\\ H=M\\|u\\|_1J+dbM.\\end{gathered}",
+            "fallback": "Setting u to zero leaves only the coordinate fee."
+          },
+          {
+            "title": "Use the support at the sum",
+            "detail": "Linearize there and give the whole comparator to one learner and zero to the other. Use the larger origin allowance only once.",
+            "math": "C=\\max\\{La,dbM\\}",
+            "fallback": "Theorem 13.11 applies to the common linear feedback."
+          }
+        ],
+        "boundary": "Positive parameters and both feedback norm bounds are required. Global supporting inequalities along the played path suffice."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Coordinate KT guarantee",
+          "pages": "printed p. 215 / PDF p. 227",
+          "pdf_page": 227,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=227"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Parameter-free learning in any norm",
+          "pages": "printed p. 216 / PDF p. 228",
+          "pdf_page": 228,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=228"
+        }
+      ]
     }
   ]
 }

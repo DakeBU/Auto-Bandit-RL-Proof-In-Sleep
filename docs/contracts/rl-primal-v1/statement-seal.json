@@ -1,0 +1,40 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 1.3.4, The Primal LP, printed p. 16 / PDF p. 28",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=28"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Finite states with measurable singletons.",
+    "Finite nonempty actions with measurable singletons.",
+    "Stationary Markov transition probabilities.",
+    "Rewards between zero and one.",
+    "Discount at least zero and strictly less than one.",
+    "An initial probability law for the objective.",
+    "Strictly positive mass at every state for the uniqueness clause only."
+  ],
+  "representation": [
+    "Real tables in the finite model. Analytic results extend rational data without claiming bit complexity.",
+    "Optimal values are suprema over randomized history policies. The first forced pair is retained and rewarded.",
+    "The least vector is a pointwise order statement. Objective minimization for every initial distribution is made explicit. The full-support uniqueness implication has no converse here."
+  ],
+  "signatures": {
+    "BanditRLProof.DiscountedRL.primal_least": {
+      "header": "theorem primal_least (hr : ∀ x, r x ∈ Set.Icc 0 1) (hγ : 0 ≤ γ) (hlt : γ < 1) :\n    IsLeast {v | primalFeasible P r γ v} (topV P r γ)",
+      "sha256": "530a87c90eefdbb07bdf903705f071e2417587e75886b757da69d3403dc922fa"
+    },
+    "BanditRLProof.DiscountedRL.primal_optimum": {
+      "header": "theorem primal_optimum (hr : ∀ x, r x ∈ Set.Icc 0 1) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (μ : Measure S) [IsProbabilityMeasure μ] :\n    IsLeast {z | ∃ v, primalFeasible P r γ v ∧ z = primalCost μ v}\n      (primalCost μ (topV P r γ)) ∧\n    ((∀ s, 0 < μ.real {s}) → ∀ v, primalFeasible P r γ v →\n      primalCost μ v = primalCost μ (topV P r γ) → v = topV P r γ)",
+      "sha256": "5458246661f8a77654f4dc7793c88a6b75bc0101a0da3b46d6d1142fdebe329b"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/PlanningPrimal.lean": "7bbc93818ff606484394e9648538ac4d2894ee0672670575399c4877c1b6b78e"
+  },
+  "blind_packet_sha256": "1f7403e8fadd81f56d3bc40930a78a7063c7bed4c1f25cab0ab08b31ccedcf60",
+  "reviewed_statement": "def primalTarget : Prop :=\n  (∀ x, r x ∈ Set.Icc 0 1) → 0 ≤ γ → γ < 1 →\n  IsLeast {v | primalFeasible P r γ v} (topV P r γ) ∧\n  ∀ (μ : Measure S) [IsProbabilityMeasure μ],\n    IsLeast {z | ∃ v, primalFeasible P r γ v ∧ z = primalCost μ v}\n      (primalCost μ (topV P r γ)) ∧\n    ((∀ s, 0 < μ.real {s}) → ∀ v, primalFeasible P r γ v →\n      primalCost μ v = primalCost μ (topV P r γ) → v = topV P r γ)",
+  "correspondence": "The integration audit rebuilds the complete reviewed proposition from the exported declarations."
+}
