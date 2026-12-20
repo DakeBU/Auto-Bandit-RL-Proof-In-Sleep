@@ -1,0 +1,95 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv:1912.13213v10",
+    "anchor": "Algorithm 13.3 and Theorem 13.9, printed p. 215 / PDF p. 227.",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=227"
+  },
+  "pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "base": "3588db4c79f9b306bd351ca272dccbd2b3b352ba",
+  "sha256_lf_no_terminal_newline": {
+    "context_and_definition": "7015fac8bc74695f9b9352bbc7cea092f20d196786a14d20354e02ceecdf8544",
+    "ktVectorPredict_past": "a3fde99b18815f2b8897d24eb9545917c18fd29ca91268b1616cce8c38ac8d78",
+    "ktVectorPredict_update": "388908c9741ec1fd4f719c18178b8ce1ce3774d4cd6e53fe060c610603340845",
+    "ktVectorPredict_regret": "b25b2aad75ae8b2363ea2b1964d92f1829dc7b4aaa325310017eaf6f25ffde48"
+  },
+  "context_and_definition": "import BanditRLProof.OnlineKTOCO\nimport Mathlib.Analysis.InnerProductSpace.PiL2\n\nopen Finset BanditRL.OnlineConvex BanditRL.OnlineLearning\nnamespace BanditRL.OnlineKT\nnoncomputable section\nvariable {d : ℕ}\n\ndef ktVectorPredict (ε L : ℝ) (g : ℕ → EuclideanSpace ℝ (Fin d)) (t : ℕ) :\n    EuclideanSpace ℝ (Fin d) :=\n  WithLp.toLp 2 (fun i => ktPredict ε L (fun j => g j i) t)",
+  "headers": [
+    "theorem ktVectorPredict_past (ε L : ℝ) (g g' : ℕ → EuclideanSpace ℝ (Fin d)) (t : ℕ)\n    (h : ∀ j < t, g j = g' j) :\n    ktVectorPredict ε L g t = ktVectorPredict ε L g' t",
+    "theorem ktVectorPredict_update (ε L : ℝ) (g : ℕ → EuclideanSpace ℝ (Fin d))\n    (t : ℕ) (i : Fin d) :\n    ktVectorPredict ε L g t i =\n      -(∑ j ∈ range t, g j i) / (((t : ℝ) + 1) * L) *\n        (ε - ∑ j ∈ range t, g j i / L * ktVectorPredict ε L g j i)",
+    "theorem ktVectorPredict_regret (ε L : ℝ) (hε : 0 < ε) (hL : 0 < L)\n    (loss : ℕ → EuclideanSpace ℝ (Fin d) → ℝ)\n    (g : ℕ → EuclideanSpace ℝ (Fin d)) (T : ℕ)\n    (hg : ∀ t < T, g t ∈ SourceSubdifferential\n      (fun x => (loss t x : EReal)) (ktVectorPredict ε L g t))\n    (hb : ∀ t < T, ‖(g t).ofLp‖ ≤ L) :\n    ∀ u : EuclideanSpace ℝ (Fin d),\n      let B := L * (∑ i, |u i| * Real.sqrt (2 * (T : ℝ) *\n        Real.log (1 + Real.exp 1 * |u i| * (T : ℝ) / ε))) + (d : ℝ) * ε * L\n      comparatorRegret loss (ktVectorPredict ε L g) u T ≤ B ∧\n        B ≤ (∑ i, |u i|) * L * Real.sqrt (2 * (T : ℝ) *\n          Real.log (1 + Real.exp 1 * ‖u.ofLp‖ * (T : ℝ) / ε)) + (d : ℝ) * ε * L"
+  ],
+  "definition": "Apply the same scalar predictor to every coordinate stream. Each copy receives the full ε and L.",
+  "assumptions": [
+    {
+      "binder": "d",
+      "classification": "TYPING",
+      "meaning": "Natural dimension. Inner products are Euclidean."
+    },
+    {
+      "binder": "ε L",
+      "classification": "TYPING",
+      "meaning": "Real endowment and coordinate scale."
+    },
+    {
+      "binder": "hε",
+      "classification": "SOURCE",
+      "meaning": "Strictly positive per-coordinate initial wealth."
+    },
+    {
+      "binder": "hL",
+      "classification": "SOURCE",
+      "meaning": "Strictly positive common scale."
+    },
+    {
+      "binder": "loss",
+      "classification": "TYPING",
+      "meaning": "Real functions on the full space at every round."
+    },
+    {
+      "binder": "g",
+      "classification": "TYPING",
+      "meaning": "Supplied feedback stream."
+    },
+    {
+      "binder": "T",
+      "classification": "TYPING",
+      "meaning": "Natural number of rounds. No positivity needed."
+    },
+    {
+      "binder": "t i",
+      "classification": "TYPING",
+      "meaning": "Zero-based time and one of d coordinates."
+    },
+    {
+      "binder": "g' h",
+      "classification": "TYPING",
+      "meaning": "For causality only, an alternative feedback stream agrees before t."
+    },
+    {
+      "binder": "hg",
+      "classification": "SOURCE",
+      "meaning": "For t<T and all vectors y, loss(t,p_t)+⟨g_t,y−p_t⟩ ≤ loss(t,y), encoded by SourceSubdifferential on the finite lift."
+    },
+    {
+      "binder": "hb",
+      "classification": "SOURCE",
+      "meaning": "The underlying function (g t).ofLp has supremum norm at most L on every played round."
+    },
+    {
+      "binder": "u",
+      "classification": "TYPING",
+      "meaning": "One fixed real vector, universally quantified over both bounds."
+    },
+    {
+      "binder": "B",
+      "classification": "TYPING",
+      "meaning": "The explicit coordinate sum plus d ε L. This is a local abbreviation, never a premise."
+    }
+  ],
+  "comparator": "comparatorRegret subtracts the fixed comparator loss sum from the played loss sum. The outer one-norm is the sum of absolute values. Inside the logarithm the infinity norm is the norm of the underlying function.",
+  "source_delta": "Line 3 assumes subdifferentiability throughout the space. The guarantee consumes a global support only at each played point and bounds only the selected vector. The zero stream with cost min(‖x‖²,1) illustrates the distinction in positive dimension. Empty dimension and horizon are included. The identities also allow arbitrary real parameters outside the optimization regime.",
+  "neutral_sha256": "0be01868b62c5bc659a5e835ea296537eb2f9047bbf0b7cced07b4c048642088",
+  "proof_boundary": "No coordinate separability of the loss, independent gradients, supplied regret estimate, or existence of a support selector for arbitrary losses."
+}

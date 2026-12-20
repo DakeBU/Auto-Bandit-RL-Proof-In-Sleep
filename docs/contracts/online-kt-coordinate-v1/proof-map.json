@@ -1,0 +1,23 @@
+{
+  "source_topology": [
+    "- V0. PDF pp. 225–226. The scalar KT algorithm and its guarantee for positive ε, positive scale and selected bounded feedback. Use it on linear losses inside each coordinate.",
+    "- V1. PDF p. 227, Algorithm 13.3 lines 1–5. Each coordinate runs its own scalar learner with the same ε and L∞. At book round t+1 both sums use only j<t in zero-based notation. Only after producing the vector does the algorithm receive the loss and its selected subgradient.",
+    "- V2. PDF p. 227, discussion immediately below the algorithm. A single vector supporting inequality bounds regret at any comparator. Distribute the inner product over coordinates and exchange the two finite sums. The original loss can couple coordinates.",
+    "- V3. Theorem 13.9, first bound. Each coordinate receives a scalar gradient of magnitude at most L∞, so sum the scalar comparator guarantees for the linear losses. Pay the initial endowment in all d copies.",
+    "- V4. Theorem 13.9, second bound. Bound each absolute coordinate in the logarithm by the maximum. Factor the shared square root from the sum, retaining the sum of absolute comparator coordinates as the one-norm. The source compresses these steps into the display.",
+    "- X. Exclude the tuning suggestion and the different arbitrary norm reduction starting on PDF p. 228."
+  ],
+  "review": "The scalar theorem is applied to globally linear losses s ↦ s g_t,i after handling the zero horizon separately. Keep the selected-support extension explicit.",
+  "implementation": [
+    "ktVectorPredict applies ktPredict coordinate by coordinate. ktVectorPredict_past and ktVectorPredict_update inherit strict prefixes and the signed update.",
+    "linear_coordinate_regret discharges the scalar support by equality for a linear loss. coord_abs_le reads the correct infinity norm.",
+    "ktVectorPredict_regret linearizes the original loss once, exchanges finite sums, accumulates d copies of ε L and enlarges only the argument of the radius."
+  ],
+  "alternative": "This reduction uses no arbitrary-norm magnitude and direction strategy.",
+  "failures": [
+    "The production proof compiled on its first attempt. The canary initially left a product of numerals and the norm on the empty coordinate type unsimplified. Numeric normalization and the zero function fixed both."
+  ],
+  "evidence": [
+    "Tests.OnlineKTCoordinateCanary checks a coupled absolute loss, different coordinate and Euclidean scales, two predictions, regret 12 and the zero comparator, empty horizon and empty dimension."
+  ]
+}

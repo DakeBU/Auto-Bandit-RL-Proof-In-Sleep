@@ -10215,6 +10215,226 @@
           "url": "https://arxiv.org/pdf/1912.13213v10#page=303"
         }
       ]
+    },
+    {
+      "slug": "online-kt-coordinate",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv:1912.13213v10",
+        "sections": "Algorithm 13.3 and Theorem 13.9",
+        "pages": "printed p. 215 / PDF p. 227",
+        "pdf_page": 227,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=227"
+      },
+      "notation": [
+        {
+          "term": "d, ε, L",
+          "meaning": "There are d coordinates. Each receives initial wealth ε > 0 and the same positive slope scale L."
+        },
+        {
+          "term": "t, T",
+          "meaning": "The first round has index zero. The horizon T counts all played rounds."
+        },
+        {
+          "term": "gₜ, u",
+          "meaning": "A selected supporting vector at the played point and one fixed comparator vector. L bounds the maximum absolute coordinate of gₜ."
+        },
+        {
+          "term": "r(a)",
+          "meaning": "For a ≥ 0 use r(a) = √(2T log(1 + eaT/ε)). In Lean, the norm of u.ofLp is the maximum absolute coordinate of u."
+        }
+      ],
+      "algorithm": {
+        "title": "One vector prediction, one support",
+        "kind": "Coordinate-wise online convex optimization",
+        "steps": [
+          {
+            "title": "Predict each coordinate",
+            "detail": "Use the scalar rule with its own gradient history and the same positive parameters.",
+            "math": "x_{t,i}=\\mathrm{KT}_{\\varepsilon,L}(g_{0,i},\\ldots,g_{t-1,i})",
+            "fallback": "Assemble all coordinates before observing the loss."
+          },
+          {
+            "title": "Read a single loss",
+            "detail": "Choose a vector supporting the loss at the prediction. The algorithm permits a coupled loss.",
+            "math": "g_t\\in\\partial\\ell_t(x_t),\\quad\\max_i |g_{t,i}|\\le L",
+            "fallback": "Check the largest absolute coordinate of the selected support."
+          },
+          {
+            "title": "Update the scalar learners",
+            "detail": "Send only the corresponding signed component to each learner.",
+            "math": "c_{t,i}=-g_{t,i}/L,\\qquad |c_{t,i}|\\le1",
+            "fallback": "Each learner receives a bounded coin."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineKT.ktVectorPredict",
+        "BanditRL.OnlineKT.ktVectorPredict_past",
+        "BanditRL.OnlineKT.ktVectorPredict_update"
+      ],
+      "source_theorems": [
+        {
+          "label": "Algorithm 13.3 · prediction",
+          "pages": "printed 215 / PDF 227",
+          "pdf_page": 227,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=227",
+          "math": "x_{t,i}=\\mathrm{KT}_{\\varepsilon,L}(g_{\\cdot,i},t)",
+          "fallback": "Each coordinate calls the same scalar predictor with a different input stream.",
+          "plain": "Each coordinate calls the same scalar predictor with a different input stream.",
+          "relationship": "The initial endowment is ε in every coordinate.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Finite-dimensional real space with the Euclidean pairing and a coordinate bound.",
+            "assumptions": "The source uses positive ε and L. The identities extend algebraically.",
+            "parameters": "Natural dimension and horizon. Both estimates use the same fixed vector comparator.",
+            "regret": "Played cumulative loss minus cumulative loss of the comparator.",
+            "guarantee": "Each coordinate calls the same scalar predictor with a different input stream."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Compiled prediction rule",
+            "boundary": "The Euclidean vector constructor assembles the outputs."
+          }
+        },
+        {
+          "label": "Strict-past dependence",
+          "pages": "printed 215 / PDF 227",
+          "pdf_page": 227,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=227",
+          "math": "g_{<t}=g^\\prime_{<t}\\Rightarrow x_t=x^\\prime_t",
+          "fallback": "Changing current or future feedback cannot affect the prediction.",
+          "plain": "Changing current or future feedback cannot affect the prediction.",
+          "relationship": "Use scalar causality for every coordinate.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Finite-dimensional real space with the Euclidean pairing and a coordinate bound.",
+            "assumptions": "The source uses positive ε and L. The identities extend algebraically.",
+            "parameters": "Natural dimension and horizon. Both estimates use the same fixed vector comparator.",
+            "regret": "Played cumulative loss minus cumulative loss of the comparator.",
+            "guarantee": "Changing current or future feedback cannot affect the prediction."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Compiled prediction rule",
+            "boundary": "Both streams can change arbitrarily from t onward."
+          }
+        },
+        {
+          "label": "Algorithm 13.3 · update",
+          "pages": "printed 215 / PDF 227",
+          "pdf_page": 227,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=227",
+          "math": "x_{t,i}=\\frac{-\\sum_{j<t}g_{j,i}}{(t+1)L}\\left(\\varepsilon-\\sum_{j<t}\\frac{g_{j,i}}{L}x_{j,i}\\right)",
+          "fallback": "Both sums end just before the current feedback.",
+          "plain": "Both sums end just before the current feedback.",
+          "relationship": "Use the scalar wealth identity separately in each coordinate.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Finite-dimensional real space with the Euclidean pairing and a coordinate bound.",
+            "assumptions": "The source uses positive ε and L. The identities extend algebraically.",
+            "parameters": "Natural dimension and horizon. Both estimates use the same fixed vector comparator.",
+            "regret": "Played cumulative loss minus cumulative loss of the comparator.",
+            "guarantee": "Both sums end just before the current feedback."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Compiled prediction rule",
+            "boundary": "The identity uses total real division. The source algorithm requires positive parameters."
+          }
+        },
+        {
+          "label": "Theorem 13.9",
+          "pages": "printed 215 / PDF 227",
+          "pdf_page": 227,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=227",
+          "math": "\\begin{aligned} R_T(u)&\\le L\\sum_i |u_i|r(|u_i|)+d\\varepsilon L\\\\ &\\le\\|u\\|_1 Lr(\\|u\\|_\\infty)+d\\varepsilon L.\\end{aligned}",
+          "fallback": "The sum of coordinate guarantees bounds regret. Replacing the coordinate radius by a common one yields the second bound.",
+          "plain": "The sum of coordinate guarantees bounds regret. Replacing the coordinate radius by a common one yields the second bound.",
+          "relationship": "First compare to linear losses, then sum the scalar theorem over coordinates and enlarge the radius.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Finite-dimensional real space with the Euclidean pairing and a coordinate bound.",
+            "assumptions": "Positive ε and L. The selected supports have maximum absolute coordinate at most L.",
+            "parameters": "Natural dimension and horizon. Both estimates use the same fixed vector comparator.",
+            "regret": "Played cumulative loss minus cumulative loss of the comparator.",
+            "guarantee": "The sum of coordinate guarantees bounds regret. Replacing the coordinate radius by a common one yields the second bound."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Compiled extension",
+            "boundary": "The book assumes subdifferentiability everywhere. The proof needs a global support only at each played point and bounds only its selected vector. Both the empty horizon and dimension zero are included."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Would a slope scale of two work?",
+        "intro": "Tests.OnlineKTCoordinateCanary checks the support, the norm distinction, the two predictions and regret against (−2,2).",
+        "steps": [
+          {
+            "title": "Choose the scale",
+            "detail": "Use two dimensions, ε = L = 2 and one loss that depends on the difference of the coordinates.",
+            "math": "\\ell(x)=|2x_1-2x_2+8|,\\quad g=(2,-2)",
+            "fallback": "The same support works at both played points."
+          },
+          {
+            "title": "Compare the norms",
+            "detail": "A coordinate bound permits this vector. A Euclidean bound of two would exclude it.",
+            "math": "\\|g\\|_\\infty=2,\\quad\\|g\\|_2=\\sqrt{8}>2",
+            "fallback": "The maximum coordinate and Euclidean length give different answers."
+          },
+          {
+            "title": "Play twice",
+            "detail": "Starting at zero gives opposite coins. Each scalar learner moves one unit for the next round.",
+            "math": "x_0=(0,0),\\quad x_1=(-1,1)",
+            "fallback": "The two losses are eight and four."
+          },
+          {
+            "title": "Change the comparator",
+            "detail": "The comparator (−2,2) pays zero in both rounds. The zero comparator pays eight each time.",
+            "math": "R_2((-2,2))=12,\\quad R_2(0)=-4\\le 8",
+            "fallback": "The term d ε L equals eight."
+          }
+        ],
+        "takeaway": "The coordinate scale works even though the Euclidean length exceeds it.",
+        "boundary": "A fixed two-round illustration does not measure average performance."
+      },
+      "proof_bridge": {
+        "title": "Why the original loss can couple coordinates",
+        "summary": "Only the linear surrogate needs to split into a sum.",
+        "steps": [
+          {
+            "title": "Linearize once",
+            "detail": "A global support at the vector prediction bounds the difference for every comparator. No coordinate separation of the original loss is assumed.",
+            "math": "\\ell_t(x_t)-\\ell_t(u)\\le\\sum_i g_{t,i}(x_{t,i}-u_i)",
+            "fallback": "The original loss can couple coordinates."
+          },
+          {
+            "title": "Exchange the sums",
+            "detail": "Apply the scalar theorem to the linear losses s ↦ gₜᵢ s. Every copy contributes its own additive term.",
+            "math": "\\sum_{t<T}g_{t,i}(x_{t,i}-u_i)\\le L|u_i|r(|u_i|)+\\varepsilon L",
+            "fallback": "The empty prefix is handled separately."
+          },
+          {
+            "title": "Factor out a common radius",
+            "detail": "Use monotonicity only inside the square root and sum the remaining absolute values.",
+            "math": "r(|u_i|)\\le r(\\|u\\|_\\infty),\\quad\\sum_i |u_i|=\\|u\\|_1",
+            "fallback": "The one-norm is outside the square root."
+          }
+        ],
+        "boundary": "This argument requires a finite coordinate system and a bound on each selected support."
+      },
+      "companions": [
+        {
+          "title": "The scalar KT learner",
+          "authors": "Francesco Orabona",
+          "sections": "Algorithm 13.2 and scalar guarantee",
+          "pages": "printed pp. 213–214 / PDF pp. 225–226",
+          "pdf_page": 225,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=225"
+        }
+      ]
     }
   ]
 }

@@ -9629,6 +9629,82 @@
         "BanditRL.OnlineConvex.lambertW_spec",
         "BanditRL.OnlineConvex.lambertW_le_log"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineKT.ktVectorPredict",
+      "title": "Algorithm 13.3 · prediction",
+      "chapter": "online-kt-coordinate",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "source-proof-step",
+      "plain": "Each coordinate calls the same scalar predictor with a different input stream.",
+      "math": "x_{t,i}=\\mathrm{KT}_{\\varepsilon,L}(g_{\\cdot,i},t)",
+      "intuition": "The initial endowment is ε in every coordinate.",
+      "why": "Connect the scalar algorithm to a guarantee for coupled losses.",
+      "position": "Algorithm 13.3 · prediction",
+      "proof_idea": "The initial endowment is ε in every coordinate.",
+      "lean_notes": "The Euclidean vector constructor assembles the outputs.",
+      "dependencies": [
+        "BanditRL.OnlineKT.ktPredict"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineKT.ktVectorPredict_past",
+      "title": "Strict-past dependence",
+      "chapter": "online-kt-coordinate",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "source-proof-step",
+      "plain": "Changing current or future feedback cannot affect the prediction.",
+      "math": "g_{<t}=g^\\prime_{<t}\\Rightarrow x_t=x^\\prime_t",
+      "intuition": "Use scalar causality for every coordinate.",
+      "why": "Connect the scalar algorithm to a guarantee for coupled losses.",
+      "position": "Strict-past dependence",
+      "proof_idea": "Use scalar causality for every coordinate.",
+      "lean_notes": "Both streams can change arbitrarily from t onward.",
+      "dependencies": [
+        "BanditRL.OnlineKT.ktVectorPredict",
+        "BanditRL.OnlineKT.ktPredict_past"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineKT.ktVectorPredict_update",
+      "title": "Algorithm 13.3 · update",
+      "chapter": "online-kt-coordinate",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "source-proof-step",
+      "plain": "Both sums end just before the current feedback.",
+      "math": "x_{t,i}=\\frac{-\\sum_{j<t}g_{j,i}}{(t+1)L}\\left(\\varepsilon-\\sum_{j<t}\\frac{g_{j,i}}{L}x_{j,i}\\right)",
+      "intuition": "Use the scalar wealth identity separately in each coordinate.",
+      "why": "Connect the scalar algorithm to a guarantee for coupled losses.",
+      "position": "Algorithm 13.3 · update",
+      "proof_idea": "Use the scalar wealth identity separately in each coordinate.",
+      "lean_notes": "The identity uses total real division. The source algorithm requires positive parameters.",
+      "dependencies": [
+        "BanditRL.OnlineKT.ktVectorPredict",
+        "BanditRL.OnlineKT.ktPredict_update"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineKT.ktVectorPredict_regret",
+      "title": "Theorem 13.9",
+      "chapter": "online-kt-coordinate",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "extension",
+      "plain": "The sum of coordinate guarantees bounds regret. Replacing the coordinate radius by a common one yields the second bound.",
+      "math": "\\begin{aligned} R_T(u)&\\le L\\sum_i |u_i|r(|u_i|)+d\\varepsilon L\\\\ &\\le\\|u\\|_1 Lr(\\|u\\|_\\infty)+d\\varepsilon L.\\end{aligned}",
+      "intuition": "First compare to linear losses, then sum the scalar theorem over coordinates and enlarge the radius.",
+      "why": "Connect the scalar algorithm to a guarantee for coupled losses.",
+      "position": "Theorem 13.9",
+      "proof_idea": "First compare to linear losses, then sum the scalar theorem over coordinates and enlarge the radius.",
+      "lean_notes": "The book assumes subdifferentiability everywhere. The proof needs a global support only at each played point and bounds only its selected vector. Both the empty horizon and dimension zero are included.",
+      "dependencies": [
+        "BanditRL.OnlineKT.ktVectorPredict",
+        "BanditRL.OnlineKT.ktPredict_regret",
+        "BanditRL.OnlineConvex.SourceSubdifferential"
+      ]
     }
   ]
 }
