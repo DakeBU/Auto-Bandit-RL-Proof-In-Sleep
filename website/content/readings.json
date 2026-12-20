@@ -21353,6 +21353,548 @@
           "url": "https://arxiv.org/pdf/1912.13213v10#page=221"
         }
       ]
+    },
+    {
+      "slug": "online-leader-balance",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 7.1, Algorithm 7.1, Lemma 7.1 and Remarks 7.2–7.4",
+        "pages": "printed p. 100 / PDF p. 112",
+        "pdf_page": 112,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=112"
+      },
+      "notation": [
+        {
+          "term": "V, u",
+          "meaning": "Leaders are chosen in V. The fixed comparator u can be outside it."
+        },
+        {
+          "term": "Fᵢ",
+          "meaning": "Penalty at i plus losses before i. The first decision has index zero."
+        },
+        {
+          "term": "xᵢ, yᵢ",
+          "meaning": "A leader minimizes the objective at xᵢ. The bill may instead be paid at yᵢ."
+        },
+        {
+          "term": "mᵢ",
+          "meaning": "The attained value of Fᵢ on the feasible set."
+        }
+      ],
+      "algorithm": {
+        "title": "Choose a leader before observing the next loss",
+        "kind": "FTRL regret identity",
+        "steps": [
+          {
+            "title": "Form the objective",
+            "detail": "Use the regularizer for this decision and only earlier losses.",
+            "math": "F_i(z)=\\psi_i(z)+\\sum_{j<i}\\ell_j(z)",
+            "fallback": "The first objective is just the first penalty."
+          },
+          {
+            "title": "Keep every tie",
+            "detail": "Any feasible minimizer is allowed. Adding a real constant to the penalty preserves the entire choice set.",
+            "math": "x_i\\in\\arg\\min_{z\\in V}F_i(z)",
+            "fallback": "A nonempty feasible set need not contain an optimizer."
+          },
+          {
+            "title": "Close the accounting",
+            "detail": "After the last actual loss, introduce one more objective and a terminal minimizer.",
+            "math": "m_T=F_T(x_T)",
+            "fallback": "Changing the terminal penalty leaves all earlier choice sets unchanged."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.Leader.decisions",
+        "BanditRL.OnlineLearning.Leader.min_real",
+        "BanditRL.OnlineLearning.Leader.stability_sum",
+        "BanditRL.OnlineLearning.Leader.balance",
+        "BanditRL.OnlineLearning.Leader.real_balance",
+        "BanditRL.OnlineLearning.Leader.infinite_min"
+      ],
+      "source_theorems": [
+        {
+          "label": "Separate plays and ties",
+          "pages": "printed 99 / PDF 111",
+          "pdf_page": 111,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=111",
+          "math": "x_i\\in\\arg\\min_{z\\in V}F_i(z)",
+          "fallback": "A legal trajectory exists exactly when every required set of minimizers is nonempty.",
+          "plain": "A legal trajectory exists exactly when every required set of minimizers is nonempty.",
+          "relationship": "Choose a minimizer separately for every date. Each choice uses only the objective at that date.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nonempty feasible set, real regularizers and losses that can be positive infinity. The identity needs attained minima, a feasible point of finite total loss and finite total loss on at least one side of the comparison.",
+            "assumptions": "Nonempty feasible set.",
+            "parameters": "The first T decisions.",
+            "guarantee": "A legal trajectory exists exactly when every required set of minimizers is nonempty.",
+            "evaluation": "Regret against a fixed comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "Shifts by real constants and changes after the last play preserve the admissible paths."
+          }
+        },
+        {
+          "label": "Bound the minimum",
+          "pages": "printed 100 / PDF 112",
+          "pdf_page": 112,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=112",
+          "math": "m_i\\in\\mathbb R",
+          "fallback": "Every selected objective value through the terminal date is finite.",
+          "plain": "Every selected objective value through the terminal date is finite.",
+          "relationship": "One feasible point is finite throughout. No loss can be negative infinity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nonempty feasible set, real regularizers and losses that can be positive infinity. The identity needs attained minima, a feasible point of finite total loss and finite total loss on at least one side of the comparison.",
+            "assumptions": "A single feasible point with finite losses.",
+            "parameters": "All indices from zero through T.",
+            "guarantee": "Every selected objective value through the terminal date is finite.",
+            "evaluation": "Regret against a fixed comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "This condition handles extended losses explicitly."
+          }
+        },
+        {
+          "label": "Cancel adjacent minima",
+          "pages": "printed 100 / PDF 112",
+          "pdf_page": 112,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=112",
+          "math": "\\sum_{i<T}(m_i-m_{i+1})=m_0-m_T",
+          "fallback": "The differences telescope as real numbers.",
+          "plain": "The differences telescope as real numbers.",
+          "relationship": "Convert the selected objective values to reals before cancellation.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nonempty feasible set, real regularizers and losses that can be positive infinity. The identity needs attained minima, a feasible point of finite total loss and finite total loss on at least one side of the comparison.",
+            "assumptions": "Finite attained minima.",
+            "parameters": "Include the terminal value.",
+            "guarantee": "The differences telescope as real numbers.",
+            "evaluation": "Regret against a fixed comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "Only finite values are converted."
+          }
+        },
+        {
+          "label": "Reconstruct the regret",
+          "pages": "printed 100 / PDF 112",
+          "pdf_page": 112,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=112",
+          "math": "\\begin{aligned}R_T&=\\psi_T(u)-m_0+\\sum_{i<T}B_i\\\\&\\quad+m_T-F_T(u)\\end{aligned}",
+          "fallback": "The bill Bᵢ is the drop in the minimum plus the loss charged at yᵢ.",
+          "plain": "The bill Bᵢ is the drop in the minimum plus the loss charged at yᵢ.",
+          "relationship": "Telescope the minima and subtract the comparator losses from the charges.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A nonempty feasible set, real regularizers and losses that can be positive infinity. The identity needs attained minima, a feasible point of finite total loss and finite total loss on at least one side of the comparison.",
+            "assumptions": "The extended-real conditions above.",
+            "parameters": "Any comparator in the ambient space.",
+            "guarantee": "The bill Bᵢ is the drop in the minimum plus the loss charged at yᵢ.",
+            "evaluation": "Regret against a fixed comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Use y equal to x for Lemma 7.1. Remark 7.4 allows other charged points."
+          }
+        },
+        {
+          "label": "Reuse ordinary regret",
+          "pages": "printed 100 / PDF 112",
+          "pdf_page": 112,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=112",
+          "math": "B_i=m_i-m_{i+1}+\\ell_i(y_i)",
+          "fallback": "For real losses the same formula uses the shared comparator regret.",
+          "plain": "For real losses the same formula uses the shared comparator regret.",
+          "relationship": "Embed the finite sums and apply the extended identity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nonempty feasible set, real regularizers and losses that can be positive infinity. The identity needs attained minima, a feasible point of finite total loss and finite total loss on at least one side of the comparison.",
+            "assumptions": "All losses are real and each minimum is attained.",
+            "parameters": "Any horizon.",
+            "guarantee": "For real losses the same formula uses the shared comparator regret.",
+            "evaluation": "Regret against a fixed comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "No restriction on the charged sequence or the comparator."
+          }
+        },
+        {
+          "label": "Test an infinite minimum",
+          "pages": "printed 100 / PDF 112",
+          "pdf_page": 112,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=112",
+          "math": "F_1(0)=+\\infty",
+          "fallback": "A singleton feasible set can have an attained infinite minimum.",
+          "plain": "A singleton feasible set can have an attained infinite minimum.",
+          "relationship": "Take zero penalty, loss infinite at zero and zero elsewhere. Compare to one.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nonempty feasible set, real regularizers and losses that can be positive infinity. The identity needs attained minima, a feasible point of finite total loss and finite total loss on at least one side of the comparison.",
+            "assumptions": "One round, leader zero and comparator one.",
+            "parameters": "The finite reference condition fails.",
+            "guarantee": "A singleton feasible set can have an attained infinite minimum.",
+            "evaluation": "Regret against a fixed comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The printed right side contains opposite infinities. Under Lean arithmetic it evaluates to negative infinity while the left is positive infinity."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Charge someone else for one round",
+        "intro": "Let zero be the only feasible leader, both regularizers zero and the single loss equal to its input. Charge the point three. Compare with minus one.",
+        "steps": [
+          {
+            "title": "Locate the leaders",
+            "detail": "The initial and final leaders are both zero. Their objective values agree.",
+            "math": "m_0=m_1=0",
+            "fallback": "The charged point need not be a leader."
+          },
+          {
+            "title": "Compute the bill",
+            "detail": "Subtract the loss at the comparator from the charged loss.",
+            "math": "3-(-1)=4",
+            "fallback": "The leader difference contributes zero."
+          },
+          {
+            "title": "Keep the terminal term",
+            "detail": "The comparator lies outside the feasible set, so the terminal difference can be positive.",
+            "math": "m_1-F_1(-1)=1",
+            "fallback": "The initial penalty difference is zero. The sum is three plus one."
+          }
+        ],
+        "takeaway": "Changing the charged point changes the regret and the bill by exactly the same amount.",
+        "boundary": "If the comparator is feasible, the terminal difference is nonpositive. An arbitrary comparator need not have that property."
+      },
+      "proof_bridge": {
+        "title": "Where the finite-value condition enters",
+        "summary": "The only quantities that have to cancel along the path are the attained minima. A common feasible point with finite losses bounds all of them from above.",
+        "steps": [
+          {
+            "title": "Bound each minimum",
+            "detail": "Compare the leader to the same feasible point at each date. Losses exclude negative infinity.",
+            "math": "-\\infty<m_i\\le F_i(v)<\\infty",
+            "fallback": "Each attained value can be treated as a real number."
+          },
+          {
+            "title": "Telescope",
+            "detail": "Sum the consecutive differences. Every interior minimum occurs with both signs.",
+            "math": "\\sum_{i<T}(m_i-m_{i+1})=m_0-m_T",
+            "fallback": "The initial and terminal terms cancel their counterparts outside the sum."
+          },
+          {
+            "title": "Recover the comparator",
+            "detail": "The terminal objective at u contains all comparator losses once.",
+            "math": "F_T(u)=\\psi_T(u)+\\sum_{i<T}\\ell_i(u)",
+            "fallback": "At least one of the two loss sequences must be finite to avoid infinity minus infinity."
+          }
+        ],
+        "boundary": "The source permits positive infinity. Nonempty argmin sets alone do not justify cancellation. The result keeps the algebra independent of convexity and makes the finite-value conditions explicit."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Algorithm 7.1, choosing leaders",
+          "pages": "printed p. 99 / PDF p. 111",
+          "pdf_page": 111,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=111"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Algorithm 7.2, linearized losses",
+          "pages": "printed p. 105 / PDF p. 117",
+          "pdf_page": 117,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=117"
+        }
+      ]
+    },
+    {
+      "slug": "online-kt-penalty",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 13.2, Remark 13.8 and the linearized objective in Algorithm 7.2",
+        "pages": "printed p. 215 / PDF p. 227",
+        "pdf_page": 227,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=227"
+      },
+      "notation": [
+        {
+          "term": "t, Gₜ",
+          "meaning": "There have been t observations. Gₜ is their slope sum."
+        },
+        {
+          "term": "ε, L",
+          "meaning": "Positive initial capital and positive absolute slope bound."
+        },
+        {
+          "term": "Wₜ",
+          "meaning": "Wealth before the next prediction. The coin for slope g is minus g divided by L."
+        },
+        {
+          "term": "aₜ",
+          "meaning": "Quadratic coefficient determined before the next loss."
+        }
+      ],
+      "algorithm": {
+        "title": "Build the regularizer from the current bankroll",
+        "kind": "KT as linearized FTRL",
+        "steps": [
+          {
+            "title": "Read past feedback",
+            "detail": "Use each observed slope as a normalized coin with reversed sign.",
+            "math": "c_i=-g_i/L",
+            "fallback": "The coins are bounded by one in magnitude."
+          },
+          {
+            "title": "Set the curvature",
+            "detail": "A larger bankroll makes the penalty flatter. The coefficient is positive because KT remains solvent.",
+            "math": "a_t=L(t+1)/(2W_t)",
+            "fallback": "Both the prefix length and the bankroll are already known."
+          },
+          {
+            "title": "Choose the next point",
+            "detail": "The sum of the past linear losses is linear in the candidate prediction.",
+            "math": "F_t(z)=a_t z^2+G_t z",
+            "fallback": "The first prediction is zero."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineKT.solvent",
+        "BanditRL.OnlineKT.penalty_past",
+        "BanditRL.OnlineKT.linear_obj",
+        "BanditRL.OnlineKT.square_choices",
+        "BanditRL.OnlineKT.representation",
+        "BanditRL.OnlineKT.penalty_regret"
+      ],
+      "source_theorems": [
+        {
+          "label": "Keep the coefficient finite",
+          "pages": "printed 213 / PDF 225",
+          "pdf_page": 225,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=225",
+          "math": "W_t>0",
+          "fallback": "Every prefix has strictly positive wealth.",
+          "plain": "Every prefix has strictly positive wealth.",
+          "relationship": "Use the positive exponential wealth estimate, with the initial bankroll at time zero.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Positive initial capital and slope bound. Each chosen slope is bounded by L in magnitude and supports its real loss globally at the played point. The comparator is any real number.",
+            "assumptions": "Past slopes bounded by L.",
+            "parameters": "Any prefix.",
+            "guarantee": "Every prefix has strictly positive wealth.",
+            "evaluation": "Regret against a fixed comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The endpoint slopes are allowed."
+          }
+        },
+        {
+          "label": "Check timing",
+          "pages": "printed 215 / PDF 227",
+          "pdf_page": 227,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=227",
+          "math": "\\psi_t(z)=a_t z^2",
+          "fallback": "Equal strict slope histories give equal regularizers.",
+          "plain": "Equal strict slope histories give equal regularizers.",
+          "relationship": "Expand wealth into the sum of the gains on previous predictions.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Positive initial capital and slope bound. Each chosen slope is bounded by L in magnitude and supports its real loss globally at the played point. The comparator is any real number.",
+            "assumptions": "Equal slopes strictly before t.",
+            "parameters": "Any current candidate.",
+            "guarantee": "Equal strict slope histories give equal regularizers.",
+            "evaluation": "Regret against a fixed comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The function equality does not require that future slopes agree."
+          }
+        },
+        {
+          "label": "Sum linear losses",
+          "pages": "printed 105 / PDF 117",
+          "pdf_page": 117,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=117",
+          "math": "\\sum_{i<t}g_i z=G_tz",
+          "fallback": "The real quadratic objective embeds into the general FTRL objective.",
+          "plain": "The real quadratic objective embeds into the general FTRL objective.",
+          "relationship": "Distribute multiplication across the finite sum.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Positive initial capital and slope bound. Each chosen slope is bounded by L in magnitude and supports its real loss globally at the played point. The comparator is any real number.",
+            "assumptions": "Linear losses on the line.",
+            "parameters": "Any real candidate.",
+            "guarantee": "The real quadratic objective embeds into the general FTRL objective.",
+            "evaluation": "Regret against a fixed comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The loss at the chosen point is still the true loss."
+          }
+        },
+        {
+          "label": "Complete the square",
+          "pages": "printed 105 / PDF 117",
+          "pdf_page": 117,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=117",
+          "math": "\\arg\\min_z F_t(z)=\\{p_t\\}",
+          "fallback": "The center is the only minimizer.",
+          "plain": "The center is the only minimizer.",
+          "relationship": "The excess at each other point is a positive multiple of a nonzero square.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Positive initial capital and slope bound. Each chosen slope is bounded by L in magnitude and supports its real loss globally at the played point. The comparator is any real number.",
+            "assumptions": "Positive coefficient and matching linear term.",
+            "parameters": "A real center.",
+            "guarantee": "The center is the only minimizer.",
+            "evaluation": "Regret against a fixed comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The argument takes place on the full line."
+          }
+        },
+        {
+          "label": "Identify KT",
+          "pages": "printed 215 / PDF 227",
+          "pdf_page": 227,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=227",
+          "math": "p_t=-W_t G_t/(L(t+1))",
+          "fallback": "The next KT prediction is the unique linearized FTRL choice.",
+          "plain": "The next KT prediction is the unique linearized FTRL choice.",
+          "relationship": "Substitute the adaptive coefficient into the center formula.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Positive initial capital and slope bound. Each chosen slope is bounded by L in magnitude and supports its real loss globally at the played point. The comparator is any real number.",
+            "assumptions": "Positive capital, positive L and bounded past slopes.",
+            "parameters": "Includes the empty prefix.",
+            "guarantee": "The next KT prediction is the unique linearized FTRL choice.",
+            "evaluation": "Regret against a fixed comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The coefficient is a construction for Remark 13.8."
+          }
+        },
+        {
+          "label": "Pay the original losses",
+          "pages": "printed 214 / PDF 226",
+          "pdf_page": 226,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=226",
+          "math": "\\begin{aligned}R_T(u)&\\le |u|L\\sqrt{2T\\log A}+\\epsilon L\\\\ A&=1+e|u|T/\\epsilon\\end{aligned}",
+          "fallback": "Every such path inherits the scalar KT regret bound.",
+          "plain": "Every such path inherits the scalar KT regret bound.",
+          "relationship": "Use equality of the predictions to transfer the support assumptions and the total cost.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Positive initial capital and slope bound. Each chosen slope is bounded by L in magnitude and supports its real loss globally at the played point. The comparator is any real number.",
+            "assumptions": "Bounded supporting slopes at the played points.",
+            "parameters": "Positive horizon and every real comparator.",
+            "guarantee": "Every such path inherits the scalar KT regret bound.",
+            "evaluation": "Regret against a fixed comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The proof uses the previously verified KT guarantee."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "One absolute loss distinguishes the objectives",
+        "intro": "Use unit capital and unit slope bound. At the first play, zero, the loss is the absolute distance to one quarter. Its slope there is minus one.",
+        "steps": [
+          {
+            "title": "Read the first update",
+            "detail": "The first bet was zero, so the wealth stays at one. The new quadratic coefficient is one.",
+            "math": "W_1=1,\\qquad a_1=1",
+            "fallback": "The next decision uses the first slope."
+          },
+          {
+            "title": "Minimize the linearization",
+            "detail": "Complete the square for the quadratic penalty and the linearized loss.",
+            "math": "z^2-z=(z-1/2)^2-1/4",
+            "fallback": "Both KT and the linearized objective give one half."
+          },
+          {
+            "title": "Try the actual loss",
+            "detail": "With the same penalty the original loss gives a smaller value at one quarter than at one half.",
+            "math": "1/16<1/2",
+            "fallback": "The actual objective is the square plus the absolute distance to one quarter."
+          }
+        ],
+        "takeaway": "The linearization matters even with one convex Lipschitz loss.",
+        "boundary": "Regret still compares the original losses. Only the optimization step uses the supporting slopes."
+      },
+      "proof_bridge": {
+        "title": "Recover the predictions, then the guarantee",
+        "summary": "This penalty gives a concrete realization of Remark 13.8. The book does not prescribe this specific coefficient.",
+        "steps": [
+          {
+            "title": "Find the center",
+            "detail": "Match the coefficient of the linear term in the square.",
+            "math": "p_t=-G_t/(2a_t)",
+            "fallback": "This is the scalar KT update after inserting the coefficient."
+          },
+          {
+            "title": "Prove uniqueness",
+            "detail": "Every other point pays a strictly positive quadratic excess.",
+            "math": "F_t(z)-F_t(p_t)=a_t(z-p_t)^2",
+            "fallback": "The minimizing set is a singleton."
+          },
+          {
+            "title": "Transfer the bound",
+            "detail": "Replace the played sequence by KT at each round. Apply its existing regret theorem.",
+            "math": "\\begin{aligned}R_T(u)&\\le |u|L\\sqrt{2T\\log A}+\\epsilon L\\\\ A&=1+e|u|T/\\epsilon\\end{aligned}",
+            "fallback": "The comparison is simultaneous over real comparators."
+          }
+        ],
+        "boundary": "The argument transfers a proved bound through identical predictions. It gives no independent FTRL rate proof or equality with the minimizer of the original nonlinear losses."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Algorithm 7.2, linearized losses",
+          "pages": "printed p. 105 / PDF p. 117",
+          "pdf_page": 117,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=117"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Algorithm 13.2, scalar KT",
+          "pages": "printed p. 213 / PDF p. 225",
+          "pdf_page": 225,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=225"
+        }
+      ]
     }
   ]
 }

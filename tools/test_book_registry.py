@@ -18,7 +18,7 @@ ONLINE_LEARNING_ROUTES = {
     "online-first-order", "online-foundations", "online-ftl-failure",
     "online-gamma-curvature-estimates", "online-gamma-properties", "online-gamma-simplex",
     "online-guessing-ogd", "online-guessing-osd", "online-hinge", "online-huber",
-    "online-jensen", "online-kt-endpoints", "online-binary-bets", "online-kt-wealth", "online-kt-oco", "online-fenchel", "online-lambert", "online-kt-coordinate", "online-linearization", "online-lipschitz",
+    "online-jensen", "online-kt-endpoints", "online-leader-balance", "online-binary-bets", "online-kt-wealth", "online-kt-penalty", "online-kt-oco", "online-fenchel", "online-lambert", "online-kt-coordinate", "online-linearization", "online-lipschitz",
     "online-magnitude-direction", "online-kt-counterexample", "online-kt-rate", "online-minorant", "online-mixed", "online-quantile", "online-betting-reduction", "online-kt-advice", "online-paced-betting", "online-paced-oco", "online-ray-reduction", "online-sleeping-reduction", "online-skipping-kt", "online-sleeping-kt", "online-countable-kt", "online-normal-cone", "online-ogd", "online-optimal-step",
     "online-optimality", "online-osd", "online-osd-policy", "online-strong-monotonicity",
     "online-subgradient-absolute", "online-subgradient-basic",
@@ -381,6 +381,21 @@ class BookRegistryTests(unittest.TestCase):
             chapter = "teaching:" + slug
             for name in names:
                 key = "declaration:BanditRL.OnlineKT." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_regularized_leader_and_kt_penalty_have_distinct_owners(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ('online-leader-balance', ('BanditRL.OnlineLearning.Leader.decisions', 'BanditRL.OnlineLearning.Leader.min_real', 'BanditRL.OnlineLearning.Leader.stability_sum', 'BanditRL.OnlineLearning.Leader.balance', 'BanditRL.OnlineLearning.Leader.real_balance', 'BanditRL.OnlineLearning.Leader.infinite_min')),
+            ('online-kt-penalty', ('BanditRL.OnlineKT.solvent', 'BanditRL.OnlineKT.penalty_past', 'BanditRL.OnlineKT.linear_obj', 'BanditRL.OnlineKT.square_choices', 'BanditRL.OnlineKT.representation', 'BanditRL.OnlineKT.penalty_regret')),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:" + name
                 self.assertIn(key, by_id[chapter])
                 self.assertEqual([chapter], nodes[key]["chapters"])
                 self.assertEqual(["online-learning"], nodes[key]["books"])

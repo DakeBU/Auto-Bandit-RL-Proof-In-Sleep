@@ -13580,6 +13580,239 @@
         "BanditRL.OnlineKT.ktPotential_kl_lower",
         "BanditRL.OnlineKT.ktPotential_le_wealth"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.decisions",
+      "title": "Separate plays and ties",
+      "chapter": "online-leader-balance",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A legal trajectory exists exactly when every required set of minimizers is nonempty.",
+      "math": "x_i\\in\\arg\\min_{z\\in V}F_i(z)",
+      "intuition": "Choose a minimizer separately for every date. Each choice uses only the objective at that date.",
+      "why": "Follow the regularized leader by minimizing the current penalty plus earlier losses. Compare the loss paid by any sequence to a fixed comparator, keeping the leaders inside the objective differences.",
+      "position": "Separate plays and ties",
+      "proof_idea": "Choose a minimizer separately for every date. Each choice uses only the objective at that date.",
+      "lean_notes": "Shifts by real constants and changes after the last play preserve the admissible paths.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.choices",
+        "BanditRL.OnlineLearning.Leader.play",
+        "BanditRL.OnlineLearning.Leader.shift"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.min_real",
+      "title": "Bound the minimum",
+      "chapter": "online-leader-balance",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Every selected objective value through the terminal date is finite.",
+      "math": "m_i\\in\\mathbb R",
+      "intuition": "One feasible point is finite throughout. No loss can be negative infinity.",
+      "why": "Follow the regularized leader by minimizing the current penalty plus earlier losses. Compare the loss paid by any sequence to a fixed comparator, keeping the leaders inside the objective differences.",
+      "position": "Bound the minimum",
+      "proof_idea": "One feasible point is finite throughout. No loss can be negative infinity.",
+      "lean_notes": "This condition handles extended losses explicitly.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.finite_obj",
+        "BanditRL.OnlineLearning.Leader.losses"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.stability_sum",
+      "title": "Cancel adjacent minima",
+      "chapter": "online-leader-balance",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The differences telescope as real numbers.",
+      "math": "\\sum_{i<T}(m_i-m_{i+1})=m_0-m_T",
+      "intuition": "Convert the selected objective values to reals before cancellation.",
+      "why": "Follow the regularized leader by minimizing the current penalty plus earlier losses. Compare the loss paid by any sequence to a fixed comparator, keeping the leaders inside the objective differences.",
+      "position": "Cancel adjacent minima",
+      "proof_idea": "Convert the selected objective values to reals before cancellation.",
+      "lean_notes": "Only finite values are converted.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.cancel_chain",
+        "BanditRL.OnlineLearning.Leader.min_real"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.balance",
+      "title": "Reconstruct the regret",
+      "chapter": "online-leader-balance",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "closest-source",
+      "plain": "The bill Bᵢ is the drop in the minimum plus the loss charged at yᵢ.",
+      "math": "\\begin{aligned}R_T&=\\psi_T(u)-m_0+\\sum_{i<T}B_i\\\\&\\quad+m_T-F_T(u)\\end{aligned}",
+      "intuition": "Telescope the minima and subtract the comparator losses from the charges.",
+      "why": "Follow the regularized leader by minimizing the current penalty plus earlier losses. Compare the loss paid by any sequence to a fixed comparator, keeping the leaders inside the objective differences.",
+      "position": "Reconstruct the regret",
+      "proof_idea": "Telescope the minima and subtract the comparator losses from the charges.",
+      "lean_notes": "Use y equal to x for Lemma 7.1. Remark 7.4 allows other charged points.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.stability_sum",
+        "BanditRL.OnlineLearning.Leader.collect",
+        "BanditRL.OnlineLearning.Leader.losses"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.real_balance",
+      "title": "Reuse ordinary regret",
+      "chapter": "online-leader-balance",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "For real losses the same formula uses the shared comparator regret.",
+      "math": "B_i=m_i-m_{i+1}+\\ell_i(y_i)",
+      "intuition": "Embed the finite sums and apply the extended identity.",
+      "why": "Follow the regularized leader by minimizing the current penalty plus earlier losses. Compare the loss paid by any sequence to a fixed comparator, keeping the leaders inside the objective differences.",
+      "position": "Reuse ordinary regret",
+      "proof_idea": "Embed the finite sums and apply the extended identity.",
+      "lean_notes": "No restriction on the charged sequence or the comparator.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.balance",
+        "BanditRL.OnlineLearning.Leader.sum_cast",
+        "BanditRL.OnlineLearning.comparatorRegret_eq_sum"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.infinite_min",
+      "title": "Test an infinite minimum",
+      "chapter": "online-leader-balance",
+      "featured": true,
+      "teaching_order": 6,
+      "source_match": "consumer",
+      "plain": "A singleton feasible set can have an attained infinite minimum.",
+      "math": "F_1(0)=+\\infty",
+      "intuition": "Take zero penalty, loss infinite at zero and zero elsewhere. Compare to one.",
+      "why": "Follow the regularized leader by minimizing the current penalty plus earlier losses. Compare the loss paid by any sequence to a fixed comparator, keeping the leaders inside the objective differences.",
+      "position": "Test an infinite minimum",
+      "proof_idea": "Take zero penalty, loss infinite at zero and zero elsewhere. Compare to one.",
+      "lean_notes": "The printed right side contains opposite infinities. Under Lean arithmetic it evaluates to negative infinity while the left is positive infinity.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.obj",
+        "BanditRL.OnlineLearning.Leader.play"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineKT.solvent",
+      "title": "Keep the coefficient finite",
+      "chapter": "online-kt-penalty",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Every prefix has strictly positive wealth.",
+      "math": "W_t>0",
+      "intuition": "Use the positive exponential wealth estimate, with the initial bankroll at time zero.",
+      "why": "KT wealth determines the coefficient of a quadratic penalty. Add the previous linearized losses and the unique minimizer is the next scalar KT prediction.",
+      "position": "Keep the coefficient finite",
+      "proof_idea": "Use the positive exponential wealth estimate, with the initial bankroll at time zero.",
+      "lean_notes": "The endpoint slopes are allowed.",
+      "dependencies": [
+        "BanditRL.OnlineKT.ktWealth_two_step"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineKT.penalty_past",
+      "title": "Check timing",
+      "chapter": "online-kt-penalty",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Equal strict slope histories give equal regularizers.",
+      "math": "\\psi_t(z)=a_t z^2",
+      "intuition": "Expand wealth into the sum of the gains on previous predictions.",
+      "why": "KT wealth determines the coefficient of a quadratic penalty. Add the previous linearized losses and the unique minimizer is the next scalar KT prediction.",
+      "position": "Check timing",
+      "proof_idea": "Expand wealth into the sum of the gains on previous predictions.",
+      "lean_notes": "The function equality does not require that future slopes agree.",
+      "dependencies": [
+        "BanditRL.OnlineKT.ktPredict_past",
+        "BanditRL.OnlineKT.ktWealth_linear"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineKT.linear_obj",
+      "title": "Sum linear losses",
+      "chapter": "online-kt-penalty",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The real quadratic objective embeds into the general FTRL objective.",
+      "math": "\\sum_{i<t}g_i z=G_tz",
+      "intuition": "Distribute multiplication across the finite sum.",
+      "why": "KT wealth determines the coefficient of a quadratic penalty. Add the previous linearized losses and the unique minimizer is the next scalar KT prediction.",
+      "position": "Sum linear losses",
+      "proof_idea": "Distribute multiplication across the finite sum.",
+      "lean_notes": "The loss at the chosen point is still the true loss.",
+      "dependencies": [
+        "BanditRL.OnlineKT.tangent",
+        "BanditRL.OnlineLearning.Leader.obj"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineKT.square_choices",
+      "title": "Complete the square",
+      "chapter": "online-kt-penalty",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The center is the only minimizer.",
+      "math": "\\arg\\min_z F_t(z)=\\{p_t\\}",
+      "intuition": "The excess at each other point is a positive multiple of a nonzero square.",
+      "why": "KT wealth determines the coefficient of a quadratic penalty. Add the previous linearized losses and the unique minimizer is the next scalar KT prediction.",
+      "position": "Complete the square",
+      "proof_idea": "The excess at each other point is a positive multiple of a nonzero square.",
+      "lean_notes": "The argument takes place on the full line.",
+      "dependencies": [
+        "BanditRL.OnlineKT.linear_obj",
+        "BanditRL.OnlineLearning.Leader.choices"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineKT.representation",
+      "title": "Identify KT",
+      "chapter": "online-kt-penalty",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "The next KT prediction is the unique linearized FTRL choice.",
+      "math": "p_t=-W_t G_t/(L(t+1))",
+      "intuition": "Substitute the adaptive coefficient into the center formula.",
+      "why": "KT wealth determines the coefficient of a quadratic penalty. Add the previous linearized losses and the unique minimizer is the next scalar KT prediction.",
+      "position": "Identify KT",
+      "proof_idea": "Substitute the adaptive coefficient into the center formula.",
+      "lean_notes": "The coefficient is a construction for Remark 13.8.",
+      "dependencies": [
+        "BanditRL.OnlineKT.solvent",
+        "BanditRL.OnlineKT.penalty_past",
+        "BanditRL.OnlineKT.square_choices",
+        "BanditRL.OnlineKT.ktPredict_update"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineKT.penalty_regret",
+      "title": "Pay the original losses",
+      "chapter": "online-kt-penalty",
+      "featured": true,
+      "teaching_order": 6,
+      "source_match": "consumer",
+      "plain": "Every such path inherits the scalar KT regret bound.",
+      "math": "\\begin{aligned}R_T(u)&\\le |u|L\\sqrt{2T\\log A}+\\epsilon L\\\\ A&=1+e|u|T/\\epsilon\\end{aligned}",
+      "intuition": "Use equality of the predictions to transfer the support assumptions and the total cost.",
+      "why": "KT wealth determines the coefficient of a quadratic penalty. Add the previous linearized losses and the unique minimizer is the next scalar KT prediction.",
+      "position": "Pay the original losses",
+      "proof_idea": "Use equality of the predictions to transfer the support assumptions and the total cost.",
+      "lean_notes": "The proof uses the previously verified KT guarantee.",
+      "dependencies": [
+        "BanditRL.OnlineKT.representation",
+        "BanditRL.OnlineKT.ktPredict_regret",
+        "BanditRL.OnlineLearning.Leader.play"
+      ]
     }
   ]
 }

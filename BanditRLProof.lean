@@ -863,3 +863,5 @@ import BanditRLProof.RL.DiscountedSampleBound
 import BanditRLProof.RL.HorizonCounterexample
 import BanditRLProof.RL.QueryLowerBound
 import BanditRLProof.OnlineBinaryBets
+import BanditRLProof.OnlineLeaderBalance
+import BanditRLProof.OnlineKTPenalty

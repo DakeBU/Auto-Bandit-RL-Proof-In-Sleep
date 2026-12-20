@@ -1,0 +1,53 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 13.2, Remark 13.8 and the linearized objective in Algorithm 7.2, printed p. 215 / PDF p. 227",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=227"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Scalar online convex optimization, positive initial capital and Lipschitz scale, slopes from supporting inequalities at the played points.",
+    "Linearized FTRL uses the regularizer for the current date and earlier linear losses."
+  ],
+  "representation": [
+    "Use global support and the slope bound at each play. Real comparators are unrestricted.",
+    "Quadratic coefficient L times the number of observations plus one in parentheses, divided by twice the current wealth. The coefficient is constructed here."
+  ],
+  "signatures": {
+    "BanditRL.OnlineKT.solvent": {
+      "header": "theorem solvent (he : 0 < ε) (hl : 0 < L) (hg : ∀ i < t, |g i| ≤ L) :\n    0 < ktWealth ε (fun i => -g i/L) t",
+      "sha256": "c027edf7107c3f8824d957142724e260475826afd6dd42b16d1756a5e42b4f11"
+    },
+    "BanditRL.OnlineKT.penalty_past": {
+      "header": "theorem penalty_past (ε L : ℝ) (g h : ℕ → ℝ) (t : ℕ) (e : ∀ i < t, g i = h i) :\n    penalty ε L g t = penalty ε L h t",
+      "sha256": "304ffe1b29f08ba936af32eca88fcfc24649eb67faaa81b060a77170de09a0c9"
+    },
+    "BanditRL.OnlineKT.linear_obj": {
+      "header": "theorem linear_obj (ψ : ℕ → ℝ → ℝ) (g : ℕ → ℝ) (t : ℕ) (z : ℝ) :\n    obj ψ (tangent g) t z = ((ψ t z + (∑ i ∈ range t, g i)*z : ℝ) : EReal)",
+      "sha256": "2082f6782254b56b40e67ef5439753c3ad92ddaada2b6c91e46a39b8d757573a"
+    },
+    "BanditRL.OnlineKT.square_choices": {
+      "header": "theorem square_choices (ψ : ℕ → ℝ → ℝ) (g : ℕ → ℝ) (t : ℕ)\n    {a p : ℝ} (ha : 0 < a) (hq : ∀ z, ψ t z = a*z^2)\n    (he : 2*a*p = -(∑ i ∈ range t, g i)) :\n    choices Set.univ ψ (tangent g) t = {p}",
+      "sha256": "30d3858a94514d9d693f48a015ab63070b1b114774678f35c52b6886b862cd8e"
+    },
+    "BanditRL.OnlineKT.representation": {
+      "header": "theorem representation :\n  ∀ (ε L : ℝ), 0 < ε → 0 < L → ∀ (g : ℕ → ℝ) (t : ℕ),\n    (∀ i < t, |g i| ≤ L) →\n    0 < ktWealth ε (fun i => -g i/L) t ∧\n    (∀ h : ℕ → ℝ, (∀ i < t, g i = h i) → penalty ε L g t = penalty ε L h t) ∧\n    choices Set.univ (penalty ε L g) (tangent g) t = {ktPredict ε L g t}",
+      "sha256": "cea3349261a0215421c49b98a2f11719b5841992b9a9f931b3597289f07b0f9f"
+    },
+    "BanditRL.OnlineKT.penalty_regret": {
+      "header": "theorem penalty_regret :\n  ∀ (ε L : ℝ), 0 < ε → 0 < L → ∀ (loss : ℕ → ℝ → ℝ) (x g : ℕ → ℝ) (T : ℕ),\n    1 ≤ T → play Set.univ (penalty ε L g) (tangent g) x T →\n    (∀ t < T, g t ∈ SourceSubdifferential (fun z => (loss t z : EReal)) (x t)) →\n    (∀ t < T, |g t| ≤ L) →\n    ∀ u : ℝ, comparatorRegret loss x u T ≤\n      |u| * L * Real.sqrt (2 * (T : ℝ) *\n        Real.log (1 + Real.exp 1 * |u| * (T : ℝ) / ε)) + ε * L",
+      "sha256": "b5b3751c41759988bdc00befea3d3d781a490c322de7e0f49d2fa3f52b860103"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineKTPenalty.lean": "ee6ee106683f595a9226b82b255e789fde8497723b5530446804a4543c55e93a"
+  },
+  "blind_packet_sha256": "3a08c7852b30c1adddbac90319d593e3882274d92b11196cd3f18a5d876c5d66",
+  "packet_digests": [
+    "3a08c7852b30c1adddbac90319d593e3882274d92b11196cd3f18a5d876c5d66"
+  ],
+  "reviewed_statement": "def penalty (ε L : ℝ) (g : ℕ → ℝ) (t : ℕ) (z : ℝ) : ℝ :=\n  L * ((t:ℝ)+1) / (2 * ktWealth ε (fun i => -g i/L) t) * z^2\n\ndef tangent (g : ℕ → ℝ) (i : ℕ) (z : ℝ) : EReal := ((g i*z : ℝ) : EReal)\n\ndef representationTarget : Prop :=\n  ∀ (ε L : ℝ), 0 < ε → 0 < L → ∀ (g : ℕ → ℝ) (t : ℕ),\n    (∀ i < t, |g i| ≤ L) →\n    0 < ktWealth ε (fun i => -g i/L) t ∧\n    (∀ h : ℕ → ℝ, (∀ i < t, g i = h i) → penalty ε L g t = penalty ε L h t) ∧\n    choices Set.univ (penalty ε L g) (tangent g) t = {ktPredict ε L g t}\n\ndef comparisonTarget : Prop :=\n  ∀ (ε L : ℝ), 0 < ε → 0 < L → ∀ (loss : ℕ → ℝ → ℝ) (x g : ℕ → ℝ) (T : ℕ),\n    1 ≤ T → play Set.univ (penalty ε L g) (tangent g) x T →\n    (∀ t < T, g t ∈ SourceSubdifferential (fun z => (loss t z : EReal)) (x t)) →\n    (∀ t < T, |g t| ≤ L) →\n    ∀ u : ℝ, comparatorRegret loss x u T ≤\n      |u| * L * Real.sqrt (2 * (T : ℝ) *\n        Real.log (1 + Real.exp 1 * |u| * (T : ℝ) / ε)) + ε * L",
+  "correspondence": "A realization of Remark 13.8 for scalar linearized FTRL with a transferred regret guarantee. No assertion about original nonlinear cumulative minimization, an independent rate proof or Problem 13.5."
+}
