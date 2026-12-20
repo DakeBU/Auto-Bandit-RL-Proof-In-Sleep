@@ -1,0 +1,62 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 3.2, sampling rule and proof steps 2 and 3, printed p. 41 / PDF p. 53",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=53"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Given a design on at most d(d+1)/2 inputs with positive weights, a positive definite second moment and a uniform leverage cap d.",
+    "Round N times each weight upwards independently of the noise. In the single fixed regression, assume independent centered sub-Gaussian noise with common scale sigma and linear mean."
+  ],
+  "representation": [
+    "Positive dimension and nominal count. Enumerate repeated rows by a disjoint union and characterize their multiplicities against all real test functions.",
+    "Both empirical averages use the actual row count n. The matrix B uses N. Every fixed allocation gives a single event controlling every input."
+  ],
+  "signatures": {
+    "BanditRLProof.FixedRegression.enumerate_rows": {
+      "header": "theorem enumerate_rows (s : Finset X) (p : X → ℝ) (N : ℕ) :\n    ∃ a, allocations s p N a",
+      "sha256": "4fca619e821ef78b780da14535bb2752ed48ebeecda605a13996534b07b01cb3"
+    },
+    "BanditRLProof.FixedRegression.quota_bounds": {
+      "header": "theorem quota_bounds (s : Finset X) (p : X → ℝ) (N : ℕ)\n    (hp : ∀ x ∈ s, 0 < p x) (hs : ∑ x ∈ s, p x = 1) :\n    N ≤ quota s p N ∧ quota s p N ≤ N+s.card",
+      "sha256": "ccbfadddb869c36f29c2d6fa8fbc843192073b80c5cfc57000d5d94d861de4a2"
+    },
+    "BanditRLProof.FixedRegression.evaluation_cap": {
+      "header": "theorem evaluation_cap (A : Matrix (Fin d) (Fin d) ℝ) (ha : A.PosDef)\n    (v u : Fin d → ℝ) (C : ℝ) (hc : 0 < C) (hv : v ⬝ᵥ (A⁻¹ *ᵥ v) ≤ C) :\n    (u ⬝ᵥ v)^2 ≤ C * (u ⬝ᵥ (A *ᵥ u))",
+      "sha256": "db62f7045b9a75b1fe8391893f7e62488cd2605836344b7a641132f51227dd42"
+    },
+    "BanditRLProof.FixedRegression.preserve_cap": {
+      "header": "theorem preserve_cap (A B : Matrix (Fin d) (Fin d) ℝ) (ha : A.PosDef)\n    (hba : (B-A).PosSemidef) (v u : Fin d → ℝ) (C : ℝ) (hc : 0 < C)\n    (hv : v ⬝ᵥ (A⁻¹ *ᵥ v) ≤ C) :\n    v ⬝ᵥ (B⁻¹ *ᵥ v) ≤ C ∧ (u ⬝ᵥ v)^2 ≤ C * (u ⬝ᵥ (B *ᵥ u))",
+      "sha256": "0c7e582d4d2b36668f543fcff22979019c227765332f2933556b930debbbfb71"
+    },
+    "BanditRLProof.FixedRegression.dominates": {
+      "header": "theorem dominates (φ : X → Fin d → ℝ) (s : Finset X) (p : X → ℝ) (N : ℕ)\n    (hN : 0 < N) (hn : 0 < quota s p N)\n    (a : Fin (quota s p N) → X) (ha : allocations s p N a) :\n    (((quota s p N : ℝ)/N) • moment (φ ∘ a) -\n      ∑ z ∈ s, p z • vecMulVec (φ z) (φ z)).PosSemidef",
+      "sha256": "b3f0876eb7bf58ba479690f30cb42f82a4e9e44e0fa607538433a7c95e338596"
+    },
+    "BanditRLProof.FixedRegression.calibration": {
+      "header": "theorem calibration :\n  ∀ {X : Type*} {d : ℕ} [NeZero d] (φ : X → Fin d → ℝ) (s : Finset X)\n    (p : X → ℝ) (N : ℕ), 0 < N → validPlan φ s p →\n    let n := quota s p N\n    N ≤ n ∧ n ≤ N + d*(d+1)/2 ∧\n    (∃ a, allocations s p N a) ∧\n    ∀ a, allocations s p N a →\n      let x := φ ∘ a\n      let B := ((n:ℝ)/N) • moment x\n      let M := ∑ z ∈ s, p z • vecMulVec (φ z) (φ z)\n      (B-M).PosSemidef ∧ (moment x).PosDef ∧\n      (∀ z, φ z ⬝ᵥ (B⁻¹ *ᵥ φ z) ≤ (d:ℝ)) ∧\n      (∀ y θ z, ((estimate x y - θ) ⬝ᵥ φ z)^2 ≤ (d:ℝ) * ((n:ℝ)/N) * loss x θ y)",
+      "sha256": "7b698ea0c6d47236907792b1738e0c8e17fc683c96fd1303b2043246a42f8b4c"
+    },
+    "BanditRLProof.FixedRegression.compact_allocation": {
+      "header": "theorem compact_allocation {X : Type*} {d : ℕ} [NeZero d] (φ : X → Fin d → ℝ)\n    (hk : IsCompact (Set.range φ)) (hs : Submodule.span ℝ (Set.range φ) = ⊤)\n    (N : ℕ) (hN : 0 < N) :\n    ∃ s p, validPlan φ s p ∧ ∃ a, allocations s p N a ∧\n      (moment (φ ∘ a)).PosDef ∧ (∀ y θ z,\n        ((estimate (φ ∘ a) y - θ) ⬝ᵥ φ z)^2 ≤\n          (d:ℝ) * ((quota s p N:ℝ)/N) * loss (φ ∘ a) θ y)",
+      "sha256": "32b55514b4e88f98c0fdc25b30209459dc3bba5eef5975c2e35c3c3a28a73274"
+    },
+    "BanditRLProof.FixedRegression.uniform_fit": {
+      "header": "theorem uniform_fit :\n  ∀ {X Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    {d : ℕ} [NeZero d] (φ : X → Fin d → ℝ) (s : Finset X)\n    (p : X → ℝ) (N : ℕ) (a : Fin (quota s p N) → X)\n    (θ : Fin d → ℝ) (ξ : Fin (quota s p N) → Ω → ℝ) (σ : ℝ≥0) (δ : ℝ),\n    0 < N → validPlan φ s p → allocations s p N a →\n    iIndepFun ξ μ → (∀ i, HasSubgaussianMGF (ξ i) (σ ^ 2) μ) →\n    0 < δ → δ < 1 →\n    1 - δ ≤ μ.real {ω |\n      let x := φ ∘ a\n      let y := fun i => θ ⬝ᵥ x i + ξ i ω\n      ∀ z, ((estimate x y - θ) ⬝ᵥ φ z)^2 ≤\n        (d:ℝ) * (σ:ℝ)^2 * (Real.sqrt d + Real.sqrt (2 * Real.log (1/δ)))^2 / N}",
+      "sha256": "cca669bad89235db746ac538ed8be8ead8f42b908641194f662158b6de8b7012"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/RoundedDesign.lean": "6e7c68177cbcb07550e082f1868ea6db7e2cb5e8face077265715c8c1b8dd113"
+  },
+  "blind_packet_sha256": "81102feaa4c3004e1ca2e8e63645abd5142b1c46c2e587ea03b624193005ec8d",
+  "packet_digests": [
+    "81102feaa4c3004e1ca2e8e63645abd5142b1c46c2e587ea03b624193005ec8d",
+    "e5ec4606ee1bc0285620791234e7b1703123ea27744e293e9c7fa3df8e157af9"
+  ],
+  "reviewed_statement": "noncomputable def quota (s : Finset X) (p : X → ℝ) (N : ℕ) : ℕ :=\n  ∑ x ∈ s, ⌈(N : ℝ) * p x⌉₊\n\ndef allocations (s : Finset X) (p : X → ℝ) (N : ℕ) (a : Fin (quota s p N) → X) : Prop :=\n  ∀ f : X → ℝ, ∑ i, f (a i) = ∑ x ∈ s, (⌈(N : ℝ) * p x⌉₊ : ℝ) * f x\n\ndef validPlan (φ : X → Fin d → ℝ) (s : Finset X) (p : X → ℝ) : Prop :=\n  s.card ≤ d*(d+1)/2 ∧ (∀ x ∈ s, 0 < p x) ∧ (∑ x ∈ s, p x) = 1 ∧\n  let M := ∑ x ∈ s, p x • vecMulVec (φ x) (φ x)\n  M.PosDef ∧ ∀ x, φ x ⬝ᵥ (M⁻¹ *ᵥ φ x) ≤ (d:ℝ)\n\ndef calibrationTarget : Prop :=\n  ∀ {X : Type*} {d : ℕ} [NeZero d] (φ : X → Fin d → ℝ) (s : Finset X)\n    (p : X → ℝ) (N : ℕ), 0 < N → validPlan φ s p →\n    let n := quota s p N\n    N ≤ n ∧ n ≤ N + d*(d+1)/2 ∧\n    (∃ a, allocations s p N a) ∧\n    ∀ a, allocations s p N a →\n      let x := φ ∘ a\n      let B := ((n:ℝ)/N) • moment x\n      let M := ∑ z ∈ s, p z • vecMulVec (φ z) (φ z)\n      (B-M).PosSemidef ∧ (moment x).PosDef ∧\n      (∀ z, φ z ⬝ᵥ (B⁻¹ *ᵥ φ z) ≤ (d:ℝ)) ∧\n      (∀ y θ z, ((estimate x y - θ) ⬝ᵥ φ z)^2 ≤ (d:ℝ) * ((n:ℝ)/N) * loss x θ y)\n\ndef uniformTarget : Prop :=\n  ∀ {X Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    {d : ℕ} [NeZero d] (φ : X → Fin d → ℝ) (s : Finset X)\n    (p : X → ℝ) (N : ℕ) (a : Fin (quota s p N) → X)\n    (θ : Fin d → ℝ) (ξ : Fin (quota s p N) → Ω → ℝ) (σ : ℝ≥0) (δ : ℝ),\n    0 < N → validPlan φ s p → allocations s p N a →\n    iIndepFun ξ μ → (∀ i, HasSubgaussianMGF (ξ i) (σ ^ 2) μ) →\n    0 < δ → δ < 1 →\n    1 - δ ≤ μ.real {ω |\n      let x := φ ∘ a\n      let y := fun i => θ ⬝ᵥ x i + ξ i ω\n      ∀ z, ((estimate x y - θ) ⬝ᵥ φ z)^2 ≤\n        (d:ℝ) * (σ:ℝ)^2 * (Real.sqrt d + Real.sqrt (2 * Real.log (1/δ)))^2 / N}",
+  "correspondence": "Theorem 3.2 in part. Allocation, per-stage sample count, matrix comparison and single-stage prediction conversion. No claim of conditional independence, multiple-stage success or final policy error. The supplied design need not come from compactness."
+}

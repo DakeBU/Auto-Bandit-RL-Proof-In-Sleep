@@ -14331,6 +14331,156 @@
         "BanditRLProof.FixedRegression.confidence",
         "BanditRLProof.FixedRegression.radius"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.enumerate_rows",
+      "title": "Construct the allocation",
+      "chapter": "rl-rounded-design",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "There is a row list with exactly the rounded multiplicities.",
+      "math": "\\sum_i f(a_i)=\\sum_z k_z f(z)",
+      "intuition": "Give each point a finite set of copies and enumerate their disjoint union.",
+      "why": "Rounding weights adds observations. The extra factor in the matrix comparison cancels the row count in the least squares bound, giving one prediction guarantee over every input.",
+      "position": "Construct the allocation",
+      "proof_idea": "Give each point a finite set of copies and enumerate their disjoint union.",
+      "lean_notes": "The identity holds for every real test function.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.quota",
+        "BanditRLProof.FixedRegression.allocations"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.quota_bounds",
+      "title": "Count the extra rows",
+      "chapter": "rl-rounded-design",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Each support point adds less than one row beyond its planned count.",
+      "math": "N\\le n\\le N+|S|",
+      "intuition": "Sum the ceiling bounds and use total mass one.",
+      "why": "Rounding weights adds observations. The extra factor in the matrix comparison cancels the row count in the least squares bound, giving one prediction guarantee over every input.",
+      "position": "Count the extra rows",
+      "proof_idea": "Sum the ceiling bounds and use total mass one.",
+      "lean_notes": "Combining with the support cap gives the stage budget.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.quota"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.evaluation_cap",
+      "title": "Pay for one evaluation",
+      "chapter": "rl-rounded-design",
+      "featured": false,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "A leverage bound gives a prediction inequality in every direction.",
+      "math": "(u^\\top v)^2\\le C\\,u^\\top Mu",
+      "intuition": "Complete the square using the inverse applied to the feature.",
+      "why": "Rounding weights adds observations. The extra factor in the matrix comparison cancels the row count in the least squares bound, giving one prediction guarantee over every input.",
+      "position": "Pay for one evaluation",
+      "proof_idea": "Complete the square using the inverse applied to the feature.",
+      "lean_notes": "The coefficient C is strictly positive.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.preserve_cap",
+      "title": "Keep the leverage bound",
+      "chapter": "rl-rounded-design",
+      "featured": false,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "Adding a positive semidefinite matrix preserves the leverage bound.",
+      "math": "v^\\top B^{-1}v\\le C",
+      "intuition": "Use the evaluation bound on the new inverse applied to the feature.",
+      "why": "Rounding weights adds observations. The extra factor in the matrix comparison cancels the row count in the least squares bound, giving one prediction guarantee over every input.",
+      "position": "Keep the leverage bound",
+      "proof_idea": "Use the evaluation bound on the new inverse applied to the feature.",
+      "lean_notes": "This argument also controls prediction error.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.evaluation_cap"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.dominates",
+      "title": "Identify the excess moment",
+      "chapter": "rl-rounded-design",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "closest-source",
+      "plain": "The excess moment is positive semidefinite for every valid row order.",
+      "math": "B-M\\succeq0",
+      "intuition": "Each rounded count divided by the nominal budget exceeds or equals the planned weight.",
+      "why": "Rounding weights adds observations. The extra factor in the matrix comparison cancels the row count in the least squares bound, giving one prediction guarantee over every input.",
+      "position": "Identify the excess moment",
+      "proof_idea": "Each rounded count divided by the nominal budget exceeds or equals the planned weight.",
+      "lean_notes": "The actual count enters only through the conversion to B.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.allocations",
+        "BanditRLProof.FixedRegression.moment"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.calibration",
+      "title": "Convert prediction error",
+      "chapter": "rl-rounded-design",
+      "featured": true,
+      "teaching_order": 6,
+      "source_match": "consumer",
+      "plain": "All predictions obey the deterministic conversion with the actual row count.",
+      "math": "(e^\\top v)^2\\le d(n/N)L",
+      "intuition": "Combine the rounded count, matrix dominance and evaluation bounds.",
+      "why": "Rounding weights adds observations. The extra factor in the matrix comparison cancels the row count in the least squares bound, giving one prediction guarantee over every input.",
+      "position": "Convert prediction error",
+      "proof_idea": "Combine the rounded count, matrix dominance and evaluation bounds.",
+      "lean_notes": "This includes invertibility of the actual moment. The plan is supplied.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.enumerate_rows",
+        "BanditRLProof.FixedRegression.quota_bounds",
+        "BanditRLProof.FixedRegression.preserve_cap",
+        "BanditRLProof.FixedRegression.dominates",
+        "BanditRLProof.FixedRegression.validPlan"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.compact_allocation",
+      "title": "Obtain the design and rows",
+      "chapter": "rl-rounded-design",
+      "featured": true,
+      "teaching_order": 7,
+      "source_match": "consumer",
+      "plain": "A compact spanning feature image supplies both the design and the row list.",
+      "math": "\\exists a:\\ G\\succ0",
+      "intuition": "Use the compact repair of Lemma 3.1 and then the deterministic conversion.",
+      "why": "Rounding weights adds observations. The extra factor in the matrix comparison cancels the row count in the least squares bound, giving one prediction guarantee over every input.",
+      "position": "Obtain the design and rows",
+      "proof_idea": "Use the compact repair of Lemma 3.1 and then the deterministic conversion.",
+      "lean_notes": "Only this existence statement needs the additional compactness hypothesis.",
+      "dependencies": [
+        "BanditRLProof.ExperimentDesign.compact_design",
+        "BanditRLProof.FixedRegression.calibration"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.uniform_fit",
+      "title": "Control every prediction",
+      "chapter": "rl-rounded-design",
+      "featured": true,
+      "teaching_order": 8,
+      "source_match": "consumer",
+      "plain": "With probability at least one minus δ this bound holds at every input.",
+      "math": "(e^\\top v)^2\\le\\frac{d\\sigma^2}N(\\sqrt d+\\sqrt{2u})^2",
+      "intuition": "Apply Theorem A.10 once and cancel the actual sample count. Here u is the log of the reciprocal failure probability.",
+      "why": "Rounding weights adds observations. The extra factor in the matrix comparison cancels the row count in the least squares bound, giving one prediction guarantee over every input.",
+      "position": "Control every prediction",
+      "proof_idea": "Apply Theorem A.10 once and cancel the actual sample count. Here u is the log of the reciprocal failure probability.",
+      "lean_notes": "The independent noises have a common sub-Gaussian scale. The design is fixed before observing noise.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.calibration",
+        "BanditRLProof.FixedRegression.fixed_design"
+      ]
     }
   ]
 }

@@ -868,3 +868,4 @@ import BanditRLProof.OnlineKTPenalty
 import BanditRLProof.RL.BellmanResidual
 import BanditRLProof.RL.OptimalDesign
 import BanditRLProof.RL.FixedRegression
+import BanditRLProof.RL.RoundedDesign

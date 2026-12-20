@@ -22756,6 +22756,281 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=51"
         }
       ]
+    },
+    {
+      "slug": "rl-rounded-design",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 3.2, sampling rule and proof steps 2 and 3",
+        "pages": "printed p. 41 / PDF p. 53",
+        "pdf_page": 53,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=53"
+      },
+      "notation": [
+        {
+          "term": "N, n",
+          "meaning": "Nominal budget and actual number of rows in this stage."
+        },
+        {
+          "term": "M",
+          "meaning": "Planned second moment."
+        },
+        {
+          "term": "G, B",
+          "meaning": "The row outer products averaged using n and N respectively."
+        },
+        {
+          "term": "L",
+          "meaning": "Squared empirical prediction error measured using G."
+        },
+        {
+          "term": "u",
+          "meaning": "Natural logarithm of the reciprocal failure probability."
+        }
+      ],
+      "algorithm": {
+        "title": "Collect the rows",
+        "kind": "Rounded regression designs",
+        "steps": [
+          {
+            "title": "Round each support count",
+            "detail": "Use a separate ceiling at every point with positive weight.",
+            "math": "k_z=\\lceil Np_z\\rceil",
+            "fallback": "Rows may exceed the nominal budget."
+          },
+          {
+            "title": "List the observations",
+            "detail": "Keep every repeated feature. The order does not affect the moment.",
+            "math": "n=\\sum_z k_z",
+            "fallback": "The total over H stages is H times this count."
+          },
+          {
+            "title": "Normalize for coverage",
+            "detail": "Use the nominal budget when comparing with the planned matrix.",
+            "math": "B=(n/N)G\\succeq M",
+            "fallback": "Use the actual row count when applying sampling and pointwise prediction."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.FixedRegression.enumerate_rows",
+        "BanditRLProof.FixedRegression.quota_bounds",
+        "BanditRLProof.FixedRegression.dominates",
+        "BanditRLProof.FixedRegression.calibration",
+        "BanditRLProof.FixedRegression.compact_allocation",
+        "BanditRLProof.FixedRegression.uniform_fit"
+      ],
+      "source_theorems": [
+        {
+          "label": "Construct the allocation",
+          "pages": "printed 39 / PDF 51",
+          "pdf_page": 51,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=51",
+          "math": "\\sum_i f(a_i)=\\sum_z k_z f(z)",
+          "fallback": "There is a row list with exactly the rounded multiplicities.",
+          "plain": "There is a row list with exactly the rounded multiplicities.",
+          "relationship": "Give each point a finite set of copies and enumerate their disjoint union.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A positive integer budget, a finite supported design with a positive definite moment, and leverage bounded by the positive feature dimension. The one-stage statistical result adds independent centered sub-Gaussian noise around a fixed linear mean.",
+            "assumptions": "A finite list of support points.",
+            "parameters": "Any budget.",
+            "guarantee": "There is a row list with exactly the rounded multiplicities.",
+            "evaluation": "Per-stage row count, leverage and uniform squared prediction error."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The identity holds for every real test function."
+          }
+        },
+        {
+          "label": "Count the extra rows",
+          "pages": "printed 40 / PDF 52",
+          "pdf_page": 52,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=52",
+          "math": "N\\le n\\le N+|S|",
+          "fallback": "Each support point adds less than one row beyond its planned count.",
+          "plain": "Each support point adds less than one row beyond its planned count.",
+          "relationship": "Sum the ceiling bounds and use total mass one.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A positive integer budget, a finite supported design with a positive definite moment, and leverage bounded by the positive feature dimension. The one-stage statistical result adds independent centered sub-Gaussian noise around a fixed linear mean.",
+            "assumptions": "Positive normalized weights.",
+            "parameters": "One stage.",
+            "guarantee": "Each support point adds less than one row beyond its planned count.",
+            "evaluation": "Per-stage row count, leverage and uniform squared prediction error."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "Combining with the support cap gives the stage budget."
+          }
+        },
+        {
+          "label": "Identify the excess moment",
+          "pages": "printed 41 / PDF 53",
+          "pdf_page": 53,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=53",
+          "math": "B-M\\succeq0",
+          "fallback": "The excess moment is positive semidefinite for every valid row order.",
+          "plain": "The excess moment is positive semidefinite for every valid row order.",
+          "relationship": "Each rounded count divided by the nominal budget exceeds or equals the planned weight.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A positive integer budget, a finite supported design with a positive definite moment, and leverage bounded by the positive feature dimension. The one-stage statistical result adds independent centered sub-Gaussian noise around a fixed linear mean.",
+            "assumptions": "Positive nominal and actual counts.",
+            "parameters": "Every allocation with the required multiplicities.",
+            "guarantee": "The excess moment is positive semidefinite for every valid row order.",
+            "evaluation": "Per-stage row count, leverage and uniform squared prediction error."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The actual count enters only through the conversion to B."
+          }
+        },
+        {
+          "label": "Convert prediction error",
+          "pages": "printed 41 / PDF 53",
+          "pdf_page": 53,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=53",
+          "math": "(e^\\top v)^2\\le d(n/N)L",
+          "fallback": "All predictions obey the deterministic conversion with the actual row count.",
+          "plain": "All predictions obey the deterministic conversion with the actual row count.",
+          "relationship": "Combine the rounded count, matrix dominance and evaluation bounds.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A positive integer budget, a finite supported design with a positive definite moment, and leverage bounded by the positive feature dimension. The one-stage statistical result adds independent centered sub-Gaussian noise around a fixed linear mean.",
+            "assumptions": "A valid design and positive budget.",
+            "parameters": "Any responses, comparator and input.",
+            "guarantee": "All predictions obey the deterministic conversion with the actual row count.",
+            "evaluation": "Per-stage row count, leverage and uniform squared prediction error."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "This includes invertibility of the actual moment. The plan is supplied."
+          }
+        },
+        {
+          "label": "Obtain the design and rows",
+          "pages": "printed 39 / PDF 51",
+          "pdf_page": 51,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=51",
+          "math": "\\exists a:\\ G\\succ0",
+          "fallback": "A compact spanning feature image supplies both the design and the row list.",
+          "plain": "A compact spanning feature image supplies both the design and the row list.",
+          "relationship": "Use the compact repair of Lemma 3.1 and then the deterministic conversion.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A positive integer budget, a finite supported design with a positive definite moment, and leverage bounded by the positive feature dimension. The one-stage statistical result adds independent centered sub-Gaussian noise around a fixed linear mean.",
+            "assumptions": "Compact spanning image in positive dimension.",
+            "parameters": "Any positive budget.",
+            "guarantee": "A compact spanning feature image supplies both the design and the row list.",
+            "evaluation": "Per-stage row count, leverage and uniform squared prediction error."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "Only this existence statement needs the additional compactness hypothesis."
+          }
+        },
+        {
+          "label": "Control every prediction",
+          "pages": "printed 41 / PDF 53",
+          "pdf_page": 53,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=53",
+          "math": "(e^\\top v)^2\\le\\frac{d\\sigma^2}N(\\sqrt d+\\sqrt{2u})^2",
+          "fallback": "With probability at least one minus δ this bound holds at every input.",
+          "plain": "With probability at least one minus δ this bound holds at every input.",
+          "relationship": "Apply Theorem A.10 once and cancel the actual sample count. Here u is the log of the reciprocal failure probability.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A positive integer budget, a finite supported design with a positive definite moment, and leverage bounded by the positive feature dimension. The one-stage statistical result adds independent centered sub-Gaussian noise around a fixed linear mean.",
+            "assumptions": "A valid plan, fixed linear mean and independent centered sub-Gaussian noise.",
+            "parameters": "One stage, all inputs.",
+            "guarantee": "With probability at least one minus δ this bound holds at every input.",
+            "evaluation": "Per-stage row count, leverage and uniform squared prediction error."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The independent noises have a common sub-Gaussian scale. The design is fixed before observing noise."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Three points and two different normalizations",
+        "intro": "The first input has feature (1,0). Both other inputs have feature (0,1). Put half the mass on the first and one quarter on each of the others. The planned moment is half the identity.",
+        "steps": [
+          {
+            "title": "Start with a budget of two",
+            "detail": "Every support point gets one observation after rounding.",
+            "math": "N=2,\\quad n=3",
+            "fallback": "Every planned leverage equals two."
+          },
+          {
+            "title": "Check the first coordinate",
+            "detail": "One of the three rows has first coordinate one. The two empirical moments differ.",
+            "math": "G_{11}=1/3,\\quad B_{11}=1/2",
+            "fallback": "The first leverage is three under G and two under B."
+          },
+          {
+            "title": "Fit responses one, zero and zero",
+            "detail": "Compare the fitted coefficients to zero. The first prediction is one, and the mean squared prediction error is one third.",
+            "math": "dL=2/3<1=d(n/N)L",
+            "fallback": "Omitting the conversion would give a false upper bound."
+          }
+        ],
+        "takeaway": "The ratio of actual count to nominal budget can be necessary even for a valid design in two dimensions.",
+        "boundary": "The example checks the deterministic conversion for a realized response vector."
+      },
+      "proof_bridge": {
+        "title": "From one fit to all predictions",
+        "summary": "Write the excess over the planned moment as a sum of outer products with nonnegative coefficients. Control each prediction by the same empirical error.",
+        "steps": [
+          {
+            "title": "Evaluate a linear error",
+            "detail": "Complete a square in the planned moment. Each feature evaluation costs at most its leverage.",
+            "math": "(e^\\top v)^2\\le d\\,e^\\top Me",
+            "fallback": "Use the leverage cap at any input."
+          },
+          {
+            "title": "Increase the moment",
+            "detail": "The excess matrix contributes a nonnegative quadratic form.",
+            "math": "e^\\top Me\\le(n/N)L",
+            "fallback": "The cost is the same conversion for every input."
+          },
+          {
+            "title": "Cancel the actual count",
+            "detail": "Theorem A.10 gives one empirical error event for the fitted coefficient.",
+            "math": "\\frac{dn}{N}\\cdot\\frac1n=\\frac dN",
+            "fallback": "No union over inputs is needed."
+          }
+        ],
+        "boundary": "The design and allocation are fixed. No independence claim for fitted future values is used here."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Theorem A.10, fixed-design regression",
+          "pages": "printed p. 191 / PDF p. 203",
+          "pdf_page": 203,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=203"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Lemma 3.3, residuals and policy loss",
+          "pages": "printed p. 40 / PDF p. 52",
+          "pdf_page": 52,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=52"
+        }
+      ]
     }
   ]
 }
