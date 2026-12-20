@@ -816,3 +816,4 @@ import BanditRLProof.OnlineGammaSimplexCurvature
 import BanditRLProof.OnlineGammaSimplexGeometry
 import BanditRLProof.OnlineGammaSimplexMaximum
 import BanditRLProof.ConfidenceIntervals
+import BanditRLProof.RL.StationaryOccupancy

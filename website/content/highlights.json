@@ -9705,6 +9705,127 @@
         "BanditRL.OnlineKT.ktPredict_regret",
         "BanditRL.OnlineConvex.SourceSubdifferential"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.stationary_consistency",
+      "title": "Lemma 1.4 · stationary evaluation",
+      "chapter": "rl-stationary",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "Average Q over the initial action to obtain V. The immediate reward plus discounted next V gives Q.",
+      "math": "\\begin{aligned}V^\\pi(s)&=\\mathbb E_{a\\sim\\pi(s)}Q^\\pi(s,a)\\\\ Q^\\pi(x)&=r(x)+\\gamma\\mathbb E_{s^\\prime\\sim P(x)}V^\\pi(s^\\prime).\\end{aligned}",
+      "intuition": "Average the start over the first draw. Shift the reward series using the successor marginal law.",
+      "why": "Evaluate a fixed policy or its discounted occupation law.",
+      "position": "Lemma 1.4 · stationary evaluation",
+      "proof_idea": "Average the start over the first draw. Shift the reward series using the successor marginal law.",
+      "lean_notes": "Pointwise starts include actions of policy probability zero. Rewards are deterministic.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.expected_step",
+        "BanditRLProof.DiscountedRL.expected_eq_integral_actionValue",
+        "BanditRLProof.DiscountedRL.choose_apply",
+        "BanditRLProof.DiscountedRL.integral_after_kernel",
+        "BanditRLProof.DiscountedRL.actionValue_bounds"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.deterministic_consistency",
+      "title": "Lemma 1.4 · deterministic policy",
+      "chapter": "rl-stationary",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "A deterministic policy takes its prescribed first action with probability one.",
+      "math": "V^f(s)=Q^f(s,f(s))",
+      "intuition": "Integrate against a point mass in the first equation.",
+      "why": "Evaluate a fixed policy or its discounted occupation law.",
+      "position": "Lemma 1.4 · deterministic policy",
+      "proof_idea": "Integrate against a point mass in the first equation.",
+      "lean_notes": "The function f depends only on the current state.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.stationary_consistency"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.stationary_resolvent",
+      "title": "Corollary 1.5 · finite matrix",
+      "chapter": "rl-stationary",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "The inverse applied to the reward gives the action-value vector.",
+      "math": "Q^\\pi=(I-\\gamma M)^{-1}r",
+      "intuition": "Expand matrix action as two finite expectations. Substitute the consistency equations. The residual bound rules out a nonzero null vector.",
+      "why": "Evaluate a fixed policy or its discounted occupation law.",
+      "position": "Corollary 1.5 · finite matrix",
+      "proof_idea": "Expand matrix action as two finite expectations. Substitute the consistency equations. The residual bound rules out a nonzero null vector.",
+      "lean_notes": "This matrix argument uses finite states.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.stationary_consistency",
+        "BanditRLProof.DiscountedRL.policyMatrix_action",
+        "BanditRLProof.DiscountedRL.policyMatrix_stochastic",
+        "BanditRLProof.DiscountedRL.fixedPoint_iff_resolvent"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.countable_stationary_resolvent",
+      "title": "Corollary 1.5 · bounded inverse",
+      "chapter": "rl-stationary",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "source-proof-repair",
+      "plain": "On bounded functions, the residual has a two-sided inverse which recovers Q.",
+      "math": "Q^\\pi=(I-\\gamma T)^{-1}r",
+      "intuition": "The norm of the discounted operator is at most the discount. Its geometric series converges in the complete operator space.",
+      "why": "Evaluate a fixed policy or its discounted occupation law.",
+      "position": "Corollary 1.5 · bounded inverse",
+      "proof_idea": "The norm of the discounted operator is at most the discount. Its geometric series converges in the complete operator space.",
+      "lean_notes": "The printed rank argument only proves invertibility in finite dimensions. Discrete topology identifies bounded continuous functions with all bounded functions.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.discounted_average_unit",
+        "BanditRLProof.DiscountedRL.expected_resolvent"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.finite_stationary_occupation",
+      "title": "Lemma 1.6 · matrix entries",
+      "chapter": "rl-stationary",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "closest-source",
+      "plain": "Each normalized inverse entry is a discounted visiting probability.",
+      "math": "(1-\\gamma)[(I-\\gamma M)^{-1}]_{xy}=(1-\\gamma)\\sum_{t\\ge0}\\gamma^t\\Pr_x(X_t=y)",
+      "intuition": "Use the indicator reward of y in the finite inverse formula. Its column selects the entry at x and y.",
+      "why": "Evaluate a fixed policy or its discounted occupation law.",
+      "position": "Lemma 1.6 · matrix entries",
+      "proof_idea": "Use the indicator reward of y in the finite inverse formula. Its column selects the entry at x and y.",
+      "lean_notes": "Time zero counts as a visit when x equals y.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.stationary_resolvent",
+        "BanditRLProof.DiscountedRL.occupancy_real",
+        "BanditRLProof.DiscountedRL.occupancy_probability",
+        "BanditRLProof.DiscountedRL.expected_hasSum"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.countable_stationary_occupation",
+      "title": "Lemma 1.6 · countable states",
+      "chapter": "rl-stationary",
+      "featured": true,
+      "teaching_order": 6,
+      "source_match": "source-proof-repair",
+      "plain": "The inverse acts on a singleton indicator. After normalization it gives the mass of that singleton.",
+      "math": "(1-\\gamma)[(I-\\gamma T)^{-1}\\mathbf1_{\\{y\\}}](x)=d_x(\\{y\\})",
+      "intuition": "Average the indicator on each marginal. The weights are nonnegative and sum to one, so the mixture defines a probability measure.",
+      "why": "Evaluate a fixed policy or its discounted occupation law.",
+      "position": "Lemma 1.6 · countable states",
+      "proof_idea": "Average the indicator on each marginal. The weights are nonnegative and sum to one, so the mixture defines a probability measure.",
+      "lean_notes": "No expansion of arbitrary bounded functions in singleton indicators is required.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.normalized_inverse_event",
+        "BanditRLProof.DiscountedRL.occupancy_real",
+        "BanditRLProof.DiscountedRL.occupancy_probability"
+      ]
     }
   ]
 }

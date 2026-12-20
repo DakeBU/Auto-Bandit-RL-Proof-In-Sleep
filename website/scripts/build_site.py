@@ -1852,6 +1852,7 @@ def render_reading_guide(page_path: str, chapter: dict[str, Any], reading: dict[
                     ("Assumptions", "assumptions"),
                     ("Algorithm parameters", "parameters"),
                     ("Regret notion", "regret"),
+                    ("Evaluation target", "evaluation"),
                     ("Guarantee", "guarantee"),
                 )
                 contract_items = "".join(
@@ -5913,7 +5914,8 @@ def validate_readings(chapters: list[dict[str, Any]], readings: list[dict[str, A
                 if not isinstance(theorem.get("pdf_page"), int) or theorem["pdf_page"] < 1:
                     raise SystemExit(f"reading {reading['slug']} has a theorem without a valid PDF page")
                 contract = theorem.get("contract", {})
-                required_contract = {"model", "assumptions", "parameters", "regret", "guarantee"}
+                metric = "evaluation" if "evaluation" in contract else "regret"
+                required_contract = {"model", "assumptions", "parameters", metric, "guarantee"}
                 if set(contract) != required_contract or any(not str(contract[key]).strip() for key in required_contract):
                     raise SystemExit(
                         f"reading {reading['slug']} theorem {theorem.get('label')} lacks the complete source contract"

@@ -134,8 +134,26 @@ class BookRegistryTests(unittest.TestCase):
         self.assertTrue(books["online-learning"]["source"]["url"].endswith("v10"))
         self.assertIsNone(books["conformal-prediction"]["source"])
         self.assertEqual("source-mapped", books["online-learning"]["status"])
-        for key in books.keys() - {"bandit", "online-learning"}:
-            self.assertEqual("planned", books[key]["status"])
+        self.assertEqual("planned", books["conformal-prediction"]["status"])
+        self.assertEqual("source-mapped", books["reinforcement-learning"]["status"])
+
+    def test_stationary_rl_preserves_shared_finite_horizon_membership(self):
+        registry = self.registry()
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        stationary = by_id["teaching:rl-stationary"]
+        finite = by_id["teaching:finite-horizon-rl"]
+        self.assertTrue(stationary.isdisjoint(finite))
+        for name in ("stationary_consistency", "deterministic_consistency",
+                     "stationary_resolvent", "countable_stationary_resolvent",
+                     "finite_stationary_occupation", "countable_stationary_occupation"):
+            key = "declaration:BanditRLProof.DiscountedRL." + name
+            self.assertIn(key, stationary)
+            self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+        for decl in self.declarations:
+            if decl["module"].startswith(("BanditRLProof.RL.FiniteHorizon",
+                                          "BanditRLProof.RL.StoppedReturnJointError")):
+                self.assertIn("declaration:" + decl["full_name"], finite)
 
     def test_online_integration_keeps_one_registry_and_bounded_scope(self):
         nodes = membership_index(self.registry(verified=True))

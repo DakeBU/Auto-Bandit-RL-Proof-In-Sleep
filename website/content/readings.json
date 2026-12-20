@@ -10435,6 +10435,272 @@
           "url": "https://arxiv.org/pdf/1912.13213v10#page=225"
         }
       ]
+    },
+    {
+      "slug": "rl-stationary",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section 1.1.2, Lemma 1.4 through Lemma 1.6",
+        "pages": "printed pp. 5–6 / PDF pp. 17–18",
+        "pdf_page": 17,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=17"
+      },
+      "notation": [
+        {
+          "term": "x, y",
+          "meaning": "State-action pairs. States are countable, actions finite and singletons measurable."
+        },
+        {
+          "term": "P, π",
+          "meaning": "P draws a next state. The stationary policy π draws an action at the current state."
+        },
+        {
+          "term": "r, γ",
+          "meaning": "A deterministic reward in [0,1] and a discount from zero inclusive to one exclusive."
+        },
+        {
+          "term": "M, T",
+          "meaning": "M is the finite pair matrix. T averages bounded functions of the next pair in the countable case."
+        }
+      ],
+      "algorithm": {
+        "title": "Two ways to start the same chain",
+        "kind": "Stationary policy evaluation",
+        "steps": [
+          {
+            "title": "Choose a start",
+            "detail": "For V draw the action from the policy. For Q supply the action even if the policy never chooses it.",
+            "math": "X_0\\sim\\delta_s\\otimes\\pi(\\cdot\\mid s)\\quad\\text{or}\\quad X_0=(s,a)",
+            "fallback": "The initial state is fixed in both experiments."
+          },
+          {
+            "title": "Advance one pair",
+            "detail": "Sample the action at the destination state.",
+            "math": "M_{x,(s^\\prime,a^\\prime)}=P(s^\\prime\\mid x)\\pi(a^\\prime\\mid s^\\prime)",
+            "fallback": "Multiply transition and policy probabilities."
+          },
+          {
+            "title": "Count the first reward",
+            "detail": "Its weight is one. Later weights decrease geometrically.",
+            "math": "G=\\sum_{t=0}^\\infty\\gamma^t r(X_t),\\qquad 0\\le G\\le(1-\\gamma)^{-1}",
+            "fallback": "Each path has bounded return."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.DiscountedRL.stationary_consistency",
+        "BanditRLProof.DiscountedRL.deterministic_consistency",
+        "BanditRLProof.DiscountedRL.stationary_resolvent"
+      ],
+      "source_theorems": [
+        {
+          "label": "Lemma 1.4 · stationary evaluation",
+          "pages": "printed 5 / PDF 17",
+          "pdf_page": 17,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=17",
+          "math": "\\begin{aligned}V^\\pi(s)&=\\mathbb E_{a\\sim\\pi(s)}Q^\\pi(s,a)\\\\ Q^\\pi(x)&=r(x)+\\gamma\\mathbb E_{s^\\prime\\sim P(x)}V^\\pi(s^\\prime).\\end{aligned}",
+          "fallback": "Average Q over the initial action to obtain V. The immediate reward plus discounted next V gives Q.",
+          "plain": "Average Q over the initial action to obtain V. The immediate reward plus discounted next V gives Q.",
+          "relationship": "Average the start over the first draw. Shift the reward series using the successor marginal law.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Discounted stationary Markov control.",
+            "assumptions": "Countable states and finite actions. Bounded functions carry the supremum norm.",
+            "parameters": "Reward in [0,1] and discount at least zero and strictly below one.",
+            "evaluation": "Fixed-policy value or occupation measure. No comparator optimization.",
+            "guarantee": "Average Q over the initial action to obtain V. The immediate reward plus discounted next V gives Q."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Stationary identity",
+            "boundary": "Pointwise starts include actions of policy probability zero. Rewards are deterministic."
+          }
+        },
+        {
+          "label": "Lemma 1.4 · deterministic policy",
+          "pages": "printed 5 / PDF 17",
+          "pdf_page": 17,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=17",
+          "math": "V^f(s)=Q^f(s,f(s))",
+          "fallback": "A deterministic policy takes its prescribed first action with probability one.",
+          "plain": "A deterministic policy takes its prescribed first action with probability one.",
+          "relationship": "Integrate against a point mass in the first equation.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Discounted stationary Markov control.",
+            "assumptions": "Countable states and finite actions. Bounded functions carry the supremum norm.",
+            "parameters": "Reward in [0,1] and discount at least zero and strictly below one.",
+            "evaluation": "Fixed-policy value or occupation measure. No comparator optimization.",
+            "guarantee": "A deterministic policy takes its prescribed first action with probability one."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Stationary identity",
+            "boundary": "The function f depends only on the current state."
+          }
+        },
+        {
+          "label": "Corollary 1.5 · finite matrix",
+          "pages": "printed 5 / PDF 17",
+          "pdf_page": 17,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=17",
+          "math": "Q^\\pi=(I-\\gamma M)^{-1}r",
+          "fallback": "The inverse applied to the reward gives the action-value vector.",
+          "plain": "The inverse applied to the reward gives the action-value vector.",
+          "relationship": "Expand matrix action as two finite expectations. Substitute the consistency equations. The residual bound rules out a nonzero null vector.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Discounted stationary Markov control.",
+            "assumptions": "Finite states and actions.",
+            "parameters": "Reward in [0,1] and discount at least zero and strictly below one.",
+            "evaluation": "Fixed-policy value or occupation measure. No comparator optimization.",
+            "guarantee": "The inverse applied to the reward gives the action-value vector."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Finite specialization",
+            "boundary": "This matrix argument uses finite states."
+          }
+        },
+        {
+          "label": "Corollary 1.5 · bounded inverse",
+          "pages": "printed 5 / PDF 17",
+          "pdf_page": 17,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=17",
+          "math": "Q^\\pi=(I-\\gamma T)^{-1}r",
+          "fallback": "On bounded functions, the residual has a two-sided inverse which recovers Q.",
+          "plain": "On bounded functions, the residual has a two-sided inverse which recovers Q.",
+          "relationship": "The norm of the discounted operator is at most the discount. Its geometric series converges in the complete operator space.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Discounted stationary Markov control.",
+            "assumptions": "Countable states and finite actions. Bounded functions carry the supremum norm.",
+            "parameters": "Reward in [0,1] and discount at least zero and strictly below one.",
+            "evaluation": "Fixed-policy value or occupation measure. No comparator optimization.",
+            "guarantee": "On bounded functions, the residual has a two-sided inverse which recovers Q."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Bounded operator interpretation",
+            "boundary": "The printed rank argument only proves invertibility in finite dimensions. Discrete topology identifies bounded continuous functions with all bounded functions."
+          }
+        },
+        {
+          "label": "Lemma 1.6 · matrix entries",
+          "pages": "printed 6 / PDF 18",
+          "pdf_page": 18,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=18",
+          "math": "(1-\\gamma)[(I-\\gamma M)^{-1}]_{xy}=(1-\\gamma)\\sum_{t\\ge0}\\gamma^t\\Pr_x(X_t=y)",
+          "fallback": "Each normalized inverse entry is a discounted visiting probability.",
+          "plain": "Each normalized inverse entry is a discounted visiting probability.",
+          "relationship": "Use the indicator reward of y in the finite inverse formula. Its column selects the entry at x and y.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Discounted stationary Markov control.",
+            "assumptions": "Finite states and actions.",
+            "parameters": "Reward in [0,1] and discount at least zero and strictly below one.",
+            "evaluation": "Fixed-policy value or occupation measure. No comparator optimization.",
+            "guarantee": "Each normalized inverse entry is a discounted visiting probability."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Finite specialization",
+            "boundary": "Time zero counts as a visit when x equals y."
+          }
+        },
+        {
+          "label": "Lemma 1.6 · countable states",
+          "pages": "printed 6 / PDF 18",
+          "pdf_page": 18,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=18",
+          "math": "(1-\\gamma)[(I-\\gamma T)^{-1}\\mathbf1_{\\{y\\}}](x)=d_x(\\{y\\})",
+          "fallback": "The inverse acts on a singleton indicator. After normalization it gives the mass of that singleton.",
+          "plain": "The inverse acts on a singleton indicator. After normalization it gives the mass of that singleton.",
+          "relationship": "Average the indicator on each marginal. The weights are nonnegative and sum to one, so the mixture defines a probability measure.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Discounted stationary Markov control.",
+            "assumptions": "Countable states and finite actions. Bounded functions carry the supremum norm.",
+            "parameters": "Reward in [0,1] and discount at least zero and strictly below one.",
+            "evaluation": "Fixed-policy value or occupation measure. No comparator optimization.",
+            "guarantee": "The inverse acts on a singleton indicator. After normalization it gives the mass of that singleton."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Bounded operator interpretation",
+            "boundary": "No expansion of arbitrary bounded functions in singleton indicators is required."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "An action the policy never takes",
+        "intro": "A forced move in a countably infinite state space.",
+        "steps": [
+          {
+            "title": "Stay in place",
+            "detail": "The state is a natural number. The environment keeps it fixed and the policy plays false. Only true pays one.",
+            "math": "\\gamma=1/2,\\qquad V(s)=0",
+            "fallback": "A policy start pays zero forever."
+          },
+          {
+            "title": "Force the first move",
+            "detail": "Choose true once and follow the policy thereafter.",
+            "math": "Q(s,\\mathrm{true})=1",
+            "fallback": "Only the first reward contributes."
+          },
+          {
+            "title": "Normalize the visit",
+            "detail": "The action true occurs only at time zero.",
+            "math": "d_{(s,\\mathrm{true})}(S\\times\\{\\mathrm{true}\\})=1/2",
+            "fallback": "At zero discount all mass stays at the initial pair."
+          }
+        ],
+        "takeaway": "Changing the initial action changes Q even when V is zero.",
+        "boundary": "Pointwise starts avoid conditioning on a null event."
+      },
+      "proof_bridge": {
+        "title": "From path sums to the inverse",
+        "summary": "One trajectory law supplies both expectations and visiting probabilities.",
+        "steps": [
+          {
+            "title": "Project the path",
+            "detail": "Project the one-step extension of the Ionescu–Tulcea prefix law onto its last coordinate.",
+            "math": "\\mu_{t+1}=\\mu_t M",
+            "fallback": "The successor law uses only the last pair."
+          },
+          {
+            "title": "Separate time zero",
+            "detail": "A summable geometric bound permits integration term by term. Shift the tail to a process started one transition later.",
+            "math": "J(\\mu)=\\int r\\,d\\mu+\\gamma J(\\mu M)",
+            "fallback": "The recursion follows from the infinite return."
+          },
+          {
+            "title": "Invert the residual",
+            "detail": "A row average cannot increase the supremum norm. On finite spaces injectivity gives invertibility. On bounded functions the geometric operator series provides a two-sided inverse.",
+            "math": "\\|(I-\\gamma T)q\\|_\\infty\\ge (1-\\gamma)\\|q\\|_\\infty",
+            "fallback": "The infinite-dimensional argument needs more than injectivity."
+          },
+          {
+            "title": "Count visits",
+            "detail": "Pay one only on the destination event. Geometric weights normalize the expected number of discounted visits.",
+            "math": "d_x(D)=(1-\\gamma)\\sum_{t\\ge0}\\gamma^t\\Pr_x(X_t\\in D)",
+            "fallback": "Singleton events give individual entries."
+          }
+        ],
+        "boundary": "Optimality over history-dependent policies is separate."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Section 1.1.1, policies and values",
+          "pages": "printed pp. 3–4 / PDF pp. 15–16",
+          "pdf_page": 15,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=15"
+        }
+      ]
     }
   ]
 }
