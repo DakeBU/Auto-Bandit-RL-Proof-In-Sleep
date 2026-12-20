@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Appendix A.4, Proposition A.8, test of both printed radii, printed p. 190 / PDF p. 202",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=202"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A binary discrete law with equal masses and an empirical distribution from 100 independent samples.",
+    "Risk 2 to the power minus 101. Test the displayed Euclidean radius and the one-norm radius multiplied by the square root of two."
+  ],
+  "representation": [
+    "Boolean labels represent the two categories. The full product law, independence and marginals are explicit.",
+    "Strict failure of each advertised success probability is certified by one path. No revised concentration theorem is included."
+  ],
+  "signatures": {
+    "BanditRLProof.DiscountedRL.fair_mass": {
+      "header": "theorem fair_mass (b : Bool) : fairBit.real {b} = 1/2",
+      "sha256": "9fa59496a989d860ef51a5de0a40600b4bf335622f5c002fc37983a8a8517435"
+    },
+    "BanditRLProof.DiscountedRL.radius_lt": {
+      "header": "theorem radius_lt : bitRadius < 7/10",
+      "sha256": "3aed80282356e31cfd0b64338341d2cb4a523044b57c05f0e1a5fc8a809621d0"
+    },
+    "BanditRLProof.DiscountedRL.miss_constant": {
+      "header": "theorem miss_constant (E : Set (Fin 100 → Bool)) (h : (fun _ => true) ∉ E) :\n    bitSample.real E < 1 - bitRisk",
+      "sha256": "2b463f5fe0cc3dd3af6679060b68bfc9159cd7756b9c08494880eea58199c052"
+    },
+    "BanditRLProof.DiscountedRL.bit_results": {
+      "header": "theorem bit_results :\n  IsProbabilityMeasure bitSample ∧\n  (∀ b, fairBit.real {b} = 1/2) ∧\n  iIndepFun (fun i (ω : Fin 100 → Bool) => ω i) bitSample ∧\n  (∀ i, bitSample.map (fun ω => ω i) = fairBit) ∧\n  0 < bitRisk ∧ bitRisk < 1 ∧\n  bitSample.real {ω | deviationTwo ω ≤ bitRadius} < 1 - bitRisk ∧\n  bitSample.real {ω | deviationOne ω ≤ Real.sqrt 2 * bitRadius} < 1 - bitRisk",
+      "sha256": "52f70822eb35be2a23773f078ff54d9ada2de966b2e18b38f10df1e1a6ffa009"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/EmpiricalDeviation.lean": "4fb8476cf881f13673084ba247d18467e94fe7d45d21941cc2da2cd949f61650"
+  },
+  "blind_packet_sha256": "67e9d91fc813b90c3b29302e96dfd79a030656a497d638f3018582444be36b00",
+  "packet_digests": [
+    "67e9d91fc813b90c3b29302e96dfd79a030656a497d638f3018582444be36b00"
+  ],
+  "reviewed_statement": "def bitTarget : Prop :=\n  IsProbabilityMeasure bitSample ∧\n  (∀ b, fairBit.real {b} = 1/2) ∧\n  iIndepFun (fun i (ω : Fin 100 → Bool) => ω i) bitSample ∧\n  (∀ i, bitSample.map (fun ω => ω i) = fairBit) ∧\n  0 < bitRisk ∧ bitRisk < 1 ∧\n  bitSample.real {ω | deviationTwo ω ≤ bitRadius} < 1 - bitRisk ∧\n  bitSample.real {ω | deviationOne ω ≤ Real.sqrt 2 * bitRadius} < 1 - bitRisk",
+  "correspondence": "Reconstruct the sealed conjunctions with the exported declarations. The empirical deviation counterexample is checked separately from the generative model guarantee."
+}

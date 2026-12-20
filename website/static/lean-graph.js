@@ -653,15 +653,20 @@
     return promise;
   };
 
-  const searchNodeFromEntry = (entry, payload) => {
-    const [id, kind, storedStatus, shardIndex, storedLabel, storedSubtitle] = entry;
-    if (payload.schema_version === 3 &&
-        (!Array.isArray(payload.statuses) || !Number.isInteger(storedStatus) ||
-         storedStatus < 0 || storedStatus >= payload.statuses.length ||
-         typeof payload.statuses[storedStatus] !== "string" || !payload.statuses[storedStatus])) {
-      throw new Error("Invalid graph search status index or dictionary value");
+  const lookupSearchField = (values, index, name) => {
+    if (!Array.isArray(values) || !Number.isInteger(index) ||
+        index < 0 || index >= values.length || typeof values[index] !== "string" || !values[index]) {
+      throw new Error('Invalid graph search ' + name + ' index or dictionary value');
     }
-    const status = payload.schema_version === 3 ? payload.statuses[storedStatus] : storedStatus;
+    return values[index];
+  };
+
+  const searchNodeFromEntry = (entry, payload) => {
+    const [id, storedKind, storedStatus, shardIndex, storedLabel, storedSubtitle] = entry;
+    const schema = payload.schema_version ?? 1;
+    if (![1, 2, 3, 4].includes(schema)) throw new Error("Unknown graph search schema");
+    const kind = schema === 4 ? lookupSearchField(payload.kinds, storedKind, "kind") : storedKind;
+    const status = schema >= 3 ? lookupSearchField(payload.statuses, storedStatus, "status") : storedStatus;
     const shards = payload.shards;
     const identity = id.slice(id.indexOf(":") + 1);
     const isDeclaration = id.startsWith("declaration:");

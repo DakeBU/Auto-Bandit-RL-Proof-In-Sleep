@@ -16940,6 +16940,723 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=30"
         }
       ]
+    },
+    {
+      "slug": "rl-model-transfer",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section 2.1, Lemmas 2.2 and 2.3 and the deterministic steps of Proposition 2.1",
+        "pages": "printed p. 22 / PDF p. 34",
+        "pdf_page": 34,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=34"
+      },
+      "notation": [
+        {
+          "term": "P, H",
+          "meaning": "True transitions and a second model, often estimated from data."
+        },
+        {
+          "term": "π, M",
+          "meaning": "A stationary randomized policy and the state-action transition matrix induced by H and π."
+        },
+        {
+          "term": "V, Q",
+          "meaning": "Returns from a state and from a forced initial state-action pair."
+        },
+        {
+          "term": "D, ε",
+          "meaning": "Maximum row distance in the full one-norm and a target value tolerance."
+        }
+      ],
+      "algorithm": {
+        "title": "Propagate a discrepancy",
+        "kind": "Discounted control",
+        "steps": [
+          {
+            "title": "Evaluate the true policy",
+            "detail": "Run the same policy in both models. First compute the value after the next state in the true model.",
+            "math": "V_P^\\pi(s)=\\mathbb E_{a\\sim\\pi(s)} Q_P^\\pi(s,a)",
+            "fallback": "The initial pair in Q is fixed."
+          },
+          {
+            "title": "Change just the next transition",
+            "detail": "Take expectations of that same value under the two rows. The difference is a signed vector indexed by pairs.",
+            "math": "b=(P-H)V_P^\\pi",
+            "fallback": "The rewards cancel because they agree."
+          },
+          {
+            "title": "Accumulate later discrepancies",
+            "detail": "Apply the inverse using the second model and multiply by the discount.",
+            "math": "Q_P^\\pi-Q_H^\\pi=\\gamma(I-\\gamma M)^{-1}b",
+            "fallback": "Subsequent steps follow H and the common policy."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.DiscountedRL.simulation",
+        "BanditRLProof.DiscountedRL.resolvent_bound",
+        "BanditRLProof.DiscountedRL.uniform_value",
+        "BanditRLProof.DiscountedRL.optimal_transfer",
+        "BanditRLProof.DiscountedRL.transfer_results"
+      ],
+      "source_theorems": [
+        {
+          "label": "Lemma 2.2 · Simulation",
+          "pages": "printed 22 / PDF 34",
+          "pdf_page": 34,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=34",
+          "math": "Q_P^\\pi-Q_H^\\pi=\\gamma(I-\\gamma M)^{-1}b",
+          "fallback": "The model difference acts on the true continuation value.",
+          "plain": "The model difference acts on the true continuation value.",
+          "relationship": "Solve the fixed point for the value gap.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Finite states and actions. The two Markov kernels use the same deterministic reward in the unit interval. Discount γ lies in [0,1).",
+            "assumptions": "Same stationary policy and rewards.",
+            "parameters": "Two transition kernels and common discount.",
+            "guarantee": "The model difference acts on the true continuation value.",
+            "evaluation": "Discounted returns from forced state-action pairs."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Any second stochastic kernel works."
+          }
+        },
+        {
+          "label": "Lemma 2.3 · Inverse norm",
+          "pages": "printed 22 / PDF 34",
+          "pdf_page": 34,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=34",
+          "math": "\\|(I-\\gamma M)^{-1}v\\|_\\infty\\le\\frac{\\|v\\|_\\infty}{1-\\gamma}",
+          "fallback": "The inverse amplifies a signed vector by at most the effective horizon.",
+          "plain": "The inverse amplifies a signed vector by at most the effective horizon.",
+          "relationship": "Apply the residual bound to the inverse image.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Finite states and actions. The two Markov kernels use the same deterministic reward in the unit interval. Discount γ lies in [0,1).",
+            "assumptions": "Finite stochastic matrix.",
+            "parameters": "Every real vector.",
+            "guarantee": "The inverse amplifies a signed vector by at most the effective horizon.",
+            "evaluation": "Discounted returns from forced state-action pairs."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The vector can have either sign."
+          }
+        },
+        {
+          "label": "Uniform evaluation",
+          "pages": "printed 23 / PDF 35",
+          "pdf_page": 35,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=35",
+          "math": "D\\le(1-\\gamma)^2\\epsilon\\Rightarrow\\|Q_P^\\pi-Q_H^\\pi\\|_\\infty\\le\\epsilon",
+          "fallback": "The same row bound controls every stationary evaluation.",
+          "plain": "The same row bound controls every stationary evaluation.",
+          "relationship": "Combine simulation with the inverse estimate and the range of the state value.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite states and actions. The two Markov kernels use the same deterministic reward in the unit interval. Discount γ lies in [0,1).",
+            "assumptions": "All rows meet the bound.",
+            "parameters": "Nonnegative tolerance.",
+            "guarantee": "The same row bound controls every stationary evaluation.",
+            "evaluation": "Discounted returns from forced state-action pairs."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "Use the full row distance without a factor of one half."
+          }
+        },
+        {
+          "label": "Optimal values",
+          "pages": "printed 23 / PDF 35",
+          "pdf_page": 35,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=35",
+          "math": "\\|Q_H^\\star-Q_P^\\star\\|_\\infty\\le\\epsilon",
+          "fallback": "It suffices to compare every deterministic stationary rule.",
+          "plain": "It suffices to compare every deterministic stationary rule.",
+          "relationship": "Each model has a rule that attains its supremum over history policies.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite states and actions. The two Markov kernels use the same deterministic reward in the unit interval. Discount γ lies in [0,1).",
+            "assumptions": "Nonempty actions and uniform deterministic evaluation bound.",
+            "parameters": "Nonnegative tolerance.",
+            "guarantee": "It suffices to compare every deterministic stationary rule.",
+            "evaluation": "Discounted returns from forced state-action pairs."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The two maximizing rules can differ."
+          }
+        },
+        {
+          "label": "Planning with an accurate model",
+          "pages": "printed 23 / PDF 35",
+          "pdf_page": 35,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=35",
+          "math": "\\|Q_P^{\\hat\\pi}-Q_P^\\star\\|_\\infty\\le2\\epsilon",
+          "fallback": "Any stationary rule attaining the optimal table in H meets the two-error bound.",
+          "plain": "Any stationary rule attaining the optimal table in H meets the two-error bound.",
+          "relationship": "Pay once for evaluation and once for comparing the optima.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite states and actions. The two Markov kernels use the same deterministic reward in the unit interval. Discount γ lies in [0,1).",
+            "assumptions": "Nonempty actions and uniformly accurate rows.",
+            "parameters": "Any nonnegative tolerance.",
+            "guarantee": "Any stationary rule attaining the optimal table in H meets the two-error bound.",
+            "evaluation": "Discounted returns from forced state-action pairs."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The model accuracy condition is explicit."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "One model alternates, the other resets",
+        "intro": "There are two states, zero and one, and only one action. The current state is the reward. The true model switches states every step. H always returns to zero. Take discount one half.",
+        "steps": [
+          {
+            "title": "Start in each state",
+            "detail": "The discounted streams alternate between zero and one under P. Under H only the first reward can be nonzero.",
+            "math": "V_P=(2/3,4/3),\\quad V_H=(0,1)",
+            "fallback": "Here state and action values coincide."
+          },
+          {
+            "title": "Compare the two rows",
+            "detail": "At state one both models go to zero, so the local difference vanishes there.",
+            "math": "b=(2/3,0)",
+            "fallback": "The second component of the final gap need not vanish."
+          },
+          {
+            "title": "Solve the two equations",
+            "detail": "The propagated vector w obeys w equal to b plus half the first coordinate of w in both states.",
+            "math": "w=(4/3,2/3),\\quad\\gamma w=(2/3,1/3)",
+            "fallback": "The second component is entirely due to future error."
+          }
+        ],
+        "takeaway": "A row that is correct today can lead to a state whose row is wrong tomorrow.",
+        "boundary": "At discount zero only the forced initial reward remains. Equality of action-value tables alone need not imply equality of initial policy values."
+      },
+      "proof_bridge": {
+        "title": "Locate the two horizon factors",
+        "summary": "Subtract the Bellman equations. Move the propagated value gap to the left and solve a linear system.",
+        "steps": [
+          {
+            "title": "Control the inverse",
+            "detail": "A stochastic row cannot increase the maximum absolute coordinate. The reverse triangle inequality gives a lower bound on the residual.",
+            "math": "\\|(I-\\gamma M)w\\|_\\infty\\ge(1-\\gamma)\\|w\\|_\\infty",
+            "fallback": "The same bound proves invertibility."
+          },
+          {
+            "title": "Control the local error",
+            "detail": "Each row acts on a value bounded by the sum of discounted unit rewards. The inverse supplies one more horizon factor.",
+            "math": "\\|Q_P^\\pi-Q_H^\\pi\\|_\\infty\\le\\frac{\\gamma D}{(1-\\gamma)^2}",
+            "fallback": "This bound is uniform in the policy."
+          },
+          {
+            "title": "Compare the two maximizers",
+            "detail": "Evaluate each stationary maximizer in both models. Each optimal table is within ε of the other when the model is accurate.",
+            "math": "D\\le(1-\\gamma)^2\\epsilon",
+            "fallback": "One additional evaluation error gives twice the tolerance for a policy learned in H."
+          }
+        ],
+        "boundary": "The bound concerns action values. The final policy needs to attain the optimal action-value table in H."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Stationary optimality",
+          "pages": "printed p. 6 / PDF p. 18",
+          "pdf_page": 18,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=18"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Model accuracy",
+          "pages": "printed p. 22 / PDF p. 34",
+          "pdf_page": 34,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=34"
+        }
+      ]
+    },
+    {
+      "slug": "rl-empirical-deviation",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Appendix A.4, Proposition A.8, test of both printed radii",
+        "pages": "printed p. 190 / PDF p. 202",
+        "pdf_page": 202,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=202"
+      },
+      "notation": [
+        {
+          "term": "q, q̂",
+          "meaning": "The true distribution and the two observed relative frequencies."
+        },
+        {
+          "term": "δ",
+          "meaning": "Allowed failure probability."
+        },
+        {
+          "term": "R",
+          "meaning": "Euclidean radius printed in Proposition A.8."
+        },
+        {
+          "term": "D₁, D₂",
+          "meaning": "One-norm and Euclidean distance from the true probabilities."
+        }
+      ],
+      "algorithm": {
+        "title": "Test a concrete confidence level",
+        "kind": "Empirical frequencies",
+        "steps": [
+          {
+            "title": "Select the distribution",
+            "detail": "Draw 100 independent observations. Each coordinate is equally likely to be true or false.",
+            "math": "q=(1/2,1/2)",
+            "fallback": "The full set of outcomes has two to the power 100 members."
+          },
+          {
+            "title": "Choose a positive risk",
+            "detail": "The claim permits a risk smaller than the probability of one sample path.",
+            "math": "\\delta=2^{-101}",
+            "fallback": "Each sequence has mass twice this risk."
+          },
+          {
+            "title": "Evaluate the proposed radius",
+            "detail": "Substitute N equal to 100 and use natural logarithms. The proposed one-norm radius is the Euclidean radius times the square root of two.",
+            "math": "R=\\frac1{10}+\\sqrt{\\frac{101\\ln 2}{200}}",
+            "fallback": "The Euclidean radius is approximately 0.69164."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.DiscountedRL.fair_mass",
+        "BanditRLProof.DiscountedRL.radius_lt",
+        "BanditRLProof.DiscountedRL.miss_constant",
+        "BanditRLProof.DiscountedRL.bit_results"
+      ],
+      "source_theorems": [
+        {
+          "label": "A single fair observation",
+          "pages": "printed 190 / PDF 202",
+          "pdf_page": 202,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=202",
+          "math": "\\Pr(X_i=b)=1/2",
+          "fallback": "Both categories have the same singleton probability.",
+          "plain": "Both categories have the same singleton probability.",
+          "relationship": "Evaluate the uniform law on a two-element space.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "One hundred independent fair binary observations with their full product law.",
+            "assumptions": "Uniform binary law.",
+            "parameters": "Either category.",
+            "guarantee": "Both categories have the same singleton probability.",
+            "evaluation": "Empirical distances and their failure probabilities."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The product construction supplies the marginal laws."
+          }
+        },
+        {
+          "label": "The proposed threshold",
+          "pages": "printed 190 / PDF 202",
+          "pdf_page": 202,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=202",
+          "math": "R<7/10",
+          "fallback": "The binary example gives a Euclidean threshold below seven tenths.",
+          "plain": "The binary example gives a Euclidean threshold below seven tenths.",
+          "relationship": "Use the logarithm of a power of two.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "One hundred independent fair binary observations with their full product law.",
+            "assumptions": "Natural logarithms.",
+            "parameters": "One hundred samples.",
+            "guarantee": "The binary example gives a Euclidean threshold below seven tenths.",
+            "evaluation": "Empirical distances and their failure probabilities."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The risk stays strictly between zero and one."
+          }
+        },
+        {
+          "label": "One excluded outcome",
+          "pages": "printed 190 / PDF 202",
+          "pdf_page": 202,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=202",
+          "math": "\\omega_{\\rm all}\\notin E\\Rightarrow\\Pr(E)<1-\\delta",
+          "fallback": "Any event omitting the all-true outcome misses the confidence target.",
+          "plain": "Any event omitting the all-true outcome misses the confidence target.",
+          "relationship": "Use monotonicity and compute the singleton mass exactly.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "One hundred independent fair binary observations with their full product law.",
+            "assumptions": "The product law of fair bits.",
+            "parameters": "Any event excluding the constant true path.",
+            "guarantee": "Any event omitting the all-true outcome misses the confidence target.",
+            "evaluation": "Empirical distances and their failure probabilities."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The argument needs only one failure atom."
+          }
+        },
+        {
+          "label": "Proposition A.8 · Counterexample",
+          "pages": "printed 190 / PDF 202",
+          "pdf_page": 202,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=202",
+          "math": "\\begin{gathered}\\Pr(D_2\\le R)<1-\\delta,\\\\\\Pr(D_1\\le\\sqrt2 R)<1-\\delta.\\end{gathered}",
+          "fallback": "Both printed bounds fail with the stated sample law.",
+          "plain": "Both printed bounds fail with the stated sample law.",
+          "relationship": "Verify independence, marginals, and the distances on the excluded outcome.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "One hundred independent fair binary observations with their full product law.",
+            "assumptions": "Independent uniform binary observations.",
+            "parameters": "N equals 100 and risk equals two to the power minus 101.",
+            "guarantee": "Both printed bounds fail with the stated sample law.",
+            "evaluation": "Empirical distances and their failure probabilities."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "This proves a counterexample for the pinned draft. It supplies no replacement Euclidean constant."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "All one hundred draws agree",
+        "intro": "Consider the single outcome on which every observation is true. Write the true category first.",
+        "steps": [
+          {
+            "title": "Compute the frequencies",
+            "detail": "Only one bin receives observations.",
+            "math": "\\widehat q=(1,0),\\quad\\widehat q-q=(1/2,-1/2)",
+            "fallback": "The two errors have opposite signs."
+          },
+          {
+            "title": "Compare both norms",
+            "detail": "The Euclidean distance exceeds 0.7. The one-norm distance equals one.",
+            "math": "D_2=1/\\sqrt2,\\qquad D_1=1",
+            "fallback": "The proposed one-norm radius is below one."
+          },
+          {
+            "title": "Compare probabilities",
+            "detail": "Every proposed success event excludes at least this outcome.",
+            "math": "\\Pr(\\mathrm{success})\\le1-2\\delta<1-\\delta",
+            "fallback": "Counting any other failing outcomes is unnecessary."
+          }
+        ],
+        "takeaway": "A very rare sample still disproves a universal confidence statement if its probability exceeds the allowed risk.",
+        "boundary": "The risk here is extremely small. This counterexample concerns the explicit radii, without ruling out a bound with different constants."
+      },
+      "proof_bridge": {
+        "title": "An exact comparison without rounding",
+        "summary": "The proof uses inequalities on logarithms and square roots. It never compares floating-point approximations.",
+        "steps": [
+          {
+            "title": "Bound the logarithm",
+            "detail": "The elementary bound on log two makes the second term of the radius strictly less than three fifths.",
+            "math": "\\ln 2<0.7\\Rightarrow R<0.7",
+            "fallback": "The first term is exactly one tenth."
+          },
+          {
+            "title": "Check both thresholds",
+            "detail": "Squaring positive numbers compares seven tenths with the inverse square root of two.",
+            "math": "2(7/10)^2=98/100<1",
+            "fallback": "Both distances strictly exceed the claimed thresholds."
+          },
+          {
+            "title": "Use the complement",
+            "detail": "Independence gives the singleton probability by multiplication. Bound each success event by the complement of that singleton.",
+            "math": "\\Pr(\\text{all true})=(1/2)^{100}",
+            "fallback": "The two strict failures are separate marginal probability statements."
+          }
+        ],
+        "boundary": "The planning guarantee in Proposition 2.1 uses an unspecified absolute constant. Its proof can instead control signed averages directly."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Transition estimation",
+          "pages": "printed p. 22 / PDF p. 34",
+          "pdf_page": 34,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=34"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Planning error proof",
+          "pages": "printed p. 23 / PDF p. 35",
+          "pdf_page": 35,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=35"
+        }
+      ]
+    },
+    {
+      "slug": "rl-generative-sampling",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section 2.1, Proposition 2.1 with a direct finite union bound",
+        "pages": "printed p. 22 / PDF p. 34",
+        "pdf_page": 34,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=34"
+      },
+      "notation": [
+        {
+          "term": "d, m",
+          "meaning": "Number of states and number of state-action pairs."
+        },
+        {
+          "term": "P, H",
+          "meaning": "True transition model and the empirical kernel."
+        },
+        {
+          "term": "N, δ",
+          "meaning": "Positive sample count per pair and failure probability between zero and one."
+        },
+        {
+          "term": "ε, D",
+          "meaning": "Target value accuracy and row error threshold D equal to the squared discount gap times ε."
+        }
+      ],
+      "algorithm": {
+        "title": "Sample first, then plan",
+        "kind": "Model-based planning",
+        "steps": [
+          {
+            "title": "Query each row",
+            "detail": "For every pair x draw N successors with law P at x. The total query count is m times N.",
+            "math": "N\\ge\\frac{2d\\ln(2m/\\delta)}{(1-\\gamma)^4\\epsilon^2}",
+            "fallback": "Take a positive integer meeting the displayed bound."
+          },
+          {
+            "title": "Fit the transition law",
+            "detail": "Choose one of the observed successors uniformly by index. The resulting probability of s counts all repeated observations.",
+            "math": "H_x(s)=\\frac1N\\sum_{i=1}^N\\mathbf1\\{X_{x,i}=s\\}",
+            "fallback": "All policies use this same transition estimate."
+          },
+          {
+            "title": "Plan in the empirical model",
+            "detail": "Choose a stationary policy attaining the empirical optimum. Its true action values are within twice the target tolerance of optimal.",
+            "math": "\\|Q_P^{\\hat\\pi}-Q_P^\\star\\|_\\infty\\le2\\epsilon",
+            "fallback": "Planning depends on the observations, so a bound for a single preselected policy would not suffice."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.DiscountedRL.row_fraction",
+        "BanditRLProof.DiscountedRL.row_witness",
+        "BanditRLProof.DiscountedRL.upper_average",
+        "BanditRLProof.DiscountedRL.rows_event",
+        "BanditRLProof.DiscountedRL.sample_results"
+      ],
+      "source_theorems": [
+        {
+          "label": "Empirical transitions",
+          "pages": "printed 22 / PDF 34",
+          "pdf_page": 34,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=34",
+          "math": "H_x(s)=\\operatorname{count}(s,x)/N",
+          "fallback": "The estimated transition probability is the observed frequency.",
+          "plain": "The estimated transition probability is the observed frequency.",
+          "relationship": "Integrate a singleton indicator against the uniform index law.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Finite nonempty state and action sets. Rewards are fixed in the unit interval. Samples within each row are independent and have the true transition law.",
+            "assumptions": "Observed successor list.",
+            "parameters": "Positive N.",
+            "guarantee": "The estimated transition probability is the observed frequency.",
+            "evaluation": "Discounted returns from forced state-action pairs."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This equality holds for every outcome."
+          }
+        },
+        {
+          "label": "A sign witness",
+          "pages": "printed 23 / PDF 35",
+          "pdf_page": 35,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=35",
+          "math": "\\exists b:\\ \\|H_x-P_x\\|_1=(H_x-P_x)b",
+          "fallback": "There is a sign table attaining the observed distance.",
+          "plain": "There is a sign table attaining the observed distance.",
+          "relationship": "Match the sign separately in each cell.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite nonempty state and action sets. Rewards are fixed in the unit interval. Samples within each row are independent and have the true transition law.",
+            "assumptions": "Finite discrete states.",
+            "parameters": "Any probability row and observed list.",
+            "guarantee": "There is a sign table attaining the observed distance.",
+            "evaluation": "Discounted returns from forced state-action pairs."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The witness can depend on the samples."
+          }
+        },
+        {
+          "label": "One fixed sign table",
+          "pages": "printed 23 / PDF 35",
+          "pdf_page": 35,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=35",
+          "math": "\\Pr(\\bar f-\\mathbb E f\\ge D)\\le e^{-ND^2/2}",
+          "fallback": "Each fixed bounded statistic obeys a one-sided concentration inequality.",
+          "plain": "Each fixed bounded statistic obeys a one-sided concentration inequality.",
+          "relationship": "Center the statistic under the true row law and sum independent terms.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite nonempty state and action sets. Rewards are fixed in the unit interval. Samples within each row are independent and have the true transition law.",
+            "assumptions": "Measurable independent samples with the same law.",
+            "parameters": "Nonnegative threshold and positive count.",
+            "guarantee": "Each fixed bounded statistic obeys a one-sided concentration inequality.",
+            "evaluation": "Discounted returns from forced state-action pairs."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The range is the interval from minus one to one."
+          }
+        },
+        {
+          "label": "Uniform model accuracy",
+          "pages": "printed 23 / PDF 35",
+          "pdf_page": 35,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=35",
+          "math": "\\Pr(E^c)\\le m2^d e^{-ND^2/2}",
+          "fallback": "All row distances are small on one measurable event.",
+          "plain": "All row distances are small on one measurable event.",
+          "relationship": "Exclude the union of large signed deviations.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite nonempty state and action sets. Rewards are fixed in the unit interval. Samples within each row are independent and have the true transition law.",
+            "assumptions": "Within-row independence and correct marginals.",
+            "parameters": "Nonnegative row tolerance.",
+            "guarantee": "All row distances are small on one measurable event.",
+            "evaluation": "Discounted returns from forced state-action pairs."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "Different rows can share randomness."
+          }
+        },
+        {
+          "label": "Proposition 2.1 · Planning guarantee",
+          "pages": "printed 22 / PDF 34",
+          "pdf_page": 34,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=34",
+          "math": "\\begin{gathered}\\|Q_P^\\pi-Q_H^\\pi\\|_\\infty\\le\\epsilon,\\\\\\|Q_H^\\star-Q_P^\\star\\|_\\infty\\le\\epsilon,\\\\\\|Q_P^{\\hat\\pi}-Q_P^\\star\\|_\\infty\\le2\\epsilon.\\end{gathered}",
+          "fallback": "With probability at least one minus δ, all rows meet D and the three action-value inequalities hold together.",
+          "plain": "With probability at least one minus δ, all rows meet D and the three action-value inequalities hold together.",
+          "relationship": "Use the sample budget to control the union, then apply the two-model comparison.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Finite nonempty state and action sets. Rewards are fixed in the unit interval. Samples within each row are independent and have the true transition law.",
+            "assumptions": "The displayed sample size and common deterministic rewards.",
+            "parameters": "Discount in [0,1), risk in (0,1), positive tolerance below the effective horizon.",
+            "guarantee": "With probability at least one minus δ, all rows meet D and the three action-value inequalities hold together.",
+            "evaluation": "Discounted returns from forced state-action pairs."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The last inequality requires a stationary policy attaining the empirical optimal table."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two rows can share the same random draws",
+        "intro": "Use two states and one action. Both transition rows are fair binary laws. Give both rows the very same sequence of 100 independent bits. Rewards equal the current state.",
+        "steps": [
+          {
+            "title": "Set the parameters",
+            "detail": "Choose discount one half, tolerance three halves and risk one quarter. The required count is less than 79 per row.",
+            "math": "\\frac{4\\ln16}{(1/2)^4(3/2)^2}<79",
+            "fallback": "One hundred meets the budget."
+          },
+          {
+            "title": "Inspect an extreme outcome",
+            "detail": "If all observations are true then both fitted rows place mass one on true. The full distance to the fair law is one.",
+            "math": "D=(1-1/2)^2(3/2)=3/8",
+            "fallback": "That path is outside the good event."
+          },
+          {
+            "title": "Use the common event",
+            "detail": "Each row has independent samples internally. The proof never multiplies probabilities of events across rows.",
+            "math": "\\Pr(E)\\ge3/4",
+            "fallback": "On E the optimal action-value error is at most three halves."
+          }
+        ],
+        "takeaway": "Reusing draws across rows is valid for this guarantee when each row still has the specified independent samples.",
+        "boundary": "This example tests the row assumptions. It does not grant a reduced query budget for a general simulator."
+      },
+      "proof_bridge": {
+        "title": "Replace a disputed radius by a finite family of signs",
+        "summary": "The printed proof invokes Proposition A.8. A direct argument uses the existing bounded-variable concentration theorem instead.",
+        "steps": [
+          {
+            "title": "Choose signs for the observed row",
+            "detail": "Take a positive sign wherever the empirical mass exceeds the truth and a negative sign elsewhere. This gives the maximum signed error.",
+            "math": "\\|H_x-P_x\\|_1=\\max_{b\\in\\{-1,1\\}^d}(H_x-P_x)b",
+            "fallback": "All possible sign choices will be covered at once."
+          },
+          {
+            "title": "Pay for all rows and signs",
+            "detail": "For any fixed sign table the observations lie between minus one and one. Hoeffding gives the one-sided tail. Sum over m rows and all sign tables.",
+            "math": "\\Pr(E^c)\\le m2^d e^{-ND^2/2}",
+            "fallback": "No independence between rows is used."
+          },
+          {
+            "title": "Substitute the sample size",
+            "detail": "With the chosen N the failure probability is bounded by the risk. Use the deterministic transfer result on every outcome in E.",
+            "math": "m2^d(2m/\\delta)^{-d}\\le\\delta",
+            "fallback": "The union bound counts sign tables, never policies."
+          }
+        ],
+        "boundary": "The signs are a proof device. The planner only needs frequency estimates and an optimal policy for the estimated model."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Simulation and planning",
+          "pages": "printed p. 23 / PDF p. 35",
+          "pdf_page": 35,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=35"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Discrete concentration",
+          "pages": "printed p. 190 / PDF p. 202",
+          "pdf_page": 202,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=202"
+        }
+      ]
     }
   ]
 }

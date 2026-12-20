@@ -231,3 +231,6 @@ import Tests.OnlineSkippingKT
 import Tests.OnlineSleepingKT
 import Tests.OnlineCountableKT
 import Tests.PerformanceDifference
+import Tests.ModelTransfer
+import Tests.EmpiricalDeviation
+import Tests.GenerativeSampling

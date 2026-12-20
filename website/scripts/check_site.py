@@ -901,6 +901,7 @@ def main() -> int:
         if not required_path.exists():
             errors.append(f"missing Lean Graph artifact: {required_path.relative_to(output)}")
     search_node_ids: set[str] = set()
+    search_fields: dict[str, tuple[str, str]] = {}
     if lean_graph_path.exists():
         lean_graph_html = lean_graph_path.read_text(encoding="utf-8")
         for required_text in (
@@ -1013,24 +1014,39 @@ def main() -> int:
             if not (output / "lean-graph" / shard).exists():
                 errors.append(f"lean-graph/search-index.json references missing shard {shard}")
         search_schema = lean_graph_search.get("schema_version", 1)
-        if search_schema not in (1, 2, 3):
+        if search_schema not in (1, 2, 3, 4):
             errors.append("lean-graph/search-index.json has an unsupported schema version")
         search_statuses = lean_graph_search.get("statuses", [])
-        if search_schema == 3 and (not isinstance(search_statuses, list) or not search_statuses
+        if search_schema in (3, 4) and (not isinstance(search_statuses, list) or not search_statuses
                                    or not all(isinstance(status, str) and status for status in search_statuses)):
             errors.append("lean-graph/search-index.json has an invalid status dictionary")
             search_statuses = []
+        search_kinds = lean_graph_search.get("kinds", [])
+        if search_schema == 4 and (not isinstance(search_kinds, list) or not search_kinds
+                                   or not all(isinstance(kind, str) and kind for kind in search_kinds)):
+            errors.append("lean-graph/search-index.json has an invalid kind dictionary")
+            search_kinds = []
         for entry in lean_graph_search.get("entries", []):
-            valid_length = len(entry) in ((4, 6) if search_schema in (2, 3) else (6,)) if isinstance(entry, list) else False
+            valid_length = len(entry) in ((4, 6) if search_schema in (2, 3, 4) else (6,)) if isinstance(entry, list) else False
             if not valid_length:
                 errors.append("lean-graph/search-index.json contains a malformed entry")
                 break
             if len(entry) == 4 and not str(entry[0]).startswith(("declaration:", "module:")):
                 errors.append("lean-graph/search-index.json omits a non-derived node label")
                 break
-            if search_schema == 3 and (type(entry[2]) is not int or not 0 <= entry[2] < len(search_statuses)):
+            if search_schema in (3, 4) and (type(entry[2]) is not int or not 0 <= entry[2] < len(search_statuses)):
                 errors.append("lean-graph/search-index.json contains an invalid status index")
                 break
+            if search_schema == 4 and (type(entry[1]) is not int or not 0 <= entry[1] < len(search_kinds)):
+                errors.append("lean-graph/search-index.json contains an invalid kind index")
+                break
+            if not isinstance(entry[0], str) or entry[0] in search_node_ids:
+                errors.append("lean-graph/search-index.json contains an invalid or duplicate node id")
+                break
+            search_fields[entry[0]] = (
+                search_kinds[entry[1]] if search_schema == 4 else entry[1],
+                search_statuses[entry[2]] if search_schema in (3, 4) else entry[2],
+            )
             search_node_ids.add(entry[0])
             if not isinstance(entry[3], int) or not 0 <= entry[3] < len(search_shards):
                 errors.append("lean-graph/search-index.json contains an invalid shard index")
@@ -1056,6 +1072,10 @@ def main() -> int:
             errors.append("lean-graph/graph.json: duplicate node ids")
         if search_node_ids != graph_node_id_set:
             errors.append("lean-graph/search-index.json does not cover the full graph node set")
+        for node in graph_nodes:
+            if isinstance(node, dict) and search_fields.get(node.get("id")) != (node.get("kind"), node.get("status")):
+                errors.append(f"lean-graph/search-index.json metadata differs for {node.get('id')}")
+                break
         if lean_graph.get("root") not in graph_node_id_set:
             errors.append("lean-graph/graph.json: root does not name a graph node")
         for required_node in (

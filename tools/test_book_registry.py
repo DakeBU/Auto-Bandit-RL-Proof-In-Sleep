@@ -261,6 +261,22 @@ class BookRegistryTests(unittest.TestCase):
                 self.assertEqual(["teaching:" + slug], nodes[key]["chapters"])
                 self.assertEqual(["online-learning"], nodes[key]["books"])
 
+    def test_sampling_proof_and_discrete_counterexample_have_distinct_owners(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-model-transfer", ("rowShift", "simulation", "resolvent_bound", "transfer_results")),
+            ("rl-empirical-deviation", ("bitSample", "bitRadius", "miss_constant", "bit_results")),
+            ("rl-generative-sampling", ("sampledKernel", "row_witness", "rows_event", "sample_results")),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.DiscountedRL." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
     def test_sleeping_kt_and_policy_comparisons_have_distinct_owners(self):
         registry = self.registry(verified=True)
         nodes = membership_index(registry)

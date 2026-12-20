@@ -5136,12 +5136,14 @@ def build_lean_graph(
         )
 
     # Frequent shards use shorter indices; each entry still decodes to its
-    # original shard. Keep the current schema and status compression unchanged.
+    # original shard. Both recurring strings use stable dictionaries.
     shard_frequencies = Counter(node["shard"] for node in nodes.values())
     search_shards = sorted(shard_frequencies, key=lambda shard: (-shard_frequencies[shard], shard))
     search_shard_ids = {shard: index for index, shard in enumerate(search_shards)}
     search_statuses = sorted({node["status"] for node in nodes.values()})
     search_status_ids = {status: index for index, status in enumerate(search_statuses)}
+    search_kinds = sorted({node["kind"] for node in nodes.values()})
+    search_kind_ids = {kind: index for index, kind in enumerate(search_kinds)}
     search_entries: list[list[Any]] = []
     for node in nodes.values():
         # The browser derives declaration/module labels from the ID. Omit the
@@ -5150,7 +5152,7 @@ def build_lean_graph(
         search_entries.append(
             [
                 node["id"],
-                node["kind"],
+                search_kind_ids[node["kind"]],
                 search_status_ids[node["status"]],
                 search_shard_ids[node["shard"]],
             ] + ([] if derived_label else [node["label"], node["subtitle"]])
@@ -5160,8 +5162,9 @@ def build_lean_graph(
         search_index_path,
         json.dumps(
             {
-                "schema_version": 3,
+                "schema_version": 4,
                 "generated_at": generated_at,
+                "kinds": search_kinds,
                 "statuses": search_statuses,
                 "shards": search_shards,
                 "entries": search_entries,

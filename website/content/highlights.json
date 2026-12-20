@@ -11978,6 +11978,280 @@
         "BanditRLProof.DiscountedRL.stationary_consistency",
         "BanditRLProof.DiscountedRL.average_flow"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.simulation",
+      "title": "Lemma 2.2 · Simulation",
+      "chapter": "rl-model-transfer",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "The model difference acts on the true continuation value.",
+      "math": "Q_P^\\pi-Q_H^\\pi=\\gamma(I-\\gamma M)^{-1}b",
+      "intuition": "Solve the fixed point for the value gap.",
+      "why": "A one-step discrepancy is evaluated using the first model and propagated using the second. Two factors of the effective horizon control how large the final error can be.",
+      "position": "Lemma 2.2 · Simulation",
+      "proof_idea": "Solve the fixed point for the value gap.",
+      "lean_notes": "Any second stochastic kernel works.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.fixedPoint_iff_resolvent",
+        "BanditRLProof.DiscountedRL.policyMatrix_stochastic",
+        "BanditRLProof.DiscountedRL.policyMatrix_action",
+        "BanditRLProof.DiscountedRL.stationary_consistency"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.resolvent_bound",
+      "title": "Lemma 2.3 · Inverse norm",
+      "chapter": "rl-model-transfer",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The inverse amplifies a signed vector by at most the effective horizon.",
+      "math": "\\|(I-\\gamma M)^{-1}v\\|_\\infty\\le\\frac{\\|v\\|_\\infty}{1-\\gamma}",
+      "intuition": "Apply the residual bound to the inverse image.",
+      "why": "A one-step discrepancy is evaluated using the first model and propagated using the second. Two factors of the effective horizon control how large the final error can be.",
+      "position": "Lemma 2.3 · Inverse norm",
+      "proof_idea": "Apply the residual bound to the inverse image.",
+      "lean_notes": "The vector can have either sign.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.discounted_residual_lower",
+        "BanditRLProof.DiscountedRL.isUnit_discounted_residual"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.uniform_value",
+      "title": "Uniform evaluation",
+      "chapter": "rl-model-transfer",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The same row bound controls every stationary evaluation.",
+      "math": "D\\le(1-\\gamma)^2\\epsilon\\Rightarrow\\|Q_P^\\pi-Q_H^\\pi\\|_\\infty\\le\\epsilon",
+      "intuition": "Combine simulation with the inverse estimate and the range of the state value.",
+      "why": "A one-step discrepancy is evaluated using the first model and propagated using the second. Two factors of the effective horizon control how large the final error can be.",
+      "position": "Uniform evaluation",
+      "proof_idea": "Combine simulation with the inverse estimate and the range of the state value.",
+      "lean_notes": "Use the full row distance without a factor of one half.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.simulation",
+        "BanditRLProof.DiscountedRL.shift_bound",
+        "BanditRLProof.DiscountedRL.resolvent_bound",
+        "BanditRLProof.DiscountedRL.actionValue_bounds"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.optimal_transfer",
+      "title": "Optimal values",
+      "chapter": "rl-model-transfer",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "It suffices to compare every deterministic stationary rule.",
+      "math": "\\|Q_H^\\star-Q_P^\\star\\|_\\infty\\le\\epsilon",
+      "intuition": "Each model has a rule that attains its supremum over history policies.",
+      "why": "A one-step discrepancy is evaluated using the first model and propagated using the second. Two factors of the effective horizon control how large the final error can be.",
+      "position": "Optimal values",
+      "proof_idea": "Each model has a rule that attains its supremum over history policies.",
+      "lean_notes": "The two maximizing rules can differ.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.candidate_exists",
+        "BanditRLProof.DiscountedRL.policy_gap"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.transfer_results",
+      "title": "Planning with an accurate model",
+      "chapter": "rl-model-transfer",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "Any stationary rule attaining the optimal table in H meets the two-error bound.",
+      "math": "\\|Q_P^{\\hat\\pi}-Q_P^\\star\\|_\\infty\\le2\\epsilon",
+      "intuition": "Pay once for evaluation and once for comparing the optima.",
+      "why": "A one-step discrepancy is evaluated using the first model and propagated using the second. Two factors of the effective horizon control how large the final error can be.",
+      "position": "Planning with an accurate model",
+      "proof_idea": "Pay once for evaluation and once for comparing the optima.",
+      "lean_notes": "The model accuracy condition is explicit.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.uniform_value",
+        "BanditRLProof.DiscountedRL.optimal_transfer"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.fair_mass",
+      "title": "A single fair observation",
+      "chapter": "rl-empirical-deviation",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Both categories have the same singleton probability.",
+      "math": "\\Pr(X_i=b)=1/2",
+      "intuition": "Evaluate the uniform law on a two-element space.",
+      "why": "One sequence of 100 fair bits already has twice the allowed failure probability. On that sequence both empirical distances exceed the radii in the June 2026 draft.",
+      "position": "A single fair observation",
+      "proof_idea": "Evaluate the uniform law on a two-element space.",
+      "lean_notes": "The product construction supplies the marginal laws.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.fairBit"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.radius_lt",
+      "title": "The proposed threshold",
+      "chapter": "rl-empirical-deviation",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The binary example gives a Euclidean threshold below seven tenths.",
+      "math": "R<7/10",
+      "intuition": "Use the logarithm of a power of two.",
+      "why": "One sequence of 100 fair bits already has twice the allowed failure probability. On that sequence both empirical distances exceed the radii in the June 2026 draft.",
+      "position": "The proposed threshold",
+      "proof_idea": "Use the logarithm of a power of two.",
+      "lean_notes": "The risk stays strictly between zero and one.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.bitRisk",
+        "BanditRLProof.DiscountedRL.bitRadius"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.miss_constant",
+      "title": "One excluded outcome",
+      "chapter": "rl-empirical-deviation",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Any event omitting the all-true outcome misses the confidence target.",
+      "math": "\\omega_{\\rm all}\\notin E\\Rightarrow\\Pr(E)<1-\\delta",
+      "intuition": "Use monotonicity and compute the singleton mass exactly.",
+      "why": "One sequence of 100 fair bits already has twice the allowed failure probability. On that sequence both empirical distances exceed the radii in the June 2026 draft.",
+      "position": "One excluded outcome",
+      "proof_idea": "Use monotonicity and compute the singleton mass exactly.",
+      "lean_notes": "The argument needs only one failure atom.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.fair_mass",
+        "BanditRLProof.DiscountedRL.bitSample",
+        "BanditRLProof.DiscountedRL.bitRisk"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.bit_results",
+      "title": "Proposition A.8 · Counterexample",
+      "chapter": "rl-empirical-deviation",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "Both printed bounds fail with the stated sample law.",
+      "math": "\\begin{gathered}\\Pr(D_2\\le R)<1-\\delta,\\\\\\Pr(D_1\\le\\sqrt2 R)<1-\\delta.\\end{gathered}",
+      "intuition": "Verify independence, marginals, and the distances on the excluded outcome.",
+      "why": "One sequence of 100 fair bits already has twice the allowed failure probability. On that sequence both empirical distances exceed the radii in the June 2026 draft.",
+      "position": "Proposition A.8 · Counterexample",
+      "proof_idea": "Verify independence, marginals, and the distances on the excluded outcome.",
+      "lean_notes": "This proves a counterexample for the pinned draft. It supplies no replacement Euclidean constant.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.fair_mass",
+        "BanditRLProof.DiscountedRL.radius_lt",
+        "BanditRLProof.DiscountedRL.miss_constant",
+        "BanditRLProof.DiscountedRL.deviationOne",
+        "BanditRLProof.DiscountedRL.deviationTwo"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.row_fraction",
+      "title": "Empirical transitions",
+      "chapter": "rl-generative-sampling",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "The estimated transition probability is the observed frequency.",
+      "math": "H_x(s)=\\operatorname{count}(s,x)/N",
+      "intuition": "Integrate a singleton indicator against the uniform index law.",
+      "why": "Estimate each transition row, then choose a policy using those estimates. One event controls all rows and every stationary policy, including one chosen after looking at the samples.",
+      "position": "Empirical transitions",
+      "proof_idea": "Integrate a singleton indicator against the uniform index law.",
+      "lean_notes": "This equality holds for every outcome.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.row_average"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.row_witness",
+      "title": "A sign witness",
+      "chapter": "rl-generative-sampling",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "There is a sign table attaining the observed distance.",
+      "math": "\\exists b:\\ \\|H_x-P_x\\|_1=(H_x-P_x)b",
+      "intuition": "Match the sign separately in each cell.",
+      "why": "Estimate each transition row, then choose a policy using those estimates. One event controls all rows and every stationary policy, including one chosen after looking at the samples.",
+      "position": "A sign witness",
+      "proof_idea": "Match the sign separately in each cell.",
+      "lean_notes": "The witness can depend on the samples.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.row_average",
+        "BanditRLProof.DiscountedRL.bitSign"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.upper_average",
+      "title": "One fixed sign table",
+      "chapter": "rl-generative-sampling",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Each fixed bounded statistic obeys a one-sided concentration inequality.",
+      "math": "\\Pr(\\bar f-\\mathbb E f\\ge D)\\le e^{-ND^2/2}",
+      "intuition": "Center the statistic under the true row law and sum independent terms.",
+      "why": "Estimate each transition row, then choose a policy using those estimates. One event controls all rows and every stationary policy, including one chosen after looking at the samples.",
+      "position": "One fixed sign table",
+      "proof_idea": "Center the statistic under the true row law and sum independent terms.",
+      "lean_notes": "The range is the interval from minus one to one.",
+      "dependencies": [
+        "BanditRLProof.Concentration.boundedCentered_hasSubgaussianMGF_of_mem_Icc_integral_eq"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.rows_event",
+      "title": "Uniform model accuracy",
+      "chapter": "rl-generative-sampling",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "All row distances are small on one measurable event.",
+      "math": "\\Pr(E^c)\\le m2^d e^{-ND^2/2}",
+      "intuition": "Exclude the union of large signed deviations.",
+      "why": "Estimate each transition row, then choose a policy using those estimates. One event controls all rows and every stationary policy, including one chosen after looking at the samples.",
+      "position": "Uniform model accuracy",
+      "proof_idea": "Exclude the union of large signed deviations.",
+      "lean_notes": "Different rows can share randomness.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.upper_average",
+        "BanditRLProof.DiscountedRL.row_witness",
+        "BanditRLProof.DiscountedRL.sampledKernel"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.sample_results",
+      "title": "Proposition 2.1 · Planning guarantee",
+      "chapter": "rl-generative-sampling",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "closest-source",
+      "plain": "With probability at least one minus δ, all rows meet D and the three action-value inequalities hold together.",
+      "math": "\\begin{gathered}\\|Q_P^\\pi-Q_H^\\pi\\|_\\infty\\le\\epsilon,\\\\\\|Q_H^\\star-Q_P^\\star\\|_\\infty\\le\\epsilon,\\\\\\|Q_P^{\\hat\\pi}-Q_P^\\star\\|_\\infty\\le2\\epsilon.\\end{gathered}",
+      "intuition": "Use the sample budget to control the union, then apply the two-model comparison.",
+      "why": "Estimate each transition row, then choose a policy using those estimates. One event controls all rows and every stationary policy, including one chosen after looking at the samples.",
+      "position": "Proposition 2.1 · Planning guarantee",
+      "proof_idea": "Use the sample budget to control the union, then apply the two-model comparison.",
+      "lean_notes": "The last inequality requires a stationary policy attaining the empirical optimal table.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.row_fraction",
+        "BanditRLProof.DiscountedRL.rows_event",
+        "BanditRLProof.DiscountedRL.sign_budget",
+        "BanditRLProof.DiscountedRL.transfer_results"
+      ]
     }
   ]
 }

@@ -844,3 +844,6 @@ import BanditRLProof.OnlineSkippingKT
 import BanditRLProof.OnlineSleepingKT
 import BanditRLProof.OnlineCountableKT
 import BanditRLProof.RL.PerformanceDifference
+import BanditRLProof.RL.ModelTransfer
+import BanditRLProof.RL.EmpiricalDeviation
+import BanditRLProof.RL.GenerativeSampling

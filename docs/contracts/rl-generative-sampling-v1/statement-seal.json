@@ -1,0 +1,50 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 2.1, Proposition 2.1 with a direct finite union bound, printed p. 22 / PDF p. 34",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=34"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Nonempty finite state and action spaces. A positive number N of measurable independent successor draws per pair, each with the specified transition law.",
+    "Common deterministic reward in [0,1], discount in [0,1), positive tolerance below the effective horizon and risk in (0,1). The per-row bound uses constant two in both positions."
+  ],
+  "representation": [
+    "Singleton measurability and decidable equality encode frequency tables. Within-row independence suffices even when rows share randomness.",
+    "One measurable event precedes policy choice. Optimal tables are history suprema attained by stationary rules. The final implication only requires empirical action-value optimality.",
+    "A direct sign union bound avoids the explicit constants in Proposition A.8."
+  ],
+  "signatures": {
+    "BanditRLProof.DiscountedRL.row_fraction": {
+      "header": "theorem row_fraction [DecidableEq S] (z : Fin N → S) (s : S) :\n    (empiricalRow z).real {s} = (∑ i, if z i = s then (1:ℝ) else 0) / N",
+      "sha256": "a9557f53e89b13a8e3b6cc08cd519669d951fac6dcceb6e2cc32ee4d6b00b0a3"
+    },
+    "BanditRLProof.DiscountedRL.row_witness": {
+      "header": "theorem row_witness (ν : Measure S) [IsProbabilityMeasure ν] (z : Fin N → S) :\n    ∃ b : S → Bool, (∑ s, |ν.real {s} - (empiricalRow z).real {s}|) =\n      (∑ i, bitSign b (z i)) / N - ∫ s, bitSign b s ∂ν",
+      "sha256": "e3ec31d361d8f1d11eb7e4a0c81b3a34af2b3a5e586a86397bbf1978668f11a6"
+    },
+    "BanditRLProof.DiscountedRL.upper_average": {
+      "header": "theorem upper_average (μ : Measure Ω) [IsProbabilityMeasure μ] (ν : Measure S)\n    (X : Fin N → Ω → S) (hx : ∀ i, Measurable (X i)) (hi : iIndepFun X μ)\n    (hl : ∀ i, μ.map (X i) = ν) (f : S → ℝ) (hf : ∀ s, f s ∈ Set.Icc (-1) 1)\n    {D : ℝ} (hd : 0 ≤ D) :\n    μ.real {ω | D ≤ (∑ i, f (X i ω)) / N - ∫ s, f s ∂ν} ≤\n      Real.exp (-(N:ℝ) * D^2 / 2)",
+      "sha256": "037c995d6f23ff240d7636cb61698236088cd36a3921df2d8628b1d15b0a9a8c"
+    },
+    "BanditRLProof.DiscountedRL.rows_event": {
+      "header": "theorem rows_event (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (X : S × A → Fin N → Ω → S)\n    (hx : ∀ x i, Measurable (X x i)) (hi : ∀ x, iIndepFun (X x) μ)\n    (hl : ∀ x i, μ.map (X x i) = P x) {D : ℝ} (hd : 0 ≤ D) :\n    ∃ E : Set Ω, MeasurableSet E ∧\n      1 - (Fintype.card S * (Fintype.card A:ℝ)) * 2^Fintype.card S *\n        Real.exp (-(N:ℝ) * D^2 / 2) ≤ μ.real E ∧\n      ∀ ω ∈ E, closeRows P (sampledKernel X ω) D",
+      "sha256": "37a54f6fcd73631419a924b7ba6076c811619b062dc76a6dd16b7e4eb0d2e1d2"
+    },
+    "BanditRLProof.DiscountedRL.sample_results": {
+      "header": "theorem sample_results :\n  (∀ x i, Measurable (X x i)) → (∀ x, iIndepFun (X x) μ) →\n  (∀ x i, μ.map (X x i) = P x) →\n  (∀ x, r x ∈ Set.Icc 0 1) → 0 ≤ γ → γ < 1 → 0 < ε → ε < 1/(1-γ) →\n  0 < δ → δ < 1 →\n  2 * (Fintype.card S : ℝ) * Real.log (2 * Fintype.card S * Fintype.card A / δ) /\n    ((1-γ)^4 * ε^2) ≤ (N : ℝ) →\n  (∀ ω x s, (sampledKernel X ω x).real {s} =\n    (∑ i, if X x i ω = s then (1:ℝ) else 0) / N) ∧\n  ∃ E : Set Ω, MeasurableSet E ∧ 1 - δ ≤ μ.real E ∧ ∀ ω ∈ E,\n    let H := sampledKernel X ω\n    closeRows P H ((1-γ)^2 * ε) ∧\n    (∀ (π : Kernel S A) [IsMarkovKernel π],\n      ‖actionValue P π r γ - actionValue H π r γ‖ ≤ ε) ∧\n    ‖topQ H r γ - topQ P r γ‖ ≤ ε ∧\n    ∀ (π : Kernel S A) [IsMarkovKernel π], actionValue H π r γ = topQ H r γ →\n      ‖actionValue P π r γ - topQ P r γ‖ ≤ 2 * ε",
+      "sha256": "59beca3f13277d0328c676fe54f8b402218650e65efba961828fcdf7b797b308"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/GenerativeSampling.lean": "556765afe2dc43f95244b1ea8d8a1d8883aa0f0f6335d9c5522ad1b2666bba20"
+  },
+  "blind_packet_sha256": "37a22c89ae7ca75bfacc702de6e0c285f4848ae4827066d42d35c870077c7ecb",
+  "packet_digests": [
+    "37a22c89ae7ca75bfacc702de6e0c285f4848ae4827066d42d35c870077c7ecb"
+  ],
+  "reviewed_statement": "def sampleTarget : Prop :=\n  (∀ x i, Measurable (X x i)) → (∀ x, iIndepFun (X x) μ) →\n  (∀ x i, μ.map (X x i) = P x) →\n  (∀ x, r x ∈ Set.Icc 0 1) → 0 ≤ γ → γ < 1 → 0 < ε → ε < 1/(1-γ) →\n  0 < δ → δ < 1 →\n  2 * (Fintype.card S : ℝ) * Real.log (2 * Fintype.card S * Fintype.card A / δ) /\n    ((1-γ)^4 * ε^2) ≤ (N : ℝ) →\n  (∀ ω x s, (sampledKernel X ω x).real {s} =\n    (∑ i, if X x i ω = s then (1:ℝ) else 0) / N) ∧\n  ∃ E : Set Ω, MeasurableSet E ∧ 1 - δ ≤ μ.real E ∧ ∀ ω ∈ E,\n    let H := sampledKernel X ω\n    closeRows P H ((1-γ)^2 * ε) ∧\n    (∀ (π : Kernel S A) [IsMarkovKernel π],\n      ‖actionValue P π r γ - actionValue H π r γ‖ ≤ ε) ∧\n    ‖topQ H r γ - topQ P r γ‖ ≤ ε ∧\n    ∀ (π : Kernel S A) [IsMarkovKernel π], actionValue H π r γ = topQ H r γ →\n      ‖actionValue P π r γ - topQ P r γ‖ ≤ 2 * ε",
+  "correspondence": "Reconstruct the sealed conjunctions with the exported declarations. The empirical deviation counterexample is checked separately from the generative model guarantee."
+}
