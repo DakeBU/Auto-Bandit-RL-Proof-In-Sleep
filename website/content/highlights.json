@@ -12628,6 +12628,249 @@
         "BanditRLProof.DiscountedRL.weighted_square",
         "BanditRLProof.DiscountedRL.fixedPoint_iff_resolvent"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.exp_rational",
+      "title": "Control the remainder",
+      "chapter": "rl-bernstein-direction",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The exponential remainder is bounded by a quadratic term.",
+      "math": "e^x-1-x\\le x^2/(2-b)",
+      "intuition": "Compare the Taylor coefficients with a geometric series.",
+      "why": "Each row needs independent draws from its own law. Different rows can use the same random bits. A variance term measures how much the true optimal value fluctuates between successors.",
+      "position": "Control the remainder",
+      "proof_idea": "Compare the Taylor coefficients with a geometric series.",
+      "lean_notes": "The radius is strictly below two.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.bernstein_tilt",
+      "title": "Choose the tilt",
+      "chapter": "rl-bernstein-direction",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The exponential budget can be met even at zero variance.",
+      "math": "0\\le tB<2",
+      "intuition": "Multiply through by the positive denominator before comparing the variance term.",
+      "why": "Each row needs independent draws from its own law. Different rows can use the same random bits. A variance term measures how much the true optimal value fluctuates between successors.",
+      "position": "Choose the tilt",
+      "proof_idea": "Multiply through by the positive denominator before comparing the variance term.",
+      "lean_notes": "No inverse variance appears.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.bernstein_mgf",
+      "title": "Center one observation",
+      "chapter": "rl-bernstein-direction",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The first-order term cancels in expectation.",
+      "math": "M(t)\\le e^{t^2v/(2-tB)}",
+      "intuition": "Apply the remainder bound to the tilted draw.",
+      "why": "Each row needs independent draws from its own law. Different rows can use the same random bits. A variance term measures how much the true optimal value fluctuates between successors.",
+      "position": "Center one observation",
+      "proof_idea": "Apply the remainder bound to the tilted draw.",
+      "lean_notes": "The second moment is v.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.exp_rational"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.bernstein_average",
+      "title": "Bound one tail",
+      "chapter": "rl-bernstein-direction",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The one-sided threshold d contains a standard deviation and a linear correction.",
+      "math": "\\Pr(\\overline Y\\ge d)\\le e^{-L}",
+      "intuition": "Multiply the moments and apply the exponential tail inequality.",
+      "why": "Each row needs independent draws from its own law. Different rows can use the same random bits. A variance term measures how much the true optimal value fluctuates between successors.",
+      "position": "Bound one tail",
+      "proof_idea": "Multiply the moments and apply the exponential tail inequality.",
+      "lean_notes": "The observations are independent.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.bernstein_tilt",
+        "BanditRLProof.DiscountedRL.bernstein_mgf"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.bernstein_rows",
+      "title": "Cover both signs",
+      "chapter": "rl-bernstein-direction",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "A single event controls all rows of a fixed function.",
+      "math": "\\Pr(E^c)\\le 2m e^{-L}",
+      "intuition": "Union the two bad tails over every row.",
+      "why": "Each row needs independent draws from its own law. Different rows can use the same random bits. A variance term measures how much the true optimal value fluctuates between successors.",
+      "position": "Cover both signs",
+      "proof_idea": "Union the two bad tails over every row.",
+      "lean_notes": "No independence between rows is used.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.bernstein_average",
+        "BanditRLProof.DiscountedRL.row_average",
+        "BanditRLProof.DiscountedRL.centered_second"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.bernstein_results",
+      "title": "Lemma 2.10",
+      "chapter": "rl-bernstein-direction",
+      "featured": true,
+      "teaching_order": 6,
+      "source_match": "closest-source",
+      "plain": "Every absolute error in the true optimal direction is at most d on the common event.",
+      "math": "d=\\sqrt{2L/N}\\sqrt v+2BL/(3N)",
+      "intuition": "Use the optimal rule to bound the range. Set L for the desired risk.",
+      "why": "Each row needs independent draws from its own law. Different rows can use the same random bits. A variance term measures how much the true optimal value fluctuates between successors.",
+      "position": "Lemma 2.10",
+      "proof_idea": "Use the optimal rule to bound the range. Set L for the desired risk.",
+      "lean_notes": "The event has probability at least one minus the specified risk.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.bernstein_rows",
+        "BanditRLProof.DiscountedRL.optimal_rule",
+        "BanditRLProof.DiscountedRL.deterministic_consistency",
+        "BanditRLProof.DiscountedRL.actionValue_bounds"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.change_center",
+      "title": "Recenter the empirical variance",
+      "chapter": "rl-variance-comparison",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Close values have comparable empirical variance.",
+      "math": "\\mathrm{Var}_H u\\le2\\mathrm{Var}_H w+2d^2",
+      "intuition": "Center at the mean of w and split the square.",
+      "why": "The value of a true optimizer evaluated in the empirical model can differ from the empirical optimum. Both values give upper bounds on the true variance, using the same sample event.",
+      "position": "Recenter the empirical variance",
+      "proof_idea": "Center at the mean of w and split the square.",
+      "lean_notes": "This step is deterministic.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.centered_second"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.shift_variance",
+      "title": "Control two moments",
+      "chapter": "rl-variance-comparison",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Two scaled moment bounds control the variance difference.",
+      "math": "\\mathrm{Var}_P u-\\mathrm{Var}_H u\\le3B^2t",
+      "intuition": "Factor the difference of squared means.",
+      "why": "The value of a true optimizer evaluated in the empirical model can differ from the empirical optimum. Both values give upper bounds on the true variance, using the same sample event.",
+      "position": "Control two moments",
+      "proof_idea": "Factor the difference of squared means.",
+      "lean_notes": "The scale c in Lean equals the reciprocal of B.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.rowShift"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.state_errors",
+      "title": "Pass from action values to state values",
+      "chapter": "rl-variance-comparison",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The same Q error bound controls both state comparisons.",
+      "math": "|u(s)-w(s)|\\le d",
+      "intuition": "Use a common action for the fixed rule and each maximizing action for its own side of the optimal comparison.",
+      "why": "The value of a true optimizer evaluated in the empirical model can differ from the empirical optimum. Both values give upper bounds on the true variance, using the same sample event.",
+      "position": "Pass from action values to state values",
+      "proof_idea": "Use a common action for the fixed rule and each maximizing action for its own side of the optimal comparison.",
+      "lean_notes": "A unique optimizer is unnecessary.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.optimal_pair",
+        "BanditRLProof.DiscountedRL.deterministic_consistency",
+        "BanditRLProof.DiscountedRL.candidate_exists"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.variation_budget",
+      "title": "Track the two costs",
+      "chapter": "rl-variance-comparison",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The constants eighteen and four follow from the fixed-direction width.",
+      "math": "3B^2t+2d^2\\le D",
+      "intuition": "Square the policy evaluation term and bound the discount by one.",
+      "why": "The value of a true optimizer evaluated in the empirical model can differ from the empirical optimum. Both values give upper bounds on the true variance, using the same sample event.",
+      "position": "Track the two costs",
+      "proof_idea": "Square the policy evaluation term and bound the discount by one.",
+      "lean_notes": "This remains valid at zero discount.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.variation_results",
+      "title": "Lemma 2.13",
+      "chapter": "rl-variance-comparison",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "closest-source",
+      "plain": "Both empirical choices give upper bounds on the same true variance.",
+      "math": "\\mathrm{Var}_P u\\le2\\mathrm{Var}_H w+D",
+      "intuition": "Intersect the two fixed moment events and the event from Proposition 2.4.",
+      "why": "The value of a true optimizer evaluated in the empirical model can differ from the empirical optimum. Both values give upper bounds on the true variance, using the same sample event.",
+      "position": "Lemma 2.13",
+      "proof_idea": "Intersect the two fixed moment events and the event from Proposition 2.4.",
+      "lean_notes": "One event of probability at least one minus the risk covers every row.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.change_center",
+        "BanditRLProof.DiscountedRL.shift_variance",
+        "BanditRLProof.DiscountedRL.state_errors",
+        "BanditRLProof.DiscountedRL.variation_budget",
+        "BanditRLProof.DiscountedRL.direction_event",
+        "BanditRLProof.DiscountedRL.direction_budget",
+        "BanditRLProof.DiscountedRL.crude_results",
+        "BanditRLProof.DiscountedRL.optimal_scaled"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.empirical_budget",
+      "title": "Combine the widths",
+      "chapter": "rl-empirical-direction",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "An upper bound on the true variance v yields a width in terms of the empirical variance a.",
+      "math": "\\sqrt{2zv}+2Bz/3\\le12\\sqrt{az}+D",
+      "intuition": "Compare squares and bound the three contributions separately.",
+      "why": "Use a variance calculated from the observed transition table to bound a fixed true direction. The empirical optimal value gives a computable width even when the true optimal rule is unknown.",
+      "position": "Combine the widths",
+      "proof_idea": "Compare squares and bound the three contributions separately.",
+      "lean_notes": "The argument includes z equal to zero.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.empirical_results",
+      "title": "Corollary 2.14",
+      "chapter": "rl-empirical-direction",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "Every row satisfies both empirical error bars on one event of probability at least one minus the risk.",
+      "math": "|(P-H)u|\\le12\\sqrt{az}+D",
+      "intuition": "Intersect the two preceding guarantees and apply the scalar estimate row by row.",
+      "why": "Use a variance calculated from the observed transition table to bound a fixed true direction. The empirical optimal value gives a computable width even when the true optimal rule is unknown.",
+      "position": "Corollary 2.14",
+      "proof_idea": "Intersect the two preceding guarantees and apply the scalar estimate row by row.",
+      "lean_notes": "Either empirical value may be used.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.empirical_budget",
+        "BanditRLProof.DiscountedRL.bernstein_results",
+        "BanditRLProof.DiscountedRL.variation_results"
+      ]
     }
   ]
 }

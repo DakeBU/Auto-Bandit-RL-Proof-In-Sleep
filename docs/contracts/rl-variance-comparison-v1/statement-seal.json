@@ -1,0 +1,49 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 2.4.2, Lemma 2.13, printed p. 30 / PDF p. 42",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=42"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Finite nonempty state and action sets, deterministic rewards in [0,1] and discount in [0,1).",
+    "A positive number N of independent draws from each row law and a failure budget strictly between zero and one."
+  ],
+  "representation": [
+    "Finite discrete measurable tables. Each sample is measurable. The iid assumption is within a row. Dependence across rows is allowed.",
+    "The displayed directions use true optimal values defined by a supremum over history-dependent policies."
+  ],
+  "signatures": {
+    "BanditRLProof.DiscountedRL.change_center": {
+      "header": "theorem change_center (u w : S → ℝ) {d : ℝ} (hd : ∀ s, |u s - w s| ≤ d) (x : S × A) :\n    rowVariance H u x ≤ 2 * rowVariance H w x + 2*d^2",
+      "sha256": "f2830adecf51c8182c84eba73ac3b1192c3226ccf4d96239c3a48ab57fd5687f"
+    },
+    "BanditRLProof.DiscountedRL.shift_variance": {
+      "header": "theorem shift_variance (u : S → ℝ) {c t : ℝ} (hc : 0 < c) (hu : ∀ s, |c * u s| ≤ 1)\n    (h₁ : ‖rowShift P H (fun s => c * u s)‖ ≤ t)\n    (h₂ : ‖rowShift P H (fun s => (c * u s)^2)‖ ≤ t) (x : S × A) :\n    rowVariance P u x ≤ rowVariance H u x + c⁻¹ ^ 2 * (3*t)",
+      "sha256": "9c7c22e440664ff3c5ee33fa531954d126a58c7998020064fcd8f7f6608479d9"
+    },
+    "BanditRLProof.DiscountedRL.state_errors": {
+      "header": "theorem state_errors [Nonempty A] {r : S × A → ℝ} {γ d : ℝ}\n    (hr : ∀ x, r x ∈ Set.Icc 0 1) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (h : ‖topQ P r γ - topQ H r γ‖ ≤ d ∧\n      ∀ f : S → A,\n        stateValue P (Kernel.deterministic f (measurable_of_countable f)) r γ = topV P r γ →\n        ‖topQ P r γ - evalQ H r γ f‖ ≤ d) :\n    (∀ f : S → A,\n      stateValue P (Kernel.deterministic f (measurable_of_countable f)) r γ = topV P r γ →\n      ∀ s, |topV P r γ s -\n        stateValue H (Kernel.deterministic f (measurable_of_countable f)) r γ s| ≤ d) ∧\n    ∀ s, |topV P r γ s - topV H r γ s| ≤ d",
+      "sha256": "54a410f4c8909cf9b6fb03610519b2b6d87e04392e7c81070197da110a5df491"
+    },
+    "BanditRLProof.DiscountedRL.variation_budget": {
+      "header": "theorem variation_budget {L n γ : ℝ} (hn : 0 < n) (hl : 0 ≤ L)\n    (hγ : 0 ≤ γ) (hlt : γ < 1) :\n    let t := Real.sqrt (2*L/n)\n    let d := γ/(1-γ)^2 * t\n    (1-γ)⁻¹ ^ 2 * (3*t) + 2*d^2 ≤\n      (1-γ)⁻¹ ^ 2 * Real.sqrt (18*L/n) + (1-γ)⁻¹ ^ 4 * (4*L/n)",
+      "sha256": "19d3bd9c3c79df30539e7980174ffef68764e3838c58bc915505ea001e89f1df"
+    },
+    "BanditRLProof.DiscountedRL.variation_results": {
+      "header": "theorem variation_results :\n  Nonempty S → Nonempty A →\n  (∀ x i, Measurable (X x i)) → (∀ x, iIndepFun (X x) μ) →\n  (∀ x i, μ.map (X x i) = P x) →\n  (∀ x, r x ∈ Set.Icc 0 1) → 0 ≤ γ → γ < 1 → 0 < δ → δ < 1 →\n  ∃ E : Set Ω, MeasurableSet E ∧ 1 - δ ≤ μ.real E ∧ ∀ ω ∈ E,\n    let H := sampledKernel X ω\n    let L := Real.log (6 * Fintype.card S * Fintype.card A / δ)\n    let D := (1-γ)⁻¹ ^ 2 * Real.sqrt (18*L/N) + (1-γ)⁻¹ ^ 4 * (4*L/N)\n    (∀ f : S → A,\n      stateValue P (Kernel.deterministic f (measurable_of_countable f)) r γ = topV P r γ →\n      ∀ x, rowVariance P (topV P r γ) x ≤\n        2 * rowVariance H (stateValue H (Kernel.deterministic f (measurable_of_countable f)) r γ) x + D) ∧\n    ∀ x, rowVariance P (topV P r γ) x ≤ 2 * rowVariance H (topV H r γ) x + D",
+      "sha256": "8f4074e830032e9ad90b04141d106aa7ca6c1cf23be7b3013dd8cbff1125a3bd"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/VarianceComparison.lean": "efbd30ac4867902c6029c46858d5b9c1de6f540583b717da82d2dec09d1a3936"
+  },
+  "blind_packet_sha256": "d565b2440aa53bf3ad8dacac21858f0cdabb731196d36fe27bc33d46cfb82375",
+  "packet_digests": [
+    "d565b2440aa53bf3ad8dacac21858f0cdabb731196d36fe27bc33d46cfb82375"
+  ],
+  "reviewed_statement": "def variationTarget : Prop :=\n  Nonempty S → Nonempty A →\n  (∀ x i, Measurable (X x i)) → (∀ x, iIndepFun (X x) μ) →\n  (∀ x i, μ.map (X x i) = P x) →\n  (∀ x, r x ∈ Set.Icc 0 1) → 0 ≤ γ → γ < 1 → 0 < δ → δ < 1 →\n  ∃ E : Set Ω, MeasurableSet E ∧ 1 - δ ≤ μ.real E ∧ ∀ ω ∈ E,\n    let H := sampledKernel X ω\n    let L := Real.log (6 * Fintype.card S * Fintype.card A / δ)\n    let D := (1-γ)⁻¹ ^ 2 * Real.sqrt (18*L/N) + (1-γ)⁻¹ ^ 4 * (4*L/N)\n    (∀ f : S → A,\n      stateValue P (Kernel.deterministic f (measurable_of_countable f)) r γ = topV P r γ →\n      ∀ x, rowVariance P (topV P r γ) x ≤\n        2 * rowVariance H (stateValue H (Kernel.deterministic f (measurable_of_countable f)) r γ) x + D) ∧\n    ∀ x, rowVariance P (topV P r γ) x ≤ 2 * rowVariance H (topV H r γ) x + D",
+  "correspondence": "Reconstruct the sealed guarantees with the exported declarations. Each of the three directional comparisons has its own frozen statement and independent review."
+}

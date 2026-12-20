@@ -239,3 +239,6 @@ import Tests.DirectionalPlanning
 import Tests.ReturnVariance
 import Tests.VarianceChain
 import Tests.WeightedDeviations
+import Tests.BernsteinDirection
+import Tests.VarianceComparison
+import Tests.EmpiricalDirection

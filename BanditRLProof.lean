@@ -852,3 +852,6 @@ import BanditRLProof.RL.DirectionalPlanning
 import BanditRLProof.RL.ReturnVariance
 import BanditRLProof.RL.VarianceChain
 import BanditRLProof.RL.WeightedDeviations
+import BanditRLProof.RL.BernsteinDirection
+import BanditRLProof.RL.VarianceComparison
+import BanditRLProof.RL.EmpiricalDirection
