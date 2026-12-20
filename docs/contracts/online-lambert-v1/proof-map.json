@@ -1,0 +1,24 @@
+{
+  "source_topology": [
+    "- C0. PDF 80, Definition 6.12. Take the extended-real supremum of a scalar pairing minus the potential. This is the existing shared conjugate.",
+    "- C1. PDF 303, Appendix equation (A.1). W maps nonnegative reals to nonnegative reals and solves w exp(w) = x. Existence and uniqueness are implicit in that specification. Establish them before using any candidate.",
+    "- C2. PDF 304, Theorem A.6. Use only W(x) ≤ ln(1+x), including x=0. Lemma 13.6 calls it Lemma A.6. The numeric label and the required estimate agree. Exclude the lower estimate, asymptotic comparison and adjacent results.",
+    "- C3. PDF 225, Lemma 13.6. For α,β positive and a real input y, consider the exponential of x²/(2α) multiplied by β. The source treats the supremum as an attained maximum and uses stationarity. Supply attainment and global optimality in the library proof. The extremizer is sign(y)√(αW(αy²/β²)), zero at y=0.",
+    "- C4. At this point evaluate the objective to obtain |y|√(αw) − β exp(w/2). Use w≥0 to replace the subtracted exponential term by −β in an upper bound.",
+    "- C5. Use C2 and monotonicity for the second bound. Apply 1+s² ≤ (1+s)² with s=√α|y|/β to obtain the third. Retain −β in every bound.",
+    "- X. The scaling of the KT wealth, the regret corollary and the separate Appendix formula with a quotient involving W are outside this scope."
+  ],
+  "review": "Theorem A.5 at C=1 feeds the upper half of Theorem A.6 in the source. The local proof instead multiplies exp(−w) ≥ 1−w by exp(w). Lemma 13.6 refers to A.6 as a lemma.",
+  "implementation": [
+    "lambertW_spec uses the intermediate value theorem on [0,x] and strict increase to obtain a singleton.",
+    "exp_square_exact sets q=αy/(β exp(w/2)), derives q²=αw, qy=|y|√(αw) and a stationarity identity. exp_square_support combines a tangent bound with the square of x−q.",
+    "Evaluate the supremum at q. Bound exp(w/2) below by one, apply lambertW_le_log, then compare 1+s² with (1+s)²."
+  ],
+  "alternative": "The original KT loss proof uses a direct cutoff. This separate check instantiates the exact conjugate at KT scale by evaluating the supremum at the final coin sum, the forward argument of Theorem 13.5.",
+  "failures": [
+    "IMPLEMENTATION_FAILED in rational normalization, cancellation and a missing positivity identifier. Kept the tangent argument, witness and all public headers."
+  ],
+  "evidence": [
+    "Tests.OnlineLambertCanary checks α=2,β=3,y=0, both signs at unit W and a KT wealth consumer retaining −β."
+  ]
+}

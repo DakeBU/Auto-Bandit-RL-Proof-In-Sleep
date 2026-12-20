@@ -10000,6 +10000,221 @@
           "url": "https://arxiv.org/pdf/1912.13213v10#page=80"
         }
       ]
+    },
+    {
+      "slug": "online-lambert",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv:1912.13213v10",
+        "sections": "Lemma 13.6",
+        "pages": "printed p. 213 / PDF p. 225",
+        "pdf_page": 225,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=225"
+      },
+      "notation": [
+        {
+          "term": "α, β",
+          "meaning": "Positive real parameters. At KT scale use T and ε divided by e times the square root of T, respectively."
+        },
+        {
+          "term": "x, y",
+          "meaning": "The optimization variable x and a fixed real comparator y, which can be negative, positive or zero."
+        },
+        {
+          "term": "f, f*",
+          "meaning": "The potential f(x) = β exp(x²/(2α)) and the supremum of xy − f(x) over the real line."
+        },
+        {
+          "term": "w",
+          "meaning": "Short for W(αy²/β²), the unique nonnegative solution of w exp(w) = αy²/β²."
+        }
+      ],
+      "algorithm": {
+        "title": "Find the optimizer and the penalty",
+        "kind": "Scalar convex analysis",
+        "steps": [
+          {
+            "title": "Solve one scalar equation",
+            "detail": "The left side is strictly increasing on the nonnegative half-line and starts at zero.",
+            "math": "w\\exp(w)=\\alpha y^2/\\beta^2",
+            "fallback": "Determine the nonnegative inverse value."
+          },
+          {
+            "title": "Choose the maximizing point",
+            "detail": "This expression divides only by positive quantities, including when y vanishes.",
+            "math": "q=\\frac{\\alpha y}{\\beta\\exp(w/2)},\\quad q^2=\\alpha w",
+            "fallback": "Scale the signed comparator to find the optimizer."
+          },
+          {
+            "title": "Read off the value",
+            "detail": "The supporting exponential inequality below proves that no other point does better.",
+            "math": "f^*(y)=qy-f(q)=|y|\\sqrt{\\alpha w}-\\beta\\exp(w/2)",
+            "fallback": "Evaluate the objective at q."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.lambertW",
+        "BanditRL.OnlineConvex.lambertW_spec",
+        "BanditRL.OnlineConvex.lambertW_le_log",
+        "BanditRL.OnlineConvex.exp_square_conjugate"
+      ],
+      "source_theorems": [
+        {
+          "label": "Equation (A.1) · inverse",
+          "pages": "printed 291 / PDF 303",
+          "pdf_page": 303,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=303",
+          "math": "W(t)=\\inf\\{w\\ge0:w e^w=t\\}",
+          "fallback": "The definition selects a nonnegative solution of the inverse equation.",
+          "plain": "The definition selects a nonnegative solution of the inverse equation.",
+          "relationship": "The next result shows that the set used in the definition is a singleton.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Nonnegative inverse function.",
+            "assumptions": "Nonnegative input.",
+            "parameters": "Every nonnegative t.",
+            "regret": "An ingredient for the scalar comparator guarantee.",
+            "guarantee": "The definition selects a nonnegative solution of the inverse equation."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Compiled definition",
+            "boundary": "The nonnegative domain and codomain are part of the type."
+          }
+        },
+        {
+          "label": "Existence and uniqueness",
+          "pages": "printed 291 / PDF 303",
+          "pdf_page": 303,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=303",
+          "math": "W(t)e^{W(t)}=t,\\qquad w\\ge0,\\ w e^w=t\\Rightarrow w=W(t)",
+          "fallback": "Every nonnegative input has exactly one nonnegative solution.",
+          "plain": "Every nonnegative input has exactly one nonnegative solution.",
+          "relationship": "Apply the intermediate value theorem on the interval from zero to t. Strict increase gives uniqueness.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Nonnegative inverse function.",
+            "assumptions": "Nonnegative input.",
+            "parameters": "Every nonnegative t.",
+            "regret": "An ingredient for the scalar comparator guarantee.",
+            "guarantee": "Every nonnegative input has exactly one nonnegative solution."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Compiled result",
+            "boundary": "The library supplies the argument implicit in the source definition."
+          }
+        },
+        {
+          "label": "Theorem A.6 · upper estimate",
+          "pages": "printed 292 / PDF 304",
+          "pdf_page": 304,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=304",
+          "math": "W(t)\\le\\log(1+t)\\quad(t\\ge0)",
+          "fallback": "A logarithm bounds the inverse from above.",
+          "plain": "A logarithm bounds the inverse from above.",
+          "relationship": "Use the defining equation and the exponential tangent inequality at negative W.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Nonnegative inverse function.",
+            "assumptions": "Nonnegative input.",
+            "parameters": "Every nonnegative t.",
+            "regret": "An ingredient for the scalar comparator guarantee.",
+            "guarantee": "A logarithm bounds the inverse from above."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Compiled result",
+            "boundary": "Only the upper estimate is used here. No division by W occurs."
+          }
+        },
+        {
+          "label": "Lemma 13.6",
+          "pages": "printed 213 / PDF 225",
+          "pdf_page": 225,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=225",
+          "math": "\\begin{aligned} f^*(y)&=|y|\\sqrt{\\alpha w}-\\beta e^{w/2}\\\\ &\\le |y|\\sqrt{\\alpha w}-\\beta\\\\ &\\le |y|\\sqrt{\\alpha\\log(1+\\alpha y^2/\\beta^2)}-\\beta\\\\ &\\le |y|\\sqrt{2\\alpha\\log(1+\\sqrt{\\alpha}|y|/\\beta)}-\\beta.\\end{aligned}",
+          "fallback": "The conjugate has a finite exact value and three successive upper bounds ending in a logarithmic expression.",
+          "plain": "The conjugate has a finite exact value and three successive upper bounds ending in a logarithmic expression.",
+          "relationship": "The signed candidate attains the supremum by a global tangent inequality. Apply the logarithmic inverse estimate and enlarge the logarithm.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Scalar exponential potential and an extended-real supremum.",
+            "assumptions": "Strictly positive α and β.",
+            "parameters": "All real y including zero.",
+            "regret": "An ingredient for the scalar comparator guarantee.",
+            "guarantee": "The conjugate has a finite exact value and three successive upper bounds ending in a logarithmic expression."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Compiled result",
+            "boundary": "The defining equation removes any need to divide by the comparator. Each bound retains minus β at zero."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Three checks of the conjugate",
+        "intro": "Tests.OnlineLambertCanary uses the definition together with the checked KT wealth guarantee.",
+        "steps": [
+          {
+            "title": "Zero comparator",
+            "detail": "Take curvature 2 and scale 3. The optimizer is zero. All three bounds preserve this exact value.",
+            "math": "W(0)=0,\\qquad f^*(0)=-3",
+            "fallback": "At zero the conjugate is minus the scale."
+          },
+          {
+            "title": "A pair with opposite signs",
+            "detail": "For unit parameters, choose comparators with magnitude exp(1/2). The inverse equals one and the optimizer follows the sign.",
+            "math": "\\alpha=\\beta=1,\\quad y=\\pm e^{1/2},\\quad q=\\pm1,\\quad f^*(y)=0",
+            "fallback": "Equal magnitudes give the same conjugate."
+          },
+          {
+            "title": "Use a wealth lower bound",
+            "detail": "Write S for the coin sum and B for final KT wealth. At α=T and β=ε/(e√T), evaluating the conjugate at S gives a comparison for any u.",
+            "math": "\\varepsilon-B+uS\\le |u|\\sqrt{2T\\log(1+e|u|T/\\varepsilon)}+\\varepsilon-\\frac{\\varepsilon}{e\\sqrt T}",
+            "fallback": "The normalized regret estimate retains the negative offset."
+          }
+        ],
+        "takeaway": "For KT the parameter substitution keeps a negative offset that can be dropped to simplify the final rate.",
+        "boundary": "The downstream check works with bounded coins and a positive horizon. The earlier scalar OCO theorem uses a direct inequality."
+      },
+      "proof_bridge": {
+        "title": "Two tangent inequalities and a square",
+        "summary": "The direct proof covers both signs and zero without splitting off a quotient involving W.",
+        "steps": [
+          {
+            "title": "Prove global optimality",
+            "detail": "Compare the exponential at x with its tangent at the exponent of q. The remaining quadratic term is nonnegative.",
+            "math": "e^v\\ge e^a(1+v-a),\\quad v=\\frac{x^2}{2\\alpha},\\quad a=\\frac{q^2}{2\\alpha}",
+            "fallback": "The candidate dominates every real x."
+          },
+          {
+            "title": "Replace the inverse",
+            "detail": "Multiply the tangent bound at −w by exp(w) and use the inverse equation. The book invokes Theorem A.5 at C = 1 for this step in the appendix.",
+            "math": "e^{-w}\\ge1-w\\quad\\Longrightarrow\\quad e^w\\le1+w e^w",
+            "fallback": "Taking logs gives the upper half of Theorem A.6."
+          },
+          {
+            "title": "Simplify the logarithm",
+            "detail": "Keep the factor of two when passing from a squared term to a linear one.",
+            "math": "s=\\sqrt{\\alpha}|y|/\\beta,\\qquad \\log(1+s^2)\\le2\\log(1+s)",
+            "fallback": "Use the square of one plus a nonnegative number."
+          }
+        ],
+        "boundary": "Only the nonnegative inverse branch and the upper half of Theorem A.6 are used."
+      },
+      "companions": [
+        {
+          "title": "The Lambert function",
+          "authors": "Francesco Orabona",
+          "sections": "Equation (A.1) and Theorems A.5–A.6",
+          "pages": "printed pp. 291–292 / PDF pp. 303–304",
+          "pdf_page": 303,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=303"
+        }
+      ]
     }
   ]
 }

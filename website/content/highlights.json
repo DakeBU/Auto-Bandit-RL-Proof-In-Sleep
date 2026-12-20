@@ -9557,6 +9557,78 @@
         "BanditRL.OnlineConvex.fenchelConjugate",
         "BanditRL.OnlineConvex.fenchel_biconjugate"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.lambertW",
+      "title": "Equation (A.1) · inverse",
+      "chapter": "online-lambert",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "source-proof-step",
+      "plain": "The definition selects a nonnegative solution of the inverse equation.",
+      "math": "W(t)=\\inf\\{w\\ge0:w e^w=t\\}",
+      "intuition": "The next result shows that the set used in the definition is a singleton.",
+      "why": "Convert a potential into an explicit comparator penalty.",
+      "position": "Equation (A.1) · inverse",
+      "proof_idea": "The next result shows that the set used in the definition is a singleton.",
+      "lean_notes": "The nonnegative domain and codomain are part of the type.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.lambertW_spec",
+      "title": "Existence and uniqueness",
+      "chapter": "online-lambert",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "source-proof-step",
+      "plain": "Every nonnegative input has exactly one nonnegative solution.",
+      "math": "W(t)e^{W(t)}=t,\\qquad w\\ge0,\\ w e^w=t\\Rightarrow w=W(t)",
+      "intuition": "Apply the intermediate value theorem on the interval from zero to t. Strict increase gives uniqueness.",
+      "why": "Convert a potential into an explicit comparator penalty.",
+      "position": "Existence and uniqueness",
+      "proof_idea": "Apply the intermediate value theorem on the interval from zero to t. Strict increase gives uniqueness.",
+      "lean_notes": "The library supplies the argument implicit in the source definition.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.lambertW"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.lambertW_le_log",
+      "title": "Theorem A.6 · upper estimate",
+      "chapter": "online-lambert",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "source-proof-step",
+      "plain": "A logarithm bounds the inverse from above.",
+      "math": "W(t)\\le\\log(1+t)\\quad(t\\ge0)",
+      "intuition": "Use the defining equation and the exponential tangent inequality at negative W.",
+      "why": "Convert a potential into an explicit comparator penalty.",
+      "position": "Theorem A.6 · upper estimate",
+      "proof_idea": "Use the defining equation and the exponential tangent inequality at negative W.",
+      "lean_notes": "Only the upper estimate is used here. No division by W occurs.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.lambertW_spec"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.exp_square_conjugate",
+      "title": "Lemma 13.6",
+      "chapter": "online-lambert",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "source-proof-step",
+      "plain": "The conjugate has a finite exact value and three successive upper bounds ending in a logarithmic expression.",
+      "math": "\\begin{aligned} f^*(y)&=|y|\\sqrt{\\alpha w}-\\beta e^{w/2}\\\\ &\\le |y|\\sqrt{\\alpha w}-\\beta\\\\ &\\le |y|\\sqrt{\\alpha\\log(1+\\alpha y^2/\\beta^2)}-\\beta\\\\ &\\le |y|\\sqrt{2\\alpha\\log(1+\\sqrt{\\alpha}|y|/\\beta)}-\\beta.\\end{aligned}",
+      "intuition": "The signed candidate attains the supremum by a global tangent inequality. Apply the logarithmic inverse estimate and enlarge the logarithm.",
+      "why": "Convert a potential into an explicit comparator penalty.",
+      "position": "Lemma 13.6",
+      "proof_idea": "The signed candidate attains the supremum by a global tangent inequality. Apply the logarithmic inverse estimate and enlarge the logarithm.",
+      "lean_notes": "The defining equation removes any need to divide by the comparator. Each bound retains minus β at zero.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.fenchelConjugate",
+        "BanditRL.OnlineConvex.lambertW_spec",
+        "BanditRL.OnlineConvex.lambertW_le_log"
+      ]
     }
   ]
 }

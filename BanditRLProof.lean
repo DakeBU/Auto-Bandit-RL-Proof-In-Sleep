@@ -805,6 +805,7 @@ import BanditRLProof.OnlineGammaLogDimensionBounds
 import BanditRLProof.OnlineKTWealth
 import BanditRLProof.OnlineKTOCO
 import BanditRLProof.OnlineFenchel
+import BanditRLProof.OnlineLambert
 import BanditRLProof.OnlineKTWealthBasic
 import BanditRLProof.OnlineKTInterpolation
 import BanditRLProof.OnlineKTExponentialLower

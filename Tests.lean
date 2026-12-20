@@ -198,6 +198,7 @@ import Tests.OnlineKTPotentialCanary
 import Tests.OnlineKTWealthCanary
 import Tests.OnlineKTOCOCanary
 import Tests.OnlineFenchelCanary
+import Tests.OnlineLambertCanary
 import Tests.OnlineGammaPropertiesCanary
 import Tests.OnlineConvexSimplexMaximumCanary
 import Tests.ConfidenceIntervalsCanary
