@@ -19,7 +19,7 @@ ONLINE_LEARNING_ROUTES = {
     "online-gamma-curvature-estimates", "online-gamma-properties", "online-gamma-simplex",
     "online-guessing-ogd", "online-guessing-osd", "online-hinge", "online-huber",
     "online-jensen", "online-kt-endpoints", "online-kt-wealth", "online-kt-oco", "online-fenchel", "online-lambert", "online-kt-coordinate", "online-linearization", "online-lipschitz",
-    "online-magnitude-direction", "online-kt-counterexample", "online-kt-rate", "online-minorant", "online-mixed", "online-quantile", "online-normal-cone", "online-ogd", "online-optimal-step",
+    "online-magnitude-direction", "online-kt-counterexample", "online-kt-rate", "online-minorant", "online-mixed", "online-quantile", "online-betting-reduction", "online-kt-advice", "online-normal-cone", "online-ogd", "online-optimal-step",
     "online-optimality", "online-osd", "online-osd-policy", "online-strong-monotonicity",
     "online-subgradient-absolute", "online-subgradient-basic",
     "online-subgradient-differentiability", "online-subgradient-interior",
@@ -244,6 +244,22 @@ class BookRegistryTests(unittest.TestCase):
                 self.assertIn(key, by_id["teaching:" + slug])
                 self.assertEqual(["teaching:" + slug], nodes[key]["chapters"])
                 self.assertEqual([book], nodes[key]["books"])
+
+    def test_kt_and_expert_reduction_have_distinct_homes(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-betting-reduction", ("advice", "outcome", "predict_past", "round_budget",
+                                          "copy_pays", "total_budget", "expert_bound")),
+            ("online-kt-advice", ("ktBettor", "kt_bets", "kt_pays", "kt_advice_regret",
+                                  "kt_rank_results")),
+        ):
+            for name in names:
+                key = "declaration:BanditRL.OnlineExperts." + name
+                self.assertIn(key, by_id["teaching:" + slug])
+                self.assertEqual(["teaching:" + slug], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
 
     def test_stationary_rl_preserves_shared_finite_horizon_membership(self):
         registry = self.registry()

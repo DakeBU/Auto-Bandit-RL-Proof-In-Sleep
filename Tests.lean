@@ -220,3 +220,5 @@ import Tests.PlanningDual
 import Tests.PlanningRoute
 import Tests.StageDates
 import Tests.OnlineQuantile
+import Tests.OnlineKTAdvice
+import Tests.OnlineKTRank

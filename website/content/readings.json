@@ -14199,6 +14199,496 @@
           "url": "https://arxiv.org/pdf/1912.13213v10#page=231"
         }
       ]
+    },
+    {
+      "slug": "online-betting-reduction",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 13.6, equations (13.3)–(13.7) and Theorem 13.14",
+        "pages": "printed p. 219 / PDF p. 231",
+        "pdf_page": 231,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=231"
+      },
+      "notation": [
+        {
+          "term": "π, u",
+          "meaning": "The starting distribution of wealth and the distribution used for comparison."
+        },
+        {
+          "term": "x, p",
+          "meaning": "An account bets x. The learner predicts a distribution p before seeing losses g."
+        },
+        {
+          "term": "c, C",
+          "meaning": "The signed feedback in one round and its cumulative sum for one expert."
+        },
+        {
+          "term": "R, D",
+          "meaning": "Learner loss minus comparator loss, and the KL divergence of u from π."
+        }
+      ],
+      "algorithm": {
+        "title": "Start one account per expert",
+        "kind": "Online expert prediction",
+        "steps": [
+          {
+            "title": "Read past feedback",
+            "detail": "Give account i its prior mass. It bets using only its own past coins. Accounts with zero initial mass stay inactive.",
+            "math": "x_{t,i}=B(\\pi_i,c_{<t,i})",
+            "fallback": "Use zero for an unfunded account."
+          },
+          {
+            "title": "Predict from the positive bets",
+            "detail": "Let S be the sum of the positive parts. When S is zero, predict the prior.",
+            "math": "p_i=[x_i]_+/S\\quad(S>0)",
+            "fallback": "Only positive bets contribute when S is positive."
+          },
+          {
+            "title": "Return a bounded coin",
+            "detail": "After observing g, take the learner loss minus each expert loss. Clip negative differences only for nonpositive bets.",
+            "math": "\\begin{gathered}r_i=\\langle g,p\\rangle-g_i,\\\\2Lc_i=\\begin{cases}r_i&x_i>0\\\\[r_i]_+&x_i\\le 0.\\end{cases}\\end{gathered}",
+            "fallback": "The absolute gap is at most twice the loss bound."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineExperts.advice_mem",
+        "BanditRL.OnlineExperts.round_budget",
+        "BanditRL.OnlineExperts.copy_pays",
+        "BanditRL.OnlineExperts.total_budget",
+        "BanditRL.OnlineExperts.expert_bound"
+      ],
+      "source_theorems": [
+        {
+          "label": "(13.3) and (13.4) · A valid prediction",
+          "pages": "printed 218 / PDF 230",
+          "pdf_page": 230,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=230",
+          "math": "p_i\\ge0,\\quad\\sum_i p_i=1",
+          "fallback": "The learner always predicts a probability distribution.",
+          "plain": "The learner always predicts a probability distribution.",
+          "relationship": "Divide by the positive sum when possible. Otherwise use the prior.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "At least two experts, prior π and comparator u on the simplex, T positive rounds and losses in [−L,L] with L positive.",
+            "assumptions": "A probability prior.",
+            "parameters": "One round with arbitrary bets.",
+            "guarantee": "The learner always predicts a probability distribution.",
+            "regret": "Cumulative loss difference against a fixed comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The local statement works for any bet vector."
+          }
+        },
+        {
+          "label": "(13.5) · The gain has the right sign",
+          "pages": "printed 219 / PDF 231",
+          "pdf_page": 231,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=231",
+          "math": "\\sum_i c_i x_i\\le0",
+          "fallback": "The accounts gain at most zero in total on this round.",
+          "plain": "The accounts gain at most zero in total on this round.",
+          "relationship": "The positive part cancels by normalization and each remaining product is nonpositive.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "At least two experts, prior π and comparator u on the simplex, T positive rounds and losses in [−L,L] with L positive.",
+            "assumptions": "A probability prior and L positive.",
+            "parameters": "Any one loss vector.",
+            "guarantee": "The accounts gain at most zero in total on this round.",
+            "regret": "Cumulative loss difference against a fixed comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The sign alone needs no loss bound. Bounded losses ensure the coins are admissible."
+          }
+        },
+        {
+          "label": "(13.6) · The wealth of one copy",
+          "pages": "printed 219 / PDF 231",
+          "pdf_page": 231,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=231",
+          "math": "\\pi_i e^{f(C_i)}\\le W_i",
+          "fallback": "Each account meets its exponential wealth floor.",
+          "plain": "Each account meets its exponential wealth floor.",
+          "relationship": "Check that all its coins have absolute value at most one before applying the scalar guarantee.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "At least two experts, prior π and comparator u on the simplex, T positive rounds and losses in [−L,L] with L positive.",
+            "assumptions": "Bounded losses and a floor for every positive balance and every admissible path.",
+            "parameters": "One expert at the chosen horizon.",
+            "guarantee": "Each account meets its exponential wealth floor.",
+            "regret": "Cumulative loss difference against a fixed comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "A zero balance gives equality with zero on both sides."
+          }
+        },
+        {
+          "label": "(13.7) · A unit exponential budget",
+          "pages": "printed 219 / PDF 231",
+          "pdf_page": 231,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=231",
+          "math": "\\sum_i\\pi_i e^{f(C_i)}\\le1",
+          "fallback": "The sum of the guaranteed floors is at most one.",
+          "plain": "The sum of the guaranteed floors is at most one.",
+          "relationship": "Sum over experts and exchange the sums over experts and rounds.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "At least two experts, prior π and comparator u on the simplex, T positive rounds and losses in [−L,L] with L positive.",
+            "assumptions": "The same loss and wealth assumptions.",
+            "parameters": "All accounts over the same T rounds.",
+            "guarantee": "The sum of the guaranteed floors is at most one.",
+            "regret": "Cumulative loss difference against a fixed comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The individual floors need not coincide with the final balances."
+          }
+        },
+        {
+          "label": "Theorem 13.14 · Regret against a distribution",
+          "pages": "printed 219 / PDF 231",
+          "pdf_page": 231,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=231",
+          "math": "\\begin{gathered}R_T(u)\\le 2LT,\\\\u\\ll\\pi\\implies R_T(u)\\le2Lh(D).\\end{gathered}",
+          "fallback": "Every comparator has a linear bound. A comparator supported by the prior also has the divergence bound.",
+          "plain": "Every comparator has a linear bound. A comparator supported by the prior also has the divergence bound.",
+          "relationship": "Combine the coin comparison with the exponential budget, the KL inequality and Jensen.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "At least two experts, prior π and comparator u on the simplex, T positive rounds and losses in [−L,L] with L positive.",
+            "assumptions": "A scalar wealth floor and a nondecreasing concave function h on the real line with z ≤ h(f(z)) for every z for the KL bound.",
+            "parameters": "The prior, the comparator and T rounds of bounded losses.",
+            "guarantee": "Every comparator has a linear bound. A comparator supported by the prior also has the divergence bound.",
+            "regret": "Cumulative loss difference against a fixed comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The real-valued comparison requires positive prior mass at every positive comparator coordinate."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Why clip the feedback?",
+        "intro": "Suppose two accounts bet 2 and −1. The loss vector is (−1,1) and L is one. This example isolates the one-round calculation.",
+        "steps": [
+          {
+            "title": "Normalize",
+            "detail": "Only the first account contributes. The learner takes its loss of −1.",
+            "math": "p=(1,0),\\quad r=(0,-2)",
+            "fallback": "The second expert lost two units more than the learner."
+          },
+          {
+            "title": "Try the unmodified gaps",
+            "detail": "If both gaps were divided by two, the second account would profit from its negative bet.",
+            "math": "2\\cdot 0+(-1)(-1)=1",
+            "fallback": "The accounts would gain one in total."
+          },
+          {
+            "title": "Clip the second gap",
+            "detail": "Both coins now vanish. This recovers the required sign of the total gain.",
+            "math": "c=(0,0),\\quad\\langle c,x\\rangle=0",
+            "fallback": "A negative bet cannot gain from a negative coin."
+          }
+        ],
+        "takeaway": "The clipping rule protects the joint budget while preserving an upper bound on each loss gap.",
+        "boundary": "The one-round sign holds for arbitrary bets. A regret guarantee also needs the scalar wealth floor for every admissible coin sequence."
+      },
+      "proof_bridge": {
+        "title": "From a budget to a comparator bound",
+        "summary": "The proof charges every loss difference to a coin. The exponential budget limits how much cumulative feedback the comparator can collect.",
+        "steps": [
+          {
+            "title": "Cancel the positive part",
+            "detail": "The weighted loss differences average to zero under p. Multiply by the positive stake total. The other terms have nonpositive sign.",
+            "math": "\\sum_i x_i c_i\\le 0",
+            "fallback": "This includes the fallback case with no positive bets."
+          },
+          {
+            "title": "Sum account guarantees",
+            "detail": "Write W for final wealth. Each positive initial balance earns its promised floor and a zero balance stays zero. Reverse the two finite sums of gains.",
+            "math": "\\sum_i\\pi_i e^{f(C_i)}\\le\\sum_i W_i\\le1",
+            "fallback": "All initial balances sum to one."
+          },
+          {
+            "title": "Pay for a change of distribution",
+            "detail": "For u positive on coordinate i, apply the exponential tangent to f(Cᵢ) minus the log ratio. Sum and use the unit budget. A zero comparator weight contributes zero on the left.",
+            "math": "\\sum_i u_i f(C_i)\\le D",
+            "fallback": "This uses positive prior mass wherever u is positive."
+          },
+          {
+            "title": "Use concavity",
+            "detail": "The clipped feedback dominates the gap divided by twice L. Apply the scalar majorant and Jensen, then use monotonicity.",
+            "math": "\\begin{gathered}R_T(u)\\le2L\\sum_i u_i C_i\\\\\\le2Lh\\!\\left(\\sum_i u_i f(C_i)\\right)\\le2Lh(D).\\end{gathered}",
+            "fallback": "Jensen is applied with the comparator weights."
+          }
+        ],
+        "boundary": "A finite KL comparison needs support inside the prior. The proof uses the scalar floor at the chosen horizon. It also gives 2LT for every comparator."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The prediction rule",
+          "pages": "printed p. 218 / PDF p. 230",
+          "pdf_page": 230,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=230"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Completing the proof and using KT",
+          "pages": "printed p. 220 / PDF p. 232",
+          "pdf_page": 232,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=232"
+        }
+      ]
+    },
+    {
+      "slug": "online-kt-advice",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 13.6, Algorithm 13.4 and the following estimate",
+        "pages": "printed p. 220 / PDF p. 232",
+        "pdf_page": 232,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=232"
+      },
+      "notation": [
+        {
+          "term": "π, u",
+          "meaning": "The starting distribution of wealth and the distribution used for comparison."
+        },
+        {
+          "term": "x, p",
+          "meaning": "An account bets x. The learner predicts a distribution p before seeing losses g."
+        },
+        {
+          "term": "c, C",
+          "meaning": "The signed feedback in one round and its cumulative sum for one expert."
+        },
+        {
+          "term": "R, D",
+          "meaning": "Learner loss minus comparator loss, and the KL divergence of u from π."
+        },
+        {
+          "term": "W, t",
+          "meaning": "Wealth before a round and the number of rounds already completed."
+        },
+        {
+          "term": "ε, k",
+          "meaning": "The requested fraction and its upward-rounded rank."
+        }
+      ],
+      "algorithm": {
+        "title": "Predict before updating the accounts",
+        "kind": "Online expert prediction",
+        "steps": [
+          {
+            "title": "Bet using past coins",
+            "detail": "Start each account at its prior weight with cumulative feedback zero. The denominator counts the upcoming round.",
+            "math": "x_i=\\frac{C_i W_i}{t+1}",
+            "fallback": "There are no bets in the first round."
+          },
+          {
+            "title": "Normalize the positive bets",
+            "detail": "When none is positive, predict the prior. Otherwise divide each positive part by their sum. Observe losses only after predicting.",
+            "math": "p_i=\\frac{[x_i]_+}{\\sum_j[x_j]_+}",
+            "fallback": "The fraction applies only with a positive denominator."
+          },
+          {
+            "title": "Update after seeing the losses",
+            "detail": "Compute the learner loss minus the expert loss. For a nonpositive bet replace negative gaps by zero. Divide by twice L to get the coin.",
+            "math": "\\begin{gathered}C_i\\gets C_i+c_i,\\\\ W_i\\gets W_i+c_ix_i.\\end{gathered}",
+            "fallback": "Neither the horizon nor the desired rank is an input."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineExperts.kt_bets",
+        "BanditRL.OnlineExperts.kt_pays",
+        "BanditRL.OnlineExperts.kt_advice_regret",
+        "BanditRL.OnlineExperts.kt_rank_results"
+      ],
+      "source_theorems": [
+        {
+          "label": "Algorithm 13.4 · Stake for one expert",
+          "pages": "printed 220 / PDF 232",
+          "pdf_page": 232,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=232",
+          "math": "x_{t,i}=\\frac{C_{t,i}}{t+1}W_{t,i}",
+          "fallback": "Each stake equals the cumulative feedback times current wealth divided by the upcoming round number.",
+          "plain": "Each stake equals the cumulative feedback times current wealth divided by the upcoming round number.",
+          "relationship": "Identify both the scalar bet and its wealth recurrence.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "At least two experts, prior π and comparator u on the simplex, T positive rounds and losses in [−L,L] with L positive.",
+            "assumptions": "The KT prediction rule with the sign convention described above.",
+            "parameters": "Every round and expert.",
+            "guarantee": "Each stake equals the cumulative feedback times current wealth divided by the upcoming round number.",
+            "regret": "Cumulative loss difference against a fixed comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This algebraic identity also holds at zero balance. The Lean time index starts at zero."
+          }
+        },
+        {
+          "label": "KT wealth in the expert reduction",
+          "pages": "printed 220 / PDF 232",
+          "pdf_page": 232,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=232",
+          "math": "\\begin{gathered} W_T\\ge a e^{f(C)},\\\\ f(z)=z^2/(2T)-\\tfrac12\\ln T-1.\\end{gathered}",
+          "fallback": "Each funded copy meets the exponential floor for all admissible coins.",
+          "plain": "Each funded copy meets the exponential floor for all admissible coins.",
+          "relationship": "Use the scalar KT wealth bound after identifying the two balances.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At least two experts, prior π and comparator u on the simplex, T positive rounds and losses in [−L,L] with L positive.",
+            "assumptions": "Positive balance and coins of magnitude at most one.",
+            "parameters": "One account and T positive rounds.",
+            "guarantee": "Each funded copy meets the exponential floor for all admissible coins.",
+            "regret": "Cumulative loss difference against a fixed comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "This adapter takes a positive initial balance. An unfunded copy is handled separately."
+          }
+        },
+        {
+          "label": "The estimate following Algorithm 13.4",
+          "pages": "printed 220 / PDF 232",
+          "pdf_page": 232,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=232",
+          "math": "R_T(u)\\le L\\sqrt{8T(D+\\tfrac12\\ln T+1)}",
+          "fallback": "The KT learner satisfies the displayed bound for every supported comparator and the linear bound for every comparator.",
+          "plain": "The KT learner satisfies the displayed bound for every supported comparator and the linear bound for every comparator.",
+          "relationship": "Apply the exponential budget to the second moment and bound the square of the mean.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "At least two experts, prior π and comparator u on the simplex, T positive rounds and losses in [−L,L] with L positive.",
+            "assumptions": "Bounded losses and positive prior mass wherever the comparator is positive for the displayed bound.",
+            "parameters": "Any probability prior and positive horizon.",
+            "guarantee": "The KT learner satisfies the displayed bound for every supported comparator and the linear bound for every comparator.",
+            "regret": "Cumulative loss difference against a fixed comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This argument avoids assuming global concavity of the square-root formula."
+          }
+        },
+        {
+          "label": "A consequence for the expert at rank k",
+          "pages": "printed 218 / PDF 230",
+          "pdf_page": 230,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=230",
+          "math": "\\begin{gathered}B=\\ln(1/\\epsilon)+\\tfrac12\\ln T+1,\\\\ R_T(\\epsilon)\\le L\\sqrt{8TB}.\\end{gathered}",
+          "fallback": "The learner controls regret to the expert at the rounded rank for every ordering of ties.",
+          "plain": "The learner controls regret to the expert at the rounded rank for every ordering of ties.",
+          "relationship": "Apply the comparator guarantee to the uniform prefix and use the ceiling inequality.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At least two experts, prior π and comparator u on the simplex, T positive rounds and losses in [−L,L] with L positive.",
+            "assumptions": "Uniform prior and bounded losses.",
+            "parameters": "Every fraction from 1/d to 1 inclusive.",
+            "guarantee": "The learner controls regret to the expert at the rounded rank for every ordering of ties.",
+            "regret": "Cumulative loss difference against a fixed comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "A derived corollary. The sharper prefix bound uses ln(d/k)."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Same losses, different starting wealth",
+        "intro": "Take L equal to one. The expert loss vector is (1,−1) on every round. Compare the learner with expert two.",
+        "steps": [
+          {
+            "title": "Leave expert two unfunded",
+            "detail": "Start with all wealth on expert one. A zero balance cannot place a positive bet. Every prediction remains on expert one.",
+            "math": "\\pi=(1,0),\\quad R_8=8(1-(-1))=16",
+            "fallback": "The comparator puts all mass outside the support of the prior."
+          },
+          {
+            "title": "Give each expert half",
+            "detail": "The learner initially loses zero. The second account gets a coin of one half, with its starting wealth unchanged. Its next stake is positive.",
+            "math": "x_{1,2}=\\frac{1/2}{2}\\cdot\\frac12=\\frac18",
+            "fallback": "The first account receives zero feedback."
+          },
+          {
+            "title": "Read the next prediction",
+            "detail": "Only expert two bets positively. Future gaps for that expert vanish and the first account stays inactive.",
+            "math": "p_1=(0,1),\\quad R_8=1",
+            "fallback": "The comparator now has divergence log two."
+          }
+        ],
+        "takeaway": "A zero prior entry matters only if the comparator assigns that expert positive mass. With the first prior, comparing to expert one is still legitimate.",
+        "boundary": "A real-valued implementation that returns zero for a logarithm at zero can hide a support violation. The usual KL divergence in the first comparison is infinite."
+      },
+      "proof_bridge": {
+        "title": "Use the second moment before taking a square root",
+        "summary": "With the KT wealth floor the exponent is quadratic. This makes a direct argument possible without extending a square root to a concave function on the whole real line.",
+        "steps": [
+          {
+            "title": "Match the scalar bettor",
+            "detail": "Feed negated past coins to the scalar prediction rule to cancel its loss convention. Its wealth recurrence agrees with the sum of gains.",
+            "math": "W_i=\\pi_i+\\sum_{s<t}c_{s,i}x_{s,i}",
+            "fallback": "Later entries can be filled with zero by causality."
+          },
+          {
+            "title": "Apply the unit budget",
+            "detail": "Use the KL inequality on the quadratic KT exponent, then collect the terms independent of the expert.",
+            "math": "\\sum_i u_i C_i^2\\le 2T(D+\\tfrac12\\ln T+1)",
+            "fallback": "Only supported comparators enter the finite bound."
+          },
+          {
+            "title": "Take the square root",
+            "detail": "Expand the nonnegative weighted variance. The mean coin controls regret after multiplying by twice L.",
+            "math": "\\left(\\sum_i u_i C_i\\right)^2\\le\\sum_i u_i C_i^2",
+            "fallback": "This recovers the constant in the textbook estimate."
+          },
+          {
+            "title": "Select a rank",
+            "detail": "Use the uniform prior and compare to a uniform distribution on the best k experts. Ties may be ordered either way.",
+            "math": "\\begin{gathered}k=\\lceil\\epsilon d\\rceil,\\\\ D=\\ln(d/k)\\le\\ln(1/\\epsilon).\\end{gathered}",
+            "fallback": "For four experts and 64 rounds at L equal to one, the regret against the second expert in sorted order is at most 51 instead of the crude 128."
+          }
+        ],
+        "boundary": "The rank corollary combines Remark 13.13 with the KT estimate. The textbook does not assign this combination a separate number."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Rank comparison in Remark 13.13",
+          "pages": "printed p. 218 / PDF p. 230",
+          "pdf_page": 230,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=230"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The exponential budget in Theorem 13.14",
+          "pages": "printed p. 219 / PDF p. 231",
+          "pdf_page": 231,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=231"
+        }
+      ]
     }
   ]
 }

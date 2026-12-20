@@ -10924,6 +10924,181 @@
         "BanditRL.OnlineExperts.prefix_KL",
         "BanditRL.OnlineExperts.ceil_log"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineExperts.advice_mem",
+      "title": "(13.3) and (13.4) · A valid prediction",
+      "chapter": "online-betting-reduction",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "The learner always predicts a probability distribution.",
+      "math": "p_i\\ge0,\\quad\\sum_i p_i=1",
+      "intuition": "Divide by the positive sum when possible. Otherwise use the prior.",
+      "why": "Turn the positive bets into probabilities. The resulting feedback keeps total wealth below its initial budget, so a wealth guarantee for each account controls regret.",
+      "position": "(13.3) and (13.4) · A valid prediction",
+      "proof_idea": "Divide by the positive sum when possible. Otherwise use the prior.",
+      "lean_notes": "The local statement works for any bet vector.",
+      "dependencies": [
+        "BanditRL.OnlineExperts.advice"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineExperts.round_budget",
+      "title": "(13.5) · The gain has the right sign",
+      "chapter": "online-betting-reduction",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The accounts gain at most zero in total on this round.",
+      "math": "\\sum_i c_i x_i\\le0",
+      "intuition": "The positive part cancels by normalization and each remaining product is nonpositive.",
+      "why": "Turn the positive bets into probabilities. The resulting feedback keeps total wealth below its initial budget, so a wealth guarantee for each account controls regret.",
+      "position": "(13.5) · The gain has the right sign",
+      "proof_idea": "The positive part cancels by normalization and each remaining product is nonpositive.",
+      "lean_notes": "The sign alone needs no loss bound. Bounded losses ensure the coins are admissible.",
+      "dependencies": [
+        "BanditRL.OnlineExperts.advice_mem",
+        "BanditRL.OnlineExperts.scale_advice"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineExperts.copy_pays",
+      "title": "(13.6) · The wealth of one copy",
+      "chapter": "online-betting-reduction",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "Each account meets its exponential wealth floor.",
+      "math": "\\pi_i e^{f(C_i)}\\le W_i",
+      "intuition": "Check that all its coins have absolute value at most one before applying the scalar guarantee.",
+      "why": "Turn the positive bets into probabilities. The resulting feedback keeps total wealth below its initial budget, so a wealth guarantee for each account controls regret.",
+      "position": "(13.6) · The wealth of one copy",
+      "proof_idea": "Check that all its coins have absolute value at most one before applying the scalar guarantee.",
+      "lean_notes": "A zero balance gives equality with zero on both sides.",
+      "dependencies": [
+        "BanditRL.OnlineExperts.outcome_bounds",
+        "BanditRL.OnlineExperts.update_coins"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineExperts.total_budget",
+      "title": "(13.7) · A unit exponential budget",
+      "chapter": "online-betting-reduction",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "closest-source",
+      "plain": "The sum of the guaranteed floors is at most one.",
+      "math": "\\sum_i\\pi_i e^{f(C_i)}\\le1",
+      "intuition": "Sum over experts and exchange the sums over experts and rounds.",
+      "why": "Turn the positive bets into probabilities. The resulting feedback keeps total wealth below its initial budget, so a wealth guarantee for each account controls regret.",
+      "position": "(13.7) · A unit exponential budget",
+      "proof_idea": "Sum over experts and exchange the sums over experts and rounds.",
+      "lean_notes": "The individual floors need not coincide with the final balances.",
+      "dependencies": [
+        "BanditRL.OnlineExperts.round_budget",
+        "BanditRL.OnlineExperts.copy_pays"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineExperts.expert_bound",
+      "title": "Theorem 13.14 · Regret against a distribution",
+      "chapter": "online-betting-reduction",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "closest-source",
+      "plain": "Every comparator has a linear bound. A comparator supported by the prior also has the divergence bound.",
+      "math": "\\begin{gathered}R_T(u)\\le 2LT,\\\\u\\ll\\pi\\implies R_T(u)\\le2Lh(D).\\end{gathered}",
+      "intuition": "Combine the coin comparison with the exponential budget, the KL inequality and Jensen.",
+      "why": "Turn the positive bets into probabilities. The resulting feedback keeps total wealth below its initial budget, so a wealth guarantee for each account controls regret.",
+      "position": "Theorem 13.14 · Regret against a distribution",
+      "proof_idea": "Combine the coin comparison with the exponential budget, the KL inequality and Jensen.",
+      "lean_notes": "The real-valued comparison requires positive prior mass at every positive comparator coordinate.",
+      "dependencies": [
+        "BanditRL.OnlineExperts.regret_coins",
+        "BanditRL.OnlineExperts.budget_map",
+        "BanditRL.OnlineExperts.total_budget"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineExperts.kt_bets",
+      "title": "Algorithm 13.4 · Stake for one expert",
+      "chapter": "online-kt-advice",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "Each stake equals the cumulative feedback times current wealth divided by the upcoming round number.",
+      "math": "x_{t,i}=\\frac{C_{t,i}}{t+1}W_{t,i}",
+      "intuition": "Identify both the scalar bet and its wealth recurrence.",
+      "why": "The prior determines which accounts can bet. Follow two experts through the first update, check the support of a comparator and turn the resulting bound into a guarantee for a rank.",
+      "position": "Algorithm 13.4 · Stake for one expert",
+      "proof_idea": "Identify both the scalar bet and its wealth recurrence.",
+      "lean_notes": "This algebraic identity also holds at zero balance. The Lean time index starts at zero.",
+      "dependencies": [
+        "BanditRL.OnlineExperts.kt_stake",
+        "BanditRL.OnlineExperts.kt_bank"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineExperts.kt_pays",
+      "title": "KT wealth in the expert reduction",
+      "chapter": "online-kt-advice",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Each funded copy meets the exponential floor for all admissible coins.",
+      "math": "\\begin{gathered} W_T\\ge a e^{f(C)},\\\\ f(z)=z^2/(2T)-\\tfrac12\\ln T-1.\\end{gathered}",
+      "intuition": "Use the scalar KT wealth bound after identifying the two balances.",
+      "why": "The prior determines which accounts can bet. Follow two experts through the first update, check the support of a comparator and turn the resulting bound into a guarantee for a rank.",
+      "position": "KT wealth in the expert reduction",
+      "proof_idea": "Use the scalar KT wealth bound after identifying the two balances.",
+      "lean_notes": "This adapter takes a positive initial balance. An unfunded copy is handled separately.",
+      "dependencies": [
+        "BanditRL.OnlineExperts.kt_bank",
+        "BanditRL.OnlineKT.ktWealth_two_step"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineExperts.kt_advice_regret",
+      "title": "The estimate following Algorithm 13.4",
+      "chapter": "online-kt-advice",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "The KT learner satisfies the displayed bound for every supported comparator and the linear bound for every comparator.",
+      "math": "R_T(u)\\le L\\sqrt{8T(D+\\tfrac12\\ln T+1)}",
+      "intuition": "Apply the exponential budget to the second moment and bound the square of the mean.",
+      "why": "The prior determines which accounts can bet. Follow two experts through the first update, check the support of a comparator and turn the resulting bound into a guarantee for a rank.",
+      "position": "The estimate following Algorithm 13.4",
+      "proof_idea": "Apply the exponential budget to the second moment and bound the square of the mean.",
+      "lean_notes": "This argument avoids assuming global concavity of the square-root formula.",
+      "dependencies": [
+        "BanditRL.OnlineExperts.kt_pays",
+        "BanditRL.OnlineExperts.total_budget",
+        "BanditRL.OnlineExperts.root_bound",
+        "BanditRL.OnlineExperts.regret_coins"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineExperts.kt_rank_results",
+      "title": "A consequence for the expert at rank k",
+      "chapter": "online-kt-advice",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The learner controls regret to the expert at the rounded rank for every ordering of ties.",
+      "math": "\\begin{gathered}B=\\ln(1/\\epsilon)+\\tfrac12\\ln T+1,\\\\ R_T(\\epsilon)\\le L\\sqrt{8TB}.\\end{gathered}",
+      "intuition": "Apply the comparator guarantee to the uniform prefix and use the ceiling inequality.",
+      "why": "The prior determines which accounts can bet. Follow two experts through the first update, check the support of a comparator and turn the resulting bound into a guarantee for a rank.",
+      "position": "A consequence for the expert at rank k",
+      "proof_idea": "Apply the comparator guarantee to the uniform prefix and use the ceiling inequality.",
+      "lean_notes": "A derived corollary. The sharper prefix bound uses ln(d/k).",
+      "dependencies": [
+        "BanditRL.OnlineExperts.kt_advice_regret",
+        "BanditRL.OnlineExperts.quantile_transfer",
+        "BanditRL.OnlineExperts.valid_rank",
+        "BanditRL.OnlineExperts.uniform_mem"
+      ]
     }
   ]
 }

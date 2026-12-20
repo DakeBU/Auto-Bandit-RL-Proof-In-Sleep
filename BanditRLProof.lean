@@ -833,3 +833,5 @@ import BanditRLProof.RL.PlanningFlow
 import BanditRLProof.RL.PlanningDual
 import BanditRLProof.RL.StageDates
 import BanditRLProof.OnlineQuantile
+import BanditRLProof.OnlineBettingReduction
+import BanditRLProof.OnlineKTAdvice
