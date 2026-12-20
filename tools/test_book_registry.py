@@ -213,6 +213,22 @@ class BookRegistryTests(unittest.TestCase):
                 self.assertEqual(["teaching:" + slug], nodes[key]["chapters"])
                 self.assertEqual(["online-learning" if online else "reinforcement-learning"], nodes[key]["books"])
 
+    def test_flow_and_dual_have_unique_rl_homes(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-planning-flow", ("startMass", "start_series", "start_flow", "average_flow",
+                                  "flow_identify", "poly_iff")),
+            ("rl-planning-dual", ("bestTable", "gap_identity", "dual_optimum",
+                                  "recover_random", "recover_max", "recover_optimal")),
+        ):
+            for name in names:
+                key = "declaration:BanditRLProof.DiscountedRL." + name
+                self.assertIn(key, by_id["teaching:" + slug])
+                self.assertEqual(["teaching:" + slug], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
     def test_stationary_rl_preserves_shared_finite_horizon_membership(self):
         registry = self.registry()
         nodes = membership_index(registry)

@@ -829,3 +829,5 @@ import BanditRLProof.RL.PlanningImprovement
 import BanditRLProof.RL.PlanningStop
 import BanditRLProof.RL.PlanningPrimal
 import BanditRLProof.OnlineMixed
+import BanditRLProof.RL.PlanningFlow
+import BanditRLProof.RL.PlanningDual

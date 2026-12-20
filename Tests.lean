@@ -215,3 +215,6 @@ import Tests.PlanningImprovement
 import Tests.PlanningStop
 import Tests.PlanningPrimal
 import Tests.OnlineMixed
+import Tests.PlanningFlow
+import Tests.PlanningDual
+import Tests.PlanningRoute

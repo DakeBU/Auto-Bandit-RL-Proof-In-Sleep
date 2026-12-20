@@ -13355,6 +13355,428 @@
           "url": "https://arxiv.org/pdf/1912.13213v10#page=228"
         }
       ]
+    },
+    {
+      "slug": "rl-planning-flow",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section 1.3.4, equations (1.9)–(1.11) and Proposition 1.15",
+        "pages": "printed pp. 16–17 / PDF pp. 28–29",
+        "pdf_page": 28,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=28"
+      },
+      "notation": [
+        {
+          "term": "x = (s,a)",
+          "meaning": "A state and the action taken there. X₀ includes the action drawn at the initial state."
+        },
+        {
+          "term": "d, m",
+          "meaning": "The normalized discounted mass of a pair and the sum of that mass over actions at a state."
+        },
+        {
+          "term": "P, μ, γ",
+          "meaning": "Transition probabilities, an initial state distribution and a discount from zero inclusive to one exclusive."
+        },
+        {
+          "term": "I(y)",
+          "meaning": "Incoming mass at y, obtained by routing each table entry through its transition row."
+        }
+      ],
+      "algorithm": {
+        "title": "Read a policy from a candidate table",
+        "kind": "Discounted planning with a known model",
+        "steps": [
+          {
+            "title": "Check each entry",
+            "detail": "Reject negative entries. Sum the actions to obtain the state masses.",
+            "math": "m(s)=\\sum_a d(s,a)",
+            "fallback": "A zero row sum forces every entry in that row to vanish."
+          },
+          {
+            "title": "Follow the transitions",
+            "detail": "The first visit comes from the initial distribution. Every later visit follows one transition.",
+            "math": "\\begin{gathered} I(y)=\\sum_x P(y\\mid x)d(x),\\\\ m(y)=(1-\\gamma)\\mu(y)+\\gamma I(y).\\end{gathered}",
+            "fallback": "Require this equality for every state."
+          },
+          {
+            "title": "Normalize positive rows",
+            "detail": "At an empty row choose any probability distribution, for instance a point mass.",
+            "math": "\\pi(a\\mid s)=d(s,a)/m(s)\\quad(m(s)>0)",
+            "fallback": "The resulting stationary policy reproduces all entries."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.DiscountedRL.start_series",
+        "BanditRLProof.DiscountedRL.start_flow",
+        "BanditRLProof.DiscountedRL.average_flow",
+        "BanditRLProof.DiscountedRL.poly_iff"
+      ],
+      "source_theorems": [
+        {
+          "label": "(1.9) · Discounted pair mass",
+          "pages": "printed 16 / PDF 28",
+          "pdf_page": 28,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=28",
+          "math": "d^\\pi_s(x)=(1-\\gamma)\\sum_{t\\ge0}\\gamma^t\\Pr_s^\\pi(X_t=x)",
+          "fallback": "Starting at s, normalized discounted visits to x equal the scaled return of the indicator reward at x.",
+          "plain": "Starting at s, normalized discounted visits to x equal the scaled return of the indicator reward at x.",
+          "relationship": "Expand the expected discounted return and integrate the singleton indicator.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Known finite model with a nonempty action set, probability transitions, rewards between zero and one and discount in [0,1).",
+            "assumptions": "Stationary randomized policy and a fixed initial state.",
+            "parameters": "Any pair and discount in [0,1).",
+            "guarantee": "Starting at s, normalized discounted visits to x equal the scaled return of the indicator reward at x.",
+            "evaluation": "Discounted value from a state or a specified pair."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Finite tables",
+            "boundary": "The action at time zero is sampled from the policy."
+          }
+        },
+        {
+          "label": "(1.10) · Fixed start",
+          "pages": "printed 16 / PDF 28",
+          "pdf_page": 28,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=28",
+          "math": "m(y)=(1-\\gamma){\\bf1}_{y=s}+\\gamma I(y)",
+          "fallback": "The state mass equals the initial contribution plus discounted incoming mass.",
+          "plain": "The state mass equals the initial contribution plus discounted incoming mass.",
+          "relationship": "Shift the path by one time step and test with the indicator of state y.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Known finite model with a nonempty action set, probability transitions, rewards between zero and one and discount in [0,1).",
+            "assumptions": "One fixed initial state.",
+            "parameters": "Every state y.",
+            "guarantee": "The state mass equals the initial contribution plus discounted incoming mass.",
+            "evaluation": "Discounted value from a state or a specified pair."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Finite tables",
+            "boundary": "This is the fixed-start balance."
+          }
+        },
+        {
+          "label": "(1.11) · Initial distribution and return",
+          "pages": "printed 17 / PDF 29",
+          "pdf_page": 29,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=29",
+          "math": "\\begin{gathered}m=(1-\\gamma)\\mu+\\gamma I,\\\\V^\\pi(\\mu)=\\langle d^\\pi_\\mu,r\\rangle/(1-\\gamma).\\end{gathered}",
+          "fallback": "Averaging over the initial law gives a nonnegative feasible table of unit mass. Its reward sum gives the normalized return.",
+          "plain": "Averaging over the initial law gives a nonnegative feasible table of unit mass. Its reward sum gives the normalized return.",
+          "relationship": "Average the fixed-start balances and interchange two finite sums.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Known finite model with a nonempty action set, probability transitions, rewards between zero and one and discount in [0,1).",
+            "assumptions": "Any initial probability law. The return clause uses rewards in [0,1].",
+            "parameters": "Any stationary randomized policy.",
+            "guarantee": "Averaging over the initial law gives a nonnegative feasible table of unit mass. Its reward sum gives the normalized return.",
+            "evaluation": "Discounted value from a state or a specified pair."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Finite tables",
+            "boundary": "The return formula follows the proposition in the book."
+          }
+        },
+        {
+          "label": "Proposition 1.15 · Realizability",
+          "pages": "printed 17 / PDF 29",
+          "pdf_page": 29,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=29",
+          "math": "d\\in K_\\mu\\iff\\exists\\pi,\\ d^\\pi_\\mu=d",
+          "fallback": "A table satisfies nonnegativity and all balance equations exactly when a stationary randomized policy produces it.",
+          "plain": "A table satisfies nonnegativity and all balance equations exactly when a stationary randomized policy produces it.",
+          "relationship": "Factor each row into its mass and a probability law. Test with every indicator reward to identify the resulting path law on discounted visits.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Known finite model with a nonempty action set, probability transitions, rewards between zero and one and discount in [0,1).",
+            "assumptions": "Any initial probability law.",
+            "parameters": "Any real table d.",
+            "guarantee": "A table satisfies nonnegativity and all balance equations exactly when a stationary randomized policy produces it.",
+            "evaluation": "Discounted value from a state or a specified pair."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Finite tables",
+            "boundary": "Empty rows allow arbitrary actions. A policy realizing the table need not be unique."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A unit mass that cannot stay put",
+        "intro": "Start in state 0. Each action moves to the state with the same number as the action. The discount is one half. List entries by state first, then action.",
+        "steps": [
+          {
+            "title": "Try a single occupied pair",
+            "detail": "The candidate always places the agent at state 0 taking action 1.",
+            "math": "d=(0,1,0,0)",
+            "fallback": "The four entries add up to one."
+          },
+          {
+            "title": "Check state 1",
+            "detail": "The table sends all mass to state 1 on the next step but allocates it no visits.",
+            "math": "m(1)=0\\ne 0+\\tfrac12 I(1)=\\tfrac12",
+            "fallback": "The balance equation fails."
+          },
+          {
+            "title": "Keep the action, follow the path",
+            "detail": "Choose action 1 at both states. Only the first visit is at state 0.",
+            "math": "d=(0,\\tfrac12,0,\\tfrac12)",
+            "fallback": "Both state equations hold."
+          }
+        ],
+        "takeaway": "The initial visit and the discounted tail each receive half the mass in this example.",
+        "boundary": "On two disconnected self-loops started at the first state, changing the action at the other state leaves the entire table unchanged."
+      },
+      "proof_bridge": {
+        "title": "Why the row construction gives exactly the requested table",
+        "summary": "Use an indicator reward to measure one cell of the path. The same argument works for every cell.",
+        "steps": [
+          {
+            "title": "Move from a path to a table",
+            "detail": "Sum the discounted indicators. Finite summation against a reward can be exchanged with the convergent series. Constant reward one proves unit mass.",
+            "math": "\\langle d^\\pi_\\mu,r\\rangle=(1-\\gamma)V^\\pi(\\mu)",
+            "fallback": "The expected return is a weighted sum of cell masses."
+          },
+          {
+            "title": "Test balance against the recovered value",
+            "detail": "Multiply the balance at each state by its policy value and sum. Write Pv for the conditional expectation at each pair.",
+            "math": "\\begin{gathered}\\langle m,v\\rangle=(1-\\gamma)\\mu^\\top v\\\\{}+\\gamma\\langle d,Pv\\rangle.\\end{gathered}",
+            "fallback": "The recovered action probabilities reproduce the factors d(s,a) in each row."
+          },
+          {
+            "title": "Cancel future values",
+            "detail": "Bellman consistency gives a second expression for the left side. After cancellation use one indicator reward per cell.",
+            "math": "\\langle d,r\\rangle=(1-\\gamma)\\mu^\\top V^\\pi",
+            "fallback": "Equality for each indicator identifies the two tables pointwise."
+          }
+        ],
+        "boundary": "The proof uses finite sums and a probability mass function on each positive row. It needs no matrix inverse or full-support assumption."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The state-action polytope and the dual LP",
+          "pages": "printed p. 17 / PDF p. 29",
+          "pdf_page": 29,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=29"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Stationary evaluation",
+          "pages": "printed p. 6 / PDF p. 18",
+          "pdf_page": 18,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=18"
+        }
+      ]
+    },
+    {
+      "slug": "rl-planning-dual",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section 1.3.4, the dual LP and policy recovery",
+        "pages": "printed p. 17 / PDF p. 29",
+        "pdf_page": 29,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=29"
+      },
+      "notation": [
+        {
+          "term": "K, d",
+          "meaning": "K is the feasible set of normalized occupancy tables for the initial law μ. The row sum of d at s is m(s)."
+        },
+        {
+          "term": "v, C, J",
+          "meaning": "C(v) averages a proposed value over μ. J(d) divides the table reward by one minus the discount."
+        },
+        {
+          "term": "Δ(x)",
+          "meaning": "Slack at the pair x after subtracting its reward and discounted continuation from the proposed value."
+        },
+        {
+          "term": "V★, Q★",
+          "meaning": "Best returns over history-dependent policies from a state or from a forced first pair."
+        }
+      ],
+      "algorithm": {
+        "title": "Check a pair of certificates",
+        "kind": "Discounted planning with a known model",
+        "steps": [
+          {
+            "title": "Check the value vector",
+            "detail": "Every state must cover the return of each one-step choice followed by v.",
+            "math": "\\Delta(s,a)=v(s)-r(s,a)-\\gamma P_{s,a}v",
+            "fallback": "A feasible vector has no negative slack."
+          },
+          {
+            "title": "Check the occupancy table",
+            "detail": "Require nonnegativity and state balance. Compute the discounted return using the normalized mass.",
+            "math": "J(d)=\\langle d,r\\rangle/(1-\\gamma)",
+            "fallback": "Every feasible table has a stationary realization."
+          },
+          {
+            "title": "Compare the two objectives",
+            "detail": "Only positive entries can contribute to the difference. If each of them uses a tight constraint, both objectives are optimal.",
+            "math": "C(v)-J(d)=\\langle d,\\Delta\\rangle/(1-\\gamma)",
+            "fallback": "The multiplier of a primal constraint is the corresponding mass divided by one minus the discount."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.DiscountedRL.gap_identity",
+        "BanditRLProof.DiscountedRL.dual_optimum",
+        "BanditRLProof.DiscountedRL.recover_optimal"
+      ],
+      "source_theorems": [
+        {
+          "label": "The exact objective difference",
+          "pages": "printed 17 / PDF 29",
+          "pdf_page": 29,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=29",
+          "math": "(1-\\gamma)(C(v)-J(d))=\\langle d,\\Delta\\rangle",
+          "fallback": "The weighted slack gives the difference for any value vector and any feasible table.",
+          "plain": "The weighted slack gives the difference for any value vector and any feasible table.",
+          "relationship": "Test the state balances with v and collect the reward terms.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Known finite model with a nonempty action set, probability transitions, rewards between zero and one and discount in [0,1).",
+            "assumptions": "The table satisfies state balance and nonnegativity.",
+            "parameters": "Any real vector v.",
+            "guarantee": "The weighted slack gives the difference for any value vector and any feasible table.",
+            "evaluation": "Discounted value from a state or a specified pair."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "This additional equality requires primal feasibility only to conclude that the gap is nonnegative."
+          }
+        },
+        {
+          "label": "An attained maximum",
+          "pages": "printed 17 / PDF 29",
+          "pdf_page": 29,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=29",
+          "math": "\\max_{d\\in K_\\mu}J(d)=\\mu^\\top V^\\star",
+          "fallback": "The largest table return equals the minimum primal cost. A stationary optimal policy attains it.",
+          "plain": "The largest table return equals the minimum primal cost. A stationary optimal policy attains it.",
+          "relationship": "Use the least primal vector for an upper bound. Apply the return formula to an optimal deterministic policy to reach that bound.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Known finite model with a nonempty action set, probability transitions, rewards between zero and one and discount in [0,1).",
+            "assumptions": "Any initial probability law.",
+            "parameters": "Rewards in [0,1].",
+            "guarantee": "The largest table return equals the minimum primal cost. A stationary optimal policy attains it.",
+            "evaluation": "Discounted value from a state or a specified pair."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Finite tables",
+            "boundary": "The primal minimum is established in the preceding primal LP result."
+          }
+        },
+        {
+          "label": "Two ways to recover an optimal policy",
+          "pages": "printed 17 / PDF 29",
+          "pdf_page": 29,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=29",
+          "math": "\\begin{gathered}\\pi(a\\mid s)=d(s,a)/m(s),\\\\ f(s)\\in\\arg\\max_a d(s,a).\\end{gathered}",
+          "fallback": "Normalizing an optimal table reproduces it. Choosing a largest action at each state also gives optimal state and action values.",
+          "plain": "Normalizing an optimal table reproduces it. Choosing a largest action at each state also gives optimal state and action values.",
+          "relationship": "Combine the weighted slack identity with positive row sums. A deterministic optimizer has all its mass on its chosen actions.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Known finite model with a nonempty action set, probability transitions, rewards between zero and one and discount in [0,1).",
+            "assumptions": "Full support of the initial law.",
+            "parameters": "Every optimal table and every maximizing choice.",
+            "guarantee": "Normalizing an optimal table reproduces it. Choosing a largest action at each state also gives optimal state and action values.",
+            "evaluation": "Discounted value from a state or a specified pair."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Finite tables",
+            "boundary": "Any maximizing tie works. Uniqueness of the optimal table guarantees that the deterministic and normalized choices agree."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A smaller first reward pays off",
+        "intro": "Start at state 0 and discount by one half. Action j moves to state j. The two reward rows are (1/2, 1/4) and (0, 1). Order entries by state and then action.",
+        "steps": [
+          {
+            "title": "Check an upper bound",
+            "detail": "Use the value vector (5/4, 2). Each of the four slacks is nonnegative.",
+            "math": "\\Delta=(1/8,0,11/8,0)",
+            "fallback": "Starting in state 0 gives an upper bound of 5/4."
+          },
+          {
+            "title": "Stay at 0",
+            "detail": "Always take action 0. All mass lands on the first pair. Its positive slack leaves room for improvement.",
+            "math": "J(1,0,0,0)=1",
+            "fallback": "The discounted gap equals twice the first slack."
+          },
+          {
+            "title": "Switch to action 1",
+            "detail": "The first step earns 1/4. Every later step earns 1. Both occupied pairs have zero slack.",
+            "math": "J(0,1/2,0,1/2)=5/4",
+            "fallback": "The gain is 1/4 and no policy can improve it."
+          }
+        ],
+        "takeaway": "A matching upper bound certifies optimality against even history-dependent policies.",
+        "boundary": "The start is concentrated at one state. This example certifies that starting value without using the full-support recovery theorem."
+      },
+      "proof_bridge": {
+        "title": "What the optimal table determines",
+        "summary": "A deterministic optimal policy attains the upper bound. For recovery, suppose the initial law assigns positive probability to every state.",
+        "steps": [
+          {
+            "title": "Recover the randomized policy",
+            "detail": "Balance makes every row sum positive. Normalization realizes the table. A loss at any one state would strictly decrease the weighted return.",
+            "math": "m(s)\\ge(1-\\gamma)\\mu(s)>0",
+            "fallback": "Its state values are optimal everywhere. Bellman consistency gives optimal action values even for forced first actions."
+          },
+          {
+            "title": "Choose a largest entry",
+            "detail": "All occupied pairs have zero slack at the optimal value. Every maximum entry of a positive row is occupied.",
+            "math": "d(s,a)>0\\ \\Longrightarrow\\ Q^\\star(s,a)=V^\\star(s)",
+            "fallback": "Any choice among ties is optimal."
+          },
+          {
+            "title": "Check for uniqueness",
+            "detail": "If the maximizing table is unique, the deterministic optimal policy must realize it too. Its row puts all mass on the selected action.",
+            "math": "d(s,a)=m(s){\\bf1}_{a=f(s)}",
+            "fallback": "Without uniqueness, two equally good actions may split a row and either choice can change the table."
+          }
+        ],
+        "boundary": "Full support is used for recovery at every state. Dual attainment itself holds for arbitrary initial probabilities."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The primal LP and occupancy definitions",
+          "pages": "printed p. 16 / PDF p. 28",
+          "pdf_page": 28,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=28"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Optimal policies and action values",
+          "pages": "printed p. 6 / PDF p. 18",
+          "pdf_page": 18,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=18"
+        }
+      ]
     }
   ]
 }

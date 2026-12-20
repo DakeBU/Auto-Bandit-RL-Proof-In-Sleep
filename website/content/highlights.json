@@ -10659,6 +10659,142 @@
       "dependencies": [
         "BanditRL.OnlineMixed.component_rates"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.start_series",
+      "title": "(1.9) · Discounted pair mass",
+      "chapter": "rl-planning-flow",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "Starting at s, normalized discounted visits to x equal the scaled return of the indicator reward at x.",
+      "math": "d^\\pi_s(x)=(1-\\gamma)\\sum_{t\\ge0}\\gamma^t\\Pr_s^\\pi(X_t=x)",
+      "intuition": "Expand the expected discounted return and integrate the singleton indicator.",
+      "why": "A table of nonnegative numbers with unit sum can still describe impossible movements. Check the incoming mass of every state before reading a policy from the rows.",
+      "position": "(1.9) · Discounted pair mass",
+      "proof_idea": "Expand the expected discounted return and integrate the singleton indicator.",
+      "lean_notes": "The action at time zero is sampled from the policy.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.expected_hasSum"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.start_flow",
+      "title": "(1.10) · Fixed start",
+      "chapter": "rl-planning-flow",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The state mass equals the initial contribution plus discounted incoming mass.",
+      "math": "m(y)=(1-\\gamma){\\bf1}_{y=s}+\\gamma I(y)",
+      "intuition": "Shift the path by one time step and test with the indicator of state y.",
+      "why": "A table of nonnegative numbers with unit sum can still describe impossible movements. Check the incoming mass of every state before reading a policy from the rows.",
+      "position": "(1.10) · Fixed start",
+      "proof_idea": "Shift the path by one time step and test with the indicator of state y.",
+      "lean_notes": "This is the fixed-start balance.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.start_moment",
+        "BanditRLProof.DiscountedRL.state_test"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.average_flow",
+      "title": "(1.11) · Initial distribution and return",
+      "chapter": "rl-planning-flow",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "Averaging over the initial law gives a nonnegative feasible table of unit mass. Its reward sum gives the normalized return.",
+      "math": "\\begin{gathered}m=(1-\\gamma)\\mu+\\gamma I,\\\\V^\\pi(\\mu)=\\langle d^\\pi_\\mu,r\\rangle/(1-\\gamma).\\end{gathered}",
+      "intuition": "Average the fixed-start balances and interchange two finite sums.",
+      "why": "A table of nonnegative numbers with unit sum can still describe impossible movements. Check the incoming mass of every state before reading a policy from the rows.",
+      "position": "(1.11) · Initial distribution and return",
+      "proof_idea": "Average the fixed-start balances and interchange two finite sums.",
+      "lean_notes": "The return formula follows the proposition in the book.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.start_flow",
+        "BanditRLProof.DiscountedRL.start_unit",
+        "BanditRLProof.DiscountedRL.start_moment"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.poly_iff",
+      "title": "Proposition 1.15 · Realizability",
+      "chapter": "rl-planning-flow",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "closest-source",
+      "plain": "A table satisfies nonnegativity and all balance equations exactly when a stationary randomized policy produces it.",
+      "math": "d\\in K_\\mu\\iff\\exists\\pi,\\ d^\\pi_\\mu=d",
+      "intuition": "Factor each row into its mass and a probability law. Test with every indicator reward to identify the resulting path law on discounted visits.",
+      "why": "A table of nonnegative numbers with unit sum can still describe impossible movements. Check the incoming mass of every state before reading a policy from the rows.",
+      "position": "Proposition 1.15 · Realizability",
+      "proof_idea": "Factor each row into its mass and a probability law. Test with every indicator reward to identify the resulting path law on discounted visits.",
+      "lean_notes": "Empty rows allow arbitrary actions. A policy realizing the table need not be unique.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.disintegrate_table",
+        "BanditRLProof.DiscountedRL.flow_identify",
+        "BanditRLProof.DiscountedRL.average_flow"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.gap_identity",
+      "title": "The exact objective difference",
+      "chapter": "rl-planning-dual",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The weighted slack gives the difference for any value vector and any feasible table.",
+      "math": "(1-\\gamma)(C(v)-J(d))=\\langle d,\\Delta\\rangle",
+      "intuition": "Test the state balances with v and collect the reward terms.",
+      "why": "A candidate value vector bounds the achievable reward. A feasible occupancy table tells us how much of the bound a policy can attain.",
+      "position": "The exact objective difference",
+      "proof_idea": "Test the state balances with v and collect the reward terms.",
+      "lean_notes": "This additional equality requires primal feasibility only to conclude that the gap is nonnegative.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.flow_weight"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.dual_optimum",
+      "title": "An attained maximum",
+      "chapter": "rl-planning-dual",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The largest table return equals the minimum primal cost. A stationary optimal policy attains it.",
+      "math": "\\max_{d\\in K_\\mu}J(d)=\\mu^\\top V^\\star",
+      "intuition": "Use the least primal vector for an upper bound. Apply the return formula to an optimal deterministic policy to reach that bound.",
+      "why": "A candidate value vector bounds the achievable reward. A feasible occupancy table tells us how much of the bound a policy can attain.",
+      "position": "An attained maximum",
+      "proof_idea": "Use the least primal vector for an upper bound. Apply the return formula to an optimal deterministic policy to reach that bound.",
+      "lean_notes": "The primal minimum is established in the preceding primal LP result.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.dual_bound",
+        "BanditRLProof.DiscountedRL.average_flow",
+        "BanditRLProof.DiscountedRL.bounded_criterion"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.recover_optimal",
+      "title": "Two ways to recover an optimal policy",
+      "chapter": "rl-planning-dual",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "Normalizing an optimal table reproduces it. Choosing a largest action at each state also gives optimal state and action values.",
+      "math": "\\begin{gathered}\\pi(a\\mid s)=d(s,a)/m(s),\\\\ f(s)\\in\\arg\\max_a d(s,a).\\end{gathered}",
+      "intuition": "Combine the weighted slack identity with positive row sums. A deterministic optimizer has all its mass on its chosen actions.",
+      "why": "A candidate value vector bounds the achievable reward. A feasible occupancy table tells us how much of the bound a policy can attain.",
+      "position": "Two ways to recover an optimal policy",
+      "proof_idea": "Combine the weighted slack identity with positive row sums. A deterministic optimizer has all its mass on its chosen actions.",
+      "lean_notes": "Any maximizing tie works. Uniqueness of the optimal table guarantees that the deterministic and normalized choices agree.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.recover_random",
+        "BanditRLProof.DiscountedRL.recover_max",
+        "BanditRLProof.DiscountedRL.deterministic_rows",
+        "BanditRLProof.DiscountedRL.action_lift"
+      ]
     }
   ]
 }
