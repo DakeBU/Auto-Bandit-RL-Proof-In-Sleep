@@ -207,3 +207,4 @@ import Tests.OnlineGammaPropertiesCanary
 import Tests.OnlineConvexSimplexMaximumCanary
 import Tests.ConfidenceIntervalsCanary
 import Tests.DiscountedRL
+import Tests.DiscountedOptimality

@@ -137,6 +137,19 @@ class BookRegistryTests(unittest.TestCase):
         self.assertEqual("planned", books["conformal-prediction"]["status"])
         self.assertEqual("source-mapped", books["reinforcement-learning"]["status"])
 
+    def test_discounted_optimality_and_counterexample_share_the_rl_route(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        optimal = by_id["teaching:rl-optimality"]
+        self.assertTrue(optimal.isdisjoint(by_id["teaching:finite-horizon-rl"]))
+        self.assertTrue(optimal.isdisjoint(by_id["teaching:rl-stationary"]))
+        for name in ("historyV", "historyQ", "candidate_exists", "simultaneous",
+                     "discounted_compare", "ShiftExample.witness", "bounded_criterion"):
+            key = "declaration:BanditRLProof.DiscountedRL." + name
+            self.assertIn(key, optimal)
+            self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
     def test_stationary_rl_preserves_shared_finite_horizon_membership(self):
         registry = self.registry()
         nodes = membership_index(registry)

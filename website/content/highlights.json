@@ -10139,6 +10139,82 @@
         "BanditRL.OnlineMagnitudeDirection.split_regret",
         "BanditRL.OnlineMagnitudeDirection.finite_supports"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.discounted_compare",
+      "title": "Comparing discounted inequalities",
+      "chapter": "rl-optimality",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Suppose p and q are integrable under each row of a Markov kernel K, satisfy the two displayed inequalities and have a uniform upper bound on their difference. Then p is at most q.",
+      "math": "\\begin{aligned}p&\\le r+\\gamma Kp,\\quad r+\\gamma Kq\\le q\\\\p-q&\\le C\\ \\Longrightarrow\\ p\\le q.\\end{aligned}",
+      "intuition": "Each round of averaging reduces the upper bound on the difference from C to the discount times C. Iterate and pass to zero.",
+      "why": "Check how the policy class and the domain of the Bellman equation affect the conclusion.",
+      "position": "Comparing discounted inequalities",
+      "proof_idea": "Each round of averaging reduces the upper bound on the difference from C to the discount times C. Iterate and pass to zero.",
+      "lean_notes": "This supporting lemma works on an arbitrary measurable space. Neither function has to attain a maximum.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.simultaneous",
+      "title": "Theorem 1.7 · one rule for both starts",
+      "chapter": "rl-optimality",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "A single deterministic stationary policy achieves the best value over all randomized history policies at every state and every forced initial pair.",
+      "math": "\\begin{gathered}\\exists f:S\\to A,\\\\\\forall s,\\ V^f(s)=\\sup_\\pi V^\\pi(s),\\\\\\forall x,\\ Q^f(x)=\\sup_\\pi Q^\\pi(x).\\end{gathered}",
+      "intuition": "Construct a bounded candidate by contraction. Compare returns on the chain of records, then identify the stationary values using the same maximizing rule.",
+      "why": "Check how the policy class and the domain of the Bellman equation affect the conclusion.",
+      "position": "Theorem 1.7 · one rule for both starts",
+      "proof_idea": "Construct a bounded candidate by contraction. Compare returns on the chain of records, then identify the stationary values using the same maximizing rule.",
+      "lean_notes": "The formal statement also equates the stationary-chain values with the history-chain values of the same rule. The comparison replaces the offset-policy argument in the source proof.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.candidate_exists",
+        "BanditRLProof.DiscountedRL.Candidate.identify",
+        "BanditRLProof.DiscountedRL.Candidate.state_best",
+        "BanditRLProof.DiscountedRL.Candidate.history_best",
+        "BanditRLProof.DiscountedRL.Candidate.stationary_action",
+        "BanditRLProof.DiscountedRL.deterministic_consistency"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.ShiftExample.witness",
+      "title": "An unbounded solution on the shift chain",
+      "chapter": "rl-optimality",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "With natural-number states and a single action, every row integrates the continuation. The positive unbounded solution differs from the optimal value at every state.",
+      "math": "\\begin{gathered}P_n=\\delta_{n+1},\\quad r=0,\\quad\\gamma=\\tfrac12,\\\\g(n)=2^n=\\tfrac12g(n+1),\\\\Q^\\star(n)=0.\\end{gathered}",
+      "intuition": "The next value doubles, cancelling the discount exactly. Every realized reward is zero, so every policy has zero return.",
+      "why": "Check how the policy class and the domain of the Bellman equation affect the conclusion.",
+      "position": "An unbounded solution on the shift chain",
+      "proof_idea": "The next value doubles, cancelling the discount exactly. Every realized reward is zero, so every policy has zero return.",
+      "lean_notes": "This refutes the converse for arbitrary real vectors on countably infinite states. The forward implication and the finite-state result are unaffected.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.bounded_criterion",
+      "title": "Theorem 1.8 · bounded interpretation",
+      "chapter": "rl-optimality",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "Among uniformly bounded real candidates, the optimal action value is exactly the solution of the Bellman equation. Every fixed choice among maximizing actions for the optimal value achieves both optimal returns.",
+      "math": "\\begin{gathered}m_q(s)=\\max_a q(s,a),\\quad V^\\star=m_{Q^\\star},\\\\\\sup_x |q(x)|<\\infty\\ \\Longrightarrow\\\\\\bigl(q=Q^\\star\\iff q=r+\\gamma Pm_q\\bigr).\\end{gathered}",
+      "intuition": "The maximum of a bounded solution is bounded and integrable under every row. Treat the solution and any maximizing selector as a candidate, then identify both suprema.",
+      "why": "Check how the policy class and the domain of the Bellman equation affect the conclusion.",
+      "position": "Theorem 1.8 · bounded interpretation",
+      "proof_idea": "The maximum of a bounded solution is bounded and integrable under every row. Treat the solution and any maximizing selector as a candidate, then identify both suprema.",
+      "lean_notes": "Uniform absolute boundedness restricts the printed domain on infinite spaces. The maximum identity is equation (1.5). Every finite real table is bounded.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.candidate_exists",
+        "BanditRLProof.DiscountedRL.Candidate.identify",
+        "BanditRLProof.DiscountedRL.Candidate.stationary_action",
+        "BanditRLProof.DiscountedRL.deterministic_consistency"
+      ]
     }
   ]
 }

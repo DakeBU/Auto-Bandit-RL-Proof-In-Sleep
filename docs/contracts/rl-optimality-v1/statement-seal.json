@@ -1,0 +1,75 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft of June 27, 2026",
+    "anchor": "Section 1.1.3, printed pp. 6–9, Theorems 1.7 and 1.8 with the latter restricted to bounded candidates. Separate counterexample to the unrestricted converse.",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=18"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "The state set is countable, including the countably infinite case.",
+    "The action set is finite.",
+    "The action set is nonempty for the optimality statements.",
+    "Both spaces have measurable singletons.",
+    "Every transition row is a probability distribution.",
+    "The reward is a deterministic function of the current pair.",
+    "Rewards are nonnegative.",
+    "Rewards are at most one.",
+    "The discount is nonnegative.",
+    "The discount is strictly below one.",
+    "The repaired equivalence quantifies over uniformly absolutely bounded real candidates only.",
+    "The auxiliary comparison lemma assumes two row-integrable functions satisfying opposite discounted inequalities and an upper bound on their difference.",
+    "The counterexample fixes natural-number states, one action, successor transitions, zero reward and discount one half."
+  ],
+  "representation": [
+    "Full histories store previous pairs newest first. Time and past deterministic rewards are recoverable.",
+    "V samples the initial action and Q retains the forced initial pair even on null prefixes. Supremum ranges include all full-history randomized rules.",
+    "One stationary selector attains both optima. Empty states extend the model vacuously.",
+    "Theorem 1.8 is false for arbitrary real vectors on countably infinite states. The bounded interpretation explicitly includes integrability, which follows from the uniform bound. Finite real tables meet this condition.",
+    "Equation (1.5) and arbitrary fixed greedy tie breaking are included. Equation (1.4) appears as a pointwise fixed-point equation."
+  ],
+  "signatures": {
+    "BanditRLProof.DiscountedRL.discounted_compare": {
+      "header": "theorem discounted_compare (hγ : 0 ≤ γ) (hlt : γ < 1) (p q : X → ℝ)\n    (ip : ∀ x, Integrable p (K x)) (iq : ∀ x, Integrable q (K x))\n    (C : ℝ) (hc : ∀ x, p x - q x ≤ C)\n    (hp : ∀ x, p x ≤ r x + γ * ∫ y, p y ∂K x)\n    (hq : ∀ x, r x + γ * (∫ y, q y ∂K x) ≤ q x) : ∀ x, p x ≤ q x",
+      "sha256": "b3646995fbabb5537850eb6f9a64e72e1df51aa66bb7f228a1216ff9646fe46c"
+    },
+    "BanditRLProof.DiscountedRL.simultaneous": {
+      "header": "theorem simultaneous (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (r : S × A → ℝ) (γ : ℝ) :\n  (∀ x, r x ∈ Set.Icc 0 1) → 0 ≤ γ → γ < 1 → Nonempty A →\n  ∃ f : S → A,\n    let π := Kernel.deterministic f (measurable_of_countable f)\n    (∀ s, stateValue P π r γ s = historyV P (fixedRule f) r γ s ∧\n      historyV P (fixedRule f) r γ s = ⨆ ρ : Policy S A, historyV P ρ r γ s) ∧\n    (∀ x, actionValue P π r γ x = historyQ P (fixedRule f) r γ x ∧\n      historyQ P (fixedRule f) r γ x = ⨆ ρ : Policy S A, historyQ P ρ r γ x)",
+      "sha256": "22eedfc69eeaa71e15dfbf6109672834c72eb5b654b8149648f701922bbfc1e4"
+    },
+    "BanditRLProof.DiscountedRL.ShiftExample.witness": {
+      "header": "theorem witness :\n  (∀ x, Integrable peak (step x) ∧\n    g x = (0 : ℝ) + (1/2 : ℝ) * ∫ s, peak s ∂step x) ∧\n  (∀ π : Policy ℕ Unit, ∀ x, historyQ step π (fun _ => 0) (1/2) x = 0) ∧\n  (∀ x, g x ≠ ⨆ π : Policy ℕ Unit, historyQ step π (fun _ => 0) (1/2) x) ∧\n  ¬ BddAbove (Set.range g)",
+      "sha256": "27d8cb3060431e51798372c5288b911bf82c101ac8f037570d53a1f5f2a82229"
+    },
+    "BanditRLProof.DiscountedRL.bounded_criterion": {
+      "header": "theorem bounded_criterion (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (r : S × A → ℝ) (γ : ℝ) :\n  (∀ x, r x ∈ Set.Icc 0 1) → 0 ≤ γ → γ < 1 → Nonempty A →\n  (∀ s, topV P r γ s = maxValue (topQ P r γ) s) ∧\n  (∀ q : S × A → ℝ, (∃ B : ℝ, ∀ x, |q x| ≤ B) →\n    (q = topQ P r γ ↔ solves P r γ q)) ∧\n  (∀ f : S → A, (∀ s a, topQ P r γ (s,a) ≤ topQ P r γ (s,f s)) →\n    let π := Kernel.deterministic f (measurable_of_countable f)\n    (∀ s, stateValue P π r γ s = topV P r γ s) ∧\n    (∀ x, actionValue P π r γ x = topQ P r γ x))",
+      "sha256": "dbf5bd847e4e164e755b6586109185f5501f8e8d8b6a188355949e7ddedbd0a9"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/DiscountedComparison.lean": "5fe98ba56a029b2260216cf846d2ba1ec09511e0bbbf0e892317d184b0988077",
+    "BanditRLProof/RL/HistoryPolicy.lean": "634b3ed2c9b56f3c27e549238aec9f8fb6adbec5efe10fd7c44deaee4ed05f0e",
+    "BanditRLProof/RL/OptimalCandidate.lean": "2822662bfeba0d7a52a755e2bac7e609828825b6ed73bf4a8a6a211e6916f830",
+    "BanditRLProof/RL/HistoryComparison.lean": "b366518f8c9faf1ef2bd12c037411d7e8243697e27ad3d995afd990aad87f22f",
+    "BanditRLProof/RL/DiscountedOptimality.lean": "b6e1fb74cf07f22837537e9fc235c0141029a3e795acd23df8c0ec874a479af5",
+    "BanditRLProof/RL/BellmanShift.lean": "2807b0d8fa5608f9e0b1a0a546784c2e4374c9679eb71d1cc9d00f10e790c008"
+  },
+  "independent_reviews": {
+    "BanditRLProof.DiscountedRL.simultaneous": {
+      "packet_sha256": "b1b54bcea33cbe6b2a2cff872e35daa95d4fd7998bf50b4b740b645f54b2c736",
+      "verdict": "accepted-with-explicit-delta",
+      "comparison": "Reviewed proposition expanded in theorem header. Imports and enclosing namespaces use shared library paths."
+    },
+    "BanditRLProof.DiscountedRL.ShiftExample.witness": {
+      "packet_sha256": "1046cf73c6448cb7f4de79b2d0028d4f1c0b7103f608d497390b72a21f2c107f",
+      "verdict": "accepted",
+      "comparison": "Reviewed proposition expanded in theorem header. Imports and enclosing namespaces use shared library paths."
+    },
+    "BanditRLProof.DiscountedRL.bounded_criterion": {
+      "packet_sha256": "a48ccaaf00f87e250719aac9b76290b0ccb7be80b44dd43f4613bbe00eb1c7cd",
+      "verdict": "accepted-with-explicit-delta",
+      "comparison": "Reviewed proposition expanded in theorem header. Imports and enclosing namespaces use shared library paths."
+    }
+  }
+}

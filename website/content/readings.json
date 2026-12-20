@@ -11474,6 +11474,251 @@
           "url": "https://arxiv.org/pdf/1912.13213v10#page=225"
         }
       ]
+    },
+    {
+      "slug": "rl-optimality",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section 1.1.3, Theorems 1.7 and 1.8",
+        "pages": "printed pp. 6–9 / PDF pp. 18–21",
+        "pdf_page": 18,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=18"
+      },
+      "notation": [
+        {
+          "term": "S, A",
+          "meaning": "States are countable, possibly infinite. The action set is finite and nonempty. Each singleton is measurable."
+        },
+        {
+          "term": "P, r, γ",
+          "meaning": "Each state-action pair has a probability law for the next state. Its deterministic reward lies in [0,1]. The discount satisfies 0 ≤ γ < 1."
+        },
+        {
+          "term": "h, π",
+          "meaning": "The history lists earlier pairs, newest first. Its length gives the time and the pairs determine all past rewards. The policy assigns an action distribution to every history and current state."
+        },
+        {
+          "term": "V, Q",
+          "meaning": "V samples the initial action. Q forces it and records it in the history. A star denotes the pointwise supremum over all randomized history policies."
+        }
+      ],
+      "algorithm": {
+        "title": "One trajectory, two starting laws",
+        "kind": "Discounted control",
+        "steps": [
+          {
+            "title": "Start from a state or a pair",
+            "detail": "For a state, sample the first action using the empty history. For a pair, take the specified action even if the policy assigns it zero probability.",
+            "math": "V^\\pi(s)=\\mathbb E_{a\\sim\\pi([],s)}Q^\\pi(s,a)",
+            "fallback": "Both starts include the immediate reward."
+          },
+          {
+            "title": "Update memory before acting",
+            "detail": "Draw the successor state. Prepend the old pair to the history before drawing the next action.",
+            "math": "h_{t+1}=(s_t,a_t)::h_t,\\quad a_{t+1}\\sim\\pi(h_{t+1},s_{t+1})",
+            "fallback": "Keeping the whole record makes the augmented process Markov."
+          },
+          {
+            "title": "Sum over the trajectory",
+            "detail": "The reward bound controls the entire infinite sum, including at zero discount.",
+            "math": "0\\le\\sum_{t\\ge0}\\gamma^t r(s_t,a_t)\\le(1-\\gamma)^{-1}",
+            "fallback": "The policy can depend on the whole past at every step."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.DiscountedRL.discounted_compare",
+        "BanditRLProof.DiscountedRL.simultaneous",
+        "BanditRLProof.DiscountedRL.ShiftExample.witness",
+        "BanditRLProof.DiscountedRL.bounded_criterion"
+      ],
+      "source_theorems": [
+        {
+          "label": "Comparing discounted inequalities",
+          "pages": "printed 6 / PDF 18",
+          "pdf_page": 18,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=18",
+          "math": "\\begin{aligned}p&\\le r+\\gamma Kp,\\quad r+\\gamma Kq\\le q\\\\p-q&\\le C\\ \\Longrightarrow\\ p\\le q.\\end{aligned}",
+          "fallback": "Suppose p and q are integrable under each row of a Markov kernel K, satisfy the two displayed inequalities and have a uniform upper bound on their difference. Then p is at most q.",
+          "plain": "Suppose p and q are integrable under each row of a Markov kernel K, satisfy the two displayed inequalities and have a uniform upper bound on their difference. Then p is at most q.",
+          "relationship": "Each round of averaging reduces the upper bound on the difference from C to the discount times C. Iterate and pass to zero.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Markov kernel on a measurable space.",
+            "assumptions": "Both functions are integrable at each row. Their difference is bounded above and they satisfy opposite one-step inequalities.",
+            "parameters": "Real reward and 0 ≤ γ < 1.",
+            "evaluation": "Compare functions pointwise.",
+            "guarantee": "Suppose p and q are integrable under each row of a Markov kernel K, satisfy the two displayed inequalities and have a uniform upper bound on their difference. Then p is at most q."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Comparison lemma",
+            "boundary": "This supporting lemma works on an arbitrary measurable space. Neither function has to attain a maximum."
+          }
+        },
+        {
+          "label": "Theorem 1.7 · one rule for both starts",
+          "pages": "printed 6 / PDF 18",
+          "pdf_page": 18,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=18",
+          "math": "\\begin{gathered}\\exists f:S\\to A,\\\\\\forall s,\\ V^f(s)=\\sup_\\pi V^\\pi(s),\\\\\\forall x,\\ Q^f(x)=\\sup_\\pi Q^\\pi(x).\\end{gathered}",
+          "fallback": "A single deterministic stationary policy achieves the best value over all randomized history policies at every state and every forced initial pair.",
+          "plain": "A single deterministic stationary policy achieves the best value over all randomized history policies at every state and every forced initial pair.",
+          "relationship": "Construct a bounded candidate by contraction. Compare returns on the chain of records, then identify the stationary values using the same maximizing rule.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Countable states, nonempty finite actions, measurable singletons and a Markov transition kernel.",
+            "assumptions": "All randomized full-history policies. A forced pair remains part of the history.",
+            "parameters": "Deterministic rewards in [0,1] and 0 ≤ γ < 1.",
+            "evaluation": "Expected discounted return from a state or a forced pair.",
+            "guarantee": "A single deterministic stationary policy achieves the best value over all randomized history policies at every state and every forced initial pair."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Simultaneous attainment",
+            "boundary": "The formal statement also equates the stationary-chain values with the history-chain values of the same rule. The comparison replaces the offset-policy argument in the source proof."
+          }
+        },
+        {
+          "label": "An unbounded solution on the shift chain",
+          "pages": "printed 8 / PDF 20",
+          "pdf_page": 20,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=20",
+          "math": "\\begin{gathered}P_n=\\delta_{n+1},\\quad r=0,\\quad\\gamma=\\tfrac12,\\\\g(n)=2^n=\\tfrac12g(n+1),\\\\Q^\\star(n)=0.\\end{gathered}",
+          "fallback": "With natural-number states and a single action, every row integrates the continuation. The positive unbounded solution differs from the optimal value at every state.",
+          "plain": "With natural-number states and a single action, every row integrates the continuation. The positive unbounded solution differs from the optimal value at every state.",
+          "relationship": "The next value doubles, cancelling the discount exactly. Every realized reward is zero, so every policy has zero return.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "One action. Every natural number leads to its successor.",
+            "assumptions": "Each row integrates the continuation. The candidate grows without bound.",
+            "parameters": "Zero reward and discount 1/2.",
+            "evaluation": "Expected discounted return from a state or a forced pair.",
+            "guarantee": "With natural-number states and a single action, every row integrates the continuation. The positive unbounded solution differs from the optimal value at every state."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Counterexample",
+            "boundary": "This refutes the converse for arbitrary real vectors on countably infinite states. The forward implication and the finite-state result are unaffected."
+          }
+        },
+        {
+          "label": "Theorem 1.8 · bounded interpretation",
+          "pages": "printed 8 / PDF 20",
+          "pdf_page": 20,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=20",
+          "math": "\\begin{gathered}m_q(s)=\\max_a q(s,a),\\quad V^\\star=m_{Q^\\star},\\\\\\sup_x |q(x)|<\\infty\\ \\Longrightarrow\\\\\\bigl(q=Q^\\star\\iff q=r+\\gamma Pm_q\\bigr).\\end{gathered}",
+          "fallback": "Among uniformly bounded real candidates, the optimal action value is exactly the solution of the Bellman equation. Every fixed choice among maximizing actions for the optimal value achieves both optimal returns.",
+          "plain": "Among uniformly bounded real candidates, the optimal action value is exactly the solution of the Bellman equation. Every fixed choice among maximizing actions for the optimal value achieves both optimal returns.",
+          "relationship": "The maximum of a bounded solution is bounded and integrable under every row. Treat the solution and any maximizing selector as a candidate, then identify both suprema.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Countable states, nonempty finite actions, measurable singletons and a Markov transition kernel.",
+            "assumptions": "All randomized full-history policies. A forced pair remains part of the history. The candidate has a uniform absolute bound. Ties can be resolved by any fixed maximizing choice.",
+            "parameters": "Deterministic rewards in [0,1] and 0 ≤ γ < 1.",
+            "evaluation": "Expected discounted return from a state or a forced pair.",
+            "guarantee": "Among uniformly bounded real candidates, the optimal action value is exactly the solution of the Bellman equation. Every fixed choice among maximizing actions for the optimal value achieves both optimal returns."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Bounded repair",
+            "boundary": "Uniform absolute boundedness restricts the printed domain on infinite spaces. The maximum identity is equation (1.5). Every finite real table is bounded."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "What if the policy repeats its last action?",
+        "intro": "The forced first action has to survive the transition.",
+        "steps": [
+          {
+            "title": "Follow the policy",
+            "detail": "Use two actions and any transitions between two states. Start with false, then repeat the most recent action. Only true pays one. Set the discount to one half.",
+            "math": "V^\\pi(s)=0",
+            "fallback": "No action ever earns a positive reward."
+          },
+          {
+            "title": "Force true once",
+            "detail": "The next decision sees true in the history. Every later action repeats true, whatever state the chain reaches.",
+            "math": "Q^\\pi(s,\\mathrm{true})=1+\\tfrac12+\\tfrac14+\\cdots=2",
+            "fallback": "The initial action has probability zero under the starting rule."
+          },
+          {
+            "title": "Check a restart",
+            "detail": "Restarting with empty history after the forced action would discard the first pair. The resulting number is too small.",
+            "math": "1+\\tfrac12\\,\\mathbb E[V^\\pi(S_1)]=1",
+            "fallback": "The regression test covers every two-state transition kernel."
+          }
+        ],
+        "takeaway": "A policy with memory can distinguish two visits to the same state.",
+        "boundary": "This example tests the semantics of a fixed policy. Optimality ranges over all policies."
+      },
+      "proof_bridge": {
+        "title": "Why memory cannot improve the optimum",
+        "summary": "A bounded function on state-action pairs controls every record with the same present pair.",
+        "steps": [
+          {
+            "title": "Find a bounded candidate",
+            "detail": "After a discounted Bellman update, the sup norm distance between bounded functions is at most γ times its previous value. The fixed point gives v and a maximizing action f at each state.",
+            "math": "\\begin{gathered}q(s,a)=r(s,a)+\\gamma P_{s,a}v,\\\\v(s)=q(s,f(s))=\\max_a q(s,a).\\end{gathered}",
+            "fallback": "This construction works before proving uniqueness."
+          },
+          {
+            "title": "Compare on the history chain",
+            "detail": "Give each record the value of its present pair. The next action has average value at most the maximum, no matter what the policy remembers.",
+            "math": "\\mathbb E_{a\\sim\\pi(h,s)}q(s,a)\\le v(s)",
+            "fallback": "The deterministic maximizer gives equality on every record."
+          },
+          {
+            "title": "Take both starting laws",
+            "detail": "The same f gives equality for a forced pair and for a sampled first action. An attained upper bound equals the supremum in each case.",
+            "math": "Q^f=Q^\\star,\\qquad V^f=V^\\star",
+            "fallback": "One rule works at every state and at every pair."
+          },
+          {
+            "title": "Test the converse",
+            "detail": "A bounded solution and any choice of maximizing actions give another candidate. The comparison identifies it with the same two suprema.",
+            "math": "\\sup_{s,a}|q(s,a)|<\\infty",
+            "fallback": "For finite states and actions, every real table meets this condition."
+          }
+        ],
+        "boundary": "The proof uses one maximizing rule for all starting points. The source argument using offset policies is separate."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Model and reward assumptions",
+          "pages": "printed p. 3 / PDF p. 15",
+          "pdf_page": 15,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=15"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Stationary evaluation",
+          "pages": "printed p. 5 / PDF p. 17",
+          "pdf_page": 17,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=17"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Theorem 1.8 and the optimality equation",
+          "pages": "printed p. 7 / PDF p. 19",
+          "pdf_page": 19,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=19"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Equation (1.5) and greedy policies",
+          "pages": "printed p. 8 / PDF p. 20",
+          "pdf_page": 20,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=20"
+        }
+      ]
     }
   ]
 }

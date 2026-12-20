@@ -820,3 +820,5 @@ import BanditRLProof.OnlineGammaSimplexGeometry
 import BanditRLProof.OnlineGammaSimplexMaximum
 import BanditRLProof.ConfidenceIntervals
 import BanditRLProof.RL.StationaryOccupancy
+import BanditRLProof.RL.DiscountedOptimality
+import BanditRLProof.RL.BellmanShift

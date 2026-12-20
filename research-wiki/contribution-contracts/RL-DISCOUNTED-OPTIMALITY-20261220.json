@@ -1,0 +1,210 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-DISCOUNTED-OPTIMALITY-20261220",
+  "route": "reinforcement-learning/chapter-1/discounted-optimality",
+  "frontier_cell": "rl-optimality",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft of June 27, 2026",
+    "anchor": "Section 1.1.3, printed pp. 6–9, Theorems 1.7 and 1.8 with the latter restricted to bounded candidates. Separate counterexample to the unrestricted converse.",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=18"
+  },
+  "target": "Attain both suprema over full-history randomized policies by one deterministic stationary policy. Refute the unrestricted countable-state converse and establish the separate bounded Bellman criterion with arbitrary greedy tie choices.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/DiscountedComparison.lean",
+    "BanditRLProof/RL/HistoryPolicy.lean",
+    "BanditRLProof/RL/OptimalCandidate.lean",
+    "BanditRLProof/RL/HistoryComparison.lean",
+    "BanditRLProof/RL/DiscountedOptimality.lean",
+    "BanditRLProof/RL/BellmanShift.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.DiscountedRL.discounted_compare",
+    "BanditRLProof.DiscountedRL.simultaneous",
+    "BanditRLProof.DiscountedRL.ShiftExample.witness",
+    "BanditRLProof.DiscountedRL.bounded_criterion"
+  ],
+  "source_assumptions": [
+    "The state set is countable, including the countably infinite case.",
+    "The action set is finite.",
+    "The action set is nonempty for the optimality statements.",
+    "Both spaces have measurable singletons.",
+    "Every transition row is a probability distribution.",
+    "The reward is a deterministic function of the current pair.",
+    "Rewards are nonnegative.",
+    "Rewards are at most one.",
+    "The discount is nonnegative.",
+    "The discount is strictly below one.",
+    "The repaired equivalence quantifies over uniformly absolutely bounded real candidates only.",
+    "The auxiliary comparison lemma assumes two row-integrable functions satisfying opposite discounted inequalities and an upper bound on their difference.",
+    "The counterexample fixes natural-number states, one action, successor transitions, zero reward and discount one half."
+  ],
+  "representation": [
+    "Full histories store previous pairs newest first. Time and past deterministic rewards are recoverable.",
+    "V samples the initial action and Q retains the forced initial pair even on null prefixes. Supremum ranges include all full-history randomized rules.",
+    "One stationary selector attains both optima. Empty states extend the model vacuously.",
+    "Theorem 1.8 is false for arbitrary real vectors on countably infinite states. The bounded interpretation explicitly includes integrability, which follows from the uniform bound. Finite real tables meet this condition.",
+    "Equation (1.5) and arbitrary fixed greedy tie breaking are included. Equation (1.4) appears as a pointwise fixed-point equation."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "DiscountedPath, DiscountedReturn, StationaryValues, BoundedChain, StationaryOccupancy, finite-horizon Bellman modules and Mathlib contraction and kernel interfaces."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.DiscountedRL.paths_average",
+      "BanditRLProof.DiscountedRL.expected_step",
+      "BanditRLProof.DiscountedRL.pathReturn_integrable",
+      "BanditRLProof.DiscountedRL.deterministic_consistency",
+      "BanditRLProof.DiscountedRL.choose_apply",
+      "BanditRLProof.DiscountedRL.transition",
+      "BanditRLProof.DiscountedRL.stateValue",
+      "BanditRLProof.DiscountedRL.actionValue",
+      "ContractingWith.fixedPoint",
+      "ProbabilityTheory.Kernel.integral_comp"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.DiscountedRL.discounted_compare",
+      "BanditRLProof.DiscountedRL.Candidate.identify"
+    ],
+    "known_consumers": [
+      "BanditRLProof.DiscountedRL.point_le_potential",
+      "BanditRLProof.DiscountedRL.point_eq_potential",
+      "BanditRLProof.DiscountedRL.simultaneous",
+      "BanditRLProof.DiscountedRL.bounded_criterion",
+      "Tests.DiscountedOptimality"
+    ],
+    "planned_consumers": [
+      "Further discounted control arguments in Chapter 1."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "One path law for both the record chain and the original stationary chain. Reuse a single candidate identification for the attainment theorem and bounded criterion."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for the policy model, counterexample and separately qualified interpretation",
+    "blind_decoder": "Three independent source-blind reconstructions. neutral_b decoded the policy theorem, neutral_d the shift example, and neutral_c the bounded criterion. Packet digests in statement-seal.json.",
+    "source_reviewer": "Independent rl_source agent checked each reconstruction separately against the June draft and its conventions. Accepted the full-history theorem with explicit representation details, the shift counterexample for the unrestricted converse, and the bounded repair with an explicit domain change.",
+    "remaining_semantic_delta": "Full histories store previous pairs newest first. Time and past deterministic rewards are recoverable. V samples the initial action and Q retains the forced initial pair even on null prefixes. Supremum ranges include all full-history randomized rules. One stationary selector attains both optima. Empty states extend the model vacuously. Theorem 1.8 is false for arbitrary real vectors on countably infinite states. The bounded interpretation explicitly includes integrability, which follows from the uniform bound. Finite real tables meet this condition. Equation (1.5) and arbitrary fixed greedy tie breaking are included. Equation (1.4) appears as a pointwise fixed-point equation. The offset-policy proof of (1.3) is a separate obligation."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The history chain implements this model. A general result preserving values across model categories has not been established.",
+    "focus_targets": [
+      "BanditRLProof.DiscountedRL.discounted_compare",
+      "BanditRLProof.DiscountedRL.simultaneous",
+      "BanditRLProof.DiscountedRL.ShiftExample.witness",
+      "BanditRLProof.DiscountedRL.bounded_criterion"
+    ],
+    "visual_review": "Checked the four statements, the history example and teaching links in the chapter preview. The countable-state counterexample has its own node, separate from the bounded criterion.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: RL Section 1.1.3 links history comparison, optimality and a domain check.",
+    "banditrlwiki": "no-change-with-reason: no bandit setting changes.",
+    "results_ledger": "no-change-with-reason: this is discounted control, with the RL teaching route updated.",
+    "roadmap": "no-change-with-reason: Chapter 1 remains open.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "Only Theorem 1.7 has the full unrestricted policy conclusion as stated. Theorem 1.8 is split into a counterexample to its arbitrary-vector converse and a bounded interpretation. Neither the offset argument for (1.3) nor the whole chapter is closed.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.DiscountedOptimality",
+      "python -B -m unittest tools.test_book_registry",
+      "Three expanded theorem statements checked against three independent packets. Forced-history return, finite domain specialization, optimal fixed point and failure of a row-only criterion compiled."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/DiscountedOptimality.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "REFUTED",
+    "salvage": {
+      "required": true,
+      "status": "completed",
+      "reason": "The successor chain doubles an unbounded candidate at each step while every path earns zero. The unrestricted converse cannot hold.",
+      "promoted_fragments": [
+        "BanditRLProof.DiscountedRL.ShiftExample.witness",
+        "BanditRLProof.DiscountedRL.bounded_criterion"
+      ],
+      "discarded_fragments": [
+        "Applying the bounded inverse to arbitrary countably infinite real vectors."
+      ]
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "history-comparison:be0421b10786489b69d7817d05375d7d5d12a71d7ba549f9b57d0a6fb2635826"
+      ],
+      "expected_information_gain": "Distinguish trajectory returns from arbitrary formal fixed points.",
+      "shared_verified_context_digest": "be0421b10786489b69d7817d05375d7d5d12a71d7ba549f9b57d0a6fb2635826"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One serial comparison proof with separate reviews for each target.",
+      "canonical_route": "Construct a bounded candidate and compare on the history chain.",
+      "selection_reason": "Avoid circular dependence on Theorem 1.8 while proving Theorem 1.7."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 4,
+      "exposition_evidence": "Four theorem panels with a forced-action example and an unbounded fixed point. Independent reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Theorem 1.7",
+        "Theorem 1.8",
+        "Equation (1.5)"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.DiscountedRL.discounted_compare",
+        "BanditRLProof.DiscountedRL.simultaneous",
+        "BanditRLProof.DiscountedRL.ShiftExample.witness",
+        "BanditRLProof.DiscountedRL.bounded_criterion"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}
