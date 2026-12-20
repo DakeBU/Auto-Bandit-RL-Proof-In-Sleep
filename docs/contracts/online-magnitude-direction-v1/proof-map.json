@@ -1,0 +1,86 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv:1912.13213v10",
+    "anchor": "Section 12.3, Algorithm 12.3 and Theorem 12.16, printed pp. 203–204, PDF pp. 215–216.",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=215"
+  },
+  "source_regions": [
+    {
+      "page": 203,
+      "role": "NODE",
+      "content": "Algorithm lines 1–3. Get both decisions from their respective past histories and play the product."
+    },
+    {
+      "page": 203,
+      "role": "NODE",
+      "content": "Lines 4–7. Choose a support and send the two linear losses. The recursion and finite choice lemmas formalize this protocol."
+    },
+    {
+      "page": 203,
+      "role": "EXCLUDED",
+      "content": "The adjacent sleeping-experts discussion belongs to the preceding reduction."
+    },
+    {
+      "page": 203,
+      "role": "NODE",
+      "content": "Nonzero comparator. Linearization upper-bounds regret and splits at the comparator radius."
+    },
+    {
+      "page": 204,
+      "role": "NODE",
+      "content": "Unit-ball feasibility and duality give the slope bound. Zero needs no direction comparator."
+    },
+    {
+      "page": 204,
+      "role": "NODE",
+      "content": "In the proof, group both scalar terms inside each summand as dictated by the next line. No change to the theorem."
+    },
+    {
+      "page": 204,
+      "role": "EXCLUDED",
+      "content": "Subsequent applications require separate guarantees on the learners."
+    }
+  ],
+  "lean_proof_parents": {
+    "BanditRL.OnlineMagnitudeDirection.feedback_eq": [
+      "BanditRL.OnlineMagnitudeDirection.play_prefix",
+      "WellFounded.fix_eq"
+    ],
+    "BanditRL.OnlineMagnitudeDirection.feedback_exists": [
+      "BanditRL.OnlineMagnitudeDirection.feedback_eq",
+      "Classical.choose_spec"
+    ],
+    "BanditRL.OnlineMagnitudeDirection.run_step": [
+      "BanditRL.OnlineMagnitudeDirection.feedback_eq"
+    ],
+    "BanditRL.OnlineMagnitudeDirection.play_past_losses": [
+      "BanditRL.OnlineMagnitudeDirection.run_step",
+      "BanditRL.OnlineMagnitudeDirection.play_prefix",
+      "Nat.strong_induction_on"
+    ],
+    "BanditRL.OnlineMagnitudeDirection.finite_supports": [
+      "BanditRL.OnlineMagnitudeDirection.run_step",
+      "Classical.choose_spec"
+    ],
+    "BanditRL.OnlineMagnitudeDirection.slope_bound": [
+      "ContinuousLinearMap.le_opNorm"
+    ],
+    "BanditRL.OnlineMagnitudeDirection.split_regret": [
+      "BanditRL.OnlineLearning.comparatorRegret_eq_sum",
+      "norm_smul_inv_norm",
+      "Finset.sum_le_sum",
+      "Finset.sum_congr"
+    ]
+  },
+  "spine": [
+    "Two independent strict histories give the play.",
+    "Select a support after the play.",
+    "Bound the slope by duality.",
+    "Compare to the fixed vector by support.",
+    "Insert the scalar loss at the radius, or compare directly to zero."
+  ],
+  "consumer": "Tests.OnlineMagnitudeCanary composes finite_supports with split_regret. The latter takes an arbitrary valid stream and does not invoke the constructor.",
+  "functor": "none-found-with-reason. A pathwise identity supplies no composition law across learning settings."
+}

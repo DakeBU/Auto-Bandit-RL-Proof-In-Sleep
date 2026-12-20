@@ -748,6 +748,7 @@ import BanditRLProof.OnlineGuessingSubgradient
 import BanditRLProof.OnlineSubgradientPolicy
 import BanditRLProof.OnlineGuessingSubgradientPolicy
 import BanditRLProof.OnlineLinearization
+import BanditRLProof.OnlineMagnitudeCausal
 import BanditRLProof.OnlineOptimalStep
 import BanditRLProof.OnlineUnitScaling
 import BanditRLProof.OnlineGuessingLogLower

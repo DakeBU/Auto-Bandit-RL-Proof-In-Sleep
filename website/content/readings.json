@@ -10701,6 +10701,316 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=15"
         }
       ]
+    },
+    {
+      "slug": "online-magnitude-direction",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv:1912.13213v10",
+        "sections": "Algorithm 12.3 and Theorem 12.16",
+        "pages": "printed pp. 203–204 / PDF pp. 215–216",
+        "pdf_page": 215,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=215"
+      },
+      "notation": [
+        {
+          "term": "E, B",
+          "meaning": "The source uses a norm on real coordinate space. Lean allows any real normed space E. B is its closed unit ball."
+        },
+        {
+          "term": "t, T",
+          "meaning": "Rounds run from zero through T − 1. The empty sum has value zero."
+        },
+        {
+          "term": "vₜ, zₜ",
+          "meaning": "The direction vₜ lies in B, including its interior. The signed scalar zₜ can take any real value."
+        },
+        {
+          "term": "gₜ, sₜ",
+          "meaning": "A continuous linear support at the play and its value on the direction. Its operator norm is the dual norm."
+        },
+        {
+          "term": "R, A, D",
+          "meaning": "R is cumulative loss relative to a fixed comparator. A and D are the corresponding regrets on the scalar and direction linear losses. Their competitors are a real number and a unit-ball point, respectively."
+        }
+      ],
+      "algorithm": {
+        "title": "One play, two linear losses",
+        "kind": "Online convex optimization",
+        "steps": [
+          {
+            "title": "Ask both learners",
+            "detail": "The direction rule reads past functionals. The scalar rule reads only the previous slopes. Play their product before observing this round’s loss.",
+            "math": "v_t=B_t(g_{<t}),\\quad z_t=Z_t(s_{<t}),\\quad x_t=z_tv_t",
+            "fallback": "Neither history contains round t."
+          },
+          {
+            "title": "Obtain a support",
+            "detail": "The source assumes a subgradient exists at every point. Pick one at the play. The following inequality must hold for every y.",
+            "math": "\\ell_t(x_t)+g_t(y-x_t)\\le\\ell_t(y)",
+            "fallback": "The direction learner receives the linear loss that sends y to gₜ(y)."
+          },
+          {
+            "title": "Send the slope",
+            "detail": "The scalar learner receives a linear loss. A negative scale changes the play but does not multiply the slope.",
+            "math": "s_t=g_t(v_t),\\qquad a\\mapsto s_t a",
+            "fallback": "Only one real number is needed for the scalar update."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineMagnitudeDirection.play_prefix",
+        "BanditRL.OnlineMagnitudeDirection.slope_bound",
+        "BanditRL.OnlineMagnitudeDirection.split_regret"
+      ],
+      "source_theorems": [
+        {
+          "label": "Theorem 12.16 · scalar slope",
+          "pages": "printed 204 / PDF 216",
+          "pdf_page": 216,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=216",
+          "math": "|s_t|\\le\\|g_t\\|_\\star\\,\\|v_t\\|\\le\\|g_t\\|_\\star",
+          "fallback": "The dual norm bounds the absolute slope without a factor for the scale.",
+          "plain": "The dual norm bounds the absolute slope without a factor for the scale.",
+          "relationship": "Apply the operator norm inequality to the direction. Its norm is at most one.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A signed scalar rule and a unit-ball rule on a real normed space.",
+            "assumptions": "Any linear feedback stream.",
+            "parameters": "Both rules read their own strict histories. Time starts at zero.",
+            "regret": "Cumulative loss relative to a fixed competitor on the indicated stream.",
+            "guarantee": "The dual norm bounds the absolute slope without a factor for the scale."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Theorem 12.16",
+            "boundary": "ContinuousLinearMap.le_opNorm applies to every feedback functional, even without losses."
+          }
+        },
+        {
+          "label": "Theorem 12.16 · regret",
+          "pages": "printed 203–204 / PDF 215–216",
+          "pdf_page": 215,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=215",
+          "math": "\\begin{aligned}r&=\\|u\\|>0,\\\\ R_T(u)&\\le\\sum_{t<T}g_t(x_t-u)\\\\ &= A_T(r)+rD_T(u/r),\\\\ R_T(0)&\\le A_T(0).\\end{aligned}",
+          "fallback": "Only linearized regret splits exactly. Against zero the scalar regret alone gives an upper bound.",
+          "plain": "Only linearized regret splits exactly. Against zero the scalar regret alone gives an upper bound.",
+          "relationship": "Expand cumulative regret using comparatorRegret_eq_sum. Apply the support inequality, then insert the scalar comparator loss in each summand. The normalized comparator has norm one.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A signed scalar rule and a unit-ball rule on a real normed space.",
+            "assumptions": "The source assumes global subdifferentiability. The inequality uses one global support at each play.",
+            "parameters": "Both rules read their own strict histories. Time starts at zero.",
+            "regret": "Cumulative loss relative to a fixed competitor on the indicated stream.",
+            "guarantee": "Only linearized regret splits exactly. Against zero the scalar regret alone gives an upper bound."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Theorem 12.16",
+            "boundary": "The bound applies to any supplied stream of valid supports at the plays. The finite construction above supplies one under the source assumptions."
+          }
+        },
+        {
+          "label": "Algorithm 12.3 · two histories",
+          "pages": "printed 203 / PDF 215",
+          "pdf_page": 215,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=215",
+          "math": "g_{<t}=g^\\prime_{<t}\\Longrightarrow x_t=x^\\prime_t",
+          "fallback": "Two feedback streams with the same past give the same play.",
+          "plain": "Two feedback streams with the same past give the same play.",
+          "relationship": "Equality of past functionals gives equality of all directions through t. Every previous slope then agrees, so the scalar predictions agree.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A signed scalar rule and a unit-ball rule on a real normed space.",
+            "assumptions": "Equality of the two prefixes.",
+            "parameters": "Both rules read their own strict histories. Time starts at zero.",
+            "regret": "Cumulative loss relative to a fixed competitor on the indicated stream.",
+            "guarantee": "Two feedback streams with the same past give the same play."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Algorithm 12.3 support",
+            "boundary": "Lean represents the two histories with Fin t. The rules are fixed deterministic functions."
+          }
+        },
+        {
+          "label": "Feedback at the actual play",
+          "pages": "printed 203 / PDF 215",
+          "pdf_page": 215,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=215",
+          "math": "g_t=F_t(x_t(g))",
+          "fallback": "For any given selector, one can recursively feed its responses to the two learners.",
+          "plain": "For any given selector, one can recursively feed its responses to the two learners.",
+          "relationship": "Recurse on earlier rounds and fill the unused tail with zero. Prefix invariance lets us replace the padded stream by the actual stream.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A signed scalar rule and a unit-ball rule on a real normed space.",
+            "assumptions": "Any selector with a time and play argument.",
+            "parameters": "Both rules read their own strict histories. Time starts at zero.",
+            "regret": "Cumulative loss relative to a fixed competitor on the indicated stream.",
+            "guarantee": "For any given selector, one can recursively feed its responses to the two learners."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Algorithm 12.3 support",
+            "boundary": "A selector can depend on time and the play. It need not supply valid subgradients."
+          }
+        },
+        {
+          "label": "One stream for all horizons",
+          "pages": "printed 203 / PDF 215",
+          "pdf_page": 215,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=215",
+          "math": "\\exists g\\,\\forall t,\\quad g_t\\in\\partial\\ell_t(x_t(g))",
+          "fallback": "If every loss admits a support everywhere, there exists one consistent feedback stream for all rounds.",
+          "plain": "If every loss admits a support everywhere, there exists one consistent feedback stream for all rounds.",
+          "relationship": "Choose a support at each time and point and apply the recursion equation.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A signed scalar rule and a unit-ball rule on a real normed space.",
+            "assumptions": "Every loss has a continuous support at every point, at all times.",
+            "parameters": "Both rules read their own strict histories. Time starts at zero.",
+            "regret": "Cumulative loss relative to a fixed competitor on the indicated stream.",
+            "guarantee": "If every loss admits a support everywhere, there exists one consistent feedback stream for all rounds."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Algorithm 12.3 support",
+            "boundary": "This existence argument uses the entire sequence of losses. For a finite horizon use the current-loss construction below."
+          }
+        },
+        {
+          "label": "Select from the current loss",
+          "pages": "printed 203 / PDF 215",
+          "pdf_page": 215,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=215",
+          "math": "g_t=C(\\ell_t,x_t(g))",
+          "fallback": "A fixed selection rule sees the current loss and the current play after the decision.",
+          "plain": "A fixed selection rule sees the current loss and the current play after the decision.",
+          "relationship": "Specialize the selector recursion to classical choice from the support set, returning zero if the set is empty.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A signed scalar rule and a unit-ball rule on a real normed space.",
+            "assumptions": "Fixed choice rule applied to the current loss and decision.",
+            "parameters": "Both rules read their own strict histories. Time starts at zero.",
+            "regret": "Cumulative loss relative to a fixed competitor on the indicated stream.",
+            "guarantee": "A fixed selection rule sees the current loss and the current play after the decision."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Algorithm 12.3 support",
+            "boundary": "The choice requires access to the whole current loss. A scalar loss observation alone does not implement it."
+          }
+        },
+        {
+          "label": "Causality in the losses",
+          "pages": "printed 203 / PDF 215",
+          "pdf_page": 215,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=215",
+          "math": "\\ell_{<t}=\\ell^\\prime_{<t}\\Longrightarrow x_t=x^\\prime_t",
+          "fallback": "The current play is unchanged by modifying present and future loss functions.",
+          "plain": "The current play is unchanged by modifying present and future loss functions.",
+          "relationship": "Induct on each earlier round. The earlier play agrees by prefix invariance. At that play the same loss gives the same selected functional.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A signed scalar rule and a unit-ball rule on a real normed space.",
+            "assumptions": "The two sequences agree on every loss before t.",
+            "parameters": "Both rules read their own strict histories. Time starts at zero.",
+            "regret": "Cumulative loss relative to a fixed competitor on the indicated stream.",
+            "guarantee": "The current play is unchanged by modifying present and future loss functions."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Algorithm 12.3 support",
+            "boundary": "This argument fixes both learner rules and the same selection rule in the two runs."
+          }
+        },
+        {
+          "label": "Recover the source assumption",
+          "pages": "printed 203 / PDF 215",
+          "pdf_page": 215,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=215",
+          "math": "\\forall t<T,\\quad g_t\\in\\partial\\ell_t(x_t)",
+          "fallback": "Subdifferentiability everywhere during the first T rounds guarantees valid feedback on these rounds.",
+          "plain": "Subdifferentiability everywhere during the first T rounds guarantees valid feedback on these rounds.",
+          "relationship": "At each play the support set is nonempty. The fallback branch is never used in the required interval.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A signed scalar rule and a unit-ball rule on a real normed space.",
+            "assumptions": "Every loss on the first T rounds has a continuous support at every point.",
+            "parameters": "Both rules read their own strict histories. Time starts at zero.",
+            "regret": "Cumulative loss relative to a fixed competitor on the indicated stream.",
+            "guarantee": "Subdifferentiability everywhere during the first T rounds guarantees valid feedback on these rounds."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Algorithm 12.3 support",
+            "boundary": "No condition is imposed after the horizon. In general normed spaces a support must be continuous."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A negative prediction and a strict bound",
+        "intro": "One real decision suffices to see where equality can fail.",
+        "steps": [
+          {
+            "title": "Reverse the direction",
+            "detail": "Take v = 1 and z = −2. For this quadratic, the square vanishes at the play. The supporting slope there is −3.",
+            "math": "x=-2,\\quad\\ell(y)=-3y+(y+2)^2,\\quad g(y)=-3y",
+            "fallback": "The support inequality follows from a nonnegative square."
+          },
+          {
+            "title": "Compare to −4",
+            "detail": "The competitor pays 16. The prediction pays 6. The support misses the square at the competitor by four.",
+            "math": "R_1(-4)=6-16=-10 < -6=g(x-(-4))",
+            "fallback": "The linearized bound can exceed actual regret even when both are negative."
+          },
+          {
+            "title": "Account for the difference",
+            "detail": "The scalar competitor is 4 and the direction competitor is −1. The scalar contribution is positive and the weighted direction contribution is negative.",
+            "math": "A_1(4)+4D_1(-1)=18+4(-6)=-6",
+            "fallback": "Both learners together reproduce the linearized value."
+          }
+        ],
+        "takeaway": "The scalar comparator is the radius even when the play or the comparator is negative.",
+        "boundary": "This calculation concerns one round. Neither learner needs a rate guarantee."
+      },
+      "proof_bridge": {
+        "title": "Where the two regrets come from",
+        "summary": "Insert the loss of the scalar comparator to separate the two learners.",
+        "steps": [
+          {
+            "title": "Pass to a linear upper bound",
+            "detail": "Substitute the comparator in the support inequality and sum. This step can be strict.",
+            "math": "R_T(u)\\le\\sum_{t<T}g_t(x_t-u)",
+            "fallback": "Linear losses make this an equality."
+          },
+          {
+            "title": "Use the comparator radius twice",
+            "detail": "For nonzero u put r equal to its norm. Add and subtract the value of the scalar loss at r. Linearity gives a unit comparator for the direction term.",
+            "math": "g_t(x_t-u)=s_t(z_t-r)+r\\big(g_t(v_t)-g_t(u/r)\\big)",
+            "fallback": "Summing gives the scalar regret plus r times the direction regret."
+          },
+          {
+            "title": "Keep zero separate",
+            "detail": "With u equal to zero the second term is unnecessary. Compare directly with scalar zero.",
+            "math": "R_T(0)\\le\\sum_{t<T}s_t z_t=A_T(0)",
+            "fallback": "No division by the comparator norm occurs."
+          }
+        ],
+        "boundary": "The two linear regrets can have different signs. To get a rate, each learner needs its own bound."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Section 13.4, a downstream application",
+          "pages": "printed p. 216 / PDF p. 228",
+          "pdf_page": 228,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=228"
+        }
+      ]
     }
   ]
 }

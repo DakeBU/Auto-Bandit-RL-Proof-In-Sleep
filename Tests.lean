@@ -151,6 +151,7 @@ import Tests.OnlineGuessingSubgradientCanary
 import Tests.OnlineSubgradientPolicyCanary
 import Tests.OnlineGuessingSubgradientPolicyCanary
 import Tests.OnlineLinearizationCanary
+import Tests.OnlineMagnitudeCanary
 import Tests.OnlineOptimalStepCanary
 import Tests.OnlineUnitScalingCanary
 import Tests.OnlineGuessingLogLowerCanary

@@ -9826,6 +9826,162 @@
         "BanditRLProof.DiscountedRL.occupancy_real",
         "BanditRLProof.DiscountedRL.occupancy_probability"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineMagnitudeDirection.play_prefix",
+      "title": "Algorithm 12.3 · two histories",
+      "chapter": "online-magnitude-direction",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "extension",
+      "plain": "Two feedback streams with the same past give the same play.",
+      "math": "g_{<t}=g^\\prime_{<t}\\Longrightarrow x_t=x^\\prime_t",
+      "intuition": "Equality of past functionals gives equality of all directions through t. Every previous slope then agrees, so the scalar predictions agree.",
+      "why": "Separate the choice of a signed scale from the choice of a unit-ball point.",
+      "position": "Algorithm 12.3 · two histories",
+      "proof_idea": "Equality of past functionals gives equality of all directions through t. Every previous slope then agrees, so the scalar predictions agree.",
+      "lean_notes": "Lean represents the two histories with Fin t. The rules are fixed deterministic functions.",
+      "dependencies": [
+        "BanditRL.OnlineMagnitudeDirection.play",
+        "BanditRL.OnlineMagnitudeDirection.scale",
+        "BanditRL.OnlineMagnitudeDirection.slope",
+        "BanditRL.OnlineMagnitudeDirection.direction"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineMagnitudeDirection.feedback_eq",
+      "title": "Feedback at the actual play",
+      "chapter": "online-magnitude-direction",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "extension",
+      "plain": "For any given selector, one can recursively feed its responses to the two learners.",
+      "math": "g_t=F_t(x_t(g))",
+      "intuition": "Recurse on earlier rounds and fill the unused tail with zero. Prefix invariance lets us replace the padded stream by the actual stream.",
+      "why": "Separate the choice of a signed scale from the choice of a unit-ball point.",
+      "position": "Feedback at the actual play",
+      "proof_idea": "Recurse on earlier rounds and fill the unused tail with zero. Prefix invariance lets us replace the padded stream by the actual stream.",
+      "lean_notes": "A selector can depend on time and the play. It need not supply valid subgradients.",
+      "dependencies": [
+        "BanditRL.OnlineMagnitudeDirection.play_prefix",
+        "BanditRL.OnlineMagnitudeDirection.feedback"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineMagnitudeDirection.feedback_exists",
+      "title": "One stream for all horizons",
+      "chapter": "online-magnitude-direction",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "extension",
+      "plain": "If every loss admits a support everywhere, there exists one consistent feedback stream for all rounds.",
+      "math": "\\exists g\\,\\forall t,\\quad g_t\\in\\partial\\ell_t(x_t(g))",
+      "intuition": "Choose a support at each time and point and apply the recursion equation.",
+      "why": "Separate the choice of a signed scale from the choice of a unit-ball point.",
+      "position": "One stream for all horizons",
+      "proof_idea": "Choose a support at each time and point and apply the recursion equation.",
+      "lean_notes": "This existence argument uses the entire sequence of losses. For a finite horizon use the current-loss construction below.",
+      "dependencies": [
+        "BanditRL.OnlineMagnitudeDirection.feedback_eq"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineMagnitudeDirection.run_step",
+      "title": "Select from the current loss",
+      "chapter": "online-magnitude-direction",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "extension",
+      "plain": "A fixed selection rule sees the current loss and the current play after the decision.",
+      "math": "g_t=C(\\ell_t,x_t(g))",
+      "intuition": "Specialize the selector recursion to classical choice from the support set, returning zero if the set is empty.",
+      "why": "Separate the choice of a signed scale from the choice of a unit-ball point.",
+      "position": "Select from the current loss",
+      "proof_idea": "Specialize the selector recursion to classical choice from the support set, returning zero if the set is empty.",
+      "lean_notes": "The choice requires access to the whole current loss. A scalar loss observation alone does not implement it.",
+      "dependencies": [
+        "BanditRL.OnlineMagnitudeDirection.feedback_eq",
+        "BanditRL.OnlineMagnitudeDirection.runFeedback",
+        "BanditRL.OnlineMagnitudeDirection.currentSupport"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineMagnitudeDirection.play_past_losses",
+      "title": "Causality in the losses",
+      "chapter": "online-magnitude-direction",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "extension",
+      "plain": "The current play is unchanged by modifying present and future loss functions.",
+      "math": "\\ell_{<t}=\\ell^\\prime_{<t}\\Longrightarrow x_t=x^\\prime_t",
+      "intuition": "Induct on each earlier round. The earlier play agrees by prefix invariance. At that play the same loss gives the same selected functional.",
+      "why": "Separate the choice of a signed scale from the choice of a unit-ball point.",
+      "position": "Causality in the losses",
+      "proof_idea": "Induct on each earlier round. The earlier play agrees by prefix invariance. At that play the same loss gives the same selected functional.",
+      "lean_notes": "This argument fixes both learner rules and the same selection rule in the two runs.",
+      "dependencies": [
+        "BanditRL.OnlineMagnitudeDirection.play_prefix",
+        "BanditRL.OnlineMagnitudeDirection.run_step"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineMagnitudeDirection.finite_supports",
+      "title": "Recover the source assumption",
+      "chapter": "online-magnitude-direction",
+      "featured": true,
+      "teaching_order": 6,
+      "source_match": "extension",
+      "plain": "Subdifferentiability everywhere during the first T rounds guarantees valid feedback on these rounds.",
+      "math": "\\forall t<T,\\quad g_t\\in\\partial\\ell_t(x_t)",
+      "intuition": "At each play the support set is nonempty. The fallback branch is never used in the required interval.",
+      "why": "Separate the choice of a signed scale from the choice of a unit-ball point.",
+      "position": "Recover the source assumption",
+      "proof_idea": "At each play the support set is nonempty. The fallback branch is never used in the required interval.",
+      "lean_notes": "No condition is imposed after the horizon. In general normed spaces a support must be continuous.",
+      "dependencies": [
+        "BanditRL.OnlineMagnitudeDirection.run_step",
+        "BanditRL.OnlineMagnitudeDirection.currentSupport"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineMagnitudeDirection.slope_bound",
+      "title": "Theorem 12.16 · scalar slope",
+      "chapter": "online-magnitude-direction",
+      "featured": true,
+      "teaching_order": 7,
+      "source_match": "closest-source",
+      "plain": "The dual norm bounds the absolute slope without a factor for the scale.",
+      "math": "|s_t|\\le\\|g_t\\|_\\star\\,\\|v_t\\|\\le\\|g_t\\|_\\star",
+      "intuition": "Apply the operator norm inequality to the direction. Its norm is at most one.",
+      "why": "Separate the choice of a signed scale from the choice of a unit-ball point.",
+      "position": "Theorem 12.16 · scalar slope",
+      "proof_idea": "Apply the operator norm inequality to the direction. Its norm is at most one.",
+      "lean_notes": "ContinuousLinearMap.le_opNorm applies to every feedback functional, even without losses.",
+      "dependencies": [
+        "BanditRL.OnlineMagnitudeDirection.slope",
+        "BanditRL.OnlineMagnitudeDirection.direction"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineMagnitudeDirection.split_regret",
+      "title": "Theorem 12.16 · regret",
+      "chapter": "online-magnitude-direction",
+      "featured": true,
+      "teaching_order": 8,
+      "source_match": "closest-source",
+      "plain": "Only linearized regret splits exactly. Against zero the scalar regret alone gives an upper bound.",
+      "math": "\\begin{aligned}r&=\\|u\\|>0,\\\\ R_T(u)&\\le\\sum_{t<T}g_t(x_t-u)\\\\ &= A_T(r)+rD_T(u/r),\\\\ R_T(0)&\\le A_T(0).\\end{aligned}",
+      "intuition": "Expand cumulative regret using comparatorRegret_eq_sum. Apply the support inequality, then insert the scalar comparator loss in each summand. The normalized comparator has norm one.",
+      "why": "Separate the choice of a signed scale from the choice of a unit-ball point.",
+      "position": "Theorem 12.16 · regret",
+      "proof_idea": "Expand cumulative regret using comparatorRegret_eq_sum. Apply the support inequality, then insert the scalar comparator loss in each summand. The normalized comparator has norm one.",
+      "lean_notes": "The bound applies to any supplied stream of valid supports at the plays. The finite construction above supplies one under the source assumptions.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.comparatorRegret_eq_sum",
+        "BanditRL.OnlineMagnitudeDirection.scalarLoss",
+        "BanditRL.OnlineMagnitudeDirection.directionLoss",
+        "BanditRL.OnlineMagnitudeDirection.play"
+      ]
     }
   ]
 }
