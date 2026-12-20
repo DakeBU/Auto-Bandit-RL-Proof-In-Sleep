@@ -1,0 +1,55 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 1.3.2, Lemma 1.13 and Theorem 1.14, printed pp. 14–15 / PDF pp. 26–27",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=26"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Finite discrete states.",
+    "Finite nonempty discrete actions.",
+    "Known stationary Markov transition probabilities.",
+    "Immediate deterministic rewards between zero and one.",
+    "Discount at least zero and strictly below one.",
+    "Positive tolerance for the iteration thresholds.",
+    "Any deterministic stationary initial rule.",
+    "Evaluate the current policy exactly.",
+    "Pick a greedy rule for the current action values at each step."
+  ],
+  "representation": [
+    "Real tables with the uniform norm. The analytic results admit real inputs. They do not address rational description length or bit costs.",
+    "The optimum takes the supremum over history policies. A forced first action is retained and its reward included, even off support.",
+    "The implementation uses probability integrals on finite spaces. It allows arbitrary greedy tie choices. The empty state type adds vacuous pointwise claims. Countably infinite states are outside this scope.",
+    "Exact evaluation uses the existing expected discounted path return. No numerical linear solver is assumed.",
+    "A pair of successive rules represents any step of the sequence. The sandwich uses discounted comparison under the new rule on state-action pairs.",
+    "The threshold concerns action values. Arbitrary choices among ties can revisit a policy with unchanged values. The additional sequence existence result permits infinite continuation."
+  ],
+  "signatures": {
+    "BanditRLProof.DiscountedRL.policy_sequence": {
+      "header": "theorem policy_sequence [Nonempty A] (r : S × A → ℝ) (γ : ℝ) (f : S → A) :\n    ∃ p, p 0 = f ∧ improves P r γ p",
+      "sha256": "7fbb4a3b011bd8adef07cfc81222c2da037e547fe446fc2a14fadd86f7c327c7"
+    },
+    "BanditRLProof.DiscountedRL.improvement_sandwich": {
+      "header": "theorem improvement_sandwich [Nonempty A] (hr : ∀ x, r x ∈ Set.Icc 0 1) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (f g : S → A) (hg : greedyFor (evalQ P r γ f) g) (x : S × A) :\n    evalQ P r γ f x ≤ backup P r γ (evalQ P r γ f) x ∧\n    backup P r γ (evalQ P r γ f) x ≤ evalQ P r γ g x",
+      "sha256": "ce054496e376847fbf3e08edcf02a9b6abb285e4f89ff4c5b998022bc15b9872"
+    },
+    "BanditRLProof.DiscountedRL.improvement_contraction": {
+      "header": "theorem improvement_contraction (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (hγ : 0 ≤ γ) (hlt : γ < 1) (f g : S → A) (hg : greedyFor (evalQ P r γ f) g) :\n    ‖topQ P r γ - evalQ P r γ g‖ ≤ γ * ‖topQ P r γ - evalQ P r γ f‖",
+      "sha256": "12781655fc50cbfbbb14e968c9b8d5d2710146480c9bac19a333746259bb8879"
+    },
+    "BanditRLProof.DiscountedRL.improvement_rate": {
+      "header": "theorem improvement_rate (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (hγ : 0 ≤ γ) (hlt : γ < 1) (p : ℕ → S → A) (hp : improves P r γ p) (k : ℕ) :\n    ‖topQ P r γ - evalQ P r γ (p k)‖ ≤ γ^k * ‖topQ P r γ - evalQ P r γ (p 0)‖ ∧\n    γ^k * ‖topQ P r γ - evalQ P r γ (p 0)‖ ≤ γ^k / (1-γ) ∧\n    ∀ ε : ℝ, 0 < ε → Real.log (1 / ((1-γ)*ε)) / (1-γ) ≤ (k:ℝ) →\n    ∀ x, topQ P r γ x - ε ≤ evalQ P r γ (p k) x",
+      "sha256": "2851bd7602ccee4e1bcf1a0f95f9a4cf372a4a90d53dff282468df0c311b5410"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/PlanningImprovement.lean": "b6f7b64b36cbe8a8b60cef87f3ee558955f0293c954023f5bd22086246128381"
+  },
+  "blind_packets_sha256": {
+    "packetLambda.txt": "abb954b8689038a8d140eb93d208bfb3f51c4f052344f01d692a0fcfffc659ff"
+  },
+  "reviewed_statement": "def improveTarget : Prop :=\n  (∀ x, r x ∈ Set.Icc 0 1) → 0 ≤ γ → γ < 1 →\n  (∀ f : S → A, ∃ p, p 0 = f ∧ improves P r γ p) ∧\n  (∀ f g, greedyFor (evalQ P r γ f) g →\n    (∀ x, evalQ P r γ f x ≤ backup P r γ (evalQ P r γ f) x ∧\n      backup P r γ (evalQ P r γ f) x ≤ evalQ P r γ g x) ∧\n    ‖topQ P r γ - evalQ P r γ g‖ ≤ γ * ‖topQ P r γ - evalQ P r γ f‖) ∧\n  (∀ p, improves P r γ p → ∀ k : ℕ,\n    ‖topQ P r γ - evalQ P r γ (p k)‖ ≤ γ^k * ‖topQ P r γ - evalQ P r γ (p 0)‖ ∧\n    γ^k * ‖topQ P r γ - evalQ P r γ (p 0)‖ ≤ γ^k / (1-γ) ∧\n    ∀ ε : ℝ, 0 < ε → Real.log (1 / ((1-γ)*ε)) / (1-γ) ≤ (k:ℝ) →\n    ∀ x, topQ P r γ x - ε ≤ evalQ P r γ (p k) x)",
+  "correspondence": "The integration audit reconstructs the full reviewed proposition from the individual declarations under finite discrete table assumptions."
+}

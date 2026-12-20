@@ -1,0 +1,55 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 1.3.1, Lemmas 1.10–1.11 and Theorem 1.12, printed pp. 12–13 / PDF pp. 24–25",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=24"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Finite discrete states.",
+    "Finite nonempty discrete actions.",
+    "Known stationary Markov transition probabilities.",
+    "Immediate deterministic rewards between zero and one.",
+    "Discount at least zero and strictly below one.",
+    "Positive tolerance for the iteration thresholds.",
+    "For the iteration count, start at zero.",
+    "A greedy stationary policy for the table being assessed."
+  ],
+  "representation": [
+    "Real tables with the uniform norm. The analytic results admit real inputs. They do not address rational description length or bit costs.",
+    "The optimum takes the supremum over history policies. A forced first action is retained and its reward included, even off support.",
+    "The implementation uses probability integrals on finite spaces. It allows arbitrary greedy tie choices. The empty state type adds vacuous pointwise claims. Countably infinite states are outside this scope.",
+    "Contraction itself only uses a nonnegative discount. The same reward cancels from both updates.",
+    "The residual certificate is a separately reviewed application for any candidate table. It uses the exact model and gives no guarantee for an uncorrected noisy estimate."
+  ],
+  "signatures": {
+    "BanditRLProof.DiscountedRL.backup_contraction": {
+      "header": "theorem backup_contraction (hγ : 0 ≤ γ) (q u : S × A → ℝ) :\n    ‖backup P r γ q - backup P r γ u‖ ≤ γ * ‖q-u‖",
+      "sha256": "3db793943be97f0f0174f0fc7625896a8e3eecbcd199c7072eb5fe211a4ad229"
+    },
+    "BanditRLProof.DiscountedRL.greedy_loss": {
+      "header": "theorem greedy_loss (hr : ∀ x, r x ∈ Set.Icc 0 1) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (q : S × A → ℝ) (f : S → A) (hf : greedyFor q f) :\n    let π := Kernel.deterministic f (measurable_of_countable f)\n    ∀ s, topV P r γ s - 2 * ‖q - topQ P r γ‖ / (1-γ) ≤ stateValue P π r γ s",
+      "sha256": "9d276f589221d2f2198b2284f391ebf3b3c62394612a6cce477b0a66ec285805"
+    },
+    "BanditRLProof.DiscountedRL.sweep_guarantee": {
+      "header": "theorem sweep_guarantee (hr : ∀ x, r x ∈ Set.Icc 0 1) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (ε : ℝ) (he : 0 < ε) (k : ℕ)\n    (hk : 1 / (1-γ) * Real.log (2 / ((1-γ)^2 * ε)) ≤ (k:ℝ))\n    (f : S → A) (hf : greedyFor (sweep P r γ k) f) :\n    let π := Kernel.deterministic f (measurable_of_countable f)\n    ∀ s, topV P r γ s - ε ≤ stateValue P π r γ s",
+      "sha256": "bdf21c9728fe67a0ba4f85c422b429e8ea2b5fc7c2c0d0b756331c58b459e347"
+    },
+    "BanditRLProof.DiscountedRL.residual_certificate": {
+      "header": "theorem residual_certificate (hr : ∀ x, r x ∈ Set.Icc 0 1) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (q : S × A → ℝ) (f : S → A) (hf : greedyFor q f) :\n    let π := Kernel.deterministic f (measurable_of_countable f)\n    ∀ s, topV P r γ s - 2 * ‖q - backup P r γ q‖ / (1-γ) ≤ stateValue P π r γ s",
+      "sha256": "20587d930dacc0fc6effdeed66956bc6ac568f0f3f8d764f82edfaea7bdb34ec"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/PlanningBackup.lean": "c214185a1c7556fc37899e5585ddf636e9275c4f8f95a400e2f0f7fbb606ab23",
+    "BanditRLProof/RL/PlanningValue.lean": "2b8d1fcaf7f0b3583b88af72ca70d0174a28ffec48f08f066fb4e50049dbaa03"
+  },
+  "blind_packets_sha256": {
+    "packetIota.txt": "360c0e32548fb7265b49b64f9854f36cb9a2b7af6325f98172bcbf2f6e4bbc11",
+    "packetKappa.txt": "cf8e9545e11c5df159bb0fc38c5b6925d547b6edd8f58bfc276fbfaaa85175d5"
+  },
+  "reviewed_statement": "def sweepTarget : Prop :=\n  (∀ x, r x ∈ Set.Icc 0 1) → 0 ≤ γ → γ < 1 →\n  (∀ q q' : S × A → ℝ,\n    ‖backup P r γ q - backup P r γ q'‖ ≤ γ * ‖q - q'‖) ∧\n  (∀ q : S × A → ℝ, ∃ f, greedyFor q f) ∧\n  (∀ q : S × A → ℝ, ∀ f, greedyFor q f →\n    let π := Kernel.deterministic f (measurable_of_countable f)\n    ∀ s, topV P r γ s - 2 * ‖q - topQ P r γ‖ / (1-γ) ≤ stateValue P π r γ s) ∧\n  (∀ ε : ℝ, 0 < ε → ∀ k : ℕ,\n    1 / (1-γ) * Real.log (2 / ((1-γ)^2 * ε)) ≤ (k:ℝ) →\n    ∀ f, greedyFor (sweep P r γ k) f →\n    let π := Kernel.deterministic f (measurable_of_countable f)\n    ∀ s, topV P r γ s - ε ≤ stateValue P π r γ s)",
+  "correspondence": "The integration audit reconstructs the full reviewed proposition from the individual declarations under finite discrete table assumptions."
+}

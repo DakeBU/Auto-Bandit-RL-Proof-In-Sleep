@@ -211,3 +211,4 @@ import Tests.DiscountedOptimality
 import Tests.FiniteHorizonNonattainment
 import Tests.StageControl
 import Tests.OnlineCombine
+import Tests.PlanningImprovement

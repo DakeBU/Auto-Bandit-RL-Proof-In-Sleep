@@ -12364,6 +12364,452 @@
           "url": "https://arxiv.org/pdf/1912.13213v10#page=229"
         }
       ]
+    },
+    {
+      "slug": "rl-value-iteration",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section 1.3.1, Lemmas 1.10–1.11 and Theorem 1.12",
+        "pages": "printed pp. 12–13 / PDF pp. 24–25",
+        "pdf_page": 24,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=24"
+      },
+      "notation": [
+        {
+          "term": "Q, V",
+          "meaning": "Q forces the first action and includes its reward. V lets the policy act from the start. Stars denote suprema over randomized policies that can remember the whole history."
+        },
+        {
+          "term": "γ, d",
+          "meaning": "The discount γ is at least zero and strictly less than one. Write d = 1 − γ. Rewards lie in [0,1]. The model is known and both tables are finite."
+        },
+        {
+          "term": "B, m",
+          "meaning": "For a table q, let m(s) be its largest entry at state s. Bq adds immediate reward to the discounted average of m at the next state. The book calls this operator T."
+        },
+        {
+          "term": "‖·‖, f",
+          "meaning": "The norm is the largest absolute entry. A greedy rule f chooses any maximizing action at each state. The nonempty finite action set guarantees a choice."
+        }
+      ],
+      "algorithm": {
+        "title": "From a table to a policy",
+        "kind": "Discounted planning with a known model",
+        "steps": [
+          {
+            "title": "Initialize every pair",
+            "detail": "Set the entries for all state and action pairs to zero. The optimal return is bounded by the sum of the geometric reward envelope.",
+            "math": "q_0=0,\\qquad 0\\le Q^\\star\\le 1/d",
+            "fallback": "An arbitrary table can instead be checked with the residual test."
+          },
+          {
+            "title": "Update all entries together",
+            "detail": "For x consisting of the state and action, use one common old table for the whole update.",
+            "math": "\\begin{gathered}m_k(s)=\\max_a q_k(s,a),\\\\ q_{k+1}(x)=r(x)+\\gamma P_x m_k.\\end{gathered}",
+            "fallback": "The row P at x averages the old maxima over next states."
+          },
+          {
+            "title": "Select an action",
+            "detail": "After k updates, choose a maximizing action in each row of the current table. Use the resulting rule at every later visit.",
+            "math": "q_k(s,f(s))=m_k(s)",
+            "fallback": "The guarantee covers any fixed choice among ties."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.DiscountedRL.backup_contraction",
+        "BanditRLProof.DiscountedRL.greedy_loss",
+        "BanditRLProof.DiscountedRL.sweep_guarantee",
+        "BanditRLProof.DiscountedRL.residual_certificate"
+      ],
+      "source_theorems": [
+        {
+          "label": "Lemma 1.10 · contraction",
+          "pages": "printed 12 / PDF 24",
+          "pdf_page": 24,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=24",
+          "math": "\\|Bq-Bu\\|\\le\\gamma\\|q-u\\|",
+          "fallback": "The largest absolute difference between two updated tables is at most the old difference times the discount.",
+          "plain": "The largest absolute difference between two updated tables is at most the old difference times the discount.",
+          "relationship": "The difference of two maxima is bounded by the largest entrywise difference. Integrate this bound under each transition row.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Known finite state and action tables, nonempty actions, probability transitions, rewards in [0,1] and discount in [0,1).",
+            "assumptions": "Any two real tables with common model and discount.",
+            "parameters": "Uniform difference between updated tables.",
+            "evaluation": "Exact discounted returns under the known model.",
+            "guarantee": "The largest absolute difference between two updated tables is at most the old difference times the discount."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Finite tables",
+            "boundary": "The one-step inequality only needs a nonnegative discount. The reward cancels."
+          }
+        },
+        {
+          "label": "Lemma 1.11 · greedy loss",
+          "pages": "printed 12 / PDF 24",
+          "pdf_page": 24,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=24",
+          "math": "V^f(s)\\ge V^\\star(s)-\\frac{2\\|q-Q^\\star\\|}{d}",
+          "fallback": "Any rule greedy for q loses at most twice its maximum table error divided by one minus the discount.",
+          "plain": "Any rule greedy for q loses at most twice its maximum table error divided by one minus the discount.",
+          "relationship": "Pay one error at each of two actions. The remaining gap is at most the discount times the largest value difference.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Known finite state and action tables, nonempty actions, probability transitions, rewards in [0,1] and discount in [0,1).",
+            "assumptions": "Choose f greedy for any real table q.",
+            "parameters": "Policy value at every state.",
+            "evaluation": "Exact discounted returns under the known model.",
+            "guarantee": "Any rule greedy for q loses at most twice its maximum table error divided by one minus the discount."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Finite tables",
+            "boundary": "The rule is deterministic and stationary. Its greedy choices can break ties arbitrarily."
+          }
+        },
+        {
+          "label": "Theorem 1.12 · how many updates?",
+          "pages": "printed 13 / PDF 25",
+          "pdf_page": 25,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=25",
+          "math": "\\begin{gathered}k\\ge\\frac{1}{d}\\log\\frac{2}{d^2\\varepsilon}\\\\ \\Longrightarrow\\quad V^f\\ge V^\\star-\\varepsilon.\\end{gathered}",
+          "fallback": "After the stated number of updates from zero, a greedy rule is within the prescribed tolerance at every state.",
+          "plain": "After the stated number of updates from zero, a greedy rule is within the prescribed tolerance at every state.",
+          "relationship": "The optimal table is a fixed point. Apply contraction k times and use exponential decay before the greedy loss bound.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Known finite state and action tables, nonempty actions, probability transitions, rewards in [0,1] and discount in [0,1).",
+            "assumptions": "Zero initialization and a rule greedy after k updates.",
+            "parameters": "Positive tolerance and a nonnegative integer k.",
+            "evaluation": "Exact discounted returns under the known model.",
+            "guarantee": "After the stated number of updates from zero, a greedy rule is within the prescribed tolerance at every state."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Finite tables",
+            "boundary": "The tolerance is positive. A nonpositive threshold allows zero updates. This is a bound on updates, with no arithmetic cost claim."
+          }
+        },
+        {
+          "label": "A stopping test using one extra update",
+          "pages": "printed 13 / PDF 25",
+          "pdf_page": 25,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=25",
+          "math": "\\begin{gathered}\\delta=\\|q-Bq\\|,\\\\ V^\\star(s)-V^f(s)\\le 2\\delta/d.\\end{gathered}",
+          "fallback": "The true Bellman residual of any table certifies a loss bound without knowing the optimal table.",
+          "plain": "The true Bellman residual of any table certifies a loss bound without knowing the optimal table.",
+          "relationship": "Compare both values with the current row maximum. Its residual for the greedy rule agrees with the selected action error.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Known finite state and action tables, nonempty actions, probability transitions, rewards in [0,1] and discount in [0,1).",
+            "assumptions": "Known model and a greedy rule for q.",
+            "parameters": "Maximum absolute update and statewise policy loss.",
+            "evaluation": "Exact discounted returns under the known model.",
+            "guarantee": "The true Bellman residual of any table certifies a loss bound without knowing the optimal table."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "This additional result requires an exact residual or a certified upper bound. It makes no assumption on how q was produced."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Can a table certify a loss of at most 0.02?",
+        "intro": "One state loops to itself. The two rewards are zero and one. The discount is one half. Only the candidate table and the model enter the test.",
+        "steps": [
+          {
+            "title": "Read the supplied estimates",
+            "detail": "Choose the second action. Its estimate will be the next state maximum in both updates.",
+            "math": "q=(0.99,1.99),\\quad m=1.99",
+            "fallback": "The candidate can come from any method."
+          },
+          {
+            "title": "Update both actions once",
+            "detail": "Add each immediate reward to half the larger estimate. Each entry rises by 0.005.",
+            "math": "\\begin{gathered}Bq=(0.995,1.995),\\\\ \\delta=\\|q-Bq\\|=1/200.\\end{gathered}",
+            "fallback": "The check uses the exact transitions and rewards."
+          },
+          {
+            "title": "Read the policy guarantee",
+            "detail": "Twice the residual divided by one minus the discount gives the permitted loss.",
+            "math": "2\\delta/d=1/50=0.02",
+            "fallback": "This is an upper bound. The chosen action is actually optimal here."
+          }
+        ],
+        "takeaway": "The residual gives a stopping test without the optimal table.",
+        "boundary": "The numbers are exact fractions. A noisy update needs its own error bound."
+      },
+      "proof_bridge": {
+        "title": "Two routes to a policy guarantee",
+        "summary": "Contraction gives a bound before starting. A residual can certify a particular table after it has been produced.",
+        "steps": [
+          {
+            "title": "Follow the largest discrepancy",
+            "detail": "Taking a maximum and averaging against a probability row each preserve a uniform error bound. Only the discount shrinks it.",
+            "math": "\\|q_k-Q^\\star\\|\\le\\gamma^k/d",
+            "fallback": "Iterate from zero and use the bound on the optimal return."
+          },
+          {
+            "title": "Count two estimation errors",
+            "detail": "An underestimated good action and an overestimated poor action can tie. For the rewards in the example, the optimal table is (1,2). A tie at 1.5 can select the first action forever.",
+            "math": "\\begin{gathered}q=(1.5,1.5),\\quad\\|q-Q^\\star\\|=0.5,\\\\ V^\\star-V^f=2=2(0.5)/d.\\end{gathered}",
+            "fallback": "Both errors can matter simultaneously."
+          },
+          {
+            "title": "Compare through the current maximum",
+            "detail": "The optimal value and the value of the greedy policy are each within one residual divided by d of the current row maximum.",
+            "math": "\\begin{gathered}|V^\\star(s)-m(s)|\\le\\delta/d,\\\\ |m(s)-V^f(s)|\\le\\delta/d.\\end{gathered}",
+            "fallback": "Adding the two inequalities avoids a second discount denominator."
+          }
+        ],
+        "boundary": "The residual certificate is an additional consequence. The book bounds the loss using the distance to the optimum and then the iteration count."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Optimal policies and the Bellman equation",
+          "pages": "printed p. 7 / PDF p. 19",
+          "pdf_page": 19,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=19"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Policy iteration",
+          "pages": "printed p. 14 / PDF p. 26",
+          "pdf_page": 26,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=26"
+        }
+      ]
+    },
+    {
+      "slug": "rl-policy-iteration",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section 1.3.2, Lemma 1.13 and Theorem 1.14",
+        "pages": "printed pp. 14–15 / PDF pp. 26–27",
+        "pdf_page": 26,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=26"
+      },
+      "notation": [
+        {
+          "term": "Q, V",
+          "meaning": "Q forces the first action and includes its reward. V lets the policy act from the start. Stars denote suprema over randomized policies that can remember the whole history."
+        },
+        {
+          "term": "γ, d",
+          "meaning": "The discount γ is at least zero and strictly less than one. Write d = 1 − γ. Rewards lie in [0,1]. The model is known and both tables are finite."
+        },
+        {
+          "term": "B, m",
+          "meaning": "For a table q, let m(s) be its largest entry at state s. Bq adds immediate reward to the discounted average of m at the next state. The book calls this operator T."
+        },
+        {
+          "term": "‖·‖, f",
+          "meaning": "The norm is the largest absolute entry. A greedy rule f chooses any maximizing action at each state. The nonempty finite action set guarantees a choice."
+        }
+      ],
+      "algorithm": {
+        "title": "Evaluate a rule, then improve it",
+        "kind": "Discounted planning with a known model",
+        "steps": [
+          {
+            "title": "Choose an initial rule",
+            "detail": "Choose any deterministic stationary rule. Evaluate its full discounted return after each possible forced pair.",
+            "math": "Q_k=Q^{p_k},\\quad k=0,1,\\ldots",
+            "fallback": "The first reward belongs to the specified pair. Later actions follow the rule."
+          },
+          {
+            "title": "Read off a new action",
+            "detail": "For each state, pick a maximizing action in the evaluated table. Call the resulting rule g.",
+            "math": "g(s)\\in\\arg\\max_a Q_k(s,a)",
+            "fallback": "A fixed convention among ties is one valid choice."
+          },
+          {
+            "title": "Evaluate the new rule exactly",
+            "detail": "Use the new rule at every later visit. Evaluating it involves the new continuation values on both sides.",
+            "math": "\\begin{gathered}p_{k+1}=g,\\quad V^g(s)=Q^g(s,g(s)),\\\\ Q^g(x)=r(x)+\\gamma P_x V^g.\\end{gathered}",
+            "fallback": "A single update would use the old action values inside the maximum."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.DiscountedRL.policy_sequence",
+        "BanditRLProof.DiscountedRL.improvement_sandwich",
+        "BanditRLProof.DiscountedRL.improvement_contraction",
+        "BanditRLProof.DiscountedRL.improvement_rate"
+      ],
+      "source_theorems": [
+        {
+          "label": "An improving sequence from any starting rule",
+          "pages": "printed 14 / PDF 26",
+          "pdf_page": 26,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=26",
+          "math": "\\begin{gathered}p_0=f,\\quad\\forall k,s,\\\\ p_{k+1}(s)\\in\\arg\\max_a Q_k(s,a).\\end{gathered}",
+          "fallback": "Every initial deterministic stationary policy starts a sequence of exact greedy improvements.",
+          "plain": "Every initial deterministic stationary policy starts a sequence of exact greedy improvements.",
+          "relationship": "A finite nonempty set of actions supplies a maximizing choice at every state. Iterate the choice on the evaluated tables.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Known finite state and action tables, nonempty actions, probability transitions, rewards in [0,1] and discount in [0,1).",
+            "assumptions": "Any initial deterministic stationary policy.",
+            "parameters": "One sequence indexed from zero.",
+            "evaluation": "Exact discounted returns under the known model.",
+            "guarantee": "Every initial deterministic stationary policy starts a sequence of exact greedy improvements."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "This existence argument is supplementary. A sequence can continue after optimality."
+          }
+        },
+        {
+          "label": "Lemma 1.13 · two inequalities",
+          "pages": "printed 14 / PDF 26",
+          "pdf_page": 26,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=26",
+          "math": "Q^f\\le BQ^f\\le Q^g",
+          "fallback": "After each forced pair, the new rule earns at least the one-step improvement, which earns at least the old return.",
+          "plain": "After each forced pair, the new rule earns at least the one-step improvement, which earns at least the old return.",
+          "relationship": "Greediness gives the first inequality. Compare the old and new returns under the new transition kernel for the second.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Known finite state and action tables, nonempty actions, probability transitions, rewards in [0,1] and discount in [0,1).",
+            "assumptions": "The rule g is greedy for the exact action values of f.",
+            "parameters": "Every starting pair, including one outside the policy support.",
+            "evaluation": "Exact discounted returns under the known model.",
+            "guarantee": "After each forced pair, the new rule earns at least the one-step improvement, which earns at least the old return."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Finite tables",
+            "boundary": "The proof uses discounted comparison on pairs in place of a limit of state-value iterates."
+          }
+        },
+        {
+          "label": "Lemma 1.13 · geometric decrease",
+          "pages": "printed 15 / PDF 27",
+          "pdf_page": 27,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=27",
+          "math": "\\|Q^\\star-Q^g\\|\\le\\gamma\\|Q^\\star-Q^f\\|",
+          "fallback": "A greedy improvement reduces the maximum action-value gap to at most the discount times its previous size.",
+          "plain": "A greedy improvement reduces the maximum action-value gap to at most the discount times its previous size.",
+          "relationship": "The new table lies between the update and the optimum. Apply the contraction of the update to the two endpoints.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Known finite state and action tables, nonempty actions, probability transitions, rewards in [0,1] and discount in [0,1).",
+            "assumptions": "The rule g is greedy for the exact action values of f.",
+            "parameters": "Largest action-value gap over all pairs.",
+            "evaluation": "Exact discounted returns under the known model.",
+            "guarantee": "A greedy improvement reduces the maximum action-value gap to at most the discount times its previous size."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Finite tables",
+            "boundary": "The optimal value is the supremum over full history policies. The comparison holds for every greedy tie choice."
+          }
+        },
+        {
+          "label": "Theorem 1.14 · policy iteration",
+          "pages": "printed 15 / PDF 27",
+          "pdf_page": 27,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=27",
+          "math": "\\begin{gathered}e_k=\\|Q^\\star-Q_k\\|,\\\\ e_k\\le\\gamma^k e_0\\le\\gamma^k/d,\\\\ k\\ge\\frac{\\log(1/(d\\varepsilon))}{d}\\\\ \\Longrightarrow\\quad Q_k\\ge Q^\\star-\\varepsilon.\\end{gathered}",
+          "fallback": "For any improving sequence the initial error decays geometrically. The displayed number of steps suffices for the desired action-value accuracy.",
+          "plain": "For any improving sequence the initial error decays geometrically. The displayed number of steps suffices for the desired action-value accuracy.",
+          "relationship": "Both returns start in [0,1/d]. Iterate the contraction and upper-bound the discount power by an exponential.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Known finite state and action tables, nonempty actions, probability transitions, rewards in [0,1] and discount in [0,1).",
+            "assumptions": "Any improving sequence with exact policy evaluation.",
+            "parameters": "Nonnegative integer k and positive tolerance.",
+            "evaluation": "Exact discounted returns under the known model.",
+            "guarantee": "For any improving sequence the initial error decays geometrically. The displayed number of steps suffices for the desired action-value accuracy."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Finite tables",
+            "boundary": "The tolerance is positive. The conclusion is about action values and includes zero iterations when the threshold permits them."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "The first action stays fixed",
+        "intro": "There is one state. Staying earns zero, collecting earns one, and either action returns to the same state. The discount is one half. Force the first action to be stay.",
+        "steps": [
+          {
+            "title": "Evaluate the old rule",
+            "detail": "The old rule always stays. A forced collection earns one now and nothing later.",
+            "math": "Q^f=(0,1)",
+            "fallback": "The entries are ordered as stay, collect."
+          },
+          {
+            "title": "Allow one greedy decision",
+            "detail": "Collect once on the next visit, then follow the old rule. Only the second reward is positive.",
+            "math": "BQ^f(\\mathrm{stay})=0+\\tfrac12\\cdot1",
+            "fallback": "The new greedy choice is collect."
+          },
+          {
+            "title": "Keep collecting",
+            "detail": "The new policy collects at every subsequent step. The initial action still earns zero.",
+            "math": "\\begin{gathered}Q^g(\\mathrm{stay})=\\sum_{t=1}^\\infty 2^{-t}=1,\\\\ 0\\le 1/2\\le 1.\\end{gathered}",
+            "fallback": "Both inequalities are strict at this pair."
+          }
+        ],
+        "takeaway": "Exact policy evaluation can improve on a single Bellman update.",
+        "boundary": "If both rewards are zero instead, alternating between the actions revisits a rule every two steps. Every policy value stays zero."
+      },
+      "proof_bridge": {
+        "title": "Track the gap above the improved policy",
+        "summary": "Call the old rule f and the new rule g. The old table underestimates what can be earned by continuing with g.",
+        "steps": [
+          {
+            "title": "Allow a better next action",
+            "detail": "Maximizing the old continuation beats or matches the action chosen by the old rule.",
+            "math": "Q^f\\le BQ^f",
+            "fallback": "The row average preserves the pointwise inequality."
+          },
+          {
+            "title": "Compare repeated decisions",
+            "detail": "The update uses g for the next action. Repeating the comparison under its transition kernel shrinks any remaining positive discrepancy geometrically.",
+            "math": "Q^f\\le Q^g\\quad\\Rightarrow\\quad BQ^f\\le Q^g",
+            "fallback": "The last implication uses greediness for the old table and consistency for the new rule."
+          },
+          {
+            "title": "Apply contraction",
+            "detail": "Subtract from the optimal table. The remaining error is bounded by the gap between two Bellman updates.",
+            "math": "0\\le Q^\\star-Q^g\\le BQ^\\star-BQ^f",
+            "fallback": "Iterating the one-step contraction gives geometric decay."
+          }
+        ],
+        "boundary": "This estimate concerns forced-start action values. A sequence can have optimal values while the chosen rules continue to change."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Bellman contraction",
+          "pages": "printed p. 12 / PDF p. 24",
+          "pdf_page": 24,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=24"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Policy evaluation and consistency",
+          "pages": "printed p. 5 / PDF p. 17",
+          "pdf_page": 17,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=17"
+        }
+      ]
     }
   ]
 }

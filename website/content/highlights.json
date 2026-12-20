@@ -10398,6 +10398,143 @@
       "dependencies": [
         "BanditRL.OnlineCombine.exact_split"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.backup_contraction",
+      "title": "Lemma 1.10 · contraction",
+      "chapter": "rl-value-iteration",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "The largest absolute difference between two updated tables is at most the old difference times the discount.",
+      "math": "\\|Bq-Bu\\|\\le\\gamma\\|q-u\\|",
+      "intuition": "The difference of two maxima is bounded by the largest entrywise difference. Integrate this bound under each transition row.",
+      "why": "Translate the quality of a table into a bound on the policy selected from it.",
+      "position": "Lemma 1.10 · contraction",
+      "proof_idea": "The difference of two maxima is bounded by the largest entrywise difference. Integrate this bound under each transition row.",
+      "lean_notes": "The one-step inequality only needs a nonnegative discount. The reward cancels.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.greedy_loss",
+      "title": "Lemma 1.11 · greedy loss",
+      "chapter": "rl-value-iteration",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "Any rule greedy for q loses at most twice its maximum table error divided by one minus the discount.",
+      "math": "V^f(s)\\ge V^\\star(s)-\\frac{2\\|q-Q^\\star\\|}{d}",
+      "intuition": "Pay one error at each of two actions. The remaining gap is at most the discount times the largest value difference.",
+      "why": "Translate the quality of a table into a bound on the policy selected from it.",
+      "position": "Lemma 1.11 · greedy loss",
+      "proof_idea": "Pay one error at each of two actions. The remaining gap is at most the discount times the largest value difference.",
+      "lean_notes": "The rule is deterministic and stationary. Its greedy choices can break ties arbitrarily.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.sweep_guarantee",
+      "title": "Theorem 1.12 · how many updates?",
+      "chapter": "rl-value-iteration",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "After the stated number of updates from zero, a greedy rule is within the prescribed tolerance at every state.",
+      "math": "\\begin{gathered}k\\ge\\frac{1}{d}\\log\\frac{2}{d^2\\varepsilon}\\\\ \\Longrightarrow\\quad V^f\\ge V^\\star-\\varepsilon.\\end{gathered}",
+      "intuition": "The optimal table is a fixed point. Apply contraction k times and use exponential decay before the greedy loss bound.",
+      "why": "Translate the quality of a table into a bound on the policy selected from it.",
+      "position": "Theorem 1.12 · how many updates?",
+      "proof_idea": "The optimal table is a fixed point. Apply contraction k times and use exponential decay before the greedy loss bound.",
+      "lean_notes": "The tolerance is positive. A nonpositive threshold allows zero updates. This is a bound on updates, with no arithmetic cost claim.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.greedy_loss"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.residual_certificate",
+      "title": "A stopping test using one extra update",
+      "chapter": "rl-value-iteration",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The true Bellman residual of any table certifies a loss bound without knowing the optimal table.",
+      "math": "\\begin{gathered}\\delta=\\|q-Bq\\|,\\\\ V^\\star(s)-V^f(s)\\le 2\\delta/d.\\end{gathered}",
+      "intuition": "Compare both values with the current row maximum. Its residual for the greedy rule agrees with the selected action error.",
+      "why": "Translate the quality of a table into a bound on the policy selected from it.",
+      "position": "A stopping test using one extra update",
+      "proof_idea": "Compare both values with the current row maximum. Its residual for the greedy rule agrees with the selected action error.",
+      "lean_notes": "This additional result requires an exact residual or a certified upper bound. It makes no assumption on how q was produced.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.backup_contraction"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.policy_sequence",
+      "title": "An improving sequence from any starting rule",
+      "chapter": "rl-policy-iteration",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Every initial deterministic stationary policy starts a sequence of exact greedy improvements.",
+      "math": "\\begin{gathered}p_0=f,\\quad\\forall k,s,\\\\ p_{k+1}(s)\\in\\arg\\max_a Q_k(s,a).\\end{gathered}",
+      "intuition": "A finite nonempty set of actions supplies a maximizing choice at every state. Iterate the choice on the evaluated tables.",
+      "why": "Separate progress in the values from changes in the chosen actions.",
+      "position": "An improving sequence from any starting rule",
+      "proof_idea": "A finite nonempty set of actions supplies a maximizing choice at every state. Iterate the choice on the evaluated tables.",
+      "lean_notes": "This existence argument is supplementary. A sequence can continue after optimality.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.improvement_sandwich",
+      "title": "Lemma 1.13 · two inequalities",
+      "chapter": "rl-policy-iteration",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "After each forced pair, the new rule earns at least the one-step improvement, which earns at least the old return.",
+      "math": "Q^f\\le BQ^f\\le Q^g",
+      "intuition": "Greediness gives the first inequality. Compare the old and new returns under the new transition kernel for the second.",
+      "why": "Separate progress in the values from changes in the chosen actions.",
+      "position": "Lemma 1.13 · two inequalities",
+      "proof_idea": "Greediness gives the first inequality. Compare the old and new returns under the new transition kernel for the second.",
+      "lean_notes": "The proof uses discounted comparison on pairs in place of a limit of state-value iterates.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.improvement_contraction",
+      "title": "Lemma 1.13 · geometric decrease",
+      "chapter": "rl-policy-iteration",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "A greedy improvement reduces the maximum action-value gap to at most the discount times its previous size.",
+      "math": "\\|Q^\\star-Q^g\\|\\le\\gamma\\|Q^\\star-Q^f\\|",
+      "intuition": "The new table lies between the update and the optimum. Apply the contraction of the update to the two endpoints.",
+      "why": "Separate progress in the values from changes in the chosen actions.",
+      "position": "Lemma 1.13 · geometric decrease",
+      "proof_idea": "The new table lies between the update and the optimum. Apply the contraction of the update to the two endpoints.",
+      "lean_notes": "The optimal value is the supremum over full history policies. The comparison holds for every greedy tie choice.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.improvement_sandwich",
+        "BanditRLProof.DiscountedRL.backup_contraction"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.improvement_rate",
+      "title": "Theorem 1.14 · policy iteration",
+      "chapter": "rl-policy-iteration",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "closest-source",
+      "plain": "For any improving sequence the initial error decays geometrically. The displayed number of steps suffices for the desired action-value accuracy.",
+      "math": "\\begin{gathered}e_k=\\|Q^\\star-Q_k\\|,\\\\ e_k\\le\\gamma^k e_0\\le\\gamma^k/d,\\\\ k\\ge\\frac{\\log(1/(d\\varepsilon))}{d}\\\\ \\Longrightarrow\\quad Q_k\\ge Q^\\star-\\varepsilon.\\end{gathered}",
+      "intuition": "Both returns start in [0,1/d]. Iterate the contraction and upper-bound the discount power by an exponential.",
+      "why": "Separate progress in the values from changes in the chosen actions.",
+      "position": "Theorem 1.14 · policy iteration",
+      "proof_idea": "Both returns start in [0,1/d]. Iterate the contraction and upper-bound the discount power by an exponential.",
+      "lean_notes": "The tolerance is positive. The conclusion is about action values and includes zero iterations when the threshold permits them.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.improvement_contraction"
+      ]
     }
   ]
 }

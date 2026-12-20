@@ -178,6 +178,24 @@ class BookRegistryTests(unittest.TestCase):
             self.assertIn(key, by_id["teaching:online-combine"])
             self.assertEqual(["online-learning"], nodes[key]["books"])
 
+    def test_discounted_planning_routes_share_the_update_without_duplicate_nodes(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        value = by_id["teaching:rl-value-iteration"]
+        policy = by_id["teaching:rl-policy-iteration"]
+        self.assertTrue(value.isdisjoint(policy))
+        for route, names in (
+            (value, ("backup", "sweep", "greedyFor", "backup_contraction", "greedy_loss",
+                     "sweep_guarantee", "residual_certificate")),
+            (policy, ("evalQ", "improves", "policy_sequence", "improvement_sandwich",
+                      "improvement_contraction", "improvement_rate")),
+        ):
+            for name in names:
+                key = "declaration:BanditRLProof.DiscountedRL." + name
+                self.assertIn(key, route)
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
     def test_stationary_rl_preserves_shared_finite_horizon_membership(self):
         registry = self.registry()
         nodes = membership_index(registry)
