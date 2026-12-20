@@ -74,7 +74,7 @@ theorem mixed_play (a b L M : ℝ) (g : ℕ → Xv) (t : ℕ) :
       play (osd L) (kt a L) (feedback g) t + ktVectorPredict b M g t :=
   congrArg₂ (· + ·) (radial_run a L g t) (axes_run b M g t)
 
-/-- Only the sum of predictions must admit the supplied supporting vectors. -/
+/-- Each supplied vector supports the loss at the sum of the predictions. -/
 theorem mixed_regret (a b L M : ℝ) (g : ℕ → Xv) (T : ℕ)
     (ha : 0 < a) (hb : 0 < b) (hL : 0 < L) (hM : 0 < M)
     (hl : ∀ t < T, ‖g t‖ ≤ L) (hm : ∀ t < T, ‖(g t).ofLp‖ ≤ M)
