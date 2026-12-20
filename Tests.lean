@@ -242,3 +242,8 @@ import Tests.WeightedDeviations
 import Tests.BernsteinDirection
 import Tests.VarianceComparison
 import Tests.EmpiricalDirection
+import Tests.OptimalTableRate
+import Tests.PlanningTransfer
+import Tests.FixedDirectionCheck
+import Tests.FittedDirectionCheck
+import Tests.DiscountedSampleBound

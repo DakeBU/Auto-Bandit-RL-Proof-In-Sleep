@@ -18763,27 +18763,19 @@
       "notation": [
         {
           "term": "P, H",
-          "meaning": "True and empirical transition kernels. Each row is indexed by a state and an action."
+          "meaning": "True and fitted kernels. A row specifies a state and an action."
         },
         {
-          "term": "u",
-          "meaning": "True optimal state value, fixed before sampling."
+          "term": "B, u",
+          "meaning": "B is one divided by the discount gap. The fixed true optimal value u lies between zero and B."
         },
         {
-          "term": "B",
-          "meaning": "The effective horizon, one divided by one minus the discount."
+          "term": "m, N, δ",
+          "meaning": "The row count, number of calls per row and total failure probability."
         },
         {
-          "term": "δ, m",
-          "meaning": "Failure budget between zero and one, and the number of state-action pairs."
-        },
-        {
-          "term": "v",
-          "meaning": "Variance of u in the current true row."
-        },
-        {
-          "term": "L",
-          "meaning": "Natural logarithm of twice the row count divided by the failure budget."
+          "term": "v, L",
+          "meaning": "v is the true row variance of u. L is the natural logarithm of 2m/δ."
         }
       ],
       "algorithm": {
@@ -19042,27 +19034,19 @@
       "notation": [
         {
           "term": "P, H",
-          "meaning": "True and empirical transition kernels. Each row is indexed by a state and an action."
+          "meaning": "True and fitted kernels. A row specifies a state and an action."
         },
         {
-          "term": "u",
-          "meaning": "True optimal state value, fixed before sampling."
-        },
-        {
-          "term": "B",
-          "meaning": "The effective horizon, one divided by one minus the discount."
-        },
-        {
-          "term": "δ, m",
-          "meaning": "Failure budget between zero and one, and the number of state-action pairs."
+          "term": "B, u",
+          "meaning": "B is one divided by the discount gap. The fixed true optimal value u lies between zero and B."
         },
         {
           "term": "w",
-          "meaning": "Either a true optimal rule evaluated in H or the optimal value of H."
+          "meaning": "The value in H of a true optimal rule or the optimal value in H."
         },
         {
           "term": "L, t",
-          "meaning": "L is the logarithm of 6m divided by δ. The width t is the square root of 2L divided by the square root of N."
+          "meaning": "For m rows and failure risk δ, L is the logarithm of 6m/δ. With N calls per row, t is the square root of 2L/N."
         }
       ],
       "algorithm": {
@@ -19297,31 +19281,19 @@
       "notation": [
         {
           "term": "P, H",
-          "meaning": "True and empirical transition kernels. Each row is indexed by a state and an action."
+          "meaning": "True and fitted kernels. A row specifies a state and an action."
         },
         {
-          "term": "u",
-          "meaning": "True optimal state value, fixed before sampling."
+          "term": "B, u",
+          "meaning": "B is one divided by the discount gap. The fixed true optimal value u lies between zero and B."
         },
         {
-          "term": "B",
-          "meaning": "The effective horizon, one divided by one minus the discount."
-        },
-        {
-          "term": "δ, m",
-          "meaning": "Failure budget between zero and one, and the number of state-action pairs."
-        },
-        {
-          "term": "w",
-          "meaning": "A true optimal rule evaluated in H, or the optimal value of H."
+          "term": "w, a",
+          "meaning": "Evaluate a true optimizer in H or use the fitted optimum. The resulting value w has row variance a under H."
         },
         {
           "term": "z",
-          "meaning": "The logarithm of the ratio 12m/δ, divided by N."
-        },
-        {
-          "term": "a",
-          "meaning": "Empirical row variance of w."
+          "meaning": "For m rows and risk δ, divide the logarithm of 12m/δ by the number of calls per row."
         }
       ],
       "algorithm": {
@@ -19467,6 +19439,1105 @@
           "pages": "printed p. 30 / PDF p. 42",
           "pdf_page": 42,
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=42"
+        }
+      ]
+    },
+    {
+      "slug": "rl-optimal-table-rate",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section 2.4, Theorem 2.9 and Theorem 2.6, first conclusion",
+        "pages": "printed p. 28 / PDF p. 40",
+        "pdf_page": 40,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=40"
+      },
+      "notation": [
+        {
+          "term": "P, H",
+          "meaning": "True and fitted kernels. A row specifies a state and an action."
+        },
+        {
+          "term": "D, W(h)",
+          "meaning": "D is the difference of the optimal tables. W(h) propagates the row error under rule h in H."
+        },
+        {
+          "term": "B",
+          "meaning": "Effective horizon, one divided by the discount gap."
+        },
+        {
+          "term": "z",
+          "meaning": "For m rows and risk δ, divide the logarithm of 576m/δ by N calls per row."
+        }
+      ],
+      "algorithm": {
+        "title": "Keep two optimizers",
+        "kind": "Optimal table rate",
+        "steps": [
+          {
+            "title": "Select in each model",
+            "detail": "Let f be optimal under P and g optimal under H.",
+            "math": "Q_P^f=Q_P^*,\\quad Q_H^g=Q_H^*",
+            "fallback": "Ties can be resolved separately."
+          },
+          {
+            "title": "Compare one coordinate",
+            "detail": "Apply the two sides of Lemma 2.5 before taking absolute values.",
+            "math": "W(g)_x\\le D_x\\le W(f)_x",
+            "fallback": "Only the right side controls a positive error."
+          },
+          {
+            "title": "Take the maximum",
+            "detail": "Bound each endpoint using its own variance.",
+            "math": "\\|D\\|_\\infty\\le\\max_{h\\in\\{f,g\\}}\\|W(h)\\|_\\infty",
+            "fallback": "A common upper bound for both endpoints suffices."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.DiscountedRL.propagate_envelope",
+        "BanditRLProof.DiscountedRL.weighted_error",
+        "BanditRLProof.DiscountedRL.rate_results",
+        "BanditRLProof.DiscountedRL.value_sample_results"
+      ],
+      "source_theorems": [
+        {
+          "label": "Propagate a pointwise bound",
+          "pages": "printed 32 / PDF 44",
+          "pdf_page": 44,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=44",
+          "math": "|W(h)_x|\\le\\gamma(a\\|R_hu\\|_\\infty+dB)",
+          "fallback": "An affine envelope for the row errors gives a discounted envelope.",
+          "plain": "An affine envelope for the row errors gives a discounted envelope.",
+          "relationship": "Compare the absolute shift to a supersolution.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite nonempty tables with deterministic rewards in [0,1] and discount in [0,1). Each row supplies N independent draws from its law, with N positive. Rows may share samples.",
+            "assumptions": "Nonnegative slope and a pointwise envelope.",
+            "parameters": "Slope a, offset d and direction u.",
+            "guarantee": "An affine envelope for the row errors gives a discounted envelope.",
+            "evaluation": "Finite discounted control with the initial state and action specified."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "Use the same rule in both resolvents."
+          }
+        },
+        {
+          "label": "Weight the empirical deviation",
+          "pages": "printed 32 / PDF 44",
+          "pdf_page": 44,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=44",
+          "math": "|W(h)_x|\\le\\gamma(\\sqrt{576B^3z}+576B^3z)",
+          "fallback": "The propagated error uses the weighted spread of the value of this rule.",
+          "plain": "The propagated error uses the weighted spread of the value of this rule.",
+          "relationship": "Apply the spread estimate to the endpoint envelope.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite nonempty tables with deterministic rewards in [0,1] and discount in [0,1). Each row supplies N independent draws from its law, with N positive. Rows may share samples.",
+            "assumptions": "An error envelope with the correct empirical variance.",
+            "parameters": "One deterministic rule.",
+            "guarantee": "The propagated error uses the weighted spread of the value of this rule.",
+            "evaluation": "Finite discounted control with the initial state and action specified."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The spread refers to the empirical model."
+          }
+        },
+        {
+          "label": "Control both signs",
+          "pages": "printed 28 / PDF 40",
+          "pdf_page": 40,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=40",
+          "math": "\\|D\\|_\\infty\\le\\gamma(\\sqrt{576B^3z}+576B^3z)",
+          "fallback": "With probability at least one minus δ the largest absolute error obeys the cubic-horizon estimate.",
+          "plain": "With probability at least one minus δ the largest absolute error obeys the cubic-horizon estimate.",
+          "relationship": "Combine the two empirical variances with the two coordinate bounds.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Finite nonempty tables with deterministic rewards in [0,1] and discount in [0,1). Each row supplies N independent draws from its law, with N positive. Rows may share samples.",
+            "assumptions": "Independent samples within each row.",
+            "parameters": "Risk δ and N draws per row.",
+            "guarantee": "With probability at least one minus δ the largest absolute error obeys the cubic-horizon estimate.",
+            "evaluation": "Finite discounted control with the initial state and action specified."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The logarithm uses 576 for every row."
+          }
+        },
+        {
+          "label": "Set the accuracy",
+          "pages": "printed 26 / PDF 38",
+          "pdf_page": 38,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=38",
+          "math": "mN\\ge2304mB^3\\log(2304m/\\delta)/\\epsilon^2",
+          "fallback": "The entire optimal table is accurate to ε with probability at least one minus δ.",
+          "plain": "The entire optimal table is accurate to ε with probability at least one minus δ.",
+          "relationship": "Use one quarter of the risk to match the logarithm.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Finite nonempty tables with deterministic rewards in [0,1] and discount in [0,1). Each row supplies N independent draws from its law, with N positive. Rows may share samples.",
+            "assumptions": "Positive ε at most one and the displayed sample count.",
+            "parameters": "Total count mN.",
+            "guarantee": "The entire optimal table is accurate to ε with probability at least one minus δ.",
+            "evaluation": "Finite discounted control with the initial state and action specified."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This part alone permits dependent rows."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "An optimizer misses half the error",
+        "intro": "Use states and actions zero and one. The current state is the reward, and the discount is one half. Every true row is a fair coin. Each empirical row contains the action and a one.",
+        "steps": [
+          {
+            "title": "Solve the true model",
+            "detail": "Both actions tie. Choose zero in both states.",
+            "math": "V_P^*=(1/2,3/2)",
+            "fallback": "The true continuation reward contributes one half after discounting."
+          },
+          {
+            "title": "Solve the empirical model",
+            "detail": "Action one always goes to state one. Choose it everywhere.",
+            "math": "V_H^*=(1,2)",
+            "fallback": "The empirical continuation for action one is one."
+          },
+          {
+            "title": "Check the missed sign",
+            "detail": "The difference for action one is negative one half. The upper endpoint for the true rule has norm only one quarter.",
+            "math": "\\|W(f)\\|_\\infty=1/4<1/2=\\|D\\|_\\infty",
+            "fallback": "The empirical rule supplies the missing endpoint."
+          }
+        ],
+        "takeaway": "The one-sided norm step on printed page 32 fails on this sample. The theorem follows from both coordinate bounds.",
+        "boundary": "This is a counterexample to an intermediate inference. It leaves the probability guarantee intact."
+      },
+      "proof_bridge": {
+        "title": "How variance saves a horizon factor",
+        "summary": "Propagate the standard deviation under the rule used for the corresponding endpoint.",
+        "steps": [
+          {
+            "title": "Solve the comparison",
+            "detail": "Apply the same discounted transition to the standard deviation and a constant.",
+            "math": "R_h=(I-\\gamma H^h)^{-1}",
+            "fallback": "Constant errors acquire a factor B."
+          },
+          {
+            "title": "Use the variance bound",
+            "detail": "Let u be the row standard deviation of the value of this rule under H.",
+            "math": "\\|R_hu\\|_\\infty\\le\\sqrt{2B^3}",
+            "fallback": "Lemma 2.12 supplies the square root of a cubic factor."
+          },
+          {
+            "title": "Collect the remainder",
+            "detail": "The intermediate term is bounded by a geometric mean.",
+            "math": "B^2z^{3/4}\\le(B^3z)^{3/4}",
+            "fallback": "Split that power between the square root and the linear term."
+          }
+        ],
+        "boundary": "The constant 576 gives an explicit sufficient bound. The separate first conclusion uses 2304 in the sample requirement."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Lemma 2.5, component bounds",
+          "pages": "printed p. 25 / PDF p. 37",
+          "pdf_page": 37,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=37"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Theorem 2.6, accuracy",
+          "pages": "printed p. 26 / PDF p. 38",
+          "pdf_page": 38,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=38"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Proof of Theorem 2.9",
+          "pages": "printed p. 32 / PDF p. 44",
+          "pdf_page": 44,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=44"
+        }
+      ]
+    },
+    {
+      "slug": "rl-planning-transfer",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section 2.3.1, Theorem 2.6, planning conclusion",
+        "pages": "printed p. 27 / PDF p. 39",
+        "pdf_page": 39,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=39"
+      },
+      "notation": [
+        {
+          "term": "P, H, f, g",
+          "meaning": "P and H are the two kernels. Their optimizers are f and g respectively."
+        },
+        {
+          "term": "B, z",
+          "meaning": "B is the effective horizon. The nonnegative scale z satisfies 256 z B² at most one."
+        },
+        {
+          "term": "Δ, σ",
+          "meaning": "Row mean shift of v and row standard deviation of w under H."
+        },
+        {
+          "term": "D",
+          "meaning": "Maximum absolute change in a fixed rule’s action values."
+        }
+      ],
+      "algorithm": {
+        "title": "Insert the two empirical values",
+        "kind": "Planning transfer",
+        "steps": [
+          {
+            "title": "Change the dynamics",
+            "detail": "Hold the true optimizer fixed.",
+            "math": "Q_P^f-Q_H^f",
+            "fallback": "This is the first cross-model error."
+          },
+          {
+            "title": "Change the rule",
+            "detail": "Optimize inside H. Each coordinate can only improve.",
+            "math": "Q_H^f-Q_H^g\\le0",
+            "fallback": "The middle term needs no error estimate."
+          },
+          {
+            "title": "Return to reality",
+            "detail": "Keep the fitted rule when returning to P.",
+            "math": "Q_H^g-Q_P^g",
+            "fallback": "This direction involves the fitted optimum."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.DiscountedRL.check_recenter",
+        "BanditRLProof.DiscountedRL.cross_error",
+        "BanditRLProof.DiscountedRL.planning_bridge_results"
+      ],
+      "source_theorems": [
+        {
+          "label": "Change the center",
+          "pages": "printed 27 / PDF 39",
+          "pdf_page": 39,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=39",
+          "math": "|\\Delta|\\le8\\sqrt z(\\sigma+D)+16Bz",
+          "fallback": "Replace the spread of v by the spread of w and the uniform distance.",
+          "plain": "Replace the spread of v by the spread of w and the uniform distance.",
+          "relationship": "Control the spread by a second moment about a chosen center.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Two finite discounted models share rewards in [0,1]. Both sets are nonempty. Discount lies in [0,1). The comparison uses deterministic stationary rules.",
+            "assumptions": "A directional check on v and distance at most D.",
+            "parameters": "Two functions v and w.",
+            "guarantee": "Replace the spread of v by the spread of w and the uniform distance.",
+            "evaluation": "Finite discounted control with the initial state and action specified."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The row shift still acts on v."
+          }
+        },
+        {
+          "label": "Keep the rule fixed",
+          "pages": "printed 27 / PDF 39",
+          "pdf_page": 39,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=39",
+          "math": "D\\le26\\sqrt{B^3z}",
+          "fallback": "One rule has nearby action values under the two kernels.",
+          "plain": "One rule has nearby action values under the two kernels.",
+          "relationship": "Propagate the centered envelope and absorb the distance term.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Two finite discounted models share rewards in [0,1]. Both sets are nonempty. Discount lies in [0,1). The comparison uses deterministic stationary rules.",
+            "assumptions": "One directional check and the scale restriction.",
+            "parameters": "A deterministic stationary rule.",
+            "guarantee": "One rule has nearby action values under the two kernels.",
+            "evaluation": "Finite discounted control with the initial state and action specified."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The tested value evaluates the rule in the first model."
+          }
+        },
+        {
+          "label": "Transfer the optimizer",
+          "pages": "printed 27 / PDF 39",
+          "pdf_page": 39,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=39",
+          "math": "\\|Q_P^g-Q_P^*\\|_\\infty\\le52\\sqrt{B^3z}",
+          "fallback": "Any deterministic optimizer of H satisfies the planning bound in P.",
+          "plain": "Any deterministic optimizer of H satisfies the planning bound in P.",
+          "relationship": "Insert both evaluations in H and use the sign of their difference.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Two finite discounted models share rewards in [0,1]. Both sets are nonempty. Discount lies in [0,1). The comparison uses deterministic stationary rules.",
+            "assumptions": "Both directional checks and the scale restriction.",
+            "parameters": "An optimizer g of H.",
+            "guarantee": "Any deterministic optimizer of H satisfies the planning bound in P.",
+            "evaluation": "Finite discounted control with the initial state and action specified."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "All ties are allowed."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two models choose opposite actions",
+        "intro": "The next state is one exactly when the action matches a hidden bit. The bit is one in P and zero in H. The reward is the current state divided by 1024. Discount by one half.",
+        "steps": [
+          {
+            "title": "Force the first move",
+            "detail": "From zero, force action zero in the true model.",
+            "math": "x=(0,0)",
+            "fallback": "The next state stays zero."
+          },
+          {
+            "title": "Follow each optimizer",
+            "detail": "Rule g keeps choosing zero. Rule f moves to one on its next move.",
+            "math": "Q_P^g(x)=0,\\quad Q_P^f(x)=1/2048",
+            "fallback": "The first nonzero reward under f comes two steps later."
+          },
+          {
+            "title": "Check the bound",
+            "detail": "Both directional tests pass at z equal to one over 32768.",
+            "math": "1/2048\\le\\|Q_P^g-Q_P^*\\|_\\infty\\le13/16",
+            "fallback": "A positive loss is compatible with the guarantee."
+          }
+        ],
+        "takeaway": "A small model discrepancy in the relevant directions can suffice even when the policies disagree everywhere.",
+        "boundary": "The example uses two specified models. It makes no assertion about the probability of sampling one from the other."
+      },
+      "proof_bridge": {
+        "title": "Absorb the unknown value change",
+        "summary": "The empirical spread estimate needs the same model for the rule evaluation and the propagation.",
+        "steps": [
+          {
+            "title": "Compare centers",
+            "detail": "Replacing a value by another one within D also changes the row spread.",
+            "math": "\\sigma_H(v)\\le\\sigma_H(w)+D",
+            "fallback": "The row standard deviation is a seminorm."
+          },
+          {
+            "title": "Move the error left",
+            "detail": "The coefficient multiplying the unknown error is at most one half.",
+            "math": "8B\\sqrt z\\le1/2",
+            "fallback": "The remaining terms control the error."
+          },
+          {
+            "title": "Add the two ends",
+            "detail": "Each cross-model error has the same budget.",
+            "math": "26\\sqrt{B^3z}+26\\sqrt{B^3z}=52\\sqrt{B^3z}",
+            "fallback": "The middle term can only decrease the loss."
+          }
+        ],
+        "boundary": "This is a deterministic implication. The fitted direction needs a separate probability argument."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Lemma 2.2, simulation",
+          "pages": "printed p. 22 / PDF p. 34",
+          "pdf_page": 34,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=34"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Lemma 2.12, weighted deviations",
+          "pages": "printed p. 29 / PDF p. 41",
+          "pdf_page": 41,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=41"
+        }
+      ]
+    },
+    {
+      "slug": "rl-fixed-direction-check",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section 2.3.1, Theorem 2.6, fixed direction",
+        "pages": "printed p. 27 / PDF p. 39",
+        "pdf_page": 39,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=39"
+      },
+      "notation": [
+        {
+          "term": "P, H",
+          "meaning": "True and fitted kernels. A row specifies a state and an action."
+        },
+        {
+          "term": "B, u",
+          "meaning": "B is one divided by the discount gap. The fixed true optimal value u lies between zero and B."
+        },
+        {
+          "term": "V, W",
+          "meaning": "Variance of u under P and H respectively."
+        },
+        {
+          "term": "z",
+          "meaning": "For m rows and risk δ, divide the logarithm of 4m/δ by N calls per row."
+        }
+      ],
+      "algorithm": {
+        "title": "Measure two moments",
+        "kind": "Fixed direction",
+        "steps": [
+          {
+            "title": "Fix a function",
+            "detail": "Take the true optimal value before observing a row.",
+            "math": "0\\le u\\le B",
+            "fallback": "The function is the same for both kernels."
+          },
+          {
+            "title": "Square each value",
+            "detail": "Apply Bernstein again to the squared function.",
+            "math": "0\\le u^2\\le B^2",
+            "fallback": "Both tests may reuse the same observations."
+          },
+          {
+            "title": "Subtract the squared mean",
+            "detail": "Compare the two second moments and the two squared means.",
+            "math": "V-W=(P-H)u^2-(Pu-Hu)(Pu+Hu)",
+            "fallback": "The sum of the means is bounded by twice B."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.DiscountedRL.square_fluctuation",
+        "BanditRLProof.DiscountedRL.fixed_moments",
+        "BanditRLProof.DiscountedRL.fixed_check_results"
+      ],
+      "source_theorems": [
+        {
+          "label": "Square a bounded value",
+          "pages": "printed 27 / PDF 39",
+          "pdf_page": 39,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=39",
+          "math": "\\mathrm{Var}_P(u^2)\\le4B^2V",
+          "fallback": "Squaring increases the variance by at most four times B squared.",
+          "plain": "Squaring increases the variance by at most four times B squared.",
+          "relationship": "Compare squared values to the square of the true mean.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite nonempty tables with deterministic rewards in [0,1] and discount in [0,1). Each row supplies N independent draws from its law, with N positive. Rows may share samples.",
+            "assumptions": "Values in the interval from zero to B.",
+            "parameters": "A single true row.",
+            "guarantee": "Squaring increases the variance by at most four times B squared.",
+            "evaluation": "Finite discounted control with the initial state and action specified."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The same range bound holds for the mean."
+          }
+        },
+        {
+          "label": "Combine the moment errors",
+          "pages": "printed 27 / PDF 39",
+          "pdf_page": 39,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=39",
+          "math": "|(P-H)u|\\le\\sqrt{32Wz}+16Bz",
+          "fallback": "The two moment checks imply an empirical error bar.",
+          "plain": "The two moment checks imply an empirical error bar.",
+          "relationship": "Expand the difference of variances and use the square estimate.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite nonempty tables with deterministic rewards in [0,1] and discount in [0,1). Each row supplies N independent draws from its law, with N positive. Rows may share samples.",
+            "assumptions": "Two moment bounds at nonnegative scale.",
+            "parameters": "One bounded function.",
+            "guarantee": "The two moment checks imply an empirical error bar.",
+            "evaluation": "Finite discounted control with the initial state and action specified."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The z in both checks is identical."
+          }
+        },
+        {
+          "label": "Check every row",
+          "pages": "printed 27 / PDF 39",
+          "pdf_page": 39,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=39",
+          "math": "z=\\log(4m/\\delta)/N",
+          "fallback": "With probability at least one minus δ the empirical error bar holds for the true optimum in every row.",
+          "plain": "With probability at least one minus δ the empirical error bar holds for the true optimum in every row.",
+          "relationship": "Intersect the two events for the value and its square.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite nonempty tables with deterministic rewards in [0,1] and discount in [0,1). Each row supplies N independent draws from its law, with N positive. Rows may share samples.",
+            "assumptions": "Independent draws in each row.",
+            "parameters": "Positive row count and risk between zero and one.",
+            "guarantee": "With probability at least one minus δ the empirical error bar holds for the true optimum in every row.",
+            "evaluation": "Finite discounted control with the initial state and action specified."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "Cross-row independence is unnecessary here."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "One fair coin sequence for two rows",
+        "intro": "A zero discount makes the true value equal the current reward, zero or one. Both rows use the same ten thousand independent fair bits.",
+        "steps": [
+          {
+            "title": "Count the rows",
+            "detail": "Set the failure probability to one quarter.",
+            "math": "z=\\log(32)/10000",
+            "fallback": "The two moments and two tails per row account for the logarithm."
+          },
+          {
+            "title": "Use the range",
+            "detail": "The variance of a bit under any distribution is at most a quarter.",
+            "math": "W=p(1-p)\\le1/4",
+            "fallback": "Here p is the empirical fraction of ones."
+          },
+          {
+            "title": "Read the guarantee",
+            "detail": "Both row errors are less than one sixteenth with probability at least three quarters.",
+            "math": "\\sqrt{8z}+16z<1/16",
+            "fallback": "The empirical frequency supplies both estimates."
+          }
+        ],
+        "takeaway": "Sharing observations between rows is compatible with these fixed tests.",
+        "boundary": "Zero discount makes this a test of the transition error itself. It produces no planning loss."
+      },
+      "proof_bridge": {
+        "title": "Control the missing variance",
+        "summary": "Use the true variance only as an intermediate quantity.",
+        "steps": [
+          {
+            "title": "Bound the square",
+            "detail": "Squaring on the bounded interval has Lipschitz constant twice B.",
+            "math": "\\mathrm{Var}_P(u^2)\\le4B^2V",
+            "fallback": "This controls the second Bernstein term."
+          },
+          {
+            "title": "Complete a square",
+            "detail": "Absorb the product involving the true standard deviation.",
+            "math": "V\\le2W+36B^2z",
+            "fallback": "Only measured spread and a deterministic correction remain."
+          },
+          {
+            "title": "Substitute",
+            "detail": "Insert the estimate into the first Bernstein inequality.",
+            "math": "|(P-H)u|\\le\\sqrt{32Wz}+16Bz",
+            "fallback": "The resulting test uses the empirical row for its variance."
+          }
+        ],
+        "boundary": "The fitted direction reverses both the value and the variance roles."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Lemma 2.10, true direction",
+          "pages": "printed p. 29 / PDF p. 41",
+          "pdf_page": 41,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=41"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Lemma 2.13, variance comparison",
+          "pages": "printed p. 30 / PDF p. 42",
+          "pdf_page": 42,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=42"
+        }
+      ]
+    },
+    {
+      "slug": "rl-fitted-direction-check",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section 2.3.1, Theorem 2.6, fitted direction",
+        "pages": "printed p. 27 / PDF p. 39",
+        "pdf_page": 39,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=39"
+      },
+      "notation": [
+        {
+          "term": "vᵢ, e(j,i)",
+          "meaning": "Optimal value under replacement i, and the mean shift of that value from the true row to replacement j."
+        },
+        {
+          "term": "ρᵢ",
+          "meaning": "Error threshold for candidate i computed with its true row variance."
+        },
+        {
+          "term": "Δ, V",
+          "meaning": "Row shift and true variance of the fitted optimum. P is true and H is fitted."
+        },
+        {
+          "term": "B, z",
+          "meaning": "B is the effective horizon. For m rows and risk δ, z is the logarithm of 6m/δ divided by N calls per row."
+        }
+      ],
+      "algorithm": {
+        "title": "Select directions while one row is hidden",
+        "kind": "Fitted direction",
+        "steps": [
+          {
+            "title": "Order the candidates",
+            "detail": "For a hidden state-action pair at state s, sort candidate values by their entry at s.",
+            "math": "k_i=v_i(s)",
+            "fallback": "All other rows are held fixed."
+          },
+          {
+            "title": "Select two active extremes",
+            "detail": "A row is active if the discount is positive and its action attains the maximum. Among active upper violations choose the smallest key. Among lower violations choose the largest.",
+            "math": "e(i,i)>\\rho_i\\quad\\text{or}\\quad e(i,i)<-\\rho_i",
+            "fallback": "An empty class needs no test and can use any candidate."
+          },
+          {
+            "title": "Include the inactive case",
+            "detail": "All inactive replacements have the same value. Keep one if present.",
+            "math": "v_i=v_j\\quad(i,j\\ \\text{inactive})",
+            "fallback": "The three representatives are fixed before seeing the tested block."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.DiscountedRL.cover_three",
+        "BanditRLProof.DiscountedRL.active_order",
+        "BanditRLProof.DiscountedRL.representatives",
+        "BanditRLProof.DiscountedRL.fitted_row",
+        "BanditRLProof.DiscountedRL.fitted_check_results"
+      ],
+      "source_theorems": [
+        {
+          "label": "Detect a diagonal failure",
+          "pages": "printed 27 / PDF 39",
+          "pdf_page": 39,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=39",
+          "math": "\\exists a,b,c\\quad\\forall j",
+          "fallback": "Three fixed column checks imply the self-check for every row.",
+          "plain": "Three fixed column checks imply the self-check for every row.",
+          "relationship": "Select the first upper failure, the last lower failure and one inactive column.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite nonempty tables with deterministic rewards in [0,1] and discount in [0,1). Each row supplies N independent draws from its law, with N positive. The complete vectors of draws from different rows are mutually independent.",
+            "assumptions": "Finite nonempty candidates with the two order comparisons and identical inactive columns.",
+            "parameters": "Column thresholds, errors and keys.",
+            "guarantee": "Three fixed column checks imply the self-check for every row.",
+            "evaluation": "Finite discounted control with the initial state and action specified."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The selection precedes the tested row."
+          }
+        },
+        {
+          "label": "Compare active replacements",
+          "pages": "printed 27 / PDF 39",
+          "pdf_page": 39,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=39",
+          "math": "e(i,i)\\le e(j,i),\\quad e(i,j)\\le e(j,j)",
+          "fallback": "Ordered keys imply both row comparisons for active replacements.",
+          "plain": "Ordered keys imply both row comparisons for active replacements.",
+          "relationship": "Bound all value differences by the difference at the changed state.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite nonempty tables with deterministic rewards in [0,1] and discount in [0,1). Each row supplies N independent draws from its law, with N positive. The complete vectors of draws from different rows are mutually independent.",
+            "assumptions": "The kernels agree away from one row. Both candidates are active and ordered.",
+            "parameters": "One changed state-action pair.",
+            "guarantee": "Ordered keys imply both row comparisons for active replacements.",
+            "evaluation": "Finite discounted control with the initial state and action specified."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The discount must be positive for the active case."
+          }
+        },
+        {
+          "label": "Hide the observed block",
+          "pages": "printed 27 / PDF 39",
+          "pdf_page": 39,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=39",
+          "math": "V_0,V_1,V_2\\in[0,B]^S",
+          "fallback": "Three bounded values suffice for every possible sample block at the given row.",
+          "plain": "Three bounded values suffice for every possible sample block at the given row.",
+          "relationship": "Replace the hidden block by each possible vector and apply the row comparison.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite nonempty tables with deterministic rewards in [0,1] and discount in [0,1). Each row supplies N independent draws from its law, with N positive. The complete vectors of draws from different rows are mutually independent.",
+            "assumptions": "Finite state and action sets with an arbitrary fixed table.",
+            "parameters": "One row and a function assigning a radius.",
+            "guarantee": "Three bounded values suffice for every possible sample block at the given row.",
+            "evaluation": "Finite discounted control with the initial state and action specified."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The threshold can depend on the candidate value."
+          }
+        },
+        {
+          "label": "Control one row",
+          "pages": "printed 27 / PDF 39",
+          "pdf_page": 39,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=39",
+          "math": "\\Pr(E_x)\\le6m e^{-2L}",
+          "fallback": "One fitted direction has a measurable exceptional set of small probability.",
+          "plain": "One fitted direction has a measurable exceptional set of small probability.",
+          "relationship": "Partition by the masked table and sum the three concentration bounds.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite nonempty tables with deterministic rewards in [0,1] and discount in [0,1). Each row supplies N independent draws from its law, with N positive. The complete vectors of draws from different rows are mutually independent.",
+            "assumptions": "Independent blocks, independent draws within each block and positive L.",
+            "parameters": "A specified row x.",
+            "guarantee": "One fitted direction has a measurable exceptional set of small probability.",
+            "evaluation": "Finite discounted control with the initial state and action specified."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The sample block is independent of that partition."
+          }
+        },
+        {
+          "label": "Reveal every block",
+          "pages": "printed 27 / PDF 39",
+          "pdf_page": 39,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=39",
+          "math": "|\\Delta|\\le\\sqrt{32zV}+16Bz",
+          "fallback": "With probability at least one minus δ all fitted-direction tests pass.",
+          "plain": "With probability at least one minus δ all fitted-direction tests pass.",
+          "relationship": "Sum the exceptional probabilities over m rows.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite nonempty tables with deterministic rewards in [0,1] and discount in [0,1). Each row supplies N independent draws from its law, with N positive. The complete vectors of draws from different rows are mutually independent.",
+            "assumptions": "Independent row blocks of independent draws.",
+            "parameters": "Failure budget δ.",
+            "guarantee": "With probability at least one minus δ all fitted-direction tests pass.",
+            "evaluation": "Finite discounted control with the initial state and action specified."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The variance uses P even though the tested value comes from H."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Can two columns always suffice?",
+        "intro": "Consider an abstract table with three candidate directions, zero thresholds and diagonal entries minus one, one and one. All other entries vanish.",
+        "steps": [
+          {
+            "title": "Assign the roles",
+            "detail": "Candidates zero and one are active. Candidate two is inactive.",
+            "math": "k_0<k_1",
+            "fallback": "The active pair satisfies both required comparisons."
+          },
+          {
+            "title": "Skip one column",
+            "detail": "Choose any two columns. Let j index an omitted column.",
+            "math": "e(j,a)=e(j,b)=0",
+            "fallback": "The selected tests both pass on row j."
+          },
+          {
+            "title": "Inspect the diagonal",
+            "detail": "The omitted direction fails its own test.",
+            "math": "|e(j,j)|=1",
+            "fallback": "All three columns together always detect this failure."
+          }
+        ],
+        "takeaway": "The abstract ordering assumptions alone cannot justify reducing the three tests to two.",
+        "boundary": "This construction concerns the comparison lemma. It does not assert a lower bound on the number of simulator calls."
+      },
+      "proof_bridge": {
+        "title": "Why the representatives work",
+        "summary": "The active-row comparison follows the bracketing idea of Zurek and Chen, Section 7 of arXiv 2611.19566. The finite argument here orders all possible replacements.",
+        "steps": [
+          {
+            "title": "Locate the maximum",
+            "detail": "For two active replacements with ordered keys, the difference is bounded by its value at s.",
+            "math": "0\\le v_j-v_i\\le k_j-k_i",
+            "fallback": "All other rows agree, so a larger positive difference elsewhere would contract."
+          },
+          {
+            "title": "Carry a violation",
+            "detail": "The Bellman equalities compare row averages at both endpoint values.",
+            "math": "e(i,i)\\le e(j,i),\\quad e(i,j)\\le e(j,j)",
+            "fallback": "An extreme test detects every diagonal violation on its side."
+          },
+          {
+            "title": "Restore randomness",
+            "detail": "Condition on the other blocks. Apply a fixed test for each representative, then sum over rows.",
+            "math": "z=\\log(6m/\\delta)/N",
+            "fallback": "Independence preserves the held-out law."
+          }
+        ],
+        "boundary": "The representatives can depend on the true transition distribution. They are proof devices and need not be computed by the planner."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Generative model",
+          "pages": "printed p. 21 / PDF p. 33",
+          "pdf_page": 33,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=33"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Theorem 2.6, sample requirement",
+          "pages": "printed p. 26 / PDF p. 38",
+          "pdf_page": 38,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=38"
+        }
+      ]
+    },
+    {
+      "slug": "rl-discounted-sample-bound",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section 2.3.1, Theorem 2.6",
+        "pages": "printed p. 26 / PDF p. 38",
+        "pdf_page": 38,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=38"
+      },
+      "notation": [
+        {
+          "term": "P, H",
+          "meaning": "True and fitted kernels. A row specifies a state and an action."
+        },
+        {
+          "term": "m, N, δ",
+          "meaning": "The row count, number of calls per row and total failure probability."
+        },
+        {
+          "term": "B, L, z",
+          "meaning": "B is the effective horizon. L is the natural logarithm of 4096m/δ and z equals L/N."
+        },
+        {
+          "term": "π",
+          "meaning": "Any stationary policy attaining the optimal value of H in every state."
+        }
+      ],
+      "algorithm": {
+        "title": "Set the sample count once",
+        "kind": "Discounted sample bound",
+        "steps": [
+          {
+            "title": "Divide by the row count",
+            "detail": "Each state-action pair gets the same number of independent calls.",
+            "math": "N\\ge4096B^3 L/\\epsilon^2",
+            "fallback": "The total count is m times N."
+          },
+          {
+            "title": "Estimate the table",
+            "detail": "Use the smaller accuracy range to absorb the linear error.",
+            "math": "0<\\epsilon\\le1\\implies\\|Q_H^*-Q_P^*\\|_\\infty\\le\\epsilon",
+            "fallback": "This compares two optimal tables."
+          },
+          {
+            "title": "Evaluate the chosen policy",
+            "detail": "Allow the larger accuracy range for planning.",
+            "math": "0<\\epsilon\\le\\sqrt B\\implies\\|Q_P^\\pi-Q_P^*\\|_\\infty\\le\\epsilon",
+            "fallback": "The guarantees hold on one event of probability at least one minus δ."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.DiscountedRL.discounted_budget",
+        "BanditRLProof.DiscountedRL.discounted_sample_results",
+        "BanditRLProof.DiscountedRL.lower_selector",
+        "BanditRLProof.DiscountedRL.random_sample_results"
+      ],
+      "source_theorems": [
+        {
+          "label": "Check the scale",
+          "pages": "printed 27 / PDF 39",
+          "pdf_page": 39,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=39",
+          "math": "256z\\le(1-\\gamma)^2,\\quad52\\sqrt{B^3z}\\le\\epsilon",
+          "fallback": "The sample requirement supplies both the absorption condition and planning accuracy.",
+          "plain": "The sample requirement supplies both the absorption condition and planning accuracy.",
+          "relationship": "Square the upper bound on the tolerance before cancelling the row count.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite nonempty tables with deterministic rewards in [0,1] and discount in [0,1). Each row supplies N independent draws from its law, with N positive. The complete vectors of draws from different rows are mutually independent.",
+            "assumptions": "Positive counts and tolerance with ε at most the square root of B.",
+            "parameters": "The common log budget L.",
+            "guarantee": "The sample requirement supplies both the absorption condition and planning accuracy.",
+            "evaluation": "Finite discounted control with the initial state and action specified."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The tolerance can exceed one here."
+          }
+        },
+        {
+          "label": "Intersect three events",
+          "pages": "printed 26 / PDF 38",
+          "pdf_page": 38,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=38",
+          "math": "\\Pr(E^c)\\le(576+4+6)\\delta/4096",
+          "fallback": "Both conclusions hold simultaneously for deterministic stationary choices.",
+          "plain": "Both conclusions hold simultaneously for deterministic stationary choices.",
+          "relationship": "Scale the three risks so the logarithms agree.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite nonempty tables with deterministic rewards in [0,1] and discount in [0,1). Each row supplies N independent draws from its law, with N positive. The complete vectors of draws from different rows are mutually independent.",
+            "assumptions": "Independent sample blocks and the total sample threshold.",
+            "parameters": "Risk δ and tolerance ε.",
+            "guarantee": "Both conclusions hold simultaneously for deterministic stationary choices.",
+            "evaluation": "Finite discounted control with the initial state and action specified."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The first conclusion only applies through ε equal to one."
+          }
+        },
+        {
+          "label": "Choose a deterministic lower bound",
+          "pages": "printed 27 / PDF 39",
+          "pdf_page": 39,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=39",
+          "math": "V_H^g=V_H^*,\\quad Q_P^g\\le Q_P^\\pi",
+          "fallback": "A deterministic empirical optimizer can be chosen below the true value of the mixture.",
+          "plain": "A deterministic empirical optimizer can be chosen below the true value of the mixture.",
+          "relationship": "Pick a supported action with value at most the state average.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite nonempty tables with deterministic rewards in [0,1] and discount in [0,1). Each row supplies N independent draws from its law, with N positive. The complete vectors of draws from different rows are mutually independent.",
+            "assumptions": "An empirical optimizer at every state.",
+            "parameters": "Two kernels and a stationary mixture.",
+            "guarantee": "A deterministic empirical optimizer can be chosen below the true value of the mixture.",
+            "evaluation": "Finite discounted control with the initial state and action specified."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The selected rule can depend on the true model."
+          }
+        },
+        {
+          "label": "Allow all stationary ties",
+          "pages": "printed 26 / PDF 38",
+          "pdf_page": 38,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=38",
+          "math": "mN\\ge4096mB^3\\log(4096m/\\delta)/\\epsilon^2",
+          "fallback": "With probability at least one minus δ the table error is at most ε for ε up to one, and the policy loss is at most ε for ε up to the square root of B.",
+          "plain": "With probability at least one minus δ the table error is at most ε for ε up to one, and the policy loss is at most ε for ε up to the square root of B.",
+          "relationship": "Apply the deterministic result to the lower selector and compare the mixture with the true optimum.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Finite nonempty tables with deterministic rewards in [0,1] and discount in [0,1). Each row supplies N independent draws from its law, with N positive. The complete vectors of draws from different rows are mutually independent.",
+            "assumptions": "Positive accuracy, the displayed sample count and independent calls.",
+            "parameters": "Any stationary empirical optimizer.",
+            "guarantee": "With probability at least one minus δ the table error is at most ε for ε up to one, and the policy loss is at most ε for ε up to the square root of B.",
+            "evaluation": "Finite discounted control with the initial state and action specified."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Both thresholds include equality. The constant is sufficient."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A mixture can be optimal in only one model",
+        "intro": "Use states and actions zero and one. The state is the current reward and the discount is one half. H draws the next state by a fair coin regardless of action. P sets the next state equal to the action.",
+        "steps": [
+          {
+            "title": "Mix at every visit",
+            "detail": "Every action ties under H. Choose actions by a fresh fair coin.",
+            "math": "V_H^\\pi=V_H^*=(1/2,3/2)",
+            "fallback": "The policy satisfies the empirical optimality premise."
+          },
+          {
+            "title": "Force zero first",
+            "detail": "Start in state zero with action zero. Under P the next state must be zero too.",
+            "math": "Q_P^\\pi(0,0)=1/4",
+            "fallback": "The policy then chooses each action half the time."
+          },
+          {
+            "title": "Compare the optimum",
+            "detail": "Choosing one at every later step gives twice as much.",
+            "math": "Q_P^*(0,0)=1/2",
+            "fallback": "The true loss at this pair is one quarter."
+          }
+        ],
+        "takeaway": "Empirical ties can hide a real difference in performance. A guarantee for only one tie-breaking rule would miss other choices.",
+        "boundary": "This two-model calculation illustrates the policy comparison. A separate four-row test uses one million independent draws per row and risk one quarter."
+      },
+      "proof_bridge": {
+        "title": "Extend the event to a randomized policy",
+        "summary": "Fix a sample in the event. The policy can be chosen after seeing it.",
+        "steps": [
+          {
+            "title": "Remove suboptimal actions",
+            "detail": "The empirical nonnegative gap has zero mean under the policy at each state.",
+            "math": "\\mathbb E_\\pi[V_H^*(s)-Q_H^*(s,A)]=0",
+            "fallback": "All actions with positive probability attain the empirical maximum."
+          },
+          {
+            "title": "Choose a lower action",
+            "detail": "Among these maximizers choose one whose true continuation under π is at most the mean.",
+            "math": "Q_P^\\pi(s,g(s))\\le V_P^\\pi(s)",
+            "fallback": "Policy comparison gives a deterministic lower bound."
+          },
+          {
+            "title": "Use the same event",
+            "detail": "Both true action values are between the deterministic lower endpoint and the true optimum.",
+            "math": "Q_P^g\\le Q_P^\\pi\\le Q_P^*",
+            "fallback": "No additional union bound over policies is necessary."
+          }
+        ],
+        "boundary": "The optimal values allow randomized history-dependent strategies. The transferred policy is stationary and exactly optimal in H. The book leaves the proof of the planning conclusion to references."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Theorem 2.6, policy conclusion",
+          "pages": "printed p. 27 / PDF p. 39",
+          "pdf_page": 39,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=39"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Theorem 2.9, table estimate",
+          "pages": "printed p. 28 / PDF p. 40",
+          "pdf_page": 40,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=40"
         }
       ]
     }

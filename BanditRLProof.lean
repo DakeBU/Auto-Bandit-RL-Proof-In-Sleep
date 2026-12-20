@@ -855,3 +855,8 @@ import BanditRLProof.RL.WeightedDeviations
 import BanditRLProof.RL.BernsteinDirection
 import BanditRLProof.RL.VarianceComparison
 import BanditRLProof.RL.EmpiricalDirection
+import BanditRLProof.RL.OptimalTableRate
+import BanditRLProof.RL.PlanningTransfer
+import BanditRLProof.RL.FixedDirectionCheck
+import BanditRLProof.RL.FittedDirectionCheck
+import BanditRLProof.RL.DiscountedSampleBound

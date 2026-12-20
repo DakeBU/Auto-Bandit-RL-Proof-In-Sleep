@@ -1,0 +1,40 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 2.3.1, Theorem 2.6, planning conclusion, printed p. 27 / PDF p. 39",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=39"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Finite nonempty state and action sets with deterministic rewards in [0,1] and a discount in [0,1).",
+    "Two directional inequalities and a scale z between zero and the squared discount gap divided by 256."
+  ],
+  "representation": [
+    "Finite discrete measurable tables. Optimal values range over randomized history-dependent policies."
+  ],
+  "signatures": {
+    "BanditRLProof.DiscountedRL.check_recenter": {
+      "header": "theorem check_recenter (u w : S → ℝ) {D : ℝ} (hd : 0 ≤ D) (hz : 0 ≤ z)\n    (h : directionalCheck P H γ z u) (he : ∀ s, |u s-w s| ≤ D) (x : S × A) :\n    |rowShift P H u x| ≤ 8*Real.sqrt z*Real.sqrt (rowVariance H w x) +\n      (8*Real.sqrt z*D + 16*(1-γ)⁻¹*z)",
+      "sha256": "fe1667fc08c0b1e279e2fa77f28f8ae1d4eac605d6c4f691b4551bdd0917e903"
+    },
+    "BanditRLProof.DiscountedRL.cross_error": {
+      "header": "theorem cross_error (hr : ∀ x, r x ∈ Set.Icc 0 1) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (hz : 0 ≤ z) (hc : 256*z ≤ (1-γ)^2) (f : S → A)\n    (h : directionalCheck P H γ z\n      (stateValue P (Kernel.deterministic f (measurable_of_countable f)) r γ)) :\n    ‖evalQ P r γ f - evalQ H r γ f‖ ≤ 26 * Real.sqrt ((1-γ)⁻¹ ^ 3*z)",
+      "sha256": "2b4e9e267e5b64efe94e6d658da4a6b0b3eb68a7a9c4faf85ecc0a22912820c8"
+    },
+    "BanditRLProof.DiscountedRL.planning_bridge_results": {
+      "header": "theorem planning_bridge_results :\n  Nonempty A → (∀ x, r x ∈ Set.Icc 0 1) → 0 ≤ γ → γ < 1 →\n  0 ≤ z → 256 * z ≤ (1-γ)^2 →\n  directionalCheck P H γ z (topV P r γ) →\n  directionalCheck H P γ z (topV H r γ) →\n  ∀ g : S → A,\n    stateValue H (Kernel.deterministic g (measurable_of_countable g)) r γ = topV H r γ →\n    ‖evalQ P r γ g - topQ P r γ‖ ≤ 52 * Real.sqrt ((1-γ)⁻¹ ^ 3 * z)",
+      "sha256": "02498a41320f19a6f6d716d98e782c05ab3fd18dc1853a6871d385d4c403563d"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/PlanningTransfer.lean": "af469268479076eb55ce7b774e554546118424869fb913964089d034d9a2aafd"
+  },
+  "blind_packet_sha256": "73cad33e3197abd771f34f193c024c3c2b742df212d8a671bf13bb69637f1329",
+  "packet_digests": [
+    "73cad33e3197abd771f34f193c024c3c2b742df212d8a671bf13bb69637f1329"
+  ],
+  "reviewed_statement": "def planningBridge : Prop :=\n  Nonempty A → (∀ x, r x ∈ Set.Icc 0 1) → 0 ≤ γ → γ < 1 →\n  0 ≤ z → 256 * z ≤ (1-γ)^2 →\n  directionalCheck P H γ z (topV P r γ) →\n  directionalCheck H P γ z (topV H r γ) →\n  ∀ g : S → A,\n    stateValue H (Kernel.deterministic g (measurable_of_countable g)) r γ = topV H r γ →\n    ‖evalQ P r γ g - topQ P r γ‖ ≤ 52 * Real.sqrt ((1-γ)⁻¹ ^ 3 * z)",
+  "correspondence": "Reconstruct the frozen source and derived guarantees with the exported declarations. Keep the two-model comparison and probability events separate."
+}

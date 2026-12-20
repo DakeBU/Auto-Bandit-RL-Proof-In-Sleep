@@ -1,0 +1,50 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 2.3.1, Theorem 2.6, fitted direction, printed p. 27 / PDF p. 39",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=39"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Finite nonempty state and action sets with deterministic rewards in [0,1] and a discount in [0,1).",
+    "A positive number of independent draws from each row law, and a failure budget strictly between zero and one."
+  ],
+  "representation": [
+    "Finite discrete measurable tables. Optimal values range over randomized history-dependent policies.",
+    "Measurable observations. Whole row blocks are independent, as for independent simulator calls."
+  ],
+  "signatures": {
+    "BanditRLProof.DiscountedRL.cover_three": {
+      "header": "theorem cover_three :\n  (∀ i j, active i → active j → key i ≤ key j →\n    e i i ≤ e j i ∧ e i j ≤ e j j) →\n  (∀ i j, ¬active i → ¬active j → radius i = radius j ∧ ∀ k, e k i = e k j) →\n  ∃ a b c : I, ∀ j : I,\n    |e j a| ≤ radius a → |e j b| ≤ radius b → |e j c| ≤ radius c →\n    |e j j| ≤ radius j",
+      "sha256": "85243c4d5a429569c1cca6b7537cf1926de10bfa71c44fcb4b92107a00cccd5f"
+    },
+    "BanditRLProof.DiscountedRL.active_order": {
+      "header": "theorem active_order [Nonempty A] (hr : ∀ y, r y ∈ Set.Icc 0 1)\n    (hγ : 0 ≤ γ) (hlt : γ < 1) (x : S × A) (ho : ∀ y, y ≠ x → P y = H y)\n    (hp : row_active P r γ x) (hh : row_active H r γ x)\n    (h : topV P r γ x.1 ≤ topV H r γ x.1) :\n    (∫ s, topV P r γ s ∂P x) ≤\n      (∫ s, topV P r γ s ∂H x) ∧\n    (∫ s, topV H r γ s ∂P x) ≤\n      (∫ s, topV H r γ s ∂H x)",
+      "sha256": "b8966c44a7bb3b850cdaa62b96b39c694edff0212d65f703244943f834990731"
+    },
+    "BanditRLProof.DiscountedRL.representatives": {
+      "header": "theorem representatives [Nonempty S] [Nonempty A] [DecidableEq S] [DecidableEq A]\n    (P : Kernel (S × A) S) (r : S × A → ℝ) {γ : ℝ}\n    (hr : ∀ x, r x ∈ Set.Icc 0 1) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (x : S × A) (y : S × A → Fin N → S) (ρ : (S → ℝ) → ℝ) :\n    ∃ V : Fin 3 → S → ℝ, (∀ b s,V b s ∈ Set.Icc 0 (1-γ)⁻¹) ∧\n      ∀ j : Fin N → S,\n        let H := batchKernel (Function.update y x j)\n        (∀ b, |(∫ s,V b s ∂empiricalRow j) - ∫ s,V b s ∂P x| ≤ ρ (V b)) →\n        |rowShift H P (topV H r γ) x| ≤ ρ (topV H r γ)",
+      "sha256": "bd69b1a0dde72aa88cb373672dfa7f73402ea3744e2d7f2b56395701fdd91ea5"
+    },
+    "BanditRLProof.DiscountedRL.fitted_row": {
+      "header": "theorem fitted_row [Nonempty S] [Nonempty A]\n    (hx : ∀ x i, Measurable (X x i)) (hi : ∀ x, iIndepFun (X x) μ)\n    (hj : iIndepFun (fun x ω i => X x i ω) μ) (hl : ∀ x i, μ.map (X x i) = P x)\n    (hr : ∀ x,r x ∈ Set.Icc 0 1) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    {L : ℝ} (hL : 0 < L) (x : S × A) :\n    let z := L/N\n    ∃ E : Set Ω, MeasurableSet E ∧ μ.real E ≤\n      3 * (2 * Fintype.card S * (Fintype.card A:ℝ) * Real.exp (-(2*L))) ∧\n      ∀ ω ∉ E,\n        let H := sampledKernel X ω\n        |rowShift H P (topV H r γ) x| ≤\n          Real.sqrt (32 * rowVariance P (topV H r γ) x * z) + 16 * (1-γ)⁻¹ * z",
+      "sha256": "6a98248d150a5a50e2dd0a7c2f6dc9d4c82f183a18a9074f4da9aaf35a269d0c"
+    },
+    "BanditRLProof.DiscountedRL.fitted_check_results": {
+      "header": "theorem fitted_check_results :\n  Nonempty S → Nonempty A →\n  (∀ x i, Measurable (X x i)) → (∀ x, iIndepFun (X x) μ) →\n  iIndepFun (fun x ω i => X x i ω) μ →\n  (∀ x i, μ.map (X x i) = P x) →\n  (∀ x, r x ∈ Set.Icc 0 1) → 0 ≤ γ → γ < 1 → 0 < δ → δ < 1 →\n  ∃ E : Set Ω, MeasurableSet E ∧ 1 - δ ≤ μ.real E ∧ ∀ ω ∈ E,\n    let z := Real.log (6 * Fintype.card S * Fintype.card A / δ) / N\n    directionalCheck (sampledKernel X ω) P γ z (topV (sampledKernel X ω) r γ)",
+      "sha256": "87cbdd11a25290076db5d951c01df26199e6c4af02a48a9a4aaa802035b575d9"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/FittedDirectionCheck.lean": "7e02e891a61d2efee395f42803e9e416e28d0195fb31d78590ca0d77360adb0f"
+  },
+  "blind_packet_sha256": "b7d9f7e6f91a458bc486c2c1d9856fe4a9e4a81f0b926cf5e6495824c5ea5a1e",
+  "packet_digests": [
+    "b7d9f7e6f91a458bc486c2c1d9856fe4a9e4a81f0b926cf5e6495824c5ea5a1e",
+    "a2a8d1507f6459785e0b19c7e62f2d17dbb09ead23a01ba9a33736ba79b94e66"
+  ],
+  "reviewed_statement": "def fittedCheckTarget : Prop :=\n  Nonempty S → Nonempty A →\n  (∀ x i, Measurable (X x i)) → (∀ x, iIndepFun (X x) μ) →\n  iIndepFun (fun x ω i => X x i ω) μ →\n  (∀ x i, μ.map (X x i) = P x) →\n  (∀ x, r x ∈ Set.Icc 0 1) → 0 ≤ γ → γ < 1 → 0 < δ → δ < 1 →\n  ∃ E : Set Ω, MeasurableSet E ∧ 1 - δ ≤ μ.real E ∧ ∀ ω ∈ E,\n    let z := Real.log (6 * Fintype.card S * Fintype.card A / δ) / N\n    directionalCheck (sampledKernel X ω) P γ z (topV (sampledKernel X ω) r γ)\n\ndef coverTarget : Prop :=\n  (∀ i j, active i → active j → key i ≤ key j →\n    e i i ≤ e j i ∧ e i j ≤ e j j) →\n  (∀ i j, ¬active i → ¬active j → radius i = radius j ∧ ∀ k, e k i = e k j) →\n  ∃ a b c : I, ∀ j : I,\n    |e j a| ≤ radius a → |e j b| ≤ radius b → |e j c| ≤ radius c →\n    |e j j| ≤ radius j",
+  "correspondence": "Reconstruct the frozen source and derived guarantees with the exported declarations. Keep the two-model comparison and probability events separate."
+}

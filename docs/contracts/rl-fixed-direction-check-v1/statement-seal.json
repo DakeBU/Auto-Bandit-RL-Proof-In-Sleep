@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 2.3.1, Theorem 2.6, fixed direction, printed p. 27 / PDF p. 39",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=39"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Finite nonempty state and action sets with deterministic rewards in [0,1] and a discount in [0,1).",
+    "A positive number of independent draws from each row law, and a failure budget strictly between zero and one."
+  ],
+  "representation": [
+    "Finite discrete measurable tables. Optimal values range over randomized history-dependent policies.",
+    "Measurable observations. The separate row blocks may be dependent."
+  ],
+  "signatures": {
+    "BanditRLProof.DiscountedRL.square_fluctuation": {
+      "header": "theorem square_fluctuation (u : S → ℝ) {B : ℝ}\n    (hu : ∀ s, u s ∈ Set.Icc 0 B) (x : S × A) :\n    rowVariance P (fun s => (u s)^2) x ≤ 4*B^2 * rowVariance P u x",
+      "sha256": "937c5b47ea306ac8ce9453dacc6d45aea7e189e3932d9bab843069b268e1acb5"
+    },
+    "BanditRLProof.DiscountedRL.fixed_moments": {
+      "header": "theorem fixed_moments (u : S → ℝ) {B z : ℝ} (hb : 0 ≤ B) (hz : 0 ≤ z)\n    (hu : ∀ s, u s ∈ Set.Icc 0 B) (x : S × A)\n    (h : |rowShift P H u x| ≤\n      Real.sqrt (2*z)*Real.sqrt (rowVariance P u x) + B*(2*z/3))\n    (h₂ : |rowShift P H (fun s => (u s)^2) x| ≤\n      Real.sqrt (2*z)*Real.sqrt (rowVariance P (fun s => (u s)^2) x) + B^2*(2*z/3)) :\n    |rowShift P H u x| ≤ Real.sqrt (32*rowVariance H u x*z) + 16*B*z",
+      "sha256": "4fcbc1325297db3b256b26cf22f1b3a5bcaf2ff4974bf0b35c8d8ea4473f0382"
+    },
+    "BanditRLProof.DiscountedRL.fixed_check_results": {
+      "header": "theorem fixed_check_results :\n  Nonempty S → Nonempty A →\n  (∀ x i, Measurable (X x i)) → (∀ x, iIndepFun (X x) μ) →\n  (∀ x i, μ.map (X x i) = P x) →\n  (∀ x, r x ∈ Set.Icc 0 1) → 0 ≤ γ → γ < 1 → 0 < δ → δ < 1 →\n  ∃ E : Set Ω, MeasurableSet E ∧ 1 - δ ≤ μ.real E ∧ ∀ ω ∈ E,\n    let z := Real.log (4 * Fintype.card S * Fintype.card A / δ) / N\n    directionalCheck P (sampledKernel X ω) γ z (topV P r γ)",
+      "sha256": "63336126eae7a71e20bd2262cc40bef942b4aa89ad854ee47a189610bc5ed5f7"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/FixedDirectionCheck.lean": "942fcf66460026b61902e4edf05a9d9334d564a1373235e074f4f67c3e4ac82f"
+  },
+  "blind_packet_sha256": "7dab0f6a4d6fd0cf6e1d29d80dca40a5b2eb36900c36cfa78fb693425212ddb7",
+  "packet_digests": [
+    "7dab0f6a4d6fd0cf6e1d29d80dca40a5b2eb36900c36cfa78fb693425212ddb7"
+  ],
+  "reviewed_statement": "def fixedCheckTarget : Prop :=\n  Nonempty S → Nonempty A →\n  (∀ x i, Measurable (X x i)) → (∀ x, iIndepFun (X x) μ) →\n  (∀ x i, μ.map (X x i) = P x) →\n  (∀ x, r x ∈ Set.Icc 0 1) → 0 ≤ γ → γ < 1 → 0 < δ → δ < 1 →\n  ∃ E : Set Ω, MeasurableSet E ∧ 1 - δ ≤ μ.real E ∧ ∀ ω ∈ E,\n    let z := Real.log (4 * Fintype.card S * Fintype.card A / δ) / N\n    directionalCheck P (sampledKernel X ω) γ z (topV P r γ)",
+  "correspondence": "Reconstruct the frozen source and derived guarantees with the exported declarations. Keep the two-model comparison and probability events separate."
+}

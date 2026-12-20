@@ -1,0 +1,47 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 2.4, Theorem 2.9 and Theorem 2.6, first conclusion, printed p. 28 / PDF p. 40",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=40"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Finite nonempty state and action sets with deterministic rewards in [0,1] and a discount in [0,1).",
+    "A positive number of independent draws from each row law, and a failure budget strictly between zero and one."
+  ],
+  "representation": [
+    "Finite discrete measurable tables. Optimal values range over randomized history-dependent policies.",
+    "Measurable observations. The separate row blocks may be dependent."
+  ],
+  "signatures": {
+    "BanditRLProof.DiscountedRL.propagate_envelope": {
+      "header": "theorem propagate_envelope (hγ : 0 ≤ γ) (hlt : γ < 1) (f : S → A) (v : S → ℝ)\n    (u : S × A → ℝ) {a d : ℝ} (ha : 0 ≤ a)\n    (he : ∀ x, |rowShift P H v x| ≤ a * u x + d) (x : S × A) :\n    let π := Kernel.deterministic f (measurable_of_countable f)\n    |propagatedShift P H γ v f x| ≤\n      γ * (a * ‖(1 - γ • policyMatrix H π)⁻¹ *ᵥ u‖ + d * (1-γ)⁻¹)",
+      "sha256": "3fdec3e974b15ed28dbb068adc1d10075e990b4f0722158108f6b47a80f0973b"
+    },
+    "BanditRLProof.DiscountedRL.weighted_error": {
+      "header": "theorem weighted_error (hr : ∀ x, r x ∈ Set.Icc 0 1) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (v : S → ℝ) (f : S → A) {z : ℝ} (hz : 0 ≤ z)\n    (he : ∀ x, |rowShift P H v x| ≤\n      12 * Real.sqrt (rowVariance H\n        (stateValue H (Kernel.deterministic f (measurable_of_countable f)) r γ) x * z) +\n        (12 / (1-γ) * z ^ ((3:ℝ)/4) + 12 / (1-γ)^2 * z)) (x : S × A) :\n    |propagatedShift P H γ v f x| ≤\n      γ * Real.sqrt (576 / (1-γ)^3 * z) + 576 * γ / (1-γ)^3 * z",
+      "sha256": "60ede66a6aceaae1b23973d99e6b159f4279436812f881645fa2668d69199bb9"
+    },
+    "BanditRLProof.DiscountedRL.rate_results": {
+      "header": "theorem rate_results :\n  Nonempty S → Nonempty A →\n  (∀ x i, Measurable (X x i)) → (∀ x, iIndepFun (X x) μ) →\n  (∀ x i, μ.map (X x i) = P x) →\n  (∀ x, r x ∈ Set.Icc 0 1) → 0 ≤ γ → γ < 1 → 0 < δ → δ < 1 →\n  ∃ E : Set Ω, MeasurableSet E ∧ 1 - δ ≤ μ.real E ∧ ∀ ω ∈ E,\n    let z := Real.log (576 * Fintype.card S * Fintype.card A / δ) / N\n    ‖topQ P r γ - topQ (sampledKernel X ω) r γ‖ ≤\n      γ * Real.sqrt (576 / (1-γ)^3 * z) + 576 * γ / (1-γ)^3 * z",
+      "sha256": "14548578af92ebcbdd0e082074507658fb30eea7513d7262dbaa953acdfc2705"
+    },
+    "BanditRLProof.DiscountedRL.value_sample_results": {
+      "header": "theorem value_sample_results :\n  Nonempty S → Nonempty A →\n  (∀ x i, Measurable (X x i)) → (∀ x, iIndepFun (X x) μ) →\n  (∀ x i, μ.map (X x i) = P x) →\n  (∀ x, r x ∈ Set.Icc 0 1) → 0 ≤ γ → γ < 1 → 0 < δ → δ < 1 →\n  0 < ε → ε ≤ 1 →\n  2304 * (Fintype.card S : ℝ) * Fintype.card A / (1-γ)^3 *\n    (Real.log (2304 * Fintype.card S * Fintype.card A / δ) / ε^2) ≤\n      (Fintype.card S : ℝ) * Fintype.card A * N →\n  ∃ E : Set Ω, MeasurableSet E ∧ 1 - δ ≤ μ.real E ∧ ∀ ω ∈ E,\n    ‖topQ (sampledKernel X ω) r γ - topQ P r γ‖ ≤ ε",
+      "sha256": "59362dd17cd366550e64b5cdcfb97357482273ab3db115a7305809221d640e8b"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/OptimalTableRate.lean": "8a102377460bcae5c85decb20543c7b53a54eb465b37b09e77dc6acc28577510"
+  },
+  "blind_packet_sha256": "71f178f22e5d558cbfdf325252d95e789d30af014777651750f88658ea9a921b",
+  "packet_digests": [
+    "71f178f22e5d558cbfdf325252d95e789d30af014777651750f88658ea9a921b",
+    "4d254bbff1a725ce0f539de0e8057ac38aa827fc51bfb53f71623340d50e2a28",
+    "9c0a7af33c79ececfdf517d13a84a03f7df5b6baaa030c1fcc597d42a4c3ab88"
+  ],
+  "reviewed_statement": "def rateTarget : Prop :=\n  Nonempty S → Nonempty A →\n  (∀ x i, Measurable (X x i)) → (∀ x, iIndepFun (X x) μ) →\n  (∀ x i, μ.map (X x i) = P x) →\n  (∀ x, r x ∈ Set.Icc 0 1) → 0 ≤ γ → γ < 1 → 0 < δ → δ < 1 →\n  ∃ E : Set Ω, MeasurableSet E ∧ 1 - δ ≤ μ.real E ∧ ∀ ω ∈ E,\n    let z := Real.log (576 * Fintype.card S * Fintype.card A / δ) / N\n    ‖topQ P r γ - topQ (sampledKernel X ω) r γ‖ ≤\n      γ * Real.sqrt (576 / (1-γ)^3 * z) + 576 * γ / (1-γ)^3 * z\n\ndef valueSampleTarget : Prop :=\n  Nonempty S → Nonempty A →\n  (∀ x i, Measurable (X x i)) → (∀ x, iIndepFun (X x) μ) →\n  (∀ x i, μ.map (X x i) = P x) →\n  (∀ x, r x ∈ Set.Icc 0 1) → 0 ≤ γ → γ < 1 → 0 < δ → δ < 1 →\n  0 < ε → ε ≤ 1 →\n  2304 * (Fintype.card S : ℝ) * Fintype.card A / (1-γ)^3 *\n    (Real.log (2304 * Fintype.card S * Fintype.card A / δ) / ε^2) ≤\n      (Fintype.card S : ℝ) * Fintype.card A * N →\n  ∃ E : Set Ω, MeasurableSet E ∧ 1 - δ ≤ μ.real E ∧ ∀ ω ∈ E,\n    ‖topQ (sampledKernel X ω) r γ - topQ P r γ‖ ≤ ε\n\ndef oneSideTarget : Prop :=\n  let P := env false\n  let H := table\n  let f := fun _ : Bool => false\n  let g := fun _ : Bool => true\n  let diff := topQ P pay (1/2) - topQ H pay (1/2)\n  let w := propagatedShift P H (1/2) (topV P pay (1/2))\n  stateValue P (Kernel.deterministic f measurable_const) pay (1/2) = topV P pay (1/2) ∧\n  stateValue H (Kernel.deterministic g measurable_const) pay (1/2) = topV H pay (1/2) ∧\n  w g ≤ diff ∧ diff ≤ w f ∧\n  ‖w f‖ = 1/4 ∧ ‖diff‖ = 1/2 ∧ ‖w g‖ = 1/2",
+  "correspondence": "Reconstruct the frozen source and derived guarantees with the exported declarations. Keep the two-model comparison and probability events separate."
+}

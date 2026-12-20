@@ -12871,6 +12871,368 @@
         "BanditRLProof.DiscountedRL.bernstein_results",
         "BanditRLProof.DiscountedRL.variation_results"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.propagate_envelope",
+      "title": "Propagate a pointwise bound",
+      "chapter": "rl-optimal-table-rate",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "An affine envelope for the row errors gives a discounted envelope.",
+      "math": "|W(h)_x|\\le\\gamma(a\\|R_hu\\|_\\infty+dB)",
+      "intuition": "Compare the absolute shift to a supersolution.",
+      "why": "One optimizer bounds the positive error. A different optimizer may be needed for the negative error. Keep both until the last step.",
+      "position": "Propagate a pointwise bound",
+      "proof_idea": "Compare the absolute shift to a supersolution.",
+      "lean_notes": "Use the same rule in both resolvents.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.policy_order",
+        "BanditRLProof.DiscountedRL.shift_step"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.weighted_error",
+      "title": "Weight the empirical deviation",
+      "chapter": "rl-optimal-table-rate",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The propagated error uses the weighted spread of the value of this rule.",
+      "math": "|W(h)_x|\\le\\gamma(\\sqrt{576B^3z}+576B^3z)",
+      "intuition": "Apply the spread estimate to the endpoint envelope.",
+      "why": "One optimizer bounds the positive error. A different optimizer may be needed for the negative error. Keep both until the last step.",
+      "position": "Weight the empirical deviation",
+      "proof_idea": "Apply the spread estimate to the endpoint envelope.",
+      "lean_notes": "The spread refers to the empirical model.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.propagate_envelope",
+        "BanditRLProof.DiscountedRL.spread_results"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.rate_results",
+      "title": "Control both signs",
+      "chapter": "rl-optimal-table-rate",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "With probability at least one minus δ the largest absolute error obeys the cubic-horizon estimate.",
+      "math": "\\|D\\|_\\infty\\le\\gamma(\\sqrt{576B^3z}+576B^3z)",
+      "intuition": "Combine the two empirical variances with the two coordinate bounds.",
+      "why": "One optimizer bounds the positive error. A different optimizer may be needed for the negative error. Keep both until the last step.",
+      "position": "Control both signs",
+      "proof_idea": "Combine the two empirical variances with the two coordinate bounds.",
+      "lean_notes": "The logarithm uses 576 for every row.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.weighted_error",
+        "BanditRLProof.DiscountedRL.component_bounds",
+        "BanditRLProof.DiscountedRL.empirical_results"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.value_sample_results",
+      "title": "Set the accuracy",
+      "chapter": "rl-optimal-table-rate",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "closest-source",
+      "plain": "The entire optimal table is accurate to ε with probability at least one minus δ.",
+      "math": "mN\\ge2304mB^3\\log(2304m/\\delta)/\\epsilon^2",
+      "intuition": "Use one quarter of the risk to match the logarithm.",
+      "why": "One optimizer bounds the positive error. A different optimizer may be needed for the negative error. Keep both until the last step.",
+      "position": "Set the accuracy",
+      "proof_idea": "Use one quarter of the risk to match the logarithm.",
+      "lean_notes": "This part alone permits dependent rows.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.rate_results",
+        "BanditRLProof.DiscountedRL.sample_budget"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.check_recenter",
+      "title": "Change the center",
+      "chapter": "rl-planning-transfer",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Replace the spread of v by the spread of w and the uniform distance.",
+      "math": "|\\Delta|\\le8\\sqrt z(\\sigma+D)+16Bz",
+      "intuition": "Control the spread by a second moment about a chosen center.",
+      "why": "Run the two optimizers in both models. The empirical model prefers its own optimizer, so only two cross-model errors can increase the loss.",
+      "position": "Change the center",
+      "proof_idea": "Control the spread by a second moment about a chosen center.",
+      "lean_notes": "The row shift still acts on v.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.change_center"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.cross_error",
+      "title": "Keep the rule fixed",
+      "chapter": "rl-planning-transfer",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "One rule has nearby action values under the two kernels.",
+      "math": "D\\le26\\sqrt{B^3z}",
+      "intuition": "Propagate the centered envelope and absorb the distance term.",
+      "why": "Run the two optimizers in both models. The empirical model prefers its own optimizer, so only two cross-model errors can increase the loss.",
+      "position": "Keep the rule fixed",
+      "proof_idea": "Propagate the centered envelope and absorb the distance term.",
+      "lean_notes": "The tested value evaluates the rule in the first model.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.simulation",
+        "BanditRLProof.DiscountedRL.propagate_envelope",
+        "BanditRLProof.DiscountedRL.check_recenter",
+        "BanditRLProof.DiscountedRL.spread_results",
+        "BanditRLProof.DiscountedRL.absorb_transfer"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.planning_bridge_results",
+      "title": "Transfer the optimizer",
+      "chapter": "rl-planning-transfer",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Any deterministic optimizer of H satisfies the planning bound in P.",
+      "math": "\\|Q_P^g-Q_P^*\\|_\\infty\\le52\\sqrt{B^3z}",
+      "intuition": "Insert both evaluations in H and use the sign of their difference.",
+      "why": "Run the two optimizers in both models. The empirical model prefers its own optimizer, so only two cross-model errors can increase the loss.",
+      "position": "Transfer the optimizer",
+      "proof_idea": "Insert both evaluations in H and use the sign of their difference.",
+      "lean_notes": "All ties are allowed.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.cross_error",
+        "BanditRLProof.DiscountedRL.optimal_pair",
+        "BanditRLProof.DiscountedRL.policy_gap"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.square_fluctuation",
+      "title": "Square a bounded value",
+      "chapter": "rl-fixed-direction-check",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Squaring increases the variance by at most four times B squared.",
+      "math": "\\mathrm{Var}_P(u^2)\\le4B^2V",
+      "intuition": "Compare squared values to the square of the true mean.",
+      "why": "Test the true optimal value and its square on the same observations. Their two moment errors control how far the empirical variance can fall below the true variance.",
+      "position": "Square a bounded value",
+      "proof_idea": "Compare squared values to the square of the true mean.",
+      "lean_notes": "The same range bound holds for the mean.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.interval_mean"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.fixed_moments",
+      "title": "Combine the moment errors",
+      "chapter": "rl-fixed-direction-check",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The two moment checks imply an empirical error bar.",
+      "math": "|(P-H)u|\\le\\sqrt{32Wz}+16Bz",
+      "intuition": "Expand the difference of variances and use the square estimate.",
+      "why": "Test the true optimal value and its square on the same observations. Their two moment errors control how far the empirical variance can fall below the true variance.",
+      "position": "Combine the moment errors",
+      "proof_idea": "Expand the difference of variances and use the square estimate.",
+      "lean_notes": "The z in both checks is identical.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.replace_variance",
+        "BanditRLProof.DiscountedRL.square_fluctuation",
+        "BanditRLProof.DiscountedRL.interval_mean"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.fixed_check_results",
+      "title": "Check every row",
+      "chapter": "rl-fixed-direction-check",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "With probability at least one minus δ the empirical error bar holds for the true optimum in every row.",
+      "math": "z=\\log(4m/\\delta)/N",
+      "intuition": "Intersect the two events for the value and its square.",
+      "why": "Test the true optimal value and its square on the same observations. Their two moment errors control how far the empirical variance can fall below the true variance.",
+      "position": "Check every row",
+      "proof_idea": "Intersect the two events for the value and its square.",
+      "lean_notes": "Cross-row independence is unnecessary here.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.fixed_moments",
+        "BanditRLProof.DiscountedRL.bernstein_rows"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.cover_three",
+      "title": "Detect a diagonal failure",
+      "chapter": "rl-fitted-direction-check",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Three fixed column checks imply the self-check for every row.",
+      "math": "\\exists a,b,c\\quad\\forall j",
+      "intuition": "Select the first upper failure, the last lower failure and one inactive column.",
+      "why": "Hide one sample block and vary all its possible replacements. Three value functions selected with the block hidden detect every violation for that row.",
+      "position": "Detect a diagonal failure",
+      "proof_idea": "Select the first upper failure, the last lower failure and one inactive column.",
+      "lean_notes": "The selection precedes the tested row.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.active_order",
+      "title": "Compare active replacements",
+      "chapter": "rl-fitted-direction-check",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Ordered keys imply both row comparisons for active replacements.",
+      "math": "e(i,i)\\le e(j,i),\\quad e(i,j)\\le e(j,j)",
+      "intuition": "Bound all value differences by the difference at the changed state.",
+      "why": "Hide one sample block and vary all its possible replacements. Three value functions selected with the block hidden detect every violation for that row.",
+      "position": "Compare active replacements",
+      "proof_idea": "Bound all value differences by the difference at the changed state.",
+      "lean_notes": "The discount must be positive for the active case.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.boundary_max"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.representatives",
+      "title": "Hide the observed block",
+      "chapter": "rl-fitted-direction-check",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Three bounded values suffice for every possible sample block at the given row.",
+      "math": "V_0,V_1,V_2\\in[0,B]^S",
+      "intuition": "Replace the hidden block by each possible vector and apply the row comparison.",
+      "why": "Hide one sample block and vary all its possible replacements. Three value functions selected with the block hidden detect every violation for that row.",
+      "position": "Hide the observed block",
+      "proof_idea": "Replace the hidden block by each possible vector and apply the row comparison.",
+      "lean_notes": "The threshold can depend on the candidate value.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.row_cover"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.fitted_row",
+      "title": "Control one row",
+      "chapter": "rl-fitted-direction-check",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "One fitted direction has a measurable exceptional set of small probability.",
+      "math": "\\Pr(E_x)\\le6m e^{-2L}",
+      "intuition": "Partition by the masked table and sum the three concentration bounds.",
+      "why": "Hide one sample block and vary all its possible replacements. Three value functions selected with the block hidden detect every violation for that row.",
+      "position": "Control one row",
+      "proof_idea": "Partition by the masked table and sum the three concentration bounds.",
+      "lean_notes": "The sample block is independent of that partition.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.isolate_row",
+        "BanditRLProof.DiscountedRL.representatives",
+        "BanditRLProof.DiscountedRL.held_out",
+        "BanditRLProof.DiscountedRL.single_test"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.fitted_check_results",
+      "title": "Reveal every block",
+      "chapter": "rl-fitted-direction-check",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "With probability at least one minus δ all fitted-direction tests pass.",
+      "math": "|\\Delta|\\le\\sqrt{32zV}+16Bz",
+      "intuition": "Sum the exceptional probabilities over m rows.",
+      "why": "Hide one sample block and vary all its possible replacements. Three value functions selected with the block hidden detect every violation for that row.",
+      "position": "Reveal every block",
+      "proof_idea": "Sum the exceptional probabilities over m rows.",
+      "lean_notes": "The variance uses P even though the tested value comes from H.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.fitted_row"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.discounted_budget",
+      "title": "Check the scale",
+      "chapter": "rl-discounted-sample-bound",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The sample requirement supplies both the absorption condition and planning accuracy.",
+      "math": "256z\\le(1-\\gamma)^2,\\quad52\\sqrt{B^3z}\\le\\epsilon",
+      "intuition": "Square the upper bound on the tolerance before cancelling the row count.",
+      "why": "One sample table supports two accuracy ranges. Every exact stationary optimizer of the empirical model receives the planning guarantee, even when it randomizes among ties.",
+      "position": "Check the scale",
+      "proof_idea": "Square the upper bound on the tolerance before cancelling the row count.",
+      "lean_notes": "The tolerance can exceed one here.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.discounted_sample_results",
+      "title": "Intersect three events",
+      "chapter": "rl-discounted-sample-bound",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Both conclusions hold simultaneously for deterministic stationary choices.",
+      "math": "\\Pr(E^c)\\le(576+4+6)\\delta/4096",
+      "intuition": "Scale the three risks so the logarithms agree.",
+      "why": "One sample table supports two accuracy ranges. Every exact stationary optimizer of the empirical model receives the planning guarantee, even when it randomizes among ties.",
+      "position": "Intersect three events",
+      "proof_idea": "Scale the three risks so the logarithms agree.",
+      "lean_notes": "The first conclusion only applies through ε equal to one.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.rate_results",
+        "BanditRLProof.DiscountedRL.fixed_check_results",
+        "BanditRLProof.DiscountedRL.fitted_check_results",
+        "BanditRLProof.DiscountedRL.planning_bridge_results",
+        "BanditRLProof.DiscountedRL.discounted_budget"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.lower_selector",
+      "title": "Choose a deterministic lower bound",
+      "chapter": "rl-discounted-sample-bound",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "A deterministic empirical optimizer can be chosen below the true value of the mixture.",
+      "math": "V_H^g=V_H^*,\\quad Q_P^g\\le Q_P^\\pi",
+      "intuition": "Pick a supported action with value at most the state average.",
+      "why": "One sample table supports two accuracy ranges. Every exact stationary optimizer of the empirical model receives the planning guarantee, even when it randomizes among ties.",
+      "position": "Choose a deterministic lower bound",
+      "proof_idea": "Pick a supported action with value at most the state average.",
+      "lean_notes": "The selected rule can depend on the true model.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.stationary_consistency",
+        "BanditRLProof.DiscountedRL.policy_order"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.random_sample_results",
+      "title": "Allow all stationary ties",
+      "chapter": "rl-discounted-sample-bound",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "closest-source",
+      "plain": "With probability at least one minus δ the table error is at most ε for ε up to one, and the policy loss is at most ε for ε up to the square root of B.",
+      "math": "mN\\ge4096mB^3\\log(4096m/\\delta)/\\epsilon^2",
+      "intuition": "Apply the deterministic result to the lower selector and compare the mixture with the true optimum.",
+      "why": "One sample table supports two accuracy ranges. Every exact stationary optimizer of the empirical model receives the planning guarantee, even when it randomizes among ties.",
+      "position": "Allow all stationary ties",
+      "proof_idea": "Apply the deterministic result to the lower selector and compare the mixture with the true optimum.",
+      "lean_notes": "Both thresholds include equality. The constant is sufficient.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.discounted_sample_results",
+        "BanditRLProof.DiscountedRL.lower_selector",
+        "BanditRLProof.DiscountedRL.mixed_le_top"
+      ]
     }
   ]
 }
