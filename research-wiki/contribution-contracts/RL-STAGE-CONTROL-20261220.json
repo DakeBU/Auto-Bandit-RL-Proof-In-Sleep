@@ -1,0 +1,198 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-STAGE-CONTROL-20261220",
+  "route": "reinforcement-learning/chapter-1/measurable-selection",
+  "frontier_cell": "rl-stage-control",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 1.2, Theorem 1.9 and (1.6)–(1.7), measurable supremum variant, printed pp. 9–10 / PDF pp. 21–22",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=22"
+  },
+  "target": "Prove a conditional supremum version of the recursion and distinguish approximate selection from exact attainment.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/StageModel.lean",
+    "BanditRLProof/RL/StagePolicyBounds.lean",
+    "BanditRLProof/RL/StageOptimality.lean",
+    "BanditRLProof/RL/StageSelection.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.StageControl.simultaneous_approx",
+    "BanditRLProof.StageControl.finite_optimum",
+    "BanditRLProof.StageControl.countable_actions",
+    "BanditRLProof.StageControl.countable_states",
+    "BanditRLProof.StageControl.finite_selector"
+  ],
+  "source_assumptions": [
+    "Positive finite horizon for the main result.",
+    "Measurable state space.",
+    "Nonempty measurable action space.",
+    "Stage-dependent Markov transition kernels.",
+    "Deterministic measurable rewards between zero and one.",
+    "Zero terminal return.",
+    "Arbitrary randomized history kernels.",
+    "Measurable action suprema through the horizon.",
+    "Uniformly near-greedy measurable decisions at every positive tolerance.",
+    "Exact attainment additionally assumes a measurable greedy selector."
+  ],
+  "representation": [
+    "Reverse rewards, transitions and decisions together. Index n means n + 1 decisions remain.",
+    "A padded sequence stores past pairs, newest first. Forced continuation fixes any prefix, even off support. Conditioning on a state alone may average histories.",
+    "Use iterated integrals for returns. The recursion uses suprema. The unrestricted maxima in (1.6) and (1.7) can fail as the separate two-round example shows.",
+    "Countable actions or countable states with measurable singletons provide regularity. Finite actions provide exact selection. These sufficient conditions and the uniform approximation lemma are separate support results."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "HistoryPolicy, finite MDP backward recursion, TwoRoundNonattainment and Mathlib measurable kernels."
+    ],
+    "reused_declarations": [
+      "ProbabilityTheory.Kernel.deterministic",
+      "MeasureTheory.integral_mono",
+      "measurable_find",
+      "BanditRLProof.FiniteHorizonRL.TwoRounds.nonattainment"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.StageControl.Model",
+      "BanditRLProof.StageControl.Rule",
+      "BanditRLProof.StageControl.regular",
+      "BanditRLProof.StageControl.policy_upper",
+      "BanditRLProof.StageControl.near_greedy",
+      "BanditRLProof.StageControl.measurable_choice"
+    ],
+    "known_consumers": [
+      "BanditRLProof.StageControl.finite_optimum",
+      "Tests.StageCanary.boundary"
+    ],
+    "planned_consumers": [
+      "Finite-horizon estimates with errors in greedy selection."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "The earlier discrete recursion assumes finite actions. The discounted model has different dynamics. Use Mathlib kernels with stage and history data and test against the existing two-decision counterexample."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-stage-control",
+    "blind_decoder": "Independent neutral_d decoded the main policy and supremum statement. Independent neutral_c decoded the additional selection statements. Packet SHA256 values 21401d785c82deb1a6f70bebf9ec5161d1d2c7a70300542d57a9ce5e07f40c6f, 7dfad0ec5efbeeda3330030dfde347ddd633b176689bcb04df614517d038defc",
+    "source_reviewer": "Independent rl_source reviewed Section 1.2, Theorem 1.9 and both equations, and separately reviewed all three selection results. Accepted as a qualified repair with explicit fixed-prefix and selection conditions.",
+    "remaining_semantic_delta": "Reverse rewards, transitions and decisions together. Index n means n + 1 decisions remain. A padded sequence stores past pairs, newest first. Forced continuation fixes any prefix, even off support. Conditioning on a state alone may average histories. Use iterated integrals for returns. The recursion uses suprema. The unrestricted maxima in (1.6) and (1.7) can fail as the separate two-round example shows. Countable actions or countable states with measurable singletons provide regularity. Finite actions provide exact selection. These sufficient conditions and the uniform approximation lemma are separate support results."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The update and selection results concern a single finite-horizon model. No transformation between MDPs is asserted.",
+    "focus_targets": [
+      "BanditRLProof.StageControl.simultaneous_approx",
+      "BanditRLProof.StageControl.finite_optimum",
+      "BanditRLProof.StageControl.countable_actions",
+      "BanditRLProof.StageControl.countable_states",
+      "BanditRLProof.StageControl.finite_selector"
+    ],
+    "visual_review": "Five statements, sixteen formulas and the selected teaching dependency checked at phone and desktop widths.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: How close can a single policy get?",
+    "banditrlwiki": "no-change-with-reason: finite Bandit model unaffected.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The conditional supremum version is a separate theorem. The original maxima need not exist. Countable actions allow approximation. Finite actions give exact choices.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.StageControl",
+      "python -B -m unittest tools.test_book_registry",
+      "The two-decision model gives supremum one and every policy falls short. A separate test attains the value for finite actions."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/StageControl.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-stage-control:21401d785c82deb1a6f70bebf9ec5161d1d2c7a70300542d57a9ce5e07f40c6f",
+        "rl-stage-control:7dfad0ec5efbeeda3330030dfde347ddd633b176689bcb04df614517d038defc"
+      ],
+      "expected_information_gain": "Determine when near-greedy actions or actual maximizers are available.",
+      "shared_verified_context_digest": "21401d785c82deb1a6f70bebf9ec5161d1d2c7a70300542d57a9ce5e07f40c6f"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Prove boundedness, joint measurability and integrability.",
+      "selection_reason": "The earlier discrete recursion assumes finite actions. The discounted model has different dynamics. Use Mathlib kernels with stage and history data and test against the existing two-decision counterexample."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 5,
+      "exposition_evidence": "Five statements, sixteen formulas and the selected teaching dependency checked at phone and desktop widths. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Theorem 1.9",
+        "Equation (1.6)",
+        "Equation (1.7)"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.StageControl.simultaneous_approx",
+        "BanditRLProof.StageControl.finite_optimum",
+        "BanditRLProof.StageControl.countable_actions",
+        "BanditRLProof.StageControl.countable_states",
+        "BanditRLProof.StageControl.finite_selector"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

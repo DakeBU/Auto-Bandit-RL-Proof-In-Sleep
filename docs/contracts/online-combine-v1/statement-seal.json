@@ -1,0 +1,43 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Sections 13.4–13.5, Proposition 13.10 and Theorem 13.11, printed pp. 216–217 / PDF pp. 228–229",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=228"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Finite-dimensional real inner product space.",
+    "Two deterministic predictions from strictly earlier feedback.",
+    "Shared vector sequence revealed after each play.",
+    "For the shift, a fixed offset and global supporting inequalities at the shifted points.",
+    "Each origin regret at most the same real fee for the last comparison only."
+  ],
+  "representation": [
+    "The shift uses the actual subgradients at translated plays. The proof only needs the indicated supports.",
+    "The split identity and attained minimum use actual linear regret and need no origin hypothesis. Upper bounds on regret can vary with the split.",
+    "A single horizon includes the empty horizon. Uniform constants require the same fee for all horizons."
+  ],
+  "signatures": {
+    "BanditRL.OnlineCombine.at_shift": {
+      "header": "theorem at_shift (A : LinearPolicy (E := E)) (g : ℕ → E) (T : ℕ)\n    (loss : ℕ → E → ℝ) (c : E)\n    (hg : ∀ t < T, g t ∈ SourceSubdifferential\n      (fun x => (loss t x : EReal)) (linearRun (translated A c) g t)) (u : E) :\n    comparatorRegret loss (linearRun (translated A c) g) u T ≤\n        ∑ t ∈ range T, inner ℝ (g t) (linearRun A g t + c - u) ∧\n      (∑ t ∈ range T, inner ℝ (g t) (linearRun A g t + c - u)) =\n        linearCost A g (u-c) T",
+      "sha256": "ef4b18521aa8f18fc6959a64490fff55aaee445f293d67251406883e4b5f8f16"
+    },
+    "BanditRL.OnlineCombine.exact_split": {
+      "header": "theorem exact_split (A B : LinearPolicy (E := E)) (g : ℕ → E) (T : ℕ)\n    (u v w : E) (h : u = v+w) : linearCost (pair A B) g u T =\n      linearCost A g v T + linearCost B g w T",
+      "sha256": "631eb056ccff4ac29b887643174d8c30f566c2b4a657e1c7898c5d263f016829"
+    },
+    "BanditRL.OnlineCombine.pair_regret": {
+      "header": "theorem pair_regret (A B : LinearPolicy (E := E)) (g : ℕ → E) (T : ℕ) :\n  (∀ u, IsLeast {r | ∃ v w, u = v+w ∧ r = linearCost A g v T + linearCost B g w T}\n      (linearCost (pair A B) g u T)) ∧\n  (∀ ε : ℝ, linearCost A g 0 T ≤ ε → linearCost B g 0 T ≤ ε →\n    ∀ u, linearCost (pair A B) g u T ≤ ε + min (linearCost A g u T) (linearCost B g u T))",
+      "sha256": "8a358816e8aca9eb43e5b3fe12f06bb6efeb56ab9bbc6cf21fe840cce3ce138c"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineCombine.lean": "40c562a83768f81281b414fe0f48496cb132f9e2734acafd19540df742b8bb97"
+  },
+  "blind_packets_sha256": {
+    "packetTheta.txt": "7ca82b801449fe648f438a1fc8d6a4d7dcff7168572021a52ae2dbed7adcdc3a"
+  },
+  "correspondence": "The first two clauses are curried as separate lemmas and the last two are kept as a conjunction. The reviewed four-clause interface is reconstructed in the integration audit."
+}

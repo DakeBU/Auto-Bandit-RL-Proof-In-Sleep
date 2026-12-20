@@ -12,7 +12,7 @@ from website.scripts.check_site import declaration_has_expected_badge, expected_
 
 
 ONLINE_LEARNING_ROUTES = {
-    "online-affine-subgradient", "online-barycenter", "online-closed-proper",
+    "online-affine-subgradient", "online-barycenter", "online-closed-proper", "online-combine",
     "online-convex", "online-convex-closures", "online-convex-nonsmooth",
     "online-entropy-gap", "online-entropy-geometry", "online-expectation",
     "online-first-order", "online-foundations", "online-ftl-failure",
@@ -160,6 +160,23 @@ class BookRegistryTests(unittest.TestCase):
             key = "declaration:BanditRLProof.FiniteHorizonRL.TwoRounds." + name
             self.assertIn(key, route)
             self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
+    def test_stage_control_and_combination_have_distinct_book_routes(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        stage = by_id["teaching:rl-stage-control"]
+        self.assertTrue(stage.isdisjoint(by_id["teaching:rl-attainment"]))
+        self.assertTrue(stage.isdisjoint(by_id["teaching:finite-horizon-rl"]))
+        for name in ("regular", "runQ", "runV", "finite_optimum", "simultaneous_approx",
+                     "countable_actions", "countable_states", "finite_selector"):
+            key = "declaration:BanditRLProof.StageControl." + name
+            self.assertIn(key, stage)
+            self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+        for name in ("pair", "translated", "linearCost", "at_shift", "exact_split", "pair_regret"):
+            key = "declaration:BanditRL.OnlineCombine." + name
+            self.assertIn(key, by_id["teaching:online-combine"])
+            self.assertEqual(["online-learning"], nodes[key]["books"])
 
     def test_stationary_rl_preserves_shared_finite_horizon_membership(self):
         registry = self.registry()

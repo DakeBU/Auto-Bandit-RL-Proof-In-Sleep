@@ -11918,6 +11918,452 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=18"
         }
       ]
+    },
+    {
+      "slug": "rl-stage-control",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section 1.2, Theorem 1.9 and (1.6)–(1.7), measurable supremum variant",
+        "pages": "printed pp. 9–10 / PDF pp. 21–22",
+        "pdf_page": 22,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=22"
+      },
+      "notation": [
+        {
+          "term": "n, H",
+          "meaning": "The horizon H is positive. At book time h there are H − h decisions left. With n + 1 left, use index n for rewards, transitions and policies. The terminal reward is zero."
+        },
+        {
+          "term": "x, z",
+          "meaning": "A pair x contains the current state and action. The prefix z stores earlier pairs newest first. Given the stage, deterministic rewards can be reconstructed."
+        },
+        {
+          "term": "Q, V",
+          "meaning": "Q fixes the prefix and forces the current pair, even off support. V draws the action from the policy given the prefix and state. Neither averages over possible pasts."
+        },
+        {
+          "term": "B, U and regularity",
+          "meaning": "B is the backward action value. U takes its supremum over the nonempty action space. Regularity requires measurable U through H and, for each positive tolerance, measurable stage and state choices within that tolerance everywhere."
+        }
+      ],
+      "algorithm": {
+        "title": "Work back from the terminal value",
+        "kind": "Time-dependent Markov transitions with measurable rewards in [0,1]",
+        "steps": [
+          {
+            "title": "Start with no reward",
+            "detail": "At zero decisions the continuation value vanishes. At later stages compare all possible actions.",
+            "math": "B_0=0,\\quad U_n(s)=\\sup_a B_n(s,a)",
+            "fallback": "An upper bound need not be achieved."
+          },
+          {
+            "title": "Integrate over the next state",
+            "detail": "After a forced pair, add its reward and average the next state value against its transition law.",
+            "math": "\\begin{gathered}B_{n+1}(x)=r_n(x)\\\\ {}+\\int U_n(s^{\\prime})\\,P_n(ds^{\\prime}\\mid x).\\end{gathered}",
+            "fallback": "Use the same reversed time index for both inputs."
+          },
+          {
+            "title": "Spend a local error allowance",
+            "detail": "With regularity, choose one measurable action rule per stage that works for every state.",
+            "math": "U_{n+1}(s)\\le B_{n+1}(s,f_n(s))+\\delta",
+            "fallback": "Use a positive allowance unless an exact selector is available."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.StageControl.simultaneous_approx",
+        "BanditRLProof.StageControl.finite_optimum",
+        "BanditRLProof.StageControl.countable_actions",
+        "BanditRLProof.StageControl.countable_states",
+        "BanditRLProof.StageControl.finite_selector"
+      ],
+      "source_theorems": [
+        {
+          "label": "One policy for every starting point",
+          "pages": "printed 10 / PDF 22",
+          "pdf_page": 22,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=22",
+          "math": "\\begin{gathered}\\forall\\varepsilon>0\\ \\exists f,\\quad n\\le H:\\\\ B_n\\le Q_n^f+\\varepsilon,\\\\ U_n\\le V_n^f+\\varepsilon.\\end{gathered}",
+          "fallback": "A single deterministic measurable Markov policy approximates both values at every stage and every prefix.",
+          "plain": "A single deterministic measurable Markov policy approximates both values at every stage and every prefix.",
+          "relationship": "Set the local allowance to the total tolerance divided by H + 1. The loss after n decisions is at most n allowances.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Time-dependent probability kernels and deterministic measurable [0,1] rewards on measurable state and nonempty action spaces.",
+            "assumptions": "Regularity through H.",
+            "parameters": "Positive tolerance, any finite horizon.",
+            "guarantee": "A single deterministic measurable Markov policy approximates both values at every stage and every prefix.",
+            "evaluation": "Fixed history, forced pair or policy action."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Supporting result",
+            "boundary": "The same policy handles all states and all forced pairs, including starts outside its support."
+          }
+        },
+        {
+          "label": "Theorem 1.9 with suprema",
+          "pages": "printed 10 / PDF 22",
+          "pdf_page": 22,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=22",
+          "math": "\\begin{gathered}\\sup_\\pi Q_n^\\pi(z,x)=B_n(x),\\\\ \\sup_\\pi V_n^\\pi(z,s)=U_n(s).\\end{gathered}",
+          "fallback": "Both policy suprema agree with the unique backward recursion through H. Every measurable exact greedy selector attains both simultaneously.",
+          "plain": "Both policy suprema agree with the unique backward recursion through H. Every measurable exact greedy selector attains both simultaneously.",
+          "relationship": "Sandwich the return using arbitrary randomized policies above and arbitrarily close Markov choices below. Induct from zero for uniqueness.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Time-dependent probability kernels and deterministic measurable [0,1] rewards on measurable state and nonempty action spaces.",
+            "assumptions": "Regularity through H. Greedy attainment additionally assumes a measurable maximizer at each stage and state.",
+            "parameters": "Positive H and all stages through H.",
+            "guarantee": "Both policy suprema agree with the unique backward recursion through H. Every measurable exact greedy selector attains both simultaneously.",
+            "evaluation": "Fixed history, forced pair or policy action."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Conditional repair",
+            "boundary": "The prefix is fixed. This gives a continuation at a specified history even if conditioning on the current state alone would mix histories. Exact selection is conditional."
+          }
+        },
+        {
+          "label": "Enumerate the actions",
+          "pages": "printed 10 / PDF 22",
+          "pdf_page": 22,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=22",
+          "math": "|A|\\le\\aleph_0\\ \\Longrightarrow\\ \\mathrm{Reg}(H)",
+          "fallback": "Countably many actions suffice for regularity on arbitrary measurable state spaces.",
+          "plain": "Countably many actions suffice for regularity on arbitrary measurable state spaces.",
+          "relationship": "Take a countable supremum of measurable functions. Select the first action within the allowance from an enumeration.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Time-dependent probability kernels and deterministic measurable [0,1] rewards on measurable state and nonempty action spaces.",
+            "assumptions": "Nonempty countable action space.",
+            "parameters": "Any finite horizon.",
+            "guarantee": "Countably many actions suffice for regularity on arbitrary measurable state spaces.",
+            "evaluation": "Fixed history, forced pair or policy action."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Supporting result",
+            "boundary": "A countably infinite set can lack a maximizing action."
+          }
+        },
+        {
+          "label": "Choose separately at each state",
+          "pages": "printed 10 / PDF 22",
+          "pdf_page": 22,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=22",
+          "math": "\\begin{gathered}|S|\\le\\aleph_0,\\ \\{s\\}\\in\\mathcal S\\ (\\forall s)\\\\ \\Longrightarrow\\ \\mathrm{Reg}(H).\\end{gathered}",
+          "fallback": "Countable states with measurable singletons suffice even for uncountably many actions.",
+          "plain": "Countable states with measurable singletons suffice even for uncountably many actions.",
+          "relationship": "Pick a near-maximizer at each state. Every map out of this state space is measurable.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Time-dependent probability kernels and deterministic measurable [0,1] rewards on measurable state and nonempty action spaces.",
+            "assumptions": "Countable states and measurable singletons.",
+            "parameters": "Any finite horizon.",
+            "guarantee": "Countable states with measurable singletons suffice even for uncountably many actions.",
+            "evaluation": "Fixed history, forced pair or policy action."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Supporting result",
+            "boundary": "Countability alone does not imply that every singleton is measurable."
+          }
+        },
+        {
+          "label": "Choose an exact maximizer",
+          "pages": "printed 10 / PDF 22",
+          "pdf_page": 22,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=22",
+          "math": "\\begin{gathered}|A|<\\infty\\ \\Longrightarrow\\ \\exists f,\\ \\forall n,s,a,\\\\ B_{n+1}(s,a)\\le B_{n+1}(s,f_n(s)).\\end{gathered}",
+          "fallback": "A nonempty finite action set gives a sequence of measurable greedy selectors.",
+          "plain": "A nonempty finite action set gives a sequence of measurable greedy selectors.",
+          "relationship": "Compare each candidate with every action. Each winning set is measurable. Choose the first winner in a fixed enumeration.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Time-dependent probability kernels and deterministic measurable [0,1] rewards on measurable state and nonempty action spaces.",
+            "assumptions": "Finitely many actions, at least one.",
+            "parameters": "All stages.",
+            "guarantee": "A nonempty finite action set gives a sequence of measurable greedy selectors.",
+            "evaluation": "Fixed history, forced pair or policy action."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Supporting result",
+            "boundary": "Together with countable-action regularity this supplies the hypotheses for exact attainment."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A payoff that keeps increasing",
+        "intro": "There are two decisions and one state. The first reward is zero. The second action is a natural number b.",
+        "steps": [
+          {
+            "title": "Check the last decision",
+            "detail": "Larger actions always pay more. The action space is countable, so measurable approximation is available.",
+            "math": "p(b)=1-\\frac1{b+1},\\quad U_1=1",
+            "fallback": "No natural number reaches one."
+          },
+          {
+            "title": "Set a tolerance",
+            "detail": "For total error 0.03, the uniform rule allows an error of 0.01 at each decision.",
+            "math": "\\delta=0.03/(2+1)=0.01",
+            "fallback": "Here the first decision costs nothing."
+          },
+          {
+            "title": "Pick the same action after every history",
+            "detail": "Taking 99 at the last step earns 0.99. Averaging any policy still leaves a strictly positive gap.",
+            "math": "B_2=1,\\quad p(99)=0.99",
+            "fallback": "The two-round example tests the general recursion at an unattained value."
+          }
+        ],
+        "takeaway": "One policy can serve all starting points at a prescribed accuracy.",
+        "boundary": "A finite action set would also give an exact measurable choice."
+      },
+      "proof_bridge": {
+        "title": "Why the policy supremum satisfies the recursion",
+        "summary": "Fix a prefix, including one the policy would never reach. Bounds on the remaining rewards justify the iterated integrals.",
+        "steps": [
+          {
+            "title": "Dominate any policy",
+            "detail": "After each pair, extend the prefix and apply induction to the continuation. Averaging actions cannot exceed their supremum.",
+            "math": "Q_n^\\pi\\le B_n,\\quad V_n^\\pi\\le U_n",
+            "fallback": "The policy can randomize and remember every earlier pair."
+          },
+          {
+            "title": "Accumulate the errors",
+            "detail": "The transition averages the earlier bound. One current action costs at most one further allowance.",
+            "math": "n\\delta+\\delta=(n+1)\\delta",
+            "fallback": "Taking the allowance arbitrarily small gives the matching lower bound on the supremum."
+          },
+          {
+            "title": "Compare any two solutions",
+            "detail": "The terminal condition agrees. Equal action values yield equal envelopes, so the next updates coincide.",
+            "math": "q_0=B_0,\\qquad q_n=B_n\\Rightarrow q_{n+1}=B_{n+1}",
+            "fallback": "Uniqueness is through the horizon. Greedy attainment follows by using zero error when such a selector exists."
+          }
+        ],
+        "boundary": "The draft uses maxima. This separate result uses suprema and states the extra regularity explicitly."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Finite-horizon model",
+          "pages": "printed p. 9 / PDF p. 21",
+          "pdf_page": 21,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=21"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Theorem 1.7, discounted control",
+          "pages": "printed p. 6 / PDF p. 18",
+          "pdf_page": 18,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=18"
+        }
+      ]
+    },
+    {
+      "slug": "online-combine",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Sections 13.4–13.5, Proposition 13.10 and Theorem 13.11",
+        "pages": "printed pp. 216–217 / PDF pp. 228–229",
+        "pdf_page": 228,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=228"
+      },
+      "notation": [
+        {
+          "term": "A, B",
+          "meaning": "At round t, two deterministic learners use the same vector history strictly before t. Their predictions are aₜ and bₜ in a finite-dimensional real inner product space."
+        },
+        {
+          "term": "gₜ",
+          "meaning": "A common feedback vector supplied after the play. In the shifted problem it supports the loss at the point actually played."
+        },
+        {
+          "term": "L, R",
+          "meaning": "L denotes cumulative linear regret on that feedback. R uses the original losses. All comparisons use one horizon T."
+        },
+        {
+          "term": "c, u, v, w",
+          "meaning": "The offset c stays fixed. To compare a sum of predictions with u, write u as v + w."
+        }
+      ],
+      "algorithm": {
+        "title": "Two ways to change a prediction",
+        "kind": "Unconstrained online learning",
+        "steps": [
+          {
+            "title": "Play the shifted point",
+            "detail": "Add the offset to the prediction before observing the loss. Obtain a supporting vector at this new point.",
+            "math": "x_t=a_t+c,\\quad g_t\\in\\partial\\ell_t(x_t)",
+            "fallback": "Return this vector to the base learner."
+          },
+          {
+            "title": "Alternatively, play a sum",
+            "detail": "Query both learners on the same past. Add their outputs and give both learners identical feedback after play.",
+            "math": "x_t=a_t+b_t",
+            "fallback": "Linear feedback lets the two contributions separate exactly."
+          },
+          {
+            "title": "Score each learner",
+            "detail": "Use the shared vectors to compute each learner’s actual regret against any fixed vector.",
+            "math": "L_A(v)=\\sum_{t<T}\\langle g_t,a_t-v\\rangle",
+            "fallback": "Use b in place of a to score the second learner."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineCombine.at_shift",
+        "BanditRL.OnlineCombine.exact_split",
+        "BanditRL.OnlineCombine.pair_regret"
+      ],
+      "source_theorems": [
+        {
+          "label": "Proposition 13.10 · fixed shift",
+          "pages": "printed 216 / PDF 228",
+          "pdf_page": 228,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=228",
+          "math": "\\begin{gathered}R_\\ell(a+c,u)\\\\ \\le\\sum_{t<T}\\langle g_t,a_t+c-u\\rangle\\\\ =L_A(u-c).\\end{gathered}",
+          "fallback": "Regret at the shifted plays is bounded by base linear regret against the comparator minus the offset.",
+          "plain": "Regret at the shifted plays is bounded by base linear regret against the comparator minus the offset.",
+          "relationship": "Apply the global support inequality at each shifted play, then collect the offset with the comparator.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Deterministic past-dependent predictions in a finite-dimensional real inner product space.",
+            "assumptions": "Each vector globally supports its real loss at the shifted play.",
+            "parameters": "Fixed offset, comparator and horizon.",
+            "guarantee": "Regret at the shifted plays is bounded by base linear regret against the comparator minus the offset.",
+            "regret": "Cumulative loss difference against a fixed comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Source result",
+            "boundary": "Only supports along the realized path are used. No additional Lipschitz bound is needed."
+          }
+        },
+        {
+          "label": "Theorem 13.11 · every split",
+          "pages": "printed 217 / PDF 229",
+          "pdf_page": 229,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=229",
+          "math": "\\begin{gathered}u=v+w\\ \\Longrightarrow\\\\ L_{A+B}(u)=L_A(v)+L_B(w).\\end{gathered}",
+          "fallback": "The regret of the summed predictions equals the sum of the two linear regrets for every comparator split.",
+          "plain": "The regret of the summed predictions equals the sum of the two linear regrets for every comparator split.",
+          "relationship": "Linearity separates the two gaps before summing over time.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Deterministic past-dependent predictions in a finite-dimensional real inner product space.",
+            "assumptions": "Shared linear feedback after play.",
+            "parameters": "Any horizon and any comparator split.",
+            "guarantee": "The regret of the summed predictions equals the sum of the two linear regrets for every comparator split.",
+            "regret": "Cumulative loss difference against a fixed comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Source result",
+            "boundary": "Both learners use exactly the same vector sequence. The identity concerns actual linear regrets."
+          }
+        },
+        {
+          "label": "Theorem 13.11 · comparison cost",
+          "pages": "printed 217 / PDF 229",
+          "pdf_page": 229,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=229",
+          "math": "\\begin{gathered}L_{A+B}(u)\\\\ =\\min_{v+w=u}\\{L_A(v)+L_B(w)\\}\\\\ \\le\\varepsilon+\\min\\{L_A(u),L_B(u)\\}.\\end{gathered}",
+          "fallback": "The minimum is attained. If both origin regrets are at most ε, the sum pays at most ε above the better individual regret.",
+          "plain": "The minimum is attained. If both origin regrets are at most ε, the sum pays at most ε above the better individual regret.",
+          "relationship": "Every split minimizes the sum. Comparing the two endpoint splits yields the last inequality.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Deterministic past-dependent predictions in a finite-dimensional real inner product space.",
+            "assumptions": "Shared linear feedback. Only the last inequality assumes both origin bounds.",
+            "parameters": "Any real common upper bound at the given horizon.",
+            "guarantee": "The minimum is attained. If both origin regrets are at most ε, the sum pays at most ε above the better individual regret.",
+            "regret": "Cumulative loss difference against a fixed comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Source result",
+            "boundary": "The minimum identity is unconditional under common feedback. The fee bound is a separate implication at this horizon."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two checks in one dimension",
+        "intro": "Each check takes one round. First consider the square loss. Then consider a linear loss with slope three.",
+        "steps": [
+          {
+            "title": "Move the prediction from one to three",
+            "detail": "With offset two and comparator one, regret is eight. The slope at three gives a valid upper bound. The old slope at one gives only four.",
+            "math": "\\begin{gathered}3^2-1^2=8\\le 6(3-1)=12,\\\\ 2(3-1)=4<8.\\end{gathered}",
+            "fallback": "A supporting line at the old point need not support the loss at the new point."
+          },
+          {
+            "title": "Add predictions one and minus two",
+            "detail": "The sum is minus one. Against four, the regrets are negative because all three predictions beat the comparator.",
+            "math": "\\begin{gathered}L_A(4)=-9,\\quad L_B(4)=-18,\\\\ L_{A+B}(4)=3(-1-4)=-15.\\end{gathered}",
+            "fallback": "A negative regret is allowed."
+          },
+          {
+            "title": "Charge for the extra learner",
+            "detail": "The two regrets against zero are three and minus six. Their common upper bound of three is paid exactly once.",
+            "math": "-15=3+\\min\\{-9,-18\\}",
+            "fallback": "The comparison bound is tight here."
+          }
+        ],
+        "takeaway": "Sharing feedback lets either learner handle the entire comparator.",
+        "boundary": "The two examples use different losses."
+      },
+      "proof_bridge": {
+        "title": "Move the comparator inside the sum",
+        "summary": "For a translated play use a supporting inequality. For two linear learners expand the inner product round by round.",
+        "steps": [
+          {
+            "title": "Subtract the offset",
+            "detail": "Subtracting the comparator from a shifted prediction changes the comparator seen by the base learner.",
+            "math": "a_t+c-u=a_t-(u-c)",
+            "fallback": "The feedback is unchanged by this algebra."
+          },
+          {
+            "title": "Split the gap",
+            "detail": "Choose any v and w adding to u. The same linear functional acts on both pieces.",
+            "math": "a_t+b_t-u=(a_t-v)+(b_t-w)",
+            "fallback": "Every split gives the same total actual regret. Separate upper bounds can depend on the split."
+          },
+          {
+            "title": "Use the two endpoints",
+            "detail": "Give the comparator to one learner and zero to the other. Apply the common bound only to the latter.",
+            "math": "u=u+0=0+u",
+            "fallback": "Taking the smaller bound pays the origin cost once."
+          }
+        ],
+        "boundary": "For one constant across all horizons the two origin guarantees must hold with that same constant throughout."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Shifting predictions",
+          "pages": "printed p. 216 / PDF p. 228",
+          "pdf_page": 228,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=228"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Combining predictions",
+          "pages": "printed p. 217 / PDF p. 229",
+          "pdf_page": 229,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=229"
+        }
+      ]
     }
   ]
 }

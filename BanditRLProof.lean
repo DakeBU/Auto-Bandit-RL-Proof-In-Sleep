@@ -823,3 +823,5 @@ import BanditRLProof.RL.StationaryOccupancy
 import BanditRLProof.RL.DiscountedOptimality
 import BanditRLProof.RL.BellmanShift
 import BanditRLProof.RL.TwoRoundNonattainment
+import BanditRLProof.RL.StageSelection
+import BanditRLProof.OnlineCombine
