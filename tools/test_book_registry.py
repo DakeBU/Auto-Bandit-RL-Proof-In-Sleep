@@ -11,6 +11,22 @@ from website.scripts.book_registry import build_registry, membership_index, veri
 from website.scripts.check_site import declaration_has_expected_badge, expected_book_chapters, expected_navigation_groups, LinkCollector
 
 
+ONLINE_LEARNING_ROUTES = {
+    "online-affine-subgradient", "online-barycenter", "online-closed-proper",
+    "online-convex", "online-convex-closures", "online-convex-nonsmooth",
+    "online-entropy-gap", "online-entropy-geometry", "online-expectation",
+    "online-first-order", "online-foundations", "online-ftl-failure",
+    "online-gamma-curvature-estimates", "online-gamma-properties", "online-gamma-simplex",
+    "online-guessing-ogd", "online-guessing-osd", "online-hinge", "online-huber",
+    "online-jensen", "online-kt-endpoints", "online-kt-wealth", "online-linearization", "online-lipschitz",
+    "online-minorant", "online-normal-cone", "online-ogd", "online-optimal-step",
+    "online-optimality", "online-osd", "online-osd-policy", "online-strong-monotonicity",
+    "online-subgradient-absolute", "online-subgradient-basic",
+    "online-subgradient-differentiability", "online-subgradient-interior",
+    "online-subgradient-max", "online-subgradient-sum", "online-unit-scaling",
+}
+
+
 class BookRegistryTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -308,7 +324,13 @@ class BookRegistryTests(unittest.TestCase):
                 bandit_nav = nav.split('data-nav-group="bandit-book"', 1)[1].split('</details>', 1)[0]
                 self.assertNotIn('chapters/online-', bandit_nav)
                 online_nav = nav.split('data-nav-group="online-learning-book"', 1)[1].split('</details>', 1)[0]
-                self.assertEqual(33, online_nav.count('class="book-nav-link"'))
+                online_links = LinkCollector()
+                online_links.feed(online_nav)
+                self.assertEqual(len(ONLINE_LEARNING_ROUTES), online_links.book_nav_link_count)
+                self.assertCountEqual(
+                    [site.href_from(path, f"chapters/{slug}/index.html") for slug in ONLINE_LEARNING_ROUTES],
+                    [value for attr, value in online_links.links if attr == "href"],
+                )
                 self.assertNotIn('chapters/probability/', online_nav)
             breadcrumb = site.render_book_breadcrumb("chapters/finite-horizon-rl/index.html")
             self.assertIn("Reinforcement Learning Book", breadcrumb)
@@ -317,6 +339,32 @@ class BookRegistryTests(unittest.TestCase):
             self.assertNotIn("Bandit Book", online_breadcrumb)
         finally:
             site.SITE_CHAPTERS, site.SITE_BOOKS, site.SITE_TEXTBOOK_SPINE, site.SITE_REGISTRY = saved
+
+    def test_entropy_pairing_reference_is_local_and_escaped(self):
+        anchor = site.decl_anchor("BanditRL.OnlineEntropy.weightedEntropy_pairing")
+        url = f"../online-entropy-gap/index.html#{anchor}-teaching"
+        step = {"references": [{"label": "Pairing <proof>", "url": url}]}
+        self.assertEqual(site.render_proof_step_references(step),
+                         f'<a href="{url}">Pairing &lt;proof&gt;</a>')
+        self.assertEqual(site.render_proof_step_references({}), "")
+        for refs in ("invalid", [None], [{"url": url, "label": " "}],
+                     [{"url": "https://example.invalid/", "label": "external"}]):
+            with self.subTest(refs=refs), self.assertRaises(ValueError):
+                site.render_proof_step_references({"references": refs})
+
+    def test_kt_wealth_and_endpoints_keep_distinct_module_owners(self):
+        chapters = {chapter["slug"]: chapter for chapter in self.chapters}
+        self.assertEqual(
+            ["BanditRLProof/OnlineKTPotential.lean"],
+            chapters["online-kt-endpoints"]["module_globs"],
+        )
+        wealth_names = {"ktPrefix", "ktWealth", "ktPrefix_succ", "ktPotential_interpolate",
+                        "ktPotential_le_wealth", "ktPotential_exp_lower", "ktWealth_two_step"}
+        owners = {decl["full_name"]: decl["chapter"] for decl in self.declarations}
+        for name in wealth_names:
+            self.assertEqual("online-kt-wealth", owners["BanditRL.OnlineKT." + name])
+        for name in ("ktPotential", "ktPotential_initial", "ktPotential_endpoint"):
+            self.assertEqual("online-kt-endpoints", owners["BanditRL.OnlineKT." + name])
 
     def test_online_routes_preserve_bandit_coverage_and_shared_identity(self):
         with patch.multiple(site, SITE_CHAPTERS=self.chapters, SITE_BOOKS=self.config,
@@ -328,7 +376,7 @@ class BookRegistryTests(unittest.TestCase):
             self.assertEqual("online-learning", site.primary_teaching_book("online-ogd")["id"])
             self.assertEqual("bandit", site.primary_teaching_book("probability")["id"])
             online = site.teaching_chapters_for_book("online-learning", owned_only=True)
-            self.assertEqual({'online-jensen', 'online-minorant', 'online-ogd', 'online-expectation', 'online-first-order', 'online-optimality', 'online-convex-closures', 'online-convex', 'online-barycenter', 'online-closed-proper', 'online-subgradient-basic', 'online-subgradient-interior', 'online-subgradient-differentiability', 'online-subgradient-sum', 'online-subgradient-absolute', 'online-normal-cone', 'online-subgradient-max', 'online-hinge', 'online-affine-subgradient', 'online-lipschitz', 'online-convex-nonsmooth', 'online-osd', 'online-foundations', 'online-ftl-failure', 'online-guessing-ogd', 'online-huber', 'online-guessing-osd', 'online-osd-policy', 'online-linearization', 'online-optimal-step', 'online-unit-scaling', 'online-gamma-curvature-estimates', 'online-gamma-simplex'},
+            self.assertEqual(ONLINE_LEARNING_ROUTES,
                              {chapter["slug"] for chapter in online})
             shared = site.teaching_chapters_for_book("online-learning")
             self.assertIn("probability", {chapter["slug"] for chapter in shared})

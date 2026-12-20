@@ -1698,6 +1698,26 @@ def build_textbook_spine(
         )
 
 
+def render_proof_step_references(step: dict[str, Any]) -> str:
+    """Render the local link from the entropy proof to the pairing calculation."""
+    if "references" not in step:
+        return ""
+    refs = step["references"]
+    if not isinstance(refs, list):
+        raise ValueError("Proof-step references must be a list")
+    anchor = decl_anchor("BanditRL.OnlineEntropy.weightedEntropy_pairing")
+    target = f"../online-entropy-gap/index.html#{anchor}-teaching"
+    links = []
+    for ref in refs:
+        if not isinstance(ref, dict) or ref.get("url") != target:
+            raise ValueError("Unreviewed proof-step reference")
+        label = ref.get("label")
+        if not isinstance(label, str) or not label.strip():
+            raise ValueError("A proof-step reference needs a label")
+        links.append(f'<a href="{target}">{html.escape(label)}</a>')
+    return " · ".join(links)
+
+
 def render_reading_guide(page_path: str, chapter: dict[str, Any], reading: dict[str, Any]) -> str:
     primary = reading["primary"]
     companion = reading.get("companion")
@@ -1778,6 +1798,7 @@ def render_reading_guide(page_path: str, chapter: dict[str, Any], reading: dict[
             '<div class="proof-bridge-copy">'
             f'<strong>{html.escape(step["title"])}</strong>'
             f'<p>{html.escape(step["detail"])}</p>'
+            f'{render_proof_step_references(step)}'
             '</div>'
             f'{render_math_statement(f"Step {index} equation", step["math"], step["fallback"])}'
             '</li>'
@@ -2051,6 +2072,11 @@ def render_highlight(
     match_labels = {
         "closest-source": "Closest local match to the source theorem",
         "extension": "Compiled extension",
+        "source-proof-repair": "Correction to a source proof step",
+        "source-proof-step": "Source proof step",
+        "counterexample-step": "Step in the counterexample",
+        "source-counterexample": "Counterexample to the source statement",
+        "corrected-carrier": "Theorem with a corrected carrier",
         "consumer": "Downstream consumer",
     }
     match_badge = (

@@ -185,5 +185,17 @@ import Tests.OnlineWeightedPotentialCanary
 import Tests.OnlineUnboundedOGDCanary
 import Tests.OnlineGammaEstimatesCanary
 import Tests.OnlineGammaSimplexCanary
+import Tests.OnlineStrongConvexMinimumCanary
+import Tests.OnlineStrongConvexSupportCanary
+import Tests.OnlineStrongConvexSourceSubgradientCanary
+import Tests.OnlineStrongConvexSubgradientIffCanary
+import Tests.OnlineEntropyScalarGapCanary
+import Tests.OnlineEntropyWeightedPairingCanary
+import Tests.OnlineStrongMonotonicityCanary
+import Tests.OnlineEntropyL1Canary
+import Tests.OnlineEntropyKLBoundaryCanary
+import Tests.OnlineKTPotentialCanary
+import Tests.OnlineKTWealthCanary
+import Tests.OnlineGammaPropertiesCanary
 import Tests.OnlineConvexSimplexMaximumCanary
 import Tests.ConfidenceIntervalsCanary

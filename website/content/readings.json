@@ -8062,6 +8062,1510 @@
         ],
         "boundary": "Curvature is proved at positive scalar arguments. Continuity supplies every zero coordinate in the simplex."
       }
+    },
+    {
+      "slug": "online-entropy-gap",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv:1912.13213v10",
+        "sections": "Scalar and weighted-pairing steps in the proof of Lemma 6.33",
+        "pages": "printed p. 80 / PDF p. 92",
+        "pdf_page": 92,
+        "url": "https://arxiv.org/pdf/1912.13213v10"
+      },
+      "notation": [
+        {
+          "term": "u, x, y",
+          "meaning": "The scalar gap takes any u>0. For the pair bound x and y are positive numbers with no normalization and u=x/y. In the weighted bound x and y are vectors."
+        },
+        {
+          "term": "φ",
+          "meaning": "The logarithmic gap between (u−1)log u and 2(u−1)²/(u+1)."
+        },
+        {
+          "term": "cᵢ, K",
+          "meaning": "Positive weights cᵢ define K by xᵢ>0 and ∑ᵢ xᵢ/cᵢ=1."
+        },
+        {
+          "term": "Dψ(x)[v]",
+          "meaning": "The ambient derivative acts on any real vector v. The weighted-simplex constraint applies only when comparing feasible points."
+        }
+      ],
+      "algorithm": {
+        "title": "From one positive coordinate to the weighted pairing",
+        "kind": "Proof calculation for Lemma 6.33",
+        "steps": [
+          {
+            "title": "Inspect curvature",
+            "detail": "Factor the second derivative; the positive denominator and quadratic factor leave only the squared distance to 1 as a possible zero.",
+            "math": "\\phi''(u)=\\frac{(u-1)^2(u^2+6u+1)}{u^2(u+1)^3}",
+            "fallback": "The curvature vanishes exactly at 1 on the positive half-line."
+          },
+          {
+            "title": "Use the tangent at 1",
+            "detail": "The function is convex and the tangent at 1 is horizontal at height zero.",
+            "math": "\\phi(u)\\ge\\phi(1)+\\phi'(1)(u-1)=0",
+            "fallback": "The tangent bound holds both for u below 1 and for u above 1."
+          },
+          {
+            "title": "Scale a positive ratio",
+            "detail": "Put u=x/y, then multiply the gap by y and expand the logarithm of the ratio.",
+            "math": "y\\phi(x/y)=(x-y)(\\log x-\\log y)-\\frac{2(x-y)^2}{x+y}",
+            "fallback": "The nonnegative scaled gap is precisely the difference of the two-coordinate terms."
+          },
+          {
+            "title": "The ambient derivative of weighted entropy",
+            "detail": "Differentiate each coordinate map on the positive orthant. The product rule contributes log xᵢ+1. The derivative of the finite sum adds the resulting linear functionals.",
+            "math": "\\begin{aligned}\\psi(x)&=\\sum_i c_i x_i\\log x_i,\\\\D\\psi(x)[v]&=\\sum_i c_i(\\log x_i+1)v_i.\\end{aligned}",
+            "fallback": "The derivative at x in direction v is ∑ᵢ cᵢ(log xᵢ+1)vᵢ."
+          },
+          {
+            "title": "From coordinate ratios to the squared ℓ¹ distance",
+            "detail": "Use weights wᵢ=(xᵢ+yᵢ)/(2cᵢ), whose sum is 1 because x and y both satisfy the weighted normalization. Apply Jensen to the square at |xᵢ−yᵢ|/wᵢ to obtain the first inequality. For the second, multiply the scalar ratio inequality by cᵢ and sum. Subtracting the two ambient derivatives cancels the constant terms.",
+            "math": "\\begin{aligned}L&=\\sum_i |x_i-y_i|,\\quad M=\\sum_i\\frac{2c_i(x_i-y_i)^2}{x_i+y_i},\\\\L^2&\\le M\\le (D\\psi(x)-D\\psi(y))[x-y].\\end{aligned}",
+            "fallback": "The squared sum of absolute coordinate differences is bounded by an explicit rational sum, which is itself bounded by (Dψ(x)−Dψ(y))[x−y]."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineEntropy.scalarGap_curvature",
+        "BanditRL.OnlineEntropy.scalarGap_nonneg",
+        "BanditRL.OnlineEntropy.positive_pair_log_ratio",
+        "BanditRL.OnlineEntropy.weightedEntropy_differential",
+        "BanditRL.OnlineEntropy.weightedEntropy_pairing"
+      ],
+      "source_theorems": [
+        {
+          "label": "Where the entropy gap has zero curvature",
+          "pages": "Lemma 6.33, proof, printed p. 80 / PDF p. 92",
+          "pdf_page": 92,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=92",
+          "math": "\\begin{aligned}\\phi(u)&=(u-1)\\log u-\\frac{2(u-1)^2}{u+1},\\\\ \\phi^\\prime(u)&=\\log u-1-\\frac1u+\\frac{8}{(u+1)^2},\\\\ \\phi^{\\prime\\prime}(u)&=\\frac{(u-1)^2(u^2+6u+1)}{u^2(u+1)^3}.\\end{aligned}",
+          "plain": "On the positive half-line the gap has two derivatives. Its second derivative is positive except at 1, where it is zero.",
+          "fallback": "On the positive half-line the gap has two derivatives. Its second derivative is positive except at 1, where it is zero. The factor (u−1)² forces curvature to vanish at 1. At 2 the same formula gives 17/108.",
+          "relationship": "The proof of Lemma 6.33 states that the second derivative is strictly positive for every u>0. Its proof needs only a nonnegative second derivative. The exception at 1 does not invalidate the lemma. Differentiate the logarithm and the rational term on the open positive half-line. The first-derivative formula holds on a neighborhood of every positive point, so differentiating it gives the second derivative of the actual gap. Factor the numerator and use positivity of the denominator.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "One real coordinate u and the logarithmic gap φ(u)=(u−1)log u−2(u−1)²/(u+1).",
+            "assumptions": "u>0. All derivatives use the ordinary real function on a neighborhood within the positive half-line.",
+            "parameters": "The logarithm is natural.",
+            "regret": "This is an analytic step in a strong-convexity proof; there is no online run or regret term.",
+            "guarantee": "On the positive half-line the gap has two derivatives. Its second derivative is positive except at 1, where it is zero."
+          }
+        },
+        {
+          "label": "Why the scalar entropy gap stays nonnegative",
+          "pages": "Lemma 6.33, proof, printed p. 80 / PDF p. 92",
+          "pdf_page": 92,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=92",
+          "math": "\\begin{aligned}\\phi(u)&=(u-1)\\log u-\\frac{2(u-1)^2}{u+1},\\\\\\phi(1)&=\\phi^\\prime(1)=0,\\\\ \\phi(u)&\\ge\\phi(1)+\\phi^\\prime(1)(u-1)=0\\quad(u>0).\\end{aligned}",
+          "plain": "The gap is convex on the positive half-line. Its value and slope vanish at 1, so it is nonnegative for every positive input.",
+          "fallback": "The gap is convex on the positive half-line. Its value and slope vanish at 1, so it is nonnegative for every positive input. A horizontal tangent to a convex function lies below the graph on both sides of the contact point.",
+          "relationship": "This is the scalar inequality used before summing over the weighted simplex. It holds on both sides of 1 even though the curvature vanishes at the contact point. Use the nonnegative second derivative to obtain convexity. Compare the chord from u to 1 for u<1 and the chord from 1 to u for u>1 with the zero derivative at 1. Equality at 1 handles the remaining case.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "One real coordinate u and the logarithmic gap φ(u)=(u−1)log u−2(u−1)²/(u+1).",
+            "assumptions": "The domain of convexity and of the lower bound is u>0.",
+            "parameters": "The logarithm is natural.",
+            "regret": "This is an analytic step in a strong-convexity proof; there is no online run or regret term.",
+            "guarantee": "The gap is convex on the positive half-line. Its value and slope vanish at 1, so it is nonnegative for every positive input."
+          }
+        },
+        {
+          "label": "From a positive ratio to a pair of coordinates",
+          "pages": "Lemma 6.33, proof, printed p. 80 / PDF p. 92",
+          "pdf_page": 92,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=92",
+          "math": "\\begin{aligned}x,y&>0,\\\\ (x-y)(\\log x-\\log y)&\\ge\\frac{2(x-y)^2}{x+y},\\\\ x=y&\\implies (x-y)(\\log x-\\log y)=\\frac{2(x-y)^2}{x+y}=0.\\end{aligned}",
+          "plain": "For any two positive coordinates, the product of their difference and their log difference dominates a rational squared-distance term. The two sides agree when the coordinates agree.",
+          "fallback": "For any two positive coordinates, the product of their difference and their log difference dominates a rational squared-distance term. The two sides agree when the coordinates agree. Both sides are unchanged by interchanging x and y. Their difference equals y times the scalar gap at x/y.",
+          "relationship": "This reusable two-coordinate statement is the input to the weighted sum in the proof of Lemma 6.33. No simplex normalization or boundary convention is required at this step. Apply nonnegativity at x/y and multiply by y. Expand the gap, use log(x/y)=log x−log y, and simplify. Substitution x=y gives the stated equality.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Two positive real coordinates x and y; substitute u=x/y in the same scalar logarithmic gap.",
+            "assumptions": "x>0 and y>0. No weights and no normalization are assumed.",
+            "parameters": "The logarithm is natural.",
+            "regret": "This is an analytic step in a strong-convexity proof; there is no online run or regret term.",
+            "guarantee": "For any two positive coordinates, the product of their difference and their log difference dominates a rational squared-distance term. The two sides agree when the coordinates agree."
+          }
+        },
+        {
+          "label": "The ambient derivative of weighted entropy",
+          "pages": "Lemma 6.33, proof, printed p. 80 / PDF p. 92",
+          "pdf_page": 92,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=92",
+          "math": "\\begin{aligned}\\psi(x)&=\\sum_i c_i x_i\\log x_i,\\\\D\\psi(x)[v]&=\\sum_i c_i(\\log x_i+1)v_i.\\end{aligned}",
+          "plain": "The derivative at x in direction v is ∑ᵢ cᵢ(log xᵢ+1)vᵢ.",
+          "fallback": "The derivative at x in direction v is ∑ᵢ cᵢ(log xᵢ+1)vᵢ. With c=(1,2) and x=(1/4,3/2), the direction v=(0,1) changes the weighted mass at rate 1/2. Its derivative is 2(log(3/2)+1).",
+          "relationship": "Differentiate each coordinate map on the positive orthant. The product rule contributes log xᵢ+1. The derivative of the finite sum adds the resulting linear functionals.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For finitely many coordinates, set ψ(x)=∑ᵢ cᵢxᵢ log xᵢ on the positive orthant.",
+            "assumptions": "Every xᵢ is positive. The coefficients cᵢ are arbitrary real numbers and v is any real direction.",
+            "parameters": "Natural logarithms and finitely many real coordinates.",
+            "regret": "Analytic ingredients for the strong-convexity argument in Lemma 6.33.",
+            "guarantee": "The derivative at x in direction v is ∑ᵢ cᵢ(log xᵢ+1)vᵢ."
+          }
+        },
+        {
+          "label": "From coordinate ratios to the squared ℓ¹ distance",
+          "pages": "Lemma 6.33, proof, printed p. 80 / PDF p. 92",
+          "pdf_page": 92,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=92",
+          "math": "\\begin{aligned}L&=\\sum_i |x_i-y_i|,\\quad M=\\sum_i\\frac{2c_i(x_i-y_i)^2}{x_i+y_i},\\\\L^2&\\le M\\le (D\\psi(x)-D\\psi(y))[x-y].\\end{aligned}",
+          "plain": "The squared sum of absolute coordinate differences is bounded by an explicit rational sum, which is itself bounded by (Dψ(x)−Dψ(y))[x−y].",
+          "fallback": "The squared sum of absolute coordinate differences is bounded by an explicit rational sum, which is itself bounded by (Dψ(x)−Dψ(y))[x−y]. With c=(1,2), x=(1/4,3/2) and y=(3/4,1/2), both points have weighted mass 1. Their ordinary coordinate sums are 7/4 and 5/4. The two comparisons become 9/4 ≤ 5/2 ≤ (5/2)log 3. Setting y=x makes all three terms zero.",
+          "relationship": "Use weights wᵢ=(xᵢ+yᵢ)/(2cᵢ), whose sum is 1 because x and y both satisfy the weighted normalization. Apply Jensen to the square at |xᵢ−yᵢ|/wᵢ to obtain the first inequality. For the second, multiply the scalar ratio inequality by cᵢ and sum. Subtracting the two ambient derivatives cancels the constant terms.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For finitely many coordinates, set ψ(x)=∑ᵢ cᵢxᵢ log xᵢ and K={x : xᵢ>0, ∑ᵢ xᵢ/cᵢ=1}.",
+            "assumptions": "Each weight cᵢ is positive, and both x and y belong to K.",
+            "parameters": "Natural logarithms and finitely many real coordinates.",
+            "regret": "Analytic ingredients for the strong-convexity argument in Lemma 6.33.",
+            "guarantee": "The squared sum of absolute coordinate differences is bounded by an explicit rational sum, which is itself bounded by (Dψ(x)−Dψ(y))[x−y]."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two curvature checks and a log bound",
+        "intro": "Three substitutions distinguish a false strict inequality from its useful non-strict consequence.",
+        "steps": [
+          {
+            "title": "At the contact point",
+            "detail": "The derivative and curvature both vanish. The gap itself is also zero.",
+            "math": "\\phi(1)=\\phi'(1)=\\phi''(1)=0",
+            "fallback": "At 1 all three quantities are zero."
+          },
+          {
+            "title": "At a second point",
+            "detail": "The denominator is 4 times 27, and the nonzero numerator is 17.",
+            "math": "\\phi''(2)=\\frac{17}{108}>0",
+            "fallback": "At 2 the curvature is positive, with value 17/108."
+          },
+          {
+            "title": "Choose x=3 and y=1",
+            "detail": "The rational term is 2, and the logarithmic term is 2 log 3.",
+            "math": "2\\le 2\\log 3,\\qquad 1\\le\\log 3",
+            "fallback": "The positive-pair comparison gives a lower bound on log 3."
+          }
+        ],
+        "takeaway": "The curvature can vanish at the minimum and still give a concrete inequality away from it.",
+        "boundary": "All coordinates are positive. No value of the logarithm at zero is used."
+      },
+      "proof_bridge": {
+        "title": "Why the second derivative is the derivative of the gap",
+        "summary": "Matching a formula for the slope at a single point would not justify differentiating it. The proof works on a neighborhood and keeps the positive-domain condition throughout.",
+        "steps": [
+          {
+            "title": "Stay in the domain",
+            "detail": "For u>0 there is a neighborhood of u in which every t is positive. Both t and t+1 are then nonzero.",
+            "math": "0<u\\Longrightarrow\\exists\\delta>0,\\ (u-\\delta,u+\\delta)\\subset(0,\\infty)",
+            "fallback": "Choose an open interval about u inside the positive half-line."
+          },
+          {
+            "title": "Identify the derivative locally",
+            "detail": "On that whole interval the derivative agrees with the explicit first-derivative formula. Transferring the derivative of that formula along local equality gives the stated second derivative.",
+            "math": "\\phi'(t)=\\log t-1-\\frac{1}{t}+\\frac{8}{(t+1)^2}",
+            "fallback": "The first-derivative identity holds near u, not just at u."
+          },
+          {
+            "title": "Check both sides of the contact",
+            "detail": "For u<1 bound the chord slope above by the slope at 1. For u>1 bound the chord slope below by that same slope. In each case the chord inequality puts the graph above the tangent.",
+            "math": "\\frac{\\phi(1)-\\phi(u)}{1-u}\\le0\\ (u<1),\\qquad 0\\le\\frac{\\phi(u)-\\phi(1)}{u-1}\\ (u>1)",
+            "fallback": "At u=1 equality holds, and each open side yields the same lower bound."
+          }
+        ],
+        "boundary": "The later weighted Jensen step and the extension of KL to endpoints require additional proofs."
+      }
+    },
+    {
+      "slug": "online-strong-monotonicity",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv:1912.13213v10",
+        "sections": "Theorem 4.3, first bullet: strong monotonicity and strong convexity",
+        "pages": "printed pp. 35–36 / PDF pp. 47–48",
+        "pdf_page": 47,
+        "url": "https://arxiv.org/pdf/1912.13213v10"
+      },
+      "notation": [
+        {
+          "term": "f and dom f",
+          "meaning": "The extended value +∞ excludes points below the horizontal axis. Finite boundary points can still lack a supporting plane."
+        },
+        {
+          "term": "∂f and S",
+          "meaning": "A global subgradient bounds f at every query. S contains exactly the points admitting such a bound."
+        },
+        {
+          "term": "V and λ",
+          "meaning": "For the repaired theorem V is a convex subset of S and λ is a nonnegative modulus."
+        },
+        {
+          "term": "e, G(p) and the norm",
+          "meaning": "The coordinate map e is linear and need not preserve length. G(p) is the global subdifferential of f composed with e⁻¹ at e(p). Use e for the pairing and the original norm on E for distances."
+        }
+      ],
+      "algorithm": {
+        "title": "Test the interpolation claim on the support carrier",
+        "kind": "Counterexample and repair of Theorem 4.3",
+        "steps": [
+          {
+            "title": "A convex function with a boundary jump",
+            "detail": "Along a chord with an interior endpoint, its interior has the quadratic value. Raising a boundary endpoint only increases the chord bound. A chord entirely on the boundary uses convexity of the maximum.",
+            "math": "\\operatorname{dom}f=\\{(s,t):t\\ge0\\}",
+            "fallback": "The real epigraph is convex, the objective is proper, and its effective domain is the closed upper half-plane. The real-valued restriction is convex there."
+          },
+          {
+            "title": "Which points have a global supporting plane?",
+            "detail": "Approach the boundary from above to test every proposed affine minorant. On the outer rays a downward vertical normal preserves the bound at every feasible query.",
+            "math": "\\partial f(s,0)=\\{(2s,b):b\\le0\\}\\quad (|s|\\ge1)",
+            "fallback": "At t>0 the only subgradient is 2p. At t=0 a subgradient exists precisely when |s|≥1, and then all of them are (2s,b) with b≤0."
+          },
+          {
+            "title": "Two supported endpoints with an unsupported midpoint",
+            "detail": "Use the full subgradient classification to decide existence. The two endpoints and the missing origin then disprove convexity of S.",
+            "math": "S=\\{t>0\\}\\cup\\{t=0,\\ |s|\\ge1\\}",
+            "fallback": "S consists of the open upper half-plane and the two boundary rays |s|≥1. The endpoints (−1,0) and (1,0) belong to S; their midpoint does not."
+          },
+          {
+            "title": "Every pair of supports passes the monotonicity test",
+            "detail": "Write each support as twice its point plus a vertical correction. The correction is nonpositive and its product with its own height is zero. The two remaining cross terms have the required signs.",
+            "math": "2\\lVert p-q\\rVert_2^2\\le\\langle g-h,p-q\\rangle",
+            "fallback": "For all p,q in S and every g∈∂f(p), h∈∂f(q), the pairing dominates twice the squared Euclidean distance."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.SupportCarrierExample.carrier_and_convexity",
+        "BanditRL.OnlineConvex.SupportCarrierExample.all_supports",
+        "BanditRL.OnlineConvex.SupportCarrierExample.support_carrier",
+        "BanditRL.OnlineConvex.SupportCarrierExample.every_pair_strongly_monotone",
+        "BanditRL.OnlineConvex.SupportCarrierExample.interpolation_fails",
+        "BanditRL.OnlineConvex.SupportCarrierExample.concrete_converse_counterexample",
+        "BanditRL.OnlineConvex.SupportCarrierExample.convex_carrier_equivalence"
+      ],
+      "source_theorems": [
+        {
+          "label": "A convex function with a boundary jump",
+          "pages": "Theorem 4.3, first bullet, printed pp. 35–36 / PDF pp. 47–48",
+          "pdf_page": 47,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=47",
+          "math": "\\operatorname{dom}f=\\{(s,t):t\\ge0\\}",
+          "fallback": "The real epigraph is convex, the objective is proper, and its effective domain is the closed upper half-plane. The real-valued restriction is convex there.",
+          "plain": "Write p=(s,t) in the Euclidean plane. Above t=0 set f(p)=s²+t². On the boundary set f(s,0)=max{s²,1}; below it set f=+∞. The real epigraph is convex, the objective is proper, and its effective domain is the closed upper half-plane. The real-valued restriction is convex there.",
+          "relationship": "The book states the equivalence on the set S of points having a global subgradient. This example tests that carrier in the converse.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Write p=(s,t) in the Euclidean plane. Above t=0 set f(p)=s²+t². On the boundary set f(s,0)=max{s²,1}; below it set f=+∞.",
+            "assumptions": "The explicitly defined objective uses the ordinary Euclidean norm and global affine minorants.",
+            "parameters": "Modulus 2 in the Euclidean plane.",
+            "regret": "This is a convex-analysis statement.",
+            "guarantee": "The real epigraph is convex, the objective is proper, and its effective domain is the closed upper half-plane. The real-valued restriction is convex there."
+          }
+        },
+        {
+          "label": "Which points have a global supporting plane?",
+          "pages": "Theorem 4.3, first bullet, printed pp. 35–36 / PDF pp. 47–48",
+          "pdf_page": 47,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=47",
+          "math": "\\partial f(s,0)=\\{(2s,b):b\\le0\\}\\quad (|s|\\ge1)",
+          "fallback": "At t>0 the only subgradient is 2p. At t=0 a subgradient exists precisely when |s|≥1, and then all of them are (2s,b) with b≤0.",
+          "plain": "Write p=(s,t) in the Euclidean plane. Above t=0 set f(p)=s²+t². On the boundary set f(s,0)=max{s²,1}; below it set f=+∞. At t>0 the only subgradient is 2p. At t=0 a subgradient exists precisely when |s|≥1, and then all of them are (2s,b) with b≤0.",
+          "relationship": "The book states the equivalence on the set S of points having a global subgradient. This example tests that carrier in the converse.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Write p=(s,t) in the Euclidean plane. Above t=0 set f(p)=s²+t². On the boundary set f(s,0)=max{s²,1}; below it set f=+∞.",
+            "assumptions": "The explicitly defined objective uses the ordinary Euclidean norm and global affine minorants.",
+            "parameters": "Modulus 2 in the Euclidean plane.",
+            "regret": "This is a convex-analysis statement.",
+            "guarantee": "At t>0 the only subgradient is 2p. At t=0 a subgradient exists precisely when |s|≥1, and then all of them are (2s,b) with b≤0."
+          }
+        },
+        {
+          "label": "Two supported endpoints with an unsupported midpoint",
+          "pages": "Theorem 4.3, first bullet, printed pp. 35–36 / PDF pp. 47–48",
+          "pdf_page": 47,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=47",
+          "math": "S=\\{t>0\\}\\cup\\{t=0,\\ |s|\\ge1\\}",
+          "fallback": "S consists of the open upper half-plane and the two boundary rays |s|≥1. The endpoints (−1,0) and (1,0) belong to S; their midpoint does not.",
+          "plain": "Write p=(s,t) in the Euclidean plane. Above t=0 set f(p)=s²+t². On the boundary set f(s,0)=max{s²,1}; below it set f=+∞. S consists of the open upper half-plane and the two boundary rays |s|≥1. The endpoints (−1,0) and (1,0) belong to S; their midpoint does not.",
+          "relationship": "The book states the equivalence on the set S of points having a global subgradient. This example tests that carrier in the converse.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Write p=(s,t) in the Euclidean plane. Above t=0 set f(p)=s²+t². On the boundary set f(s,0)=max{s²,1}; below it set f=+∞.",
+            "assumptions": "The explicitly defined objective uses the ordinary Euclidean norm and global affine minorants.",
+            "parameters": "Modulus 2 in the Euclidean plane.",
+            "regret": "This is a convex-analysis statement.",
+            "guarantee": "S consists of the open upper half-plane and the two boundary rays |s|≥1. The endpoints (−1,0) and (1,0) belong to S; their midpoint does not."
+          }
+        },
+        {
+          "label": "Every pair of supports passes the monotonicity test",
+          "pages": "Theorem 4.3, first bullet, printed pp. 35–36 / PDF pp. 47–48",
+          "pdf_page": 47,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=47",
+          "math": "2\\lVert p-q\\rVert_2^2\\le\\langle g-h,p-q\\rangle",
+          "fallback": "For all p,q in S and every g∈∂f(p), h∈∂f(q), the pairing dominates twice the squared Euclidean distance.",
+          "plain": "Write p=(s,t) in the Euclidean plane. Above t=0 set f(p)=s²+t². On the boundary set f(s,0)=max{s²,1}; below it set f=+∞. For all p,q in S and every g∈∂f(p), h∈∂f(q), the pairing dominates twice the squared Euclidean distance.",
+          "relationship": "The book states the equivalence on the set S of points having a global subgradient. This example tests that carrier in the converse.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Write p=(s,t) in the Euclidean plane. Above t=0 set f(p)=s²+t². On the boundary set f(s,0)=max{s²,1}; below it set f=+∞.",
+            "assumptions": "The explicitly defined objective uses the ordinary Euclidean norm and global affine minorants.",
+            "parameters": "Modulus 2 in the Euclidean plane.",
+            "regret": "This is a convex-analysis statement.",
+            "guarantee": "For all p,q in S and every g∈∂f(p), h∈∂f(q), the pairing dominates twice the squared Euclidean distance."
+          }
+        },
+        {
+          "label": "Evaluate the midpoint inequality",
+          "pages": "Theorem 4.3, first bullet, printed pp. 35–36 / PDF pp. 47–48",
+          "pdf_page": 47,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=47",
+          "math": "1>\\tfrac12+\\tfrac12-\\tfrac{2}{2}\\tfrac14\\cdot4=0",
+          "fallback": "The endpoints (−1,0),(1,0) and their midpoint have value 1. At weight 1/2 and modulus 2 the proposed upper bound is 0, so the midpoint violates it.",
+          "plain": "Write p=(s,t) in the Euclidean plane. Above t=0 set f(p)=s²+t². On the boundary set f(s,0)=max{s²,1}; below it set f=+∞. The endpoints (−1,0),(1,0) and their midpoint have value 1. At weight 1/2 and modulus 2 the proposed upper bound is 0, so the midpoint violates it.",
+          "relationship": "The book states the equivalence on the set S of points having a global subgradient. This example tests that carrier in the converse.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Write p=(s,t) in the Euclidean plane. Above t=0 set f(p)=s²+t². On the boundary set f(s,0)=max{s²,1}; below it set f=+∞.",
+            "assumptions": "The explicitly defined objective uses the ordinary Euclidean norm and global affine minorants.",
+            "parameters": "Modulus 2 in the Euclidean plane.",
+            "regret": "This is a convex-analysis statement.",
+            "guarantee": "The endpoints (−1,0),(1,0) and their midpoint have value 1. At weight 1/2 and modulus 2 the proposed upper bound is 0, so the midpoint violates it."
+          }
+        },
+        {
+          "label": "Why endpoint monotonicity alone is insufficient",
+          "pages": "Theorem 4.3, first bullet, printed pp. 35–36 / PDF pp. 47–48",
+          "pdf_page": 47,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=47",
+          "math": "\\langle (2,0)-(-2,0),(1,0)-(-1,0)\\rangle=8=2\\cdot4",
+          "fallback": "This proper convex function has a globally 2-strongly monotone subdifferential on S. Two supported endpoints violate the chord bound at their midpoint.",
+          "plain": "Write p=(s,t) in the Euclidean plane. Above t=0 set f(p)=s²+t². On the boundary set f(s,0)=max{s²,1}; below it set f=+∞. This proper convex function has a globally 2-strongly monotone subdifferential on S. Two supported endpoints violate the chord bound at their midpoint.",
+          "relationship": "The book states the equivalence on the set S of points having a global subgradient. This example tests that carrier in the converse.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Write p=(s,t) in the Euclidean plane. Above t=0 set f(p)=s²+t². On the boundary set f(s,0)=max{s²,1}; below it set f=+∞.",
+            "assumptions": "The explicitly defined objective uses the ordinary Euclidean norm and global affine minorants.",
+            "parameters": "Modulus 2 in the Euclidean plane.",
+            "regret": "This is a convex-analysis statement.",
+            "guarantee": "This proper convex function has a globally 2-strongly monotone subdifferential on S. Two supported endpoints violate the chord bound at their midpoint."
+          }
+        },
+        {
+          "label": "Recover the equivalence on a convex supported carrier",
+          "pages": "Theorem 4.3, first bullet, printed pp. 35–36 / PDF pp. 47–48",
+          "pdf_page": 47,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=47",
+          "math": "\\begin{gathered}\n f(ax+(1-a)y)\\\\\n \\le a f(x)+(1-a)f(y)\\\\\n \\qquad-\\tfrac{\\lambda}{2}a(1-a)\\lVert x-y\\rVert_E^2\\\\\n (x,y\\in V,\\ 0<a<1)\\\\\n \\Updownarrow\\\\\n \\lambda\\lVert p-q\\rVert_E^2\\le\\langle g-h,e(p-q)\\rangle\\\\\n (p,q\\in V,\\ g\\in G(p),\\ h\\in G(q))\n\\end{gathered}",
+          "fallback": "For every x,y in V and 0<a<1, f(ax+(1−a)y) ≤ a f(x)+(1−a)f(y)−(λ/2)a(1−a)‖x−y‖². This holds if and only if, for every p,q in V and all g∈G(p), h∈G(q), λ‖p−q‖² ≤ ⟨g−h,e(p−q)⟩.",
+          "plain": "Let E be a real normed space with a linear coordinate equivalence e to Euclidean d-space. Let f:E→EReal be proper and convex, λ≥0, and V convex. Every point of V has a global subgradient of f in these coordinates. The λ-strong chord bound for every pair in V and every weight 0<a<1 is equivalent to the pairing bound for every choice of both global subgradients. The squared distance uses the original norm of E.",
+          "relationship": "This is the convex-carrier repair of the converse. The segment stays inside V, where every point admits a global supporting plane.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let E be a real normed space with a linear coordinate equivalence e to Euclidean d-space. Let f:E→EReal be proper and convex, λ≥0, and V convex. Every point of V has a global subgradient of f in these coordinates.",
+            "assumptions": "V is convex, λ≥0, f is proper and convex, and the subdifferential is nonempty everywhere on V. The coordinate equivalence e is linear and bijective.",
+            "parameters": "Dimension d, original norm on E and any λ≥0.",
+            "regret": "This is a convex-analysis statement.",
+            "guarantee": "The λ-strong chord bound for every pair in V and every weight 0<a<1 is equivalent to the pairing bound for every choice of both global subgradients. The squared distance uses the original norm of E."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Three points on the boundary",
+        "intro": "Take the points (−1,0), (0,0), and (1,0) in the closed upper half-plane.",
+        "steps": [
+          {
+            "title": "Two supported endpoints with an unsupported midpoint",
+            "detail": "Use the full subgradient classification to decide existence. The two endpoints and the missing origin then disprove convexity of S.",
+            "math": "S=\\{t>0\\}\\cup\\{t=0,\\ |s|\\ge1\\}",
+            "fallback": "S consists of the open upper half-plane and the two boundary rays |s|≥1. The endpoints (−1,0) and (1,0) belong to S; their midpoint does not."
+          },
+          {
+            "title": "Evaluate the midpoint inequality",
+            "detail": "Compute the midpoint and the squared Euclidean distance 4 before inserting the three function values.",
+            "math": "1>\\tfrac12+\\tfrac12-\\tfrac{2}{2}\\tfrac14\\cdot4=0",
+            "fallback": "The endpoints (−1,0),(1,0) and their midpoint have value 1. At weight 1/2 and modulus 2 the proposed upper bound is 0, so the midpoint violates it."
+          },
+          {
+            "title": "Why endpoint monotonicity alone is insufficient",
+            "detail": "Combine the universal support-pair result with membership of both endpoints and the failed midpoint inequality. The endpoint calculation illustrates one pair; the preceding theorem covers them all.",
+            "math": "\\langle (2,0)-(-2,0),(1,0)-(-1,0)\\rangle=8=2\\cdot4",
+            "fallback": "This proper convex function has a globally 2-strongly monotone subdifferential on S. Two supported endpoints violate the chord bound at their midpoint."
+          }
+        ],
+        "takeaway": "The midpoint has finite value 1, even though no plane supports f there. The strong chord bound would require its value to be at most 0.",
+        "boundary": "The pairing inequality quantifies over actual endpoint subgradients."
+      },
+      "proof_bridge": {
+        "title": "What convexity of the supported carrier supplies",
+        "summary": "Let E be a real normed space with a linear coordinate equivalence e to Euclidean d-space. Let f:E→EReal be proper and convex, λ≥0, and V convex. Every point of V has a global subgradient of f in these coordinates.",
+        "steps": [
+          {
+            "title": "Add endpoint bounds",
+            "detail": "Use the support-growth bound in each direction and add.",
+            "math": "\\lambda\\lVert p-q\\rVert_E^2\\le\\langle g-h,e(p-q)\\rangle",
+            "fallback": "The λ-strong chord bound for every pair in V and every weight 0<a<1 is equivalent to the pairing bound for every choice of both global subgradients. The squared distance uses the original norm of E."
+          },
+          {
+            "title": "Choose intermediate supports",
+            "detail": "For a positive integer N, convexity keeps each subdivision point in V. The support hypothesis supplies an affine minorant there.",
+            "math": "p_i=p+\\tfrac{i}{N}(q-p)",
+            "fallback": "Every intermediate point is supported."
+          },
+          {
+            "title": "Recover the full quadratic term",
+            "detail": "Sum the N minorants, using monotonicity against the initial support, and take arbitrarily large N.",
+            "math": "\\tfrac{\\lambda}{2}(1-1/N)\\lVert q-p\\rVert^2\\longrightarrow\\tfrac{\\lambda}{2}\\lVert q-p\\rVert^2",
+            "fallback": "The limit yields the coefficient required by the chord bound."
+          }
+        ],
+        "boundary": "Only the first bullet is treated; other formulations of Theorem 4.3 have separate hypotheses."
+      }
+    },
+    {
+      "slug": "online-entropy-geometry",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv:1912.13213v10",
+        "sections": "Lemma 6.33; Definition 6.4, Eq. (6.4), Example 6.6; KL estimate in the proof of Theorem 13.4",
+        "pages": "printed pp. 63–64, 80 and 210–211",
+        "pdf_page": 92,
+        "url": "https://arxiv.org/pdf/1912.13213v10"
+      },
+      "notation": [
+        {
+          "term": "c, K, F",
+          "meaning": "Let c₁,…,c_d>0 and F(x)=∑ᵢ cᵢxᵢ log xᵢ. The feasible set K consists of positive vectors with ∑ᵢ xᵢ/cᵢ=1. Distances use the ℓ¹ norm ∑ᵢ|xᵢ|."
+        },
+        {
+          "term": "L and ‖·‖₁",
+          "meaning": "L is a continuous linear functional. An affine minorant at y only needs to bound F on K. The norm is the sum of absolute coordinates."
+        },
+        {
+          "term": "D(x,y), KL(x,y)",
+          "meaning": "Write H(x)=∑ᵢxᵢ log xᵢ and D(x,y)=H(x)−H(y)−dH(y)[x−y]. Write KL(x,y)=∑ᵢxᵢ log(xᵢ/yᵢ), with zero contribution when xᵢ=0 and yᵢ>0."
+        },
+        {
+          "term": "b(p), k(p)",
+          "meaning": "Write b(p)=(p,1−p) and k(p)=KL(b(p),b(1/2)). The reference assigns probability 1/2 to each outcome."
+        }
+      ],
+      "algorithm": {
+        "title": "From gradient pairing to the binary inequality",
+        "kind": "Proof route through weighted entropy geometry",
+        "steps": [
+          {
+            "title": "Strong convexity on the weighted simplex",
+            "detail": "The weighted gradient-pairing estimate controls squared ℓ¹ distance. Convexity keeps the entire segment in K, where each point has a global support. Apply the equivalence on that convex carrier.",
+            "math": "F(ax+(1-a)y)\\le aF(x)+(1-a)F(y)-\\tfrac12a(1-a)\\lVert x-y\\rVert_1^2",
+            "fallback": "For every x,y∈K and 0<a<1, F lies below its chord by at least a(1−a)‖x−y‖₁²/2. The set K is convex."
+          },
+          {
+            "title": "Every feasible affine support has quadratic growth",
+            "detail": "Apply the interpolation bound on the segment from y to x. For the derivative instance, pull back the ambient derivative through the coordinate map and verify that it gives an affine minorant.",
+            "math": "F(x)\\ge F(y)+L(x-y)+\\tfrac12\\lVert x-y\\rVert_1^2",
+            "fallback": "Fix y∈K. The ambient derivative dF(y) gives the bound at every x∈K. The same bound holds for each continuous linear L satisfying F(y)+L(z−y)≤F(z) for every z∈K."
+          },
+          {
+            "title": "Where the mass correction comes from",
+            "detail": "The derivative at the reference point has coefficients 1+log yᵢ. Apply the logarithm quotient formula for positive xᵢ and evaluate the zero-coordinate products separately.",
+            "math": "D(x,y)=\\sum_i\\bigl[x_i\\log(x_i/y_i)-x_i+y_i\\bigr]",
+            "fallback": "Take xᵢ≥0 and yᵢ>0 with arbitrary total masses. H is differentiable at y. Expanding the derivative leaves the log sum plus ∑ᵢ(yᵢ−xᵢ)."
+          },
+          {
+            "title": "The ℓ¹ lower bound for positive probabilities",
+            "detail": "Choose all weights equal to one and identify the coordinate vectors with the ℓ¹ carrier. Subtract the entropy value and the derivative at y from the support-growth inequality. The simplex identity identifies the remainder.",
+            "math": "\\tfrac12\\bigl(\\sum_i |x_i-y_i|\\bigr)^2\\le\\mathrm{KL}(x,y)",
+            "fallback": "When both probability vectors have strictly positive coordinates, half their squared ℓ¹ distance bounds KL from below."
+          },
+          {
+            "title": "Extend the binary bound to both endpoints",
+            "detail": "Inside the interval use ‖b(p)−b(1/2)‖₁=2|p−1/2|. The continuous extension of x log x at zero and its reflection give both endpoint values and carry the interior inequality to the closed interval.",
+            "math": "k(0)=k(1)=\\log 2,\\qquad 2(p-1/2)^2\\le k(p)",
+            "fallback": "On 0≤p≤1 the finite log sum agrees with the library Bernoulli KL core. It is continuous, equals log 2 at 0 and 1, and dominates 2(p−1/2)²."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineEntropy.weightedEntropy_l1_interpolation",
+        "BanditRL.OnlineEntropy.weightedEntropy_l1_support_growth",
+        "BanditRL.OnlineEntropy.KLBoundary.generalized_identity",
+        "BanditRL.OnlineEntropy.KLBoundary.simplex_identity",
+        "BanditRL.OnlineEntropy.KLBoundary.interior_lower_bound",
+        "BanditRL.OnlineEntropy.KLBoundary.binary_boundary",
+        "BanditRL.OnlineEntropy.KLBoundary.scaled_binary_use"
+      ],
+      "source_theorems": [
+        {
+          "label": "Strong convexity on the weighted simplex",
+          "pages": "Lemma 6.33, printed p. 80 / PDF p. 92",
+          "pdf_page": 92,
+          "url": "https://arxiv.org/pdf/1912.13213v10",
+          "math": "F(ax+(1-a)y)\\le aF(x)+(1-a)F(y)-\\tfrac12a(1-a)\\lVert x-y\\rVert_1^2",
+          "fallback": "For every x,y∈K and 0<a<1, F lies below its chord by at least a(1−a)‖x−y‖₁²/2. The set K is convex.",
+          "plain": "Let c₁,…,c_d>0 and F(x)=∑ᵢ cᵢxᵢ log xᵢ. The feasible set K consists of positive vectors with ∑ᵢ xᵢ/cᵢ=1. Distances use the ℓ¹ norm ∑ᵢ|xᵢ|. For every x,y∈K and 0<a<1, F lies below its chord by at least a(1−a)‖x−y‖₁²/2. The set K is convex.",
+          "relationship": "Lemma 6.33 states this interpolation result. The preceding Entropy gap route proves the weighted pairing used here.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Let c₁,…,c_d>0 and F(x)=∑ᵢ cᵢxᵢ log xᵢ. The feasible set K consists of positive vectors with ∑ᵢ xᵢ/cᵢ=1. Distances use the ℓ¹ norm ∑ᵢ|xᵢ|.",
+            "assumptions": "Let c₁,…,c_d>0 and F(x)=∑ᵢ cᵢxᵢ log xᵢ. The feasible set K consists of positive vectors with ∑ᵢ xᵢ/cᵢ=1. Distances use the ℓ¹ norm ∑ᵢ|xᵢ|.",
+            "parameters": "Unit curvature in the actual ℓ¹ norm; 0<a<1.",
+            "regret": "This result supplies a divergence estimate used in subsequent bounds.",
+            "guarantee": "For every x,y∈K and 0<a<1, F lies below its chord by at least a(1−a)‖x−y‖₁²/2. The set K is convex."
+          }
+        },
+        {
+          "label": "Every feasible affine support has quadratic growth",
+          "pages": "Lemma 6.33, printed p. 80 / PDF p. 92; Eq. (6.4), printed p. 64 / PDF p. 76",
+          "pdf_page": 92,
+          "url": "https://arxiv.org/pdf/1912.13213v10",
+          "math": "F(x)\\ge F(y)+L(x-y)+\\tfrac12\\lVert x-y\\rVert_1^2",
+          "fallback": "Fix y∈K. The ambient derivative dF(y) gives the bound at every x∈K. The same bound holds for each continuous linear L satisfying F(y)+L(z−y)≤F(z) for every z∈K.",
+          "plain": "Let c₁,…,c_d>0 and F(x)=∑ᵢ cᵢxᵢ log xᵢ. The feasible set K consists of positive vectors with ∑ᵢ xᵢ/cᵢ=1. Distances use the ℓ¹ norm ∑ᵢ|xᵢ|. Fix y∈K. The ambient derivative dF(y) gives the bound at every x∈K. The same bound holds for each continuous linear L satisfying F(y)+L(z−y)≤F(z) for every z∈K.",
+          "relationship": "This consequence of Lemma 6.33 also covers affine minorants relative to K. Equation (6.4) motivates the derivative case.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let c₁,…,c_d>0 and F(x)=∑ᵢ cᵢxᵢ log xᵢ. The feasible set K consists of positive vectors with ∑ᵢ xᵢ/cᵢ=1. Distances use the ℓ¹ norm ∑ᵢ|xᵢ|.",
+            "assumptions": "cᵢ>0, x,y∈K. The affine support condition is required only for z∈K.",
+            "parameters": "Base point y and query x.",
+            "regret": "This result supplies a divergence estimate used in subsequent bounds.",
+            "guarantee": "Fix y∈K. The ambient derivative dF(y) gives the bound at every x∈K. The same bound holds for each continuous linear L satisfying F(y)+L(z−y)≤F(z) for every z∈K."
+          }
+        },
+        {
+          "label": "Where the mass correction comes from",
+          "pages": "Definition 6.4 and Example 6.6, printed pp. 63–64 / PDF pp. 75–76",
+          "pdf_page": 76,
+          "url": "https://arxiv.org/pdf/1912.13213v10",
+          "math": "D(x,y)=\\sum_i\\bigl[x_i\\log(x_i/y_i)-x_i+y_i\\bigr]",
+          "fallback": "Take xᵢ≥0 and yᵢ>0 with arbitrary total masses. H is differentiable at y. Expanding the derivative leaves the log sum plus ∑ᵢ(yᵢ−xᵢ).",
+          "plain": "Write H(x)=∑ᵢxᵢ log xᵢ and D(x,y)=H(x)−H(y)−dH(y)[x−y]. Write KL(x,y)=∑ᵢxᵢ log(xᵢ/yᵢ), with zero contribution when xᵢ=0 and yᵢ>0. Take xᵢ≥0 and yᵢ>0 with arbitrary total masses. H is differentiable at y. Expanding the derivative leaves the log sum plus ∑ᵢ(yᵢ−xᵢ).",
+          "relationship": "Definition 6.4 sets the orientation. Example 6.6 gives the entropy formula. This statement makes the coordinate and derivative domains explicit.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Write H(x)=∑ᵢxᵢ log xᵢ and D(x,y)=H(x)−H(y)−dH(y)[x−y]. Write KL(x,y)=∑ᵢxᵢ log(xᵢ/yᵢ), with zero contribution when xᵢ=0 and yᵢ>0.",
+            "assumptions": "For every i, xᵢ≥0 and yᵢ>0.",
+            "parameters": "Ambient derivative at y.",
+            "regret": "This result supplies a divergence estimate used in subsequent bounds.",
+            "guarantee": "Take xᵢ≥0 and yᵢ>0 with arbitrary total masses. H is differentiable at y. Expanding the derivative leaves the log sum plus ∑ᵢ(yᵢ−xᵢ)."
+          }
+        },
+        {
+          "label": "Equal unit masses cancel the correction",
+          "pages": "Before Lemma 6.33, printed p. 80 / PDF p. 92",
+          "pdf_page": 92,
+          "url": "https://arxiv.org/pdf/1912.13213v10",
+          "math": "\\sum_i x_i=\\sum_i y_i=1\\quad\\Longrightarrow\\quad D(x,y)=\\mathrm{KL}(x,y)",
+          "fallback": "For a probability vector x with xᵢ≥0 and a reference probability vector y with yᵢ>0, the Bregman divergence is exactly the finite KL sum.",
+          "plain": "Write H(x)=∑ᵢxᵢ log xᵢ and D(x,y)=H(x)−H(y)−dH(y)[x−y]. Write KL(x,y)=∑ᵢxᵢ log(xᵢ/yᵢ), with zero contribution when xᵢ=0 and yᵢ>0. For a probability vector x with xᵢ≥0 and a reference probability vector y with yᵢ>0, the Bregman divergence is exactly the finite KL sum.",
+          "relationship": "This is the simplex specialization described immediately before Lemma 6.33, using Example 6.6.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Write H(x)=∑ᵢxᵢ log xᵢ and D(x,y)=H(x)−H(y)−dH(y)[x−y]. Write KL(x,y)=∑ᵢxᵢ log(xᵢ/yᵢ), with zero contribution when xᵢ=0 and yᵢ>0.",
+            "assumptions": "For every i, xᵢ≥0 and yᵢ>0; both masses are one.",
+            "parameters": "Total masses equal to one.",
+            "regret": "This result supplies a divergence estimate used in subsequent bounds.",
+            "guarantee": "For a probability vector x with xᵢ≥0 and a reference probability vector y with yᵢ>0, the Bregman divergence is exactly the finite KL sum."
+          }
+        },
+        {
+          "label": "The ℓ¹ lower bound for positive probabilities",
+          "pages": "Lemma 6.33, printed p. 80 / PDF p. 92; Eq. (6.4), printed p. 64 / PDF p. 76",
+          "pdf_page": 92,
+          "url": "https://arxiv.org/pdf/1912.13213v10",
+          "math": "\\tfrac12\\bigl(\\sum_i |x_i-y_i|\\bigr)^2\\le\\mathrm{KL}(x,y)",
+          "fallback": "When both probability vectors have strictly positive coordinates, half their squared ℓ¹ distance bounds KL from below.",
+          "plain": "Write H(x)=∑ᵢxᵢ log xᵢ and D(x,y)=H(x)−H(y)−dH(y)[x−y]. Write KL(x,y)=∑ᵢxᵢ log(xᵢ/yᵢ), with zero contribution when xᵢ=0 and yᵢ>0. When both probability vectors have strictly positive coordinates, half their squared ℓ¹ distance bounds KL from below.",
+          "relationship": "This specializes the weighted lemma using the Bregman bound in Eq. (6.4); positivity is relative to probability coordinates.",
+          "statement_provenance": "derived-instantiation",
+          "contract": {
+            "model": "Write H(x)=∑ᵢxᵢ log xᵢ and D(x,y)=H(x)−H(y)−dH(y)[x−y]. Write KL(x,y)=∑ᵢxᵢ log(xᵢ/yᵢ), with zero contribution when xᵢ=0 and yᵢ>0.",
+            "assumptions": "Both vectors have strictly positive coordinates and unit mass.",
+            "parameters": "All coordinate weights equal to one.",
+            "regret": "This result supplies a divergence estimate used in subsequent bounds.",
+            "guarantee": "When both probability vectors have strictly positive coordinates, half their squared ℓ¹ distance bounds KL from below."
+          }
+        },
+        {
+          "label": "Extend the binary bound to both endpoints",
+          "pages": "Theorem 13.4 proof, printed pp. 210–211 / PDF pp. 222–223",
+          "pdf_page": 223,
+          "url": "https://arxiv.org/pdf/1912.13213v10",
+          "math": "k(0)=k(1)=\\log 2,\\qquad 2(p-1/2)^2\\le k(p)",
+          "fallback": "On 0≤p≤1 the finite log sum agrees with the library Bernoulli KL core. It is continuous, equals log 2 at 0 and 1, and dominates 2(p−1/2)².",
+          "plain": "Write b(p)=(p,1−p) and k(p)=KL(b(p),b(1/2)). The reference assigns probability 1/2 to each outcome. On 0≤p≤1 the finite log sum agrees with the library Bernoulli KL core. It is continuous, equals log 2 at 0 and 1, and dominates 2(p−1/2)².",
+          "relationship": "The endpoint step occurs in the proof of Theorem 13.4. Here only the first Bernoulli parameter varies.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Write b(p)=(p,1−p) and k(p)=KL(b(p),b(1/2)). The reference assigns probability 1/2 to each outcome.",
+            "assumptions": "p∈[0,1] and the reference probability is 1/2.",
+            "parameters": "The Bernoulli parameter ranges over the closed interval.",
+            "regret": "This result supplies a divergence estimate used in subsequent bounds.",
+            "guarantee": "On 0≤p≤1 the finite log sum agrees with the library Bernoulli KL core. It is continuous, equals log 2 at 0 and 1, and dominates 2(p−1/2)²."
+          }
+        },
+        {
+          "label": "The KL inequality used in the coin-betting proof",
+          "pages": "Theorem 13.4 proof, printed p. 211 / PDF p. 223",
+          "pdf_page": 223,
+          "url": "https://arxiv.org/pdf/1912.13213v10",
+          "math": "\\frac{s^2}{2t}\\le t\\,k\\!\\left(\\frac12+\\frac{s}{2t}\\right)",
+          "fallback": "For real t≥1 and |s|≤t set p=1/2+s/(2t). The binary bound yields s²/(2t)≤t k(p), including both extreme choices s=±t.",
+          "plain": "Write b(p)=(p,1−p) and k(p)=KL(b(p),b(1/2)). The reference assigns probability 1/2 to each outcome. For real t≥1 and |s|≤t set p=1/2+s/(2t). The binary bound yields s²/(2t)≤t k(p), including both extreme choices s=±t.",
+          "relationship": "This is the KL substitution from the proof of Theorem 13.4, stated here for real t≥1. The wealth bound uses further estimates.",
+          "statement_provenance": "derived-instantiation",
+          "contract": {
+            "model": "Write b(p)=(p,1−p) and k(p)=KL(b(p),b(1/2)). The reference assigns probability 1/2 to each outcome.",
+            "assumptions": "t and s are real, t≥1 and |s|≤t.",
+            "parameters": "p=1/2+s/(2t).",
+            "regret": "This result supplies a divergence estimate used in subsequent bounds.",
+            "guarantee": "For real t≥1 and |s|≤t set p=1/2+s/(2t). The binary bound yields s²/(2t)≤t k(p), including both extreme choices s=±t."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Weighted distances, mass and endpoints",
+        "intro": "These calculations test three different domain assumptions in the route.",
+        "steps": [
+          {
+            "title": "A weighted midpoint",
+            "detail": "Take c=(1,2), u=(1/2,1), and v=(1/4,3/2). Each weighted mass is one, although the ordinary sums are 3/2 and 7/4. Their midpoint is (3/8,5/4).",
+            "math": "\\lVert u-v\\rVert_1=3/4,\\qquad\\tfrac12\\cdot\\tfrac14(3/4)^2=9/128",
+            "fallback": "Subtract 9/128 from the average of the two endpoint entropies."
+          },
+          {
+            "title": "Two different feasible supports",
+            "detail": "Let L be the derivative at u and N(h)=h₀+h₁/2. N vanishes on every feasible displacement and N(1,0)=1. Thus L and L+N give the same affine bound on K but are distinct on the ambient space.",
+            "math": "F(v)\\ge F(u)+(L+N)(v-u)+9/32",
+            "fallback": "The support-growth correction is (3/4)²/2=9/32."
+          },
+          {
+            "title": "What happens when the masses differ?",
+            "detail": "In one coordinate take x=0 and y=2. The logarithmic contribution vanishes and the linear mass correction is 2.",
+            "math": "\\mathrm{KL}(0,2)=0,\\qquad D(0,2)=0-0+2=2",
+            "fallback": "The reference is positive; zero occurs only in the first argument."
+          },
+          {
+            "title": "From an interior probability to an endpoint",
+            "detail": "Quarter versus half gives distance 1/2 and KL at least 1/8. With t=3 and s=−3 the first probability becomes zero, where the binary divergence equals log 2.",
+            "math": "1/8\\le k(1/4),\\qquad 3/2\\le 3\\log 2",
+            "fallback": "Continuity supplies the endpoint value used at the extreme scale."
+          }
+        ],
+        "takeaway": "The same unit-modulus estimate gives the midpoint correction, support growth and the binary coefficient 2.",
+        "boundary": "Zero numerator coordinates enter the KL identity. The denominator stays strictly positive throughout."
+      },
+      "proof_bridge": {
+        "title": "From a pairing bound to the KL remainder",
+        "summary": "The preceding Entropy gap route proves the gradient-pairing estimate on the weighted simplex. Convexity of the feasible set and global supports at its positive points turn that estimate into the chord inequality.",
+        "steps": [
+          {
+            "title": "Strong convexity on the weighted simplex",
+            "detail": "The weighted gradient-pairing estimate controls squared ℓ¹ distance. Convexity keeps the entire segment in K, where each point has a global support. Apply the equivalence on that convex carrier.",
+            "math": "F(ax+(1-a)y)\\le aF(x)+(1-a)F(y)-\\tfrac12a(1-a)\\lVert x-y\\rVert_1^2",
+            "fallback": "For every x,y∈K and 0<a<1, F lies below its chord by at least a(1−a)‖x−y‖₁²/2. The set K is convex.",
+            "references": [
+              {
+                "label": "Read the weighted entropy gradient-pairing estimate",
+                "url": "../online-entropy-gap/index.html#decl-4578db4d5437-teaching"
+              }
+            ]
+          },
+          {
+            "title": "Equal unit masses cancel the correction",
+            "detail": "In the generalized identity the two linear sums contribute −1+1. Zero numerator coordinates retain their zero log contribution.",
+            "math": "\\sum_i x_i=\\sum_i y_i=1\\quad\\Longrightarrow\\quad D(x,y)=\\mathrm{KL}(x,y)",
+            "fallback": "For a probability vector x with xᵢ≥0 and a reference probability vector y with yᵢ>0, the Bregman divergence is exactly the finite KL sum."
+          },
+          {
+            "title": "The KL inequality used in the coin-betting proof",
+            "detail": "The two inequalities −t≤s≤t put p in [0,1]. Multiply the binary lower bound by positive t and substitute p−1/2=s/(2t).",
+            "math": "\\frac{s^2}{2t}\\le t\\,k\\!\\left(\\frac12+\\frac{s}{2t}\\right)",
+            "fallback": "For real t≥1 and |s|≤t set p=1/2+s/(2t). The binary bound yields s²/(2t)≤t k(p), including both extreme choices s=±t."
+          }
+        ],
+        "boundary": "The final application proves the scaled KL inequality appearing in the coin-betting argument. The remaining wealth estimates in Theorem 13.4 have their own hypotheses."
+      }
+    },
+    {
+      "slug": "online-kt-endpoints",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv:1912.13213v10",
+        "sections": "Algorithm 13.1; proof of Theorem 13.4; Problem 13.1",
+        "pages": "printed pp. 208, 210, 226 / PDF pp. 220, 222, 238",
+        "pdf_page": 222,
+        "url": "https://arxiv.org/pdf/1912.13213v10"
+      },
+      "notation": [
+        {
+          "term": "ε, t",
+          "meaning": "Algorithm 13.1 starts with ε>0. Both identities extend to every real scale ε because the potential is linear in ε. The time t counts completed rounds."
+        },
+        {
+          "term": "x, c",
+          "meaning": "Before round t≥1 the cumulative real history lies in [−(t−1),t−1]. The endpoint coin is −1 or 1."
+        },
+        {
+          "term": "Fₜ, Γ",
+          "meaning": "For real ε and x and natural t, Fₜ(x) is ε·2ᵗ Γ((t+1+x)/2) Γ((t+1−x)/2) / (π Γ(t+1))."
+        }
+      ],
+      "algorithm": {
+        "title": "Evaluate the KT potential",
+        "kind": "Potential in Algorithm 13.1 and the proof of Theorem 13.4",
+        "steps": [
+          {
+            "title": "Start from the Gamma product",
+            "detail": "For real ε and x and natural t, Fₜ(x) is ε·2ᵗ Γ((t+1+x)/2) Γ((t+1−x)/2) / (π Γ(t+1)).",
+            "math": "F_t(x)=\\frac{\\varepsilon 2^t\\,\\Gamma((t+1+x)/2)\\,\\Gamma((t+1-x)/2)}{\\pi\\,\\Gamma(t+1)}",
+            "fallback": "For real ε and x and natural t, Fₜ(x) is ε·2ᵗ Γ((t+1+x)/2) Γ((t+1−x)/2) / (π Γ(t+1))."
+          },
+          {
+            "title": "Initial wealth at zero history",
+            "detail": "Both numerator factors become Γ(1/2)=√π. Their product cancels π, and Γ(1)=1.",
+            "math": "F_0(0)=\\varepsilon",
+            "fallback": "At time zero and history zero the potential equals its scale ε."
+          },
+          {
+            "title": "One update for either coin endpoint",
+            "detail": "A positive coin increments the Gamma argument (t+x)/2; a negative coin increments (t−x)/2. Both arguments are at least 1/2. In either case Γ(t+1)=tΓ(t) and the power of two doubles.",
+            "math": "F_t(x+c)=\\left(1+\\frac{cx}{t}\\right)F_{t-1}(x)",
+            "fallback": "For every natural t≥1, real history |x|≤t−1 and coin c∈{−1,1}, multiply the previous potential by 1+cx/t."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineKT.ktPotential_initial",
+        "BanditRL.OnlineKT.ktPotential_endpoint"
+      ],
+      "source_theorems": [
+        {
+          "label": "Initial wealth at zero history",
+          "pages": "Theorem 13.4 proof, printed p. 210 / PDF p. 222",
+          "pdf_page": 222,
+          "url": "https://arxiv.org/pdf/1912.13213v10",
+          "math": "F_0(0)=\\varepsilon",
+          "fallback": "At time zero and history zero the potential equals its scale ε.",
+          "plain": "For real ε and x and natural t, Fₜ(x) is ε·2ᵗ Γ((t+1+x)/2) Γ((t+1−x)/2) / (π Γ(t+1)). At time zero and history zero the potential equals its scale ε. Algorithm 13.1 starts with ε>0. Both identities extend to every real scale ε because the potential is linear in ε.",
+          "relationship": "The initial identity anchors the potential at the bettor’s starting wealth. Algorithm 13.1 starts with ε>0. Both identities extend to every real scale ε because the potential is linear in ε.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For real ε and x and natural t, Fₜ(x) is ε·2ᵗ Γ((t+1+x)/2) Γ((t+1−x)/2) / (π Γ(t+1)).",
+            "assumptions": "At time zero and history zero the potential equals its scale ε.",
+            "parameters": "Algorithm 13.1 starts with ε>0. Both identities extend to every real scale ε because the potential is linear in ε.",
+            "regret": "This step concerns the potential used in the wealth argument.",
+            "guarantee": "At time zero and history zero the potential equals its scale ε."
+          }
+        },
+        {
+          "label": "One update for either coin endpoint",
+          "pages": "Theorem 13.4 proof, printed p. 210 / PDF p. 222; Problem 13.1, printed p. 226 / PDF p. 238",
+          "pdf_page": 222,
+          "url": "https://arxiv.org/pdf/1912.13213v10",
+          "math": "F_t(x+c)=\\left(1+\\frac{cx}{t}\\right)F_{t-1}(x)",
+          "fallback": "For every natural t≥1, real history |x|≤t−1 and coin c∈{−1,1}, multiply the previous potential by 1+cx/t.",
+          "plain": "For real ε and x and natural t, Fₜ(x) is ε·2ᵗ Γ((t+1+x)/2) Γ((t+1−x)/2) / (π Γ(t+1)). For every natural t≥1, real history |x|≤t−1 and coin c∈{−1,1}, multiply the previous potential by 1+cx/t. Algorithm 13.1 starts with ε>0. Both identities extend to every real scale ε because the potential is linear in ε.",
+          "relationship": "The proof of Theorem 13.4 invokes Problem 13.1 for the two endpoint updates before treating interior coins. Algorithm 13.1 starts with ε>0. Both identities extend to every real scale ε because the potential is linear in ε.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For real ε and x and natural t, Fₜ(x) is ε·2ᵗ Γ((t+1+x)/2) Γ((t+1−x)/2) / (π Γ(t+1)).",
+            "assumptions": "For every natural t≥1, real history |x|≤t−1 and coin c∈{−1,1}, multiply the previous potential by 1+cx/t.",
+            "parameters": "Algorithm 13.1 starts with ε>0. Both identities extend to every real scale ε because the potential is linear in ε.",
+            "regret": "This step concerns the potential used in the wealth argument.",
+            "guarantee": "For every natural t≥1, real history |x|≤t−1 and coin c∈{−1,1}, multiply the previous potential by 1+cx/t."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two exact updates",
+        "intro": "Track both endpoint choices at zero and nonzero history.",
+        "steps": [
+          {
+            "title": "First round with initial wealth seven",
+            "detail": "At t=1 the history condition forces x=0. Both signs have multiplier 1.",
+            "math": "F_1(-1)=F_1(1)=F_0(0)=7",
+            "fallback": "Set ε=7. Both outcomes preserve the seven units of initial wealth."
+          },
+          {
+            "title": "A fractional history separates the two signs",
+            "detail": "For ε=1, t=3 and x=1/2, the previous potential is positive because its Gamma arguments are positive.",
+            "math": "F_3(3/2)=\\tfrac76 F_2(1/2),\\qquad F_3(-1/2)=\\tfrac56 F_2(1/2)",
+            "fallback": "The negative-coin value is positive and strictly smaller than the positive-coin value."
+          },
+          {
+            "title": "Check the strict order",
+            "detail": "With positive scale one, both Gamma numerator arguments and the Gamma denominator at t=2 and x=1/2 are positive. Multiplying the positive previous potential by 5/6 or 7/6 preserves their strict order.",
+            "math": "0<F_3(-1/2)<F_3(3/2)",
+            "fallback": "At this fractional history the two outcomes are positive and different."
+          }
+        ],
+        "takeaway": "The factors coincide at the first round and separate at a nonzero history.",
+        "boundary": "Fractional histories are allowed throughout the recurrence."
+      },
+      "proof_bridge": {
+        "title": "The two Gamma shifts",
+        "summary": "Problem 13.1 uses the unscaled potential. Multiplying it by the initial wealth yields the potential in the printed proof.",
+        "steps": [
+          {
+            "title": "Start from the Gamma product",
+            "detail": "For real ε and x and natural t, Fₜ(x) is ε·2ᵗ Γ((t+1+x)/2) Γ((t+1−x)/2) / (π Γ(t+1)).",
+            "math": "F_t(x)=\\frac{\\varepsilon 2^t\\,\\Gamma((t+1+x)/2)\\,\\Gamma((t+1-x)/2)}{\\pi\\,\\Gamma(t+1)}",
+            "fallback": "For real ε and x and natural t, Fₜ(x) is ε·2ᵗ Γ((t+1+x)/2) Γ((t+1−x)/2) / (π Γ(t+1))."
+          },
+          {
+            "title": "Initial wealth at zero history",
+            "detail": "Both numerator factors become Γ(1/2)=√π. Their product cancels π, and Γ(1)=1.",
+            "math": "F_0(0)=\\varepsilon",
+            "fallback": "At time zero and history zero the potential equals its scale ε."
+          },
+          {
+            "title": "One update for either coin endpoint",
+            "detail": "A positive coin increments the Gamma argument (t+x)/2; a negative coin increments (t−x)/2. Both arguments are at least 1/2. In either case Γ(t+1)=tΓ(t) and the power of two doubles.",
+            "math": "F_t(x+c)=\\left(1+\\frac{cx}{t}\\right)F_{t-1}(x)",
+            "fallback": "For every natural t≥1, real history |x|≤t−1 and coin c∈{−1,1}, multiply the previous potential by 1+cx/t."
+          }
+        ],
+        "boundary": "The endpoint equalities remain available in OnlineKTPotential. The online-kt-wealth route follows real-coin interpolation, induction and the exponential estimate. The two inequalities are available together in ktWealth_two_step. Converting wealth to regret requires a further argument."
+      }
+    },
+    {
+      "slug": "online-gamma-properties",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv:1912.13213v10",
+        "sections": "Appendix A.2.2, Definition A.8, Definition A.9, Proposition A.10 and Lemmas A.11–A.12",
+        "pages": "printed pp. 294–295 / PDF pp. 306–307",
+        "pdf_page": 306,
+        "url": "https://arxiv.org/pdf/1912.13213v10"
+      },
+      "notation": [
+        {
+          "term": "Γ(z)",
+          "meaning": "Complex Gamma for Re z>0; real Gamma at positive real arguments. The integral variable t is real and t^(z-1) is complex."
+        },
+        {
+          "term": "ψ(x)",
+          "meaning": "The actual real derivative of log Γ, equivalently Γ′/Γ for x>0."
+        },
+        {
+          "term": "T,d,m",
+          "meaning": "Natural T>=1,d>=2, cast to real before division; m=(d-1)/2>0."
+        }
+      ],
+      "algorithm": {
+        "title": "Gamma identities and quantitative bounds",
+        "kind": "Appendix dependency proof route",
+        "steps": [
+          {
+            "title": "A.8",
+            "detail": "Apply the actual complex Gamma integral and integrability theorems at the same complex argument with positive real part. The power remains complex; the integration variable is real.",
+            "math": "\\Gamma(z)=\\int_0^\\infty e^{-t}t^{z-1}\\,dt,\\quad \\Re z>0",
+            "fallback": "All complex z with Re z>0; Lebesgue IntegrableOn on real Ioi 0 and equality to Complex.Gamma, complex power (t:Complex)^(z-1), exp(-t). Multiplication order matches by commutativity; no real-only restriction."
+          },
+          {
+            "title": "A.9",
+            "detail": "Use positive-domain differentiability of Gamma, positivity of Gamma for division, and the actual first log-Gamma derivative provider. Both derivative identities share the same positive argument.",
+            "math": "\\psi(x)=(\\log\\Gamma)′(x)=\\Gamma′(x)/\\Gamma(x),\\quad x>0",
+            "fallback": "Every real x>0: logGammaSlope x equals actual deriv(log o Real.Gamma) x AND deriv Real.Gamma x / Real.Gamma x. Positivity and differentiability supplied in proof, not extra hypotheses. No identification with complex digamma is required by this real source definition."
+          },
+          {
+            "title": "A.10(a)",
+            "detail": "Reuse the pinned real log-Gamma convexity theorem on the positive half-line.",
+            "math": "\\log\\Gamma\\text{ is convex on }(0,\\infty)",
+            "fallback": "ConvexOn Real (Ioi 0) (fun x => log(Gamma x)), exactly source log-convexity."
+          },
+          {
+            "title": "A.10(b)",
+            "detail": "Apply real log-convexity at the two Gamma arguments and Gamma recurrence; retain both Wendel bounds and strict 0<s<1.",
+            "math": "(x/(x+s))^{1-s}\\le\\Gamma(x+s)/(x^s\\Gamma(x))\\le1,\\quad x>0,\\ 0<s<1",
+            "fallback": "All real x>0 and STRICT 0<s<1; both (x/(x+s))^(1-s)<=Gamma(x+s)/(x^s Gamma x) and ratio<=1. Source and frozen statement exclude s=0 and s=1. Endpoint equality extensions are optional and not claimed as accepted public declarations."
+          },
+          {
+            "title": "A.10(c)",
+            "detail": "Set G(x)=psi(x)-log(x-1/2). Actual A13 scalar curvature makes G nonincreasing; the full digamma bounds give its limit zero, hence G>=0. Integrate this derivative sign for F(x)=logGamma(x)-(x-1/2)(log(x-1/2)-1)-log(2e)/2, evaluate F(1)=0 and use positive logarithmic order.",
+            "math": "((x-1/2)/e)^{x-1/2}\\sqrt{2e}\\le\\Gamma(x),\\quad x\\ge1",
+            "fallback": "Every real x>=1, ((x-1/2)/exp 1)^(x-1/2)*sqrt(2*exp 1)<=Gamma x. Includes x=1, real rpow, original constant; no natural/half-integer substitute."
+          },
+          {
+            "title": "A.10(d)",
+            "detail": "Compare the actual convergent inverse-square sums strictly at index zero. Positivity yields strict increase; strict decrease of the derivative yields strict concavity.",
+            "math": "\\psi\\text{ is strictly increasing and strictly concave on }(0,\\infty)",
+            "fallback": "StrictMonoOn AND StrictConcaveOn actual deriv(log o Gamma) on Ioi 0. Source strictness retained despite shortened frozen prose increasing/concave."
+          },
+          {
+            "title": "A.10(e)",
+            "detail": "Prove both finite reciprocal-prefix bounds by unit-cell integrals and induction. Pass to the authentic Euler derivative limit with both endpoint corrections and closed-order limit inequalities.",
+            "math": "\\log x-1/x\\le\\psi(x)\\le\\log x-1/(2x),\\quad x>0",
+            "fallback": "All real x>0, log x-1/x<=logGammaSlope x<=log x-1/(2*x), weak inequalities. A.9 transports to source psi. No upper replacement 1/(2*x+...) or asymptotic-only weakening."
+          },
+          {
+            "title": "A.10(f)",
+            "detail": "Reuse the production logGamma_derivatives second HasDerivAt and HasSum projections. HasDerivAt.deriv and HasSum.tsum_eq give the displayed equality; summability is explicit.",
+            "math": "\\psi′(x)=\\sum_{k=0}^\\infty1/(x+k)^2,\\quad x>0",
+            "fallback": "For every real x>0 actual HasDerivAt of deriv(log o Gamma) has value logGammaCurvature x, and HasSum over natural k starting0 of 1/(x+k)^2 to the same value. HasDerivAt.deriv and HasSum.tsum_eq yield the displayed psi-prime series equality. Summability is genuine, not merely totalized tsum syntax."
+          },
+          {
+            "title": "A.11",
+            "detail": "The printed proof uses a digamma integral and Wendel. The accepted Lean proof instead uses dimension-two and dimension-three bases and Gamma recurrence in a two-step dimension induction; this is an alternative proof, not a claimed kernel digamma edge.",
+            "math": "\\Gamma(T+d/2)/\\Gamma(T+1/2)\\le(T+d/2-1/2)^{(d-1)/2},\\quad T\\ge1,\\ d\\ge2",
+            "fallback": "All natural T>=1,d>=2; Gamma(T+d/2)/Gamma(T+1/2)<=(T+d/2-1/2)^((d-1)/2), casts before arithmetic, all dimensions including odd, d2,T1. Natural formulation parametrizes precisely the source integers satisfying the lower bounds."
+          },
+          {
+            "title": "A.12 general",
+            "detail": "Take the logarithm of the actual A11 positive Gamma ratio, subtract the full-real Batir lower log bound at d/2, and rearrange with m=(d-1)/2>0. Preserve sqrt(pi), log(pi/2), and d/2-1.",
+            "math": "\\log(\\sqrt\\pi\\Gamma(T+d/2)/(\\Gamma(d/2)\\Gamma(T+1/2)))\\le m\\log(T/m+1)+d/2-1+\\tfrac12\\log(\\pi/2),\\quad m=(d-1)/2,\\quad T,d\\in\\mathbb{N},\\quad T\\ge1,\\ d\\ge2",
+            "fallback": "All natural T>=1,d>=2; log(sqrt(pi)*Gamma(T+d/2)/(Gamma(d/2)*Gamma(T+1/2))) <= m*log(T/m+1)+d/2-1+(1/2)*log(pi/2), m=((d:Real)-1)/2. Whole denominator and additive constants retained."
+          },
+          {
+            "title": "A.12 Hence d=2",
+            "detail": "Reuse both conjunction projections of log_gamma_ratio_dimension_two. The first gives the intermediate half-log(pi*T+pi/2); the second bounds that intermediate expression by half-log T+1.",
+            "math": "\\log(\\sqrt\\pi\\Gamma(T+1)/(\\Gamma(1)\\Gamma(T+1/2)))\\le\\tfrac12\\log(\\pi T+\\pi/2)\\le\\tfrac12\\log T+1",
+            "fallback": "Original gamma-log expression <= (1/2)*log(pi*T+pi/2) <= (1/2)*log T+1 for all natural T>=1. This two-stage chain is retained independently; it does not prove general A.12."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineGamma.complexGamma_integral_and_integrable",
+        "BanditRL.OnlineGamma.logGammaSlope_eq_deriv_and_gamma_quotient",
+        "BanditRL.OnlineGamma.gamma_lower_bound_batir",
+        "BanditRL.OnlineGamma.gamma_ratio_general_dimension",
+        "BanditRL.OnlineGamma.log_gamma_ratio_general_dimension"
+      ],
+      "source_theorems": [
+        {
+          "label": "A.8 — complexGamma_integral_and_integrable",
+          "pages": "printed pp. 294–295 / PDF pp. 306–307",
+          "url": "https://arxiv.org/pdf/1912.13213v10",
+          "pdf_page": 306,
+          "math": "\\Gamma(z)=\\int_0^\\infty e^{-t}t^{z-1}\\,dt,\\quad \\Re z>0",
+          "fallback": "All complex z with Re z>0; Lebesgue IntegrableOn on real Ioi 0 and equality to Complex.Gamma, complex power (t:Complex)^(z-1), exp(-t). Multiplication order matches by commutativity; no real-only restriction.",
+          "plain": "All complex z with Re z>0; Lebesgue IntegrableOn on real Ioi 0 and equality to Complex.Gamma, complex power (t:Complex)^(z-1), exp(-t). Multiplication order matches by commutativity; no real-only restriction.",
+          "relationship": "Apply the actual complex Gamma integral and integrability theorems at the same complex argument with positive real part. The power remains complex; the integration variable is real.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Complex Gamma on Re z>0, or real Gamma/digamma on positive real arguments.",
+            "assumptions": "All complex z with Re z>0; Lebesgue IntegrableOn on real Ioi 0 and equality to Complex.Gamma, complex power (t:Complex)^(z-1), exp(-t). Multiplication order matches by commutativity; no real-only restriction.",
+            "parameters": "T,d are natural numbers with T>=1,d>=2 when present; cast before real arithmetic. No theorem conclusion is a premise.",
+            "regret": "Appendix dependencies used by the KT potential argument; no wealth or regret conclusion here.",
+            "guarantee": "All complex z with Re z>0; Lebesgue IntegrableOn on real Ioi 0 and equality to Complex.Gamma, complex power (t:Complex)^(z-1), exp(-t). Multiplication order matches by commutativity; no real-only restriction."
+          }
+        },
+        {
+          "label": "A.9 — logGammaSlope_eq_deriv_and_gamma_quotient",
+          "pages": "printed pp. 294–295 / PDF pp. 306–307",
+          "url": "https://arxiv.org/pdf/1912.13213v10",
+          "pdf_page": 306,
+          "math": "\\psi(x)=(\\log\\Gamma)′(x)=\\Gamma′(x)/\\Gamma(x),\\quad x>0",
+          "fallback": "Every real x>0: logGammaSlope x equals actual deriv(log o Real.Gamma) x AND deriv Real.Gamma x / Real.Gamma x. Positivity and differentiability supplied in proof, not extra hypotheses. No identification with complex digamma is required by this real source definition.",
+          "plain": "Every real x>0: logGammaSlope x equals actual deriv(log o Real.Gamma) x AND deriv Real.Gamma x / Real.Gamma x. Positivity and differentiability supplied in proof, not extra hypotheses. No identification with complex digamma is required by this real source definition.",
+          "relationship": "Use positive-domain differentiability of Gamma, positivity of Gamma for division, and the actual first log-Gamma derivative provider. Both derivative identities share the same positive argument.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Complex Gamma on Re z>0, or real Gamma/digamma on positive real arguments.",
+            "assumptions": "Every real x>0: logGammaSlope x equals actual deriv(log o Real.Gamma) x AND deriv Real.Gamma x / Real.Gamma x. Positivity and differentiability supplied in proof, not extra hypotheses. No identification with complex digamma is required by this real source definition.",
+            "parameters": "T,d are natural numbers with T>=1,d>=2 when present; cast before real arithmetic. No theorem conclusion is a premise.",
+            "regret": "Appendix dependencies used by the KT potential argument; no wealth or regret conclusion here.",
+            "guarantee": "Every real x>0: logGammaSlope x equals actual deriv(log o Real.Gamma) x AND deriv Real.Gamma x / Real.Gamma x. Positivity and differentiability supplied in proof, not extra hypotheses. No identification with complex digamma is required by this real source definition."
+          }
+        },
+        {
+          "label": "A.10(a) — convexOn_logGamma_positive",
+          "pages": "printed pp. 294–295 / PDF pp. 306–307",
+          "url": "https://arxiv.org/pdf/1912.13213v10",
+          "pdf_page": 306,
+          "math": "\\log\\Gamma\\text{ is convex on }(0,\\infty)",
+          "fallback": "ConvexOn Real (Ioi 0) (fun x => log(Gamma x)), exactly source log-convexity.",
+          "plain": "ConvexOn Real (Ioi 0) (fun x => log(Gamma x)), exactly source log-convexity.",
+          "relationship": "Reuse the pinned real log-Gamma convexity theorem on the positive half-line.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Complex Gamma on Re z>0, or real Gamma/digamma on positive real arguments.",
+            "assumptions": "ConvexOn Real (Ioi 0) (fun x => log(Gamma x)), exactly source log-convexity.",
+            "parameters": "T,d are natural numbers with T>=1,d>=2 when present; cast before real arithmetic. No theorem conclusion is a premise.",
+            "regret": "Appendix dependencies used by the KT potential argument; no wealth or regret conclusion here.",
+            "guarantee": "ConvexOn Real (Ioi 0) (fun x => log(Gamma x)), exactly source log-convexity."
+          }
+        },
+        {
+          "label": "A.10(b) — gamma_wendel_ratio",
+          "pages": "printed pp. 294–295 / PDF pp. 306–307",
+          "url": "https://arxiv.org/pdf/1912.13213v10",
+          "pdf_page": 306,
+          "math": "(x/(x+s))^{1-s}\\le\\Gamma(x+s)/(x^s\\Gamma(x))\\le1,\\quad x>0,\\ 0<s<1",
+          "fallback": "All real x>0 and STRICT 0<s<1; both (x/(x+s))^(1-s)<=Gamma(x+s)/(x^s Gamma x) and ratio<=1. Source and frozen statement exclude s=0 and s=1. Endpoint equality extensions are optional and not claimed as accepted public declarations.",
+          "plain": "All real x>0 and STRICT 0<s<1; both (x/(x+s))^(1-s)<=Gamma(x+s)/(x^s Gamma x) and ratio<=1. Source and frozen statement exclude s=0 and s=1. Endpoint equality extensions are optional and not claimed as accepted public declarations.",
+          "relationship": "Apply real log-convexity at the two Gamma arguments and Gamma recurrence; retain both Wendel bounds and strict 0<s<1.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Complex Gamma on Re z>0, or real Gamma/digamma on positive real arguments.",
+            "assumptions": "All real x>0 and STRICT 0<s<1; both (x/(x+s))^(1-s)<=Gamma(x+s)/(x^s Gamma x) and ratio<=1. Source and frozen statement exclude s=0 and s=1. Endpoint equality extensions are optional and not claimed as accepted public declarations.",
+            "parameters": "T,d are natural numbers with T>=1,d>=2 when present; cast before real arithmetic. No theorem conclusion is a premise.",
+            "regret": "Appendix dependencies used by the KT potential argument; no wealth or regret conclusion here.",
+            "guarantee": "All real x>0 and STRICT 0<s<1; both (x/(x+s))^(1-s)<=Gamma(x+s)/(x^s Gamma x) and ratio<=1. Source and frozen statement exclude s=0 and s=1. Endpoint equality extensions are optional and not claimed as accepted public declarations."
+          }
+        },
+        {
+          "label": "A.10(c) — gamma_lower_bound_batir",
+          "pages": "printed pp. 294–295 / PDF pp. 306–307",
+          "url": "https://arxiv.org/pdf/1912.13213v10",
+          "pdf_page": 306,
+          "math": "((x-1/2)/e)^{x-1/2}\\sqrt{2e}\\le\\Gamma(x),\\quad x\\ge1",
+          "fallback": "Every real x>=1, ((x-1/2)/exp 1)^(x-1/2)*sqrt(2*exp 1)<=Gamma x. Includes x=1, real rpow, original constant; no natural/half-integer substitute.",
+          "plain": "Every real x>=1, ((x-1/2)/exp 1)^(x-1/2)*sqrt(2*exp 1)<=Gamma x. Includes x=1, real rpow, original constant; no natural/half-integer substitute.",
+          "relationship": "Set G(x)=psi(x)-log(x-1/2). Actual A13 scalar curvature makes G nonincreasing; the full digamma bounds give its limit zero, hence G>=0. Integrate this derivative sign for F(x)=logGamma(x)-(x-1/2)(log(x-1/2)-1)-log(2e)/2, evaluate F(1)=0 and use positive logarithmic order.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Complex Gamma on Re z>0, or real Gamma/digamma on positive real arguments.",
+            "assumptions": "Every real x>=1, ((x-1/2)/exp 1)^(x-1/2)*sqrt(2*exp 1)<=Gamma x. Includes x=1, real rpow, original constant; no natural/half-integer substitute.",
+            "parameters": "T,d are natural numbers with T>=1,d>=2 when present; cast before real arithmetic. No theorem conclusion is a premise.",
+            "regret": "Appendix dependencies used by the KT potential argument; no wealth or regret conclusion here.",
+            "guarantee": "Every real x>=1, ((x-1/2)/exp 1)^(x-1/2)*sqrt(2*exp 1)<=Gamma x. Includes x=1, real rpow, original constant; no natural/half-integer substitute."
+          }
+        },
+        {
+          "label": "A.10(d) — logGamma_deriv_strictMonoOn_and_strictConcaveOn",
+          "pages": "printed pp. 294–295 / PDF pp. 306–307",
+          "url": "https://arxiv.org/pdf/1912.13213v10",
+          "pdf_page": 306,
+          "math": "\\psi\\text{ is strictly increasing and strictly concave on }(0,\\infty)",
+          "fallback": "StrictMonoOn AND StrictConcaveOn actual deriv(log o Gamma) on Ioi 0. Source strictness retained despite shortened frozen prose increasing/concave.",
+          "plain": "StrictMonoOn AND StrictConcaveOn actual deriv(log o Gamma) on Ioi 0. Source strictness retained despite shortened frozen prose increasing/concave.",
+          "relationship": "Compare the actual convergent inverse-square sums strictly at index zero. Positivity yields strict increase; strict decrease of the derivative yields strict concavity.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Complex Gamma on Re z>0, or real Gamma/digamma on positive real arguments.",
+            "assumptions": "StrictMonoOn AND StrictConcaveOn actual deriv(log o Gamma) on Ioi 0. Source strictness retained despite shortened frozen prose increasing/concave.",
+            "parameters": "T,d are natural numbers with T>=1,d>=2 when present; cast before real arithmetic. No theorem conclusion is a premise.",
+            "regret": "Appendix dependencies used by the KT potential argument; no wealth or regret conclusion here.",
+            "guarantee": "StrictMonoOn AND StrictConcaveOn actual deriv(log o Gamma) on Ioi 0. Source strictness retained despite shortened frozen prose increasing/concave."
+          }
+        },
+        {
+          "label": "A.10(e) — logGammaSlope_bounds",
+          "pages": "printed pp. 294–295 / PDF pp. 306–307",
+          "url": "https://arxiv.org/pdf/1912.13213v10",
+          "pdf_page": 306,
+          "math": "\\log x-1/x\\le\\psi(x)\\le\\log x-1/(2x),\\quad x>0",
+          "fallback": "All real x>0, log x-1/x<=logGammaSlope x<=log x-1/(2*x), weak inequalities. A.9 transports to source psi. No upper replacement 1/(2*x+...) or asymptotic-only weakening.",
+          "plain": "All real x>0, log x-1/x<=logGammaSlope x<=log x-1/(2*x), weak inequalities. A.9 transports to source psi. No upper replacement 1/(2*x+...) or asymptotic-only weakening.",
+          "relationship": "Prove both finite reciprocal-prefix bounds by unit-cell integrals and induction. Pass to the authentic Euler derivative limit with both endpoint corrections and closed-order limit inequalities.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Complex Gamma on Re z>0, or real Gamma/digamma on positive real arguments.",
+            "assumptions": "All real x>0, log x-1/x<=logGammaSlope x<=log x-1/(2*x), weak inequalities. A.9 transports to source psi. No upper replacement 1/(2*x+...) or asymptotic-only weakening.",
+            "parameters": "T,d are natural numbers with T>=1,d>=2 when present; cast before real arithmetic. No theorem conclusion is a premise.",
+            "regret": "Appendix dependencies used by the KT potential argument; no wealth or regret conclusion here.",
+            "guarantee": "All real x>0, log x-1/x<=logGammaSlope x<=log x-1/(2*x), weak inequalities. A.9 transports to source psi. No upper replacement 1/(2*x+...) or asymptotic-only weakening."
+          }
+        },
+        {
+          "label": "A.10(f) — logGamma_derivatives",
+          "pages": "printed pp. 294–295 / PDF pp. 306–307",
+          "url": "https://arxiv.org/pdf/1912.13213v10",
+          "pdf_page": 306,
+          "math": "\\psi′(x)=\\sum_{k=0}^\\infty1/(x+k)^2,\\quad x>0",
+          "fallback": "For every real x>0 actual HasDerivAt of deriv(log o Gamma) has value logGammaCurvature x, and HasSum over natural k starting0 of 1/(x+k)^2 to the same value. HasDerivAt.deriv and HasSum.tsum_eq yield the displayed psi-prime series equality. Summability is genuine, not merely totalized tsum syntax.",
+          "plain": "For every real x>0 actual HasDerivAt of deriv(log o Gamma) has value logGammaCurvature x, and HasSum over natural k starting0 of 1/(x+k)^2 to the same value. HasDerivAt.deriv and HasSum.tsum_eq yield the displayed psi-prime series equality. Summability is genuine, not merely totalized tsum syntax.",
+          "relationship": "Reuse the production logGamma_derivatives second HasDerivAt and HasSum projections. HasDerivAt.deriv and HasSum.tsum_eq give the displayed equality; summability is explicit.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Complex Gamma on Re z>0, or real Gamma/digamma on positive real arguments.",
+            "assumptions": "For every real x>0 actual HasDerivAt of deriv(log o Gamma) has value logGammaCurvature x, and HasSum over natural k starting0 of 1/(x+k)^2 to the same value. HasDerivAt.deriv and HasSum.tsum_eq yield the displayed psi-prime series equality. Summability is genuine, not merely totalized tsum syntax.",
+            "parameters": "T,d are natural numbers with T>=1,d>=2 when present; cast before real arithmetic. No theorem conclusion is a premise.",
+            "regret": "Appendix dependencies used by the KT potential argument; no wealth or regret conclusion here.",
+            "guarantee": "For every real x>0 actual HasDerivAt of deriv(log o Gamma) has value logGammaCurvature x, and HasSum over natural k starting0 of 1/(x+k)^2 to the same value. HasDerivAt.deriv and HasSum.tsum_eq yield the displayed psi-prime series equality. Summability is genuine, not merely totalized tsum syntax."
+          }
+        },
+        {
+          "label": "A.11 — gamma_ratio_general_dimension",
+          "pages": "printed pp. 294–295 / PDF pp. 306–307",
+          "url": "https://arxiv.org/pdf/1912.13213v10",
+          "pdf_page": 306,
+          "math": "\\Gamma(T+d/2)/\\Gamma(T+1/2)\\le(T+d/2-1/2)^{(d-1)/2},\\quad T\\ge1,\\ d\\ge2",
+          "fallback": "All natural T>=1,d>=2; Gamma(T+d/2)/Gamma(T+1/2)<=(T+d/2-1/2)^((d-1)/2), casts before arithmetic, all dimensions including odd, d2,T1. Natural formulation parametrizes precisely the source integers satisfying the lower bounds.",
+          "plain": "All natural T>=1,d>=2; Gamma(T+d/2)/Gamma(T+1/2)<=(T+d/2-1/2)^((d-1)/2), casts before arithmetic, all dimensions including odd, d2,T1. Natural formulation parametrizes precisely the source integers satisfying the lower bounds.",
+          "relationship": "The printed proof uses a digamma integral and Wendel. The accepted Lean proof instead uses dimension-two and dimension-three bases and Gamma recurrence in a two-step dimension induction; this is an alternative proof, not a claimed kernel digamma edge.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Complex Gamma on Re z>0, or real Gamma/digamma on positive real arguments.",
+            "assumptions": "All natural T>=1,d>=2; Gamma(T+d/2)/Gamma(T+1/2)<=(T+d/2-1/2)^((d-1)/2), casts before arithmetic, all dimensions including odd, d2,T1. Natural formulation parametrizes precisely the source integers satisfying the lower bounds.",
+            "parameters": "T,d are natural numbers with T>=1,d>=2 when present; cast before real arithmetic. No theorem conclusion is a premise.",
+            "regret": "Appendix dependencies used by the KT potential argument; no wealth or regret conclusion here.",
+            "guarantee": "All natural T>=1,d>=2; Gamma(T+d/2)/Gamma(T+1/2)<=(T+d/2-1/2)^((d-1)/2), casts before arithmetic, all dimensions including odd, d2,T1. Natural formulation parametrizes precisely the source integers satisfying the lower bounds."
+          }
+        },
+        {
+          "label": "A.12 general — log_gamma_ratio_general_dimension",
+          "pages": "printed pp. 294–295 / PDF pp. 306–307",
+          "url": "https://arxiv.org/pdf/1912.13213v10",
+          "pdf_page": 306,
+          "math": "\\log(\\sqrt\\pi\\Gamma(T+d/2)/(\\Gamma(d/2)\\Gamma(T+1/2)))\\le m\\log(T/m+1)+d/2-1+\\tfrac12\\log(\\pi/2),\\quad m=(d-1)/2,\\quad T,d\\in\\mathbb{N},\\quad T\\ge1,\\ d\\ge2",
+          "fallback": "All natural T>=1,d>=2; log(sqrt(pi)*Gamma(T+d/2)/(Gamma(d/2)*Gamma(T+1/2))) <= m*log(T/m+1)+d/2-1+(1/2)*log(pi/2), m=((d:Real)-1)/2. Whole denominator and additive constants retained.",
+          "plain": "All natural T>=1,d>=2; log(sqrt(pi)*Gamma(T+d/2)/(Gamma(d/2)*Gamma(T+1/2))) <= m*log(T/m+1)+d/2-1+(1/2)*log(pi/2), m=((d:Real)-1)/2. Whole denominator and additive constants retained.",
+          "relationship": "Take the logarithm of the actual A11 positive Gamma ratio, subtract the full-real Batir lower log bound at d/2, and rearrange with m=(d-1)/2>0. Preserve sqrt(pi), log(pi/2), and d/2-1.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Complex Gamma on Re z>0, or real Gamma/digamma on positive real arguments.",
+            "assumptions": "All natural T>=1,d>=2; log(sqrt(pi)*Gamma(T+d/2)/(Gamma(d/2)*Gamma(T+1/2))) <= m*log(T/m+1)+d/2-1+(1/2)*log(pi/2), m=((d:Real)-1)/2. Whole denominator and additive constants retained.",
+            "parameters": "T,d are natural numbers with T>=1,d>=2 when present; cast before real arithmetic. No theorem conclusion is a premise.",
+            "regret": "Appendix dependencies used by the KT potential argument; no wealth or regret conclusion here.",
+            "guarantee": "All natural T>=1,d>=2; log(sqrt(pi)*Gamma(T+d/2)/(Gamma(d/2)*Gamma(T+1/2))) <= m*log(T/m+1)+d/2-1+(1/2)*log(pi/2), m=((d:Real)-1)/2. Whole denominator and additive constants retained."
+          }
+        },
+        {
+          "label": "A.12 Hence d=2 — log_gamma_ratio_dimension_two",
+          "pages": "printed pp. 294–295 / PDF pp. 306–307",
+          "url": "https://arxiv.org/pdf/1912.13213v10",
+          "pdf_page": 306,
+          "math": "\\log(\\sqrt\\pi\\Gamma(T+1)/(\\Gamma(1)\\Gamma(T+1/2)))\\le\\tfrac12\\log(\\pi T+\\pi/2)\\le\\tfrac12\\log T+1",
+          "fallback": "Original gamma-log expression <= (1/2)*log(pi*T+pi/2) <= (1/2)*log T+1 for all natural T>=1. This two-stage chain is retained independently; it does not prove general A.12.",
+          "plain": "Original gamma-log expression <= (1/2)*log(pi*T+pi/2) <= (1/2)*log T+1 for all natural T>=1. This two-stage chain is retained independently; it does not prove general A.12.",
+          "relationship": "Reuse both conjunction projections of log_gamma_ratio_dimension_two. The first gives the intermediate half-log(pi*T+pi/2); the second bounds that intermediate expression by half-log T+1.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Complex Gamma on Re z>0, or real Gamma/digamma on positive real arguments.",
+            "assumptions": "Original gamma-log expression <= (1/2)*log(pi*T+pi/2) <= (1/2)*log T+1 for all natural T>=1. This two-stage chain is retained independently; it does not prove general A.12.",
+            "parameters": "T,d are natural numbers with T>=1,d>=2 when present; cast before real arithmetic. No theorem conclusion is a premise.",
+            "regret": "Appendix dependencies used by the KT potential argument; no wealth or regret conclusion here.",
+            "guarantee": "Original gamma-log expression <= (1/2)*log(pi*T+pi/2) <= (1/2)*log T+1 for all natural T>=1. This two-stage chain is retained independently; it does not prove general A.12."
+          }
+        }
+      ],
+      "proof_bridge": {
+        "title": "Separate the source route from the compiled route",
+        "summary": "Each formula retains its domain and constants. A11 uses an independently audited recurrence proof; A10(f) reuses the existing derivative-series provider.",
+        "steps": [
+          {
+            "title": "A.10(f)",
+            "detail": "Reuse the production logGamma_derivatives second HasDerivAt and HasSum projections. HasDerivAt.deriv and HasSum.tsum_eq give the displayed equality; summability is explicit.",
+            "math": "\\psi′(x)=\\sum_{k=0}^\\infty1/(x+k)^2,\\quad x>0",
+            "fallback": "For every real x>0 actual HasDerivAt of deriv(log o Gamma) has value logGammaCurvature x, and HasSum over natural k starting0 of 1/(x+k)^2 to the same value. HasDerivAt.deriv and HasSum.tsum_eq yield the displayed psi-prime series equality. Summability is genuine, not merely totalized tsum syntax."
+          },
+          {
+            "title": "A.11",
+            "detail": "The printed proof uses a digamma integral and Wendel. The accepted Lean proof instead uses dimension-two and dimension-three bases and Gamma recurrence in a two-step dimension induction; this is an alternative proof, not a claimed kernel digamma edge.",
+            "math": "\\Gamma(T+d/2)/\\Gamma(T+1/2)\\le(T+d/2-1/2)^{(d-1)/2},\\quad T\\ge1,\\ d\\ge2",
+            "fallback": "All natural T>=1,d>=2; Gamma(T+d/2)/Gamma(T+1/2)<=(T+d/2-1/2)^((d-1)/2), casts before arithmetic, all dimensions including odd, d2,T1. Natural formulation parametrizes precisely the source integers satisfying the lower bounds."
+          },
+          {
+            "title": "A.12 general",
+            "detail": "Take the logarithm of the actual A11 positive Gamma ratio, subtract the full-real Batir lower log bound at d/2, and rearrange with m=(d-1)/2>0. Preserve sqrt(pi), log(pi/2), and d/2-1.",
+            "math": "\\log(\\sqrt\\pi\\Gamma(T+d/2)/(\\Gamma(d/2)\\Gamma(T+1/2)))\\le m\\log(T/m+1)+d/2-1+\\tfrac12\\log(\\pi/2),\\quad m=(d-1)/2,\\quad T,d\\in\\mathbb{N},\\quad T\\ge1,\\ d\\ge2",
+            "fallback": "All natural T>=1,d>=2; log(sqrt(pi)*Gamma(T+d/2)/(Gamma(d/2)*Gamma(T+1/2))) <= m*log(T/m+1)+d/2-1+(1/2)*log(pi/2), m=((d:Real)-1)/2. Whole denominator and additive constants retained."
+          },
+          {
+            "title": "A.12 Hence d=2",
+            "detail": "Reuse both conjunction projections of log_gamma_ratio_dimension_two. The first gives the intermediate half-log(pi*T+pi/2); the second bounds that intermediate expression by half-log T+1.",
+            "math": "\\log(\\sqrt\\pi\\Gamma(T+1)/(\\Gamma(1)\\Gamma(T+1/2)))\\le\\tfrac12\\log(\\pi T+\\pi/2)\\le\\tfrac12\\log T+1",
+            "fallback": "Original gamma-log expression <= (1/2)*log(pi*T+pi/2) <= (1/2)*log T+1 for all natural T>=1. This two-stage chain is retained independently; it does not prove general A.12."
+          }
+        ],
+        "boundary": "Source-phase public root, twelve production declarations and four concrete consumer proofs/imports independently accepted at 33b81f6cd8126ef61cc7a9d000cf150ebdab889d. Final-head integrated root/Tests revalidation, full16, reader seal, CI, PR, Chapter 2, main integration and live verification remain pending."
+      },
+      "worked_example": {
+        "title": "Concrete domains checked by the four consumers",
+        "intro": "These examples have actual source-phase Tests proofs and imported kernel checks; final-head integrated Tests and combined gates remain pending.",
+        "steps": [
+          {
+            "title": "Nonreal Gamma input",
+            "detail": "1+i has real part1 and imaginary part1, so the complex integral interface applies.",
+            "math": "\\Re(1+i)=1,\\quad\\Im(1+i)=1",
+            "fallback": "The input is genuinely nonreal."
+          },
+          {
+            "title": "Half argument",
+            "detail": "At x=1/2 the two source corrections are2 and1; strict increase also compares ψ(1/2) with ψ(1).",
+            "math": "\\log(1/2)-2\\le\\psi(1/2)\\le\\log(1/2)-1,\\quad\\psi(1/2)<\\psi(1)",
+            "fallback": "Both weak bounds and the separate strict comparison are retained."
+          },
+          {
+            "title": "Boundary and parity",
+            "detail": "Batir is exercised at1 and3/2. General dimension bounds are exercised at T=1 and d=4,5; equality of the Batir expression at1 is independently proved.",
+            "math": "x\\in\\{1,3/2\\},\\quad T=1,\\quad d\\in\\{4,5\\}",
+            "fallback": "Boundary, noninteger, even and odd cases are separate proof obligations."
+          }
+        ],
+        "takeaway": "Concrete examples test source domains without narrowing the general theorems.",
+        "boundary": "Four original frozen consumer propositions and actual proof dataflows independently accepted, with raw3 retained and whole-proposition kernel equality. Final-head public validation remains pending."
+      },
+      "source_phase_validation": {
+        "scope": "SOURCE_PHASE_ONLY",
+        "head": "33b81f6cd8126ef61cc7a9d000cf150ebdab889d",
+        "public_root": "ACCEPTED",
+        "production_import": "ACCEPTED_WITH_RETAINED_RAW3",
+        "root_review_sha256": "c73a684d93a72dafc46b1ac142e998b793727d66448c35ddce68ff0ad9cc14fe",
+        "import_review_sha256": "c32534f2135886a34ca367348003efdc59f492f70a8bb849822a68ca5449ea0e",
+        "portable_evidence": "docs/contracts/online-gamma-properties-v1/proof-attempts.json#portable_source_phase_evidence",
+        "consumer": "ACCEPTED_SOURCE_PHASE_PRIVATE_TESTS_IMPORT",
+        "final_head": null,
+        "full16": "PENDING",
+        "reader": "PENDING",
+        "CI": "PENDING",
+        "PR": "PENDING",
+        "chapter": "PENDING",
+        "main_live": "PENDING",
+        "consumer_review_sha256": "86863488ea908efcdba173aad3fda0a7c0864c8a90c7fdcbe9b9daacbac01bc8",
+        "consumer_whole_equality_review_sha256": "66fcc09299bd2db5d37e958647256cff7f65f365f67bcf7a2aac5d167fd4eea2",
+        "consumer_portable_evidence": "docs/contracts/online-gamma-properties-v1/proof-attempts.json#portable_consumer_evidence",
+        "final_head_integrated_Tests": "PENDING"
+      }
+    },
+    {
+      "slug": "online-kt-wealth",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv:1912.13213v10",
+        "sections": "Algorithm 13.1, Theorem 13.4 and equation (13.1)",
+        "pages": "printed pp. 208, 210–211 / PDF pp. 220, 222–223",
+        "pdf_page": 222,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=222"
+      },
+      "notation": [
+        {
+          "term": "ε, cᵢ",
+          "meaning": "Initial wealth ε>0 and a real coin. The source starts its index at one; Lean coin c n is played in round n+1."
+        },
+        {
+          "term": "Sₙ, βₙ₊₁",
+          "meaning": "Sₙ is the sum of the first n coins. The next betting fraction is Sₙ/(n+1), computed before cₙ arrives."
+        },
+        {
+          "term": "Fₜ(x)",
+          "meaning": "The Γ-based potential has real argument x and natural time t. The source uses |x|≤t; every Γ argument on this carrier is at least 1/2."
+        },
+        {
+          "term": "Wₙ",
+          "meaning": "The recursive wealth after n coins, initialized at ε."
+        }
+      ],
+      "algorithm": {
+        "title": "The KT bettor",
+        "kind": "One-dimensional coin betting",
+        "steps": [
+          {
+            "title": "Read the past",
+            "detail": "Start with S₀=0 and W₀=ε. Compute the next fraction before seeing the new coin.",
+            "math": "\\beta_{n+1}=S_n/(n+1)",
+            "fallback": "Divide the strict-past sum by the upcoming round number."
+          },
+          {
+            "title": "Observe cₙ and update",
+            "detail": "The bettor places the fraction of current wealth on the new real coin.",
+            "math": "W_{n+1}=W_n(1+\\beta_{n+1}c_n),\\qquad S_{n+1}=S_n+c_n",
+            "fallback": "Update wealth multiplicatively, then add the coin to the prefix."
+          },
+          {
+            "title": "Evaluate the potential",
+            "detail": "The two Γ factors exchange roles when the sign of the history changes.",
+            "math": "F_t(x)=\\frac{\\varepsilon 2^t\\Gamma((t+1+x)/2)\\Gamma((t+1-x)/2)}{\\pi\\Gamma(t+1)}",
+            "fallback": "The Γ product is evaluated at the current time and signed history."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineKT.ktPotential_interpolate",
+        "BanditRL.OnlineKT.ktPrefix_succ",
+        "BanditRL.OnlineKT.ktPotential_le_wealth",
+        "BanditRL.OnlineKT.ktPotential_exp_lower",
+        "BanditRL.OnlineKT.ktWealth_two_step"
+      ],
+      "source_theorems": [
+        {
+          "label": "Real-coin interpolation",
+          "pages": "Theorem 13.4, printed 210 / PDF 222",
+          "pdf_page": 222,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=222",
+          "math": "F_t(x+c)\\leq(1+cx/t)F_{t-1}(x)",
+          "fallback": "For t≥1, |x|≤t−1 and every real |c|≤1, including both endpoints.",
+          "plain": "For t≥1, |x|≤t−1 and every real |c|≤1, including both endpoints.",
+          "relationship": "At c=−1 and c=1 the update is exact. The book takes the logarithm of the update ratio and uses convexity on the coin interval. The Lean proof applies log-Gamma convexity to both numerator factors, uses exponential convexity with weights (1−c)/2 and (1+c)/2, then inserts the endpoint values.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Scalar real coins, positive initial wealth, natural round indices.",
+            "assumptions": "For t≥1, |x|≤t−1 and every real |c|≤1, including both endpoints.",
+            "parameters": "The future tail is unrestricted.",
+            "guarantee": "F_t(x+c)\\leq(1+cx/t)F_{t-1}(x)"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Compiled locally",
+            "boundary": "Convexity interpolates the signed endpoint identities for every real coin in the closed interval."
+          }
+        },
+        {
+          "label": "The strict past",
+          "pages": "Theorem 13.4, printed 210 / PDF 222",
+          "pdf_page": 222,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=222",
+          "math": "S_0=0,\\qquad S_{n+1}=S_n+c_n",
+          "fallback": "Sₙ uses indices 0 through n−1. The new coin is cₙ.",
+          "plain": "Sₙ uses indices 0 through n−1. The new coin is cₙ.",
+          "relationship": "Splitting the last term from the finite sum gives the successor identity, also at n=0. No bound on the coins is needed for this identity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Scalar real coins, positive initial wealth, natural round indices.",
+            "assumptions": "Sₙ uses indices 0 through n−1. The new coin is cₙ.",
+            "parameters": "The future tail is unrestricted.",
+            "guarantee": "S_0=0,\\qquad S_{n+1}=S_n+c_n"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Compiled locally",
+            "boundary": "The update reads the strict past. The next prefix adds precisely the current coin."
+          }
+        },
+        {
+          "label": "Wealth dominates the potential",
+          "pages": "Theorem 13.4, printed 210 / PDF 222",
+          "pdf_page": 222,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=222",
+          "math": "F_n(S_n)\\le W_n,\\qquad W_{n+1}=W_n(1+c_n S_n/(n+1))",
+          "fallback": "For n≥0 the only coin hypotheses are |cᵢ|≤1 for i<n.",
+          "plain": "For n≥0 the only coin hypotheses are |cᵢ|≤1 for i<n.",
+          "relationship": "At zero the potential and wealth both equal ε. At the next round, |Sₙ|≤n and |cₙ|≤1 make the multiplier at least 1/(n+1). Multiply the induction inequality by this nonnegative factor, then apply interpolation at t=n+1.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Scalar real coins, positive initial wealth, natural round indices.",
+            "assumptions": "For n≥0 the only coin hypotheses are |cᵢ|≤1 for i<n.",
+            "parameters": "The future tail is unrestricted.",
+            "guarantee": "F_n(S_n)\\le W_n,\\qquad W_{n+1}=W_n(1+c_n S_n/(n+1))"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Compiled locally",
+            "boundary": "The induction multiplies by a nonnegative betting factor. It uses the bound only on the played prefix."
+          }
+        },
+        {
+          "label": "An exponential lower bound",
+          "pages": "Theorem 13.4, printed 210–211 / PDF 222–223",
+          "pdf_page": 222,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=222",
+          "math": "\\varepsilon\\exp\\!\\left(x^2/(2n)-\\tfrac12\\log n-1\\right)\\le F_n(x)",
+          "fallback": "For n≥1, ε>0 and |x|≤n, including x=−n and x=n.",
+          "plain": "For n≥1, ε>0 and |x|≤n, including x=−n and x=n.",
+          "relationship": "Set N=n, u=(N+x)/2 and v=(N−x)/2. A.13 bounds a product whose logarithm is u log u + v log v − log Γ(u+1/2) − log Γ(v+1/2). Separately, N times the binary relative entropy of (u/N,v/N) against (1/2,1/2) equals u log u + v log v − N log(N/2), including 0 log 0=0. Combining these identities isolates the Gamma prefactor. The closed binary entropy bound contributes x²/(2N), and both dimension-two log-ratio inequalities bound the cost by log(N)/2+1.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Scalar real coins, positive initial wealth, natural round indices.",
+            "assumptions": "For n≥1, ε>0 and |x|≤n, including x=−n and x=n.",
+            "parameters": "The future tail is unrestricted.",
+            "guarantee": "\\varepsilon\\exp\\!\\left(x^2/(2n)-\\tfrac12\\log n-1\\right)\\le F_n(x)"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Compiled locally",
+            "boundary": "A.13 and binary KL allow either mass to vanish. The two-dimensional ratio supplies the logarithmic term and the constant."
+          }
+        },
+        {
+          "label": "Theorem 13.4",
+          "pages": "Theorem 13.4, printed 210–211 / PDF 222–223",
+          "pdf_page": 222,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=222",
+          "math": "W_T\\ge F_T(S_T)\\ge\\varepsilon\\exp\\!\\left(S_T^2/(2T)-\\tfrac12\\log T-1\\right)",
+          "fallback": "For T≥1 and ε>0, every played real coin lies in [−1,1]. Coins at indices i≥T are unrestricted.",
+          "plain": "For T≥1 and ε>0, every played real coin lies in [−1,1]. Coins at indices i≥T are unrestricted.",
+          "relationship": "Apply the wealth inequality and the exponential estimate to the same S_T. The triangle inequality gives |S_T|≤T from the played coins alone.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Scalar real coins, positive initial wealth, natural round indices.",
+            "assumptions": "For T≥1 and ε>0, every played real coin lies in [−1,1]. Coins at indices i≥T are unrestricted.",
+            "parameters": "The future tail is unrestricted.",
+            "guarantee": "W_T\\ge F_T(S_T)\\ge\\varepsilon\\exp\\!\\left(S_T^2/(2T)-\\tfrac12\\log T-1\\right)"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Compiled locally",
+            "boundary": "The public root exports both bounds. Tests cover a fractional coin with an unbounded-by-one suffix and both signs at the endpoints."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two checks at horizon two",
+        "intro": "Both calculations are checked in Tests.OnlineKTWealthCanary using the public library root.",
+        "steps": [
+          {
+            "title": "A fractional coin, then a loss",
+            "detail": "Start with ε=2 and play 1/2 then −1. The first multiplier is 1 and the second is 3/4. Every later coin equals 7, outside the played-coin unit interval. The two-round theorem only tests indices 0 and 1.",
+            "math": "S_2=-1/2,\\quad W_2=3/2\\ge F_2(-1/2)\\ge 2e^{1/16-(\\log 2)/2-1}",
+            "fallback": "At t=1 interpolation also gives F₁(1/2)≤F₀(0)=2."
+          },
+          {
+            "title": "Two identical endpoint coins",
+            "detail": "Start with ε=1 and play the same s=−1 or s=1 twice. Both endpoint updates are equalities. The two A.13 masses are (0,2) in the negative case and (2,0) in the positive case.",
+            "math": "S_2=2s,\\quad W_2=F_2(2s)=3/2\\ge e^{-(\\log 2)/2}",
+            "fallback": "The square contributes one to the exponent and cancels the terminal minus one."
+          }
+        ],
+        "takeaway": "Only the played prefix enters the bound; zero-mass endpoints retain the displayed constants.",
+        "boundary": "These two-round examples illustrate the finite-prefix guarantee. The separate reduction to regret needs additional arguments."
+      },
+      "proof_bridge": {
+        "title": "From endpoints to wealth",
+        "summary": "The endpoint identities extend to real coins by convexity. A wealth induction and a lower estimate for the same potential then yield the two inequalities.",
+        "steps": [
+          {
+            "title": "Real-coin interpolation",
+            "detail": "At c=−1 and c=1 the update is exact. The book takes the logarithm of the update ratio and uses convexity on the coin interval. The Lean proof applies log-Gamma convexity to both numerator factors, uses exponential convexity with weights (1−c)/2 and (1+c)/2, then inserts the endpoint values.",
+            "math": "F_t(x+c)\\leq(1+cx/t)F_{t-1}(x)",
+            "fallback": "For t≥1, |x|≤t−1 and every real |c|≤1, including both endpoints."
+          },
+          {
+            "title": "The strict past",
+            "detail": "Splitting the last term from the finite sum gives the successor identity, also at n=0. No bound on the coins is needed for this identity.",
+            "math": "S_0=0,\\qquad S_{n+1}=S_n+c_n",
+            "fallback": "Sₙ uses indices 0 through n−1. The new coin is cₙ."
+          },
+          {
+            "title": "Wealth dominates the potential",
+            "detail": "At zero the potential and wealth both equal ε. At the next round, |Sₙ|≤n and |cₙ|≤1 make the multiplier at least 1/(n+1). Multiply the induction inequality by this nonnegative factor, then apply interpolation at t=n+1.",
+            "math": "F_n(S_n)\\le W_n,\\qquad W_{n+1}=W_n(1+c_n S_n/(n+1))",
+            "fallback": "For n≥0 the only coin hypotheses are |cᵢ|≤1 for i<n."
+          },
+          {
+            "title": "An exponential lower bound",
+            "detail": "Set N=n, u=(N+x)/2 and v=(N−x)/2. A.13 bounds a product whose logarithm is u log u + v log v − log Γ(u+1/2) − log Γ(v+1/2). Separately, N times the binary relative entropy of (u/N,v/N) against (1/2,1/2) equals u log u + v log v − N log(N/2), including 0 log 0=0. Combining these identities isolates the Gamma prefactor. The closed binary entropy bound contributes x²/(2N), and both dimension-two log-ratio inequalities bound the cost by log(N)/2+1.",
+            "math": "\\varepsilon\\exp\\!\\left(x^2/(2n)-\\tfrac12\\log n-1\\right)\\le F_n(x)",
+            "fallback": "For n≥1, ε>0 and |x|≤n, including x=−n and x=n."
+          },
+          {
+            "title": "Theorem 13.4",
+            "detail": "Apply the wealth inequality and the exponential estimate to the same S_T. The triangle inequality gives |S_T|≤T from the played coins alone.",
+            "math": "W_T\\ge F_T(S_T)\\ge\\varepsilon\\exp\\!\\left(S_T^2/(2T)-\\tfrac12\\log T-1\\right)",
+            "fallback": "For T≥1 and ε>0, every played real coin lies in [−1,1]. Coins at indices i≥T are unrestricted."
+          }
+        ],
+        "boundary": "The endpoint equalities remain available in OnlineKTPotential. The online-kt-wealth route follows real-coin interpolation, induction and the exponential estimate. The two inequalities are available together in ktWealth_two_step. Converting wealth to regret requires a further argument."
+      },
+      "companions": [
+        {
+          "title": "KT bettor and its initial wealth",
+          "authors": "Francesco Orabona",
+          "sections": "Algorithm 13.1",
+          "pages": "printed p. 208 / PDF p. 220",
+          "pdf_page": 220,
+          "url": "https://arxiv.org/pdf/1912.13213v10"
+        },
+        {
+          "title": "Gamma ratio and the closed mass simplex",
+          "authors": "Francesco Orabona",
+          "sections": "Appendix A.2.2, Lemmas A.12 and A.13",
+          "pages": "printed pp. 295–296 / PDF pp. 307–308",
+          "pdf_page": 307,
+          "url": "https://arxiv.org/pdf/1912.13213v10"
+        }
+      ]
     }
   ]
 }
