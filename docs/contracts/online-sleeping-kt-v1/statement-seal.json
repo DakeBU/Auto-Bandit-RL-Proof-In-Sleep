@@ -1,0 +1,49 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 13.8, Algorithm 13.5 and the sleeping regret bound, printed p. 223 / PDF p. 235",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=235"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Positive capital for every expert and positive loss scale. Nonempty binary activity at each date up to the horizon.",
+    "Loss span at most the scale among active experts only. Nonnegative comparator weights with arbitrary mass."
+  ],
+  "representation": [
+    "Zero-based finite indexing and strict-past scalar histories. A zero stake retains the full signal, a negative stake discards its positive part.",
+    "The nonzero-clock vector bound records an intermediate step. The active count and unit-vector bounds keep all initial capital."
+  ],
+  "signatures": {
+    "BanditRL.OnlineExperts.stake_past": {
+      "header": "theorem stake_past (a' g' : ℕ → Fin d → ℝ) (t : ℕ) (h : ∀ j < t, a j = a' j ∧ g j = g' j) :\n    rawStake ε R a g t = rawStake ε R a' g' t ∧\n    (a t = a' t → awakePrediction ε R a g t = awakePrediction ε R a' g' t)",
+      "sha256": "d829649d4e0faabac15b416a201b6e1763b1e520769679625c1ae47514e55908"
+    },
+    "BanditRL.OnlineExperts.stake_round": {
+      "header": "theorem stake_round (t : ℕ) (hR : 0 < R) (ha : ∀ i, a t i = 0 ∨ a t i = 1)\n    (hp : ∃ i, a t i = 1) (hs : spread (a t) (g t) R) :\n    let p := awakePrediction ε R a g\n    let z := rawStake ε R a g\n    let y := awakeFeedback ε R a g\n    let f := awakeSlopes ε R a g\n    activeLaw (a t) (p t) ∧ ∀ i,\n      z t i = -(∑ j ∈ range t, f i j) / (((ticks (f i) t : ℝ)+1)*R) *\n        (ε i - ∑ j ∈ range t, f i j / R * z j i) ∧\n      (let S := ∑ j, a t j * max (z t j) 0\n       p t i = if S = 0 then uniformActive (a t) i else a t i * max (z t i) 0 / S) ∧\n      y t i = a t i * (g t i - expertLoss g t (p t)) ∧\n      f i t = raySlope (z t i) (y t i) ∧ |f i t| ≤ R ∧ (a t i = 0 → f i t = 0)",
+      "sha256": "c8eaa44e7cd2adb375c6fe2f39470260be33132367d82292c7996e6436a51a38"
+    },
+    "BanditRL.OnlineExperts.axis_regret": {
+      "header": "theorem axis_regret (c R : ℝ) (y : ℕ → ℝ) (T : ℕ) (hc : 0 < c) (hR : 0 < R)\n    (hb : ∀ t < T, |processed c R y t| ≤ R) (u : ℝ) (hu : 0 ≤ u) :\n    let f := processed c R y\n    let z := skipPlay c R f\n    (∑ t ∈ range T, y t * (max (z t) 0 - u)) ≤\n      R * charge c u (ticks f T) + R * c",
+      "sha256": "5a44fef938f8ea91fd74e811ddffc796695716572588e42223e29369bbb7f250"
+    },
+    "BanditRL.OnlineExperts.sleeper_cost": {
+      "header": "theorem sleeper_cost (hc : ∀ i, 0 < ε i) (hR : 0 < R)\n    (ha : ∀ t < T, ∀ i, a t i = 0 ∨ a t i = 1) (hp : ∀ t < T, ∃ i, a t i = 1)\n    (hb : ∀ t < T, ∀ i, |awakeSlopes ε R a g i t| ≤ R)\n    (u : Fin d → ℝ) (hu : ∀ i, 0 ≤ u i) :\n    sleepingRegret a g (awakePrediction ε R a g) u T ≤\n      R * (∑ i, charge (ε i) (u i) (ticks (awakeSlopes ε R a g i) T)) + R * ∑ i, ε i",
+      "sha256": "76cc1a36ba3dc3b9f018aa015ed1df864121d18361eaf84e9f0c84d3b2a3d3f3"
+    },
+    "BanditRL.OnlineExperts.awake_results": {
+      "header": "theorem awake_results :\n  (∀ (a' g' : ℕ → Fin d → ℝ) (t : ℕ), (∀ j < t, a j = a' j ∧ g j = g' j) →\n    rawStake ε R a g t = rawStake ε R a' g' t ∧\n    (a t = a' t → awakePrediction ε R a g t = awakePrediction ε R a' g' t)) ∧\n  ((∀ i, 0 < ε i) → 0 < R → ∀ T : ℕ, (∀ t < T, ∀ i, a t i = 0 ∨ a t i = 1) →\n    (∀ t < T, ∃ i, a t i = 1) → (∀ t < T, spread (a t) (g t) R) →\n    let p := awakePrediction ε R a g\n    let z := rawStake ε R a g\n    let y := awakeFeedback ε R a g\n    let f := awakeSlopes ε R a g\n    let N := fun i => (ticks (f i) T : ℝ)\n    let B := fun i => ∑ t ∈ range T, a t i\n    (∀ t < T, activeLaw (a t) (p t) ∧ ∀ i,\n      z t i = -(∑ j ∈ range t, f i j) / (((ticks (f i) t : ℝ)+1)*R) *\n        (ε i - ∑ j ∈ range t, f i j / R * z j i) ∧\n      (let S := ∑ j, a t j * max (z t j) 0\n       p t i = if S = 0 then uniformActive (a t) i else a t i * max (z t i) 0 / S) ∧\n      y t i = a t i * (g t i - expertLoss g t (p t)) ∧\n      f i t = raySlope (z t i) (y t i) ∧ |f i t| ≤ R ∧ (a t i = 0 → f i t = 0)) ∧\n    (∀ i, N i ≤ B i) ∧\n    (∀ u : Fin d → ℝ, (∀ i, 0 ≤ u i) →\n      sleepingRegret a g p u T ≤ R * (∑ i, charge (ε i) (u i) (N i)) + R * ∑ i, ε i ∧\n      sleepingRegret a g p u T ≤ R * (∑ i, charge (ε i) (u i) (B i)) + R * ∑ i, ε i) ∧\n    ∀ i, (∑ t ∈ range T, a t i * (expertLoss g t (p t) - g t i)) ≤\n      R * charge (ε i) 1 (B i) + R * ∑ j, ε j)",
+      "sha256": "aff289e0ab33ac11a4393b0f4c4ba6ba2c02c37cfb6f0828df46913489dca6fc"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineSleepingKT.lean": "bfd85bcd345caf83ba224841675d04253e05ef9759eec5c7c833da8c017484ed"
+  },
+  "blind_packet_sha256": "17ea0bd1a9196637c2c47bfa4a5f2e915ea92417c1ac7698f03c23f9039a3d78",
+  "packet_digests": [
+    "17ea0bd1a9196637c2c47bfa4a5f2e915ea92417c1ac7698f03c23f9039a3d78"
+  ],
+  "reviewed_statement": "def awakeTarget : Prop :=\n  (∀ (a' g' : ℕ → Fin d → ℝ) (t : ℕ), (∀ j < t, a j = a' j ∧ g j = g' j) →\n    rawStake ε R a g t = rawStake ε R a' g' t ∧\n    (a t = a' t → awakePrediction ε R a g t = awakePrediction ε R a' g' t)) ∧\n  ((∀ i, 0 < ε i) → 0 < R → ∀ T : ℕ, (∀ t < T, ∀ i, a t i = 0 ∨ a t i = 1) →\n    (∀ t < T, ∃ i, a t i = 1) → (∀ t < T, spread (a t) (g t) R) →\n    let p := awakePrediction ε R a g\n    let z := rawStake ε R a g\n    let y := awakeFeedback ε R a g\n    let f := awakeSlopes ε R a g\n    let N := fun i => (ticks (f i) T : ℝ)\n    let B := fun i => ∑ t ∈ range T, a t i\n    (∀ t < T, activeLaw (a t) (p t) ∧ ∀ i,\n      z t i = -(∑ j ∈ range t, f i j) / (((ticks (f i) t : ℝ)+1)*R) *\n        (ε i - ∑ j ∈ range t, f i j / R * z j i) ∧\n      (let S := ∑ j, a t j * max (z t j) 0\n       p t i = if S = 0 then uniformActive (a t) i else a t i * max (z t i) 0 / S) ∧\n      y t i = a t i * (g t i - expertLoss g t (p t)) ∧\n      f i t = raySlope (z t i) (y t i) ∧ |f i t| ≤ R ∧ (a t i = 0 → f i t = 0)) ∧\n    (∀ i, N i ≤ B i) ∧\n    (∀ u : Fin d → ℝ, (∀ i, 0 ≤ u i) →\n      sleepingRegret a g p u T ≤ R * (∑ i, charge (ε i) (u i) (N i)) + R * ∑ i, ε i ∧\n      sleepingRegret a g p u T ≤ R * (∑ i, charge (ε i) (u i) (B i)) + R * ∑ i, ε i) ∧\n    ∀ i, (∑ t ∈ range T, a t i * (expertLoss g t (p t) - g t i)) ≤\n      R * charge (ε i) 1 (B i) + R * ∑ j, ε j)",
+  "correspondence": "Reconstruct the sealed conjunctions with the exported declarations. The history counterexample and stationary restriction are separately reconstructed where applicable."
+}

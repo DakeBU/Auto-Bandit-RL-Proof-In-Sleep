@@ -16183,6 +16183,763 @@
           "url": "https://arxiv.org/pdf/1912.13213v10#page=238"
         }
       ]
+    },
+    {
+      "slug": "online-sleeping-kt",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 13.8, Algorithm 13.5 and the sleeping regret bound",
+        "pages": "printed p. 223 / PDF p. 235",
+        "pdf_page": 235,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=235"
+      },
+      "notation": [
+        {
+          "term": "z, p",
+          "meaning": "Raw KT stakes and the played distribution."
+        },
+        {
+          "term": "a, g, ℓ, y, f",
+          "meaning": "Activity, expert losses, average loss, centered feedback and the slope sent back to KT."
+        },
+        {
+          "term": "N, B",
+          "meaning": "Counts of nonzero slopes and active rounds."
+        },
+        {
+          "term": "ε, R",
+          "meaning": "Positive capital per expert and positive upper bound on active loss span."
+        }
+      ],
+      "algorithm": {
+        "title": "Run one scalar KT learner per expert",
+        "kind": "Sleeping experts",
+        "steps": [
+          {
+            "title": "Read the strict past",
+            "detail": "For one coordinate let W be its current wealth. Count earlier nonzero slopes in N. Start with wealth ε.",
+            "math": "\\begin{gathered}W=\\epsilon-\\sum_{j<t}f_j z_j/R,\\\\ z_t=-W\\frac{\\sum_{j<t} f_j}{(N+1)R}.\\end{gathered}",
+            "fallback": "Each coordinate has its own denominator."
+          },
+          {
+            "title": "Apply the current mask",
+            "detail": "Normalize the active positive stakes. When their sum vanishes, use the uniform distribution on the active set.",
+            "math": "w_i=a_i\\max(z_i,0)",
+            "fallback": "Observe losses only after choosing the distribution."
+          },
+          {
+            "title": "Decide whether to advance",
+            "detail": "A sleeping expert receives zero. At a zero stake retain the full signal. Advance the clock exactly when f is nonzero.",
+            "math": "\\begin{gathered}y_i=a_i(g_i-\\ell),\\\\f_i=\\begin{cases}\\min(y_i,0)&z_i<0\\\\y_i&z_i\\ge0.\\end{cases}\\end{gathered}",
+            "fallback": "The strict inequality matters."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineExperts.stake_past",
+        "BanditRL.OnlineExperts.stake_round",
+        "BanditRL.OnlineExperts.axis_regret",
+        "BanditRL.OnlineExperts.sleeper_cost",
+        "BanditRL.OnlineExperts.awake_results"
+      ],
+      "source_theorems": [
+        {
+          "label": "Information available before play",
+          "pages": "printed 223 / PDF 235",
+          "pdf_page": 235,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=235",
+          "math": "z_t=z_t^\\prime,\\quad a_t=a_t^\\prime\\Rightarrow p_t=p_t^\\prime",
+          "fallback": "Equal earlier masks and losses determine identical raw stakes. Equal current masks also give equal plays.",
+          "plain": "Equal earlier masks and losses determine identical raw stakes. Equal current masks also give equal plays.",
+          "relationship": "Use the recursion on history prefixes.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite experts. Binary activity, at least one active expert each round and active losses of span at most R.",
+            "assumptions": "Identical strict past.",
+            "parameters": "Fixed capital and scale.",
+            "guarantee": "Equal earlier masks and losses determine identical raw stakes. Equal current masks also give equal plays.",
+            "regret": "Cumulative loss difference against a fixed comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "Losses at the current date are unrestricted."
+          }
+        },
+        {
+          "label": "Algorithm 13.5 · One update",
+          "pages": "printed 223 / PDF 235",
+          "pdf_page": 235,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=235",
+          "math": "|f_i|\\le R,\\quad a_i=0\\Rightarrow f_i=0",
+          "fallback": "The play is an active distribution and the KT slope is bounded.",
+          "plain": "The play is an active distribution and the KT slope is bounded.",
+          "relationship": "Normalize the proposal and use the active span to bound its centered loss.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Finite experts. Binary activity, at least one active expert each round and active losses of span at most R.",
+            "assumptions": "Current binary mask nonempty and span bounded.",
+            "parameters": "Positive scale.",
+            "guarantee": "The play is an active distribution and the KT slope is bounded.",
+            "regret": "Cumulative loss difference against a fixed comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The zero-mass fallback is uniform."
+          }
+        },
+        {
+          "label": "One projected coordinate",
+          "pages": "printed 222 / PDF 234",
+          "pdf_page": 234,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=234",
+          "math": "\\sum_t y_t(z_t^+-u)\\le RC(c,u,N)+Rc",
+          "fallback": "The projected scalar cost is bounded by the actual update count.",
+          "plain": "The projected scalar cost is bounded by the actual update count.",
+          "relationship": "Compare the ray loss term by term and discard zero slopes.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite experts. Binary activity, at least one active expert each round and active losses of span at most R.",
+            "assumptions": "Bounded processed slopes.",
+            "parameters": "Positive capital and scale, nonnegative u.",
+            "guarantee": "The projected scalar cost is bounded by the actual update count.",
+            "regret": "Cumulative loss difference against a fixed comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The slope bound is an explicit input here."
+          }
+        },
+        {
+          "label": "Vector comparison",
+          "pages": "printed 223 / PDF 235",
+          "pdf_page": 235,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=235",
+          "math": "\\mathcal R_T(u)\\le R\\sum_i[C(\\epsilon_i,u_i,N_i)+\\epsilon_i]",
+          "fallback": "The sharper vector bound counts nonzero slopes.",
+          "plain": "The sharper vector bound counts nonzero slopes.",
+          "relationship": "Use exact cancellation and exchange two finite sums.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite experts. Binary activity, at least one active expert each round and active losses of span at most R.",
+            "assumptions": "Valid masks and bounded processed slopes.",
+            "parameters": "Nonnegative comparator, positive capital and scale.",
+            "guarantee": "The sharper vector bound counts nonzero slopes.",
+            "regret": "Cumulative loss difference against a fixed comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "No normalization of u is needed."
+          }
+        },
+        {
+          "label": "Algorithm 13.5 · Active dates",
+          "pages": "printed 223 / PDF 235",
+          "pdf_page": 235,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=235",
+          "math": "\\mathcal R_T(e_i)\\le R[C(\\epsilon_i,1,B_i)+\\sum_j\\epsilon_j]",
+          "fallback": "The full strategy obeys both vector bounds and the individual guarantee.",
+          "plain": "The full strategy obeys both vector bounds and the individual guarantee.",
+          "relationship": "Bound each clock by active dates and specialize to a unit vector.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Finite experts. Binary activity, at least one active expert each round and active losses of span at most R.",
+            "assumptions": "Nonempty binary masks and active loss span at most R throughout the horizon.",
+            "parameters": "Positive capital and scale. Any nonnegative comparator.",
+            "guarantee": "The full strategy obeys both vector bounds and the individual guarantee.",
+            "regret": "Cumulative loss difference against a fixed comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The strategy does not need the horizon."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A positive signal at two different stakes",
+        "intro": "Three experts have unit capital and R is one. In round one the first two are active with losses one and zero. The first expert receives one half.",
+        "steps": [
+          {
+            "title": "Repeat the first mask and losses",
+            "detail": "The second expert gets all the mass. The first expert has a negative stake, so its positive signal disappears.",
+            "math": "z_2=-1/4,\\quad y_2=1,\\quad f_2=0",
+            "fallback": "The first clock stays at one."
+          },
+          {
+            "title": "Wake the first and third experts",
+            "detail": "Both have nonpositive stakes. They split the mass and incur losses zero and one respectively.",
+            "math": "f_3=-1/2,\\quad z_4=0",
+            "fallback": "The first clock reaches two."
+          },
+          {
+            "title": "Wake everyone",
+            "detail": "Only the second stake is positive. With losses one, zero and zero, the first expert retains the full signal at zero.",
+            "math": "f_4=1,\\quad N_4^{\\rm after}=3,\\quad z_5=-7/32",
+            "fallback": "The fifth raw stake distinguishes the two branches."
+          }
+        ],
+        "takeaway": "Counting all active dates would give four updates instead of three for the first expert.",
+        "boundary": "If only expert three is active on date five, its negative stake triggers the uniform fallback on a singleton."
+      },
+      "proof_bridge": {
+        "title": "From one coordinate to one comparator",
+        "summary": "Write the cumulative comparison as the sum of active loss differences weighted by nonnegative u. Centering cancels the contribution of the positive stakes.",
+        "steps": [
+          {
+            "title": "Project the stake",
+            "detail": "For each nonnegative comparator coordinate, the ray surrogate upper bounds the loss difference.",
+            "math": "y(z_+-u)\\le f(z-u)",
+            "fallback": "Apply scalar KT to the right side."
+          },
+          {
+            "title": "Charge the actual clock",
+            "detail": "Write C for the comparator term before multiplying by R. It increases with the count n.",
+            "math": "C(c,u,n)=u\\sqrt{2n\\ln(1+eun/c)}",
+            "fallback": "Each active count B bounds the corresponding nonzero count N."
+          },
+          {
+            "title": "Choose a unit vector",
+            "detail": "Every comparator term except the selected one vanishes. The initial capital of every expert remains.",
+            "math": "\\mathcal R_T(e_i)\\le R C(\\epsilon_i,1,B_i)+R\\sum_j\\epsilon_j",
+            "fallback": "A dormant expert can still contribute capital."
+          }
+        ],
+        "boundary": "The comparison is homogeneous in the weights on the left. The KT guarantee on the right also contains a fixed capital term."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Sleeping reduction",
+          "pages": "printed p. 202 / PDF p. 214",
+          "pdf_page": 214,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=214"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Zero feedback",
+          "pages": "printed p. 222 / PDF p. 234",
+          "pdf_page": 234,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=234"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Countable extension",
+          "pages": "printed p. 224 / PDF p. 236",
+          "pdf_page": 236,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=236"
+        }
+      ]
+    },
+    {
+      "slug": "online-countable-kt",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Remark 13.16 and the bound after Algorithm 13.5",
+        "pages": "printed p. 223 / PDF p. 235",
+        "pdf_page": 235,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=235"
+      },
+      "notation": [
+        {
+          "term": "S, U",
+          "meaning": "Current active set and the union through a fixed horizon."
+        },
+        {
+          "term": "p, ℓ",
+          "meaning": "Played probabilities and their average loss."
+        },
+        {
+          "term": "u, B",
+          "meaning": "Nonnegative comparator weights and counts of active dates."
+        },
+        {
+          "term": "ε, R",
+          "meaning": "Positive summable capitals and a positive loss scale."
+        }
+      ],
+      "algorithm": {
+        "title": "Normalize locally",
+        "kind": "Countable expert advice",
+        "steps": [
+          {
+            "title": "Compute the stakes",
+            "detail": "At date t each coordinate reads only its own earlier feedback. Negative stakes contribute no mass.",
+            "math": "M_t=\\sum_{i\\in S_t}\\max(z_{t,i},0)",
+            "fallback": "The sum runs over the current finite set."
+          },
+          {
+            "title": "Choose the distribution",
+            "detail": "Divide the active positive parts by M. At zero mass use a uniform law over the current set.",
+            "math": "M_t=0\\Rightarrow p_{t,i}=\\frac{\\mathbf1_{i\\in S_t}}{|S_t|}",
+            "fallback": "No prior bound on the number of experts is required."
+          },
+          {
+            "title": "Return the centered signal",
+            "detail": "Outside the active set the signal is zero. Apply the same ray correction and nonzero clock as in the finite strategy.",
+            "math": "y_{t,i}=\\mathbf1_{i\\in S_t}(g_{t,i}-\\ell_t)",
+            "fallback": "The total weighted loss difference is computed locally."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineExperts.stream_past",
+        "BanditRL.OnlineExperts.stream_round",
+        "BanditRL.OnlineExperts.visited_charge",
+        "BanditRL.OnlineExperts.stream_cost",
+        "BanditRL.OnlineExperts.stream_results"
+      ],
+      "source_theorems": [
+        {
+          "label": "Causal play",
+          "pages": "printed 223 / PDF 235",
+          "pdf_page": 235,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=235",
+          "math": "S_t=S_t^\\prime\\Rightarrow p_t=p_t^\\prime",
+          "fallback": "Given identical past data, the current set determines play.",
+          "plain": "Given identical past data, the current set determines play.",
+          "relationship": "Induct on the date to recover all earlier signals.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Experts indexed by natural numbers with finite nonempty active sets. Active losses have span at most R.",
+            "assumptions": "Identical past sets and losses.",
+            "parameters": "Shared scale and capitals.",
+            "guarantee": "Given identical past data, the current set determines play.",
+            "regret": "Cumulative loss difference against a fixed comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The current losses are absent."
+          }
+        },
+        {
+          "label": "Local distribution",
+          "pages": "printed 223 / PDF 235",
+          "pdf_page": 235,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=235",
+          "math": "\\sum_{i\\in S_t}p_{t,i}=1,\\quad |f_{t,i}|\\le R",
+          "fallback": "The strategy puts no mass on sleeping experts and gives them zero slopes.",
+          "plain": "The strategy puts no mass on sleeping experts and gives them zero slopes.",
+          "relationship": "Use the local span bound with the scalar projection.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Experts indexed by natural numbers with finite nonempty active sets. Active losses have span at most R.",
+            "assumptions": "Finite nonempty active set with bounded span.",
+            "parameters": "Positive scale.",
+            "guarantee": "The strategy puts no mass on sleeping experts and gives them zero slopes.",
+            "regret": "Cumulative loss difference against a fixed comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "Only active losses enter the average."
+          }
+        },
+        {
+          "label": "Finite support",
+          "pages": "printed 224 / PDF 236",
+          "pdf_page": 236,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=236",
+          "math": "\\sum_{i\\ge0} C_i=\\sum_{i\\in U_T}C_i",
+          "fallback": "The charge series is summable for every finite horizon.",
+          "plain": "The charge series is summable for every finite horizon.",
+          "relationship": "An expert outside the union has zero visits.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Experts indexed by natural numbers with finite nonempty active sets. Active losses have span at most R.",
+            "assumptions": "Finite active sets.",
+            "parameters": "Arbitrary real sequences for this identity.",
+            "guarantee": "The charge series is summable for every finite horizon.",
+            "regret": "Cumulative loss difference against a fixed comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "No summability premise on u is needed."
+          }
+        },
+        {
+          "label": "Local to global",
+          "pages": "printed 224 / PDF 236",
+          "pdf_page": 236,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=236",
+          "math": "\\mathcal R_T(u)=\\sum_{t<T}\\sum_{i\\in S_t}u_i(\\ell_t-g_{t,i})",
+          "fallback": "The weighted comparison is bounded by R times the two series.",
+          "plain": "The weighted comparison is bounded by R times the two series.",
+          "relationship": "Cancel locally, exchange finite sums and apply coordinate regret.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Experts indexed by natural numbers with finite nonempty active sets. Active losses have span at most R.",
+            "assumptions": "Bounded processed slopes, positive summable capitals.",
+            "parameters": "Nonnegative comparator and positive R.",
+            "guarantee": "The weighted comparison is bounded by R times the two series.",
+            "regret": "Cumulative loss difference against a fixed comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The intermediate result requires a slope bound."
+          }
+        },
+        {
+          "label": "Remark 13.16 · Countable pool",
+          "pages": "printed 223 / PDF 235",
+          "pdf_page": 235,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=235",
+          "math": "\\mathcal R_T(u)\\le R\\sum_{i\\ge0}C_i+R\\sum_{i\\ge0}\\epsilon_i",
+          "fallback": "Every nonnegative comparator satisfies the bound, even with divergent total weight.",
+          "plain": "Every nonnegative comparator satisfies the bound, even with divergent total weight.",
+          "relationship": "Combine the one-round estimate with the two series arguments.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Experts indexed by natural numbers with finite nonempty active sets. Active losses have span at most R.",
+            "assumptions": "Nonempty activity and bounded active span.",
+            "parameters": "Positive summable capitals and positive scale.",
+            "guarantee": "Every nonnegative comparator satisfies the bound, even with divergent total weight.",
+            "regret": "Cumulative loss difference against a fixed comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Every date uses a finite active set."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two new experts every round",
+        "intro": "Start at date zero. Give expert i capital two to the power minus i. The total initial capital is two.",
+        "steps": [
+          {
+            "title": "Reveal a fresh pair",
+            "detail": "Give the even member loss zero and the odd member loss one. Neither has any earlier signal.",
+            "math": "S_t=\\{2t,2t+1\\}",
+            "fallback": "The active span equals one."
+          },
+          {
+            "title": "Use the fallback",
+            "detail": "Both stakes start at zero, so the experts split the mass equally despite their different capital.",
+            "math": "p_{t,2t}=p_{t,2t+1}=1/2",
+            "fallback": "The learner loses one half."
+          },
+          {
+            "title": "Compare with every even member",
+            "detail": "Give weight one to every even expert and zero to every odd expert. Each date contributes one half.",
+            "math": "\\sum_i u_i=\\infty,\\qquad\\mathcal R_T(u)=T/2",
+            "fallback": "The comparison has a finite value for every finite T."
+          }
+        ],
+        "takeaway": "A comparator with infinite mass can still have only finitely many nonzero costs up to date T.",
+        "boundary": "This example has linear regret as new coordinates keep appearing. The theorem does not promise a sublinear rate for every growing pool."
+      },
+      "proof_bridge": {
+        "title": "Separate the two series",
+        "summary": "After the last play, form the finite union U of all active sets. Its role is to justify exchanging finite sums.",
+        "steps": [
+          {
+            "title": "Extend by zero",
+            "detail": "Centered feedback vanishes on dormant coordinates. Extend each round to the same set U and cancel the learner term.",
+            "math": "U_T=\\bigcup_{t<T}S_t",
+            "fallback": "The strategy never needs to know this union in advance."
+          },
+          {
+            "title": "Bound the comparison terms",
+            "detail": "Use scalar KT for each visited coordinate and replace nonzero counts by active counts. Outside U, B is zero.",
+            "math": "C_i=u_i\\sqrt{2B_i\\ln(1+eu_iB_i/\\epsilon_i)}",
+            "fallback": "The series of C has finite support."
+          },
+          {
+            "title": "Bound the capital terms",
+            "detail": "Nonnegativity and summability allow the finite capital sum to be bounded by the total budget.",
+            "math": "\\sum_{i\\in U_T}\\epsilon_i\\le\\sum_{i\\ge0}\\epsilon_i",
+            "fallback": "An unvisited expert can have positive initial capital."
+          }
+        ],
+        "boundary": "The two series have different justifications. The finite support of the comparison cost gives no bound on total initial capital."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Algorithm 13.5",
+          "pages": "printed p. 223 / PDF p. 235",
+          "pdf_page": 235,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=235"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Sleeping regret",
+          "pages": "printed p. 202 / PDF p. 214",
+          "pdf_page": 214,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=214"
+        }
+      ]
+    },
+    {
+      "slug": "rl-performance-difference",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section 1.5, equation (1.12) and Lemma 1.16",
+        "pages": "printed p. 19 / PDF p. 31",
+        "pdf_page": 31,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=31"
+      },
+      "notation": [
+        {
+          "term": "π, ρ",
+          "meaning": "Policy supplying visits and baseline supplying advantages."
+        },
+        {
+          "term": "d",
+          "meaning": "Normalized discounted occupancy of state and action pairs, including time zero."
+        },
+        {
+          "term": "V, Q",
+          "meaning": "Return from a state or from a forced first pair, followed by the specified policy."
+        },
+        {
+          "term": "A",
+          "meaning": "Action value minus state value under the baseline."
+        }
+      ],
+      "algorithm": {
+        "title": "Check the inputs before computing the gap",
+        "kind": "Discounted control",
+        "steps": [
+          {
+            "title": "Collect visits under the first policy",
+            "detail": "Include the first sampled action. Normalization makes the total mass one.",
+            "math": "d(x)=(1-\\gamma)\\sum_{t\\ge0}\\gamma^t\\Pr_\\pi(X_t=x)",
+            "fallback": "The initial state has law μ."
+          },
+          {
+            "title": "Calculate baseline advantages",
+            "detail": "For a stationary baseline the next state determines the continuation law. An advantage may be negative.",
+            "math": "A^\\rho= r+\\gamma PV^\\rho-V^\\rho",
+            "fallback": "The last state value is evaluated at the current state."
+          },
+          {
+            "title": "Undo normalization",
+            "detail": "Average the baseline advantage under the first policy. Divide by the same factor used to normalize visits.",
+            "math": "V^\\pi(\\mu)-V^\\rho(\\mu)=\\frac{\\sum_x d(x)A^\\rho(x)}{1-\\gamma}",
+            "fallback": "Both policies may be randomized."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.DiscountedRL.signed_moment",
+        "BanditRLProof.DiscountedRL.signed_results",
+        "BanditRLProof.DiscountedRL.stationary_difference",
+        "BanditRLProof.DiscountedRL.delayed_pair",
+        "BanditRLProof.DiscountedRL.contrast_results"
+      ],
+      "source_theorems": [
+        {
+          "label": "Return from a fixed state",
+          "pages": "printed 19 / PDF 31",
+          "pdf_page": 31,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=31",
+          "math": "\\sum_x d_s^\\pi(x) f(x)=(1-\\gamma)V_f^\\pi(s)",
+          "fallback": "Any real table can be averaged at a fixed start state.",
+          "plain": "Any real table can be averaged at a fixed start state.",
+          "relationship": "Integrate a finite decomposition of each path.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite states and actions, measurable singletons, a Markov transition kernel, a probability initial law and discount between zero inclusive and one exclusive.",
+            "assumptions": "Stationary action kernel.",
+            "parameters": "Any signed table and fixed initial state.",
+            "guarantee": "Any real table can be averaged at a fixed start state.",
+            "evaluation": "Discounted returns from the initial distribution."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The geometric bound applies to each indicator."
+          }
+        },
+        {
+          "label": "Equation (1.12) · Signed table",
+          "pages": "printed 19 / PDF 31",
+          "pdf_page": 31,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=31",
+          "math": "\\mathbb E_{\\mu,\\pi}\\sum_t\\gamma^t f(X_t)=\\frac{\\sum_x d(x)f(x)}{1-\\gamma}",
+          "fallback": "The expected return is the unnormalized occupancy average.",
+          "plain": "The expected return is the unnormalized occupancy average.",
+          "relationship": "Weight the fixed-state result by the initial distribution.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Finite states and actions, measurable singletons, a Markov transition kernel, a probability initial law and discount between zero inclusive and one exclusive.",
+            "assumptions": "Stationary policy.",
+            "parameters": "Arbitrary real table on finite pairs.",
+            "guarantee": "The expected return is the unnormalized occupancy average.",
+            "evaluation": "Discounted returns from the initial distribution."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "For a constant observed value of minus three and discount one half the return is minus six."
+          }
+        },
+        {
+          "label": "Lemma 1.16 · Stationary policies",
+          "pages": "printed 19 / PDF 31",
+          "pdf_page": 31,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=31",
+          "math": "(1-\\gamma)(V^\\pi-V^\\rho)(\\mu)=\\mathbb E_d A^\\rho",
+          "fallback": "The normalized gap equals the mean baseline advantage.",
+          "plain": "The normalized gap equals the mean baseline advantage.",
+          "relationship": "Combine flow balance and stationary Bellman consistency.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Finite states and actions, measurable singletons, a Markov transition kernel, a probability initial law and discount between zero inclusive and one exclusive.",
+            "assumptions": "Stationary randomized policies and rewards in the unit interval.",
+            "parameters": "Any initial distribution.",
+            "guarantee": "The normalized gap equals the mean baseline advantage.",
+            "evaluation": "Discounted returns from the initial distribution."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This finite specialization requires both policies to be stationary."
+          }
+        },
+        {
+          "label": "Keep the forced pair in memory",
+          "pages": "printed 19 / PDF 31",
+          "pdf_page": 31,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=31",
+          "math": "Q^\\rho(a)=r(a)+1",
+          "fallback": "After the first pair the delayed baseline always earns one.",
+          "plain": "After the first pair the delayed baseline always earns one.",
+          "relationship": "Solve the Bellman identity on records with a past and a current pair.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite states and actions, measurable singletons, a Markov transition kernel, a probability initial law and discount between zero inclusive and one exclusive.",
+            "assumptions": "One self-loop state and two actions.",
+            "parameters": "Reward equal to the action and discount one half.",
+            "guarantee": "After the first pair the delayed baseline always earns one.",
+            "evaluation": "Discounted returns from the initial distribution."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The extra unit includes the discount on all future rewards."
+          }
+        },
+        {
+          "label": "Testing the unrestricted reading",
+          "pages": "printed 19 / PDF 31",
+          "pdf_page": 31,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=31",
+          "math": "\\begin{gathered}V^\\pi-V^\\rho=-1,\\\\\\mathbb E_d A^\\rho=0.\\end{gathered}",
+          "fallback": "Initial advantages can miss the entire gap when the baseline remembers history.",
+          "plain": "Initial advantages can miss the entire gap when the baseline remembers history.",
+          "relationship": "Compare a policy that always chooses zero with one that does so only once.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite states and actions, measurable singletons, a Markov transition kernel, a probability initial law and discount between zero inclusive and one exclusive.",
+            "assumptions": "Singleton self-loop and deterministic actions.",
+            "parameters": "Binary rewards and discount one half.",
+            "guarantee": "Initial advantages can miss the entire gap when the baseline remembers history.",
+            "evaluation": "Discounted returns from the initial distribution."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The example rules out universal quantification over history-dependent baselines under this initial-value convention."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A state repeats but the baseline remembers",
+        "intro": "There is one state. Actions zero and one give rewards zero and one and both return to that state. The discount is one half. The first policy always chooses zero.",
+        "steps": [
+          {
+            "title": "Start with a stationary baseline",
+            "detail": "Always choosing one gives value two. Forcing zero once leaves one unit of discounted reward.",
+            "math": "A^\\rho(0)=1-2=-1,\\quad\\frac{-1}{1-1/2}=-2",
+            "fallback": "Both calculations give a gap of minus two."
+          },
+          {
+            "title": "Delay the first reward",
+            "detail": "Now the baseline selects zero first and one thereafter. Forcing zero on the initial draw leaves its entire path unchanged.",
+            "math": "V^\\rho=1,\\quad Q^\\rho(0)=1,\\quad A^\\rho(0)=0",
+            "fallback": "The initial action has probability one under the baseline."
+          },
+          {
+            "title": "Compare the two answers",
+            "detail": "Visits under the first policy still concentrate on zero. The average initial advantage vanishes, but the value gap is negative.",
+            "math": "0-1=-1\\ne0/(1-1/2)",
+            "fallback": "Resetting the history changes the continuation value from two to one."
+          }
+        ],
+        "takeaway": "Checking the initial action distribution alone cannot justify a stationary continuation.",
+        "boundary": "The counterexample concerns the reading that allows history-dependent baselines while defining advantages from empty history. The stationary formula remains valid."
+      },
+      "proof_bridge": {
+        "title": "Why the future values cancel",
+        "summary": "The book telescopes along a trajectory. The finite proof uses occupancy flow to perform the same cancellation. The signed averaging identity is proved independently.",
+        "steps": [
+          {
+            "title": "Allow negative values",
+            "detail": "Expand each entry of f in singleton indicators. The discounted count of each pair has a geometric bound and the table is finite.",
+            "math": "f(X_t)=\\sum_x f(x)\\mathbf1_{X_t=x}",
+            "fallback": "A theorem for rewards in the unit interval alone cannot handle signed advantage."
+          },
+          {
+            "title": "Weight the flow equation",
+            "detail": "Test the balance equation with the stationary baseline value. All visits except the initial contribution cancel.",
+            "math": "\\mathbb E_d[V^\\rho-\\gamma PV^\\rho]=(1-\\gamma)V^\\rho(\\mu)",
+            "fallback": "State values in the sum use the state of the current pair."
+          },
+          {
+            "title": "Subtract the baseline",
+            "detail": "The weighted reward gives the normalized return of the first policy. Subtract the flow identity and divide by the positive factor.",
+            "math": "\\sum_x d(x)r(x)=(1-\\gamma)V^\\pi(\\mu)",
+            "fallback": "No positive mass on every state is required."
+          }
+        ],
+        "boundary": "For the delayed baseline, the actual continuation after one action has nonempty history. Replacing it with an empty-history value invalidates the Bellman substitution."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Policies and initial values",
+          "pages": "printed p. 4 / PDF p. 16",
+          "pdf_page": 16,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=16"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Normalized occupancy",
+          "pages": "printed p. 16 / PDF p. 28",
+          "pdf_page": 28,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=28"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Initial distribution convention",
+          "pages": "printed p. 18 / PDF p. 30",
+          "pdf_page": 30,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=30"
+        }
+      ]
     }
   ]
 }

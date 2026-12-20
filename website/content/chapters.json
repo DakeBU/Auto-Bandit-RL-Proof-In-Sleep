@@ -1988,7 +1988,7 @@
       ],
       "completion_blockers": [],
       "open_gaps": [
-        "The KT instantiation requires a separate feedback clock for each expert. Countably many experts require a finite-support argument."
+        "Algorithm 13.5 uses binary masks. The fractional-confidence reduction alone does not supply that KT bound for general confidences."
       ],
       "status": "compiled"
     },
@@ -2010,6 +2010,69 @@
       "completion_blockers": [],
       "open_gaps": [
         "Activity and nonzero feedback count different events. The sleeping expert bound needs a comparison of those counts."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "online-sleeping-kt",
+      "title": "Which rounds advance the KT clock?",
+      "short_title": "KT for sleeping experts",
+      "summary": "An expert can be awake and still receive zero feedback. Count nonzero surrogate slopes in the update, then use the number of active rounds to state a simpler bound.",
+      "audience": "Readers studying parameter-free online prediction.",
+      "completion_definition": "Derive the finite binary-mask KT strategy, its vector bounds and the guarantee against one expert.",
+      "learning_goals": [
+        "Recover the raw stake before observing the mask.",
+        "Distinguish a zero stake from a negative one.",
+        "Keep the full initial capital in the single-expert bound."
+      ],
+      "module_globs": [
+        "BanditRLProof/OnlineSleepingKT.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The finite comparator calculation here uses a fixed list of experts. The countable route treats a growing pool."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "online-countable-kt",
+      "title": "How can a finite play compete with infinitely many experts?",
+      "short_title": "Countably many experts",
+      "summary": "Only finitely many experts appear per date. At any finite horizon this makes the comparison cost a finite sum, even when the comparator weights have infinite total mass.",
+      "audience": "Readers studying parameter-free online prediction.",
+      "completion_definition": "Construct the countable strategy and prove the bound for every nonnegative comparator with no summability premise on its weights.",
+      "learning_goals": [
+        "Compute a distribution on the current active set.",
+        "Locate the finite support in the proof.",
+        "Explain why total initial capital still matters."
+      ],
+      "module_globs": [
+        "BanditRLProof/OnlineCountableKT.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "A date with infinitely many active experts would need a separate normalization argument."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-performance-difference",
+      "title": "When does average advantage recover the value gap?",
+      "short_title": "Performance difference",
+      "summary": "Take visits from the first policy and advantages from the second. This gives the exact value gap for stationary policies. A baseline that remembers the first action can break the same calculation.",
+      "audience": "Readers studying discounted control.",
+      "completion_definition": "Prove the signed occupancy identity and stationary performance difference on finite spaces. Test the unrestricted baseline interpretation with an explicit history policy.",
+      "learning_goals": [
+        "Average a signed function under normalized occupancy.",
+        "Use stationarity to evaluate continuation values.",
+        "Check a proposed extension against a one-state example."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/PerformanceDifference.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "On countably infinite state spaces an arbitrary signed table may require integrability assumptions. A history-based advantage would require a different formulation."
       ],
       "status": "compiled"
     }

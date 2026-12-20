@@ -19,7 +19,7 @@ ONLINE_LEARNING_ROUTES = {
     "online-gamma-curvature-estimates", "online-gamma-properties", "online-gamma-simplex",
     "online-guessing-ogd", "online-guessing-osd", "online-hinge", "online-huber",
     "online-jensen", "online-kt-endpoints", "online-kt-wealth", "online-kt-oco", "online-fenchel", "online-lambert", "online-kt-coordinate", "online-linearization", "online-lipschitz",
-    "online-magnitude-direction", "online-kt-counterexample", "online-kt-rate", "online-minorant", "online-mixed", "online-quantile", "online-betting-reduction", "online-kt-advice", "online-paced-betting", "online-paced-oco", "online-ray-reduction", "online-sleeping-reduction", "online-skipping-kt", "online-normal-cone", "online-ogd", "online-optimal-step",
+    "online-magnitude-direction", "online-kt-counterexample", "online-kt-rate", "online-minorant", "online-mixed", "online-quantile", "online-betting-reduction", "online-kt-advice", "online-paced-betting", "online-paced-oco", "online-ray-reduction", "online-sleeping-reduction", "online-skipping-kt", "online-sleeping-kt", "online-countable-kt", "online-normal-cone", "online-ogd", "online-optimal-step",
     "online-optimality", "online-osd", "online-osd-policy", "online-strong-monotonicity",
     "online-subgradient-absolute", "online-subgradient-basic",
     "online-subgradient-differentiability", "online-subgradient-interior",
@@ -260,6 +260,24 @@ class BookRegistryTests(unittest.TestCase):
                 self.assertIn(key, by_id["teaching:" + slug])
                 self.assertEqual(["teaching:" + slug], nodes[key]["chapters"])
                 self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_sleeping_kt_and_policy_comparisons_have_distinct_owners(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-sleeping-kt", ("sleeper", "stake_past", "stake_round", "awake_results")),
+            ("online-countable-kt", ("streamPlay", "visits", "visited_charge", "stream_results")),
+            ("rl-performance-difference", ("signed_results", "stationary_difference", "contrast_results")),
+        ):
+            is_rl = slug == "rl-performance-difference"
+            prefix = "BanditRLProof.DiscountedRL." if is_rl else "BanditRL.OnlineExperts."
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:" + prefix + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning" if is_rl else "online-learning"], nodes[key]["books"])
 
     def test_sleeping_reduction_components_have_distinct_chapters(self):
         registry = self.registry(verified=True)

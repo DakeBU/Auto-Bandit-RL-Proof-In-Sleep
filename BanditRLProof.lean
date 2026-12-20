@@ -841,3 +841,6 @@ import BanditRLProof.OnlinePacedOCO
 import BanditRLProof.OnlineSleepingReduction
 import BanditRLProof.OnlineRayReduction
 import BanditRLProof.OnlineSkippingKT
+import BanditRLProof.OnlineSleepingKT
+import BanditRLProof.OnlineCountableKT
+import BanditRLProof.RL.PerformanceDifference

@@ -11669,6 +11669,315 @@
         "BanditRL.OnlineKT.unit_log",
         "BanditRL.OnlineKT.skip_regret"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineExperts.stake_past",
+      "title": "Information available before play",
+      "chapter": "online-sleeping-kt",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Equal earlier masks and losses determine identical raw stakes. Equal current masks also give equal plays.",
+      "math": "z_t=z_t^\\prime,\\quad a_t=a_t^\\prime\\Rightarrow p_t=p_t^\\prime",
+      "intuition": "Use the recursion on history prefixes.",
+      "why": "An expert can be awake and still receive zero feedback. Count nonzero surrogate slopes in the update, then use the number of active rounds to state a simpler bound.",
+      "position": "Information available before play",
+      "proof_idea": "Use the recursion on history prefixes.",
+      "lean_notes": "Losses at the current date are unrestricted.",
+      "dependencies": [
+        "BanditRL.OnlineExperts.sleep_past",
+        "BanditRL.OnlineExperts.process_past",
+        "BanditRL.OnlineKT.skip_past"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineExperts.stake_round",
+      "title": "Algorithm 13.5 · One update",
+      "chapter": "online-sleeping-kt",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The play is an active distribution and the KT slope is bounded.",
+      "math": "|f_i|\\le R,\\quad a_i=0\\Rightarrow f_i=0",
+      "intuition": "Normalize the proposal and use the active span to bound its centered loss.",
+      "why": "An expert can be awake and still receive zero feedback. Count nonzero surrogate slopes in the update, then use the number of active rounds to state a simpler bound.",
+      "position": "Algorithm 13.5 · One update",
+      "proof_idea": "Normalize the proposal and use the active span to bound its centered loss.",
+      "lean_notes": "The zero-mass fallback is uniform.",
+      "dependencies": [
+        "BanditRL.OnlineExperts.sleep_round",
+        "BanditRL.OnlineExperts.signal_range",
+        "BanditRL.OnlineExperts.process_step",
+        "BanditRL.OnlineKT.skip_update"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineExperts.axis_regret",
+      "title": "One projected coordinate",
+      "chapter": "online-sleeping-kt",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The projected scalar cost is bounded by the actual update count.",
+      "math": "\\sum_t y_t(z_t^+-u)\\le RC(c,u,N)+Rc",
+      "intuition": "Compare the ray loss term by term and discard zero slopes.",
+      "why": "An expert can be awake and still receive zero feedback. Count nonzero surrogate slopes in the update, then use the number of active rounds to state a simpler bound.",
+      "position": "One projected coordinate",
+      "proof_idea": "Compare the ray loss term by term and discard zero slopes.",
+      "lean_notes": "The slope bound is an explicit input here.",
+      "dependencies": [
+        "BanditRL.OnlineExperts.process_step",
+        "BanditRL.OnlineExperts.ray_linear",
+        "BanditRL.OnlineKT.skip_regret"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineExperts.sleeper_cost",
+      "title": "Vector comparison",
+      "chapter": "online-sleeping-kt",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The sharper vector bound counts nonzero slopes.",
+      "math": "\\mathcal R_T(u)\\le R\\sum_i[C(\\epsilon_i,u_i,N_i)+\\epsilon_i]",
+      "intuition": "Use exact cancellation and exchange two finite sums.",
+      "why": "An expert can be awake and still receive zero feedback. Count nonzero surrogate slopes in the update, then use the number of active rounds to state a simpler bound.",
+      "position": "Vector comparison",
+      "proof_idea": "Use exact cancellation and exchange two finite sums.",
+      "lean_notes": "No normalization of u is needed.",
+      "dependencies": [
+        "BanditRL.OnlineExperts.sleep_equal",
+        "BanditRL.OnlineExperts.axis_regret",
+        "BanditRL.OnlineExperts.stake_link"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineExperts.awake_results",
+      "title": "Algorithm 13.5 · Active dates",
+      "chapter": "online-sleeping-kt",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "closest-source",
+      "plain": "The full strategy obeys both vector bounds and the individual guarantee.",
+      "math": "\\mathcal R_T(e_i)\\le R[C(\\epsilon_i,1,B_i)+\\sum_j\\epsilon_j]",
+      "intuition": "Bound each clock by active dates and specialize to a unit vector.",
+      "why": "An expert can be awake and still receive zero feedback. Count nonzero surrogate slopes in the update, then use the number of active rounds to state a simpler bound.",
+      "position": "Algorithm 13.5 · Active dates",
+      "proof_idea": "Bound each clock by active dates and specialize to a unit vector.",
+      "lean_notes": "The strategy does not need the horizon.",
+      "dependencies": [
+        "BanditRL.OnlineExperts.stake_past",
+        "BanditRL.OnlineExperts.stake_round",
+        "BanditRL.OnlineExperts.ticks_active",
+        "BanditRL.OnlineExperts.sleeper_cost",
+        "BanditRL.OnlineExperts.charge_mono",
+        "BanditRL.OnlineExperts.charge_basis"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineExperts.stream_past",
+      "title": "Causal play",
+      "chapter": "online-countable-kt",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Given identical past data, the current set determines play.",
+      "math": "S_t=S_t^\\prime\\Rightarrow p_t=p_t^\\prime",
+      "intuition": "Induct on the date to recover all earlier signals.",
+      "why": "Only finitely many experts appear per date. At any finite horizon this makes the comparison cost a finite sum, even when the comparator weights have infinite total mass.",
+      "position": "Causal play",
+      "proof_idea": "Induct on the date to recover all earlier signals.",
+      "lean_notes": "The current losses are absent.",
+      "dependencies": [
+        "BanditRL.OnlineExperts.stream_read",
+        "BanditRL.OnlineExperts.process_past",
+        "BanditRL.OnlineKT.skip_past"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineExperts.stream_round",
+      "title": "Local distribution",
+      "chapter": "online-countable-kt",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The strategy puts no mass on sleeping experts and gives them zero slopes.",
+      "math": "\\sum_{i\\in S_t}p_{t,i}=1,\\quad |f_{t,i}|\\le R",
+      "intuition": "Use the local span bound with the scalar projection.",
+      "why": "Only finitely many experts appear per date. At any finite horizon this makes the comparison cost a finite sum, even when the comparator weights have infinite total mass.",
+      "position": "Local distribution",
+      "proof_idea": "Use the local span bound with the scalar projection.",
+      "lean_notes": "Only active losses enter the average.",
+      "dependencies": [
+        "BanditRL.OnlineExperts.local_law",
+        "BanditRL.OnlineExperts.local_span",
+        "BanditRL.OnlineExperts.stream_read",
+        "BanditRL.OnlineExperts.process_step"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineExperts.visited_charge",
+      "title": "Finite support",
+      "chapter": "online-countable-kt",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The charge series is summable for every finite horizon.",
+      "math": "\\sum_{i\\ge0} C_i=\\sum_{i\\in U_T}C_i",
+      "intuition": "An expert outside the union has zero visits.",
+      "why": "Only finitely many experts appear per date. At any finite horizon this makes the comparison cost a finite sum, even when the comparator weights have infinite total mass.",
+      "position": "Finite support",
+      "proof_idea": "An expert outside the union has zero visits.",
+      "lean_notes": "No summability premise on u is needed.",
+      "dependencies": [
+        "BanditRL.OnlineExperts.visited_sub",
+        "BanditRL.OnlineExperts.visits",
+        "BanditRL.OnlineExperts.charge"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineExperts.stream_cost",
+      "title": "Local to global",
+      "chapter": "online-countable-kt",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The weighted comparison is bounded by R times the two series.",
+      "math": "\\mathcal R_T(u)=\\sum_{t<T}\\sum_{i\\in S_t}u_i(\\ell_t-g_{t,i})",
+      "intuition": "Cancel locally, exchange finite sums and apply coordinate regret.",
+      "why": "Only finitely many experts appear per date. At any finite horizon this makes the comparison cost a finite sum, even when the comparator weights have infinite total mass.",
+      "position": "Local to global",
+      "proof_idea": "Cancel locally, exchange finite sums and apply coordinate regret.",
+      "lean_notes": "The intermediate result requires a slope bound.",
+      "dependencies": [
+        "BanditRL.OnlineExperts.local_compare",
+        "BanditRL.OnlineExperts.axis_regret",
+        "BanditRL.OnlineExperts.stream_clock",
+        "BanditRL.OnlineExperts.visited_charge"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineExperts.stream_results",
+      "title": "Remark 13.16 · Countable pool",
+      "chapter": "online-countable-kt",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "closest-source",
+      "plain": "Every nonnegative comparator satisfies the bound, even with divergent total weight.",
+      "math": "\\mathcal R_T(u)\\le R\\sum_{i\\ge0}C_i+R\\sum_{i\\ge0}\\epsilon_i",
+      "intuition": "Combine the one-round estimate with the two series arguments.",
+      "why": "Only finitely many experts appear per date. At any finite horizon this makes the comparison cost a finite sum, even when the comparator weights have infinite total mass.",
+      "position": "Remark 13.16 · Countable pool",
+      "proof_idea": "Combine the one-round estimate with the two series arguments.",
+      "lean_notes": "Every date uses a finite active set.",
+      "dependencies": [
+        "BanditRL.OnlineExperts.stream_past",
+        "BanditRL.OnlineExperts.stream_round",
+        "BanditRL.OnlineExperts.stream_clock",
+        "BanditRL.OnlineExperts.visited_charge",
+        "BanditRL.OnlineExperts.stream_cost"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.signed_moment",
+      "title": "Return from a fixed state",
+      "chapter": "rl-performance-difference",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Any real table can be averaged at a fixed start state.",
+      "math": "\\sum_x d_s^\\pi(x) f(x)=(1-\\gamma)V_f^\\pi(s)",
+      "intuition": "Integrate a finite decomposition of each path.",
+      "why": "Take visits from the first policy and advantages from the second. This gives the exact value gap for stationary policies. A baseline that remembers the first action can break the same calculation.",
+      "position": "Return from a fixed state",
+      "proof_idea": "Integrate a finite decomposition of each path.",
+      "lean_notes": "The geometric bound applies to each indicator.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.path_basis",
+        "BanditRLProof.DiscountedRL.pathReturn_integrable",
+        "BanditRLProof.DiscountedRL.startMass"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.signed_results",
+      "title": "Equation (1.12) · Signed table",
+      "chapter": "rl-performance-difference",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The expected return is the unnormalized occupancy average.",
+      "math": "\\mathbb E_{\\mu,\\pi}\\sum_t\\gamma^t f(X_t)=\\frac{\\sum_x d(x)f(x)}{1-\\gamma}",
+      "intuition": "Weight the fixed-state result by the initial distribution.",
+      "why": "Take visits from the first policy and advantages from the second. This gives the exact value gap for stationary policies. A baseline that remembers the first action can break the same calculation.",
+      "position": "Equation (1.12) · Signed table",
+      "proof_idea": "Weight the fixed-state result by the initial distribution.",
+      "lean_notes": "For a constant observed value of minus three and discount one half the return is minus six.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.signed_moment",
+        "BanditRLProof.DiscountedRL.planMass",
+        "BanditRLProof.DiscountedRL.primalCost"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.stationary_difference",
+      "title": "Lemma 1.16 · Stationary policies",
+      "chapter": "rl-performance-difference",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "The normalized gap equals the mean baseline advantage.",
+      "math": "(1-\\gamma)(V^\\pi-V^\\rho)(\\mu)=\\mathbb E_d A^\\rho",
+      "intuition": "Combine flow balance and stationary Bellman consistency.",
+      "why": "Take visits from the first policy and advantages from the second. This gives the exact value gap for stationary policies. A baseline that remembers the first action can break the same calculation.",
+      "position": "Lemma 1.16 · Stationary policies",
+      "proof_idea": "Combine flow balance and stationary Bellman consistency.",
+      "lean_notes": "This finite specialization requires both policies to be stationary.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.average_flow",
+        "BanditRLProof.DiscountedRL.flow_weight",
+        "BanditRLProof.DiscountedRL.stationary_consistency",
+        "BanditRLProof.DiscountedRL.advantage"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.delayed_pair",
+      "title": "Keep the forced pair in memory",
+      "chapter": "rl-performance-difference",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "After the first pair the delayed baseline always earns one.",
+      "math": "Q^\\rho(a)=r(a)+1",
+      "intuition": "Solve the Bellman identity on records with a past and a current pair.",
+      "why": "Take visits from the first policy and advantages from the second. This gives the exact value gap for stationary policies. A baseline that remembers the first action can break the same calculation.",
+      "position": "Keep the forced pair in memory",
+      "proof_idea": "Solve the Bellman identity on records with a past and a current pair.",
+      "lean_notes": "The extra unit includes the discount on all future rewards.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.delayed_draw",
+        "BanditRLProof.DiscountedRL.point_eq_potential"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.contrast_results",
+      "title": "Testing the unrestricted reading",
+      "chapter": "rl-performance-difference",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "Initial advantages can miss the entire gap when the baseline remembers history.",
+      "math": "\\begin{gathered}V^\\pi-V^\\rho=-1,\\\\\\mathbb E_d A^\\rho=0.\\end{gathered}",
+      "intuition": "Compare a policy that always chooses zero with one that does so only once.",
+      "why": "Take visits from the first policy and advantages from the second. This gives the exact value gap for stationary policies. A baseline that remembers the first action can break the same calculation.",
+      "position": "Testing the unrestricted reading",
+      "proof_idea": "Compare a policy that always chooses zero with one that does so only once.",
+      "lean_notes": "The example rules out universal quantification over history-dependent baselines under this initial-value convention.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.delayed_value",
+        "BanditRLProof.DiscountedRL.delayed_pair",
+        "BanditRLProof.DiscountedRL.stationary_consistency",
+        "BanditRLProof.DiscountedRL.average_flow"
+      ]
     }
   ]
 }

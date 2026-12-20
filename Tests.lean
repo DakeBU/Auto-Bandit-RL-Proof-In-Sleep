@@ -228,3 +228,6 @@ import Tests.OnlinePacedOCO
 import Tests.OnlineSleepingReduction
 import Tests.OnlineRayReduction
 import Tests.OnlineSkippingKT
+import Tests.OnlineSleepingKT
+import Tests.OnlineCountableKT
+import Tests.PerformanceDifference
