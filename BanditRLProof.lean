@@ -838,3 +838,6 @@ import BanditRLProof.OnlineKTAdvice
 import BanditRLProof.RL.StageSuffix
 import BanditRLProof.OnlinePacedBetting
 import BanditRLProof.OnlinePacedOCO
+import BanditRLProof.OnlineSleepingReduction
+import BanditRLProof.OnlineRayReduction
+import BanditRLProof.OnlineSkippingKT

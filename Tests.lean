@@ -225,3 +225,6 @@ import Tests.OnlineKTRank
 import Tests.StageSuffix
 import Tests.OnlinePacedBetting
 import Tests.OnlinePacedOCO
+import Tests.OnlineSleepingReduction
+import Tests.OnlineRayReduction
+import Tests.OnlineSkippingKT

@@ -11346,6 +11346,329 @@
       "dependencies": [
         "BanditRL.OnlineExperts.play_regret"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineExperts.ray_project",
+      "title": "Example 12.9 · Projection",
+      "chapter": "online-ray-reduction",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "The nearest point on the nonnegative ray is the positive part.",
+      "math": "P(z)=\\max(z,0)",
+      "intuition": "Verify the variational inequality against every feasible point.",
+      "why": "To turn an unconstrained prediction into a nonnegative one, clip the prediction at zero. The sign of the original prediction determines which gradient reaches the learner.",
+      "position": "Example 12.9 · Projection",
+      "proof_idea": "Verify the variational inequality against every feasible point.",
+      "lean_notes": "The shared Hilbert projection is used.",
+      "dependencies": [
+        "BanditRL.OnlineGradientDescent.project_eq_of_variational"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineExperts.ray_support",
+      "title": "A support of the distance",
+      "chapter": "online-ray-reduction",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The chosen distance slope supports the distance function everywhere.",
+      "math": "D(x)\\ge D(z)+q(z)(x-z)",
+      "intuition": "The distance is the larger of zero and minus the input.",
+      "why": "To turn an unconstrained prediction into a nonnegative one, clip the prediction at zero. The sign of the original prediction determines which gradient reaches the learner.",
+      "position": "A support of the distance",
+      "proof_idea": "The distance is the larger of zero and minus the input.",
+      "lean_notes": "At zero the chosen slope is zero.",
+      "dependencies": [
+        "BanditRL.OnlineExperts.gap_eq"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineExperts.ray_adjusted",
+      "title": "Example 12.9 · Fourth surrogate",
+      "chapter": "online-ray-reduction",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "The piecewise slope produces exactly the fourth linear surrogate.",
+      "math": "\\widetilde\\ell(x)=s(z,g)x",
+      "intuition": "The correction is active precisely when z is negative and g is positive.",
+      "why": "To turn an unconstrained prediction into a nonnegative one, clip the prediction at zero. The sign of the original prediction determines which gradient reaches the learner.",
+      "position": "Example 12.9 · Fourth surrogate",
+      "proof_idea": "The correction is active precisely when z is negative and g is positive.",
+      "lean_notes": "A zero prediction keeps the original slope.",
+      "dependencies": [
+        "BanditRL.OnlineExperts.ray_project",
+        "BanditRL.OnlineExperts.raySlope"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineExperts.ray_regret",
+      "title": "Regret on the ray",
+      "chapter": "online-ray-reduction",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The projected losses have no more regret than the surrogate linear losses.",
+      "math": "R_T(u)\\le \\sum_{t<T}s_t(z_t-u)",
+      "intuition": "Apply the one-round comparison to every supporting line.",
+      "why": "To turn an unconstrained prediction into a nonnegative one, clip the prediction at zero. The sign of the original prediction determines which gradient reaches the learner.",
+      "position": "Regret on the ray",
+      "proof_idea": "Apply the one-round comparison to every supporting line.",
+      "lean_notes": "This pathwise result does not construct the base learner.",
+      "dependencies": [
+        "BanditRL.OnlineExperts.ray_linear",
+        "BanditRL.OnlineLearning.comparatorRegret"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineExperts.raw_refuted",
+      "title": "Remark 12.6 · A failed equality",
+      "chapter": "online-ray-reduction",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "The unconditional squared identity fails on the unchanged branch.",
+      "math": "z=g=-1\\ \\Longrightarrow\\ 1\\ne0",
+      "intuition": "Evaluate the two sides at a displacement of one.",
+      "why": "To turn an unconstrained prediction into a nonnegative one, clip the prediction at zero. The sign of the original prediction determines which gradient reaches the learner.",
+      "position": "Remark 12.6 · A failed equality",
+      "proof_idea": "Evaluate the two sides at a displacement of one.",
+      "lean_notes": "This is a counterexample to the unqualified reading.",
+      "dependencies": [
+        "BanditRL.OnlineExperts.ray_project",
+        "BanditRL.OnlineExperts.rawSquare"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineExperts.branch_result",
+      "title": "Fourth surrogate · Corrected identity",
+      "chapter": "online-ray-reduction",
+      "featured": true,
+      "teaching_order": 6,
+      "source_match": "consumer",
+      "plain": "The squared directional component is removed only on the strictly positive branch.",
+      "math": "\\|b\\|^2=\\|g\\|^2-\\max(0,\\langle g,e\\rangle)^2",
+      "intuition": "Expand the corrected vector using a unit direction whenever the correction is active.",
+      "why": "To turn an unconstrained prediction into a nonnegative one, clip the prediction at zero. The sign of the original prediction determines which gradient reaches the learner.",
+      "position": "Fourth surrogate · Corrected identity",
+      "proof_idea": "Expand the corrected vector using a unit direction whenever the correction is active.",
+      "lean_notes": "This separate repair implies the norm bound even at zero displacement.",
+      "dependencies": [
+        "BanditRL.OnlineExperts.branch_square",
+        "BanditRL.OnlineExperts.branchVector"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineExperts.sleep_past",
+      "title": "Algorithm 12.2 · Information order",
+      "chapter": "online-sleeping-reduction",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "The current proposal is fixed before the current mask and losses.",
+      "math": "z_t=A_t(y_{<t})",
+      "intuition": "Identical past feedback gives identical proposals by induction.",
+      "why": "Center the active losses before sending them to a base learner. Its proposal then incurs zero linear loss. This identity transfers regret even when the comparator weights do not sum to one.",
+      "position": "Algorithm 12.2 · Information order",
+      "proof_idea": "Identical past feedback gives identical proposals by induction.",
+      "lean_notes": "The play additionally uses the current mask and fallback.",
+      "dependencies": [
+        "BanditRL.OnlineExperts.read_signal",
+        "BanditRL.OnlineExperts.proposal"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineExperts.uniform_active_iff",
+      "title": "When a uniform fallback exists",
+      "chapter": "online-sleeping-reduction",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The uniform choice is valid exactly when the positive set is nonempty.",
+      "math": "q_i=\\mathbf1_{\\{a_i>0\\}}/|\\{j:a_j>0\\}|",
+      "intuition": "Count the positive coordinates to sum their equal masses.",
+      "why": "Center the active losses before sending them to a base learner. Its proposal then incurs zero linear loss. This identity transfers regret even when the comparator weights do not sum to one.",
+      "position": "When a uniform fallback exists",
+      "proof_idea": "Count the positive coordinates to sum their equal masses.",
+      "lean_notes": "Existence of an arbitrary supported law uses nonnegative confidences.",
+      "dependencies": [
+        "BanditRL.OnlineExperts.activeSet",
+        "BanditRL.OnlineExperts.uniformActive"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineExperts.sleep_range",
+      "title": "Theorem 12.13 · Active spread",
+      "chapter": "online-sleeping-reduction",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "Every feedback coordinate is bounded by the active spread.",
+      "math": "\\max_i|y_{t,i}|\\le R",
+      "intuition": "Average pairwise loss differences using the played distribution.",
+      "why": "Center the active losses before sending them to a base learner. Its proposal then incurs zero linear loss. This identity transfers regret even when the comparator weights do not sum to one.",
+      "position": "Theorem 12.13 · Active spread",
+      "proof_idea": "Average pairwise loss differences using the played distribution.",
+      "lean_notes": "No bound is placed on a sleeping loss.",
+      "dependencies": [
+        "BanditRL.OnlineExperts.signal_range",
+        "BanditRL.OnlineExperts.awake_mem"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineExperts.sleep_equal",
+      "title": "The exact regret identity",
+      "chapter": "online-sleeping-reduction",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The two regret expressions coincide for any real weight vector.",
+      "math": "R_T(u)=\\sum_{t<T}y_t\\cdot(z_t-u)",
+      "intuition": "The proposal has zero loss against the centered signal.",
+      "why": "Center the active losses before sending them to a base learner. Its proposal then incurs zero linear loss. This identity transfers regret even when the comparator weights do not sum to one.",
+      "position": "The exact regret identity",
+      "proof_idea": "The proposal has zero loss against the centered signal.",
+      "lean_notes": "The algebra extends beyond the nonnegative comparators of the source.",
+      "dependencies": [
+        "BanditRL.OnlineExperts.sleep_round",
+        "BanditRL.OnlineLearning.comparatorRegret"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineExperts.sleep_transfer",
+      "title": "Theorem 12.13 and Problem 12.3",
+      "chapter": "online-sleeping-reduction",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "closest-source",
+      "plain": "Every base bound valid for all nonnegative comparators transfers to sleeping regret.",
+      "math": "R_T(u)\\le B(u),\\qquad u\\ge0",
+      "intuition": "Rewrite the exact identity and instantiate the bound at the same weights.",
+      "why": "Center the active losses before sending them to a base learner. Its proposal then incurs zero linear loss. This identity transfers regret even when the comparator weights do not sum to one.",
+      "position": "Theorem 12.13 and Problem 12.3",
+      "proof_idea": "Rewrite the exact identity and instantiate the bound at the same weights.",
+      "lean_notes": "Fractional confidence is the separate exercise extension.",
+      "dependencies": [
+        "BanditRL.OnlineExperts.sleep_equal"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineExperts.simplex_sleep",
+      "title": "Remark 12.14 · The comparator class",
+      "chapter": "online-sleeping-reduction",
+      "featured": true,
+      "teaching_order": 6,
+      "source_match": "consumer",
+      "plain": "A learner predicting distributions inherits the comparison bound on the simplex.",
+      "math": "u\\in\\Delta\\ \\Longrightarrow\\ R_T(u)\\le B(u)",
+      "intuition": "Extract coordinate nonnegativity from feasibility and reuse the regret identity.",
+      "why": "Center the active losses before sending them to a base learner. Its proposal then incurs zero linear loss. This identity transfers regret even when the comparator weights do not sum to one.",
+      "position": "Remark 12.14 · The comparator class",
+      "proof_idea": "Extract coordinate nonnegativity from feasibility and reuse the regret identity.",
+      "lean_notes": "No bound for larger comparator weights follows from feasibility alone.",
+      "dependencies": [
+        "BanditRL.OnlineExperts.awake_mem",
+        "BanditRL.OnlineExperts.sleep_equal"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineKT.skip_update",
+      "title": "Section 13.8 · Prediction",
+      "chapter": "online-skipping-kt",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "The update counts only nonzero gradients in the denominator.",
+      "math": "x_T=-W_T\\sum_{t<T}g_t/((N+1)L)",
+      "intuition": "The compressed sum and the payment identity give the original-time formula.",
+      "why": "A zero gradient leaves the account unchanged. It can also leave the prediction unchanged if the learner advances its clock only on nonzero feedback.",
+      "position": "Section 13.8 · Prediction",
+      "proof_idea": "The compressed sum and the payment identity give the original-time formula.",
+      "lean_notes": "The terminal index T denotes the next prediction.",
+      "dependencies": [
+        "BanditRL.OnlineKT.tape_sum",
+        "BanditRL.OnlineKT.skip_pay",
+        "BanditRL.OnlineKT.ktPredict_update"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineKT.skip_regret_eq",
+      "title": "Identical linear regrets",
+      "chapter": "online-skipping-kt",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Deleting zero gradients preserves the entire linear comparison.",
+      "math": "R_T(u)=\\sum_{j<N}h_j(K(h,j)-u)",
+      "intuition": "Reindex the zero-preserving cost and identify the earlier predictions.",
+      "why": "A zero gradient leaves the account unchanged. It can also leave the prediction unchanged if the learner advances its clock only on nonzero feedback.",
+      "position": "Identical linear regrets",
+      "proof_idea": "Reindex the zero-preserving cost and identify the earlier predictions.",
+      "lean_notes": "The comparator is fixed throughout.",
+      "dependencies": [
+        "BanditRL.OnlineKT.tape_sum",
+        "BanditRL.OnlineKT.skip_sync"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineKT.skip_regret",
+      "title": "Section 13.8 · Scalar bound",
+      "chapter": "online-skipping-kt",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "The bound depends on the number of nonzero gradients.",
+      "math": "\\begin{gathered}B=\\ln(1+e|u|N/\\epsilon),\\\\R_T(u)\\le |u|L\\sqrt{2NB}+\\epsilon L.\\end{gathered}",
+      "intuition": "Use the compressed regret equality and handle the empty run separately.",
+      "why": "A zero gradient leaves the account unchanged. It can also leave the prediction unchanged if the learner advances its clock only on nonzero feedback.",
+      "position": "Section 13.8 · Scalar bound",
+      "proof_idea": "Use the compressed regret equality and handle the empty run separately.",
+      "lean_notes": "This result is for a single scalar learner.",
+      "dependencies": [
+        "BanditRL.OnlineKT.skip_empty",
+        "BanditRL.OnlineKT.skip_regret_eq",
+        "BanditRL.OnlineKT.tape_bound",
+        "BanditRL.OnlineKT.ktPredict_regret"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineKT.unit_domain",
+      "title": "Problem 13.4 · Real domain",
+      "chapter": "online-skipping-kt",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "Some legal inputs make the printed radicand negative.",
+      "math": "N=|u|=1,\\quad\\epsilon=3,\\quad\\ln(2/3)<0",
+      "intuition": "Take one gradient of one, comparator one and initial wealth three.",
+      "why": "A zero gradient leaves the account unchanged. It can also leave the prediction unchanged if the learner advances its clock only on nonzero feedback.",
+      "position": "Problem 13.4 · Real domain",
+      "proof_idea": "Take one gradient of one, comparator one and initial wealth three.",
+      "lean_notes": "This witnesses an undefined real square root. It makes no claim of excess regret.",
+      "dependencies": [
+        "BanditRL.OnlineKT.ticks"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineKT.unit_bound",
+      "title": "Problem 13.4 · Qualified rate",
+      "chapter": "online-skipping-kt",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "A uniform constant of three suffices on the real domain of the exercise.",
+      "math": "\\begin{gathered}D=N\\ln((1+|u|N)/\\epsilon),\\\\R_T(u)\\le3(|u|\\sqrt D+\\epsilon).\\end{gathered}",
+      "intuition": "Put x equal to |u|N divided by ε. For x at most two compare against zero. Otherwise use one plus e times x at most x to the fourth power.",
+      "why": "A zero gradient leaves the account unchanged. It can also leave the prediction unchanged if the learner advances its clock only on nonzero feedback.",
+      "position": "Problem 13.4 · Qualified rate",
+      "proof_idea": "Put x equal to |u|N divided by ε. For x at most two compare against zero. Otherwise use one plus e times x at most x to the fourth power.",
+      "lean_notes": "The real domain includes zero count and the zero-log boundary.",
+      "dependencies": [
+        "BanditRL.OnlineKT.unit_small",
+        "BanditRL.OnlineKT.unit_log",
+        "BanditRL.OnlineKT.skip_regret"
+      ]
     }
   ]
 }

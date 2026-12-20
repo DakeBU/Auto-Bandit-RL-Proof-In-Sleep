@@ -15394,6 +15394,795 @@
           "url": "https://arxiv.org/pdf/1912.13213v10#page=233"
         }
       ]
+    },
+    {
+      "slug": "online-ray-reduction",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Example 12.9, the fourth surrogate of Theorem 12.5 and Remark 12.6",
+        "pages": "printed p. 198 / PDF p. 210",
+        "pdf_page": 210,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=210"
+      },
+      "notation": [
+        {
+          "term": "z, P",
+          "meaning": "Unrestricted prediction and its nearest feasible point."
+        },
+        {
+          "term": "g, s",
+          "meaning": "Supporting slope at the play and slope given to the learner."
+        },
+        {
+          "term": "δ, e",
+          "meaning": "Displacement from prediction to play and its unit direction, taken as zero at zero displacement."
+        },
+        {
+          "term": "D, q",
+          "meaning": "Distance to the ray and a supporting slope of that distance."
+        }
+      ],
+      "algorithm": {
+        "title": "Keep the raw prediction until feedback arrives",
+        "kind": "Constrained online optimization",
+        "steps": [
+          {
+            "title": "Project",
+            "detail": "Move only a strictly negative prediction to zero.",
+            "math": "P=\\max(z,0),\\qquad\\delta=P-z",
+            "fallback": "The displaced point is closest in Euclidean distance."
+          },
+          {
+            "title": "Select a distance slope",
+            "detail": "The distance equals minus the prediction to the left of zero. Choose a horizontal support at zero.",
+            "math": "q=-\\mathbf1_{\\{z<0\\}}",
+            "fallback": "This choice also applies when the prediction is feasible."
+          },
+          {
+            "title": "Form the linear loss",
+            "detail": "Correct only if the displacement increases the linear loss. A positive slope is then canceled exactly.",
+            "math": "s=\\begin{cases}\\min(g,0)&z<0\\\\g&z\\ge0\\end{cases}",
+            "fallback": "At zero the slope remains unchanged."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineExperts.ray_project",
+        "BanditRL.OnlineExperts.ray_support",
+        "BanditRL.OnlineExperts.ray_adjusted",
+        "BanditRL.OnlineExperts.ray_regret",
+        "BanditRL.OnlineExperts.raw_refuted",
+        "BanditRL.OnlineExperts.branch_result"
+      ],
+      "source_theorems": [
+        {
+          "label": "Example 12.9 · Projection",
+          "pages": "printed 198 / PDF 210",
+          "pdf_page": 210,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=210",
+          "math": "P(z)=\\max(z,0)",
+          "fallback": "The nearest point on the nonnegative ray is the positive part.",
+          "plain": "The nearest point on the nonnegative ray is the positive part.",
+          "relationship": "Verify the variational inequality against every feasible point.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "The base prediction is real. The played point and comparator belong to the nonnegative ray.",
+            "assumptions": "Euclidean distance on the real line.",
+            "parameters": "Every real z.",
+            "guarantee": "The nearest point on the nonnegative ray is the positive part.",
+            "regret": "Cumulative loss difference against a fixed comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The shared Hilbert projection is used."
+          }
+        },
+        {
+          "label": "A support of the distance",
+          "pages": "printed 198 / PDF 210",
+          "pdf_page": 210,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=210",
+          "math": "D(x)\\ge D(z)+q(z)(x-z)",
+          "fallback": "The chosen distance slope supports the distance function everywhere.",
+          "plain": "The chosen distance slope supports the distance function everywhere.",
+          "relationship": "The distance is the larger of zero and minus the input.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "The base prediction is real. The played point and comparator belong to the nonnegative ray.",
+            "assumptions": "The feasible set is the ray.",
+            "parameters": "All real x and z.",
+            "guarantee": "The chosen distance slope supports the distance function everywhere.",
+            "regret": "Cumulative loss difference against a fixed comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "At zero the chosen slope is zero."
+          }
+        },
+        {
+          "label": "Example 12.9 · Fourth surrogate",
+          "pages": "printed 198 / PDF 210",
+          "pdf_page": 210,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=210",
+          "math": "\\widetilde\\ell(x)=s(z,g)x",
+          "fallback": "The piecewise slope produces exactly the fourth linear surrogate.",
+          "plain": "The piecewise slope produces exactly the fourth linear surrogate.",
+          "relationship": "The correction is active precisely when z is negative and g is positive.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "The base prediction is real. The played point and comparator belong to the nonnegative ray.",
+            "assumptions": "The specified distance slope.",
+            "parameters": "Arbitrary real inputs.",
+            "guarantee": "The piecewise slope produces exactly the fourth linear surrogate.",
+            "regret": "Cumulative loss difference against a fixed comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "A zero prediction keeps the original slope."
+          }
+        },
+        {
+          "label": "Regret on the ray",
+          "pages": "printed 196 / PDF 208",
+          "pdf_page": 208,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=208",
+          "math": "R_T(u)\\le \\sum_{t<T}s_t(z_t-u)",
+          "fallback": "The projected losses have no more regret than the surrogate linear losses.",
+          "plain": "The projected losses have no more regret than the surrogate linear losses.",
+          "relationship": "Apply the one-round comparison to every supporting line.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The base prediction is real. The played point and comparator belong to the nonnegative ray.",
+            "assumptions": "A supporting line on the ray at each play.",
+            "parameters": "Nonnegative comparator and finite T.",
+            "guarantee": "The projected losses have no more regret than the surrogate linear losses.",
+            "regret": "Cumulative loss difference against a fixed comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "This pathwise result does not construct the base learner."
+          }
+        },
+        {
+          "label": "Remark 12.6 · A failed equality",
+          "pages": "printed 197 / PDF 209",
+          "pdf_page": 209,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=209",
+          "math": "z=g=-1\\ \\Longrightarrow\\ 1\\ne0",
+          "fallback": "The unconditional squared identity fails on the unchanged branch.",
+          "plain": "The unconditional squared identity fails on the unchanged branch.",
+          "relationship": "Evaluate the two sides at a displacement of one.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The base prediction is real. The played point and comparator belong to the nonnegative ray.",
+            "assumptions": "Fourth surrogate on the nonnegative ray.",
+            "parameters": "The specified negative slope and prediction.",
+            "guarantee": "The unconditional squared identity fails on the unchanged branch.",
+            "regret": "Cumulative loss difference against a fixed comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "This is a counterexample to the unqualified reading."
+          }
+        },
+        {
+          "label": "Fourth surrogate · Corrected identity",
+          "pages": "printed 197 / PDF 209",
+          "pdf_page": 209,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=209",
+          "math": "\\|b\\|^2=\\|g\\|^2-\\max(0,\\langle g,e\\rangle)^2",
+          "fallback": "The squared directional component is removed only on the strictly positive branch.",
+          "plain": "The squared directional component is removed only on the strictly positive branch.",
+          "relationship": "Expand the corrected vector using a unit direction whenever the correction is active.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The base prediction is real. The played point and comparator belong to the nonnegative ray.",
+            "assumptions": "Real inner product space.",
+            "parameters": "All vectors and displacements.",
+            "guarantee": "The squared directional component is removed only on the strictly positive branch.",
+            "regret": "Cumulative loss difference against a fixed comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "This separate repair implies the norm bound even at zero displacement."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A test for the squared identity",
+        "intro": "The displayed equality in Remark 12.6 subtracts a squared directional component. Test its unconditional reading with loss minus the played point.",
+        "steps": [
+          {
+            "title": "Take a negative prediction",
+            "detail": "The point moves one unit to the right and the slope is negative.",
+            "math": "z=g=-1,\\quad P=0,\\quad\\delta=1",
+            "fallback": "The denominator is nonzero."
+          },
+          {
+            "title": "Read the branch",
+            "detail": "Moving right reduces this loss. The fourth surrogate keeps the slope.",
+            "math": "g\\delta=-1,\\quad s^2=1",
+            "fallback": "The squared norm stays one."
+          },
+          {
+            "title": "Compare the values",
+            "detail": "Unconditional subtraction gives a different number.",
+            "math": "g^2-(g\\delta/|\\delta|)^2=0",
+            "fallback": "Only the positive correction branch subtracts a component."
+          }
+        ],
+        "takeaway": "The equality needs a branch condition. The norm bound and regret comparison both survive.",
+        "boundary": "This witness concerns the fourth surrogate. It leaves the positive correction branch intact."
+      },
+      "proof_bridge": {
+        "title": "From one comparison to the whole run",
+        "summary": "Use the projection inequality only for a nonnegative comparator u.",
+        "steps": [
+          {
+            "title": "Split by the sign",
+            "detail": "For feasible z the two products agree. For negative z and nonpositive slope the base product increases. For negative z and positive slope the base product becomes zero.",
+            "math": "g(P-u)\\le s(z-u)",
+            "fallback": "The nonnegative comparator makes the last case work."
+          },
+          {
+            "title": "Use a supporting line",
+            "detail": "Bound the loss difference by the linear comparison and sum over rounds.",
+            "math": "f(P)-f(u)\\le g(P-u)",
+            "fallback": "Only supports at the plays against feasible points are needed."
+          },
+          {
+            "title": "Check the vector correction",
+            "detail": "For positive inner product with the displacement, remove the component along its unit direction. Otherwise keep g.",
+            "math": "b=g-\\langle g,e\\rangle e\\quad(\\langle g,\\delta\\rangle>0)",
+            "fallback": "Pythagoras gives the corrected squared identity."
+          }
+        ],
+        "boundary": "The last step is an algebraic repair for the fourth surrogate. It does not show that an arbitrary displacement is a projection."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Four projection surrogates",
+          "pages": "printed p. 196 / PDF p. 208",
+          "pdf_page": 208,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=208"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Euclidean norm comparison",
+          "pages": "printed p. 197 / PDF p. 209",
+          "pdf_page": 209,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=209"
+        }
+      ]
+    },
+    {
+      "slug": "online-sleeping-reduction",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Algorithm 12.2, Theorem 12.13, Remarks 12.14–15 and Problem 12.3",
+        "pages": "printed p. 202 / PDF p. 214",
+        "pdf_page": 214,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=214"
+      },
+      "notation": [
+        {
+          "term": "a, z",
+          "meaning": "Current confidences and the nonnegative proposal based on past feedback."
+        },
+        {
+          "term": "p, q",
+          "meaning": "Played distribution and a fallback distribution supported on active coordinates."
+        },
+        {
+          "term": "g, μ",
+          "meaning": "Loss vector and average loss under p."
+        },
+        {
+          "term": "y, u",
+          "meaning": "Feedback to the base learner and comparator weights."
+        }
+      ],
+      "algorithm": {
+        "title": "Predict before seeing the losses",
+        "kind": "Sleeping expert advice",
+        "steps": [
+          {
+            "title": "Request a proposal",
+            "detail": "Give the base algorithm only its earlier feedback. Then read which experts are available.",
+            "math": "S=\\sum_i a_i z_i",
+            "fallback": "S measures the available weight."
+          },
+          {
+            "title": "Distribute the weight",
+            "detail": "For positive mass, normalize the masked proposal. Otherwise use the fallback, for example uniform on the active set.",
+            "math": "p_i=\\begin{cases}a_i z_i/S&S>0\\\\q_i&S=0\\end{cases}",
+            "fallback": "Sleeping experts receive zero probability."
+          },
+          {
+            "title": "Center the losses",
+            "detail": "After playing, measure the average loss. Scale each difference by confidence.",
+            "math": "\\mu=g\\cdot p,\\quad y_i=a_i(g_i-\\mu)",
+            "fallback": "Only the spread among active losses matters."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineExperts.sleep_past",
+        "BanditRL.OnlineExperts.uniform_active_iff",
+        "BanditRL.OnlineExperts.sleep_range",
+        "BanditRL.OnlineExperts.sleep_equal",
+        "BanditRL.OnlineExperts.sleep_transfer",
+        "BanditRL.OnlineExperts.simplex_sleep"
+      ],
+      "source_theorems": [
+        {
+          "label": "Algorithm 12.2 · Information order",
+          "pages": "printed 202 / PDF 214",
+          "pdf_page": 214,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=214",
+          "math": "z_t=A_t(y_{<t})",
+          "fallback": "The current proposal is fixed before the current mask and losses.",
+          "plain": "The current proposal is fixed before the current mask and losses.",
+          "relationship": "Identical past feedback gives identical proposals by induction.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Finitely many experts. Each confidence lies between zero and one. At least one is positive each round.",
+            "assumptions": "A base learner indexed by strict histories.",
+            "parameters": "Any date.",
+            "guarantee": "The current proposal is fixed before the current mask and losses.",
+            "regret": "Cumulative loss difference against a fixed comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The play additionally uses the current mask and fallback."
+          }
+        },
+        {
+          "label": "When a uniform fallback exists",
+          "pages": "printed 223 / PDF 235",
+          "pdf_page": 235,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=235",
+          "math": "q_i=\\mathbf1_{\\{a_i>0\\}}/|\\{j:a_j>0\\}|",
+          "fallback": "The uniform choice is valid exactly when the positive set is nonempty.",
+          "plain": "The uniform choice is valid exactly when the positive set is nonempty.",
+          "relationship": "Count the positive coordinates to sum their equal masses.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finitely many experts. Each confidence lies between zero and one. At least one is positive each round.",
+            "assumptions": "Finite index set.",
+            "parameters": "Any real vector for the uniform equivalence.",
+            "guarantee": "The uniform choice is valid exactly when the positive set is nonempty.",
+            "regret": "Cumulative loss difference against a fixed comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "Existence of an arbitrary supported law uses nonnegative confidences."
+          }
+        },
+        {
+          "label": "Theorem 12.13 · Active spread",
+          "pages": "printed 202 / PDF 214",
+          "pdf_page": 214,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=214",
+          "math": "\\max_i|y_{t,i}|\\le R",
+          "fallback": "Every feedback coordinate is bounded by the active spread.",
+          "plain": "Every feedback coordinate is bounded by the active spread.",
+          "relationship": "Average pairwise loss differences using the played distribution.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Finitely many experts. Each confidence lies between zero and one. At least one is positive each round.",
+            "assumptions": "Active spread at most R and a supported fallback.",
+            "parameters": "Nonnegative R and confidences at most one.",
+            "guarantee": "Every feedback coordinate is bounded by the active spread.",
+            "regret": "Cumulative loss difference against a fixed comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No bound is placed on a sleeping loss."
+          }
+        },
+        {
+          "label": "The exact regret identity",
+          "pages": "printed 203 / PDF 215",
+          "pdf_page": 215,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=215",
+          "math": "R_T(u)=\\sum_{t<T}y_t\\cdot(z_t-u)",
+          "fallback": "The two regret expressions coincide for any real weight vector.",
+          "plain": "The two regret expressions coincide for any real weight vector.",
+          "relationship": "The proposal has zero loss against the centered signal.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finitely many experts. Each confidence lies between zero and one. At least one is positive each round.",
+            "assumptions": "Nonnegative base proposals and supported fallback.",
+            "parameters": "Finite horizon and fixed weights.",
+            "guarantee": "The two regret expressions coincide for any real weight vector.",
+            "regret": "Cumulative loss difference against a fixed comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The algebra extends beyond the nonnegative comparators of the source."
+          }
+        },
+        {
+          "label": "Theorem 12.13 and Problem 12.3",
+          "pages": "printed 202 / PDF 214",
+          "pdf_page": 214,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=214",
+          "math": "R_T(u)\\le B(u),\\qquad u\\ge0",
+          "fallback": "Every base bound valid for all nonnegative comparators transfers to sleeping regret.",
+          "plain": "Every base bound valid for all nonnegative comparators transfers to sleeping regret.",
+          "relationship": "Rewrite the exact identity and instantiate the bound at the same weights.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Finitely many experts. Each confidence lies between zero and one. At least one is positive each round.",
+            "assumptions": "The base guarantee holds on the actual feedback.",
+            "parameters": "Binary masks or confidences in the unit interval.",
+            "guarantee": "Every base bound valid for all nonnegative comparators transfers to sleeping regret.",
+            "regret": "Cumulative loss difference against a fixed comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Fractional confidence is the separate exercise extension."
+          }
+        },
+        {
+          "label": "Remark 12.14 · The comparator class",
+          "pages": "printed 203 / PDF 215",
+          "pdf_page": 215,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=215",
+          "math": "u\\in\\Delta\\ \\Longrightarrow\\ R_T(u)\\le B(u)",
+          "fallback": "A learner predicting distributions inherits the comparison bound on the simplex.",
+          "plain": "A learner predicting distributions inherits the comparison bound on the simplex.",
+          "relationship": "Extract coordinate nonnegativity from feasibility and reuse the regret identity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finitely many experts. Each confidence lies between zero and one. At least one is positive each round.",
+            "assumptions": "Base outputs and comparators lie on the simplex.",
+            "parameters": "Any supported fallback.",
+            "guarantee": "A learner predicting distributions inherits the comparison bound on the simplex.",
+            "regret": "Cumulative loss difference against a fixed comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "No bound for larger comparator weights follows from feasibility alone."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A comparator with total mass three",
+        "intro": "Take confidences (1, 1/2, 0), proposal (1, 2, 7) and losses (4, 0, m). The dormant expert can have any real loss m.",
+        "steps": [
+          {
+            "title": "Mask first",
+            "detail": "The second expert keeps half its weight. The third keeps none.",
+            "math": "p=(1/2,1/2,0),\\quad\\mu=2",
+            "fallback": "Only two experts contribute to the average."
+          },
+          {
+            "title": "Read the signal",
+            "detail": "The second expert receives half the centered loss.",
+            "math": "y=(2,-1,0),\\quad y\\cdot z=0",
+            "fallback": "The proposal has zero linear loss."
+          },
+          {
+            "title": "Compare to the second expert",
+            "detail": "Give the comparator three units on the second coordinate.",
+            "math": "y\\cdot(z-u)=3(1/2)(2-0)=3",
+            "fallback": "Both definitions give regret three."
+          }
+        ],
+        "takeaway": "The equality holds before any bound is applied. A bound can require a smaller comparator class.",
+        "boundary": "If all confidences vanish, no supported probability distribution exists."
+      },
+      "proof_bridge": {
+        "title": "Where does normalization disappear?",
+        "summary": "Work one round at a time. Let the active loss span be at most R.",
+        "steps": [
+          {
+            "title": "Locate the average",
+            "detail": "The played distribution has support on the active set. Its average lies between the smallest and largest active loss.",
+            "math": "|y_i|\\le R",
+            "fallback": "The inactive signal is exactly zero."
+          },
+          {
+            "title": "Cancel the proposal",
+            "detail": "For positive mass the weighted loss equals the average times S. At zero mass every masked term vanishes by nonnegativity.",
+            "math": "y\\cdot z=S\\mu-S\\mu=0",
+            "fallback": "The cancellation also holds on fallback rounds."
+          },
+          {
+            "title": "Sum the remaining terms",
+            "detail": "Expand the linear comparison and cancel the first term in every round.",
+            "math": "y\\cdot(z-u)=\\sum_i u_i a_i(\\mu-g_i)",
+            "fallback": "Sum over time and apply the base guarantee for the same u."
+          }
+        ],
+        "boundary": "A simplex guarantee only transfers to simplex comparators. Theorem 12.13 uses binary masks. Problem 12.3 extends the calculation to confidences."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Confidence weights, Problem 12.3",
+          "pages": "printed p. 205 / PDF p. 217",
+          "pdf_page": 217,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=217"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Uniform fallback in Algorithm 13.5",
+          "pages": "printed p. 223 / PDF p. 235",
+          "pdf_page": 235,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=235"
+        }
+      ]
+    },
+    {
+      "slug": "online-skipping-kt",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 13.8, scalar update and bound before Algorithm 13.5, and Problem 13.4",
+        "pages": "printed p. 222 / PDF p. 234",
+        "pdf_page": 234,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=234"
+      },
+      "notation": [
+        {
+          "term": "t, N",
+          "meaning": "Completed rounds and number of nonzero gradients among them."
+        },
+        {
+          "term": "g, h",
+          "meaning": "Original gradients and their nonzero subsequence in order."
+        },
+        {
+          "term": "ε, L",
+          "meaning": "Initial capital and bound on absolute gradients."
+        },
+        {
+          "term": "W, u",
+          "meaning": "Current wealth and a fixed real comparator."
+        }
+      ],
+      "algorithm": {
+        "title": "Run the scalar learner on a shorter history",
+        "kind": "Scalar online learning",
+        "steps": [
+          {
+            "title": "Count before playing",
+            "detail": "Each earlier nonzero gradient advances the clock once.",
+            "math": "N_t=\\sum_{j<t}\\mathbf1_{\\{g_j\\ne0\\}}",
+            "fallback": "The first prediction sees an empty history."
+          },
+          {
+            "title": "Use the shorter denominator",
+            "detail": "Divide the negative gradient sum by the scale and the next clock index. Multiply by current wealth.",
+            "math": "x_t=-\\frac{W_t\\sum_{j<t}g_j}{L(1+N_t)}",
+            "fallback": "Each skipped round leaves both factors unchanged."
+          },
+          {
+            "title": "Charge the observed loss",
+            "detail": "After observing the gradient, deduct the normalized linear loss from wealth.",
+            "math": "W_{t+1}=W_t-g_tx_t/L",
+            "fallback": "The account starts at ε."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineKT.skip_update",
+        "BanditRL.OnlineKT.skip_regret_eq",
+        "BanditRL.OnlineKT.skip_regret",
+        "BanditRL.OnlineKT.unit_domain",
+        "BanditRL.OnlineKT.unit_bound"
+      ],
+      "source_theorems": [
+        {
+          "label": "Section 13.8 · Prediction",
+          "pages": "printed 222 / PDF 234",
+          "pdf_page": 234,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=234",
+          "math": "x_T=-W_T\\sum_{t<T}g_t/((N+1)L)",
+          "fallback": "The update counts only nonzero gradients in the denominator.",
+          "plain": "The update counts only nonzero gradients in the denominator.",
+          "relationship": "The compressed sum and the payment identity give the original-time formula.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Real linear losses, positive initial wealth and positive scale. Each gradient has magnitude at most the scale.",
+            "assumptions": "Gradient history before the current play.",
+            "parameters": "Capital ε and scale L.",
+            "guarantee": "The update counts only nonzero gradients in the denominator.",
+            "regret": "Cumulative loss difference against a fixed comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The terminal index T denotes the next prediction."
+          }
+        },
+        {
+          "label": "Identical linear regrets",
+          "pages": "printed 222 / PDF 234",
+          "pdf_page": 234,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=234",
+          "math": "R_T(u)=\\sum_{j<N}h_j(K(h,j)-u)",
+          "fallback": "Deleting zero gradients preserves the entire linear comparison.",
+          "plain": "Deleting zero gradients preserves the entire linear comparison.",
+          "relationship": "Reindex the zero-preserving cost and identify the earlier predictions.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Real linear losses, positive initial wealth and positive scale. Each gradient has magnitude at most the scale.",
+            "assumptions": "Finite history.",
+            "parameters": "Any real comparator.",
+            "guarantee": "Deleting zero gradients preserves the entire linear comparison.",
+            "regret": "Cumulative loss difference against a fixed comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The comparator is fixed throughout."
+          }
+        },
+        {
+          "label": "Section 13.8 · Scalar bound",
+          "pages": "printed 222 / PDF 234",
+          "pdf_page": 234,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=234",
+          "math": "\\begin{gathered}B=\\ln(1+e|u|N/\\epsilon),\\\\R_T(u)\\le |u|L\\sqrt{2NB}+\\epsilon L.\\end{gathered}",
+          "fallback": "The bound depends on the number of nonzero gradients.",
+          "plain": "The bound depends on the number of nonzero gradients.",
+          "relationship": "Use the compressed regret equality and handle the empty run separately.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Real linear losses, positive initial wealth and positive scale. Each gradient has magnitude at most the scale.",
+            "assumptions": "Absolute gradients at most L.",
+            "parameters": "Positive ε and L. All real u.",
+            "guarantee": "The bound depends on the number of nonzero gradients.",
+            "regret": "Cumulative loss difference against a fixed comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This result is for a single scalar learner."
+          }
+        },
+        {
+          "label": "Problem 13.4 · Real domain",
+          "pages": "printed 226 / PDF 238",
+          "pdf_page": 238,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=238",
+          "math": "N=|u|=1,\\quad\\epsilon=3,\\quad\\ln(2/3)<0",
+          "fallback": "Some legal inputs make the printed radicand negative.",
+          "plain": "Some legal inputs make the printed radicand negative.",
+          "relationship": "Take one gradient of one, comparator one and initial wealth three.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Real linear losses, positive initial wealth and positive scale. Each gradient has magnitude at most the scale.",
+            "assumptions": "Unit gradient bound.",
+            "parameters": "Positive capital.",
+            "guarantee": "Some legal inputs make the printed radicand negative.",
+            "regret": "Cumulative loss difference against a fixed comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "This witnesses an undefined real square root. It makes no claim of excess regret."
+          }
+        },
+        {
+          "label": "Problem 13.4 · Qualified rate",
+          "pages": "printed 226 / PDF 238",
+          "pdf_page": 238,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=238",
+          "math": "\\begin{gathered}D=N\\ln((1+|u|N)/\\epsilon),\\\\R_T(u)\\le3(|u|\\sqrt D+\\epsilon).\\end{gathered}",
+          "fallback": "A uniform constant of three suffices on the real domain of the exercise.",
+          "plain": "A uniform constant of three suffices on the real domain of the exercise.",
+          "relationship": "Put x equal to |u|N divided by ε. For x at most two compare against zero. Otherwise use one plus e times x at most x to the fourth power.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Real linear losses, positive initial wealth and positive scale. Each gradient has magnitude at most the scale.",
+            "assumptions": "Unit scale. Either N is zero or ε is at most one plus |u|N.",
+            "parameters": "Positive capital and real comparator.",
+            "guarantee": "A uniform constant of three suffices on the real domain of the exercise.",
+            "regret": "Cumulative loss difference against a fixed comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The real domain includes zero count and the zero-log boundary."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Five rounds, two updates",
+        "intro": "Take unit capital, unit scale and gradients 0, 1, 0, −1, 0 in that order.",
+        "steps": [
+          {
+            "title": "Start at zero",
+            "detail": "Neither of the first two predictions uses a nonzero earlier gradient.",
+            "math": "x_0=x_1=0",
+            "fallback": "The positive gradient on the second round advances the clock."
+          },
+          {
+            "title": "Hold the prediction",
+            "detail": "The third gradient vanishes. The same prediction is used again on the fourth round.",
+            "math": "x_2=x_3=-1/2",
+            "fallback": "The fourth loss is one half."
+          },
+          {
+            "title": "Cancel the comparator",
+            "detail": "The gradients sum to zero. The comparator contributes nothing over the full run.",
+            "math": "N_5=2,\\quad R_5(u)=1/2",
+            "fallback": "Every real comparator gives the same regret."
+          }
+        ],
+        "takeaway": "Zeros preserve both the account and the index used to compute the next prediction.",
+        "boundary": "A round with positive activity can still have zero feedback after centering or projection."
+      },
+      "proof_bridge": {
+        "title": "Why deleting zeros preserves regret",
+        "summary": "Let h contain only the nonzero gradients up to the final date. Each earlier prefix agrees with the corresponding prefix of h.",
+        "steps": [
+          {
+            "title": "Reindex the sum",
+            "detail": "Each nonzero gradient has index equal to the number of its nonzero predecessors. A zero contributes nothing for any cost with F(j,0) equal to zero.",
+            "math": "\\sum_{j<N} F(j,h_j)=\\sum_{t<T} F(N_t,g_t)",
+            "fallback": "Use this identity for the gradient sum and for payments."
+          },
+          {
+            "title": "Keep the prediction fixed",
+            "detail": "Ordinary KT reads only the strict past. It gives the same prediction at the compressed index, even if more gradients are stored later.",
+            "math": "x_t=K(h,N_t)",
+            "fallback": "Use the same cost identity for regret."
+          },
+          {
+            "title": "Apply scalar KT",
+            "detail": "For positive N apply the scalar bound to h with horizon N. With no nonzero feedback every term is zero.",
+            "math": "N=0\\ \\Longrightarrow\\ R_T(u)=0",
+            "fallback": "The guarantee does not require knowing N in advance."
+          }
+        ],
+        "boundary": "The exercise writes the full numerator over ε. Its logarithm differs from the one in the preceding section."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Scalar KT",
+          "pages": "printed p. 213 / PDF p. 225",
+          "pdf_page": 225,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=225"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Unit-scale exercise",
+          "pages": "printed p. 226 / PDF p. 238",
+          "pdf_page": 238,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=238"
+        }
+      ]
     }
   ]
 }

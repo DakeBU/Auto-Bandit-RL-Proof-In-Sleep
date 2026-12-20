@@ -1,0 +1,56 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Example 12.9, the fourth surrogate of Theorem 12.5 and Remark 12.6, printed p. 198 / PDF p. 210",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=210"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "The feasible set is the nonnegative ray with Euclidean projection. The fourth surrogate uses a distance subgradient of minus one to the left and zero otherwise.",
+    "Real loss values with a supporting slope at the played point against every feasible comparator."
+  ],
+  "representation": [
+    "Pathwise comparison using the supplied supporting inequalities. No online update is imposed.",
+    "Refute the unconditional reading of the squared equality only for the fourth surrogate on the ray. The squared component on the nonpositive branch must be retained.",
+    "A separate real inner product space identity uses the displacement from prediction to play and the negative unit direction. It assumes no projection representation of an arbitrary displacement."
+  ],
+  "signatures": {
+    "BanditRL.OnlineExperts.ray_project": {
+      "header": "theorem ray_project (z : ℝ) : project rayDomain z = max z 0",
+      "sha256": "45da7c9137833205240a641c61c139930e2a4ba25923daac787e200eab41fc0d"
+    },
+    "BanditRL.OnlineExperts.ray_support": {
+      "header": "theorem ray_support (z x : ℝ) :\n    rayGap z + rayNormal z * (x-z) ≤ rayGap x",
+      "sha256": "bd0a47cb7b6ef4bc6011930756844ab4edb8123f27853a20a0a24e783706c97e"
+    },
+    "BanditRL.OnlineExperts.ray_adjusted": {
+      "header": "theorem ray_adjusted (z g x : ℝ) : adjusted z g x = raySlope z g * x",
+      "sha256": "7e54f3c2d8395d40af95815b7de272d44af2c4ff8411c410bc01ddff2b76b177"
+    },
+    "BanditRL.OnlineExperts.ray_regret": {
+      "header": "theorem ray_regret (T : ℕ) (z g : ℕ → ℝ) (f : ℕ → ℝ → ℝ)\n    (h : ∀ t < T, ∀ v : ℝ, 0 ≤ v → f t (max (z t) 0) + g t * (v - max (z t) 0) ≤ f t v)\n    (u : ℝ) (hu : 0 ≤ u) : comparatorRegret f (fun t => max (z t) 0) u T ≤\n      comparatorRegret (fun t x => raySlope (z t) (g t) * x) z u T",
+      "sha256": "971eb8a4c38c015a6639b1e2baa2bfb5c0dace06ac63dda704dbfbfd96943f02"
+    },
+    "BanditRL.OnlineExperts.raw_refuted": {
+      "header": "theorem raw_refuted :\n  let z : ℝ := -1\n  let g : ℝ := -1\n  let δ := project rayDomain z - z\n  δ = 1 ∧ raySlope z g = g ∧ (raySlope z g)^2 = 1 ∧\n    g^2 - (g * (δ / |δ|))^2 = 0 ∧ ¬ rawSquare",
+      "sha256": "c8530b751d8209dd91c84a33d2cef02aed55b0cab0e3d6dcb0a5de5660efbed6"
+    },
+    "BanditRL.OnlineExperts.branch_result": {
+      "header": "theorem branch_result :\n  ∀ g δ : E,\n    (∀ w : E, inner ℝ (branchVector g δ) w =\n      inner ℝ g w + if inner ℝ g δ ≤ 0 then 0\n        else inner ℝ g (forwardUnit δ) * inner ℝ (-forwardUnit δ) w) ∧\n    ‖branchVector g δ‖ ^ 2 =\n      ‖g‖ ^ 2 - (if inner ℝ g δ ≤ 0 then 0 else (inner ℝ g (forwardUnit δ)) ^ 2) ∧\n    ‖branchVector g δ‖ ≤ ‖g‖",
+      "sha256": "b84189f9d416d8a26552861faee6dad900648d42dc1d186833e1fc40910e9f71"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineRayReduction.lean": "c664216e227582dbf810faae2c1323b537133a074eebf887d8e516c15cfe83f1"
+  },
+  "blind_packet_sha256": "d56b0a4a999529d4137141d401566b3735c59a918b1d127e56ec2ccb57ad914d",
+  "packet_digests": [
+    "d56b0a4a999529d4137141d401566b3735c59a918b1d127e56ec2ccb57ad914d",
+    "506b8f3a894c8ed4ca44f86c7ac02f9d3a860c7cbad544233326688fcc9fe503",
+    "1fad23e54d5a58d47dc838b451980cc832af9446beb3baa91280afe65edb0334"
+  ],
+  "reviewed_statement": "def rayTarget : Prop :=\n  (∀ z : ℝ, project rayDomain z = max z 0 ∧\n    (∀ x : ℝ, rayGap z + rayNormal z * (x - z) ≤ rayGap x) ∧\n    (∀ g x : ℝ, adjusted z g x = raySlope z g * x) ∧\n    (∀ g : ℝ, |raySlope z g| ≤ |g| ∧ (raySlope z g ≠ 0 → g ≠ 0)) ∧\n    ∀ g u : ℝ, 0 ≤ u → g * (max z 0 - u) ≤ raySlope z g * (z - u)) ∧\n  ∀ (T : ℕ) (z g : ℕ → ℝ) (f : ℕ → ℝ → ℝ),\n    (∀ t < T, ∀ v : ℝ, 0 ≤ v → f t (max (z t) 0) + g t * (v - max (z t) 0) ≤ f t v) →\n    ∀ u : ℝ, 0 ≤ u → comparatorRegret f (fun t => max (z t) 0) u T ≤\n      comparatorRegret (fun t x => raySlope (z t) (g t) * x) z u T\n\ndef rawTest : Prop :=\n  let z : ℝ := -1\n  let g : ℝ := -1\n  let δ := project rayDomain z - z\n  δ = 1 ∧ raySlope z g = g ∧ (raySlope z g)^2 = 1 ∧\n    g^2 - (g * (δ / |δ|))^2 = 0 ∧ ¬ rawSquare\n\ndef branchTarget (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E] : Prop :=\n  ∀ g δ : E,\n    (∀ w : E, inner ℝ (branchVector g δ) w =\n      inner ℝ g w + if inner ℝ g δ ≤ 0 then 0\n        else inner ℝ g (forwardUnit δ) * inner ℝ (-forwardUnit δ) w) ∧\n    ‖branchVector g δ‖ ^ 2 =\n      ‖g‖ ^ 2 - (if inner ℝ g δ ≤ 0 then 0 else (inner ℝ g (forwardUnit δ)) ^ 2) ∧\n    ‖branchVector g δ‖ ≤ ‖g‖",
+  "correspondence": "Reconstruct the sealed conjunctions with the exported declarations. The counterexample and branch repair are separately reconstructed when present."
+}

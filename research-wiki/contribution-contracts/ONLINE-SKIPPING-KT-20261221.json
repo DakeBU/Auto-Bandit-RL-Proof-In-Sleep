@@ -1,0 +1,188 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-SKIPPING-KT-20261221",
+  "route": "online-learning/chapter-13/nonzero-feedback",
+  "frontier_cell": "online-skipping-kt",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 13.8, scalar update and bound before Algorithm 13.5, and Problem 13.4, printed p. 222 / PDF p. 234",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=234"
+  },
+  "target": "Prove the scalar guarantee in nonzero time and the unit-scale exercise bound wherever its square root is real.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineSkippingKT.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineKT.skip_update",
+    "BanditRL.OnlineKT.skip_regret_eq",
+    "BanditRL.OnlineKT.skip_regret",
+    "BanditRL.OnlineKT.unit_domain",
+    "BanditRL.OnlineKT.unit_bound"
+  ],
+  "source_assumptions": [
+    "Scalar linear losses with absolute gradients bounded by a positive scale and positive starting wealth. Any real comparator.",
+    "Problem 13.4 uses unit scale."
+  ],
+  "representation": [
+    "The clock counts nonzero gradients strictly before the play. Zero-based time allows empty histories. The regret estimate requires positive capital and scale.",
+    "The exercise puts one inside the numerator of the log ratio. For positive count impose initial capital at most one plus the absolute comparator times the count. Zero count is allowed.",
+    "The real-domain condition is explicit. The proof supplies a uniform factor of three on that domain. The separate negative radicand example is independent of the bound."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "OnlineKTOCO, OnlineKTCoordinate, OnlineKTWealthBasic, finite reindexing and logarithm monotonicity."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineKT.ktPredict",
+      "BanditRL.OnlineKT.ktPredict_past",
+      "BanditRL.OnlineKT.ktPredict_update",
+      "BanditRL.OnlineKT.ktPredict_regret",
+      "BanditRL.OnlineKT.ktWealth_linear"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineKT.ticks",
+      "BanditRL.OnlineKT.tape",
+      "BanditRL.OnlineKT.tape_sum",
+      "BanditRL.OnlineKT.skipPlay",
+      "BanditRL.OnlineKT.skip_sync",
+      "BanditRL.OnlineKT.skip_regret"
+    ],
+    "known_consumers": [
+      "BanditRL.OnlineKT.unit_small",
+      "BanditRL.OnlineKT.unit_bound",
+      "Tests.SkipCanary.idle"
+    ],
+    "planned_consumers": [
+      "Each coordinate in the sleeping expert learner uses its own nonzero clock."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Feed the compressed tape to the existing KT prediction function and transport only costs that vanish on zero gradients."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-skipping-kt",
+    "blind_decoder": "Independent neutral_b recovered strict prefixes, scale and timing, zero-count case, the scalar estimate, the exercise denominator and the real-domain condition. Packet SHA256 values 8e3156095075c800163ec16b827a766f54e294c0176e321ce59eea58e0075b4c, f4e9a5b85f9a2e90f5560cc99b257b95b877a45a51db39991d50c53e33a1e04a",
+    "source_reviewer": "Independent source_review checked the exact printed formulas on pages 222 and 226. The negative radicand example and the proposed domain-qualified factor three were reviewed separately.",
+    "remaining_semantic_delta": "The clock counts nonzero gradients strictly before the play. Zero-based time allows empty histories. The regret estimate requires positive capital and scale. The exercise puts one inside the numerator of the log ratio. For positive count impose initial capital at most one plus the absolute comparator times the count. Zero count is allowed. The real-domain condition is explicit. The proof supplies a uniform factor of three on that domain. The separate negative radicand example is independent of the bound."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "Finite reindexing preserves the existing prediction and regret definitions.",
+    "focus_targets": [
+      "BanditRL.OnlineKT.skip_update",
+      "BanditRL.OnlineKT.skip_regret_eq",
+      "BanditRL.OnlineKT.skip_regret",
+      "BanditRL.OnlineKT.unit_domain",
+      "BanditRL.OnlineKT.unit_bound"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Which rounds count for KT?",
+    "banditrlwiki": "no-change-with-reason: finite Bandit model unaffected.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The exercise has no real square root at some permitted inputs. The conditional result makes no claim of excess regret there. No full sleeping KT bound here.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineSkippingKT",
+      "python -B -m unittest tools.test_book_registry",
+      "Five gradients with two nonzero updates give regret one half for every comparator. The empty history has zero regret."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineSkippingKT.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-skipping-kt:8e3156095075c800163ec16b827a766f54e294c0176e321ce59eea58e0075b4c",
+        "online-skipping-kt:f4e9a5b85f9a2e90f5560cc99b257b95b877a45a51db39991d50c53e33a1e04a"
+      ],
+      "expected_information_gain": "Prove the scalar guarantee in nonzero time and the unit-scale exercise bound wherever its square root is real.",
+      "shared_verified_context_digest": "8e3156095075c800163ec16b827a766f54e294c0176e321ce59eea58e0075b4c"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Append only nonzero observations to the used prefix.",
+      "selection_reason": "Feed the compressed tape to the existing KT prediction function and transport only costs that vanish on zero gradients."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 5,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Section 13.8 scalar strategy",
+        "Problem 13.4 domain",
+        "Problem 13.4 conditional rate"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineKT.skip_update",
+        "BanditRL.OnlineKT.skip_regret_eq",
+        "BanditRL.OnlineKT.skip_regret",
+        "BanditRL.OnlineKT.unit_domain",
+        "BanditRL.OnlineKT.unit_bound"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}
