@@ -1,0 +1,186 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-STAGE-SUFFIX-20261221",
+  "route": "reinforcement-learning/chapter-1/finite-policy-improvement",
+  "frontier_cell": "rl-stage-suffix",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 1.3.3, the comparison before equation (1.8), printed p. 15 / PDF p. 27",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=27"
+  },
+  "target": "Characterize greedy choices on every final segment and prove the value guarantee after simultaneous improvements.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/StageSuffix.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.StageControl.tail_exact",
+    "BanditRLProof.StageControl.self_iff",
+    "BanditRLProof.StageControl.sweep_tail",
+    "BanditRLProof.StageControl.finite_self"
+  ],
+  "source_assumptions": [
+    "Known finite horizon, measurable rewards in [0,1] and transition probability kernels, nonempty actions.",
+    "Page 15 specifies backward induction and a greedy policy with arbitrary ties. It does not specify the policy iteration schedule."
+  ],
+  "representation": [
+    "Use measurable deterministic decision rules. The equivalence refers to greediness against an evaluated continuation over the final k dates. It applies at every fixed history.",
+    "The simultaneous result is a supplementary theorem for a supplied sequence. Optimality against all randomized history rules uses measurable value envelopes.",
+    "The finite-action case supplies a measurable self-greedy policy. General existence and stabilization are not claimed."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "StageDates, StagePolicyBounds, StageOptimality, StageSelection, deterministic integrals, supremum over a range."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.StageControl.dated",
+      "BanditRLProof.StageControl.atStage",
+      "BanditRLProof.StageControl.runQ_step",
+      "BanditRLProof.StageControl.policy_bounds",
+      "BanditRLProof.StageControl.switch_seed",
+      "BanditRLProof.StageControl.finite_dates",
+      "BanditRLProof.StageControl.greedy_dates"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.StageControl.greedyTail",
+      "BanditRLProof.StageControl.topTail",
+      "BanditRLProof.StageControl.tailTables",
+      "BanditRLProof.StageControl.dated_value",
+      "BanditRLProof.StageControl.tail_exact",
+      "BanditRLProof.StageControl.self_iff"
+    ],
+    "known_consumers": [
+      "BanditRLProof.StageControl.sweep_tail",
+      "BanditRLProof.StageControl.finite_self",
+      "Tests.SuffixCanary.delayed_choice"
+    ],
+    "planned_consumers": [
+      "Evaluate finite-horizon planning methods with explicitly specified update schedules."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Keep the existing measurable control model. Compare the measured return after each forced pair to the calendar-indexed Bellman table."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-stage-suffix",
+    "blind_decoder": "Independent neutral_b recovered suffix lengths, the extra forced date, equivalence on every past and the conditional synchronous convergence statement. Packet SHA256 values b0ef32a4fe325c7173fc594893ce67a88405669743cfb9bacd6426f56df03b32",
+    "source_reviewer": "Independent rl_source accepted the backward-scan interpretation and the separate synchronous result. The source leaves the policy update schedule unspecified.",
+    "remaining_semantic_delta": "Use measurable deterministic decision rules. The equivalence refers to greediness against an evaluated continuation over the final k dates. It applies at every fixed history. The simultaneous result is a supplementary theorem for a supplied sequence. Optimality against all randomized history rules uses measurable value envelopes. The finite-action case supplies a measurable self-greedy policy. General existence and stabilization are not claimed."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The comparison concerns two update orders for one fixed model.",
+    "focus_targets": [
+      "BanditRLProof.StageControl.tail_exact",
+      "BanditRLProof.StageControl.self_iff",
+      "BanditRLProof.StageControl.sweep_tail",
+      "BanditRLProof.StageControl.finite_self"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: When do two greedy updates agree?",
+    "banditrlwiki": "no-change-with-reason: finite Bandit model unaffected.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "No assertion that a simultaneous sweep equals a backward pass or that policies stabilize. Exact choices can differ at ties.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.StageSuffix",
+      "python -B -m unittest tools.test_book_registry",
+      "Two stages require a second simultaneous improvement to change the initial value from one quarter to one."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/StageSuffix.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-stage-suffix:b0ef32a4fe325c7173fc594893ce67a88405669743cfb9bacd6426f56df03b32"
+      ],
+      "expected_information_gain": "Characterize greedy choices on every final segment and prove the value guarantee after simultaneous improvements.",
+      "shared_verified_context_digest": "b0ef32a4fe325c7173fc594893ce67a88405669743cfb9bacd6426f56df03b32"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Integrate the deterministic point mass.",
+      "selection_reason": "Keep the existing measurable control model. Compare the measured return after each forced pair to the calendar-indexed Bellman table."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 4,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Section 1.3.3 before (1.8)",
+        "Backward reading of policy improvement",
+        "Separate simultaneous update theorem"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.StageControl.tail_exact",
+        "BanditRLProof.StageControl.self_iff",
+        "BanditRLProof.StageControl.sweep_tail",
+        "BanditRLProof.StageControl.finite_self"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

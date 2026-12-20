@@ -1,0 +1,46 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 1.3.3, the comparison before equation (1.8), printed p. 15 / PDF p. 27",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=27"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Known finite horizon, measurable rewards in [0,1] and transition probability kernels, nonempty actions.",
+    "Page 15 specifies backward induction and a greedy policy with arbitrary ties. It does not specify the policy iteration schedule."
+  ],
+  "representation": [
+    "Use measurable deterministic decision rules. The equivalence refers to greediness against an evaluated continuation over the final k dates. It applies at every fixed history.",
+    "The simultaneous result is a supplementary theorem for a supplied sequence. Optimality against all randomized history rules uses measurable value envelopes.",
+    "The finite-action case supplies a measurable self-greedy policy. General existence and stabilization are not claimed."
+  ],
+  "signatures": {
+    "BanditRLProof.StageControl.tail_exact": {
+      "header": "theorem tail_exact [Nonempty A] (k : ℕ)\n    (f : ℕ → S → A) (hf : ∀ h, Measurable (f h))\n    (hg : greedyTail M H k f hf f ∨ topTail M H k f) :\n    tailTables M H k f hf",
+      "sha256": "e280965419d0d01a0a457932e7da64d4df811ea3654516deabeb4d9cb602dbcc"
+    },
+    "BanditRLProof.StageControl.self_iff": {
+      "header": "theorem self_iff [Nonempty A] (k : ℕ) (f : ℕ → S → A) (hf : ∀ h, Measurable (f h)) :\n    greedyTail M H k f hf f ↔ topTail M H k f",
+      "sha256": "2b763ea330b89f4ae741d4fbc6b75f4c56915a152d6d523892b5f4c8135fc74a"
+    },
+    "BanditRLProof.StageControl.sweep_tail": {
+      "header": "theorem sweep_tail [Nonempty A] (hH : 0 < H)\n    (f : ℕ → ℕ → S → A) (hf : ∀ j h, Measurable (f j h))\n    (hg : ∀ j, greedyTail M H H (f j) (hf j) (f (j+1))) :\n    (∀ j, topTail M H j (f j) ∧ tailTables M H j (f j) (hf j)) ∧\n      ((∀ h ≤ H, Measurable (envelope (atStage M H h))) →\n        ∀ j ≥ H, achieves M H (f j) (hf j))",
+      "sha256": "f669c8a8c374278c4aa6fea6e26be78c171757c76ed01e90409a2cbd38d0446f"
+    },
+    "BanditRLProof.StageControl.finite_self": {
+      "header": "theorem finite_self [Nonempty A] [Finite A] (hH : 0 < H) :\n    (∃ (f : ℕ → S → A) (hf : ∀ h, Measurable (f h)), greedyTail M H H f hf f) ∧\n    ∀ (f : ℕ → S → A) (hf : ∀ h, Measurable (f h)),\n      greedyTail M H H f hf f → achieves M H f hf",
+      "sha256": "f38a74a4292b7cca5f634809b68a1d89dbf42dd82c133704749338ecab883b03"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/StageSuffix.lean": "3640e555e28c4f74a3c9766359e4cc720adcda82560d0afa9b1101aff742be1c"
+  },
+  "blind_packet_sha256": "b0ef32a4fe325c7173fc594893ce67a88405669743cfb9bacd6426f56df03b32",
+  "packet_digests": [
+    "b0ef32a4fe325c7173fc594893ce67a88405669743cfb9bacd6426f56df03b32"
+  ],
+  "reviewed_statement": "def suffixTarget : Prop :=\n  Nonempty A → 0 < H →\n    (∀ k (f : ℕ → S → A) (hf : ∀ h, Measurable (f h)),\n      (greedyTail M H k f hf f ↔ topTail M H k f) ∧\n      (topTail M H k f → tailTables M H k f hf)) ∧\n    (∀ (f : ℕ → ℕ → S → A) (hf : ∀ j h, Measurable (f j h)),\n      (∀ j, greedyTail M H H (f j) (hf j) (f (j+1))) →\n      (∀ j, topTail M H j (f j) ∧ tailTables M H j (f j) (hf j)) ∧\n      ((∀ h ≤ H, Measurable (envelope (atStage M H h))) →\n        ∀ j ≥ H, achieves M H (f j) (hf j))) ∧\n    (Finite A →\n      (∃ (f : ℕ → S → A) (hf : ∀ h, Measurable (f h)), greedyTail M H H f hf f) ∧\n      ∀ (f : ℕ → S → A) (hf : ∀ h, Measurable (f h)),\n        greedyTail M H H f hf f → achieves M H f hf)",
+  "correspondence": "Reconstruct the sealed conjunctions with the exported declarations. The square-root implication, when present, is exported separately with the same capital equality."
+}

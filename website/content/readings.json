@@ -14681,6 +14681,719 @@
           "url": "https://arxiv.org/pdf/1912.13213v10#page=231"
         }
       ]
+    },
+    {
+      "slug": "rl-stage-suffix",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section 1.3.3, the comparison before equation (1.8)",
+        "pages": "printed p. 15 / PDF p. 27",
+        "pdf_page": 27,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=27"
+      },
+      "notation": [
+        {
+          "term": "H, h",
+          "meaning": "The horizon and a calendar date. The last decision is at H−1."
+        },
+        {
+          "term": "f, p",
+          "meaning": "A measurable deterministic policy and an arbitrary history before the current date."
+        },
+        {
+          "term": "Q, V",
+          "meaning": "Bellman values for a forced initial pair and for a free initial action. A superscript f means subsequent actions follow f."
+        },
+        {
+          "term": "k, j",
+          "meaning": "Number of final dates under study and number of completed simultaneous sweeps."
+        }
+      ],
+      "algorithm": {
+        "title": "Decide which continuation to evaluate",
+        "kind": "Finite-horizon planning",
+        "steps": [
+          {
+            "title": "Start at the end",
+            "detail": "No future rewards remain at the terminal date. The last forced action therefore yields its immediate reward under every policy.",
+            "math": "Q^f_{H-1}=Q_{H-1}=r_{H-1}",
+            "fallback": "The last action may still need improvement."
+          },
+          {
+            "title": "Scan backwards",
+            "detail": "Choose a maximizing action using the values of the continuation just computed. Break ties measurably.",
+            "math": "f_h(s)\\in\\arg\\max_a Q_h(s,a)",
+            "fallback": "The new continuation is available immediately."
+          },
+          {
+            "title": "Alternatively update all dates together",
+            "detail": "Evaluate the old policy first. Use that same evaluation to choose every new action.",
+            "math": "f_{j+1,h}(s)\\in\\arg\\max_a Q^{f_j}_h(p,s,a)",
+            "fallback": "Each sweep can use its new choices only on the next evaluation."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.StageControl.tail_exact",
+        "BanditRLProof.StageControl.self_iff",
+        "BanditRLProof.StageControl.sweep_tail",
+        "BanditRLProof.StageControl.finite_self"
+      ],
+      "source_theorems": [
+        {
+          "label": "One extra forced date",
+          "pages": "printed 15 / PDF 27",
+          "pdf_page": 27,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=27",
+          "math": "\\begin{gathered}H-h\\le k\\Rightarrow V_h^f=V_h,\\\\H-h\\le k+1\\Rightarrow Q_h^f=Q_h.\\end{gathered}",
+          "fallback": "Under either greedy condition the state values agree on the last k dates and forced values extend one date further.",
+          "plain": "Under either greedy condition the state values agree on the last k dates and forced values extend one date further.",
+          "relationship": "Induct over the number of remaining steps.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Positive finite horizon, nonempty actions, measurable rewards in [0,1] and stage-dependent transition probability kernels.",
+            "assumptions": "A measurable rule satisfying either greedy condition.",
+            "parameters": "Any nonnegative k.",
+            "guarantee": "Under either greedy condition the state values agree on the last k dates and forced values extend one date further.",
+            "evaluation": "Expected remaining reward after a specified history."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "These equations hold at every fixed history."
+          }
+        },
+        {
+          "label": "Two descriptions of backward greediness",
+          "pages": "printed 15 / PDF 27",
+          "pdf_page": 27,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=27",
+          "math": "G_k(f,f)\\iff B_k(f)",
+          "fallback": "Being greedy for the evaluated continuation and for the Bellman table are equivalent on the same final dates.",
+          "plain": "Being greedy for the evaluated continuation and for the Bellman table are equivalent on the same final dates.",
+          "relationship": "Substitute the forced values from the preceding comparison in each direction.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Positive finite horizon, nonempty actions, measurable rewards in [0,1] and stage-dependent transition probability kernels.",
+            "assumptions": "A given measurable deterministic rule.",
+            "parameters": "All states, histories and final segment lengths.",
+            "guarantee": "Being greedy for the evaluated continuation and for the Bellman table are equivalent on the same final dates.",
+            "evaluation": "Expected remaining reward after a specified history."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "A precise interpretation of the informal comparison before (1.8)."
+          }
+        },
+        {
+          "label": "Simultaneous improvement",
+          "pages": "printed 15 / PDF 27",
+          "pdf_page": 27,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=27",
+          "math": "j\\ge H\\Rightarrow V^{f_j}=V^\\star",
+          "fallback": "After j simultaneous improvements the last j decisions are Bellman greedy. After H, every subsequent policy is optimal with measurable envelopes.",
+          "plain": "After j simultaneous improvements the last j decisions are Bellman greedy. After H, every subsequent policy is optimal with measurable envelopes.",
+          "relationship": "Use the extra forced date in each induction step.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Positive finite horizon, nonempty actions, measurable rewards in [0,1] and stage-dependent transition probability kernels.",
+            "assumptions": "Each new policy maximizes the old forced values. Optimality uses measurable Bellman envelopes.",
+            "parameters": "Any number of sweeps and any measurable tie choices.",
+            "guarantee": "After j simultaneous improvements the last j decisions are Bellman greedy. After H, every subsequent policy is optimal with measurable envelopes.",
+            "evaluation": "Expected remaining reward after a specified history."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The update sequence is supplied. The conclusion also covers forced starts."
+          }
+        },
+        {
+          "label": "Existence with finite actions",
+          "pages": "printed 15 / PDF 27",
+          "pdf_page": 27,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=27",
+          "math": "\\exists f\\ G_H(f,f)",
+          "fallback": "A measurable rule greedy for its own continuation exists. Every such rule attains optimal values throughout.",
+          "plain": "A measurable rule greedy for its own continuation exists. Every such rule attains optimal values throughout.",
+          "relationship": "Transfer existence and optimality from the dated Bellman selector.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Positive finite horizon, nonempty actions, measurable rewards in [0,1] and stage-dependent transition probability kernels.",
+            "assumptions": "Finite nonempty actions.",
+            "parameters": "Positive horizon and all starts.",
+            "guarantee": "A measurable rule greedy for its own continuation exists. Every such rule attains optimal values throughout.",
+            "evaluation": "Expected remaining reward after a specified history."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "Finite actions suffice even when the state space is infinite."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A delayed payoff",
+        "intro": "Two actions, zero and one, lead to the corresponding next state. Action zero pays a quarter immediately. Action one pays nothing now. At the last date the only positive reward is one for taking action one in state one.",
+        "steps": [
+          {
+            "title": "Start with two zeros",
+            "detail": "The old policy misses the final reward, so its first decision prefers the immediate quarter.",
+            "math": "Q^{f_0}_0(s,0)=1/4,\\quad Q^{f_0}_0(s,1)=0",
+            "fallback": "Start from either state."
+          },
+          {
+            "title": "Make one simultaneous improvement",
+            "detail": "Choose one at the last date, including in the tie at state zero. The first action stays zero.",
+            "math": "f_1=(0,1),\\qquad V^{f_1}_0=1/4",
+            "fallback": "The new last action was unavailable during the old evaluation."
+          },
+          {
+            "title": "Evaluate again",
+            "detail": "Choosing one first now reaches the rewarding state. Backward induction would already have used the new last decision.",
+            "math": "f_2=(1,1),\\qquad V^{f_2}_0=1",
+            "fallback": "The two schedules agree on the optimal value after the second sweep."
+          }
+        ],
+        "takeaway": "A backward scan and a simultaneous sweep differ in when a new decision can influence earlier dates.",
+        "boundary": "The book gives the backward recursion. The simultaneous schedule and the example are additional results."
+      },
+      "proof_bridge": {
+        "title": "A forced action moves the boundary back one date",
+        "summary": "Write G for greediness against the policy’s own continuation and B for greediness against the Bellman table, each over the last k dates.",
+        "steps": [
+          {
+            "title": "Compare forced pairs",
+            "detail": "Equal next-state values give identical integrals after every fixed history and action.",
+            "math": "V^f_{h+1}=V_{h+1}\\ \\Longrightarrow\\ Q^f_h=Q_h",
+            "fallback": "Fixing the current action removes the need for it to be greedy."
+          },
+          {
+            "title": "Compare the maxima",
+            "detail": "Under either greedy condition the chosen action realizes the same maximum. Deterministic policy evaluation integrates a point mass.",
+            "math": "Q^f_h(p,s,f_h(s))=V_h(s)",
+            "fallback": "Induction from the terminal date gives the equivalence."
+          },
+          {
+            "title": "Propagate through a simultaneous sweep",
+            "detail": "After j sweeps, the forced tables agree for the last j+1 dates. The next maximization therefore gets all those dates right.",
+            "math": "B_j(f_j)\\ \\Longrightarrow\\ B_{j+1}(f_{j+1})",
+            "fallback": "With measurable envelopes the earlier optimality result now compares against all history-dependent randomized policies."
+          }
+        ],
+        "boundary": "Equal greedy conditions allow different actions at ties. No policy stabilization or lower bound of H sweeps is asserted."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Stage-dependent kernels and rewards",
+          "pages": "printed p. 9 / PDF p. 21",
+          "pdf_page": 21,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=21"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Finite-horizon optimality",
+          "pages": "printed p. 10 / PDF p. 22",
+          "pdf_page": 22,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=22"
+        }
+      ]
+    },
+    {
+      "slug": "online-paced-betting",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 13.7, equations (13.8) and (13.9)",
+        "pages": "printed p. 221 / PDF p. 233",
+        "pdf_page": 233,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=233"
+      },
+      "notation": [
+        {
+          "term": "t, T",
+          "meaning": "Completed rounds and the announced positive horizon."
+        },
+        {
+          "term": "a, C",
+          "meaning": "A positive shift and the cumulative sum of previous coins."
+        },
+        {
+          "term": "β, W",
+          "meaning": "Fraction of wealth staked and current wealth."
+        },
+        {
+          "term": "π, u, D",
+          "meaning": "Prior, comparison distribution and KL divergence of u from π."
+        }
+      ],
+      "algorithm": {
+        "title": "Bet a smaller share early on",
+        "kind": "Expert advice",
+        "steps": [
+          {
+            "title": "Choose the shift",
+            "detail": "Any positive shift gives a wealth estimate. For the expert guarantee use a quarter of the announced horizon.",
+            "math": "a=T/4",
+            "fallback": "The shift is fixed before the first prediction."
+          },
+          {
+            "title": "Minimize the quadratic",
+            "detail": "The previous coins sum to C. Minimize the quadratic with coefficient t+1+a and linear term −C. Its minimizer is feasible.",
+            "math": "\\beta_t=\\frac{C_t}{2(t+1+a)}",
+            "fallback": "The fraction is between minus one half and one half."
+          },
+          {
+            "title": "Update after observing the coin",
+            "detail": "Stake the fraction times current wealth. A coin of either sign can change the balance.",
+            "math": "W_{t+1}=W_t(1+c_t\\beta_t)",
+            "fallback": "Every multiplier is at least one half."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineExperts.log_path",
+        "BanditRL.OnlineExperts.fraction_min",
+        "BanditRL.OnlineExperts.ftrl_estimate",
+        "BanditRL.OnlineExperts.pace_growth",
+        "BanditRL.OnlineExperts.pace_expert"
+      ],
+      "source_theorems": [
+        {
+          "label": "(13.8) · Signed fractions",
+          "pages": "printed 221 / PDF 233",
+          "pdf_page": 233,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=233",
+          "math": "\\begin{gathered}Y=\\sum_t c_t b_t,\\\\Y-\\sum_t b_t^2\\le Y-\\sum_t c_t^2 b_t^2\\\\\\le\\sum_t\\ln(1+c_tb_t).\\end{gathered}",
+          "fallback": "Any sequence of half-bounded fractions has both lower estimates on log growth.",
+          "plain": "Any sequence of half-bounded fractions has both lower estimates on log growth.",
+          "relationship": "Sum the quadratic log bound and use the unit coin range.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Coins of magnitude at most one. In the expert application the loss scale L is positive and bounds the absolute loss of every expert.",
+            "assumptions": "Coins in [−1,1] and fractions in [−1/2,1/2].",
+            "parameters": "An arbitrary finite sequence.",
+            "guarantee": "Any sequence of half-bounded fractions has both lower estimates on log growth.",
+            "regret": "Cumulative loss difference against a fixed comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The estimate itself has no horizon-dependent shift."
+          }
+        },
+        {
+          "label": "A quadratic choice of fraction",
+          "pages": "printed 221 / PDF 233",
+          "pdf_page": 233,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=233",
+          "math": "\\beta_t\\in\\arg\\min_b\\{(t+1+a)b^2-C_t b\\}",
+          "fallback": "The fraction minimizes the regularized linear objective.",
+          "plain": "The fraction minimizes the regularized linear objective.",
+          "relationship": "Complete a square with positive coefficient.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Coins of magnitude at most one. In the expert application the loss scale L is positive and bounds the absolute loss of every expert.",
+            "assumptions": "Positive shift.",
+            "parameters": "All earlier coins and any real comparison fraction.",
+            "guarantee": "The fraction minimizes the regularized linear objective.",
+            "regret": "Cumulative loss difference against a fixed comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The algebra holds on the real line. The preceding coin range also makes the minimizer feasible by half_range."
+          }
+        },
+        {
+          "label": "The correction for later stakes",
+          "pages": "printed 221 / PDF 233",
+          "pdf_page": 233,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=233",
+          "math": "\\begin{gathered}\\sum_{t<T}-c_t(\\beta_t-u)\\\\\\le (T+a)u^2+\\sum_{t<T}\\frac{c_t^2}{4(t+1+a)}\\\\-\\sum_{1\\le t<T}\\beta_t^2.\\end{gathered}",
+          "fallback": "The regret estimate subtracts the squared fractions from the second through the final round.",
+          "plain": "The regret estimate subtracts the squared fractions from the second through the final round.",
+          "relationship": "Telescope the energy and complete the square for the comparator.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Coins of magnitude at most one. In the expert application the loss scale L is positive and bounds the absolute loss of every expert.",
+            "assumptions": "Positive shift and positive horizon.",
+            "parameters": "The book restricts u to the feasible interval. The inequality holds for every real u.",
+            "guarantee": "The regret estimate subtracts the squared fractions from the second through the final round.",
+            "regret": "Cumulative loss difference against a fixed comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The zero initial fraction accounts for the lower limit. The direct proof does not require a general FTRL theorem."
+          }
+        },
+        {
+          "label": "A guarantee for the final balance",
+          "pages": "printed 222 / PDF 234",
+          "pdf_page": 234,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=234",
+          "math": "\\frac{W_T}{W_0}\\ge\\exp\\!\\left(\\frac{C_T^2}{4(T+a)}-\\frac{T}{4a}\\right)",
+          "fallback": "The ratio of final to initial wealth is bounded below by the displayed exponential.",
+          "plain": "The ratio of final to initial wealth is bounded below by the displayed exponential.",
+          "relationship": "Exponentiate the sum of log multipliers and expand the finite product.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Coins of magnitude at most one. In the expert application the loss scale L is positive and bounds the absolute loss of every expert.",
+            "assumptions": "Positive shift, bounded coins and positive initial wealth for the ratio.",
+            "parameters": "Any finite horizon.",
+            "guarantee": "The ratio of final to initial wealth is bounded below by the displayed exponential.",
+            "regret": "Cumulative loss difference against a fixed comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Lean first proves the unit-capital product inequality. The balance identity rescales it."
+          }
+        },
+        {
+          "label": "(13.9) · Regret against a supported comparator",
+          "pages": "printed 222 / PDF 234",
+          "pdf_page": 234,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=234",
+          "math": "R_T(u)\\le L\\sqrt{20T(D+1)}",
+          "fallback": "With shift T/4 the learner satisfies the stated bound for every comparator supported by the prior.",
+          "plain": "With shift T/4 the learner satisfies the stated bound for every comparator supported by the prior.",
+          "relationship": "Combine the budget and mean-square inequality with the expert coin comparison.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Coins of magnitude at most one. In the expert application the loss scale L is positive and bounds the absolute loss of every expert.",
+            "assumptions": "Known positive T, probability prior and comparator, bounded losses.",
+            "parameters": "The source has at least two experts. The proof also covers one.",
+            "guarantee": "With shift T/4 the learner satisfies the stated bound for every comparator supported by the prior.",
+            "regret": "Cumulative loss difference against a fixed comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The real KL formula requires positive prior mass at every positive comparator coordinate."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Four alternating coins",
+        "intro": "Take a shift of one, two initial units and coins 1, −1, 1, −1. The cumulative coin sum ends at zero.",
+        "steps": [
+          {
+            "title": "First pair",
+            "detail": "The first stake is zero. On the second coin a sixth of the balance is exposed.",
+            "math": "W_2=2(1-1/6)=5/3",
+            "fallback": "The cumulative coin sum returns to zero."
+          },
+          {
+            "title": "Second pair",
+            "detail": "The third stake is zero. The fourth fraction has fallen to a tenth.",
+            "math": "W_4=(5/3)(1-1/10)=3/2",
+            "fallback": "Three quarters of the initial capital remain."
+          },
+          {
+            "title": "Check the worst-case floor",
+            "detail": "When the shift is T/4, the exponent at zero is always minus one.",
+            "math": "W_T\\ge W_0/e\\quad(C_T=0)",
+            "fallback": "The fraction guaranteed to survive does not shrink with the horizon."
+          }
+        ],
+        "takeaway": "A time-independent floor removes a logarithmic cost when the expert reduction takes logs.",
+        "boundary": "The exact terminal balance depends on the order of the coins. The lower bound uses their sum."
+      },
+      "proof_bridge": {
+        "title": "Follow the quadratic through one round",
+        "summary": "Set E to the square of the cumulative coin sum divided by four times the shifted time. The change of E measures how much of the log gain must be retained.",
+        "steps": [
+          {
+            "title": "Lower-bound the logarithm",
+            "detail": "The derivative of the logarithm minus its quadratic lower bound changes sign at zero on this interval. Apply the estimate to each coin times its fraction.",
+            "math": "\\ln(1+x)\\ge x-x^2\\quad(|x|\\le1/2)",
+            "fallback": "The lower bound allows negative as well as positive stakes."
+          },
+          {
+            "title": "Keep the error term",
+            "detail": "Expand the square of the updated sum. With d equal to t+1+a the next inequality has slack equal to the squared fraction divided by t+a.",
+            "math": "E_{t+1}-E_t\\le c_t\\beta_t-\\beta_t^2+\\frac{c_t^2}{4d}",
+            "fallback": "Summing cancels the intermediate energies."
+          },
+          {
+            "title": "Bound the loss of capital",
+            "detail": "The total error is at most T divided by four times a. Exponentiate the log inequality for a funded account.",
+            "math": "\\ln(W_T/W_0)\\ge\\frac{C_T^2}{4(T+a)}-\\frac{T}{4a}",
+            "fallback": "The expert shift gives the exponent C squared over 5T minus one."
+          },
+          {
+            "title": "Average under the comparator",
+            "detail": "Use the unit budget to control the second moment under u. The square of the mean is no larger. Multiply the mean by twice the loss scale.",
+            "math": "\\sum_i u_i C_i^2\\le5T(D+1)",
+            "fallback": "This proof uses a second moment directly."
+          }
+        ],
+        "boundary": "The bound in (13.9) is at most the KT bound exactly when ln T is at least 3(D+1). At D equal to ln 2, KT has the smaller bound at 64 rounds and the shifted rule at 1,024. This comparison concerns guarantees only."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Expert reduction",
+          "pages": "printed p. 219 / PDF p. 231",
+          "pdf_page": 231,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=231"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The KT estimate",
+          "pages": "printed p. 220 / PDF p. 232",
+          "pdf_page": 232,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=232"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Known-horizon guarantee",
+          "pages": "printed p. 222 / PDF p. 234",
+          "pdf_page": 234,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=234"
+        }
+      ]
+    },
+    {
+      "slug": "online-paced-oco",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 13.7, equation (13.10) and its square-root specialization",
+        "pages": "printed p. 222 / PDF p. 234",
+        "pdf_page": 234,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=234"
+      },
+      "notation": [
+        {
+          "term": "g, c",
+          "meaning": "A supporting slope at the chosen prediction and its negation divided by L."
+        },
+        {
+          "term": "C, W",
+          "meaning": "Sum of earlier coins and current wealth."
+        },
+        {
+          "term": "x, u",
+          "meaning": "Current prediction and a fixed real comparator."
+        },
+        {
+          "term": "α, β",
+          "meaning": "Scale and multiplier in the exponential quadratic potential."
+        }
+      ],
+      "algorithm": {
+        "title": "Use the account stake as the prediction",
+        "kind": "Online convex optimization",
+        "steps": [
+          {
+            "title": "Fix the horizon",
+            "detail": "Start with positive capital. At round t there have already been t observations.",
+            "math": "a=T/4,\\qquad W_0=\\epsilon",
+            "fallback": "The first prediction is zero."
+          },
+          {
+            "title": "Use only past slopes",
+            "detail": "Multiply current wealth by the fraction computed from the earlier coins.",
+            "math": "x_t=\\frac{C_t W_t}{2(t+1+a)}",
+            "fallback": "Later feedback cannot affect this prediction."
+          },
+          {
+            "title": "Linearize the new loss",
+            "detail": "Take a supporting slope at the prediction. Its magnitude is at most L. The new coin is its negative divided by L.",
+            "math": "W_{t+1}=W_t-g_tx_t/L",
+            "fallback": "A supporting slope gives a lower affine bound at every possible comparator."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineExperts.play_past",
+        "BanditRL.OnlineExperts.play_update",
+        "BanditRL.OnlineExperts.play_regret",
+        "BanditRL.OnlineExperts.play_sqrt"
+      ],
+      "source_theorems": [
+        {
+          "label": "Information before a round",
+          "pages": "printed 222 / PDF 234",
+          "pdf_page": 234,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=234",
+          "math": "g_{<t}=g^\\prime_{<t}\\Rightarrow x_t=x_t^\\prime",
+          "fallback": "If two feedback sequences have the same past, they give the same next prediction.",
+          "plain": "If two feedback sequences have the same past, they give the same next prediction.",
+          "relationship": "The bettor receives a finite vector of past coins.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "One real prediction per round, known positive horizon T, initial capital ε positive and positive scale L.",
+            "assumptions": "Same starting capital, scale and announced horizon.",
+            "parameters": "Any round.",
+            "guarantee": "If two feedback sequences have the same past, they give the same next prediction.",
+            "regret": "Cumulative loss difference against a fixed comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "No slope bound is needed for the equality."
+          }
+        },
+        {
+          "label": "The scalar wealth update",
+          "pages": "printed 222 / PDF 234",
+          "pdf_page": 234,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=234",
+          "math": "\\begin{gathered}W_t=\\epsilon-\\sum_{j<t}g_j x_j/L,\\\\x_t=C_t W_t/(2(t+1+a)).\\end{gathered}",
+          "fallback": "The fraction multiplies starting capital less the normalized past linear loss.",
+          "plain": "The fraction multiplies starting capital less the normalized past linear loss.",
+          "relationship": "Use the account identity for the shifted bettor at the negated slopes.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "One real prediction per round, known positive horizon T, initial capital ε positive and positive scale L.",
+            "assumptions": "The prescribed scalar predictions.",
+            "parameters": "All rounds with the fixed shift T/4.",
+            "guarantee": "The fraction multiplies starting capital less the normalized past linear loss.",
+            "regret": "Cumulative loss difference against a fixed comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The index t counts completed rounds."
+          }
+        },
+        {
+          "label": "(13.10) · Regret for any real comparator",
+          "pages": "printed 222 / PDF 234",
+          "pdf_page": 234,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=234",
+          "math": "\\begin{gathered}B=\\ln(1+|u|\\sqrt{19T}/\\epsilon),\\\\R_T(u)\\le |u|L\\sqrt{5TB}+L\\epsilon.\\end{gathered}",
+          "fallback": "The bound holds simultaneously for every real comparator, including zero.",
+          "plain": "The bound holds simultaneously for every real comparator, including zero.",
+          "relationship": "Use the supporting lines, the wealth floor and the exponential conjugate estimate.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "One real prediction per round, known positive horizon T, initial capital ε positive and positive scale L.",
+            "assumptions": "Absolute supporting slopes at most L through round T.",
+            "parameters": "Positive T, ε and L.",
+            "guarantee": "The bound holds simultaneously for every real comparator, including zero.",
+            "regret": "Cumulative loss difference against a fixed comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The proof needs global supporting lines at the actual predictions. It never projects the comparator."
+          }
+        },
+        {
+          "label": "Square-root initial wealth",
+          "pages": "printed 222 / PDF 234",
+          "pdf_page": 234,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=234",
+          "math": "\\begin{gathered}K=|u|L\\sqrt{5\\ln(1+|u|\\sqrt{19})}+L,\\\\R_T(u)\\le K\\sqrt T.\\end{gathered}",
+          "fallback": "For a fixed comparator and scale the coefficient of the square root is independent of the horizon.",
+          "plain": "For a fixed comparator and scale the coefficient of the square root is independent of the horizon.",
+          "relationship": "Cancel the positive square root inside the logarithm and factor it outside.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "One real prediction per round, known positive horizon T, initial capital ε positive and positive scale L.",
+            "assumptions": "The same supporting slopes and initial capital equal to the square root of T.",
+            "parameters": "Any real u and positive T.",
+            "guarantee": "For a fixed comparator and scale the coefficient of the square root is independent of the horizon.",
+            "regret": "Cumulative loss difference against a fixed comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "Each run fixes T before the first prediction."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Alternating slopes",
+        "intro": "Consider four linear losses with slopes 1, −1, 1, −1. Start with two units and take L equal to one.",
+        "steps": [
+          {
+            "title": "First pair",
+            "detail": "The first coin is negative. The next fraction is minus a sixth and the wealth is still two.",
+            "math": "(x_0,x_1)=(0,-1/3)",
+            "fallback": "The second loss is one third."
+          },
+          {
+            "title": "Second pair",
+            "detail": "The coin sum returns to zero. With five thirds left, the next nonzero fraction is minus one tenth.",
+            "math": "(x_2,x_3)=(0,-1/6)",
+            "fallback": "The fourth loss is one sixth."
+          },
+          {
+            "title": "Compare with any constant",
+            "detail": "The slopes sum to zero. Every constant has zero total loss while the predictions lose one half.",
+            "math": "R_4(u)=1/2,\\qquad R_4(0)\\le 2",
+            "fallback": "The guarantee at zero is the initial capital times L."
+          }
+        ],
+        "takeaway": "The same path tests the sign of the update and the comparator-independent cost at zero.",
+        "boundary": "The alternating sequence illustrates the update. The theorem applies to arbitrary bounded supporting slopes."
+      },
+      "proof_bridge": {
+        "title": "Use the final wealth as an exponential penalty",
+        "summary": "A global supporting line bounds each loss difference by the slope times the displacement. The resulting sum separates into a wealth change and a comparator term.",
+        "steps": [
+          {
+            "title": "Sum the supports",
+            "detail": "The normalized linear loss is the amount of starting wealth consumed.",
+            "math": "R_T(u)\\le L(\\epsilon-W_T+uC_T)",
+            "fallback": "This step only needs supports at the played points."
+          },
+          {
+            "title": "Choose the conjugate parameters",
+            "detail": "Use the shifted wealth floor and evaluate the conjugate of the resulting quadratic exponential using Lemma 13.6.",
+            "math": "\\alpha=5T/2,\\quad\\beta=\\epsilon/e",
+            "fallback": "The penalty is β times exp of the squared coin sum divided by twice α."
+          },
+          {
+            "title": "Simplify the constant",
+            "detail": "The coefficient in the logarithm is bounded by replacing five halves times the square of e with 19.",
+            "math": "e\\sqrt{5T/2}\\le\\sqrt{19T}",
+            "fallback": "Monotonicity of the logarithm and square root preserves the inequality."
+          },
+          {
+            "title": "Match the horizon",
+            "detail": "Setting initial capital equal to the square root of T cancels the horizon inside the logarithm.",
+            "math": "\\sqrt{19T}/\\sqrt T=\\sqrt{19}",
+            "fallback": "For fixed comparator and scale only the outer square root depends on T."
+          }
+        ],
+        "boundary": "The result is a one-sided upper bound. It does not bound the absolute value of regret."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Conjugate of an exponential quadratic",
+          "pages": "printed p. 213 / PDF p. 225",
+          "pdf_page": 225,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=225"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The shifted fraction",
+          "pages": "printed p. 221 / PDF p. 233",
+          "pdf_page": 233,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=233"
+        }
+      ]
     }
   ]
 }

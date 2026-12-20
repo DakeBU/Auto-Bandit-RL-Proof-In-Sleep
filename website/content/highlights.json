@@ -11099,6 +11099,253 @@
         "BanditRL.OnlineExperts.valid_rank",
         "BanditRL.OnlineExperts.uniform_mem"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.StageControl.tail_exact",
+      "title": "One extra forced date",
+      "chapter": "rl-stage-suffix",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Under either greedy condition the state values agree on the last k dates and forced values extend one date further.",
+      "math": "\\begin{gathered}H-h\\le k\\Rightarrow V_h^f=V_h,\\\\H-h\\le k+1\\Rightarrow Q_h^f=Q_h.\\end{gathered}",
+      "intuition": "Induct over the number of remaining steps.",
+      "why": "Backward induction uses the choices already fixed for later dates. A simultaneous sweep uses the old policy at every date. These schedules can produce different first actions.",
+      "position": "One extra forced date",
+      "proof_idea": "Induct over the number of remaining steps.",
+      "lean_notes": "These equations hold at every fixed history.",
+      "dependencies": [
+        "BanditRLProof.StageControl.dated_value",
+        "BanditRLProof.StageControl.runQ_step",
+        "BanditRLProof.StageControl.switch_seed"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.StageControl.self_iff",
+      "title": "Two descriptions of backward greediness",
+      "chapter": "rl-stage-suffix",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Being greedy for the evaluated continuation and for the Bellman table are equivalent on the same final dates.",
+      "math": "G_k(f,f)\\iff B_k(f)",
+      "intuition": "Substitute the forced values from the preceding comparison in each direction.",
+      "why": "Backward induction uses the choices already fixed for later dates. A simultaneous sweep uses the old policy at every date. These schedules can produce different first actions.",
+      "position": "Two descriptions of backward greediness",
+      "proof_idea": "Substitute the forced values from the preceding comparison in each direction.",
+      "lean_notes": "A precise interpretation of the informal comparison before (1.8).",
+      "dependencies": [
+        "BanditRLProof.StageControl.tail_exact"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.StageControl.sweep_tail",
+      "title": "Simultaneous improvement",
+      "chapter": "rl-stage-suffix",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "After j simultaneous improvements the last j decisions are Bellman greedy. After H, every subsequent policy is optimal with measurable envelopes.",
+      "math": "j\\ge H\\Rightarrow V^{f_j}=V^\\star",
+      "intuition": "Use the extra forced date in each induction step.",
+      "why": "Backward induction uses the choices already fixed for later dates. A simultaneous sweep uses the old policy at every date. These schedules can produce different first actions.",
+      "position": "Simultaneous improvement",
+      "proof_idea": "Use the extra forced date in each induction step.",
+      "lean_notes": "The update sequence is supplied. The conclusion also covers forced starts.",
+      "dependencies": [
+        "BanditRLProof.StageControl.tail_exact",
+        "BanditRLProof.StageControl.greedy_dates"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.StageControl.finite_self",
+      "title": "Existence with finite actions",
+      "chapter": "rl-stage-suffix",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "A measurable rule greedy for its own continuation exists. Every such rule attains optimal values throughout.",
+      "math": "\\exists f\\ G_H(f,f)",
+      "intuition": "Transfer existence and optimality from the dated Bellman selector.",
+      "why": "Backward induction uses the choices already fixed for later dates. A simultaneous sweep uses the old policy at every date. These schedules can produce different first actions.",
+      "position": "Existence with finite actions",
+      "proof_idea": "Transfer existence and optimality from the dated Bellman selector.",
+      "lean_notes": "Finite actions suffice even when the state space is infinite.",
+      "dependencies": [
+        "BanditRLProof.StageControl.finite_dates",
+        "BanditRLProof.StageControl.self_iff"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineExperts.log_path",
+      "title": "(13.8) · Signed fractions",
+      "chapter": "online-paced-betting",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "Any sequence of half-bounded fractions has both lower estimates on log growth.",
+      "math": "\\begin{gathered}Y=\\sum_t c_t b_t,\\\\Y-\\sum_t b_t^2\\le Y-\\sum_t c_t^2 b_t^2\\\\\\le\\sum_t\\ln(1+c_tb_t).\\end{gathered}",
+      "intuition": "Sum the quadratic log bound and use the unit coin range.",
+      "why": "A shift in the betting fraction limits the loss of capital. With the horizon announced in advance, the resulting expert bound has no extra logarithm of time.",
+      "position": "(13.8) · Signed fractions",
+      "proof_idea": "Sum the quadratic log bound and use the unit coin range.",
+      "lean_notes": "The estimate itself has no horizon-dependent shift.",
+      "dependencies": [
+        "BanditRL.OnlineExperts.log_tangent"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineExperts.fraction_min",
+      "title": "A quadratic choice of fraction",
+      "chapter": "online-paced-betting",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The fraction minimizes the regularized linear objective.",
+      "math": "\\beta_t\\in\\arg\\min_b\\{(t+1+a)b^2-C_t b\\}",
+      "intuition": "Complete a square with positive coefficient.",
+      "why": "A shift in the betting fraction limits the loss of capital. With the horizon announced in advance, the resulting expert bound has no extra logarithm of time.",
+      "position": "A quadratic choice of fraction",
+      "proof_idea": "Complete a square with positive coefficient.",
+      "lean_notes": "The algebra holds on the real line. The preceding coin range also makes the minimizer feasible by half_range.",
+      "dependencies": [
+        "BanditRL.OnlineExperts.fraction"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineExperts.ftrl_estimate",
+      "title": "The correction for later stakes",
+      "chapter": "online-paced-betting",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "The regret estimate subtracts the squared fractions from the second through the final round.",
+      "math": "\\begin{gathered}\\sum_{t<T}-c_t(\\beta_t-u)\\\\\\le (T+a)u^2+\\sum_{t<T}\\frac{c_t^2}{4(t+1+a)}\\\\-\\sum_{1\\le t<T}\\beta_t^2.\\end{gathered}",
+      "intuition": "Telescope the energy and complete the square for the comparator.",
+      "why": "A shift in the betting fraction limits the loss of capital. With the horizon announced in advance, the resulting expert bound has no extra logarithm of time.",
+      "position": "The correction for later stakes",
+      "proof_idea": "Telescope the energy and complete the square for the comparator.",
+      "lean_notes": "The zero initial fraction accounts for the lower limit. The direct proof does not require a general FTRL theorem.",
+      "dependencies": [
+        "BanditRL.OnlineExperts.energy_sum"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineExperts.pace_growth",
+      "title": "A guarantee for the final balance",
+      "chapter": "online-paced-betting",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "closest-source",
+      "plain": "The ratio of final to initial wealth is bounded below by the displayed exponential.",
+      "math": "\\frac{W_T}{W_0}\\ge\\exp\\!\\left(\\frac{C_T^2}{4(T+a)}-\\frac{T}{4a}\\right)",
+      "intuition": "Exponentiate the sum of log multipliers and expand the finite product.",
+      "why": "A shift in the betting fraction limits the loss of capital. With the horizon announced in advance, the resulting expert bound has no extra logarithm of time.",
+      "position": "A guarantee for the final balance",
+      "proof_idea": "Exponentiate the sum of log multipliers and expand the finite product.",
+      "lean_notes": "Lean first proves the unit-capital product inequality. The balance identity rescales it.",
+      "dependencies": [
+        "BanditRL.OnlineExperts.pace_log",
+        "BanditRL.OnlineExperts.half_range"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineExperts.pace_expert",
+      "title": "(13.9) · Regret against a supported comparator",
+      "chapter": "online-paced-betting",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "closest-source",
+      "plain": "With shift T/4 the learner satisfies the stated bound for every comparator supported by the prior.",
+      "math": "R_T(u)\\le L\\sqrt{20T(D+1)}",
+      "intuition": "Combine the budget and mean-square inequality with the expert coin comparison.",
+      "why": "A shift in the betting fraction limits the loss of capital. With the horizon announced in advance, the resulting expert bound has no extra logarithm of time.",
+      "position": "(13.9) · Regret against a supported comparator",
+      "proof_idea": "Combine the budget and mean-square inequality with the expert coin comparison.",
+      "lean_notes": "The real KL formula requires positive prior mass at every positive comparator coordinate.",
+      "dependencies": [
+        "BanditRL.OnlineExperts.pace_pays",
+        "BanditRL.OnlineExperts.pace_root",
+        "BanditRL.OnlineExperts.total_budget",
+        "BanditRL.OnlineExperts.regret_coins"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineExperts.play_past",
+      "title": "Information before a round",
+      "chapter": "online-paced-oco",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "If two feedback sequences have the same past, they give the same next prediction.",
+      "math": "g_{<t}=g^\\prime_{<t}\\Rightarrow x_t=x_t^\\prime",
+      "intuition": "The bettor receives a finite vector of past coins.",
+      "why": "Use a supporting slope as a signed coin. A lower bound on final wealth controls the linearized loss, and choosing the starting capital to match the horizon makes the logarithm constant for a fixed comparator.",
+      "position": "Information before a round",
+      "proof_idea": "The bettor receives a finite vector of past coins.",
+      "lean_notes": "No slope bound is needed for the equality.",
+      "dependencies": [
+        "BanditRL.OnlineExperts.pacePlay"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineExperts.play_update",
+      "title": "The scalar wealth update",
+      "chapter": "online-paced-oco",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The fraction multiplies starting capital less the normalized past linear loss.",
+      "math": "\\begin{gathered}W_t=\\epsilon-\\sum_{j<t}g_j x_j/L,\\\\x_t=C_t W_t/(2(t+1+a)).\\end{gathered}",
+      "intuition": "Use the account identity for the shifted bettor at the negated slopes.",
+      "why": "Use a supporting slope as a signed coin. A lower bound on final wealth controls the linearized loss, and choosing the starting capital to match the horizon makes the logarithm constant for a fixed comparator.",
+      "position": "The scalar wealth update",
+      "proof_idea": "Use the account identity for the shifted bettor at the negated slopes.",
+      "lean_notes": "The index t counts completed rounds.",
+      "dependencies": [
+        "BanditRL.OnlineExperts.pay_identity",
+        "BanditRL.OnlineExperts.pace_bank",
+        "BanditRL.OnlineExperts.pace_stake"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineExperts.play_regret",
+      "title": "(13.10) · Regret for any real comparator",
+      "chapter": "online-paced-oco",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "The bound holds simultaneously for every real comparator, including zero.",
+      "math": "\\begin{gathered}B=\\ln(1+|u|\\sqrt{19T}/\\epsilon),\\\\R_T(u)\\le |u|L\\sqrt{5TB}+L\\epsilon.\\end{gathered}",
+      "intuition": "Use the supporting lines, the wealth floor and the exponential conjugate estimate.",
+      "why": "Use a supporting slope as a signed coin. A lower bound on final wealth controls the linearized loss, and choosing the starting capital to match the horizon makes the logarithm constant for a fixed comparator.",
+      "position": "(13.10) · Regret for any real comparator",
+      "proof_idea": "Use the supporting lines, the wealth floor and the exponential conjugate estimate.",
+      "lean_notes": "The proof needs global supporting lines at the actual predictions. It never projects the comparator.",
+      "dependencies": [
+        "BanditRL.OnlineExperts.pay_identity",
+        "BanditRL.OnlineExperts.pace_envelope",
+        "BanditRL.OnlineExperts.pace_special",
+        "BanditRL.OnlineExperts.pace_pays"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineExperts.play_sqrt",
+      "title": "Square-root initial wealth",
+      "chapter": "online-paced-oco",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "For a fixed comparator and scale the coefficient of the square root is independent of the horizon.",
+      "math": "\\begin{gathered}K=|u|L\\sqrt{5\\ln(1+|u|\\sqrt{19})}+L,\\\\R_T(u)\\le K\\sqrt T.\\end{gathered}",
+      "intuition": "Cancel the positive square root inside the logarithm and factor it outside.",
+      "why": "Use a supporting slope as a signed coin. A lower bound on final wealth controls the linearized loss, and choosing the starting capital to match the horizon makes the logarithm constant for a fixed comparator.",
+      "position": "Square-root initial wealth",
+      "proof_idea": "Cancel the positive square root inside the logarithm and factor it outside.",
+      "lean_notes": "Each run fixes T before the first prediction.",
+      "dependencies": [
+        "BanditRL.OnlineExperts.play_regret"
+      ]
     }
   ]
 }

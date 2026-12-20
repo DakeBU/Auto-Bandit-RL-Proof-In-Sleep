@@ -19,7 +19,7 @@ ONLINE_LEARNING_ROUTES = {
     "online-gamma-curvature-estimates", "online-gamma-properties", "online-gamma-simplex",
     "online-guessing-ogd", "online-guessing-osd", "online-hinge", "online-huber",
     "online-jensen", "online-kt-endpoints", "online-kt-wealth", "online-kt-oco", "online-fenchel", "online-lambert", "online-kt-coordinate", "online-linearization", "online-lipschitz",
-    "online-magnitude-direction", "online-kt-counterexample", "online-kt-rate", "online-minorant", "online-mixed", "online-quantile", "online-betting-reduction", "online-kt-advice", "online-normal-cone", "online-ogd", "online-optimal-step",
+    "online-magnitude-direction", "online-kt-counterexample", "online-kt-rate", "online-minorant", "online-mixed", "online-quantile", "online-betting-reduction", "online-kt-advice", "online-paced-betting", "online-paced-oco", "online-normal-cone", "online-ogd", "online-optimal-step",
     "online-optimality", "online-osd", "online-osd-policy", "online-strong-monotonicity",
     "online-subgradient-absolute", "online-subgradient-basic",
     "online-subgradient-differentiability", "online-subgradient-interior",
@@ -260,6 +260,24 @@ class BookRegistryTests(unittest.TestCase):
                 self.assertIn(key, by_id["teaching:" + slug])
                 self.assertEqual(["teaching:" + slug], nodes[key]["chapters"])
                 self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_horizon_results_have_unique_book_membership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-stage-suffix", ("greedyTail", "tail_exact", "self_iff", "sweep_tail", "finite_self")),
+            ("online-paced-betting", ("fraction", "log_path", "ftrl_estimate", "pace_growth", "pace_expert")),
+            ("online-paced-oco", ("pacePlay", "play_past", "play_update", "play_regret", "play_sqrt")),
+        ):
+            is_rl = slug == "rl-stage-suffix"
+            book = "reinforcement-learning" if is_rl else "online-learning"
+            prefix = "BanditRLProof.StageControl." if is_rl else "BanditRL.OnlineExperts."
+            for name in names:
+                key = "declaration:" + prefix + name
+                self.assertIn(key, by_id["teaching:" + slug])
+                self.assertEqual(["teaching:" + slug], nodes[key]["chapters"])
+                self.assertEqual([book], nodes[key]["books"])
 
     def test_stationary_rl_preserves_shared_finite_horizon_membership(self):
         registry = self.registry()

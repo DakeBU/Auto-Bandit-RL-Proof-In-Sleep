@@ -1,0 +1,47 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 13.7, equation (13.10) and its square-root specialization, printed p. 222 / PDF p. 234",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=234"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "One-dimensional online convex losses and supporting slopes of magnitude at most L.",
+    "Positive capital and scale. Choose T/4 before the first play.",
+    "Every real comparator is allowed."
+  ],
+  "representation": [
+    "Use real-valued losses with a global supporting line at the played points. No global Lipschitz assumption beyond the selected slopes is needed.",
+    "The square-root specialization gives an explicit one-sided upper bound with fixed comparator and scale.",
+    "The scalar wealth proof uses the sign convention of normalized negative slopes."
+  ],
+  "signatures": {
+    "BanditRL.OnlineExperts.play_past": {
+      "header": "theorem play_past (t : ℕ) (g' : ℕ → ℝ) (he : ∀ j < t, g j = g' j) :\n    pacePlay T ε L g t = pacePlay T ε L g' t",
+      "sha256": "fc157c163b23f774e9f8547eb386cc7e863d906e1545cf42738af4f64d795c7f"
+    },
+    "BanditRL.OnlineExperts.play_update": {
+      "header": "theorem play_update (t : ℕ) :\n    pacePlay T ε L g t = fraction ((T:ℝ)/4) (fun j => -g j/L) t *\n      (ε - ∑ j ∈ range t, g j/L * pacePlay T ε L g j)",
+      "sha256": "5acafe17e7724cb3aec710b7aff281a2fbe9f303130410f8c2cce1fb61d5a17d"
+    },
+    "BanditRL.OnlineExperts.play_regret": {
+      "header": "theorem play_regret (ht : 1 ≤ T) (hε : 0 < ε) (hL : 0 < L)\n    (loss : ℕ → ℝ → ℝ)\n    (hg : ∀ t < T, g t ∈ SourceSubdifferential (fun x => (loss t x : EReal)) (pacePlay T ε L g t))\n    (hb : ∀ t < T, |g t| ≤ L) (u : ℝ) :\n    comparatorRegret loss (pacePlay T ε L g) u T ≤\n      |u| * L * Real.sqrt (5*(T:ℝ)*Real.log (|u| * Real.sqrt (19*(T:ℝ))/ε+1)) + L*ε",
+      "sha256": "b1aadc32f6515503bf9ced397744533aea64f75c1003e4e9d93162a7e2c19b4b"
+    },
+    "BanditRL.OnlineExperts.play_sqrt": {
+      "header": "theorem play_sqrt (ht : 1 ≤ T) (hε : 0 < ε) (hL : 0 < L)\n    (loss : ℕ → ℝ → ℝ)\n    (hg : ∀ t < T, g t ∈ SourceSubdifferential (fun x => (loss t x : EReal)) (pacePlay T ε L g t))\n    (hb : ∀ t < T, |g t| ≤ L) (u : ℝ) (hq : ε = Real.sqrt (T:ℝ)) :\n    comparatorRegret loss (pacePlay T ε L g) u T ≤\n          (|u| * L * Real.sqrt (5*Real.log (|u| * Real.sqrt 19+1)) + L) * Real.sqrt (T:ℝ)",
+      "sha256": "90ef661df7c8ff3f909e2bf48dc7a92b6e2f0bb22728a0fbf29445fb9e7e9d81"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlinePacedOCO.lean": "f15236074f7df273aa9a08d91d1f6a10195708ff99bcf971263dfc53a976739d"
+  },
+  "blind_packet_sha256": "2c7824ef2ff1f01a649f4c2e4e73b3a7ced7ef134e9c4ed3bfaa4fe6a47ddd62",
+  "packet_digests": [
+    "2c7824ef2ff1f01a649f4c2e4e73b3a7ced7ef134e9c4ed3bfaa4fe6a47ddd62"
+  ],
+  "reviewed_statement": "def scalarTarget : Prop :=\n  1 ≤ T → 0 < ε → 0 < L →\n  (∀ t g', (∀ j < t, g j = g' j) → pacePlay T ε L g t = pacePlay T ε L g' t) ∧\n  (∀ t, pacePlay T ε L g t =\n    fraction ((T:ℝ)/4) (fun j => -g j / L) t *\n      (ε - ∑ j ∈ range t, g j / L * pacePlay T ε L g j)) ∧\n  ∀ loss : ℕ → ℝ → ℝ,\n    (∀ t < T, g t ∈ SourceSubdifferential (fun x => (loss t x : EReal)) (pacePlay T ε L g t)) →\n    (∀ t < T, |g t| ≤ L) →\n    ∀ u : ℝ,\n      comparatorRegret loss (pacePlay T ε L g) u T ≤\n        |u| * L * Real.sqrt (5*(T:ℝ)*Real.log (|u| * Real.sqrt (19*(T:ℝ))/ε+1)) + L*ε ∧\n      (ε = Real.sqrt (T:ℝ) →\n        comparatorRegret loss (pacePlay T ε L g) u T ≤\n          (|u| * L * Real.sqrt (5*Real.log (|u| * Real.sqrt 19+1)) + L) * Real.sqrt (T:ℝ))",
+  "correspondence": "Reconstruct the sealed conjunctions with the exported declarations. The square-root implication, when present, is exported separately with the same capital equality."
+}

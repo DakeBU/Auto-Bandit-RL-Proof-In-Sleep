@@ -1,0 +1,51 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 13.7, equations (13.8) and (13.9), printed p. 221 / PDF p. 233",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=233"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Signed coins in the unit interval of absolute values. Each fraction has magnitude at most one half.",
+    "Positive shift, positive integer horizon and positive starting wealth.",
+    "For expert prediction take at least two experts, a probability prior, a simplex comparator, a positive coordinate loss bound and the known horizon shift T/4."
+  ],
+  "representation": [
+    "The exact minimizer and the regret inequality hold for all real comparison fractions, covering the feasible interval. A telescoping square proves the negative correction directly.",
+    "Use zero-based time. The second fraction through the last are included in the correction. The last regularizer convention is implicit in the final expression.",
+    "The expert result uses the comparator second moment and assumes positive prior weight wherever the comparator is positive. It is independent of any external scalar path."
+  ],
+  "signatures": {
+    "BanditRL.OnlineExperts.log_path": {
+      "header": "theorem log_path {T : ℕ} (hc : ∀ t < T, |c t| ≤ 1)\n    (b : ℕ → ℝ) (hb : ∀ t < T, |b t| ≤ 1/2) :\n    let y := ∑ t ∈ range T, c t * b t\n    y - (∑ t ∈ range T, b t ^ 2) ≤ y - (∑ t ∈ range T, c t ^ 2 * b t ^ 2) ∧\n    y - (∑ t ∈ range T, c t ^ 2 * b t ^ 2) ≤ ∑ t ∈ range T, Real.log (1+c t*b t)",
+      "sha256": "309bdea358a54e8cb09ef5da2a5cad1949c1e920643d25162bdaeed76a925469"
+    },
+    "BanditRL.OnlineExperts.fraction_min": {
+      "header": "theorem fraction_min (ha : 0 < a) (t : ℕ) (u : ℝ) :\n    ((t:ℝ)+1+a) * fraction a c t ^ 2 - ktPrefix c t * fraction a c t ≤\n    ((t:ℝ)+1+a) * u ^ 2 - ktPrefix c t * u",
+      "sha256": "ec17d1b8bbf60324942be72e75b8f3f37f7965c892ccd66fb953b7a46f42fb20"
+    },
+    "BanditRL.OnlineExperts.ftrl_estimate": {
+      "header": "theorem ftrl_estimate (ha : 0 < a) {T : ℕ} (ht : 1 ≤ T) (u : ℝ) :\n    (∑ t ∈ range T, -c t * (fraction a c t - u)) ≤\n      ((T:ℝ)+a) * u^2 + (∑ t ∈ range T, c t^2 / (4*((t:ℝ)+1+a))) -\n      ∑ t ∈ range (T-1), fraction a c (t+1)^2",
+      "sha256": "3bd4a6710ab6012064008273207d013def325086430ad4c12726d5f55a00d87a"
+    },
+    "BanditRL.OnlineExperts.pace_growth": {
+      "header": "theorem pace_growth (ha : 0 < a) {T : ℕ} (hc : ∀ t < T, |c t| ≤ 1) :\n    Real.exp (paceFloor a T (ktPrefix c T)) ≤ growth a c T",
+      "sha256": "843aec3d02d74d1533703d82a52a46428f7840b1c5a626a3bd77d1913945ac93"
+    },
+    "BanditRL.OnlineExperts.pace_expert": {
+      "header": "theorem pace_expert {T : ℕ} (ht : 1 ≤ T)\n    {d : ℕ} (π : Fin d → ℝ) (hp : π ∈ stdSimplex ℝ (Fin d))\n    (L : ℝ) (hl : 0 < L) (g : ℕ → Fin d → ℝ) (hg : ∀ t < T, ∀ i, |g t i| ≤ L)\n    (u : Fin d → ℝ) (hu : u ∈ stdSimplex ℝ (Fin d)) (hs : covered π u) :\n    comparatorRegret (expertLoss g) (predict π L g (paced ((T:ℝ)/4))) u T ≤\n      L * Real.sqrt (20*(T:ℝ)*(finiteKL u π+1))",
+      "sha256": "e9531b5d34c6a514cad1f642d30052cd59c258ff946501dc5ed1996ba6e70a7e"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlinePacedBetting.lean": "18504ae0c9570eb59fc37c1343eed3fc0287257601cb491247817a794f47169d"
+  },
+  "blind_packet_sha256": "908af5406f099a8f56a4f0471d6d2f74a9a82c1ca3a7f81b1d8c202bfcc0c588",
+  "packet_digests": [
+    "908af5406f099a8f56a4f0471d6d2f74a9a82c1ca3a7f81b1d8c202bfcc0c588"
+  ],
+  "reviewed_statement": "def paceTarget : Prop :=\n  (∀ x : ℝ, |x| ≤ 1/2 → x - x^2 ≤ Real.log (1+x)) ∧\n  ∀ T : ℕ, 1 ≤ T → (∀ t < T, |c t| ≤ 1) →\n    (∀ b : ℕ → ℝ, (∀ t < T, |b t| ≤ 1/2) →\n      let y := ∑ t ∈ range T, c t * b t\n      y - (∑ t ∈ range T, b t ^ 2) ≤ y - (∑ t ∈ range T, c t ^ 2 * b t ^ 2) ∧\n      y - (∑ t ∈ range T, c t ^ 2 * b t ^ 2) ≤ ∑ t ∈ range T, Real.log (1+c t*b t)) ∧\n    (0 < a →\n      (∀ t < T, |fraction a c t| ≤ 1/2 ∧\n        ∀ u : ℝ, |u| ≤ 1/2 →\n          ((t:ℝ)+1+a) * fraction a c t ^ 2 - ktPrefix c t * fraction a c t ≤\n          ((t:ℝ)+1+a) * u ^ 2 - ktPrefix c t * u) ∧\n      (∀ u : ℝ, |u| ≤ 1/2 →\n        (∑ t ∈ range T, -c t * (fraction a c t - u)) ≤\n          ((T:ℝ)+a) * u^2 + (∑ t ∈ range T, c t^2 / (4*((t:ℝ)+1+a))) -\n          ∑ t ∈ range (T-1), fraction a c (t+1)^2) ∧\n      paceFloor a T (ktPrefix c T) ≤ ∑ t ∈ range T, Real.log (1+c t*fraction a c t) ∧\n      Real.exp (paceFloor a T (ktPrefix c T)) ≤ growth a c T ∧\n      (∀ w : ℝ, ∀ t, stake (paced a) w c t = fraction a c t * betBank (paced a) w c t) ∧\n      pays (paced a) T (paceFloor a T)) ∧\n    (∀ (d : ℕ) (π : Fin d → ℝ) (L : ℝ) (g : ℕ → Fin d → ℝ),\n      2 ≤ d → π ∈ stdSimplex ℝ (Fin d) → 0 < L → (∀ t < T, ∀ i, |g t i| ≤ L) →\n      ∀ u ∈ stdSimplex ℝ (Fin d), covered π u →\n        comparatorRegret (expertLoss g) (predict π L g (paced ((T:ℝ)/4))) u T ≤\n          L * Real.sqrt (20*(T:ℝ)*(finiteKL u π+1)))",
+  "correspondence": "Reconstruct the sealed conjunctions with the exported declarations. The square-root implication, when present, is exported separately with the same capital equality."
+}

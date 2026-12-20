@@ -222,3 +222,6 @@ import Tests.StageDates
 import Tests.OnlineQuantile
 import Tests.OnlineKTAdvice
 import Tests.OnlineKTRank
+import Tests.StageSuffix
+import Tests.OnlinePacedBetting
+import Tests.OnlinePacedOCO

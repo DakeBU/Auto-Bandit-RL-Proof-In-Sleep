@@ -835,3 +835,6 @@ import BanditRLProof.RL.StageDates
 import BanditRLProof.OnlineQuantile
 import BanditRLProof.OnlineBettingReduction
 import BanditRLProof.OnlineKTAdvice
+import BanditRLProof.RL.StageSuffix
+import BanditRLProof.OnlinePacedBetting
+import BanditRLProof.OnlinePacedOCO
