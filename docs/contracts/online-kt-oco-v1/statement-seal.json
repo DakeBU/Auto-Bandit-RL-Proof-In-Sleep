@@ -1,0 +1,87 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv:1912.13213v10",
+    "anchor": "Algorithm 13.2, printed pp. 212–214 / PDF pp. 224–226, unnumbered guarantee after Figure 13.1",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=225"
+  },
+  "pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "base": "6bc4a33d8d6345ef3f6b6dbdbedc6146c2e51b72",
+  "sha256_lf_no_terminal_newline": {
+    "context_and_definition": "f5be4c447a83873ebf7a5297b9847abab400d342b3b39080602345daf7a788c5",
+    "ktPredict_past": "a9aa1eb918a1e18a11bc3cc0fdbd4190c9c07217a74ba40e65ac23278e3c9fad",
+    "ktWealth_linear": "b379485c804e9e65e6389035adac49cb560854a0900183cd7a556501d3a3859c",
+    "ktPredict_update": "53dde60df2a6951951f060ec0108fd352f81aa5f0605c40e1c124c3191156a74",
+    "ktPredict_regret": "eaf426d24afb59769e4b3dd0bd47be57b10362b140334c85917f7590cdc00c82"
+  },
+  "context_and_definition": "import BanditRLProof.OnlineKTWealth\nimport BanditRLProof.OnlineLearningRegret\nimport BanditRLProof.OnlineSubgradientBasic\n\nopen Finset BanditRL.OnlineConvex BanditRL.OnlineLearning\nnamespace BanditRL.OnlineKT\nnoncomputable section\n\ndef ktPredict (ε L : ℝ) (g : ℕ → ℝ) (t : ℕ) : ℝ :=\n  let c := fun i => -g i / L\n  ktPrefix c t / ((t : ℝ) + 1) * ktWealth ε c t",
+  "headers": [
+    "theorem ktPredict_past (ε L : ℝ) (g g' : ℕ → ℝ) (t : ℕ)\n    (h : ∀ i < t, g i = g' i) :\n    ktPredict ε L g t = ktPredict ε L g' t",
+    "theorem ktWealth_linear (ε L : ℝ) (g : ℕ → ℝ) (T : ℕ) :\n    ktWealth ε (fun i => -g i / L) T =\n      ε - ∑ t ∈ range T, g t / L * ktPredict ε L g t",
+    "theorem ktPredict_update (ε L : ℝ) (g : ℕ → ℝ) (t : ℕ) :\n    ktPredict ε L g t =\n      -(∑ i ∈ range t, g i) / (((t : ℝ) + 1) * L) *\n        (ε - ∑ i ∈ range t, g i / L * ktPredict ε L g i)",
+    "theorem ktPredict_regret (ε L : ℝ) (hε : 0 < ε) (hL : 0 < L)\n    (loss : ℕ → ℝ → ℝ) (g : ℕ → ℝ) (T : ℕ) (hT : 1 ≤ T)\n    (hg : ∀ t < T, g t ∈ SourceSubdifferential\n      (fun x => (loss t x : EReal)) (ktPredict ε L g t))\n    (hb : ∀ t < T, |g t| ≤ L) :\n    ∀ u : ℝ, comparatorRegret loss (ktPredict ε L g) u T ≤\n      |u| * L * Real.sqrt (2 * (T : ℝ) *\n        Real.log (1 + Real.exp 1 * |u| * (T : ℝ) / ε)) + ε * L"
+  ],
+  "definition": "Literal strict-prefix prediction. The algebraic identity for L=0 uses total division only outside the optimization regime.",
+  "assumptions": [
+    {
+      "binder": "ε L",
+      "classification": "TYPING",
+      "meaning": "Real endowment and scale."
+    },
+    {
+      "binder": "hε",
+      "classification": "SOURCE",
+      "meaning": "Positive initial wealth."
+    },
+    {
+      "binder": "hL",
+      "classification": "SOURCE",
+      "meaning": "Positive magnitude scale."
+    },
+    {
+      "binder": "loss",
+      "classification": "TYPING",
+      "meaning": "Loss at each round is a real function on the line."
+    },
+    {
+      "binder": "g",
+      "classification": "TYPING",
+      "meaning": "Selected real feedback stream. No law or independence."
+    },
+    {
+      "binder": "T",
+      "classification": "TYPING",
+      "meaning": "Natural number of rounds, summing zero through T−1."
+    },
+    {
+      "binder": "hT",
+      "classification": "STANDING",
+      "meaning": "Positive horizon for the exponential potential."
+    },
+    {
+      "binder": "hg",
+      "classification": "SOURCE",
+      "meaning": "For every t<T and real y, loss(t,p_t)+g_t(y−p_t) ≤ loss(t,y). SourceSubdifferential on the finite lift expresses exactly this global support."
+    },
+    {
+      "binder": "hb",
+      "classification": "SOURCE",
+      "meaning": "For every t<T the selected g_t has absolute value at most L."
+    },
+    {
+      "binder": "u",
+      "classification": "TYPING",
+      "meaning": "Any real comparator after the same prediction sequence has been fixed."
+    },
+    {
+      "binder": "h",
+      "classification": "TYPING",
+      "meaning": "Only in the causality identity. Compare feedback streams agreeing before t."
+    }
+  ],
+  "comparator": "comparatorRegret subtracts the fixed-comparator loss sum from the played loss sum. All losses use the same range T.",
+  "source_delta": "The source assumes subdifferentiability on the line and discusses L-Lipschitz losses. The guarantee consumes a global supporting inequality only at each played point and bounds only the selected slope. The quadratic example strictly separates these conditions. The algebraic identities use total real division, while the source algorithm requires ε,L > 0.",
+  "neutral_sha256": "80a9504d42f77dd5760dd1676d63a53527bf36c2fd8eaa39e32a567ca6444e28",
+  "proof_boundary": "No assumption on the unused suffix. A tracewise result for any compliant feedback stream does not supply an oracle for arbitrary losses."
+}

@@ -9423,6 +9423,85 @@
         "BanditRL.OnlineKT.ktPotential_le_wealth",
         "BanditRL.OnlineKT.ktPotential_exp_lower"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineKT.ktPredict_past",
+      "title": "Strict-past prediction",
+      "chapter": "online-kt-oco",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "source-proof-step",
+      "plain": "Two streams with a common strict prefix give the same current action.",
+      "math": "g_{<t}=g^\\prime_{<t}\\Longrightarrow x_t=x^\\prime_t",
+      "intuition": "Induct on the wealth recursion with equal prefix sums. The current coin never enters either input to the prediction.",
+      "why": "Connect the strict-past betting rule to the scalar loss guarantee.",
+      "position": "Strict-past prediction",
+      "proof_idea": "Induct on the wealth recursion with equal prefix sums. The current coin never enters either input to the prediction.",
+      "lean_notes": "Operational consequence of the algorithm. The algebraic identity in Lean also covers nonpositive parameters.",
+      "dependencies": [
+        "BanditRL.OnlineKT.ktPredict",
+        "BanditRL.OnlineKT.ktPrefix",
+        "BanditRL.OnlineKT.ktWealth"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineKT.ktWealth_linear",
+      "title": "Accumulated payoff",
+      "chapter": "online-kt-oco",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "source-proof-step",
+      "plain": "Wealth is the endowment plus all normalized coin payoffs.",
+      "math": "W_T=\\varepsilon-\\sum_{t<T}(g_t/L)x_t",
+      "intuition": "Expand one multiplicative update. Its increment is the previous wealth times the betting fraction times the new coin, which equals −gₜ xₜ/L. Sum over rounds.",
+      "why": "Connect the strict-past betting rule to the scalar loss guarantee.",
+      "position": "Accumulated payoff",
+      "proof_idea": "Expand one multiplicative update. Its increment is the previous wealth times the betting fraction times the new coin, which equals −gₜ xₜ/L. Sum over rounds.",
+      "lean_notes": "This is an accounting identity. It supplies no lower bound on its own.",
+      "dependencies": [
+        "BanditRL.OnlineKT.ktPredict",
+        "BanditRL.OnlineKT.ktWealth"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineKT.ktPredict_update",
+      "title": "Algorithm 13.2",
+      "chapter": "online-kt-oco",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "source-proof-step",
+      "plain": "The prediction agrees with the source recurrence after shifting the index by one.",
+      "math": "x_t=-\\frac{\\sum_{i<t}g_i}{(t+1)L}\\left(\\varepsilon-\\sum_{i<t}(g_i/L)x_i\\right)",
+      "intuition": "Factor the common scale out of the coin sum and substitute the strict-prefix wealth identity. Each inner payoff uses its own prediction.",
+      "why": "Connect the strict-past betting rule to the scalar loss guarantee.",
+      "position": "Algorithm 13.2",
+      "proof_idea": "Factor the common scale out of the coin sum and substitute the strict-prefix wealth identity. Each inner payoff uses its own prediction.",
+      "lean_notes": "Use positive ε and L for the source algorithm. Total division in Lean extends the identity outside that regime.",
+      "dependencies": [
+        "BanditRL.OnlineKT.ktPredict",
+        "BanditRL.OnlineKT.ktWealth_linear"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineKT.ktPredict_regret",
+      "title": "Scalar comparator guarantee",
+      "chapter": "online-kt-oco",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "extension",
+      "plain": "One prediction sequence controls regret for every real u and every supplied legal feedback stream.",
+      "math": "\\sum_{t<T}(\\ell_t(x_t)-\\ell_t(u))\\le |u|L\\sqrt{2T\\log(1+e|u|T/\\varepsilon)}+\\varepsilon L",
+      "intuition": "The source invokes reward duality and a conjugate bound. The local proof uses the pointwise exponential envelope shown below. It preserves both the T inside the logarithm and the additive εL.",
+      "why": "Connect the strict-past betting rule to the scalar loss guarantee.",
+      "position": "Scalar comparator guarantee",
+      "proof_idea": "The source invokes reward duality and a conjugate bound. The local proof uses the pointwise exponential envelope shown below. It preserves both the T inside the logarithm and the additive εL.",
+      "lean_notes": "A zero slope on the zero trajectory of x² satisfies the local hypotheses although x² is not globally Lipschitz. No selection rule is assumed to exist for arbitrary losses.",
+      "dependencies": [
+        "BanditRL.OnlineKT.ktWealth_linear",
+        "BanditRL.OnlineKT.ktWealth_two_step",
+        "BanditRL.OnlineConvex.SourceSubdifferential",
+        "BanditRL.OnlineLearning.comparatorRegret"
+      ]
     }
   ]
 }

@@ -9577,6 +9577,237 @@
           "url": "https://arxiv.org/pdf/1912.13213v10"
         }
       ]
+    },
+    {
+      "slug": "online-kt-oco",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv:1912.13213v10",
+        "sections": "Algorithm 13.2 and the guarantee after Figure 13.1",
+        "pages": "printed pp. 212–214 / PDF pp. 224–226",
+        "pdf_page": 225,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=225"
+      },
+      "notation": [
+        {
+          "term": "ε, L",
+          "meaning": "Positive initial wealth and positive bound on the magnitude of the selected slopes."
+        },
+        {
+          "term": "t, T",
+          "meaning": "Index t is source round t+1. The regret guarantee uses T ≥ 1."
+        },
+        {
+          "term": "gₜ, cₜ",
+          "meaning": "After predicting xₜ, select a global supporting slope at xₜ and set cₜ = −gₜ/L."
+        },
+        {
+          "term": "Sₜ, Wₜ",
+          "meaning": "Coin sum and wealth strictly before round t+1. Both depend only on earlier feedback."
+        },
+        {
+          "term": "u",
+          "meaning": "Any fixed real comparator, chosen for evaluation. The learner never reads u."
+        }
+      ],
+      "algorithm": {
+        "title": "Predict, observe, update",
+        "kind": "Scalar online convex optimization",
+        "steps": [
+          {
+            "title": "Predict from the strict past",
+            "detail": "Start with an empty sum and wealth ε. The first prediction is zero.",
+            "math": "x_t=\\frac{S_t}{t+1}W_t,\\qquad S_0=0,\\quad W_0=\\varepsilon",
+            "fallback": "The stake is the strict-prefix sum divided by the upcoming round number, times current wealth."
+          },
+          {
+            "title": "Read the loss and its support",
+            "detail": "A supporting line at the prediction must lie below the loss everywhere. Only the selected slope needs the stated magnitude bound.",
+            "math": "\\ell_t(x_t)+g_t(y-x_t)\\le\\ell_t(y)\\quad(\\forall y\\in\\mathbb R),\\qquad |g_t|\\le L",
+            "fallback": "Choose feedback after predicting. No future loss enters the bet."
+          },
+          {
+            "title": "Update sum and wealth",
+            "detail": "A positive gradient produces a negative coin. The wealth update uses the prediction already played.",
+            "math": "c_t=-g_t/L,\\qquad S_{t+1}=S_t+c_t,\\qquad W_{t+1}=W_t+c_t x_t",
+            "fallback": "Accumulate normalized negative gradients and add the coin payoff."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineKT.ktPredict_past",
+        "BanditRL.OnlineKT.ktWealth_linear",
+        "BanditRL.OnlineKT.ktPredict_update",
+        "BanditRL.OnlineKT.ktPredict_regret"
+      ],
+      "source_theorems": [
+        {
+          "label": "Strict-past prediction",
+          "pages": "printed 213 / PDF 225",
+          "pdf_page": 225,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=225",
+          "math": "g_{<t}=g^\\prime_{<t}\\Longrightarrow x_t=x^\\prime_t",
+          "fallback": "Two streams with a common strict prefix give the same current action.",
+          "plain": "Two streams with a common strict prefix give the same current action.",
+          "relationship": "Induct on the wealth recursion with equal prefix sums. The current coin never enters either input to the prediction.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A deterministic real feedback stream and a real prediction before feedback.",
+            "assumptions": "Positive initial wealth and positive scale in the source algorithm. The identity is algebraic on any supplied real stream.",
+            "parameters": "Zero-based t denotes source round t+1. No comparator enters prediction.",
+            "regret": "A pathwise step used before comparing cumulative losses.",
+            "guarantee": "Two streams with a common strict prefix give the same current action."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Compiled identity",
+            "boundary": "Operational consequence of the algorithm. The algebraic identity in Lean also covers nonpositive parameters."
+          }
+        },
+        {
+          "label": "Accumulated payoff",
+          "pages": "printed 212 / PDF 224",
+          "pdf_page": 224,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=224",
+          "math": "W_T=\\varepsilon-\\sum_{t<T}(g_t/L)x_t",
+          "fallback": "Wealth is the endowment plus all normalized coin payoffs.",
+          "plain": "Wealth is the endowment plus all normalized coin payoffs.",
+          "relationship": "Expand one multiplicative update. Its increment is the previous wealth times the betting fraction times the new coin, which equals −gₜ xₜ/L. Sum over rounds.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A deterministic real feedback stream and a real prediction before feedback.",
+            "assumptions": "Positive initial wealth and positive scale in the source algorithm. The identity is algebraic on any supplied real stream.",
+            "parameters": "Zero-based t denotes source round t+1. No comparator enters prediction.",
+            "regret": "A pathwise step used before comparing cumulative losses.",
+            "guarantee": "Wealth is the endowment plus all normalized coin payoffs."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Compiled identity",
+            "boundary": "This is an accounting identity. It supplies no lower bound on its own."
+          }
+        },
+        {
+          "label": "Algorithm 13.2",
+          "pages": "printed 213 / PDF 225",
+          "pdf_page": 225,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=225",
+          "math": "x_t=-\\frac{\\sum_{i<t}g_i}{(t+1)L}\\left(\\varepsilon-\\sum_{i<t}(g_i/L)x_i\\right)",
+          "fallback": "The prediction agrees with the source recurrence after shifting the index by one.",
+          "plain": "The prediction agrees with the source recurrence after shifting the index by one.",
+          "relationship": "Factor the common scale out of the coin sum and substitute the strict-prefix wealth identity. Each inner payoff uses its own prediction.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A deterministic real feedback stream and a real prediction before feedback.",
+            "assumptions": "Positive initial wealth and positive scale in the source algorithm. The identity is algebraic on any supplied real stream.",
+            "parameters": "Zero-based t denotes source round t+1. No comparator enters prediction.",
+            "regret": "A pathwise step used before comparing cumulative losses.",
+            "guarantee": "The prediction agrees with the source recurrence after shifting the index by one."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Compiled identity",
+            "boundary": "Use positive ε and L for the source algorithm. Total division in Lean extends the identity outside that regime."
+          }
+        },
+        {
+          "label": "Scalar comparator guarantee",
+          "pages": "printed 214 / PDF 226",
+          "pdf_page": 226,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=226",
+          "math": "\\sum_{t<T}(\\ell_t(x_t)-\\ell_t(u))\\le |u|L\\sqrt{2T\\log(1+e|u|T/\\varepsilon)}+\\varepsilon L",
+          "fallback": "One prediction sequence controls regret for every real u and every supplied legal feedback stream.",
+          "plain": "One prediction sequence controls regret for every real u and every supplied legal feedback stream.",
+          "relationship": "The source invokes reward duality and a conjugate bound. The local proof uses the pointwise exponential envelope shown below. It preserves both the T inside the logarithm and the additive εL.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A deterministic real feedback stream and a real prediction before feedback.",
+            "assumptions": "Positive ε and L, T ≥ 1. The book assumes subdifferentiable losses on the line and discusses L-Lipschitz losses. The checked extension uses a global support at each prediction and bounds just its chosen slope.",
+            "parameters": "Zero-based t denotes source round t+1. No comparator enters prediction.",
+            "regret": "Played cumulative loss minus cumulative loss at any fixed u.",
+            "guarantee": "One prediction sequence controls regret for every real u and every supplied legal feedback stream."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Compiled extension",
+            "boundary": "A zero slope on the zero trajectory of x² satisfies the local hypotheses although x² is not globally Lipschitz. No selection rule is assumed to exist for arbitrary losses."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two rounds of absolute loss",
+        "intro": "Tests.OnlineKTOCOCanary checks the predictions, actual regret and guarantee at nonunit scale.",
+        "steps": [
+          {
+            "title": "Start at the origin",
+            "detail": "Take ε=L=2 and repeat the loss twice. A valid slope at zero is −2.",
+            "math": "\\ell_t(x)=2|x-3|,\\qquad x_0=0,\\quad c_0=1,\\quad W_1=2",
+            "fallback": "The first loss is six."
+          },
+          {
+            "title": "Stake one half of the wealth",
+            "detail": "The first coin is one. At the second prediction the slope is still −2. The comparator incurs no loss.",
+            "math": "x_1=(1/2)\\cdot2=1,\\quad \\ell_1(x_1)=4,\\quad \\ell_t(3)=0",
+            "fallback": "The second loss is four."
+          },
+          {
+            "title": "Compare at horizon two",
+            "detail": "The public-root test uses a feedback sequence that equals seven after the horizon. Those later values enter neither played prediction.",
+            "math": "R_2(3)=10\\le 6\\sqrt{4\\log(1+3e)}+4",
+            "fallback": "The comparator is three. The factor two outside the radical is the slope bound."
+          }
+        ],
+        "takeaway": "The slope bound rescales both the negative coin and the eventual loss guarantee.",
+        "boundary": "This trace illustrates the bound. It does not estimate average performance."
+      },
+      "proof_bridge": {
+        "title": "A direct route to the scalar regret bound",
+        "summary": "The book uses the conjugate. For this one bound a cutoff and a quadratic estimate suffice.",
+        "steps": [
+          {
+            "title": "Compare to one fixed action",
+            "detail": "Apply the global supporting line at each played point and add. The comparator term has positive sign because the coin uses the negative gradient.",
+            "math": "R_T(u)\\le\\sum_{t<T}g_t(x_t-u)=L(\\varepsilon-W_T+uS_T)",
+            "fallback": "The wealth identity converts the linearized loss difference into a reward difference."
+          },
+          {
+            "title": "Insert the two-stage wealth bound",
+            "detail": "The magnitude bound puts every played coin in the closed unit interval. Theorem 13.4 applies to exactly that prefix.",
+            "math": "W_T\\ge\\beta\\exp(S_T^2/(2T)),\\qquad \\beta=\\varepsilon/(e\\sqrt T)",
+            "fallback": "The logarithmic term in the wealth exponent supplies the square root of the horizon in the denominator."
+          },
+          {
+            "title": "Choose a cutoff",
+            "detail": "Set a equal to the comparator magnitude. Below the cutoff the comparator term is already at most a times the cutoff.",
+            "math": "a=|u|,\\quad q=\\sqrt{2T\\log(1+e a T/\\varepsilon)},\\qquad uS_T\\le a|S_T|",
+            "fallback": "The cutoff remains zero for the zero comparator."
+          },
+          {
+            "title": "Pay for any excess",
+            "detail": "When the prefix magnitude exceeds q, let z be the excess divided by the square root of T. The cross term in the square is nonnegative. The elementary bound exp(z²/2) ≥ 1+z²/2 ≥ z covers the excess.",
+            "math": "\\beta e^{S_T^2/(2T)}\\ge\\beta(1+\\sqrt T a/\\beta)e^{z^2/2}\\ge a(|S_T|-q)",
+            "fallback": "This direct scalar estimate does not require an optimizing point."
+          },
+          {
+            "title": "Restore the loss units",
+            "detail": "Substitute the envelope in the comparator inequality. The initial endowment contributes εL once.",
+            "math": "\\sum_{t<T}(\\ell_t(x_t)-\\ell_t(u))\\le |u|L\\sqrt{2T\\log(1+e|u|T/\\varepsilon)}+\\varepsilon L",
+            "fallback": "One run satisfies the guarantee for all real comparators."
+          }
+        ],
+        "boundary": "The direct inequality proves this terminal estimate. General reward duality and the exact Lambert W conjugate require separate proofs."
+      },
+      "companions": [
+        {
+          "title": "KT wealth for bounded real coins",
+          "authors": "Francesco Orabona",
+          "sections": "Theorem 13.4",
+          "pages": "printed pp. 210–211 / PDF pp. 222–223",
+          "pdf_page": 222,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=222"
+        }
+      ]
     }
   ]
 }

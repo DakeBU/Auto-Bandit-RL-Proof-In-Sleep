@@ -196,6 +196,7 @@ import Tests.OnlineEntropyL1Canary
 import Tests.OnlineEntropyKLBoundaryCanary
 import Tests.OnlineKTPotentialCanary
 import Tests.OnlineKTWealthCanary
+import Tests.OnlineKTOCOCanary
 import Tests.OnlineGammaPropertiesCanary
 import Tests.OnlineConvexSimplexMaximumCanary
 import Tests.ConfidenceIntervalsCanary
