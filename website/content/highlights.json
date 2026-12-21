@@ -28458,6 +28458,305 @@
       "dependencies": [
         "BanditRL.OnlineConvex.SourceSubdifferential"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.normLaw_convex",
+      "title": "Convexity of the chosen norm",
+      "chapter": "online-dual-involution",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Every real norm is convex on the entire vector space.",
+      "math": "p(ax+by)\\le a p(x)+b p(y)",
+      "intuition": "Combine subadditivity with absolute homogeneity at nonnegative weights.",
+      "why": "A smoothness bound on the dual space measures a gradient difference with the double dual norm. A supporting vector to the original norm shows why the double dual returns exactly the original size.",
+      "position": "Convexity of the chosen norm",
+      "proof_idea": "Combine subadditivity with absolute homogeneity at nonnegative weights.",
+      "lean_notes": "This step requires only a real module with a function satisfying the norm laws.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.normLaw"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.dual_involution",
+      "title": "Recover the original norm",
+      "chapter": "online-dual-involution",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "In finite dimension the dual of the dual norm is the original norm at every point.",
+      "math": "(p_*)_*(x)=p(x)",
+      "intuition": "The upper bound follows from the first dual norm. A support of p and the conjugate formula give the reverse inequality.",
+      "why": "A smoothness bound on the dual space measures a gradient difference with the double dual norm. A supporting vector to the original norm shows why the double dual returns exactly the original size.",
+      "position": "Recover the original norm",
+      "proof_idea": "The upper bound follows from the first dual norm. A support of p and the conjugate formula give the reverse inequality.",
+      "lean_notes": "A supporting fact used with Definition 4.22 and Theorem 6.26. The two maxima use the same pairing.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.normLaw_convex",
+        "BanditRL.OnlineConvex.dual_bounds",
+        "BanditRL.OnlineConvex.dual_norm_law",
+        "BanditRL.OnlineConvex.norm_conjugate",
+        "BanditRL.OnlineConvex.fenchel_contact",
+        "BanditRL.OnlineConvex.subgradient_exists_of_domain_interior"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.support_iff_tilt",
+      "title": "Match a maximum to a support",
+      "chapter": "online-fenchel-tilt",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The reward at x equals the conjugate precisely when u supports f there.",
+      "math": "\\begin{gathered}u\\in\\partial f(x)\\\\\\Updownarrow\\\\\\langle u,x\\rangle-f(x)=f^*(u)\\end{gathered}",
+      "intuition": "Rewrite a global maximum as equality to the supremum.",
+      "why": "One supporting vector gives a finite upper bound for every conjugate value. A support of this finite conjugate then locates a maximizer. Two maximizers at the same slope must coincide.",
+      "position": "Match a maximum to a support",
+      "proof_idea": "Rewrite a global maximum as equality to the supremum.",
+      "lean_notes": "An arbitrary proper function suffices.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.fenchel_contact",
+        "BanditRL.OnlineConvex.fenchelConjugate",
+        "BanditRL.OnlineConvex.SourceSubdifferential"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.support_distance",
+      "title": "Control the distance of supported points",
+      "chapter": "online-fenchel-tilt",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Points with supporting slopes u and v are at distance at most their dual slope difference divided by μ.",
+      "math": "p(x-y)\\le D(u-v)/\\mu",
+      "intuition": "Pass to real values at the two supports and apply the corrected pairing comparison.",
+      "why": "One supporting vector gives a finite upper bound for every conjugate value. A support of this finite conjugate then locates a maximizer. Two maximizers at the same slope must coincide.",
+      "position": "Control the distance of supported points",
+      "proof_idea": "Pass to real values at the two supports and apply the corrected pairing comparison.",
+      "lean_notes": "Only the supporting points need to have finite values.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.corrected_direction",
+        "BanditRL.OnlineConvex.quadraticSupports",
+        "BanditRL.OnlineConvex.subgradient_point_finite"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.tilted_maximum",
+      "title": "Obtain a unique maximizer",
+      "chapter": "online-fenchel-tilt",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Every conjugate value is finite and the defining supremum is attained at exactly one input.",
+      "math": "\\exists!\\,x,\\ \\langle u,x\\rangle-f(x)=f^*(u)",
+      "intuition": "Complete a square, find a support in the full conjugate domain, and apply the distance estimate.",
+      "why": "One supporting vector gives a finite upper bound for every conjugate value. A support of this finite conjugate then locates a maximizer. Two maximizers at the same slope must coincide.",
+      "position": "Obtain a unique maximizer",
+      "proof_idea": "Complete a square, find a support in the full conjugate domain, and apply the distance estimate.",
+      "lean_notes": "Global quadratic supports are the hypothesis here. The carrier argument is given separately.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.support_iff_tilt",
+        "BanditRL.OnlineConvex.support_distance",
+        "BanditRL.OnlineConvex.fenchel_exchange",
+        "BanditRL.OnlineConvex.fenchel_cap",
+        "BanditRL.OnlineConvex.dual_bounds",
+        "BanditRL.OnlineConvex.subgradient_exists_of_domain_interior"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.dual_regularity",
+      "title": "Differentiate the conjugate",
+      "chapter": "online-dual-regularity",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The conjugate is finite everywhere and smooth with modulus one over μ in the dual norm. Its gradient at u equals x precisely when u supports f at x.",
+      "math": "u\\in\\partial f(x)\\iff\\nabla f^*(u)=x",
+      "intuition": "Use uniqueness to identify the singleton subdifferential and the distance bound to control its change.",
+      "why": "Every slope selects a unique optimizer. This turns the subdifferential of the conjugate into a singleton and gives an actual gradient. Comparing two optimizers yields the reciprocal smoothness constant.",
+      "position": "Differentiate the conjugate",
+      "proof_idea": "Use uniqueness to identify the singleton subdifferential and the distance bound to control its change.",
+      "lean_notes": "A real gradient is obtained at every slope. The smoothness definition uses the support of the derivative difference over the dual unit ball.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.smoothConjugate",
+        "BanditRL.OnlineConvex.tilted_maximum",
+        "BanditRL.OnlineConvex.support_iff_tilt",
+        "BanditRL.OnlineConvex.fenchel_exchange",
+        "BanditRL.OnlineConvex.singleton_subdifferential_hasGradientAt",
+        "BanditRL.OnlineConvex.dual_involution",
+        "BanditRL.OnlineConvex.support_distance"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.recover_quadratic",
+      "title": "Restore the lower support",
+      "chapter": "online-dual-recovery",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "If the conjugate is everywhere finite and smooth in the dual norm with modulus one over μ, then every global supporting vector at x gives the quadratic bound for every y.",
+      "math": "f(y)\\ge f(x)+\\langle u,d\\rangle+\\tfrac\\mu2p(d)^2",
+      "intuition": "Use a direction tight for the dual unit ball and the upper smooth remainder at a single test slope.",
+      "why": "A smooth upper bound for the conjugate yields a lower bound for the original objective. One well-chosen change of slope realizes the exact quadratic coefficient.",
+      "position": "Restore the lower support",
+      "proof_idea": "Use a direction tight for the dual unit ball and the upper smooth remainder at a single test slope.",
+      "lean_notes": "The conclusion quantifies over all comparison points, even if their cost is infinite.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.smoothConjugate",
+        "BanditRL.OnlineConvex.quadraticSupports",
+        "BanditRL.OnlineConvex.fenchel_exchange",
+        "BanditRL.OnlineConvex.fenchel_contact",
+        "BanditRL.OnlineConvex.subgradient_eq_gradient_at_interior",
+        "BanditRL.OnlineConvex.dual_involution",
+        "BanditRL.OnlineConvex.dual_bounds",
+        "BanditRL.OnlineLearning.GroupNorm.smooth_remainder"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.nearby_support",
+      "title": "Find a nearby supported point",
+      "chapter": "online-dual-carrier",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "At every finite point y and every positive tolerance there is a supported point z within that tolerance with no larger value.",
+      "math": "\\|z-y\\|\\le\\varepsilon,\\quad f(z)\\le f(y)",
+      "intuition": "Project just below the graph onto the closed epigraph and normalize the resulting normal vector.",
+      "why": "The book defines strong convexity on a convex set. Its duality theorem chooses the set of points admitting a subgradient. Making convexity of this set explicit gives an exact equivalence.",
+      "position": "Find a nearby supported point",
+      "proof_idea": "Project just below the graph onto the closed epigraph and normalize the resulting normal vector.",
+      "lean_notes": "The distance uses the ambient Hilbert norm. The lemma needs no curvature.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.SourceProper",
+        "BanditRL.OnlineConvex.SourceClosed",
+        "BanditRL.OnlineConvex.IsConvexExtended",
+        "BanditRL.OnlineConvex.SourceSubdifferential",
+        "BanditRL.OnlineConvex.sourceClosed_iff_lowerSemicontinuous"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.carrier_growth",
+      "title": "Use the specified norm on a convex set",
+      "chapter": "online-dual-carrier",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "A linear support on the given convex set gains a quadratic term under the strong Jensen hypothesis on that set.",
+      "math": "\\begin{gathered}d=y-x\\\\f(y)\\ge f(x)+L(d)+\\tfrac\\mu2p(d)^2\\end{gathered}",
+      "intuition": "Use the specified norm to instantiate the existing linear support growth theorem.",
+      "why": "The book defines strong convexity on a convex set. Its duality theorem chooses the set of points admitting a subgradient. Making convexity of this set explicit gives an exact equivalence.",
+      "position": "Use the specified norm on a convex set",
+      "proof_idea": "Use the specified norm to instantiate the existing linear support growth theorem.",
+      "lean_notes": "Both endpoints are in the finite domain. A real linear functional suffices.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.stronglyConvex_support_growth",
+        "BanditRL.OnlineLearning.GroupNorm.normLaw"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.extend_supports",
+      "title": "Reach all comparison points",
+      "chapter": "online-dual-carrier",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Strong convexity on the convex subgradient domain gives quadratic lower bounds against every point.",
+      "math": "C\\Rightarrow Q",
+      "intuition": "If a continuous lower model were too high at a finite y, it would still be too high at a nearby supported point of no greater cost.",
+      "why": "The book defines strong convexity on a convex set. Its duality theorem chooses the set of points admitting a subgradient. Making convexity of this set explicit gives an exact equivalence.",
+      "position": "Reach all comparison points",
+      "proof_idea": "If a continuous lower model were too high at a finite y, it would still be too high at a nearby supported point of no greater cost.",
+      "lean_notes": "Continuity is needed only for the lower model.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.supportCurvature",
+        "BanditRL.OnlineConvex.nearby_support",
+        "BanditRL.OnlineConvex.carrier_growth",
+        "BanditRL.OnlineConvex.normLaw_convex",
+        "BanditRL.OnlineConvex.quadraticSupports"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.curvature_from_supports",
+      "title": "Return to the Jensen inequality",
+      "chapter": "online-dual-carrier",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "Global quadratic supports give the strong Jensen inequality on a convex subgradient domain.",
+      "math": "\\mathrm{Convex}(V)\\land Q\\Rightarrow C",
+      "intuition": "Take a support at the mixture, compare with both endpoints and form the weighted sum.",
+      "why": "The book defines strong convexity on a convex set. Its duality theorem chooses the set of points admitting a subgradient. Making convexity of this set explicit gives an exact equivalence.",
+      "position": "Return to the Jensen inequality",
+      "proof_idea": "Take a support at the mixture, compare with both endpoints and form the weighted sum.",
+      "lean_notes": "This algebraic implication does not need finite dimension.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.quadraticSupports",
+        "BanditRL.OnlineConvex.supportCurvature",
+        "BanditRL.OnlineConvex.subgradient_point_finite"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.curvature_duality",
+      "title": "State the domain requirement",
+      "chapter": "online-dual-carrier",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "Strong convexity on V including convexity of V is equivalent to convexity of V together with smoothness of the finite conjugate in the dual norm.",
+      "math": "C\\iff(\\mathrm{Convex}(V)\\land S)",
+      "intuition": "Extend supports before using the forward implication. In the reverse direction retain the convex domain for the mixture.",
+      "why": "The book defines strong convexity on a convex set. Its duality theorem chooses the set of points admitting a subgradient. Making convexity of this set explicit gives an exact equivalence.",
+      "position": "State the domain requirement",
+      "proof_idea": "Extend supports before using the forward implication. In the reverse direction retain the convex domain for the mixture.",
+      "lean_notes": "Reviewed qualification of Theorem 6.26. The book explicitly lists only nonemptiness of the subgradient domain.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.extend_supports",
+        "BanditRL.OnlineConvex.dual_regularity",
+        "BanditRL.OnlineConvex.recover_quadratic",
+        "BanditRL.OnlineConvex.curvature_from_supports"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.edge_geometry",
+      "title": "Verify the half-plane objective",
+      "chapter": "online-dual-edge",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The half square plus this perturbation on the nonnegative half-plane is proper, closed and convex. Each supporting vector satisfies the global quadratic comparison with coefficient one.",
+      "math": "m(x,y)=\\max\\{|x|-1,-\\sqrt y\\}",
+      "intuition": "Use the maximum of two convex expressions and the exact quadratic remainder of the Euclidean half square.",
+      "why": "A closed strongly curved objective on a half-plane has supporting vectors at two opposite boundary points and none at their midpoint. Its conjugate is smooth. This example isolates the extra domain requirement in the printed duality statement.",
+      "position": "Verify the half-plane objective",
+      "proof_idea": "Use the maximum of two convex expressions and the exact quadratic remainder of the Euclidean half square.",
+      "lean_notes": "Values below the horizontal axis are infinite. No unsupported point is assumed to have a subgradient.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.edgeCost",
+        "BanditRL.OnlineConvex.carrier_growth",
+        "BanditRL.OnlineConvex.theorem_2_4"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.edge_counterexample",
+      "title": "Check the missing midpoint",
+      "chapter": "online-dual-edge",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The objective has unit quadratic supports and a smooth conjugate. The support domain contains a pair of opposite points but omits the origin, so it fails the convex carrier requirement.",
+      "math": "F^*\\text{ is smooth},\\quad V\\text{ is nonconvex}",
+      "intuition": "Construct the two opposite supports and test any proposed midpoint slope against a short vertical displacement.",
+      "why": "A closed strongly curved objective on a half-plane has supporting vectors at two opposite boundary points and none at their midpoint. Its conjugate is smooth. This example isolates the extra domain requirement in the printed duality statement.",
+      "position": "Check the missing midpoint",
+      "proof_idea": "Construct the two opposite supports and test any proposed midpoint slope against a short vertical displacement.",
+      "lean_notes": "The claim being refuted is the unconditional implication to a convex subgradient domain. The numerical Jensen inequality survives.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.edge_geometry",
+        "BanditRL.OnlineConvex.dual_regularity",
+        "BanditRL.OnlineConvex.edgeCost",
+        "BanditRL.OnlineConvex.supportCurvature",
+        "BanditRL.OnlineConvex.smoothConjugate"
+      ]
     }
   ]
 }

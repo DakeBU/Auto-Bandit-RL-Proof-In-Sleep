@@ -355,3 +355,9 @@ import Tests.OnlineFenchelPower
 import Tests.OnlineFenchelLagrange
 import Tests.OnlineFenchelMinimum
 import Tests.OnlineDualDirection
+import Tests.OnlineDualInvolution
+import Tests.OnlineFenchelTilt
+import Tests.OnlineDualRegularity
+import Tests.OnlineDualRecovery
+import Tests.OnlineDualCarrier
+import Tests.OnlineDualEdge

@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Theorem 6.26, forward implication with global quadratic supports, printed p. 73 / PDF p. 85",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=85"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "The objective is proper, closed and convex in finite dimension. It admits a supporting vector somewhere and satisfies a global quadratic lower bound at every supporting vector for a norm p and a positive coefficient μ.",
+    "Proper closed convex f with at least one support, global quadratic lower supports and positive μ."
+  ],
+  "representation": [
+    "The global support version does not require convexity of the subgradient domain. The preceding sign correction is used in the distance estimate.",
+    "The conjugate must be finite before taking real values. Smoothness uses the support of the derivative difference on the dual unit ball. A HasGradientAt witness identifies the vector at a specified slope."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.dual_regularity": {
+      "header": "theorem dual_regularity :\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {p : E → ℝ}, normLaw p → ∀ (f : E → EReal) (μ : ℝ),\n    SourceProper f → SourceClosed f → IsConvexExtended f → 0 < μ →\n    (∃ x, (SourceSubdifferential f x).Nonempty) →\n    quadraticSupports p f μ →\n      smoothConjugate p f μ ∧ ∀ u x : E, (u ∈ SourceSubdifferential f x ↔\n        HasGradientAt (fun v => (fenchelConjugate f v).toReal) x u)",
+      "sha256": "596d297090dfae0d8766a7387248c8a4a64288a987d435a3fc3448e3586eec44"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineDualRegularity.lean": "02dd761147292c1470f8dc38e28a0a5b358f8e9c442fc9668ac138610ab06185"
+  },
+  "blind_packet_sha256": "5657ed4225071bf26d90a0e5b6ff2243e442cc83b8acf824e3104dc72d47c48c",
+  "packet_digests": [
+    "5657ed4225071bf26d90a0e5b6ff2243e442cc83b8acf824e3104dc72d47c48c"
+  ],
+  "reviewed_statement": "def smoothConjugate {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (p : E → ℝ) (f : E → EReal) (μ : ℝ) : Prop :=\n  (∀ u, ∃ a : ℝ, fenchelConjugate f u = (a : EReal)) ∧\n  smoothRelative (dualSize p) (fun u => (fenchelConjugate f u).toReal) Set.univ (1/μ)\n\ndef regularityTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {p : E → ℝ}, normLaw p → ∀ (f : E → EReal) (μ : ℝ),\n    SourceProper f → SourceClosed f → IsConvexExtended f → 0 < μ →\n    (∃ x, (SourceSubdifferential f x).Nonempty) →\n    quadraticSupports p f μ →\n      smoothConjugate p f μ ∧ ∀ u x : E, (u ∈ SourceSubdifferential f x ↔\n        HasGradientAt (fun v => (fenchelConjugate f v).toReal) x u)",
+  "correspondence": "Global quadratic support implies reciprocal smoothness and the gradient correspondence without assuming convexity of the support domain."
+}

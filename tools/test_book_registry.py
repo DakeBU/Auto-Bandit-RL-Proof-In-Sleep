@@ -23,6 +23,7 @@ ONLINE_LEARNING_ROUTES = {
     "online-fenchel-shape", "online-fenchel-recovery", "online-fenchel-contact", "online-fenchel-domain", "online-fenchel-losses",
     "online-dual-size", "online-fenchel-norm", "online-fenchel-affine", "online-fenchel-radial", "online-dual-lipschitz",
     "online-fenchel-power", "online-fenchel-lagrange", "online-fenchel-minimum", "online-dual-direction",
+    "online-dual-involution", "online-fenchel-tilt", "online-dual-regularity", "online-dual-recovery", "online-dual-carrier", "online-dual-edge",
     "online-entropy-gap", "online-entropy-geometry", "online-entropy-edge", "online-gibbs", "online-expectation",
     "online-first-order", "online-foundations", "online-ftl-failure",
     "online-gamma-curvature-estimates", "online-gamma-properties", "online-gamma-simplex",
@@ -1354,6 +1355,39 @@ class BookRegistryTests(unittest.TestCase):
             )),
             ("online-dual-direction", (
                 "corrected_direction", "reversed_direction_fails",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineConvex." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_online_strong_smooth_duality_and_carrier_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-dual-involution", (
+                "normLaw_convex", "dual_involution",
+            )),
+            ("online-fenchel-tilt", (
+                "support_iff_tilt", "support_distance", "tilted_maximum",
+                "quadraticSupports",
+            )),
+            ("online-dual-regularity", (
+                "dual_regularity", "smoothConjugate",
+            )),
+            ("online-dual-recovery", (
+                "recover_quadratic",
+            )),
+            ("online-dual-carrier", (
+                "nearby_support", "carrier_growth", "extend_supports",
+                "curvature_from_supports", "curvature_duality", "supportCurvature",
+            )),
+            ("online-dual-edge", (
+                "edge_geometry", "edge_counterexample", "edgeCost",
             )),
         ):
             chapter = "teaching:" + slug

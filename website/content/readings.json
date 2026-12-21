@@ -47779,6 +47779,1136 @@
           "url": "https://arxiv.org/pdf/1912.13213v10#page=86"
         }
       ]
+    },
+    {
+      "slug": "online-dual-involution",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem 6.26 and the norm in Definition 4.22",
+        "pages": "printed p. 73 / PDF p. 85",
+        "pdf_page": 85,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=85"
+      },
+      "notation": [
+        {
+          "term": "p",
+          "meaning": "The original norm."
+        },
+        {
+          "term": "D",
+          "meaning": "The dual norm of p."
+        },
+        {
+          "term": "x",
+          "meaning": "A vector whose size is to be recovered."
+        },
+        {
+          "term": "u",
+          "meaning": "A supporting vector of p at x."
+        }
+      ],
+      "algorithm": {
+        "title": "Recover the original size",
+        "kind": "The double dual norm",
+        "steps": [
+          {
+            "title": "Start from the dual unit ball",
+            "detail": "A vector in this ball has pairing with x bounded by its original size.",
+            "math": "D(u)\\le1\\implies\\langle x,u\\rangle\\le p(x)",
+            "fallback": "Use symmetry of the real pairing."
+          },
+          {
+            "title": "Support the norm",
+            "detail": "A finite convex norm has a supporting vector at every point.",
+            "math": "u\\in\\partial p(x)",
+            "fallback": "The effective domain is the whole space."
+          },
+          {
+            "title": "Identify equality",
+            "detail": "Contact and the conjugate of a norm force the supporting vector into the dual ball with the required pairing.",
+            "math": "D(u)\\le1,\\quad\\langle x,u\\rangle=p(x)",
+            "fallback": "The double dual maximum has now been attained."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.normLaw_convex",
+        "BanditRL.OnlineConvex.dual_involution"
+      ],
+      "source_theorems": [
+        {
+          "label": "Convexity of the chosen norm",
+          "pages": "printed 41 / PDF 53",
+          "pdf_page": 53,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=53",
+          "math": "p(ax+by)\\le a p(x)+b p(y)",
+          "fallback": "Every real norm is convex on the entire vector space.",
+          "plain": "Every real norm is convex on the entire vector space.",
+          "relationship": "Combine subadditivity with absolute homogeneity at nonnegative weights.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the given real inner product for pairings and a separately specified norm p for sizes. The double dual argument is finite-dimensional and includes the zero space.",
+            "assumptions": "The norm axioms.",
+            "parameters": "Nonnegative weights summing to one.",
+            "guarantee": "Every real norm is convex on the entire vector space.",
+            "evaluation": "Maximize the pairing against vectors in the dual unit ball and compare the answer with p at a fixed point."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This step requires only a real module with a function satisfying the norm laws."
+          }
+        },
+        {
+          "label": "Recover the original norm",
+          "pages": "printed 73 / PDF 85",
+          "pdf_page": 85,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=85",
+          "math": "(p_*)_*(x)=p(x)",
+          "fallback": "In finite dimension the dual of the dual norm is the original norm at every point.",
+          "plain": "In finite dimension the dual of the dual norm is the original norm at every point.",
+          "relationship": "The upper bound follows from the first dual norm. A support of p and the conjugate formula give the reverse inequality.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the given real inner product for pairings and a separately specified norm p for sizes. The double dual argument is finite-dimensional and includes the zero space.",
+            "assumptions": "Any norm p and a real inner product pairing.",
+            "parameters": "Finite-dimensional space, including dimension zero.",
+            "guarantee": "In finite dimension the dual of the dual norm is the original norm at every point.",
+            "evaluation": "Maximize the pairing against vectors in the dual unit ball and compare the answer with p at a fixed point."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "A supporting fact used with Definition 4.22 and Theorem 6.26. The two maxima use the same pairing."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Scaling twice on the real line",
+        "intro": "Use three times the absolute value as the original norm.",
+        "steps": [
+          {
+            "title": "Locate the unit ball",
+            "detail": "Only numbers with absolute value at most one third are feasible.",
+            "math": "p(z)=3|z|",
+            "fallback": "The primal ball contracts."
+          },
+          {
+            "title": "Maximize over that ball",
+            "detail": "Choose the endpoint whose sign matches the slope.",
+            "math": "D(u)=|u|/3",
+            "fallback": "The dual unit ball has radius three."
+          },
+          {
+            "title": "Maximize again",
+            "detail": "The second maximization restores the original coefficient.",
+            "math": "D_*(x)=3|x|",
+            "fallback": "This quantity can differ from the ambient norm."
+          }
+        ],
+        "takeaway": "Changing the scale of a norm changes its dual by the reciprocal factor.",
+        "boundary": "At zero, neither the argument nor the test needs a vector of positive norm."
+      },
+      "proof_bridge": {
+        "title": "Turn a support into a maximizer",
+        "summary": "The calculation uses the conjugate of the norm itself. The functional biconjugation theorem is a separate result.",
+        "steps": [
+          {
+            "title": "Take a supporting vector",
+            "detail": "Apply the subgradient contact equation to the norm.",
+            "math": "p(x)+p^*(u)=\\langle u,x\\rangle",
+            "fallback": "Here the star on the function denotes a Fenchel conjugate."
+          },
+          {
+            "title": "Rule out infinity",
+            "detail": "The conjugate of a norm is zero on the dual ball and infinite off it. The equality has a finite right side.",
+            "math": "p^*(u)=0",
+            "fallback": "Thus u lies in the dual unit ball."
+          },
+          {
+            "title": "Close the two bounds",
+            "detail": "The contact vector gives one inequality and the pairing bound gives the other.",
+            "math": "D_*(x)=p(x)",
+            "fallback": "The argument applies to every x."
+          }
+        ],
+        "boundary": "No Euclidean self-duality assumption is made about p. In the smoothness definition the dual unit ball is applied to a derivative difference."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Dual norm and pairing bound",
+          "pages": "printed p. 41 / PDF p. 53",
+          "pdf_page": 53,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=53"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Smoothness in the specified norm",
+          "pages": "printed p. 42 / PDF p. 54",
+          "pdf_page": 54,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=54"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Example 6.21, the conjugate of a norm",
+          "pages": "printed p. 72 / PDF p. 84",
+          "pdf_page": 84,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=84"
+        }
+      ]
+    },
+    {
+      "slug": "online-fenchel-tilt",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem 6.26, existence and uniqueness step under global quadratic support",
+        "pages": "printed p. 73 / PDF p. 85",
+        "pdf_page": 85,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=85"
+      },
+      "notation": [
+        {
+          "term": "u",
+          "meaning": "Slope of the linear reward."
+        },
+        {
+          "term": "z, g",
+          "meaning": "One point admitting a supporting vector g."
+        },
+        {
+          "term": "D",
+          "meaning": "Dual norm of p."
+        },
+        {
+          "term": "μ",
+          "meaning": "Positive coefficient of quadratic growth."
+        }
+      ],
+      "algorithm": {
+        "title": "Find and compare maximizers",
+        "kind": "Tilted maximizers",
+        "steps": [
+          {
+            "title": "Control the reward",
+            "detail": "Subtract the lower bound at z from the tilted linear reward.",
+            "math": "D(u-g)t-\\mu t^2/2",
+            "fallback": "The variable radius is t equal to p of the displacement."
+          },
+          {
+            "title": "Complete the square",
+            "detail": "The radial expression has a finite maximum for every u.",
+            "math": "D(u-g)^2/(2\\mu)",
+            "fallback": "This places every slope in the interior of the conjugate domain."
+          },
+          {
+            "title": "Exchange supports",
+            "detail": "Take a support of the conjugate at u and apply reciprocity.",
+            "math": "x\\in\\partial f^*(u)\\iff u\\in\\partial f(x)",
+            "fallback": "Contact makes x an actual maximizer."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.support_iff_tilt",
+        "BanditRL.OnlineConvex.support_distance",
+        "BanditRL.OnlineConvex.tilted_maximum"
+      ],
+      "source_theorems": [
+        {
+          "label": "Match a maximum to a support",
+          "pages": "printed 69 / PDF 81",
+          "pdf_page": 81,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=81",
+          "math": "\\begin{gathered}u\\in\\partial f(x)\\\\\\Updownarrow\\\\\\langle u,x\\rangle-f(x)=f^*(u)\\end{gathered}",
+          "fallback": "The reward at x equals the conjugate precisely when u supports f there.",
+          "plain": "The reward at x equals the conjugate precisely when u supports f there.",
+          "relationship": "Rewrite a global maximum as equality to the supremum.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let f be proper, closed and convex on a finite-dimensional real inner product space. Assume at least one subgradient exists. For a norm p and positive μ, require every subgradient to give a quadratic lower bound against every comparison point.",
+            "assumptions": "Proper f.",
+            "parameters": "Any slope and candidate in a real inner product space.",
+            "guarantee": "The reward at x equals the conjugate precisely when u supports f there.",
+            "evaluation": "At any slope u, maximize the linear reward minus f over the whole space."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "An arbitrary proper function suffices."
+          }
+        },
+        {
+          "label": "Control the distance of supported points",
+          "pages": "printed 73 / PDF 85",
+          "pdf_page": 85,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=85",
+          "math": "p(x-y)\\le D(u-v)/\\mu",
+          "fallback": "Points with supporting slopes u and v are at distance at most their dual slope difference divided by μ.",
+          "plain": "Points with supporting slopes u and v are at distance at most their dual slope difference divided by μ.",
+          "relationship": "Pass to real values at the two supports and apply the corrected pairing comparison.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let f be proper, closed and convex on a finite-dimensional real inner product space. Assume at least one subgradient exists. For a norm p and positive μ, require every subgradient to give a quadratic lower bound against every comparison point.",
+            "assumptions": "Proper objective with global quadratic supports and positive μ.",
+            "parameters": "Arbitrary norm in finite dimension.",
+            "guarantee": "Points with supporting slopes u and v are at distance at most their dual slope difference divided by μ.",
+            "evaluation": "At any slope u, maximize the linear reward minus f over the whole space."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Only the supporting points need to have finite values."
+          }
+        },
+        {
+          "label": "Obtain a unique maximizer",
+          "pages": "printed 73 / PDF 85",
+          "pdf_page": 85,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=85",
+          "math": "\\exists!\\,x,\\ \\langle u,x\\rangle-f(x)=f^*(u)",
+          "fallback": "Every conjugate value is finite and the defining supremum is attained at exactly one input.",
+          "plain": "Every conjugate value is finite and the defining supremum is attained at exactly one input.",
+          "relationship": "Complete a square, find a support in the full conjugate domain, and apply the distance estimate.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let f be proper, closed and convex on a finite-dimensional real inner product space. Assume at least one subgradient exists. For a norm p and positive μ, require every subgradient to give a quadratic lower bound against every comparison point.",
+            "assumptions": "Proper closed convex objective, nonempty subgradient domain, positive μ and global quadratic supports.",
+            "parameters": "Finite-dimensional real inner product space and any norm p.",
+            "guarantee": "Every conjugate value is finite and the defining supremum is attained at exactly one input.",
+            "evaluation": "At any slope u, maximize the linear reward minus f over the whole space."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Global quadratic supports are the hypothesis here. The carrier argument is given separately."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A domain consisting of one point",
+        "intro": "Give zero cost to the origin and infinite cost to every other input.",
+        "steps": [
+          {
+            "title": "List the supports",
+            "detail": "Every slope supports the objective at the origin.",
+            "math": "\\partial f(0)=\\mathbb R",
+            "fallback": "The quadratic condition holds for any positive curvature."
+          },
+          {
+            "title": "Change the slope",
+            "detail": "Only the origin has finite reward at a fixed slope.",
+            "math": "f^*(u)=0",
+            "fallback": "The maximum is always attained."
+          },
+          {
+            "title": "Compare the optimizers",
+            "detail": "Changing the slope leaves the optimizer unchanged.",
+            "math": "x_u=x_v=0",
+            "fallback": "The stability bound allows equality of the points."
+          }
+        ],
+        "takeaway": "A proper extended objective can have every slope as a support while having just one possible optimizer.",
+        "boundary": "The existence argument starts with a support somewhere. It does not require subgradients at every finite point."
+      },
+      "proof_bridge": {
+        "title": "Finiteness first, then contact",
+        "summary": "The book invokes a minimum theorem on the effective domain. This route uses the global support estimate and avoids assuming that every finite point is supported.",
+        "steps": [
+          {
+            "title": "Bound the conjugate",
+            "detail": "Add the maximum radial correction to the reward at the known support.",
+            "math": "f^*(u)\\le\\langle u,z\\rangle-f(z)+D(u-g)^2/(2\\mu)",
+            "fallback": "Properness excludes a conjugate value of minus infinity."
+          },
+          {
+            "title": "Use the full slope domain",
+            "detail": "The conjugate is convex and finite everywhere. An interior support exists at every u.",
+            "math": "\\partial f^*(u)\\ne\\varnothing",
+            "fallback": "Closedness and convexity permit exchange of supports."
+          },
+          {
+            "title": "Set the two slopes equal",
+            "detail": "The corrected distance estimate gives zero distance at identical slopes.",
+            "math": "p(x-y)\\le D(u-u)/\\mu=0",
+            "fallback": "The norm separates points."
+          }
+        ],
+        "boundary": "This is the attainment step of the global quadratic support formulation. It requires no convexity of the set of supported points."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Theorem 6.9, the effective-domain hypothesis",
+          "pages": "printed p. 66 / PDF p. 78",
+          "pdf_page": 78,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=78"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Theorem 6.14, contact",
+          "pages": "printed p. 69 / PDF p. 81",
+          "pdf_page": 81,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=81"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Lemma 4.2, quadratic supports on a convex set",
+          "pages": "printed p. 34 / PDF p. 46",
+          "pdf_page": 46,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=46"
+        }
+      ]
+    },
+    {
+      "slug": "online-dual-regularity",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem 6.26, forward implication with global quadratic supports",
+        "pages": "printed p. 73 / PDF p. 85",
+        "pdf_page": 85,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=85"
+      },
+      "notation": [
+        {
+          "term": "D",
+          "meaning": "The dual norm of p."
+        },
+        {
+          "term": "h",
+          "meaning": "The real-valued conjugate, after proving it finite."
+        },
+        {
+          "term": "u, v",
+          "meaning": "Two slopes in the dual problem."
+        },
+        {
+          "term": "x, y",
+          "meaning": "The optimizers for u and v."
+        }
+      ],
+      "algorithm": {
+        "title": "Recover the derivative at u",
+        "kind": "Smoothness of the conjugate",
+        "steps": [
+          {
+            "title": "Establish finite values",
+            "detail": "The tilted problem has a unique solution at every slope.",
+            "math": "h(u)=f^*(u)\\in\\mathbb R",
+            "fallback": "The conversion to a real number loses no information."
+          },
+          {
+            "title": "Locate all supports",
+            "detail": "Every subgradient of the conjugate is an optimizer of that same problem.",
+            "math": "\\partial f^*(u)=\\{x\\}",
+            "fallback": "Use the unique optimum at u."
+          },
+          {
+            "title": "Differentiate",
+            "detail": "A finite convex function with this singleton subdifferential has gradient x at u.",
+            "math": "\\nabla h(u)=x",
+            "fallback": "The derivative is represented by the ambient pairing."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.dual_regularity"
+      ],
+      "source_theorems": [
+        {
+          "label": "Differentiate the conjugate",
+          "pages": "printed 73 / PDF 85",
+          "pdf_page": 85,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=85",
+          "math": "u\\in\\partial f(x)\\iff\\nabla f^*(u)=x",
+          "fallback": "The conjugate is finite everywhere and smooth with modulus one over μ in the dual norm. Its gradient at u equals x precisely when u supports f at x.",
+          "plain": "The conjugate is finite everywhere and smooth with modulus one over μ in the dual norm. Its gradient at u equals x precisely when u supports f at x.",
+          "relationship": "Use uniqueness to identify the singleton subdifferential and the distance bound to control its change.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The objective is proper, closed and convex in finite dimension. It admits a supporting vector somewhere and satisfies a global quadratic lower bound at every supporting vector for a norm p and a positive coefficient μ.",
+            "assumptions": "Proper closed convex f with at least one support, global quadratic lower supports and positive μ.",
+            "parameters": "Any norm p in a finite-dimensional real inner product space.",
+            "guarantee": "The conjugate is finite everywhere and smooth with modulus one over μ in the dual norm. Its gradient at u equals x precisely when u supports f at x.",
+            "evaluation": "Differentiate the finite conjugate at every slope and measure derivative differences over the dual unit ball."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "A real gradient is obtained at every slope. The smoothness definition uses the support of the derivative difference over the dual unit ball."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A constant gradient for a one-point domain",
+        "intro": "Take the indicator that is finite only at zero. The unique optimizer is independent of the slope.",
+        "steps": [
+          {
+            "title": "Evaluate the conjugate",
+            "detail": "The origin supplies reward zero at every slope.",
+            "math": "h(u)=0",
+            "fallback": "The entire slope space is feasible."
+          },
+          {
+            "title": "Identify the gradient",
+            "detail": "All slopes correspond to the same primal point.",
+            "math": "\\nabla h(u)=0",
+            "fallback": "The gradient exists even though the primal domain has no interior on the line."
+          },
+          {
+            "title": "Compare any two slopes",
+            "detail": "The gradient difference vanishes.",
+            "math": "p(\\nabla h(u)-\\nabla h(v))=0",
+            "fallback": "Every positive curvature coefficient works in this example."
+          }
+        ],
+        "takeaway": "A small effective domain for f is compatible with a globally smooth conjugate.",
+        "boundary": "The conjugate must be finite everywhere before its real derivative can represent the claimed smoothness."
+      },
+      "proof_bridge": {
+        "title": "Translate a distance bound into smoothness",
+        "summary": "Definition 4.22 takes the dual of the norm used on the input space. The input norm for the conjugate is already the dual norm.",
+        "steps": [
+          {
+            "title": "Subtract the derivatives",
+            "detail": "Two gradient representations turn a derivative difference into one pairing.",
+            "math": "(Dh(u)-Dh(v))z=\\langle x-y,z\\rangle",
+            "fallback": "Use the same pairing for both gradients."
+          },
+          {
+            "title": "Take the dual support",
+            "detail": "Maximize that difference over the D-unit ball.",
+            "math": "D_*(x-y)=p(x-y)",
+            "fallback": "The double dual calculation applies to every finite-dimensional norm."
+          },
+          {
+            "title": "Compare optimizers",
+            "detail": "Apply the distance estimate to the two supporting slopes.",
+            "math": "p(x-y)\\le D(u-v)/\\mu",
+            "fallback": "This is the reciprocal smoothness constant."
+          }
+        ],
+        "boundary": "The global support version does not require convexity of the subgradient domain. The preceding sign correction is used in the distance estimate."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Smoothness in a given norm",
+          "pages": "printed p. 42 / PDF p. 54",
+          "pdf_page": 54,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=54"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Subgradients of the conjugate",
+          "pages": "printed p. 69 / PDF p. 81",
+          "pdf_page": 81,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=81"
+        }
+      ]
+    },
+    {
+      "slug": "online-dual-recovery",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem 6.26, reverse proof and its global comparison",
+        "pages": "printed p. 74 / PDF p. 86",
+        "pdf_page": 86,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=86"
+      },
+      "notation": [
+        {
+          "term": "p, D",
+          "meaning": "The original norm and its dual."
+        },
+        {
+          "term": "h",
+          "meaning": "The real-valued conjugate."
+        },
+        {
+          "term": "u",
+          "meaning": "A supporting slope at x."
+        },
+        {
+          "term": "d",
+          "meaning": "Displacement from x to y."
+        }
+      ],
+      "algorithm": {
+        "title": "Probe the smooth bound",
+        "kind": "Recover quadratic growth",
+        "steps": [
+          {
+            "title": "Use contact",
+            "detail": "A support at x makes x the gradient of h at u.",
+            "math": "h(u)=\\langle u,x\\rangle-f(x)",
+            "fallback": "The gradient follows from differentiability and reciprocity."
+          },
+          {
+            "title": "Choose a direction",
+            "detail": "A dual unit ball maximizer pairs tightly with the displacement.",
+            "math": "D(v)\\le1,\\quad\\langle d,v\\rangle=p(d)",
+            "fallback": "The double dual gives the equality."
+          },
+          {
+            "title": "Choose a scale",
+            "detail": "Multiply the tight direction by the curvature times the distance.",
+            "math": "t=\\mu p(d)",
+            "fallback": "The cost of this change in the smooth model is at most half of its gain."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.recover_quadratic"
+      ],
+      "source_theorems": [
+        {
+          "label": "Restore the lower support",
+          "pages": "printed 74 / PDF 86",
+          "pdf_page": 86,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=86",
+          "math": "f(y)\\ge f(x)+\\langle u,d\\rangle+\\tfrac\\mu2p(d)^2",
+          "fallback": "If the conjugate is everywhere finite and smooth in the dual norm with modulus one over μ, then every global supporting vector at x gives the quadratic bound for every y.",
+          "plain": "If the conjugate is everywhere finite and smooth in the dual norm with modulus one over μ, then every global supporting vector at x gives the quadratic bound for every y.",
+          "relationship": "Use a direction tight for the dual unit ball and the upper smooth remainder at a single test slope.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "In finite dimension let f be proper, closed and convex with a nonempty subgradient domain. Its conjugate is finite everywhere and smooth in the dual norm D with modulus one over μ, where μ is positive.",
+            "assumptions": "Proper closed convex objective with at least one support, positive μ and globally smooth finite conjugate.",
+            "parameters": "Finite dimension with norm p and its dual D.",
+            "guarantee": "If the conjugate is everywhere finite and smooth in the dual norm with modulus one over μ, then every global supporting vector at x gives the quadratic bound for every y.",
+            "evaluation": "For every support u at x, lower-bound the value at any comparison point y."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The conclusion quantifies over all comparison points, even if their cost is infinite."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "An exact quadratic comparison",
+        "intro": "Take the scalar objective equal to the square of the input, with curvature two, and compare one to three.",
+        "steps": [
+          {
+            "title": "Find the starting slope",
+            "detail": "Differentiating the square at one gives two.",
+            "math": "x=1,\\quad u=2",
+            "fallback": "The original cost is one."
+          },
+          {
+            "title": "Use the distance",
+            "detail": "The displacement is two, so the change of slope has size four.",
+            "math": "t=2\\cdot2=4",
+            "fallback": "The new slope is six."
+          },
+          {
+            "title": "Check the recovered lower bound",
+            "detail": "The linear increase and the curvature correction are both four.",
+            "math": "1+2\\cdot2+2^2=9=f(3)",
+            "fallback": "The bound is exact for this quadratic."
+          }
+        ],
+        "takeaway": "The factor one half in the smooth model produces the same factor in the recovered lower support.",
+        "boundary": "A point of infinite cost satisfies the conclusion immediately. The finite calculation only uses real values after this case split."
+      },
+      "proof_bridge": {
+        "title": "Combine one upper bound with one lower bound",
+        "summary": "The book conjugates a shifted remainder. The Lean argument evaluates its upper bound at a maximizing direction and the correct scale.",
+        "steps": [
+          {
+            "title": "Apply the smooth remainder",
+            "detail": "Use the upper half of Lemma 4.24 along the segment from u to the new slope.",
+            "math": "h(u+tv)-h(u)-t\\langle x,v\\rangle\\le t^2/(2\\mu)",
+            "fallback": "The segment lies in the full space."
+          },
+          {
+            "title": "Bound the value at y",
+            "detail": "Test the defining supremum at y for that same new slope.",
+            "math": "f(y)\\ge\\langle u+tv,y\\rangle-h(u+tv)",
+            "fallback": "Use the contact value at u to eliminate h(u)."
+          },
+          {
+            "title": "Compute the gain",
+            "detail": "The optimal radial choice leaves exactly half the product of curvature and squared distance.",
+            "math": "tp(d)-t^2/(2\\mu)=\\mu p(d)^2/2",
+            "fallback": "If the displacement is zero, the chosen scale is zero."
+          }
+        ],
+        "boundary": "The comparison includes points outside the support domain. Convexity of that domain is unnecessary for this direction."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Conjugate shift at the start of the reverse proof",
+          "pages": "printed p. 73 / PDF p. 85",
+          "pdf_page": 85,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=85"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Lemma 4.24, the smooth remainder",
+          "pages": "printed p. 43 / PDF p. 55",
+          "pdf_page": 55,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=55"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The dual unit ball",
+          "pages": "printed p. 41 / PDF p. 53",
+          "pdf_page": 53,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=53"
+        }
+      ]
+    },
+    {
+      "slug": "online-dual-carrier",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem 6.26 with the convex carrier required by Definition 4.1",
+        "pages": "printed p. 73 / PDF p. 85",
+        "pdf_page": 85,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=85"
+      },
+      "notation": [
+        {
+          "term": "V",
+          "meaning": "Points at which the global subdifferential is nonempty."
+        },
+        {
+          "term": "C",
+          "meaning": "Convexity of V and the strong Jensen inequality on V."
+        },
+        {
+          "term": "Q",
+          "meaning": "Quadratic support at all supporting vectors, compared against every point."
+        },
+        {
+          "term": "S",
+          "meaning": "Everywhere finite conjugate with reciprocal smoothness in the dual norm."
+        }
+      ],
+      "algorithm": {
+        "title": "Extend the comparison set",
+        "kind": "The domain in strong convexity",
+        "steps": [
+          {
+            "title": "Start on V",
+            "detail": "Use the strong Jensen inequality on a segment in the convex set V to strengthen a supporting plane.",
+            "math": "x,y\\in V,\\quad u\\in\\partial f(x)",
+            "fallback": "The resulting quadratic bound initially compares only supported points."
+          },
+          {
+            "title": "Take a nearby supported point",
+            "detail": "For any finite y project a point just below its graph to the closed convex epigraph.",
+            "math": "(y,f(y)-\\varepsilon)\\mapsto(z,b)",
+            "fallback": "The vertical component of the projection normal is strictly negative."
+          },
+          {
+            "title": "Pass to the limit",
+            "detail": "The projected point is supported and has no higher cost. Continuity of the quadratic lower model extends the inequality to y.",
+            "math": "\\|z-y\\|\\le\\varepsilon,\\quad f(z)\\le f(y)",
+            "fallback": "Infinite comparison values are automatic."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.nearby_support",
+        "BanditRL.OnlineConvex.carrier_growth",
+        "BanditRL.OnlineConvex.extend_supports",
+        "BanditRL.OnlineConvex.curvature_from_supports",
+        "BanditRL.OnlineConvex.curvature_duality"
+      ],
+      "source_theorems": [
+        {
+          "label": "Find a nearby supported point",
+          "pages": "printed 73 / PDF 85",
+          "pdf_page": 85,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=85",
+          "math": "\\|z-y\\|\\le\\varepsilon,\\quad f(z)\\le f(y)",
+          "fallback": "At every finite point y and every positive tolerance there is a supported point z within that tolerance with no larger value.",
+          "plain": "At every finite point y and every positive tolerance there is a supported point z within that tolerance with no larger value.",
+          "relationship": "Project just below the graph onto the closed epigraph and normalize the resulting normal vector.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let f be proper, closed and convex on a finite-dimensional real inner product space. Let V be the nonempty set of points with a global subgradient. Use an arbitrary norm p and positive μ.",
+            "assumptions": "Proper closed convex input and finite value at y.",
+            "parameters": "Finite-dimensional real inner product space, positive tolerance.",
+            "guarantee": "At every finite point y and every positive tolerance there is a supported point z within that tolerance with no larger value.",
+            "evaluation": "Compare the Jensen inequality with its curvature correction on V and global smoothness of the conjugate in the dual norm."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The distance uses the ambient Hilbert norm. The lemma needs no curvature."
+          }
+        },
+        {
+          "label": "Use the specified norm on a convex set",
+          "pages": "printed 34 / PDF 46",
+          "pdf_page": 46,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=46",
+          "math": "\\begin{gathered}d=y-x\\\\f(y)\\ge f(x)+L(d)+\\tfrac\\mu2p(d)^2\\end{gathered}",
+          "fallback": "A linear support on the given convex set gains a quadratic term under the strong Jensen hypothesis on that set.",
+          "plain": "A linear support on the given convex set gains a quadratic term under the strong Jensen hypothesis on that set.",
+          "relationship": "Use the specified norm to instantiate the existing linear support growth theorem.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let f be proper, closed and convex on a finite-dimensional real inner product space. Let V be the nonempty set of points with a global subgradient. Use an arbitrary norm p and positive μ.",
+            "assumptions": "Proper function, convex set of finite points, strong Jensen inequality and a linear support there.",
+            "parameters": "Finite-dimensional real vector space and nonnegative μ.",
+            "guarantee": "A linear support on the given convex set gains a quadratic term under the strong Jensen hypothesis on that set.",
+            "evaluation": "Compare the Jensen inequality with its curvature correction on V and global smoothness of the conjugate in the dual norm."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Both endpoints are in the finite domain. A real linear functional suffices."
+          }
+        },
+        {
+          "label": "Reach all comparison points",
+          "pages": "printed 73 / PDF 85",
+          "pdf_page": 85,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=85",
+          "math": "C\\Rightarrow Q",
+          "fallback": "Strong convexity on the convex subgradient domain gives quadratic lower bounds against every point.",
+          "plain": "Strong convexity on the convex subgradient domain gives quadratic lower bounds against every point.",
+          "relationship": "If a continuous lower model were too high at a finite y, it would still be too high at a nearby supported point of no greater cost.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let f be proper, closed and convex on a finite-dimensional real inner product space. Let V be the nonempty set of points with a global subgradient. Use an arbitrary norm p and positive μ.",
+            "assumptions": "Proper closed convex input and strong convexity on the convex support domain.",
+            "parameters": "Finite dimension, arbitrary norm, nonnegative μ.",
+            "guarantee": "Strong convexity on the convex subgradient domain gives quadratic lower bounds against every point.",
+            "evaluation": "Compare the Jensen inequality with its curvature correction on V and global smoothness of the conjugate in the dual norm."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Continuity is needed only for the lower model."
+          }
+        },
+        {
+          "label": "Return to the Jensen inequality",
+          "pages": "printed 34 / PDF 46",
+          "pdf_page": 46,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=46",
+          "math": "\\mathrm{Convex}(V)\\land Q\\Rightarrow C",
+          "fallback": "Global quadratic supports give the strong Jensen inequality on a convex subgradient domain.",
+          "plain": "Global quadratic supports give the strong Jensen inequality on a convex subgradient domain.",
+          "relationship": "Take a support at the mixture, compare with both endpoints and form the weighted sum.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let f be proper, closed and convex on a finite-dimensional real inner product space. Let V be the nonempty set of points with a global subgradient. Use an arbitrary norm p and positive μ.",
+            "assumptions": "Proper objective, global quadratic supports and convex support domain.",
+            "parameters": "Real inner product space with a norm satisfying the four laws.",
+            "guarantee": "Global quadratic supports give the strong Jensen inequality on a convex subgradient domain.",
+            "evaluation": "Compare the Jensen inequality with its curvature correction on V and global smoothness of the conjugate in the dual norm."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This algebraic implication does not need finite dimension."
+          }
+        },
+        {
+          "label": "State the domain requirement",
+          "pages": "printed 73 / PDF 85",
+          "pdf_page": 85,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=85",
+          "math": "C\\iff(\\mathrm{Convex}(V)\\land S)",
+          "fallback": "Strong convexity on V including convexity of V is equivalent to convexity of V together with smoothness of the finite conjugate in the dual norm.",
+          "plain": "Strong convexity on V including convexity of V is equivalent to convexity of V together with smoothness of the finite conjugate in the dual norm.",
+          "relationship": "Extend supports before using the forward implication. In the reverse direction retain the convex domain for the mixture.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let f be proper, closed and convex on a finite-dimensional real inner product space. Let V be the nonempty set of points with a global subgradient. Use an arbitrary norm p and positive μ.",
+            "assumptions": "Proper closed convex input with a nonempty subgradient domain and positive curvature parameter.",
+            "parameters": "Finite dimension with a specified norm p and reciprocal smoothness in its dual.",
+            "guarantee": "Strong convexity on V including convexity of V is equivalent to convexity of V together with smoothness of the finite conjugate in the dual norm.",
+            "evaluation": "Compare the Jensen inequality with its curvature correction on V and global smoothness of the conjugate in the dual norm."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Reviewed qualification of Theorem 6.26. The book explicitly lists only nonemptiness of the subgradient domain."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A boundary point without a slope",
+        "intro": "On the nonnegative half-line consider the negative square root. The origin has a finite value and no supporting slope.",
+        "steps": [
+          {
+            "title": "Test the origin",
+            "detail": "Secant slopes from zero have no finite lower bound as the positive argument goes to zero.",
+            "math": "-\\sqrt t/t=-1/\\sqrt t",
+            "fallback": "The function value at zero is zero."
+          },
+          {
+            "title": "Move to a positive argument",
+            "detail": "At any positive ε there is a finite derivative and hence a support.",
+            "math": "g_\\varepsilon=-1/(2\\sqrt\\varepsilon)",
+            "fallback": "The new point is supported."
+          },
+          {
+            "title": "Compare heights",
+            "detail": "The new cost lies below the cost at the origin.",
+            "math": "-\\sqrt\\varepsilon\\le0",
+            "fallback": "A finite boundary point can be approximated from supported points."
+          }
+        ],
+        "takeaway": "A finite point need not itself support a plane. Nearby points are enough for the continuous lower model.",
+        "boundary": "This example illustrates the projection lemma. It makes no strong convexity claim for the negative square root on the full half-line."
+      },
+      "proof_bridge": {
+        "title": "Separate the two roles of convexity",
+        "summary": "Closed convex epigraphs yield nearby supporting points. Convexity of V is an additional geometric property used in both directions of the carrier statement.",
+        "steps": [
+          {
+            "title": "Project below a finite graph point",
+            "detail": "The nearest point inequality gives a normal. Its negative vertical component allows division to obtain a finite supporting vector.",
+            "math": "z\\in V,\\quad f(z)\\le b\\le f(y)",
+            "fallback": "A zero vertical component would force the excluded point beneath the graph to lie in the epigraph."
+          },
+          {
+            "title": "Use the global theorem",
+            "detail": "Extend the quadratic comparison from V to all finite points. Global supports and smoothness of the conjugate imply each other.",
+            "math": "C\\Rightarrow Q,\\qquad Q\\iff S",
+            "fallback": "No additional convexity of V is used in the second equivalence."
+          },
+          {
+            "title": "Take a support at the mixture",
+            "detail": "In a convex V the mixture lies in V. Apply the two global bounds there and weight them so that the linear terms cancel.",
+            "math": "C\\iff(\\mathrm{Convex}(V)\\land S)",
+            "fallback": "The squared distances yield the Jensen correction."
+          }
+        ],
+        "boundary": "Theorem 6.26 is recovered when V is convex. Without this premise the equivalence between global quadratic support and smoothness still holds under the other standing assumptions."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Definition 4.1 and Lemma 4.2",
+          "pages": "printed p. 34 / PDF p. 46",
+          "pdf_page": 46,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=46"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Theorem 6.9 on the effective domain",
+          "pages": "printed p. 66 / PDF p. 78",
+          "pdf_page": 78,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=78"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The reverse comparison",
+          "pages": "printed p. 74 / PDF p. 86",
+          "pdf_page": 86,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=86"
+        }
+      ]
+    },
+    {
+      "slug": "online-dual-edge",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Separate counterexample for the carrier condition in Theorem 6.26",
+        "pages": "printed p. 73 / PDF p. 85",
+        "pdf_page": 85,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=85"
+      },
+      "notation": [
+        {
+          "term": "x, y",
+          "meaning": "Horizontal and vertical coordinates."
+        },
+        {
+          "term": "m",
+          "meaning": "The convex perturbation on the upper half-plane."
+        },
+        {
+          "term": "F",
+          "meaning": "The half squared norm plus m, extended by positive infinity below the axis."
+        },
+        {
+          "term": "V",
+          "meaning": "Points admitting a global supporting vector."
+        }
+      ],
+      "algorithm": {
+        "title": "Build the function",
+        "kind": "A nonconvex subgradient domain",
+        "steps": [
+          {
+            "title": "Use a continuous convex perturbation",
+            "detail": "Take the maximum of two convex functions on the closed upper half-plane.",
+            "math": "m(x,y)=\\max\\{|x|-1,-\\sqrt y\\}",
+            "fallback": "Both expressions are real for nonnegative y."
+          },
+          {
+            "title": "Add unit curvature",
+            "detail": "Adding a half square gives a quadratic term at every support.",
+            "math": "F(x,y)=(x^2+y^2)/2+m(x,y)",
+            "fallback": "The effective domain is the closed upper half-plane."
+          },
+          {
+            "title": "Apply dual regularity",
+            "detail": "At least one supporting point exists, so global quadratic supports give a smooth conjugate.",
+            "math": "\\|\\nabla F^*(u)-\\nabla F^*(v)\\|\\le\\|u-v\\|",
+            "fallback": "The smoothness constant is one."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.edge_geometry",
+        "BanditRL.OnlineConvex.edge_counterexample"
+      ],
+      "source_theorems": [
+        {
+          "label": "Verify the half-plane objective",
+          "pages": "printed 73 / PDF 85",
+          "pdf_page": 85,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=85",
+          "math": "m(x,y)=\\max\\{|x|-1,-\\sqrt y\\}",
+          "fallback": "The half square plus this perturbation on the nonnegative half-plane is proper, closed and convex. Each supporting vector satisfies the global quadratic comparison with coefficient one.",
+          "plain": "The half square plus this perturbation on the nonnegative half-plane is proper, closed and convex. Each supporting vector satisfies the global quadratic comparison with coefficient one.",
+          "relationship": "Use the maximum of two convex expressions and the exact quadratic remainder of the Euclidean half square.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "On the Euclidean plane, add the half squared norm to the larger of the shifted absolute first coordinate and the negative square root of the second. Assign infinite cost below the horizontal axis.",
+            "assumptions": "The specified extended objective.",
+            "parameters": "Two real coordinates with the Euclidean norm.",
+            "guarantee": "The half square plus this perturbation on the nonnegative half-plane is proper, closed and convex. Each supporting vector satisfies the global quadratic comparison with coefficient one.",
+            "evaluation": "Check closedness, convexity, unit quadratic support, smoothness of the conjugate and membership of three boundary points in the subgradient domain."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Values below the horizontal axis are infinite. No unsupported point is assumed to have a subgradient."
+          }
+        },
+        {
+          "label": "Check the missing midpoint",
+          "pages": "printed 73 / PDF 85",
+          "pdf_page": 85,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=85",
+          "math": "F^*\\text{ is smooth},\\quad V\\text{ is nonconvex}",
+          "fallback": "The objective has unit quadratic supports and a smooth conjugate. The support domain contains a pair of opposite points but omits the origin, so it fails the convex carrier requirement.",
+          "plain": "The objective has unit quadratic supports and a smooth conjugate. The support domain contains a pair of opposite points but omits the origin, so it fails the convex carrier requirement.",
+          "relationship": "Construct the two opposite supports and test any proposed midpoint slope against a short vertical displacement.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "On the Euclidean plane, add the half squared norm to the larger of the shifted absolute first coordinate and the negative square root of the second. Assign infinite cost below the horizontal axis.",
+            "assumptions": "The closed half-plane objective with its unit quadratic growth.",
+            "parameters": "Euclidean plane and reciprocal smoothness constant one.",
+            "guarantee": "The objective has unit quadratic supports and a smooth conjugate. The support domain contains a pair of opposite points but omits the origin, so it fails the convex carrier requirement.",
+            "evaluation": "Check closedness, convexity, unit quadratic support, smoothness of the conjugate and membership of three boundary points in the subgradient domain."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The claim being refuted is the unconditional implication to a convex subgradient domain. The numerical Jensen inequality survives."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Three points on the lower edge",
+        "intro": "The absolute-value branch gives a finite supporting plane at each endpoint. Near the origin the square root determines the value along the vertical direction.",
+        "steps": [
+          {
+            "title": "At the right endpoint",
+            "detail": "Add the unit horizontal gradient of the half square to the unit slope of the first branch.",
+            "math": "(2,0)\\in\\partial F(1,0)",
+            "fallback": "The maximum is attained by the first branch there."
+          },
+          {
+            "title": "At the left endpoint",
+            "detail": "Reflect the same calculation across the vertical axis.",
+            "math": "(-2,0)\\in\\partial F(-1,0)",
+            "fallback": "Both endpoints belong to V."
+          },
+          {
+            "title": "At the midpoint",
+            "detail": "Along the upward ray the vertical secant slope tends to minus infinity.",
+            "math": "\\frac{F(0,y)-F(0,0)}{y}=\\frac y2-\\frac1{\\sqrt y}",
+            "fallback": "Use positive y at most one. No finite slope is a lower bound."
+          }
+        ],
+        "takeaway": "The origin is a finite point between two supported points, yet it has no subgradient.",
+        "boundary": "This is an independently constructed example for a missing domain condition. The book does not present this function."
+      },
+      "proof_bridge": {
+        "title": "Disprove the domain conclusion",
+        "summary": "The proof can avoid a limit by choosing a vertical displacement that depends on the proposed subgradient.",
+        "steps": [
+          {
+            "title": "Suppose the origin has a support",
+            "detail": "Let b be its vertical component. Compare with the point at height t squared, with t positive and at most one.",
+            "math": "F(0,t^2)=t^4/2-t",
+            "fallback": "The square root branch is active."
+          },
+          {
+            "title": "Cancel the quadratic",
+            "detail": "Apply the verified unit quadratic lower support to remove the common half square. The chosen t makes the result impossible.",
+            "math": "bt^2\\le-t,\\quad t=1/(|b|+1)",
+            "fallback": "The left side is strictly larger than minus t."
+          },
+          {
+            "title": "Test the midpoint",
+            "detail": "Having two opposite supported points and an unsupported origin violates convexity of V.",
+            "math": "0\\notin V,\\quad (1,0),(-1,0)\\in V",
+            "fallback": "The conjugate remains smooth throughout the plane."
+          }
+        ],
+        "boundary": "The example rules out inferring a convex subgradient domain from smoothness. The numerical strong Jensen inequality holds on the effective domain. The failure concerns the additional convex-set requirement in Definition 4.1."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Convex-set requirement in Definition 4.1",
+          "pages": "printed p. 34 / PDF p. 46",
+          "pdf_page": 46,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=46"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Global quadratic support at the end of the proof",
+          "pages": "printed p. 74 / PDF p. 86",
+          "pdf_page": 86,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=86"
+        }
+      ]
     }
   ]
 }

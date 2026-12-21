@@ -1,0 +1,53 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Theorem 6.26 with the convex carrier required by Definition 4.1, printed p. 73 / PDF p. 85",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=85"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Let f be proper, closed and convex on a finite-dimensional real inner product space. Let V be the nonempty set of points with a global subgradient. Use an arbitrary norm p and positive μ.",
+    "Proper closed convex input and finite value at y.",
+    "Proper function, convex set of finite points, strong Jensen inequality and a linear support there.",
+    "Proper closed convex input and strong convexity on the convex support domain.",
+    "Proper objective, global quadratic supports and convex support domain.",
+    "Proper closed convex input with a nonempty subgradient domain and positive curvature parameter."
+  ],
+  "representation": [
+    "Theorem 6.26 is recovered when V is convex. Without this premise the equivalence between global quadratic support and smoothness still holds under the other standing assumptions.",
+    "The carrier is exactly the set where the global subdifferential is nonempty. Its convexity is part of the left predicate and explicitly retained alongside smoothness on the right. All norm and positivity conditions are preserved."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.nearby_support": {
+      "header": "theorem nearby_support {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] {f : E → EReal} (hf : SourceProper f) (hcl : SourceClosed f)\n    (hv : IsConvexExtended f) {y : E} {r : ℝ} (hy : f y = (r : EReal))\n    {ε : ℝ} (he : 0 < ε) :\n    ∃ z : E, (SourceSubdifferential f z).Nonempty ∧ dist z y ≤ ε ∧ f z ≤ f y",
+      "sha256": "a1f0087e9443b6f15449ff6113ec6f9817e92f0e955d1bec8d7c1bda2087327e"
+    },
+    "BanditRL.OnlineConvex.carrier_growth": {
+      "header": "theorem carrier_growth {E : Type*} [AddCommGroup E] [Module ℝ E]\n    [FiniteDimensional ℝ E] {p : E → ℝ} (hp : normLaw p) {f : E → EReal} (hf : SourceProper f)\n    {μ : ℝ} (hm : 0 ≤ μ) {V : Set E} (hc : Convex ℝ V) (hd : V ⊆ effectiveDomain f)\n    (hs : ∀ x ∈ V, ∀ y ∈ V, ∀ a : ℝ, 0 < a → a < 1 →\n      f (a • x + (1-a) • y) ≤ (a:EReal) * f x + ((1-a : ℝ) : EReal) * f y -\n        ((μ/2 * a * (1-a) * p (x-y)^2 : ℝ) : EReal))\n    {x : E} (hx : x ∈ V) (l : E →ₗ[ℝ] ℝ) (lbs : ∀ z ∈ V, f x + (l (z-x) : EReal) ≤ f z)\n    {y : E} (hy : y ∈ V) :\n    (f x).toReal + l (y-x) + μ/2 * p (y-x)^2 ≤ (f y).toReal",
+      "sha256": "794c3b51dd23cf43babe06af2bc4bc5f142d1539d5acf08467c178e61270502f"
+    },
+    "BanditRL.OnlineConvex.extend_supports": {
+      "header": "theorem extend_supports {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] {p : E → ℝ} (hp : normLaw p) {f : E → EReal}\n    (hf : SourceProper f) (hcl : SourceClosed f) (hv : IsConvexExtended f)\n    {μ : ℝ} (hm : 0 ≤ μ) (h : supportCurvature p f μ) : quadraticSupports p f μ",
+      "sha256": "076769fbbf1e8951e684ba60f10086bc61082c12e4cfef689e9ee944ef64d552"
+    },
+    "BanditRL.OnlineConvex.curvature_from_supports": {
+      "header": "theorem curvature_from_supports {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    {p : E → ℝ} (hp : normLaw p) {f : E → EReal} (hf : SourceProper f)\n    {μ : ℝ} (hc : Convex ℝ {x | (SourceSubdifferential f x).Nonempty})\n    (hq : quadraticSupports p f μ) : supportCurvature p f μ",
+      "sha256": "73f8d4bb132754fe6910504dc65ccf7a9b0fc6be551354ec9321fdd7bf1397b4"
+    },
+    "BanditRL.OnlineConvex.curvature_duality": {
+      "header": "theorem curvature_duality :\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {p : E → ℝ}, normLaw p → ∀ (f : E → EReal) (μ : ℝ),\n    SourceProper f → SourceClosed f → IsConvexExtended f → 0 < μ →\n    (∃ x, (SourceSubdifferential f x).Nonempty) →\n    (supportCurvature p f μ ↔\n      Convex ℝ {x | (SourceSubdifferential f x).Nonempty} ∧ smoothConjugate p f μ)",
+      "sha256": "e2963776b86852be526ce14df27eb3934af7066757bf46f7a54d1a4f09b4dee0"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineDualCarrier.lean": "513db6566e1bf2196686484d40abb2f9cafdef58c7ebf92f524b6840d6029996"
+  },
+  "blind_packet_sha256": "5657ed4225071bf26d90a0e5b6ff2243e442cc83b8acf824e3104dc72d47c48c",
+  "packet_digests": [
+    "5657ed4225071bf26d90a0e5b6ff2243e442cc83b8acf824e3104dc72d47c48c"
+  ],
+  "reviewed_statement": "def supportCurvature {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (p : E → ℝ) (f : E → EReal) (μ : ℝ) : Prop :=\n  let V := {x | (SourceSubdifferential f x).Nonempty}\n  Convex ℝ V ∧ ∀ x ∈ V, ∀ y ∈ V, ∀ a : ℝ, 0 < a → a < 1 →\n    f (a • x + (1-a) • y) ≤ (a : EReal) * f x + ((1-a : ℝ) : EReal) * f y -\n      ((μ/2 * a * (1-a) * p (x-y)^2 : ℝ) : EReal)\n\ndef bookTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {p : E → ℝ}, normLaw p → ∀ (f : E → EReal) (μ : ℝ),\n    SourceProper f → SourceClosed f → IsConvexExtended f → 0 < μ →\n    (∃ x, (SourceSubdifferential f x).Nonempty) →\n    (supportCurvature p f μ ↔\n      Convex ℝ {x | (SourceSubdifferential f x).Nonempty} ∧ smoothConjugate p f μ)",
+  "correspondence": "Theorem 6.26 with the carrier condition of Definition 4.1 made explicit. The separate planar example resolves why the condition matters."
+}
