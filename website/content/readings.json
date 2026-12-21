@@ -29483,6 +29483,277 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=68"
         }
       ]
+    },
+    {
+      "slug": "rl-pulse",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Equation (4.1) and Assumption 4.2 on the countdown chain",
+        "pages": "printed p. 55 / PDF p. 67",
+        "pdf_page": 67,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=67"
+      },
+      "notation": [
+        {
+          "term": "t",
+          "meaning": "Number of fitted updates so far, starting at zero."
+        },
+        {
+          "term": "Q",
+          "meaning": "Current table of proposed action scores."
+        },
+        {
+          "term": "T",
+          "meaning": "Bellman optimality operator."
+        },
+        {
+          "term": "I",
+          "meaning": "Inherent Bellman error under the countdown logging law."
+        }
+      ],
+      "algorithm": {
+        "title": "Choose a minimizing table",
+        "kind": "A moving score",
+        "steps": [
+          {
+            "title": "Begin at level one",
+            "detail": "Initially the two actions at level one have score 98.5. Other departures and both terminal actions have score 100.",
+            "math": "Q_0(1,a)=98.5",
+            "fallback": "The initial waiting score is 99."
+          },
+          {
+            "title": "Advance the low score",
+            "detail": "The next regression target uses the current maximum one level below. Give priority to the next prescribed table among minimizers.",
+            "math": "1+0.99(98.5)=98.515",
+            "fallback": "Both 98.5 and 100 are possible predictions."
+          },
+          {
+            "title": "Finish the class",
+            "detail": "When the low score reaches the start, waiting is preferred. One further update changes the waiting score to 98.01. The next table restores all ordinary scores.",
+            "math": "0.99(99)=98.01",
+            "fallback": "All later tables are identical."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.DiscountedRL.Pulse.forced",
+        "BanditRLProof.DiscountedRL.Pulse.properties",
+        "BanditRLProof.DiscountedRL.Pulse.moving_backup",
+        "BanditRLProof.DiscountedRL.Pulse.nearest",
+        "BanditRLProof.DiscountedRL.Pulse.empirical_path",
+        "BanditRLProof.DiscountedRL.Pulse.residual"
+      ],
+      "source_theorems": [
+        {
+          "label": "Force waiting",
+          "pages": "printed 55 / PDF 67",
+          "pdf_page": 67,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=67",
+          "math": "Q_{1000}(w)>98.5",
+          "fallback": "Every greedy rule at round 1000 waits at the starting level.",
+          "plain": "Every greedy rule at round 1000 waits at the starting level.",
+          "relationship": "A departing rule would require 99 to be at most 98.5.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the countdown chain with discount 0.99. Each departure pays one and reduces the level by one, saturating at zero. Waiting at the starting level 1001 pays zero. Fit the same log throughout with a fixed class of at most 1003 tables.",
+            "assumptions": "Round 1000.",
+            "parameters": "Every greedy output.",
+            "guarantee": "Every greedy rule at round 1000 waits at the starting level.",
+            "evaluation": "Empirical squared loss and mean squared error under the countdown logging law."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "This concerns the prescribed table."
+          }
+        },
+        {
+          "label": "Check the finite class",
+          "pages": "printed 54 / PDF 66",
+          "pdf_page": 66,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=66",
+          "math": "1\\le |F|\\le1003",
+          "fallback": "The class is bounded and nonempty. It contains the full path with greedy rules.",
+          "plain": "The class is bounded and nonempty. It contains the full path with greedy rules.",
+          "relationship": "Collect membership, range and ranking checks.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the countdown chain with discount 0.99. Each departure pays one and reduces the level by one, saturating at zero. Waiting at the starting level 1001 pays zero. Fit the same log throughout with a fixed class of at most 1003 tables.",
+            "assumptions": "Fixed family.",
+            "parameters": "All tables.",
+            "guarantee": "The class is bounded and nonempty. It contains the full path with greedy rules.",
+            "evaluation": "Empirical squared loss and mean squared error under the countdown logging law."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The upper bound only counts generating indices."
+          }
+        },
+        {
+          "label": "Locate the changed target",
+          "pages": "printed 55 / PDF 67",
+          "pdf_page": 67,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=67",
+          "math": "s=t+2",
+          "fallback": "Away from waiting the backup is 98.515 at just the indicated level, or 100 elsewhere.",
+          "plain": "Away from waiting the backup is 98.515 at just the indicated level, or 100 elsewhere.",
+          "relationship": "Read the successor level and its greedy score.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the countdown chain with discount 0.99. Each departure pays one and reduces the level by one, saturating at zero. Waiting at the starting level 1001 pays zero. Fit the same log throughout with a fixed class of at most 1003 tables.",
+            "assumptions": "Any pair except waiting.",
+            "parameters": "Any round.",
+            "guarantee": "Away from waiting the backup is 98.515 at just the indicated level, or 100 elsewhere.",
+            "evaluation": "Empirical squared loss and mean squared error under the countdown logging law."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The indicated level can lie outside the chain."
+          }
+        },
+        {
+          "label": "Compare each row",
+          "pages": "printed 55 / PDF 67",
+          "pdf_page": 67,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=67",
+          "math": "e_t^2\\le e_{t,f}^2",
+          "fallback": "The prescribed next table minimizes each individual squared error.",
+          "plain": "The prescribed next table minimizes each individual squared error.",
+          "relationship": "Use the exact waiting match and compare 98.5 with 100 elsewhere.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the countdown chain with discount 0.99. Each departure pays one and reduces the level by one, saturating at zero. Waiting at the starting level 1001 pays zero. Fit the same log throughout with a fixed class of at most 1003 tables.",
+            "assumptions": "Any class competitor.",
+            "parameters": "Every pair and round.",
+            "guarantee": "The prescribed next table minimizes each individual squared error.",
+            "evaluation": "Empirical squared loss and mean squared error under the countdown logging law."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The comparison holds before drawing any data."
+          }
+        },
+        {
+          "label": "Fit every batch",
+          "pages": "printed 55 / PDF 67",
+          "pdf_page": 67,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=67",
+          "math": "Q_{t+1}\\in\\arg\\min_F L_t",
+          "fallback": "The same proposed sequence minimizes each fitted objective on every deterministic log.",
+          "plain": "The same proposed sequence minimizes each fitted objective on every deterministic log.",
+          "relationship": "Add the pointwise comparisons over the rows.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the countdown chain with discount 0.99. Each departure pays one and reduces the level by one, saturating at zero. Waiting at the starting level 1001 pays zero. Fit the same log throughout with a fixed class of at most 1003 tables.",
+            "assumptions": "Rows with true rewards and successors.",
+            "parameters": "Every batch size.",
+            "guarantee": "The same proposed sequence minimizes each fitted objective on every deterministic log.",
+            "evaluation": "Empirical squared loss and mean squared error under the countdown logging law."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "Missing pairs can create extra minimizing ties."
+          }
+        },
+        {
+          "label": "Check the entire class",
+          "pages": "printed 54 / PDF 66",
+          "pdf_page": 66,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=66",
+          "math": "I\\le3/15340000",
+          "fallback": "The inherent Bellman error is also bounded by the same number.",
+          "plain": "The inherent Bellman error is also bounded by the same number.",
+          "relationship": "Represent a worst input as a table and use its successor as a competitor.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the countdown chain with discount 0.99. Each departure pays one and reduces the level by one, saturating at zero. Waiting at the starting level 1001 pays zero. Fit the same log throughout with a fixed class of at most 1003 tables.",
+            "assumptions": "Nonempty finite family.",
+            "parameters": "Every class input.",
+            "guarantee": "The inherent Bellman error is also bounded by the same number.",
+            "evaluation": "Empirical squared loss and mean squared error under the countdown logging law."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "No population minimizer has to be unique."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Stop after exactly 1000 updates",
+        "intro": "Look only at the two actions at level 1001, the starting state. One can wait or leave.",
+        "steps": [
+          {
+            "title": "Predict the exit target",
+            "detail": "At round 999 the low score is at level 1000, which is the successor of the starting exit.",
+            "math": "TQ_{999}(x)=98.515",
+            "fallback": "The successor is deterministic."
+          },
+          {
+            "title": "Choose the closer candidate",
+            "detail": "Predicting 98.5 leaves a difference of 0.015. Predicting 100 leaves a difference of 1.485.",
+            "math": "0.015^2<1.485^2",
+            "fallback": "Every occurrence of this input favors the lower prediction."
+          },
+          {
+            "title": "Compare both actions",
+            "detail": "The waiting prediction is 99. It strictly exceeds the fitted exit score.",
+            "math": "99>98.5",
+            "fallback": "Every greedy rule for this table chooses to wait."
+          }
+        ],
+        "takeaway": "The returned policy keeps using the final table. It never performs the extra update that would reverse the decision.",
+        "boundary": "Greedy choice at the start is strict at round 1000. Selection among empirical minimizers earlier in training can depend on the log."
+      },
+      "proof_bridge": {
+        "title": "From a local comparison to a class bound",
+        "summary": "Attach the known reward and next level to each logged pair. The target is deterministic, so a pointwise comparison also compares the empirical sums.",
+        "steps": [
+          {
+            "title": "Sum over the log",
+            "detail": "The selected next table is closest on each possible input, including inputs absent from a particular batch.",
+            "math": "L_t(Q_{t+1})\\le L_t(f)",
+            "fallback": "This holds for every competitor in the class."
+          },
+          {
+            "title": "Price the errors",
+            "detail": "The two possible residuals at a positive level each have logging probability one over 2301. Waiting is fitted exactly.",
+            "math": "E_t\\le2(0.015)^2/2301",
+            "fallback": "At most one level contributes."
+          },
+          {
+            "title": "Take the worst input",
+            "detail": "Each class member is an iterate, so it has a candidate with this error or less.",
+            "math": "I\\le 3/15340000",
+            "fallback": "This includes the two extra tables used after the stopping time."
+          }
+        ],
+        "boundary": "This is an original instance for the book definitions. Its statistical interpretation depends on the logging law and on which paths can be selected."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Coverage and approximation",
+          "pages": "printed p. 54 / PDF p. 66",
+          "pdf_page": 66,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=66"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Performance comparison",
+          "pages": "printed p. 56 / PDF p. 68",
+          "pdf_page": 68,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=68"
+        }
+      ]
     }
   ]
 }

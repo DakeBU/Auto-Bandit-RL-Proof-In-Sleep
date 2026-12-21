@@ -19956,6 +19956,332 @@
         "BanditRLProof.DiscountedRL.Countdown.waiting_value",
         "BanditRLProof.DiscountedRL.Candidate.identify"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.Pulse.stable",
+      "title": "Stop the movement",
+      "chapter": "rl-pulse",
+      "featured": false,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The table never changes again from round 1002 onward.",
+      "math": "Q_t=Q_{1002}",
+      "intuition": "Every level lies below 1002.",
+      "why": "A low score moves one level toward the start at each fitted update. The chosen successor table minimizes squared loss at every input. Its final ranking at the starting level favors waiting.",
+      "position": "Stop the movement",
+      "proof_idea": "Every level lies below 1002.",
+      "lean_notes": "The exceptional waiting score has expired.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.Pulse.table"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.Pulse.member",
+      "title": "Stay inside the class",
+      "chapter": "rl-pulse",
+      "featured": false,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Every table belongs to the fixed class.",
+      "math": "Q_t\\in F",
+      "intuition": "Use its index or the final stable representative.",
+      "why": "A low score moves one level toward the start at each fitted update. The chosen successor table minimizes squared loss at every input. Its final ranking at the starting level favors waiting.",
+      "position": "Stay inside the class",
+      "proof_idea": "Use its index or the final stable representative.",
+      "lean_notes": "Later rounds need no new candidates.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.Pulse.stable",
+        "BanditRLProof.DiscountedRL.Pulse.family"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.Pulse.represent",
+      "title": "Name each competitor",
+      "chapter": "rl-pulse",
+      "featured": false,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Each candidate has an iteration index.",
+      "math": "f=Q_j",
+      "intuition": "Unpack membership in the finite image.",
+      "why": "A low score moves one level toward the start at each fitted update. The chosen successor table minimizes squared loss at every input. Its final ranking at the starting level favors waiting.",
+      "position": "Name each competitor",
+      "proof_idea": "Unpack membership in the finite image.",
+      "lean_notes": "One index suffices.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.Pulse.family"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.Pulse.table_range",
+      "title": "Check the range",
+      "chapter": "rl-pulse",
+      "featured": false,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "Every score is within the discounted return range.",
+      "math": "0\\le Q_t(x)\\le100",
+      "intuition": "Check the four possible values.",
+      "why": "A low score moves one level toward the start at each fitted update. The chosen successor table minimizes squared loss at every input. Its final ranking at the starting level favors waiting.",
+      "position": "Check the range",
+      "proof_idea": "Check the four possible values.",
+      "lean_notes": "Zero is a lower bound.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.Pulse.table"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.Pulse.selects",
+      "title": "Choose greedily",
+      "chapter": "rl-pulse",
+      "featured": false,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "The true action is greedy except at the starting decision in round 1000.",
+      "math": "a_t\\in\\arg\\max_a Q_t",
+      "intuition": "Check the starting scores and note that the actions agree everywhere else.",
+      "why": "A low score moves one level toward the start at each fitted update. The chosen successor table minimizes squared loss at every input. Its final ranking at the starting level favors waiting.",
+      "position": "Choose greedily",
+      "proof_idea": "Check the starting scores and note that the actions agree everywhere else.",
+      "lean_notes": "Ties away from the start allow either action.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.Pulse.table",
+        "BanditRLProof.DiscountedRL.Pulse.rule"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.Pulse.forced",
+      "title": "Force waiting",
+      "chapter": "rl-pulse",
+      "featured": true,
+      "teaching_order": 6,
+      "source_match": "consumer",
+      "plain": "Every greedy rule at round 1000 waits at the starting level.",
+      "math": "Q_{1000}(w)>98.5",
+      "intuition": "A departing rule would require 99 to be at most 98.5.",
+      "why": "A low score moves one level toward the start at each fitted update. The chosen successor table minimizes squared loss at every input. Its final ranking at the starting level favors waiting.",
+      "position": "Force waiting",
+      "proof_idea": "A departing rule would require 99 to be at most 98.5.",
+      "lean_notes": "This concerns the prescribed table.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.Pulse.table"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.Pulse.properties",
+      "title": "Check the finite class",
+      "chapter": "rl-pulse",
+      "featured": true,
+      "teaching_order": 7,
+      "source_match": "consumer",
+      "plain": "The class is bounded and nonempty. It contains the full path with greedy rules.",
+      "math": "1\\le |F|\\le1003",
+      "intuition": "Collect membership, range and ranking checks.",
+      "why": "A low score moves one level toward the start at each fitted update. The chosen successor table minimizes squared loss at every input. Its final ranking at the starting level favors waiting.",
+      "position": "Check the finite class",
+      "proof_idea": "Collect membership, range and ranking checks.",
+      "lean_notes": "The upper bound only counts generating indices.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.Pulse.member",
+        "BanditRLProof.DiscountedRL.Pulse.represent",
+        "BanditRLProof.DiscountedRL.Pulse.table_range",
+        "BanditRLProof.DiscountedRL.Pulse.selects",
+        "BanditRLProof.DiscountedRL.Pulse.forced"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.Pulse.realized",
+      "title": "Evaluate the maximum",
+      "chapter": "rl-pulse",
+      "featured": false,
+      "teaching_order": 8,
+      "source_match": "consumer",
+      "plain": "The selected action attains the state maximum.",
+      "math": "\\max_a Q_t=Q_t(a_t)",
+      "intuition": "Use the greatest value in the range.",
+      "why": "A low score moves one level toward the start at each fitted update. The chosen successor table minimizes squared loss at every input. Its final ranking at the starting level favors waiting.",
+      "position": "Evaluate the maximum",
+      "proof_idea": "Use the greatest value in the range.",
+      "lean_notes": "The state is held fixed.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.Pulse.selects"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.Pulse.actual_label",
+      "title": "Use deterministic rows",
+      "chapter": "rl-pulse",
+      "featured": false,
+      "teaching_order": 9,
+      "source_match": "consumer",
+      "plain": "The sample label is the exact backup at the sampled pair.",
+      "math": "Y_t=TQ_t",
+      "intuition": "Integrate against a point mass.",
+      "why": "A low score moves one level toward the start at each fitted update. The chosen successor table minimizes squared loss at every input. Its final ranking at the starting level favors waiting.",
+      "position": "Use deterministic rows",
+      "proof_idea": "Integrate against a point mass.",
+      "lean_notes": "There is no successor noise.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.Countdown.step",
+        "BanditRLProof.DiscountedRL.FittedControl.label"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.Pulse.waiting_backup",
+      "title": "Fit waiting exactly",
+      "chapter": "rl-pulse",
+      "featured": false,
+      "teaching_order": 10,
+      "source_match": "consumer",
+      "plain": "Waiting contributes zero residual.",
+      "math": "TQ_t(w)=Q_{t+1}(w)",
+      "intuition": "Check whether the current maximum at the top is 99 or 100.",
+      "why": "A low score moves one level toward the start at each fitted update. The chosen successor table minimizes squared loss at every input. Its final ranking at the starting level favors waiting.",
+      "position": "Fit waiting exactly",
+      "proof_idea": "Check whether the current maximum at the top is 99 or 100.",
+      "lean_notes": "One exceptional round changes the next prediction.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.Pulse.actual_label",
+        "BanditRLProof.DiscountedRL.Pulse.realized"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.Pulse.moving_backup",
+      "title": "Locate the changed target",
+      "chapter": "rl-pulse",
+      "featured": true,
+      "teaching_order": 11,
+      "source_match": "consumer",
+      "plain": "Away from waiting the backup is 98.515 at just the indicated level, or 100 elsewhere.",
+      "math": "s=t+2",
+      "intuition": "Read the successor level and its greedy score.",
+      "why": "A low score moves one level toward the start at each fitted update. The chosen successor table minimizes squared loss at every input. Its final ranking at the starting level favors waiting.",
+      "position": "Locate the changed target",
+      "proof_idea": "Read the successor level and its greedy score.",
+      "lean_notes": "The indicated level can lie outside the chain.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.Pulse.actual_label",
+        "BanditRLProof.DiscountedRL.Pulse.realized"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.Pulse.nearest",
+      "title": "Compare each row",
+      "chapter": "rl-pulse",
+      "featured": true,
+      "teaching_order": 12,
+      "source_match": "consumer",
+      "plain": "The prescribed next table minimizes each individual squared error.",
+      "math": "e_t^2\\le e_{t,f}^2",
+      "intuition": "Use the exact waiting match and compare 98.5 with 100 elsewhere.",
+      "why": "A low score moves one level toward the start at each fitted update. The chosen successor table minimizes squared loss at every input. Its final ranking at the starting level favors waiting.",
+      "position": "Compare each row",
+      "proof_idea": "Use the exact waiting match and compare 98.5 with 100 elsewhere.",
+      "lean_notes": "The comparison holds before drawing any data.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.Pulse.waiting_backup",
+        "BanditRLProof.DiscountedRL.Pulse.moving_backup",
+        "BanditRLProof.DiscountedRL.Pulse.represent"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.Pulse.empirical_path",
+      "title": "Fit every batch",
+      "chapter": "rl-pulse",
+      "featured": true,
+      "teaching_order": 13,
+      "source_match": "consumer",
+      "plain": "The same proposed sequence minimizes each fitted objective on every deterministic log.",
+      "math": "Q_{t+1}\\in\\arg\\min_F L_t",
+      "intuition": "Add the pointwise comparisons over the rows.",
+      "why": "A low score moves one level toward the start at each fitted update. The chosen successor table minimizes squared loss at every input. Its final ranking at the starting level favors waiting.",
+      "position": "Fit every batch",
+      "proof_idea": "Add the pointwise comparisons over the rows.",
+      "lean_notes": "Missing pairs can create extra minimizing ties.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.Pulse.nearest",
+        "BanditRLProof.DiscountedRL.Pulse.member",
+        "BanditRLProof.DiscountedRL.Pulse.actual_label",
+        "BanditRLProof.DiscountedRL.Pulse.batch",
+        "BanditRLProof.DiscountedRL.FittedControl.fits"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.Pulse.weighted",
+      "title": "Weight one pair",
+      "chapter": "rl-pulse",
+      "featured": false,
+      "teaching_order": 14,
+      "source_match": "consumer",
+      "plain": "Only a pair at the moving level can contribute to the population error.",
+      "math": "\\nu(x)e_t^2\\le3/30680000",
+      "intuition": "Use the departure mass and the residual of 0.015.",
+      "why": "A low score moves one level toward the start at each fitted update. The chosen successor table minimizes squared loss at every input. Its final ranking at the starting level favors waiting.",
+      "position": "Weight one pair",
+      "proof_idea": "Use the departure mass and the residual of 0.015.",
+      "lean_notes": "Waiting has zero residual.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.Pulse.waiting_backup",
+        "BanditRLProof.DiscountedRL.Pulse.moving_backup",
+        "BanditRLProof.DiscountedRL.Countdown.mass"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.Pulse.sparse",
+      "title": "Count possible levels",
+      "chapter": "rl-pulse",
+      "featured": false,
+      "teaching_order": 15,
+      "source_match": "consumer",
+      "plain": "At most one level incurs the charge.",
+      "math": "\\#\\{s:s=t+2\\}\\le1",
+      "intuition": "Separate an existing level from an out-of-range index.",
+      "why": "A low score moves one level toward the start at each fitted update. The chosen successor table minimizes squared loss at every input. Its final ranking at the starting level favors waiting.",
+      "position": "Count possible levels",
+      "proof_idea": "Separate an existing level from an out-of-range index.",
+      "lean_notes": "The sum vanishes after the last level.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.Pulse.residual_step",
+      "title": "Sum both actions",
+      "chapter": "rl-pulse",
+      "featured": false,
+      "teaching_order": 16,
+      "source_match": "consumer",
+      "plain": "Each fitted step has small mean squared Bellman error.",
+      "math": "E_t\\le3/15340000",
+      "intuition": "Sum the two action charges and then the single possible level.",
+      "why": "A low score moves one level toward the start at each fitted update. The chosen successor table minimizes squared loss at every input. Its final ranking at the starting level favors waiting.",
+      "position": "Sum both actions",
+      "proof_idea": "Sum the two action charges and then the single possible level.",
+      "lean_notes": "The expectation uses the population logger.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.Pulse.weighted",
+        "BanditRLProof.DiscountedRL.Pulse.sparse"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.Pulse.residual",
+      "title": "Check the entire class",
+      "chapter": "rl-pulse",
+      "featured": true,
+      "teaching_order": 17,
+      "source_match": "consumer",
+      "plain": "The inherent Bellman error is also bounded by the same number.",
+      "math": "I\\le3/15340000",
+      "intuition": "Represent a worst input as a table and use its successor as a competitor.",
+      "why": "A low score moves one level toward the start at each fitted update. The chosen successor table minimizes squared loss at every input. Its final ranking at the starting level favors waiting.",
+      "position": "Check the entire class",
+      "proof_idea": "Represent a worst input as a table and use its successor as a competitor.",
+      "lean_notes": "No population minimizer has to be unique.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.Pulse.residual_step",
+        "BanditRLProof.DiscountedRL.Pulse.member",
+        "BanditRLProof.DiscountedRL.Pulse.represent",
+        "BanditRLProof.DiscountedRL.Pulse.properties",
+        "BanditRLProof.DiscountedRL.FittedControl.worst_attained"
+      ]
     }
   ]
 }
