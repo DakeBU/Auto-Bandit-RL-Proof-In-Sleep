@@ -379,3 +379,8 @@ import Tests.OnlineMirrorBound
 import Tests.OnlineMirrorPlay
 import Tests.OnlineMirrorRegret
 import Tests.OnlineMirrorAdaptive
+import Tests.OnlineTaylorSegment
+import Tests.OnlineTaylorEndpoint
+import Tests.OnlineHessianMetric
+import Tests.OnlineMirrorBoundary
+import Tests.OnlineMirrorLocal

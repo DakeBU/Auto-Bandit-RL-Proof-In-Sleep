@@ -29712,6 +29712,236 @@
         "BanditRL.OnlineConvex.mirror_adaptive_step",
         "BanditRL.OnlineBregman.divergence_nonneg"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.line_remainder_on",
+      "title": "A one-sided endpoint condition",
+      "chapter": "online-taylor-segment",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "For some t strictly between zero and one, the endpoint remainder equals half the second derivative there.",
+      "math": "F(1)-F(0)-F'(0)=F''(t)/2",
+      "intuition": "Match endpoint values with a quadratic and apply Rolle twice.",
+      "why": "Subtracting the tangent leaves a second-order remainder. Somewhere strictly between the base and the comparison point the Hessian gives that remainder exactly. Only the behavior along this segment is needed.",
+      "position": "A one-sided endpoint condition",
+      "proof_idea": "Match endpoint values with a quadratic and apply Rolle twice.",
+      "lean_notes": "The first and second derivative data are supplied only for parameters below one.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.segment_remainder_on",
+      "title": "The restriction to a line",
+      "chapter": "online-taylor-segment",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The formula holds if the base and open segment lie in a differentiability neighborhood and the restriction is continuous at the far end.",
+      "math": "B(y;x)=\\langle d,H_zd\\rangle/2",
+      "intuition": "Use the chain rule twice and put the scalar witness back on the line.",
+      "why": "Subtracting the tangent leaves a second-order remainder. Somewhere strictly between the base and the comparison point the Hessian gives that remainder exactly. Only the behavior along this segment is needed.",
+      "position": "The restriction to a line",
+      "proof_idea": "Use the chain rule twice and put the scalar witness back on the line.",
+      "lean_notes": "The far endpoint may lie outside the open set.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.line_remainder_on",
+        "BanditRL.OnlineBregman.divergence_eq_gradient"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.open_remainder",
+      "title": "The Taylor identity on an open domain",
+      "chapter": "online-taylor-segment",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "On an open convex domain there is a point on the open segment giving the exact quadratic remainder.",
+      "math": "\\begin{gathered}z=x+t(y-x),\\quad 0<t<1\\\\B(y;x)=\\langle d,H_zd\\rangle/2\\end{gathered}",
+      "intuition": "Convexity keeps the line inside the domain and differentiability gives endpoint continuity.",
+      "why": "Subtracting the tangent leaves a second-order remainder. Somewhere strictly between the base and the comparison point the Hessian gives that remainder exactly. Only the behavior along this segment is needed.",
+      "position": "The Taylor identity on an open domain",
+      "proof_idea": "Convexity keeps the line inside the domain and differentiability gives endpoint continuity.",
+      "lean_notes": "This covers the open ball on p. 64 and strengthens the location of the witness.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.segment_remainder_on"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.support_continuous",
+      "title": "Continuity along the last part of the segment",
+      "chapter": "online-taylor-endpoint",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A supporting vector at the endpoint of a convex segment gives one-sided continuity of the restricted function there.",
+      "math": "a(t)\\le\\psi(L(t))\\le b(t)",
+      "intuition": "Compare the endpoint support with the chord and take their common limit.",
+      "why": "A convex function can jump at the boundary. A finite supporting vector there controls its value from below along the segment. Together with the chord above, that support gives the endpoint continuity needed for the exact Taylor formula.",
+      "position": "Continuity along the last part of the segment",
+      "proof_idea": "Compare the endpoint support with the chord and take their common limit.",
+      "lean_notes": "Both endpoints may be on the boundary for this scalar continuity assertion.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.restricted_eq"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.endpoint_remainder",
+      "title": "An interior Hessian at a boundary step",
+      "chapter": "online-taylor-endpoint",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "A supported endpoint admits the Taylor identity with a Hessian at an interior point between the endpoints.",
+      "math": "\\begin{gathered}z\\in(x,y)\\cap X^\\circ\\\\B(y;x)=\\langle d,H_zd\\rangle/2\\end{gathered}",
+      "intuition": "Keep the open segment in the interior and use the proved one-sided continuity at the last point.",
+      "why": "A convex function can jump at the boundary. A finite supporting vector there controls its value from below along the segment. Together with the chord above, that support gives the endpoint continuity needed for the exact Taylor formula.",
+      "position": "An interior Hessian at a boundary step",
+      "proof_idea": "Keep the open segment in the interior and use the proved one-sided continuity at the last point.",
+      "lean_notes": "This derived extension is needed when the second optimizer may belong to the boundary of X.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.support_continuous",
+        "BanditRL.OnlineConvex.segment_remainder_on"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.hessian_symmetric",
+      "title": "Self-adjointness at a single point",
+      "chapter": "online-hessian-metric",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The derivative of the gradient at z is self-adjoint.",
+      "math": "\\langle Hu,v\\rangle=\\langle u,Hv\\rangle",
+      "intuition": "Express the first derivative by its gradient pairing and use symmetry of the second derivative.",
+      "why": "At a point of positive curvature in every nonzero direction, the Hessian defines a norm on displacements. Its inverse defines a second norm for the feedback vector. The mirror bound uses half the square of this second norm.",
+      "position": "Self-adjointness at a single point",
+      "proof_idea": "Express the first derivative by its gradient pairing and use symmetry of the second derivative.",
+      "lean_notes": "No positivity is needed in this step.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.metric_norm",
+      "title": "The norm from a positive quadratic form",
+      "chapter": "online-hessian-metric",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "A symmetric operator with strictly positive quadratic form on nonzero vectors induces a norm by the square root formula.",
+      "math": "p(x+y)\\le p(x)+p(y)",
+      "intuition": "Use the discriminant inequality for every real combination of two vectors.",
+      "why": "At a point of positive curvature in every nonzero direction, the Hessian defines a norm on displacements. Its inverse defines a second norm for the feedback vector. The mirror bound uses half the square of this second norm.",
+      "position": "The norm from a positive quadratic form",
+      "proof_idea": "Use the discriminant inequality for every real combination of two vectors.",
+      "lean_notes": "This works for any such operator.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.hessianSize"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.local_metric",
+      "title": "Both local norms and the cost",
+      "chapter": "online-hessian-metric",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "The Hessian is self-adjoint and invertible, both quadratic square roots are norms and the inverse norm gives the local cost.",
+      "math": "C(g,z)=\\tfrac12 q(g)^2",
+      "intuition": "Use injectivity for invertibility and transfer symmetry and positivity to the inverse.",
+      "why": "At a point of positive curvature in every nonzero direction, the Hessian defines a norm on displacements. Its inverse defines a second norm for the feedback vector. The mirror bound uses half the square of this second norm.",
+      "position": "Both local norms and the cost",
+      "proof_idea": "Use injectivity for invertibility and transfer symmetry and positivity to the inverse.",
+      "lean_notes": "The positive definite hypothesis belongs to the local norm interpretation. The Taylor equality alone needs less.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.hessian_symmetric",
+        "BanditRL.OnlineConvex.metric_norm",
+        "BanditRL.OnlineLearning.Leader.invert_positive",
+        "BanditRL.OnlineLearning.Leader.localCost"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.local_boundary",
+      "title": "The larger optimizer need not be interior",
+      "chapter": "online-mirror-boundary",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The example satisfies the mirror domain and curvature hypotheses, with the solution on V in the interior of X and the solution on X on its boundary.",
+      "math": "\\begin{gathered}\\arg\\min_V L=\\{1\\}\\\\\\arg\\min_X L=\\{0\\},\\quad 0\\notin X^\\circ\\end{gathered}",
+      "intuition": "Compute the quadratic objective and both solution sets exactly.",
+      "why": "The inclusion of V in the interior of X protects an update constrained to V. An update over X itself can still land on the boundary. A quadratic on a half-line separates the two conclusions.",
+      "position": "The larger optimizer need not be interior",
+      "proof_idea": "Compute the quadratic objective and both solution sets exactly.",
+      "lean_notes": "The counterexample concerns the proof on p. 78 and preserves the final inequality.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.chord_iff",
+        "BanditRL.OnlineConvex.mirrorCandidates",
+        "BanditRL.OnlineConvex.mirrorDomain",
+        "BanditRL.OnlineLearning.Leader.splitPenalty",
+        "BanditRL.OnlineLearning.Leader.split_curved",
+        "BanditRL.OnlineLearning.Leader.split_square"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.local_charge",
+      "title": "A charge at a Taylor witness",
+      "chapter": "online-mirror-local",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "An exact quadratic remainder at an interior witness bounds the scaled movement gain by the inverse Hessian charge.",
+      "math": "J(y)\\le\\eta^2 C(z)",
+      "intuition": "Use the positive square centered at the inverse Hessian applied to the scaled feedback.",
+      "why": "The cost of moving can be bounded on the segment to the constrained solution or on the segment to the solution over the larger domain. Both comparisons hold for the same step, so the smaller charge is valid.",
+      "position": "A charge at a Taylor witness",
+      "proof_idea": "Use the positive square centered at the inverse Hessian applied to the scaled feedback.",
+      "lean_notes": "This estimate uses the Hessian only at the supplied witness.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.local_metric",
+        "BanditRL.OnlineLearning.Leader.local_square",
+        "BanditRL.OnlineLearning.Leader.localCost"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.mirror_gain_on",
+      "title": "The larger domain gives a higher gain",
+      "chapter": "online-mirror-local",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "A minimizer of the mirror objective on X maximizes the gain there.",
+      "math": "J(y)\\le J(w)",
+      "intuition": "Multiply the cost comparison by the positive step and cancel the fixed base term.",
+      "why": "The cost of moving can be bounded on the segment to the constrained solution or on the segment to the solution over the larger domain. Both comparisons hold for the same step, so the smaller charge is valid.",
+      "position": "The larger domain gives a higher gain",
+      "proof_idea": "Multiply the cost comparison by the positive step and cancel the fixed base term.",
+      "lean_notes": "Interior membership of w is unnecessary.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.mirrorCandidates"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.local_mirror",
+      "title": "Two inverse Hessians in Lemma 6.32",
+      "chapter": "online-mirror-local",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "There are two interior segment witnesses such that every comparator satisfies (6.9) and the upper bound using the smaller of the two local charges.",
+      "math": "\\begin{gathered}\\eta\\langle g,x-u\\rangle\\le\\Delta+J(y)\\\\\\le\\Delta+\\eta^2\\min\\{C(z),C(z')\\}\\end{gathered}",
+      "intuition": "Combine the constrained variation, the two Taylor calculations, the larger-domain comparison and the local square estimate.",
+      "why": "The cost of moving can be bounded on the segment to the constrained solution or on the segment to the solution over the larger domain. Both comparisons hold for the same step, so the smaller charge is valid.",
+      "position": "Two inverse Hessians in Lemma 6.32",
+      "proof_idea": "Combine the constrained variation, the two Taylor calculations, the larger-domain comparison and the local square estimate.",
+      "lean_notes": "The witnesses can be chosen before u. The support at the second endpoint corrects an inference of interior membership in the source proof.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.step_interior",
+        "BanditRL.OnlineConvex.open_remainder",
+        "BanditRL.OnlineConvex.mirror_support",
+        "BanditRL.OnlineConvex.endpoint_remainder",
+        "BanditRL.OnlineConvex.local_charge",
+        "BanditRL.OnlineConvex.mirror_gain_on",
+        "BanditRL.OnlineConvex.mirror_variation"
+      ]
     }
   ]
 }

@@ -992,3 +992,8 @@ import BanditRLProof.OnlineMirrorBound
 import BanditRLProof.OnlineMirrorPlay
 import BanditRLProof.OnlineMirrorRegret
 import BanditRLProof.OnlineMirrorAdaptive
+import BanditRLProof.OnlineTaylorSegment
+import BanditRLProof.OnlineTaylorEndpoint
+import BanditRLProof.OnlineHessianMetric
+import BanditRLProof.OnlineMirrorBoundary
+import BanditRLProof.OnlineMirrorLocal

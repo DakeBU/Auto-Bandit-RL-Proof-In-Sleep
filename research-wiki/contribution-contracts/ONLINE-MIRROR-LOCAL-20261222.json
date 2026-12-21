@@ -1,0 +1,182 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-MIRROR-LOCAL-20261222",
+  "route": "online-learning/chapter-6/mirror-local",
+  "frontier_cell": "online-mirror-local",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Lemma 6.32 and the signed comparison (6.9), printed p. 77 / PDF p. 89",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=89"
+  },
+  "target": "Prove (6.9) and the minimum of the two local bounds without assuming the larger-domain optimizer is interior.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineMirrorLocal.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineConvex.local_charge",
+    "BanditRL.OnlineConvex.mirror_gain_on",
+    "BanditRL.OnlineConvex.local_mirror"
+  ],
+  "source_assumptions": [
+    "Let X be closed and convex, with a strictly convex generator twice differentiable in its interior and a positive definite Hessian there. The nonempty closed convex set V lies in X. Assume (6.5) or (6.6) and an admissible base x. Both steps attain their minima.",
+    "Interior differentiability with positive definite Hessian and the stated Taylor identity.",
+    "An attained mirror minimum on X and positive step.",
+    "The stated closed convex domains, interior regularity, positive definite Hessian and one of the domain alternatives."
+  ],
+  "representation": [
+    "The two attained solutions are hypotheses, as in the book. The constrained solution is the Algorithm 6.1 update on V. The second solution is over X. The proof uses no interior assumption at that second endpoint.",
+    "The first optimizer follows Algorithm 6.1 over V and the second is over X. Use the operator local cost with the factor one half already included. Both interior witnesses precede all comparators."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Inspected OnlineLocalSplit, OnlineLocalNorms, OnlineMirrorUpdate, OnlineMirrorInterior, OnlineMirrorBound, OnlineGroupedNorm, Mathlib FDeriv.Symmetric and Algebra.QuadraticDiscriminant. The whole-space local_step and mirror_gain helpers cannot handle a boundary point of X. Use the existing local square and variational inequality with a new support-based endpoint calculation."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineConvex.step_interior",
+      "BanditRL.OnlineConvex.open_remainder",
+      "BanditRL.OnlineConvex.mirror_support",
+      "BanditRL.OnlineConvex.endpoint_remainder",
+      "BanditRL.OnlineConvex.local_metric",
+      "BanditRL.OnlineConvex.mirror_variation",
+      "BanditRL.OnlineLearning.Leader.local_square",
+      "BanditRL.OnlineLearning.Leader.localCost"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineConvex.local_charge",
+      "BanditRL.OnlineConvex.mirror_gain_on",
+      "BanditRL.OnlineConvex.local_mirror"
+    ],
+    "known_consumers": [
+      "Tests.OnlineMirrorLocalCanary.boundary_step",
+      "Tests.OnlineMirrorLocalCanary.boundary_gain"
+    ],
+    "planned_consumers": [
+      "Substitute explicit inverse Hessians in the local analysis of the multiscale experts and bandit examples."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Bound the constrained movement on both segments. Derive the needed larger-domain endpoint support directly from optimality."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-mirror-local",
+    "blind_decoder": "Independent neutral_o reconstructed five propositions from only the definitions and types of packet AA18. Both witnesses are in the interior, chosen before u. The two final comparisons use the constrained divergence drop and the minimum of charges times η squared. Packet SHA256 values d46498a95f09097a23f13971979ef71da0a6b4580896ea39222a3a56b0b2da76",
+    "source_reviewer": "Independent dual_source read printed pp. 63–65 and 77–78 first and then compared the signatures and independent reconstruction. Accepted the stronger order of the witnesses. Both attained minima remain hypotheses. There is no assertion that the second optimizer is interior.",
+    "remaining_semantic_delta": "The two attained solutions are hypotheses, as in the book. The constrained solution is the Algorithm 6.1 update on V. The second solution is over X. The proof uses no interior assumption at that second endpoint. The first optimizer follows Algorithm 6.1 over V and the second is over X. Use the operator local cost with the factor one half already included. Both interior witnesses precede all comparators."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The vector pairing and the optimization domain belong to a single convex analysis model. No transfer to a distinct learning or observation model is claimed.",
+    "focus_targets": [
+      "BanditRL.OnlineConvex.local_charge",
+      "BanditRL.OnlineConvex.mirror_gain_on",
+      "BanditRL.OnlineConvex.local_mirror"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Two local curvature bounds for one mirror step",
+    "banditrlwiki": "no-change-with-reason: the segment calculations and local norm bound stay within finite-dimensional real convex analysis.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "Lemma 6.32 and (6.9) under the two stated domain alternatives. The proof repairs the interior inference without strengthening the assumptions. The final statement is about the two inequalities.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineMirrorLocal",
+      "python -B -m unittest tools.test_book_registry",
+      "Apply the entire theorem and the larger-domain movement comparison to the half-line counterexample."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineMirrorLocal.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-mirror-local:d46498a95f09097a23f13971979ef71da0a6b4580896ea39222a3a56b0b2da76"
+      ],
+      "expected_information_gain": "Prove (6.9) and the minimum of the two local bounds without assuming the larger-domain optimizer is interior.",
+      "shared_verified_context_digest": "d46498a95f09097a23f13971979ef71da0a6b4580896ea39222a3a56b0b2da76"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "The derivative at y exists, giving (6.9).",
+      "selection_reason": "Bound the constrained movement on both segments. Derive the needed larger-domain endpoint support directly from optimality."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 3,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Lemma 6.32 and the signed comparison (6.9)",
+        "The Taylor representation of the divergence",
+        "Theorem 6.8 on the constrained update",
+        "The two local costs in the proof"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineConvex.local_charge",
+        "BanditRL.OnlineConvex.mirror_gain_on",
+        "BanditRL.OnlineConvex.local_mirror"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

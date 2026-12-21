@@ -52515,6 +52515,953 @@
           "url": "https://arxiv.org/pdf/1912.13213v10#page=79"
         }
       ]
+    },
+    {
+      "slug": "online-taylor-segment",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "The unnumbered Taylor identity on p. 64 after Definition 6.4",
+        "pages": "printed p. 64 / PDF p. 76",
+        "pdf_page": 76,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=76"
+      },
+      "notation": [
+        {
+          "term": "d",
+          "meaning": "Displacement y minus x."
+        },
+        {
+          "term": "L",
+          "meaning": "Line through x with direction d."
+        },
+        {
+          "term": "F",
+          "meaning": "Generator restricted to the line."
+        },
+        {
+          "term": "H",
+          "meaning": "Derivative of the gradient."
+        }
+      ],
+      "algorithm": {
+        "title": "Reduce the remainder to one variable",
+        "kind": "Taylor expansion on a segment",
+        "steps": [
+          {
+            "title": "Choose a parameter",
+            "detail": "Start at the derivative base and move to the comparison point.",
+            "math": "L(t)=x+td,\\quad 0\\le t\\le1",
+            "fallback": "Write F for the generator composed with L."
+          },
+          {
+            "title": "Differentiate along the line",
+            "detail": "The first derivative is the gradient paired with d.",
+            "math": "F'(t)=\\langle\\nabla\\psi(L(t)),d\\rangle",
+            "fallback": "The displacement stays fixed."
+          },
+          {
+            "title": "Differentiate once more",
+            "detail": "The Hessian is evaluated at the point on the line.",
+            "math": "F''(t)=\\langle d,H_{L(t)}d\\rangle",
+            "fallback": "The second derivative need not be continuous."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.line_remainder_on",
+        "BanditRL.OnlineConvex.segment_remainder_on",
+        "BanditRL.OnlineConvex.open_remainder"
+      ],
+      "source_theorems": [
+        {
+          "label": "A one-sided endpoint condition",
+          "pages": "printed 64 / PDF 76",
+          "pdf_page": 76,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=76",
+          "math": "F(1)-F(0)-F'(0)=F''(t)/2",
+          "fallback": "For some t strictly between zero and one, the endpoint remainder equals half the second derivative there.",
+          "plain": "For some t strictly between zero and one, the endpoint remainder equals half the second derivative there.",
+          "relationship": "Match endpoint values with a quadratic and apply Rolle twice.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Work on an open convex set U in a finite-dimensional real inner product space. Both the generator and its gradient are differentiable on U. Take x as the derivative base and y as the comparison point.",
+            "assumptions": "Continuous at one along the interval and twice differentiable from zero up to but excluding one.",
+            "parameters": "A scalar function and its two derivative functions.",
+            "guarantee": "For some t strictly between zero and one, the endpoint remainder equals half the second derivative there.",
+            "evaluation": "Express the divergence as half a quadratic form at an intermediate point. The Hessian can vary along the segment."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The first and second derivative data are supplied only for parameters below one."
+          }
+        },
+        {
+          "label": "The restriction to a line",
+          "pages": "printed 64 / PDF 76",
+          "pdf_page": 76,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=76",
+          "math": "B(y;x)=\\langle d,H_zd\\rangle/2",
+          "fallback": "The formula holds if the base and open segment lie in a differentiability neighborhood and the restriction is continuous at the far end.",
+          "plain": "The formula holds if the base and open segment lie in a differentiability neighborhood and the restriction is continuous at the far end.",
+          "relationship": "Use the chain rule twice and put the scalar witness back on the line.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Work on an open convex set U in a finite-dimensional real inner product space. Both the generator and its gradient are differentiable on U. Take x as the derivative base and y as the comparison point.",
+            "assumptions": "The function and its gradient are differentiable on the open neighborhood.",
+            "parameters": "A base in the neighborhood, an admissible open segment and continuity at its final endpoint.",
+            "guarantee": "The formula holds if the base and open segment lie in a differentiability neighborhood and the restriction is continuous at the far end.",
+            "evaluation": "Express the divergence as half a quadratic form at an intermediate point. The Hessian can vary along the segment."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The far endpoint may lie outside the open set."
+          }
+        },
+        {
+          "label": "The Taylor identity on an open domain",
+          "pages": "printed 64 / PDF 76",
+          "pdf_page": 76,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=76",
+          "math": "\\begin{gathered}z=x+t(y-x),\\quad 0<t<1\\\\B(y;x)=\\langle d,H_zd\\rangle/2\\end{gathered}",
+          "fallback": "On an open convex domain there is a point on the open segment giving the exact quadratic remainder.",
+          "plain": "On an open convex domain there is a point on the open segment giving the exact quadratic remainder.",
+          "relationship": "Convexity keeps the line inside the domain and differentiability gives endpoint continuity.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Work on an open convex set U in a finite-dimensional real inner product space. Both the generator and its gradient are differentiable on U. Take x as the derivative base and y as the comparison point.",
+            "assumptions": "An open convex set with differentiable generator and differentiable gradient.",
+            "parameters": "Any two points in that set.",
+            "guarantee": "On an open convex domain there is a point on the open segment giving the exact quadratic remainder.",
+            "evaluation": "Express the divergence as half a quadratic form at an intermediate point. The Hessian can vary along the segment."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This covers the open ball on p. 64 and strengthens the location of the witness."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A cubic with changing curvature",
+        "intro": "Use the cube on the open interval from zero to three. Start at one and compare with two.",
+        "steps": [
+          {
+            "title": "Subtract the tangent",
+            "detail": "The slope at one is three.",
+            "math": "B(2;1)=8-1-3=4",
+            "fallback": "The displacement is one."
+          },
+          {
+            "title": "Compute the Hessian",
+            "detail": "On this interval the second derivative is six times the input.",
+            "math": "H_z=6z",
+            "fallback": "The required half quadratic is three times z."
+          },
+          {
+            "title": "Solve for the witness",
+            "detail": "The required value occurs inside the interval between the two points.",
+            "math": "3z=4,\\quad z=4/3",
+            "fallback": "Evaluating at either endpoint would give a different value."
+          }
+        ],
+        "takeaway": "The exact Hessian may belong to a point that depends on both arguments.",
+        "boundary": "If the two points coincide, all positive convex combinations represent the same point. This convention keeps the degenerate case in the theorem."
+      },
+      "proof_bridge": {
+        "title": "Two applications of Rolle",
+        "summary": "Write R for the endpoint remainder. Subtract a quadratic chosen to make the adjusted function agree at zero and one.",
+        "steps": [
+          {
+            "title": "Match the endpoint values",
+            "detail": "Subtract the initial slope term and a quadratic with coefficient R.",
+            "math": "b(t)=F(t)-tF'(0)-Rt^2",
+            "fallback": "The two endpoint values agree."
+          },
+          {
+            "title": "Find two zero slopes",
+            "detail": "One slope vanishes at zero by construction and another at an interior point u by Rolle.",
+            "math": "b'(0)=b'(u)=0",
+            "fallback": "Only continuity of F is needed at the final endpoint."
+          },
+          {
+            "title": "Differentiate between these zeros",
+            "detail": "Rolle applied to the derivative gives an earlier point t.",
+            "math": "0=b''(t)=F''(t)-2R",
+            "fallback": "This yields the factor one half."
+          }
+        ],
+        "boundary": "The text uses an open ball. The proof works on any open convex set containing both points. It imposes no positivity assumption on the Hessian."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Definition 6.4, the order of the arguments",
+          "pages": "printed p. 63 / PDF p. 75",
+          "pdf_page": 75,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=75"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Local curvature in Lemma 6.32",
+          "pages": "printed p. 77 / PDF p. 89",
+          "pdf_page": 89,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=89"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The two Taylor segments in the proof",
+          "pages": "printed p. 78 / PDF p. 90",
+          "pdf_page": 90,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=90"
+        }
+      ]
+    },
+    {
+      "slug": "online-taylor-endpoint",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "A boundary endpoint in the second comparison of Lemma 6.32",
+        "pages": "printed p. 78 / PDF p. 90",
+        "pdf_page": 90,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=90"
+      },
+      "notation": [
+        {
+          "term": "x",
+          "meaning": "Interior derivative base."
+        },
+        {
+          "term": "y",
+          "meaning": "Endpoint of the segment, possibly on the boundary."
+        },
+        {
+          "term": "v",
+          "meaning": "A support at y against points of X."
+        },
+        {
+          "term": "L",
+          "meaning": "Line from x at zero to y at one."
+        }
+      ],
+      "algorithm": {
+        "title": "Squeeze the endpoint value",
+        "kind": "A boundary Taylor formula",
+        "steps": [
+          {
+            "title": "Start with a support",
+            "detail": "Use the supporting inequality at y, restricted to the line.",
+            "math": "a(t)=\\psi(y)+\\langle v,L(t)-y\\rangle",
+            "fallback": "This is a lower bound on the line cost."
+          },
+          {
+            "title": "Use the endpoint chord",
+            "detail": "Convexity gives an upper bound.",
+            "math": "b(t)=(1-t)\\psi(x)+t\\psi(y)",
+            "fallback": "The chord is affine in the parameter."
+          },
+          {
+            "title": "Let the parameter approach one",
+            "detail": "Both bounds converge to the endpoint value.",
+            "math": "a(1)=b(1)=\\psi(y)",
+            "fallback": "Only continuity along the closed interval is needed."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.support_continuous",
+        "BanditRL.OnlineConvex.endpoint_remainder"
+      ],
+      "source_theorems": [
+        {
+          "label": "Continuity along the last part of the segment",
+          "pages": "printed 78 / PDF 90",
+          "pdf_page": 90,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=90",
+          "math": "a(t)\\le\\psi(L(t))\\le b(t)",
+          "fallback": "A supporting vector at the endpoint of a convex segment gives one-sided continuity of the restricted function there.",
+          "plain": "A supporting vector at the endpoint of a convex segment gives one-sided continuity of the restricted function there.",
+          "relationship": "Compare the endpoint support with the chord and take their common limit.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take a convex real function on X, differentiable with differentiable gradient in the interior. Let x be interior and y belong to X. Assume the restriction to X has a supporting vector at y.",
+            "assumptions": "A convex function and a support of its restriction at the final endpoint.",
+            "parameters": "Any two feasible endpoints.",
+            "guarantee": "A supporting vector at the endpoint of a convex segment gives one-sided continuity of the restricted function there.",
+            "evaluation": "Prove continuity along the segment at y and find the quadratic remainder at a point of the open segment in the interior of X."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Both endpoints may be on the boundary for this scalar continuity assertion."
+          }
+        },
+        {
+          "label": "An interior Hessian at a boundary step",
+          "pages": "printed 78 / PDF 90",
+          "pdf_page": 90,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=90",
+          "math": "\\begin{gathered}z\\in(x,y)\\cap X^\\circ\\\\B(y;x)=\\langle d,H_zd\\rangle/2\\end{gathered}",
+          "fallback": "A supported endpoint admits the Taylor identity with a Hessian at an interior point between the endpoints.",
+          "plain": "A supported endpoint admits the Taylor identity with a Hessian at an interior point between the endpoints.",
+          "relationship": "Keep the open segment in the interior and use the proved one-sided continuity at the last point.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take a convex real function on X, differentiable with differentiable gradient in the interior. Let x be interior and y belong to X. Assume the restriction to X has a supporting vector at y.",
+            "assumptions": "Convexity on X and differentiability of the function and gradient on its interior.",
+            "parameters": "An interior base and an endpoint admitting a support on X.",
+            "guarantee": "A supported endpoint admits the Taylor identity with a Hessian at an interior point between the endpoints.",
+            "evaluation": "Prove continuity along the segment at y and find the quadratic remainder at a point of the open segment in the interior of X."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This derived extension is needed when the second optimizer may belong to the boundary of X."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A half-line ending at zero",
+        "intro": "Use half the square on the nonnegative half-line with base one, endpoint zero and supporting vector zero at the endpoint.",
+        "steps": [
+          {
+            "title": "Parametrize the segment",
+            "detail": "The line stays positive until the endpoint.",
+            "math": "L(t)=1-t",
+            "fallback": "The interior is the positive half-line."
+          },
+          {
+            "title": "Compare the two bounds",
+            "detail": "The support is zero and the chord falls linearly.",
+            "math": "0\\le(1-t)^2/2\\le(1-t)/2",
+            "fallback": "Both bounds approach zero."
+          },
+          {
+            "title": "Read the remainder",
+            "detail": "The Hessian is one throughout the open segment.",
+            "math": "B(0;1)=1/2",
+            "fallback": "Any interior parameter gives the correct value."
+          }
+        ],
+        "takeaway": "A support gives enough continuity for the Taylor calculation without evaluating a derivative at the endpoint.",
+        "boundary": "For contrast, a convex function equal to zero on the positive half-line and one at zero has an upward jump and no finite support at zero."
+      },
+      "proof_bridge": {
+        "title": "Locate the differentiability neighborhood",
+        "summary": "Convexity of the domain ensures that moving from an interior point toward any point of X stays in the interior until the last parameter.",
+        "steps": [
+          {
+            "title": "Use the open segment",
+            "detail": "The line only needs derivatives up to the endpoint.",
+            "math": "0\\le t<1\\implies L(t)\\in X^\\circ",
+            "fallback": "This permits the two line derivatives."
+          },
+          {
+            "title": "Fill the last value",
+            "detail": "The support and the chord squeeze the endpoint limit.",
+            "math": "\\lim_{t\\uparrow1}\\psi(L(t))=\\psi(y)",
+            "fallback": "This supplies the last hypothesis of the line theorem."
+          },
+          {
+            "title": "Take the interior witness",
+            "detail": "Use d for the displacement y minus x.",
+            "math": "B(y;x)=\\langle d,H_zd\\rangle/2",
+            "fallback": "The Hessian at y never occurs."
+          }
+        ],
+        "boundary": "This is the auxiliary result for the larger domain on p. 78. A support of the function restricted to a smaller feasible set would not automatically supply the assumed support on X."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Taylor calculation inside a ball",
+          "pages": "printed p. 64 / PDF p. 76",
+          "pdf_page": 76,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=76"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The two alternatives in Theorem 6.8",
+          "pages": "printed p. 65 / PDF p. 77",
+          "pdf_page": 77,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=77"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The two attained minima in Lemma 6.32",
+          "pages": "printed p. 77 / PDF p. 89",
+          "pdf_page": 89,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=89"
+        }
+      ]
+    },
+    {
+      "slug": "online-hessian-metric",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Local norms on pp. 77–78 and the interpretation of the Taylor formula on p. 64",
+        "pages": "printed p. 77 / PDF p. 89",
+        "pdf_page": 89,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=89"
+      },
+      "notation": [
+        {
+          "term": "H",
+          "meaning": "Derivative of the gradient at z."
+        },
+        {
+          "term": "p",
+          "meaning": "Square root of the quadratic form for H."
+        },
+        {
+          "term": "q",
+          "meaning": "Square root of the quadratic form for the inverse of H."
+        },
+        {
+          "term": "C",
+          "meaning": "The local charge on the feedback vector."
+        }
+      ],
+      "algorithm": {
+        "title": "Measure movement and feedback",
+        "kind": "Hessian and inverse Hessian norms",
+        "steps": [
+          {
+            "title": "Check all directions",
+            "detail": "Positive curvature rules out a nonzero vector in the kernel.",
+            "math": "d\\ne0\\implies\\langle d,Hd\\rangle>0",
+            "fallback": "In finite dimension this yields an inverse."
+          },
+          {
+            "title": "Measure the movement",
+            "detail": "Use the square root of the quadratic form.",
+            "math": "p(d)=\\sqrt{\\langle d,Hd\\rangle}",
+            "fallback": "The form depends on the evaluation point z."
+          },
+          {
+            "title": "Measure the feedback",
+            "detail": "Apply the inverse operator first.",
+            "math": "q(g)=\\sqrt{\\langle g,H^{-1}g\\rangle}",
+            "fallback": "The charge is half its square."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.hessian_symmetric",
+        "BanditRL.OnlineConvex.metric_norm",
+        "BanditRL.OnlineConvex.local_metric"
+      ],
+      "source_theorems": [
+        {
+          "label": "Self-adjointness at a single point",
+          "pages": "printed 77 / PDF 89",
+          "pdf_page": 89,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=89",
+          "math": "\\langle Hu,v\\rangle=\\langle u,Hv\\rangle",
+          "fallback": "The derivative of the gradient at z is self-adjoint.",
+          "plain": "The derivative of the gradient at z is self-adjoint.",
+          "relationship": "Express the first derivative by its gradient pairing and use symmetry of the second derivative.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Work in a finite-dimensional real inner product space. The generator is differentiable on an open neighborhood of z. Its gradient has a derivative H at z with positive quadratic form on every nonzero direction.",
+            "assumptions": "Differentiability on an open neighborhood and differentiability of the gradient at z.",
+            "parameters": "Any pair of directions.",
+            "guarantee": "The derivative of the gradient at z is self-adjoint.",
+            "evaluation": "Derive symmetry and invertibility and check the norm axioms for H and its inverse."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No positivity is needed in this step."
+          }
+        },
+        {
+          "label": "The norm from a positive quadratic form",
+          "pages": "printed 77 / PDF 89",
+          "pdf_page": 89,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=89",
+          "math": "p(x+y)\\le p(x)+p(y)",
+          "fallback": "A symmetric operator with strictly positive quadratic form on nonzero vectors induces a norm by the square root formula.",
+          "plain": "A symmetric operator with strictly positive quadratic form on nonzero vectors induces a norm by the square root formula.",
+          "relationship": "Use the discriminant inequality for every real combination of two vectors.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Work in a finite-dimensional real inner product space. The generator is differentiable on an open neighborhood of z. Its gradient has a derivative H at z with positive quadratic form on every nonzero direction.",
+            "assumptions": "Symmetry and positive definiteness.",
+            "parameters": "A real linear operator in finite dimension.",
+            "guarantee": "A symmetric operator with strictly positive quadratic form on nonzero vectors induces a norm by the square root formula.",
+            "evaluation": "Derive symmetry and invertibility and check the norm axioms for H and its inverse."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This works for any such operator."
+          }
+        },
+        {
+          "label": "Both local norms and the cost",
+          "pages": "printed 77 / PDF 89",
+          "pdf_page": 89,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=89",
+          "math": "C(g,z)=\\tfrac12 q(g)^2",
+          "fallback": "The Hessian is self-adjoint and invertible, both quadratic square roots are norms and the inverse norm gives the local cost.",
+          "plain": "The Hessian is self-adjoint and invertible, both quadratic square roots are norms and the inverse norm gives the local cost.",
+          "relationship": "Use injectivity for invertibility and transfer symmetry and positivity to the inverse.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Work in a finite-dimensional real inner product space. The generator is differentiable on an open neighborhood of z. Its gradient has a derivative H at z with positive quadratic form on every nonzero direction.",
+            "assumptions": "An open neighborhood of differentiability with positive definite derivative of the gradient at z.",
+            "parameters": "Any point satisfying the hypotheses and any feedback vector.",
+            "guarantee": "The Hessian is self-adjoint and invertible, both quadratic square roots are norms and the inverse norm gives the local cost.",
+            "evaluation": "Derive symmetry and invertibility and check the norm axioms for H and its inverse."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The positive definite hypothesis belongs to the local norm interpretation. The Taylor equality alone needs less."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A large curvature reduces the feedback cost",
+        "intro": "Take twice the square on the real line, so the Hessian is four everywhere.",
+        "steps": [
+          {
+            "title": "Measure a unit displacement",
+            "detail": "The quadratic form is four.",
+            "math": "p(1)=2",
+            "fallback": "The Taylor remainder is two."
+          },
+          {
+            "title": "Measure unit feedback",
+            "detail": "The inverse operator multiplies by one quarter.",
+            "math": "q(1)=1/2",
+            "fallback": "The squared inverse size is one quarter."
+          },
+          {
+            "title": "Apply the factor one half",
+            "detail": "The local feedback charge is one eighth.",
+            "math": "C(1,z)=1/8",
+            "fallback": "This charge is multiplied by the squared step in the mirror estimate."
+          }
+        ],
+        "takeaway": "The two sizes respond in opposite ways to a change of curvature.",
+        "boundary": "For the fourth power at zero the second derivative vanishes. The square root of the zero form on the real line fails the zero test for a norm."
+      },
+      "proof_bridge": {
+        "title": "Why the triangle inequality follows",
+        "summary": "The second derivative is symmetric, so a quadratic expansion has one cross term with coefficient two.",
+        "steps": [
+          {
+            "title": "Use a nonnegative polynomial",
+            "detail": "Apply positivity to a vector depending on an arbitrary scalar t.",
+            "math": "p(tx+y)^2\\ge0",
+            "fallback": "Its discriminant cannot be positive."
+          },
+          {
+            "title": "Control the cross term",
+            "detail": "The discriminant inequality bounds the absolute mixed product.",
+            "math": "|\\langle x,Hy\\rangle|\\le p(x)p(y)",
+            "fallback": "Expand the square of the sum and take nonnegative square roots."
+          },
+          {
+            "title": "Transfer positivity to the inverse",
+            "detail": "Write g as H applied to v and use the original quadratic form.",
+            "math": "\\langle g,H^{-1}g\\rangle=\\langle v,Hv\\rangle",
+            "fallback": "Repeat the norm argument for the inverse."
+          }
+        ],
+        "boundary": "Symmetry is derived using differentiability of the gradient at the point and derivatives nearby. Continuity of the Hessian and a global lower bound on its eigenvalues are both unnecessary."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The Taylor identity",
+          "pages": "printed p. 64 / PDF p. 76",
+          "pdf_page": 76,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=76"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Inverse Hessian forms in Lemma 6.32",
+          "pages": "printed p. 78 / PDF p. 90",
+          "pdf_page": 90,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=90"
+        }
+      ]
+    },
+    {
+      "slug": "online-mirror-boundary",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "The use of Theorem 6.8 on the larger set in the proof of Lemma 6.32",
+        "pages": "printed p. 78 / PDF p. 90",
+        "pdf_page": 90,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=90"
+      },
+      "notation": [
+        {
+          "term": "X",
+          "meaning": "The closed half-line starting at zero."
+        },
+        {
+          "term": "V",
+          "meaning": "The singleton containing the initial point one."
+        },
+        {
+          "term": "y",
+          "meaning": "Mirror update on V."
+        },
+        {
+          "term": "w",
+          "meaning": "Mirror update on X."
+        }
+      ],
+      "algorithm": {
+        "title": "Test the domain condition twice",
+        "kind": "Two feasible sets",
+        "steps": [
+          {
+            "title": "Locate the feasible set",
+            "detail": "The smaller set lies strictly inside X.",
+            "math": "V=\\{1\\}\\subset(0,\\infty)",
+            "fallback": "Every optimizer on V is interior to X."
+          },
+          {
+            "title": "Enlarge the set",
+            "detail": "The larger set contains its own endpoint.",
+            "math": "0\\in X,\\quad 0\\notin X^\\circ",
+            "fallback": "The same inclusion cannot be used for X."
+          },
+          {
+            "title": "Evaluate the new optimum",
+            "detail": "The larger set permits a different and cheaper choice.",
+            "math": "y=1,\\quad w=0",
+            "fallback": "Both optimization problems attain their minima."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.local_boundary"
+      ],
+      "source_theorems": [
+        {
+          "label": "The larger optimizer need not be interior",
+          "pages": "printed 78 / PDF 90",
+          "pdf_page": 90,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=90",
+          "math": "\\begin{gathered}\\arg\\min_V L=\\{1\\}\\\\\\arg\\min_X L=\\{0\\},\\quad 0\\notin X^\\circ\\end{gathered}",
+          "fallback": "The example satisfies the mirror domain and curvature hypotheses, with the solution on V in the interior of X and the solution on X on its boundary.",
+          "plain": "The example satisfies the mirror domain and curvature hypotheses, with the solution on V in the interior of X and the solution on X on its boundary.",
+          "relationship": "Compute the quadratic objective and both solution sets exactly.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take X to be the nonnegative half-line and V the singleton containing one. Use the shifted quadratic t squared over two minus t over two. Start at one with unit step and unit feedback.",
+            "assumptions": "The nonnegative ray, singleton at one and shifted quadratic.",
+            "parameters": "Unit base, step and feedback.",
+            "guarantee": "The example satisfies the mirror domain and curvature hypotheses, with the solution on V in the interior of X and the solution on X on its boundary.",
+            "evaluation": "Find both complete minimizer sets and decide whether their members belong to the interior of X."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The counterexample concerns the proof on p. 78 and preserves the final inequality."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "The exact objective",
+        "intro": "Use the shifted quadratic with unit curvature. Subtraction of its tangent cancels the linear shift.",
+        "steps": [
+          {
+            "title": "Find the divergence",
+            "detail": "Use base one.",
+            "math": "B(t;1)=(t-1)^2/2",
+            "fallback": "This expression is finite at zero."
+          },
+          {
+            "title": "Add the feedback term",
+            "detail": "Collecting the linear terms makes them cancel.",
+            "math": "t+B(t;1)=(t^2+1)/2",
+            "fallback": "The objective has its unique minimum at zero on X."
+          },
+          {
+            "title": "Compare the two decisions",
+            "detail": "The two feasible sets give different minima.",
+            "math": "L(1)=1,\\quad L(0)=1/2",
+            "fallback": "The smaller set admits only one."
+          }
+        ],
+        "takeaway": "Attainment and a positive definite Hessian on the interior still permit the larger-domain solution to be a boundary point.",
+        "boundary": "This generator is differentiable even beyond X. Interior membership is a property of the domain and still fails at zero."
+      },
+      "proof_bridge": {
+        "title": "Check the hypotheses before the failure",
+        "summary": "The shifted quadratic is strictly convex on the ray. Its derivative is the coordinate minus one half and its Hessian is the identity.",
+        "steps": [
+          {
+            "title": "Check the domain",
+            "detail": "The ray and singleton are closed and convex. The base is feasible and interior.",
+            "math": "1\\in V\\cap X^\\circ",
+            "fallback": "The inclusion branch of Theorem 6.8 holds."
+          },
+          {
+            "title": "Check curvature",
+            "detail": "The quadratic form is strictly positive in each nonzero direction.",
+            "math": "d\\ne0\\implies d^2>0",
+            "fallback": "This also gives the strongest regularity needed in the example."
+          },
+          {
+            "title": "Separate the conclusions",
+            "detail": "The first solution is interior while the second one reaches the endpoint.",
+            "math": "\\arg\\min_X L=\\{0\\}",
+            "fallback": "The second Taylor argument can instead use a support at the endpoint."
+          }
+        ],
+        "boundary": "This refutes only the inference that (6.6) places both optimizers in the interior. The bound in the statement of Lemma 6.32 remains valid."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Alternative (6.6) in Theorem 6.8",
+          "pages": "printed p. 65 / PDF p. 77",
+          "pdf_page": 77,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=77"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The two optimization problems in Lemma 6.32",
+          "pages": "printed p. 77 / PDF p. 89",
+          "pdf_page": 89,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=89"
+        }
+      ]
+    },
+    {
+      "slug": "online-mirror-local",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Lemma 6.32 and the signed comparison (6.9)",
+        "pages": "printed p. 77 / PDF p. 89",
+        "pdf_page": 89,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=89"
+      },
+      "notation": [
+        {
+          "term": "y, w",
+          "meaning": "Minimizers over V and over X respectively."
+        },
+        {
+          "term": "Δ",
+          "meaning": "Divergence to u at base x minus divergence to u at base y."
+        },
+        {
+          "term": "J",
+          "meaning": "Scaled linear gain from x to the candidate minus its divergence from x."
+        },
+        {
+          "term": "C",
+          "meaning": "Half the inverse Hessian quadratic form on g at the indicated point."
+        }
+      ],
+      "algorithm": {
+        "title": "Estimate the same movement term twice",
+        "kind": "Local mirror inequality",
+        "steps": [
+          {
+            "title": "Keep the signed term",
+            "detail": "For any candidate v define the movement gain.",
+            "math": "J(v)=\\eta\\langle g,x-v\\rangle-B(v;x)",
+            "fallback": "The signed bound on the constrained step uses J at y."
+          },
+          {
+            "title": "Enlarge the feasible set",
+            "detail": "The new optimum maximizes this gain over all of X.",
+            "math": "J(y)\\le J(w)",
+            "fallback": "The constrained point y is feasible for this comparison."
+          },
+          {
+            "title": "Apply both quadratic estimates",
+            "detail": "Use z on the way to y and a second point on the way to w.",
+            "math": "J(y)\\le\\eta^2\\min\\{C(z),C(z')\\}",
+            "fallback": "Each charge already includes a factor of one half."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.local_charge",
+        "BanditRL.OnlineConvex.mirror_gain_on",
+        "BanditRL.OnlineConvex.local_mirror"
+      ],
+      "source_theorems": [
+        {
+          "label": "A charge at a Taylor witness",
+          "pages": "printed 78 / PDF 90",
+          "pdf_page": 90,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=90",
+          "math": "J(y)\\le\\eta^2 C(z)",
+          "fallback": "An exact quadratic remainder at an interior witness bounds the scaled movement gain by the inverse Hessian charge.",
+          "plain": "An exact quadratic remainder at an interior witness bounds the scaled movement gain by the inverse Hessian charge.",
+          "relationship": "Use the positive square centered at the inverse Hessian applied to the scaled feedback.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let X be closed and convex, with a strictly convex generator twice differentiable in its interior and a positive definite Hessian there. The nonempty closed convex set V lies in X. Assume (6.5) or (6.6) and an admissible base x. Both steps attain their minima.",
+            "assumptions": "Interior differentiability with positive definite Hessian and the stated Taylor identity.",
+            "parameters": "A displacement, scale, vector and witness.",
+            "guarantee": "An exact quadratic remainder at an interior witness bounds the scaled movement gain by the inverse Hessian charge.",
+            "evaluation": "Bound the scaled linear comparison for every feasible u by the divergence decrease plus the squared step times the smaller inverse Hessian cost."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This estimate uses the Hessian only at the supplied witness."
+          }
+        },
+        {
+          "label": "The larger domain gives a higher gain",
+          "pages": "printed 78 / PDF 90",
+          "pdf_page": 90,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=90",
+          "math": "J(y)\\le J(w)",
+          "fallback": "A minimizer of the mirror objective on X maximizes the gain there.",
+          "plain": "A minimizer of the mirror objective on X maximizes the gain there.",
+          "relationship": "Multiply the cost comparison by the positive step and cancel the fixed base term.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let X be closed and convex, with a strictly convex generator twice differentiable in its interior and a positive definite Hessian there. The nonempty closed convex set V lies in X. Assume (6.5) or (6.6) and an admissible base x. Both steps attain their minima.",
+            "assumptions": "An attained mirror minimum on X and positive step.",
+            "parameters": "Any other candidate in X.",
+            "guarantee": "A minimizer of the mirror objective on X maximizes the gain there.",
+            "evaluation": "Bound the scaled linear comparison for every feasible u by the divergence decrease plus the squared step times the smaller inverse Hessian cost."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Interior membership of w is unnecessary."
+          }
+        },
+        {
+          "label": "Two inverse Hessians in Lemma 6.32",
+          "pages": "printed 77 / PDF 89",
+          "pdf_page": 89,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=89",
+          "math": "\\begin{gathered}\\eta\\langle g,x-u\\rangle\\le\\Delta+J(y)\\\\\\le\\Delta+\\eta^2\\min\\{C(z),C(z')\\}\\end{gathered}",
+          "fallback": "There are two interior segment witnesses such that every comparator satisfies (6.9) and the upper bound using the smaller of the two local charges.",
+          "plain": "There are two interior segment witnesses such that every comparator satisfies (6.9) and the upper bound using the smaller of the two local charges.",
+          "relationship": "Combine the constrained variation, the two Taylor calculations, the larger-domain comparison and the local square estimate.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Let X be closed and convex, with a strictly convex generator twice differentiable in its interior and a positive definite Hessian there. The nonempty closed convex set V lies in X. Assume (6.5) or (6.6) and an admissible base x. Both steps attain their minima.",
+            "assumptions": "The stated closed convex domains, interior regularity, positive definite Hessian and one of the domain alternatives.",
+            "parameters": "An admissible base, positive step, any feedback and attained updates on V and X.",
+            "guarantee": "There are two interior segment witnesses such that every comparator satisfies (6.9) and the upper bound using the smaller of the two local charges.",
+            "evaluation": "Bound the scaled linear comparison for every feasible u by the divergence decrease plus the squared step times the smaller inverse Hessian cost."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The witnesses can be chosen before u. The support at the second endpoint corrects an inference of interior membership in the source proof."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Revisit the half-line",
+        "intro": "Use the shifted quadratic with identity Hessian, unit feedback and step, base one, V the singleton containing one and X the nonnegative half-line.",
+        "steps": [
+          {
+            "title": "Compare movement gains",
+            "detail": "The constrained point stays put and the larger-domain point reaches zero.",
+            "math": "J(1)=0,\\quad J(0)=1/2",
+            "fallback": "The increase in the gain is allowed."
+          },
+          {
+            "title": "Pick interior Hessians",
+            "detail": "The first segment is a singleton. The second contains one half.",
+            "math": "z=1,\\quad z'=1/2",
+            "fallback": "Both points are interior to the half-line."
+          },
+          {
+            "title": "Evaluate both charges",
+            "detail": "The inverse Hessian is one at each witness.",
+            "math": "C(z)=C(z')=1/2",
+            "fallback": "The local bound holds even with the second endpoint at zero."
+          }
+        ],
+        "takeaway": "The two segments may end in different parts of X. The two Hessians used for the estimate are both evaluated in its interior.",
+        "boundary": "If the endpoints of a segment coincide, the same point is represented by any two positive convex weights summing to one."
+      },
+      "proof_bridge": {
+        "title": "Repair the boundary step while keeping the estimate",
+        "summary": "The constrained solution is interior by Theorem 6.8. The solution over X instead supplies a supporting vector of the restricted generator through its optimality condition.",
+        "steps": [
+          {
+            "title": "Apply the signed variation inequality",
+            "detail": "The derivative at y exists, giving (6.9).",
+            "math": "\\eta\\langle g,x-u\\rangle\\le\\Delta+J(y)",
+            "fallback": "No derivative at w enters this step."
+          },
+          {
+            "title": "Find two remainders",
+            "detail": "Use the ordinary Taylor identity for y and the supported endpoint version for w.",
+            "math": "B(v;x)=\\langle v-x,H(v-x)\\rangle/2",
+            "fallback": "Each H is evaluated along its own segment."
+          },
+          {
+            "title": "Complete the local square",
+            "detail": "The positive quadratic form of the shifted displacement gives a bound on each gain.",
+            "math": "J(v)\\le\\eta^2\\langle g,H^{-1}g\\rangle/2",
+            "fallback": "Both estimates apply to J at y, by the larger-domain comparison."
+          }
+        ],
+        "boundary": "The two attained solutions are hypotheses, as in the book. The constrained solution is the Algorithm 6.1 update on V. The second solution is over X. The proof uses no interior assumption at that second endpoint."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The Taylor representation of the divergence",
+          "pages": "printed p. 64 / PDF p. 76",
+          "pdf_page": 76,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=76"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Theorem 6.8 on the constrained update",
+          "pages": "printed p. 65 / PDF p. 77",
+          "pdf_page": 77,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=77"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The two local costs in the proof",
+          "pages": "printed p. 78 / PDF p. 90",
+          "pdf_page": 90,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=90"
+        }
+      ]
     }
   ]
 }

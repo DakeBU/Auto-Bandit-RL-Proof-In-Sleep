@@ -30,6 +30,7 @@ ONLINE_LEARNING_ROUTES = {
     "online-strict-chord", "online-strong-gap", "online-square-step", "online-radius-failure", "online-orthant-gap", "online-affine-gap",
     "online-mirror-update", "online-ball-conjugate", "online-bregman-projection", "online-strict-attainment", "online-mirror-two-step",
     "online-mirror-protocol", "online-mirror-interior", "online-mirror-attainment", "online-mirror-bound", "online-mirror-play", "online-mirror-regret", "online-mirror-adaptive",
+    "online-taylor-segment", "online-taylor-endpoint", "online-hessian-metric", "online-mirror-boundary", "online-mirror-local",
     "online-entropy-gap", "online-entropy-geometry", "online-entropy-edge", "online-gibbs", "online-expectation",
     "online-first-order", "online-foundations", "online-ftl-failure",
     "online-gamma-curvature-estimates", "online-gamma-properties", "online-gamma-simplex",
@@ -1531,6 +1532,35 @@ class BookRegistryTests(unittest.TestCase):
             ("online-mirror-adaptive", (
                 "mirror_rate_pos", "mirror_root_sum", "mirror_adaptive_step",
                 "adaptive_trace", "mirrorRate",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineConvex." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_online_taylor_endpoint_and_mirror_local_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-taylor-segment", (
+                "line_remainder_on", "segment_remainder_on", "open_remainder",
+            )),
+            ("online-taylor-endpoint", (
+                "support_continuous", "endpoint_remainder",
+            )),
+            ("online-hessian-metric", (
+                "hessian_symmetric", "metric_norm", "local_metric",
+                "hessianSize",
+            )),
+            ("online-mirror-boundary", (
+                "local_boundary",
+            )),
+            ("online-mirror-local", (
+                "local_charge", "mirror_gain_on", "local_mirror",
             )),
         ):
             chapter = "teaching:" + slug

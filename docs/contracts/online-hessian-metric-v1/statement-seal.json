@@ -1,0 +1,43 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Local norms on pp. 77–78 and the interpretation of the Taylor formula on p. 64, printed p. 77 / PDF p. 89",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=89"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Work in a finite-dimensional real inner product space. The generator is differentiable on an open neighborhood of z. Its gradient has a derivative H at z with positive quadratic form on every nonzero direction.",
+    "Differentiability on an open neighborhood and differentiability of the gradient at z.",
+    "Symmetry and positive definiteness.",
+    "An open neighborhood of differentiability with positive definite derivative of the gradient at z."
+  ],
+  "representation": [
+    "Symmetry is derived using differentiability of the gradient at the point and derivatives nearby. Continuity of the Hessian and a global lower bound on its eigenvalues are both unnecessary.",
+    "Use the derivative of the gradient as a real continuous linear map. Derive symmetry from local derivatives. A positive quadratic form then implies invertibility in finite dimension."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.hessian_symmetric": {
+      "header": "theorem hessian_symmetric {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {ψ : E → ℝ} {U : Set E} (ho : IsOpen U) (hd : DifferentiableOn ℝ ψ U)\n    {z : E} (hz : z ∈ U) (hg : DifferentiableAt ℝ (gradient ψ) z) (u v : E) :\n    inner ℝ (fderiv ℝ (gradient ψ) z u) v = inner ℝ u (fderiv ℝ (gradient ψ) z v)",
+      "sha256": "9498ab524ccb7526a693f8f9e6fd958a896ad08d56ba386fe4cb773e166e31bd"
+    },
+    "BanditRL.OnlineConvex.metric_norm": {
+      "header": "theorem metric_norm {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (H : E →L[ℝ] E) (hs : ∀ u v, inner ℝ (H u) v = inner ℝ u (H v))\n    (hp : ∀ u, u ≠ 0 → 0 < inner ℝ u (H u)) :\n    normLaw (hessianSize H)",
+      "sha256": "02d809c3793d87e3c91dea6c29d8b120994880e6ffef21f998a5110b4e60df1c"
+    },
+    "BanditRL.OnlineConvex.local_metric": {
+      "header": "theorem local_metric :\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (ψ : E → ℝ) (U : Set E), IsOpen U → DifferentiableOn ℝ ψ U →\n    ∀ z ∈ U, DifferentiableAt ℝ (gradient ψ) z →\n    let H := fderiv ℝ (gradient ψ) z\n    (∀ u, u ≠ 0 → 0 < inner ℝ u (H u)) →\n    (∀ u v, inner ℝ (H u) v = inner ℝ u (H v)) ∧ H.IsInvertible ∧\n    normLaw (hessianSize H) ∧ normLaw (hessianSize H.inverse) ∧\n    (∀ g, localCost ψ g z = (hessianSize H.inverse g)^2 / 2)",
+      "sha256": "971deda86e87809edbab77001a1a3e8854a3dd65a67601d2f836efa077fef115"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineHessianMetric.lean": "a0cd83bfd6eb57d81d4eafb83452534b4029520c80e323914518680e7a630fc8"
+  },
+  "blind_packet_sha256": "d46498a95f09097a23f13971979ef71da0a6b4580896ea39222a3a56b0b2da76",
+  "packet_digests": [
+    "d46498a95f09097a23f13971979ef71da0a6b4580896ea39222a3a56b0b2da76"
+  ],
+  "reviewed_statement": "def hessianSize {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (H : E →L[ℝ] E) (x : E) : ℝ := Real.sqrt (inner ℝ x (H x))\n\ndef localMetricTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (ψ : E → ℝ) (U : Set E), IsOpen U → DifferentiableOn ℝ ψ U →\n    ∀ z ∈ U, DifferentiableAt ℝ (gradient ψ) z →\n    let H := fderiv ℝ (gradient ψ) z\n    (∀ u, u ≠ 0 → 0 < inner ℝ u (H u)) →\n    (∀ u v, inner ℝ (H u) v = inner ℝ u (H v)) ∧ H.IsInvertible ∧\n    normLaw (hessianSize H) ∧ normLaw (hessianSize H.inverse) ∧\n    (∀ g, localCost ψ g z = (hessianSize H.inverse g)^2 / 2)",
+  "correspondence": "Both norm laws and the precise relation between local cost and squared inverse size at any point of positive curvature."
+}

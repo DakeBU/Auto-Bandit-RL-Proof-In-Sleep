@@ -1,0 +1,43 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "The unnumbered Taylor identity on p. 64 after Definition 6.4, printed p. 64 / PDF p. 76",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=76"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Work on an open convex set U in a finite-dimensional real inner product space. Both the generator and its gradient are differentiable on U. Take x as the derivative base and y as the comparison point.",
+    "Continuous at one along the interval and twice differentiable from zero up to but excluding one.",
+    "The function and its gradient are differentiable on the open neighborhood.",
+    "An open convex set with differentiable generator and differentiable gradient."
+  ],
+  "representation": [
+    "The text uses an open ball. The proof works on any open convex set containing both points. It imposes no positivity assumption on the Hessian.",
+    "Swap the source letters so x denotes the derivative base. Use an open convex neighborhood and strictly positive segment weights. Repeated endpoints are allowed."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.line_remainder_on": {
+      "header": "theorem line_remainder_on (f p q : ℝ → ℝ)\n    (hf : ContinuousWithinAt f (Icc 0 1) 1)\n    (hp : ∀ t ∈ Ico (0:ℝ) 1, HasDerivAt f (p t) t)\n    (hq : ∀ t ∈ Ico (0:ℝ) 1, HasDerivAt p (q t) t) :\n    ∃ t ∈ Ioo (0:ℝ) 1, f 1 - f 0 - p 0 = q t / 2",
+      "sha256": "a27d61f32a2ada3f0ce98967f051b527f11d66ba98225149d9498b3c38d6b5c5"
+    },
+    "BanditRL.OnlineConvex.segment_remainder_on": {
+      "header": "theorem segment_remainder_on {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {ψ : E → ℝ} {U : Set E} (ho : IsOpen U)\n    (hd : DifferentiableOn ℝ ψ U) (hd' : DifferentiableOn ℝ (gradient ψ) U)\n    {x y : E} (hx : x ∈ U) (hseg : openSegment ℝ x y ⊆ U)\n    (hc : ContinuousWithinAt (ψ ∘ fun t : ℝ => x + t • (y-x)) (Icc 0 1) 1) :\n    ∃ z ∈ openSegment ℝ x y, z ∈ U ∧\n      divergence ψ y x = inner ℝ (y-x) (fderiv ℝ (gradient ψ) z (y-x)) / 2",
+      "sha256": "e9bf31dc30a2630da87ae2c9895477918a7b54883ee385e20a89d8ac08e1b145"
+    },
+    "BanditRL.OnlineConvex.open_remainder": {
+      "header": "theorem open_remainder :\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (ψ : E → ℝ) (U : Set E), IsOpen U → Convex ℝ U →\n    DifferentiableOn ℝ ψ U → DifferentiableOn ℝ (gradient ψ) U →\n    ∀ x ∈ U, ∀ y ∈ U, ∃ z ∈ openSegment ℝ x y, z ∈ U ∧\n      divergence ψ y x = inner ℝ (y-x) (fderiv ℝ (gradient ψ) z (y-x)) / 2",
+      "sha256": "05c2ccbe1ddee1f0bbcdc7478fcc74151bd5e719d66e8a7fd5f62d12fdc30b2b"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineTaylorSegment.lean": "2ae2a6c031571fa2f62610860b1bb7d6b0170f43d5fa58e4684a137c7adf6c69"
+  },
+  "blind_packet_sha256": "d46498a95f09097a23f13971979ef71da0a6b4580896ea39222a3a56b0b2da76",
+  "packet_digests": [
+    "d46498a95f09097a23f13971979ef71da0a6b4580896ea39222a3a56b0b2da76"
+  ],
+  "reviewed_statement": "def openRemainderTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (ψ : E → ℝ) (U : Set E), IsOpen U → Convex ℝ U →\n    DifferentiableOn ℝ ψ U → DifferentiableOn ℝ (gradient ψ) U →\n    ∀ x ∈ U, ∀ y ∈ U, ∃ z ∈ openSegment ℝ x y, z ∈ U ∧\n      divergence ψ y x = inner ℝ (y-x) (fderiv ℝ (gradient ψ) z (y-x)) / 2",
+  "correspondence": "The unnumbered Taylor identity on p. 64. It alone does not establish a norm interpretation."
+}
