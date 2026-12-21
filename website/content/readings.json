@@ -31404,6 +31404,285 @@
           "url": "https://arxiv.org/pdf/1912.13213v10#page=122"
         }
       ]
+    },
+    {
+      "slug": "online-gibbs",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 6.6 and Equations (6.10) and (6.11)",
+        "pages": "printed p. 79 / PDF p. 91",
+        "pdf_page": 91,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=91"
+      },
+      "notation": [
+        {
+          "term": "θ",
+          "meaning": "A finite real vector of scores."
+        },
+        {
+          "term": "Z",
+          "meaning": "Sum of exponentials of the scores."
+        },
+        {
+          "term": "p",
+          "meaning": "The shared softmax distribution."
+        },
+        {
+          "term": "H",
+          "meaning": "Negative entropy, with zero contribution from a zero entry."
+        }
+      ],
+      "algorithm": {
+        "title": "One mirror update",
+        "kind": "Softmax and entropy",
+        "steps": [
+          {
+            "title": "Take logs of the old probabilities",
+            "detail": "All current weights are strictly positive.",
+            "math": "\\theta_j=\\log x_j+1-\\eta g_j",
+            "fallback": "The constant one comes from the derivative of negative entropy."
+          },
+          {
+            "title": "Exponentiate",
+            "detail": "All coordinates acquire the same factor e.",
+            "math": "e^{\\theta_j}=e\\,x_j e^{-\\eta g_j}",
+            "fallback": "The feedback enters with a minus sign."
+          },
+          {
+            "title": "Normalize",
+            "detail": "Cancel the common factor and divide by the total weight.",
+            "math": "p_j=\\frac{x_j e^{-\\eta g_j}}{\\sum_i x_i e^{-\\eta g_i}}",
+            "fallback": "The output stays positive."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineEntropy.KLBoundary.log_gap",
+        "BanditRL.OnlineEntropy.KLBoundary.gibbs_maximum",
+        "BanditRL.OnlineEntropy.KLBoundary.log_derivative",
+        "BanditRL.OnlineEntropy.KLBoundary.softmax_odds",
+        "BanditRL.OnlineEntropy.KLBoundary.normalized_weight",
+        "BanditRL.OnlineEntropy.KLBoundary.entropy_update"
+      ],
+      "source_theorems": [
+        {
+          "label": "Price any candidate",
+          "pages": "printed 79 / PDF 91",
+          "pdf_page": 91,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=91",
+          "math": "\\log Z-F(x)=D(x,p)",
+          "fallback": "The exact shortfall in linear score minus negative entropy equals KL divergence to the softmax law.",
+          "plain": "The exact shortfall in linear score minus negative entropy equals KL divergence to the softmax law.",
+          "relationship": "Handle zero coordinates first and sum the common offset.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nonempty finite set of actions, real coordinate scores and probability vectors. A mirror step starts at a strictly positive distribution.",
+            "assumptions": "A candidate on the closed simplex.",
+            "parameters": "All scores and all feasible candidates.",
+            "guarantee": "The exact shortfall in linear score minus negative entropy equals KL divergence to the softmax law.",
+            "evaluation": "Optimize over the closed probability simplex."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "No logarithm law is used at a zero numerator."
+          }
+        },
+        {
+          "label": "Solve the closed simplex problem",
+          "pages": "printed 79 / PDF 91",
+          "pdf_page": 91,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=91",
+          "math": "\\max_{x\\in\\Delta} F(x)=\\log Z",
+          "fallback": "Softmax attains the log normalizer and is the unique maximizer.",
+          "plain": "Softmax attains the log normalizer and is the unique maximizer.",
+          "relationship": "The exact gap and the boundary lower bound determine when equality holds.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A nonempty finite set of actions, real coordinate scores and probability vectors. A mirror step starts at a strictly positive distribution.",
+            "assumptions": "At least one action.",
+            "parameters": "All score vectors.",
+            "guarantee": "Softmax attains the log normalizer and is the unique maximizer.",
+            "evaluation": "Optimize over the closed probability simplex."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This includes candidates with zero entries."
+          }
+        },
+        {
+          "label": "Differentiate the log normalizer",
+          "pages": "printed 79 / PDF 91",
+          "pdf_page": 91,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=91",
+          "math": "D(\\log Z)[v]=\\sum_i p_i v_i",
+          "fallback": "The derivative is the probability-weighted sum of the direction coordinates.",
+          "plain": "The derivative is the probability-weighted sum of the direction coordinates.",
+          "relationship": "Differentiate a finite sum of exponentials and compose with the logarithm.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A nonempty finite set of actions, real coordinate scores and probability vectors. A mirror step starts at a strictly positive distribution.",
+            "assumptions": "Positive normalizer.",
+            "parameters": "All scores and directions.",
+            "guarantee": "The derivative is the probability-weighted sum of the direction coordinates.",
+            "evaluation": "Optimize over the closed probability simplex."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The derivative acts on the finite coordinate space."
+          }
+        },
+        {
+          "label": "Cancel the denominator",
+          "pages": "printed 79 / PDF 91",
+          "pdf_page": 91,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=91",
+          "math": "p_j/p_k=e^{\\theta_j-\\theta_k}",
+          "fallback": "A ratio of two probabilities depends only on the score difference.",
+          "plain": "A ratio of two probabilities depends only on the score difference.",
+          "relationship": "The common denominator is positive.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nonempty finite set of actions, real coordinate scores and probability vectors. A mirror step starts at a strictly positive distribution.",
+            "assumptions": "Nonempty action set.",
+            "parameters": "Any two indices including equal ones.",
+            "guarantee": "A ratio of two probabilities depends only on the score difference.",
+            "evaluation": "Optimize over the closed probability simplex."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "Taking the last action as reference gives Equation (6.10)."
+          }
+        },
+        {
+          "label": "Cancel a common exponential",
+          "pages": "printed 79 / PDF 91",
+          "pdf_page": 91,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=91",
+          "math": "p_j\\propto x_j e^{-\\eta g_j}",
+          "fallback": "The normalized updated weight equals the shared softmax probability at the shifted scores.",
+          "plain": "The normalized updated weight equals the shared softmax probability at the shifted scores.",
+          "relationship": "Factor the exponential of one from numerator and denominator.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nonempty finite set of actions, real coordinate scores and probability vectors. A mirror step starts at a strictly positive distribution.",
+            "assumptions": "Positive input weights.",
+            "parameters": "Every coordinate and feedback vector.",
+            "guarantee": "The normalized updated weight equals the shared softmax probability at the shifted scores.",
+            "evaluation": "Optimize over the closed probability simplex."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "No probability normalization of the input is needed for this algebra."
+          }
+        },
+        {
+          "label": "Identify the unique mirror point",
+          "pages": "printed 79 / PDF 91",
+          "pdf_page": 91,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=91",
+          "math": "x_j^+=\\frac{x_j e^{-\\eta g_j}}{\\sum_i x_i e^{-\\eta g_i}}",
+          "fallback": "The entropic mirror problem on the closed simplex has exactly the normalized multiplicative update as solution.",
+          "plain": "The entropic mirror problem on the closed simplex has exactly the normalized multiplicative update as solution.",
+          "relationship": "Turn minimization into maximization and use the unique softmax optimizer.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A nonempty finite set of actions, real coordinate scores and probability vectors. A mirror step starts at a strictly positive distribution.",
+            "assumptions": "Positive distribution and positive rate.",
+            "parameters": "Every real feedback vector.",
+            "guarantee": "The entropic mirror problem on the closed simplex has exactly the normalized multiplicative update as solution.",
+            "evaluation": "Optimize over the closed probability simplex."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The base point is positive and the rate is positive."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Charge one action a loss of log two",
+        "intro": "Two actions start with equal probabilities. Set the learning rate to one. Only the first receives a positive loss.",
+        "steps": [
+          {
+            "title": "Compute the multipliers",
+            "detail": "The first action loses half its weight.",
+            "math": "(e^{-\\log 2},e^0)=(1/2,1)",
+            "fallback": "The second action keeps its weight."
+          },
+          {
+            "title": "Apply the multipliers",
+            "detail": "Multiply each old probability by its factor.",
+            "math": "(1/4,1/2)",
+            "fallback": "The total is three quarters."
+          },
+          {
+            "title": "Return to the simplex",
+            "detail": "Divide both weights by three quarters.",
+            "math": "p=(1/3,2/3)",
+            "fallback": "The odds of the first action against the second are now one half."
+          }
+        ],
+        "takeaway": "The ratio can be checked before computing the normalizing constant.",
+        "boundary": "This example illustrates the linearized update. No stochastic sampling assumption enters the optimization statement."
+      },
+      "proof_bridge": {
+        "title": "Turn the objective gap into a divergence",
+        "summary": "The reference distribution is positive. Candidate vectors may place all mass on a single action.",
+        "steps": [
+          {
+            "title": "Read the log probabilities",
+            "detail": "The same offset appears in every coordinate.",
+            "math": "\\log p_j=\\theta_j-\\log Z",
+            "fallback": "The offset contributes once when averaged by a probability vector."
+          },
+          {
+            "title": "Subtract the candidate score",
+            "detail": "Write F for the linear score minus negative entropy.",
+            "math": "\\log Z-F(x)=D(x,p)",
+            "fallback": "The right side is nonnegative and vanishes exactly at the shared softmax law."
+          },
+          {
+            "title": "Differentiate the value",
+            "detail": "The derivative in direction v is an expectation under the optimizing law.",
+            "math": "D(\\log Z)[v]=\\sum_i p_i v_i",
+            "fallback": "A shift of all coordinates by the same amount has derivative one."
+          }
+        ],
+        "boundary": "The formulas use a nonempty action set. Zeros are allowed in a candidate distribution, while the mirror base must have positive entries."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Definition of the constrained conjugate",
+          "pages": "printed p. 78 / PDF p. 90",
+          "pdf_page": 90,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=90"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "KL identity on the simplex",
+          "pages": "printed p. 80 / PDF p. 92",
+          "pdf_page": 92,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=92"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "A leader with a changing penalty",
+          "pages": "printed p. 109 / PDF p. 121",
+          "pdf_page": 121,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=121"
+        }
+      ]
     }
   ]
 }

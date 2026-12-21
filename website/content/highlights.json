@@ -21656,6 +21656,182 @@
         "BanditRL.OnlineEntropy.KLBoundary.divergence",
         "BanditRL.OnlineGamma.nonnegativeMassSimplex"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.softmax_mass",
+      "title": "Check feasibility",
+      "chapter": "online-gibbs",
+      "featured": false,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The bandit softmax law is a probability distribution.",
+      "math": "p\\in\\Delta",
+      "intuition": "Use the shared positivity and normalization results.",
+      "why": "The softmax distribution used for bandit sampling uniquely maximizes a linear score minus negative entropy. The distance from the best value is exactly KL divergence. This also gives the exponential update for a mirror step on the simplex.",
+      "position": "Check feasibility",
+      "proof_idea": "Use the shared positivity and normalization results.",
+      "lean_notes": "The same function represents the optimizer and the sampling law.",
+      "dependencies": [
+        "BanditRLProof.StochasticGradientBandit.softmaxProbability_nonneg",
+        "BanditRLProof.StochasticGradientBandit.softmaxProbability_sum",
+        "BanditRL.OnlineGamma.nonnegativeMassSimplex"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.log_probability",
+      "title": "Find the common offset",
+      "chapter": "online-gibbs",
+      "featured": false,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Each log probability is a score minus one normalizer.",
+      "math": "\\log p_i=\\theta_i-\\log Z",
+      "intuition": "Both arguments of the logarithm are positive.",
+      "why": "The softmax distribution used for bandit sampling uniquely maximizes a linear score minus negative entropy. The distance from the best value is exactly KL divergence. This also gives the exponential update for a mirror step on the simplex.",
+      "position": "Find the common offset",
+      "proof_idea": "Both arguments of the logarithm are positive.",
+      "lean_notes": "This formula includes a single action.",
+      "dependencies": [
+        "BanditRLProof.StochasticGradientBandit.softmaxProbability",
+        "BanditRLProof.StochasticGradientBandit.softmaxDenominator_pos"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.log_gap",
+      "title": "Price any candidate",
+      "chapter": "online-gibbs",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The exact shortfall in linear score minus negative entropy equals KL divergence to the softmax law.",
+      "math": "\\log Z-F(x)=D(x,p)",
+      "intuition": "Handle zero coordinates first and sum the common offset.",
+      "why": "The softmax distribution used for bandit sampling uniquely maximizes a linear score minus negative entropy. The distance from the best value is exactly KL divergence. This also gives the exponential update for a mirror step on the simplex.",
+      "position": "Price any candidate",
+      "proof_idea": "Handle zero coordinates first and sum the common offset.",
+      "lean_notes": "No logarithm law is used at a zero numerator.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.log_probability",
+        "BanditRL.OnlineEntropy.KLBoundary.finiteKL",
+        "BanditRL.OnlineEntropy.KLBoundary.entropy"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.gibbs_maximum",
+      "title": "Solve the closed simplex problem",
+      "chapter": "online-gibbs",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "closest-source",
+      "plain": "Softmax attains the log normalizer and is the unique maximizer.",
+      "math": "\\max_{x\\in\\Delta} F(x)=\\log Z",
+      "intuition": "The exact gap and the boundary lower bound determine when equality holds.",
+      "why": "The softmax distribution used for bandit sampling uniquely maximizes a linear score minus negative entropy. The distance from the best value is exactly KL divergence. This also gives the exponential update for a mirror step on the simplex.",
+      "position": "Solve the closed simplex problem",
+      "proof_idea": "The exact gap and the boundary lower bound determine when equality holds.",
+      "lean_notes": "This includes candidates with zero entries.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.log_gap",
+        "BanditRL.OnlineEntropy.KLBoundary.softmax_mass",
+        "BanditRL.OnlineEntropy.KLBoundary.closed_comparator"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.log_derivative",
+      "title": "Differentiate the log normalizer",
+      "chapter": "online-gibbs",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "closest-source",
+      "plain": "The derivative is the probability-weighted sum of the direction coordinates.",
+      "math": "D(\\log Z)[v]=\\sum_i p_i v_i",
+      "intuition": "Differentiate a finite sum of exponentials and compose with the logarithm.",
+      "why": "The softmax distribution used for bandit sampling uniquely maximizes a linear score minus negative entropy. The distance from the best value is exactly KL divergence. This also gives the exponential update for a mirror step on the simplex.",
+      "position": "Differentiate the log normalizer",
+      "proof_idea": "Differentiate a finite sum of exponentials and compose with the logarithm.",
+      "lean_notes": "The derivative acts on the finite coordinate space.",
+      "dependencies": [
+        "BanditRLProof.StochasticGradientBandit.softmaxDenominator_pos",
+        "BanditRLProof.StochasticGradientBandit.softmaxProbability"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.softmax_odds",
+      "title": "Cancel the denominator",
+      "chapter": "online-gibbs",
+      "featured": true,
+      "teaching_order": 6,
+      "source_match": "consumer",
+      "plain": "A ratio of two probabilities depends only on the score difference.",
+      "math": "p_j/p_k=e^{\\theta_j-\\theta_k}",
+      "intuition": "The common denominator is positive.",
+      "why": "The softmax distribution used for bandit sampling uniquely maximizes a linear score minus negative entropy. The distance from the best value is exactly KL divergence. This also gives the exponential update for a mirror step on the simplex.",
+      "position": "Cancel the denominator",
+      "proof_idea": "The common denominator is positive.",
+      "lean_notes": "Taking the last action as reference gives Equation (6.10).",
+      "dependencies": [
+        "BanditRLProof.StochasticGradientBandit.softmaxDenominator_pos",
+        "BanditRLProof.StochasticGradientBandit.softmaxProbability"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.mirror_entropy",
+      "title": "Rewrite the mirror objective",
+      "chapter": "online-gibbs",
+      "featured": false,
+      "teaching_order": 7,
+      "source_match": "consumer",
+      "plain": "At the updated scores the mirror objective is one minus the maximization objective.",
+      "math": "M(z)=1-F(z)",
+      "intuition": "Replace the divergence by finite KL and use unit mass.",
+      "why": "The softmax distribution used for bandit sampling uniquely maximizes a linear score minus negative entropy. The distance from the best value is exactly KL divergence. This also gives the exponential update for a mirror step on the simplex.",
+      "position": "Rewrite the mirror objective",
+      "proof_idea": "Replace the divergence by finite KL and use unit mass.",
+      "lean_notes": "This comparison uses a positive base but permits boundary candidates.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.simplex_identity",
+        "BanditRL.OnlineEntropy.KLBoundary.entropy",
+        "BanditRL.OnlineEntropy.KLBoundary.finiteKL"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.normalized_weight",
+      "title": "Cancel a common exponential",
+      "chapter": "online-gibbs",
+      "featured": true,
+      "teaching_order": 8,
+      "source_match": "consumer",
+      "plain": "The normalized updated weight equals the shared softmax probability at the shifted scores.",
+      "math": "p_j\\propto x_j e^{-\\eta g_j}",
+      "intuition": "Factor the exponential of one from numerator and denominator.",
+      "why": "The softmax distribution used for bandit sampling uniquely maximizes a linear score minus negative entropy. The distance from the best value is exactly KL divergence. This also gives the exponential update for a mirror step on the simplex.",
+      "position": "Cancel a common exponential",
+      "proof_idea": "Factor the exponential of one from numerator and denominator.",
+      "lean_notes": "No probability normalization of the input is needed for this algebra.",
+      "dependencies": [
+        "BanditRLProof.StochasticGradientBandit.softmaxProbability",
+        "BanditRLProof.StochasticGradientBandit.softmaxDenominator"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.entropy_update",
+      "title": "Identify the unique mirror point",
+      "chapter": "online-gibbs",
+      "featured": true,
+      "teaching_order": 9,
+      "source_match": "closest-source",
+      "plain": "The entropic mirror problem on the closed simplex has exactly the normalized multiplicative update as solution.",
+      "math": "x_j^+=\\frac{x_j e^{-\\eta g_j}}{\\sum_i x_i e^{-\\eta g_i}}",
+      "intuition": "Turn minimization into maximization and use the unique softmax optimizer.",
+      "why": "The softmax distribution used for bandit sampling uniquely maximizes a linear score minus negative entropy. The distance from the best value is exactly KL divergence. This also gives the exponential update for a mirror step on the simplex.",
+      "position": "Identify the unique mirror point",
+      "proof_idea": "Turn minimization into maximization and use the unique softmax optimizer.",
+      "lean_notes": "The base point is positive and the rate is positive.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.gibbs_maximum",
+        "BanditRL.OnlineEntropy.KLBoundary.mirror_entropy",
+        "BanditRL.OnlineEntropy.KLBoundary.normalized_weight"
+      ]
     }
   ]
 }

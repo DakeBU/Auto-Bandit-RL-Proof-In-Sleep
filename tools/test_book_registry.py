@@ -14,7 +14,7 @@ from website.scripts.check_site import declaration_has_expected_badge, expected_
 ONLINE_LEARNING_ROUTES = {
     "online-affine-subgradient", "online-barycenter", "online-closed-proper", "online-combine",
     "online-convex", "online-convex-closures", "online-convex-nonsmooth",
-    "online-entropy-gap", "online-entropy-geometry", "online-entropy-edge", "online-expectation",
+    "online-entropy-gap", "online-entropy-geometry", "online-entropy-edge", "online-gibbs", "online-expectation",
     "online-first-order", "online-foundations", "online-ftl-failure",
     "online-gamma-curvature-estimates", "online-gamma-properties", "online-gamma-simplex",
     "online-guessing-ogd", "online-guessing-osd", "online-hinge", "online-huber",
@@ -882,6 +882,20 @@ class BookRegistryTests(unittest.TestCase):
         by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
         for slug, names in (
             ('online-entropy-edge', ('continuous_first', 'boundary_lower', 'vertex_mass', 'vertex_value', 'small_mass', 'closed_comparator', 'arbitrary_diameter', 'singleton_diameter')),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineEntropy.KLBoundary." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_gibbs_has_one_owner(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ('online-gibbs', ('softmax_mass', 'log_probability', 'log_gap', 'gibbs_maximum', 'log_derivative', 'softmax_odds', 'mirror_entropy', 'normalized_weight', 'entropy_update')),
         ):
             chapter = "teaching:" + slug
             for name in names:

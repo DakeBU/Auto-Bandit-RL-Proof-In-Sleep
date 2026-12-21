@@ -1,0 +1,205 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-GIBBS-20261221",
+  "route": "online-learning/chapter-6/gibbs",
+  "frontier_cell": "online-gibbs",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 6.6 and Equations (6.10) and (6.11), printed p. 79 / PDF p. 91",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=91"
+  },
+  "target": "Prove the constrained maximum and unique optimizer, the derivative of the value, the coordinate ratio and the entropic mirror step.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineGibbs.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineEntropy.KLBoundary.softmax_mass",
+    "BanditRL.OnlineEntropy.KLBoundary.log_probability",
+    "BanditRL.OnlineEntropy.KLBoundary.log_gap",
+    "BanditRL.OnlineEntropy.KLBoundary.gibbs_maximum",
+    "BanditRL.OnlineEntropy.KLBoundary.log_derivative",
+    "BanditRL.OnlineEntropy.KLBoundary.softmax_odds",
+    "BanditRL.OnlineEntropy.KLBoundary.mirror_entropy",
+    "BanditRL.OnlineEntropy.KLBoundary.normalized_weight",
+    "BanditRL.OnlineEntropy.KLBoundary.entropy_update"
+  ],
+  "source_assumptions": [
+    "A nonempty finite coordinate set and arbitrary real scores. Optimization is over the closed probability simplex.",
+    "The convention at zero is zero times log zero equal to zero. All softmax coordinates are strictly positive.",
+    "The mirror base is a positive probability vector. The rate is positive and the feedback can be any real vector."
+  ],
+  "representation": [
+    "The constrained conjugate is expressed as an attained greatest value with an explicit maximizing set.",
+    "The derivative is a Fréchet derivative acting on a coordinate vector. Taking coordinate directions gives the source formula.",
+    "Any coordinate can serve as the denominator in the ratio. Taking the last one yields Equation (6.10)."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Bandit softmax law, shared finite KL, entropy derivative, unit simplex and the boundary lower bound."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineEntropy.KLBoundary.finiteKL",
+      "BanditRL.OnlineEntropy.KLBoundary.entropy",
+      "BanditRL.OnlineEntropy.KLBoundary.simplex_identity",
+      "BanditRL.OnlineEntropy.KLBoundary.closed_comparator",
+      "BanditRLProof.StochasticGradientBandit.softmaxProbability",
+      "BanditRLProof.StochasticGradientBandit.softmaxDenominator",
+      "BanditRL.OnlineGamma.nonnegativeMassSimplex"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineEntropy.KLBoundary.softmax_mass",
+      "BanditRL.OnlineEntropy.KLBoundary.log_probability",
+      "BanditRL.OnlineEntropy.KLBoundary.log_gap",
+      "BanditRL.OnlineEntropy.KLBoundary.gibbs_maximum",
+      "BanditRL.OnlineEntropy.KLBoundary.log_derivative",
+      "BanditRL.OnlineEntropy.KLBoundary.softmax_odds",
+      "BanditRL.OnlineEntropy.KLBoundary.mirror_entropy",
+      "BanditRL.OnlineEntropy.KLBoundary.normalized_weight",
+      "BanditRL.OnlineEntropy.KLBoundary.entropy_update"
+    ],
+    "known_consumers": [
+      "BanditRL.OnlineEntropy.KLBoundary.entropy_update",
+      "BanditRL.OnlineEntropy.KLBoundary.gibbs_maximum",
+      "Tests.GibbsCanary.one_loss",
+      "Tests.GibbsCanary.directional_total"
+    ],
+    "planned_consumers": [
+      "Use the unique maximum and exact gap in the analysis of entropic leaders."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Keep closed candidate sets and a positive mirror base. Use the bandit probability function directly."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-gibbs",
+    "blind_decoder": "Independent neutral_b recovered the greatest value, optimizer and exact gap, derivative action, probability ratios and unique multiplicative update. Packet SHA256 values 09180e699be1ecf57f24b60464e969627880a72944ff5a0a6e47c1fc0c3d4a6e",
+    "source_reviewer": "Independent source_review accepted the match to the conjugate, Equations (6.10) and (6.11) and the one-step update. The exact KL identity strengthens the optimization statement.",
+    "remaining_semantic_delta": "The constrained conjugate is expressed as an attained greatest value with an explicit maximizing set. The derivative is a Fréchet derivative acting on a coordinate vector. Taking coordinate directions gives the source formula. Any coordinate can serve as the denominator in the ratio. Taking the last one yields Equation (6.10)."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The same normalized exponential function drives bandit sampling and solves the entropy-regularized simplex problem.",
+    "focus_targets": [
+      "BanditRL.OnlineEntropy.KLBoundary.softmax_mass",
+      "BanditRL.OnlineEntropy.KLBoundary.log_probability",
+      "BanditRL.OnlineEntropy.KLBoundary.log_gap",
+      "BanditRL.OnlineEntropy.KLBoundary.gibbs_maximum",
+      "BanditRL.OnlineEntropy.KLBoundary.log_derivative",
+      "BanditRL.OnlineEntropy.KLBoundary.softmax_odds",
+      "BanditRL.OnlineEntropy.KLBoundary.mirror_entropy",
+      "BanditRL.OnlineEntropy.KLBoundary.normalized_weight",
+      "BanditRL.OnlineEntropy.KLBoundary.entropy_update"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Why does the bandit sampling rule solve an entropy problem?",
+    "banditrlwiki": "no-change-with-reason: finite Bandit model unaffected.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "Section 6.6 on a nonempty finite coordinate set with a strictly positive mirror base. The maximum is attained and unique, and all boundary candidates are admitted. No multi-round regret guarantee is part of this module.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineGibbs",
+      "python -B -m unittest tools.test_book_registry",
+      "One action, a constant direction, a vertex against the uniform law and a loss of log two on one of two actions."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineGibbs.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-gibbs:09180e699be1ecf57f24b60464e969627880a72944ff5a0a6e47c1fc0c3d4a6e"
+      ],
+      "expected_information_gain": "Prove the constrained maximum and unique optimizer, the derivative of the value, the coordinate ratio and the entropic mirror step.",
+      "shared_verified_context_digest": "09180e699be1ecf57f24b60464e969627880a72944ff5a0a6e47c1fc0c3d4a6e"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Use the positive normalized softmax law from the bandit chapter.",
+      "selection_reason": "Keep closed candidate sets and a positive mirror base. Use the bandit probability function directly."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 9,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Equations (6.10) and (6.11)",
+        "Constrained conjugate and exponential update"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineEntropy.KLBoundary.softmax_mass",
+        "BanditRL.OnlineEntropy.KLBoundary.log_probability",
+        "BanditRL.OnlineEntropy.KLBoundary.log_gap",
+        "BanditRL.OnlineEntropy.KLBoundary.gibbs_maximum",
+        "BanditRL.OnlineEntropy.KLBoundary.log_derivative",
+        "BanditRL.OnlineEntropy.KLBoundary.softmax_odds",
+        "BanditRL.OnlineEntropy.KLBoundary.mirror_entropy",
+        "BanditRL.OnlineEntropy.KLBoundary.normalized_weight",
+        "BanditRL.OnlineEntropy.KLBoundary.entropy_update"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}
