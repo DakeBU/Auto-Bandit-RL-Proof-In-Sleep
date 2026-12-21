@@ -32625,6 +32625,220 @@
         "BanditRLProof.RL.ScalarConcentration.filtered_proxy",
         "BanditRLProof.RL.ScalarConcentration.proxy_closed"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.ScalarConcentration.third_factorial",
+      "title": "A bound for the factorials",
+      "chapter": "rl-third-remainder",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "All factorials starting at two dominate the indicated geometric sequence.",
+      "math": "2\\cdot3^j\\le(j+2)!",
+      "intuition": "Multiply the induction hypothesis by the next factor.",
+      "why": "After the constant and linear terms in the exponential series, every new factorial factor is at least three. This gives a geometric bound with ratio one third of the radius.",
+      "position": "A bound for the factorials",
+      "proof_idea": "Multiply the induction hypothesis by the next factor.",
+      "lean_notes": "Degree two gives equality.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.ScalarConcentration.third_remainder",
+      "title": "Keep the factor one third",
+      "chapter": "rl-third-remainder",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The exponential is bounded by the displayed expression for every admissible radius.",
+      "math": "e^x\\le1+x+\\frac{x^2}{2(1-r/3)}",
+      "intuition": "Compare the remaining series term by term.",
+      "why": "After the constant and linear terms in the exponential series, every new factorial factor is at least three. This gives a geometric bound with ratio one third of the radius.",
+      "position": "Keep the factor one third",
+      "proof_idea": "Compare the remaining series term by term.",
+      "lean_notes": "The radius can be zero and must be strictly below three.",
+      "dependencies": [
+        "BanditRLProof.RL.ScalarConcentration.third_factorial"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.ScalarConcentration.bounded_square",
+      "title": "Finite second moment",
+      "chapter": "rl-bernstein-moment",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The almost sure absolute bound implies square integrability on a probability space.",
+      "math": "|Y|\\le b\\ \\Longrightarrow\\ Y\\in L^2",
+      "intuition": "Apply the uniform bound criterion for L² membership.",
+      "why": "The constant term integrates to one and the linear term integrates to zero. Only the quadratic term needs a numerical bound, so a small second moment improves the estimate.",
+      "position": "Finite second moment",
+      "proof_idea": "Apply the uniform bound criterion for L² membership.",
+      "lean_notes": "No centering is needed.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.ScalarConcentration.bernstein_moment",
+      "title": "Control one exponential moment",
+      "chapter": "rl-bernstein-moment",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "A centered variable with second moment at most v satisfies this exponential estimate.",
+      "math": "\\mathbb E e^{tY}\\le\\exp\\left(\\frac{t^2v}{2(1-tb/3)}\\right)",
+      "intuition": "Apply the scalar inequality, integrate and bound one plus the correction.",
+      "why": "The constant term integrates to one and the linear term integrates to zero. Only the quadratic term needs a numerical bound, so a small second moment improves the estimate.",
+      "position": "Control one exponential moment",
+      "proof_idea": "Apply the scalar inequality, integrate and bound one plus the correction.",
+      "lean_notes": "The parameter may be zero.",
+      "dependencies": [
+        "BanditRLProof.RL.ScalarConcentration.third_remainder",
+        "BanditRLProof.RL.ScalarConcentration.bounded_square"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.ScalarConcentration.third_choice",
+      "title": "An admissible tilt",
+      "chapter": "rl-bernstein-sum",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The indicated positive tilt gives the required exponent exactly.",
+      "math": "t=\\frac{e}{v+be/3},\\quad tb<3",
+      "intuition": "Express one minus tb over three as the ratio of v to the denominator of t.",
+      "why": "Independence turns a moment of a sum into a product. A specific choice of the exponential parameter then produces the two terms in the Bernstein denominator.",
+      "position": "An admissible tilt",
+      "proof_idea": "Express one minus tb over three as the ratio of v to the denominator of t.",
+      "lean_notes": "This is an algebraic identity and does not require a distribution.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.ScalarConcentration.bernstein_sum",
+      "title": "A tail for a centered mean",
+      "chapter": "rl-bernstein-sum",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The arithmetic mean of independent centered observations satisfies the upper tail estimate.",
+      "math": "\\begin{gathered}P(S/n\\ge e)\\\\{}\\le\\exp\\left(-\\frac{ne^2}{2v+2be/3}\\right)\\end{gathered}",
+      "intuition": "Use the moment of the sum and the chosen tilt.",
+      "why": "Independence turns a moment of a sum into a product. A specific choice of the exponential parameter then produces the two terms in the Bernstein denominator.",
+      "position": "A tail for a centered mean",
+      "proof_idea": "Use the moment of the sum and the chosen tilt.",
+      "lean_notes": "The moment bounds can come from different distributions.",
+      "dependencies": [
+        "BanditRLProof.RL.ScalarConcentration.bernstein_moment",
+        "BanditRLProof.RL.ScalarConcentration.third_choice"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.ScalarConcentration.bounded_shift",
+      "title": "A bounded deviation gives a finite second moment",
+      "chapter": "rl-bernstein-average",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The original variable has finite second moment.",
+      "math": "|X-m|\\le b\\Rightarrow X\\in L^2",
+      "intuition": "Add the constant m back to a bounded deviation.",
+      "why": "Center each observation at its common mean and use its variance as the second moment. Reflecting the observations gives the opposite deviation with exactly the same exponent.",
+      "position": "A bounded deviation gives a finite second moment",
+      "proof_idea": "Add the constant m back to a bounded deviation.",
+      "lean_notes": "The constant need not be the expectation for this implication.",
+      "dependencies": [
+        "BanditRLProof.RL.ScalarConcentration.bounded_square"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.ScalarConcentration.zero_variance_average",
+      "title": "A constant average at zero variance",
+      "chapter": "rl-bernstein-average",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "When each variance is zero, the sample mean equals the common expectation almost surely.",
+      "math": "s^2=0\\Rightarrow Z=m\\ \\text{a.s.}",
+      "intuition": "Intersect the finitely many probability-one equalities and take the mean.",
+      "why": "Center each observation at its common mean and use its variance as the second moment. Reflecting the observations gives the opposite deviation with exactly the same exponent.",
+      "position": "A constant average at zero variance",
+      "proof_idea": "Intersect the finitely many probability-one equalities and take the mean.",
+      "lean_notes": "Independence is unnecessary for this step.",
+      "dependencies": [
+        "BanditRLProof.RL.ScalarConcentration.bounded_shift"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.ScalarConcentration.bernstein_upper",
+      "title": "Upper tail around the mean",
+      "chapter": "rl-bernstein-average",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "The mean exceeds its expectation by at least e with probability at most z.",
+      "math": "P(Z-m\\ge e)\\le z",
+      "intuition": "Use the centered upper estimate for a positive cap and the constant-average argument at zero.",
+      "why": "Center each observation at its common mean and use its variance as the second moment. Reflecting the observations gives the opposite deviation with exactly the same exponent.",
+      "position": "Upper tail around the mean",
+      "proof_idea": "Use the centered upper estimate for a positive cap and the constant-average argument at zero.",
+      "lean_notes": "A zero variance cap is allowed.",
+      "dependencies": [
+        "BanditRLProof.RL.ScalarConcentration.bernstein_sum",
+        "BanditRLProof.RL.ScalarConcentration.bounded_shift",
+        "BanditRLProof.RL.ScalarConcentration.zero_variance_average"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.ScalarConcentration.bernstein_tails",
+      "title": "Each sign and the absolute event",
+      "chapter": "rl-bernstein-average",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "closest-source",
+      "plain": "Each one-sided probability is bounded by z and the absolute tail by twice z.",
+      "math": "\\begin{gathered}P(Z-m\\ge e)\\le z\\\\ P(m-Z\\ge e)\\le z\\\\ P(|Z-m|\\ge e)\\le2z\\end{gathered}",
+      "intuition": "Apply the upper estimate to the original and reflected families and take a union.",
+      "why": "Center each observation at its common mean and use its variance as the second moment. Reflecting the observations gives the opposite deviation with exactly the same exponent.",
+      "position": "Each sign and the absolute event",
+      "proof_idea": "Apply the upper estimate to the original and reflected families and take a union.",
+      "lean_notes": "The second inequality adds the reflected one-sided estimate.",
+      "dependencies": [
+        "BanditRLProof.RL.ScalarConcentration.bernstein_upper"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.ScalarConcentration.bernstein_invert",
+      "title": "Test the exponent numerically in the parameters",
+      "chapter": "rl-bernstein-radius",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The proposed radius is positive and gives the required exponential bound for positive variance cap.",
+      "math": "2\\exp\\left(-\\frac{nr^2}{2v+2br/3}\\right)\\le\\delta",
+      "intuition": "Expand the square and use the nonnegative residual.",
+      "why": "Choose the deviation so that the two-sided tail is at most the failure budget. The square root handles the variance term and an additional linear correction handles the magnitude bound.",
+      "position": "Test the exponent numerically in the parameters",
+      "proof_idea": "Expand the square and use the nonnegative residual.",
+      "lean_notes": "The algebraic calculation works for every positive real n.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.ScalarConcentration.bernstein_radius",
+      "title": "A.6 at a fixed failure budget",
+      "chapter": "rl-bernstein-radius",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The sample mean is within the stated radius of its expectation with at least the requested probability.",
+      "math": "\\begin{gathered}r=\\sqrt{2s^2L/n}+\\frac{2bL}{3n}\\\\P(|Z-m|\\le r)\\ge1-\\delta\\end{gathered}",
+      "intuition": "Use the two-sided estimate and the covering by closed events, with the constant-average case at zero variance.",
+      "why": "Choose the deviation so that the two-sided tail is at most the failure budget. The square root handles the variance term and an additional linear correction handles the magnitude bound.",
+      "position": "A.6 at a fixed failure budget",
+      "proof_idea": "Use the two-sided estimate and the covering by closed events, with the constant-average case at zero variance.",
+      "lean_notes": "The logarithm is log of two divided by the failure budget.",
+      "dependencies": [
+        "BanditRLProof.RL.ScalarConcentration.bernstein_tails",
+        "BanditRLProof.RL.ScalarConcentration.zero_variance_average",
+        "BanditRLProof.RL.ScalarConcentration.bernstein_invert"
+      ]
     }
   ]
 }

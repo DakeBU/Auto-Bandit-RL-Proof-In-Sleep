@@ -2028,6 +2028,35 @@ class BookRegistryTests(unittest.TestCase):
                 self.assertEqual([chapter], nodes[key]["chapters"])
                 self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
 
+    def test_bernstein_moments_tails_and_radius_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-third-remainder", (
+                "third_factorial", "third_remainder",
+            )),
+            ("rl-bernstein-moment", (
+                "bounded_square", "bernstein_moment",
+            )),
+            ("rl-bernstein-sum", (
+                "third_choice", "bernstein_sum",
+            )),
+            ("rl-bernstein-average", (
+                "bounded_shift", "zero_variance_average", "bernstein_upper",
+                "bernstein_tails",
+            )),
+            ("rl-bernstein-radius", (
+                "bernstein_invert", "bernstein_radius",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.RL.ScalarConcentration." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
     def test_sleeping_kt_and_policy_comparisons_have_distinct_owners(self):
         registry = self.registry(verified=True)
         nodes = membership_index(registry)

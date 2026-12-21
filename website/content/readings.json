@@ -65454,6 +65454,885 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=202"
         }
       ]
+    },
+    {
+      "slug": "rl-third-remainder",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Lemma A.6, the exponential remainder",
+        "pages": "printed p. 190 / PDF p. 202",
+        "pdf_page": 202,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=202"
+      },
+      "notation": [
+        {
+          "term": "x",
+          "meaning": "Argument of the exponential."
+        },
+        {
+          "term": "r",
+          "meaning": "Upper bound on its magnitude."
+        },
+        {
+          "term": "j",
+          "meaning": "Index of a term after removing the first two."
+        }
+      ],
+      "algorithm": {
+        "title": "Estimate the tail of the exponential series",
+        "kind": "The exponential remainder",
+        "steps": [
+          {
+            "title": "Separate the linear part",
+            "detail": "The remainder starts at degree two.",
+            "math": "e^x=1+x+\\sum_{j\\ge0}\\frac{x^{j+2}}{(j+2)!}",
+            "fallback": "The quadratic term has coefficient one half."
+          },
+          {
+            "title": "Compare denominators",
+            "detail": "Every additional factor is at least three.",
+            "math": "(j+2)!\\ge2\\cdot3^j",
+            "fallback": "Use the same lower bound at every degree."
+          },
+          {
+            "title": "Sum the majorant",
+            "detail": "The geometric ratio is below one.",
+            "math": "\\frac{x^2}{2}\\sum_{j\\ge0}(r/3)^j",
+            "fallback": "The numerator controls the first remainder term."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.ScalarConcentration.third_factorial",
+        "BanditRLProof.RL.ScalarConcentration.third_remainder"
+      ],
+      "source_theorems": [
+        {
+          "label": "A bound for the factorials",
+          "pages": "printed 190 / PDF 202",
+          "pdf_page": 202,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=202",
+          "math": "2\\cdot3^j\\le(j+2)!",
+          "fallback": "All factorials starting at two dominate the indicated geometric sequence.",
+          "plain": "All factorials starting at two dominate the indicated geometric sequence.",
+          "relationship": "Multiply the induction hypothesis by the next factor.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Choose real x and a radius r with absolute value of x at most r and r strictly below three.",
+            "assumptions": "A natural index.",
+            "parameters": "All natural j.",
+            "guarantee": "All factorials starting at two dominate the indicated geometric sequence.",
+            "evaluation": "Estimate the exponential by its linear approximation and a quadratic remainder with explicit coefficient."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Degree two gives equality."
+          }
+        },
+        {
+          "label": "Keep the factor one third",
+          "pages": "printed 190 / PDF 202",
+          "pdf_page": 202,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=202",
+          "math": "e^x\\le1+x+\\frac{x^2}{2(1-r/3)}",
+          "fallback": "The exponential is bounded by the displayed expression for every admissible radius.",
+          "plain": "The exponential is bounded by the displayed expression for every admissible radius.",
+          "relationship": "Compare the remaining series term by term.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Choose real x and a radius r with absolute value of x at most r and r strictly below three.",
+            "assumptions": "The magnitude of x is at most r and r is below three.",
+            "parameters": "Real argument and radius.",
+            "guarantee": "The exponential is bounded by the displayed expression for every admissible radius.",
+            "evaluation": "Estimate the exponential by its linear approximation and a quadratic remainder with explicit coefficient."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The radius can be zero and must be strictly below three."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A radius above two",
+        "intro": "Take x equal to the radius five halves.",
+        "steps": [
+          {
+            "title": "Choose the point",
+            "detail": "It lies inside the permitted range.",
+            "math": "x=r=5/2",
+            "fallback": "The radius is below three."
+          },
+          {
+            "title": "Calculate the ratio",
+            "detail": "The ratio is positive and less than one.",
+            "math": "r/3=5/6",
+            "fallback": "The geometric sum is six."
+          },
+          {
+            "title": "Multiply by the first term",
+            "detail": "The quadratic term is twenty-five eighths.",
+            "math": "e^{5/2}\\le1+5/2+75/4",
+            "fallback": "The result is an upper bound, which can be loose."
+          }
+        ],
+        "takeaway": "The interval of admissible parameters matters when selecting an exponential moment.",
+        "boundary": "The proof also covers a negative argument by bounding the powers above using absolute values."
+      },
+      "proof_bridge": {
+        "title": "Keep the quadratic factor outside the geometric sum",
+        "summary": "The induction on factorials and comparison of series are separate steps.",
+        "steps": [
+          {
+            "title": "Induct",
+            "detail": "The next factor is at least three.",
+            "math": "(j+3)!=(j+3)(j+2)!",
+            "fallback": "Start at two factorial."
+          },
+          {
+            "title": "Bound each term",
+            "detail": "Use the magnitude bound only for the remaining j powers.",
+            "math": "\\frac{x^{j+2}}{(j+2)!}\\le\\frac{x^2}{2}(r/3)^j",
+            "fallback": "This is an upper comparison for either sign of x."
+          },
+          {
+            "title": "Sum",
+            "detail": "Both series converge in the indicated range.",
+            "math": "\\sum_{j\\ge0}(r/3)^j=(1-r/3)^{-1}",
+            "fallback": "Add the constant and linear terms back."
+          }
+        ],
+        "boundary": "This scalar estimate is a supporting derivation for A.6. It also supplies the conditional argument for the variance-controlled correction to A.7."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Conditional moments for Lemma A.7",
+          "pages": "printed p. 190 / PDF p. 202",
+          "pdf_page": 202,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=202"
+        }
+      ]
+    },
+    {
+      "slug": "rl-bernstein-moment",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Lemma A.6, a single centered observation",
+        "pages": "printed p. 190 / PDF p. 202",
+        "pdf_page": 202,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=202"
+      },
+      "notation": [
+        {
+          "term": "Y",
+          "meaning": "Centered variable."
+        },
+        {
+          "term": "b",
+          "meaning": "Almost sure upper bound on magnitude."
+        },
+        {
+          "term": "v",
+          "meaning": "Upper bound on the second moment."
+        },
+        {
+          "term": "c",
+          "meaning": "Quadratic coefficient at parameter t."
+        }
+      ],
+      "algorithm": {
+        "title": "Integrate a quadratic upper bound",
+        "kind": "A bounded centered moment",
+        "steps": [
+          {
+            "title": "Bound the argument",
+            "detail": "Use the radius tb.",
+            "math": "|tY|\\le tb<3",
+            "fallback": "The parameter is nonnegative."
+          },
+          {
+            "title": "Keep track of the coefficient",
+            "detail": "The scalar remainder supplies the coefficient.",
+            "math": "c=\\frac{t^2}{2(1-tb/3)}",
+            "fallback": "This number is nonnegative."
+          },
+          {
+            "title": "Take expectations",
+            "detail": "The mean of Y vanishes.",
+            "math": "\\mathbb E e^{tY}\\le 1+cv",
+            "fallback": "Only the second moment enters the correction."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.ScalarConcentration.bounded_square",
+        "BanditRLProof.RL.ScalarConcentration.bernstein_moment"
+      ],
+      "source_theorems": [
+        {
+          "label": "Finite second moment",
+          "pages": "printed 190 / PDF 202",
+          "pdf_page": 202,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=202",
+          "math": "|Y|\\le b\\ \\Longrightarrow\\ Y\\in L^2",
+          "fallback": "The almost sure absolute bound implies square integrability on a probability space.",
+          "plain": "The almost sure absolute bound implies square integrability on a probability space.",
+          "relationship": "Apply the uniform bound criterion for L² membership.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let Y be a real variable with zero expectation and magnitude at most b almost surely. Its second moment is at most v. The variable may be measurable up to a null set.",
+            "assumptions": "An almost everywhere measurable variable bounded in magnitude.",
+            "parameters": "Any real bound b.",
+            "guarantee": "The almost sure absolute bound implies square integrability on a probability space.",
+            "evaluation": "Bound its exponential moment at a nonnegative parameter t for which tb is strictly less than three."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No centering is needed."
+          }
+        },
+        {
+          "label": "Control one exponential moment",
+          "pages": "printed 190 / PDF 202",
+          "pdf_page": 202,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=202",
+          "math": "\\mathbb E e^{tY}\\le\\exp\\left(\\frac{t^2v}{2(1-tb/3)}\\right)",
+          "fallback": "A centered variable with second moment at most v satisfies this exponential estimate.",
+          "plain": "A centered variable with second moment at most v satisfies this exponential estimate.",
+          "relationship": "Apply the scalar inequality, integrate and bound one plus the correction.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let Y be a real variable with zero expectation and magnitude at most b almost surely. Its second moment is at most v. The variable may be measurable up to a null set.",
+            "assumptions": "Zero expectation, magnitude at most b almost surely and second moment at most v.",
+            "parameters": "Nonnegative t with tb below three.",
+            "guarantee": "A centered variable with second moment at most v satisfies this exponential estimate.",
+            "evaluation": "Bound its exponential moment at a nonnegative parameter t for which tb is strictly less than three."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The parameter may be zero."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A unit bound and a unit tilt",
+        "intro": "A centered variable of magnitude at most one has second moment at most one.",
+        "steps": [
+          {
+            "title": "Set the parameters",
+            "detail": "Take a conservative bound on the variance.",
+            "math": "b=v=t=1",
+            "fallback": "The argument remains inside the permitted interval."
+          },
+          {
+            "title": "Evaluate c",
+            "detail": "Substitute the two unit parameters.",
+            "math": "c=\\frac1{2(1-1/3)}=\\frac34",
+            "fallback": "After taking the expectation this is the largest possible quadratic contribution."
+          },
+          {
+            "title": "Exponentiate",
+            "detail": "Use the bound on one plus a real number.",
+            "math": "\\mathbb E e^Y\\le 7/4\\le e^{3/4}",
+            "fallback": "The exponential form is convenient for products."
+          }
+        ],
+        "takeaway": "The bound on magnitude controls the admissible tilt. The second moment controls the cost at that tilt.",
+        "boundary": "A second-moment bound of zero is permitted in this single-variable estimate."
+      },
+      "proof_bridge": {
+        "title": "Justify the integrations",
+        "summary": "Almost sure boundedness gives finite first and second moments and an integrable exponential.",
+        "steps": [
+          {
+            "title": "Check finiteness",
+            "detail": "A bounded measurable variable lies in L² on a probability space.",
+            "math": "\\mathbb E Y^2<\\infty",
+            "fallback": "This also implies integrability."
+          },
+          {
+            "title": "Use centering",
+            "detail": "The upper estimate has three terms.",
+            "math": "\\mathbb E(1+tY+cY^2)\\le1+cv",
+            "fallback": "Use the bound v only after showing c is nonnegative."
+          },
+          {
+            "title": "Use the tangent inequality",
+            "detail": "The exponential is above its tangent at zero.",
+            "math": "1+cv\\le e^{cv}",
+            "fallback": "The final result can be multiplied across independent observations."
+          }
+        ],
+        "boundary": "This is a one-variable estimate for a fixed admissible tilt. Independence is used later."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "A sub-Gaussian comparison in Definition A.2",
+          "pages": "printed p. 189 / PDF p. 201",
+          "pdf_page": 201,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=201"
+        }
+      ]
+    },
+    {
+      "slug": "rl-bernstein-sum",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Lemma A.6, concentration of a centered average",
+        "pages": "printed p. 190 / PDF p. 202",
+        "pdf_page": 202,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=202"
+      },
+      "notation": [
+        {
+          "term": "S",
+          "meaning": "Sum of n centered observations."
+        },
+        {
+          "term": "e",
+          "meaning": "Positive deviation threshold."
+        },
+        {
+          "term": "v",
+          "meaning": "Positive second-moment bound."
+        },
+        {
+          "term": "t",
+          "meaning": "Exponential parameter."
+        }
+      ],
+      "algorithm": {
+        "title": "Choose t after bounding the product",
+        "kind": "Independent centered observations",
+        "steps": [
+          {
+            "title": "Scale the event",
+            "detail": "Use positivity of n.",
+            "math": "S/n\\ge e\\iff S\\ge ne",
+            "fallback": "The sum has a threshold n times as large."
+          },
+          {
+            "title": "Apply exponential Markov",
+            "detail": "Use the moment of the sum.",
+            "math": "P(S\\ge ne)\\le e^{-tne}\\mathbb E e^{tS}",
+            "fallback": "Only nonnegative parameters are used."
+          },
+          {
+            "title": "Combine moments",
+            "detail": "Each observation has the same numerical upper estimate.",
+            "math": "\\mathbb E e^{tS}\\le\\exp\\left(\\frac{nt^2v}{2(1-tb/3)}\\right)",
+            "fallback": "Use independence for the product."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.ScalarConcentration.third_choice",
+        "BanditRLProof.RL.ScalarConcentration.bernstein_sum"
+      ],
+      "source_theorems": [
+        {
+          "label": "An admissible tilt",
+          "pages": "printed 190 / PDF 202",
+          "pdf_page": 202,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=202",
+          "math": "t=\\frac{e}{v+be/3},\\quad tb<3",
+          "fallback": "The indicated positive tilt gives the required exponent exactly.",
+          "plain": "The indicated positive tilt gives the required exponent exactly.",
+          "relationship": "Express one minus tb over three as the ratio of v to the denominator of t.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use n independent measurable real observations of mean zero, each bounded in magnitude by b almost surely and with second moment at most a common positive v.",
+            "assumptions": "Nonnegative b, positive v and positive e.",
+            "parameters": "The identity permits a real multiplier n.",
+            "guarantee": "The indicated positive tilt gives the required exponent exactly.",
+            "evaluation": "Bound the probability that the arithmetic mean is at least a positive threshold."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This is an algebraic identity and does not require a distribution."
+          }
+        },
+        {
+          "label": "A tail for a centered mean",
+          "pages": "printed 190 / PDF 202",
+          "pdf_page": 202,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=202",
+          "math": "\\begin{gathered}P(S/n\\ge e)\\\\{}\\le\\exp\\left(-\\frac{ne^2}{2v+2be/3}\\right)\\end{gathered}",
+          "fallback": "The arithmetic mean of independent centered observations satisfies the upper tail estimate.",
+          "plain": "The arithmetic mean of independent centered observations satisfies the upper tail estimate.",
+          "relationship": "Use the moment of the sum and the chosen tilt.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use n independent measurable real observations of mean zero, each bounded in magnitude by b almost surely and with second moment at most a common positive v.",
+            "assumptions": "Joint independence, zero means, common absolute bound and a positive upper bound on each second moment.",
+            "parameters": "Positive integer n and positive threshold.",
+            "guarantee": "The arithmetic mean of independent centered observations satisfies the upper tail estimate.",
+            "evaluation": "Bound the probability that the arithmetic mean is at least a positive threshold."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The moment bounds can come from different distributions."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "The choice can exceed two",
+        "intro": "Take a unit magnitude bound and unit second-moment budget. A large threshold illustrates the permitted parameter range.",
+        "steps": [
+          {
+            "title": "Choose the numbers",
+            "detail": "The numerical identity is valid even for a vacuous tail event.",
+            "math": "b=v=1,\\quad e=9",
+            "fallback": "The actual mean of unit-bounded observations cannot reach nine."
+          },
+          {
+            "title": "Calculate t",
+            "detail": "The denominator equals four.",
+            "math": "t=\\frac9{1+9/3}=\\frac94",
+            "fallback": "The value is strictly larger than two."
+          },
+          {
+            "title": "Verify admissibility",
+            "detail": "The product remains below three.",
+            "math": "2<tb<3",
+            "fallback": "This tests the algebraic range of the chosen parameter."
+          }
+        ],
+        "takeaway": "A scalar estimate that requires the product below two would leave part of the parameter range uncovered.",
+        "boundary": "The parameter is chosen for this bound. The proof does not claim it minimizes the exact moment of the data."
+      },
+      "proof_bridge": {
+        "title": "Simplify the combined exponent",
+        "summary": "Write d for the variance cap plus one third of the threshold times the magnitude bound.",
+        "steps": [
+          {
+            "title": "Choose the parameter",
+            "detail": "The denominator is positive.",
+            "math": "d=v+be/3,\\quad t=e/d",
+            "fallback": "The parameter is positive."
+          },
+          {
+            "title": "Inspect the remaining margin",
+            "detail": "Positive v keeps the product strictly below three.",
+            "math": "1-tb/3=v/d>0",
+            "fallback": "The quadratic term can be simplified."
+          },
+          {
+            "title": "Collect the two terms",
+            "detail": "The positive contribution cancels half of the negative one.",
+            "math": "-tne+\\frac{nt^2v}{2(1-tb/3)}=-\\frac{ne^2}{2d}",
+            "fallback": "This is the exponent in the tail estimate."
+          }
+        ],
+        "boundary": "This step assumes positive v. The source statement for a general common mean follows by centering and an explicit argument at zero variance."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The size of the radius in Lemma A.6",
+          "pages": "printed p. 190 / PDF p. 202",
+          "pdf_page": 202,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=202"
+        }
+      ]
+    },
+    {
+      "slug": "rl-bernstein-average",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Lemma A.6, Bernstein inequality for the sample mean",
+        "pages": "printed p. 190 / PDF p. 202",
+        "pdf_page": 202,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=202"
+      },
+      "notation": [
+        {
+          "term": "Z",
+          "meaning": "Arithmetic mean of the observations."
+        },
+        {
+          "term": "m",
+          "meaning": "Common expectation."
+        },
+        {
+          "term": "e",
+          "meaning": "Positive threshold."
+        },
+        {
+          "term": "z",
+          "meaning": "Single-tail bound with zero used at a vanishing denominator."
+        }
+      ],
+      "algorithm": {
+        "title": "Center and reflect",
+        "kind": "Variance-sensitive tails",
+        "steps": [
+          {
+            "title": "Subtract the same mean",
+            "detail": "Centering each variable preserves independence.",
+            "math": "Y_i=X_i-m",
+            "fallback": "The mean of each new variable is zero."
+          },
+          {
+            "title": "Read the variance",
+            "detail": "The second moment is the original variance.",
+            "math": "\\mathbb E Y_i^2\\le s^2",
+            "fallback": "Use the one-sided estimate when the cap is positive."
+          },
+          {
+            "title": "Reflect the sample",
+            "detail": "Negation preserves variance and the absolute bound.",
+            "math": "(-Z)-(-m)=m-Z",
+            "fallback": "This supplies the other one-sided estimate."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.ScalarConcentration.bounded_shift",
+        "BanditRLProof.RL.ScalarConcentration.zero_variance_average",
+        "BanditRLProof.RL.ScalarConcentration.bernstein_upper",
+        "BanditRLProof.RL.ScalarConcentration.bernstein_tails"
+      ],
+      "source_theorems": [
+        {
+          "label": "A bounded deviation gives a finite second moment",
+          "pages": "printed 190 / PDF 202",
+          "pdf_page": 202,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=202",
+          "math": "|X-m|\\le b\\Rightarrow X\\in L^2",
+          "fallback": "The original variable has finite second moment.",
+          "plain": "The original variable has finite second moment.",
+          "relationship": "Add the constant m back to a bounded deviation.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "There are n independent measurable observations with common mean m, individual variances at most s squared and deviations from m at most b almost surely. Take positive n and nonnegative b.",
+            "assumptions": "A measurable variable with an almost sure bound around m.",
+            "parameters": "Any real center.",
+            "guarantee": "The original variable has finite second moment.",
+            "evaluation": "Estimate the upper, lower and absolute tails of the average around m for each positive threshold."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The constant need not be the expectation for this implication."
+          }
+        },
+        {
+          "label": "A constant average at zero variance",
+          "pages": "printed 190 / PDF 202",
+          "pdf_page": 202,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=202",
+          "math": "s^2=0\\Rightarrow Z=m\\ \\text{a.s.}",
+          "fallback": "When each variance is zero, the sample mean equals the common expectation almost surely.",
+          "plain": "When each variance is zero, the sample mean equals the common expectation almost surely.",
+          "relationship": "Intersect the finitely many probability-one equalities and take the mean.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "There are n independent measurable observations with common mean m, individual variances at most s squared and deviations from m at most b almost surely. Take positive n and nonnegative b.",
+            "assumptions": "Measurable observations with bounded centered values, zero variances and a common mean.",
+            "parameters": "Positive integer sample count.",
+            "guarantee": "When each variance is zero, the sample mean equals the common expectation almost surely.",
+            "evaluation": "Estimate the upper, lower and absolute tails of the average around m for each positive threshold."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Independence is unnecessary for this step."
+          }
+        },
+        {
+          "label": "Upper tail around the mean",
+          "pages": "printed 190 / PDF 202",
+          "pdf_page": 202,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=202",
+          "math": "P(Z-m\\ge e)\\le z",
+          "fallback": "The mean exceeds its expectation by at least e with probability at most z.",
+          "plain": "The mean exceeds its expectation by at least e with probability at most z.",
+          "relationship": "Use the centered upper estimate for a positive cap and the constant-average argument at zero.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "There are n independent measurable observations with common mean m, individual variances at most s squared and deviations from m at most b almost surely. Take positive n and nonnegative b.",
+            "assumptions": "Independent variables with common mean and the stated bounds.",
+            "parameters": "Positive sample count and threshold.",
+            "guarantee": "The mean exceeds its expectation by at least e with probability at most z.",
+            "evaluation": "Estimate the upper, lower and absolute tails of the average around m for each positive threshold."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "A zero variance cap is allowed."
+          }
+        },
+        {
+          "label": "Each sign and the absolute event",
+          "pages": "printed 190 / PDF 202",
+          "pdf_page": 202,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=202",
+          "math": "\\begin{gathered}P(Z-m\\ge e)\\le z\\\\ P(m-Z\\ge e)\\le z\\\\ P(|Z-m|\\ge e)\\le2z\\end{gathered}",
+          "fallback": "Each one-sided probability is bounded by z and the absolute tail by twice z.",
+          "plain": "Each one-sided probability is bounded by z and the absolute tail by twice z.",
+          "relationship": "Apply the upper estimate to the original and reflected families and take a union.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "There are n independent measurable observations with common mean m, individual variances at most s squared and deviations from m at most b almost surely. Take positive n and nonnegative b.",
+            "assumptions": "Independent observations, common expectation, bounded deviations and bounded variances.",
+            "parameters": "Any positive sample count and positive threshold.",
+            "guarantee": "Each one-sided probability is bounded by z and the absolute tail by twice z.",
+            "evaluation": "Estimate the upper, lower and absolute tails of the average around m for each positive threshold."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The second inequality adds the reflected one-sided estimate."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two observations with mean three",
+        "intro": "Take a variance cap of one and a centered magnitude bound of two.",
+        "steps": [
+          {
+            "title": "Choose the lower tail",
+            "detail": "A shortfall of at least one is a mean of at most two.",
+            "math": "m-Z\\ge1\\iff Z\\le2",
+            "fallback": "Include equality."
+          },
+          {
+            "title": "Calculate the denominator",
+            "detail": "Use n equal to two only in the numerator.",
+            "math": "2+2\\cdot2/3=10/3",
+            "fallback": "The exponent is minus three fifths."
+          },
+          {
+            "title": "Reflect",
+            "detail": "Apply the positive estimate to the negatives.",
+            "math": "P(Z\\le 2)\\le e^{-3/5}",
+            "fallback": "The reflected estimate has the same constants."
+          }
+        ],
+        "takeaway": "Reflection supplies a one-sided estimate before taking the union of the two directions.",
+        "boundary": "When the variance cap is zero, all observations equal their mean almost surely. A positive threshold is then never reached except on a null set."
+      },
+      "proof_bridge": {
+        "title": "Connect variance with an exponential bound",
+        "summary": "The centered bound ensures a finite second moment and makes the variance calculation meaningful.",
+        "steps": [
+          {
+            "title": "Compute the tail factor",
+            "detail": "Use the exponential for a positive denominator.",
+            "math": "z=\\exp\\left(-\\frac{ne^2}{2s^2+2be/3}\\right)",
+            "fallback": "At a zero denominator take z equal to zero."
+          },
+          {
+            "title": "Use each sign",
+            "detail": "Apply the upper estimate twice.",
+            "math": "P(Z-m\\ge e),\\ P(m-Z\\ge e)\\le z",
+            "fallback": "This uses joint independence of the original family."
+          },
+          {
+            "title": "Cover the absolute deviation",
+            "detail": "Add the two upper bounds.",
+            "math": "P(|Z-m|\\ge e)\\le2z",
+            "fallback": "The event includes both endpoints."
+          }
+        ],
+        "boundary": "The heading in the book refers to identical distributions. The proof uses the common mean and common bounds stated in its text. The lower tail and the singular case are explicit extensions."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Hoeffding bounds for common bounded observations in Lemma A.1",
+          "pages": "printed p. 189 / PDF p. 201",
+          "pdf_page": 201,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=201"
+        }
+      ]
+    },
+    {
+      "slug": "rl-bernstein-radius",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Lemma A.6, the Bernstein confidence radius",
+        "pages": "printed p. 190 / PDF p. 202",
+        "pdf_page": 202,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=202"
+      },
+      "notation": [
+        {
+          "term": "Z",
+          "meaning": "Arithmetic mean."
+        },
+        {
+          "term": "L",
+          "meaning": "Logarithm of two divided by the failure budget."
+        },
+        {
+          "term": "v",
+          "meaning": "Upper bound on individual variances."
+        },
+        {
+          "term": "r",
+          "meaning": "Confidence radius."
+        }
+      ],
+      "algorithm": {
+        "title": "Construct a sufficient radius",
+        "kind": "Bernstein confidence radius",
+        "steps": [
+          {
+            "title": "Set the log budget",
+            "detail": "The absolute tail has a factor of two.",
+            "math": "L=\\log(2/\\delta)",
+            "fallback": "Twice the exponential of minus L equals the budget."
+          },
+          {
+            "title": "Take the square root",
+            "detail": "Use the variance cap in the first contribution.",
+            "math": "a=\\sqrt{2vL/n}",
+            "fallback": "This part decreases with the square root of the sample count."
+          },
+          {
+            "title": "Add the correction",
+            "detail": "Use the magnitude bound b.",
+            "math": "u=\\frac{2bL}{3n},\\quad r=a+u",
+            "fallback": "The correction is outside the square root."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.ScalarConcentration.bernstein_invert",
+        "BanditRLProof.RL.ScalarConcentration.bernstein_radius"
+      ],
+      "source_theorems": [
+        {
+          "label": "Test the exponent numerically in the parameters",
+          "pages": "printed 190 / PDF 202",
+          "pdf_page": 202,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=202",
+          "math": "2\\exp\\left(-\\frac{nr^2}{2v+2br/3}\\right)\\le\\delta",
+          "fallback": "The proposed radius is positive and gives the required exponential bound for positive variance cap.",
+          "plain": "The proposed radius is positive and gives the required exponential bound for positive variance cap.",
+          "relationship": "Expand the square and use the nonnegative residual.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use n independent measurable observations with common mean m, centered magnitude at most b almost surely and variances at most v equal to s squared. The sample count is positive and the failure budget is strictly between zero and one.",
+            "assumptions": "Positive variance cap and sample parameter, nonnegative magnitude bound.",
+            "parameters": "Failure budget strictly between zero and one.",
+            "guarantee": "The proposed radius is positive and gives the required exponential bound for positive variance cap.",
+            "evaluation": "Give a deterministic radius for the closed confidence event of the arithmetic mean."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The algebraic calculation works for every positive real n."
+          }
+        },
+        {
+          "label": "A.6 at a fixed failure budget",
+          "pages": "printed 190 / PDF 202",
+          "pdf_page": 202,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=202",
+          "math": "\\begin{gathered}r=\\sqrt{2s^2L/n}+\\frac{2bL}{3n}\\\\P(|Z-m|\\le r)\\ge1-\\delta\\end{gathered}",
+          "fallback": "The sample mean is within the stated radius of its expectation with at least the requested probability.",
+          "plain": "The sample mean is within the stated radius of its expectation with at least the requested probability.",
+          "relationship": "Use the two-sided estimate and the covering by closed events, with the constant-average case at zero variance.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Use n independent measurable observations with common mean m, centered magnitude at most b almost surely and variances at most v equal to s squared. The sample count is positive and the failure budget is strictly between zero and one.",
+            "assumptions": "Independent observations with common mean and the bounds in A.6.",
+            "parameters": "Positive integer n and a failure budget in the open unit interval.",
+            "guarantee": "The sample mean is within the stated radius of its expectation with at least the requested probability.",
+            "evaluation": "Give a deterministic radius for the closed confidence event of the arithmetic mean."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The logarithm is log of two divided by the failure budget."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two samples with a half budget",
+        "intro": "Take n equal to two, variance cap one, magnitude bound two and failure budget one half.",
+        "steps": [
+          {
+            "title": "Compute L",
+            "detail": "The logarithm is natural.",
+            "math": "L=\\log 4",
+            "fallback": "The target coverage is one half."
+          },
+          {
+            "title": "Find both contributions",
+            "detail": "Evaluate the sample count in each denominator.",
+            "math": "a=\\sqrt L,\\quad u=2L/3",
+            "fallback": "Both contributions are positive."
+          },
+          {
+            "title": "Report the radius",
+            "detail": "Use the sum of the two terms.",
+            "math": "r=\\sqrt{\\log 4}+2\\log(4)/3",
+            "fallback": "The interval includes its endpoints."
+          }
+        ],
+        "takeaway": "The two contributions decrease at different rates as the sample count grows.",
+        "boundary": "If the variance cap vanishes, the exact mean holds almost surely. This covers the case of a zero radius without applying a positive-threshold estimate at zero."
+      },
+      "proof_bridge": {
+        "title": "Verify the exponent at the chosen radius",
+        "summary": "The extra term leaves a nonnegative residual after multiplying through the denominator.",
+        "steps": [
+          {
+            "title": "Record the two identities",
+            "detail": "Use the definitions of the two contributions.",
+            "math": "na^2=2vL,\\quad nu=2bL/3",
+            "fallback": "These identities keep the constants explicit."
+          },
+          {
+            "title": "Expand the square",
+            "detail": "Use r equal to a plus u.",
+            "math": "\\begin{gathered}nr^2-L(2v+2br/3)\\\\{}=nau\\ge0\\end{gathered}",
+            "fallback": "The exponent is at most minus L for positive v."
+          },
+          {
+            "title": "Bound the failure probability",
+            "detail": "Invert the logarithm.",
+            "math": "2e^{-L}=\\delta",
+            "fallback": "The closed confidence event and the tail cover the full space."
+          }
+        ],
+        "boundary": "Both events include equality. Subadditivity suffices even if the boundary has nonzero probability."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The Bernstein tail estimate in Lemma A.6",
+          "pages": "printed p. 190 / PDF p. 202",
+          "pdf_page": 202,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=202"
+        }
+      ]
     }
   ]
 }

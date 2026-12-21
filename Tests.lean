@@ -452,3 +452,8 @@ import Tests.ConditionalTilt
 import Tests.FilteredTilts
 import Tests.FilteredProxy
 import Tests.AzumaDeviation
+import Tests.ThirdRemainder
+import Tests.BernsteinMoment
+import Tests.BernsteinSum
+import Tests.BernsteinAverage
+import Tests.BernsteinRadius

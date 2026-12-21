@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Lemma A.6, the Bernstein confidence radius, printed p. 190 / PDF p. 202",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=202"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use n independent measurable observations with common mean m, centered magnitude at most b almost surely and variances at most v equal to s squared. The sample count is positive and the failure budget is strictly between zero and one.",
+    "Positive variance cap and sample parameter, nonnegative magnitude bound.",
+    "Independent observations with common mean and the bounds in A.6."
+  ],
+  "representation": [
+    "Both events include equality. Subadditivity suffices even if the boundary has nonzero probability.",
+    "The failure budget is fixed and strictly between zero and one. The confidence event is closed."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.ScalarConcentration.bernstein_invert": {
+      "header": "theorem bernstein_invert (n b v d : ℝ) (hn : 0 < n) (hb : 0 ≤ b)\n    (hv : 0 < v) (hd : 0 < d) (hd' : d < 1) :\n    let r := Real.sqrt (2*v*Real.log (2/d)/n) + 2*b*Real.log (2/d)/(3*n)\n    0 < r ∧ 2*Real.exp (-(n*r^2)/(2*v+(2/3)*b*r)) ≤ d",
+      "sha256": "7714c00079d7bf48630a9dd35a71c376a130e271f79add15c470b90d1e1578ed"
+    },
+    "BanditRLProof.RL.ScalarConcentration.bernstein_radius": {
+      "header": "theorem bernstein_radius :\n  ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n    (n : ℕ), 1 ≤ n → ∀ (X : Fin n → Ω → ℝ) (b s m : ℝ), 0 ≤ b →\n    iIndepFun X P → (∀ i, Measurable (X i)) →\n    (∀ i, P[X i] = m) → (∀ i, Var[X i; P] ≤ s^2) →\n    (∀ i, ∀ᵐ w ∂P, |X i w - m| ≤ b) →\n    let Z := fun w => (∑ i, X i w)/n\n    ∀ d : ℝ, 0 < d → d < 1 →\n      1-d ≤ P.real {w | |Z w - m| ≤ Real.sqrt (2*s^2*Real.log (2/d)/n) +\n        2*b*Real.log (2/d)/(3*n)}",
+      "sha256": "b4d041dc60bdceea70ca93083c51ee350303f6cc79a9d743f8cbf9c5d7d6d770"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/BernsteinRadius.lean": "ad5602d249e1bb096cbf70b3e14e3ae87097b32da30b7b88ec9381e048a473d5"
+  },
+  "blind_packet_sha256": "4b311168f123d82ebcf5725fbb56cbb11db601213333f468f247861ab9369532",
+  "packet_digests": [
+    "4b311168f123d82ebcf5725fbb56cbb11db601213333f468f247861ab9369532"
+  ],
+  "reviewed_statement": "def confidenceTarget : Prop :=\n  ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n    (n : ℕ), 1 ≤ n → ∀ (X : Fin n → Ω → ℝ) (b s m : ℝ), 0 ≤ b →\n    iIndepFun X P → (∀ i, Measurable (X i)) →\n    (∀ i, P[X i] = m) → (∀ i, Var[X i; P] ≤ s^2) →\n    (∀ i, ∀ᵐ w ∂P, |X i w - m| ≤ b) →\n    let Z := fun w => (∑ i, X i w)/n\n    ∀ d : ℝ, 0 < d → d < 1 →\n      1-d ≤ P.real {w | |Z w - m| ≤ Real.sqrt (2*s^2*Real.log (2/d)/n) +\n        2*b*Real.log (2/d)/(3*n)}",
+  "correspondence": "Fixed-horizon bound. The square and linear terms have different dependencies on n."
+}

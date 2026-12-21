@@ -1065,3 +1065,8 @@ import BanditRLProof.RL.ConditionalTilt
 import BanditRLProof.RL.FilteredTilts
 import BanditRLProof.RL.FilteredProxy
 import BanditRLProof.RL.AzumaDeviation
+import BanditRLProof.RL.ThirdRemainder
+import BanditRLProof.RL.BernsteinMoment
+import BanditRLProof.RL.BernsteinSum
+import BanditRLProof.RL.BernsteinAverage
+import BanditRLProof.RL.BernsteinRadius
