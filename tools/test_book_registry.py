@@ -26,6 +26,7 @@ ONLINE_LEARNING_ROUTES = {
     "online-dual-involution", "online-fenchel-tilt", "online-dual-regularity", "online-dual-recovery", "online-dual-carrier", "online-dual-edge",
     "online-strict-chord", "online-strong-gap", "online-square-step", "online-radius-failure", "online-orthant-gap", "online-affine-gap",
     "online-mirror-update", "online-ball-conjugate", "online-bregman-projection", "online-strict-attainment", "online-mirror-two-step",
+    "online-mirror-protocol", "online-mirror-interior", "online-mirror-attainment", "online-mirror-bound", "online-mirror-play", "online-mirror-regret", "online-mirror-adaptive",
     "online-entropy-gap", "online-entropy-geometry", "online-entropy-edge", "online-gibbs", "online-expectation",
     "online-first-order", "online-foundations", "online-ftl-failure",
     "online-gamma-curvature-estimates", "online-gamma-properties", "online-gamma-simplex",
@@ -1452,6 +1453,43 @@ class BookRegistryTests(unittest.TestCase):
             )),
             ("online-affine-gap", (
                 "affine_gap", "three_point_affine",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineConvex." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_online_mirror_protocol_and_adaptive_regret_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-mirror-protocol", (
+                "linear_choice_iff", "mirror_protocol", "mirrorCandidates",
+                "mirrorTrace",
+            )),
+            ("online-mirror-interior", (
+                "support_ray", "step_interior", "stays_interior",
+                "mirrorInterior", "mirrorDomain",
+            )),
+            ("online-mirror-attainment", (
+                "step_ready", "mirrorModel",
+            )),
+            ("online-mirror-bound", (
+                "mirror_variation", "dual_penalty", "mirror_bound",
+            )),
+            ("online-mirror-play", (
+                "mirror_plays", "plays_bound", "mirrorPlays",
+            )),
+            ("online-mirror-regret", (
+                "mirror_weighted_sum", "mirror_constant_sum", "trace_regret",
+            )),
+            ("online-mirror-adaptive", (
+                "mirror_rate_pos", "mirror_root_sum", "mirror_adaptive_step",
+                "adaptive_trace", "mirrorRate",
             )),
         ):
             chapter = "teaching:" + slug

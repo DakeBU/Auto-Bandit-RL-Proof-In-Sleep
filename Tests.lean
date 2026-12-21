@@ -372,3 +372,10 @@ import Tests.OnlineSquareStep
 import Tests.OnlineRadiusFailure
 import Tests.OnlineOrthantGap
 import Tests.OnlineAffineGap
+import Tests.OnlineMirrorProtocol
+import Tests.OnlineMirrorInterior
+import Tests.OnlineMirrorAttainment
+import Tests.OnlineMirrorBound
+import Tests.OnlineMirrorPlay
+import Tests.OnlineMirrorRegret
+import Tests.OnlineMirrorAdaptive

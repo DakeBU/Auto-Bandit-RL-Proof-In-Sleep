@@ -51138,6 +51138,1383 @@
           "url": "https://arxiv.org/pdf/1912.13213v10#page=89"
         }
       ]
+    },
+    {
+      "slug": "online-mirror-protocol",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Algorithm 6.1, online mirror descent",
+        "pages": "printed p. 65 / PDF p. 77",
+        "pdf_page": 77,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=77"
+      },
+      "notation": [
+        {
+          "term": "x₀",
+          "meaning": "Initial prediction, called the first prediction in the book."
+        },
+        {
+          "term": "gₜ",
+          "meaning": "Feedback obtained after prediction t."
+        },
+        {
+          "term": "ηₜ",
+          "meaning": "Step size for the update after round t."
+        },
+        {
+          "term": "B",
+          "meaning": "Divergence with the current prediction as its second argument."
+        }
+      ],
+      "algorithm": {
+        "title": "One round in the order it is played",
+        "kind": "Online mirror descent",
+        "steps": [
+          {
+            "title": "Predict",
+            "detail": "Use the past feedback and past steps only.",
+            "math": "x_t=x_t(g_{<t},\\eta_{<t})",
+            "fallback": "The initial point is fixed."
+          },
+          {
+            "title": "Observe feedback",
+            "detail": "For a loss, take a supporting vector at this prediction.",
+            "math": "g_t\\in\\partial \\ell_t(x_t)",
+            "fallback": "The protocol itself accepts arbitrary vectors."
+          },
+          {
+            "title": "Update",
+            "detail": "Minimize the linear loss plus the scaled divergence over V.",
+            "math": "L_t(y)=\\langle g_t,y\\rangle+B(y;x_t)/\\eta_t",
+            "fallback": "A minimizer becomes the next prediction."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.linear_choice_iff",
+        "BanditRL.OnlineConvex.mirror_protocol"
+      ],
+      "source_theorems": [
+        {
+          "label": "A finite linear objective",
+          "pages": "printed 65 / PDF 77",
+          "pdf_page": 77,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=77",
+          "math": "\\arg\\min_V\\bar L_t=\\arg\\min_V L_t",
+          "fallback": "The extended and real objectives have the same feasible minimizers.",
+          "plain": "The extended and real objectives have the same feasible minimizers.",
+          "relationship": "Combine the two finite terms before comparing their real values.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Index the initial prediction by zero. For a fixed generator ψ and feasible set V, supply a stream of vectors and a stream of step sizes. The source algorithm uses positive steps and an admissible initial base.",
+            "assumptions": "Finite linear costs and real divergence values.",
+            "parameters": "Any vector, base and candidate.",
+            "guarantee": "The extended and real objectives have the same feasible minimizers.",
+            "evaluation": "Compare two runs with the same past and identify the full set of legal next points."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The order argument is algebraic. Positive steps give the intended penalty."
+          }
+        },
+        {
+          "label": "The information available at prediction time",
+          "pages": "printed 65 / PDF 77",
+          "pdf_page": 77,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=77",
+          "math": "x_t=x_t(g_{<t},\\eta_{<t})",
+          "fallback": "The run starts at the given point. Matching histories give the same prediction. Each active update either selects a minimizer or fails exactly when there is none.",
+          "plain": "The run starts at the given point. Matching histories give the same prediction. Each active update either selects a minimizer or fails exactly when there is none.",
+          "relationship": "Use the prefix and selection properties of the shared partial iteration.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Index the initial prediction by zero. For a fixed generator ψ and feasible set V, supply a stream of vectors and a stream of step sizes. The source algorithm uses positive steps and an admissible initial base.",
+            "assumptions": "Fixed generator, feasible set and initial point.",
+            "parameters": "Two streams agreeing through index t minus one.",
+            "guarantee": "The run starts at the given point. Matching histories give the same prediction. Each active update either selects a minimizer or fails exactly when there is none.",
+            "evaluation": "Compare two runs with the same past and identify the full set of legal next points."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The protocol isolates the update rule. Admissibility and support of the feedback enter later."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two continuations of the same history",
+        "intro": "Use half the square on the real line. Start at two and use step size one throughout.",
+        "steps": [
+          {
+            "title": "Observe the same first slope",
+            "detail": "The two runs receive slope one.",
+            "math": "x_1=2-1=1",
+            "fallback": "They agree at the second prediction."
+          },
+          {
+            "title": "Change the next slope",
+            "detail": "Let the next slopes be three and minus one.",
+            "math": "g_1=3,\\quad g_1^\\prime=-1",
+            "fallback": "This information arrives after both runs have played one."
+          },
+          {
+            "title": "Compare the updates",
+            "detail": "Subtract the respective slopes.",
+            "math": "x_2=-2,\\quad x_2^\\prime=2",
+            "fallback": "The first difference occurs one prediction later."
+          }
+        ],
+        "takeaway": "A step size may use the current gradient when computing the next point.",
+        "boundary": "With an empty feasible set the first update fails. This is a test of the general iteration outside the assumptions of Algorithm 6.1."
+      },
+      "proof_bridge": {
+        "title": "Specialize the partial Bregman iteration",
+        "summary": "The shared construction permits infinite losses. Here the linear cost and divergence are both finite, so all comparisons reduce to real inequalities.",
+        "steps": [
+          {
+            "title": "Compare finite costs",
+            "detail": "Embedding real costs in the extended reals preserves order.",
+            "math": "\\bar a\\le\\bar b\\iff a\\le b",
+            "fallback": "This preserves every minimizer, including ties."
+          },
+          {
+            "title": "Fix the past",
+            "detail": "The iteration only reads indices strictly below the prediction index.",
+            "math": "i<t\\implies g_i=g_i^\\prime",
+            "fallback": "Apply the same condition to the steps."
+          },
+          {
+            "title": "Inspect the next state",
+            "detail": "Write S for the current set of minimizers. From a reached state the next state is absent exactly when S is empty.",
+            "math": "S=\\varnothing\\iff x_{t+1}\\text{ is absent}",
+            "fallback": "A returned point belongs to S."
+          }
+        ],
+        "boundary": "The construction selects a minimizer by classical choice. Its prefix theorem concerns that fixed selection. Distinct ways of breaking ties can give different trajectories."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Definition 6.4 and the order of the two arguments",
+          "pages": "printed p. 63 / PDF p. 75",
+          "pdf_page": 75,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=75"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Theorem 6.8 on future derivative bases",
+          "pages": "printed p. 66 / PDF p. 78",
+          "pdf_page": 78,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=78"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Lemma 6.10 and existence of the step",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=79"
+        }
+      ]
+    },
+    {
+      "slug": "online-mirror-interior",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem 6.8 and alternatives (6.5) and (6.6)",
+        "pages": "printed p. 65 / PDF p. 77",
+        "pdf_page": 77,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=77"
+      },
+      "notation": [
+        {
+          "term": "y",
+          "meaning": "Candidate boundary minimizer."
+        },
+        {
+          "term": "x",
+          "meaning": "Previous feasible interior point."
+        },
+        {
+          "term": "d",
+          "meaning": "Direction x minus y, pointing inward."
+        },
+        {
+          "term": "v",
+          "meaning": "A supporting vector for the generator restricted to V at y."
+        }
+      ],
+      "algorithm": {
+        "title": "Test a proposed boundary update",
+        "kind": "Interior predictions",
+        "steps": [
+          {
+            "title": "Take a short inward step",
+            "detail": "The open segment stays feasible and enters the interior of X.",
+            "math": "z_a=y+ad,\\quad 0<a<1",
+            "fallback": "Approach y with positive a."
+          },
+          {
+            "title": "Read the gradient",
+            "detail": "Evaluate the derivative at the interior point along the fixed direction.",
+            "math": "b_a=\\langle\\nabla\\psi(z_a),d\\rangle",
+            "fallback": "No derivative at y is used."
+          },
+          {
+            "title": "Compare with a support",
+            "detail": "Optimality at y would give a finite lower bound.",
+            "math": "b_a\\ge\\langle v,d\\rangle",
+            "fallback": "Condition (6.5) makes this impossible."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.support_ray",
+        "BanditRL.OnlineConvex.step_interior",
+        "BanditRL.OnlineConvex.stays_interior"
+      ],
+      "source_theorems": [
+        {
+          "label": "A finite lower bound on the ray",
+          "pages": "printed 66 / PDF 78",
+          "pdf_page": 78,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=78",
+          "math": "\\langle v,d\\rangle\\le\\langle\\nabla\\psi(z_a),d\\rangle",
+          "fallback": "A support at y bounds the inward derivatives along the open segment from y to x.",
+          "plain": "A support at y bounds the inward derivatives along the open segment from y to x.",
+          "relationship": "Sandwich the secant slope using the support at y and the tangent at the intermediate point.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The generator is strictly convex on X and differentiable on its interior. The nonempty closed convex set V lies in X. Start in V and in the interior of X. Use positive steps.",
+            "assumptions": "Convexity on X, an interior derivative and a support on convex V.",
+            "parameters": "An interior feasible x, feasible y and a fraction in the open unit interval.",
+            "guarantee": "A support at y bounds the inward derivatives along the open segment from y to x.",
+            "evaluation": "Prove that every prediction through the last update belongs to V and to the interior of X."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Only convexity of the generator is needed for this comparison."
+          }
+        },
+        {
+          "label": "One minimizer stays inside",
+          "pages": "printed 66 / PDF 78",
+          "pdf_page": 78,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=78",
+          "math": "y\\in\\operatorname{int} X",
+          "fallback": "Every attained step from an admissible base lies in the interior of X.",
+          "plain": "Every attained step from an admissible base lies in the interior of X.",
+          "relationship": "Use the restriction support from optimality and either exclude a boundary point by the limit or apply set inclusion.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The generator is strictly convex on X and differentiable on its interior. The nonempty closed convex set V lies in X. Start in V and in the interior of X. Use positive steps.",
+            "assumptions": "The domain assumptions and either (6.5) or (6.6).",
+            "parameters": "An admissible base, positive step and any minimizer.",
+            "guarantee": "Every attained step from an admissible base lies in the interior of X.",
+            "evaluation": "Prove that every prediction through the last update belongs to V and to the interior of X."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The proof does not assume a gradient at the candidate."
+          }
+        },
+        {
+          "label": "All reached predictions are admissible",
+          "pages": "printed 65 / PDF 77",
+          "pdf_page": 77,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=77",
+          "math": "t\\le T\\implies x_t\\in V\\cap\\operatorname{int} X",
+          "fallback": "With attainment along the reached prefix, all predictions and the final update exist and are feasible interior bases.",
+          "plain": "With attainment along the reached prefix, all predictions and the final update exist and are feasible interior bases.",
+          "relationship": "Induct using the failure criterion and the one-step interior conclusion.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "The generator is strictly convex on X and differentiable on its interior. The nonempty closed convex set V lies in X. Start in V and in the interior of X. Use positive steps.",
+            "assumptions": "Strict convexity on X, interior differentiability, nonempty closed convex V inside X and either alternative.",
+            "parameters": "An admissible start and positive steps before T with attained minima.",
+            "guarantee": "With attainment along the reached prefix, all predictions and the final update exist and are feasible interior bases.",
+            "evaluation": "Prove that every prediction through the last update belongs to V and to the interior of X."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The theorem needs attainment only for reached admissible bases before the horizon."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Entropy near zero",
+        "intro": "For the scalar entropy on the nonnegative half-line, try to move from one to zero. The inward direction at zero is one.",
+        "steps": [
+          {
+            "title": "Choose an interior point",
+            "detail": "Move a fraction a of the distance back to one.",
+            "math": "z_a=a",
+            "fallback": "Use positive fractions only."
+          },
+          {
+            "title": "Differentiate there",
+            "detail": "The entropy derivative becomes arbitrarily negative.",
+            "math": "b_a=1+\\log a",
+            "fallback": "This tends to negative infinity as a decreases to zero."
+          },
+          {
+            "title": "Test a proposed finite slope",
+            "detail": "For a negative candidate slope v choose a sufficiently small a.",
+            "math": "a=e^{v-2}\\implies b_a=v-1",
+            "fallback": "The proposed lower bound fails."
+          }
+        ],
+        "takeaway": "An attained mirror step has a finite supporting vector. Steepness rules out the boundary location.",
+        "boundary": "If V already lies in the interior, condition (6.6) suffices without any boundary limit."
+      },
+      "proof_bridge": {
+        "title": "A support and a tangent bound the same secant",
+        "summary": "Let Q be the change in the generator from y to the interior point, divided by the positive fraction a.",
+        "steps": [
+          {
+            "title": "Support at y",
+            "detail": "A minimizer supplies the support with slope given by the old gradient minus the scaled feedback.",
+            "math": "\\langle v,d\\rangle\\le Q",
+            "fallback": "The support is for the restriction to V."
+          },
+          {
+            "title": "Support at the interior point",
+            "detail": "Nonnegative divergence from this point to y bounds the same secant above.",
+            "math": "Q\\le b_a",
+            "fallback": "The two inequalities hold for every positive fraction below one."
+          },
+          {
+            "title": "Apply the right limit",
+            "detail": "The inward derivatives eventually fall below any finite slope.",
+            "math": "b_a\\longrightarrow-\\infty",
+            "fallback": "Exclude the boundary, then repeat at the new point."
+          }
+        ],
+        "boundary": "Interior means the ordinary interior of X. A minimizer may still be on the boundary of V."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Definition 6.4 and differentiability",
+          "pages": "printed p. 63 / PDF p. 75",
+          "pdf_page": 75,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=75"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Boundary argument in Theorem 6.8",
+          "pages": "printed p. 66 / PDF p. 78",
+          "pdf_page": 78,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=78"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Lemma 6.10 and attainment",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=79"
+        }
+      ]
+    },
+    {
+      "slug": "online-mirror-attainment",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Lemma 6.10, existence, uniqueness and interior membership",
+        "pages": "printed p. 67 / PDF p. 79",
+        "pdf_page": 79,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=79"
+      },
+      "notation": [
+        {
+          "term": "F",
+          "meaning": "Generator extended by infinity off V."
+        },
+        {
+          "term": "p",
+          "meaning": "Norm for strong convexity on V."
+        },
+        {
+          "term": "μ",
+          "meaning": "Positive strong convexity modulus."
+        },
+        {
+          "term": "v",
+          "meaning": "Old gradient minus the scaled feedback."
+        }
+      ],
+      "algorithm": {
+        "title": "Solve by a linear perturbation",
+        "kind": "Attainment of a mirror step",
+        "steps": [
+          {
+            "title": "Form the slope",
+            "detail": "Evaluate the gradient only at the current interior point.",
+            "math": "v=\\nabla\\psi(x)-\\eta g",
+            "fallback": "No new point is needed to compute this vector."
+          },
+          {
+            "title": "Restrict the domain",
+            "detail": "Minimize a strongly convex objective on V.",
+            "math": "H(y)=F(y)-\\langle v,y\\rangle",
+            "fallback": "The original objective differs by scaling and a constant."
+          },
+          {
+            "title": "Locate the minimizer",
+            "detail": "There is one point with the required supporting vector.",
+            "math": "v\\in\\partial F(z)",
+            "fallback": "The interior theorem applies to this actual minimum."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.step_ready"
+      ],
+      "source_theorems": [
+        {
+          "label": "A unique feasible interior update",
+          "pages": "printed 67 / PDF 79",
+          "pdf_page": 79,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=79",
+          "math": "\\begin{gathered}\\arg\\min_V L=\\{z\\}\\\\z\\in V\\cap\\operatorname{int}X\\end{gathered}",
+          "fallback": "From every admissible base, each positive step has exactly one solution and that solution is an interior point of the generator domain.",
+          "plain": "From every admissible base, each positive step has exactly one solution and that solution is an interior point of the generator domain.",
+          "relationship": "Transfer closedness to the restriction, obtain a support point and apply the unique optimum theorem to the tilted generator.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Use a finite-dimensional real inner product space and a norm p. The generator is strictly convex on X, differentiable in its interior, closed when extended by infinity off X, and μ-strongly convex on the nonempty closed convex subset V. Assume (6.5) or (6.6).",
+            "assumptions": "Closed extension from X, strong convexity on V and the domain assumptions of Theorem 6.8.",
+            "parameters": "Any admissible base, vector and positive step.",
+            "guarantee": "From every admissible base, each positive step has exactly one solution and that solution is an interior point of the generator domain.",
+            "evaluation": "Identify the entire solution set for every positive step from a feasible interior base."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This is the existence clause of Lemma 6.10. A support for a loss is unnecessary for existence."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "An unbounded feasible ray",
+        "intro": "Take half the square on the whole real line and restrict the optimization to the nonnegative half-line. Use base one, step two and slope three.",
+        "steps": [
+          {
+            "title": "Find the new slope",
+            "detail": "The old gradient is one.",
+            "math": "v=1-2\\cdot 3=-5",
+            "fallback": "The unconstrained solution is negative."
+          },
+          {
+            "title": "Read the restricted cost",
+            "detail": "Every positive candidate costs more than zero.",
+            "math": "H(y)=y^2/2+5y",
+            "fallback": "This formula holds for nonnegative y."
+          },
+          {
+            "title": "Classify the solution",
+            "detail": "The unique minimizer is a boundary point of the feasible ray.",
+            "math": "z=0\\in\\operatorname{int}\\mathbb R",
+            "fallback": "The generator is differentiable there."
+          }
+        ],
+        "takeaway": "The proof needs curvature on the optimization set. The derivative can be available on a larger domain.",
+        "boundary": "The nonnegative ray is closed and unbounded. Its inclusion in the interior of the whole line gives (6.6)."
+      },
+      "proof_bridge": {
+        "title": "Obtain the support as a conclusion",
+        "summary": "A support point for the restricted generator exists by the finite-dimensional convex analysis results already in the library.",
+        "steps": [
+          {
+            "title": "Inherit closedness",
+            "detail": "A finite sublevel set is the intersection of V and a closed sublevel set of the original extension.",
+            "math": "\\{F\\le c\\}=V\\cap\\{\\psi_X\\le c\\}",
+            "fallback": "An admissible base supplies a finite value."
+          },
+          {
+            "title": "Apply strong convexity",
+            "detail": "The linear perturbation has one global minimizer.",
+            "math": "\\arg\\min H=\\{z\\}",
+            "fallback": "Apply the unique tilted optimum theorem for the chosen norm."
+          },
+          {
+            "title": "Return to the original update",
+            "detail": "The support condition characterizes all the minimizers of the mirror step.",
+            "math": "\\arg\\min_V L=\\{z\\}",
+            "fallback": "Apply the one-step interior result at z."
+          }
+        ],
+        "boundary": "Strong convexity is required only on V. The original closed extension is taken from X. No attainment premise or compactness bound on V is added."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Admissible initialization and alternatives",
+          "pages": "printed p. 65 / PDF p. 77",
+          "pdf_page": 77,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=77"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Theorem 6.9 on a strongly convex objective",
+          "pages": "printed p. 66 / PDF p. 78",
+          "pdf_page": 78,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=78"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The dual update in Theorem 6.28",
+          "pages": "printed p. 74 / PDF p. 86",
+          "pdf_page": 86,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=86"
+        }
+      ]
+    },
+    {
+      "slug": "online-mirror-bound",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Lemma 6.10, equation (6.7) and the three one-step comparisons",
+        "pages": "printed p. 67 / PDF p. 79",
+        "pdf_page": 79,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=79"
+      },
+      "notation": [
+        {
+          "term": "Δ",
+          "meaning": "Divergence from x to u minus divergence from z to u, with u first in both terms."
+        },
+        {
+          "term": "G",
+          "meaning": "Dual norm of the feedback g."
+        },
+        {
+          "term": "s",
+          "meaning": "Size of the movement z minus x in norm p."
+        },
+        {
+          "term": "C",
+          "meaning": "The scaled linear gain on the movement minus its divergence."
+        }
+      ],
+      "algorithm": {
+        "title": "Account for the movement separately",
+        "kind": "One-step mirror inequality",
+        "steps": [
+          {
+            "title": "Linearize the loss",
+            "detail": "A support bounds the excess against u.",
+            "math": "\\ell(x)-\\ell(u)\\le\\langle g,x-u\\rangle",
+            "fallback": "Multiplication by η preserves order."
+          },
+          {
+            "title": "Charge the movement",
+            "detail": "After extracting the divergence decrease, the remaining term is signed.",
+            "math": "C=\\eta\\langle g,x-z\\rangle-B(z;x)",
+            "fallback": "Its negative part is essential."
+          },
+          {
+            "title": "Use curvature",
+            "detail": "The linear term grows at most linearly with s and the divergence at least quadratically.",
+            "math": "C\\le\\eta Gs-\\mu s^2/2",
+            "fallback": "Maximize this scalar quadratic."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.mirror_variation",
+        "BanditRL.OnlineConvex.dual_penalty",
+        "BanditRL.OnlineConvex.mirror_bound"
+      ],
+      "source_theorems": [
+        {
+          "label": "Optimality and the three-point bound",
+          "pages": "printed 67 / PDF 79",
+          "pdf_page": 79,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=79",
+          "math": "\\begin{gathered}\\langle v,u-z\\rangle\\ge0\\\\\\eta\\langle g,x-u\\rangle\\le\\Delta+C\\end{gathered}",
+          "fallback": "For a minimizing step the directional optimality condition and the signed movement estimate hold together.",
+          "plain": "For a minimizing step the directional optimality condition and the signed movement estimate hold together.",
+          "relationship": "Specialize the proximal bound to a linear loss and use the three-point identity.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Use the closed, strongly convex mirror model of Lemma 6.10 with modulus μ and norm p. At the current point x the vector g supports the loss on V. Let z minimize the mirror objective for a positive step η.",
+            "assumptions": "Convex V, positive step, attained minimum and derivatives at x and z.",
+            "parameters": "Any feasible comparator u.",
+            "guarantee": "For a minimizing step the directional optimality condition and the signed movement estimate hold together.",
+            "evaluation": "Compare x with any u in V, retaining the intermediate signed movement term and the final dual norm coefficient."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Both derivative bases are required here."
+          }
+        },
+        {
+          "label": "Bound the signed movement",
+          "pages": "printed 67 / PDF 79",
+          "pdf_page": 79,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=79",
+          "math": "\\eta Gs-\\mu s^2/2\\le\\eta^2 G^2/(2\\mu)",
+          "fallback": "A displacement charged at least half the modulus times its squared size has net gain at most the dual penalty.",
+          "plain": "A displacement charged at least half the modulus times its squared size has net gain at most the dual penalty.",
+          "relationship": "Bound the pairing by duality and complete the square.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the closed, strongly convex mirror model of Lemma 6.10 with modulus μ and norm p. At the current point x the vector g supports the loss on V. Let z minimize the mirror objective for a positive step η.",
+            "assumptions": "A norm, positive modulus and positive step.",
+            "parameters": "Any vector and displacement with a quadratic lower bound on the charge.",
+            "guarantee": "A displacement charged at least half the modulus times its squared size has net gain at most the dual penalty.",
+            "evaluation": "Compare x with any u in V, retaining the intermediate signed movement term and the final dual norm coefficient."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Zero feedback is permitted."
+          }
+        },
+        {
+          "label": "The full chain of Lemma 6.10",
+          "pages": "printed 67 / PDF 79",
+          "pdf_page": 79,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=79",
+          "math": "\\begin{gathered}\\eta(\\ell(x)-\\ell(u))\\\\\\le\\eta\\langle g,x-u\\rangle\\le\\Delta+C\\\\\\le\\Delta+\\eta^2G^2/(2\\mu)\\end{gathered}",
+          "fallback": "The scaled loss difference is bounded by the linear comparison, then by the exact signed movement expression, then by the divergence decrease plus the dual penalty.",
+          "plain": "The scaled loss difference is bounded by the linear comparison, then by the exact signed movement expression, then by the divergence decrease plus the dual penalty.",
+          "relationship": "Prove interior membership, apply the loss support and use strong convexity on V to control the movement.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Use the closed, strongly convex mirror model of Lemma 6.10 with modulus μ and norm p. At the current point x the vector g supports the loss on V. Let z minimize the mirror objective for a positive step η.",
+            "assumptions": "The mirror model, a support of the restricted loss at x and an actual minimizer z.",
+            "parameters": "Any positive step and feasible comparator.",
+            "guarantee": "The scaled loss difference is bounded by the linear comparison, then by the exact signed movement expression, then by the divergence decrease plus the dual penalty.",
+            "evaluation": "Compare x with any u in V, retaining the intermediate signed movement term and the final dual norm coefficient."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The existence part of the lemma is supplied separately."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "When the bound is exact",
+        "intro": "Take half the square on the line, unit step, loss equal to the coordinate, initial point two and comparator zero.",
+        "steps": [
+          {
+            "title": "Find the update",
+            "detail": "The next point is one.",
+            "math": "x=2,\\quad z=1,\\quad u=0",
+            "fallback": "Both the modulus and dual norm are one."
+          },
+          {
+            "title": "Find the decrease",
+            "detail": "Half the squared distance to zero drops from two to one half.",
+            "math": "\\Delta=2-1/2=3/2",
+            "fallback": "The movement costs one half."
+          },
+          {
+            "title": "Add the movement term",
+            "detail": "The linear gain is one and the movement divergence is one half.",
+            "math": "\\Delta+C=3/2+1/2=2",
+            "fallback": "This equals the loss difference."
+          }
+        ],
+        "takeaway": "Discarding the negative divergence too early would lose the quadratic control needed to get this coefficient.",
+        "boundary": "With a singleton feasible set there is no movement. The variational inequality still holds with equality."
+      },
+      "proof_bridge": {
+        "title": "Keep the three comparisons in order",
+        "summary": "Write v for the scaled feedback plus the gradient at z minus the gradient at x.",
+        "steps": [
+          {
+            "title": "Use optimality",
+            "detail": "The constrained minimum gives a nonnegative directional derivative toward every comparator.",
+            "math": "\\langle v,u-z\\rangle\\ge0",
+            "fallback": "This is (6.7), including boundary points of V."
+          },
+          {
+            "title": "Use the three-point formula",
+            "detail": "Replace the gradient difference and split the linear displacement.",
+            "math": "\\eta\\langle g,x-u\\rangle\\le\\Delta+C",
+            "fallback": "Both x and z are interior bases of the generator."
+          },
+          {
+            "title": "Complete the square",
+            "detail": "The missed square is nonnegative.",
+            "math": "C\\le\\eta^2 G^2/(2\\mu)",
+            "fallback": "The norm on feedback is dual to the norm measuring curvature."
+          }
+        ],
+        "boundary": "The support condition is imposed only at x and only against feasible points. The original assumption of subdifferentiability throughout V implies this condition for a supplied subgradient."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The strong divergence bound (6.4) and Lemma 6.7",
+          "pages": "printed p. 64 / PDF p. 76",
+          "pdf_page": 76,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=76"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Algorithm 6.1",
+          "pages": "printed p. 65 / PDF p. 77",
+          "pdf_page": 77,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=77"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Summing the step inequalities",
+          "pages": "printed p. 68 / PDF p. 80",
+          "pdf_page": 80,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=80"
+        }
+      ]
+    },
+    {
+      "slug": "online-mirror-play",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "A finite run of Algorithm 6.1 under Lemma 6.10",
+        "pages": "printed p. 67 / PDF p. 79",
+        "pdf_page": 79,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=79"
+      },
+      "notation": [
+        {
+          "term": "T",
+          "meaning": "Number of rounds."
+        },
+        {
+          "term": "xₜ",
+          "meaning": "Prediction at index t when t is less than T."
+        },
+        {
+          "term": "x_T",
+          "meaning": "The last update, indexed by T."
+        },
+        {
+          "term": "Aₜ",
+          "meaning": "Divergence with comparator u first and x at time t as base."
+        }
+      ],
+      "algorithm": {
+        "title": "Certify the finite sequence",
+        "kind": "Finite mirror trajectories",
+        "steps": [
+          {
+            "title": "Start",
+            "detail": "The given point is the first state of the partial iteration.",
+            "math": "x_0\\in V\\cap\\operatorname{int} X",
+            "fallback": "This alone settles a zero horizon."
+          },
+          {
+            "title": "Advance",
+            "detail": "At each reached admissible base the minimizer set is a singleton.",
+            "math": "S_t=\\{x_{t+1}\\}",
+            "fallback": "The selected point has to be its unique member."
+          },
+          {
+            "title": "Stop at the last update",
+            "detail": "The final state supplies the second divergence in the last inequality.",
+            "math": "A_T=B(u;x_T)",
+            "fallback": "No loss at time T is charged."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.mirror_plays",
+        "BanditRL.OnlineConvex.plays_bound"
+      ],
+      "source_theorems": [
+        {
+          "label": "Existence of a realized prefix",
+          "pages": "printed 67 / PDF 79",
+          "pdf_page": 79,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=79",
+          "math": "\\forall t<T,\\ S_t=\\{x_{t+1}\\}",
+          "fallback": "A sequence exists that starts at the given point, agrees with the selected trace through T and realizes every singleton update before T.",
+          "plain": "A sequence exists that starts at the given point, agrees with the selected trace through T and realizes every singleton update before T.",
+          "relationship": "Use the interior theorem with the unique step theorem, then identify each selected minimizer.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the closed mirror model of Lemma 6.10 with positive steps before the horizon. The initial point lies in V and in the interior of X. The gradient stream can be arbitrary when constructing the trajectory.",
+            "assumptions": "The mirror model, an admissible start and positive steps before T.",
+            "parameters": "Any finite horizon and stream of feedback vectors.",
+            "guarantee": "A sequence exists that starts at the given point, agrees with the selected trace through T and realizes every singleton update before T.",
+            "evaluation": "Produce a sequence realizing every update through T and apply the one-step bound to its consecutive points."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Only the prefix through the final update is prescribed."
+          }
+        },
+        {
+          "label": "A bound on a played round",
+          "pages": "printed 67 / PDF 79",
+          "pdf_page": 79,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=79",
+          "math": "\\begin{gathered}\\ell_t(x_t)-\\ell_t(u)\\\\\\le (A_t-A_{t+1})/\\eta_t+\\eta_tG^2/(2\\mu)\\end{gathered}",
+          "fallback": "The normalized loss bound uses two consecutive states of the actual run.",
+          "plain": "The normalized loss bound uses two consecutive states of the actual run.",
+          "relationship": "Use the certified solution set to apply the complete one-step chain and divide by the positive step.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the closed mirror model of Lemma 6.10 with positive steps before the horizon. The initial point lies in V and in the interior of X. The gradient stream can be arbitrary when constructing the trajectory.",
+            "assumptions": "A realized run under the mirror model and a loss supported at the prediction.",
+            "parameters": "One round before T, its positive step and any feasible comparator.",
+            "guarantee": "The normalized loss bound uses two consecutive states of the actual run.",
+            "evaluation": "Produce a sequence realizing every update through T and apply the one-step bound to its consecutive points."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The supporting vector is needed only at the selected round."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two updates and three states",
+        "intro": "Use the half-square generator on the line with initial point zero, unit steps and slopes two and minus three.",
+        "steps": [
+          {
+            "title": "Play at zero",
+            "detail": "The first slope is two.",
+            "math": "x_1=0-2=-2",
+            "fallback": "The first loss is evaluated at zero."
+          },
+          {
+            "title": "Play at minus two",
+            "detail": "The second slope moves the state in the other direction.",
+            "math": "x_2=-2+3=1",
+            "fallback": "The second loss is evaluated at minus two."
+          },
+          {
+            "title": "Read the final divergence",
+            "detail": "For comparator zero, the last state contributes one half.",
+            "math": "A_2=B(0;1)=1/2",
+            "fallback": "The last state does not contribute a third loss."
+          }
+        ],
+        "takeaway": "The extra state is exactly what lets the divergence differences telescope.",
+        "boundary": "At horizon zero the trajectory contains only its initial state. Positivity and feedback conditions on played indices are then vacuous."
+      },
+      "proof_bridge": {
+        "title": "Remove the possibility of a missing point",
+        "summary": "Use interior preservation with the existence theorem as the evidence of attainment at each reached state.",
+        "steps": [
+          {
+            "title": "Exclude failure",
+            "detail": "The partial trace returns a point for every index through T.",
+            "math": "\\forall t\\le T,\\ \\exists x_t",
+            "fallback": "Every returned point is feasible and interior."
+          },
+          {
+            "title": "Identify the next value",
+            "detail": "The trace rule puts the next point in a singleton.",
+            "math": "x_{t+1}\\in S_t",
+            "fallback": "This ties the sequence to the actual optimizer."
+          },
+          {
+            "title": "Divide the bound",
+            "detail": "Write G for the dual norm and Δ for the drop in divergence in this round.",
+            "math": "\\begin{gathered}\\ell_t(x_t)-\\ell_t(u)\\\\\\le\\Delta/\\eta_t+\\eta_tG^2/(2\\mu)\\end{gathered}",
+            "fallback": "Positivity justifies division."
+          }
+        ],
+        "boundary": "A default value is used to write a total sequence in Lean. The trace is proved present at every index used in the statement, so the default never supplies a played point."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Algorithm 6.1 and Theorem 6.8",
+          "pages": "printed p. 65 / PDF p. 77",
+          "pdf_page": 77,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=77"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Attainment via Theorem 6.9",
+          "pages": "printed p. 66 / PDF p. 78",
+          "pdf_page": 78,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=78"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The sum in Theorem 6.11",
+          "pages": "printed p. 68 / PDF p. 80",
+          "pdf_page": 80,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=80"
+        }
+      ]
+    },
+    {
+      "slug": "online-mirror-regret",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem 6.11, nonincreasing and constant steps",
+        "pages": "printed p. 67 / PDF p. 79",
+        "pdf_page": 79,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=79"
+      },
+      "notation": [
+        {
+          "term": "Aₜ",
+          "meaning": "Divergence from the prediction x at t to the comparator u."
+        },
+        {
+          "term": "M",
+          "meaning": "Largest A at a played point."
+        },
+        {
+          "term": "wₜ",
+          "meaning": "Reciprocal of step η at t."
+        },
+        {
+          "term": "Gₜ",
+          "meaning": "Dual size of feedback at t, paired with the norm of strong convexity."
+        }
+      ],
+      "algorithm": {
+        "title": "Sum the charges",
+        "kind": "Mirror descent regret",
+        "steps": [
+          {
+            "title": "Separate the two terms",
+            "detail": "Each round contributes a divergence change and a feedback charge.",
+            "math": "r_t=\\eta_tG_t^2/(2\\mu)",
+            "fallback": "The latter is always nonnegative."
+          },
+          {
+            "title": "Bound the weighted changes",
+            "detail": "The last state contributes a nonpositive term. The other weights sum to the last reciprocal step.",
+            "math": "M=\\max_{0\\le t<T}A_t",
+            "fallback": "Only the T played points enter M."
+          },
+          {
+            "title": "Use constant weights when possible",
+            "detail": "All intermediate terms cancel before taking any upper bound.",
+            "math": "\\sum_{t<T}(A_t-A_{t+1})=A_0-A_T",
+            "fallback": "Dropping the last term leaves just the starting divergence."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.mirror_weighted_sum",
+        "BanditRL.OnlineConvex.mirror_constant_sum",
+        "BanditRL.OnlineConvex.trace_regret"
+      ],
+      "source_theorems": [
+        {
+          "label": "A maximum over played indices",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=80",
+          "math": "\\sum_{t<T}c_t\\le Mw_{T-1}+\\sum_{t<T}r_t",
+          "fallback": "A weighted potential estimate with nonnegative increasing or constant weights charges at most the last weight times the maximum and the accumulated remainders.",
+          "plain": "A weighted potential estimate with nonnegative increasing or constant weights charges at most the last weight times the maximum and the accumulated remainders.",
+          "relationship": "Apply the weighted potential lemma and discard the nonpositive terminal contribution.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Follow a realized trajectory under Lemma 6.10. Each feedback vector supports its loss on V at the prediction. Fix a comparator u in V and a positive number T of rounds, indexed from zero.",
+            "assumptions": "A one-step upper bound, nonnegative nondecreasing weights, played potentials at most M and a nonnegative last potential.",
+            "parameters": "A positive horizon T.",
+            "guarantee": "A weighted potential estimate with nonnegative increasing or constant weights charges at most the last weight times the maximum and the accumulated remainders.",
+            "evaluation": "Bound the sum R of the losses at the predictions minus the losses at u. Write Gₜ for the dual norm of each supplied support."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Weights may be zero."
+          }
+        },
+        {
+          "label": "Only the initial value survives",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=80",
+          "math": "\\sum_{t<T}c_t\\le A_0 w+\\sum_{t<T}r_t",
+          "fallback": "With a fixed nonnegative weight the initial potential times the weight suffices.",
+          "plain": "With a fixed nonnegative weight the initial potential times the weight suffices.",
+          "relationship": "Telescope the unweighted differences before applying any bound.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Follow a realized trajectory under Lemma 6.10. Each feedback vector supports its loss on V at the prediction. Fix a comparator u in V and a positive number T of rounds, indexed from zero.",
+            "assumptions": "A constant nonnegative weight and a nonnegative terminal potential.",
+            "parameters": "Any finite horizon with the one-step comparisons.",
+            "guarantee": "With a fixed nonnegative weight the initial potential times the weight suffices.",
+            "evaluation": "Bound the sum R of the losses at the predictions minus the losses at u. Write Gₜ for the dual norm of each supplied support."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The scalar lemma allows zero rounds."
+          }
+        },
+        {
+          "label": "Both mirror descent bounds",
+          "pages": "printed 67 / PDF 79",
+          "pdf_page": 79,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=79",
+          "math": "\\begin{gathered}R\\le M/\\eta_{T-1}+\\sum_{t<T}r_t\\\\R\\le A_0/h+\\tfrac{h}{2\\mu}\\sum_{t<T}G_t^2\\end{gathered}",
+          "fallback": "For nonincreasing steps pay the maximum played divergence divided by the last step plus the step-weighted dual charges. With fixed step h pay the initial divergence divided by h and h times the squared dual sizes divided by twice the modulus.",
+          "plain": "For nonincreasing steps pay the maximum played divergence divided by the last step plus the step-weighted dual charges. With fixed step h pay the initial divergence divided by h and h times the squared dual sizes divided by twice the modulus.",
+          "relationship": "Apply the two sums to the same one-step bound on the certified trajectory.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Follow a realized trajectory under Lemma 6.10. Each feedback vector supports its loss on V at the prediction. Fix a comparator u in V and a positive number T of rounds, indexed from zero.",
+            "assumptions": "The realized mirror model with a support of each loss at its prediction.",
+            "parameters": "Positive horizon, feasible comparator and positive nonincreasing or constant steps.",
+            "guarantee": "For nonincreasing steps pay the maximum played divergence divided by the last step plus the step-weighted dual charges. With fixed step h pay the initial divergence divided by h and h times the squared dual sizes divided by twice the modulus.",
+            "evaluation": "Bound the sum R of the losses at the predictions minus the losses at u. Write Gₜ for the dual norm of each supplied support."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The fixed-step part is proved directly. Positions zero through T minus one correspond to positions one through T in the source."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A shrinking step leaves one extra term",
+        "intro": "Take two rounds with steps one and one half. The reciprocal weights are one and two.",
+        "steps": [
+          {
+            "title": "Expand the two changes",
+            "detail": "Subtract the second potential from the first and add twice the next drop.",
+            "math": "(A_0-A_1)+2(A_1-A_2)",
+            "fallback": "The middle term does not cancel fully."
+          },
+          {
+            "title": "Regroup by state",
+            "detail": "The final coefficient is negative.",
+            "math": "A_0+A_1-2A_2\\le 2M",
+            "fallback": "The maximum covers only the first two states."
+          },
+          {
+            "title": "Try two unit steps",
+            "detail": "Now the middle term cancels.",
+            "math": "A_0-A_2\\le A_0",
+            "fallback": "The bound can improve when the second divergence is larger than the initial one."
+          }
+        ],
+        "takeaway": "The difference between the two statements comes entirely from the coefficients on the potential changes.",
+        "boundary": "With one round the maximum equals the starting divergence. A separate constant-weight summation also holds on the empty range."
+      },
+      "proof_bridge": {
+        "title": "Keep track of the terminal potential",
+        "summary": "Write c for each round of regret. The step bound gives a weighted drop plus a remainder r.",
+        "steps": [
+          {
+            "title": "Sum inequalities",
+            "detail": "Use the realized successor in every difference.",
+            "math": "c_t\\le w_t(A_t-A_{t+1})+r_t",
+            "fallback": "The last difference contains the final update."
+          },
+          {
+            "title": "Use nonnegative weight differences",
+            "detail": "Each intermediate potential is multiplied by an increase of the reciprocal step.",
+            "math": "w_{t+1}-w_t\\ge0",
+            "fallback": "Bound only those potentials and the initial one by M."
+          },
+          {
+            "title": "Restore the dual charges",
+            "detail": "Add the original remainders with their own steps.",
+            "math": "R\\le Mw_{T-1}+\\sum_{t<T}r_t",
+            "fallback": "For a fixed step h replace the first term by the initial divergence divided by h."
+          }
+        ],
+        "boundary": "The terminal divergence is nonnegative and drops out with a minus sign. No upper bound at the final update is assumed."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Algorithm 6.1",
+          "pages": "printed p. 65 / PDF p. 77",
+          "pdf_page": 77,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=77"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The one-step estimate in Lemma 6.10",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=79"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Telescoping and the fixed-step exercise",
+          "pages": "printed p. 68 / PDF p. 80",
+          "pdf_page": 80,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=80"
+        }
+      ]
+    },
+    {
+      "slug": "online-mirror-adaptive",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Unnumbered adaptive step size and regret bound after Theorem 6.11",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=80"
+      },
+      "notation": [
+        {
+          "term": "qₜ",
+          "meaning": "Squared dual norm of the current gradient."
+        },
+        {
+          "term": "Sₜ",
+          "meaning": "Sum of q through time t inclusive."
+        },
+        {
+          "term": "D",
+          "meaning": "Nonnegative square root of an upper bound on the played divergences."
+        },
+        {
+          "term": "wₜ",
+          "meaning": "Square root of S divided by D times the square root of μ, for positive D."
+        }
+      ],
+      "algorithm": {
+        "title": "Compute the step after receiving feedback",
+        "kind": "Adaptive mirror regret",
+        "steps": [
+          {
+            "title": "Update the total",
+            "detail": "Use the current squared dual norm as well as the past ones.",
+            "math": "S_t=\\sum_{i=0}^t q_i",
+            "fallback": "This is available in time for the update."
+          },
+          {
+            "title": "Use the rate when defined",
+            "detail": "For positive D and positive S use the ratio from the book.",
+            "math": "\\eta_t=D\\sqrt{\\mu}/\\sqrt{S_t}",
+            "fallback": "The rate falls as positive energy grows."
+          },
+          {
+            "title": "Specify the boundary cases",
+            "detail": "Take a unit step when either quantity vanishes.",
+            "math": "D S_t=0\\implies\\eta_t=1",
+            "fallback": "This is an explicit extension of the printed rule."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.mirror_rate_pos",
+        "BanditRL.OnlineConvex.mirror_root_sum",
+        "BanditRL.OnlineConvex.mirror_adaptive_step",
+        "BanditRL.OnlineConvex.adaptive_trace"
+      ],
+      "source_theorems": [
+        {
+          "label": "All steps are positive",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=80",
+          "math": "\\eta_t>0",
+          "fallback": "The extended adaptive step is positive on every prefix.",
+          "plain": "The extended adaptive step is positive on every prefix.",
+          "relationship": "Separate zero cases before taking the ratio of positive quantities.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the mirror model with strong convexity modulus μ and an admissible start. For a fixed comparator u, assume the divergence with u first and each played point second is at most D squared. The source assumes a uniform bound on V.",
+            "assumptions": "Positive modulus and nonnegative D.",
+            "parameters": "Any feedback stream and index.",
+            "guarantee": "The extended adaptive step is positive on every prefix.",
+            "evaluation": "Prove positive steps, existence of the run and regret at most twice D times the square root of the total squared dual sizes divided by the square root of μ."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The choice one is part of the extension."
+          }
+        },
+        {
+          "label": "Sum square root weights",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=80",
+          "math": "\\sum_{t<T}c_t\\le 2D\\sqrt{S}/\\sqrt{\\mu}",
+          "fallback": "The weighted potential and square root remainder together cost at most twice D times the square root of total energy divided by the square root of the modulus.",
+          "plain": "The weighted potential and square root remainder together cost at most twice D times the square root of total energy divided by the square root of the modulus.",
+          "relationship": "Use nondecreasing square root weights and the existing prefix sum estimate.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the mirror model with strong convexity modulus μ and an admissible start. For a fixed comparator u, assume the divergence with u first and each played point second is at most D squared. The source assumes a uniform bound on V.",
+            "assumptions": "Nonnegative increments, positive D and modulus, bounded played potentials and a nonnegative last potential.",
+            "parameters": "Positive horizon and the weighted step bounds.",
+            "guarantee": "The weighted potential and square root remainder together cost at most twice D times the square root of total energy divided by the square root of the modulus.",
+            "evaluation": "Prove positive steps, existence of the run and regret at most twice D times the square root of the total squared dual sizes divided by the square root of μ."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "A zero numerator on a zero prefix contributes zero."
+          }
+        },
+        {
+          "label": "The zero prefix contributes no positive loss",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=80",
+          "math": "S_t=0\\implies\\ell_t(x_t)\\le\\ell_t(u)",
+          "fallback": "For positive D the weighted round bound holds even when the prefix sum vanishes.",
+          "plain": "For positive D the weighted round bound holds even when the prefix sum vanishes.",
+          "relationship": "Use the support inequality when the current dual size is zero and substitute the rate otherwise.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the mirror model with strong convexity modulus μ and an admissible start. For a fixed comparator u, assume the divergence with u first and each played point second is at most D squared. The source assumes a uniform bound on V.",
+            "assumptions": "A realized adaptive run with a supporting vector at this prediction.",
+            "parameters": "Positive D and a played index with feasible comparator.",
+            "guarantee": "For positive D the weighted round bound holds even when the prefix sum vanishes.",
+            "evaluation": "Prove positive steps, existence of the run and regret at most twice D times the square root of the total squared dual sizes divided by the square root of μ."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The weight on a zero prefix is zero even though the step is one."
+          }
+        },
+        {
+          "label": "Adaptive regret with the source constant",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=80",
+          "math": "R\\le\\tfrac{2D}{\\sqrt{\\mu}}\\sqrt{\\sum_{t<T}q_t}",
+          "fallback": "The adaptive run exists with positive steps. For supported losses and a comparator satisfying the divergence bound, regret obeys the displayed estimate.",
+          "plain": "The adaptive run exists with positive steps. For supported losses and a comparator satisfying the divergence bound, regret obeys the displayed estimate.",
+          "relationship": "Use the zero test for a divergence when D vanishes and the weighted estimate otherwise.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Use the mirror model with strong convexity modulus μ and an admissible start. For a fixed comparator u, assume the divergence with u first and each played point second is at most D squared. The source assumes a uniform bound on V.",
+            "assumptions": "The mirror model with an admissible initial point, supported losses and played divergences at most D squared.",
+            "parameters": "Nonnegative D, a positive horizon and feasible comparator.",
+            "guarantee": "The adaptive run exists with positive steps. For supported losses and a comparator satisfying the divergence bound, regret obeys the displayed estimate.",
+            "evaluation": "Prove positive steps, existence of the run and regret at most twice D times the square root of the total squared dual sizes divided by the square root of μ."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The statement extends the rule at zero and weakens the uniform bound to a bound on played divergences."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A jump from one to two",
+        "intro": "Set D equal to two and μ equal to one. Let the first two dual sizes be zero and one.",
+        "steps": [
+          {
+            "title": "Use the convention",
+            "detail": "The first gradient contributes zero.",
+            "math": "S_0=0,\\quad\\eta_0=1",
+            "fallback": "A zero support gives nonpositive regret in that round."
+          },
+          {
+            "title": "Apply the printed rule",
+            "detail": "The first nonzero size makes the denominator one.",
+            "math": "S_1=1,\\quad\\eta_1=2",
+            "fallback": "The steps have increased."
+          },
+          {
+            "title": "Check the proof weights",
+            "detail": "At zero energy use zero weight. Afterward use the reciprocal of the step.",
+            "math": "w_0=0,\\quad w_1=1/2",
+            "fallback": "These weights are nondecreasing."
+          }
+        ],
+        "takeaway": "The proof needs monotonicity of the potential weights. The extended step sequence can fail to be nonincreasing.",
+        "boundary": "If D is zero, every played divergence vanishes and strict convexity forces each prediction to equal u. The regret is then zero."
+      },
+      "proof_bridge": {
+        "title": "Two terms with the same upper bound",
+        "summary": "For positive D, write S for the final sum of squared dual sizes. Treat any zero prefix directly with the loss support inequality.",
+        "steps": [
+          {
+            "title": "Bound the weighted drops",
+            "detail": "The largest played divergence is at most D squared.",
+            "math": "D^2 w_{T-1}=D\\sqrt{S}/\\sqrt{\\mu}",
+            "fallback": "Use the square root weights from the first round."
+          },
+          {
+            "title": "Bound the remaining charge",
+            "detail": "Each zero prefix contributes zero to this sum.",
+            "math": "\\sum_{t<T}q_t/\\sqrt{S_t}\\le 2\\sqrt{S}",
+            "fallback": "Multiplication by D over twice the square root of μ gives the same bound."
+          },
+          {
+            "title": "Combine the terms",
+            "detail": "The two contributions give the constant in the text.",
+            "math": "R\\le 2D\\sqrt{S}/\\sqrt{\\mu}",
+            "fallback": "Handle D equal to zero separately."
+          }
+        ],
+        "boundary": "Step one on a zero denominator or at zero diameter is an additional convention. The theorem uses only the comparator bound along the played prefix. A finite global bound implies this condition."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Feedback order in Algorithm 6.1",
+          "pages": "printed p. 65 / PDF p. 77",
+          "pdf_page": 77,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=77"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "One-step loss bound of Lemma 6.10",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=79"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The two schedules of Theorem 6.11",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=79"
+        }
+      ]
     }
   ]
 }

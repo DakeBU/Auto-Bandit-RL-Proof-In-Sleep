@@ -985,3 +985,10 @@ import BanditRLProof.OnlineSquareStep
 import BanditRLProof.OnlineRadiusFailure
 import BanditRLProof.OnlineOrthantGap
 import BanditRLProof.OnlineAffineGap
+import BanditRLProof.OnlineMirrorProtocol
+import BanditRLProof.OnlineMirrorInterior
+import BanditRLProof.OnlineMirrorAttainment
+import BanditRLProof.OnlineMirrorBound
+import BanditRLProof.OnlineMirrorPlay
+import BanditRLProof.OnlineMirrorRegret
+import BanditRLProof.OnlineMirrorAdaptive

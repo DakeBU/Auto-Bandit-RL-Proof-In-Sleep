@@ -5067,6 +5067,153 @@
         "These identities do not on their own prove the existence or the interior location of a mirror update."
       ],
       "status": "compiled"
+    },
+    {
+      "slug": "online-mirror-protocol",
+      "title": "Which feedback can change a prediction?",
+      "short_title": "Online mirror descent",
+      "summary": "The learner predicts before receiving the current gradient. The new gradient and step size determine the following update. If the optimization has no solution, the iteration records the failure explicitly.",
+      "audience": "Readers studying the timing of feedback and the meaning of an argmin in Algorithm 6.1.",
+      "completion_definition": "Prove the initial condition, prefix independence, the failure criterion at a reached step and membership of each successful update.",
+      "learning_goals": [
+        "Separate the prediction from its update.",
+        "Recover the real minimization problem from the shared iteration.",
+        "Detect the first missing minimizer."
+      ],
+      "module_globs": [
+        "BanditRLProof/OnlineMirrorProtocol.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "A complete run requires attainment. The protocol alone makes no assertion that a minimizer exists or is unique."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "online-mirror-interior",
+      "title": "Why mirror descent can keep differentiating",
+      "short_title": "Interior predictions",
+      "summary": "The next minimizer must be an interior point of the generator domain if every feasible point is interior, or if the inward directional derivative tends to negative infinity at the boundary. This conclusion assumes attainment at the steps actually reached.",
+      "audience": "Readers studying why the base of the next divergence remains admissible.",
+      "completion_definition": "Handle both alternatives and prove the interior guarantee by induction under attainment at reached admissible steps.",
+      "learning_goals": [
+        "Read the one-sided limit toward a previous point.",
+        "Derive a finite lower bound from an alleged boundary minimum.",
+        "Propagate feasibility and differentiability through a finite run."
+      ],
+      "module_globs": [
+        "BanditRLProof/OnlineMirrorInterior.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "This result leaves existence as a hypothesis. It needs no continuity of the generator at the boundary."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "online-mirror-attainment",
+      "title": "Why the mirror step has exactly one solution",
+      "short_title": "Attainment of a mirror step",
+      "summary": "Subtracting a linear function preserves strong convexity. The resulting objective attains its minimum on V even if V is unbounded. The boundary argument then puts the unique solution in the interior of X.",
+      "audience": "Readers studying how to remove the attainment assumption from the interior argument.",
+      "completion_definition": "Prove that the solution set is a singleton contained in V and in the interior of X, for arbitrary feedback.",
+      "learning_goals": [
+        "Restrict the closed generator to V.",
+        "Use the old gradient to specify a linear perturbation.",
+        "Derive existence and uniqueness before proving interior membership."
+      ],
+      "module_globs": [
+        "BanditRLProof/OnlineMirrorAttainment.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The theorem says nothing about how much computation is needed to find the point."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "online-mirror-bound",
+      "title": "What pays for one round of mirror descent?",
+      "short_title": "One-step mirror inequality",
+      "summary": "A supporting vector bounds the loss difference by a linear comparison. The mirror update converts that comparison to a decrease in divergence plus a cost of moving. Curvature limits this cost by a squared dual norm.",
+      "audience": "Readers studying the sign of the movement term and the factor of two in Lemma 6.10.",
+      "completion_definition": "Prove (6.7), the loss support inequality, its three-point bound and the final estimate for any comparator.",
+      "learning_goals": [
+        "Recover the optimality inequality at z.",
+        "Keep the negative divergence until curvature is used.",
+        "Compute the exact coefficient of the squared dual norm."
+      ],
+      "module_globs": [
+        "BanditRLProof/OnlineMirrorBound.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The loss needs a support at the played point. This result does not construct a feedback oracle."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "online-mirror-play",
+      "title": "From a unique step to a complete run",
+      "short_title": "Finite mirror trajectories",
+      "summary": "A run of T rounds makes T predictions and computes one final update. Existence of all these points follows by applying the single-step result at the points actually returned by the iteration.",
+      "audience": "Readers studying how to use a partial iteration in a regret calculation with ordinary vectors.",
+      "completion_definition": "Construct the finite run, identify every step as a singleton solution set and bound the actual loss difference at any supported round.",
+      "learning_goals": [
+        "Connect the trajectory to the selected minimizers.",
+        "Check the final update separately from the played indices.",
+        "Normalize the one-step inequality by its own positive step."
+      ],
+      "module_globs": [
+        "BanditRLProof/OnlineMirrorPlay.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "A run defined on a finite prefix does not specify values after that prefix."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "online-mirror-regret",
+      "title": "How the choice of step changes the regret bound",
+      "short_title": "Mirror descent regret",
+      "summary": "Decreasing step sizes put more weight on later divergence drops. The maximum over the played points controls those extra terms. With a constant step, every interior term cancels and only the initial divergence must be paid.",
+      "audience": "Readers studying the two bounds of Theorem 6.11 and the exact range of their maxima.",
+      "completion_definition": "Prove both displayed bounds, including the constant-step statement left as an exercise on p. 68.",
+      "learning_goals": [
+        "Sum the normalized one-step bounds.",
+        "Keep the last update outside the maximum.",
+        "Recover the fixed-step result directly from cancellation."
+      ],
+      "module_globs": [
+        "BanditRLProof/OnlineMirrorRegret.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The first bound requires positive nonincreasing steps over the played rounds. A rate with an initial jump needs its own argument."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "online-mirror-adaptive",
+      "title": "Adaptive steps when the first gradients vanish",
+      "short_title": "Adaptive mirror regret",
+      "summary": "Scale the step by the accumulated squared dual norms, including the gradient just revealed. A zero prefix needs an explicit convention. The regret proof works even if the first nonzero gradient makes the step increase.",
+      "audience": "Readers studying how to use the rate on p. 68 when a denominator vanishes.",
+      "completion_definition": "Prove the rate on p. 68 with its exact constant and state the extra conventions for zero energy and zero D.",
+      "learning_goals": [
+        "Use the current feedback only in the next update.",
+        "Define a positive step on a zero prefix.",
+        "Sum the bound with nondecreasing weights even when the steps jump."
+      ],
+      "module_globs": [
+        "BanditRLProof/OnlineMirrorAdaptive.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "A uniform bound on the divergence can be infinite. Its finiteness is an assumption when using the uniform version."
+      ],
+      "status": "compiled"
     }
   ]
 }

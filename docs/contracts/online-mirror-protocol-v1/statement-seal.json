@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Algorithm 6.1, online mirror descent, printed p. 65 / PDF p. 77",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=77"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Index the initial prediction by zero. For a fixed generator ψ and feasible set V, supply a stream of vectors and a stream of step sizes. The source algorithm uses positive steps and an admissible initial base.",
+    "Finite linear costs and real divergence values.",
+    "Fixed generator, feasible set and initial point."
+  ],
+  "representation": [
+    "The construction selects a minimizer by classical choice. Its prefix theorem concerns that fixed selection. Distinct ways of breaking ties can give different trajectories.",
+    "Use zero-based predictions and the existing partial Bregman iterate with finite linear costs. At reached steps, a missing successor corresponds exactly to no feasible minimizer."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.linear_choice_iff": {
+      "header": "theorem linear_choice_iff {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (ψ : E → ℝ) (V : Set E) (η : ℝ) (g x z : E) :\n    (z ∈ V ∧ IsMinOn (fun y => (inner ℝ g y : EReal) +\n      ((η⁻¹ * divergence ψ y x : ℝ) : EReal)) V z) ↔\n      z ∈ mirrorCandidates ψ V η g x",
+      "sha256": "e0f4849093d0edb5da7c33ef0e8d128d2f8befb1273651fc4a1ea6dd94c9ddef"
+    },
+    "BanditRL.OnlineConvex.mirror_protocol": {
+      "header": "theorem mirror_protocol :\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (ψ : E → ℝ) (V : Set E) (x₀ : E) (η : ℕ → ℝ) (g : ℕ → E),\n    mirrorTrace ψ V x₀ η g 0 = some x₀ ∧\n    (∀ (t : ℕ) (η' : ℕ → ℝ) (g' : ℕ → E), (∀ i < t, η i = η' i) →\n      (∀ i < t, g i = g' i) → mirrorTrace ψ V x₀ η g t = mirrorTrace ψ V x₀ η' g' t) ∧\n    ∀ t x, mirrorTrace ψ V x₀ η g t = some x →\n      let S := mirrorCandidates ψ V (η t) (g t) x\n      (mirrorTrace ψ V x₀ η g (t+1) = none ↔ ¬ S.Nonempty) ∧\n      ∀ z, mirrorTrace ψ V x₀ η g (t+1) = some z → z ∈ S",
+      "sha256": "61fca38bfdd20895a7f635bb79498d71d16615f52127b88d040eac41455afe33"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineMirrorProtocol.lean": "6c2b6e9b2f3c19c3454f0d5c2e8d2db53acd9d2fbc5f71c973c0771006d691e6"
+  },
+  "blind_packet_sha256": "8acb69b1360eda355874455d7e77ea351b7ff423ad133999828616e82f00d627",
+  "packet_digests": [
+    "8acb69b1360eda355874455d7e77ea351b7ff423ad133999828616e82f00d627"
+  ],
+  "reviewed_statement": "def mirrorCandidates {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (ψ : E → ℝ) (V : Set E) (η : ℝ) (g x : E) : Set E :=\n  {z | z ∈ V ∧ IsMinOn (fun y => inner ℝ g y + (1/η) * divergence ψ y x) V z}\n\ndef mirrorTrace {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (ψ : E → ℝ) (V : Set E) (x₀ : E) (η : ℕ → ℝ) (g : ℕ → E) : ℕ → Option E :=\n  iterate V ψ η (fun t z => (inner ℝ (g t) z : EReal)) x₀\n\ndef protocolTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (ψ : E → ℝ) (V : Set E) (x₀ : E) (η : ℕ → ℝ) (g : ℕ → E),\n    mirrorTrace ψ V x₀ η g 0 = some x₀ ∧\n    (∀ (t : ℕ) (η' : ℕ → ℝ) (g' : ℕ → E), (∀ i < t, η i = η' i) →\n      (∀ i < t, g i = g' i) → mirrorTrace ψ V x₀ η g t = mirrorTrace ψ V x₀ η' g' t) ∧\n    ∀ t x, mirrorTrace ψ V x₀ η g t = some x →\n      let S := mirrorCandidates ψ V (η t) (g t) x\n      (mirrorTrace ψ V x₀ η g (t+1) = none ↔ ¬ S.Nonempty) ∧\n      ∀ z, mirrorTrace ψ V x₀ η g (t+1) = some z → z ∈ S",
+  "correspondence": "Algorithm 6.1 expressed on a supplied stream of feedback vectors. The trace starts at the supplied point and records an empty argmin explicitly."
+}

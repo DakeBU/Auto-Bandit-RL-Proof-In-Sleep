@@ -1,0 +1,43 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Lemma 6.10, equation (6.7) and the three one-step comparisons, printed p. 67 / PDF p. 79",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=79"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Use the closed, strongly convex mirror model of Lemma 6.10 with modulus μ and norm p. At the current point x the vector g supports the loss on V. Let z minimize the mirror objective for a positive step η.",
+    "Convex V, positive step, attained minimum and derivatives at x and z.",
+    "A norm, positive modulus and positive step.",
+    "The mirror model, a support of the restricted loss at x and an actual minimizer z."
+  ],
+  "representation": [
+    "The support condition is imposed only at x and only against feasible points. The original assumption of subdifferentiability throughout V implies this condition for a supplied subgradient.",
+    "The feedback supports the loss extended by infinity off V at the current point. This follows from the book assumptions and avoids global support requirements."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.mirror_variation": {
+      "header": "theorem mirror_variation {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {ψ : E → ℝ} {V : Set E} (hv : Convex ℝ V) {x z : E}\n    (hx : DifferentiableAt ℝ ψ x) (hz : DifferentiableAt ℝ ψ z)\n    {η : ℝ} (hη : 0 < η) {g : E} (hmin : z ∈ mirrorCandidates ψ V η g x)\n    {u : E} (hu : u ∈ V) :\n    0 ≤ inner ℝ (η • g + gradient ψ z - gradient ψ x) (u-z) ∧\n    η * inner ℝ g (x-u) ≤ divergence ψ u x - divergence ψ u z -\n      divergence ψ z x + inner ℝ (η • g) (x-z)",
+      "sha256": "8e40444d543e499d1c05d1f463911982f26a23544315d17cd6eacd23f48ad755"
+    },
+    "BanditRL.OnlineConvex.dual_penalty": {
+      "header": "theorem dual_penalty {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {p : E → ℝ} (hp : normLaw p) (g d : E) {η μ r : ℝ} (hη : 0 < η) (hm : 0 < μ)\n    (hr : μ/2 * p d ^ 2 ≤ r) :\n    inner ℝ (η • g) (-d) - r ≤ η^2 / (2*μ) * (dualSize p g)^2",
+      "sha256": "19b7f0ebfa20f4e461e5c1f51be898a44437b1bc97437a748a971a1fd75773bf"
+    },
+    "BanditRL.OnlineConvex.mirror_bound": {
+      "header": "theorem mirror_bound :\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (p ψ : E → ℝ) (X V : Set E) (μ : ℝ), mirrorModel p ψ X V μ →\n    ∀ x ∈ V ∩ interior X, ∀ η : ℝ, 0 < η → ∀ (g : E) (ℓ : E → ℝ),\n    g ∈ SourceSubdifferential (restrictedPenalty V ℓ) x →\n    ∀ z ∈ mirrorCandidates ψ V η g x, ∀ u ∈ V,\n      let Δ := divergence ψ u x - divergence ψ u z\n      let R := Δ - divergence ψ z x + inner ℝ (η • g) (x-z)\n      0 ≤ inner ℝ (η • g + gradient ψ z - gradient ψ x) (u-z) ∧\n      η * (ℓ x - ℓ u) ≤ η * inner ℝ g (x-u) ∧\n      η * inner ℝ g (x-u) ≤ R ∧\n      R ≤ Δ + η^2 / (2*μ) * (dualSize p g)^2",
+      "sha256": "9e0a992d17a3b0a636693f2b53efda1358610c6ae4d2b97c759f4d153586341c"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineMirrorBound.lean": "633eb50bfee036ca9ee6e3941e7ed3d22a24c070827d2730280344ab082e4375"
+  },
+  "blind_packet_sha256": "8acb69b1360eda355874455d7e77ea351b7ff423ad133999828616e82f00d627",
+  "packet_digests": [
+    "8acb69b1360eda355874455d7e77ea351b7ff423ad133999828616e82f00d627"
+  ],
+  "reviewed_statement": "def mirrorBoundTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (p ψ : E → ℝ) (X V : Set E) (μ : ℝ), mirrorModel p ψ X V μ →\n    ∀ x ∈ V ∩ interior X, ∀ η : ℝ, 0 < η → ∀ (g : E) (ℓ : E → ℝ),\n    g ∈ SourceSubdifferential (restrictedPenalty V ℓ) x →\n    ∀ z ∈ mirrorCandidates ψ V η g x, ∀ u ∈ V,\n      let Δ := divergence ψ u x - divergence ψ u z\n      let R := Δ - divergence ψ z x + inner ℝ (η • g) (x-z)\n      0 ≤ inner ℝ (η • g + gradient ψ z - gradient ψ x) (u-z) ∧\n      η * (ℓ x - ℓ u) ≤ η * inner ℝ g (x-u) ∧\n      η * inner ℝ g (x-u) ≤ R ∧\n      R ≤ Δ + η^2 / (2*μ) * (dualSize p g)^2",
+  "correspondence": "Lemma 6.10 loss chain with (6.7) at any minimizing successor. The separate attainment result produces such a successor."
+}

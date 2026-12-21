@@ -29354,6 +29354,364 @@
         "BanditRL.OnlineConvex.affine_gap",
         "BanditRL.OnlineBregman.three_point_identity"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.linear_choice_iff",
+      "title": "A finite linear objective",
+      "chapter": "online-mirror-protocol",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The extended and real objectives have the same feasible minimizers.",
+      "math": "\\arg\\min_V\\bar L_t=\\arg\\min_V L_t",
+      "intuition": "Combine the two finite terms before comparing their real values.",
+      "why": "The learner predicts before receiving the current gradient. The new gradient and step size determine the following update. If the optimization has no solution, the iteration records the failure explicitly.",
+      "position": "A finite linear objective",
+      "proof_idea": "Combine the two finite terms before comparing their real values.",
+      "lean_notes": "The order argument is algebraic. Positive steps give the intended penalty.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.mirrorCandidates"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.mirror_protocol",
+      "title": "The information available at prediction time",
+      "chapter": "online-mirror-protocol",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The run starts at the given point. Matching histories give the same prediction. Each active update either selects a minimizer or fails exactly when there is none.",
+      "math": "x_t=x_t(g_{<t},\\eta_{<t})",
+      "intuition": "Use the prefix and selection properties of the shared partial iteration.",
+      "why": "The learner predicts before receiving the current gradient. The new gradient and step size determine the following update. If the optimization has no solution, the iteration records the failure explicitly.",
+      "position": "The information available at prediction time",
+      "proof_idea": "Use the prefix and selection properties of the shared partial iteration.",
+      "lean_notes": "The protocol isolates the update rule. Admissibility and support of the feedback enter later.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.linear_choice_iff",
+        "BanditRL.OnlineConvex.mirrorTrace",
+        "BanditRL.OnlinePrescientBregman.iterate_prefix",
+        "BanditRL.OnlinePrescientBregman.advance_none_iff",
+        "BanditRL.OnlinePrescientBregman.advance_some_spec"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.support_ray",
+      "title": "A finite lower bound on the ray",
+      "chapter": "online-mirror-interior",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A support at y bounds the inward derivatives along the open segment from y to x.",
+      "math": "\\langle v,d\\rangle\\le\\langle\\nabla\\psi(z_a),d\\rangle",
+      "intuition": "Sandwich the secant slope using the support at y and the tangent at the intermediate point.",
+      "why": "The next minimizer must be an interior point of the generator domain if every feasible point is interior, or if the inward directional derivative tends to negative infinity at the boundary. This conclusion assumes attainment at the steps actually reached.",
+      "position": "A finite lower bound on the ray",
+      "proof_idea": "Sandwich the secant slope using the support at y and the tangent at the intermediate point.",
+      "lean_notes": "Only convexity of the generator is needed for this comparison.",
+      "dependencies": [
+        "BanditRL.OnlineBregman.divergence_nonneg",
+        "BanditRL.OnlineBregman.divergence_eq_gradient"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.step_interior",
+      "title": "One minimizer stays inside",
+      "chapter": "online-mirror-interior",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Every attained step from an admissible base lies in the interior of X.",
+      "math": "y\\in\\operatorname{int} X",
+      "intuition": "Use the restriction support from optimality and either exclude a boundary point by the limit or apply set inclusion.",
+      "why": "The next minimizer must be an interior point of the generator domain if every feasible point is interior, or if the inward directional derivative tends to negative infinity at the boundary. This conclusion assumes attainment at the steps actually reached.",
+      "position": "One minimizer stays inside",
+      "proof_idea": "Use the restriction support from optimality and either exclude a boundary point by the limit or apply set inclusion.",
+      "lean_notes": "The proof does not assume a gradient at the candidate.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.support_ray",
+        "BanditRL.OnlineConvex.mirror_support",
+        "BanditRL.OnlineConvex.mirrorDomain",
+        "BanditRL.OnlineConvex.mirrorInterior"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.stays_interior",
+      "title": "All reached predictions are admissible",
+      "chapter": "online-mirror-interior",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "With attainment along the reached prefix, all predictions and the final update exist and are feasible interior bases.",
+      "math": "t\\le T\\implies x_t\\in V\\cap\\operatorname{int} X",
+      "intuition": "Induct using the failure criterion and the one-step interior conclusion.",
+      "why": "The next minimizer must be an interior point of the generator domain if every feasible point is interior, or if the inward directional derivative tends to negative infinity at the boundary. This conclusion assumes attainment at the steps actually reached.",
+      "position": "All reached predictions are admissible",
+      "proof_idea": "Induct using the failure criterion and the one-step interior conclusion.",
+      "lean_notes": "The theorem needs attainment only for reached admissible bases before the horizon.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.step_interior",
+        "BanditRL.OnlineConvex.mirror_protocol"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.step_ready",
+      "title": "A unique feasible interior update",
+      "chapter": "online-mirror-attainment",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "From every admissible base, each positive step has exactly one solution and that solution is an interior point of the generator domain.",
+      "math": "\\begin{gathered}\\arg\\min_V L=\\{z\\}\\\\z\\in V\\cap\\operatorname{int}X\\end{gathered}",
+      "intuition": "Transfer closedness to the restriction, obtain a support point and apply the unique optimum theorem to the tilted generator.",
+      "why": "Subtracting a linear function preserves strong convexity. The resulting objective attains its minimum on V even if V is unbounded. The boundary argument then puts the unique solution in the interior of X.",
+      "position": "A unique feasible interior update",
+      "proof_idea": "Transfer closedness to the restriction, obtain a support point and apply the unique optimum theorem to the tilted generator.",
+      "lean_notes": "This is the existence clause of Lemma 6.10. A support for a loss is unnecessary for existence.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.mirrorModel",
+        "BanditRL.OnlineConvex.restriction_geometry",
+        "BanditRL.OnlineConvex.restriction_closed",
+        "BanditRL.OnlineConvex.nearby_support",
+        "BanditRL.OnlineConvex.tilted_maximum",
+        "BanditRL.OnlineConvex.mirror_support",
+        "BanditRL.OnlineConvex.support_iff_tilt",
+        "BanditRL.OnlineConvex.step_interior"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.mirror_variation",
+      "title": "Optimality and the three-point bound",
+      "chapter": "online-mirror-bound",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "For a minimizing step the directional optimality condition and the signed movement estimate hold together.",
+      "math": "\\begin{gathered}\\langle v,u-z\\rangle\\ge0\\\\\\eta\\langle g,x-u\\rangle\\le\\Delta+C\\end{gathered}",
+      "intuition": "Specialize the proximal bound to a linear loss and use the three-point identity.",
+      "why": "A supporting vector bounds the loss difference by a linear comparison. The mirror update converts that comparison to a decrease in divergence plus a cost of moving. Curvature limits this cost by a squared dual norm.",
+      "position": "Optimality and the three-point bound",
+      "proof_idea": "Specialize the proximal bound to a linear loss and use the three-point identity.",
+      "lean_notes": "Both derivative bases are required here.",
+      "dependencies": [
+        "BanditRL.OnlineBregman.proximal_one_step",
+        "BanditRL.OnlineConvex.three_point_affine",
+        "BanditRL.OnlineConvex.mirrorCandidates"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.dual_penalty",
+      "title": "Bound the signed movement",
+      "chapter": "online-mirror-bound",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "A displacement charged at least half the modulus times its squared size has net gain at most the dual penalty.",
+      "math": "\\eta Gs-\\mu s^2/2\\le\\eta^2 G^2/(2\\mu)",
+      "intuition": "Bound the pairing by duality and complete the square.",
+      "why": "A supporting vector bounds the loss difference by a linear comparison. The mirror update converts that comparison to a decrease in divergence plus a cost of moving. Curvature limits this cost by a squared dual norm.",
+      "position": "Bound the signed movement",
+      "proof_idea": "Bound the pairing by duality and complete the square.",
+      "lean_notes": "Zero feedback is permitted.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.dual_bounds"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.mirror_bound",
+      "title": "The full chain of Lemma 6.10",
+      "chapter": "online-mirror-bound",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "The scaled loss difference is bounded by the linear comparison, then by the exact signed movement expression, then by the divergence decrease plus the dual penalty.",
+      "math": "\\begin{gathered}\\eta(\\ell(x)-\\ell(u))\\\\\\le\\eta\\langle g,x-u\\rangle\\le\\Delta+C\\\\\\le\\Delta+\\eta^2G^2/(2\\mu)\\end{gathered}",
+      "intuition": "Prove interior membership, apply the loss support and use strong convexity on V to control the movement.",
+      "why": "A supporting vector bounds the loss difference by a linear comparison. The mirror update converts that comparison to a decrease in divergence plus a cost of moving. Curvature limits this cost by a squared dual norm.",
+      "position": "The full chain of Lemma 6.10",
+      "proof_idea": "Prove interior membership, apply the loss support and use strong convexity on V to control the movement.",
+      "lean_notes": "The existence part of the lemma is supplied separately.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.step_interior",
+        "BanditRL.OnlineConvex.mirror_variation",
+        "BanditRL.OnlineConvex.strong_gap",
+        "BanditRL.OnlineConvex.dual_penalty"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.mirror_plays",
+      "title": "Existence of a realized prefix",
+      "chapter": "online-mirror-play",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A sequence exists that starts at the given point, agrees with the selected trace through T and realizes every singleton update before T.",
+      "math": "\\forall t<T,\\ S_t=\\{x_{t+1}\\}",
+      "intuition": "Use the interior theorem with the unique step theorem, then identify each selected minimizer.",
+      "why": "A run of T rounds makes T predictions and computes one final update. Existence of all these points follows by applying the single-step result at the points actually returned by the iteration.",
+      "position": "Existence of a realized prefix",
+      "proof_idea": "Use the interior theorem with the unique step theorem, then identify each selected minimizer.",
+      "lean_notes": "Only the prefix through the final update is prescribed.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.mirrorPlays",
+        "BanditRL.OnlineConvex.step_ready",
+        "BanditRL.OnlineConvex.stays_interior",
+        "BanditRL.OnlineConvex.mirror_protocol"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.plays_bound",
+      "title": "A bound on a played round",
+      "chapter": "online-mirror-play",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The normalized loss bound uses two consecutive states of the actual run.",
+      "math": "\\begin{gathered}\\ell_t(x_t)-\\ell_t(u)\\\\\\le (A_t-A_{t+1})/\\eta_t+\\eta_tG^2/(2\\mu)\\end{gathered}",
+      "intuition": "Use the certified solution set to apply the complete one-step chain and divide by the positive step.",
+      "why": "A run of T rounds makes T predictions and computes one final update. Existence of all these points follows by applying the single-step result at the points actually returned by the iteration.",
+      "position": "A bound on a played round",
+      "proof_idea": "Use the certified solution set to apply the complete one-step chain and divide by the positive step.",
+      "lean_notes": "The supporting vector is needed only at the selected round.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.mirrorPlays",
+        "BanditRL.OnlineConvex.mirror_bound"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.mirror_weighted_sum",
+      "title": "A maximum over played indices",
+      "chapter": "online-mirror-regret",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A weighted potential estimate with nonnegative increasing or constant weights charges at most the last weight times the maximum and the accumulated remainders.",
+      "math": "\\sum_{t<T}c_t\\le Mw_{T-1}+\\sum_{t<T}r_t",
+      "intuition": "Apply the weighted potential lemma and discard the nonpositive terminal contribution.",
+      "why": "Decreasing step sizes put more weight on later divergence drops. The maximum over the played points controls those extra terms. With a constant step, every interior term cancels and only the initial divergence must be paid.",
+      "position": "A maximum over played indices",
+      "proof_idea": "Apply the weighted potential lemma and discard the nonpositive terminal contribution.",
+      "lean_notes": "Weights may be zero.",
+      "dependencies": [
+        "BanditRL.OnlineAdaptivePotential.weighted_potential_sum"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.mirror_constant_sum",
+      "title": "Only the initial value survives",
+      "chapter": "online-mirror-regret",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "With a fixed nonnegative weight the initial potential times the weight suffices.",
+      "math": "\\sum_{t<T}c_t\\le A_0 w+\\sum_{t<T}r_t",
+      "intuition": "Telescope the unweighted differences before applying any bound.",
+      "why": "Decreasing step sizes put more weight on later divergence drops. The maximum over the played points controls those extra terms. With a constant step, every interior term cancels and only the initial divergence must be paid.",
+      "position": "Only the initial value survives",
+      "proof_idea": "Telescope the unweighted differences before applying any bound.",
+      "lean_notes": "The scalar lemma allows zero rounds.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.trace_regret",
+      "title": "Both mirror descent bounds",
+      "chapter": "online-mirror-regret",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "For nonincreasing steps pay the maximum played divergence divided by the last step plus the step-weighted dual charges. With fixed step h pay the initial divergence divided by h and h times the squared dual sizes divided by twice the modulus.",
+      "math": "\\begin{gathered}R\\le M/\\eta_{T-1}+\\sum_{t<T}r_t\\\\R\\le A_0/h+\\tfrac{h}{2\\mu}\\sum_{t<T}G_t^2\\end{gathered}",
+      "intuition": "Apply the two sums to the same one-step bound on the certified trajectory.",
+      "why": "Decreasing step sizes put more weight on later divergence drops. The maximum over the played points controls those extra terms. With a constant step, every interior term cancels and only the initial divergence must be paid.",
+      "position": "Both mirror descent bounds",
+      "proof_idea": "Apply the two sums to the same one-step bound on the certified trajectory.",
+      "lean_notes": "The fixed-step part is proved directly. Positions zero through T minus one correspond to positions one through T in the source.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.plays_bound",
+        "BanditRL.OnlineConvex.mirror_weighted_sum",
+        "BanditRL.OnlineConvex.mirror_constant_sum",
+        "BanditRL.OnlineBregman.divergence_nonneg"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.mirror_rate_pos",
+      "title": "All steps are positive",
+      "chapter": "online-mirror-adaptive",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The extended adaptive step is positive on every prefix.",
+      "math": "\\eta_t>0",
+      "intuition": "Separate zero cases before taking the ratio of positive quantities.",
+      "why": "Scale the step by the accumulated squared dual norms, including the gradient just revealed. A zero prefix needs an explicit convention. The regret proof works even if the first nonzero gradient makes the step increase.",
+      "position": "All steps are positive",
+      "proof_idea": "Separate zero cases before taking the ratio of positive quantities.",
+      "lean_notes": "The choice one is part of the extension.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.mirrorRate"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.mirror_root_sum",
+      "title": "Sum square root weights",
+      "chapter": "online-mirror-adaptive",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The weighted potential and square root remainder together cost at most twice D times the square root of total energy divided by the square root of the modulus.",
+      "math": "\\sum_{t<T}c_t\\le 2D\\sqrt{S}/\\sqrt{\\mu}",
+      "intuition": "Use nondecreasing square root weights and the existing prefix sum estimate.",
+      "why": "Scale the step by the accumulated squared dual norms, including the gradient just revealed. A zero prefix needs an explicit convention. The regret proof works even if the first nonzero gradient makes the step increase.",
+      "position": "Sum square root weights",
+      "proof_idea": "Use nondecreasing square root weights and the existing prefix sum estimate.",
+      "lean_notes": "A zero numerator on a zero prefix contributes zero.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.mirror_weighted_sum",
+        "BanditRL.OnlineAdaptiveEnergy.sum_div_sqrt_prefix"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.mirror_adaptive_step",
+      "title": "The zero prefix contributes no positive loss",
+      "chapter": "online-mirror-adaptive",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "For positive D the weighted round bound holds even when the prefix sum vanishes.",
+      "math": "S_t=0\\implies\\ell_t(x_t)\\le\\ell_t(u)",
+      "intuition": "Use the support inequality when the current dual size is zero and substitute the rate otherwise.",
+      "why": "Scale the step by the accumulated squared dual norms, including the gradient just revealed. A zero prefix needs an explicit convention. The regret proof works even if the first nonzero gradient makes the step increase.",
+      "position": "The zero prefix contributes no positive loss",
+      "proof_idea": "Use the support inequality when the current dual size is zero and substitute the rate otherwise.",
+      "lean_notes": "The weight on a zero prefix is zero even though the step is one.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.dual_bounds",
+        "BanditRL.OnlineConvex.plays_bound",
+        "BanditRL.OnlineConvex.mirror_rate_pos"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.adaptive_trace",
+      "title": "Adaptive regret with the source constant",
+      "chapter": "online-mirror-adaptive",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "closest-source",
+      "plain": "The adaptive run exists with positive steps. For supported losses and a comparator satisfying the divergence bound, regret obeys the displayed estimate.",
+      "math": "R\\le\\tfrac{2D}{\\sqrt{\\mu}}\\sqrt{\\sum_{t<T}q_t}",
+      "intuition": "Use the zero test for a divergence when D vanishes and the weighted estimate otherwise.",
+      "why": "Scale the step by the accumulated squared dual norms, including the gradient just revealed. A zero prefix needs an explicit convention. The regret proof works even if the first nonzero gradient makes the step increase.",
+      "position": "Adaptive regret with the source constant",
+      "proof_idea": "Use the zero test for a divergence when D vanishes and the weighted estimate otherwise.",
+      "lean_notes": "The statement extends the rule at zero and weakens the uniform bound to a bound on played divergences.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.mirror_rate_pos",
+        "BanditRL.OnlineConvex.mirror_plays",
+        "BanditRL.OnlineConvex.strict_tangent",
+        "BanditRL.OnlineConvex.mirror_root_sum",
+        "BanditRL.OnlineConvex.mirror_adaptive_step",
+        "BanditRL.OnlineBregman.divergence_nonneg"
+      ]
     }
   ]
 }
