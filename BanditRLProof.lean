@@ -912,3 +912,6 @@ import BanditRLProof.RL.AdjustedTree
 import BanditRLProof.RL.TreeOptimalValue
 import BanditRLProof.RL.TreeIdentification
 import BanditRLProof.RL.TreeExposure
+import BanditRLProof.LowerBounds.GaussianTest
+import BanditRLProof.LowerBounds.AdaptiveSearch
+import BanditRLProof.RL.TreeQueryBound

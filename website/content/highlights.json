@@ -23725,6 +23725,308 @@
         "BanditRLProof.LinearTree.exposed_size",
         "BanditRLProof.LinearTree.exposed"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.LowerBounds.density_contrast",
+      "title": "Control the full density distance",
+      "chapter": "rl-gaussian-test",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The squared integral of the absolute density difference is at most four times one minus squared affinity.",
+      "math": "(\\int|p-q|)^2\\le4(1-F^2)",
+      "intuition": "Apply the square-root product inequality to the squared sum and difference of square roots.",
+      "why": "Keep the deterministic successor fixed. Changing the mean of one unit-variance Gaussian observation changes the expectation of any measurable test taking values between zero and one by at most half the mean shift.",
+      "position": "Control the full density distance",
+      "proof_idea": "Apply the square-root product inequality to the squared sum and difference of square roots.",
+      "lean_notes": "The distance here is twice total variation.",
+      "dependencies": [
+        "BanditRLProof.LowerBounds.affinity",
+        "BanditRLProof.LowerBounds.memLp_sqrt_of_integrable_nonneg",
+        "BanditRLProof.LowerBounds.integral_sqrt_mul_sq_le"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.LowerBounds.midpoint_product",
+      "title": "Factor the pointwise product",
+      "chapter": "rl-gaussian-test",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The geometric mean equals a constant times the midpoint Gaussian density.",
+      "math": "\\sqrt{p_r p_t}=e^{-(r-t)^2/8}p_c",
+      "intuition": "Square both nonnegative sides and collect the exponents.",
+      "why": "Keep the deterministic successor fixed. Changing the mean of one unit-variance Gaussian observation changes the expectation of any measurable test taking values between zero and one by at most half the mean shift.",
+      "position": "Factor the pointwise product",
+      "proof_idea": "Square both nonnegative sides and collect the exponents.",
+      "lean_notes": "The midpoint is the arithmetic mean of the two locations.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.LowerBounds.unit_affinity",
+      "title": "Evaluate Gaussian affinity",
+      "chapter": "rl-gaussian-test",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The affinity of the two unit-variance normals is the exponential of minus one eighth of the squared mean gap.",
+      "math": "F=e^{-(r-t)^2/8}",
+      "intuition": "Integrate the midpoint product.",
+      "why": "Keep the deterministic successor fixed. Changing the mean of one unit-variance Gaussian observation changes the expectation of any measurable test taking values between zero and one by at most half the mean shift.",
+      "position": "Evaluate Gaussian affinity",
+      "proof_idea": "Integrate the midpoint product.",
+      "lean_notes": "The integral is over Lebesgue measure.",
+      "dependencies": [
+        "BanditRLProof.LowerBounds.midpoint_product",
+        "BanditRLProof.LowerBounds.affinity"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.LowerBounds.bounded_contrast",
+      "title": "Center a bounded test",
+      "chapter": "rl-gaussian-test",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The expectation gap of a common test has square at most one minus squared affinity.",
+      "math": "|\\Delta|^2\\le1-F^2",
+      "intuition": "Integrate the centered test against the density difference.",
+      "why": "Keep the deterministic successor fixed. Changing the mean of one unit-variance Gaussian observation changes the expectation of any measurable test taking values between zero and one by at most half the mean shift.",
+      "position": "Center a bounded test",
+      "proof_idea": "Integrate the centered test against the density difference.",
+      "lean_notes": "The full density difference has an extra factor of two.",
+      "dependencies": [
+        "BanditRLProof.LowerBounds.density_contrast",
+        "BanditRLProof.LowerBounds.affinity"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.LowerBounds.unit_test",
+      "title": "Read the one-step cost",
+      "chapter": "rl-gaussian-test",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "The absolute difference in expected test values is at most half the difference in means in absolute value.",
+      "math": "|\\Delta|\\le|r-t|/2",
+      "intuition": "Insert the exact affinity and use the exponential tangent bound.",
+      "why": "Keep the deterministic successor fixed. Changing the mean of one unit-variance Gaussian observation changes the expectation of any measurable test taking values between zero and one by at most half the mean shift.",
+      "position": "Read the one-step cost",
+      "proof_idea": "Insert the exact affinity and use the exponential tangent bound.",
+      "lean_notes": "This scalar bound assumes the same test under both laws.",
+      "dependencies": [
+        "BanditRLProof.LowerBounds.unit_affinity",
+        "BanditRLProof.LowerBounds.bounded_contrast"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.LowerBounds.unit_integrable",
+      "title": "Integrate a bounded test",
+      "chapter": "rl-adaptive-search",
+      "featured": false,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Every measurable test into the unit interval is integrable under a finite measure.",
+      "math": "0\\le f\\le1",
+      "intuition": "Dominate its norm by the constant one.",
+      "why": "Compare the continuation after one real answer to the continuation after one reference answer. The reference next state is common to every hidden action, so a bound on their summed success can be used again at the next decision.",
+      "position": "Integrate a bounded test",
+      "proof_idea": "Dominate its norm by the constant one.",
+      "lean_notes": "No density is needed.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.LowerBounds.recovery_regular",
+      "title": "Verify the recursion",
+      "chapter": "rl-adaptive-search",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Success is measurable in the internal state and stays in the unit interval.",
+      "math": "0\\le R_k(n,x)\\le1",
+      "intuition": "Integrate the jointly measurable update against a fixed noise law.",
+      "why": "Compare the continuation after one real answer to the continuation after one reference answer. The reference next state is common to every hidden action, so a bound on their summed success can be used again at the next decision.",
+      "position": "Verify the recursion",
+      "proof_idea": "Integrate the jointly measurable update against a fixed noise law.",
+      "lean_notes": "Only queries need to be finite here.",
+      "dependencies": [
+        "BanditRLProof.LowerBounds.SearchRule",
+        "BanditRLProof.LowerBounds.recovery",
+        "BanditRLProof.LowerBounds.unit_integrable"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.LowerBounds.shift_integral",
+      "title": "Move the mean into the law",
+      "chapter": "rl-adaptive-search",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Translating a standard Gaussian gives the law with mean r and unit variance.",
+      "math": "\\mathbb E f(r+Z)=\\mathbb E_{r}f",
+      "intuition": "Use the pushforward integral identity.",
+      "why": "Compare the continuation after one real answer to the continuation after one reference answer. The reference next state is common to every hidden action, so a bound on their summed success can be used again at the next decision.",
+      "position": "Move the mean into the law",
+      "proof_idea": "Use the pushforward integral identity.",
+      "lean_notes": "The integral identity alone does not assert integrability.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.LowerBounds.integrated_total",
+      "title": "Average a common bound",
+      "chapter": "rl-adaptive-search",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "A pointwise bound on the sum of measurable unit-interval tests persists under a common probability law.",
+      "math": "\\sum_k\\int R_k\\le B",
+      "intuition": "Exchange a finite sum and the integral.",
+      "why": "Compare the continuation after one real answer to the continuation after one reference answer. The reference next state is common to every hidden action, so a bound on their summed success can be used again at the next decision.",
+      "position": "Average a common bound",
+      "proof_idea": "Exchange a finite sum and the integral.",
+      "lean_notes": "The same law is used for every term.",
+      "dependencies": [
+        "BanditRLProof.LowerBounds.unit_integrable"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.LowerBounds.search_step",
+      "title": "Replace one reply",
+      "chapter": "rl-adaptive-search",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "Replacing the scalar mean by a reference mean costs at most half their allowed discrepancy when the visible response agrees.",
+      "math": "R_k(n+1,x)\\le E_0 R_k(n,x^\\prime)+\\delta/2",
+      "intuition": "Apply the Gaussian estimate to the continuation after the update.",
+      "why": "Compare the continuation after one real answer to the continuation after one reference answer. The reference next state is common to every hidden action, so a bound on their summed success can be used again at the next decision.",
+      "position": "Replace one reply",
+      "proof_idea": "Apply the Gaussian estimate to the continuation after the update.",
+      "lean_notes": "Only this call uses the reference reply.",
+      "dependencies": [
+        "BanditRLProof.LowerBounds.recovery_regular",
+        "BanditRLProof.LowerBounds.shift_integral",
+        "BanditRLProof.LowerBounds.unit_test"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.LowerBounds.adaptive_sum",
+      "title": "Control adaptive identification",
+      "chapter": "rl-adaptive-search",
+      "featured": true,
+      "teaching_order": 6,
+      "source_match": "consumer",
+      "plain": "Summed success grows by at most b plus N times half the mean tolerance per query.",
+      "math": "\\sum_k R_k(n,x)\\le1+nC",
+      "intuition": "Sum over keys and apply the previous bound at the common reference state.",
+      "why": "Compare the continuation after one real answer to the continuation after one reference answer. The reference next state is common to every hidden action, so a bound on their summed success can be used again at the next decision.",
+      "position": "Control adaptive identification",
+      "proof_idea": "Sum over keys and apply the previous bound at the common reference state.",
+      "lean_notes": "The sum can exceed one and is not a probability.",
+      "dependencies": [
+        "BanditRLProof.LowerBounds.recovery_regular",
+        "BanditRLProof.LowerBounds.search_step",
+        "BanditRLProof.LowerBounds.integrated_total"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.LowerBounds.seeded_sum",
+      "title": "Allow a common random seed",
+      "chapter": "rl-adaptive-search",
+      "featured": true,
+      "teaching_order": 7,
+      "source_match": "consumer",
+      "plain": "The adaptive sum bound holds under a shared probability distribution over initial states.",
+      "math": "\\sum_k\\int R_k\\,d\\nu\\le1+nC",
+      "intuition": "Integrate the bound using regularity.",
+      "why": "Compare the continuation after one real answer to the continuation after one reference answer. The reference next state is common to every hidden action, so a bound on their summed success can be used again at the next decision.",
+      "position": "Allow a common random seed",
+      "proof_idea": "Integrate the bound using regularity.",
+      "lean_notes": "A key-dependent seed could reveal the answer immediately.",
+      "dependencies": [
+        "BanditRLProof.LowerBounds.adaptive_sum",
+        "BanditRLProof.LowerBounds.recovery_regular",
+        "BanditRLProof.LowerBounds.integrated_total"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.LinearTree.model_reply",
+      "title": "Match the simulator and the MDP",
+      "chapter": "rl-tree-query-bound",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "On every legal query the model transition is the point mass at the returned state and its reward equals the answer mean.",
+      "math": "P=\\delta_y,\\quad r=\\mu",
+      "intuition": "Read the date from a stored list and use zero continuation on terminal input.",
+      "why": "One legal query can reveal the hidden action through its successor or a change in reward. Counting exceptional actions and bounding the remaining Gaussian tests gives a budget lower bound that allows adaptive queries at every listed state.",
+      "position": "Match the simulator and the MDP",
+      "proof_idea": "Read the date from a stored list and use zero continuation on terminal input.",
+      "lean_notes": "The equality requires no vector separation.",
+      "dependencies": [
+        "BanditRLProof.LinearTree.LayerQuery",
+        "BanditRLProof.LinearTree.nextReply",
+        "BanditRLProof.LinearTree.meanReply",
+        "BanditRLProof.LinearTree.adjustedMDP",
+        "BanditRLProof.LinearTree.terminal_max"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.LinearTree.tree_total",
+      "title": "Sum the success probabilities",
+      "chapter": "rl-tree-query-bound",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Summed identification success is bounded by one plus the budget times the cost of exceptional keys and small mean shifts.",
+      "math": "\\sum_k P_k\\le1+n(m+3N2^{-m}/4)",
+      "intuition": "Use the reference successor and mean in the adaptive comparison.",
+      "why": "One legal query can reveal the hidden action through its successor or a change in reward. Counting exceptional actions and bounding the remaining Gaussian tests gives a budget lower bound that allows adaptive queries at every listed state.",
+      "position": "Sum the success probabilities",
+      "proof_idea": "Use the reference successor and mean in the adaptive comparison.",
+      "lean_notes": "The seed law must be common.",
+      "dependencies": [
+        "BanditRLProof.LinearTree.outside_exposed",
+        "BanditRLProof.LinearTree.exposed_size",
+        "BanditRLProof.LinearTree.referenceNext",
+        "BanditRLProof.LinearTree.referenceMean",
+        "BanditRLProof.LowerBounds.seeded_sum"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.LinearTree.budget_arithmetic",
+      "title": "Simplify the finite bound",
+      "chapter": "rl-tree-query-bound",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "If the upper bound reaches N over ten, the stated numerical budget condition is necessary.",
+      "math": "2^m\\le40nm",
+      "intuition": "Multiply by two to the cutoff and use the size assumptions.",
+      "why": "One legal query can reveal the hidden action through its successor or a change in reward. Counting exceptional actions and bounding the remaining Gaussian tests gives a budget lower bound that allows adaptive queries at every listed state.",
+      "position": "Simplify the finite bound",
+      "proof_idea": "Multiply by two to the cutoff and use the size assumptions.",
+      "lean_notes": "The constant is conservative.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.LinearTree.tree_budget",
+      "title": "Obtain the necessary budget",
+      "chapter": "rl-tree-query-bound",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "Identification probability at least one tenth on every instance forces at least two to the cutoff divided by forty times the cutoff queries.",
+      "math": "n\\ge 2^m/(40m)",
+      "intuition": "Sum the success lower bounds, then apply the arithmetic lemma.",
+      "why": "One legal query can reveal the hidden action through its successor or a change in reward. Counting exceptional actions and bounding the remaining Gaussian tests gives a budget lower bound that allows adaptive queries at every listed state.",
+      "position": "Obtain the necessary budget",
+      "proof_idea": "Sum the success lower bounds, then apply the arithmetic lemma.",
+      "lean_notes": "The output here is one action guess. No existence theorem for the input directions is assumed proven.",
+      "dependencies": [
+        "BanditRLProof.LinearTree.tree_total",
+        "BanditRLProof.LinearTree.budget_arithmetic"
+      ]
     }
   ]
 }

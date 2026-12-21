@@ -994,6 +994,22 @@ class BookRegistryTests(unittest.TestCase):
                 self.assertEqual([chapter], nodes[key]["chapters"])
                 self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
 
+    def test_adaptive_gaussian_search_teaching_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ('rl-gaussian-test', ('BanditRLProof.LowerBounds.density_contrast', 'BanditRLProof.LowerBounds.midpoint_product', 'BanditRLProof.LowerBounds.unit_affinity', 'BanditRLProof.LowerBounds.bounded_contrast', 'BanditRLProof.LowerBounds.unit_test', 'BanditRLProof.LowerBounds.affinity')),
+            ('rl-adaptive-search', ('BanditRLProof.LowerBounds.unit_integrable', 'BanditRLProof.LowerBounds.recovery_regular', 'BanditRLProof.LowerBounds.shift_integral', 'BanditRLProof.LowerBounds.integrated_total', 'BanditRLProof.LowerBounds.search_step', 'BanditRLProof.LowerBounds.adaptive_sum', 'BanditRLProof.LowerBounds.seeded_sum', 'BanditRLProof.LowerBounds.SearchRule', 'BanditRLProof.LowerBounds.recovery')),
+            ('rl-tree-query-bound', ('BanditRLProof.LinearTree.model_reply', 'BanditRLProof.LinearTree.tree_total', 'BanditRLProof.LinearTree.budget_arithmetic', 'BanditRLProof.LinearTree.tree_budget', 'BanditRLProof.LinearTree.LayerQuery', 'BanditRLProof.LinearTree.nextReply', 'BanditRLProof.LinearTree.meanReply')),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:" + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
     def test_sleeping_kt_and_policy_comparisons_have_distinct_owners(self):
         registry = self.registry(verified=True)
         nodes = membership_index(registry)

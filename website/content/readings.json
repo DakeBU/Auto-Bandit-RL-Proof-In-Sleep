@@ -34871,6 +34871,795 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=216"
         }
       ]
+    },
+    {
+      "slug": "rl-gaussian-test",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Appendix B, a bounded-test alternative for the Gaussian observation in Step 4",
+        "pages": "printed p. 205 / PDF p. 217",
+        "pdf_page": 217,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=217"
+      },
+      "notation": [
+        {
+          "term": "p",
+          "meaning": "First normalized density."
+        },
+        {
+          "term": "q",
+          "meaning": "Second normalized density."
+        },
+        {
+          "term": "F",
+          "meaning": "Integral of the square root of the product of the densities."
+        },
+        {
+          "term": "f",
+          "meaning": "A measurable test with values in the unit interval."
+        }
+      ],
+      "algorithm": {
+        "title": "Bound a single test difference",
+        "kind": "Compare tests under two Gaussian laws",
+        "steps": [
+          {
+            "title": "Center the test",
+            "detail": "Subtract the same constant inside both expectations.",
+            "math": "|2f-1|\\le1",
+            "fallback": "The two densities have the same total mass."
+          },
+          {
+            "title": "Factor the contrast",
+            "detail": "Separate the square root sum from the square root difference.",
+            "math": "p-q=(\\sqrt p-\\sqrt q)(\\sqrt p+\\sqrt q)",
+            "fallback": "The library Cauchy–Schwarz estimate applies to these two factors."
+          },
+          {
+            "title": "Bound the expectation gap",
+            "detail": "The squared integrals of the two factors involve only the affinity.",
+            "math": "|\\Delta|^2\\le1-F^2",
+            "fallback": "This argument allows discontinuous decision rules."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.LowerBounds.density_contrast",
+        "BanditRLProof.LowerBounds.midpoint_product",
+        "BanditRLProof.LowerBounds.unit_affinity",
+        "BanditRLProof.LowerBounds.bounded_contrast",
+        "BanditRLProof.LowerBounds.unit_test"
+      ],
+      "source_theorems": [
+        {
+          "label": "Control the full density distance",
+          "pages": "printed 205 / PDF 217",
+          "pdf_page": 217,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=217",
+          "math": "(\\int|p-q|)^2\\le4(1-F^2)",
+          "fallback": "The squared integral of the absolute density difference is at most four times one minus squared affinity.",
+          "plain": "The squared integral of the absolute density difference is at most four times one minus squared affinity.",
+          "relationship": "Apply the square-root product inequality to the squared sum and difference of square roots.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Two probability densities relative to one measure. For the Gaussian calculation the base measure is Lebesgue measure on the real line and both variances equal one.",
+            "assumptions": "Two integrable nonnegative functions each of mass one.",
+            "parameters": "Any common base measure.",
+            "guarantee": "The squared integral of the absolute density difference is at most four times one minus squared affinity.",
+            "evaluation": "Use the same bounded measurable test on either scalar observation."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The distance here is twice total variation."
+          }
+        },
+        {
+          "label": "Factor the pointwise product",
+          "pages": "printed 205 / PDF 217",
+          "pdf_page": 217,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=217",
+          "math": "\\sqrt{p_r p_t}=e^{-(r-t)^2/8}p_c",
+          "fallback": "The geometric mean equals a constant times the midpoint Gaussian density.",
+          "plain": "The geometric mean equals a constant times the midpoint Gaussian density.",
+          "relationship": "Square both nonnegative sides and collect the exponents.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Two probability densities relative to one measure. For the Gaussian calculation the base measure is Lebesgue measure on the real line and both variances equal one.",
+            "assumptions": "Two normal laws of unit variance.",
+            "parameters": "All real means and observation points.",
+            "guarantee": "The geometric mean equals a constant times the midpoint Gaussian density.",
+            "evaluation": "Use the same bounded measurable test on either scalar observation."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The midpoint is the arithmetic mean of the two locations."
+          }
+        },
+        {
+          "label": "Evaluate Gaussian affinity",
+          "pages": "printed 205 / PDF 217",
+          "pdf_page": 217,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=217",
+          "math": "F=e^{-(r-t)^2/8}",
+          "fallback": "The affinity of the two unit-variance normals is the exponential of minus one eighth of the squared mean gap.",
+          "plain": "The affinity of the two unit-variance normals is the exponential of minus one eighth of the squared mean gap.",
+          "relationship": "Integrate the midpoint product.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Two probability densities relative to one measure. For the Gaussian calculation the base measure is Lebesgue measure on the real line and both variances equal one.",
+            "assumptions": "Unit variances.",
+            "parameters": "Every pair of real means.",
+            "guarantee": "The affinity of the two unit-variance normals is the exponential of minus one eighth of the squared mean gap.",
+            "evaluation": "Use the same bounded measurable test on either scalar observation."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The integral is over Lebesgue measure."
+          }
+        },
+        {
+          "label": "Center a bounded test",
+          "pages": "printed 205 / PDF 217",
+          "pdf_page": 217,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=217",
+          "math": "|\\Delta|^2\\le1-F^2",
+          "fallback": "The expectation gap of a common test has square at most one minus squared affinity.",
+          "plain": "The expectation gap of a common test has square at most one minus squared affinity.",
+          "relationship": "Integrate the centered test against the density difference.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Two probability densities relative to one measure. For the Gaussian calculation the base measure is Lebesgue measure on the real line and both variances equal one.",
+            "assumptions": "Normalized integrable nonnegative densities and a measurable unit-interval test.",
+            "parameters": "Any base measure.",
+            "guarantee": "The expectation gap of a common test has square at most one minus squared affinity.",
+            "evaluation": "Use the same bounded measurable test on either scalar observation."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The full density difference has an extra factor of two."
+          }
+        },
+        {
+          "label": "Read the one-step cost",
+          "pages": "printed 205 / PDF 217",
+          "pdf_page": 217,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=217",
+          "math": "|\\Delta|\\le|r-t|/2",
+          "fallback": "The absolute difference in expected test values is at most half the difference in means in absolute value.",
+          "plain": "The absolute difference in expected test values is at most half the difference in means in absolute value.",
+          "relationship": "Insert the exact affinity and use the exponential tangent bound.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Two probability densities relative to one measure. For the Gaussian calculation the base measure is Lebesgue measure on the real line and both variances equal one.",
+            "assumptions": "Measurable unit-interval test and unit variances.",
+            "parameters": "Any two real means.",
+            "guarantee": "The absolute difference in expected test values is at most half the difference in means in absolute value.",
+            "evaluation": "Use the same bounded measurable test on either scalar observation."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "This scalar bound assumes the same test under both laws."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Compare two forecasts of the next observation",
+        "intro": "Two models return the same next state and have Gaussian means one eighth apart.",
+        "steps": [
+          {
+            "title": "Use a common threshold",
+            "detail": "Return one if the observed reward exceeds a chosen level.",
+            "math": "f(z)=1_{\\{z>c\\}}",
+            "fallback": "This test is measurable for every fixed threshold."
+          },
+          {
+            "title": "Compare the two decisions",
+            "detail": "The difference in the probabilities of returning one is bounded.",
+            "math": "|\\Delta|\\le1/16",
+            "fallback": "The level need not be optimized."
+          },
+          {
+            "title": "Replace the indicator",
+            "detail": "A future success probability also lies in the unit interval.",
+            "math": "0\\le f(z)\\le1",
+            "fallback": "The identical estimate applies when that function is measurable."
+          }
+        ],
+        "takeaway": "The test can describe a complicated continuation, provided both experiments evaluate the same function.",
+        "boundary": "Two different deterministic next states may give entirely different tests of the reward."
+      },
+      "proof_bridge": {
+        "title": "Compute the affinity exactly",
+        "summary": "For normal densities of means r and t, complete a square around the midpoint.",
+        "steps": [
+          {
+            "title": "Choose the center",
+            "detail": "The cross terms cancel around the average.",
+            "math": "c=(r+t)/2",
+            "fallback": "Both densities have variance one."
+          },
+          {
+            "title": "Integrate the midpoint density",
+            "detail": "Only the constant factor remains.",
+            "math": "F=\\exp(-(r-t)^2/8)",
+            "fallback": "The midpoint density integrates to one."
+          },
+          {
+            "title": "Linearize the bound",
+            "detail": "Apply the exponential tangent inequality to the squared affinity.",
+            "math": "1-F^2\\le(r-t)^2/4",
+            "fallback": "Take nonnegative square roots."
+          }
+        ],
+        "boundary": "This gives an alternative one-step comparison. It makes no assertion about a law conditioned on a future event."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Generative access and policy target",
+          "pages": "printed p. 201 / PDF p. 213",
+          "pdf_page": 213,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=213"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Transition at the final decision",
+          "pages": "printed p. 202 / PDF p. 214",
+          "pdf_page": 214,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=214"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Information argument and conclusion",
+          "pages": "printed p. 206 / PDF p. 218",
+          "pdf_page": 218,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=218"
+        }
+      ]
+    },
+    {
+      "slug": "rl-adaptive-search",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Appendix B, alternative adaptive comparison for Steps 2–4",
+        "pages": "printed p. 205 / PDF p. 217",
+        "pdf_page": 217,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=217"
+      },
+      "notation": [
+        {
+          "term": "N",
+          "meaning": "Number of possible hidden actions, also called keys."
+        },
+        {
+          "term": "b",
+          "meaning": "Maximum number of exceptional keys for one query."
+        },
+        {
+          "term": "δ",
+          "meaning": "Bound on mean discrepancy outside the exceptional set."
+        },
+        {
+          "term": "n",
+          "meaning": "Number of remaining calls."
+        }
+      ],
+      "algorithm": {
+        "title": "Follow a search rule",
+        "kind": "Sum success over hidden actions",
+        "steps": [
+          {
+            "title": "Ask from the current state",
+            "detail": "With n plus one calls remaining the rule uses index n.",
+            "math": "q=D_n(x)",
+            "fallback": "The internal state may retain the entire history."
+          },
+          {
+            "title": "Read both components",
+            "detail": "The hidden key determines the visible successor and the reward mean.",
+            "math": "(S_k(q),r_k(q)+Z)",
+            "fallback": "The new standard Gaussian noise is independent of earlier replies."
+          },
+          {
+            "title": "Update or finish",
+            "detail": "The new state has one fewer remaining call.",
+            "math": "R_k(0,x)=1_{\\{\\hat k(x)=k\\}}",
+            "fallback": "At zero calls only one key agrees with the guess."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.LowerBounds.unit_integrable",
+        "BanditRLProof.LowerBounds.recovery_regular",
+        "BanditRLProof.LowerBounds.shift_integral",
+        "BanditRLProof.LowerBounds.integrated_total",
+        "BanditRLProof.LowerBounds.search_step",
+        "BanditRLProof.LowerBounds.adaptive_sum",
+        "BanditRLProof.LowerBounds.seeded_sum"
+      ],
+      "source_theorems": [
+        {
+          "label": "Integrate a bounded test",
+          "pages": "printed 205 / PDF 217",
+          "pdf_page": 217,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=217",
+          "math": "0\\le f\\le1",
+          "fallback": "Every measurable test into the unit interval is integrable under a finite measure.",
+          "plain": "Every measurable test into the unit interval is integrable under a finite measure.",
+          "relationship": "Dominate its norm by the constant one.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A measurable search rule on a finite discrete query space. Every reply gives a deterministic observable component and a scalar mean plus fresh standard normal noise. The rule updates its internal state and makes one final guess.",
+            "assumptions": "Finite measure and measurable test.",
+            "parameters": "Any measurable space.",
+            "guarantee": "Every measurable test into the unit interval is integrable under a finite measure.",
+            "evaluation": "For each hidden action compute the chance of guessing it after a fixed number of queries. Sum these chances over actions before averaging over a common seed."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "No density is needed."
+          }
+        },
+        {
+          "label": "Verify the recursion",
+          "pages": "printed 205 / PDF 217",
+          "pdf_page": 217,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=217",
+          "math": "0\\le R_k(n,x)\\le1",
+          "fallback": "Success is measurable in the internal state and stays in the unit interval.",
+          "plain": "Success is measurable in the internal state and stays in the unit interval.",
+          "relationship": "Integrate the jointly measurable update against a fixed noise law.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A measurable search rule on a finite discrete query space. Every reply gives a deterministic observable component and a scalar mean plus fresh standard normal noise. The rule updates its internal state and makes one final guess.",
+            "assumptions": "Measurable rule, finite discrete queries and measurable action singletons.",
+            "parameters": "Each key and budget.",
+            "guarantee": "Success is measurable in the internal state and stays in the unit interval.",
+            "evaluation": "For each hidden action compute the chance of guessing it after a fixed number of queries. Sum these chances over actions before averaging over a common seed."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "Only queries need to be finite here."
+          }
+        },
+        {
+          "label": "Move the mean into the law",
+          "pages": "printed 205 / PDF 217",
+          "pdf_page": 217,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=217",
+          "math": "\\mathbb E f(r+Z)=\\mathbb E_{r}f",
+          "fallback": "Translating a standard Gaussian gives the law with mean r and unit variance.",
+          "plain": "Translating a standard Gaussian gives the law with mean r and unit variance.",
+          "relationship": "Use the pushforward integral identity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A measurable search rule on a finite discrete query space. Every reply gives a deterministic observable component and a scalar mean plus fresh standard normal noise. The rule updates its internal state and makes one final guess.",
+            "assumptions": "A measurable real function.",
+            "parameters": "Any real shift.",
+            "guarantee": "Translating a standard Gaussian gives the law with mean r and unit variance.",
+            "evaluation": "For each hidden action compute the chance of guessing it after a fixed number of queries. Sum these chances over actions before averaging over a common seed."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The integral identity alone does not assert integrability."
+          }
+        },
+        {
+          "label": "Average a common bound",
+          "pages": "printed 205 / PDF 217",
+          "pdf_page": 217,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=217",
+          "math": "\\sum_k\\int R_k\\le B",
+          "fallback": "A pointwise bound on the sum of measurable unit-interval tests persists under a common probability law.",
+          "plain": "A pointwise bound on the sum of measurable unit-interval tests persists under a common probability law.",
+          "relationship": "Exchange a finite sum and the integral.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A measurable search rule on a finite discrete query space. Every reply gives a deterministic observable component and a scalar mean plus fresh standard normal noise. The rule updates its internal state and makes one final guess.",
+            "assumptions": "Pointwise sum bound and a finite family of measurable bounded tests.",
+            "parameters": "Any shared probability law.",
+            "guarantee": "A pointwise bound on the sum of measurable unit-interval tests persists under a common probability law.",
+            "evaluation": "For each hidden action compute the chance of guessing it after a fixed number of queries. Sum these chances over actions before averaging over a common seed."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The same law is used for every term."
+          }
+        },
+        {
+          "label": "Replace one reply",
+          "pages": "printed 205 / PDF 217",
+          "pdf_page": 217,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=217",
+          "math": "R_k(n+1,x)\\le E_0 R_k(n,x^\\prime)+\\delta/2",
+          "fallback": "Replacing the scalar mean by a reference mean costs at most half their allowed discrepancy when the visible response agrees.",
+          "plain": "Replacing the scalar mean by a reference mean costs at most half their allowed discrepancy when the visible response agrees.",
+          "relationship": "Apply the Gaussian estimate to the continuation after the update.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A measurable search rule on a finite discrete query space. Every reply gives a deterministic observable component and a scalar mean plus fresh standard normal noise. The rule updates its internal state and makes one final guess.",
+            "assumptions": "Matching visible component and absolute mean gap at most delta.",
+            "parameters": "Any fixed key, state and remaining budget.",
+            "guarantee": "Replacing the scalar mean by a reference mean costs at most half their allowed discrepancy when the visible response agrees.",
+            "evaluation": "For each hidden action compute the chance of guessing it after a fixed number of queries. Sum these chances over actions before averaging over a common seed."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "Only this call uses the reference reply."
+          }
+        },
+        {
+          "label": "Control adaptive identification",
+          "pages": "printed 206 / PDF 218",
+          "pdf_page": 218,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=218",
+          "math": "\\sum_k R_k(n,x)\\le1+nC",
+          "fallback": "Summed success grows by at most b plus N times half the mean tolerance per query.",
+          "plain": "Summed success grows by at most b plus N times half the mean tolerance per query.",
+          "relationship": "Sum over keys and apply the previous bound at the common reference state.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A measurable search rule on a finite discrete query space. Every reply gives a deterministic observable component and a scalar mean plus fresh standard normal noise. The rule updates its internal state and makes one final guess.",
+            "assumptions": "Finite keys, common rule, nonnegative tolerance and at most b exceptions per query.",
+            "parameters": "Fixed initial state and any number of calls.",
+            "guarantee": "Summed success grows by at most b plus N times half the mean tolerance per query.",
+            "evaluation": "For each hidden action compute the chance of guessing it after a fixed number of queries. Sum these chances over actions before averaging over a common seed."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The sum can exceed one and is not a probability."
+          }
+        },
+        {
+          "label": "Allow a common random seed",
+          "pages": "printed 206 / PDF 218",
+          "pdf_page": 218,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=218",
+          "math": "\\sum_k\\int R_k\\,d\\nu\\le1+nC",
+          "fallback": "The adaptive sum bound holds under a shared probability distribution over initial states.",
+          "plain": "The adaptive sum bound holds under a shared probability distribution over initial states.",
+          "relationship": "Integrate the bound using regularity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A measurable search rule on a finite discrete query space. Every reply gives a deterministic observable component and a scalar mean plus fresh standard normal noise. The rule updates its internal state and makes one final guess.",
+            "assumptions": "The pointwise comparison hypotheses and a common seed law.",
+            "parameters": "Every finite budget.",
+            "guarantee": "The adaptive sum bound holds under a shared probability distribution over initial states.",
+            "evaluation": "For each hidden action compute the chance of guessing it after a fixed number of queries. Sum these chances over actions before averaging over a common seed."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "A key-dependent seed could reveal the answer immediately."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Why the visible signal matters",
+        "intro": "Suppose two keys produce the same reward distribution. A single query returns the key itself as its visible component.",
+        "steps": [
+          {
+            "title": "Use one state bit",
+            "detail": "After one answer the rule copies the visible component.",
+            "math": "x^\\prime=k",
+            "fallback": "The noisy scalar is irrelevant."
+          },
+          {
+            "title": "Guess from the state",
+            "detail": "The rule is correct on either instance.",
+            "math": "R_0+R_1=2",
+            "fallback": "The two keys are evaluated separately."
+          },
+          {
+            "title": "Account for the exception",
+            "detail": "Choose reference response zero. Key one must be exceptional.",
+            "math": "1+1\\cdot(1+0)=2",
+            "fallback": "Without a charge for the visible signal this bound would be false."
+          }
+        ],
+        "takeaway": "The visible_total test exercises exactly this one-call algorithm.",
+        "boundary": "If both components have a common law then the no_signal test bounds the sum by one for any number of calls."
+      },
+      "proof_bridge": {
+        "title": "Sum before moving to the next state",
+        "summary": "Fix the internal state and query. A continuation after the reference response is evaluated at the same new state for every key.",
+        "steps": [
+          {
+            "title": "Compare one key",
+            "detail": "A bounded Gaussian test controls every unexposed key.",
+            "math": "\\Delta_k\\le\\delta/2",
+            "fallback": "An exceptional key can instead cost at most one."
+          },
+          {
+            "title": "Add the charges",
+            "detail": "The number of exceptional keys is at most b.",
+            "math": "C=b+N\\delta/2",
+            "fallback": "This bound deliberately allows an extra noise charge for exceptional keys."
+          },
+          {
+            "title": "Apply the induction hypothesis",
+            "detail": "Exchange the finite sum and the reference integral.",
+            "math": "\\sum_k R_k(n,x)\\le1+nC",
+            "fallback": "The common initial distribution can be integrated last."
+          }
+        ],
+        "boundary": "The comparison uses a common seed and a fixed call budget. It gives an average over hidden actions after division by N, without conditioning on future queries."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Generative access and policy target",
+          "pages": "printed p. 201 / PDF p. 213",
+          "pdf_page": 213,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=213"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Transition at the final decision",
+          "pages": "printed p. 202 / PDF p. 214",
+          "pdf_page": 214,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=214"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Information argument and conclusion",
+          "pages": "printed p. 206 / PDF p. 218",
+          "pdf_page": 218,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=218"
+        }
+      ]
+    },
+    {
+      "slug": "rl-tree-query-bound",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Appendix B, a fixed-budget identification bound for the adjusted model",
+        "pages": "printed p. 205 / PDF p. 217",
+        "pdf_page": 217,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=217"
+      },
+      "notation": [
+        {
+          "term": "N",
+          "meaning": "Number of actions."
+        },
+        {
+          "term": "H",
+          "meaning": "Number of decisions in a trajectory."
+        },
+        {
+          "term": "m",
+          "meaning": "Positive depth cutoff at most H."
+        },
+        {
+          "term": "n",
+          "meaning": "Number of queries to the simulator."
+        }
+      ],
+      "algorithm": {
+        "title": "Select an instance and a query",
+        "kind": "A lower bound on the common query domain",
+        "steps": [
+          {
+            "title": "Use a public state",
+            "detail": "Choose a legal history of exactly the queried depth or an absorbing state.",
+            "math": "0\\le h<H",
+            "fallback": "The list may contain the hidden action."
+          },
+          {
+            "title": "Observe the successor",
+            "detail": "Use the original transition, including at the final decision.",
+            "math": "y=T_k(s,a)",
+            "fallback": "The measured transition is a point mass."
+          },
+          {
+            "title": "Observe the noisy reward",
+            "detail": "Add standard normal noise to the second repaired mean.",
+            "math": "w=r_2(s,a)+Z",
+            "fallback": "The expectation is the library model reward."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.LinearTree.model_reply",
+        "BanditRLProof.LinearTree.tree_total",
+        "BanditRLProof.LinearTree.budget_arithmetic",
+        "BanditRLProof.LinearTree.tree_budget"
+      ],
+      "source_theorems": [
+        {
+          "label": "Match the simulator and the MDP",
+          "pages": "printed 202 / PDF 214",
+          "pdf_page": 214,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=214",
+          "math": "P=\\delta_y,\\quad r=\\mu",
+          "fallback": "On every legal query the model transition is the point mass at the returned state and its reward equals the answer mean.",
+          "plain": "On every legal query the model transition is the point mass at the returned state and its reward equals the answer mean.",
+          "relationship": "Read the date from a stored list and use zero continuation on terminal input.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite discrete actions with separated directions. A query chooses a date below the horizon, a matching repetition-free history or terminal state and an action. The reply is the exact successor plus a scalar reward with adjusted mean and fresh unit Gaussian noise.",
+            "assumptions": "Finite discrete action and path spaces.",
+            "parameters": "Every admissible query and hidden action.",
+            "guarantee": "On every legal query the model transition is the point mass at the returned state and its reward equals the answer mean.",
+            "evaluation": "A fixed-budget measurable procedure makes one action guess. Its initial state law is common to all instances."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The equality requires no vector separation."
+          }
+        },
+        {
+          "label": "Sum the success probabilities",
+          "pages": "printed 205 / PDF 217",
+          "pdf_page": 217,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=217",
+          "math": "\\sum_k P_k\\le1+n(m+3N2^{-m}/4)",
+          "fallback": "Summed identification success is bounded by one plus the budget times the cost of exceptional keys and small mean shifts.",
+          "plain": "Summed identification success is bounded by one plus the budget times the cost of exceptional keys and small mean shifts.",
+          "relationship": "Use the reference successor and mean in the adaptive comparison.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite discrete actions with separated directions. A query chooses a date below the horizon, a matching repetition-free history or terminal state and an action. The reply is the exact successor plus a scalar reward with adjusted mean and fresh unit Gaussian noise.",
+            "assumptions": "Separated directions and a common measurable search rule on the legal query space.",
+            "parameters": "Any budget and positive cutoff up to H.",
+            "guarantee": "Summed identification success is bounded by one plus the budget times the cost of exceptional keys and small mean shifts.",
+            "evaluation": "A fixed-budget measurable procedure makes one action guess. Its initial state law is common to all instances."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The seed law must be common."
+          }
+        },
+        {
+          "label": "Simplify the finite bound",
+          "pages": "printed 206 / PDF 218",
+          "pdf_page": 218,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=218",
+          "math": "2^m\\le40nm",
+          "fallback": "If the upper bound reaches N over ten, the stated numerical budget condition is necessary.",
+          "plain": "If the upper bound reaches N over ten, the stated numerical budget condition is necessary.",
+          "relationship": "Multiply by two to the cutoff and use the size assumptions.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite discrete actions with separated directions. A query chooses a date below the horizon, a matching repetition-free history or terminal state and an action. The reply is the exact successor plus a scalar reward with adjusted mean and fresh unit Gaussian noise.",
+            "assumptions": "At least twenty actions and at least two to the cutoff.",
+            "parameters": "Positive cutoff and natural budget.",
+            "guarantee": "If the upper bound reaches N over ten, the stated numerical budget condition is necessary.",
+            "evaluation": "A fixed-budget measurable procedure makes one action guess. Its initial state law is common to all instances."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The constant is conservative."
+          }
+        },
+        {
+          "label": "Obtain the necessary budget",
+          "pages": "printed 206 / PDF 218",
+          "pdf_page": 218,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=218",
+          "math": "n\\ge 2^m/(40m)",
+          "fallback": "Identification probability at least one tenth on every instance forces at least two to the cutoff divided by forty times the cutoff queries.",
+          "plain": "Identification probability at least one tenth on every instance forces at least two to the cutoff divided by forty times the cutoff queries.",
+          "relationship": "Sum the success lower bounds, then apply the arithmetic lemma.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite discrete actions with separated directions. A query chooses a date below the horizon, a matching repetition-free history or terminal state and an action. The reply is the exact successor plus a scalar reward with adjusted mean and fresh unit Gaussian noise.",
+            "assumptions": "Separated family, common algorithm and seed, at least twenty actions and at least two to the cutoff.",
+            "parameters": "Any positive cutoff up to the horizon.",
+            "guarantee": "Identification probability at least one tenth on every instance forces at least two to the cutoff divided by forty times the cutoff queries.",
+            "evaluation": "A fixed-budget measurable procedure makes one action guess. Its initial state law is common to all instances."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The output here is one action guess. No existence theorem for the input directions is assumed proven."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A finite numerical threshold",
+        "intro": "Suppose a separated family of at least 65,536 actions is available and the horizon is at least sixteen.",
+        "steps": [
+          {
+            "title": "Choose the cutoff",
+            "detail": "Take sixteen, which meets both size constraints.",
+            "math": "2^{16}=65536",
+            "fallback": "The direction family is assumed in this example."
+          },
+          {
+            "title": "Try a hundred calls",
+            "detail": "Compute the budget expression.",
+            "math": "40\\cdot100\\cdot16=64000",
+            "fallback": "This is below the required threshold."
+          },
+          {
+            "title": "Read the contrapositive",
+            "detail": "Some hidden action has recovery probability below one tenth.",
+            "math": "\\exists k,\\ P_k<1/10",
+            "fallback": "The conclusion need not hold for every action."
+          }
+        ],
+        "takeaway": "The small_budget and concrete_budget tests check the contrapositive and the arithmetic separately.",
+        "boundary": "The size premise rules out tiny families. No lower bound of this form is claimed with a single action."
+      },
+      "proof_bridge": {
+        "title": "Pay for exceptional and ordinary queries separately",
+        "summary": "Use the history cutoff to build a common reference response. Each new key outside the exceptional set has a matching successor.",
+        "steps": [
+          {
+            "title": "Charge the exceptions",
+            "detail": "At most m actions are exposed at any listed query.",
+            "math": "b=m",
+            "fallback": "An exposed action costs at most one unit of success."
+          },
+          {
+            "title": "Charge the remaining means",
+            "detail": "Half the mean tolerance controls the change of the continuation test.",
+            "math": "\\delta/2=(3/4)2^{-m}",
+            "fallback": "The bound includes the last decision."
+          },
+          {
+            "title": "Use the success threshold",
+            "detail": "If all keys have recovery at least one tenth, the success sum is at least N over ten.",
+            "math": "2^m\\le40nm",
+            "fallback": "Use the size conditions and positivity of m to simplify."
+          }
+        ],
+        "boundary": "This proves identification for the changed means. It does not certify the original argument based on conditioning or its stronger intermediate rate."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Generative access and policy target",
+          "pages": "printed p. 201 / PDF p. 213",
+          "pdf_page": 213,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=213"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Transition at the final decision",
+          "pages": "printed p. 202 / PDF p. 214",
+          "pdf_page": 214,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=214"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Information argument and conclusion",
+          "pages": "printed p. 206 / PDF p. 218",
+          "pdf_page": 218,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=218"
+        }
+      ]
     }
   ]
 }

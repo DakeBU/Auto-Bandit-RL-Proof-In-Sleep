@@ -299,3 +299,6 @@ import Tests.AdjustedTree
 import Tests.TreeOptimalValue
 import Tests.TreeIdentification
 import Tests.TreeExposure
+import Tests.GaussianTest
+import Tests.AdaptiveSearch
+import Tests.TreeQueryBound
