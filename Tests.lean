@@ -400,3 +400,7 @@ import Tests.ClosedFamily
 import Tests.LinearResidual
 import Tests.PrefixConfidence
 import Tests.StageConfidence
+import Tests.RadiusGrowth
+import Tests.GrowingRegularizer
+import Tests.FiniteLoss
+import Tests.QFailure

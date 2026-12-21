@@ -1013,3 +1013,7 @@ import BanditRLProof.RL.ClosedFamily
 import BanditRLProof.RL.LinearResidual
 import BanditRLProof.RL.PrefixConfidence
 import BanditRLProof.RL.StageConfidence
+import BanditRLProof.RL.RadiusGrowth
+import BanditRLProof.RL.GrowingRegularizer
+import BanditRLProof.RL.FiniteLoss
+import BanditRLProof.RL.QFailure

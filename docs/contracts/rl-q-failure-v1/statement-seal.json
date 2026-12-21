@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section A.6.2, counterexample to the Q-loss formula of Lemma A.19(1), printed p. 197 / PDF p. 209",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=209"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use two states, a single action and a single real feature equal to zero. The current state is a fair binary draw and the next state is fixed. The reward equals the current binary value. Take d, H and m equal to one.",
+    "The specific positive logarithm arguments in the displayed formula.",
+    "One-dimensional zero feature, one action, equiprobable current states, fixed next state and reward equal to the current binary value."
+  ],
+  "representation": [
+    "This is a counterexample to a specific nonasymptotic constant and logarithm. Bounds with different terms or constants must be assessed separately.",
+    "Take dimension one, a singleton action, two states, a fair binary initial state and constant next state. The reward is the binary state and every feature is zero. The supremum over actions is a true maximum in this model."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.UniformLoss.small_radius": {
+      "header": "theorem small_radius :\n    3 * Real.sqrt (2 * Real.log (1 + 4 * (1/1000)) + Real.log (1 / (99/100))) < 1/2",
+      "sha256": "4b96ae86348f57d602603458400ca1348a438bcc792acb3bd6c52cd4c7322d7b"
+    },
+    "BanditRLProof.RL.UniformLoss.q_failure": {
+      "header": "theorem q_failure :\n  let ν : Measure (Bool × Unit × Bool) :=\n    (2 : ℝ≥0∞)⁻¹ • (Measure.dirac (false,(),false) + Measure.dirac (true,(),false))\n  let φ := fun (_ : Bool) (_ : Unit) => (0 : EuclideanSpace ℝ (Fin 1))\n  let r := fun (s : Bool) (_ : Unit) => if s then (1:ℝ) else 0\n  let W : ℝ := 1/1000\n  let p : ℝ := 99/100\n  let b := 3 * Real.sqrt (2 * Real.log (1 + 4 * W) + Real.log (1/p))\n  IsProbabilityMeasure ν ∧ (∀ s a, ‖φ s a‖ ≤ 1) ∧ (∀ s a, r s a ∈ Icc 0 1) ∧\n    (∀ (u : EuclideanSpace ℝ (Fin 1)) s a, |u.ofLp ⬝ᵥ (φ s a).ofLp| ≤ 1) ∧\n    (∫ z, qLoss φ r 0 0 z ∂ν) = -(1/2) ∧ b < 1/2 ∧\n    Measure.pi (fun _ : Fin 1 => ν)\n      {D | ∀ u v, ‖u‖ ≤ W → ‖v‖ ≤ W → deviation ν (qLoss φ r u v) D ≤ b} = 0",
+      "sha256": "b47b0aab4d8ea7f0f492f9340b8412152071b2b8258389edb40d356bfe23bcef"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/QFailure.lean": "688aca51392d820b1a7f8a17a93d715e1e7efb41d66b91a17a8cf788f60d9b61"
+  },
+  "blind_packet_sha256": "45bead040f92435397ed9f3be58dffeff23a0e6c1a3ea19fa7b98bde8f5c6b7b",
+  "packet_digests": [
+    "45bead040f92435397ed9f3be58dffeff23a0e6c1a3ea19fa7b98bde8f5c6b7b"
+  ],
+  "reviewed_statement": "def qLoss {S A : Type*} {d : ℕ} (φ : S → A → EuclideanSpace ℝ (Fin d))\n    (r : S → A → ℝ) (u v : EuclideanSpace ℝ (Fin d)) (z : S × A × S) : ℝ :=\n  u.ofLp ⬝ᵥ (φ z.1 z.2.1).ofLp - r z.1 z.2.1 - ⨆ a, v.ofLp ⬝ᵥ (φ z.2.2 a).ofLp\n\ndef qFailureTarget : Prop :=\n  let ν : Measure (Bool × Unit × Bool) :=\n    (2 : ℝ≥0∞)⁻¹ • (Measure.dirac (false,(),false) + Measure.dirac (true,(),false))\n  let φ := fun (_ : Bool) (_ : Unit) => (0 : EuclideanSpace ℝ (Fin 1))\n  let r := fun (s : Bool) (_ : Unit) => if s then (1:ℝ) else 0\n  let W : ℝ := 1/1000\n  let p : ℝ := 99/100\n  let b := 3 * Real.sqrt (2 * Real.log (1 + 4 * W) + Real.log (1/p))\n  IsProbabilityMeasure ν ∧ (∀ s a, ‖φ s a‖ ≤ 1) ∧ (∀ s a, r s a ∈ Icc 0 1) ∧\n    (∀ (u : EuclideanSpace ℝ (Fin 1)) s a, |u.ofLp ⬝ᵥ (φ s a).ofLp| ≤ 1) ∧\n    (∫ z, qLoss φ r 0 0 z ∂ν) = -(1/2) ∧ b < 1/2 ∧\n    Measure.pi (fun _ : Fin 1 => ν)\n      {D | ∀ u v, ‖u‖ ≤ W → ‖v‖ ≤ W → deviation ν (qLoss φ r u v) D ≤ b} = 0",
+  "correspondence": "Counterexample to A.19(1) at m, d and H equal to one. It addresses the exact proposed bound on the Q-loss."
+}

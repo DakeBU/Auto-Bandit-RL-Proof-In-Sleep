@@ -30655,6 +30655,172 @@
         "BanditRLProof.RL.Covering.value_cover",
         "BanditRLProof.RL.UniformNoise.simultaneous"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.UniformLoss.envelope_log",
+      "title": "A logarithm of polynomial growth",
+      "chapter": "rl-radius-growth",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "If x is at most R to the power a and 1+c is at most R to the power k, the exponent sum controls the logarithm.",
+      "math": "\\log(1+cx)\\le(a+k)\\log R",
+      "intuition": "Bound one by R to the power a before factoring.",
+      "why": "The three logarithms in the entropy bound grow slowly when the two parameter caps grow polynomially. An explicit upper bound shows which part of the confidence radius still depends directly on regularization.",
+      "position": "A logarithm of polynomial growth",
+      "proof_idea": "Bound one by R to the power a before factoring.",
+      "lean_notes": "Both exponents are natural numbers.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.UniformLoss.entropy_growth",
+      "title": "The three entropy terms together",
+      "chapter": "rl-radius-growth",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The sum T of the three log terms in the entropy bound is at most d²(4q+15) log R.",
+      "math": "T\\le d^2(4q+15)\\log R",
+      "intuition": "Use exponents q+4, q+4 and 2q+7 and bound each multiplicity by d squared.",
+      "why": "The three logarithms in the entropy bound grow slowly when the two parameter caps grow polynomially. An explicit upper bound shows which part of the confidence radius still depends directly on regularization.",
+      "position": "The three entropy terms together",
+      "proof_idea": "Use exponents q+4, q+4 and 2q+7 and bound each multiplicity by d squared.",
+      "lean_notes": "Only the displayed log expression is bounded at this step.",
+      "dependencies": [
+        "BanditRLProof.RL.UniformLoss.envelope_log"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.UniformLoss.radius_growth",
+      "title": "A.17 with explicit parameter dependence",
+      "chapter": "rl-radius-growth",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Under polynomial control of the caps the stated radius has this explicit bound with the regularizer retained.",
+      "math": "\\begin{gathered}\\beta\\le Hd\\big(\\sqrt{(8q+34)\\log R}\\\\{}+2+\\sqrt\\lambda\\big)\\end{gathered}",
+      "intuition": "Add the determinant and inverse probability terms, take the square root and bound the bias.",
+      "why": "The three logarithms in the entropy bound grow slowly when the two parameter caps grow polynomially. An explicit upper bound shows which part of the confidence radius still depends directly on regularization.",
+      "position": "A.17 with explicit parameter dependence",
+      "proof_idea": "Add the determinant and inverse probability terms, take the square root and bound the bias.",
+      "lean_notes": "A fixed regularizer and fixed exponent with R polynomial in the problem parameters give the indicated logarithmic behavior.",
+      "dependencies": [
+        "BanditRLProof.RL.UniformLoss.entropy_growth",
+        "BanditRLProof.RL.StageConfidence.radius"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.UniformLoss.growing_regularizer",
+      "title": "No uniform logarithmic rate over λ",
+      "chapter": "rl-growing-regularizer",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "For each C and q the radius with regularizer K eventually exceeds C times log K raised to q, simultaneously for every size N at least one.",
+      "math": "\\begin{gathered}\\lambda=K,\\quad d=H=1\\\\C(\\log K)^q<\\beta\\quad(K\\ge K_0)\\end{gathered}",
+      "intuition": "Compare the log power to the bias term and retain the additive two.",
+      "why": "Set the regularizer equal to the episode budget. The bias allowance in the displayed radius then grows at least as fast as the square root of the budget. No fixed power of a logarithm can absorb it.",
+      "position": "No uniform logarithmic rate over λ",
+      "proof_idea": "Compare the log power to the bias term and retain the additive two.",
+      "lean_notes": "This is an obstruction for the given radius under a growing regularizer.",
+      "dependencies": [
+        "BanditRLProof.RL.StageConfidence.radius"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.UniformLoss.sum_scale",
+      "title": "The sum and average radii agree",
+      "chapter": "rl-finite-loss",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The sum proxy is positive and the sum radius is m times the target average radius.",
+      "math": "\\begin{gathered}V=mB^2,\\quad b=B\\sqrt{2\\log(2/p)/m}\\\\\\sqrt{2V\\log(2/p)}=mb\\end{gathered}",
+      "intuition": "Evaluate the proxy on the signed interval and compare squares of nonnegative expressions.",
+      "why": "Apply the two-sided bounded mean estimate to each loss under the same independent sample. Divide the failure budget by the class size and intersect the success events. This gives a single bound for the largest empirical deviation.",
+      "position": "The sum and average radii agree",
+      "proof_idea": "Evaluate the proxy on the signed interval and compare squares of nonnegative expressions.",
+      "lean_notes": "The zero bound is handled separately in the next step.",
+      "dependencies": [
+        "BanditRLProof.Concentration.intervalVarianceProxy",
+        "BanditRLProof.Concentration.subGaussianSumConfidenceRadius_sq"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.UniformLoss.single_loss",
+      "title": "A single bounded empirical mean",
+      "chapter": "rl-finite-loss",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "For a fixed measurable loss bounded by B in absolute value the empirical deviation exceeds the stated radius with probability at most p.",
+      "math": "\\Pr(\\Delta_g>b)\\le p",
+      "intuition": "Use independence of centered coordinate evaluations and transfer the one-observation mean to each coordinate.",
+      "why": "Apply the two-sided bounded mean estimate to each loss under the same independent sample. Divide the failure budget by the class size and intersect the success events. This gives a single bound for the largest empirical deviation.",
+      "position": "A single bounded empirical mean",
+      "proof_idea": "Use independence of centered coordinate evaluations and transfer the one-observation mean to each coordinate.",
+      "lean_notes": "When B is zero the success event is the whole sample space.",
+      "dependencies": [
+        "BanditRLProof.RL.UniformLoss.deviation",
+        "BanditRLProof.RL.UniformLoss.sum_scale",
+        "BanditRLProof.Concentration.boundedCentered_hasSubgaussianMGF_of_mem_Icc_integral_eq",
+        "BanditRLProof.Concentration.subGaussian_sum_abs_tail_ennreal_delta_of_iIndepFun"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.UniformLoss.finite_class",
+      "title": "Lemma A.18 for finite classes",
+      "chapter": "rl-finite-loss",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "With probability at least 1−δ the largest absolute empirical mean error is at most B√(2 log(2M/δ)/m).",
+      "math": "\\begin{gathered}\\sup_{g\\in G}\\Delta_g\\\\{}\\le B\\sqrt{2\\log(2M/\\delta)/m}\\end{gathered}",
+      "intuition": "Take a union bound over losses at failure probability δ/M and then take their supremum.",
+      "why": "Apply the two-sided bounded mean estimate to each loss under the same independent sample. Divide the failure budget by the class size and intersect the success events. This gives a single bound for the largest empirical deviation.",
+      "position": "Lemma A.18 for finite classes",
+      "proof_idea": "Take a union bound over losses at failure probability δ/M and then take their supremum.",
+      "lean_notes": "The output supplies a measurable event on the finite product law. The observation type may encode a state, action and next state.",
+      "dependencies": [
+        "BanditRLProof.RL.UniformLoss.single_loss",
+        "BanditRLProof.RL.UniformNoise.finite_intersection"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.UniformLoss.small_radius",
+      "title": "The proposed radius is below one half",
+      "chapter": "rl-q-failure",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "At the stated parameters the proposed numerical radius is strictly smaller than one half.",
+      "math": "\\begin{gathered}T=2\\log(251/250)+\\log(100/99)\\\\3\\sqrt T<1/2\\end{gathered}",
+      "intuition": "Use the tangent upper bound on each logarithm and compare with one thirty-sixth.",
+      "why": "Set every feature to zero. All linear predictions vanish, but the signed Bellman residual still contains the random reward. With one observation its absolute empirical error is always one half, which can exceed the numerical radius in A.19(1).",
+      "position": "The proposed radius is below one half",
+      "proof_idea": "Use the tangent upper bound on each logarithm and compare with one thirty-sixth.",
+      "lean_notes": "The comparison is exact over the reals.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.UniformLoss.q_failure",
+      "title": "A.19(1) fails for zero features",
+      "chapter": "rl-q-failure",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The two-point distribution satisfies the assumptions and gives probability zero for uniform success over admissible weight pairs.",
+      "math": "\\begin{gathered}\\mathbb E_\\nu\\ell=-1/2,\\quad b<1/2\\\\\\Pr(\\forall u,v,\\ \\Delta_{u,v}\\le b)=0\\end{gathered}",
+      "intuition": "The absolute error for the two zero weights is one half for every sample, larger than the proposed radius.",
+      "why": "Set every feature to zero. All linear predictions vanish, but the signed Bellman residual still contains the random reward. With one observation its absolute empirical error is always one half, which can exceed the numerical radius in A.19(1).",
+      "position": "A.19(1) fails for zero features",
+      "proof_idea": "The absolute error for the two zero weights is one half for every sample, larger than the proposed radius.",
+      "lean_notes": "The supremum over actions is attained since the action is unique. The value bound holds for all weights.",
+      "dependencies": [
+        "BanditRLProof.RL.UniformLoss.qLoss",
+        "BanditRLProof.RL.UniformLoss.deviation",
+        "BanditRLProof.RL.UniformLoss.small_radius"
+      ]
     }
   ]
 }

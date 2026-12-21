@@ -56450,6 +56450,730 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=206"
         }
       ]
+    },
+    {
+      "slug": "rl-radius-growth",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section A.6.1, quantitative form of the order estimate at the end of A.17",
+        "pages": "printed p. 196 / PDF p. 208",
+        "pdf_page": 208,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=208"
+      },
+      "notation": [
+        {
+          "term": "R",
+          "meaning": "Common upper scale for dimension, budget and inverse failure probability."
+        },
+        {
+          "term": "q",
+          "meaning": "Fixed polynomial exponent for both parameter caps."
+        },
+        {
+          "term": "N",
+          "meaning": "Positive size parameter satisfying the given entropy inequality."
+        },
+        {
+          "term": "β",
+          "meaning": "Stage radius from A.17."
+        }
+      ],
+      "algorithm": {
+        "title": "Convert each log argument to a power",
+        "kind": "Radius growth",
+        "steps": [
+          {
+            "title": "Control weights and coefficients",
+            "detail": "Both cap terms grow at most as R to the power q plus one before constant factors.",
+            "math": "1+6R^{q+1}\\le R^{q+4}",
+            "fallback": "Use seven at most R cubed."
+          },
+          {
+            "title": "Control matrices",
+            "detail": "The square of the coefficient cap and two more factors give the larger power.",
+            "math": "1+18R^{2q+2}\\le R^{2q+7}",
+            "fallback": "Use nineteen at most R to the fifth."
+          },
+          {
+            "title": "Count the dimensions",
+            "detail": "One, d and the symmetric dimension are each at most d squared.",
+            "math": "\\log N\\le d^2(4q+15)\\log R",
+            "fallback": "The three contributions add after taking logs."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.UniformLoss.envelope_log",
+        "BanditRLProof.RL.UniformLoss.entropy_growth",
+        "BanditRLProof.RL.UniformLoss.radius_growth"
+      ],
+      "source_theorems": [
+        {
+          "label": "A logarithm of polynomial growth",
+          "pages": "printed 196 / PDF 208",
+          "pdf_page": 208,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=208",
+          "math": "\\log(1+cx)\\le(a+k)\\log R",
+          "fallback": "If x is at most R to the power a and 1+c is at most R to the power k, the exponent sum controls the logarithm.",
+          "plain": "If x is at most R to the power a and 1+c is at most R to the power k, the exponent sum controls the logarithm.",
+          "relationship": "Bound one by R to the power a before factoring.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the stage radius with the three-term entropy inequality of A.17. Choose R at least two and at least as large as d, K and the reciprocal failure budget. Both parameter caps L and B are at most R raised to a natural power q.",
+            "assumptions": "R at least one and nonnegative c and x with the indicated power bounds.",
+            "parameters": "Any natural a and k.",
+            "guarantee": "If x is at most R to the power a and 1+c is at most R to the power k, the exponent sum controls the logarithm.",
+            "evaluation": "Obtain an explicit upper bound proportional to Hd with a square root of a logarithm and a separate square root of the regularizer."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Proof step",
+            "boundary": "Both exponents are natural numbers."
+          }
+        },
+        {
+          "label": "The three entropy terms together",
+          "pages": "printed 196 / PDF 208",
+          "pdf_page": 208,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=208",
+          "math": "T\\le d^2(4q+15)\\log R",
+          "fallback": "The sum T of the three log terms in the entropy bound is at most d²(4q+15) log R.",
+          "plain": "The sum T of the three log terms in the entropy bound is at most d²(4q+15) log R.",
+          "relationship": "Use exponents q+4, q+4 and 2q+7 and bound each multiplicity by d squared.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the stage radius with the three-term entropy inequality of A.17. Choose R at least two and at least as large as d, K and the reciprocal failure budget. Both parameter caps L and B are at most R raised to a natural power q.",
+            "assumptions": "Positive dimension and caps, regularizer at least one and R at least two dominating d and K.",
+            "parameters": "Both caps at most R to the natural power q.",
+            "guarantee": "The sum T of the three log terms in the entropy bound is at most d²(4q+15) log R.",
+            "evaluation": "Obtain an explicit upper bound proportional to Hd with a square root of a logarithm and a separate square root of the regularizer."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Proof step",
+            "boundary": "Only the displayed log expression is bounded at this step."
+          }
+        },
+        {
+          "label": "A.17 with explicit parameter dependence",
+          "pages": "printed 196 / PDF 208",
+          "pdf_page": 208,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=208",
+          "math": "\\begin{gathered}\\beta\\le Hd\\big(\\sqrt{(8q+34)\\log R}\\\\{}+2+\\sqrt\\lambda\\big)\\end{gathered}",
+          "fallback": "Under polynomial control of the caps the stated radius has this explicit bound with the regularizer retained.",
+          "plain": "Under polynomial control of the caps the stated radius has this explicit bound with the regularizer retained.",
+          "relationship": "Add the determinant and inverse probability terms, take the square root and bound the bias.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the stage radius with the three-term entropy inequality of A.17. Choose R at least two and at least as large as d, K and the reciprocal failure budget. Both parameter caps L and B are at most R raised to a natural power q.",
+            "assumptions": "The three-term entropy estimate, N at least one and the common scale R dominating d, K and 1/δ. Positive caps bounded by R to power q.",
+            "parameters": "d positive, K and R at least two, λ and H at least one, δ between zero and one.",
+            "guarantee": "Under polynomial control of the caps the stated radius has this explicit bound with the regularizer retained.",
+            "evaluation": "Obtain an explicit upper bound proportional to Hd with a square root of a logarithm and a separate square root of the regularizer."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Quantitative bound",
+            "boundary": "A fixed regularizer and fixed exponent with R polynomial in the problem parameters give the indicated logarithmic behavior."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A constant parameter envelope",
+        "intro": "Take both caps at most one, dimension and H equal to one, a unit regularizer and failure budget one half.",
+        "steps": [
+          {
+            "title": "Choose the scale",
+            "detail": "The episode budget is at least two.",
+            "math": "R=K,\\quad q=0",
+            "fallback": "The scale also dominates the reciprocal failure probability."
+          },
+          {
+            "title": "Evaluate the coefficient",
+            "detail": "The dimension factor and both caps are now constant.",
+            "math": "8q+34=34",
+            "fallback": "The log coefficient is independent of the budget."
+          },
+          {
+            "title": "Read the radius",
+            "detail": "Insert these values into the result.",
+            "math": "\\beta\\le\\sqrt{34\\log K}+3",
+            "fallback": "The regularizer contributes one to the additive constant."
+          }
+        ],
+        "takeaway": "A fixed regularizer leaves only logarithmic budget dependence inside the square root.",
+        "boundary": "The exponent may be zero. The calculation uses a real N at least one, so it also applies to the actual positive finite cover count."
+      },
+      "proof_bridge": {
+        "title": "Combine the three contributions",
+        "summary": "The logarithm in the stage radius includes a determinant term, the entropy term and the log of the inverse failure probability.",
+        "steps": [
+          {
+            "title": "Bound the determinant term",
+            "detail": "The regularizer is at least one.",
+            "math": "\\log(1+K/\\lambda)\\le 2\\log R",
+            "fallback": "R dominates the episode budget."
+          },
+          {
+            "title": "Insert the entropy bound",
+            "detail": "Use the reciprocal failure budget at most R.",
+            "math": "\\begin{gathered}2\\log(N/\\delta)\\\\{}\\le d^2(8q+32)\\log R\\end{gathered}",
+            "fallback": "Enlarge the constant term using d at least one."
+          },
+          {
+            "title": "Take the square root",
+            "detail": "Absorb the two additive costs using H and d at least one.",
+            "math": "\\begin{gathered}\\beta\\le Hd\\big(\\sqrt{(8q+34)\\log R}\\\\{}+2+\\sqrt\\lambda\\big)\\end{gathered}",
+            "fallback": "The dependence on the regularizer remains explicit."
+          }
+        ],
+        "boundary": "This is a deterministic consequence of the stated entropy inequality. It bounds the published radius. No assertion about the smallest possible radius is needed."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The optimistic class in A.15",
+          "pages": "printed p. 193 / PDF p. 205",
+          "pdf_page": 205,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=205"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Linear means in (A.3)",
+          "pages": "printed p. 195 / PDF p. 207",
+          "pdf_page": 207,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=207"
+        }
+      ]
+    },
+    {
+      "slug": "rl-growing-regularizer",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section A.6.1, the role of the regularizer in the order statement of A.17",
+        "pages": "printed p. 196 / PDF p. 208",
+        "pdf_page": 208,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=208"
+      },
+      "notation": [
+        {
+          "term": "K",
+          "meaning": "Episode budget and regularizer."
+        },
+        {
+          "term": "q",
+          "meaning": "Any fixed nonnegative integer exponent."
+        },
+        {
+          "term": "C",
+          "meaning": "Positive constant independent of the budget."
+        },
+        {
+          "term": "N",
+          "meaning": "Size parameter at least one."
+        }
+      ],
+      "algorithm": {
+        "title": "Keep only the bias allowance",
+        "kind": "Growing regularizer",
+        "steps": [
+          {
+            "title": "Fix the dimension and scale",
+            "detail": "The multiplier of the square root of λ is one.",
+            "math": "d=H=1",
+            "fallback": "The failure budget is one half."
+          },
+          {
+            "title": "Let regularization grow",
+            "detail": "Choose the regularizer separately for each budget.",
+            "math": "\\lambda=K",
+            "fallback": "This still meets the lower bound on λ for K at least two."
+          },
+          {
+            "title": "Discard a nonnegative term",
+            "detail": "The concentration term in the radius is nonnegative.",
+            "math": "\\beta\\ge 2+\\sqrt K",
+            "fallback": "No estimate of N is needed."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.UniformLoss.growing_regularizer"
+      ],
+      "source_theorems": [
+        {
+          "label": "No uniform logarithmic rate over λ",
+          "pages": "printed 196 / PDF 208",
+          "pdf_page": 208,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=208",
+          "math": "\\begin{gathered}\\lambda=K,\\quad d=H=1\\\\C(\\log K)^q<\\beta\\quad(K\\ge K_0)\\end{gathered}",
+          "fallback": "For each C and q the radius with regularizer K eventually exceeds C times log K raised to q, simultaneously for every size N at least one.",
+          "plain": "For each C and q the radius with regularizer K eventually exceeds C times log K raised to q, simultaneously for every size N at least one.",
+          "relationship": "Compare the log power to the bias term and retain the additive two.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the numerical radius from A.17. Set dimension and H equal to one and take failure probability one half. Let λ equal the natural budget K. The positive size N can vary with K.",
+            "assumptions": "Dimension and scale one, failure budget one half and regularizer equal to K.",
+            "parameters": "Any positive C, natural q and N at least one.",
+            "guarantee": "For each C and q the radius with regularizer K eventually exceeds C times log K raised to q, simultaneously for every size N at least one.",
+            "evaluation": "For every positive multiplier and every fixed natural log power, show eventual strict dominance uniformly over all N at least one."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Growing regularizer",
+            "boundary": "This is an obstruction for the given radius under a growing regularizer."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Compare with a constant allowance",
+        "intro": "Take q equal to zero and a constant allowance of ten.",
+        "steps": [
+          {
+            "title": "Choose a budget",
+            "detail": "One hundred episodes give a regularizer of one hundred.",
+            "math": "K=\\lambda=100",
+            "fallback": "The square root is ten."
+          },
+          {
+            "title": "Bound the radius below",
+            "detail": "The approximation allowance contributes another two.",
+            "math": "\\beta\\ge12",
+            "fallback": "This bound is valid even with a single center."
+          },
+          {
+            "title": "Increase the budget",
+            "detail": "The same lower bound holds at every larger budget.",
+            "math": "K\\ge100\\ \\Longrightarrow\\ \\beta>10",
+            "fallback": "No larger constant works forever either."
+          }
+        ],
+        "takeaway": "The formal statement also covers every fixed positive power of the logarithm.",
+        "boundary": "A constant or logarithmic bound on regularization changes this conclusion. The previous page retains λ for that reason."
+      },
+      "proof_bridge": {
+        "title": "Obtain a uniform threshold",
+        "summary": "Use the classical comparison between logarithms and positive powers at infinity.",
+        "steps": [
+          {
+            "title": "Compare growth rates",
+            "detail": "A fixed log power grows more slowly than a square root.",
+            "math": "(\\log x)^q=o(\\sqrt x)",
+            "fallback": "The exponent q is fixed before taking the limit."
+          },
+          {
+            "title": "Choose the tolerance",
+            "detail": "Apply the limit at reciprocal multiplier and restrict to natural budgets.",
+            "math": "C(\\log K)^q\\le\\sqrt K",
+            "fallback": "This step selects a threshold using only C and q."
+          },
+          {
+            "title": "Use the additive two",
+            "detail": "The extra positive allowance gives strict inequality.",
+            "math": "C(\\log K)^q<\\beta",
+            "fallback": "The result holds for all allowed N at every sufficiently large K."
+          }
+        ],
+        "boundary": "This rules out an interpretation uniform over arbitrary choices of λ. It does not contradict the finite-sample statement or the order estimate when λ is fixed."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Regularization and budget in A.17",
+          "pages": "printed p. 195 / PDF p. 207",
+          "pdf_page": 207,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=207"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Optimistic parameter bounds in A.15",
+          "pages": "printed p. 193 / PDF p. 205",
+          "pdf_page": 205,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=205"
+        }
+      ]
+    },
+    {
+      "slug": "rl-finite-loss",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section A.6.2, Lemma A.18 for finite loss classes",
+        "pages": "printed p. 197 / PDF p. 209",
+        "pdf_page": 209,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=209"
+      },
+      "notation": [
+        {
+          "term": "G",
+          "meaning": "Nonempty finite hypothesis set of size M."
+        },
+        {
+          "term": "f_g",
+          "meaning": "Loss associated with g, taking values in [−B,B]."
+        },
+        {
+          "term": "D",
+          "meaning": "Sample indexed by the first m natural numbers."
+        },
+        {
+          "term": "Δ_g",
+          "meaning": "Absolute empirical mean error of f_g."
+        }
+      ],
+      "algorithm": {
+        "title": "Use a single sample for all hypotheses",
+        "kind": "Finite losses",
+        "steps": [
+          {
+            "title": "Center each observation",
+            "detail": "Subtract the expectation under the one-observation law.",
+            "math": "X_i=f_g(D_i)-\\mathbb E_\\nu f_g",
+            "fallback": "The coordinate variables are independent for fixed g."
+          },
+          {
+            "title": "Use the full width",
+            "detail": "The interval from minus B to B has width 2B.",
+            "math": "(2B)^2/4=B^2",
+            "fallback": "The sum has variance proxy m times B squared."
+          },
+          {
+            "title": "Allocate the budget",
+            "detail": "Each hypothesis receives the same share.",
+            "math": "p=\\delta/M",
+            "fallback": "Two-sided concentration contributes a factor two inside the logarithm."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.UniformLoss.sum_scale",
+        "BanditRLProof.RL.UniformLoss.single_loss",
+        "BanditRLProof.RL.UniformLoss.finite_class"
+      ],
+      "source_theorems": [
+        {
+          "label": "The sum and average radii agree",
+          "pages": "printed 197 / PDF 209",
+          "pdf_page": 209,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=209",
+          "math": "\\begin{gathered}V=mB^2,\\quad b=B\\sqrt{2\\log(2/p)/m}\\\\\\sqrt{2V\\log(2/p)}=mb\\end{gathered}",
+          "fallback": "The sum proxy is positive and the sum radius is m times the target average radius.",
+          "plain": "The sum proxy is positive and the sum radius is m times the target average radius.",
+          "relationship": "Evaluate the proxy on the signed interval and compare squares of nonnegative expressions.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let the observation space be any measurable space with probability law ν. Take m independent observations with law ν and a nonempty finite family of real measurable functions, each bounded in absolute value by B.",
+            "assumptions": "Positive sample count and positive bound.",
+            "parameters": "0 < p ≤ 1.",
+            "guarantee": "The sum proxy is positive and the sum radius is m times the target average radius.",
+            "evaluation": "Exhibit a measurable event of probability at least 1−δ controlling the supremum of the absolute differences between sample means and population means."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Proof step",
+            "boundary": "The zero bound is handled separately in the next step."
+          }
+        },
+        {
+          "label": "A single bounded empirical mean",
+          "pages": "printed 197 / PDF 209",
+          "pdf_page": 209,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=209",
+          "math": "\\Pr(\\Delta_g>b)\\le p",
+          "fallback": "For a fixed measurable loss bounded by B in absolute value the empirical deviation exceeds the stated radius with probability at most p.",
+          "plain": "For a fixed measurable loss bounded by B in absolute value the empirical deviation exceeds the stated radius with probability at most p.",
+          "relationship": "Use independence of centered coordinate evaluations and transfer the one-observation mean to each coordinate.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let the observation space be any measurable space with probability law ν. Take m independent observations with law ν and a nonempty finite family of real measurable functions, each bounded in absolute value by B.",
+            "assumptions": "A measurable loss on a probability space and m independent samples.",
+            "parameters": "Positive m, B ≥ 0 and 0 < p ≤ 1.",
+            "guarantee": "For a fixed measurable loss bounded by B in absolute value the empirical deviation exceeds the stated radius with probability at most p.",
+            "evaluation": "Exhibit a measurable event of probability at least 1−δ controlling the supremum of the absolute differences between sample means and population means."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Proof step",
+            "boundary": "When B is zero the success event is the whole sample space."
+          }
+        },
+        {
+          "label": "Lemma A.18 for finite classes",
+          "pages": "printed 197 / PDF 209",
+          "pdf_page": 209,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=209",
+          "math": "\\begin{gathered}\\sup_{g\\in G}\\Delta_g\\\\{}\\le B\\sqrt{2\\log(2M/\\delta)/m}\\end{gathered}",
+          "fallback": "With probability at least 1−δ the largest absolute empirical mean error is at most B√(2 log(2M/δ)/m).",
+          "plain": "With probability at least 1−δ the largest absolute empirical mean error is at most B√(2 log(2M/δ)/m).",
+          "relationship": "Take a union bound over losses at failure probability δ/M and then take their supremum.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Let the observation space be any measurable space with probability law ν. Take m independent observations with law ν and a nonempty finite family of real measurable functions, each bounded in absolute value by B.",
+            "assumptions": "Finite nonempty loss class, each member measurable and bounded in absolute value by B on the observation space. The sample is independent with a shared probability law.",
+            "parameters": "Positive sample count m, B ≥ 0 and 0 < δ < 1.",
+            "guarantee": "With probability at least 1−δ the largest absolute empirical mean error is at most B√(2 log(2M/δ)/m).",
+            "evaluation": "Exhibit a measurable event of probability at least 1−δ controlling the supremum of the absolute differences between sample means and population means."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Finite class",
+            "boundary": "The output supplies a measurable event on the finite product law. The observation type may encode a state, action and next state."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two losses and four observations",
+        "intro": "Let the losses be one on a matched binary outcome and minus one on the other outcome. Take four observations and a failure budget of one quarter.",
+        "steps": [
+          {
+            "title": "Count the hypotheses",
+            "detail": "Either binary outcome can be the match.",
+            "math": "M=2,\\quad B=1",
+            "fallback": "The two losses use the same sample."
+          },
+          {
+            "title": "Budget for both tails",
+            "detail": "Each hypothesis gets one eighth.",
+            "math": "2/p=16",
+            "fallback": "The logarithm has argument sixteen."
+          },
+          {
+            "title": "Compute the radius",
+            "detail": "Insert the sample size four.",
+            "math": "b=\\sqrt{2\\log(16)/4}",
+            "fallback": "The event covers both match rules."
+          }
+        ],
+        "takeaway": "No independence between the two losses is needed. Independence is used across sample coordinates.",
+        "boundary": "When B is zero every loss vanishes pointwise. The bound holds with zero radius and no positive-variance calculation."
+      },
+      "proof_bridge": {
+        "title": "From a sum to the largest deviation",
+        "summary": "Each coordinate projection preserves the one-observation law. This identifies the centering constant used on the product space.",
+        "steps": [
+          {
+            "title": "Normalize the centered sum",
+            "detail": "The sum of the centered observations equals m times the signed mean error.",
+            "math": "\\left|\\sum_i X_i\\right|=m\\Delta_g",
+            "fallback": "The sample size is positive."
+          },
+          {
+            "title": "Divide the sum radius",
+            "detail": "With positive B divide the two-sided sum radius by m.",
+            "math": "b=B\\sqrt{2\\log(2/p)/m}",
+            "fallback": "The mean error exceeds this value with probability at most p."
+          },
+          {
+            "title": "Intersect",
+            "detail": "Sum the failure probabilities and take the supremum over the nonempty class.",
+            "math": "\\Pr(\\sup_g\\Delta_g\\le b)\\ge1-\\delta",
+            "fallback": "The intersection works for every member of the finite family."
+          }
+        ],
+        "boundary": "The event is on the law of m independent draws. A high-probability estimate along an adaptive trajectory needs an argument appropriate to that observation model."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The uniform net bound for a different data model",
+          "pages": "printed p. 195 / PDF p. 207",
+          "pdf_page": 207,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=207"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Extending a net of losses in the proof of A.19",
+          "pages": "printed p. 198 / PDF p. 210",
+          "pdf_page": 210,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=210"
+        }
+      ]
+    },
+    {
+      "slug": "rl-q-failure",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section A.6.2, counterexample to the Q-loss formula of Lemma A.19(1)",
+        "pages": "printed p. 197 / PDF p. 209",
+        "pdf_page": 209,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=209"
+      },
+      "notation": [
+        {
+          "term": "W",
+          "meaning": "Weight budget 1/1000."
+        },
+        {
+          "term": "δ",
+          "meaning": "Failure probability 99/100."
+        },
+        {
+          "term": "ℓ",
+          "meaning": "Signed one-step Q residual."
+        },
+        {
+          "term": "b",
+          "meaning": "Proposed radius at these parameters."
+        }
+      ],
+      "algorithm": {
+        "title": "Make all admissible weight pairs give the same loss",
+        "kind": "Q-loss counterexample",
+        "steps": [
+          {
+            "title": "Choose zero features",
+            "detail": "The feature norm and the absolute linear value are zero for every weight.",
+            "math": "\\phi(s,a)=0,\\quad Q_u(s,a)=0",
+            "fallback": "The two zero weights lie in the prescribed ball."
+          },
+          {
+            "title": "Keep the reward",
+            "detail": "Use a deterministic function of the observed state.",
+            "math": "r(0)=0,\\quad r(1)=1",
+            "fallback": "The terminal state is fixed."
+          },
+          {
+            "title": "Evaluate the residual",
+            "detail": "The single next action realizes its maximum at zero.",
+            "math": "\\ell=0-r-0=-r",
+            "fallback": "The distribution of the residual still has two values."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.UniformLoss.small_radius",
+        "BanditRLProof.RL.UniformLoss.q_failure"
+      ],
+      "source_theorems": [
+        {
+          "label": "The proposed radius is below one half",
+          "pages": "printed 197 / PDF 209",
+          "pdf_page": 209,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=209",
+          "math": "\\begin{gathered}T=2\\log(251/250)+\\log(100/99)\\\\3\\sqrt T<1/2\\end{gathered}",
+          "fallback": "At the stated parameters the proposed numerical radius is strictly smaller than one half.",
+          "plain": "At the stated parameters the proposed numerical radius is strictly smaller than one half.",
+          "relationship": "Use the tangent upper bound on each logarithm and compare with one thirty-sixth.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use two states, a single action and a single real feature equal to zero. The current state is a fair binary draw and the next state is fixed. The reward equals the current binary value. Take d, H and m equal to one.",
+            "assumptions": "The specific positive logarithm arguments in the displayed formula.",
+            "parameters": "W = 1/1000, δ = 99/100 and d = H = m = 1.",
+            "guarantee": "At the stated parameters the proposed numerical radius is strictly smaller than one half.",
+            "evaluation": "Verify all value, weight, feature and reward conditions for a concrete example. Compare its exact deviation with the proposed radius and compute the probability of the uniform success event."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Proof step",
+            "boundary": "The comparison is exact over the reals."
+          }
+        },
+        {
+          "label": "A.19(1) fails for zero features",
+          "pages": "printed 197 / PDF 209",
+          "pdf_page": 209,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=209",
+          "math": "\\begin{gathered}\\mathbb E_\\nu\\ell=-1/2,\\quad b<1/2\\\\\\Pr(\\forall u,v,\\ \\Delta_{u,v}\\le b)=0\\end{gathered}",
+          "fallback": "The two-point distribution satisfies the assumptions and gives probability zero for uniform success over admissible weight pairs.",
+          "plain": "The two-point distribution satisfies the assumptions and gives probability zero for uniform success over admissible weight pairs.",
+          "relationship": "The absolute error for the two zero weights is one half for every sample, larger than the proposed radius.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use two states, a single action and a single real feature equal to zero. The current state is a fair binary draw and the next state is fixed. The reward equals the current binary value. Take d, H and m equal to one.",
+            "assumptions": "One-dimensional zero feature, one action, equiprobable current states, fixed next state and reward equal to the current binary value.",
+            "parameters": "One draw, H = 1, W = 1/1000 and failure budget 99/100.",
+            "guarantee": "The two-point distribution satisfies the assumptions and gives probability zero for uniform success over admissible weight pairs.",
+            "evaluation": "Verify all value, weight, feature and reward conditions for a concrete example. Compare its exact deviation with the proposed radius and compute the probability of the uniform success event."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Q-loss counterexample",
+            "boundary": "The supremum over actions is attained since the action is unique. The value bound holds for all weights."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Both possible observations fail",
+        "intro": "With one draw the empirical mean is the residual itself. The next state is zero in both cases.",
+        "steps": [
+          {
+            "title": "Find the population mean",
+            "detail": "Average the two residual values.",
+            "math": "(0+(-1))/2=-1/2",
+            "fallback": "The two current states have equal probability."
+          },
+          {
+            "title": "Observe state zero",
+            "detail": "The empirical loss vanishes.",
+            "math": "|0-(-1/2)|=1/2",
+            "fallback": "The absolute error is one half."
+          },
+          {
+            "title": "Observe state one",
+            "detail": "The empirical loss equals minus one.",
+            "math": "|-1-(-1/2)|=1/2",
+            "fallback": "The absolute error is again one half."
+          }
+        ],
+        "takeaway": "The zero pair alone witnesses failure on every possible draw when the radius is below one half.",
+        "boundary": "The requested success probability is only one hundredth. Even this small positive probability cannot be reached by an event of probability zero."
+      },
+      "proof_bridge": {
+        "title": "Prove a strict inequality without decimal rounding",
+        "summary": "Insert W and δ into the formula for one feature and one sample. Write T for the expression inside the square root.",
+        "steps": [
+          {
+            "title": "Evaluate the arguments",
+            "detail": "Both arguments of the logarithms are positive.",
+            "math": "T=2\\log(1.004)+\\log(100/99)",
+            "fallback": "The decimal 1.004 represents the exact rational 251/250."
+          },
+          {
+            "title": "Bound the logarithms",
+            "detail": "Apply log x at most x minus one twice.",
+            "math": "T\\le 2/250+1/99<1/36",
+            "fallback": "Consequently three times the square root is strictly below one half."
+          },
+          {
+            "title": "Check the event",
+            "detail": "A uniform event must cover the zero weight pair.",
+            "math": "\\Pr(\\text{success})=0<1/100",
+            "fallback": "The proposed probability guarantee fails."
+          }
+        ],
+        "boundary": "This is a counterexample to a specific nonasymptotic constant and logarithm. Bounds with different terms or constants must be assessed separately."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The net argument for Q-losses",
+          "pages": "printed p. 198 / PDF p. 210",
+          "pdf_page": 210,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=210"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The finite-class estimate of A.18",
+          "pages": "printed p. 197 / PDF p. 209",
+          "pdf_page": 209,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=209"
+        }
+      ]
     }
   ]
 }
