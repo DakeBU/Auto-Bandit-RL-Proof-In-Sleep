@@ -948,6 +948,21 @@ class BookRegistryTests(unittest.TestCase):
                 self.assertEqual([chapter], nodes[key]["chapters"])
                 self.assertEqual(["online-learning"], nodes[key]["books"])
 
+    def test_linear_tree_and_backup_have_distinct_owners(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ('rl-linear-tree', ('BanditRLProof.LinearTree.decay_pos', 'BanditRLProof.LinearTree.decay_step', 'BanditRLProof.LinearTree.fresh_carry', 'BanditRLProof.LinearTree.fresh_bound', 'BanditRLProof.LinearTree.competitor_abs', 'BanditRLProof.LinearTree.competitor_upper', 'BanditRLProof.LinearTree.special_score', 'BanditRLProof.LinearTree.greedy_margins', 'BanditRLProof.LinearTree.test_separated', 'BanditRLProof.LinearTree.score_failure', 'BanditRLProof.LinearTree.decay', 'BanditRLProof.LinearTree.separated', 'BanditRLProof.LinearTree.carryVec', 'BanditRLProof.LinearTree.treeFeature', 'BanditRLProof.LinearTree.treeScore', 'BanditRLProof.LinearTree.testPair')),
+            ('rl-tree-backup', ('BanditRLProof.LinearTree.repeated_score', 'BanditRLProof.LinearTree.repeat_failure', 'BanditRLProof.LinearTree.off_path_upper', 'BanditRLProof.LinearTree.off_gap', 'BanditRLProof.LinearTree.backup_failure', 'BanditRLProof.LinearTree.live_value', 'BanditRLProof.LinearTree.live_next', 'BanditRLProof.LinearTree.live_backup', 'BanditRLProof.LinearTree.treeNext', 'BanditRLProof.LinearTree.treeMean', 'BanditRLProof.LinearTree.treeBackup', 'BanditRLProof.LinearTree.live')),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:" + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
     def test_sleeping_kt_and_policy_comparisons_have_distinct_owners(self):
         registry = self.registry(verified=True)
         nodes = membership_index(registry)

@@ -33062,6 +33062,564 @@
           "url": "https://arxiv.org/pdf/1912.13213v10#page=127"
         }
       ]
+    },
+    {
+      "slug": "rl-linear-tree",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Appendix B, Lemmas B.2 and B.3, including the scope of the greedy claim",
+        "pages": "printed p. 203 / PDF p. 215",
+        "pdf_page": 215,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=215"
+      },
+      "notation": [
+        {
+          "term": "k",
+          "meaning": "The distinguished action."
+        },
+        {
+          "term": "s",
+          "meaning": "List of h earlier actions stored with the newest first."
+        },
+        {
+          "term": "b",
+          "meaning": "Bias at depth h, equal to the h-th power of three times the radius."
+        },
+        {
+          "term": "q",
+          "meaning": "Candidate score from pairing the feature with the direction of k."
+        }
+      ],
+      "algorithm": {
+        "title": "Compute the next feature",
+        "kind": "A linear score on a trajectory tree",
+        "steps": [
+          {
+            "title": "Begin at the root",
+            "detail": "The bias is one and the previous feature is zero.",
+            "math": "\\phi(\\emptyset,a)=v_a",
+            "fallback": "The first feature is a unit vector."
+          },
+          {
+            "title": "Check for a repeat",
+            "detail": "Repeated actions have the zero feature.",
+            "math": "a\\in s\\implies\\phi(s,a)=0",
+            "fallback": "This rule also applies to k."
+          },
+          {
+            "title": "Use a fresh direction",
+            "detail": "Project the previous feature onto the new direction and add the bias.",
+            "math": "\\phi(s,a)=(v_a^\\top C(s)+b_h)v_a",
+            "fallback": "C(s) is the feature accumulated on the earlier path."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.LinearTree.fresh_carry",
+        "BanditRLProof.LinearTree.fresh_bound",
+        "BanditRLProof.LinearTree.competitor_upper",
+        "BanditRLProof.LinearTree.greedy_margins",
+        "BanditRLProof.LinearTree.test_separated",
+        "BanditRLProof.LinearTree.score_failure"
+      ],
+      "source_theorems": [
+        {
+          "label": "Bound the last projection",
+          "pages": "printed 203 / PDF 215",
+          "pdf_page": 215,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=215",
+          "math": "|v_b^\\top C(s)|\\le b_h/2",
+          "fallback": "The testing action only needs to differ from the latest action if one is present.",
+          "plain": "The testing action only needs to differ from the latest action if one is present.",
+          "relationship": "In the recursive step the newly appended action is fresh or its feature vanishes.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite-dimensional family of unit vectors with absolute cross correlations bounded by a positive radius at most one sixth. A nonterminal state is a list of distinct actions. The candidate pairs the feature with the distinguished vector.",
+            "assumptions": "Separated directions and a different head action.",
+            "parameters": "All lists, including empty.",
+            "guarantee": "The testing action only needs to differ from the latest action if one is present.",
+            "evaluation": "Evaluate the candidate on every specified list, including lists unreachable from the root."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "Earlier occurrences of the testing action are allowed."
+          }
+        },
+        {
+          "label": "Recover Lemma B.2",
+          "pages": "printed 203 / PDF 215",
+          "pdf_page": 215,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=215",
+          "math": "|v_b^\\top\\phi(s,a)|\\le b_{h+1}/2",
+          "fallback": "The inner product with a further unused direction is bounded by half the next bias.",
+          "plain": "The inner product with a further unused direction is bounded by half the next bias.",
+          "relationship": "Apply the projection bound to the extended list.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A finite-dimensional family of unit vectors with absolute cross correlations bounded by a positive radius at most one sixth. A nonterminal state is a list of distinct actions. The candidate pairs the feature with the distinguished vector.",
+            "assumptions": "Separated directions, distinct previous actions, a fresh action and an unused test action.",
+            "parameters": "Every depth below the horizon.",
+            "guarantee": "The inner product with a further unused direction is bounded by half the next bias.",
+            "evaluation": "Evaluate the candidate on every specified list, including lists unreachable from the root."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The history need not exclude k."
+          }
+        },
+        {
+          "label": "Bound competitors everywhere",
+          "pages": "printed 204 / PDF 216",
+          "pdf_page": 216,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=216",
+          "math": "q(s,a)\\le b_h/4",
+          "fallback": "A competitor is worth at most one quarter of the current bias.",
+          "plain": "A competitor is worth at most one quarter of the current bias.",
+          "relationship": "Insert the upper bound on the radius.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A finite-dimensional family of unit vectors with absolute cross correlations bounded by a positive radius at most one sixth. A nonterminal state is a list of distinct actions. The candidate pairs the feature with the distinguished vector.",
+            "assumptions": "Separated directions and a competitor different from k.",
+            "parameters": "All lists.",
+            "guarantee": "A competitor is worth at most one quarter of the current bias.",
+            "evaluation": "Evaluate the candidate on every specified list, including lists unreachable from the root."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The pointwise formulation also handles a singleton action set."
+          }
+        },
+        {
+          "label": "Repair Lemma B.3",
+          "pages": "printed 203 / PDF 215",
+          "pdf_page": 215,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=215",
+          "math": "q(s,a)\\le b_h/4<b_h/2\\le q(s,k)",
+          "fallback": "At a legal history omitting k, the distinguished action strictly dominates each competitor.",
+          "plain": "At a legal history omitting k, the distinguished action strictly dominates each competitor.",
+          "relationship": "Use the special score identity and the competitor bound.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite-dimensional family of unit vectors with absolute cross correlations bounded by a positive radius at most one sixth. A nonterminal state is a list of distinct actions. The candidate pairs the feature with the distinguished vector.",
+            "assumptions": "Separated directions and a distinct-action history without k.",
+            "parameters": "Every depth below the horizon.",
+            "guarantee": "At a legal history omitting k, the distinguished action strictly dominates each competitor.",
+            "evaluation": "Evaluate the candidate on every specified list, including lists unreachable from the root."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The additional history condition is explicit."
+          }
+        },
+        {
+          "label": "Check the two directions",
+          "pages": "printed 201 / PDF 213",
+          "pdf_page": 213,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=213",
+          "math": "v_0^\\top v_1=1/6",
+          "fallback": "Both explicit directions are unit vectors and satisfy the separation requirement.",
+          "plain": "Both explicit directions are unit vectors and satisfy the separation requirement.",
+          "relationship": "Compute the four inner products.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite-dimensional family of unit vectors with absolute cross correlations bounded by a positive radius at most one sixth. A nonterminal state is a list of distinct actions. The candidate pairs the feature with the distinguished vector.",
+            "assumptions": "Explicit radius one sixth.",
+            "parameters": "Two actions in two dimensions.",
+            "guarantee": "Both explicit directions are unit vectors and satisfy the separation requirement.",
+            "evaluation": "Evaluate the candidate on every specified list, including lists unreachable from the root."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "This is a local example without a packing claim."
+          }
+        },
+        {
+          "label": "Refute the unrestricted greedy claim",
+          "pages": "printed 203 / PDF 215",
+          "pdf_page": 215,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=215",
+          "math": "q([0],0)=0<1/9=q([0],1)",
+          "fallback": "A valid one-action history in the stated space defeats both the lower bound and greediness in Lemma B.3.",
+          "plain": "A valid one-action history in the stated space defeats both the lower bound and greediness in Lemma B.3.",
+          "relationship": "Evaluate the repeat and fresh cases with the same directions.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite-dimensional family of unit vectors with absolute cross correlations bounded by a positive radius at most one sixth. A nonterminal state is a list of distinct actions. The candidate pairs the feature with the distinguished vector.",
+            "assumptions": "Two separated directions and distinguished action zero.",
+            "parameters": "Depth one of horizon three.",
+            "guarantee": "A valid one-action history in the stated space defeats both the lower bound and greediness in Lemma B.3.",
+            "evaluation": "Evaluate the candidate on every specified list, including lists unreachable from the root."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Counterexample",
+            "boundary": "The state cannot be reached from the root when zero is distinguished."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Test a state containing the distinguished action",
+        "intro": "Use two actions, dimension two, horizon three and radius one sixth. Take k equal to zero. The one-entry list containing zero has no repetitions.",
+        "steps": [
+          {
+            "title": "Choose the directions",
+            "detail": "Take the first unit vector for action zero.",
+            "math": "v_1=(1,\\sqrt{35})/6",
+            "fallback": "The second direction is unit length and its correlation with the first is one sixth."
+          },
+          {
+            "title": "Try action zero",
+            "detail": "It repeats the action recorded in the history.",
+            "math": "q([0],0)=0<1/4",
+            "fallback": "The lower bound in Lemma B.3 fails."
+          },
+          {
+            "title": "Try the other action",
+            "detail": "The previous feature is the direction of action zero.",
+            "math": "q([0],1)=(1/6+1/2)/6=1/9",
+            "fallback": "The distinguished action is strictly worse."
+          }
+        ],
+        "takeaway": "The full state definition admits this list. Starting at the root with action zero distinguished would instead terminate immediately after that action.",
+        "boundary": "This explicit example uses the local vector assumptions. The general failure of the positive lower bound for every history containing k is shown in the backup chapter."
+      },
+      "proof_bridge": {
+        "title": "Follow two different correlations",
+        "summary": "At a positive depth the scalar multiplying the new unit vector lies between half and three halves of the current bias.",
+        "steps": [
+          {
+            "title": "Test an unused direction",
+            "detail": "The previous correlation is small when the next action is fresh.",
+            "math": "|v_a^\\top C(s)|\\le b_h/2",
+            "fallback": "A repeat has zero feature and needs no such estimate."
+          },
+          {
+            "title": "Compare a different action",
+            "detail": "Multiplication by the cross correlation introduces a factor of the radius.",
+            "math": "3\\rho b_h/2=b_{h+1}/2",
+            "fallback": "The radius bound makes this at most one quarter of the current bias."
+          },
+          {
+            "title": "Use a unit self-pairing",
+            "detail": "If k has not appeared, its feature uses the new-direction rule.",
+            "math": "q(s,k)\\ge b_h/2",
+            "fallback": "The resulting inequality is strict against each competitor."
+          }
+        ],
+        "boundary": "The lower bound and the greedy conclusion are repaired on histories without k. Neither statement extends to all listed histories."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Unit directions and separation",
+          "pages": "printed p. 201 / PDF p. 213",
+          "pdf_page": 213,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=213"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "State space and recursive features",
+          "pages": "printed p. 202 / PDF p. 214",
+          "pdf_page": 214,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=214"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The competing-action calculation",
+          "pages": "printed p. 204 / PDF p. 216",
+          "pdf_page": 216,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=216"
+        }
+      ]
+    },
+    {
+      "slug": "rl-tree-backup",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Appendix B, Lemma B.4 and the role of reachability in Lemma B.3",
+        "pages": "printed p. 204 / PDF p. 216",
+        "pdf_page": 216,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=216"
+      },
+      "notation": [
+        {
+          "term": "k",
+          "meaning": "Distinguished action in the current instance."
+        },
+        {
+          "term": "q",
+          "meaning": "Proposed linear score."
+        },
+        {
+          "term": "B",
+          "meaning": "Mean reward plus the maximum next score, with zero continuation on the last round."
+        },
+        {
+          "term": "s",
+          "meaning": "The list of earlier actions, newest first. The terminal state has no list."
+        }
+      ],
+      "algorithm": {
+        "title": "Evaluate one backup",
+        "kind": "Which tree states satisfy the backup?",
+        "steps": [
+          {
+            "title": "Check the date",
+            "detail": "At the final decision the mean equals the candidate.",
+            "math": "h+1=H\\implies B=q",
+            "fallback": "There is no continuation value."
+          },
+          {
+            "title": "Check the transition",
+            "detail": "A repeat or the distinguished action leads to the terminal state.",
+            "math": "a\\in s\\ \\text{or}\\ a=k",
+            "fallback": "The terminal score is zero."
+          },
+          {
+            "title": "Evaluate a fresh action",
+            "detail": "Move to the extended history and pay the negative next bias.",
+            "math": "B=-b_{h+1}+\\max_j q(a::s,j)",
+            "fallback": "The next maximum must compensate for the bias."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.LinearTree.repeat_failure",
+        "BanditRLProof.LinearTree.off_gap",
+        "BanditRLProof.LinearTree.backup_failure",
+        "BanditRLProof.LinearTree.live_value",
+        "BanditRLProof.LinearTree.live_next",
+        "BanditRLProof.LinearTree.live_backup"
+      ],
+      "source_theorems": [
+        {
+          "label": "Test the lower bound everywhere",
+          "pages": "printed 203 / PDF 215",
+          "pdf_page": 215,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=215",
+          "math": "q(s,k)=0<b_h/2",
+          "fallback": "The positive lower bound fails at every listed history containing k.",
+          "plain": "The positive lower bound fails at every listed history containing k.",
+          "relationship": "Combine the zero score with strict positivity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite action set with separated unit directions. The mean reward may be negative. A repeat or the distinguished action terminates the trajectory. At the final decision the continuation value is zero.",
+            "assumptions": "Legal list below the horizon containing k and separated directions.",
+            "parameters": "All such histories.",
+            "guarantee": "The positive lower bound fails at every listed history containing k.",
+            "evaluation": "Compare the candidate to one deterministic backup using the stated mean reward."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Counterexample",
+            "boundary": "The history may be unreachable in this instance."
+          }
+        },
+        {
+          "label": "Disprove the all-state backup",
+          "pages": "printed 204 / PDF 216",
+          "pdf_page": 216,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=216",
+          "math": "B\\le-3b_{h+1}/4<q(s,a)",
+          "fallback": "A fresh action at a listed history containing k gives a strict Bellman discrepancy before the last decision.",
+          "plain": "A fresh action at a listed history containing k gives a strict Bellman discrepancy before the last decision.",
+          "relationship": "Compare the next maximum to the lower bound on the current score.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite action set with separated unit directions. The mean reward may be negative. A repeat or the distinguished action terminates the trajectory. At the final decision the continuation value is zero.",
+            "assumptions": "Separated directions, finite actions and a legal history containing k.",
+            "parameters": "Every fresh action before the last decision.",
+            "guarantee": "A fresh action at a listed history containing k gives a strict Bellman discrepancy before the last decision.",
+            "evaluation": "Compare the candidate to one deterministic backup using the stated mean reward."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Counterexample",
+            "boundary": "The special case of a one-entry history applies with at least two actions and three decisions."
+          }
+        },
+        {
+          "label": "Check the two-action instance",
+          "pages": "printed 204 / PDF 216",
+          "pdf_page": 216,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=216",
+          "math": "B=-1/4,\\quad q=1/9",
+          "fallback": "At depth one action one is fresh, yet the successor offers only repeats.",
+          "plain": "At depth one action one is fresh, yet the successor offers only repeats.",
+          "relationship": "Compute the successor maximum as zero.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite action set with separated unit directions. The mean reward may be negative. A repeat or the distinguished action terminates the trajectory. At the final decision the continuation value is zero.",
+            "assumptions": "The explicit separated pair and distinguished action zero.",
+            "parameters": "Horizon three at the listed history containing zero.",
+            "guarantee": "At depth one action one is fresh, yet the successor offers only repeats.",
+            "evaluation": "Compare the candidate to one deterministic backup using the stated mean reward."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Counterexample",
+            "boundary": "The local example does not establish an exponential packing."
+          }
+        },
+        {
+          "label": "Find the greedy score",
+          "pages": "printed 203 / PDF 215",
+          "pdf_page": 215,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=215",
+          "math": "\\max_a q(s,a)=q(s,k)",
+          "fallback": "On the restricted domain the distinguished action attains the upper envelope.",
+          "plain": "On the restricted domain the distinguished action attains the upper envelope.",
+          "relationship": "Apply the corrected margins and check the terminal state separately.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite action set with separated unit directions. The mean reward may be negative. A repeat or the distinguished action terminates the trajectory. At the final decision the continuation value is zero.",
+            "assumptions": "Separated directions and finite actions.",
+            "parameters": "A terminal state or a legal history omitting k.",
+            "guarantee": "On the restricted domain the distinguished action attains the upper envelope.",
+            "evaluation": "Compare the candidate to one deterministic backup using the stated mean reward."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "Terminal actions can tie."
+          }
+        },
+        {
+          "label": "Stay in the domain",
+          "pages": "printed 202 / PDF 214",
+          "pdf_page": 214,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=214",
+          "math": "s\\in L_h\\implies s^\\prime\\in L_{h+1}",
+          "fallback": "The next state remains terminal or a legal history omitting k.",
+          "plain": "The next state remains terminal or a legal history omitting k.",
+          "relationship": "An action can extend the list only if fresh and different from k.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite action set with separated unit directions. The mean reward may be negative. A repeat or the distinguished action terminates the trajectory. At the final decision the continuation value is zero.",
+            "assumptions": "Current state in the restricted domain.",
+            "parameters": "Any action and stage.",
+            "guarantee": "The next state remains terminal or a legal history omitting k.",
+            "evaluation": "Compare the candidate to one deterministic backup using the stated mean reward."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "No geometric assumption enters this transition fact."
+          }
+        },
+        {
+          "label": "Repair the one-step equation",
+          "pages": "printed 204 / PDF 216",
+          "pdf_page": 216,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=216",
+          "math": "q(s,a)=B(s,a)",
+          "fallback": "On the restricted state domain, the candidate satisfies the Bellman backup and k attains the maximum.",
+          "plain": "On the restricted state domain, the candidate satisfies the Bellman backup and k attains the maximum.",
+          "relationship": "Use the greedy score at the successor to cancel the bias.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite action set with separated unit directions. The mean reward may be negative. A repeat or the distinguished action terminates the trajectory. At the final decision the continuation value is zero.",
+            "assumptions": "Separated directions, finite actions and a live state at the specified depth.",
+            "parameters": "Any action before the horizon, including the last decision.",
+            "guarantee": "On the restricted state domain, the candidate satisfies the Bellman backup and k attains the maximum.",
+            "evaluation": "Compare the candidate to one deterministic backup using the stated mean reward."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The conclusion includes transition closure. It does not assert equality with a global optimal table on every listed state."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "The backup has the opposite sign",
+        "intro": "Take horizon three, two actions and the two unit directions from the preceding chapter. Let action zero be distinguished. Query the list containing zero at depth one.",
+        "steps": [
+          {
+            "title": "Choose action one",
+            "detail": "This fresh action moves to the list containing both actions.",
+            "math": "q([0],1)=1/9",
+            "fallback": "The listed state satisfies the length and distinctness rules."
+          },
+          {
+            "title": "Look one step ahead",
+            "detail": "Both actions at the successor would be repeats.",
+            "math": "\\max_j q([1,0],j)=0",
+            "fallback": "Each feature at the successor vanishes."
+          },
+          {
+            "title": "Compute the mean and continuation",
+            "detail": "The immediate mean is the negative second bias.",
+            "math": "B=-1/4+0<1/9",
+            "fallback": "The candidate fails the all-state equation."
+          }
+        ],
+        "takeaway": "The two values are exact. The discrepancy occurs before the last layer and outside trajectories reached from the root.",
+        "boundary": "The state containing zero can be reached in another instance where action one is distinguished. Removing it only in the first instance would change the available queries."
+      },
+      "proof_bridge": {
+        "title": "Separate the two domains",
+        "summary": "At a nonterminal history containing k, the proposed score of k vanishes even after another fresh action.",
+        "steps": [
+          {
+            "title": "Bound the next value",
+            "detail": "Each competitor is worth at most a quarter of the next bias.",
+            "math": "B\\le-3b_{h+1}/4",
+            "fallback": "Action k cannot raise this maximum."
+          },
+          {
+            "title": "Compare to the current score",
+            "detail": "The absolute bound for competitors also controls the negative side.",
+            "math": "q(s,a)\\ge-b_{h+1}/2",
+            "fallback": "Positivity of the bias makes the discrepancy strict."
+          },
+          {
+            "title": "Recover the equation on live states",
+            "detail": "If k has not appeared, at the successor its score includes the next bias.",
+            "math": "q(a::s,k)=q(s,a)+b_{h+1}",
+            "fallback": "Subtracting that bias in the reward recovers the current score."
+          }
+        ],
+        "boundary": "This establishes a restricted one-step equation and a greedy maximizer. The lower bounds of Theorem B.1 and Theorem 3.10 remain separate questions."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Features, transitions and mean rewards",
+          "pages": "printed p. 202 / PDF p. 214",
+          "pdf_page": 214,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=214"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Greedy action argument",
+          "pages": "printed p. 203 / PDF p. 215",
+          "pdf_page": 215,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=215"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Generative model proof sketch",
+          "pages": "printed p. 205 / PDF p. 217",
+          "pdf_page": 217,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=217"
+        }
+      ]
     }
   ]
 }

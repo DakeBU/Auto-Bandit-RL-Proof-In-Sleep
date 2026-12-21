@@ -22853,6 +22853,366 @@
         "BanditRL.OnlineEntropy.KLBoundary.ada_bounds",
         "BanditRL.OnlineEntropy.KLBoundary.entropy_range"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.LinearTree.decay_pos",
+      "title": "Check the bias sign",
+      "chapter": "rl-linear-tree",
+      "featured": false,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The bias stays positive at every finite depth.",
+      "math": "b_h>0",
+      "intuition": "Raise a positive number to a natural power.",
+      "why": "The feature recursion makes fresh directions nearly orthogonal to the current feature. This controls competing actions on every legal history. A positive score for the distinguished action requires that it has not occurred yet.",
+      "position": "Check the bias sign",
+      "proof_idea": "Raise a positive number to a natural power.",
+      "lean_notes": "The proof needs only positivity.",
+      "dependencies": [
+        "BanditRLProof.LinearTree.decay"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.LinearTree.decay_step",
+      "title": "Advance the bias",
+      "chapter": "rl-linear-tree",
+      "featured": false,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The bias follows the geometric recursion.",
+      "math": "b_{h+1}=3\\rho b_h",
+      "intuition": "Expand a successor power.",
+      "why": "The feature recursion makes fresh directions nearly orthogonal to the current feature. This controls competing actions on every legal history. A positive score for the distinguished action requires that it has not occurred yet.",
+      "position": "Advance the bias",
+      "proof_idea": "Expand a successor power.",
+      "lean_notes": "The indexing starts at zero.",
+      "dependencies": [
+        "BanditRLProof.LinearTree.decay"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.LinearTree.fresh_carry",
+      "title": "Bound the last projection",
+      "chapter": "rl-linear-tree",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The testing action only needs to differ from the latest action if one is present.",
+      "math": "|v_b^\\top C(s)|\\le b_h/2",
+      "intuition": "In the recursive step the newly appended action is fresh or its feature vanishes.",
+      "why": "The feature recursion makes fresh directions nearly orthogonal to the current feature. This controls competing actions on every legal history. A positive score for the distinguished action requires that it has not occurred yet.",
+      "position": "Bound the last projection",
+      "proof_idea": "In the recursive step the newly appended action is fresh or its feature vanishes.",
+      "lean_notes": "Earlier occurrences of the testing action are allowed.",
+      "dependencies": [
+        "BanditRLProof.LinearTree.separated",
+        "BanditRLProof.LinearTree.carryVec",
+        "BanditRLProof.LinearTree.decay_pos",
+        "BanditRLProof.LinearTree.decay_step"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.LinearTree.fresh_bound",
+      "title": "Recover Lemma B.2",
+      "chapter": "rl-linear-tree",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "closest-source",
+      "plain": "The inner product with a further unused direction is bounded by half the next bias.",
+      "math": "|v_b^\\top\\phi(s,a)|\\le b_{h+1}/2",
+      "intuition": "Apply the projection bound to the extended list.",
+      "why": "The feature recursion makes fresh directions nearly orthogonal to the current feature. This controls competing actions on every legal history. A positive score for the distinguished action requires that it has not occurred yet.",
+      "position": "Recover Lemma B.2",
+      "proof_idea": "Apply the projection bound to the extended list.",
+      "lean_notes": "The history need not exclude k.",
+      "dependencies": [
+        "BanditRLProof.LinearTree.fresh_carry",
+        "BanditRLProof.LinearTree.treeFeature"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.LinearTree.competitor_abs",
+      "title": "Control the absolute score",
+      "chapter": "rl-linear-tree",
+      "featured": false,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "Every competitor has a bounded absolute score even if k is in the list.",
+      "math": "|q(s,a)|\\le b_{h+1}/2",
+      "intuition": "Use distinctness of the testing and final actions.",
+      "why": "The feature recursion makes fresh directions nearly orthogonal to the current feature. This controls competing actions on every legal history. A positive score for the distinguished action requires that it has not occurred yet.",
+      "position": "Control the absolute score",
+      "proof_idea": "Use distinctness of the testing and final actions.",
+      "lean_notes": "The absolute version also gives a lower bound.",
+      "dependencies": [
+        "BanditRLProof.LinearTree.fresh_carry",
+        "BanditRLProof.LinearTree.treeScore"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.LinearTree.competitor_upper",
+      "title": "Bound competitors everywhere",
+      "chapter": "rl-linear-tree",
+      "featured": true,
+      "teaching_order": 6,
+      "source_match": "closest-source",
+      "plain": "A competitor is worth at most one quarter of the current bias.",
+      "math": "q(s,a)\\le b_h/4",
+      "intuition": "Insert the upper bound on the radius.",
+      "why": "The feature recursion makes fresh directions nearly orthogonal to the current feature. This controls competing actions on every legal history. A positive score for the distinguished action requires that it has not occurred yet.",
+      "position": "Bound competitors everywhere",
+      "proof_idea": "Insert the upper bound on the radius.",
+      "lean_notes": "The pointwise formulation also handles a singleton action set.",
+      "dependencies": [
+        "BanditRLProof.LinearTree.competitor_abs",
+        "BanditRLProof.LinearTree.decay_step",
+        "BanditRLProof.LinearTree.decay_pos"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.LinearTree.special_score",
+      "title": "Compute the distinguished score",
+      "chapter": "rl-linear-tree",
+      "featured": false,
+      "teaching_order": 7,
+      "source_match": "consumer",
+      "plain": "The self-pairing removes the vector factor when the action is fresh.",
+      "math": "q(s,k)=v_k^\\top C(s)+b_h",
+      "intuition": "Apply the unit-length identity.",
+      "why": "The feature recursion makes fresh directions nearly orthogonal to the current feature. This controls competing actions on every legal history. A positive score for the distinguished action requires that it has not occurred yet.",
+      "position": "Compute the distinguished score",
+      "proof_idea": "Apply the unit-length identity.",
+      "lean_notes": "The formula is not used for a repeat.",
+      "dependencies": [
+        "BanditRLProof.LinearTree.carryVec",
+        "BanditRLProof.LinearTree.treeScore",
+        "BanditRLProof.LinearTree.separated"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.LinearTree.greedy_margins",
+      "title": "Repair Lemma B.3",
+      "chapter": "rl-linear-tree",
+      "featured": true,
+      "teaching_order": 8,
+      "source_match": "consumer",
+      "plain": "At a legal history omitting k, the distinguished action strictly dominates each competitor.",
+      "math": "q(s,a)\\le b_h/4<b_h/2\\le q(s,k)",
+      "intuition": "Use the special score identity and the competitor bound.",
+      "why": "The feature recursion makes fresh directions nearly orthogonal to the current feature. This controls competing actions on every legal history. A positive score for the distinguished action requires that it has not occurred yet.",
+      "position": "Repair Lemma B.3",
+      "proof_idea": "Use the special score identity and the competitor bound.",
+      "lean_notes": "The additional history condition is explicit.",
+      "dependencies": [
+        "BanditRLProof.LinearTree.special_score",
+        "BanditRLProof.LinearTree.fresh_carry",
+        "BanditRLProof.LinearTree.competitor_upper",
+        "BanditRLProof.LinearTree.decay_pos"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.LinearTree.test_separated",
+      "title": "Check the two directions",
+      "chapter": "rl-linear-tree",
+      "featured": true,
+      "teaching_order": 9,
+      "source_match": "consumer",
+      "plain": "Both explicit directions are unit vectors and satisfy the separation requirement.",
+      "math": "v_0^\\top v_1=1/6",
+      "intuition": "Compute the four inner products.",
+      "why": "The feature recursion makes fresh directions nearly orthogonal to the current feature. This controls competing actions on every legal history. A positive score for the distinguished action requires that it has not occurred yet.",
+      "position": "Check the two directions",
+      "proof_idea": "Compute the four inner products.",
+      "lean_notes": "This is a local example without a packing claim.",
+      "dependencies": [
+        "BanditRLProof.LinearTree.testPair",
+        "BanditRLProof.LinearTree.separated"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.LinearTree.score_failure",
+      "title": "Refute the unrestricted greedy claim",
+      "chapter": "rl-linear-tree",
+      "featured": true,
+      "teaching_order": 10,
+      "source_match": "consumer",
+      "plain": "A valid one-action history in the stated space defeats both the lower bound and greediness in Lemma B.3.",
+      "math": "q([0],0)=0<1/9=q([0],1)",
+      "intuition": "Evaluate the repeat and fresh cases with the same directions.",
+      "why": "The feature recursion makes fresh directions nearly orthogonal to the current feature. This controls competing actions on every legal history. A positive score for the distinguished action requires that it has not occurred yet.",
+      "position": "Refute the unrestricted greedy claim",
+      "proof_idea": "Evaluate the repeat and fresh cases with the same directions.",
+      "lean_notes": "The state cannot be reached from the root when zero is distinguished.",
+      "dependencies": [
+        "BanditRLProof.LinearTree.test_separated",
+        "BanditRLProof.LinearTree.treeScore",
+        "BanditRLProof.LinearTree.testPair"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.LinearTree.repeated_score",
+      "title": "Compute a repeat",
+      "chapter": "rl-tree-backup",
+      "featured": false,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The linear score is zero for every repeated action.",
+      "math": "a\\in s\\implies q(s,a)=0",
+      "intuition": "Unfold the zero-feature branch.",
+      "why": "A generative model can be queried at a listed state even if the initial trajectory cannot reach it. Compute the discrepancy in the stated tree and show precisely where the one-step proof works.",
+      "position": "Compute a repeat",
+      "proof_idea": "Unfold the zero-feature branch.",
+      "lean_notes": "This includes the distinguished action.",
+      "dependencies": [
+        "BanditRLProof.LinearTree.treeScore",
+        "BanditRLProof.LinearTree.treeFeature",
+        "BanditRLProof.LinearTree.carryVec"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.LinearTree.repeat_failure",
+      "title": "Test the lower bound everywhere",
+      "chapter": "rl-tree-backup",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The positive lower bound fails at every listed history containing k.",
+      "math": "q(s,k)=0<b_h/2",
+      "intuition": "Combine the zero score with strict positivity.",
+      "why": "A generative model can be queried at a listed state even if the initial trajectory cannot reach it. Compute the discrepancy in the stated tree and show precisely where the one-step proof works.",
+      "position": "Test the lower bound everywhere",
+      "proof_idea": "Combine the zero score with strict positivity.",
+      "lean_notes": "The history may be unreachable in this instance.",
+      "dependencies": [
+        "BanditRLProof.LinearTree.repeated_score",
+        "BanditRLProof.LinearTree.decay_pos"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.LinearTree.off_path_upper",
+      "title": "Control the next maximum",
+      "chapter": "rl-tree-backup",
+      "featured": false,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "If k has occurred then every action satisfies the competitor upper bound.",
+      "math": "\\max_a q(s,a)\\le b_h/4",
+      "intuition": "Split the supremum into k and all other choices.",
+      "why": "A generative model can be queried at a listed state even if the initial trajectory cannot reach it. Compute the discrepancy in the stated tree and show precisely where the one-step proof works.",
+      "position": "Control the next maximum",
+      "proof_idea": "Split the supremum into k and all other choices.",
+      "lean_notes": "The distinguished action contributes zero.",
+      "dependencies": [
+        "BanditRLProof.LinearTree.competitor_upper",
+        "BanditRLProof.LinearTree.repeated_score",
+        "BanditRLProof.LinearTree.decay_pos",
+        "BanditRLProof.StageControl.envelope"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.LinearTree.off_gap",
+      "title": "Disprove the all-state backup",
+      "chapter": "rl-tree-backup",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "A fresh action at a listed history containing k gives a strict Bellman discrepancy before the last decision.",
+      "math": "B\\le-3b_{h+1}/4<q(s,a)",
+      "intuition": "Compare the next maximum to the lower bound on the current score.",
+      "why": "A generative model can be queried at a listed state even if the initial trajectory cannot reach it. Compute the discrepancy in the stated tree and show precisely where the one-step proof works.",
+      "position": "Disprove the all-state backup",
+      "proof_idea": "Compare the next maximum to the lower bound on the current score.",
+      "lean_notes": "The special case of a one-entry history applies with at least two actions and three decisions.",
+      "dependencies": [
+        "BanditRLProof.LinearTree.off_path_upper",
+        "BanditRLProof.LinearTree.competitor_abs",
+        "BanditRLProof.LinearTree.decay_pos",
+        "BanditRLProof.LinearTree.treeNext",
+        "BanditRLProof.LinearTree.treeMean",
+        "BanditRLProof.LinearTree.treeBackup"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.LinearTree.backup_failure",
+      "title": "Check the two-action instance",
+      "chapter": "rl-tree-backup",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "At depth one action one is fresh, yet the successor offers only repeats.",
+      "math": "B=-1/4,\\quad q=1/9",
+      "intuition": "Compute the successor maximum as zero.",
+      "why": "A generative model can be queried at a listed state even if the initial trajectory cannot reach it. Compute the discrepancy in the stated tree and show precisely where the one-step proof works.",
+      "position": "Check the two-action instance",
+      "proof_idea": "Compute the successor maximum as zero.",
+      "lean_notes": "The local example does not establish an exponential packing.",
+      "dependencies": [
+        "BanditRLProof.LinearTree.score_failure",
+        "BanditRLProof.LinearTree.test_separated",
+        "BanditRLProof.LinearTree.treeBackup",
+        "BanditRLProof.LinearTree.treeNext"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.LinearTree.live_value",
+      "title": "Find the greedy score",
+      "chapter": "rl-tree-backup",
+      "featured": true,
+      "teaching_order": 6,
+      "source_match": "consumer",
+      "plain": "On the restricted domain the distinguished action attains the upper envelope.",
+      "math": "\\max_a q(s,a)=q(s,k)",
+      "intuition": "Apply the corrected margins and check the terminal state separately.",
+      "why": "A generative model can be queried at a listed state even if the initial trajectory cannot reach it. Compute the discrepancy in the stated tree and show precisely where the one-step proof works.",
+      "position": "Find the greedy score",
+      "proof_idea": "Apply the corrected margins and check the terminal state separately.",
+      "lean_notes": "Terminal actions can tie.",
+      "dependencies": [
+        "BanditRLProof.LinearTree.greedy_margins",
+        "BanditRLProof.LinearTree.live",
+        "BanditRLProof.StageControl.envelope"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.LinearTree.live_next",
+      "title": "Stay in the domain",
+      "chapter": "rl-tree-backup",
+      "featured": true,
+      "teaching_order": 7,
+      "source_match": "consumer",
+      "plain": "The next state remains terminal or a legal history omitting k.",
+      "math": "s\\in L_h\\implies s^\\prime\\in L_{h+1}",
+      "intuition": "An action can extend the list only if fresh and different from k.",
+      "why": "A generative model can be queried at a listed state even if the initial trajectory cannot reach it. Compute the discrepancy in the stated tree and show precisely where the one-step proof works.",
+      "position": "Stay in the domain",
+      "proof_idea": "An action can extend the list only if fresh and different from k.",
+      "lean_notes": "No geometric assumption enters this transition fact.",
+      "dependencies": [
+        "BanditRLProof.LinearTree.treeNext",
+        "BanditRLProof.LinearTree.live"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.LinearTree.live_backup",
+      "title": "Repair the one-step equation",
+      "chapter": "rl-tree-backup",
+      "featured": true,
+      "teaching_order": 8,
+      "source_match": "consumer",
+      "plain": "On the restricted state domain, the candidate satisfies the Bellman backup and k attains the maximum.",
+      "math": "q(s,a)=B(s,a)",
+      "intuition": "Use the greedy score at the successor to cancel the bias.",
+      "why": "A generative model can be queried at a listed state even if the initial trajectory cannot reach it. Compute the discrepancy in the stated tree and show precisely where the one-step proof works.",
+      "position": "Repair the one-step equation",
+      "proof_idea": "Use the greedy score at the successor to cancel the bias.",
+      "lean_notes": "The conclusion includes transition closure. It does not assert equality with a global optimal table on every listed state.",
+      "dependencies": [
+        "BanditRLProof.LinearTree.live_next",
+        "BanditRLProof.LinearTree.live_value",
+        "BanditRLProof.LinearTree.special_score",
+        "BanditRLProof.LinearTree.treeMean",
+        "BanditRLProof.LinearTree.treeBackup"
+      ]
     }
   ]
 }

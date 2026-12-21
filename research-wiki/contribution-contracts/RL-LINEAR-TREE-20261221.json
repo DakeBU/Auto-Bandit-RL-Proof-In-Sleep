@@ -1,0 +1,207 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-LINEAR-TREE-20261221",
+  "route": "reinforcement-learning/appendix-b/linear-tree",
+  "frontier_cell": "rl-linear-tree",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Appendix B, Lemmas B.2 and B.3, including the scope of the greedy claim, printed p. 203 / PDF p. 215",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=215"
+  },
+  "target": "Verify Lemma B.2, identify the missing condition in Lemma B.3 and test strict failure of greediness on a legal history.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/LinearTree.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.LinearTree.decay_pos",
+    "BanditRLProof.LinearTree.decay_step",
+    "BanditRLProof.LinearTree.fresh_carry",
+    "BanditRLProof.LinearTree.fresh_bound",
+    "BanditRLProof.LinearTree.competitor_abs",
+    "BanditRLProof.LinearTree.competitor_upper",
+    "BanditRLProof.LinearTree.special_score",
+    "BanditRLProof.LinearTree.greedy_margins",
+    "BanditRLProof.LinearTree.test_separated",
+    "BanditRLProof.LinearTree.score_failure"
+  ],
+  "source_assumptions": [
+    "Finite-dimensional unit directions with absolute cross correlations at most a positive radius no greater than one sixth.",
+    "Legal nonterminal histories have distinct actions and length below the horizon. Only the repaired lower bound and greedy claim require the distinguished action to be absent."
+  ],
+  "representation": [
+    "The newest action is at the head of the list. The feature recursion processes the older tail first. The terminal state is none.",
+    "The candidate uses the existing linear regression table. Competitors are bounded pointwise, including the case of no competitor.",
+    "The explicit pair meets the local vector assumptions. It makes no claim about an asymptotic packing."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "The fixed regression table represents linear scores directly. Existing linear realizability examples do not encode this recursive feature map."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.FixedRegression.table"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.LinearTree.decay_pos",
+      "BanditRLProof.LinearTree.decay_step",
+      "BanditRLProof.LinearTree.fresh_carry",
+      "BanditRLProof.LinearTree.fresh_bound",
+      "BanditRLProof.LinearTree.competitor_abs",
+      "BanditRLProof.LinearTree.competitor_upper",
+      "BanditRLProof.LinearTree.special_score",
+      "BanditRLProof.LinearTree.greedy_margins",
+      "BanditRLProof.LinearTree.test_separated",
+      "BanditRLProof.LinearTree.score_failure",
+      "BanditRLProof.LinearTree.decay",
+      "BanditRLProof.LinearTree.separated",
+      "BanditRLProof.LinearTree.carryVec",
+      "BanditRLProof.LinearTree.treeFeature",
+      "BanditRLProof.LinearTree.treeScore",
+      "BanditRLProof.LinearTree.testPair"
+    ],
+    "known_consumers": [
+      "BanditRLProof.LinearTree.live_value",
+      "BanditRLProof.LinearTree.off_gap",
+      "Tests.LinearTreeCanary.after_other"
+    ],
+    "planned_consumers": [
+      "Use the absolute score bound to control final-layer mean differences."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Keep the printed history domain for the fresh bound. Separate the failure from the repair with a restricted history."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-linear-tree",
+    "blind_decoder": "Independent neutral_b recovered the reverse list recursion, absolute projection bound, restricted margins and the exact zero and one ninth witness. Packet SHA256 values 5f33d3d8344c9dea6e339f40a64ebbf1e85916a4cedb84162915548fac70ad52",
+    "source_reviewer": "Independent rl_source accepted Lemma B.2, confirmed that the listed states in B.3 need not be reachable, and accepted the witness and restricted margins separately.",
+    "remaining_semantic_delta": "The newest action is at the head of the list. The feature recursion processes the older tail first. The terminal state is none. The candidate uses the existing linear regression table. Competitors are bounded pointwise, including the case of no competitor. The explicit pair meets the local vector assumptions. It makes no claim about an asymptotic packing."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "A single inner product estimate controls the two sides of the competitor score without assuming reachability.",
+    "focus_targets": [
+      "BanditRLProof.LinearTree.decay_pos",
+      "BanditRLProof.LinearTree.decay_step",
+      "BanditRLProof.LinearTree.fresh_carry",
+      "BanditRLProof.LinearTree.fresh_bound",
+      "BanditRLProof.LinearTree.competitor_abs",
+      "BanditRLProof.LinearTree.competitor_upper",
+      "BanditRLProof.LinearTree.special_score",
+      "BanditRLProof.LinearTree.greedy_margins",
+      "BanditRLProof.LinearTree.test_separated",
+      "BanditRLProof.LinearTree.score_failure"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Which histories make the distinguished action greedy?",
+    "banditrlwiki": "no-change-with-reason: finite Bandit model unaffected.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "Lemma B.2 and the competitor estimate hold. The lower bound and greediness in B.3 fail on the full printed state set. Excluding histories containing the distinguished action recovers both.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.LinearTree",
+      "python -B -m unittest tools.test_book_registry",
+      "Root and terminal features, a positive cross correlation and a history containing only the other action."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/LinearTree.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-linear-tree:5f33d3d8344c9dea6e339f40a64ebbf1e85916a4cedb84162915548fac70ad52"
+      ],
+      "expected_information_gain": "Verify Lemma B.2, identify the missing condition in Lemma B.3 and test strict failure of greediness on a legal history.",
+      "shared_verified_context_digest": "5f33d3d8344c9dea6e339f40a64ebbf1e85916a4cedb84162915548fac70ad52"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Induct on a reverse list, testing against any direction different from the most recent action.",
+      "selection_reason": "Keep the printed history domain for the fresh bound. Separate the failure from the repair with a restricted history."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 10,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Lemma B.2",
+        "Lemma B.3"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.LinearTree.decay_pos",
+        "BanditRLProof.LinearTree.decay_step",
+        "BanditRLProof.LinearTree.fresh_carry",
+        "BanditRLProof.LinearTree.fresh_bound",
+        "BanditRLProof.LinearTree.competitor_abs",
+        "BanditRLProof.LinearTree.competitor_upper",
+        "BanditRLProof.LinearTree.special_score",
+        "BanditRLProof.LinearTree.greedy_margins",
+        "BanditRLProof.LinearTree.test_separated",
+        "BanditRLProof.LinearTree.score_failure"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

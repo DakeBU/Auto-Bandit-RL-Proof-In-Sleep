@@ -905,3 +905,5 @@ import BanditRLProof.OnlineWeightedLeader
 import BanditRLProof.OnlineGapRecurrence
 import BanditRLProof.OnlineMixCharge
 import BanditRLProof.OnlineAdaHedge
+import BanditRLProof.RL.LinearTree
+import BanditRLProof.RL.TreeBackup

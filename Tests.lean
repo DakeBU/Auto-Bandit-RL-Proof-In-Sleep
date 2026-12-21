@@ -292,3 +292,5 @@ import Tests.OnlineWeightedLeader
 import Tests.OnlineGapRecurrence
 import Tests.OnlineMixCharge
 import Tests.OnlineAdaHedge
+import Tests.LinearTree
+import Tests.TreeBackup
