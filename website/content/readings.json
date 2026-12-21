@@ -47119,6 +47119,666 @@
           "url": "https://arxiv.org/pdf/1912.13213v10#page=53"
         }
       ]
+    },
+    {
+      "slug": "online-fenchel-power",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Example 6.20",
+        "pages": "printed p. 71 / PDF p. 83",
+        "pdf_page": 83,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=83"
+      },
+      "notation": [
+        {
+          "term": "p",
+          "meaning": "Real exponent strictly greater than one."
+        },
+        {
+          "term": "q",
+          "meaning": "Conjugate exponent p/(p − 1)."
+        },
+        {
+          "term": "u",
+          "meaning": "Slope of the linear reward."
+        },
+        {
+          "term": "x",
+          "meaning": "Nonnegative input."
+        }
+      ],
+      "algorithm": {
+        "title": "Locate the best input",
+        "kind": "Powers and Young’s inequality",
+        "steps": [
+          {
+            "title": "Exclude negative inputs",
+            "detail": "An infinite cost leaves them with reward minus infinity.",
+            "math": "f^*(u)=\\sup_{x\\ge0}(ux-x^p/p)",
+            "fallback": "Only the nonnegative half-line contributes."
+          },
+          {
+            "title": "Test zero",
+            "detail": "A negative slope makes every strictly positive input worse than zero.",
+            "math": "u<0\\ \\Longrightarrow\\ f^*(u)=0",
+            "fallback": "Zero is feasible."
+          },
+          {
+            "title": "Balance the powers",
+            "detail": "For a nonnegative slope choose the input for which both powers agree.",
+            "math": "x=u^{1/(p-1)},\\quad x^p=ux=u^q",
+            "fallback": "The power identities also hold at zero."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.half_line_power_conjugate",
+        "BanditRL.OnlineConvex.young_from_half_line"
+      ],
+      "source_theorems": [
+        {
+          "label": "Compute both branches",
+          "pages": "printed 71 / PDF 83",
+          "pdf_page": 83,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=83",
+          "math": "f^*(u)=\\begin{cases}0&u<0\\\\u^q/q&u\\ge0\\end{cases}",
+          "fallback": "The conjugate vanishes at negative slopes and equals the qth power divided by q otherwise. For nonnegative u the maximizing input is the power of u with exponent 1/(p − 1).",
+          "plain": "The conjugate vanishes at negative slopes and equals the qth power divided by q otherwise. For nonnegative u the maximizing input is the power of u with exponent 1/(p − 1).",
+          "relationship": "For nonnegative slopes use the weighted mean bound and exhibit equality. For negative slopes compare with input zero.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "On the real line take the pth power divided by p for nonnegative inputs. Set the value to positive infinity on the negative half-line. The exponent p is real and greater than one.",
+            "assumptions": "Real p greater than one.",
+            "parameters": "Real slope u and q equal to p divided by (p minus one).",
+            "guarantee": "The conjugate vanishes at negative slopes and equals the qth power divided by q otherwise. For nonnegative u the maximizing input is the power of u with exponent 1/(p − 1).",
+            "evaluation": "Find the supremum of the linear reward minus the power cost at every real slope."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The ambient real function extends the cost by positive infinity off its domain. The optimizer certificate includes zero."
+          }
+        },
+        {
+          "label": "Bound a product",
+          "pages": "printed 72 / PDF 84",
+          "pdf_page": 84,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=84",
+          "math": "xy\\le x^p/p+y^q/q",
+          "fallback": "Every pair of nonnegative real numbers satisfies Young’s inequality for conjugate exponents.",
+          "plain": "Every pair of nonnegative real numbers satisfies Young’s inequality for conjugate exponents.",
+          "relationship": "Use the supremum at slope y as an upper bound for the value at x.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "On the real line take the pth power divided by p for nonnegative inputs. Set the value to positive infinity on the negative half-line. The exponent p is real and greater than one.",
+            "assumptions": "Exponents p and q above one with reciprocal sum one.",
+            "parameters": "Nonnegative real x and y.",
+            "guarantee": "Every pair of nonnegative real numbers satisfies Young’s inequality for conjugate exponents.",
+            "evaluation": "Find the supremum of the linear reward minus the power cost at every real slope."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Both strict exponent conditions are retained."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A quadratic cost with a one-sided domain",
+        "intro": "Set both exponents to two. Compare slopes of equal magnitude and opposite sign.",
+        "steps": [
+          {
+            "title": "Slope minus two",
+            "detail": "Every positive input pays a cost and loses linear reward.",
+            "math": "f^*(-2)=0",
+            "fallback": "The optimum occurs at zero."
+          },
+          {
+            "title": "Slope zero",
+            "detail": "A zero slope makes the reward vanish and the minimum cost is zero.",
+            "math": "f^*(0)=0",
+            "fallback": "The nonnegative branch includes the origin."
+          },
+          {
+            "title": "Slope two",
+            "detail": "Moving to two earns four units and costs two.",
+            "math": "f^*(2)=2\\cdot 2-2^2/2=2",
+            "fallback": "Here the optimizer is strictly positive."
+          }
+        ],
+        "takeaway": "Restricting the domain changes half of the conjugate.",
+        "boundary": "The nonnegative branch includes zero. No negative base is raised to a nonintegral power in the argument."
+      },
+      "proof_bridge": {
+        "title": "Certify the upper bound and then attain it",
+        "summary": "The book locates the maximizer by differentiation. The Lean proof uses the weighted arithmetic and geometric mean inequality, which also covers the endpoint.",
+        "steps": [
+          {
+            "title": "Choose reciprocal weights",
+            "detail": "The weights sum to one. The geometric mean of the two powered inputs is their product.",
+            "math": "(x^p)^{1/p}(u^q)^{1/q}\\le x^p/p+u^q/q",
+            "fallback": "Both inputs must be nonnegative."
+          },
+          {
+            "title": "Match the bound",
+            "detail": "At the chosen input the two powers are equal. Subtraction leaves the upper bound itself.",
+            "math": "ux-x^p/p=u^q(1-1/p)=u^q/q",
+            "fallback": "The supremum is attained."
+          },
+          {
+            "title": "Test any other input",
+            "detail": "The same supremum bounds the reward at an arbitrary nonnegative input.",
+            "math": "xy\\le x^p/p+y^q/q",
+            "fallback": "Apply the conjugate formula with slope y."
+          }
+        ],
+        "boundary": "The proof uses Mathlib’s weighted mean inequality. It invokes no theorem for Young’s inequality to establish the conjugate."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Young’s inequality for two nonnegative numbers",
+          "pages": "printed p. 72 / PDF p. 84",
+          "pdf_page": 84,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=84"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Definition 6.12 and the supremum",
+          "pages": "printed p. 68 / PDF p. 80",
+          "pdf_page": 80,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=80"
+        }
+      ]
+    },
+    {
+      "slug": "online-fenchel-lagrange",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Remark 6.25",
+        "pages": "printed p. 73 / PDF p. 85",
+        "pdf_page": 85,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=85"
+      },
+      "notation": [
+        {
+          "term": "A, C",
+          "meaning": "Linear parts of the inequality and equality constraints."
+        },
+        {
+          "term": "b, d",
+          "meaning": "Constraint offsets."
+        },
+        {
+          "term": "l, v",
+          "meaning": "Fixed multipliers in the target spaces."
+        },
+        {
+          "term": "w",
+          "meaning": "Negative sum of the adjoint images."
+        }
+      ],
+      "algorithm": {
+        "title": "Collect the terms that depend on x",
+        "kind": "Fixed multipliers",
+        "steps": [
+          {
+            "title": "Expand the constraints",
+            "detail": "Each residual pairs with one multiplier. The offsets do not involve x.",
+            "math": "K=-\\langle b,l\\rangle-\\langle d,v\\rangle",
+            "fallback": "K is a finite scalar."
+          },
+          {
+            "title": "Use adjoints",
+            "detail": "Move the two maps to the multiplier side. Negate the resulting slope to match the definition of the conjugate.",
+            "math": "w=-A^*l-C^*v",
+            "fallback": "The adjoint represents the matrix transpose."
+          },
+          {
+            "title": "Take the infimum",
+            "detail": "The variable part has the opposite sign to the reward in the conjugate.",
+            "math": "\\inf_x L(x,l,v)=K-f^*(w)",
+            "fallback": "No optimizer is chosen."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.fixed_lagrange_infimum"
+      ],
+      "source_theorems": [
+        {
+          "label": "Keep both offsets",
+          "pages": "printed 73 / PDF 85",
+          "pdf_page": 85,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=85",
+          "math": "\\inf_x L(x,l,v)=K-f^*(-A^*l-C^*v)",
+          "fallback": "The infimum of the objective plus the two paired residuals equals the sum of the negative paired offsets minus the conjugate at the negative sum of the adjoint images.",
+          "plain": "The infimum of the objective plus the two paired residuals equals the sum of the negative paired offsets minus the conjugate at the negative sum of the adjoint images.",
+          "relationship": "Compare all finite lower bounds and use the adjoint identities at each input.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Use three finite-dimensional real inner product spaces. The objective f may take positive infinity and never takes negative infinity. Continuous linear maps A and C represent the two matrices.",
+            "assumptions": "The objective never takes negative infinity.",
+            "parameters": "Finite-dimensional real inner product spaces, arbitrary linear maps, offsets and fixed multipliers.",
+            "guarantee": "The infimum of the objective plus the two paired residuals equals the sum of the negative paired offsets minus the conjugate at the negative sum of the adjoint images.",
+            "evaluation": "Compute the infimum over all primal inputs at fixed multipliers."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The identity permits an objective equal to positive infinity everywhere. It gives no strong duality guarantee."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Opposite slopes leave both offsets",
+        "intro": "Take both maps to be the identity on the line and the objective to be zero. Use offsets three and five with multipliers two and minus two.",
+        "steps": [
+          {
+            "title": "Expand the residuals",
+            "detail": "Use the two identity maps and the given offsets.",
+            "math": "L(x)=2x-6-2x+10",
+            "fallback": "The second multiplier changes the sign of its offset."
+          },
+          {
+            "title": "Cancel the variable terms",
+            "detail": "The effective slope is zero.",
+            "math": "w=-2-(-2)=0",
+            "fallback": "The zero objective has conjugate zero at zero."
+          },
+          {
+            "title": "Evaluate the constants",
+            "detail": "The first offset contributes minus six and the second contributes ten.",
+            "math": "2(x-3)-2(x-5)=4",
+            "fallback": "Every input has the same Lagrangian value."
+          }
+        ],
+        "takeaway": "A zero slope leaves a nonzero infimum when the offsets differ.",
+        "boundary": "The algebra accepts every fixed multiplier. Sign restrictions enter when constructing a bound on the constrained problem."
+      },
+      "proof_bridge": {
+        "title": "Compare finite lower bounds",
+        "summary": "Finite bounds distinguish any two distinct extended real values. This gives a direct proof even when the objective is identically positive infinity.",
+        "steps": [
+          {
+            "title": "Apply the definition of infimum",
+            "detail": "A real number is a lower bound exactly when it bounds each input from below.",
+            "math": "r\\le\\inf_x L(x)\\iff\\forall x,\\ r\\le L(x)",
+            "fallback": "Write L(x) with the multipliers held fixed."
+          },
+          {
+            "title": "Rearrange at each point",
+            "detail": "The adjoint identity converts the pointwise condition to the upper bound for the conjugate.",
+            "math": "\\langle w,x\\rangle-(K-r)\\le f(x)",
+            "fallback": "Infinite objective values satisfy the inequality automatically."
+          },
+          {
+            "title": "Compare all thresholds",
+            "detail": "The same real thresholds bound both sides from below. A strict gap would contain a separating real number.",
+            "math": "f^*(w)\\le K-r\\iff r\\le K-f^*(w)",
+            "fallback": "Both infinities are covered."
+          }
+        ],
+        "boundary": "Only the fixed-multiplier identity is used. The maps may have different target dimensions and the effective domain can be empty."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The two constraints and their multipliers",
+          "pages": "printed p. 72 / PDF p. 84",
+          "pdf_page": 84,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=84"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Definition 6.12",
+          "pages": "printed p. 68 / PDF p. 80",
+          "pdf_page": 80,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=80"
+        }
+      ]
+    },
+    {
+      "slug": "online-fenchel-minimum",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem 6.27",
+        "pages": "printed p. 74 / PDF p. 86",
+        "pdf_page": 86,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=86"
+      },
+      "notation": [
+        {
+          "term": "f",
+          "meaning": "A proper extended-real function."
+        },
+        {
+          "term": "x",
+          "meaning": "Candidate minimizer."
+        },
+        {
+          "term": "y",
+          "meaning": "Arbitrary comparison point."
+        },
+        {
+          "term": "g",
+          "meaning": "A globally supporting vector at x."
+        }
+      ],
+      "algorithm": {
+        "title": "Read the support inequality at zero",
+        "kind": "Zero subgradient",
+        "steps": [
+          {
+            "title": "Write a global comparison",
+            "detail": "A minimizer must compare favorably with every point.",
+            "math": "\\forall y,\\quad f(x)\\le f(y)",
+            "fallback": "No direction or neighborhood is selected."
+          },
+          {
+            "title": "Insert the zero vector",
+            "detail": "The pairing with every displacement vanishes.",
+            "math": "\\langle 0,y-x\\rangle=0",
+            "fallback": "The constant plane has height f(x)."
+          },
+          {
+            "title": "Recognize the definition",
+            "detail": "Adding zero leaves the extended value unchanged.",
+            "math": "0\\in\\partial f(x)",
+            "fallback": "The same calculation runs in either direction."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.minimum_support"
+      ],
+      "source_theorems": [
+        {
+          "label": "Test the zero vector",
+          "pages": "printed 74 / PDF 86",
+          "pdf_page": 86,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=86",
+          "math": "x\\in\\arg\\min_y f(y)\\iff 0\\in\\partial f(x)",
+          "fallback": "A point globally minimizes the proper objective exactly when the zero vector supports the function at that point.",
+          "plain": "A point globally minimizes the proper objective exactly when the zero vector supports the function at that point.",
+          "relationship": "Eliminate the zero inner product in the defining inequality.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A proper objective on a real inner product space never takes negative infinity and is finite somewhere. A subgradient supports the function against every point in the space.",
+            "assumptions": "Proper extended-real function with global support convention.",
+            "parameters": "Any candidate point in a real inner product space.",
+            "guarantee": "A point globally minimizes the proper objective exactly when the zero vector supports the function at that point.",
+            "evaluation": "At a specified point compare the global minimum condition with membership of zero in the subdifferential."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The statement keeps properness and extends the dimension. It does not assert that a minimizer exists."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two isolated minimizers",
+        "intro": "Assign value zero to minus one and one, and positive infinity elsewhere. The finite domain has two disconnected points.",
+        "steps": [
+          {
+            "title": "Probe one",
+            "detail": "All values lie above or on the constant plane of height zero.",
+            "math": "0\\in\\partial f(1)",
+            "fallback": "The same argument applies at minus one."
+          },
+          {
+            "title": "Probe minus one",
+            "detail": "The second point has the same value, so the very same plane supports it.",
+            "math": "0\\in\\partial f(-1)",
+            "fallback": "The support test permits tied minima."
+          },
+          {
+            "title": "Probe the origin",
+            "detail": "Comparison with one rules out the origin.",
+            "math": "f(0)=+\\infty>f(1)=0",
+            "fallback": "No horizontal support exists at the origin."
+          }
+        ],
+        "takeaway": "The global support test works even when the finite domain is disconnected.",
+        "boundary": "Convexity is unnecessary here. A zero derivative or a local support would give a different test."
+      },
+      "proof_bridge": {
+        "title": "Run the equivalence in both directions",
+        "summary": "Keep the comparison in the extended reals. This avoids converting infinite values to arbitrary real representatives.",
+        "steps": [
+          {
+            "title": "Start from a minimum",
+            "detail": "Specialize the comparison over the whole space to any y. Adding the vanishing inner product yields a support.",
+            "math": "f(x)+\\langle 0,y-x\\rangle\\le f(y)",
+            "fallback": "The slope is the same for every y."
+          },
+          {
+            "title": "Check the quantifier",
+            "detail": "The support inequality must hold on the entire ambient space, including points of infinite cost.",
+            "math": "0\\in\\partial f(x)\\iff\\forall y,\\ f(x)\\le f(y)",
+            "fallback": "One global inequality supplies all comparisons."
+          },
+          {
+            "title": "Start from a support",
+            "detail": "Evaluate the support at any comparison point and simplify the zero term.",
+            "math": "f(x)+0\\le f(y)",
+            "fallback": "This is exactly global minimality."
+          }
+        ],
+        "boundary": "The properness premise matches the book. The equivalence uses only the definition and holds in an arbitrary real inner product space."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Global supporting vectors",
+          "pages": "printed p. 16 / PDF p. 28",
+          "pdf_page": 28,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=28"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Contact between a function and its conjugate",
+          "pages": "printed p. 69 / PDF p. 81",
+          "pdf_page": 81,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=81"
+        }
+      ]
+    },
+    {
+      "slug": "online-dual-direction",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem 6.26, forward proof, sign correction",
+        "pages": "printed p. 73 / PDF p. 85",
+        "pdf_page": 85,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=85"
+      },
+      "notation": [
+        {
+          "term": "x, y",
+          "meaning": "The two points, in this order."
+        },
+        {
+          "term": "u, v",
+          "meaning": "Their supporting slopes, in the same order."
+        },
+        {
+          "term": "r, s",
+          "meaning": "Real values at x and y."
+        },
+        {
+          "term": "D",
+          "meaning": "Dual norm of p for the given pairing."
+        }
+      ],
+      "algorithm": {
+        "title": "Add the two quadratic bounds",
+        "kind": "A sign in the duality proof",
+        "steps": [
+          {
+            "title": "At the first point",
+            "detail": "The first slope is paired with the displacement toward y.",
+            "math": "s-r\\ge\\langle u,y-x\\rangle+\\tfrac\\mu2p(y-x)^2",
+            "fallback": "The value at y is on the left."
+          },
+          {
+            "title": "At the second point",
+            "detail": "The second slope is paired with the opposite displacement.",
+            "math": "r-s\\ge\\langle v,x-y\\rangle+\\tfrac\\mu2p(x-y)^2",
+            "fallback": "The value differences will cancel."
+          },
+          {
+            "title": "Move the linear part",
+            "detail": "Adding gives zero on the left. Moving the sum of the two pairings reverses its sign.",
+            "math": "\\mu p(x-y)^2\\le\\langle u-v,x-y\\rangle",
+            "fallback": "The printed proof instead uses the reversed difference of slopes."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.corrected_direction",
+        "BanditRL.OnlineConvex.reversed_direction_fails"
+      ],
+      "source_theorems": [
+        {
+          "label": "Compare slopes in matching order",
+          "pages": "printed 73 / PDF 85",
+          "pdf_page": 85,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=85",
+          "math": "\\mu p(x-y)^2\\le\\langle u-v,x-y\\rangle",
+          "fallback": "Two quadratic support bounds yield the pairing with matching order and a distance at most the dual norm of the slope difference divided by curvature.",
+          "plain": "Two quadratic support bounds yield the pairing with matching order and a distance at most the dual norm of the slope difference divided by curvature.",
+          "relationship": "Add the inequalities, use symmetry of the norm and separate zero distance.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a finite-dimensional real inner product space with an arbitrary norm p, dual norm D and positive curvature μ. The two quadratic lower bounds at the specified endpoints are inputs to this local argument.",
+            "assumptions": "Positive curvature and both quadratic growth inequalities for the chosen endpoints.",
+            "parameters": "Any norm on a finite-dimensional real inner product space.",
+            "guarantee": "Two quadratic support bounds yield the pairing with matching order and a distance at most the dual norm of the slope difference divided by curvature.",
+            "evaluation": "Check which pairing dominates the squared distance and bound the distance by the change in slope."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Corrected step",
+            "boundary": "Derived local correction. The printed slope difference has the opposite orientation."
+          }
+        },
+        {
+          "label": "Test the printed order",
+          "pages": "printed 73 / PDF 85",
+          "pdf_page": 85,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=85",
+          "math": "\\langle 0-1,1-0\\rangle=-1<1",
+          "fallback": "The scalar half square has unit quadratic growth and supports of slope x at every x. The reversed pairing fails at one and zero.",
+          "plain": "The scalar half square has unit quadratic growth and supports of slope x at every x. The reversed pairing fails at one and zero.",
+          "relationship": "Expand the polynomial and compute the signed pairing.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a finite-dimensional real inner product space with an arbitrary norm p, dual norm D and positive curvature μ. The two quadratic lower bounds at the specified endpoints are inputs to this local argument.",
+            "assumptions": "Real half-square function with unit curvature.",
+            "parameters": "Real line with the usual norm and points one and zero.",
+            "guarantee": "The scalar half square has unit quadratic growth and supports of slope x at every x. The reversed pairing fails at one and zero.",
+            "evaluation": "Check which pairing dominates the squared distance and bound the distance by the change in slope."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Counterexample to a proof step",
+            "boundary": "A counterexample to the printed intermediate line only."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "The half square at one and zero",
+        "intro": "On the real line the function t squared over two has slope t and unit quadratic growth. Both support bounds hold with equality.",
+        "steps": [
+          {
+            "title": "Check the support",
+            "detail": "Expanding the quadratic gives the exact gap above its tangent.",
+            "math": "y^2/2-x^2/2-x(y-x)=(y-x)^2/2",
+            "fallback": "Every slope used here really supports the function."
+          },
+          {
+            "title": "Keep both orders",
+            "detail": "At x equal to one and y equal to zero, the slopes are one and zero in that order.",
+            "math": "(1-0)(1-0)=1",
+            "fallback": "The correct lower bound is one."
+          },
+          {
+            "title": "Reverse only the slopes",
+            "detail": "Changing the slope difference alone negates the pairing.",
+            "math": "(0-1)(1-0)=-1<1",
+            "fallback": "The displayed lower bound in the book fails."
+          }
+        ],
+        "takeaway": "Both orders can be reversed together. Reversing only one produces the wrong sign.",
+        "boundary": "This example refutes an intermediate inequality. It leaves the truth of the full theorem to a separate argument."
+      },
+      "proof_bridge": {
+        "title": "From a signed pairing to a distance",
+        "summary": "The norm p may differ from the ambient norm. Use its own dual pairing estimate.",
+        "steps": [
+          {
+            "title": "Cancel the common values",
+            "detail": "Rewrite the first displacement in terms of the second before adding.",
+            "math": "\\langle u,y-x\\rangle=-\\langle u,x-y\\rangle",
+            "fallback": "This fixes the order of the resulting slope difference."
+          },
+          {
+            "title": "Bound from above",
+            "detail": "Apply the absolute pairing bound to the oriented difference.",
+            "math": "\\langle u-v,x-y\\rangle\\le D(u-v)p(x-y)",
+            "fallback": "This is the dual norm of the supplied p."
+          },
+          {
+            "title": "Separate zero distance",
+            "detail": "If the distance is zero the estimate follows from nonnegativity. Otherwise divide by the positive distance and curvature.",
+            "math": "p(x-y)\\le D(u-v)/\\mu",
+            "fallback": "This step requires positive curvature."
+          }
+        ],
+        "boundary": "This is a correction to one step on printed page 73. The two real support bounds are explicit assumptions. Neither the gradient map nor global duality is assumed or established."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Definition 4.1 and Lemma 4.2",
+          "pages": "printed p. 34 / PDF p. 46",
+          "pdf_page": 46,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=46"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The dual pairing bound",
+          "pages": "printed p. 41 / PDF p. 53",
+          "pdf_page": 53,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=53"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Continuation of the duality proof",
+          "pages": "printed p. 74 / PDF p. 86",
+          "pdf_page": 86,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=86"
+        }
+      ]
     }
   ]
 }

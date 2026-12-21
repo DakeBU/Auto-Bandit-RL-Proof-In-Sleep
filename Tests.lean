@@ -351,3 +351,7 @@ import Tests.OnlineFenchelNorm
 import Tests.OnlineFenchelAffine
 import Tests.OnlineFenchelRadial
 import Tests.OnlineDualLipschitz
+import Tests.OnlineFenchelPower
+import Tests.OnlineFenchelLagrange
+import Tests.OnlineFenchelMinimum
+import Tests.OnlineDualDirection

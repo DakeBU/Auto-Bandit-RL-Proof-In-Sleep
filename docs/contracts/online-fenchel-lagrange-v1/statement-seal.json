@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Remark 6.25, printed p. 73 / PDF p. 85",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=85"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Use three finite-dimensional real inner product spaces. The objective f may take positive infinity and never takes negative infinity. Continuous linear maps A and C represent the two matrices.",
+    "The objective never takes negative infinity."
+  ],
+  "representation": [
+    "Only the fixed-multiplier identity is used. The maps may have different target dimensions and the effective domain can be empty.",
+    "Linear maps between finite-dimensional real inner product spaces and their adjoints represent the two matrices and transposes. The inequality multiplier sign has no role in this identity. Only negative infinity is excluded for the input function."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.fixed_lagrange_infimum": {
+      "header": "theorem fixed_lagrange_infimum :\n  ∀ {E F G : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]\n    [NormedAddCommGroup G] [InnerProductSpace ℝ G] [FiniteDimensional ℝ G]\n    (f : E → EReal), (∀ x, f x ≠ ⊥) →\n    ∀ (A : E →L[ℝ] F) (C : E →L[ℝ] G) (b l : F) (d v : G),\n      (⨅ x, f x + (inner ℝ l (A x - b) : EReal) + (inner ℝ v (C x - d) : EReal)) =\n      ((-inner ℝ b l - inner ℝ d v : ℝ) : EReal) -\n        fenchelConjugate f (-(ContinuousLinearMap.adjoint A l) - ContinuousLinearMap.adjoint C v)",
+      "sha256": "86bf377925dc3dd5745187cc675fe8c8b78f7d1cab7c0fea5166bfe1570bfa41"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineFenchelLagrange.lean": "bcdecf6b99c993cc3b0919df64af3b2aeac5724396d5952e63e755bf49730398"
+  },
+  "blind_packet_sha256": "d9588e79f69105766a2b5ea71c724978370d1ef1f61d8e1eae37459f68959f89",
+  "packet_digests": [
+    "d9588e79f69105766a2b5ea71c724978370d1ef1f61d8e1eae37459f68959f89"
+  ],
+  "reviewed_statement": "def lagrangeTarget : Prop :=\n  ∀ {E F G : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]\n    [NormedAddCommGroup G] [InnerProductSpace ℝ G] [FiniteDimensional ℝ G]\n    (f : E → EReal), (∀ x, f x ≠ ⊥) →\n    ∀ (A : E →L[ℝ] F) (C : E →L[ℝ] G) (b l : F) (d v : G),\n      (⨅ x, f x + (inner ℝ l (A x - b) : EReal) + (inner ℝ v (C x - d) : EReal)) =\n      ((-inner ℝ b l - inner ℝ d v : ℝ) : EReal) -\n        fenchelConjugate f (-(ContinuousLinearMap.adjoint A l) - ContinuousLinearMap.adjoint C v)",
+  "correspondence": "The fixed-multiplier dual function calculation in Remark 6.25 only. Strong duality and attainment are outside its scope."
+}

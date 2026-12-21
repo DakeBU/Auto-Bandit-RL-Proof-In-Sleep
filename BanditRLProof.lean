@@ -964,3 +964,7 @@ import BanditRLProof.OnlineFenchelNorm
 import BanditRLProof.OnlineFenchelAffine
 import BanditRLProof.OnlineFenchelRadial
 import BanditRLProof.OnlineDualLipschitz
+import BanditRLProof.OnlineFenchelPower
+import BanditRLProof.OnlineFenchelLagrange
+import BanditRLProof.OnlineFenchelMinimum
+import BanditRLProof.OnlineDualDirection

@@ -28343,6 +28343,121 @@
         "BanditRL.OnlineConvex.support_difference",
         "BanditRL.OnlineConvex.subgradient_exists_of_domain_interior"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.half_line_power_conjugate",
+      "title": "Compute both branches",
+      "chapter": "online-fenchel-power",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "The conjugate vanishes at negative slopes and equals the qth power divided by q otherwise. For nonnegative u the maximizing input is the power of u with exponent 1/(p − 1).",
+      "math": "f^*(u)=\\begin{cases}0&u<0\\\\u^q/q&u\\ge0\\end{cases}",
+      "intuition": "For nonnegative slopes use the weighted mean bound and exhibit equality. For negative slopes compare with input zero.",
+      "why": "The maximizing input stays at zero for negative slopes. For positive slopes, a power of the slope attains the maximum. Evaluating the same supremum at any other input gives Young’s inequality.",
+      "position": "Compute both branches",
+      "proof_idea": "For nonnegative slopes use the weighted mean bound and exhibit equality. For negative slopes compare with input zero.",
+      "lean_notes": "The ambient real function extends the cost by positive infinity off its domain. The optimizer certificate includes zero.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.positivePower",
+        "BanditRL.OnlineConvex.fenchelConjugate",
+        "BanditRL.OnlineConvex.fenchel_cap"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.young_from_half_line",
+      "title": "Bound a product",
+      "chapter": "online-fenchel-power",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "Every pair of nonnegative real numbers satisfies Young’s inequality for conjugate exponents.",
+      "math": "xy\\le x^p/p+y^q/q",
+      "intuition": "Use the supremum at slope y as an upper bound for the value at x.",
+      "why": "The maximizing input stays at zero for negative slopes. For positive slopes, a power of the slope attains the maximum. Evaluating the same supremum at any other input gives Young’s inequality.",
+      "position": "Bound a product",
+      "proof_idea": "Use the supremum at slope y as an upper bound for the value at x.",
+      "lean_notes": "Both strict exponent conditions are retained.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.half_line_power_conjugate",
+        "BanditRL.OnlineConvex.fenchel_cap"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.fixed_lagrange_infimum",
+      "title": "Keep both offsets",
+      "chapter": "online-fenchel-lagrange",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "The infimum of the objective plus the two paired residuals equals the sum of the negative paired offsets minus the conjugate at the negative sum of the adjoint images.",
+      "math": "\\inf_x L(x,l,v)=K-f^*(-A^*l-C^*v)",
+      "intuition": "Compare all finite lower bounds and use the adjoint identities at each input.",
+      "why": "Fix the two multipliers before minimizing the Lagrangian. The adjoints move the linear terms into the primal space. The two offsets remain outside the conjugate.",
+      "position": "Keep both offsets",
+      "proof_idea": "Compare all finite lower bounds and use the adjoint identities at each input.",
+      "lean_notes": "The identity permits an objective equal to positive infinity everywhere. It gives no strong duality guarantee.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.fenchelConjugate",
+        "BanditRL.OnlineConvex.fenchel_cap"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.minimum_support",
+      "title": "Test the zero vector",
+      "chapter": "online-fenchel-minimum",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "A point globally minimizes the proper objective exactly when the zero vector supports the function at that point.",
+      "math": "x\\in\\arg\\min_y f(y)\\iff 0\\in\\partial f(x)",
+      "intuition": "Eliminate the zero inner product in the defining inequality.",
+      "why": "A supporting plane with slope zero is horizontal. It stays below the whole function exactly when its height is the global minimum.",
+      "position": "Test the zero vector",
+      "proof_idea": "Eliminate the zero inner product in the defining inequality.",
+      "lean_notes": "The statement keeps properness and extends the dimension. It does not assert that a minimizer exists.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.SourceProper",
+        "BanditRL.OnlineConvex.SourceSubdifferential"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.corrected_direction",
+      "title": "Compare slopes in matching order",
+      "chapter": "online-dual-direction",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Two quadratic support bounds yield the pairing with matching order and a distance at most the dual norm of the slope difference divided by curvature.",
+      "math": "\\mu p(x-y)^2\\le\\langle u-v,x-y\\rangle",
+      "intuition": "Add the inequalities, use symmetry of the norm and separate zero distance.",
+      "why": "Adding two quadratic support inequalities gives a positive lower bound for a pairing. Reversing just the slopes changes its sign. A one-dimensional quadratic makes the error visible.",
+      "position": "Compare slopes in matching order",
+      "proof_idea": "Add the inequalities, use symmetry of the norm and separate zero distance.",
+      "lean_notes": "Derived local correction. The printed slope difference has the opposite orientation.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.dual_bounds",
+        "BanditRL.OnlineConvex.dualSize",
+        "BanditRL.OnlineLearning.GroupNorm.normLaw"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.reversed_direction_fails",
+      "title": "Test the printed order",
+      "chapter": "online-dual-direction",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The scalar half square has unit quadratic growth and supports of slope x at every x. The reversed pairing fails at one and zero.",
+      "math": "\\langle 0-1,1-0\\rangle=-1<1",
+      "intuition": "Expand the polynomial and compute the signed pairing.",
+      "why": "Adding two quadratic support inequalities gives a positive lower bound for a pairing. Reversing just the slopes changes its sign. A one-dimensional quadratic makes the error visible.",
+      "position": "Test the printed order",
+      "proof_idea": "Expand the polynomial and compute the signed pairing.",
+      "lean_notes": "A counterexample to the printed intermediate line only.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.SourceSubdifferential"
+      ]
     }
   ]
 }
