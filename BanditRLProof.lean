@@ -1045,3 +1045,8 @@ import BanditRLProof.OnlineTailShift
 import BanditRLProof.OnlineTailDenominator
 import BanditRLProof.OnlineChooseTail
 import BanditRLProof.OnlineEvenTail
+import BanditRLProof.OnlineStirlingBounds
+import BanditRLProof.OnlineBinomialEntropy
+import BanditRLProof.OnlineBinomialPoint
+import BanditRLProof.OnlineBinomialLaw
+import BanditRLProof.OnlineBinomialTail

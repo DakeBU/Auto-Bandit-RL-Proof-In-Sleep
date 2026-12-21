@@ -61982,6 +61982,925 @@
           "url": "https://arxiv.org/pdf/1912.13213v10#page=310"
         }
       ]
+    },
+    {
+      "slug": "online-stirling-bounds",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Proof of Lemma A.17, explicit Stirling bounds attributed to Robbins (1955)",
+        "pages": "printed p. 298 / PDF p. 310",
+        "pdf_page": 310,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=310"
+      },
+      "notation": [
+        {
+          "term": "L(n)",
+          "meaning": "Leading Stirling expression."
+        },
+        {
+          "term": "s(n)",
+          "meaning": "Normalized Stirling sequence in mathlib."
+        },
+        {
+          "term": "c",
+          "meaning": "Constant remaining after the estimates."
+        }
+      ],
+      "algorithm": {
+        "title": "Normalize the factorial",
+        "kind": "Two strict factorial estimates",
+        "steps": [
+          {
+            "title": "Set the scale",
+            "detail": "The expression is positive at every allowed index.",
+            "math": "L(n)=\\sqrt{2\\pi n}(n/e)^n",
+            "fallback": "Zero is outside the estimates."
+          },
+          {
+            "title": "Use the library normalization",
+            "detail": "Keep track of the square root of pi.",
+            "math": "s(n)=\\sqrt\\pi\\,n!/L(n)",
+            "fallback": "This is the sequence that converges to the square root of pi."
+          },
+          {
+            "title": "Check strictness",
+            "detail": "The log drop has a nonnegative series with positive first term.",
+            "math": "s(n)>s(n+1)\\ge\\sqrt\\pi",
+            "fallback": "Keeping the successor gives a strict inequality."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineBinomial.stirling_strict",
+        "BanditRL.OnlineBinomial.stirling_first",
+        "BanditRL.OnlineBinomial.factorial_bounds",
+        "BanditRL.OnlineBinomial.third_margin"
+      ],
+      "source_theorems": [
+        {
+          "label": "Place the normalized sequence",
+          "pages": "printed 298 / PDF 310",
+          "pdf_page": 310,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=310",
+          "math": "\\sqrt{\\pi}<s(n)\\le e/\\sqrt{2}",
+          "fallback": "The normalized sequence lies strictly above the square root of pi and no higher than its first value.",
+          "plain": "The normalized sequence lies strictly above the square root of pi and no higher than its first value.",
+          "relationship": "Apply the positive log drop and the lower bound at the next index.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take a positive integer n. Write L for the leading Stirling expression and s for the factorial divided by the same expression with the square root of pi removed.",
+            "assumptions": "Positive integer n.",
+            "parameters": "Every n at least one.",
+            "guarantee": "The normalized sequence lies strictly above the square root of pi and no higher than its first value.",
+            "evaluation": "Retain strict inequalities on both sides of the factorial and certify the numerical comparison with a third."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The upper bound is equal at one."
+          }
+        },
+        {
+          "label": "Control the first value",
+          "pages": "printed 298 / PDF 310",
+          "pdf_page": 310,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=310",
+          "math": "e/\\sqrt{2}<e^{1/12}\\sqrt{\\pi}",
+          "fallback": "The first value lies below the required upper bound.",
+          "plain": "The first value lies below the required upper bound.",
+          "relationship": "Compare twelfth powers using rational enclosures.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take a positive integer n. Write L for the leading Stirling expression and s for the factorial divided by the same expression with the square root of pi removed.",
+            "assumptions": "No parameters.",
+            "parameters": "Numerical constants only.",
+            "guarantee": "The first value lies below the required upper bound.",
+            "evaluation": "Retain strict inequalities on both sides of the factorial and certify the numerical comparison with a third."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Both sides are positive."
+          }
+        },
+        {
+          "label": "The two factorial estimates",
+          "pages": "printed 298 / PDF 310",
+          "pdf_page": 310,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=310",
+          "math": "L(n)<n!<e^{1/12}L(n)",
+          "fallback": "The factorial is strictly between the leading term and its stated multiple.",
+          "plain": "The factorial is strictly between the leading term and its stated multiple.",
+          "relationship": "Multiply the normalized sequence estimates by a positive factor.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Take a positive integer n. Write L for the leading Stirling expression and s for the factorial divided by the same expression with the square root of pi removed.",
+            "assumptions": "Positive integer n.",
+            "parameters": "Every n at least one.",
+            "guarantee": "The factorial is strictly between the leading term and its stated multiple.",
+            "evaluation": "Retain strict inequalities on both sides of the factorial and certify the numerical comparison with a third."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "These are the estimates used by the book."
+          }
+        },
+        {
+          "label": "The coefficient exceeds a third",
+          "pages": "printed 298 / PDF 310",
+          "pdf_page": 310,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=310",
+          "math": "\\frac13<\\frac{1}{e^{1/6}\\sqrt{2\\pi}}",
+          "fallback": "The rounded constant is strictly below the coefficient obtained from the factorials.",
+          "plain": "The rounded constant is strictly below the coefficient obtained from the factorials.",
+          "relationship": "Raise the reciprocal comparison to the sixth power.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take a positive integer n. Write L for the leading Stirling expression and s for the factorial divided by the same expression with the square root of pi removed.",
+            "assumptions": "No parameters.",
+            "parameters": "Numerical constants only.",
+            "guarantee": "The rounded constant is strictly below the coefficient obtained from the factorials.",
+            "evaluation": "Retain strict inequalities on both sides of the factorial and certify the numerical comparison with a third."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The final theorem uses weak probability bounds."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "The first factorial",
+        "intro": "At one the upper bound has the least room. The decrease of the normalized sequence handles all later indices.",
+        "steps": [
+          {
+            "title": "Evaluate at one",
+            "detail": "The leading term is already close to one.",
+            "math": "L(1)=\\sqrt{2\\pi}/e",
+            "fallback": "The factorial is exactly one."
+          },
+          {
+            "title": "Move one factor",
+            "detail": "The upper bound reduces to a comparison of positive numbers.",
+            "math": "e^{11/12}<\\sqrt{2\\pi}",
+            "fallback": "Division by the exponential is safe."
+          },
+          {
+            "title": "Use integer powers",
+            "detail": "The twelfth power removes the fractional exponent and the root.",
+            "math": "e^{11}<(2\\pi)^6",
+            "fallback": "Rational bounds on e and pi certify strictness."
+          }
+        ],
+        "takeaway": "The estimate at one and the decrease of the normalized sequence give the uniform upper bound.",
+        "boundary": "For an interior coefficient the proof can use the estimate at n, k and n minus k because all three are positive."
+      },
+      "proof_bridge": {
+        "title": "Keep the two correction factors",
+        "summary": "Each upper estimate on a denominator factorial contributes one exponential.",
+        "steps": [
+          {
+            "title": "Multiply both corrections",
+            "detail": "Add the exponents.",
+            "math": "e^{1/12}e^{1/12}=e^{1/6}",
+            "fallback": "The numerator uses a lower estimate."
+          },
+          {
+            "title": "Collect the constants",
+            "detail": "The ratio of three roots contributes a factor involving pi.",
+            "math": "c=\\frac{1}{e^{1/6}\\sqrt{2\\pi}}",
+            "fallback": "The remaining roots depend on the counts."
+          },
+          {
+            "title": "Compare with a third",
+            "detail": "Use sixth powers of positive terms.",
+            "math": "e(2\\pi)^3<3^6\\Rightarrow c>1/3",
+            "fallback": "The proof uses rational bounds again."
+          }
+        ],
+        "boundary": "The book credits Robbins on p. 298. The Lean derivation uses the Stirling sequence and a positive series for its log differences in mathlib."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The fair binomial variable in Lemma A.17",
+          "pages": "printed p. 297 / PDF p. 309",
+          "pdf_page": 309,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=309"
+        }
+      ]
+    },
+    {
+      "slug": "online-binomial-entropy",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Bernoulli divergence immediately after Remark A.16",
+        "pages": "printed p. 297 / PDF p. 309",
+        "pdf_page": 309,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=309"
+      },
+      "notation": [
+        {
+          "term": "j",
+          "meaning": "Number of failures, n minus k."
+        },
+        {
+          "term": "p",
+          "meaning": "Success proportion k divided by n."
+        },
+        {
+          "term": "D",
+          "meaning": "Bernoulli KL divergence to one half."
+        },
+        {
+          "term": "z",
+          "meaning": "Exponential of minus n times D."
+        }
+      ],
+      "algorithm": {
+        "title": "Work with two positive counts",
+        "kind": "The entropy factor",
+        "steps": [
+          {
+            "title": "Recover both weights",
+            "detail": "The probabilities sum to one.",
+            "math": "p=k/n,\\quad 1-p=j/n",
+            "fallback": "The counts here are positive."
+          },
+          {
+            "title": "Use the shared divergence",
+            "detail": "The second Bernoulli parameter is one half.",
+            "math": "\\begin{gathered}D=p\\log(2p)\\\\{}+(1-p)\\log(2(1-p))\\end{gathered}",
+            "fallback": "The logarithms are natural."
+          },
+          {
+            "title": "Collect the penalty",
+            "detail": "Multiply the divergence by minus the trial count.",
+            "math": "z=e^{-nD}",
+            "fallback": "The exponential is positive."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineBinomial.entropy_power",
+        "BanditRL.OnlineBinomial.entropy_top"
+      ],
+      "source_theorems": [
+        {
+          "label": "The interior identity",
+          "pages": "printed 298 / PDF 310",
+          "pdf_page": 310,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=310",
+          "math": "\\left(\\frac nk\\right)^k\\left(\\frac nj\\right)^j=2^ne^{-nD}",
+          "fallback": "For each positive split the power product is exactly the power of two times the penalty.",
+          "plain": "For each positive split the power product is exactly the power of two times the penalty.",
+          "relationship": "Use the injectivity of log on positive inputs.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "For the interior identity let k and j be positive counts summing to n. Put p equal to k divided by n. Compare this Bernoulli parameter with one half. At the upper endpoint put p equal to one.",
+            "assumptions": "Integers one through n minus one for k.",
+            "parameters": "Natural n and k, with j equal to n minus k.",
+            "guarantee": "For each positive split the power product is exactly the power of two times the penalty.",
+            "evaluation": "Identify the power product at an interior count and the exponential penalty at the endpoint."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The real complement of k divided by n equals j divided by n."
+          }
+        },
+        {
+          "label": "The all-success penalty",
+          "pages": "printed 298 / PDF 310",
+          "pdf_page": 310,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=310",
+          "math": "e^{-nD(1)}=2^{-n}",
+          "fallback": "At the upper endpoint the exponential equals the probability of all successes in fair trials.",
+          "plain": "At the upper endpoint the exponential equals the probability of all successes in fair trials.",
+          "relationship": "Evaluate the two weighted logarithms separately.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "For the interior identity let k and j be positive counts summing to n. Put p equal to k divided by n. Compare this Bernoulli parameter with one half. At the upper endpoint put p equal to one.",
+            "assumptions": "Natural number of trials.",
+            "parameters": "Any natural n.",
+            "guarantee": "At the upper endpoint the exponential equals the probability of all successes in fair trials.",
+            "evaluation": "Identify the power product at an interior count and the exponential penalty at the endpoint."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The identity extends to zero trials."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "One success and one failure",
+        "intro": "With two trials split evenly, the empirical distribution equals the reference distribution.",
+        "steps": [
+          {
+            "title": "Evaluate the divergence",
+            "detail": "Each logarithm has argument one.",
+            "math": "D(1/2)=0",
+            "fallback": "Both summands vanish."
+          },
+          {
+            "title": "Compute the power product",
+            "detail": "Both counts equal one.",
+            "math": "(2/1)^1(2/1)^1=4",
+            "fallback": "The product is four."
+          },
+          {
+            "title": "Check the exponential form",
+            "detail": "The penalty is one.",
+            "math": "2^2e^{-2D(1/2)}=4",
+            "fallback": "The binomial coefficient itself is two."
+          }
+        ],
+        "takeaway": "The leading power product is one part of the estimate. The factorial ratio still contributes a prefactor.",
+        "boundary": "For all successes the failure count vanishes. The interior product contains a division by that count."
+      },
+      "proof_bridge": {
+        "title": "Compare logarithms first",
+        "summary": "At an interior count both expressions are positive. At the endpoint evaluate the weighted logarithms directly.",
+        "steps": [
+          {
+            "title": "Expand the product",
+            "detail": "The weights in the logarithm are the counts.",
+            "math": "k\\log(n/k)+j\\log(n/j)",
+            "fallback": "Strictly positive counts permit both divisions."
+          },
+          {
+            "title": "Group the two contributions",
+            "detail": "Use the proportions and the fact that the counts sum to n.",
+            "math": "\\begin{gathered}k\\log(n/k)+j\\log(n/j)\\\\{}=n\\log 2-nD\\end{gathered}",
+            "fallback": "Exponentiating gives the equality."
+          },
+          {
+            "title": "Evaluate the endpoint",
+            "detail": "At one the zero-weighted term vanishes.",
+            "math": "D(1)=\\log 2,\\quad z=2^{-n}",
+            "fallback": "This calculation uses the zero-times-log-zero convention."
+          }
+        ],
+        "boundary": "The shared Bernoulli expression is defined on the reals. Its interpretation here uses the source domain and the fixed reference parameter one half."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Lemma A.17, the power identity and the endpoint",
+          "pages": "printed p. 298 / PDF p. 310",
+          "pdf_page": 310,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=310"
+        }
+      ]
+    },
+    {
+      "slug": "online-binomial-point",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Proof of A.17, a lower bound on an interior binomial coefficient",
+        "pages": "printed p. 298 / PDF p. 310",
+        "pdf_page": 310,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=310"
+      },
+      "notation": [
+        {
+          "term": "c",
+          "meaning": "Reciprocal of exp(1/6) times the reciprocal of the square root of two pi."
+        },
+        {
+          "term": "z",
+          "meaning": "Exponential of minus n times the Bernoulli divergence to one half."
+        },
+        {
+          "term": "r",
+          "meaning": "Square root of n divided by the product of k and j, with the entire quotient under the root."
+        },
+        {
+          "term": "L",
+          "meaning": "Leading Stirling expression."
+        }
+      ],
+      "algorithm": {
+        "title": "Compare the factorial ratio",
+        "kind": "An interior point estimate",
+        "steps": [
+          {
+            "title": "Identify the coefficient",
+            "detail": "Use the product form so no factorial is canceled prematurely.",
+            "math": "\\binom nk\\,k!\\,j!=n!",
+            "fallback": "Both k and j are positive."
+          },
+          {
+            "title": "Spend two upper estimates",
+            "detail": "Apply the lower estimate to n alone.",
+            "math": "\\binom nk>\\frac{L(n)}{e^{1/6}L(k)L(j)}",
+            "fallback": "The exponent one sixth comes from two copies of one twelfth."
+          },
+          {
+            "title": "Separate the root",
+            "detail": "The square roots of the counts survive cancellation.",
+            "math": "r=\\sqrt{\\frac{n}{kj}}",
+            "fallback": "The leading powers still carry the entropy term."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineBinomial.factorial_ratio_shape",
+        "BanditRL.OnlineBinomial.coefficient_lower"
+      ],
+      "source_theorems": [
+        {
+          "label": "Cancel the leading factors",
+          "pages": "printed 298 / PDF 310",
+          "pdf_page": 310,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=310",
+          "math": "\\frac{L(n)}{e^{1/6}L(k)L(j)}=cPr",
+          "fallback": "For a positive split the ratio of leading expressions equals the constant times the power product and the square-root term.",
+          "plain": "For a positive split the ratio of leading expressions equals the constant times the power product and the square-root term.",
+          "relationship": "Cancel the exponentials using k plus j equal to n.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix integers n and k with k positive and strictly below n. Let j equal n minus k. Each of the three factorial arguments is positive.",
+            "assumptions": "Positive natural k and j summing to n.",
+            "parameters": "All positive splits.",
+            "guarantee": "For a positive split the ratio of leading expressions equals the constant times the power product and the square-root term.",
+            "evaluation": "Prove a strict lower bound for the coefficient and for its mass after multiplying by two to the negative n."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The formal denominator keeps the two exponential factors separate."
+          }
+        },
+        {
+          "label": "Lower bounds on the count and its mass",
+          "pages": "printed 298 / PDF 310",
+          "pdf_page": 310,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=310",
+          "math": "\\begin{gathered}2^nczr<\\binom nk\\\\zr/3<2^{-n}\\binom nk\\end{gathered}",
+          "fallback": "The interior coefficient and its normalized probability both strictly exceed the given estimates.",
+          "plain": "The interior coefficient and its normalized probability both strictly exceed the given estimates.",
+          "relationship": "Use the strict factorial comparisons, entropy identity and numerical margin.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Fix integers n and k with k positive and strictly below n. Let j equal n minus k. Each of the three factorial arguments is positive.",
+            "assumptions": "Natural k with one at most k and k strictly below n.",
+            "parameters": "Interior counts in each row.",
+            "guarantee": "The interior coefficient and its normalized probability both strictly exceed the given estimates.",
+            "evaluation": "Prove a strict lower bound for the coefficient and for its mass after multiplying by two to the negative n."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The strict mass inequality is a consequence of the printed coefficient estimate."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Exactly one success in two trials",
+        "intro": "There are two ordered outcomes with one success. They have equal probability.",
+        "steps": [
+          {
+            "title": "Compute the exact mass",
+            "detail": "The integer counts are one and one.",
+            "math": "2^{-2}\\binom21=1/2",
+            "fallback": "This is one atom of the count distribution."
+          },
+          {
+            "title": "Evaluate the two factors",
+            "detail": "The divergence vanishes at one half.",
+            "math": "z=1,\\quad r=\\sqrt2",
+            "fallback": "The exponential costs nothing at the center."
+          },
+          {
+            "title": "Compare the numbers",
+            "detail": "The rounded bound remains strict.",
+            "math": "\\frac{\\sqrt2}{3}<\\frac12",
+            "fallback": "Squaring reduces this to eight less than nine."
+          }
+        ],
+        "takeaway": "The central estimate already explains how a factor of order one over the square root of n arises.",
+        "boundary": "When k equals n the failure count is zero. The square-root prefactor would involve division by zero."
+      },
+      "proof_bridge": {
+        "title": "Recover the exponential and normalize",
+        "summary": "Both counts are positive, so the logarithm identity holds and the normalization factor can be canceled.",
+        "steps": [
+          {
+            "title": "Collect the powers",
+            "detail": "Use that the two counts add to n.",
+            "math": "P=(n/k)^k(n/j)^j",
+            "fallback": "All powers of e from the leading expressions cancel."
+          },
+          {
+            "title": "Insert the divergence",
+            "detail": "Apply the interior identity from the previous page.",
+            "math": "P=2^nz",
+            "fallback": "This accounts for every count-dependent power."
+          },
+          {
+            "title": "Normalize",
+            "detail": "Multiply the strict estimate by the positive atom weight.",
+            "math": "2^{-n}\\binom nk>czr>\\frac{zr}{3}",
+            "fallback": "Both z and r are positive."
+          }
+        ],
+        "boundary": "This is a lower bound on one count. Passing to the whole tail uses a separate coefficient sum."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The definition of Bernoulli KL",
+          "pages": "printed p. 297 / PDF p. 309",
+          "pdf_page": 309,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=309"
+        }
+      ]
+    },
+    {
+      "slug": "online-binomial-law",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Lemma A.17, the first probability identity in the proof",
+        "pages": "printed p. 298 / PDF p. 310",
+        "pdf_page": 310,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=310"
+      },
+      "notation": [
+        {
+          "term": "X",
+          "meaning": "Natural-valued count of successes."
+        },
+        {
+          "term": "i",
+          "meaning": "An index from zero through n."
+        },
+        {
+          "term": "T(n,k)",
+          "meaning": "Sum of coefficients from k through n."
+        },
+        {
+          "term": "P",
+          "meaning": "Probability in the original sample space."
+        }
+      ],
+      "algorithm": {
+        "title": "Sum a finite law",
+        "kind": "The fair binomial law",
+        "steps": [
+          {
+            "title": "Look at one count",
+            "detail": "A success and a failure carry the same weight.",
+            "math": "(1/2)^i(1/2)^{n-i}=2^{-n}",
+            "fallback": "The index is at most n."
+          },
+          {
+            "title": "Count the ways to realize it",
+            "detail": "There are n choose i possible sets of success positions.",
+            "math": "P(X=i)=2^{-n}\\binom ni",
+            "fallback": "The finite distribution supplies these masses."
+          },
+          {
+            "title": "Restrict to the tail",
+            "detail": "Select exactly the indices at or above the threshold.",
+            "math": "T(n,k)=\\sum_{i=k}^n\\binom ni",
+            "fallback": "The sum is zero if no index qualifies."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineBinomial.fair_atom",
+        "BanditRL.OnlineBinomial.fair_tail_sum"
+      ],
+      "source_theorems": [
+        {
+          "label": "The mass at a finite index",
+          "pages": "printed 298 / PDF 310",
+          "pdf_page": 310,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=310",
+          "math": "p_i=2^{-n}\\binom ni",
+          "fallback": "Each index of the fair binomial probability mass function carries its binomial coefficient times the common weight.",
+          "plain": "Each index of the fair binomial probability mass function carries its binomial coefficient times the common weight.",
+          "relationship": "Combine powers whose exponents sum to the number of trials.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let X be a natural-valued random variable with the fair binomial law for n trials in any probability space. The event includes equality at a natural threshold k.",
+            "assumptions": "A natural n and an index in the finite support.",
+            "parameters": "All n including zero.",
+            "guarantee": "Each index of the fair binomial probability mass function carries its binomial coefficient times the common weight.",
+            "evaluation": "Prove the exact closed-tail probability as a normalized sum of coefficients, including zero trials and an empty tail."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The index type enforces the upper limit n."
+          }
+        },
+        {
+          "label": "The inclusive probability identity",
+          "pages": "printed 298 / PDF 310",
+          "pdf_page": 310,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=310",
+          "math": "P(X\\ge k)=2^{-n}\\sum_{i=k}^{n}\\binom ni",
+          "fallback": "For any variable with the specified law the upper-tail probability equals the normalized coefficient sum.",
+          "plain": "For any variable with the specified law the upper-tail probability equals the normalized coefficient sum.",
+          "relationship": "Use the distribution of X and expand the finite measure on the preimage.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Let X be a natural-valued random variable with the fair binomial law for n trials in any probability space. The event includes equality at a natural threshold k.",
+            "assumptions": "Any probability space and a natural-valued X of the fair binomial law.",
+            "parameters": "All natural n and k.",
+            "guarantee": "For any variable with the specified law the upper-tail probability equals the normalized coefficient sum.",
+            "evaluation": "Prove the exact closed-tail probability as a normalized sum of coefficients, including zero trials and an empty tail."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The use of a natural threshold includes empty tails."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "At least two successes in three trials",
+        "intro": "The tail includes the two-success and three-success atoms.",
+        "steps": [
+          {
+            "title": "Read the row",
+            "detail": "The four counts correspond to four coefficients.",
+            "math": "1,\\quad3,\\quad3,\\quad1",
+            "fallback": "The row sums to eight."
+          },
+          {
+            "title": "Include the threshold",
+            "detail": "Count both two and three.",
+            "math": "T(3,2)=3+1=4",
+            "fallback": "A strict inequality would select only the last atom."
+          },
+          {
+            "title": "Normalize",
+            "detail": "Each ordered outcome has mass one eighth.",
+            "math": "P(X\\ge2)=4/8=1/2",
+            "fallback": "No asymptotic estimate is used."
+          }
+        ],
+        "takeaway": "The inclusive interval of coefficients matches a weak inequality in the event.",
+        "boundary": "At zero trials the variable is zero almost surely. A threshold of zero gives probability one. A threshold above n always gives zero."
+      },
+      "proof_bridge": {
+        "title": "Move the event back to the finite support",
+        "summary": "The distribution of X is specified by equality of measures. Evaluate the event after passing through each map.",
+        "steps": [
+          {
+            "title": "Use the law of X",
+            "detail": "Evaluate the pushforward on the upper set of naturals.",
+            "math": "P(X\\ge k)=\\mu([k,\\infty))",
+            "fallback": "Here the upper set contains natural numbers."
+          },
+          {
+            "title": "Use the finite index map",
+            "detail": "Forget the proof that the index is bounded.",
+            "math": "\\sum_{i=0}^{n}\\mathbf1_{i\\ge k}p_i",
+            "fallback": "The event becomes a finite indicator."
+          },
+          {
+            "title": "Take out the common weight",
+            "detail": "Replace each mass by its coefficient expression.",
+            "math": "P(X\\ge k)=2^{-n}T(n,k)",
+            "fallback": "All atoms are finite so the real-valued sum is legitimate."
+          }
+        ],
+        "boundary": "The probability identity holds for every natural n and k. The final lower bounds on the next page have a smaller domain."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Binomial law notation and setup",
+          "pages": "printed p. 297 / PDF p. 309",
+          "pdf_page": 309,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=309"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The coefficient sum in A.15",
+          "pages": "printed p. 296 / PDF p. 308",
+          "pdf_page": 308,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=308"
+        }
+      ]
+    },
+    {
+      "slug": "online-binomial-tail",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Lemma A.17, Bound on Binomial Tail",
+        "pages": "printed p. 298 / PDF p. 310",
+        "pdf_page": 310,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=310"
+      },
+      "notation": [
+        {
+          "term": "k, j",
+          "meaning": "The counts m plus q and m minus q."
+        },
+        {
+          "term": "z",
+          "meaning": "Exponential penalty from the Bernoulli divergence to one half."
+        },
+        {
+          "term": "A",
+          "meaning": "First bound, containing the ratio of counts."
+        },
+        {
+          "term": "B",
+          "meaning": "Second bound, defined also at q equal to m."
+        }
+      ],
+      "algorithm": {
+        "title": "Keep the offset visible",
+        "kind": "A fair binomial tail",
+        "steps": [
+          {
+            "title": "Set the success proportion",
+            "detail": "The threshold is at least the center.",
+            "math": "p=k/n=1/2+q/n",
+            "fallback": "For the interior estimate both counts are positive."
+          },
+          {
+            "title": "Set the penalty",
+            "detail": "Use the same penalty in the two bounds.",
+            "math": "z=\\exp(-nD(p\\Vert 1/2))",
+            "fallback": "Here D is Bernoulli KL with natural logarithms."
+          },
+          {
+            "title": "Define the two bounds",
+            "detail": "Use the square root of the full ratio in the first bound.",
+            "math": "\\begin{gathered}A=\\frac{z\\sqrt{nk/j}}{3(2q+\\sqrt n)}\\\\B=\\frac{z}{3(2q/\\sqrt n+1)}\\end{gathered}",
+            "fallback": "Only B is used at the last count."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineBinomial.tail_factors",
+        "BanditRL.OnlineBinomial.fair_interior",
+        "BanditRL.OnlineBinomial.fair_top"
+      ],
+      "source_theorems": [
+        {
+          "label": "Compare the square-root factors",
+          "pages": "printed 298 / PDF 310",
+          "pdf_page": 310,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=310",
+          "math": "\\begin{gathered}k\\sqrt{n/(kj)}=\\sqrt{nk/j}\\\\\\frac{1}{2q/\\sqrt n+1}\\le\\frac{\\sqrt{nk/j}}{2q+\\sqrt n}\\end{gathered}",
+          "fallback": "The first root absorbs the success count and the second inequality drops the favorable ratio.",
+          "plain": "The first root absorbs the success count and the second inequality drops the favorable ratio.",
+          "relationship": "Square nonnegative quantities and use k at least j.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let X have the fair binomial law with n equal to twice a positive integer m. The event starts at m plus a natural offset q. For the first bound q must be smaller than m. The second also includes q equal to m.",
+            "assumptions": "Positive n and j, k at least j, nonnegative q.",
+            "parameters": "Real parameters.",
+            "guarantee": "The first root absorbs the success count and the second inequality drops the favorable ratio.",
+            "evaluation": "Lower-bound the probability of at least m plus q successes with the original one-third constant and the Bernoulli KL exponent."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This numerical step holds for real parameters."
+          }
+        },
+        {
+          "label": "The two estimates in A.17",
+          "pages": "printed 298 / PDF 310",
+          "pdf_page": 310,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=310",
+          "math": "\\begin{gathered}P(X\\ge m+q)\\\\{}\\ge\\frac{z\\sqrt{n(m+q)/(m-q)}}{3(2q+\\sqrt n)}\\\\{}\\ge\\frac{z}{3(2q/\\sqrt n+1)}\\end{gathered}",
+          "fallback": "Both estimates hold on the full interior range, including the center.",
+          "plain": "Both estimates hold on the full interior range, including the center.",
+          "relationship": "Combine the normalized sum, the even-row multiplier and the point-mass estimate.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Let X have the fair binomial law with n equal to twice a positive integer m. The event starts at m plus a natural offset q. For the first bound q must be smaller than m. The second also includes q equal to m.",
+            "assumptions": "Natural m positive and natural q strictly below m. X has the fair binomial law on twice m trials.",
+            "parameters": "All such variables and offsets.",
+            "guarantee": "Both estimates hold on the full interior range, including the center.",
+            "evaluation": "Lower-bound the probability of at least m plus q successes with the original one-third constant and the Bernoulli KL exponent."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The square root in the first bound includes n and the full ratio."
+          }
+        },
+        {
+          "label": "The second bound at the endpoint",
+          "pages": "printed 298 / PDF 310",
+          "pdf_page": 310,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=310",
+          "math": "\\begin{gathered}q=m,\\quad P(X\\ge n)=z=2^{-n}\\\\\\frac{z}{3(2m/\\sqrt n+1)}<P(X\\ge n)\\end{gathered}",
+          "fallback": "At the last count the probability and the exponential coincide. The second lower bound is strictly smaller.",
+          "plain": "At the last count the probability and the exponential coincide. The second lower bound is strictly smaller.",
+          "relationship": "Use the singleton tail and the Bernoulli divergence at one.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Let X have the fair binomial law with n equal to twice a positive integer m. The event starts at m plus a natural offset q. For the first bound q must be smaller than m. The second also includes q equal to m.",
+            "assumptions": "Natural m positive and X of the fair binomial law on twice m trials.",
+            "parameters": "The single offset q equal to m.",
+            "guarantee": "At the last count the probability and the exponential coincide. The second lower bound is strictly smaller.",
+            "evaluation": "Lower-bound the probability of at least m plus q successes with the original one-third constant and the Bernoulli KL exponent."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No expression with a zero failure count in the denominator is used."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two trials, two possible thresholds",
+        "intro": "With two trials the center is one success and the last count is two.",
+        "steps": [
+          {
+            "title": "Start at the center",
+            "detail": "The proportion is one half and the exponential is one.",
+            "math": "A=B=1/3\\le P(X\\ge1)=3/4",
+            "fallback": "Both estimates apply to this event."
+          },
+          {
+            "title": "Move to the last point",
+            "detail": "Only the all-success outcome remains.",
+            "math": "P(X\\ge2)=1/4=z",
+            "fallback": "The failure count is now zero."
+          },
+          {
+            "title": "Use the remaining estimate",
+            "detail": "The second denominator stays positive.",
+            "math": "B=\\frac{1}{12(\\sqrt2+1)}<1/4",
+            "fallback": "The second bound is strict here."
+          }
+        ],
+        "takeaway": "At the center the estimates agree. At the last count the probability is exactly the exponential factor.",
+        "boundary": "The first expression divides by m minus q inside its square root. Its domain stops before q equal to m."
+      },
+      "proof_bridge": {
+        "title": "Combine one mass with the rest of the tail",
+        "summary": "For the interior indices multiply the coefficient-sum bound by the common weight of an ordered outcome.",
+        "steps": [
+          {
+            "title": "Insert the point estimate",
+            "detail": "The first mass contributes a constant, an exponential and a root.",
+            "math": "P(X=k)>\\frac z3\\sqrt{\\frac{n}{kj}}",
+            "fallback": "The two counts are strictly positive."
+          },
+          {
+            "title": "Use A.16",
+            "detail": "The sum bound supplies the multiplier with the simplified denominator.",
+            "math": "P(X\\ge k)\\ge P(X=k)\\frac{k}{2q+\\sqrt n}",
+            "fallback": "The numerator k combines with the square root."
+          },
+          {
+            "title": "Compare the results",
+            "detail": "The success count is at least the number of failures.",
+            "math": "\\sqrt{nk/j}\\ge\\sqrt n\\Rightarrow A\\ge B",
+            "fallback": "The endpoint instead follows from the single remaining atom."
+          }
+        ],
+        "boundary": "Both expressions apply at every natural offset below m. At q equal to m the proof gives the exact probability and verifies B directly."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The first line of the lemma, the law and Bernoulli divergence",
+          "pages": "printed p. 297 / PDF p. 309",
+          "pdf_page": 309,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=309"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Lemma A.15 on coefficient sums",
+          "pages": "printed p. 296 / PDF p. 308",
+          "pdf_page": 308,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=308"
+        }
+      ]
     }
   ]
 }

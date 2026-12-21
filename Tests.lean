@@ -432,3 +432,8 @@ import Tests.OnlineTailShift
 import Tests.OnlineTailDenominator
 import Tests.OnlineChooseTail
 import Tests.OnlineEvenTail
+import Tests.OnlineStirlingBounds
+import Tests.OnlineBinomialEntropy
+import Tests.OnlineBinomialPoint
+import Tests.OnlineBinomialLaw
+import Tests.OnlineBinomialTail

@@ -1,0 +1,174 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-BINOMIAL-ENTROPY-20261222",
+  "route": "online-learning/appendix-a/binomial-entropy",
+  "frontier_cell": "online-binomial-entropy",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Bernoulli divergence immediately after Remark A.16, printed p. 297 / PDF p. 309",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=309"
+  },
+  "target": "Derive the exact entropy identity used in A.17 and its separate endpoint exponential.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineBinomialEntropy.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineBinomial.entropy_power",
+    "BanditRL.OnlineBinomial.entropy_top"
+  ],
+  "source_assumptions": [
+    "For the interior identity let k and j be positive counts summing to n. Put p equal to k divided by n. Compare this Bernoulli parameter with one half. At the upper endpoint put p equal to one.",
+    "Integers one through n minus one for k.",
+    "Natural number of trials."
+  ],
+  "representation": [
+    "The shared Bernoulli expression is defined on the reals. Its interpretation here uses the source domain and the fixed reference parameter one half.",
+    "Use the shared real-valued Bernoulli KL expression at reference parameter one half. The interior proportions and the endpoint one are in the intended domain."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Checked mathlib Stirling bounds, the positive series for consecutive log differences, the project Bernoulli KL core, the coefficient estimate in A.16 and the probability mass function of a binomial law. Use the existing expression at all arguments required by A.17 without creating a second divergence."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.KLUCB.bernoulliKLCore",
+      "Real.log_injOn_pos",
+      "Real.log_pow",
+      "Real.log_div",
+      "Real.exp_nat_mul"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineBinomial.entropy_power",
+      "BanditRL.OnlineBinomial.entropy_top"
+    ],
+    "known_consumers": [
+      "Tests.OnlineBinomialEntropyCanary.endpoint_without_trials",
+      "Tests.OnlineBinomialEntropyCanary.balanced_pair",
+      "BanditRL.OnlineBinomial.coefficient_lower",
+      "BanditRL.OnlineBinomial.fair_top"
+    ],
+    "planned_consumers": [
+      "Use the same divergence in the coefficient estimate and at the endpoint."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Take logarithms on the positive interior and evaluate the endpoint independently so that no count is used as a zero divisor."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-binomial-entropy",
+    "blind_decoder": "Independent neutral_o reconstructed eight statements from AO32 with neutral identifiers, without seeing source or implementation. For k and j positive with sum n the product of powers is two to the n times the negative divergence exponential. At one the penalty is one half to the power n for every natural n. Packet SHA256 values d1eda0986b4aae598b9195cf07d67857b6edf1d5869e8f79ab18fe7ff2ef1adc",
+    "source_reviewer": "Independent dual_source inspected the typeset pp. 297–298 of Orabona v10 before comparing the signatures and the blind reading. The factor, sign and both counts are correct. The endpoint extends to zero trials using the printed zero convention.",
+    "remaining_semantic_delta": "The shared Bernoulli expression is defined on the reals. Its interpretation here uses the source domain and the fixed reference parameter one half. Use the shared real-valued Bernoulli KL expression at reference parameter one half. The interior proportions and the endpoint one are in the intended domain."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The argument computes a probability under one law. Reusing the Bernoulli divergence transfers a numerical identity without transferring a bandit regret guarantee.",
+    "focus_targets": [
+      "BanditRL.OnlineBinomial.entropy_power",
+      "BanditRL.OnlineBinomial.entropy_top"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: From powers to Bernoulli divergence",
+    "banditrlwiki": "no-change-with-reason: the argument gives a distributional inequality without changing a learning model.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The interior power identity requires both positive counts. The endpoint result concerns the exponential alone.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineBinomialEntropy",
+      "python -B -m unittest tools.test_book_registry",
+      "Check a balanced pair of trials and the endpoint exponential with zero trials."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineBinomialEntropy.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-binomial-entropy:d1eda0986b4aae598b9195cf07d67857b6edf1d5869e8f79ab18fe7ff2ef1adc"
+      ],
+      "expected_information_gain": "Derive the exact entropy identity used in A.17 and its separate endpoint exponential.",
+      "shared_verified_context_digest": "d1eda0986b4aae598b9195cf07d67857b6edf1d5869e8f79ab18fe7ff2ef1adc"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "The weights in the logarithm are the counts.",
+      "selection_reason": "Take logarithms on the positive interior and evaluate the endpoint independently so that no count is used as a zero divisor."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 2,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Bernoulli divergence immediately after Remark A.16",
+        "Lemma A.17, the power identity and the endpoint"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineBinomial.entropy_power",
+        "BanditRL.OnlineBinomial.entropy_top"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

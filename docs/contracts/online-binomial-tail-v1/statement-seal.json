@@ -1,0 +1,43 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Lemma A.17, Bound on Binomial Tail, printed p. 298 / PDF p. 310",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=310"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Let X have the fair binomial law with n equal to twice a positive integer m. The event starts at m plus a natural offset q. For the first bound q must be smaller than m. The second also includes q equal to m.",
+    "Positive n and j, k at least j, nonnegative q.",
+    "Natural m positive and natural q strictly below m. X has the fair binomial law on twice m trials.",
+    "Natural m positive and X of the fair binomial law on twice m trials."
+  ],
+  "representation": [
+    "Both expressions apply at every natural offset below m. At q equal to m the proof gives the exact probability and verifies B directly.",
+    "Write n as twice a positive natural number m. Natural offsets strictly below m cover both bounds. A separate statement handles q equal to m."
+  ],
+  "signatures": {
+    "BanditRL.OnlineBinomial.tail_factors": {
+      "header": "theorem tail_factors (n k j q : ℝ) (hn : 0 < n) (hj : 0 < j) (hkj : j ≤ k) (hq : 0 ≤ q) :\n    Real.sqrt (n/(k*j)) * k = Real.sqrt (n*(k/j)) ∧\n      1/(2*q/Real.sqrt n+1) ≤ 1/(2*q+Real.sqrt n) * Real.sqrt (n*(k/j))",
+      "sha256": "3fef409c3d5b6aa83d8c9048b20d02d44f4e2e5c5b7108b433cd6d5cbcb69df1"
+    },
+    "BanditRL.OnlineBinomial.fair_interior": {
+      "header": "theorem fair_interior :\n  ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n    (X : Ω → ℕ) (m q : ℕ), 1 ≤ m → q < m → HasLaw X (fairBinomial (2*m)) P →\n    let n : ℝ := 2*(m:ℝ)\n    let t := Real.exp (-n * bernoulliKLCore (1/2+(q:ℝ)/n) (1/2))\n    let a := (1/3:ℝ) * (1/(2*(q:ℝ)+Real.sqrt n)) *\n      Real.sqrt (n * (((m:ℝ)+q)/((m:ℝ)-q))) * t\n    let b := (1/3:ℝ) * (1/(2*(q:ℝ)/Real.sqrt n+1)) * t\n    a ≤ P.real {ω | m+q ≤ X ω} ∧ b ≤ a",
+      "sha256": "634a16e727f28dfae476eb726886c903afff040614d1afa5cd3b42076e69a982"
+    },
+    "BanditRL.OnlineBinomial.fair_top": {
+      "header": "theorem fair_top :\n  ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n    (X : Ω → ℕ) (m : ℕ), 1 ≤ m → HasLaw X (fairBinomial (2*m)) P →\n    let n : ℝ := 2*(m:ℝ)\n    let t := Real.exp (-n * bernoulliKLCore (1/2+(m:ℝ)/n) (1/2))\n    P.real {ω | 2*m ≤ X ω} = (1/2:ℝ)^(2*m) ∧ t = (1/2:ℝ)^(2*m) ∧\n    (1/3:ℝ) * (1/(2*(m:ℝ)/Real.sqrt n+1)) * t < P.real {ω | 2*m ≤ X ω}",
+      "sha256": "005516b6aa2ded4c654123be8d161e7b49994aeecccb6f355de1a455e1c0051c"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineBinomialTail.lean": "57ba01c1ba09ee65cfd77e3eae55f7d809bf41167a0b24980adfcd5ee40a9ae4"
+  },
+  "blind_packet_sha256": "d1eda0986b4aae598b9195cf07d67857b6edf1d5869e8f79ab18fe7ff2ef1adc",
+  "packet_digests": [
+    "d1eda0986b4aae598b9195cf07d67857b6edf1d5869e8f79ab18fe7ff2ef1adc"
+  ],
+  "reviewed_statement": "def interiorTailTarget : Prop :=\n  ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n    (X : Ω → ℕ) (m q : ℕ), 1 ≤ m → q < m → HasLaw X (fairBinomial (2*m)) P →\n    let n : ℝ := 2*(m:ℝ)\n    let t := Real.exp (-n * bernoulliKLCore (1/2+(q:ℝ)/n) (1/2))\n    let a := (1/3:ℝ) * (1/(2*(q:ℝ)+Real.sqrt n)) *\n      Real.sqrt (n * (((m:ℝ)+q)/((m:ℝ)-q))) * t\n    let b := (1/3:ℝ) * (1/(2*(q:ℝ)/Real.sqrt n+1)) * t\n    a ≤ P.real {ω | m+q ≤ X ω} ∧ b ≤ a\n\ndef edgeTailTarget : Prop :=\n  ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n    (X : Ω → ℕ) (m : ℕ), 1 ≤ m → HasLaw X (fairBinomial (2*m)) P →\n    let n : ℝ := 2*(m:ℝ)\n    let t := Real.exp (-n * bernoulliKLCore (1/2+(m:ℝ)/n) (1/2))\n    P.real {ω | 2*m ≤ X ω} = (1/2:ℝ)^(2*m) ∧ t = (1/2:ℝ)^(2*m) ∧\n    (1/3:ℝ) * (1/(2*(m:ℝ)/Real.sqrt n+1)) * t < P.real {ω | 2*m ≤ X ω}",
+  "correspondence": "The two inequalities and the endpoint conclusion of A.17 are proved for the stated fair law and full offset range."
+}

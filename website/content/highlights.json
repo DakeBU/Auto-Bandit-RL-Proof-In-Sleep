@@ -31829,6 +31829,244 @@
         "BanditRL.OnlineBinomial.even_tail",
         "BanditRL.OnlineBinomial.center_factor"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineBinomial.stirling_strict",
+      "title": "Place the normalized sequence",
+      "chapter": "online-stirling-bounds",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The normalized sequence lies strictly above the square root of pi and no higher than its first value.",
+      "math": "\\sqrt{\\pi}<s(n)\\le e/\\sqrt{2}",
+      "intuition": "Apply the positive log drop and the lower bound at the next index.",
+      "why": "The proof of the binomial lower bound uses two upper estimates, one for each factorial in the denominator. After both corrections the remaining coefficient is still strictly larger than a third.",
+      "position": "Place the normalized sequence",
+      "proof_idea": "Apply the positive log drop and the lower bound at the next index.",
+      "lean_notes": "The upper bound is equal at one.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineBinomial.stirling_first",
+      "title": "Control the first value",
+      "chapter": "online-stirling-bounds",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The first value lies below the required upper bound.",
+      "math": "e/\\sqrt{2}<e^{1/12}\\sqrt{\\pi}",
+      "intuition": "Compare twelfth powers using rational enclosures.",
+      "why": "The proof of the binomial lower bound uses two upper estimates, one for each factorial in the denominator. After both corrections the remaining coefficient is still strictly larger than a third.",
+      "position": "Control the first value",
+      "proof_idea": "Compare twelfth powers using rational enclosures.",
+      "lean_notes": "Both sides are positive.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineBinomial.factorial_bounds",
+      "title": "The two factorial estimates",
+      "chapter": "online-stirling-bounds",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "The factorial is strictly between the leading term and its stated multiple.",
+      "math": "L(n)<n!<e^{1/12}L(n)",
+      "intuition": "Multiply the normalized sequence estimates by a positive factor.",
+      "why": "The proof of the binomial lower bound uses two upper estimates, one for each factorial in the denominator. After both corrections the remaining coefficient is still strictly larger than a third.",
+      "position": "The two factorial estimates",
+      "proof_idea": "Multiply the normalized sequence estimates by a positive factor.",
+      "lean_notes": "These are the estimates used by the book.",
+      "dependencies": [
+        "BanditRL.OnlineBinomial.stirling_strict",
+        "BanditRL.OnlineBinomial.stirling_first"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineBinomial.third_margin",
+      "title": "The coefficient exceeds a third",
+      "chapter": "online-stirling-bounds",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The rounded constant is strictly below the coefficient obtained from the factorials.",
+      "math": "\\frac13<\\frac{1}{e^{1/6}\\sqrt{2\\pi}}",
+      "intuition": "Raise the reciprocal comparison to the sixth power.",
+      "why": "The proof of the binomial lower bound uses two upper estimates, one for each factorial in the denominator. After both corrections the remaining coefficient is still strictly larger than a third.",
+      "position": "The coefficient exceeds a third",
+      "proof_idea": "Raise the reciprocal comparison to the sixth power.",
+      "lean_notes": "The final theorem uses weak probability bounds.",
+      "dependencies": [
+        "BanditRL.OnlineBinomial.factorial_bounds"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineBinomial.entropy_power",
+      "title": "The interior identity",
+      "chapter": "online-binomial-entropy",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "For each positive split the power product is exactly the power of two times the penalty.",
+      "math": "\\left(\\frac nk\\right)^k\\left(\\frac nj\\right)^j=2^ne^{-nD}",
+      "intuition": "Use the injectivity of log on positive inputs.",
+      "why": "The main term of a binomial coefficient is a product of powers. Taking its logarithm reveals a power of two times an exponential penalty. The endpoint needs its own argument because one count vanishes.",
+      "position": "The interior identity",
+      "proof_idea": "Use the injectivity of log on positive inputs.",
+      "lean_notes": "The real complement of k divided by n equals j divided by n.",
+      "dependencies": [
+        "BanditRLProof.KLUCB.bernoulliKLCore"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineBinomial.entropy_top",
+      "title": "The all-success penalty",
+      "chapter": "online-binomial-entropy",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "At the upper endpoint the exponential equals the probability of all successes in fair trials.",
+      "math": "e^{-nD(1)}=2^{-n}",
+      "intuition": "Evaluate the two weighted logarithms separately.",
+      "why": "The main term of a binomial coefficient is a product of powers. Taking its logarithm reveals a power of two times an exponential penalty. The endpoint needs its own argument because one count vanishes.",
+      "position": "The all-success penalty",
+      "proof_idea": "Evaluate the two weighted logarithms separately.",
+      "lean_notes": "The identity extends to zero trials.",
+      "dependencies": [
+        "BanditRLProof.KLUCB.bernoulliKLCore"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineBinomial.factorial_ratio_shape",
+      "title": "Cancel the leading factors",
+      "chapter": "online-binomial-point",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "For a positive split the ratio of leading expressions equals the constant times the power product and the square-root term.",
+      "math": "\\frac{L(n)}{e^{1/6}L(k)L(j)}=cPr",
+      "intuition": "Cancel the exponentials using k plus j equal to n.",
+      "why": "To bound a tail, first estimate the probability at its first count. A lower bound on one factorial and upper bounds on the other two give a strict inequality. The square root left by this calculation matters near either end of the row.",
+      "position": "Cancel the leading factors",
+      "proof_idea": "Cancel the exponentials using k plus j equal to n.",
+      "lean_notes": "The formal denominator keeps the two exponential factors separate.",
+      "dependencies": [
+        "BanditRL.OnlineBinomial.factorial_bounds"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineBinomial.coefficient_lower",
+      "title": "Lower bounds on the count and its mass",
+      "chapter": "online-binomial-point",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The interior coefficient and its normalized probability both strictly exceed the given estimates.",
+      "math": "\\begin{gathered}2^nczr<\\binom nk\\\\zr/3<2^{-n}\\binom nk\\end{gathered}",
+      "intuition": "Use the strict factorial comparisons, entropy identity and numerical margin.",
+      "why": "To bound a tail, first estimate the probability at its first count. A lower bound on one factorial and upper bounds on the other two give a strict inequality. The square root left by this calculation matters near either end of the row.",
+      "position": "Lower bounds on the count and its mass",
+      "proof_idea": "Use the strict factorial comparisons, entropy identity and numerical margin.",
+      "lean_notes": "The strict mass inequality is a consequence of the printed coefficient estimate.",
+      "dependencies": [
+        "BanditRL.OnlineBinomial.factorial_bounds",
+        "BanditRL.OnlineBinomial.third_margin",
+        "BanditRL.OnlineBinomial.entropy_power",
+        "BanditRL.OnlineBinomial.factorial_ratio_shape"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineBinomial.fair_atom",
+      "title": "The mass at a finite index",
+      "chapter": "online-binomial-law",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Each index of the fair binomial probability mass function carries its binomial coefficient times the common weight.",
+      "math": "p_i=2^{-n}\\binom ni",
+      "intuition": "Combine powers whose exponents sum to the number of trials.",
+      "why": "A fair binomial variable records the number of successes. Its support has n plus one points. Pushing those points to the natural numbers makes the same tail formula work for thresholds inside and outside the support.",
+      "position": "The mass at a finite index",
+      "proof_idea": "Combine powers whose exponents sum to the number of trials.",
+      "lean_notes": "The index type enforces the upper limit n.",
+      "dependencies": [
+        "BanditRL.OnlineBinomial.fairBinomial"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineBinomial.fair_tail_sum",
+      "title": "The inclusive probability identity",
+      "chapter": "online-binomial-law",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "For any variable with the specified law the upper-tail probability equals the normalized coefficient sum.",
+      "math": "P(X\\ge k)=2^{-n}\\sum_{i=k}^{n}\\binom ni",
+      "intuition": "Use the distribution of X and expand the finite measure on the preimage.",
+      "why": "A fair binomial variable records the number of successes. Its support has n plus one points. Pushing those points to the natural numbers makes the same tail formula work for thresholds inside and outside the support.",
+      "position": "The inclusive probability identity",
+      "proof_idea": "Use the distribution of X and expand the finite measure on the preimage.",
+      "lean_notes": "The use of a natural threshold includes empty tails.",
+      "dependencies": [
+        "BanditRL.OnlineBinomial.fairBinomial",
+        "BanditRL.OnlineBinomial.fair_atom",
+        "BanditRL.OnlineBinomial.chooseTail"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineBinomial.tail_factors",
+      "title": "Compare the square-root factors",
+      "chapter": "online-binomial-tail",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The first root absorbs the success count and the second inequality drops the favorable ratio.",
+      "math": "\\begin{gathered}k\\sqrt{n/(kj)}=\\sqrt{nk/j}\\\\\\frac{1}{2q/\\sqrt n+1}\\le\\frac{\\sqrt{nk/j}}{2q+\\sqrt n}\\end{gathered}",
+      "intuition": "Square nonnegative quantities and use k at least j.",
+      "why": "The first bound keeps a square root that grows as the threshold moves to the right. The second drops part of this factor and remains meaningful at the very last count.",
+      "position": "Compare the square-root factors",
+      "proof_idea": "Square nonnegative quantities and use k at least j.",
+      "lean_notes": "This numerical step holds for real parameters.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineBinomial.fair_interior",
+      "title": "The two estimates in A.17",
+      "chapter": "online-binomial-tail",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "Both estimates hold on the full interior range, including the center.",
+      "math": "\\begin{gathered}P(X\\ge m+q)\\\\{}\\ge\\frac{z\\sqrt{n(m+q)/(m-q)}}{3(2q+\\sqrt n)}\\\\{}\\ge\\frac{z}{3(2q/\\sqrt n+1)}\\end{gathered}",
+      "intuition": "Combine the normalized sum, the even-row multiplier and the point-mass estimate.",
+      "why": "The first bound keeps a square root that grows as the threshold moves to the right. The second drops part of this factor and remains meaningful at the very last count.",
+      "position": "The two estimates in A.17",
+      "proof_idea": "Combine the normalized sum, the even-row multiplier and the point-mass estimate.",
+      "lean_notes": "The square root in the first bound includes n and the full ratio.",
+      "dependencies": [
+        "BanditRL.OnlineBinomial.fair_tail_sum",
+        "BanditRL.OnlineBinomial.coefficient_lower",
+        "BanditRL.OnlineBinomial.even_tail",
+        "BanditRL.OnlineBinomial.tail_factors"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineBinomial.fair_top",
+      "title": "The second bound at the endpoint",
+      "chapter": "online-binomial-tail",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "At the last count the probability and the exponential coincide. The second lower bound is strictly smaller.",
+      "math": "\\begin{gathered}q=m,\\quad P(X\\ge n)=z=2^{-n}\\\\\\frac{z}{3(2m/\\sqrt n+1)}<P(X\\ge n)\\end{gathered}",
+      "intuition": "Use the singleton tail and the Bernoulli divergence at one.",
+      "why": "The first bound keeps a square root that grows as the threshold moves to the right. The second drops part of this factor and remains meaningful at the very last count.",
+      "position": "The second bound at the endpoint",
+      "proof_idea": "Use the singleton tail and the Bernoulli divergence at one.",
+      "lean_notes": "No expression with a zero failure count in the denominator is used.",
+      "dependencies": [
+        "BanditRL.OnlineBinomial.fair_tail_sum",
+        "BanditRL.OnlineBinomial.entropy_top"
+      ]
     }
   ]
 }
