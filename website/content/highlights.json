@@ -16573,6 +16573,178 @@
       "dependencies": [
         "BanditRL.OnlineConvex.carrier_minimum"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.unique_choice",
+      "title": "Find a unique leader",
+      "chapter": "online-leader-step",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "The current choice set contains exactly one point.",
+      "math": "\\exists! x\\in\\arg\\min_V F_t",
+      "intuition": "Apply constrained attainment to the finite real values of the objective on the feasible set.",
+      "why": "Ordinary stability evaluates the penalty change at the comparison point. Proximal stability uses the current leader. Exchanging those points can cut the proposed upper bound in half.",
+      "position": "Find a unique leader",
+      "proof_idea": "Apply constrained attainment to the finite real values of the objective on the feasible set.",
+      "lean_notes": "One feasible supporting point suffices.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.regularOn",
+        "BanditRL.OnlineLearning.Leader.choices",
+        "BanditRL.OnlineConvex.real_minimum"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.split_finite",
+      "title": "Separate a finite sum",
+      "chapter": "online-leader-step",
+      "featured": false,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Both terms are finite and their real values add correctly.",
+      "math": "a+b\\in\\mathbb R\\Rightarrow a,b\\in\\mathbb R",
+      "intuition": "Exclude negative infinity first and then positive infinity.",
+      "why": "Ordinary stability evaluates the penalty change at the comparison point. Proximal stability uses the current leader. Exchanging those points can cut the proposed upper bound in half.",
+      "position": "Separate a finite sum",
+      "proof_idea": "Exclude negative infinity first and then positive infinity.",
+      "lean_notes": "No numerical bound on the summands is needed.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.obj_update",
+      "title": "Advance the objective",
+      "chapter": "online-leader-step",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The update adds one loss and replaces the old penalty.",
+      "math": "F_{t+1}=F_t+\\ell_t-D",
+      "intuition": "Split the last term off the prefix sum.",
+      "why": "Ordinary stability evaluates the penalty change at the comparison point. Proximal stability uses the current leader. Exchanging those points can cut the proposed upper bound in half.",
+      "position": "Advance the objective",
+      "proof_idea": "Split the last term off the prefix sum.",
+      "lean_notes": "This equality uses extended addition.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.obj"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.update_real",
+      "title": "Recover a real update",
+      "chapter": "online-leader-step",
+      "featured": false,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The same update holds after conversion to real values.",
+      "math": "F_{t+1}(z)=(F_t+\\ell_t)(z)-D(z)",
+      "intuition": "Use finiteness before pulling addition through the conversion.",
+      "why": "Ordinary stability evaluates the penalty change at the comparison point. Proximal stability uses the current leader. Exchanging those points can cut the proposed upper bound in half.",
+      "position": "Recover a real update",
+      "proof_idea": "Use finiteness before pulling addition through the conversion.",
+      "lean_notes": "The hypothesis applies at the point being evaluated.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.split_finite",
+        "BanditRL.OnlineLearning.Leader.obj_update"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.support_improvement",
+      "title": "Pay for displacement",
+      "chapter": "online-leader-step",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "For u equal to x minus y, curvature reduces the largest improvement allowed by the support.",
+      "math": "f(x)-f(y)\\le g(u)-\\mu\\|u\\|^2/2",
+      "intuition": "Use strong convexity at one supported point and reverse the displacement.",
+      "why": "Ordinary stability evaluates the penalty change at the comparison point. Proximal stability uses the current leader. Exchanging those points can cut the proposed upper bound in half.",
+      "position": "Pay for displacement",
+      "proof_idea": "Use strong convexity at one supported point and reverse the displacement.",
+      "lean_notes": "Both points must be feasible.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.stronglyConvex_support_growth",
+        "BanditRL.OnlineConvex.curvature"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.dual_cost",
+      "title": "Eliminate the distance",
+      "chapter": "online-leader-step",
+      "featured": true,
+      "teaching_order": 6,
+      "source_match": "consumer",
+      "plain": "A dual norm bound removes the unknown displacement.",
+      "math": "g(u)-\\mu\\|u\\|^2/2\\le \\|g\\|_*^2/(2\\mu)",
+      "intuition": "Complete a scalar square after bounding the linear term.",
+      "why": "Ordinary stability evaluates the penalty change at the comparison point. Proximal stability uses the current leader. Exchanging those points can cut the proposed upper bound in half.",
+      "position": "Eliminate the distance",
+      "proof_idea": "Complete a scalar square after bounding the linear term.",
+      "lean_notes": "An arbitrary additive constant is carried through.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.add_loss_support",
+      "title": "Transfer the loss support",
+      "chapter": "online-leader-step",
+      "featured": false,
+      "teaching_order": 7,
+      "source_match": "consumer",
+      "plain": "A support for the current loss at the leader also supports the updated sum with the old penalty.",
+      "math": "g\\in\\partial_V(F_t+\\ell_t)(x)",
+      "intuition": "Add the minimizing inequality to the supporting inequality.",
+      "why": "Ordinary stability evaluates the penalty change at the comparison point. Proximal stability uses the current leader. Exchanging those points can cut the proposed upper bound in half.",
+      "position": "Transfer the loss support",
+      "proof_idea": "Add the minimizing inequality to the supporting inequality.",
+      "lean_notes": "No smoothness is required.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.choices",
+        "BanditRL.OnlineLearning.Leader.split_finite"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.ordinary_step",
+      "title": "Use the comparison point",
+      "chapter": "online-leader-step",
+      "featured": true,
+      "teaching_order": 8,
+      "source_match": "closest-source",
+      "plain": "Both stability bounds use the penalty difference at the comparison point.",
+      "math": "S\\le \\|g\\|_*^2/(2\\mu)+D(y)",
+      "intuition": "Apply growth to the objective with the new loss and old penalty. Replace the penalty at y.",
+      "why": "Ordinary stability evaluates the penalty change at the comparison point. Proximal stability uses the current leader. Exchanging those points can cut the proposed upper bound in half.",
+      "position": "Use the comparison point",
+      "proof_idea": "Apply growth to the objective with the new loss and old penalty. Replace the penalty at y.",
+      "lean_notes": "This also works if the next minimizer does not exist.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.stepBounds",
+        "BanditRL.OnlineLearning.Leader.add_loss_support",
+        "BanditRL.OnlineLearning.Leader.support_improvement",
+        "BanditRL.OnlineLearning.Leader.update_real",
+        "BanditRL.OnlineLearning.Leader.dual_cost"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.proximal_step",
+      "title": "Use the current point",
+      "chapter": "online-leader-step",
+      "featured": true,
+      "teaching_order": 9,
+      "source_match": "closest-source",
+      "plain": "There is a unique next leader. Both stability bounds use the penalty difference at the current leader.",
+      "math": "S\\le \\|g\\|_*^2/(2\\mu)+D(x)",
+      "intuition": "Transfer the support through a penalty increment minimized at x and use next-objective curvature.",
+      "why": "Ordinary stability evaluates the penalty change at the comparison point. Proximal stability uses the current leader. Exchanging those points can cut the proposed upper bound in half.",
+      "position": "Use the current point",
+      "proof_idea": "Transfer the support through a penalty increment minimized at x and use next-objective curvature.",
+      "lean_notes": "The comparison can still use any feasible y.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.stepBounds",
+        "BanditRL.OnlineLearning.Leader.unique_choice",
+        "BanditRL.OnlineLearning.Leader.add_loss_support",
+        "BanditRL.OnlineLearning.Leader.support_improvement",
+        "BanditRL.OnlineLearning.Leader.update_real",
+        "BanditRL.OnlineLearning.Leader.dual_cost"
+      ]
     }
   ]
 }

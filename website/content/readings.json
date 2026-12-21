@@ -25976,6 +25976,285 @@
           "url": "https://arxiv.org/pdf/1912.13213v10#page=46"
         }
       ]
+    },
+    {
+      "slug": "online-leader-step",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Lemmas 7.5 and 7.7 on ordinary and proximal regularization",
+        "pages": "printed p. 101 / PDF p. 113",
+        "pdf_page": 113,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=113"
+      },
+      "notation": [
+        {
+          "term": "x",
+          "meaning": "Current leader, chosen before receiving the current loss."
+        },
+        {
+          "term": "y",
+          "meaning": "Any feasible comparison point, often the next leader."
+        },
+        {
+          "term": "D",
+          "meaning": "Current regularizer minus the next regularizer."
+        },
+        {
+          "term": "S",
+          "meaning": "Current objective at x plus the new loss at x minus the next objective at y."
+        }
+      ],
+      "algorithm": {
+        "title": "Choose the objective for the comparison",
+        "kind": "Stability of a regularized leader",
+        "steps": [
+          {
+            "title": "Choose x before observing the loss",
+            "detail": "Only earlier losses enter the current objective.",
+            "math": "F_t=\\psi_t+\\sum_{i<t}\\ell_i",
+            "fallback": "The current leader minimizes this function."
+          },
+          {
+            "title": "For ordinary stability",
+            "detail": "Keep the current regularizer when adding the new loss. At y the difference from the next objective is D evaluated at y.",
+            "math": "H=F_t+\\ell_t=F_{t+1}+D",
+            "fallback": "Use the curvature of H."
+          },
+          {
+            "title": "For proximal stability",
+            "detail": "The increment of the penalty is also minimized at x. Add it before applying the support inequality.",
+            "math": "F_{t+1}=H-D",
+            "fallback": "Use the curvature of the next objective."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.Leader.unique_choice",
+        "BanditRL.OnlineLearning.Leader.obj_update",
+        "BanditRL.OnlineLearning.Leader.support_improvement",
+        "BanditRL.OnlineLearning.Leader.dual_cost",
+        "BanditRL.OnlineLearning.Leader.ordinary_step",
+        "BanditRL.OnlineLearning.Leader.proximal_step"
+      ],
+      "source_theorems": [
+        {
+          "label": "Find a unique leader",
+          "pages": "printed 101 / PDF 113",
+          "pdf_page": 113,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=113",
+          "math": "\\exists! x\\in\\arg\\min_V F_t",
+          "fallback": "The current choice set contains exactly one point.",
+          "plain": "The current choice set contains exactly one point.",
+          "relationship": "Apply constrained attainment to the finite real values of the objective on the feasible set.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "FTRL over a convex feasible set with extended-real losses, real regularizers and a continuous linear loss support at the current decision. Round zero uses an empty loss history.",
+            "assumptions": "Positive strong convexity, finite values on V, closed restricted sublevels and one supporting point.",
+            "parameters": "Finite dimension and any date.",
+            "guarantee": "The current choice set contains exactly one point.",
+            "evaluation": "One step in the regularized leader regret identity."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "One feasible supporting point suffices."
+          }
+        },
+        {
+          "label": "Advance the objective",
+          "pages": "printed 101 / PDF 113",
+          "pdf_page": 113,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=113",
+          "math": "F_{t+1}=F_t+\\ell_t-D",
+          "fallback": "The update adds one loss and replaces the old penalty.",
+          "plain": "The update adds one loss and replaces the old penalty.",
+          "relationship": "Split the last term off the prefix sum.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "FTRL over a convex feasible set with extended-real losses, real regularizers and a continuous linear loss support at the current decision. Round zero uses an empty loss history.",
+            "assumptions": "Real penalties.",
+            "parameters": "Arbitrary extended losses.",
+            "guarantee": "The update adds one loss and replaces the old penalty.",
+            "evaluation": "One step in the regularized leader regret identity."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "This equality uses extended addition."
+          }
+        },
+        {
+          "label": "Pay for displacement",
+          "pages": "printed 101 / PDF 113",
+          "pdf_page": 113,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=113",
+          "math": "f(x)-f(y)\\le g(u)-\\mu\\|u\\|^2/2",
+          "fallback": "For u equal to x minus y, curvature reduces the largest improvement allowed by the support.",
+          "plain": "For u equal to x minus y, curvature reduces the largest improvement allowed by the support.",
+          "relationship": "Use strong convexity at one supported point and reverse the displacement.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "FTRL over a convex feasible set with extended-real losses, real regularizers and a continuous linear loss support at the current decision. Round zero uses an empty loss history.",
+            "assumptions": "Positive strong convexity and a supporting functional at x.",
+            "parameters": "Real objective and any norm.",
+            "guarantee": "For u equal to x minus y, curvature reduces the largest improvement allowed by the support.",
+            "evaluation": "One step in the regularized leader regret identity."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "Both points must be feasible."
+          }
+        },
+        {
+          "label": "Eliminate the distance",
+          "pages": "printed 102 / PDF 114",
+          "pdf_page": 114,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=114",
+          "math": "g(u)-\\mu\\|u\\|^2/2\\le \\|g\\|_*^2/(2\\mu)",
+          "fallback": "A dual norm bound removes the unknown displacement.",
+          "plain": "A dual norm bound removes the unknown displacement.",
+          "relationship": "Complete a scalar square after bounding the linear term.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "FTRL over a convex feasible set with extended-real losses, real regularizers and a continuous linear loss support at the current decision. Round zero uses an empty loss history.",
+            "assumptions": "Positive curvature.",
+            "parameters": "Any continuous linear functional and vector.",
+            "guarantee": "A dual norm bound removes the unknown displacement.",
+            "evaluation": "One step in the regularized leader regret identity."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "An arbitrary additive constant is carried through."
+          }
+        },
+        {
+          "label": "Use the comparison point",
+          "pages": "printed 101 / PDF 113",
+          "pdf_page": 113,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=113",
+          "math": "S\\le \\|g\\|_*^2/(2\\mu)+D(y)",
+          "fallback": "Both stability bounds use the penalty difference at the comparison point.",
+          "plain": "Both stability bounds use the penalty difference at the comparison point.",
+          "relationship": "Apply growth to the objective with the new loss and old penalty. Replace the penalty at y.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "FTRL over a convex feasible set with extended-real losses, real regularizers and a continuous linear loss support at the current decision. Round zero uses an empty loss history.",
+            "assumptions": "Current leader x, finite strongly convex sum with current loss, and a relative loss support at x.",
+            "parameters": "Any feasible y. Curvature belongs to the sum with the old penalty.",
+            "guarantee": "Both stability bounds use the penalty difference at the comparison point.",
+            "evaluation": "One step in the regularized leader regret identity."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This also works if the next minimizer does not exist."
+          }
+        },
+        {
+          "label": "Use the current point",
+          "pages": "printed 102 / PDF 114",
+          "pdf_page": 114,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=114",
+          "math": "S\\le \\|g\\|_*^2/(2\\mu)+D(x)",
+          "fallback": "There is a unique next leader. Both stability bounds use the penalty difference at the current leader.",
+          "plain": "There is a unique next leader. Both stability bounds use the penalty difference at the current leader.",
+          "relationship": "Transfer the support through a penalty increment minimized at x and use next-objective curvature.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "FTRL over a convex feasible set with extended-real losses, real regularizers and a continuous linear loss support at the current decision. Round zero uses an empty loss history.",
+            "assumptions": "Current leader minimizes the penalty increment. The next objective is finite on V with positive curvature, closed restricted sublevels and one support.",
+            "parameters": "Finite dimension. Any feasible y and any relative current loss support.",
+            "guarantee": "There is a unique next leader. Both stability bounds use the penalty difference at the current leader.",
+            "evaluation": "One step in the regularized leader regret identity."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The comparison can still use any feasible y."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two rounds where a swapped point fails",
+        "intro": "Start at zero with a square penalty. Each example gives the same next objective, with minimizer one and minimum value minus two. The stability term is two.",
+        "steps": [
+          {
+            "title": "Set up the pair",
+            "detail": "The next penalty and current loss depend on b, which cancels in the next objective.",
+            "math": "\\psi_{t+1}(z)=2z^2-bz,\\quad\\ell_t(z)=(b-4)z",
+            "fallback": "The resulting objective is twice the square minus four times the input."
+          },
+          {
+            "title": "Ordinary case with b equal to two",
+            "detail": "Curvature two and slope minus two give cost one. At one the correction adds one. At zero it contributes nothing.",
+            "math": "1+D(1)=2,\\quad 1+D(0)=1",
+            "fallback": "Only the comparison point supplies the missing unit."
+          },
+          {
+            "title": "Proximal case with b equal to zero",
+            "detail": "Curvature four and slope minus four give cost two. The penalty increment is a square minimized at zero.",
+            "math": "2+D(0)=2,\\quad 2+D(1)=1",
+            "fallback": "The correction at one would remove a necessary unit."
+          }
+        ],
+        "takeaway": "The two leaders and the stability term agree across the examples. The choice of curvature and correction point changes together.",
+        "boundary": "Current existence alone is weaker. With a square current penalty, zero loss and next penalty equal to the identity on the real line, the next objective has no minimum."
+      },
+      "proof_bridge": {
+        "title": "Turn a supporting slope into a cost",
+        "summary": "Optimality supplies zero support for the current objective. Add the loss support, and in the proximal case also use optimality of the penalty increment.",
+        "steps": [
+          {
+            "title": "Check the arithmetic",
+            "detail": "Finiteness of an extended sum forces both summands to be finite.",
+            "math": "a+b\\in\\mathbb R\\Rightarrow a,b\\in\\mathbb R",
+            "fallback": "Converting an infinite value to a real number would lose information."
+          },
+          {
+            "title": "Apply quadratic growth",
+            "detail": "At distance r between the decisions the supporting slope contributes at most its dual norm times r.",
+            "math": "S-D(w)\\le \\|g\\|_*r-\\mu r^2/2",
+            "fallback": "Use w equal to y for the ordinary case and x for the proximal case."
+          },
+          {
+            "title": "Complete the square",
+            "detail": "The largest possible gain occurs when the distance is the dual norm divided by curvature.",
+            "math": "S\\le \\|g\\|_*^2/(2\\mu)+D(w)",
+            "fallback": "The bound includes the zero support."
+          }
+        ],
+        "boundary": "The ordinary bound needs only a feasible y. The proximal result also proves existence and uniqueness of the next leader in finite dimension. The comparison holds for every supporting functional on the feasible set."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Algorithm 7.1",
+          "pages": "printed p. 99 / PDF p. 111",
+          "pdf_page": 111,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=111"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Proximal correction in Lemma 7.7",
+          "pages": "printed p. 103 / PDF p. 115",
+          "pdf_page": 115,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=115"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Theorem 6.9 on unique attainment",
+          "pages": "printed p. 66 / PDF p. 78",
+          "pdf_page": 78,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=78"
+        }
+      ]
     }
   ]
 }
