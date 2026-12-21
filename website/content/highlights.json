@@ -31205,6 +31205,117 @@
         "BanditRLProof.RL.UniformLoss.simultaneous",
         "BanditRLProof.RL.UniformLoss.qRadius"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.UniformLoss.log_budget",
+      "title": "Three logarithm estimates",
+      "chapter": "rl-q-order",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The enlarged log term costs a factor four, and the reciprocal failure log controls log two and is at least one half.",
+      "math": "\\begin{gathered}\\log(1+4x)\\le4\\log(1+x)\\\\1/2\\le\\log(1/q)\\\\\\log(2/q)\\le2\\log(1/q)\\end{gathered}",
+      "intuition": "Use a fourth power, monotonicity of log and the tangent bound at one half.",
+      "why": "If the failure probability for one feature is at most one half, its logarithm supplies enough room for both the two-sided term and the approximation cost. The corrected radius is then at most fifteen times the displayed Q rate.",
+      "position": "Three logarithm estimates",
+      "proof_idea": "Use a fourth power, monotonicity of log and the tangent bound at one half.",
+      "lean_notes": "The lower bound includes the boundary q equal to one half.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.UniformLoss.q_rate",
+      "title": "An explicit multiplier of fifteen",
+      "chapter": "rl-q-order",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The corrected Q radius is at most fifteen times the simplified rate.",
+      "math": "\\begin{gathered}L=d\\log(1+Wm)\\\\{}+\\log(1/q)\\\\R\\le15H\\sqrt{L/m}\\end{gathered}",
+      "intuition": "Control the main term by twelve times the rate and the remainder by three times the rate.",
+      "why": "If the failure probability for one feature is at most one half, its logarithm supplies enough room for both the two-sided term and the approximation cost. The corrected radius is then at most fifteen times the displayed Q rate.",
+      "position": "An explicit multiplier of fifteen",
+      "proof_idea": "Control the main term by twelve times the rate and the remainder by three times the rate.",
+      "lean_notes": "This is a comparison of real-valued expressions.",
+      "dependencies": [
+        "BanditRLProof.RL.UniformLoss.log_budget",
+        "BanditRLProof.RL.UniformLoss.qRadius",
+        "BanditRLProof.RL.UniformLoss.qScale"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.UniformLoss.union_rate",
+      "title": "A simultaneous Q rate",
+      "chapter": "rl-union-rate",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "With probability at least 1−p all indexed residuals satisfy the displayed Q rate with constant fifteen.",
+      "math": "\\begin{gathered}L=d\\log(1+Wm)\\\\{}+\\log(M/p)\\\\\\sup_i\\sup_{u,v\\in C_i}\\Delta_{iuv}\\\\\\le15H\\sqrt{L/m}\\end{gathered}",
+      "intuition": "Apply the numerical comparison on the existing feature-union event.",
+      "why": "A family of at least two features automatically gives each map a failure probability below one half. The corrected Q estimate then yields the displayed rate with multiplier fifteen. A singleton needs an explicit restriction on the failure probability.",
+      "position": "A simultaneous Q rate",
+      "proof_idea": "Apply the numerical comparison on the existing feature-union event.",
+      "lean_notes": "The condition 2p at most M is explicit.",
+      "dependencies": [
+        "BanditRLProof.RL.UniformLoss.feature_union",
+        "BanditRLProof.RL.UniformLoss.q_rate",
+        "BanditRLProof.RL.UniformLoss.qScale"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.UniformLoss.binomial_term",
+      "title": "A single nonnegative term",
+      "chapter": "rl-subset-count",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The term of degree s is bounded by the full expansion.",
+      "math": "x^s\\binom Ds\\le(1+x)^D",
+      "intuition": "Use nonnegativity of all terms in the binomial theorem.",
+      "why": "Selecting s of D coordinates gives a finite index family. Its logarithm costs at most s times the log of eD/s. This follows by keeping a single term in a binomial expansion.",
+      "position": "A single nonnegative term",
+      "proof_idea": "Use nonnegativity of all terms in the binomial theorem.",
+      "lean_notes": "This auxiliary inequality includes s equal to zero.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.UniformLoss.count_subsets",
+      "title": "The logarithm of the support count",
+      "chapter": "rl-subset-count",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The family of s-element subsets is nonempty and has the displayed cardinality and logarithm bound.",
+      "math": "\\begin{gathered}|I|=\\binom Ds\\\\\\log |I|\\le s\\log(eD/s)\\end{gathered}",
+      "intuition": "Set x to s/D and use the tangent inequality for the logarithm.",
+      "why": "Selecting s of D coordinates gives a finite index family. Its logarithm costs at most s times the log of eD/s. This follows by keeping a single term in a binomial expansion.",
+      "position": "The logarithm of the support count",
+      "proof_idea": "Set x to s/D and use the tangent inequality for the logarithm.",
+      "lean_notes": "The theorem counts indices even if distinct indices yield the same map.",
+      "dependencies": [
+        "BanditRLProof.RL.UniformLoss.choices",
+        "BanditRLProof.RL.UniformLoss.binomial_term"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.UniformLoss.sparse_union",
+      "title": "All supports in one event",
+      "chapter": "rl-sparse-union",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "On an event of probability at least 1−p the corrected sparse Q bound holds simultaneously for all supports and their two admissible weights.",
+      "math": "\\begin{gathered}L=2s\\log(1+4Wm)\\\\{}+s\\log(eD/s)+\\log(2/p)\\\\\\sup_i\\sup_{u,v\\in C_i}\\Delta_{iuv}\\\\\\le3H\\sqrt{2L/m}+2/m\\end{gathered}",
+      "intuition": "Apply the finite-union result and replace the log count by the support estimate.",
+      "why": "Use the corrected feature-union estimate and count all supports of size s. For a single stage the ambient dimension D enters this radius only through a logarithm when the other parameters are fixed.",
+      "position": "All supports in one event",
+      "proof_idea": "Apply the finite-union result and replace the log count by the support estimate.",
+      "lean_notes": "The conclusion retains the approximation term and all failure budgets in the open unit interval.",
+      "dependencies": [
+        "BanditRLProof.RL.UniformLoss.feature_union",
+        "BanditRLProof.RL.UniformLoss.count_subsets",
+        "BanditRLProof.RL.UniformLoss.sparseRadius"
+      ]
     }
   ]
 }

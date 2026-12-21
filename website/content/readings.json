@@ -59170,6 +59170,650 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=209"
         }
       ]
+    },
+    {
+      "slug": "rl-q-order",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section A.6.2, explicit comparison with the Q rate in Lemma A.20",
+        "pages": "printed p. 198 / PDF p. 210",
+        "pdf_page": 210,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=210"
+      },
+      "notation": [
+        {
+          "term": "q",
+          "meaning": "Failure budget for one feature, positive and at most one half."
+        },
+        {
+          "term": "L",
+          "meaning": "The quantity d log(1+Wm) + log(1/q)."
+        },
+        {
+          "term": "S",
+          "meaning": "The simplified rate H times the square root of L/m."
+        },
+        {
+          "term": "R",
+          "meaning": "The corrected finite-sample Q radius."
+        }
+      ],
+      "algorithm": {
+        "title": "Compare the two terms separately",
+        "kind": "Q rate comparison",
+        "steps": [
+          {
+            "title": "Enlarge the coefficient",
+            "detail": "The fourth power of one plus x dominates one plus four x.",
+            "math": "\\log(1+4x)\\le4\\log(1+x)",
+            "fallback": "Use x equal to Wm."
+          },
+          {
+            "title": "Use the failure restriction",
+            "detail": "The logarithm of the reciprocal of q is at least log two.",
+            "math": "\\log(2/q)\\le2\\log(1/q)",
+            "fallback": "This pays for both tails."
+          },
+          {
+            "title": "Keep a lower bound",
+            "detail": "The dimensional contribution is nonnegative.",
+            "math": "L\\ge\\log 2\\ge1/2",
+            "fallback": "The lower bound still works at dimension zero."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.UniformLoss.log_budget",
+        "BanditRLProof.RL.UniformLoss.q_rate"
+      ],
+      "source_theorems": [
+        {
+          "label": "Three logarithm estimates",
+          "pages": "printed 198 / PDF 210",
+          "pdf_page": 210,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=210",
+          "math": "\\begin{gathered}\\log(1+4x)\\le4\\log(1+x)\\\\1/2\\le\\log(1/q)\\\\\\log(2/q)\\le2\\log(1/q)\\end{gathered}",
+          "fallback": "The enlarged log term costs a factor four, and the reciprocal failure log controls log two and is at least one half.",
+          "plain": "The enlarged log term costs a factor four, and the reciprocal failure log controls log two and is at least one half.",
+          "relationship": "Use a fourth power, monotonicity of log and the tangent bound at one half.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Compare two numerical radii at a positive sample size. Write q for the failure probability of one feature map and let L equal the dimensional log term plus log of the reciprocal of q.",
+            "assumptions": "Nonnegative x and positive q at most one half.",
+            "parameters": "Any such x and q.",
+            "guarantee": "The enlarged log term costs a factor four, and the reciprocal failure log controls log two and is at least one half.",
+            "evaluation": "Prove a uniform comparison for every dimension and every nonnegative weight budget under the stated restriction on q."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Proof step",
+            "boundary": "The lower bound includes the boundary q equal to one half."
+          }
+        },
+        {
+          "label": "An explicit multiplier of fifteen",
+          "pages": "printed 198 / PDF 210",
+          "pdf_page": 210,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=210",
+          "math": "\\begin{gathered}L=d\\log(1+Wm)\\\\{}+\\log(1/q)\\\\R\\le15H\\sqrt{L/m}\\end{gathered}",
+          "fallback": "The corrected Q radius is at most fifteen times the simplified rate.",
+          "plain": "The corrected Q radius is at most fifteen times the simplified rate.",
+          "relationship": "Control the main term by twelve times the rate and the remainder by three times the rate.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Compare two numerical radii at a positive sample size. Write q for the failure probability of one feature map and let L equal the dimensional log term plus log of the reciprocal of q.",
+            "assumptions": "Positive sample size, H at least one, nonnegative W and per-map failure budget at most one half.",
+            "parameters": "Any dimension and positive q in this range.",
+            "guarantee": "The corrected Q radius is at most fifteen times the simplified rate.",
+            "evaluation": "Prove a uniform comparison for every dimension and every nonnegative weight budget under the stated restriction on q."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Constant comparison",
+            "boundary": "This is a comparison of real-valued expressions."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "No dimensional contribution",
+        "intro": "Use a zero weight budget, one sample, H equal to one and failure probability one half.",
+        "steps": [
+          {
+            "title": "Compute the simplified rate",
+            "detail": "The only term remaining in L is log two.",
+            "math": "S=\\sqrt{\\log 2}",
+            "fallback": "The simplified rate is positive."
+          },
+          {
+            "title": "Compute the repaired radius",
+            "detail": "Use log four for the two-sided term.",
+            "math": "R=6\\sqrt{\\log 2}+2",
+            "fallback": "Both errors still appear."
+          },
+          {
+            "title": "Bound the extra term",
+            "detail": "Three times the rate already exceeds two.",
+            "math": "2\\le3\\sqrt{\\log2}",
+            "fallback": "This example even gives R at most nine times S."
+          }
+        ],
+        "takeaway": "A positive failure allowance inside the logarithm protects the small-budget regime.",
+        "boundary": "The constant fifteen is sufficient. No optimality is asserted."
+      },
+      "proof_bridge": {
+        "title": "Twelve plus three",
+        "summary": "The main term and the additive term require different comparisons.",
+        "steps": [
+          {
+            "title": "Bound the squared factor",
+            "detail": "The expression inside the square root is at most sixteen times L divided by m.",
+            "math": "3H\\sqrt{16L/m}=12S",
+            "fallback": "The log estimates control its two summands."
+          },
+          {
+            "title": "Absorb the remainder",
+            "detail": "Use m at least one, H at least one and L at least one half.",
+            "math": "2/m\\le3S",
+            "fallback": "After squaring, four is at most nine times mL."
+          },
+          {
+            "title": "Add the comparisons",
+            "detail": "Both contributions now use the same scale.",
+            "math": "R\\le12S+3S=15S",
+            "fallback": "The constant is uniform on the stated range."
+          }
+        ],
+        "boundary": "This numerical implication is derived in the library. The extra failure condition is explicit. The original finite-sample correction remains available outside that condition."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Two-sided loss bound in A.18",
+          "pages": "printed p. 197 / PDF p. 209",
+          "pdf_page": 209,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=209"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Per-feature budget on p. 199",
+          "pages": "printed p. 199 / PDF p. 211",
+          "pdf_page": 211,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=211"
+        }
+      ]
+    },
+    {
+      "slug": "rl-union-rate",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section A.6.2, Q rate over feature maps in Lemma A.20",
+        "pages": "printed p. 198 / PDF p. 210",
+        "pdf_page": 210,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=210"
+      },
+      "notation": [
+        {
+          "term": "M",
+          "meaning": "Positive number of feature indices."
+        },
+        {
+          "term": "p",
+          "meaning": "Total failure probability in the open unit interval."
+        },
+        {
+          "term": "q",
+          "meaning": "Per-map budget p/M."
+        },
+        {
+          "term": "Δᵢᵤᵥ",
+          "meaning": "Absolute deviation at a map and its two weights."
+        }
+      ],
+      "algorithm": {
+        "title": "Test the per-map condition",
+        "kind": "Q rate for a union",
+        "steps": [
+          {
+            "title": "Count indices",
+            "detail": "A nonempty family gives at least one index.",
+            "math": "M\\ge1",
+            "fallback": "The maps need not be distinct."
+          },
+          {
+            "title": "Divide the budget",
+            "detail": "The numerical comparison uses the new failure level.",
+            "math": "q=p/M",
+            "fallback": "Every map gets the same share."
+          },
+          {
+            "title": "Translate the condition",
+            "detail": "Multiply by the positive count.",
+            "math": "q\\le1/2\\iff2p\\le M",
+            "fallback": "The restriction is automatic once M is at least two."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.UniformLoss.union_rate"
+      ],
+      "source_theorems": [
+        {
+          "label": "A simultaneous Q rate",
+          "pages": "printed 198 / PDF 210",
+          "pdf_page": 210,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=210",
+          "math": "\\begin{gathered}L=d\\log(1+Wm)\\\\{}+\\log(M/p)\\\\\\sup_i\\sup_{u,v\\in C_i}\\Delta_{iuv}\\\\\\le15H\\sqrt{L/m}\\end{gathered}",
+          "fallback": "With probability at least 1−p all indexed residuals satisfy the displayed Q rate with constant fifteen.",
+          "plain": "With probability at least 1−p all indexed residuals satisfy the displayed Q rate with constant fifteen.",
+          "relationship": "Apply the numerical comparison on the existing feature-union event.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At one stage choose a nonempty finite family of unit-bounded feature maps. Each map supplies a class of weights bounded in norm and in absolute prediction. Use the same map at the current and next states.",
+            "assumptions": "Unit-bounded features, rewards in the unit interval, measurable admissible residuals and nonempty actions.",
+            "parameters": "Positive m, H at least one, W nonnegative, 0 < p < 1 and 2p at most M.",
+            "guarantee": "With probability at least 1−p all indexed residuals satisfy the displayed Q rate with constant fifteen.",
+            "evaluation": "Control the triple supremum on a single measurable event of probability at least 1−p."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Q rate",
+            "boundary": "The condition 2p at most M is explicit."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A large total failure budget",
+        "intro": "Take p equal to nine tenths and compare the same law at two index counts.",
+        "steps": [
+          {
+            "title": "One index",
+            "detail": "The numerical comparison is unavailable.",
+            "math": "M=1,\\quad q=0.9",
+            "fallback": "The corrected finite-sample bound still applies."
+          },
+          {
+            "title": "Two indices",
+            "detail": "Each map now has failure budget below one half.",
+            "math": "M=2,\\quad q=0.45",
+            "fallback": "Both conditions hold."
+          },
+          {
+            "title": "Read the log term",
+            "detail": "Use the reciprocal of the per-map budget.",
+            "math": "\\log(1/q)=\\log(20/9)",
+            "fallback": "This is the log of M divided by p."
+          }
+        ],
+        "takeaway": "A second index changes the numerical scale as well as the failure allocation.",
+        "boundary": "The example illustrates applicability of the comparison. The single-map estimate need not fail at these particular numbers."
+      },
+      "proof_bridge": {
+        "title": "Reuse the simultaneous event",
+        "summary": "The feature-union theorem already gives an event supporting all indices and all admissible pairs.",
+        "steps": [
+          {
+            "title": "Take its event",
+            "detail": "Every map and both weights are controlled together.",
+            "math": "\\Pr(E)\\ge1-p",
+            "fallback": "No further union is needed."
+          },
+          {
+            "title": "Apply the comparison",
+            "detail": "Use the per-index budget in the corrected radius.",
+            "math": "R(p/M)\\le15S(p/M)",
+            "fallback": "This changes only the numerical threshold."
+          },
+          {
+            "title": "Expand the scale",
+            "detail": "The log term counts feature indices once.",
+            "math": "\\begin{gathered}L=d\\log(1+Wm)\\\\{}+\\log(M/p)\\end{gathered}",
+            "fallback": "The prefactor in the simplified rate is H."
+          }
+        ],
+        "boundary": "The additional condition matters for a singleton when the failure probability exceeds one half. Both weights still belong to the same feature class."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Allocation of failure probability",
+          "pages": "printed p. 199 / PDF p. 211",
+          "pdf_page": 211,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=211"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Weight and score restrictions",
+          "pages": "printed p. 197 / PDF p. 209",
+          "pdf_page": 209,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=209"
+        }
+      ]
+    },
+    {
+      "slug": "rl-subset-count",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section A.6.2, sparse feature specialization after Lemma A.20",
+        "pages": "printed p. 199 / PDF p. 211",
+        "pdf_page": 211,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=211"
+      },
+      "notation": [
+        {
+          "term": "D",
+          "meaning": "Ambient number of coordinates."
+        },
+        {
+          "term": "s",
+          "meaning": "Number of selected coordinates."
+        },
+        {
+          "term": "I",
+          "meaning": "All supports of size s."
+        },
+        {
+          "term": "x",
+          "meaning": "Positive scale used in the proof."
+        }
+      ],
+      "algorithm": {
+        "title": "Turn the count into a log estimate",
+        "kind": "Sparse support count",
+        "steps": [
+          {
+            "title": "Count supports",
+            "detail": "Choose s coordinates without regard to order.",
+            "math": "|I|=\\binom Ds",
+            "fallback": "Every support appears once."
+          },
+          {
+            "title": "Keep one term",
+            "detail": "The binomial expansion has nonnegative summands for x nonnegative.",
+            "math": "\\binom Ds x^s\\le(1+x)^D",
+            "fallback": "Use the term of degree s."
+          },
+          {
+            "title": "Choose the scale",
+            "detail": "Balance the exponent D with the target s.",
+            "math": "x=s/D",
+            "fallback": "This is positive for the allowed indices."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.UniformLoss.binomial_term",
+        "BanditRLProof.RL.UniformLoss.count_subsets"
+      ],
+      "source_theorems": [
+        {
+          "label": "A single nonnegative term",
+          "pages": "printed 199 / PDF 211",
+          "pdf_page": 211,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=211",
+          "math": "x^s\\binom Ds\\le(1+x)^D",
+          "fallback": "The term of degree s is bounded by the full expansion.",
+          "plain": "The term of degree s is bounded by the full expansion.",
+          "relationship": "Use nonnegativity of all terms in the binomial theorem.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The index family contains each subset of exactly s distinct coordinates from D available coordinates. The natural numbers satisfy one at most s at most D.",
+            "assumptions": "Nonnegative x and natural s at most D.",
+            "parameters": "Natural D and s and real x.",
+            "guarantee": "The term of degree s is bounded by the full expansion.",
+            "evaluation": "Compute the exact cardinality and give an explicit upper bound on its natural logarithm."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Proof step",
+            "boundary": "This auxiliary inequality includes s equal to zero."
+          }
+        },
+        {
+          "label": "The logarithm of the support count",
+          "pages": "printed 199 / PDF 211",
+          "pdf_page": 211,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=211",
+          "math": "\\begin{gathered}|I|=\\binom Ds\\\\\\log |I|\\le s\\log(eD/s)\\end{gathered}",
+          "fallback": "The family of s-element subsets is nonempty and has the displayed cardinality and logarithm bound.",
+          "plain": "The family of s-element subsets is nonempty and has the displayed cardinality and logarithm bound.",
+          "relationship": "Set x to s/D and use the tangent inequality for the logarithm.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "The index family contains each subset of exactly s distinct coordinates from D available coordinates. The natural numbers satisfy one at most s at most D.",
+            "assumptions": "Positive support size s at most D.",
+            "parameters": "Natural ambient dimension D and support size s.",
+            "guarantee": "The family of s-element subsets is nonempty and has the displayed cardinality and logarithm bound.",
+            "evaluation": "Compute the exact cardinality and give an explicit upper bound on its natural logarithm."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Support count",
+            "boundary": "The theorem counts indices even if distinct indices yield the same map."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Choose two coordinates from four",
+        "intro": "There are four possible first indices and three different second indices.",
+        "steps": [
+          {
+            "title": "Ignore ordering",
+            "detail": "Each two-element subset has two possible orderings.",
+            "math": "|I|=4\\cdot3/2=6",
+            "fallback": "The exact count is six."
+          },
+          {
+            "title": "Set the proof scale",
+            "detail": "Take x equal to one half.",
+            "math": "6(1/2)^2\\le(3/2)^4",
+            "fallback": "The left side is just one term of the expansion."
+          },
+          {
+            "title": "Read the log estimate",
+            "detail": "The resulting bound applies to the index family.",
+            "math": "\\log 6\\le2\\log(2e)",
+            "fallback": "The right side can exceed the exact logarithm."
+          }
+        ],
+        "takeaway": "The feature count can be combinatorial while its logarithm grows much more slowly.",
+        "boundary": "At s equal to D there is a single support and the log count is zero. The upper estimate remains valid."
+      },
+      "proof_bridge": {
+        "title": "Use the tangent to the logarithm",
+        "summary": "For a nonempty family and positive x, take logarithms of the single-term bound.",
+        "steps": [
+          {
+            "title": "Expand the log",
+            "detail": "Move the exponent into a coefficient.",
+            "math": "\\begin{gathered}\\log|I|+s\\log x\\\\\\le D\\log(1+x)\\end{gathered}",
+            "fallback": "The binomial coefficient is positive."
+          },
+          {
+            "title": "Use the tangent at one",
+            "detail": "The log of one plus x is at most x.",
+            "math": "D\\log(1+x)\\le Dx=s",
+            "fallback": "This uses the selected value of x."
+          },
+          {
+            "title": "Rearrange",
+            "detail": "Move the scale term to the right.",
+            "math": "\\log|I|\\le s\\log(eD/s)",
+            "fallback": "This gives the advertised cost."
+          }
+        ],
+        "boundary": "This is the combinatorial step on p. 199. It does not by itself imply the sample complexity of the learning algorithm."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Union over linear representations",
+          "pages": "printed p. 198 / PDF p. 210",
+          "pdf_page": 210,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=210"
+        }
+      ]
+    },
+    {
+      "slug": "rl-sparse-union",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section A.6.2, sparse feature selection after Lemma A.20 with a corrected Q estimate",
+        "pages": "printed p. 199 / PDF p. 211",
+        "pdf_page": 211,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=211"
+      },
+      "notation": [
+        {
+          "term": "D",
+          "meaning": "Ambient coordinate count."
+        },
+        {
+          "term": "s",
+          "meaning": "Chosen support size and feature dimension."
+        },
+        {
+          "term": "M",
+          "meaning": "Number of possible supports."
+        },
+        {
+          "term": "L",
+          "meaning": "Upper bound on the log factor in the corrected radius."
+        }
+      ],
+      "algorithm": {
+        "title": "Track three separate costs",
+        "kind": "Sparse Q bound",
+        "steps": [
+          {
+            "title": "Cover both weights",
+            "detail": "Use the internal net twice in dimension s.",
+            "math": "L_1=2s\\log(1+4Wm)",
+            "fallback": "The ambient dimension is absent here."
+          },
+          {
+            "title": "Count supports",
+            "detail": "Use the log upper bound for all s-element subsets.",
+            "math": "L_2=s\\log(eD/s)",
+            "fallback": "This is where D enters."
+          },
+          {
+            "title": "Include the failure budget",
+            "detail": "Keep the two-sided term and add the three contributions.",
+            "math": "L=L_1+L_2+\\log(2/p)",
+            "fallback": "This works for every p in the open unit interval."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.UniformLoss.sparse_union"
+      ],
+      "source_theorems": [
+        {
+          "label": "All supports in one event",
+          "pages": "printed 199 / PDF 211",
+          "pdf_page": 211,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=211",
+          "math": "\\begin{gathered}L=2s\\log(1+4Wm)\\\\{}+s\\log(eD/s)+\\log(2/p)\\\\\\sup_i\\sup_{u,v\\in C_i}\\Delta_{iuv}\\\\\\le3H\\sqrt{2L/m}+2/m\\end{gathered}",
+          "fallback": "On an event of probability at least 1−p the corrected sparse Q bound holds simultaneously for all supports and their two admissible weights.",
+          "plain": "On an event of probability at least 1−p the corrected sparse Q bound holds simultaneously for all supports and their two admissible weights.",
+          "relationship": "Apply the finite-union result and replace the log count by the support estimate.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Each s-element subset of D coordinates indexes a feature map with s output coordinates. Use one map for both weights. Features have norm at most one, rewards lie in the unit interval and all admissible residuals are measurable.",
+            "assumptions": "Unit feature bound, rewards in the unit interval, nonempty actions and measurable admissible losses.",
+            "parameters": "Positive s at most D, H at least one, nonnegative W, positive sample size and p strictly between zero and one.",
+            "guarantee": "On an event of probability at least 1−p the corrected sparse Q bound holds simultaneously for all supports and their two admissible weights.",
+            "evaluation": "Control the absolute Q deviations simultaneously over supports and both weights with probability at least 1−p."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Sparse bound",
+            "boundary": "The conclusion retains the approximation term and all failure budgets in the open unit interval."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "When every coordinate is selected",
+        "intro": "Take D and s both equal to one. Allow a failure budget of 99/100.",
+        "steps": [
+          {
+            "title": "Count the choices",
+            "detail": "Only the full support is possible.",
+            "math": "M=\\binom11=1",
+            "fallback": "The exact log count is zero."
+          },
+          {
+            "title": "Use the simpler estimate",
+            "detail": "The upper bound on that log count is one.",
+            "math": "s\\log(eD/s)=1",
+            "fallback": "The resulting radius can be larger."
+          },
+          {
+            "title": "Keep the two-sided term",
+            "detail": "The confidence term is still positive.",
+            "math": "\\log(2/p)=\\log(200/99)",
+            "fallback": "No requirement that p be at most one half is used."
+          }
+        ],
+        "takeaway": "The explicit corrected estimate remains valid in the high-failure regime.",
+        "boundary": "Replacing the exact count by its upper estimate can lose precision, particularly at s equal to D."
+      },
+      "proof_bridge": {
+        "title": "Use the same event as for the finite union",
+        "summary": "The sample law and every admissible weight pair stay unchanged. Only the upper bound on the numerical radius changes.",
+        "steps": [
+          {
+            "title": "Expand the confidence term",
+            "detail": "Use the exact number of supports in the divided failure probability.",
+            "math": "\\log(2M/p)=\\log M+\\log(2/p)",
+            "fallback": "The support family is nonempty."
+          },
+          {
+            "title": "Enlarge the logarithm",
+            "detail": "Use the combinatorial estimate inside the square root.",
+            "math": "\\log M\\le s\\log(eD/s)",
+            "fallback": "All multipliers are nonnegative."
+          },
+          {
+            "title": "Retain the full radius",
+            "detail": "The signed envelope contributes 3H and the approximation still costs 2/m.",
+            "math": "R=3H\\sqrt{2L/m}+2/m",
+            "fallback": "This controls every indexed pair on the same event."
+          }
+        ],
+        "boundary": "The maps indexed by different supports need not come from a common parent feature. This is a one-stage deviation bound. The Bellman rank used on p. 100 is a separate parameter."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Union bound over feature maps",
+          "pages": "printed p. 198 / PDF p. 210",
+          "pdf_page": 210,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=210"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Downstream conditions of Theorem 8.6",
+          "pages": "printed p. 100 / PDF p. 112",
+          "pdf_page": 112,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112"
+        }
+      ]
     }
   ]
 }

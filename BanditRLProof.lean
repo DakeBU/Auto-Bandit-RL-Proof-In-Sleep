@@ -1029,3 +1029,7 @@ import BanditRLProof.RL.QScale
 import BanditRLProof.RL.VScale
 import BanditRLProof.RL.SimultaneousEvent
 import BanditRLProof.RL.FeatureUnion
+import BanditRLProof.RL.QOrder
+import BanditRLProof.RL.UnionRate
+import BanditRLProof.RL.SubsetCount
+import BanditRLProof.RL.SparseUnion

@@ -1,0 +1,167 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-UNION-RATE-20261222",
+  "route": "reinforcement-learning/appendix-a/union-rate",
+  "frontier_cell": "rl-union-rate",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section A.6.2, Q rate over feature maps in Lemma A.20, printed p. 198 / PDF p. 210",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=210"
+  },
+  "target": "With twice the failure budget at most the family size, obtain the stated Q order with the explicit constant fifteen.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/UnionRate.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.UniformLoss.union_rate"
+  ],
+  "source_assumptions": [
+    "At one stage choose a nonempty finite family of unit-bounded feature maps. Each map supplies a class of weights bounded in norm and in absolute prediction. Use the same map at the current and next states.",
+    "Unit-bounded features, rewards in the unit interval, measurable admissible residuals and nonempty actions."
+  ],
+  "representation": [
+    "The additional condition matters for a singleton when the failure probability exceeds one half. Both weights still belong to the same feature class.",
+    "Use the same nonempty finite family and event as the corrected Q bound. Require twice the total failure budget to be no larger than the family size."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Checked the repaired Q radius, the earlier feature-union event, the real logarithm inequalities and the binomial and powerset libraries. Use the repaired simultaneous feature-union estimate without changing the set that witnesses success."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.RL.UniformLoss.feature_union",
+      "BanditRLProof.RL.UniformLoss.q_rate",
+      "BanditRLProof.RL.UniformLoss.qScale",
+      "Fintype.card_pos"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.UniformLoss.union_rate"
+    ],
+    "known_consumers": [
+      "Tests.UnionRateCanary.two_features",
+      "Tests.UnionRateCanary.two_allow_any"
+    ],
+    "planned_consumers": [
+      "Specialize to finite families of sparse supports with at least two indices or to a smaller total failure probability."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Prove the per-index restriction by division. Keep the original success event and increase the threshold on that event."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-union-rate",
+    "blind_decoder": "Independent neutral_o reconstructed the four signatures from AJ27 before seeing the source or proof. One event of probability at least one minus p supports the triple supremum with multiplier fifteen and failure level p divided by the index count. Packet SHA256 values d1a3dd05373ea3ba973953e5820878a5143ae1abf20a91ad78b3ebb1e3eda1a0",
+    "source_reviewer": "Independent dual_source reconstructed printed pp. 198–199 and the downstream conditions on p. 100 before checking the blind reading and statements. Accepted under the explicit additional condition. It holds for all failure probabilities if there are at least two indices. One index requires p at most one half.",
+    "remaining_semantic_delta": "The additional condition matters for a singleton when the failure probability exceeds one half. Both weights still belong to the same feature class. Use the same nonempty finite family and event as the corrected Q bound. Require twice the total failure budget to be no larger than the family size."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "These results compare radii and count indices of a fixed family. There is no map carrying a policy guarantee between learning models.",
+    "focus_targets": [
+      "BanditRLProof.RL.UniformLoss.union_rate"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: When does the feature union have the stated Q rate?",
+    "banditrlwiki": "no-change-with-reason: this is a numerical rate comparison within the same fixed-stage loss framework.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The stated Q order with an explicit multiplier and a per-feature failure restriction. The scope remains a single stage.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.UnionRate",
+      "python -B -m unittest tools.test_book_registry",
+      "Two zero-dimensional copies use a per-map budget one quarter at total budget one half. Any total budget less than one passes the comparison test when there are two indices."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/UnionRate.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-union-rate:d1a3dd05373ea3ba973953e5820878a5143ae1abf20a91ad78b3ebb1e3eda1a0"
+      ],
+      "expected_information_gain": "With twice the failure budget at most the family size, obtain the stated Q order with the explicit constant fifteen.",
+      "shared_verified_context_digest": "d1a3dd05373ea3ba973953e5820878a5143ae1abf20a91ad78b3ebb1e3eda1a0"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Every map and both weights are controlled together.",
+      "selection_reason": "Prove the per-index restriction by division. Keep the original success event and increase the threshold on that event."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 1,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Section A.6.2, Q rate over feature maps in Lemma A.20",
+        "Allocation of failure probability",
+        "Weight and score restrictions"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.UniformLoss.union_rate"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

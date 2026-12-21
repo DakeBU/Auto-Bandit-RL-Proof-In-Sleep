@@ -416,3 +416,7 @@ import Tests.QScale
 import Tests.VScale
 import Tests.SimultaneousEvent
 import Tests.FeatureUnion
+import Tests.QOrder
+import Tests.UnionRate
+import Tests.SubsetCount
+import Tests.SparseUnion
