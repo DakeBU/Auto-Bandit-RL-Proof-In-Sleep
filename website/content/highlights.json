@@ -26572,6 +26572,476 @@
         "BanditRLProof.RL.Exploration.round_robin_path",
         "BanditRLProof.RL.Exploration.explore_bound"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.Exploration.initial_count",
+      "title": "One observation each",
+      "chapter": "rl-prior-counts",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Each arm has one observation at date K.",
+      "math": "N_K(a)=1",
+      "intuition": "Compare the initial segment with one round-robin pass.",
+      "why": "A confidence radius uses the samples available before the decision. If an arm is pulled three times, its last two decisions see one and two samples. The third sample becomes available only after the last decision.",
+      "position": "One observation each",
+      "proof_idea": "Compare the initial segment with one round-robin pass.",
+      "lean_notes": "The trace may change after that pass.",
+      "dependencies": [
+        "BanditRLProof.pullCount_eq_of_forall_lt",
+        "BanditRLProof.ETC.pullCount_exploreArm_K_eq_one"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.Exploration.reindex_counts",
+      "title": "Group visits by arm",
+      "chapter": "rl-prior-counts",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The local indices for one arm range from zero through its final count minus one.",
+      "math": "\\sum_{t<T} f(N_t(I_t))=\\sum_a\\sum_{j<n_a} f(j)",
+      "intuition": "Partition the dates by their selected arm.",
+      "why": "A confidence radius uses the samples available before the decision. If an arm is pulled three times, its last two decisions see one and two samples. The third sample becomes available only after the last decision.",
+      "position": "Group visits by arm",
+      "proof_idea": "Partition the dates by their selected arm.",
+      "lean_notes": "This identity includes the first play.",
+      "dependencies": [
+        "BanditRLProof.sum_selected_pullCount"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.Exploration.post_counts",
+      "title": "Remove the first visits",
+      "chapter": "rl-prior-counts",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The exact sum stops one before each final count.",
+      "math": "S=\\sum_a\\sum_{j=1}^{n_a-1}j^{-1/2}",
+      "intuition": "Subtract the first K dates before indexing the positive terms.",
+      "why": "A confidence radius uses the samples available before the decision. If an arm is pulled three times, its last two decisions see one and two samples. The third sample becomes available only after the last decision.",
+      "position": "Remove the first visits",
+      "proof_idea": "Subtract the first K dates before indexing the positive terms.",
+      "lean_notes": "This is the corrected equality.",
+      "dependencies": [
+        "BanditRLProof.RL.Exploration.initial_count",
+        "BanditRLProof.RL.Exploration.reindex_counts",
+        "BanditRLProof.RL.Exploration.countWeight",
+        "BanditRLProof.RL.Exploration.postSum"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.Exploration.extra_endpoint",
+      "title": "Test the printed equality",
+      "chapter": "rl-prior-counts",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The longer sum on page 66 strictly exceeds the actual sum.",
+      "math": "S<\\sum_a\\sum_{j=1}^{n_a}j^{-1/2}",
+      "intuition": "The additional term for each arm is positive.",
+      "why": "A confidence radius uses the samples available before the decision. If an arm is pulled three times, its last two decisions see one and two samples. The third sample becomes available only after the last decision.",
+      "position": "Test the printed equality",
+      "proof_idea": "The additional term for each arm is positive.",
+      "lean_notes": "The strict inequality includes T equal to K.",
+      "dependencies": [
+        "BanditRLProof.RL.Exploration.post_counts",
+        "BanditRLProof.RL.Exploration.initial_count"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.Exploration.sqrt_counts",
+      "title": "Combine the arms",
+      "chapter": "rl-prior-counts",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "The square roots of the counts sum to at most the square root of K times T.",
+      "math": "\\sum_a\\sqrt{n_a}\\le\\sqrt{KT}",
+      "intuition": "Apply Cauchy–Schwarz against the vector of ones.",
+      "why": "A confidence radius uses the samples available before the decision. If an arm is pulled three times, its last two decisions see one and two samples. The third sample becomes available only after the last decision.",
+      "position": "Combine the arms",
+      "proof_idea": "Apply Cauchy–Schwarz against the vector of ones.",
+      "lean_notes": "Zero counts are allowed here.",
+      "dependencies": [
+        "BanditRLProof.finset_sum_pullCount_eq_time"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.Exploration.post_bound",
+      "title": "Recover the estimate",
+      "chapter": "rl-prior-counts",
+      "featured": true,
+      "teaching_order": 6,
+      "source_match": "consumer",
+      "plain": "The original upper bound holds after correcting the indexing step.",
+      "math": "S\\le 2\\sqrt{KT}",
+      "intuition": "Apply the inverse-square-root estimate to each enlarged sum, then combine the arms.",
+      "why": "A confidence radius uses the samples available before the decision. If an arm is pulled three times, its last two decisions see one and two samples. The third sample becomes available only after the last decision.",
+      "position": "Recover the estimate",
+      "proof_idea": "Apply the inverse-square-root estimate to each enlarged sum, then combine the arms.",
+      "lean_notes": "Only the intermediate equality changes.",
+      "dependencies": [
+        "BanditRLProof.RL.Exploration.extra_endpoint",
+        "BanditRLProof.RL.Exploration.sqrt_counts",
+        "BanditRLProof.Tsallis.sum_range_one_div_sqrt_natSucc_le_two_sqrt"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.Exploration.run_counts",
+      "title": "Check the stored state",
+      "chapter": "rl-index-policy",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The stored count is the actual number of preceding plays.",
+      "math": "C_t(a)=N_t(a)",
+      "intuition": "Induct on t and use the same indicator increment on both sides.",
+      "why": "Choose the largest upper confidence bound using past rewards. A good estimate of every arm implies that the mean lost on the chosen arm is at most twice its radius.",
+      "position": "Check the stored state",
+      "proof_idea": "Induct on t and use the same indicator increment on both sides.",
+      "lean_notes": "The invariant holds beyond the horizon.",
+      "dependencies": [
+        "BanditRLProof.RL.Exploration.ucbRun",
+        "BanditRLProof.RL.Exploration.ucbState",
+        "BanditRLProof.pullCount_succ"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.Exploration.index_prefix",
+      "title": "Read only the prefix",
+      "chapter": "rl-index-policy",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Replacing the history average with the stream average preserves the whole score vector.",
+      "math": "\\widehat\\mu_t(a)=\\frac{\\sum_{j<N_t(a)}\\omega_{j,a}}{N_t(a)}",
+      "intuition": "Reindex observed rewards by earlier pulls of the same arm.",
+      "why": "Choose the largest upper confidence bound using past rewards. A good estimate of every arm implies that the mean lost on the chosen arm is at most twice its radius.",
+      "position": "Read only the prefix",
+      "proof_idea": "Reindex observed rewards by earlier pulls of the same arm.",
+      "lean_notes": "In the algorithm each scored count is positive.",
+      "dependencies": [
+        "BanditRLProof.RL.Exploration.indexAt",
+        "BanditRLProof.UCB.sumRewards_rewardFromArmStream_eq_armPrefixSum"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.Exploration.initial_play",
+      "title": "Start in order",
+      "chapter": "rl-index-policy",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The implementation plays arm a at date a.",
+      "math": "I_a=a\\quad(a<K)",
+      "intuition": "Evaluate the initialization branch.",
+      "why": "Choose the largest upper confidence bound using past rewards. A good estimate of every arm implies that the mean lost on the chosen arm is at most twice its radius.",
+      "position": "Start in order",
+      "proof_idea": "Evaluate the initialization branch.",
+      "lean_notes": "The statistical guarantee assumes these plays fit.",
+      "dependencies": [
+        "BanditRLProof.RL.Exploration.ucbRun",
+        "BanditRLProof.RL.Exploration.ucbStep"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.Exploration.maximizing_play",
+      "title": "Identify the selected index",
+      "chapter": "rl-index-policy",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "After initialization the implemented choice is the first arm with maximum observed score.",
+      "math": "I_t=\\operatorname{firstargmax}_a U_t(a)",
+      "intuition": "Replace the recursive counts and then the prefix scores.",
+      "why": "Choose the largest upper confidence bound using past rewards. A good estimate of every arm implies that the mean lost on the chosen arm is at most twice its radius.",
+      "position": "Identify the selected index",
+      "proof_idea": "Replace the recursive counts and then the prefix scores.",
+      "lean_notes": "The scan changes its choice only for a strict improvement.",
+      "dependencies": [
+        "BanditRLProof.RL.Exploration.run_counts",
+        "BanditRLProof.RL.Exploration.index_prefix",
+        "BanditRLProof.RL.Exploration.ucbStep",
+        "BanditRLProof.UCB.scoreArgmax"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.Exploration.run_policy",
+      "title": "Verify Algorithm 4",
+      "chapter": "rl-index-policy",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "The recursive trace satisfies ordered initialization and all required maximum comparisons.",
+      "math": "U_t(a)\\le U_t(I_t)\\quad(K\\le t<T)",
+      "intuition": "Combine the first K plays with the score argmax guarantee.",
+      "why": "Choose the largest upper confidence bound using past rewards. A good estimate of every arm implies that the mean lost on the chosen arm is at most twice its radius.",
+      "position": "Verify Algorithm 4",
+      "proof_idea": "Combine the first K plays with the score argmax guarantee.",
+      "lean_notes": "The specification also admits other ties.",
+      "dependencies": [
+        "BanditRLProof.RL.Exploration.initial_play",
+        "BanditRLProof.RL.Exploration.maximizing_play",
+        "BanditRLProof.RL.Exploration.followsIndex",
+        "BanditRLProof.UCB.scoreArgmax_spec"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.Exploration.optimistic_gap",
+      "title": "Charge two radii",
+      "chapter": "rl-index-policy",
+      "featured": true,
+      "teaching_order": 6,
+      "source_match": "consumer",
+      "plain": "The mean gap to the best arm is at most twice the chosen radius.",
+      "math": "\\Delta_{I_t}\\le2r_t(I_t)",
+      "intuition": "Upper bound every competitor by its score and bound the winning score by the selected mean plus two radii.",
+      "why": "Choose the largest upper confidence bound using past rewards. A good estimate of every arm implies that the mean lost on the chosen arm is at most twice its radius.",
+      "position": "Charge two radii",
+      "proof_idea": "Upper bound every competitor by its score and bound the winning score by the selected mean plus two radii.",
+      "lean_notes": "This is conditional on accuracy at one date.",
+      "dependencies": [
+        "BanditRLProof.RL.Exploration.followsIndex",
+        "BanditRLProof.RL.Exploration.bookRadius",
+        "BanditRLProof.UCB.meanGap_le_two_radius_of_confidenceScore_max"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.Exploration.charge_count",
+      "title": "Invert a positive gap",
+      "chapter": "rl-index-bounds",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A positive gap limits the number of previous pulls.",
+      "math": "g\\le2\\sqrt{2L/n}\\ \\Longrightarrow\\ n\\le8L/g^2",
+      "intuition": "Square the radius and divide by the positive squared gap.",
+      "why": "A suboptimal arm eventually needs too many prior observations to be selected again on a good trace. Summing the radii directly also works when a gap is tiny. Both estimates include the same initialization pass.",
+      "position": "Invert a positive gap",
+      "proof_idea": "Square the radius and divide by the positive squared gap.",
+      "lean_notes": "This is a bound before the current update.",
+      "dependencies": [
+        "BanditRLProof.RL.Exploration.bookRadius"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.Exploration.pulls_bound",
+      "title": "Include the current play",
+      "chapter": "rl-index-bounds",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The total count of a suboptimal arm includes the last pull.",
+      "math": "n_a\\le1+8L/\\Delta_a^2",
+      "intuition": "Maintain the inequality from initialization, updating it only when this arm is chosen.",
+      "why": "A suboptimal arm eventually needs too many prior observations to be selected again on a good trace. Summing the radii directly also works when a gap is tiny. Both estimates include the same initialization pass.",
+      "position": "Include the current play",
+      "proof_idea": "Maintain the inequality from initialization, updating it only when this arm is chosen.",
+      "lean_notes": "No upper bound on the gap is needed here.",
+      "dependencies": [
+        "BanditRLProof.RL.Exploration.initial_count",
+        "BanditRLProof.RL.Exploration.charge_count",
+        "BanditRLProof.RL.Exploration.chargedPath",
+        "BanditRLProof.pullCount_pos_of_eq_before"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.Exploration.gap_bound",
+      "title": "Sum positive gaps",
+      "chapter": "rl-index-bounds",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The gap estimate pays at most two per arm plus the positive reciprocal terms.",
+      "math": "R_T\\le2K+\\sum_{\\Delta_a>0}8L/\\Delta_a",
+      "intuition": "Use the exact regret decomposition by counts and the pull bound.",
+      "why": "A suboptimal arm eventually needs too many prior observations to be selected again on a good trace. Summing the radii directly also works when a gap is tiny. Both estimates include the same initialization pass.",
+      "position": "Sum positive gaps",
+      "proof_idea": "Use the exact regret decomposition by counts and the pull bound.",
+      "lean_notes": "Initialization is included once.",
+      "dependencies": [
+        "BanditRLProof.RL.Exploration.pulls_bound",
+        "BanditRLProof.RL.Exploration.gapCharge",
+        "BanditRLProof.realMeanRegret_eq_sum_gap_mul_pullCount"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.Exploration.width_sum",
+      "title": "Control later losses",
+      "chapter": "rl-index-bounds",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The loss after initialization admits a bound independent of the gaps.",
+      "math": "\\sum_{t=K}^{T-1}\\Delta_{I_t}\\le8\\sqrt{KTL}",
+      "intuition": "Factor out twice the square root of 2L and sum the remaining weights.",
+      "why": "A suboptimal arm eventually needs too many prior observations to be selected again on a good trace. Summing the radii directly also works when a gap is tiny. Both estimates include the same initialization pass.",
+      "position": "Control later losses",
+      "proof_idea": "Factor out twice the square root of 2L and sum the remaining weights.",
+      "lean_notes": "This estimate excludes the initial plays.",
+      "dependencies": [
+        "BanditRLProof.RL.Exploration.post_bound",
+        "BanditRLProof.RL.Exploration.chargedPath",
+        "BanditRLProof.RL.Exploration.countWeight"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.Exploration.free_bound",
+      "title": "Pay for initialization",
+      "chapter": "rl-index-bounds",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "The full pseudo-regret admits the gap-independent bound on page 66.",
+      "math": "R_T\\le2K+8\\sqrt{KTL}",
+      "intuition": "Split at date K and apply the per-arm loss bound to the initial pass.",
+      "why": "A suboptimal arm eventually needs too many prior observations to be selected again on a good trace. Summing the radii directly also works when a gap is tiny. Both estimates include the same initialization pass.",
+      "position": "Pay for initialization",
+      "proof_idea": "Split at date K and apply the per-arm loss bound to the initial pass.",
+      "lean_notes": "The conclusion is deterministic.",
+      "dependencies": [
+        "BanditRLProof.RL.Exploration.width_sum",
+        "BanditRLProof.realMeanRegret_eq_finset_sum_gap"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.Exploration.bounded_gaps",
+      "title": "Bound the initial losses",
+      "chapter": "rl-index-regret",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Each arm mean differs from the best by at most two.",
+      "math": "\\Delta_a\\le 2",
+      "intuition": "Integrate the absolute reward bound and take the supremum over arm means.",
+      "why": "Protect every arm average used before the horizon. On that event each selected gap obeys the same radius inequality, so both regret bounds hold together. Taking their minimum spends no additional probability.",
+      "position": "Bound the initial losses",
+      "proof_idea": "Integrate the absolute reward bound and take the supremum over arm means.",
+      "lean_notes": "Only the marginal reward laws enter this fact.",
+      "dependencies": [
+        "BanditRLProof.realKernelMean"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.Exploration.budget_pos",
+      "title": "Check the logarithm",
+      "chapter": "rl-index-regret",
+      "featured": false,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The confidence logarithm is positive.",
+      "math": "L>0",
+      "intuition": "The numerator is at least two and δ is less than one.",
+      "why": "Protect every arm average used before the horizon. On that event each selected gap obeys the same radius inequality, so both regret bounds hold together. Taking their minimum spends no additional probability.",
+      "position": "Check the logarithm",
+      "proof_idea": "The numerator is at least two and δ is less than one.",
+      "lean_notes": "The general deterministic estimate also permits zero.",
+      "dependencies": [
+        "BanditRLProof.RL.Exploration.logBudget"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.Exploration.index_regret",
+      "title": "Combine on one event",
+      "chapter": "rl-index-regret",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "For each compliant selection the minimum bound fails on a set of outer measure at most δ.",
+      "math": "\\Pr^*(R_T>2K+8D(L))\\le\\delta",
+      "intuition": "Any failure contradicts at least one deterministic estimate unless observed confidence failed.",
+      "why": "Protect every arm average used before the horizon. On that event each selected gap obeys the same radius inequality, so both regret bounds hold together. Taking their minimum spends no additional probability.",
+      "position": "Combine on one event",
+      "proof_idea": "Any failure contradicts at least one deterministic estimate unless observed confidence failed.",
+      "lean_notes": "The quantification is per map, including arbitrary resolving of ties.",
+      "dependencies": [
+        "BanditRLProof.RL.Exploration.observed_confidence",
+        "BanditRLProof.RL.Exploration.optimistic_gap",
+        "BanditRLProof.RL.Exploration.free_bound",
+        "BanditRLProof.RL.Exploration.gap_bound",
+        "BanditRLProof.RL.Exploration.bounded_gaps",
+        "BanditRLProof.RL.Exploration.budget_pos",
+        "BanditRLProof.RL.Exploration.indexLimit"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.Exploration.run_regret",
+      "title": "Use the recursive policy",
+      "chapter": "rl-index-regret",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The same estimate applies to the concrete policy.",
+      "math": "\\Pr^*(R_T^{\\rm run}>2K+8D(L))\\le\\delta",
+      "intuition": "Instantiate the selection map with the recursive run and use its policy proof.",
+      "why": "Protect every arm average used before the horizon. On that event each selected gap obeys the same radius inequality, so both regret bounds hold together. Taking their minimum spends no additional probability.",
+      "position": "Use the recursive policy",
+      "proof_idea": "Instantiate the selection map with the recursive run and use its policy proof.",
+      "lean_notes": "The implementation chooses the first maximizing index.",
+      "dependencies": [
+        "BanditRLProof.RL.Exploration.run_policy",
+        "BanditRLProof.RL.Exploration.index_regret"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.Exploration.compare_logs",
+      "title": "Compare the two logarithms",
+      "chapter": "rl-index-regret",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "The logarithm in the width is at most twice the one in the theorem when TK is at least two.",
+      "math": "L=\\ell+\\ln 2\\le 2\\ell",
+      "intuition": "Use monotonicity of the logarithm on positive inputs.",
+      "why": "Protect every arm average used before the horizon. On that event each selected gap obeys the same radius inequality, so both regret bounds hold together. Taking their minimum spends no additional probability.",
+      "position": "Compare the two logarithms",
+      "proof_idea": "Use monotonicity of the logarithm on positive inputs.",
+      "lean_notes": "The exceptional product one is handled separately.",
+      "dependencies": [
+        "BanditRLProof.RL.Exploration.logBudget"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.Exploration.rate_compare",
+      "title": "Move the constant outside",
+      "chapter": "rl-index-regret",
+      "featured": true,
+      "teaching_order": 6,
+      "source_match": "consumer",
+      "plain": "The rate allowance dominates the policy allowance.",
+      "math": "8D(L)\\le16D(\\ell)",
+      "intuition": "Compare the root and reciprocal terms separately. With product one the reciprocal sum is empty.",
+      "why": "Protect every arm average used before the horizon. On that event each selected gap obeys the same radius inequality, so both regret bounds hold together. Taking their minimum spends no additional probability.",
+      "position": "Move the constant outside",
+      "proof_idea": "Compare the root and reciprocal terms separately. With product one the reciprocal sum is empty.",
+      "lean_notes": "All zero gaps are omitted.",
+      "dependencies": [
+        "BanditRLProof.RL.Exploration.compare_logs",
+        "BanditRLProof.RL.Exploration.budget_pos",
+        "BanditRLProof.RL.Exploration.rateLimit",
+        "BanditRLProof.RL.Exploration.indexLimit"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.Exploration.rate_regret",
+      "title": "State the fixed-horizon rate",
+      "chapter": "rl-index-regret",
+      "featured": true,
+      "teaching_order": 7,
+      "source_match": "consumer",
+      "plain": "Theorem 5.2 holds with explicit constants under the stated product law.",
+      "math": "\\Pr^*(R_T>2K+16D(\\ell))\\le\\delta",
+      "intuition": "Use inclusion of failure sets with no second union bound.",
+      "why": "Protect every arm average used before the horizon. On that event each selected gap obeys the same radius inequality, so both regret bounds hold together. Taking their minimum spends no additional probability.",
+      "position": "State the fixed-horizon rate",
+      "proof_idea": "Use inclusion of failure sets with no second union bound.",
+      "lean_notes": "The policy keeps ln(2TK/δ) and the rate sums over strictly suboptimal arms.",
+      "dependencies": [
+        "BanditRLProof.RL.Exploration.index_regret",
+        "BanditRLProof.RL.Exploration.rate_compare"
+      ]
     }
   ]
 }

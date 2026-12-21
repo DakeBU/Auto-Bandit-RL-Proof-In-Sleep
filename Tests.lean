@@ -326,3 +326,7 @@ import Tests.OnlineBalancedRegret
 import Tests.RLPrefixConfidence
 import Tests.RLExplorationCost
 import Tests.RLExploreCommitBound
+import Tests.RLPriorCounts
+import Tests.RLIndexPolicy
+import Tests.RLIndexBounds
+import Tests.RLIndexRegret

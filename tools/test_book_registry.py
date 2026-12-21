@@ -1144,6 +1144,40 @@ class BookRegistryTests(unittest.TestCase):
                 self.assertEqual([chapter], nodes[key]["chapters"])
                 self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
 
+    def test_ucb_count_policy_bounds_regret_teaching_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-prior-counts", (
+                "initial_count", "reindex_counts", "post_counts",
+                "extra_endpoint", "sqrt_counts", "post_bound",
+                "countWeight", "postSum",
+            )),
+            ("rl-index-policy", (
+                "run_counts", "index_prefix", "initial_play",
+                "maximizing_play", "run_policy", "optimistic_gap",
+                "ucbStep", "ucbState", "ucbRun",
+                "indexAt", "followsIndex",
+            )),
+            ("rl-index-bounds", (
+                "charge_count", "pulls_bound", "gap_bound",
+                "width_sum", "free_bound", "chargedPath",
+                "logBudget", "gapCharge",
+            )),
+            ("rl-index-regret", (
+                "bounded_gaps", "budget_pos", "index_regret",
+                "run_regret", "compare_logs", "rate_compare",
+                "rate_regret", "indexLimit", "rateLimit",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.RL.Exploration." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
     def test_sleeping_kt_and_policy_comparisons_have_distinct_owners(self):
         registry = self.registry(verified=True)
         nodes = membership_index(registry)

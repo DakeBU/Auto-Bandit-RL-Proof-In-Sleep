@@ -41680,6 +41680,1066 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=77"
         }
       ]
+    },
+    {
+      "slug": "rl-prior-counts",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section 5.1.2, proof of Theorem 5.2",
+        "pages": "printed p. 66 / PDF p. 78",
+        "pdf_page": 78,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=78"
+      },
+      "notation": [
+        {
+          "term": "Iₜ",
+          "meaning": "Arm chosen at date t."
+        },
+        {
+          "term": "Nₜ(a)",
+          "meaning": "Number of earlier plays of arm a."
+        },
+        {
+          "term": "nₐ",
+          "meaning": "Total plays of arm a by the horizon."
+        },
+        {
+          "term": "S",
+          "meaning": "Sum after initialization."
+        }
+      ],
+      "algorithm": {
+        "title": "Read the count before incrementing it",
+        "kind": "Counting earlier pulls",
+        "steps": [
+          {
+            "title": "Initialize",
+            "detail": "Play each arm once. No confidence term is charged yet.",
+            "math": "N_K(a)=1",
+            "fallback": "Each arm has exactly one observation."
+          },
+          {
+            "title": "Charge a play",
+            "detail": "From date K on, read the current count of the selected arm.",
+            "math": "w_t=1/\\sqrt{N_t(I_t)}",
+            "fallback": "The next observation cannot affect its own weight."
+          },
+          {
+            "title": "Collect the payments",
+            "detail": "Stop after date T minus one.",
+            "math": "S=\\sum_{t=K}^{T-1}w_t",
+            "fallback": "The sum is empty if initialization fills the horizon."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.Exploration.initial_count",
+        "BanditRLProof.RL.Exploration.reindex_counts",
+        "BanditRLProof.RL.Exploration.post_counts",
+        "BanditRLProof.RL.Exploration.extra_endpoint",
+        "BanditRLProof.RL.Exploration.sqrt_counts",
+        "BanditRLProof.RL.Exploration.post_bound"
+      ],
+      "source_theorems": [
+        {
+          "label": "One observation each",
+          "pages": "printed 64 / PDF 76",
+          "pdf_page": 76,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=76",
+          "math": "N_K(a)=1",
+          "fallback": "Each arm has one observation at date K.",
+          "plain": "Each arm has one observation at date K.",
+          "relationship": "Compare the initial segment with one round-robin pass.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A trace takes one of K arms each round. At dates zero through K minus one it takes the arms in order. The horizon T includes these K pulls.",
+            "assumptions": "Ordered initialization.",
+            "parameters": "Any arm.",
+            "guarantee": "Each arm has one observation at date K.",
+            "evaluation": "A deterministic sum of inverse square roots over dates from K through T minus one. The choice rule after initialization is arbitrary."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The trace may change after that pass."
+          }
+        },
+        {
+          "label": "Group visits by arm",
+          "pages": "printed 66 / PDF 78",
+          "pdf_page": 78,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=78",
+          "math": "\\sum_{t<T} f(N_t(I_t))=\\sum_a\\sum_{j<n_a} f(j)",
+          "fallback": "The local indices for one arm range from zero through its final count minus one.",
+          "plain": "The local indices for one arm range from zero through its final count minus one.",
+          "relationship": "Partition the dates by their selected arm.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A trace takes one of K arms each round. At dates zero through K minus one it takes the arms in order. The horizon T includes these K pulls.",
+            "assumptions": "Any action trace.",
+            "parameters": "Real function of the count and a natural horizon.",
+            "guarantee": "The local indices for one arm range from zero through its final count minus one.",
+            "evaluation": "A deterministic sum of inverse square roots over dates from K through T minus one. The choice rule after initialization is arbitrary."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "This identity includes the first play."
+          }
+        },
+        {
+          "label": "Remove the first visits",
+          "pages": "printed 66 / PDF 78",
+          "pdf_page": 78,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=78",
+          "math": "S=\\sum_a\\sum_{j=1}^{n_a-1}j^{-1/2}",
+          "fallback": "The exact sum stops one before each final count.",
+          "plain": "The exact sum stops one before each final count.",
+          "relationship": "Subtract the first K dates before indexing the positive terms.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A trace takes one of K arms each round. At dates zero through K minus one it takes the arms in order. The horizon T includes these K pulls.",
+            "assumptions": "Ordered initialization and T at least K.",
+            "parameters": "All traces through T.",
+            "guarantee": "The exact sum stops one before each final count.",
+            "evaluation": "A deterministic sum of inverse square roots over dates from K through T minus one. The choice rule after initialization is arbitrary."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "This is the corrected equality."
+          }
+        },
+        {
+          "label": "Test the printed equality",
+          "pages": "printed 66 / PDF 78",
+          "pdf_page": 78,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=78",
+          "math": "S<\\sum_a\\sum_{j=1}^{n_a}j^{-1/2}",
+          "fallback": "The longer sum on page 66 strictly exceeds the actual sum.",
+          "plain": "The longer sum on page 66 strictly exceeds the actual sum.",
+          "relationship": "The additional term for each arm is positive.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A trace takes one of K arms each round. At dates zero through K minus one it takes the arms in order. The horizon T includes these K pulls.",
+            "assumptions": "At least one arm, ordered initialization and T at least K.",
+            "parameters": "Any later choices.",
+            "guarantee": "The longer sum on page 66 strictly exceeds the actual sum.",
+            "evaluation": "A deterministic sum of inverse square roots over dates from K through T minus one. The choice rule after initialization is arbitrary."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Counterexample",
+            "boundary": "The strict inequality includes T equal to K."
+          }
+        },
+        {
+          "label": "Combine the arms",
+          "pages": "printed 66 / PDF 78",
+          "pdf_page": 78,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=78",
+          "math": "\\sum_a\\sqrt{n_a}\\le\\sqrt{KT}",
+          "fallback": "The square roots of the counts sum to at most the square root of K times T.",
+          "plain": "The square roots of the counts sum to at most the square root of K times T.",
+          "relationship": "Apply Cauchy–Schwarz against the vector of ones.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A trace takes one of K arms each round. At dates zero through K minus one it takes the arms in order. The horizon T includes these K pulls.",
+            "assumptions": "Any action trace.",
+            "parameters": "Any horizon.",
+            "guarantee": "The square roots of the counts sum to at most the square root of K times T.",
+            "evaluation": "A deterministic sum of inverse square roots over dates from K through T minus one. The choice rule after initialization is arbitrary."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "Zero counts are allowed here."
+          }
+        },
+        {
+          "label": "Recover the estimate",
+          "pages": "printed 66 / PDF 78",
+          "pdf_page": 78,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=78",
+          "math": "S\\le 2\\sqrt{KT}",
+          "fallback": "The original upper bound holds after correcting the indexing step.",
+          "plain": "The original upper bound holds after correcting the indexing step.",
+          "relationship": "Apply the inverse-square-root estimate to each enlarged sum, then combine the arms.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A trace takes one of K arms each round. At dates zero through K minus one it takes the arms in order. The horizon T includes these K pulls.",
+            "assumptions": "Ordered initialization and T at least K.",
+            "parameters": "Any later choices.",
+            "guarantee": "The original upper bound holds after correcting the indexing step.",
+            "evaluation": "A deterministic sum of inverse square roots over dates from K through T minus one. The choice rule after initialization is arbitrary."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "Only the intermediate equality changes."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A trace of five pulls",
+        "intro": "Take two arms and follow the trace 0, 1, 0, 0, 1. The first two entries initialize the counts.",
+        "steps": [
+          {
+            "title": "Read the last three choices",
+            "detail": "The selected arm has previously appeared once, twice and once.",
+            "math": "S=1+1/\\sqrt{2}+1",
+            "fallback": "The last visit to arm one uses its first reward."
+          },
+          {
+            "title": "Group by arm",
+            "detail": "Arm zero has three total pulls and arm one has two.",
+            "math": "S=(1+1/\\sqrt{2})+1",
+            "fallback": "There are exactly three terms."
+          },
+          {
+            "title": "Try the printed endpoint",
+            "detail": "Extending each inner sum to its final count adds two terms.",
+            "math": "S_{\\rm print}-S=1/\\sqrt{3}+1/\\sqrt{2}",
+            "fallback": "Neither is charged on this trace."
+          }
+        ],
+        "takeaway": "At T equal to K the discrepancy is even simpler. The actual sum is zero and the printed sum is K.",
+        "boundary": "The discrepancy concerns a proof equality. Enlarging the sum still gives an upper bound."
+      },
+      "proof_bridge": {
+        "title": "Subtract the initialization pass",
+        "summary": "For a fixed arm, the sequence of earlier counts over all its pulls starts at zero. Remove the first visit before summing the positive weights.",
+        "steps": [
+          {
+            "title": "Reindex",
+            "detail": "Write the final count as n. The final visit sees n minus one earlier observations.",
+            "math": "S=\\sum_a\\sum_{j=1}^{n_a-1}j^{-1/2}",
+            "fallback": "An arm pulled once contributes an empty sum."
+          },
+          {
+            "title": "Enlarge for an estimate",
+            "detail": "Add the missing positive endpoint and use the inverse-square-root sum estimate.",
+            "math": "\\sum_{j=1}^{n}j^{-1/2}\\le 2\\sqrt n",
+            "fallback": "The resulting estimate now applies separately to each arm."
+          },
+          {
+            "title": "Use Cauchy–Schwarz",
+            "detail": "All arm counts sum to T.",
+            "math": "S\\le 2\\sum_a\\sqrt{n_a}\\le 2\\sqrt{KT}",
+            "fallback": "The total cost depends only on K and T."
+          }
+        ],
+        "boundary": "The equality requires one initial play per arm in the stated order. No reward law, confidence event or maximizing choice enters this argument."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Counts before play",
+          "pages": "printed p. 64 / PDF p. 76",
+          "pdf_page": 76,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=76"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Algorithm 4 and Theorem 5.2",
+          "pages": "printed p. 65 / PDF p. 77",
+          "pdf_page": 77,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=77"
+        }
+      ]
+    },
+    {
+      "slug": "rl-index-policy",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section 5.1.2, Algorithm 4 and the optimism step",
+        "pages": "printed p. 65 / PDF p. 77",
+        "pdf_page": 77,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=77"
+      },
+      "notation": [
+        {
+          "term": "Nₜ(a)",
+          "meaning": "Earlier pulls of arm a."
+        },
+        {
+          "term": "L",
+          "meaning": "Natural logarithm ln(2TK/δ)."
+        },
+        {
+          "term": "rₜ(a)",
+          "meaning": "Radius for arm a."
+        },
+        {
+          "term": "Uₜ(a)",
+          "meaning": "Mean estimate plus radius."
+        }
+      ],
+      "algorithm": {
+        "title": "Choose first, then reveal one reward",
+        "kind": "The UCB decision rule",
+        "steps": [
+          {
+            "title": "Start with one observation per arm",
+            "detail": "Use K dates of the horizon and take the arms in order.",
+            "math": "I_t=t\\quad(0\\le t<K)",
+            "fallback": "Arm labels start at zero."
+          },
+          {
+            "title": "Score the observed prefixes",
+            "detail": "At a later decision read the average of the first N observations of each arm.",
+            "math": "U_t(a)=\\widehat\\mu_t(a)+\\sqrt{2L/N_t(a)}",
+            "fallback": "Here L equals ln(2TK/δ)."
+          },
+          {
+            "title": "Take a maximizing arm",
+            "detail": "After observing its reward, increase just that count.",
+            "math": "I_t\\in\\arg\\max_a U_t(a)",
+            "fallback": "Continue until the T pulls have been made."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.Exploration.run_counts",
+        "BanditRLProof.RL.Exploration.index_prefix",
+        "BanditRLProof.RL.Exploration.initial_play",
+        "BanditRLProof.RL.Exploration.maximizing_play",
+        "BanditRLProof.RL.Exploration.run_policy",
+        "BanditRLProof.RL.Exploration.optimistic_gap"
+      ],
+      "source_theorems": [
+        {
+          "label": "Check the stored state",
+          "pages": "printed 64 / PDF 76",
+          "pdf_page": 76,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=76",
+          "math": "C_t(a)=N_t(a)",
+          "fallback": "The stored count is the actual number of preceding plays.",
+          "plain": "The stored count is the actual number of preceding plays.",
+          "relationship": "Induct on t and use the same indicator increment on both sides.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The K arms each supply a stream of rewards. A pull reveals the next entry of just one stream. The recursive policy takes a horizon T and a failure budget δ.",
+            "assumptions": "Positive number of arms.",
+            "parameters": "Any reward array, time and arm.",
+            "guarantee": "The stored count is the actual number of preceding plays.",
+            "evaluation": "The rule and one-step gap inequality are deterministic. A probability law enters only when establishing simultaneous accuracy."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The invariant holds beyond the horizon."
+          }
+        },
+        {
+          "label": "Read only the prefix",
+          "pages": "printed 64 / PDF 76",
+          "pdf_page": 76,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=76",
+          "math": "\\widehat\\mu_t(a)=\\frac{\\sum_{j<N_t(a)}\\omega_{j,a}}{N_t(a)}",
+          "fallback": "Replacing the history average with the stream average preserves the whole score vector.",
+          "plain": "Replacing the history average with the stream average preserves the whole score vector.",
+          "relationship": "Reindex observed rewards by earlier pulls of the same arm.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The K arms each supply a stream of rewards. A pull reveals the next entry of just one stream. The recursive policy takes a horizon T and a failure budget δ.",
+            "assumptions": "Rewards follow the stream lookup rule.",
+            "parameters": "Any action trace and date.",
+            "guarantee": "Replacing the history average with the stream average preserves the whole score vector.",
+            "evaluation": "The rule and one-step gap inequality are deterministic. A probability law enters only when establishing simultaneous accuracy."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "In the algorithm each scored count is positive."
+          }
+        },
+        {
+          "label": "Start in order",
+          "pages": "printed 65 / PDF 77",
+          "pdf_page": 77,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=77",
+          "math": "I_a=a\\quad(a<K)",
+          "fallback": "The implementation plays arm a at date a.",
+          "plain": "The implementation plays arm a at date a.",
+          "relationship": "Evaluate the initialization branch.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The K arms each supply a stream of rewards. A pull reveals the next entry of just one stream. The recursive policy takes a horizon T and a failure budget δ.",
+            "assumptions": "Positive number of arms.",
+            "parameters": "Each arm, all reward arrays.",
+            "guarantee": "The implementation plays arm a at date a.",
+            "evaluation": "The rule and one-step gap inequality are deterministic. A probability law enters only when establishing simultaneous accuracy."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The statistical guarantee assumes these plays fit."
+          }
+        },
+        {
+          "label": "Identify the selected index",
+          "pages": "printed 65 / PDF 77",
+          "pdf_page": 77,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=77",
+          "math": "I_t=\\operatorname{firstargmax}_a U_t(a)",
+          "fallback": "After initialization the implemented choice is the first arm with maximum observed score.",
+          "plain": "After initialization the implemented choice is the first arm with maximum observed score.",
+          "relationship": "Replace the recursive counts and then the prefix scores.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The K arms each supply a stream of rewards. A pull reveals the next entry of just one stream. The recursive policy takes a horizon T and a failure budget δ.",
+            "assumptions": "Positive number of arms and t at least K.",
+            "parameters": "Any stream and real budget.",
+            "guarantee": "After initialization the implemented choice is the first arm with maximum observed score.",
+            "evaluation": "The rule and one-step gap inequality are deterministic. A probability law enters only when establishing simultaneous accuracy."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The scan changes its choice only for a strict improvement."
+          }
+        },
+        {
+          "label": "Verify Algorithm 4",
+          "pages": "printed 65 / PDF 77",
+          "pdf_page": 77,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=77",
+          "math": "U_t(a)\\le U_t(I_t)\\quad(K\\le t<T)",
+          "fallback": "The recursive trace satisfies ordered initialization and all required maximum comparisons.",
+          "plain": "The recursive trace satisfies ordered initialization and all required maximum comparisons.",
+          "relationship": "Combine the first K plays with the score argmax guarantee.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The K arms each supply a stream of rewards. A pull reveals the next entry of just one stream. The recursive policy takes a horizon T and a failure budget δ.",
+            "assumptions": "Positive number of arms.",
+            "parameters": "Any stream, horizon and budget.",
+            "guarantee": "The recursive trace satisfies ordered initialization and all required maximum comparisons.",
+            "evaluation": "The rule and one-step gap inequality are deterministic. A probability law enters only when establishing simultaneous accuracy."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The specification also admits other ties."
+          }
+        },
+        {
+          "label": "Charge two radii",
+          "pages": "printed 66 / PDF 78",
+          "pdf_page": 78,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=78",
+          "math": "\\Delta_{I_t}\\le2r_t(I_t)",
+          "fallback": "The mean gap to the best arm is at most twice the chosen radius.",
+          "plain": "The mean gap to the best arm is at most twice the chosen radius.",
+          "relationship": "Upper bound every competitor by its score and bound the winning score by the selected mean plus two radii.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The K arms each supply a stream of rewards. A pull reveals the next entry of just one stream. The recursive policy takes a horizon T and a failure budget δ.",
+            "assumptions": "Compliant trace and two-sided errors within the radii for every arm at t.",
+            "parameters": "Any real means and K through T minus one.",
+            "guarantee": "The mean gap to the best arm is at most twice the chosen radius.",
+            "evaluation": "The rule and one-step gap inequality are deterministic. A probability law enters only when establishing simultaneous accuracy."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "This is conditional on accuracy at one date."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "What happens at the first comparison?",
+        "intro": "With two arms and at least three rounds, both counts equal one at date two. Compare two possible histories.",
+        "steps": [
+          {
+            "title": "Cancel the radii",
+            "detail": "Both scores receive the same bonus.",
+            "math": "U_2(1)-U_2(0)=\\omega_{0,1}-\\omega_{0,0}",
+            "fallback": "Each score contains exactly one observed reward."
+          },
+          {
+            "title": "Try equal rewards",
+            "detail": "The recursive scan keeps the first maximizer.",
+            "math": "(0,0)\\ \\Longrightarrow\\ I_2=0",
+            "fallback": "The general policy predicate would allow either arm."
+          },
+          {
+            "title": "Raise the second reward",
+            "detail": "A strict comparison now forces arm one.",
+            "math": "(0,1)\\ \\Longrightarrow\\ I_2=1",
+            "fallback": "No second sample has yet been observed."
+          }
+        ],
+        "takeaway": "Ties can change the chosen arm while preserving the maximizing inequality used in the proof.",
+        "boundary": "The example describes one decision. It does not predict later selections."
+      },
+      "proof_bridge": {
+        "title": "Why the selected radius appears twice",
+        "summary": "Assume every empirical mean is within its own radius at date t. Write b for an optimal arm and i for the chosen arm.",
+        "steps": [
+          {
+            "title": "Cover the comparator",
+            "detail": "The lower estimate error of arm b is at most its radius.",
+            "math": "\\mu_*=\\mu_b\\le U_t(b)",
+            "fallback": "Any optimal arm works."
+          },
+          {
+            "title": "Compare the scores",
+            "detail": "Apply the maximizing property before the new reward arrives.",
+            "math": "U_t(b)\\le U_t(i)",
+            "fallback": "No uniqueness is required."
+          },
+          {
+            "title": "Control the chosen estimate",
+            "detail": "The upper estimate error of i costs one radius. The bonus costs another.",
+            "math": "U_t(i)\\le\\mu_i+2r_t(i)",
+            "fallback": "Subtract the chosen mean to obtain the gap bound."
+          }
+        ],
+        "boundary": "For the statistical application take 0 < δ < 1 and T at least K. The recursive definitions extend beyond the horizon. Only the decisions before T affect regret."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Counts and observed averages",
+          "pages": "printed p. 64 / PDF p. 76",
+          "pdf_page": 76,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=76"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Cost of the chosen arm",
+          "pages": "printed p. 66 / PDF p. 78",
+          "pdf_page": 78,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=78"
+        }
+      ]
+    },
+    {
+      "slug": "rl-index-bounds",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section 5.1.2, proof of Theorem 5.2",
+        "pages": "printed p. 66 / PDF p. 78",
+        "pdf_page": 78,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=78"
+      },
+      "notation": [
+        {
+          "term": "Δₐ",
+          "meaning": "Best mean minus the mean of arm a."
+        },
+        {
+          "term": "nₐ",
+          "meaning": "Total pulls of arm a through T rounds."
+        },
+        {
+          "term": "L",
+          "meaning": "Logarithmic factor ln(2TK/δ)."
+        },
+        {
+          "term": "R",
+          "meaning": "Sum of the gaps incurred in T pulls."
+        }
+      ],
+      "algorithm": {
+        "title": "Bound a suboptimal arm at its last visit",
+        "kind": "Counting cost in two ways",
+        "steps": [
+          {
+            "title": "Read the local count",
+            "detail": "Suppose this arm is selected again after initialization with n earlier samples.",
+            "math": "0<\\Delta_a\\le 2\\sqrt{2L/n}",
+            "fallback": "The count n is positive."
+          },
+          {
+            "title": "Square the inequality",
+            "detail": "Both sides are nonnegative.",
+            "math": "n\\le 8L/\\Delta_a^2",
+            "fallback": "A larger count would rule out the selection."
+          },
+          {
+            "title": "Include this visit",
+            "detail": "After this pull its count increases by one.",
+            "math": "n_a\\le1+8L/\\Delta_a^2",
+            "fallback": "An arm used only during initialization satisfies the same bound."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.Exploration.charge_count",
+        "BanditRLProof.RL.Exploration.pulls_bound",
+        "BanditRLProof.RL.Exploration.gap_bound",
+        "BanditRLProof.RL.Exploration.width_sum",
+        "BanditRLProof.RL.Exploration.free_bound"
+      ],
+      "source_theorems": [
+        {
+          "label": "Invert a positive gap",
+          "pages": "printed 66 / PDF 78",
+          "pdf_page": 78,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=78",
+          "math": "g\\le2\\sqrt{2L/n}\\ \\Longrightarrow\\ n\\le8L/g^2",
+          "fallback": "A positive gap limits the number of previous pulls.",
+          "plain": "A positive gap limits the number of previous pulls.",
+          "relationship": "Square the radius and divide by the positive squared gap.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A deterministic trace plays K arms once each in order, then incurs a gap of at most twice the selected radius on every later date before T. Write L = ln(2TK/δ) and assume L is nonnegative.",
+            "assumptions": "Positive n and g with a nonnegative logarithm and the displayed gap inequality.",
+            "parameters": "Any natural test count B with L equal to ln(2B/δ).",
+            "guarantee": "A positive gap limits the number of previous pulls.",
+            "evaluation": "Pseudo-regret is the sum of the selected mean gaps. Both regret estimates assume every gap is at most two. The pull bound needs only a positive gap for the arm of interest."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "This is a bound before the current update."
+          }
+        },
+        {
+          "label": "Include the current play",
+          "pages": "printed 66 / PDF 78",
+          "pdf_page": 78,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=78",
+          "math": "n_a\\le1+8L/\\Delta_a^2",
+          "fallback": "The total count of a suboptimal arm includes the last pull.",
+          "plain": "The total count of a suboptimal arm includes the last pull.",
+          "relationship": "Maintain the inequality from initialization, updating it only when this arm is chosen.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A deterministic trace plays K arms once each in order, then incurs a gap of at most twice the selected radius on every later date before T. Write L = ln(2TK/δ) and assume L is nonnegative.",
+            "assumptions": "T at least K, nonnegative L and the selected-gap bound after initialization.",
+            "parameters": "Every arm of positive gap.",
+            "guarantee": "The total count of a suboptimal arm includes the last pull.",
+            "evaluation": "Pseudo-regret is the sum of the selected mean gaps. Both regret estimates assume every gap is at most two. The pull bound needs only a positive gap for the arm of interest."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "No upper bound on the gap is needed here."
+          }
+        },
+        {
+          "label": "Sum positive gaps",
+          "pages": "printed 66 / PDF 78",
+          "pdf_page": 78,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=78",
+          "math": "R_T\\le2K+\\sum_{\\Delta_a>0}8L/\\Delta_a",
+          "fallback": "The gap estimate pays at most two per arm plus the positive reciprocal terms.",
+          "plain": "The gap estimate pays at most two per arm plus the positive reciprocal terms.",
+          "relationship": "Use the exact regret decomposition by counts and the pull bound.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A deterministic trace plays K arms once each in order, then incurs a gap of at most twice the selected radius on every later date before T. Write L = ln(2TK/δ) and assume L is nonnegative.",
+            "assumptions": "Initialized trace with the gap condition, nonnegative L and gaps at most two.",
+            "parameters": "T at least K, arbitrary mean vector with these gaps.",
+            "guarantee": "The gap estimate pays at most two per arm plus the positive reciprocal terms.",
+            "evaluation": "Pseudo-regret is the sum of the selected mean gaps. Both regret estimates assume every gap is at most two. The pull bound needs only a positive gap for the arm of interest."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "Initialization is included once."
+          }
+        },
+        {
+          "label": "Control later losses",
+          "pages": "printed 66 / PDF 78",
+          "pdf_page": 78,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=78",
+          "math": "\\sum_{t=K}^{T-1}\\Delta_{I_t}\\le8\\sqrt{KTL}",
+          "fallback": "The loss after initialization admits a bound independent of the gaps.",
+          "plain": "The loss after initialization admits a bound independent of the gaps.",
+          "relationship": "Factor out twice the square root of 2L and sum the remaining weights.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A deterministic trace plays K arms once each in order, then incurs a gap of at most twice the selected radius on every later date before T. Write L = ln(2TK/δ) and assume L is nonnegative.",
+            "assumptions": "Initialized trace with the gap condition and nonnegative L.",
+            "parameters": "T at least K.",
+            "guarantee": "The loss after initialization admits a bound independent of the gaps.",
+            "evaluation": "Pseudo-regret is the sum of the selected mean gaps. Both regret estimates assume every gap is at most two. The pull bound needs only a positive gap for the arm of interest."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "This estimate excludes the initial plays."
+          }
+        },
+        {
+          "label": "Pay for initialization",
+          "pages": "printed 66 / PDF 78",
+          "pdf_page": 78,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=78",
+          "math": "R_T\\le2K+8\\sqrt{KTL}",
+          "fallback": "The full pseudo-regret admits the gap-independent bound on page 66.",
+          "plain": "The full pseudo-regret admits the gap-independent bound on page 66.",
+          "relationship": "Split at date K and apply the per-arm loss bound to the initial pass.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A deterministic trace plays K arms once each in order, then incurs a gap of at most twice the selected radius on every later date before T. Write L = ln(2TK/δ) and assume L is nonnegative.",
+            "assumptions": "Initialized trace with the gap condition, nonnegative L and gaps at most two.",
+            "parameters": "T at least K.",
+            "guarantee": "The full pseudo-regret admits the gap-independent bound on page 66.",
+            "evaluation": "Pseudo-regret is the sum of the selected mean gaps. Both regret estimates assume every gap is at most two. The pull bound needs only a positive gap for the arm of interest."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The conclusion is deterministic."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "When does the better estimate change?",
+        "intro": "Fix two arms, horizon 1000 and δ equal to one half. One arm is optimal and the other has positive gap g. Compare the two terms after subtracting the common initialization allowance.",
+        "steps": [
+          {
+            "title": "Compute the logarithm",
+            "detail": "The horizon and failure budget determine the same L in both estimates.",
+            "math": "L=\\ln(8000)\\approx8.99",
+            "fallback": "The gap-independent term is about 1073."
+          },
+          {
+            "title": "Use a large gap",
+            "detail": "If g is one, the reciprocal term is far smaller.",
+            "math": "8L/g\\approx71.9",
+            "fallback": "It is enough to control pulls of the inferior arm."
+          },
+          {
+            "title": "Use a small gap",
+            "detail": "If g is one hundredth, the reciprocal estimate grows by a factor of one hundred.",
+            "math": "8L/g\\approx7190",
+            "fallback": "The sum of radii gives the smaller of these two estimates."
+          }
+        ],
+        "takeaway": "The two upper bounds cross at g equal to the square root of L divided by KT, with the quotient inside the root.",
+        "boundary": "These are worst-case upper bounds. For a known pair of means the elementary bound T times the gap may improve both."
+      },
+      "proof_bridge": {
+        "title": "Two sums over the same plays",
+        "summary": "For the gap estimate group all plays by arm. For the other estimate split off the K initial plays before summing the widths.",
+        "steps": [
+          {
+            "title": "Multiply each count by its gap",
+            "detail": "For positive gaps the first pull costs at most two. Optimal arms cost zero.",
+            "math": "R_T\\le2K+\\sum_{\\Delta_a>0}8L/\\Delta_a",
+            "fallback": "No reciprocal of zero occurs."
+          },
+          {
+            "title": "Sum the later widths",
+            "detail": "Use the prior-count estimate and factor the common radius.",
+            "math": "2\\sqrt{2L}\\,S\\le4\\sqrt{2KTL}",
+            "fallback": "The sum S is at most twice the square root of KT."
+          },
+          {
+            "title": "Restore the first K plays",
+            "detail": "Bound each initial loss by two and use the looser textbook coefficient.",
+            "math": "R_T\\le2K+8\\sqrt{KTL}",
+            "fallback": "This estimate needs no positive minimum gap."
+          }
+        ],
+        "boundary": "The minimum is valid on the same deterministic trace, even when several arms are optimal. No concentration argument appears in this step."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Counts before play",
+          "pages": "printed p. 64 / PDF p. 76",
+          "pdf_page": 76,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=76"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Algorithm 4 and Theorem 5.2",
+          "pages": "printed p. 65 / PDF p. 77",
+          "pdf_page": 77,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=77"
+        }
+      ]
+    },
+    {
+      "slug": "rl-index-regret",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section 5.1.2, Theorem 5.2",
+        "pages": "printed p. 65 / PDF p. 77",
+        "pdf_page": 77,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=77"
+      },
+      "notation": [
+        {
+          "term": "L",
+          "meaning": "Policy logarithm ln(2TK/δ)."
+        },
+        {
+          "term": "ℓ",
+          "meaning": "Rate logarithm ln(TK/δ)."
+        },
+        {
+          "term": "D(u)",
+          "meaning": "Minimum of √(KTu) and the sum of u/Δₐ over strictly positive gaps."
+        },
+        {
+          "term": "R",
+          "meaning": "Pseudo-regret over T pulls."
+        }
+      ],
+      "algorithm": {
+        "title": "Keep the policy logarithm fixed",
+        "kind": "UCB at a fixed horizon",
+        "steps": [
+          {
+            "title": "Protect the prefixes",
+            "detail": "Apply Lemma 5.3 to all arms and positive prefix lengths through T.",
+            "math": "L=\\ln(2TK/\\delta)",
+            "fallback": "Adaptive decisions select among these prefixes."
+          },
+          {
+            "title": "Maximize the index",
+            "detail": "After the first K plays use the observed mean and its radius.",
+            "math": "U_t(a)=\\widehat\\mu_t(a)+\\sqrt{2L/N_t(a)}",
+            "fallback": "The bound permits arbitrary maximizing ties."
+          },
+          {
+            "title": "Stop at the given horizon",
+            "detail": "Sum gaps against the best arm mean.",
+            "math": "R_T=\\sum_{t<T}(\\mu_*-\\mu_{I_t})",
+            "fallback": "The result compares means, even though the policy observes noisy rewards."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.Exploration.bounded_gaps",
+        "BanditRLProof.RL.Exploration.index_regret",
+        "BanditRLProof.RL.Exploration.run_regret",
+        "BanditRLProof.RL.Exploration.compare_logs",
+        "BanditRLProof.RL.Exploration.rate_compare",
+        "BanditRLProof.RL.Exploration.rate_regret"
+      ],
+      "source_theorems": [
+        {
+          "label": "Bound the initial losses",
+          "pages": "printed 63 / PDF 75",
+          "pdf_page": 75,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=75",
+          "math": "\\Delta_a\\le 2",
+          "fallback": "Each arm mean differs from the best by at most two.",
+          "plain": "Each arm mean differs from the best by at most two.",
+          "relationship": "Integrate the absolute reward bound and take the supremum over arm means.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix 0 < K ≤ T and 0 < δ < 1. Rewards lie in [−1,1] almost surely. Draw a product of stationary arm laws over arms and pull numbers. Only the next sample of the chosen arm is revealed.",
+            "assumptions": "Stationary arm laws supported almost surely on [−1,1].",
+            "parameters": "Any arm.",
+            "guarantee": "Each arm mean differs from the best by at most two.",
+            "evaluation": "Pseudo-regret sums the mean gaps to a best arm. For each compliant map from streams to choices, bound the outer measure of strict failure by δ. This also covers the recursive first-maximizer rule."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "Only the marginal reward laws enter this fact."
+          }
+        },
+        {
+          "label": "Combine on one event",
+          "pages": "printed 66 / PDF 78",
+          "pdf_page": 78,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=78",
+          "math": "\\Pr^*(R_T>2K+8D(L))\\le\\delta",
+          "fallback": "For each compliant selection the minimum bound fails on a set of outer measure at most δ.",
+          "plain": "For each compliant selection the minimum bound fails on a set of outer measure at most δ.",
+          "relationship": "Any failure contradicts at least one deterministic estimate unless observed confidence failed.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix 0 < K ≤ T and 0 < δ < 1. Rewards lie in [−1,1] almost surely. Draw a product of stationary arm laws over arms and pull numbers. Only the next sample of the chosen arm is revealed.",
+            "assumptions": "Bounded independent streams and an index-maximizing trace on every stream with ordered initialization.",
+            "parameters": "Fixed T at least K positive and δ in the open unit interval.",
+            "guarantee": "For each compliant selection the minimum bound fails on a set of outer measure at most δ.",
+            "evaluation": "Pseudo-regret sums the mean gaps to a best arm. For each compliant map from streams to choices, bound the outer measure of strict failure by δ. This also covers the recursive first-maximizer rule."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The quantification is per map, including arbitrary resolving of ties."
+          }
+        },
+        {
+          "label": "Use the recursive policy",
+          "pages": "printed 65 / PDF 77",
+          "pdf_page": 77,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=77",
+          "math": "\\Pr^*(R_T^{\\rm run}>2K+8D(L))\\le\\delta",
+          "fallback": "The same estimate applies to the concrete policy.",
+          "plain": "The same estimate applies to the concrete policy.",
+          "relationship": "Instantiate the selection map with the recursive run and use its policy proof.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix 0 < K ≤ T and 0 < δ < 1. Rewards lie in [−1,1] almost surely. Draw a product of stationary arm laws over arms and pull numbers. Only the next sample of the chosen arm is revealed.",
+            "assumptions": "Bounded independent reward streams.",
+            "parameters": "Fixed T at least K positive and δ in the open unit interval.",
+            "guarantee": "The same estimate applies to the concrete policy.",
+            "evaluation": "Pseudo-regret sums the mean gaps to a best arm. For each compliant map from streams to choices, bound the outer measure of strict failure by δ. This also covers the recursive first-maximizer rule."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The implementation chooses the first maximizing index."
+          }
+        },
+        {
+          "label": "Compare the two logarithms",
+          "pages": "printed 65 / PDF 77",
+          "pdf_page": 77,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=77",
+          "math": "L=\\ell+\\ln 2\\le 2\\ell",
+          "fallback": "The logarithm in the width is at most twice the one in the theorem when TK is at least two.",
+          "plain": "The logarithm in the width is at most twice the one in the theorem when TK is at least two.",
+          "relationship": "Use monotonicity of the logarithm on positive inputs.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix 0 < K ≤ T and 0 < δ < 1. Rewards lie in [−1,1] almost surely. Draw a product of stationary arm laws over arms and pull numbers. Only the next sample of the chosen arm is revealed.",
+            "assumptions": "Product of horizon and arm count at least two.",
+            "parameters": "Failure budget in the open unit interval.",
+            "guarantee": "The logarithm in the width is at most twice the one in the theorem when TK is at least two.",
+            "evaluation": "Pseudo-regret sums the mean gaps to a best arm. For each compliant map from streams to choices, bound the outer measure of strict failure by δ. This also covers the recursive first-maximizer rule."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The exceptional product one is handled separately."
+          }
+        },
+        {
+          "label": "Move the constant outside",
+          "pages": "printed 65 / PDF 77",
+          "pdf_page": 77,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=77",
+          "math": "8D(L)\\le16D(\\ell)",
+          "fallback": "The rate allowance dominates the policy allowance.",
+          "plain": "The rate allowance dominates the policy allowance.",
+          "relationship": "Compare the root and reciprocal terms separately. With product one the reciprocal sum is empty.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix 0 < K ≤ T and 0 < δ < 1. Rewards lie in [−1,1] almost surely. Draw a product of stationary arm laws over arms and pull numbers. Only the next sample of the chosen arm is revealed.",
+            "assumptions": "Positive K no larger than T and δ in the open unit interval.",
+            "parameters": "Any real arm means.",
+            "guarantee": "The rate allowance dominates the policy allowance.",
+            "evaluation": "Pseudo-regret sums the mean gaps to a best arm. For each compliant map from streams to choices, bound the outer measure of strict failure by δ. This also covers the recursive first-maximizer rule."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "All zero gaps are omitted."
+          }
+        },
+        {
+          "label": "State the fixed-horizon rate",
+          "pages": "printed 65 / PDF 77",
+          "pdf_page": 77,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=77",
+          "math": "\\Pr^*(R_T>2K+16D(\\ell))\\le\\delta",
+          "fallback": "Theorem 5.2 holds with explicit constants under the stated product law.",
+          "plain": "Theorem 5.2 holds with explicit constants under the stated product law.",
+          "relationship": "Use inclusion of failure sets with no second union bound.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix 0 < K ≤ T and 0 < δ < 1. Rewards lie in [−1,1] almost surely. Draw a product of stationary arm laws over arms and pull numbers. Only the next sample of the chosen arm is revealed.",
+            "assumptions": "Bounded independent streams, ordered initialization and maximum index at every subsequent decision before T.",
+            "parameters": "Each compliant map for fixed T at least K positive and δ in the open unit interval.",
+            "guarantee": "Theorem 5.2 holds with explicit constants under the stated product law.",
+            "evaluation": "Pseudo-regret sums the mean gaps to a best arm. For each compliant map from streams to choices, bound the outer measure of strict failure by δ. This also covers the recursive first-maximizer rule."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The policy keeps ln(2TK/δ) and the rate sums over strictly suboptimal arms."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "What changes when the logarithm changes?",
+        "intro": "Take two arms, horizon 35 and δ equal to one half. The confidence budget used by the algorithm determines its scores.",
+        "steps": [
+          {
+            "title": "Set the policy width",
+            "detail": "The two-sided tail introduces a factor of two.",
+            "math": "L=\\ln 280",
+            "fallback": "Use this quantity throughout play."
+          },
+          {
+            "title": "Read the theorem",
+            "detail": "The displayed rate omits that factor inside the logarithm.",
+            "math": "\\ell=\\ln 140",
+            "fallback": "This description changes the reported estimate only."
+          },
+          {
+            "title": "Compare the bounds",
+            "detail": "Since the two logarithms differ by ln 2, the second allowance covers the first.",
+            "math": "4+8D(L)\\le4+16D(\\ell)",
+            "fallback": "The Lean test uses these same parameters for arbitrary bounded arm laws."
+          }
+        ],
+        "takeaway": "The policy is unchanged. The factor 16 suffices for the rate with the shorter logarithm.",
+        "boundary": "For one arm all mean gaps vanish. The explicit allowance is two even though the pseudo-regret is zero."
+      },
+      "proof_bridge": {
+        "title": "One confidence failure covers both estimates",
+        "summary": "Write F for failure of the observed confidence bound. Its outer measure is at most δ. The next three steps hold off F.",
+        "steps": [
+          {
+            "title": "Use optimism",
+            "detail": "The chosen gap costs at most two radii. Bounded rewards also control the first K losses.",
+            "math": "\\Delta_{I_t}\\le 2r_t(I_t)\\quad(t\\ge K,\\ t<T)",
+            "fallback": "The two inequalities use earlier observations."
+          },
+          {
+            "title": "Combine the estimates",
+            "detail": "Apply both deterministic inequalities on this trace and minimize.",
+            "math": "R_T\\le 2K+8D(L)",
+            "fallback": "The positive-gap sum omits every optimal arm."
+          },
+          {
+            "title": "Recover the displayed rate",
+            "detail": "If TK is at least two, then ln 2 is at most ℓ and L is at most twice ℓ. If TK is one, the gap sum vanishes.",
+            "math": "R_T\\le2K+16D(\\ell)",
+            "fallback": "Failure of this bound is contained in F."
+          }
+        ],
+        "boundary": "The statement holds for each fixed horizon and each compliant selection map. It uses an independent product law and a positive-gap sum that remains defined under ties."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Reward law and pseudo-regret",
+          "pages": "printed p. 63 / PDF p. 75",
+          "pdf_page": 75,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=75"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Two regret estimates",
+          "pages": "printed p. 66 / PDF p. 78",
+          "pdf_page": 78,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=78"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,54 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 5.1.2, proof of Theorem 5.2, printed p. 66 / PDF p. 78",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=78"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "One selected arm at each date.",
+    "The first K actions take the K arms in order.",
+    "The horizon T is at least K."
+  ],
+  "representation": [
+    "The count at date t excludes the action at t. The first post-initialization count is one.",
+    "Strict comparison with the longer sum requires K positive. For zero arms no infinite action trace exists."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.Exploration.initial_count": {
+      "header": "theorem initial_count {K : ℕ} (x : ActionTrace (Fin K)) (hx : ∀ a : Fin K, x a.val = a)\n    (a : Fin K) : pullCount x a K = 1",
+      "sha256": "2408a5494dea49caa9135b33212d303c0859e63742b8beda32eb9d7ab537d8c7"
+    },
+    "BanditRLProof.RL.Exploration.reindex_counts": {
+      "header": "theorem reindex_counts {K : ℕ} (x : ActionTrace (Fin K)) (T : ℕ) (f : ℕ → ℝ) :\n    (∑ t ∈ range T, f (pullCount x (x t) t)) =\n      ∑ a : Fin K, ∑ n ∈ range (pullCount x a T), f n",
+      "sha256": "3800fb364a57a4acaaccb1dc9cffd31642cc64fa6b7ba156969bbfef1b42c21c"
+    },
+    "BanditRLProof.RL.Exploration.post_counts": {
+      "header": "theorem post_counts :\n  ∀ {K T : ℕ} (x : ActionTrace (Fin K)), K ≤ T → (∀ a : Fin K, x a.val = a) →\n    postSum x T = ∑ a : Fin K, ∑ j ∈ range (pullCount x a T - 1), countWeight (j+1)",
+      "sha256": "03082a6ba8b9d06fde98fe20fa6530093bac5b21e84fb2ea6849bbb5c285d110"
+    },
+    "BanditRLProof.RL.Exploration.extra_endpoint": {
+      "header": "theorem extra_endpoint :\n  ∀ {K T : ℕ} (x : ActionTrace (Fin K)), 0 < K → K ≤ T → (∀ a : Fin K, x a.val = a) →\n    postSum x T < ∑ a : Fin K, ∑ j ∈ range (pullCount x a T), countWeight (j+1)",
+      "sha256": "741ffbee3a5d41aa78c2fcd06420ac16d013fb29dcc3b68896ff06348b40cad7"
+    },
+    "BanditRLProof.RL.Exploration.sqrt_counts": {
+      "header": "theorem sqrt_counts {K : ℕ} (x : ActionTrace (Fin K)) (T : ℕ) :\n    (∑ a : Fin K, Real.sqrt (pullCount x a T)) ≤ Real.sqrt ((K:ℝ) * T)",
+      "sha256": "6cdbd7b16323714e730ae6f620303bd77d0d4c02f74edf87fc4ecf31cf66fc97"
+    },
+    "BanditRLProof.RL.Exploration.post_bound": {
+      "header": "theorem post_bound :\n  ∀ {K T : ℕ} (x : ActionTrace (Fin K)), K ≤ T → (∀ a : Fin K, x a.val = a) →\n    postSum x T ≤ 2 * Real.sqrt ((K:ℝ) * T)",
+      "sha256": "f2db001ebc97265137192dff631f101ec7225c6c348cba09c9a45958e1b1e3c6"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/RLPriorCounts.lean": "9e00f015bfbef3200f8497dc264e38ccdd6e0aa4f5b589c89b7e2648ea3374a9"
+  },
+  "blind_packet_sha256": "cfebab013df746ab67386b36364932aacaa872eb4629dc094147f53a8a871e74",
+  "packet_digests": [
+    "cfebab013df746ab67386b36364932aacaa872eb4629dc094147f53a8a871e74"
+  ],
+  "reviewed_statement": "def countWeight (n : ℕ) : ℝ := 1 / Real.sqrt n\n\ndef postSum {K : ℕ} (x : ActionTrace (Fin K)) (T : ℕ) :=\n  ∑ t ∈ Ico K T, countWeight (pullCount x (x t) t)\n\ndef countTarget : Prop :=\n  ∀ {K T : ℕ} (x : ActionTrace (Fin K)), K ≤ T → (∀ a : Fin K, x a.val = a) →\n    postSum x T = ∑ a : Fin K, ∑ j ∈ range (pullCount x a T - 1), countWeight (j+1)\n\ndef sumTarget : Prop :=\n  ∀ {K T : ℕ} (x : ActionTrace (Fin K)), K ≤ T → (∀ a : Fin K, x a.val = a) →\n    postSum x T ≤ 2 * Real.sqrt ((K:ℝ) * T)\n\ndef endpointTarget : Prop :=\n  ∀ {K T : ℕ} (x : ActionTrace (Fin K)), 0 < K → K ≤ T → (∀ a : Fin K, x a.val = a) →\n    postSum x T < ∑ a : Fin K, ∑ j ∈ range (pullCount x a T), countWeight (j+1)",
+  "correspondence": "Refutes the printed intermediate equality for every positive K on an initialized trace. Retains the bound of twice the square root of KT. No distribution or optimism premise is needed."
+}

@@ -939,3 +939,7 @@ import BanditRLProof.OnlineBalancedRegret
 import BanditRLProof.RL.RLPrefixConfidence
 import BanditRLProof.RL.RLExplorationCost
 import BanditRLProof.RL.RLExploreCommitBound
+import BanditRLProof.RL.RLPriorCounts
+import BanditRLProof.RL.RLIndexPolicy
+import BanditRLProof.RL.RLIndexBounds
+import BanditRLProof.RL.RLIndexRegret

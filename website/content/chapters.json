@@ -4097,6 +4097,90 @@
         "Choosing a suitable exploration length still requires prior gap information. The printed final real-threshold equality fails."
       ],
       "status": "compiled"
+    },
+    {
+      "slug": "rl-prior-counts",
+      "title": "Where does the last pull enter the sum?",
+      "short_title": "Counting earlier pulls",
+      "summary": "A confidence radius uses the samples available before the decision. If an arm is pulled three times, its last two decisions see one and two samples. The third sample becomes available only after the last decision.",
+      "audience": "Readers studying the counting argument in the UCB proof.",
+      "completion_definition": "Correct the endpoint in the prior-count identity and prove the square-root bound for every initialized trace.",
+      "learning_goals": [
+        "Read a count at the moment of decision.",
+        "Reindex the sum by arm and local pull number.",
+        "Recover the upper bound despite an extra endpoint on page 66."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/RLPriorCounts.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The printed equality includes an extra positive summand for each arm. The resulting upper bound remains valid."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-index-policy",
+      "title": "Which observations may UCB use?",
+      "short_title": "The UCB decision rule",
+      "summary": "Choose the largest upper confidence bound using past rewards. A good estimate of every arm implies that the mean lost on the chosen arm is at most twice its radius.",
+      "audience": "Readers studying the link between a recursive policy and an observed history.",
+      "completion_definition": "Verify Algorithm 4 on the observed history and derive the selected-arm gap from simultaneous accuracy at one decision.",
+      "learning_goals": [
+        "Track the count before each play.",
+        "Match a stream prefix to the available history.",
+        "Bound the loss of any maximizing arm, including ties."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/RLIndexPolicy.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The policy test allows every maximizing tie. The concrete implementation keeps the first maximizer. Neither rule alone guarantees accurate means."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-index-bounds",
+      "title": "How can one trace give two regret bounds?",
+      "short_title": "Counting cost in two ways",
+      "summary": "A suboptimal arm eventually needs too many prior observations to be selected again on a good trace. Summing the radii directly also works when a gap is tiny. Both estimates include the same initialization pass.",
+      "audience": "Readers studying gap-dependent and gap-independent estimates for UCB.",
+      "completion_definition": "Prove the positive-gap pull bound and both deterministic regret estimates on a single initialized trace.",
+      "learning_goals": [
+        "Convert a bound on previous observations into a total pull count.",
+        "Charge initialization once.",
+        "Obtain an estimate that stays finite at zero gap."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/RLIndexBounds.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "These inequalities assume the selected-gap condition. The probability argument must establish this condition for the actual policy."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-index-regret",
+      "title": "Why does UCB get both guarantees at once?",
+      "short_title": "UCB at a fixed horizon",
+      "summary": "Protect every arm average used before the horizon. On that event each selected gap obeys the same radius inequality, so both regret bounds hold together. Taking their minimum spends no additional probability.",
+      "audience": "Readers studying the high-probability guarantee for Algorithm 4.",
+      "completion_definition": "Prove both explicit fixed-horizon bounds for Algorithm 4 under bounded independent sampling, including the logarithm used in Theorem 5.2.",
+      "learning_goals": [
+        "Turn the observed confidence statement into a bound on failure.",
+        "Take the better estimate on the same event.",
+        "Recover the logarithm in Theorem 5.2 without changing the policy."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/RLIndexRegret.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "Arbitrary choices among maximizing arms need not be measurable or depend only on the past. The general statement uses outer measure. A single event for all horizons and realized-reward regret remain outside the result."
+      ],
+      "status": "compiled"
     }
   ]
 }
