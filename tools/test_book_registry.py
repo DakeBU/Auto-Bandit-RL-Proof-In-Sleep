@@ -708,6 +708,20 @@ class BookRegistryTests(unittest.TestCase):
                 self.assertEqual([chapter], nodes[key]["chapters"])
                 self.assertEqual(["online-learning"], nodes[key]["books"])
 
+    def test_offline_fork_has_one_owner(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ('rl-offline-fork', ('constant_sample', 'sample_point', 'payoff_range', 'identical_data', 'locked', 'scaled_bound', 'locked_average', 'locked_value', 'initial_value', 'scaled_integrable', 'hist_bound', 'optimal_each', 'best_value', 'paired_return', 'risk_eq', 'offline_lower', 'single_output', 'fair_risk', 'Row', 'lane', 'nextState', 'transition', 'payoff', 'sampleLaw', 'observations', 'risk')),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.DiscountedRL.OfflineFork." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
     def test_sleeping_kt_and_policy_comparisons_have_distinct_owners(self):
         registry = self.registry(verified=True)
         nodes = membership_index(registry)

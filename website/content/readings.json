@@ -27833,6 +27833,285 @@
           "url": "https://arxiv.org/pdf/1912.13213v10#page=117"
         }
       ]
+    },
+    {
+      "slug": "rl-offline-fork",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Proposition 4.6, lack of coverage and offline learning",
+        "pages": "printed p. 57 / PDF p. 69",
+        "pdf_page": 69,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=69"
+      },
+      "notation": [
+        {
+          "term": "m",
+          "meaning": "Hidden bit. Plus means one and minus means zero."
+        },
+        {
+          "term": "B",
+          "meaning": "Maximum discounted return for rewards between zero and one."
+        },
+        {
+          "term": "D",
+          "meaning": "A log of n independent rows. Each includes a pair, reward and next state."
+        },
+        {
+          "term": "L",
+          "meaning": "Expected loss relative to the optimum, averaged over data and learner randomness."
+        }
+      ],
+      "algorithm": {
+        "title": "Run the same learner in two environments",
+        "kind": "Offline learning without coverage",
+        "steps": [
+          {
+            "title": "Record the safe action",
+            "detail": "Every logged row shows the safe reward and successor. There is no row for trying the unknown action.",
+            "math": "D_i=((0,0),1/2,1)",
+            "fallback": "The log has the same distribution in both models."
+          },
+          {
+            "title": "Match the first draw",
+            "detail": "Given the same data and random seed, use the same first action law in both models.",
+            "math": "\\pi_+(\\cdot\\mid 0)=\\pi_-(\\cdot\\mid 0)",
+            "fallback": "Later behavior may depend on what the learner observes."
+          },
+          {
+            "title": "Follow the chosen branch",
+            "detail": "Either action in the absorbing state keeps the first reward. Multiply it by the discount sum.",
+            "math": "B=1/(1-\\gamma)",
+            "fallback": "A reward observation after that choice cannot change the return."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.DiscountedRL.OfflineFork.identical_data",
+        "BanditRLProof.DiscountedRL.OfflineFork.locked",
+        "BanditRLProof.DiscountedRL.OfflineFork.initial_value",
+        "BanditRLProof.DiscountedRL.OfflineFork.best_value",
+        "BanditRLProof.DiscountedRL.OfflineFork.offline_lower",
+        "BanditRLProof.DiscountedRL.OfflineFork.fair_risk"
+      ],
+      "source_theorems": [
+        {
+          "label": "Compare the two experiments",
+          "pages": "printed 57 / PDF 69",
+          "pdf_page": 69,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=69",
+          "math": "P_+(D)=P_-(D)",
+          "fallback": "All data events have equal probability and the other initial action is missing.",
+          "plain": "All data events have equal probability and the other initial action is missing.",
+          "relationship": "Combine the two point masses with the reward and transition checks.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Start at state zero. Safe chooses state one and pays one half forever, including the first step. Try chooses state two and pays the unknown bit forever. Each logged input is the safe action at zero. The data consist of independent full transitions.",
+            "assumptions": "Independent logging at the safe pair.",
+            "parameters": "Every sample size.",
+            "guarantee": "All data events have equal probability and the other initial action is missing.",
+            "evaluation": "Discounted value at zero. Loss is averaged over data and learner randomness."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "This is an alternative construction with three states."
+          }
+        },
+        {
+          "label": "Try to change course",
+          "pages": "printed 57 / PDF 69",
+          "pdf_page": 69,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=69",
+          "math": "r_m(s^\\prime,a^\\prime)=r_m(s,a)",
+          "fallback": "The next reward equals the current one for any new action.",
+          "plain": "The next reward equals the current one for any new action.",
+          "relationship": "Read the lane from the absorbing state.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Start at state zero. Safe chooses state one and pays one half forever, including the first step. Try chooses state two and pays the unknown bit forever. Each logged input is the safe action at zero. The data consist of independent full transitions.",
+            "assumptions": "A deterministic transition.",
+            "parameters": "Both actions at the successor.",
+            "guarantee": "The next reward equals the current one for any new action.",
+            "evaluation": "Discounted value at zero. Loss is averaged over data and learner randomness."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The current pair fixes the next state."
+          }
+        },
+        {
+          "label": "Isolate the first action",
+          "pages": "printed 57 / PDF 69",
+          "pdf_page": 69,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=69",
+          "math": "V_m^\\pi=B\\,\\mathbb E[r_m(0,a)]",
+          "fallback": "Only the distribution of the initial action affects value.",
+          "plain": "Only the distribution of the initial action affects value.",
+          "relationship": "Average the record value over the empty-history draw.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Start at state zero. Safe chooses state one and pays one half forever, including the first step. Try chooses state two and pays the unknown bit forever. Each logged input is the safe action at zero. The data consist of independent full transitions.",
+            "assumptions": "Discount strictly between zero and one.",
+            "parameters": "Every history policy.",
+            "guarantee": "Only the distribution of the initial action affects value.",
+            "evaluation": "Discounted value at zero. Loss is averaged over data and learner randomness."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "This is the value at state zero."
+          }
+        },
+        {
+          "label": "Compute both optimal values",
+          "pages": "printed 57 / PDF 69",
+          "pdf_page": 69,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=69",
+          "math": "(V_+^*,V_-^*)=(B,B/2)",
+          "fallback": "Trying is optimal in plus. Safe is optimal in minus.",
+          "plain": "Trying is optimal in plus. Safe is optimal in minus.",
+          "relationship": "Evaluate the informed rule in each table.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Start at state zero. Safe chooses state one and pays one half forever, including the first step. Try chooses state two and pays the unknown bit forever. Each logged input is the safe action at zero. The data consist of independent full transitions.",
+            "assumptions": "Discount strictly between zero and one.",
+            "parameters": "Start at zero.",
+            "guarantee": "Trying is optimal in plus. Safe is optimal in minus.",
+            "evaluation": "Discounted value at zero. Loss is averaged over data and learner randomness."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "Stationary rules attain both optima."
+          }
+        },
+        {
+          "label": "Bound the worse model",
+          "pages": "printed 57 / PDF 69",
+          "pdf_page": 69,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=69",
+          "math": "\\max(L_+,L_-)\\ge B/4",
+          "fallback": "At least one model gives expected loss at least a quarter of the maximum return.",
+          "plain": "At least one model gives expected loss at least a quarter of the maximum return.",
+          "relationship": "Add the expected losses and divide by two.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Start at state zero. Safe chooses state one and pays one half forever, including the first step. Try chooses state two and pays the unknown bit forever. Each logged input is the safe action at zero. The data consist of independent full transitions.",
+            "assumptions": "Common first law for each log and seed. Measurable seed returns.",
+            "parameters": "Any probability space of seeds and any log length.",
+            "guarantee": "At least one model gives expected loss at least a quarter of the maximum return.",
+            "evaluation": "Discounted value at zero. Loss is averaged over data and learner randomness."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "A replacement witness proves the existential lower bound."
+          }
+        },
+        {
+          "label": "Attain the bound",
+          "pages": "printed 57 / PDF 69",
+          "pdf_page": 69,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=69",
+          "math": "L_+=L_-=B/4",
+          "fallback": "Guessing with a fair bit yields equality on this pair.",
+          "plain": "Guessing with a fair bit yields equality on this pair.",
+          "relationship": "Evaluate both terms of the seed average.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Start at state zero. Safe chooses state one and pays one half forever, including the first step. Try chooses state two and pays the unknown bit forever. Each logged input is the safe action at zero. The data consist of independent full transitions.",
+            "assumptions": "Equal seed probabilities.",
+            "parameters": "Any log size and either model.",
+            "guarantee": "Guessing with a fair bit yields equality on this pair.",
+            "evaluation": "Discounted value at zero. Loss is averaged over data and learner randomness."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "Sharpness holds for this example."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A fair coin achieves equality",
+        "intro": "Take a discount of three quarters and a log of a thousand safe actions. Flip one fair coin. Use its outcome to choose the branch.",
+        "steps": [
+          {
+            "title": "Compute the benchmark",
+            "detail": "In the plus model trying pays one at each step. In the minus model the safe reward is best.",
+            "math": "V^*_+=4,\\quad V^*_- =2",
+            "fallback": "The discount sum is four."
+          },
+          {
+            "title": "Try or play safe",
+            "detail": "Half the time the learner receives the safe value two. Otherwise it gets four or zero.",
+            "math": "V_+=3,\\quad V_-=1",
+            "fallback": "These are the mean values across coin outcomes."
+          },
+          {
+            "title": "Subtract",
+            "detail": "Each optimal value exceeds the corresponding mean by one.",
+            "math": "L_+=L_-=1=B/4",
+            "fallback": "Changing the number of rows has no effect."
+          }
+        ],
+        "takeaway": "This pair forces worst-case loss at least one. The coin attains one in both environments.",
+        "boundary": "The exact equality is specific to this pair and the fair guess. Proposition 4.6 only needs a lower bound."
+      },
+      "proof_bridge": {
+        "title": "Why the first action matters",
+        "summary": "The source proof uses one state. If trying reveals the reward and the agent may switch actions, the next choice could exploit the observation. Here either first action leads to its own absorbing state.",
+        "steps": [
+          {
+            "title": "Sum the returns",
+            "detail": "For either initial action the two immediate rewards sum to one. The common action law preserves the identity.",
+            "math": "V_++V_-=B",
+            "fallback": "The values here are conditional on a common log and seed."
+          },
+          {
+            "title": "Subtract from the optima",
+            "detail": "The optimal values add to three halves of the discount sum. Average the remaining difference.",
+            "math": "L_+ + L_-= B/2",
+            "fallback": "The data laws agree and the seed distribution is common."
+          },
+          {
+            "title": "Pick the larger loss",
+            "detail": "At least one loss is at least their average.",
+            "math": "\\max(L_+,L_-)\\ge B/4",
+            "fallback": "The worse model can depend on the learner."
+          }
+        ],
+        "boundary": "The comparison permits different policies after the first draw, including responses to observed rewards. It requires equal first action laws for each shared log and seed and measurable returns over the seed."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Policies and histories",
+          "pages": "printed p. 4 / PDF p. 16",
+          "pdf_page": 16,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=16"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Offline learning setup",
+          "pages": "printed p. 54 / PDF p. 66",
+          "pdf_page": 66,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=66"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Coverage assumption",
+          "pages": "printed p. 54 / PDF p. 66",
+          "pdf_page": 66,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=66"
+        }
+      ]
     }
   ]
 }

@@ -18230,6 +18230,354 @@
         "BanditRL.OnlineLearning.Leader.ball_osd",
         "BanditRL.OnlineLearning.Leader.clip_inside"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.OfflineFork.constant_sample",
+      "title": "Multiply point masses",
+      "chapter": "rl-offline-fork",
+      "featured": false,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A full array of independent identical point masses is deterministic.",
+      "math": "\\delta_z^{\\otimes n}=\\delta_{(z,\\ldots,z)}",
+      "intuition": "Evaluate the singleton and its complement.",
+      "why": "Two environments agree on every logged observation. In one the unseen action is best. In the other it is worst. A decision that cannot be undone makes the lower bound hold even when later actions use the observed rewards.",
+      "position": "Multiply point masses",
+      "proof_idea": "Evaluate the singleton and its complement.",
+      "lean_notes": "This also covers n equal to zero.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.OfflineFork.Row"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.OfflineFork.sample_point",
+      "title": "Compute the whole log",
+      "chapter": "rl-offline-fork",
+      "featured": false,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The safe observation is the same in either model.",
+      "math": "D_i=((0,0),1/2,1)",
+      "intuition": "Push the input point mass through the observation map.",
+      "why": "Two environments agree on every logged observation. In one the unseen action is best. In the other it is worst. A decision that cannot be undone makes the lower bound hold even when later actions use the observed rewards.",
+      "position": "Compute the whole log",
+      "proof_idea": "Push the input point mass through the observation map.",
+      "lean_notes": "Rows include rewards and successors.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.OfflineFork.observations",
+        "BanditRLProof.DiscountedRL.OfflineFork.sampleLaw",
+        "BanditRLProof.DiscountedRL.OfflineFork.constant_sample"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.OfflineFork.payoff_range",
+      "title": "Check the reward scale",
+      "chapter": "rl-offline-fork",
+      "featured": false,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Both reward tables lie in the unit interval.",
+      "math": "0\\le r_m\\le1",
+      "intuition": "Check the bit and branch.",
+      "why": "Two environments agree on every logged observation. In one the unseen action is best. In the other it is worst. A decision that cannot be undone makes the lower bound hold even when later actions use the observed rewards.",
+      "position": "Check the reward scale",
+      "proof_idea": "Check the bit and branch.",
+      "lean_notes": "The endpoints are included.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.OfflineFork.payoff"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.OfflineFork.identical_data",
+      "title": "Compare the two experiments",
+      "chapter": "rl-offline-fork",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "All data events have equal probability and the other initial action is missing.",
+      "math": "P_+(D)=P_-(D)",
+      "intuition": "Combine the two point masses with the reward and transition checks.",
+      "why": "Two environments agree on every logged observation. In one the unseen action is best. In the other it is worst. A decision that cannot be undone makes the lower bound hold even when later actions use the observed rewards.",
+      "position": "Compare the two experiments",
+      "proof_idea": "Combine the two point masses with the reward and transition checks.",
+      "lean_notes": "This is an alternative construction with three states.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.OfflineFork.sample_point",
+        "BanditRLProof.DiscountedRL.OfflineFork.sampleLaw",
+        "BanditRLProof.DiscountedRL.OfflineFork.payoff_range",
+        "BanditRLProof.DiscountedRL.OfflineFork.transition"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.OfflineFork.locked",
+      "title": "Try to change course",
+      "chapter": "rl-offline-fork",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "The next reward equals the current one for any new action.",
+      "math": "r_m(s^\\prime,a^\\prime)=r_m(s,a)",
+      "intuition": "Read the lane from the absorbing state.",
+      "why": "Two environments agree on every logged observation. In one the unseen action is best. In the other it is worst. A decision that cannot be undone makes the lower bound hold even when later actions use the observed rewards.",
+      "position": "Try to change course",
+      "proof_idea": "Read the lane from the absorbing state.",
+      "lean_notes": "The current pair fixes the next state.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.OfflineFork.payoff",
+        "BanditRLProof.DiscountedRL.OfflineFork.nextState",
+        "BanditRLProof.DiscountedRL.OfflineFork.lane"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.OfflineFork.scaled_bound",
+      "title": "Bound a candidate value",
+      "chapter": "rl-offline-fork",
+      "featured": false,
+      "teaching_order": 6,
+      "source_match": "consumer",
+      "plain": "The discounted reward scale bounds the proposed return.",
+      "math": "|B r_m(x)|\\le B",
+      "intuition": "Multiply the reward bound by a nonnegative factor.",
+      "why": "Two environments agree on every logged observation. In one the unseen action is best. In the other it is worst. A decision that cannot be undone makes the lower bound hold even when later actions use the observed rewards.",
+      "position": "Bound a candidate value",
+      "proof_idea": "Multiply the reward bound by a nonnegative factor.",
+      "lean_notes": "Only the upper restriction on the discount is needed here.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.OfflineFork.payoff_range"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.OfflineFork.locked_average",
+      "title": "Average over a history step",
+      "chapter": "rl-offline-fork",
+      "featured": false,
+      "teaching_order": 7,
+      "source_match": "consumer",
+      "plain": "The proposed value is invariant under the next draw.",
+      "math": "\\mathbb E[B r_m(X^\\prime)]=B r_m(x)",
+      "intuition": "Disintegrate the record transition and apply reward preservation.",
+      "why": "Two environments agree on every logged observation. In one the unseen action is best. In the other it is worst. A decision that cannot be undone makes the lower bound hold even when later actions use the observed rewards.",
+      "position": "Average over a history step",
+      "proof_idea": "Disintegrate the record transition and apply reward preservation.",
+      "lean_notes": "Actions can use the whole past.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.OfflineFork.locked",
+        "BanditRLProof.DiscountedRL.OfflineFork.scaled_bound",
+        "BanditRLProof.DiscountedRL.OfflineFork.identical_data",
+        "BanditRLProof.DiscountedRL.evolve"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.OfflineFork.locked_value",
+      "title": "Identify the infinite return",
+      "chapter": "rl-offline-fork",
+      "featured": false,
+      "teaching_order": 8,
+      "source_match": "consumer",
+      "plain": "The return from a given record is exactly its scaled current reward.",
+      "math": "Q_m(x)=B r_m(x)",
+      "intuition": "Check the bounded fixed point against discounted trajectory returns.",
+      "why": "Two environments agree on every logged observation. In one the unseen action is best. In the other it is worst. A decision that cannot be undone makes the lower bound hold even when later actions use the observed rewards.",
+      "position": "Identify the infinite return",
+      "proof_idea": "Check the bounded fixed point against discounted trajectory returns.",
+      "lean_notes": "A record includes the action already taken.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.OfflineFork.locked_average",
+        "BanditRLProof.DiscountedRL.OfflineFork.scaled_bound",
+        "BanditRLProof.DiscountedRL.OfflineFork.payoff_range",
+        "BanditRLProof.DiscountedRL.point_eq_potential"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.OfflineFork.initial_value",
+      "title": "Isolate the first action",
+      "chapter": "rl-offline-fork",
+      "featured": true,
+      "teaching_order": 9,
+      "source_match": "consumer",
+      "plain": "Only the distribution of the initial action affects value.",
+      "math": "V_m^\\pi=B\\,\\mathbb E[r_m(0,a)]",
+      "intuition": "Average the record value over the empty-history draw.",
+      "why": "Two environments agree on every logged observation. In one the unseen action is best. In the other it is worst. A decision that cannot be undone makes the lower bound hold even when later actions use the observed rewards.",
+      "position": "Isolate the first action",
+      "proof_idea": "Average the record value over the empty-history draw.",
+      "lean_notes": "This is the value at state zero.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.OfflineFork.locked_value",
+        "BanditRLProof.DiscountedRL.historyV_average"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.OfflineFork.scaled_integrable",
+      "title": "Justify averaging actions",
+      "chapter": "rl-offline-fork",
+      "featured": false,
+      "teaching_order": 10,
+      "source_match": "consumer",
+      "plain": "The scaled reward is integrable against any initial action distribution.",
+      "math": "B r_m\\in L^1(\\nu)",
+      "intuition": "Use the uniform bound and finite mass.",
+      "why": "Two environments agree on every logged observation. In one the unseen action is best. In the other it is worst. A decision that cannot be undone makes the lower bound hold even when later actions use the observed rewards.",
+      "position": "Justify averaging actions",
+      "proof_idea": "Use the uniform bound and finite mass.",
+      "lean_notes": "The measure here is on actions.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.OfflineFork.scaled_bound"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.OfflineFork.hist_bound",
+      "title": "Control random outputs",
+      "chapter": "rl-offline-fork",
+      "featured": false,
+      "teaching_order": 11,
+      "source_match": "consumer",
+      "plain": "All policies satisfy a common value bound.",
+      "math": "|V_m^\\pi|\\le B",
+      "intuition": "Bound the norm of the action integral.",
+      "why": "Two environments agree on every logged observation. In one the unseen action is best. In the other it is worst. A decision that cannot be undone makes the lower bound hold even when later actions use the observed rewards.",
+      "position": "Control random outputs",
+      "proof_idea": "Bound the norm of the action integral.",
+      "lean_notes": "This also controls seed-dependent outputs.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.OfflineFork.initial_value",
+        "BanditRLProof.DiscountedRL.OfflineFork.scaled_bound"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.OfflineFork.optimal_each",
+      "title": "Find an informed action",
+      "chapter": "rl-offline-fork",
+      "featured": false,
+      "teaching_order": 12,
+      "source_match": "consumer",
+      "plain": "If the bit were known, playing that bit would be optimal.",
+      "math": "V_m^*=B r_m(0,m)",
+      "intuition": "Compare every action against the better one and attain the supremum.",
+      "why": "Two environments agree on every logged observation. In one the unseen action is best. In the other it is worst. A decision that cannot be undone makes the lower bound hold even when later actions use the observed rewards.",
+      "position": "Find an informed action",
+      "proof_idea": "Compare every action against the better one and attain the supremum.",
+      "lean_notes": "The informed policy has information the learner lacks.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.OfflineFork.initial_value",
+        "BanditRLProof.DiscountedRL.OfflineFork.scaled_integrable",
+        "BanditRLProof.DiscountedRL.topV"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.OfflineFork.best_value",
+      "title": "Compute both optimal values",
+      "chapter": "rl-offline-fork",
+      "featured": true,
+      "teaching_order": 13,
+      "source_match": "consumer",
+      "plain": "Trying is optimal in plus. Safe is optimal in minus.",
+      "math": "(V_+^*,V_-^*)=(B,B/2)",
+      "intuition": "Evaluate the informed rule in each table.",
+      "why": "Two environments agree on every logged observation. In one the unseen action is best. In the other it is worst. A decision that cannot be undone makes the lower bound hold even when later actions use the observed rewards.",
+      "position": "Compute both optimal values",
+      "proof_idea": "Evaluate the informed rule in each table.",
+      "lean_notes": "Stationary rules attain both optima.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.OfflineFork.optimal_each"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.OfflineFork.paired_return",
+      "title": "Match the decisions",
+      "chapter": "rl-offline-fork",
+      "featured": false,
+      "teaching_order": 14,
+      "source_match": "consumer",
+      "plain": "The paired values always sum to the discount scale.",
+      "math": "V_++V_-=B",
+      "intuition": "Add the action integrals against the common distribution.",
+      "why": "Two environments agree on every logged observation. In one the unseen action is best. In the other it is worst. A decision that cannot be undone makes the lower bound hold even when later actions use the observed rewards.",
+      "position": "Match the decisions",
+      "proof_idea": "Add the action integrals against the common distribution.",
+      "lean_notes": "Later choices may differ.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.OfflineFork.initial_value",
+        "BanditRLProof.DiscountedRL.OfflineFork.scaled_integrable"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.OfflineFork.risk_eq",
+      "title": "Remove data randomness",
+      "chapter": "rl-offline-fork",
+      "featured": false,
+      "teaching_order": 15,
+      "source_match": "consumer",
+      "plain": "Only the random seed remains after evaluating the log integral.",
+      "math": "L_m=\\mathbb E_\\omega[V_m^*-V_m^\\pi]",
+      "intuition": "Integrate against a point mass.",
+      "why": "Two environments agree on every logged observation. In one the unseen action is best. In the other it is worst. A decision that cannot be undone makes the lower bound hold even when later actions use the observed rewards.",
+      "position": "Remove data randomness",
+      "proof_idea": "Integrate against a point mass.",
+      "lean_notes": "The learner sees the full fixed log.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.OfflineFork.risk",
+        "BanditRLProof.DiscountedRL.OfflineFork.sample_point"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.OfflineFork.offline_lower",
+      "title": "Bound the worse model",
+      "chapter": "rl-offline-fork",
+      "featured": true,
+      "teaching_order": 16,
+      "source_match": "closest-source",
+      "plain": "At least one model gives expected loss at least a quarter of the maximum return.",
+      "math": "\\max(L_+,L_-)\\ge B/4",
+      "intuition": "Add the expected losses and divide by two.",
+      "why": "Two environments agree on every logged observation. In one the unseen action is best. In the other it is worst. A decision that cannot be undone makes the lower bound hold even when later actions use the observed rewards.",
+      "position": "Bound the worse model",
+      "proof_idea": "Add the expected losses and divide by two.",
+      "lean_notes": "A replacement witness proves the existential lower bound.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.OfflineFork.risk_eq",
+        "BanditRLProof.DiscountedRL.OfflineFork.hist_bound",
+        "BanditRLProof.DiscountedRL.OfflineFork.paired_return",
+        "BanditRLProof.DiscountedRL.OfflineFork.best_value"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.OfflineFork.single_output",
+      "title": "Use a single output rule",
+      "chapter": "rl-offline-fork",
+      "featured": false,
+      "teaching_order": 17,
+      "source_match": "consumer",
+      "plain": "One shared policy output satisfies the same lower bound.",
+      "math": "A(D,\\omega)=\\pi",
+      "intuition": "Use identical rules in the paired result.",
+      "why": "Two environments agree on every logged observation. In one the unseen action is best. In the other it is worst. A decision that cannot be undone makes the lower bound hold even when later actions use the observed rewards.",
+      "position": "Use a single output rule",
+      "proof_idea": "Use identical rules in the paired result.",
+      "lean_notes": "The policy can still use history.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.OfflineFork.offline_lower"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.OfflineFork.fair_risk",
+      "title": "Attain the bound",
+      "chapter": "rl-offline-fork",
+      "featured": true,
+      "teaching_order": 18,
+      "source_match": "consumer",
+      "plain": "Guessing with a fair bit yields equality on this pair.",
+      "math": "L_+=L_-=B/4",
+      "intuition": "Evaluate both terms of the seed average.",
+      "why": "Two environments agree on every logged observation. In one the unseen action is best. In the other it is worst. A decision that cannot be undone makes the lower bound hold even when later actions use the observed rewards.",
+      "position": "Attain the bound",
+      "proof_idea": "Evaluate both terms of the seed average.",
+      "lean_notes": "Sharpness holds for this example.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.OfflineFork.risk_eq",
+        "BanditRLProof.DiscountedRL.OfflineFork.initial_value",
+        "BanditRLProof.DiscountedRL.OfflineFork.optimal_each"
+      ]
     }
   ]
 }
