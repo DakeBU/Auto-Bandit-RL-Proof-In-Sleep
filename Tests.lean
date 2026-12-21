@@ -262,3 +262,4 @@ import Tests.GenerativeLSVI
 import Tests.OfflineCoverage
 import Tests.OfflinePlanning
 import Tests.OfflineEvaluation
+import Tests.OptimalSpan

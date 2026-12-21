@@ -875,3 +875,4 @@ import BanditRLProof.RL.GenerativeLSVI
 import BanditRLProof.RL.OfflineCoverage
 import BanditRLProof.RL.OfflinePlanning
 import BanditRLProof.RL.OfflineEvaluation
+import BanditRLProof.RL.OptimalSpan

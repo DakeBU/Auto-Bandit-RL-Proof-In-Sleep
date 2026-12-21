@@ -24613,6 +24613,261 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=55"
         }
       ]
+    },
+    {
+      "slug": "rl-optimal-span",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section 3.4.1, Assumption 3.9 and the distinction from Bellman completeness",
+        "pages": "printed p. 45 / PDF p. 57",
+        "pdf_page": 57,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=57"
+      },
+      "notation": [
+        {
+          "term": "φ",
+          "meaning": "Feature vector evaluated at a state and action."
+        },
+        {
+          "term": "w",
+          "meaning": "One coefficient vector for a given date."
+        },
+        {
+          "term": "Q⋆",
+          "meaning": "Optimal action value after forcing the first state and action."
+        },
+        {
+          "term": "T",
+          "meaning": "One Bellman backup using reward and the next optimal action."
+        }
+      ],
+      "algorithm": {
+        "title": "Check a proposed linear model",
+        "kind": "Optimal value realizability",
+        "steps": [
+          {
+            "title": "Solve the true recursion",
+            "detail": "Work backward from zero to find the optimal table at each date.",
+            "math": "Q_H^\\star=0",
+            "fallback": "Use the actual optimal continuation."
+          },
+          {
+            "title": "Test realizability",
+            "detail": "Find one coefficient per date that fits the whole table.",
+            "math": "Q_h^\\star(z)=w_h^\\top\\phi(z)",
+            "fallback": "The coefficient cannot depend on the input pair."
+          },
+          {
+            "title": "Test closure",
+            "detail": "Vary the candidate next coefficient and try to represent the resulting backup.",
+            "math": "\\forall w,\\ \\exists u,\\quad T_h Q_w=Q_u",
+            "fallback": "One failed candidate rules out closure."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.FixedRegression.optimal_meaning",
+        "BanditRLProof.FixedRegression.closure_span",
+        "BanditRLProof.FixedRegression.pair_tables",
+        "BanditRLProof.FixedRegression.pair_shift",
+        "BanditRLProof.FixedRegression.span_gap"
+      ],
+      "source_theorems": [
+        {
+          "label": "Identify the optimal table",
+          "pages": "printed 45 / PDF 57",
+          "pdf_page": 57,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=57",
+          "math": "Q_{w_h}(z)=\\max_\\pi Q_h^\\pi(p,z)",
+          "fallback": "At each date one vector represents the maximum return for every history and forced initial pair.",
+          "plain": "At each date one vector represents the maximum return for every history and forced initial pair.",
+          "relationship": "Use the attained finite-action optimum and uniqueness of the greatest value.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Finite horizon, measurable states and actions, Markov transitions and rewards in the unit interval. Finite nonempty actions ensure that the recursive optimal table is attained. The separation uses two states and one action.",
+            "assumptions": "Finite nonempty actions.",
+            "parameters": "All decision dates and histories.",
+            "guarantee": "At each date one vector represents the maximum return for every history and forced initial pair.",
+            "evaluation": "Exact representation of the optimal action table."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The policy in the maximum can randomize and depend on history."
+          }
+        },
+        {
+          "label": "Derive realizability from closure",
+          "pages": "printed 45 / PDF 57",
+          "pdf_page": 57,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=57",
+          "math": "T_h\\mathcal F\\subseteq\\mathcal F\\Rightarrow Q_h^\\star\\in\\mathcal F",
+          "fallback": "Closure at every date puts every recursive optimal table in the feature span.",
+          "plain": "Closure at every date puts every recursive optimal table in the feature span.",
+          "relationship": "Start with the zero coefficient and apply closure at each earlier date.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite horizon, measurable states and actions, Markov transitions and rewards in the unit interval. Finite nonempty actions ensure that the recursive optimal table is attained. The separation uses two states and one action.",
+            "assumptions": "Nonempty actions and optimal backup closure.",
+            "parameters": "All dates before the horizon.",
+            "guarantee": "Closure at every date puts every recursive optimal table in the feature span.",
+            "evaluation": "Exact representation of the optimal action table."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "This implication concerns the recursion in general action spaces."
+          }
+        },
+        {
+          "label": "Solve both true tables",
+          "pages": "printed 45 / PDF 57",
+          "pdf_page": 57,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=57",
+          "math": "Q_0^\\star=\\phi,\\quad Q_1^\\star=0",
+          "fallback": "Both true tables lie on the same feature line.",
+          "plain": "Both true tables lie on the same feature line.",
+          "relationship": "Expand the two Bellman steps.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite horizon, measurable states and actions, Markov transitions and rewards in the unit interval. Finite nonempty actions ensure that the recursive optimal table is attained. The separation uses two states and one action.",
+            "assumptions": "Two states and one action.",
+            "parameters": "Two decisions.",
+            "guarantee": "Both true tables lie on the same feature line.",
+            "evaluation": "Exact representation of the optimal action table."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The first value is strictly positive at both states."
+          }
+        },
+        {
+          "label": "Find an impossible target",
+          "pages": "printed 45 / PDF 57",
+          "pdf_page": 57,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=57",
+          "math": "(w/2,w)\\ne(1,3/2)",
+          "fallback": "No coefficient represents this backup.",
+          "plain": "No coefficient represents this backup.",
+          "relationship": "The first input forces coefficient two and the second forces three halves.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite horizon, measurable states and actions, Markov transitions and rewards in the unit interval. Finite nonempty actions ensure that the recursive optimal table is attained. The separation uses two states and one action.",
+            "assumptions": "A common successor at the lower feature.",
+            "parameters": "Candidate coefficient one.",
+            "guarantee": "No coefficient represents this backup.",
+            "evaluation": "Exact representation of the optimal action table."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The failure occurs at the first decision."
+          }
+        },
+        {
+          "label": "Separate the assumptions",
+          "pages": "printed 45 / PDF 57",
+          "pdf_page": 57,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=57",
+          "math": "Q_h^\\star\\in\\mathcal F\\ \\not\\Rightarrow\\ T_h\\mathcal F\\subseteq\\mathcal F",
+          "fallback": "Exact optimal values can coexist with failure of both optimal and fixed-policy closure.",
+          "plain": "Exact optimal values can coexist with failure of both optimal and fixed-policy closure.",
+          "relationship": "With one action both rules give the same impossible target at the first decision.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite horizon, measurable states and actions, Markov transitions and rewards in the unit interval. Finite nonempty actions ensure that the recursive optimal table is attained. The separation uses two states and one action.",
+            "assumptions": "A positive scalar feature and positive initial values.",
+            "parameters": "Two states, one action and two decisions.",
+            "guarantee": "Exact optimal values can coexist with failure of both optimal and fixed-policy closure.",
+            "evaluation": "Exact representation of the optimal action table."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "This is a finite separation example, with no statistical lower bound."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two predictions locked into a ratio",
+        "intro": "Use one scalar feature with values one half and one. Both states transition to the first state. The first reward equals the feature and the second reward is zero.",
+        "steps": [
+          {
+            "title": "Fit the true tables",
+            "detail": "Use coefficient zero at the last decision and one at the first.",
+            "math": "Q_1^\\star=(0,0),\\quad Q_0^\\star=(1/2,1)",
+            "fallback": "Both true tables fit."
+          },
+          {
+            "title": "Try the next coefficient one",
+            "detail": "The successor contributes one half at both inputs.",
+            "math": "T_0 Q_1=(1,3/2)",
+            "fallback": "Here the subscript on Q denotes the candidate coefficient."
+          },
+          {
+            "title": "Measure the best possible error",
+            "detail": "A scalar prediction has the form (w/2,w). Equal and opposite errors give the best uniform fit.",
+            "math": "w=5/3,\\quad \\min_w\\|Q_w-T_0 Q_1\\|_\\infty=1/6",
+            "fallback": "The two predicted values are five sixths and five thirds."
+          }
+        ],
+        "takeaway": "A solver can fit both true tables exactly and still have a nonzero error floor on another backup.",
+        "boundary": "The test varies the input coefficient to the backup. It does not claim that an exact backward run will choose that coefficient."
+      },
+      "proof_bridge": {
+        "title": "Why the implication goes one way",
+        "summary": "Closure lets us start from a representable terminal table and repeatedly stay inside the linear class.",
+        "steps": [
+          {
+            "title": "Initialize",
+            "detail": "The zero vector represents the terminal table.",
+            "math": "0^\\top\\phi=0",
+            "fallback": "No special feature is needed."
+          },
+          {
+            "title": "Take one step",
+            "detail": "Substitute the current representation into the Bellman recursion.",
+            "math": "Q_h^\\star=T_h Q_{h+1}^\\star",
+            "fallback": "Closure supplies the next witness."
+          },
+          {
+            "title": "Identify the value",
+            "detail": "For finite nonempty actions a measurable greedy rule attains the recursive value.",
+            "math": "Q_h^\\star(z)=\\max_\\pi Q_h^\\pi(p,z)",
+            "fallback": "This holds after any fixed history p."
+          }
+        ],
+        "boundary": "The implication for arbitrary nonempty actions is algebraic. It does not supply measurable maxima or existence of an optimal policy in that generality."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Definition 3.6, policy completeness",
+          "pages": "printed p. 43 / PDF p. 55",
+          "pdf_page": 55,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=55"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Linear Bellman completeness",
+          "pages": "printed p. 39 / PDF p. 51",
+          "pdf_page": 51,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=51"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Theorem 3.10, sample complexity",
+          "pages": "printed p. 45 / PDF p. 57",
+          "pdf_page": 57,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=57"
+        }
+      ]
     }
   ]
 }
