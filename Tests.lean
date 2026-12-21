@@ -361,3 +361,8 @@ import Tests.OnlineDualRegularity
 import Tests.OnlineDualRecovery
 import Tests.OnlineDualCarrier
 import Tests.OnlineDualEdge
+import Tests.OnlineMirrorUpdate
+import Tests.OnlineBallConjugate
+import Tests.OnlineBregmanProjection
+import Tests.OnlineStrictAttainment
+import Tests.OnlineMirrorTwoStep

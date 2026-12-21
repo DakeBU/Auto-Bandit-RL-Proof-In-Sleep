@@ -28757,6 +28757,321 @@
         "BanditRL.OnlineConvex.supportCurvature",
         "BanditRL.OnlineConvex.smoothConjugate"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.restricted_domain",
+      "title": "The finite domain is V",
+      "chapter": "online-mirror-update",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Extending a real penalty by infinity off V leaves exactly the points of V finite.",
+      "math": "\\operatorname{dom} F=V",
+      "intuition": "Check membership and nonmembership separately.",
+      "why": "Move in the space of slopes, then recover a feasible point by differentiating a conjugate. The constraint enters the conjugate itself, so the recovered point can lie on the boundary.",
+      "position": "The finite domain is V",
+      "proof_idea": "Check membership and nonmembership separately.",
+      "lean_notes": "This domain identity requires no convexity.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.restrictedPenalty"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.restriction_closed",
+      "title": "Closedness survives restriction",
+      "chapter": "online-mirror-update",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Restricting a closed extension to a closed subset keeps every real sublevel closed.",
+      "math": "\\{F\\le r\\}=V\\cap\\{\\psi_X\\le r\\}",
+      "intuition": "Intersect each original sublevel with V.",
+      "why": "Move in the space of slopes, then recover a feasible point by differentiating a conjugate. The constraint enters the conjugate itself, so the recovered point can lie on the boundary.",
+      "position": "Closedness survives restriction",
+      "proof_idea": "Intersect each original sublevel with V.",
+      "lean_notes": "Closedness concerns the extension to the ambient space.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.restricted_eq",
+        "BanditRL.OnlineConvex.SourceClosed"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.restriction_geometry",
+      "title": "Quadratic support on V",
+      "chapter": "online-mirror-update",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The restricted penalty is proper and convex. Every supporting vector gives the stated growth at every comparison point.",
+      "math": "F(y)\\ge F(z)+\\langle u,h\\rangle+\\tfrac{\\mu}{2}p(h)^2",
+      "intuition": "Apply strong convexity on the finite segment and treat infeasible comparisons by infinity.",
+      "why": "Move in the space of slopes, then recover a feasible point by differentiating a conjugate. The constraint enters the conjugate itself, so the recovered point can lie on the boundary.",
+      "position": "Quadratic support on V",
+      "proof_idea": "Apply strong convexity on the finite segment and treat infeasible comparisons by infinity.",
+      "lean_notes": "Here h is y minus z. The norm p can differ from the one used for the inner product.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.restricted_domain",
+        "BanditRL.OnlineConvex.carrier_growth",
+        "BanditRL.OnlineConvex.quadraticSupports"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.mirror_support",
+      "title": "Turn minimization into support",
+      "chapter": "online-mirror-update",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "A feasible minimizer is exactly a point supporting the shifted slope.",
+      "math": "z\\in\\arg\\min_V L\\iff u\\in\\partial F(z)",
+      "intuition": "Multiply each cost difference by the positive step and expand the divergence.",
+      "why": "Move in the space of slopes, then recover a feasible point by differentiating a conjugate. The constraint enters the conjugate itself, so the recovered point can lie on the boundary.",
+      "position": "Turn minimization into support",
+      "proof_idea": "Multiply each cost difference by the positive step and expand the divergence.",
+      "lean_notes": "A feasible base rules out support at an infeasible point.",
+      "dependencies": [
+        "BanditRL.OnlineBregman.divergence_eq_gradient",
+        "BanditRL.OnlineLearning.Leader.restricted_eq",
+        "BanditRL.OnlineConvex.SourceSubdifferential"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.mirror_update",
+      "title": "Recover the unique updated point",
+      "chapter": "online-mirror-update",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "closest-source",
+      "plain": "The restricted conjugate is finite and smooth. The one-step minimizer exists uniquely and is its gradient at the shifted slope.",
+      "math": "x^+=\\nabla(\\psi+\\iota_V)^*(\\nabla\\psi(x)-\\eta g)",
+      "intuition": "Use the support equivalence and the unique maximizer of each tilted cost.",
+      "why": "Move in the space of slopes, then recover a feasible point by differentiating a conjugate. The constraint enters the conjugate itself, so the recovered point can lie on the boundary.",
+      "position": "Recover the unique updated point",
+      "proof_idea": "Use the support equivalence and the unique maximizer of each tilted cost.",
+      "lean_notes": "The interior base and positive step follow the mirror descent setup. Differentiability at the next point is unnecessary.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.mirror_support",
+        "BanditRL.OnlineConvex.restriction_closed",
+        "BanditRL.OnlineConvex.restriction_geometry",
+        "BanditRL.OnlineConvex.nearby_support",
+        "BanditRL.OnlineConvex.dual_regularity",
+        "BanditRL.OnlineConvex.tilted_maximum"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.clipped_support",
+      "title": "A support is a nearest point",
+      "chapter": "online-ball-conjugate",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The restricted half-square admits slope u exactly at the radial projection of u.",
+      "math": "u\\in\\partial F(z)\\iff z=P(u)",
+      "intuition": "Expand the squared distances to any two feasible points.",
+      "why": "A quadratic penalty on the unit ball has a conjugate that grows quadratically at first and then linearly. Its gradient keeps short vectors and clips long ones to length one.",
+      "position": "A support is a nearest point",
+      "proof_idea": "Expand the squared distances to any two feasible points.",
+      "lean_notes": "The center of the ball rules out a supporting point with infinite cost.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.nearest_iff",
+        "BanditRL.OnlineLearning.Leader.ball_projection",
+        "BanditRL.OnlineLearning.Leader.radialClip"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.ball_conjugate",
+      "title": "Evaluate both branches",
+      "chapter": "online-ball-conjugate",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The generator gradient is the identity. The conjugate is finite everywhere with the displayed value and gradient. The update projects the ordinary gradient step.",
+      "math": "\\begin{gathered}F^*(u)=\\begin{cases}r^2/2&r\\le1\\\\r-1/2&r>1\\end{cases}\\\\\\nabla F^*(u)=P(u)\\end{gathered}",
+      "intuition": "Evaluate at the unique support and use the shifted-slope criterion.",
+      "why": "A quadratic penalty on the unit ball has a conjugate that grows quadratically at first and then linearly. Its gradient keeps short vectors and clips long ones to length one.",
+      "position": "Evaluate both branches",
+      "proof_idea": "Evaluate at the unique support and use the shifted-slope criterion.",
+      "lean_notes": "The result includes the nearest-point inequality and the whole singleton update for every positive step.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.clipped_support",
+        "BanditRL.OnlineConvex.restriction_geometry",
+        "BanditRL.OnlineConvex.dual_regularity",
+        "BanditRL.OnlineConvex.mirror_support",
+        "BanditRL.OnlineLearning.Leader.half_gradient"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.strict_divergence",
+      "title": "Strict convexity in the first argument",
+      "chapter": "online-bregman-projection",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A strictly convex generator stays strictly convex after subtraction of the affine term at a fixed base.",
+      "math": "y\\mapsto B_\\psi(y;x)\\ \\text{is strictly convex on }X",
+      "intuition": "Interpolate the displacement and use linearity of the derivative.",
+      "why": "Keep the base fixed in the second argument of the divergence. The tangent term is affine in the candidate point, so subtracting it preserves strict convexity and rules out two different minimizers.",
+      "position": "Strict convexity in the first argument",
+      "proof_idea": "Interpolate the displacement and use linearity of the derivative.",
+      "lean_notes": "This helper works in a real normed space. The affine expression is defined even when the derivative is totalized.",
+      "dependencies": [
+        "BanditRL.OnlineBregman.divergence"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.projection_unique",
+      "title": "At most one projected point",
+      "chapter": "online-bregman-projection",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The projection is a subsingleton. If a minimizer exists then it is unique.",
+      "math": "P(x)\\ne\\varnothing\\iff\\exists!\\,y\\in P(x)",
+      "intuition": "Restrict the strictly convex divergence to V and compare any two minimizers.",
+      "why": "Keep the base fixed in the second argument of the divergence. The tangent term is affine in the candidate point, so subtracting it preserves strict convexity and rules out two different minimizers.",
+      "position": "At most one projected point",
+      "proof_idea": "Restrict the strictly convex divergence to V and compare any two minimizers.",
+      "lean_notes": "The definition uses a solution set. The theorem retains the source conditions without assuming nonemptiness.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.strict_divergence",
+        "BanditRL.OnlineConvex.bregmanProjection"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.sphere_gap",
+      "title": "A uniform gap at distance one",
+      "chapter": "online-strict-attainment",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "All finite points on the unit sphere have a common positive gap above the minimum.",
+      "math": "\\|z-x\\|=1\\implies f(z)\\ge f(x)+\\delta",
+      "intuition": "Minimize on the sphere and rule out a second global minimum.",
+      "why": "A closed strictly convex cost with a global interior minimum grows away from that point. This gives a constrained minimizer even for an unbounded closed feasible set. The zero derivative at the base then identifies it as a Bregman projection.",
+      "position": "A uniform gap at distance one",
+      "proof_idea": "Minimize on the sphere and rule out a second global minimum.",
+      "lean_notes": "The case of no finite point on the sphere is included.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.compact_minimum",
+        "BanditRL.OnlineConvex.sourceClosed_iff_lowerSemicontinuous"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.strict_sublevel_compact",
+      "title": "Every finite sublevel is compact",
+      "chapter": "online-strict-attainment",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Every real sublevel of the cost is compact in the ambient space.",
+      "math": "\\{y:f(y)\\le r\\}\\ \\text{is compact}",
+      "intuition": "Interpolate distant points back to the unit sphere and solve the gap inequality for the distance.",
+      "why": "A closed strictly convex cost with a global interior minimum grows away from that point. This gives a constrained minimizer even for an unbounded closed feasible set. The zero derivative at the base then identifies it as a Bregman projection.",
+      "position": "Every finite sublevel is compact",
+      "proof_idea": "Interpolate distant points back to the unit sphere and solve the gap inequality for the distance.",
+      "lean_notes": "Interior differentiability is unnecessary for this bound.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.sphere_gap",
+        "BanditRL.OnlineConvex.SourceClosed"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.constrained_attainment",
+      "title": "A closed constraint admits a minimum",
+      "chapter": "online-strict-attainment",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "A closed set meeting the finite domain contains a minimizer of the restricted objective.",
+      "math": "\\exists z\\in V,\\ \\forall y\\in V,\\ f(z)\\le f(y)",
+      "intuition": "Cut down to the compact sublevel through a finite feasible point.",
+      "why": "A closed strictly convex cost with a global interior minimum grows away from that point. This gives a constrained minimizer even for an unbounded closed feasible set. The zero derivative at the base then identifies it as a Bregman projection.",
+      "position": "A closed constraint admits a minimum",
+      "proof_idea": "Cut down to the compact sublevel through a finite feasible point.",
+      "lean_notes": "This existence argument also applies to nonconvex closed constraints.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.strict_sublevel_compact",
+        "BanditRL.OnlineConvex.compact_minimum"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.split_minimum",
+      "title": "The unique minimizer is a projection",
+      "chapter": "online-strict-attainment",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "closest-source",
+      "plain": "The constrained minimum is attained uniquely. Its entire solution set equals the Bregman projection at the interior global minimizer.",
+      "math": "\\arg\\min_V f=P_{V\\cap X,B_f}(x)=\\{z_*\\}",
+      "intuition": "Apply the zero derivative condition at x and compare only finite candidates. Strict convexity yields uniqueness.",
+      "why": "A closed strictly convex cost with a global interior minimum grows away from that point. This gives a constrained minimizer even for an unbounded closed feasible set. The zero derivative at the base then identifies it as a Bregman projection.",
+      "position": "The unique minimizer is a projection",
+      "proof_idea": "Apply the zero derivative condition at x and compare only finite candidates. Strict convexity yields uniqueness.",
+      "lean_notes": "V need only intersect the finite domain. The infinite values of f are kept in the constrained problem.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.constrained_attainment",
+        "BanditRL.OnlineConvex.strict_divergence",
+        "BanditRL.OnlineConvex.bregmanProjection"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.restricted_attainment",
+      "title": "Existence for a restricted real cost",
+      "chapter": "online-mirror-two-step",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A strictly convex real cost on X with closed extension and a minimum on X attains a minimum on any nonempty closed subset V.",
+      "math": "\\arg\\min_X F\\ne\\varnothing\\implies\\arg\\min_V F\\ne\\varnothing",
+      "intuition": "Extend by infinity, identify its finite domain and use constrained attainment.",
+      "why": "First minimize over the generator domain. If the first solution is interior, the difference in scaled costs is exactly a Bregman divergence from that solution. Projecting it onto V then gives the original constrained update.",
+      "position": "Existence for a restricted real cost",
+      "proof_idea": "Extend by infinity, identify its finite domain and use constrained attainment.",
+      "lean_notes": "The existence step alone needs neither differentiability nor convexity of V.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.restricted_domain",
+        "BanditRL.OnlineConvex.constrained_attainment",
+        "BanditRL.OnlineLearning.Leader.restricted_eq"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.interior_difference",
+      "title": "Cost difference at an interior optimum",
+      "chapter": "online-mirror-two-step",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "For a linear term plus the divergence from x, subtracting the value at an interior minimum gives exactly the divergence from w.",
+      "math": "F(y)-F(w)=B_\\psi(y;w)",
+      "intuition": "Differentiate at w and cancel the affine contribution in the difference.",
+      "why": "First minimize over the generator domain. If the first solution is interior, the difference in scaled costs is exactly a Bregman divergence from that solution. Projecting it onto V then gives the original constrained update.",
+      "position": "Cost difference at an interior optimum",
+      "proof_idea": "Differentiate at w and cancel the affine contribution in the difference.",
+      "lean_notes": "This is the affine invariance calculation specialized to an interior minimizer.",
+      "dependencies": [
+        "BanditRL.OnlineBregman.divergence"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.two_step_update",
+      "title": "The two updates coincide",
+      "chapter": "online-mirror-two-step",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "The original update has the same solution set as the second projection, which has exactly one element.",
+      "math": "\\arg\\min_{y\\in V} F(y)/\\eta=P_{V,B_\\psi}(w)",
+      "intuition": "Combine the cost identity, positive scaling and unique attainment.",
+      "why": "First minimize over the generator domain. If the first solution is interior, the difference in scaled costs is exactly a Bregman divergence from that solution. Projecting it onto V then gives the original constrained update.",
+      "position": "The two updates coincide",
+      "proof_idea": "Combine the cost identity, positive scaling and unique attainment.",
+      "lean_notes": "The first step over X is assumed to have an interior solution. No assumption that it lies in V is needed.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.restricted_attainment",
+        "BanditRL.OnlineConvex.interior_difference",
+        "BanditRL.OnlineConvex.strict_divergence",
+        "BanditRL.OnlineConvex.projection_unique"
+      ]
     }
   ]
 }

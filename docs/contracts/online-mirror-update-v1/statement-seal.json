@@ -1,0 +1,53 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Theorem 6.28 and equation (6.8), the constrained mirror update, printed p. 74 / PDF p. 86",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=86"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Work in finite dimension with a real pairing and a chosen norm p. The generator is finite on X and its extension by positive infinity is closed. The feasible set V is a closed convex subset of X.",
+    "A real penalty on the ambient type.",
+    "V is closed inside the ambient space and contained in X.",
+    "Nonempty convex V and the strong Jensen bound on V.",
+    "The base lies in V and the generator is differentiable there.",
+    "Closed strongly convex generator on convex X and nonempty closed convex V contained in X. A feasible interior base with a derivative."
+  ],
+  "representation": [
+    "The proof uses differentiability only at the base. The source also assumes it at the next point. The positive step comes from Algorithm 6.1.",
+    "A finite-valued generator on X uses an extension by infinity for closedness. V can contain boundary points. The positive step and interior base follow the algorithm and divergence setup."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.restricted_domain": {
+      "header": "theorem restricted_domain {E : Type*} (ψ : E → ℝ) (V : Set E) :\n    effectiveDomain (restrictedPenalty V ψ) = V",
+      "sha256": "1f4f131d6c78f970450eccb881ecc5b99df38db8fe05672aec6372e9d48ec67e"
+    },
+    "BanditRL.OnlineConvex.restriction_closed": {
+      "header": "theorem restriction_closed {E : Type*} [TopologicalSpace E] (ψ : E → ℝ)\n    {X V : Set E} (hs : V ⊆ X) (hc : IsClosed V) (h : SourceClosed (restrictedPenalty X ψ)) :\n    SourceClosed (restrictedPenalty V ψ)",
+      "sha256": "803030b23c73515bf2a6bcf013f8351e98f48d537be3cc65d61dda6695ccb3bc"
+    },
+    "BanditRL.OnlineConvex.restriction_geometry": {
+      "header": "theorem restriction_geometry {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] {p : E → ℝ} (hp : normLaw p) {ψ : E → ℝ}\n    {V : Set E} (hn : V.Nonempty) (hv : Convex ℝ V) {μ : ℝ} (hm : 0 < μ)\n    (hs : ∀ x ∈ V, ∀ y ∈ V, ∀ a : ℝ, 0 < a → a < 1 →\n      ψ (a • x + (1-a) • y) ≤ a * ψ x + (1-a) * ψ y - μ/2 * a * (1-a) * p (x-y)^2) :\n    let f := restrictedPenalty V ψ\n    SourceProper f ∧ IsConvexExtended f ∧ quadraticSupports p f μ",
+      "sha256": "d61b428b4435031b60eb9894b1c9cfe3ba785914cfb742d01d0afb37e690e2c2"
+    },
+    "BanditRL.OnlineConvex.mirror_support": {
+      "header": "theorem mirror_support {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] {ψ : E → ℝ} {V : Set E} {x : E} (hx : x ∈ V)\n    (hd : DifferentiableAt ℝ ψ x) {η : ℝ} (hη : 0 < η) (g z : E) :\n    (z ∈ V ∧ IsMinOn (fun y => inner ℝ g y + (1/η) * divergence ψ y x) V z) ↔\n    gradient ψ x - η • g ∈ SourceSubdifferential (restrictedPenalty V ψ) z",
+      "sha256": "751c535273ef4830b07b5f465d735a354527aa3a0952ebbfced2b6afae01d7ed"
+    },
+    "BanditRL.OnlineConvex.mirror_update": {
+      "header": "theorem mirror_update :\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {p : E → ℝ}, normLaw p → ∀ (ψ : E → ℝ) (X V : Set E) (μ : ℝ),\n    0 < μ → Convex ℝ X → SourceClosed (restrictedPenalty X ψ) →\n    (∀ x ∈ X, ∀ y ∈ X, ∀ a : ℝ, 0 < a → a < 1 →\n      ψ (a • x + (1-a) • y) ≤ a * ψ x + (1-a) * ψ y - μ/2 * a * (1-a) * p (x-y)^2) →\n    V.Nonempty → V ⊆ X → IsClosed V → Convex ℝ V →\n    ∀ x ∈ V, x ∈ interior X → DifferentiableAt ℝ ψ x →\n    ∀ η : ℝ, 0 < η → ∀ g : E,\n    let f := restrictedPenalty V ψ\n    let u := gradient ψ x - η • g\n    let M := {z | z ∈ V ∧ IsMinOn (fun y => inner ℝ g y + (1/η) * divergence ψ y x) V z}\n    smoothConjugate p f μ ∧ (∃! z, z ∈ M) ∧\n      ∀ z, z ∈ M ↔ HasGradientAt (fun v => (fenchelConjugate f v).toReal) z u",
+      "sha256": "f23c2874aecc0e1a10cb2ed81e93f07ad023876103798181785017f059c60932"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineMirrorUpdate.lean": "ded1ee7e001f367ea7a690bff13ee405060726f34d29e5adaab12f1b29cb1e57"
+  },
+  "blind_packet_sha256": "44b8cb2a69e4305888ce05ae16e27f263e7b9592a2539a1709882e3d6c2aad1b",
+  "packet_digests": [
+    "44b8cb2a69e4305888ce05ae16e27f263e7b9592a2539a1709882e3d6c2aad1b"
+  ],
+  "reviewed_statement": "def updateTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {p : E → ℝ}, normLaw p → ∀ (ψ : E → ℝ) (X V : Set E) (μ : ℝ),\n    0 < μ → Convex ℝ X → SourceClosed (restrictedPenalty X ψ) →\n    (∀ x ∈ X, ∀ y ∈ X, ∀ a : ℝ, 0 < a → a < 1 →\n      ψ (a • x + (1-a) • y) ≤ a * ψ x + (1-a) * ψ y - μ/2 * a * (1-a) * p (x-y)^2) →\n    V.Nonempty → V ⊆ X → IsClosed V → Convex ℝ V →\n    ∀ x ∈ V, x ∈ interior X → DifferentiableAt ℝ ψ x →\n    ∀ η : ℝ, 0 < η → ∀ g : E,\n    let f := restrictedPenalty V ψ\n    let u := gradient ψ x - η • g\n    let M := {z | z ∈ V ∧ IsMinOn (fun y => inner ℝ g y + (1/η) * divergence ψ y x) V z}\n    smoothConjugate p f μ ∧ (∃! z, z ∈ M) ∧\n      ∀ z, z ∈ M ↔ HasGradientAt (fun v => (fenchelConjugate f v).toReal) z u",
+  "correspondence": "One-step formula, existence and uniqueness for a positive step. No automatic preservation of interior iterates."
+}

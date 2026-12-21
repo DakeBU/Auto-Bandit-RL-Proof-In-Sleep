@@ -974,3 +974,8 @@ import BanditRLProof.OnlineDualRegularity
 import BanditRLProof.OnlineDualRecovery
 import BanditRLProof.OnlineDualCarrier
 import BanditRLProof.OnlineDualEdge
+import BanditRLProof.OnlineMirrorUpdate
+import BanditRLProof.OnlineBallConjugate
+import BanditRLProof.OnlineBregmanProjection
+import BanditRLProof.OnlineStrictAttainment
+import BanditRLProof.OnlineMirrorTwoStep

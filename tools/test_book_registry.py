@@ -24,6 +24,7 @@ ONLINE_LEARNING_ROUTES = {
     "online-dual-size", "online-fenchel-norm", "online-fenchel-affine", "online-fenchel-radial", "online-dual-lipschitz",
     "online-fenchel-power", "online-fenchel-lagrange", "online-fenchel-minimum", "online-dual-direction",
     "online-dual-involution", "online-fenchel-tilt", "online-dual-regularity", "online-dual-recovery", "online-dual-carrier", "online-dual-edge",
+    "online-mirror-update", "online-ball-conjugate", "online-bregman-projection", "online-strict-attainment", "online-mirror-two-step",
     "online-entropy-gap", "online-entropy-geometry", "online-entropy-edge", "online-gibbs", "online-expectation",
     "online-first-order", "online-foundations", "online-ftl-failure",
     "online-gamma-curvature-estimates", "online-gamma-properties", "online-gamma-simplex",
@@ -1388,6 +1389,36 @@ class BookRegistryTests(unittest.TestCase):
             )),
             ("online-dual-edge", (
                 "edge_geometry", "edge_counterexample", "edgeCost",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineConvex." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_online_mirror_update_projection_and_strict_attainment_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-mirror-update", (
+                "restricted_domain", "restriction_closed", "restriction_geometry",
+                "mirror_support", "mirror_update",
+            )),
+            ("online-ball-conjugate", (
+                "clipped_support", "ball_conjugate",
+            )),
+            ("online-bregman-projection", (
+                "strict_divergence", "projection_unique", "bregmanProjection",
+            )),
+            ("online-strict-attainment", (
+                "sphere_gap", "strict_sublevel_compact", "constrained_attainment",
+                "split_minimum",
+            )),
+            ("online-mirror-two-step", (
+                "restricted_attainment", "interior_difference", "two_step_update",
             )),
         ):
             chapter = "teaching:" + slug

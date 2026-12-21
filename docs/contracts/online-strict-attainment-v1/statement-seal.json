@@ -1,0 +1,48 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Theorem 6.31, constrained minimization by projection, printed p. 76 / PDF p. 88",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=88"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Let f be proper and closed in finite dimension, strictly convex on its finite domain X and differentiable in its interior. Let x be an interior global minimizer. A closed convex V meets X.",
+    "Proper closed cost strictly convex on its finite domain and a finite global minimizer.",
+    "Proper closed cost strictly convex on its finite domain with a finite global minimum.",
+    "A finite global minimum and the preceding closed strict convexity hypotheses.",
+    "Proper closed strictly convex f, differentiable in the interior, and nonempty closed convex V meeting its domain."
+  ],
+  "representation": [
+    "The real divergence uses the restriction to X. This represents an infinite value outside X and avoids assigning a real value to an infinite cost.",
+    "The extended objective is compared throughout V. Only finite points are used for the real divergence. No closedness of the finite intersection or strong convexity is needed."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.sphere_gap": {
+      "header": "theorem sphere_gap {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    [FiniteDimensional ℝ E] {f : E → EReal} (hf : SourceProper f) (hc : SourceClosed f)\n    (hs : StrictConvexOn ℝ (effectiveDomain f) (fun y => (f y).toReal))\n    {x : E} (hx : x ∈ effectiveDomain f) (hm : IsMinOn f Set.univ x) :\n    ∃ δ : ℝ, 0 < δ ∧ ∀ y ∈ Metric.sphere x 1, y ∈ effectiveDomain f →\n      (f x).toReal + δ ≤ (f y).toReal",
+      "sha256": "5abff72924ccef8456f5443eef7d5feca0962fbfa28ec1045f9083999fa7d5cc"
+    },
+    "BanditRL.OnlineConvex.strict_sublevel_compact": {
+      "header": "theorem strict_sublevel_compact {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    [FiniteDimensional ℝ E] {f : E → EReal} (hf : SourceProper f) (hc : SourceClosed f)\n    (hs : StrictConvexOn ℝ (effectiveDomain f) (fun y => (f y).toReal))\n    {x : E} (hx : x ∈ effectiveDomain f) (hm : IsMinOn f Set.univ x) (r : ℝ) :\n    IsCompact {y | f y ≤ (r:EReal)}",
+      "sha256": "b8049187e391da40d5e63263454393a28cf3eb9db1f9c6190bb5119f0efe51dc"
+    },
+    "BanditRL.OnlineConvex.constrained_attainment": {
+      "header": "theorem constrained_attainment {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    [FiniteDimensional ℝ E] {f : E → EReal} (hf : SourceProper f) (hc : SourceClosed f)\n    (hs : StrictConvexOn ℝ (effectiveDomain f) (fun y => (f y).toReal))\n    {x : E} (hx : x ∈ effectiveDomain f) (hm : IsMinOn f Set.univ x)\n    {V : Set E} (hv : IsClosed V) (hn : (V ∩ effectiveDomain f).Nonempty) :\n    ∃ z ∈ V, IsMinOn f V z",
+      "sha256": "b730c140964a43c68908f517645d0872e0a50d6ffac801fc78cd6ee18905dc2a"
+    },
+    "BanditRL.OnlineConvex.split_minimum": {
+      "header": "theorem split_minimum :\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (f : E → EReal) (V : Set E),\n    let X := effectiveDomain f\n    let ψ := fun z => (f z).toReal\n    SourceProper f → SourceClosed f → StrictConvexOn ℝ X ψ →\n    DifferentiableOn ℝ ψ (interior X) → V.Nonempty → IsClosed V → Convex ℝ V →\n    (V ∩ X).Nonempty → ∀ x ∈ interior X, IsMinOn f Set.univ x →\n    (∃! z, z ∈ V ∧ IsMinOn f V z) ∧\n      {z | z ∈ V ∧ IsMinOn f V z} = bregmanProjection ψ (V ∩ X) x",
+      "sha256": "e565be2a844c0839a6f17a2b1b5f6468d8475893920df9928ef0f085c3d6455e"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineStrictAttainment.lean": "9d17727cac9180b5ca5f5c938f67dd85680d605565508f13d1c89ae3f7e98802"
+  },
+  "blind_packet_sha256": "44b8cb2a69e4305888ce05ae16e27f263e7b9592a2539a1709882e3d6c2aad1b",
+  "packet_digests": [
+    "44b8cb2a69e4305888ce05ae16e27f263e7b9592a2539a1709882e3d6c2aad1b"
+  ],
+  "reviewed_statement": "def splitTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (f : E → EReal) (V : Set E),\n    let X := effectiveDomain f\n    let ψ := fun z => (f z).toReal\n    SourceProper f → SourceClosed f → StrictConvexOn ℝ X ψ →\n    DifferentiableOn ℝ ψ (interior X) → V.Nonempty → IsClosed V → Convex ℝ V →\n    (V ∩ X).Nonempty → ∀ x ∈ interior X, IsMinOn f Set.univ x →\n    (∃! z, z ∈ V ∧ IsMinOn f V z) ∧\n      {z | z ∈ V ∧ IsMinOn f V z} = bregmanProjection ψ (V ∩ X) x",
+  "correspondence": "Theorem 6.31 retains a proper closed extended cost, strict convexity and interior differentiability. The first global minimum is supplied."
+}

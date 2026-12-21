@@ -48909,6 +48909,1065 @@
           "url": "https://arxiv.org/pdf/1912.13213v10#page=86"
         }
       ]
+    },
+    {
+      "slug": "online-mirror-update",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem 6.28 and equation (6.8), the constrained mirror update",
+        "pages": "printed p. 74 / PDF p. 86",
+        "pdf_page": 86,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=86"
+      },
+      "notation": [
+        {
+          "term": "x",
+          "meaning": "The current feasible base in the interior of X."
+        },
+        {
+          "term": "η",
+          "meaning": "A positive step size."
+        },
+        {
+          "term": "u",
+          "meaning": "The gradient at x minus the scaled input vector."
+        },
+        {
+          "term": "F",
+          "meaning": "The generator restricted to V and infinite elsewhere."
+        }
+      ],
+      "algorithm": {
+        "title": "Take one step through the conjugate",
+        "kind": "The constrained mirror update",
+        "steps": [
+          {
+            "title": "Fix the feasible cost",
+            "detail": "Give infeasible choices infinite cost before taking a conjugate.",
+            "math": "F=\\psi+\\iota_V",
+            "fallback": "The indicator is zero on V."
+          },
+          {
+            "title": "Shift the slope",
+            "detail": "The input g is an arbitrary vector for this identity.",
+            "math": "u=\\nabla\\psi(x)-\\eta g",
+            "fallback": "The subtraction happens in the dual coordinates."
+          },
+          {
+            "title": "Return to V",
+            "detail": "The unique optimizer for this slope is the gradient of the conjugate.",
+            "math": "x^+=\\nabla F^*(u)",
+            "fallback": "The output is feasible."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.restricted_domain",
+        "BanditRL.OnlineConvex.restriction_closed",
+        "BanditRL.OnlineConvex.restriction_geometry",
+        "BanditRL.OnlineConvex.mirror_support",
+        "BanditRL.OnlineConvex.mirror_update"
+      ],
+      "source_theorems": [
+        {
+          "label": "The finite domain is V",
+          "pages": "printed 74 / PDF 86",
+          "pdf_page": 86,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=86",
+          "math": "\\operatorname{dom} F=V",
+          "fallback": "Extending a real penalty by infinity off V leaves exactly the points of V finite.",
+          "plain": "Extending a real penalty by infinity off V leaves exactly the points of V finite.",
+          "relationship": "Check membership and nonmembership separately.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Work in finite dimension with a real pairing and a chosen norm p. The generator is finite on X and its extension by positive infinity is closed. The feasible set V is a closed convex subset of X.",
+            "assumptions": "A real penalty on the ambient type.",
+            "parameters": "An arbitrary subset V.",
+            "guarantee": "Extending a real penalty by infinity off V leaves exactly the points of V finite.",
+            "evaluation": "Compare the entire set of one-step minimizers with the gradient at the shifted slope."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This domain identity requires no convexity."
+          }
+        },
+        {
+          "label": "Closedness survives restriction",
+          "pages": "printed 74 / PDF 86",
+          "pdf_page": 86,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=86",
+          "math": "\\{F\\le r\\}=V\\cap\\{\\psi_X\\le r\\}",
+          "fallback": "Restricting a closed extension to a closed subset keeps every real sublevel closed.",
+          "plain": "Restricting a closed extension to a closed subset keeps every real sublevel closed.",
+          "relationship": "Intersect each original sublevel with V.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Work in finite dimension with a real pairing and a chosen norm p. The generator is finite on X and its extension by positive infinity is closed. The feasible set V is a closed convex subset of X.",
+            "assumptions": "V is closed inside the ambient space and contained in X.",
+            "parameters": "Any real sublevel r.",
+            "guarantee": "Restricting a closed extension to a closed subset keeps every real sublevel closed.",
+            "evaluation": "Compare the entire set of one-step minimizers with the gradient at the shifted slope."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Closedness concerns the extension to the ambient space."
+          }
+        },
+        {
+          "label": "Quadratic support on V",
+          "pages": "printed 75 / PDF 87",
+          "pdf_page": 87,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=87",
+          "math": "F(y)\\ge F(z)+\\langle u,h\\rangle+\\tfrac{\\mu}{2}p(h)^2",
+          "fallback": "The restricted penalty is proper and convex. Every supporting vector gives the stated growth at every comparison point.",
+          "plain": "The restricted penalty is proper and convex. Every supporting vector gives the stated growth at every comparison point.",
+          "relationship": "Apply strong convexity on the finite segment and treat infeasible comparisons by infinity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Work in finite dimension with a real pairing and a chosen norm p. The generator is finite on X and its extension by positive infinity is closed. The feasible set V is a closed convex subset of X.",
+            "assumptions": "Nonempty convex V and the strong Jensen bound on V.",
+            "parameters": "Positive modulus and a norm p.",
+            "guarantee": "The restricted penalty is proper and convex. Every supporting vector gives the stated growth at every comparison point.",
+            "evaluation": "Compare the entire set of one-step minimizers with the gradient at the shifted slope."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Here h is y minus z. The norm p can differ from the one used for the inner product."
+          }
+        },
+        {
+          "label": "Turn minimization into support",
+          "pages": "printed 74 / PDF 86",
+          "pdf_page": 86,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=86",
+          "math": "z\\in\\arg\\min_V L\\iff u\\in\\partial F(z)",
+          "fallback": "A feasible minimizer is exactly a point supporting the shifted slope.",
+          "plain": "A feasible minimizer is exactly a point supporting the shifted slope.",
+          "relationship": "Multiply each cost difference by the positive step and expand the divergence.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Work in finite dimension with a real pairing and a chosen norm p. The generator is finite on X and its extension by positive infinity is closed. The feasible set V is a closed convex subset of X.",
+            "assumptions": "The base lies in V and the generator is differentiable there.",
+            "parameters": "Positive step, arbitrary g.",
+            "guarantee": "A feasible minimizer is exactly a point supporting the shifted slope.",
+            "evaluation": "Compare the entire set of one-step minimizers with the gradient at the shifted slope."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "A feasible base rules out support at an infeasible point."
+          }
+        },
+        {
+          "label": "Recover the unique updated point",
+          "pages": "printed 74 / PDF 86",
+          "pdf_page": 86,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=86",
+          "math": "x^+=\\nabla(\\psi+\\iota_V)^*(\\nabla\\psi(x)-\\eta g)",
+          "fallback": "The restricted conjugate is finite and smooth. The one-step minimizer exists uniquely and is its gradient at the shifted slope.",
+          "plain": "The restricted conjugate is finite and smooth. The one-step minimizer exists uniquely and is its gradient at the shifted slope.",
+          "relationship": "Use the support equivalence and the unique maximizer of each tilted cost.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Work in finite dimension with a real pairing and a chosen norm p. The generator is finite on X and its extension by positive infinity is closed. The feasible set V is a closed convex subset of X.",
+            "assumptions": "Closed strongly convex generator on convex X and nonempty closed convex V contained in X. A feasible interior base with a derivative.",
+            "parameters": "Any positive step, positive modulus and arbitrary input vector.",
+            "guarantee": "The restricted conjugate is finite and smooth. The one-step minimizer exists uniquely and is its gradient at the shifted slope.",
+            "evaluation": "Compare the entire set of one-step minimizers with the gradient at the shifted slope."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The interior base and positive step follow the mirror descent setup. Differentiability at the next point is unnecessary."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "An active upper bound",
+        "intro": "Take half the square on the real line and constrain the point to the interval from zero to one. Start at zero with a negative input.",
+        "steps": [
+          {
+            "title": "Compute the shifted slope",
+            "detail": "Take step size one and input minus two.",
+            "math": "u=0-1(-2)=2",
+            "fallback": "This slope lies beyond the interval."
+          },
+          {
+            "title": "Compare feasible costs",
+            "detail": "Complete the square to locate the closest feasible point to two.",
+            "math": "-2z+z^2/2=(z-2)^2/2-2",
+            "fallback": "The optimum is at the right endpoint."
+          },
+          {
+            "title": "Check support there",
+            "detail": "The difference between the two sides factors as (1 − z)(3 − z)/2, which is nonnegative on the interval.",
+            "math": "\\psi(z)-\\psi(1)\\ge 2(z-1)",
+            "fallback": "The restricted function admits slope two at one."
+          }
+        ],
+        "takeaway": "The gradient of the restricted conjugate sends the slope two to the point one.",
+        "boundary": "Using the unconstrained conjugate in this example would give the infeasible point two."
+      },
+      "proof_bridge": {
+        "title": "Compare all competitors at once",
+        "summary": "Write L for the original one-step objective. Positive rescaling removes the reciprocal step size.",
+        "steps": [
+          {
+            "title": "Cancel the constant terms",
+            "detail": "Use Δ for the value at y minus the value at z. Expand the divergence at the same base.",
+            "math": "\\eta\\Delta L=\\Delta\\psi-\\langle u,y-z\\rangle",
+            "fallback": "The two terms involving the cost of the base cancel."
+          },
+          {
+            "title": "Read the support inequality",
+            "detail": "Off V the comparison is automatic. On V nonnegative differences express exactly the supporting property.",
+            "math": "z\\in\\arg\\min_V L\\iff u\\in\\partial F(z)",
+            "fallback": "No decomposition of a sum of subgradients is needed."
+          },
+          {
+            "title": "Apply dual regularity",
+            "detail": "Strong convexity on V gives global quadratic supports for F. Every slope has a unique contact point.",
+            "math": "u\\in\\partial F(z)\\iff z=\\nabla F^*(u)",
+            "fallback": "The conjugate is smooth with reciprocal modulus."
+          }
+        ],
+        "boundary": "The proof uses differentiability only at the base. The source also assumes it at the next point. The positive step comes from Algorithm 6.1."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Algorithm 6.1 and the positive step",
+          "pages": "printed p. 65 / PDF p. 77",
+          "pdf_page": 77,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=77"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Theorem 6.26 and smoothness of the conjugate",
+          "pages": "printed p. 73 / PDF p. 85",
+          "pdf_page": 85,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=85"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Figure 6.5 and the inverse map",
+          "pages": "printed p. 75 / PDF p. 87",
+          "pdf_page": 87,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=87"
+        }
+      ]
+    },
+    {
+      "slug": "online-ball-conjugate",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Example 6.29, the conjugate on a Euclidean unit ball",
+        "pages": "printed p. 76 / PDF p. 88",
+        "pdf_page": 88,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=88"
+      },
+      "notation": [
+        {
+          "term": "V",
+          "meaning": "The closed unit ball."
+        },
+        {
+          "term": "u",
+          "meaning": "The vector paired with a point of V."
+        },
+        {
+          "term": "r",
+          "meaning": "The Euclidean length of u."
+        },
+        {
+          "term": "P",
+          "meaning": "Nearest-point projection onto V."
+        }
+      ],
+      "algorithm": {
+        "title": "Compute the inverse map",
+        "kind": "The unit ball conjugate",
+        "steps": [
+          {
+            "title": "Find the length",
+            "detail": "The two formulas meet at length one.",
+            "math": "r=\\|u\\|_2",
+            "fallback": "Zero belongs to the inner case."
+          },
+          {
+            "title": "Choose the nearest point",
+            "detail": "Keep points in V and normalize the remaining vectors.",
+            "math": "P(u)=\\begin{cases}u&r\\le 1\\\\u/r&r>1\\end{cases}",
+            "fallback": "The division is used only for positive length."
+          },
+          {
+            "title": "Evaluate at contact",
+            "detail": "The maximizing point also gives the gradient.",
+            "math": "F^*(u)=\\langle u,P(u)\\rangle-\\|P(u)\\|^2/2",
+            "fallback": "Substitute the nearest point."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.clipped_support",
+        "BanditRL.OnlineConvex.ball_conjugate"
+      ],
+      "source_theorems": [
+        {
+          "label": "A support is a nearest point",
+          "pages": "printed 76 / PDF 88",
+          "pdf_page": 88,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=88",
+          "math": "u\\in\\partial F(z)\\iff z=P(u)",
+          "fallback": "The restricted half-square admits slope u exactly at the radial projection of u.",
+          "plain": "The restricted half-square admits slope u exactly at the radial projection of u.",
+          "relationship": "Expand the squared distances to any two feasible points.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use half the squared Euclidean norm on a finite-dimensional real inner product space. Let F be this penalty restricted to the closed unit ball V.",
+            "assumptions": "Half the squared Euclidean norm on the closed unit ball.",
+            "parameters": "Any input and candidate point.",
+            "guarantee": "The restricted half-square admits slope u exactly at the radial projection of u.",
+            "evaluation": "Evaluate the conjugate and its derivative everywhere, then identify the constrained update."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The center of the ball rules out a supporting point with infinite cost."
+          }
+        },
+        {
+          "label": "Evaluate both branches",
+          "pages": "printed 76 / PDF 88",
+          "pdf_page": 88,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=88",
+          "math": "\\begin{gathered}F^*(u)=\\begin{cases}r^2/2&r\\le1\\\\r-1/2&r>1\\end{cases}\\\\\\nabla F^*(u)=P(u)\\end{gathered}",
+          "fallback": "The generator gradient is the identity. The conjugate is finite everywhere with the displayed value and gradient. The update projects the ordinary gradient step.",
+          "plain": "The generator gradient is the identity. The conjugate is finite everywhere with the displayed value and gradient. The update projects the ordinary gradient step.",
+          "relationship": "Evaluate at the unique support and use the shifted-slope criterion.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Use half the squared Euclidean norm on a finite-dimensional real inner product space. Let F be this penalty restricted to the closed unit ball V.",
+            "assumptions": "Euclidean unit ball, half-square generator and feasible base.",
+            "parameters": "Arbitrary vector, positive step size.",
+            "guarantee": "The generator gradient is the identity. The conjugate is finite everywhere with the displayed value and gradient. The update projects the ordinary gradient step.",
+            "evaluation": "Evaluate the conjugate and its derivative everywhere, then identify the constrained update."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The result includes the nearest-point inequality and the whole singleton update for every positive step."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A gradient step of length five",
+        "intro": "Start at the origin in the plane and take a unit step with input vector (−3, −4).",
+        "steps": [
+          {
+            "title": "Shift the base",
+            "detail": "The gradient of the generator fixes the origin.",
+            "math": "u=(3,4),\\quad r=5",
+            "fallback": "The shifted vector is outside the ball."
+          },
+          {
+            "title": "Return to the boundary",
+            "detail": "Divide by the length to preserve the direction.",
+            "math": "P(u)=(3/5,4/5)",
+            "fallback": "The projection has norm one."
+          },
+          {
+            "title": "Evaluate the conjugate",
+            "detail": "The pairing at this point is five.",
+            "math": "F^*(u)=5-1/2=9/2",
+            "fallback": "The result lies on the linear branch."
+          }
+        ],
+        "takeaway": "The updated point is the gradient of the restricted conjugate at the shifted vector.",
+        "boundary": "At zero the value and gradient are both zero. At length one both value formulas give one half and both gradient formulas give u."
+      },
+      "proof_bridge": {
+        "title": "Use distances to certify the maximum",
+        "summary": "The square completion works for every point and avoids a separate choice of a direction at zero.",
+        "steps": [
+          {
+            "title": "Complete the square",
+            "detail": "The first term is independent of the feasible choice.",
+            "math": "\\langle u,z\\rangle-\\|z\\|^2/2=\\|u\\|^2/2-\\|u-z\\|^2/2",
+            "fallback": "A maximum is a nearest point."
+          },
+          {
+            "title": "Apply the ball projection",
+            "detail": "The existing radial clipping lemma gives the unique nearest point.",
+            "math": "u\\in\\partial F(z)\\iff z=P(u)",
+            "fallback": "The support condition captures this maximization."
+          },
+          {
+            "title": "Recover the gradient",
+            "detail": "Quadratic support gives global differentiability, including across the switch in formulas.",
+            "math": "\\nabla F^*(u)=P(u)",
+            "fallback": "Theorem 6.28 now gives the projected update."
+          }
+        ],
+        "boundary": "The radial formula uses Euclidean geometry. The preceding dual update applies to a general norm."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Equation (6.8), the shifted dual argument",
+          "pages": "printed p. 74 / PDF p. 86",
+          "pdf_page": 86,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=86"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The two mirror maps",
+          "pages": "printed p. 75 / PDF p. 87",
+          "pdf_page": 87,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=87"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Example 7.13, a quadratic generator",
+          "pages": "printed p. 107 / PDF p. 119",
+          "pdf_page": 119,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=119"
+        }
+      ]
+    },
+    {
+      "slug": "online-bregman-projection",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Definition 6.30, Bregman projection when a minimizer exists",
+        "pages": "printed p. 76 / PDF p. 88",
+        "pdf_page": 88,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=88"
+      },
+      "notation": [
+        {
+          "term": "x",
+          "meaning": "The fixed base at which the derivative is evaluated."
+        },
+        {
+          "term": "y",
+          "meaning": "A candidate point of V."
+        },
+        {
+          "term": "B",
+          "meaning": "The divergence with the candidate in its first argument."
+        },
+        {
+          "term": "P",
+          "meaning": "The full minimizer set."
+        }
+      ],
+      "algorithm": {
+        "title": "Form the projection set",
+        "kind": "Bregman projection",
+        "steps": [
+          {
+            "title": "Evaluate the tangent",
+            "detail": "The derivative is taken at x and applied to the displacement from x.",
+            "math": "T_x(y)=\\psi(x)+D\\psi(x)[y-x]",
+            "fallback": "This is affine in y."
+          },
+          {
+            "title": "Subtract it",
+            "detail": "The objective is the vertical gap at y.",
+            "math": "B_\\psi(y;x)=\\psi(y)-T_x(y)",
+            "fallback": "The base stays fixed."
+          },
+          {
+            "title": "Keep every minimizer",
+            "detail": "Require feasibility in addition to comparison with all feasible points.",
+            "math": "P(x)=\\arg\\min_{y\\in V}B_\\psi(y;x)",
+            "fallback": "The resulting set may be empty."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.strict_divergence",
+        "BanditRL.OnlineConvex.projection_unique"
+      ],
+      "source_theorems": [
+        {
+          "label": "Strict convexity in the first argument",
+          "pages": "printed 76 / PDF 88",
+          "pdf_page": 88,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=88",
+          "math": "y\\mapsto B_\\psi(y;x)\\ \\text{is strictly convex on }X",
+          "fallback": "A strictly convex generator stays strictly convex after subtraction of the affine term at a fixed base.",
+          "plain": "A strictly convex generator stays strictly convex after subtraction of the affine term at a fixed base.",
+          "relationship": "Interpolate the displacement and use linearity of the derivative.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The generator is strictly convex on X and differentiable on its interior. The base is interior and V is a closed convex subset of X.",
+            "assumptions": "Strict convexity on X.",
+            "parameters": "Any fixed base x.",
+            "guarantee": "A strictly convex generator stays strictly convex after subtraction of the affine term at a fixed base.",
+            "evaluation": "Represent a projection by all its feasible minimizers and bound the size of this set."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This helper works in a real normed space. The affine expression is defined even when the derivative is totalized."
+          }
+        },
+        {
+          "label": "At most one projected point",
+          "pages": "printed 76 / PDF 88",
+          "pdf_page": 88,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=88",
+          "math": "P(x)\\ne\\varnothing\\iff\\exists!\\,y\\in P(x)",
+          "fallback": "The projection is a subsingleton. If a minimizer exists then it is unique.",
+          "plain": "The projection is a subsingleton. If a minimizer exists then it is unique.",
+          "relationship": "Restrict the strictly convex divergence to V and compare any two minimizers.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The generator is strictly convex on X and differentiable on its interior. The base is interior and V is a closed convex subset of X.",
+            "assumptions": "Strict convexity on X, differentiability on its interior and closed convex V contained in X.",
+            "parameters": "Base in the interior of X.",
+            "guarantee": "The projection is a subsingleton. If a minimizer exists then it is unique.",
+            "evaluation": "Represent a projection by all its feasible minimizers and bound the size of this set."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The definition uses a solution set. The theorem retains the source conditions without assuming nonemptiness."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A projection to an interval",
+        "intro": "Take half the square on the line, base three and the interval from zero to one.",
+        "steps": [
+          {
+            "title": "Write the tangent",
+            "detail": "The slope at three is three.",
+            "math": "T_3(y)=9/2+3(y-3)",
+            "fallback": "The tangent depends on the chosen base."
+          },
+          {
+            "title": "Compute the gap",
+            "detail": "Completing the square gives a distance objective.",
+            "math": "B_\\psi(y;3)=(y-3)^2/2",
+            "fallback": "The objective decreases throughout the interval."
+          },
+          {
+            "title": "Identify the minimizer",
+            "detail": "The right endpoint is feasible and closest to three.",
+            "math": "P(3)=\\{1\\}",
+            "fallback": "The minimum value is two."
+          }
+        ],
+        "takeaway": "The base need not belong to the feasible set for its projection to be defined.",
+        "boundary": "For an empty feasible set the solution set is empty. For a singleton the only point is a minimizer."
+      },
+      "proof_bridge": {
+        "title": "A chord excludes a tie",
+        "summary": "Suppose two distinct feasible points both minimize the divergence.",
+        "steps": [
+          {
+            "title": "Interpolate the tangent",
+            "detail": "The weights sum to one, so the constant term is preserved.",
+            "math": "T_x(ay+bz)=aT_x(y)+bT_x(z)",
+            "fallback": "Here a and b are positive and sum to one."
+          },
+          {
+            "title": "Use strict convexity",
+            "detail": "Subtract that equality from the strict chord bound on the generator.",
+            "math": "B_\\psi(ay+bz;x)<aB_\\psi(y;x)+bB_\\psi(z;x)",
+            "fallback": "The strict inequality remains."
+          },
+          {
+            "title": "Use feasibility",
+            "detail": "Convexity keeps the midpoint in V. Its value would be smaller than the common minimum.",
+            "math": "y,z\\in P(x)\\implies y=z",
+            "fallback": "Any witness of existence is therefore unique."
+          }
+        ],
+        "boundary": "The strict chord argument applies to a fixed affine subtraction. Interpreting the term as the tangent requires the differentiability in the definition."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The divergence and the order of its arguments",
+          "pages": "printed p. 63 / PDF p. 75",
+          "pdf_page": 75,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=75"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Theorem 6.31, existence at an interior minimum",
+          "pages": "printed p. 76 / PDF p. 88",
+          "pdf_page": 88,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=88"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Using projection in a two-step update",
+          "pages": "printed p. 77 / PDF p. 89",
+          "pdf_page": 89,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=89"
+        }
+      ]
+    },
+    {
+      "slug": "online-strict-attainment",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem 6.31, constrained minimization by projection",
+        "pages": "printed p. 76 / PDF p. 88",
+        "pdf_page": 88,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=88"
+      },
+      "notation": [
+        {
+          "term": "X",
+          "meaning": "Points where f is finite."
+        },
+        {
+          "term": "x",
+          "meaning": "The unconstrained interior minimizer."
+        },
+        {
+          "term": "δ",
+          "meaning": "A positive gap on the finite part of the unit sphere around x."
+        },
+        {
+          "term": "V",
+          "meaning": "A closed convex set meeting X."
+        }
+      ],
+      "algorithm": {
+        "title": "Localize the constrained minimum",
+        "kind": "Strict convexity and attainment",
+        "steps": [
+          {
+            "title": "Choose a finite comparison",
+            "detail": "Start at any feasible point with finite cost.",
+            "math": "y_0\\in V\\cap X,\\quad r=f(y_0)",
+            "fallback": "This is the one intersection hypothesis."
+          },
+          {
+            "title": "Keep its sublevel",
+            "detail": "The sublevel is compact and V is closed.",
+            "math": "K=V\\cap\\{y:f(y)\\le r\\}",
+            "fallback": "The comparison point keeps K nonempty."
+          },
+          {
+            "title": "Compare the objectives",
+            "detail": "The derivative at x vanishes. On finite points the two costs differ by a constant.",
+            "math": "B_f(y;x)=f(y)-f(x)",
+            "fallback": "Costs outside X are infinite."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.sphere_gap",
+        "BanditRL.OnlineConvex.strict_sublevel_compact",
+        "BanditRL.OnlineConvex.constrained_attainment",
+        "BanditRL.OnlineConvex.split_minimum"
+      ],
+      "source_theorems": [
+        {
+          "label": "A uniform gap at distance one",
+          "pages": "printed 77 / PDF 89",
+          "pdf_page": 89,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=89",
+          "math": "\\|z-x\\|=1\\implies f(z)\\ge f(x)+\\delta",
+          "fallback": "All finite points on the unit sphere have a common positive gap above the minimum.",
+          "plain": "All finite points on the unit sphere have a common positive gap above the minimum.",
+          "relationship": "Minimize on the sphere and rule out a second global minimum.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let f be proper and closed in finite dimension, strictly convex on its finite domain X and differentiable in its interior. Let x be an interior global minimizer. A closed convex V meets X.",
+            "assumptions": "Proper closed cost strictly convex on its finite domain and a finite global minimizer.",
+            "parameters": "Unit sphere in finite dimension.",
+            "guarantee": "All finite points on the unit sphere have a common positive gap above the minimum.",
+            "evaluation": "Prove existence and uniqueness on V and compare the full solution set with the projection over the finite candidates."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The case of no finite point on the sphere is included."
+          }
+        },
+        {
+          "label": "Every finite sublevel is compact",
+          "pages": "printed 77 / PDF 89",
+          "pdf_page": 89,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=89",
+          "math": "\\{y:f(y)\\le r\\}\\ \\text{is compact}",
+          "fallback": "Every real sublevel of the cost is compact in the ambient space.",
+          "plain": "Every real sublevel of the cost is compact in the ambient space.",
+          "relationship": "Interpolate distant points back to the unit sphere and solve the gap inequality for the distance.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let f be proper and closed in finite dimension, strictly convex on its finite domain X and differentiable in its interior. Let x be an interior global minimizer. A closed convex V meets X.",
+            "assumptions": "Proper closed cost strictly convex on its finite domain with a finite global minimum.",
+            "parameters": "Any real threshold in finite dimension.",
+            "guarantee": "Every real sublevel of the cost is compact in the ambient space.",
+            "evaluation": "Prove existence and uniqueness on V and compare the full solution set with the projection over the finite candidates."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Interior differentiability is unnecessary for this bound."
+          }
+        },
+        {
+          "label": "A closed constraint admits a minimum",
+          "pages": "printed 77 / PDF 89",
+          "pdf_page": 89,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=89",
+          "math": "\\exists z\\in V,\\ \\forall y\\in V,\\ f(z)\\le f(y)",
+          "fallback": "A closed set meeting the finite domain contains a minimizer of the restricted objective.",
+          "plain": "A closed set meeting the finite domain contains a minimizer of the restricted objective.",
+          "relationship": "Cut down to the compact sublevel through a finite feasible point.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let f be proper and closed in finite dimension, strictly convex on its finite domain X and differentiable in its interior. Let x be an interior global minimizer. A closed convex V meets X.",
+            "assumptions": "A finite global minimum and the preceding closed strict convexity hypotheses.",
+            "parameters": "Closed V with a finite point.",
+            "guarantee": "A closed set meeting the finite domain contains a minimizer of the restricted objective.",
+            "evaluation": "Prove existence and uniqueness on V and compare the full solution set with the projection over the finite candidates."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This existence argument also applies to nonconvex closed constraints."
+          }
+        },
+        {
+          "label": "The unique minimizer is a projection",
+          "pages": "printed 76 / PDF 88",
+          "pdf_page": 88,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=88",
+          "math": "\\arg\\min_V f=P_{V\\cap X,B_f}(x)=\\{z_*\\}",
+          "fallback": "The constrained minimum is attained uniquely. Its entire solution set equals the Bregman projection at the interior global minimizer.",
+          "plain": "The constrained minimum is attained uniquely. Its entire solution set equals the Bregman projection at the interior global minimizer.",
+          "relationship": "Apply the zero derivative condition at x and compare only finite candidates. Strict convexity yields uniqueness.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Let f be proper and closed in finite dimension, strictly convex on its finite domain X and differentiable in its interior. Let x be an interior global minimizer. A closed convex V meets X.",
+            "assumptions": "Proper closed strictly convex f, differentiable in the interior, and nonempty closed convex V meeting its domain.",
+            "parameters": "An interior global minimizer x in finite dimension.",
+            "guarantee": "The constrained minimum is attained uniquely. Its entire solution set equals the Bregman projection at the interior global minimizer.",
+            "evaluation": "Prove existence and uniqueness on V and compare the full solution set with the projection over the finite candidates."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "V need only intersect the finite domain. The infinite values of f are kept in the constrained problem."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "An unbounded constraint crossing the domain boundary",
+        "intro": "Use the square of the Euclidean norm on the closed disk of radius two in the plane and infinity elsewhere. Require the first coordinate to be at least one.",
+        "steps": [
+          {
+            "title": "Choose the base",
+            "detail": "The origin is interior to the disk and minimizes the cost globally.",
+            "math": "x=(0,0),\\quad f(x)=0",
+            "fallback": "The feasible half-plane excludes the origin."
+          },
+          {
+            "title": "Obtain a finite comparison",
+            "detail": "The point (1,0) is feasible and lies in the disk.",
+            "math": "f(1,0)=1",
+            "fallback": "The feasible point (3,0) has infinite cost."
+          },
+          {
+            "title": "Check uniqueness",
+            "detail": "A finite feasible point has first coordinate at least one. Equality forces the second coordinate to vanish and the first to be one.",
+            "math": "s^2+t^2\\ge1\\quad(s\\ge1)",
+            "fallback": "The projection is the singleton containing (1,0)."
+          }
+        ],
+        "takeaway": "Only the intersection with the disk enters the real-valued divergence. The original half-plane can extend far beyond it.",
+        "boundary": "The proof keeps V closed in the ambient space. It never assumes that the intersection of V with the finite domain is closed."
+      },
+      "proof_bridge": {
+        "title": "Why escape to infinity cannot minimize the cost",
+        "summary": "Use a compact sphere around the global minimum. A positive gap there forces a linear lower bound at every more distant finite point.",
+        "steps": [
+          {
+            "title": "Find the gap",
+            "detail": "A finite minimum on the sphere must exceed the value at x by strict convexity. If the entire sphere has infinite cost, any positive gap works.",
+            "math": "\\|z-x\\|=1\\implies f(z)\\ge f(x)+\\delta",
+            "fallback": "The gap is uniform over the sphere."
+          },
+          {
+            "title": "Interpolate back to the sphere",
+            "detail": "For a point y at distance d greater than one use weight one over d on y. Apply convexity at the resulting sphere point.",
+            "math": "d\\delta\\le f(y)-f(x)",
+            "fallback": "Every real sublevel is bounded. Closedness makes it compact."
+          },
+          {
+            "title": "Finish on a compact set",
+            "detail": "Minimize on K and extend the comparison to points above its cost cutoff. Strict convexity excludes a second minimizer.",
+            "math": "\\arg\\min_V f=\\arg\\min_{V\\cap X} B_f(\\cdot;x)",
+            "fallback": "The interior first-order condition gives equality of the solution sets."
+          }
+        ],
+        "boundary": "The real divergence uses the restriction to X. This represents an infinite value outside X and avoids assigning a real value to an infinite cost."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Definition 6.4 and the finite arguments of the divergence",
+          "pages": "printed p. 63 / PDF p. 75",
+          "pdf_page": 75,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=75"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Proof of Theorem 6.31 and its two conclusions",
+          "pages": "printed p. 77 / PDF p. 89",
+          "pdf_page": 89,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=89"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Compact attainment for a closed function",
+          "pages": "printed p. 291 / PDF p. 303",
+          "pdf_page": 303,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=303"
+        }
+      ]
+    },
+    {
+      "slug": "online-mirror-two-step",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 6.4.3, the two-step update after Theorem 6.31",
+        "pages": "printed p. 77 / PDF p. 89",
+        "pdf_page": 89,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=89"
+      },
+      "notation": [
+        {
+          "term": "x",
+          "meaning": "The current feasible point inside X."
+        },
+        {
+          "term": "F",
+          "meaning": "The scaled objective on X."
+        },
+        {
+          "term": "w",
+          "meaning": "An interior minimizer of F over X."
+        },
+        {
+          "term": "V",
+          "meaning": "The constraint imposed by the second step."
+        }
+      ],
+      "algorithm": {
+        "title": "Minimize first and project second",
+        "kind": "The two-step update",
+        "steps": [
+          {
+            "title": "Scale the cost",
+            "detail": "Use a positive step size to preserve the comparison of any two candidates.",
+            "math": "F(y)=\\langle\\eta g,y\\rangle+B_\\psi(y;x)",
+            "fallback": "The base x is fixed."
+          },
+          {
+            "title": "Solve on X",
+            "detail": "Assume a solution in the interior of the generator domain.",
+            "math": "w\\in\\arg\\min_X F,\\quad w\\in\\operatorname{int}X",
+            "fallback": "This point may fall outside V."
+          },
+          {
+            "title": "Project onto V",
+            "detail": "Use w as the base of the divergence.",
+            "math": "x^+\\in\\arg\\min_{y\\in V}B_\\psi(y;w)",
+            "fallback": "This last solution exists uniquely."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.restricted_attainment",
+        "BanditRL.OnlineConvex.interior_difference",
+        "BanditRL.OnlineConvex.two_step_update"
+      ],
+      "source_theorems": [
+        {
+          "label": "Existence for a restricted real cost",
+          "pages": "printed 77 / PDF 89",
+          "pdf_page": 89,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=89",
+          "math": "\\arg\\min_X F\\ne\\varnothing\\implies\\arg\\min_V F\\ne\\varnothing",
+          "fallback": "A strictly convex real cost on X with closed extension and a minimum on X attains a minimum on any nonempty closed subset V.",
+          "plain": "A strictly convex real cost on X with closed extension and a minimum on X attains a minimum on any nonempty closed subset V.",
+          "relationship": "Extend by infinity, identify its finite domain and use constrained attainment.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A strictly convex generator on X is differentiable in its interior. The feasible set V is a nonempty closed convex subset of X. The scaled cost extended by infinity off X is closed.",
+            "assumptions": "Nonempty closed V contained in X and strictly convex F with closed extension.",
+            "parameters": "Any minimizer on X in finite dimension.",
+            "guarantee": "A strictly convex real cost on X with closed extension and a minimum on X attains a minimum on any nonempty closed subset V.",
+            "evaluation": "Given an interior first solution, compare the two solution sets on V and prove unique attainment."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The existence step alone needs neither differentiability nor convexity of V."
+          }
+        },
+        {
+          "label": "Cost difference at an interior optimum",
+          "pages": "printed 77 / PDF 89",
+          "pdf_page": 89,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=89",
+          "math": "F(y)-F(w)=B_\\psi(y;w)",
+          "fallback": "For a linear term plus the divergence from x, subtracting the value at an interior minimum gives exactly the divergence from w.",
+          "plain": "For a linear term plus the divergence from x, subtracting the value at an interior minimum gives exactly the divergence from w.",
+          "relationship": "Differentiate at w and cancel the affine contribution in the difference.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A strictly convex generator on X is differentiable in its interior. The feasible set V is a nonempty closed convex subset of X. The scaled cost extended by infinity off X is closed.",
+            "assumptions": "An interior optimum w and differentiability of the generator there.",
+            "parameters": "Any shift, fixed base and comparison point.",
+            "guarantee": "For a linear term plus the divergence from x, subtracting the value at an interior minimum gives exactly the divergence from w.",
+            "evaluation": "Given an interior first solution, compare the two solution sets on V and prove unique attainment."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This is the affine invariance calculation specialized to an interior minimizer."
+          }
+        },
+        {
+          "label": "The two updates coincide",
+          "pages": "printed 77 / PDF 89",
+          "pdf_page": 89,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=89",
+          "math": "\\arg\\min_{y\\in V} F(y)/\\eta=P_{V,B_\\psi}(w)",
+          "fallback": "The original update has the same solution set as the second projection, which has exactly one element.",
+          "plain": "The original update has the same solution set as the second projection, which has exactly one element.",
+          "relationship": "Combine the cost identity, positive scaling and unique attainment.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A strictly convex generator on X is differentiable in its interior. The feasible set V is a nonempty closed convex subset of X. The scaled cost extended by infinity off X is closed.",
+            "assumptions": "Strictly convex generator differentiable in the interior, closed scaled extension and nonempty closed convex V contained in X.",
+            "parameters": "Feasible interior base, positive step, arbitrary input, interior first optimum.",
+            "guarantee": "The original update has the same solution set as the second projection, which has exactly one element.",
+            "evaluation": "Given an interior first solution, compare the two solution sets on V and prove unique attainment."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The first step over X is assumed to have an interior solution. No assumption that it lies in V is needed."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "An intermediate point beyond the interval",
+        "intro": "Use half the square on the real line, feasible interval from zero to one, starting point one half, step one and input minus one.",
+        "steps": [
+          {
+            "title": "Write the scaled cost",
+            "detail": "The divergence here is half the squared displacement.",
+            "math": "F(y)=-y+(y-1/2)^2/2",
+            "fallback": "Its domain is the whole line."
+          },
+          {
+            "title": "Find the first solution",
+            "detail": "The derivative vanishes at three halves.",
+            "math": "F(y)-F(3/2)=(y-3/2)^2/2",
+            "fallback": "This intermediate point exceeds the upper constraint."
+          },
+          {
+            "title": "Minimize the difference",
+            "detail": "The nearest feasible point is one.",
+            "math": "x^+=1,\\quad B_\\psi(1;3/2)=1/8",
+            "fallback": "Direct minimization on the interval gives the same answer."
+          }
+        ],
+        "takeaway": "The two optimizations impose different domains. The second one enforces feasibility.",
+        "boundary": "An optimum on the boundary of X need not have zero derivative, so this cancellation argument uses an interior solution."
+      },
+      "proof_bridge": {
+        "title": "How the affine term disappears",
+        "summary": "The scaled cost differs from the generator by a linear term and a constant. At an interior optimum its derivative is zero.",
+        "steps": [
+          {
+            "title": "Differentiate at w",
+            "detail": "The derivative of the affine part is independent of the comparison point.",
+            "math": "0=\\eta g+\\nabla\\psi(w)-\\nabla\\psi(x)",
+            "fallback": "The first minimization supplies the identity."
+          },
+          {
+            "title": "Subtract the minimum",
+            "detail": "Substitute the derivative equality into the difference in scaled costs.",
+            "math": "F(y)-F(w)=B_\\psi(y;w)",
+            "fallback": "Both sides now order every pair in V in the same way."
+          },
+          {
+            "title": "Transfer attainment",
+            "detail": "Closedness and strict convexity give a constrained minimizer. Positive scaling preserves it and strict convexity gives uniqueness.",
+            "math": "\\arg\\min_V(F/\\eta)=P_{V,B_\\psi}(w)",
+            "fallback": "There is only one projected point."
+          }
+        ],
+        "boundary": "The proof requires closedness of the scaled cost extended off X and assumes the first optimum is interior. The result describes a single update."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Algorithm 6.1, the original constrained update",
+          "pages": "printed p. 65 / PDF p. 77",
+          "pdf_page": 77,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=77"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Equation (6.8) and the shifted slope",
+          "pages": "printed p. 74 / PDF p. 86",
+          "pdf_page": 86,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=86"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Definition 6.30 and Theorem 6.31",
+          "pages": "printed p. 76 / PDF p. 88",
+          "pdf_page": 88,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=88"
+        }
+      ]
     }
   ]
 }
