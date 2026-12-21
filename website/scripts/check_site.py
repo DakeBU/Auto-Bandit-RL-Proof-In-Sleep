@@ -40,6 +40,29 @@ def normalized_text_sha256(path: Path) -> str:
     return hashlib.sha256(payload).hexdigest()
 
 
+def expand_graph_edges(shard: dict) -> list[dict]:
+    """Decode local positions before comparing endpoints with the full graph."""
+    schema = shard.get("schema_version", 1)
+    edges = shard.get("edges")
+    if type(schema) is not int or schema not in (1, 2) or not isinstance(edges, list):
+        raise ValueError("invalid graph slice schema or edges")
+    if schema == 1:
+        if any(not isinstance(edge, dict) for edge in edges):
+            raise ValueError("invalid graph edge")
+        return edges
+    ids = [node["id"] for node in shard["nodes"]]
+    if len(ids) != len(set(ids)):
+        raise ValueError("duplicate graph slice node")
+    result = []
+    for row in edges:
+        if (not isinstance(row, list) or len(row) != 3
+                or any(type(i) is not int or not 0 <= i < len(ids) for i in row[:2])
+                or not isinstance(row[2], str) or not row[2]):
+            raise ValueError("invalid indexed graph edge")
+        result.append({"source": ids[row[0]], "target": ids[row[1]], "relation": row[2]})
+    return result
+
+
 def expand_graph_search_entry(entry: object, schema: int, prefixes: object) -> list:
     """Restore the full node id before duplicate, coverage and shard checks."""
     lengths = (5, 6) if schema == 5 else (6,) if schema == 1 else (4, 6)
@@ -996,6 +1019,7 @@ def main() -> int:
     if manifest.get("lean_graph_max_shard_bytes") != actual_max_shard_bytes:
         errors.append("manifest lean_graph_max_shard_bytes does not match generated graph slices")
     graph_shard_node_ids = {}
+    indexed_views = {}
     for shard_path in graph_shard_paths:
         try:
             shard = json.loads(shard_path.read_text(encoding="utf-8"))
@@ -1011,7 +1035,14 @@ def main() -> int:
                 errors.append(
                     f"{shard_path.relative_to(output)}: view {view} references a missing node"
                 )
-        for edge in shard.get("edges", []):
+        try:
+            shard_edges = expand_graph_edges(shard)
+        except (KeyError, TypeError, ValueError) as exc:
+            errors.append(f"{shard_path.relative_to(output)}: {exc}")
+            continue
+        if shard.get("schema_version") == 2:
+            indexed_views[shard_path] = (shard_node_ids, shard_edges)
+        for edge in shard_edges:
             if edge.get("source") not in shard_node_ids or edge.get("target") not in shard_node_ids:
                 errors.append(f"{shard_path.relative_to(output)}: edge references a missing node")
                 break
@@ -1084,6 +1115,11 @@ def main() -> int:
             lean_graph = {}
         graph_nodes = lean_graph.get("nodes", [])
         graph_edges = lean_graph.get("edges", [])
+        for path, (members, decoded) in indexed_views.items():
+            expected = [edge for edge in graph_edges
+                        if edge["source"] in members and edge["target"] in members]
+            if decoded != expected:
+                errors.append(f"{path.relative_to(output)}: edges differ from full graph")
         graph_node_ids = [node.get("id") for node in graph_nodes if isinstance(node, dict)]
         graph_node_id_set = set(graph_node_ids)
         if len(graph_node_ids) != len(graph_node_id_set):

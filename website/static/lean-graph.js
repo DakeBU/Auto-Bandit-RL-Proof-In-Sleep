@@ -585,8 +585,24 @@
     search.setAttribute("aria-expanded", "true");
   };
 
+  const expandGraphSlice = (payload) => {
+    if (payload.schema_version === 1 || payload.schema_version === undefined) return payload;
+    if (payload.schema_version !== 2) throw new Error("Unknown graph slice version");
+    const ids = payload.nodes.map((node) => node.id);
+    if (new Set(ids).size !== ids.length) throw new Error("Duplicate graph slice node");
+    const valid = (i) => Number.isInteger(i) && i >= 0 && i < ids.length;
+    const edges = payload.edges.map((row) => {
+      if (!Array.isArray(row) || row.length !== 3 || !valid(row[0]) || !valid(row[1])
+          || typeof row[2] !== "string" || !row[2]) {
+        throw new Error("Invalid indexed graph edge");
+      }
+      return { source: ids[row[0]], target: ids[row[1]], relation: row[2] };
+    });
+    return { ...payload, schema_version: 1, edges };
+  };
+
   const initialize = (payload, view = "overview") => {
-    data = payload;
+    data = expandGraphSlice(payload);
     nodes = new Map(data.nodes.map((node) => [node.id, node]));
     children = new Map();
     incoming = new Map();

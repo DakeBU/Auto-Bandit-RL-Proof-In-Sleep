@@ -9,7 +9,7 @@ from pathlib import Path
 from website.scripts import build_site as site
 from website.scripts.book_registry import build_registry, membership_index, verify_reviewed_module, reviewed_module_matches
 from website.scripts.check_site import (
-    LinkCollector, declaration_has_expected_badge, expand_graph_search_entry,
+    LinkCollector, declaration_has_expected_badge, expand_graph_edges, expand_graph_search_entry,
     expected_book_chapters, expected_navigation_groups,
 )
 
@@ -45,6 +45,30 @@ ONLINE_LEARNING_ROUTES = {
 
 
 class LeanGraphSearchTests(unittest.TestCase):
+    def test_indexed_view_retains_edge_direction_relations_and_order(self):
+        nodes = [{"id": "module:Z"}, {"id": "module:A"}]
+        edges = [
+            {"source": "module:A", "target": "module:Z", "relation": "imports"},
+            {"source": "module:Z", "target": "module:A", "relation": "teaching order"},
+        ]
+        rows = site.indexed_graph_edges(nodes, edges)
+        self.assertEqual(rows, [[1, 0, "imports"], [0, 1, "teaching order"]])
+        self.assertEqual(expand_graph_edges({"nodes": nodes, "edges": edges}), edges)
+        self.assertEqual(expand_graph_edges({"schema_version": 2, "nodes": nodes, "edges": rows}), edges)
+        with self.assertRaises(ValueError):
+            site.indexed_graph_edges(nodes, [dict(edges[0], note="extra")])
+
+    def test_indexed_view_rejects_unknown_positions_and_malformed_rows(self):
+        nodes = [{"id": "module:Z"}]
+        for row in ([-1, 0, "a"], [0, 1, "b"], [False, 0, "a"], ["0", 0, "b"],
+                    [0, 0], [0, 0, ""], [0, 0, 1], [0, 0, "a", 2]):
+            with self.subTest(row=row), self.assertRaises(ValueError):
+                expand_graph_edges({"schema_version": 2, "nodes": nodes, "edges": [row]})
+        with self.assertRaises(ValueError):
+            site.indexed_graph_edges(nodes * 2, [])
+        with self.assertRaises(ValueError):
+            expand_graph_edges({"schema_version": 2, "nodes": nodes * 2, "edges": []})
+
     def test_shared_prefixes_round_trip_without_changing_ids_or_shards(self):
         names = [
             "declaration:BanditRL.A.step", "declaration:BanditRL.A.start",

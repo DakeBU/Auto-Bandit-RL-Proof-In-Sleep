@@ -4577,6 +4577,19 @@ def graph_search_entry(
     return [node_id[split:], kind, status, shard, prefix_id]
 
 
+def indexed_graph_edges(nodes: list[dict], edges: list[dict]) -> list[list]:
+    """Encode both endpoints by position in the same slice, preserving edge order."""
+    positions = {node["id"]: i for i, node in enumerate(nodes)}
+    if len(positions) != len(nodes):
+        raise ValueError("duplicate node in graph slice")
+    rows = []
+    for edge in edges:
+        if edge.keys() != {"source", "target", "relation"}:
+            raise ValueError("cannot omit graph edge metadata")
+        rows.append([positions[edge["source"]], positions[edge["target"]], edge["relation"]])
+    return rows
+
+
 def build_lean_graph(
     output: Path,
     modules: list[dict[str, Any]],
@@ -5048,15 +5061,18 @@ def build_lean_graph(
             for node_id in nodes
             if node_id in included_ids
         ]
+        # In cross-library views the same long module IDs recur in thousands of edges.
+        indexed = relative_path in {"views/book.json", "views/milestones.json"}
         target = graph_dir / relative_path
         write_text_lf(
             target,
             json.dumps(
                 {
                     **graph_meta,
+                    "schema_version": 2 if indexed else 1,
                     "views": views,
                     "nodes": sliced_nodes,
-                    "edges": sliced_edges,
+                    "edges": indexed_graph_edges(sliced_nodes, sliced_edges) if indexed else sliced_edges,
                 },
                 ensure_ascii=False,
                 separators=(",", ":"),
