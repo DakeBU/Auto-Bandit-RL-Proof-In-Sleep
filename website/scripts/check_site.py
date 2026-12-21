@@ -40,6 +40,22 @@ def normalized_text_sha256(path: Path) -> str:
     return hashlib.sha256(payload).hexdigest()
 
 
+def expand_graph_search_entry(entry: object, schema: int, prefixes: object) -> list:
+    """Restore the full node id before duplicate, coverage and shard checks."""
+    lengths = (5, 6) if schema == 5 else (6,) if schema == 1 else (4, 6)
+    if not isinstance(entry, list) or len(entry) not in lengths or not isinstance(entry[0], str) or not entry[0]:
+        raise ValueError("malformed entry")
+    if len(entry) == 5:
+        index = entry[4]
+        if not isinstance(prefixes, list) or type(index) is not int or not 0 <= index < len(prefixes):
+            raise ValueError("invalid prefix index")
+        prefix = prefixes[index]
+        if not isinstance(prefix, str) or not prefix.startswith(("declaration:", "module:")):
+            raise ValueError("invalid prefix")
+        return [prefix + entry[0], *entry[1:4]]
+    return entry
+
+
 class LinkCollector(HTMLParser):
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
@@ -1014,41 +1030,43 @@ def main() -> int:
             if not (output / "lean-graph" / shard).exists():
                 errors.append(f"lean-graph/search-index.json references missing shard {shard}")
         search_schema = lean_graph_search.get("schema_version", 1)
-        if search_schema not in (1, 2, 3, 4):
+        if search_schema not in (1, 2, 3, 4, 5):
             errors.append("lean-graph/search-index.json has an unsupported schema version")
+        search_prefixes = lean_graph_search.get("prefixes", [])
         search_statuses = lean_graph_search.get("statuses", [])
-        if search_schema in (3, 4) and (not isinstance(search_statuses, list) or not search_statuses
+        if search_schema in (3, 4, 5) and (not isinstance(search_statuses, list) or not search_statuses
                                    or not all(isinstance(status, str) and status for status in search_statuses)):
             errors.append("lean-graph/search-index.json has an invalid status dictionary")
             search_statuses = []
         search_kinds = lean_graph_search.get("kinds", [])
-        if search_schema == 4 and (not isinstance(search_kinds, list) or not search_kinds
+        if search_schema in (4, 5) and (not isinstance(search_kinds, list) or not search_kinds
                                    or not all(isinstance(kind, str) and kind for kind in search_kinds)):
             errors.append("lean-graph/search-index.json has an invalid kind dictionary")
             search_kinds = []
-        for entry in lean_graph_search.get("entries", []):
-            valid_length = len(entry) in ((4, 6) if search_schema in (2, 3, 4) else (6,)) if isinstance(entry, list) else False
-            if not valid_length:
-                errors.append("lean-graph/search-index.json contains a malformed entry")
+        for raw_entry in lean_graph_search.get("entries", []):
+            try:
+                entry = expand_graph_search_entry(raw_entry, search_schema, search_prefixes)
+            except ValueError as error:
+                errors.append(f"lean-graph/search-index.json contains an invalid entry ({error})")
                 break
             if len(entry) == 4 and not str(entry[0]).startswith(("declaration:", "module:")):
                 errors.append("lean-graph/search-index.json omits a non-derived node label")
                 break
-            if search_schema in (3, 4) and (type(entry[2]) is not int or not 0 <= entry[2] < len(search_statuses)):
+            if search_schema in (3, 4, 5) and (type(entry[2]) is not int or not 0 <= entry[2] < len(search_statuses)):
                 errors.append("lean-graph/search-index.json contains an invalid status index")
                 break
-            if search_schema == 4 and (type(entry[1]) is not int or not 0 <= entry[1] < len(search_kinds)):
+            if search_schema in (4, 5) and (type(entry[1]) is not int or not 0 <= entry[1] < len(search_kinds)):
                 errors.append("lean-graph/search-index.json contains an invalid kind index")
                 break
             if not isinstance(entry[0], str) or entry[0] in search_node_ids:
                 errors.append("lean-graph/search-index.json contains an invalid or duplicate node id")
                 break
             search_fields[entry[0]] = (
-                search_kinds[entry[1]] if search_schema == 4 else entry[1],
-                search_statuses[entry[2]] if search_schema in (3, 4) else entry[2],
+                search_kinds[entry[1]] if search_schema in (4, 5) else entry[1],
+                search_statuses[entry[2]] if search_schema in (3, 4, 5) else entry[2],
             )
             search_node_ids.add(entry[0])
-            if not isinstance(entry[3], int) or not 0 <= entry[3] < len(search_shards):
+            if type(entry[3]) is not int or not 0 <= entry[3] < len(search_shards):
                 errors.append("lean-graph/search-index.json contains an invalid shard index")
                 break
             indexed_shard = search_shards[entry[3]]

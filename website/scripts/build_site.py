@@ -71,7 +71,7 @@ PAPER_TITLE = (
 PRIMARY_TEXTBOOK_TITLE = "Bandit Algorithms"
 PRIMARY_TEXTBOOK_AUTHORS = "Tor Lattimore and Csaba Szepesvári"
 PRIMARY_TEXTBOOK_URL = "https://tor-lattimore.com/downloads/book/book.pdf"
-ASSET_VERSION = "20261105-bench-hierarchy"
+ASSET_VERSION = "20261222-graph-index-5"
 CATALOG_PAGE_SIZE = 20
 MILESTONE_PAGE_SIZE = 12
 MODULE_PAGE_SIZE = 30
@@ -4564,6 +4564,19 @@ def build_roadmap(
     )
 
 
+def graph_search_entry(
+    node: dict[str, Any], kind: int, status: int, shard: int, prefixes: dict[str, int]
+) -> list[Any]:
+    """Store repeated Lean namespaces once. Other nodes retain their explicit labels."""
+    node_id = node["id"]
+    if not node_id.startswith(("declaration:", "module:")):
+        return [node_id, kind, status, shard, node["label"], node["subtitle"]]
+    # Unqualified declarations and the root module have only the type prefix.
+    split = max(node_id.index(":"), node_id.rfind(".")) + 1
+    prefix_id = prefixes.setdefault(node_id[:split], len(prefixes))
+    return [node_id[split:], kind, status, shard, prefix_id]
+
+
 def build_lean_graph(
     output: Path,
     modules: list[dict[str, Any]],
@@ -5148,26 +5161,22 @@ def build_lean_graph(
     search_status_ids = {status: index for index, status in enumerate(search_statuses)}
     search_kinds = sorted({node["kind"] for node in nodes.values()})
     search_kind_ids = {kind: index for index, kind in enumerate(search_kinds)}
-    search_entries: list[list[Any]] = []
-    for node in nodes.values():
-        # The browser derives declaration/module labels from the ID. Omit the
-        # trailing empty strings while preserving every indexed node and shard.
-        derived_label = node["id"].startswith(("declaration:", "module:"))
-        search_entries.append(
-            [
-                node["id"],
-                search_kind_ids[node["kind"]],
-                search_status_ids[node["status"]],
-                search_shard_ids[node["shard"]],
-            ] + ([] if derived_label else [node["label"], node["subtitle"]])
+    search_prefixes: dict[str, int] = {}
+    search_entries = [
+        graph_search_entry(
+            node, search_kind_ids[node["kind"]], search_status_ids[node["status"]],
+            search_shard_ids[node["shard"]], search_prefixes,
         )
+        for node in nodes.values()
+    ]
     search_index_path = graph_dir / "search-index.json"
     write_text_lf(
         search_index_path,
         json.dumps(
             {
-                "schema_version": 4,
+                "schema_version": 5,
                 "generated_at": generated_at,
+                "prefixes": list(search_prefixes),
                 "kinds": search_kinds,
                 "statuses": search_statuses,
                 "shards": search_shards,

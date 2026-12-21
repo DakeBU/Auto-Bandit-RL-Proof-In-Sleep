@@ -662,12 +662,19 @@
   };
 
   const searchNodeFromEntry = (entry, payload) => {
-    const [id, storedKind, storedStatus, shardIndex, storedLabel, storedSubtitle] = entry;
     const schema = payload.schema_version ?? 1;
-    if (![1, 2, 3, 4].includes(schema)) throw new Error("Unknown graph search schema");
-    const kind = schema === 4 ? lookupSearchField(payload.kinds, storedKind, "kind") : storedKind;
+    if (![1, 2, 3, 4, 5].includes(schema)) throw new Error("Unknown graph search schema");
+    if (!Array.isArray(entry) || (schema === 5 && ![5, 6].includes(entry.length)) ||
+        typeof entry[0] !== "string" || !entry[0]) throw new Error("Invalid graph search entry");
+    const [name, storedKind, storedStatus, shardIndex, labelOrPrefix, storedSubtitle] = entry;
+    const compact = schema === 5 && entry.length === 5;
+    const prefix = compact ? lookupSearchField(payload.prefixes, labelOrPrefix, "prefix") : "";
+    if (compact && !/^(declaration|module):/.test(prefix)) throw new Error("Invalid graph search prefix");
+    const id = prefix + name;
+    const storedLabel = compact ? undefined : labelOrPrefix;
+    const kind = schema >= 4 ? lookupSearchField(payload.kinds, storedKind, "kind") : storedKind;
     const status = schema >= 3 ? lookupSearchField(payload.statuses, storedStatus, "status") : storedStatus;
-    const shards = payload.shards;
+    const shard = lookupSearchField(payload.shards, shardIndex, "shard");
     const identity = id.slice(id.indexOf(":") + 1);
     const isDeclaration = id.startsWith("declaration:");
     const isModule = id.startsWith("module:");
@@ -683,7 +690,7 @@
       id,
       kind,
       status,
-      shard: shards[shardIndex] || "",
+      shard,
       label,
       subtitle,
       search: `${id} ${label} ${subtitle} ${kind} ${status}`.toLowerCase(),

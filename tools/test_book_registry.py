@@ -8,7 +8,10 @@ from pathlib import Path
 
 from website.scripts import build_site as site
 from website.scripts.book_registry import build_registry, membership_index, verify_reviewed_module, reviewed_module_matches
-from website.scripts.check_site import declaration_has_expected_badge, expected_book_chapters, expected_navigation_groups, LinkCollector
+from website.scripts.check_site import (
+    LinkCollector, declaration_has_expected_badge, expand_graph_search_entry,
+    expected_book_chapters, expected_navigation_groups,
+)
 
 
 ONLINE_LEARNING_ROUTES = {
@@ -38,6 +41,44 @@ ONLINE_LEARNING_ROUTES = {
     "online-subgradient-differentiability", "online-subgradient-interior",
     "online-subgradient-max", "online-subgradient-sum", "online-unit-scaling",
 }
+
+
+class LeanGraphSearchTests(unittest.TestCase):
+    def test_shared_prefixes_round_trip_without_changing_ids_or_shards(self):
+        names = [
+            "declaration:BanditRL.A.step", "declaration:BanditRL.A.start",
+            "declaration:BanditRL.B.step", "declaration:Q",
+            "module:BanditRLProof", "module:BanditRLProof.A",
+        ]
+        prefixes = {}
+        rows = [site.graph_search_entry({"id": name}, 2, 1, i, prefixes) for i, name in enumerate(names)]
+        self.assertEqual(rows[0][4], rows[1][4])
+        self.assertNotEqual(rows[0][4], rows[2][4])
+        self.assertEqual(
+            [expand_graph_search_entry(row, 5, list(prefixes)) for row in rows],
+            [[name, 2, 1, i] for i, name in enumerate(names)],
+        )
+        chapter = {"id": "chapter:x", "label": "An example", "subtitle": "Part I"}
+        row = site.graph_search_entry(chapter, 0, 1, 6, prefixes)
+        self.assertEqual(expand_graph_search_entry(row, 5, list(prefixes)),
+                         ["chapter:x", 0, 1, 6, "An example", "Part I"])
+        for version in (1, 2, 3, 4):
+            legacy = ["module:BanditRLProof", "Lean module", "compiled", 2, "Root", "Root"]
+            if version >= 2:
+                legacy = legacy[:4]
+            if version >= 3:
+                legacy[2] = 1
+            if version >= 4:
+                legacy[1] = 0
+            self.assertEqual(expand_graph_search_entry(legacy, version, []), legacy)
+
+    def test_invalid_search_prefixes_are_rejected(self):
+        for index in (-1, 1, True, "0", None):
+            with self.subTest(index=index), self.assertRaises(ValueError):
+                expand_graph_search_entry(["step", 2, 0, 1, index], 5, ["declaration:A."])
+        for prefixes in (None, [None], [""], ["chapter:"]):
+            with self.subTest(prefixes=prefixes), self.assertRaises(ValueError):
+                expand_graph_search_entry(["step", 2, 0, 1, 0], 5, prefixes)
 
 
 class BookRegistryTests(unittest.TestCase):
