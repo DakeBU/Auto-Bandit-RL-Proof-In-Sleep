@@ -915,3 +915,6 @@ import BanditRLProof.RL.TreeExposure
 import BanditRLProof.LowerBounds.GaussianTest
 import BanditRLProof.LowerBounds.AdaptiveSearch
 import BanditRLProof.RL.TreeQueryBound
+import BanditRLProof.RL.TreePolicyBudget
+import BanditRLProof.RL.SignPacking
+import BanditRLProof.RL.PackedTreeBound

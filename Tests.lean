@@ -302,3 +302,6 @@ import Tests.TreeExposure
 import Tests.GaussianTest
 import Tests.AdaptiveSearch
 import Tests.TreeQueryBound
+import Tests.TreePolicyBudget
+import Tests.SignPacking
+import Tests.PackedTreeBound

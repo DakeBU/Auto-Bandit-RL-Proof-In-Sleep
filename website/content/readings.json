@@ -35660,6 +35660,723 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=218"
         }
       ]
+    },
+    {
+      "slug": "rl-tree-policy-budget",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Appendix B, decoding a policy on the adjusted tree",
+        "pages": "printed p. 201 / PDF p. 213",
+        "pdf_page": 213,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=213"
+      },
+      "notation": [
+        {
+          "term": "p",
+          "meaning": "Root probabilities at the current internal state."
+        },
+        {
+          "term": "w",
+          "meaning": "Boolean test for one hidden action."
+        },
+        {
+          "term": "g",
+          "meaning": "Action read from the root probabilities."
+        },
+        {
+          "term": "m",
+          "meaning": "Positive cutoff no larger than the horizon."
+        }
+      ],
+      "algorithm": {
+        "title": "Decode at the end of the search",
+        "kind": "Read a hidden action from a policy",
+        "steps": [
+          {
+            "title": "Retain the transcript",
+            "detail": "Use the same initial distribution, questions and update rule.",
+            "math": "X_0\\sim\\nu",
+            "fallback": "The hidden key may affect the replies."
+          },
+          {
+            "title": "Read the root",
+            "detail": "Scan a fixed action ordering for a strict majority.",
+            "math": "p_x(a)>1/2",
+            "fallback": "Choose a fixed default when the scan ends without a hit."
+          },
+          {
+            "title": "Compare outcomes",
+            "detail": "A passing test certifies a small value gap, which forces a unique majority.",
+            "math": "w_k(x)=1\\Rightarrow g(x)=k",
+            "fallback": "The decoder sees the root vector and uses no key-specific test."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.LinearTree.scan_measurable",
+        "BanditRLProof.LinearTree.measurable_majority",
+        "BanditRLProof.LinearTree.transfer_acceptance",
+        "BanditRLProof.LinearTree.policy_budget"
+      ],
+      "source_theorems": [
+        {
+          "label": "Scan measurable coordinates",
+          "pages": "printed 204 / PDF 216",
+          "pdf_page": 216,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=216",
+          "math": "g:X\\to A",
+          "fallback": "The first strict majority with a constant fallback is measurable on every fixed finite list.",
+          "plain": "The first strict majority with a constant fallback is measurable on every fixed finite list.",
+          "relationship": "Induct on the list and split on a measurable coordinate comparison.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite adjusted tree with separated directions. A fixed number of queries returns deterministic successors and noisy rewards. The learner starts from one common seed law.",
+            "assumptions": "Measurable coordinates and a fixed default.",
+            "parameters": "Any finite list.",
+            "guarantee": "The first strict majority with a constant fallback is measurable on every fixed finite list.",
+            "evaluation": "For each key, integrate the probability of passing its measurable test over the same initial distribution."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The coordinates need not sum to one."
+          }
+        },
+        {
+          "label": "Recover a strict majority",
+          "pages": "printed 204 / PDF 216",
+          "pdf_page": 216,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=216",
+          "math": "p_x(k)>1/2\\Rightarrow g(x)=k",
+          "fallback": "The full scan is measurable and returns any action whose probability exceeds one half.",
+          "plain": "The full scan is measurable and returns any action whose probability exceeds one half.",
+          "relationship": "A probability law has at most one strict majority.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite adjusted tree with separated directions. A fixed number of queries returns deterministic successors and noisy rewards. The learner starts from one common seed law.",
+            "assumptions": "Finite actions with measurable singletons and measurable coordinates.",
+            "parameters": "All states whose coordinates are singleton masses.",
+            "guarantee": "The full scan is measurable and returns any action whose probability exceeds one half.",
+            "evaluation": "For each key, integrate the probability of passing its measurable test over the same initial distribution."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The probability law is required at the state where correctness is used."
+          }
+        },
+        {
+          "label": "Reuse the observations",
+          "pages": "printed 205 / PDF 217",
+          "pdf_page": 217,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=217",
+          "math": "P_k(w_k=1)\\le P_k(g=k)",
+          "fallback": "A passing terminal event implying a correct guess has probability at most that of a correct guess.",
+          "plain": "A passing terminal event implying a correct guess has probability at most that of a correct guess.",
+          "relationship": "Induct through the common query and update functions.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite adjusted tree with separated directions. A fixed number of queries returns deterministic successors and noisy rewards. The learner starts from one common seed law.",
+            "assumptions": "Measurable test and guess, finite discrete queries and measurable action singletons.",
+            "parameters": "Every key, starting state and fixed budget.",
+            "guarantee": "A passing terminal event implying a correct guess has probability at most that of a correct guess.",
+            "evaluation": "For each key, integrate the probability of passing its measurable test over the same initial distribution."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "Only the terminal output changes."
+          }
+        },
+        {
+          "label": "Pay for successful policies",
+          "pages": "printed 201 / PDF 213",
+          "pdf_page": 213,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=213",
+          "math": "2^m\\le40nm",
+          "fallback": "With success on every key, the call budget times forty times the cutoff must reach two to the cutoff.",
+          "plain": "With success on every key, the call budget times forty times the cutoff must reach two to the cutoff.",
+          "relationship": "Decode the root mass and use the identification bound.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite adjusted tree with separated directions. A fixed number of queries returns deterministic successors and noisy rewards. The learner starts from one common seed law.",
+            "assumptions": "Separated unit directions, at least twenty actions and at least two to the cutoff, shared measurable root probabilities, common seed, and passing probability at least one tenth per key. Passing implies a gap of at most one twentieth.",
+            "parameters": "Positive cutoff through the horizon and a fixed budget.",
+            "guarantee": "With success on every key, the call budget times forty times the cutoff must reach two to the cutoff.",
+            "evaluation": "For each key, integrate the probability of passing its measurable test over the same initial distribution."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "Policies can vary with the key after the shared root decision."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "When does the scan stop?",
+        "intro": "Put the first action before the second, with the first as the default.",
+        "steps": [
+          {
+            "title": "Start with a tie",
+            "detail": "Neither comparison is strict.",
+            "math": "p=(1/2,1/2)",
+            "fallback": "The default is returned."
+          },
+          {
+            "title": "Change the probabilities",
+            "detail": "The scan moves past the first coordinate.",
+            "math": "p=(3/50,47/50)",
+            "fallback": "It returns the second action."
+          },
+          {
+            "title": "Interpret the test",
+            "detail": "A passing output has the required mass on the hidden action.",
+            "math": "p_x(k)\\ge47/50",
+            "fallback": "A tie cannot pass on this tree."
+          }
+        ],
+        "takeaway": "The default makes the decoder total even on outputs for which no performance is promised.",
+        "boundary": "A majority alone does not certify that later decisions are good."
+      },
+      "proof_bridge": {
+        "title": "Transfer the test through every query",
+        "summary": "Compare a passing test with a correct guess under the same instance.",
+        "steps": [
+          {
+            "title": "Start at zero calls",
+            "detail": "Use the pointwise implication between terminal events.",
+            "math": "1_{\\{w_k=1\\}}\\le1_{\\{g=k\\}}",
+            "fallback": "Both events depend on the terminal state."
+          },
+          {
+            "title": "Add a call",
+            "detail": "Integrate the comparison at the common next internal state under fresh scalar noise.",
+            "math": "P_k(w_k=1)\\le P_k(g=k)",
+            "fallback": "Monotonicity applies because both probabilities lie in the unit interval."
+          },
+          {
+            "title": "Use identification",
+            "detail": "Average over the seed and apply the identification bound.",
+            "math": "2^m\\le40nm",
+            "fallback": "The size requirements and per-key probability threshold carry over."
+          }
+        ],
+        "boundary": "The passing event may be a subset of the good outputs. To count every good output the whole success event must be measurable."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Rewards and successor states",
+          "pages": "printed p. 202 / PDF p. 214",
+          "pdf_page": 214,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=214"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Policy value at the root",
+          "pages": "printed p. 204 / PDF p. 216",
+          "pdf_page": 216,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=216"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Counting queries",
+          "pages": "printed p. 205 / PDF p. 217",
+          "pdf_page": 217,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=217"
+        }
+      ]
+    },
+    {
+      "slug": "rl-sign-packing",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Appendix B.1, nearly orthogonal directions",
+        "pages": "printed p. 201 / PDF p. 213",
+        "pdf_page": 213,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=213"
+      },
+      "notation": [
+        {
+          "term": "d",
+          "meaning": "Dimension of the real feature vector."
+        },
+        {
+          "term": "C",
+          "meaning": "Sum of products of corresponding signs."
+        },
+        {
+          "term": "ρ",
+          "meaning": "Maximum absolute inner product after normalization."
+        },
+        {
+          "term": "N",
+          "meaning": "Requested number of directions."
+        }
+      ],
+      "algorithm": {
+        "title": "Insert a word while preserving separation",
+        "kind": "Pack sign vectors",
+        "steps": [
+          {
+            "title": "Sum over one coordinate",
+            "detail": "The two choices of sign give the same total for either reference sign.",
+            "math": "e^t+e^{-t}=2\\cosh(t)",
+            "fallback": "This calculation is independent of the coordinate."
+          },
+          {
+            "title": "Multiply across coordinates",
+            "detail": "Factor the sum over the full cube.",
+            "math": "\\sum_v e^{tC(u,v)}\\le2^d e^{dt^2/2}",
+            "fallback": "The factor counting words remains in the sum."
+          },
+          {
+            "title": "Reject both tails",
+            "detail": "Use the two tilts of opposite sign for each old word.",
+            "math": "2n<e^{d\\rho^2/2}",
+            "fallback": "Under this condition at least one candidate satisfies every absolute bound."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.LinearTree.overlap_moment",
+        "BanditRLProof.LinearTree.extend_words",
+        "BanditRLProof.LinearTree.direction_dot",
+        "BanditRLProof.LinearTree.normalized",
+        "BanditRLProof.LinearTree.separated_words"
+      ],
+      "source_theorems": [
+        {
+          "label": "Bound the sum over the cube",
+          "pages": "printed 201 / PDF 213",
+          "pdf_page": 213,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=213",
+          "math": "\\sum_v e^{tC(u,v)}\\le2^d e^{dt^2/2}",
+          "fallback": "The exponential sum over all signs is bounded by the number of words times a Gaussian moment.",
+          "plain": "The exponential sum over all signs is bounded by the number of words times a Gaussian moment.",
+          "relationship": "Factor into two-term sums and bound each hyperbolic cosine.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite Boolean words of dimension d, represented by real signs. Each direction divides its coordinates by the square root of d.",
+            "assumptions": "Fixed reference word.",
+            "parameters": "Every dimension and real tilt.",
+            "guarantee": "The exponential sum over all signs is bounded by the number of words times a Gaussian moment.",
+            "evaluation": "Check unit length and the absolute inner product for every pair of distinct indices."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "Dimension zero gives one empty word."
+          }
+        },
+        {
+          "label": "Find one more word",
+          "pages": "printed 201 / PDF 213",
+          "pdf_page": 213,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=213",
+          "math": "|C(u_i,v)|\\le d\\rho",
+          "fallback": "A single word meets the absolute overlap cutoff against the entire old family.",
+          "plain": "A single word meets the absolute overlap cutoff against the entire old family.",
+          "relationship": "If all words failed, their contributions to the two tilted sums would exceed the moment bound.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite Boolean words of dimension d, represented by real signs. Each direction divides its coordinates by the square root of d.",
+            "assumptions": "Positive tolerance and twice the old count strictly below the exponential threshold.",
+            "parameters": "Every indexed family of the old size.",
+            "guarantee": "A single word meets the absolute overlap cutoff against the entire old family.",
+            "evaluation": "Check unit length and the absolute inner product for every pair of distinct indices."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The old words may include duplicates."
+          }
+        },
+        {
+          "label": "Compute a normalized inner product",
+          "pages": "printed 201 / PDF 213",
+          "pdf_page": 213,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=213",
+          "math": "\\langle v_u,v_w\\rangle=C(u,w)/d",
+          "fallback": "The inner product of the normalized words is the overlap divided by the dimension.",
+          "plain": "The inner product of the normalized words is the overlap divided by the dimension.",
+          "relationship": "Combine the two square roots in each summand.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite Boolean words of dimension d, represented by real signs. Each direction divides its coordinates by the square root of d.",
+            "assumptions": "Boolean words of equal length.",
+            "parameters": "Every dimension.",
+            "guarantee": "The inner product of the normalized words is the overlap divided by the dimension.",
+            "evaluation": "Check unit length and the absolute inner product for every pair of distinct indices."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "Lean uses total division even in dimension zero."
+          }
+        },
+        {
+          "label": "Check the self product",
+          "pages": "printed 201 / PDF 213",
+          "pdf_page": 213,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=213",
+          "math": "\\langle v_u,v_u\\rangle=1",
+          "fallback": "Every positive-dimensional normalized word has squared length one.",
+          "plain": "Every positive-dimensional normalized word has squared length one.",
+          "relationship": "Each sign squared contributes one.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite Boolean words of dimension d, represented by real signs. Each direction divides its coordinates by the square root of d.",
+            "assumptions": "Positive dimension.",
+            "parameters": "Every word.",
+            "guarantee": "Every positive-dimensional normalized word has squared length one.",
+            "evaluation": "Check unit length and the absolute inner product for every pair of distinct indices."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The dimension must be positive."
+          }
+        },
+        {
+          "label": "Build the direction family",
+          "pages": "printed 201 / PDF 213",
+          "pdf_page": 213,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=213",
+          "math": "2N\\le e^{d\\rho^2/2}\\Rightarrow\\exists (v_i)_{i=1}^N",
+          "fallback": "There are N normalized sign directions with every distinct pair having absolute inner product at most the tolerance.",
+          "plain": "There are N normalized sign directions with every distinct pair having absolute inner product at most the tolerance.",
+          "relationship": "Insert a word and use symmetry for both index orders.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite Boolean words of dimension d, represented by real signs. Each direction divides its coordinates by the square root of d.",
+            "assumptions": "Positive dimension and positive tolerance at most one sixth, twice the final count at most the exponential threshold.",
+            "parameters": "Every eligible cardinality including zero.",
+            "guarantee": "There are N normalized sign directions with every distinct pair having absolute inner product at most the tolerance.",
+            "evaluation": "Check unit length and the absolute inner product for every pair of distinct indices."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The sufficient size condition is nonstrict."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Why use the absolute value?",
+        "intro": "Fix the sign word with both coordinates positive in dimension two.",
+        "steps": [
+          {
+            "title": "Reverse every sign",
+            "detail": "The two directions point in opposite ways.",
+            "math": "C((+,+),(-,-))=-2",
+            "fallback": "The absolute normalized correlation equals one."
+          },
+          {
+            "title": "Reverse one sign",
+            "detail": "One product is positive and one negative.",
+            "math": "C((+,+),(+,-))=0",
+            "fallback": "The normalized directions are orthogonal."
+          },
+          {
+            "title": "Compare against the tolerance",
+            "detail": "The second candidate qualifies at one sixth.",
+            "math": "0\\le1/6<1",
+            "fallback": "The first candidate is excluded."
+          }
+        ],
+        "takeaway": "Opposite directions can fail the same constraint as identical ones.",
+        "boundary": "This two-dimensional example shows the geometry directly. The sufficient exponential count need not certify such a small instance."
+      },
+      "proof_bridge": {
+        "title": "Distinguish the strict and weak size conditions",
+        "summary": "The extension lemma counts old directions while the packing statement counts the completed family.",
+        "steps": [
+          {
+            "title": "Bound the old count",
+            "detail": "At the last insertion for a positive target there is one fewer old direction.",
+            "math": "2(N-1)<2N",
+            "fallback": "For zero directions the empty family suffices."
+          },
+          {
+            "title": "Apply the strict bound",
+            "detail": "At each insertion the extension condition follows.",
+            "math": "2N\\le e^{d\\rho^2/2}",
+            "fallback": "The final size bound permits equality."
+          },
+          {
+            "title": "Normalize",
+            "detail": "Divide the raw signed overlap by positive dimension.",
+            "math": "|\\langle v_i,v_j\\rangle|=|C_{ij}|/d",
+            "fallback": "The self overlap equals the dimension."
+          }
+        ],
+        "boundary": "For at least two actions the exponent with constant one quarter suffices because twice the size is at most its square. One direction alone only requires positive dimension."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Rewards and successor states",
+          "pages": "printed p. 202 / PDF p. 214",
+          "pdf_page": 214,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=214"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Policy value at the root",
+          "pages": "printed p. 204 / PDF p. 216",
+          "pdf_page": 216,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=216"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Counting queries",
+          "pages": "printed p. 205 / PDF p. 217",
+          "pdf_page": 217,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=217"
+        }
+      ]
+    },
+    {
+      "slug": "rl-packed-tree-bound",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Appendix B, a layered repair of the exponential lower bound",
+        "pages": "printed p. 201 / PDF p. 213",
+        "pdf_page": 213,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=213"
+      },
+      "notation": [
+        {
+          "term": "N",
+          "meaning": "Floor of the exponential of dimension divided by 144."
+        },
+        {
+          "term": "H",
+          "meaning": "Number of decision dates."
+        },
+        {
+          "term": "m",
+          "meaning": "Smaller of the horizon and the integer quotient of dimension by 144."
+        },
+        {
+          "term": "n",
+          "meaning": "Fixed query budget."
+        }
+      ],
+      "algorithm": {
+        "title": "Choose the family and read the budget",
+        "kind": "Combine the packing and the policy guarantee",
+        "steps": [
+          {
+            "title": "Set the size",
+            "detail": "Fix correlation tolerance one sixth.",
+            "math": "N=\\lfloor e^{d/144}\\rfloor",
+            "fallback": "The division in the exponential is real."
+          },
+          {
+            "title": "Select one common family",
+            "detail": "Assign the packed vectors to the action labels.",
+            "math": "Q_h^*(s,a)=\\langle v_k,\\phi(s,a)\\rangle",
+            "fallback": "The optimal score identity holds for each key on every listed layer."
+          },
+          {
+            "title": "Choose the cutoff",
+            "detail": "Use a positive integer compatible with both the action count and the horizon.",
+            "math": "m=\\min(H,\\lfloor d/144\\rfloor)",
+            "fallback": "The policy budget lemma then applies."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.LinearTree.packed_count",
+        "BanditRLProof.LinearTree.absorb_factor",
+        "BanditRLProof.LinearTree.budget_scale",
+        "BanditRLProof.LinearTree.packed_lower"
+      ],
+      "source_theorems": [
+        {
+          "label": "Keep rounding explicit",
+          "pages": "printed 201 / PDF 213",
+          "pdf_page": 213,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=213",
+          "math": "2^{\\lfloor d/144\\rfloor}\\le N\\le e^{d/72}/2",
+          "fallback": "The rounded count is at least twenty, covers the dyadic size and satisfies the packing inequality.",
+          "plain": "The rounded count is at least twenty, covers the dyadic size and satisfies the packing inequality.",
+          "relationship": "Use the tangent inequality at one and monotonicity of the exponential.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite layered tree with signed adjusted means, exact successor observations and independent additive unit Gaussian noise. Queries include unreachable histories of the correct length.",
+            "assumptions": "Dimension at least 720.",
+            "parameters": "Every such dimension.",
+            "guarantee": "The rounded count is at least twenty, covers the dyadic size and satisfies the packing inequality.",
+            "evaluation": "Use a common search rule and initial distribution. For each key a measurable passing event has probability at least one tenth and certifies a root gap at most one twentieth."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "Floor is applied after exponentiation."
+          }
+        },
+        {
+          "label": "Dominate a linear cost",
+          "pages": "printed 206 / PDF 218",
+          "pdf_page": 218,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=218",
+          "math": "40(2k+1)\\le 2^k",
+          "fallback": "A power of two dominates the stated linear factor from twelve onward.",
+          "plain": "A power of two dominates the stated linear factor from twelve onward.",
+          "relationship": "Check twelve and double the bound in the induction step.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite layered tree with signed adjusted means, exact successor observations and independent additive unit Gaussian noise. Queries include unreachable histories of the correct length.",
+            "assumptions": "Integer k at least twelve.",
+            "parameters": "All eligible k.",
+            "guarantee": "A power of two dominates the stated linear factor from twelve onward.",
+            "evaluation": "Use a common search rule and initial distribution. For each key a measurable passing event has probability at least one tenth and certifies a root gap at most one twentieth."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The odd cutoff is the larger of two consecutive cases."
+          }
+        },
+        {
+          "label": "Get two exponential bounds",
+          "pages": "printed 206 / PDF 218",
+          "pdf_page": 218,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=218",
+          "math": "2^{\\lfloor\\min(d,H)/288\\rfloor}\\le2^{\\lfloor m/2\\rfloor}\\le n",
+          "fallback": "The finite budget inequality implies both a cutoff bound and a symmetric dimension and horizon bound.",
+          "plain": "The finite budget inequality implies both a cutoff bound and a symmetric dimension and horizon bound.",
+          "relationship": "Pay for the linear term using one half of the power and compare integer quotients.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite layered tree with signed adjusted means, exact successor observations and independent additive unit Gaussian noise. Queries include unreachable histories of the correct length.",
+            "assumptions": "Dimension at least 3456, horizon at least 24, and two to the cutoff at most forty times the budget times the cutoff.",
+            "parameters": "Natural budgets with cutoff as defined above.",
+            "guarantee": "The finite budget inequality implies both a cutoff bound and a symmetric dimension and horizon bound.",
+            "evaluation": "Use a common search rule and initial distribution. For each key a measurable passing event has probability at least one tenth and certifies a root gap at most one twentieth."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The symmetric expression can be substantially weaker."
+          }
+        },
+        {
+          "label": "Choose the family before the learner",
+          "pages": "printed 201 / PDF 213",
+          "pdf_page": 213,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=213",
+          "math": "Q_h^*=\\langle v_k,\\phi\\rangle,\\qquad n\\ge 2^{\\lfloor m/2\\rfloor}",
+          "fallback": "One separated family realizes linear optimal scores on every listed layer and enforces both exponential budget bounds for every qualifying learner.",
+          "plain": "One separated family realizes linear optimal scores on every listed layer and enforces both exponential budget bounds for every qualifying learner.",
+          "relationship": "Reindex the directions and apply the optimal backup, policy reduction and arithmetic lemmas.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite layered tree with signed adjusted means, exact successor observations and independent additive unit Gaussian noise. Queries include unreachable histories of the correct length.",
+            "assumptions": "Dimension at least 3456, horizon at least 24, rounded action count, common seed and rule, Markov outputs with common measurable root probabilities and the passing-event criterion.",
+            "parameters": "All eligible finite action types, measurable internal states and fixed budgets.",
+            "guarantee": "One separated family realizes linear optimal scores on every listed layer and enforces both exponential budget bounds for every qualifying learner.",
+            "evaluation": "Use a common search rule and initial distribution. For each key a measurable passing event has probability at least one tenth and certifies a root gap at most one twentieth."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "This is a layered repair of the source construction. The entire near-optimal event can be used when measurable."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "What changes when the horizon doubles?",
+        "intro": "Take dimension 3456. The dimension quotient is 24. Start with horizon 24.",
+        "steps": [
+          {
+            "title": "Use the first budget inequality",
+            "detail": "The cutoff reaches 24.",
+            "math": "2^{24}\\le960n",
+            "fallback": "This retains the linear factor."
+          },
+          {
+            "title": "Read the simpler consequence",
+            "detail": "The sharper of the two exponential statements gives a convenient lower bound.",
+            "math": "n\\ge2^{12}=4096",
+            "fallback": "The first inequality is stronger at this point."
+          },
+          {
+            "title": "Increase the horizon",
+            "detail": "At horizon 48 the dimension still fixes the cutoff.",
+            "math": "\\min(48,24)=24",
+            "fallback": "Both horizons give the same bound in terms of the cutoff."
+          }
+        ],
+        "takeaway": "The bound can stop increasing when the dimension caps the cutoff.",
+        "boundary": "The numerical lower bound does not give a matching algorithm or predict the exact number of queries."
+      },
+      "proof_bridge": {
+        "title": "Remove the linear factor",
+        "summary": "Assume dimension at least 3456 and horizon at least 24. Half the cutoff rounded down is then at least twelve.",
+        "steps": [
+          {
+            "title": "Bound the cost",
+            "detail": "Write the cutoff as twice an integer or twice that integer plus one.",
+            "math": "40(2k+1)\\le2^k\\quad(k\\ge12)",
+            "fallback": "Induction covers both parities."
+          },
+          {
+            "title": "Cancel a positive factor",
+            "detail": "The budget inequality pays for two powers of the half cutoff.",
+            "math": "2^{\\lfloor m/2\\rfloor}\\le n",
+            "fallback": "Use the bound on forty times the cutoff."
+          },
+          {
+            "title": "Read a symmetric consequence",
+            "detail": "Compare the integer quotients.",
+            "math": "2^{\\lfloor\\min(d,H)/288\\rfloor}\\le n",
+            "fallback": "This weaker expression displays exponential dependence on the smaller parameter."
+          }
+        ],
+        "boundary": "The proof covers the legal state layers of the repaired model. It leaves open a direct comparison with Assumption 3.9 on all state and date combinations."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Rewards and successor states",
+          "pages": "printed p. 202 / PDF p. 214",
+          "pdf_page": 214,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=214"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Policy value at the root",
+          "pages": "printed p. 204 / PDF p. 216",
+          "pdf_page": 216,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=216"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Counting queries",
+          "pages": "printed p. 205 / PDF p. 217",
+          "pdf_page": 217,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=217"
+        }
+      ]
     }
   ]
 }

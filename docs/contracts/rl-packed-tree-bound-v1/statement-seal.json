@@ -1,0 +1,46 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Appendix B, a layered repair of the exponential lower bound, printed p. 201 / PDF p. 213",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=213"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use dimension at least 3456 and horizon at least 24. The action count is the floor of the exponential of dimension over 144.",
+    "Use the common listed layers, signed adjusted means, deterministic successor and fresh unit Gaussian noise.",
+    "A shared fixed-budget search rule and seed, shared measurable root law, Markov policies and measurable tests implying the value criterion with at least one tenth probability for each key."
+  ],
+  "representation": [
+    "Choose one direction family before the learner. Use the hidden direction as the common coefficient on each legal layer.",
+    "The value comparison uses expected rewards. The query experiment samples the scalar around this expectation."
+  ],
+  "signatures": {
+    "BanditRLProof.LinearTree.packed_count": {
+      "header": "theorem packed_count :\n  ∀ (d : ℕ), 720 ≤ d →\n    20 ≤ packedCount d ∧ 2^(d/144) ≤ packedCount d ∧\n    2 * (packedCount d:ℝ) ≤ Real.exp (d * (1/6:ℝ)^2/2)",
+      "sha256": "8597a3a5a671c0326f5055132c6afaff5eee594fa1e9f5f5761cd165df3bb34d"
+    },
+    "BanditRLProof.LinearTree.absorb_factor": {
+      "header": "theorem absorb_factor (k : ℕ) (hk : 12 ≤ k) : 40*(2*k+1) ≤ 2^k",
+      "sha256": "ecdc551acfe9090b838005a436bcb0ae65fdd94ca5b317d4457ae90d7043bc4a"
+    },
+    "BanditRLProof.LinearTree.budget_scale": {
+      "header": "theorem budget_scale :\n  ∀ (d H n : ℕ), 3456 ≤ d → 24 ≤ H →\n    let m := min H (d/144)\n    2^m ≤ 40*n*m → 2^(m/2) ≤ n ∧ 2^(min d H / 288) ≤ n",
+      "sha256": "7bc0ee0966f3974f57909acf1b5326b7059f2e42d9fbdec5a21addd6a0833e85"
+    },
+    "BanditRLProof.LinearTree.packed_lower": {
+      "header": "theorem packed_lower :\n  ∀ {A : Type*} [DecidableEq A] [Fintype A] [MeasurableSpace A]\n    [MeasurableSingletonClass A] [MeasurableSpace (PathState A)]\n    [MeasurableSingletonClass (PathState A)] [Nonempty A]\n    (d H : ℕ) [MeasurableSpace (LayerQuery A H)] [MeasurableSingletonClass (LayerQuery A H)],\n    3456 ≤ d → 24 ≤ H → Fintype.card A = packedCount d →\n    ∃ v : A → Fin d → ℝ, separated (1/6) v ∧\n      (∀ (k : A) (h : ℕ) (hh : h < H) (s : PathState A), listed h (view s) →\n        let M := adjustedMDP (1/6) v k H\n        ∀ a, M.bellmanQ (M.optimalValueAt (h+1) hh) s a =\n          treeScore (1/6) v k (view s,a)) ∧\n      ∀ {X : Type*} [MeasurableSpace X]\n        (D : SearchRule A (LayerQuery A H) (PathState A) X)\n        (ν : Measure X) [IsProbabilityMeasure ν] (n : ℕ)\n        (hh : 0 < H) (π : ∀ k, X → MarkovPolicy (adjustedMDP (1/6) v k H))\n        (p : X → A → ℝ) (w : A → X → Bool) (hw : ∀ k, Measurable (w k)),\n        let s : PathState A := some ⟨[],List.nodup_nil⟩\n        (∀ a, Measurable (fun x => p x a)) →\n        (∀ k x a, p x a = ((π k x).actionKernel ⟨0,hh⟩ s).real {a}) →\n        (∀ k x, w k x = true → (π k x).valueAt 0 hh.le s ≥\n          (adjustedMDP (1/6) v k H).optimalValueAt 0 hh.le s - 1/20) →\n        (∀ k, (1:ℝ)/10 ≤ ∫ x, acceptance D nextReply (meanReply (1/6) v) k (w k) (hw k) n x ∂ν) →\n        2^(min H (d/144) / 2) ≤ n ∧ 2^(min d H / 288) ≤ n",
+      "sha256": "5020ca40818d85a8960a8c8b4965aba1166cdb242c787935e9e7b62350e8d79e"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/PackedTreeBound.lean": "fb5e910659623f6b316f7c10e6ad3c8dddbc4e67ac9770f202d1824e02cf7c92"
+  },
+  "blind_packet_sha256": "e2328403b0c82e9df9cc6f55a977a35aaeb8335c16ae7144903ff2679f82225c",
+  "packet_digests": [
+    "e2328403b0c82e9df9cc6f55a977a35aaeb8335c16ae7144903ff2679f82225c"
+  ],
+  "reviewed_statement": "def packedCount (d : ℕ) : ℕ := ⌊Real.exp ((d:ℝ) / 144)⌋₊\n\ndef countTarget : Prop :=\n  ∀ (d : ℕ), 720 ≤ d →\n    20 ≤ packedCount d ∧ 2^(d/144) ≤ packedCount d ∧\n    2 * (packedCount d:ℝ) ≤ Real.exp (d * (1/6:ℝ)^2/2)\n\ndef scaleTarget : Prop :=\n  ∀ (d H n : ℕ), 3456 ≤ d → 24 ≤ H →\n    let m := min H (d/144)\n    2^m ≤ 40*n*m → 2^(m/2) ≤ n ∧ 2^(min d H / 288) ≤ n\n\ndef lowerTarget : Prop :=\n  ∀ {A : Type*} [DecidableEq A] [Fintype A] [MeasurableSpace A]\n    [MeasurableSingletonClass A] [MeasurableSpace (PathState A)]\n    [MeasurableSingletonClass (PathState A)] [Nonempty A]\n    (d H : ℕ) [MeasurableSpace (LayerQuery A H)] [MeasurableSingletonClass (LayerQuery A H)],\n    3456 ≤ d → 24 ≤ H → Fintype.card A = packedCount d →\n    ∃ v : A → Fin d → ℝ, separated (1/6) v ∧\n      (∀ (k : A) (h : ℕ) (hh : h < H) (s : PathState A), listed h (view s) →\n        let M := adjustedMDP (1/6) v k H\n        ∀ a, M.bellmanQ (M.optimalValueAt (h+1) hh) s a =\n          treeScore (1/6) v k (view s,a)) ∧\n      ∀ {X : Type*} [MeasurableSpace X]\n        (D : SearchRule A (LayerQuery A H) (PathState A) X)\n        (ν : Measure X) [IsProbabilityMeasure ν] (n : ℕ)\n        (hh : 0 < H) (π : ∀ k, X → MarkovPolicy (adjustedMDP (1/6) v k H))\n        (p : X → A → ℝ) (w : A → X → Bool) (hw : ∀ k, Measurable (w k)),\n        let s : PathState A := some ⟨[],List.nodup_nil⟩\n        (∀ a, Measurable (fun x => p x a)) →\n        (∀ k x a, p x a = ((π k x).actionKernel ⟨0,hh⟩ s).real {a}) →\n        (∀ k x, w k x = true → (π k x).valueAt 0 hh.le s ≥\n          (adjustedMDP (1/6) v k H).optimalValueAt 0 hh.le s - 1/20) →\n        (∀ k, (1:ℝ)/10 ≤ ∫ x, acceptance D nextReply (meanReply (1/6) v) k (w k) (hw k) n x ∂ν) →\n        2^(min H (d/144) / 2) ≤ n ∧ 2^(min d H / 288) ≤ n",
+  "correspondence": "Separate layered repair of B.1. Does not establish the original mean formula, the all-state hypothesis of 3.9, a smaller action set as in 3.10, or a bound on expected stopping time."
+}

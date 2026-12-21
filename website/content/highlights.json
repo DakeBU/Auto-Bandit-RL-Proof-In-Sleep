@@ -24027,6 +24027,254 @@
         "BanditRLProof.LinearTree.tree_total",
         "BanditRLProof.LinearTree.budget_arithmetic"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.LinearTree.scan_measurable",
+      "title": "Scan measurable coordinates",
+      "chapter": "rl-tree-policy-budget",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The first strict majority with a constant fallback is measurable on every fixed finite list.",
+      "math": "g:X\\to A",
+      "intuition": "Induct on the list and split on a measurable coordinate comparison.",
+      "why": "At the empty history a near-optimal Markov policy puts at least 47/50 of its mass on the hidden action. Reading a strict majority therefore turns every accepted policy into a correct guess using the same observations.",
+      "position": "Scan measurable coordinates",
+      "proof_idea": "Induct on the list and split on a measurable coordinate comparison.",
+      "lean_notes": "The coordinates need not sum to one.",
+      "dependencies": [
+        "BanditRLProof.LinearTree.firstMajority"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.LinearTree.measurable_majority",
+      "title": "Recover a strict majority",
+      "chapter": "rl-tree-policy-budget",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The full scan is measurable and returns any action whose probability exceeds one half.",
+      "math": "p_x(k)>1/2\\Rightarrow g(x)=k",
+      "intuition": "A probability law has at most one strict majority.",
+      "why": "At the empty history a near-optimal Markov policy puts at least 47/50 of its mass on the hidden action. Reading a strict majority therefore turns every accepted policy into a correct guess using the same observations.",
+      "position": "Recover a strict majority",
+      "proof_idea": "A probability law has at most one strict majority.",
+      "lean_notes": "The probability law is required at the state where correctness is used.",
+      "dependencies": [
+        "BanditRLProof.LinearTree.scan_measurable",
+        "BanditRLProof.LinearTree.majority_unique"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.LinearTree.transfer_acceptance",
+      "title": "Reuse the observations",
+      "chapter": "rl-tree-policy-budget",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "A passing terminal event implying a correct guess has probability at most that of a correct guess.",
+      "math": "P_k(w_k=1)\\le P_k(g=k)",
+      "intuition": "Induct through the common query and update functions.",
+      "why": "At the empty history a near-optimal Markov policy puts at least 47/50 of its mass on the hidden action. Reading a strict majority therefore turns every accepted policy into a correct guess using the same observations.",
+      "position": "Reuse the observations",
+      "proof_idea": "Induct through the common query and update functions.",
+      "lean_notes": "Only the terminal output changes.",
+      "dependencies": [
+        "BanditRLProof.LinearTree.acceptance",
+        "BanditRLProof.LinearTree.report",
+        "BanditRLProof.LowerBounds.recovery_regular"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.LinearTree.policy_budget",
+      "title": "Pay for successful policies",
+      "chapter": "rl-tree-policy-budget",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "With success on every key, the call budget times forty times the cutoff must reach two to the cutoff.",
+      "math": "2^m\\le40nm",
+      "intuition": "Decode the root mass and use the identification bound.",
+      "why": "At the empty history a near-optimal Markov policy puts at least 47/50 of its mass on the hidden action. Reading a strict majority therefore turns every accepted policy into a correct guess using the same observations.",
+      "position": "Pay for successful policies",
+      "proof_idea": "Decode the root mass and use the identification bound.",
+      "lean_notes": "Policies can vary with the key after the shared root decision.",
+      "dependencies": [
+        "BanditRLProof.LinearTree.measurable_majority",
+        "BanditRLProof.LinearTree.transfer_acceptance",
+        "BanditRLProof.LinearTree.identify_root",
+        "BanditRLProof.LinearTree.tree_budget"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.LinearTree.overlap_moment",
+      "title": "Bound the sum over the cube",
+      "chapter": "rl-sign-packing",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The exponential sum over all signs is bounded by the number of words times a Gaussian moment.",
+      "math": "\\sum_v e^{tC(u,v)}\\le2^d e^{dt^2/2}",
+      "intuition": "Factor into two-term sums and bound each hyperbolic cosine.",
+      "why": "Every Boolean word gives a sign vector. Counting large correlations with an exponential moment leaves room to add one more word. Normalization then gives unit action directions at an explicit size.",
+      "position": "Bound the sum over the cube",
+      "proof_idea": "Factor into two-term sums and bound each hyperbolic cosine.",
+      "lean_notes": "Dimension zero gives one empty word.",
+      "dependencies": [
+        "BanditRLProof.LinearTree.overlap",
+        "BanditRLProof.LinearTree.signBit"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.LinearTree.extend_words",
+      "title": "Find one more word",
+      "chapter": "rl-sign-packing",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "A single word meets the absolute overlap cutoff against the entire old family.",
+      "math": "|C(u_i,v)|\\le d\\rho",
+      "intuition": "If all words failed, their contributions to the two tilted sums would exceed the moment bound.",
+      "why": "Every Boolean word gives a sign vector. Counting large correlations with an exponential moment leaves room to add one more word. Normalization then gives unit action directions at an explicit size.",
+      "position": "Find one more word",
+      "proof_idea": "If all words failed, their contributions to the two tilted sums would exceed the moment bound.",
+      "lean_notes": "The old words may include duplicates.",
+      "dependencies": [
+        "BanditRLProof.LinearTree.overlap_moment"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.LinearTree.direction_dot",
+      "title": "Compute a normalized inner product",
+      "chapter": "rl-sign-packing",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The inner product of the normalized words is the overlap divided by the dimension.",
+      "math": "\\langle v_u,v_w\\rangle=C(u,w)/d",
+      "intuition": "Combine the two square roots in each summand.",
+      "why": "Every Boolean word gives a sign vector. Counting large correlations with an exponential moment leaves room to add one more word. Normalization then gives unit action directions at an explicit size.",
+      "position": "Compute a normalized inner product",
+      "proof_idea": "Combine the two square roots in each summand.",
+      "lean_notes": "Lean uses total division even in dimension zero.",
+      "dependencies": [
+        "BanditRLProof.LinearTree.direction",
+        "BanditRLProof.LinearTree.overlap"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.LinearTree.normalized",
+      "title": "Check the self product",
+      "chapter": "rl-sign-packing",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "Every positive-dimensional normalized word has squared length one.",
+      "math": "\\langle v_u,v_u\\rangle=1",
+      "intuition": "Each sign squared contributes one.",
+      "why": "Every Boolean word gives a sign vector. Counting large correlations with an exponential moment leaves room to add one more word. Normalization then gives unit action directions at an explicit size.",
+      "position": "Check the self product",
+      "proof_idea": "Each sign squared contributes one.",
+      "lean_notes": "The dimension must be positive.",
+      "dependencies": [
+        "BanditRLProof.LinearTree.direction_dot",
+        "BanditRLProof.LinearTree.signBit"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.LinearTree.separated_words",
+      "title": "Build the direction family",
+      "chapter": "rl-sign-packing",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "There are N normalized sign directions with every distinct pair having absolute inner product at most the tolerance.",
+      "math": "2N\\le e^{d\\rho^2/2}\\Rightarrow\\exists (v_i)_{i=1}^N",
+      "intuition": "Insert a word and use symmetry for both index orders.",
+      "why": "Every Boolean word gives a sign vector. Counting large correlations with an exponential moment leaves room to add one more word. Normalization then gives unit action directions at an explicit size.",
+      "position": "Build the direction family",
+      "proof_idea": "Insert a word and use symmetry for both index orders.",
+      "lean_notes": "The sufficient size condition is nonstrict.",
+      "dependencies": [
+        "BanditRLProof.LinearTree.extend_words",
+        "BanditRLProof.LinearTree.normalized",
+        "BanditRLProof.LinearTree.direction_dot",
+        "BanditRLProof.LinearTree.separated"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.LinearTree.packed_count",
+      "title": "Keep rounding explicit",
+      "chapter": "rl-packed-tree-bound",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The rounded count is at least twenty, covers the dyadic size and satisfies the packing inequality.",
+      "math": "2^{\\lfloor d/144\\rfloor}\\le N\\le e^{d/72}/2",
+      "intuition": "Use the tangent inequality at one and monotonicity of the exponential.",
+      "why": "Choose the action directions before the learner. On every legal layer the adjusted model has an exactly linear optimal action value. Uniform policy success with a fixed query budget forces an exponential number of simulator calls.",
+      "position": "Keep rounding explicit",
+      "proof_idea": "Use the tangent inequality at one and monotonicity of the exponential.",
+      "lean_notes": "Floor is applied after exponentiation.",
+      "dependencies": [
+        "BanditRLProof.LinearTree.packedCount"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.LinearTree.absorb_factor",
+      "title": "Dominate a linear cost",
+      "chapter": "rl-packed-tree-bound",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "A power of two dominates the stated linear factor from twelve onward.",
+      "math": "40(2k+1)\\le 2^k",
+      "intuition": "Check twelve and double the bound in the induction step.",
+      "why": "Choose the action directions before the learner. On every legal layer the adjusted model has an exactly linear optimal action value. Uniform policy success with a fixed query budget forces an exponential number of simulator calls.",
+      "position": "Dominate a linear cost",
+      "proof_idea": "Check twelve and double the bound in the induction step.",
+      "lean_notes": "The odd cutoff is the larger of two consecutive cases.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.LinearTree.budget_scale",
+      "title": "Get two exponential bounds",
+      "chapter": "rl-packed-tree-bound",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The finite budget inequality implies both a cutoff bound and a symmetric dimension and horizon bound.",
+      "math": "2^{\\lfloor\\min(d,H)/288\\rfloor}\\le2^{\\lfloor m/2\\rfloor}\\le n",
+      "intuition": "Pay for the linear term using one half of the power and compare integer quotients.",
+      "why": "Choose the action directions before the learner. On every legal layer the adjusted model has an exactly linear optimal action value. Uniform policy success with a fixed query budget forces an exponential number of simulator calls.",
+      "position": "Get two exponential bounds",
+      "proof_idea": "Pay for the linear term using one half of the power and compare integer quotients.",
+      "lean_notes": "The symmetric expression can be substantially weaker.",
+      "dependencies": [
+        "BanditRLProof.LinearTree.absorb_factor"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.LinearTree.packed_lower",
+      "title": "Choose the family before the learner",
+      "chapter": "rl-packed-tree-bound",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "One separated family realizes linear optimal scores on every listed layer and enforces both exponential budget bounds for every qualifying learner.",
+      "math": "Q_h^*=\\langle v_k,\\phi\\rangle,\\qquad n\\ge 2^{\\lfloor m/2\\rfloor}",
+      "intuition": "Reindex the directions and apply the optimal backup, policy reduction and arithmetic lemmas.",
+      "why": "Choose the action directions before the learner. On every legal layer the adjusted model has an exactly linear optimal action value. Uniform policy success with a fixed query budget forces an exponential number of simulator calls.",
+      "position": "Choose the family before the learner",
+      "proof_idea": "Reindex the directions and apply the optimal backup, policy reduction and arithmetic lemmas.",
+      "lean_notes": "This is a layered repair of the source construction. The entire near-optimal event can be used when measurable.",
+      "dependencies": [
+        "BanditRLProof.LinearTree.packed_count",
+        "BanditRLProof.LinearTree.separated_words",
+        "BanditRLProof.LinearTree.optimal_scores",
+        "BanditRLProof.LinearTree.policy_budget",
+        "BanditRLProof.LinearTree.budget_scale"
+      ]
     }
   ]
 }
