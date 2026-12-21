@@ -54990,6 +54990,738 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=205"
         }
       ]
+    },
+    {
+      "slug": "rl-noise-diagonal",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section A.6.1, the order of quantifiers in (A.2) and A.16",
+        "pages": "printed p. 194 / PDF p. 206",
+        "pdf_page": 206,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=206"
+      },
+      "notation": [
+        {
+          "term": "w",
+          "meaning": "The single random point used for the entire path."
+        },
+        {
+          "term": "z",
+          "meaning": "Value of a constant function on the unique state."
+        },
+        {
+          "term": "e",
+          "meaning": "Noise equal to one at a single point."
+        },
+        {
+          "term": "r",
+          "meaning": "Cover radius 1/16."
+        }
+      ],
+      "algorithm": {
+        "title": "Put each exceptional outcome on a different function",
+        "kind": "A diagonal example",
+        "steps": [
+          {
+            "title": "Choose a center",
+            "detail": "Zero is admissible and within the radius of every function.",
+            "math": "d(f_z,0)=z\\le 1/16",
+            "fallback": "A one-point internal net suffices."
+          },
+          {
+            "title": "Define the noise",
+            "detail": "Use the same indicator at every time.",
+            "math": "e_t(f_z,w)=\\mathbf 1_{\\{w=16z\\}}",
+            "fallback": "Each fixed function hits a singleton."
+          },
+          {
+            "title": "Check a fixed pair",
+            "detail": "Outside at most two points both indicators vanish.",
+            "math": "|e_t(f_z)-e_t(f_v)|=0\\ \\text{a.s.}",
+            "fallback": "The two exceptional points can depend on z and v."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.UniformNoise.spike_null",
+        "BanditRLProof.RL.UniformNoise.diagonal_excess",
+        "BanditRLProof.RL.UniformNoise.diagonal_failure"
+      ],
+      "source_theorems": [
+        {
+          "label": "One fixed spike vanishes almost surely",
+          "pages": "printed 194 / PDF 206",
+          "pdf_page": 206,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=206",
+          "math": "\\Pr(w=16z)=0",
+          "fallback": "For a fixed function the noise equals zero almost everywhere.",
+          "plain": "For a fixed function the noise equals zero almost everywhere.",
+          "relationship": "A singleton has Lebesgue measure zero, also after restricting to the unit interval.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Draw w uniformly from the unit interval with full information at every time. Use one state, a scalar feature equal to one, regularizer one and noise bound one. Index constant functions by their value z in [0,1/16].",
+            "assumptions": "Uniform measure on the real unit interval.",
+            "parameters": "Any real function on the singleton state.",
+            "guarantee": "For a fixed function the noise equals zero almost everywhere.",
+            "evaluation": "Check all assumptions under the pairwise reading of (A.2). Evaluate the simultaneous success event at the fixed prefix of length 64 and failure budget one half."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Proof step",
+            "boundary": "The null set may depend on the function."
+          }
+        },
+        {
+          "label": "The score exceeds the radius",
+          "pages": "printed 194 / PDF 206",
+          "pdf_page": 206,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=206",
+          "math": "\\begin{gathered}\\sqrt{2\\log(2\\sqrt{65})}+1\\\\{}<64/\\sqrt{65}\\end{gathered}",
+          "fallback": "The predicted bound is strictly smaller than the norm of the all-ones score.",
+          "plain": "The predicted bound is strictly smaller than the norm of the all-ones score.",
+          "relationship": "Compare both sides with seven.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Draw w uniformly from the unit interval with full information at every time. Use one state, a scalar feature equal to one, regularizer one and noise bound one. Index constant functions by their value z in [0,1/16].",
+            "assumptions": "Unit feature and regularizer with a one-center net.",
+            "parameters": "64 observations, radius 1/16, failure budget 1/2.",
+            "guarantee": "The predicted bound is strictly smaller than the norm of the all-ones score.",
+            "evaluation": "Check all assumptions under the pairwise reading of (A.2). Evaluate the simultaneous success event at the fixed prefix of length 64 and failure budget one half."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Proof step",
+            "boundary": "This is a strict real inequality with no rounding."
+          }
+        },
+        {
+          "label": "A.16 fails under the pairwise reading",
+          "pages": "printed 194 / PDF 206",
+          "pdf_page": 206,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=206",
+          "math": "\\Pr(\\forall f,\\ \\text{success at }64)=0",
+          "fallback": "All fixed pairs obey (A.2) almost surely, yet the event that every function obeys the stated bound at time 64 has probability zero.",
+          "plain": "All fixed pairs obey (A.2) almost surely, yet the event that every function obeys the stated bound at time 64 has probability zero.",
+          "relationship": "For each outcome choose the function whose value is the outcome divided by sixteen.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Draw w uniformly from the unit interval with full information at every time. Use one state, a scalar feature equal to one, regularizer one and noise bound one. Index constant functions by their value z in [0,1/16].",
+            "assumptions": "Scalar unit features, one state, full filtration and constant functions with values in [0,1/16].",
+            "parameters": "Unit regularizer, unit noise bound and confidence one half.",
+            "guarantee": "All fixed pairs obey (A.2) almost surely, yet the event that every function obeys the stated bound at time 64 has probability zero.",
+            "evaluation": "Check all assumptions under the pairwise reading of (A.2). Evaluate the simultaneous success event at the fixed prefix of length 64 and failure budget one half."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Pairwise counterexample",
+            "boundary": "Only the pairwise interpretation is refuted. The common-event interpretation has a separate proof."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Test the outcome one half",
+        "intro": "The net center misses this outcome. A nearby function hits it at every time.",
+        "steps": [
+          {
+            "title": "Read the center",
+            "detail": "The center can only hit zero.",
+            "math": "e_t(0,1/2)=0",
+            "fallback": "Its score is zero."
+          },
+          {
+            "title": "Pick the witness",
+            "detail": "Divide this outcome by sixteen.",
+            "math": "z=1/32,\\quad 16z=1/2",
+            "fallback": "The witness is in the covered interval."
+          },
+          {
+            "title": "Add 64 observations",
+            "detail": "All 64 features and all 64 noise values now equal one.",
+            "math": "M=65,\\qquad Y=64",
+            "fallback": "The initial matrix contributes one to M."
+          }
+        ],
+        "takeaway": "This witness depends on the outcome. A uniform guarantee must include it alongside every fixed choice.",
+        "boundary": "At w equal to zero the center itself is the witness. The argument covers the entire closed unit interval."
+      },
+      "proof_bridge": {
+        "title": "Compare the two sides on every path",
+        "summary": "Use failure budget one half, radius 1/16 and one center. For any w in the interval the choice z = w/16 gives the same score.",
+        "steps": [
+          {
+            "title": "Bound the proposed radius",
+            "detail": "Use the elementary logarithm bound and the fact that the square root of 65 is at most nine.",
+            "math": "\\sqrt{2\\log(2\\sqrt{65})}+1\\le 7",
+            "fallback": "The approximation term equals one."
+          },
+          {
+            "title": "Evaluate the score norm",
+            "detail": "Use the inverse of the scalar design.",
+            "math": "64/\\sqrt{65}>7",
+            "fallback": "The witness exceeds the radius."
+          },
+          {
+            "title": "Compute the probability",
+            "detail": "Every outcome in the support has a witness.",
+            "math": "\\Pr(\\text{all functions succeed})=0",
+            "fallback": "One failed prefix rules out success at all prefixes."
+          }
+        ],
+        "boundary": "A single probability-one event for all pairs excludes this construction. For countable classes, countably many null sets suffice to recover such an event."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Extending beyond a finite net",
+          "pages": "printed p. 195 / PDF p. 207",
+          "pdf_page": 207,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=207"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Internal covers in A.12",
+          "pages": "printed p. 193 / PDF p. 205",
+          "pdf_page": 205,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=205"
+        }
+      ]
+    },
+    {
+      "slug": "rl-score-energy",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section A.6.1, contraction of the residual score in A.16",
+        "pages": "printed p. 195 / PDF p. 207",
+        "pdf_page": 207,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=207"
+      },
+      "notation": [
+        {
+          "term": "uₜ",
+          "meaning": "Scalar error on the chosen path."
+        },
+        {
+          "term": "Y",
+          "meaning": "Sum of feature vectors multiplied by their errors."
+        },
+        {
+          "term": "z",
+          "meaning": "Solution of Mz = Y."
+        },
+        {
+          "term": "aₜ",
+          "meaning": "Projection of the feature onto z."
+        }
+      ],
+      "algorithm": {
+        "title": "Project each feature onto one vector",
+        "kind": "Score energy",
+        "steps": [
+          {
+            "title": "Form the score",
+            "detail": "Use the same prefix as the design matrix.",
+            "math": "Y=\\sum_{t<n} x_t u_t",
+            "fallback": "The sum is a vector."
+          },
+          {
+            "title": "Solve once",
+            "detail": "The regularized matrix is positive definite.",
+            "math": "z=M^{-1}Y",
+            "fallback": "The squared score norm equals the dot product of z and Y."
+          },
+          {
+            "title": "Project",
+            "detail": "Pair each feature with the solution.",
+            "math": "a_t=z^\\top x_t",
+            "fallback": "The dot product of z and Y becomes the sum of the products of projections and errors."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.UniformNoise.score_energy"
+      ],
+      "source_theorems": [
+        {
+          "label": "Energy of a regularized score",
+          "pages": "printed 195 / PDF 207",
+          "pdf_page": 207,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=207",
+          "math": "\\begin{gathered}\\|Y\\|_{M^{-1}}^2\\le\\sum_{t<n}u_t^2\\\\|u_t|\\le 2r\\ \\Longrightarrow\\ \\|Y\\|_{M^{-1}}\\le 2r\\sqrt n\\end{gathered}",
+          "fallback": "The squared inverse norm is at most the sum of squared errors. Uniform error at most 2r gives norm at most 2r√n.",
+          "plain": "The squared inverse norm is at most the sum of squared errors. Uniform error at most 2r gives norm at most 2r√n.",
+          "relationship": "Use the inverse equation and add the squared differences between scalar errors and projections.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take any sequence of real feature vectors and scalar errors at a fixed outcome. Start with a real positive definite matrix V. Add the outer products of the first n features to obtain M.",
+            "assumptions": "Any positive definite initial matrix and real feature and error sequences on a fixed path.",
+            "parameters": "Any prefix and dimension, including zero. The second claim assumes a nonnegative radius.",
+            "guarantee": "The squared inverse norm is at most the sum of squared errors. Uniform error at most 2r gives norm at most 2r√n.",
+            "evaluation": "Compare the squared inverse norm of the score with the sum of squared errors, then specialize to errors bounded by twice a radius."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Proof step",
+            "boundary": "Positive definiteness of V suffices. The proof is deterministic."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Four identical scalar observations",
+        "intro": "Start from the scalar one. Take four unit features and four errors of size one half, all positive.",
+        "steps": [
+          {
+            "title": "Accumulate",
+            "detail": "The features and scores have different sums.",
+            "math": "M=5,\\qquad Y=2",
+            "fallback": "The initial design contributes one."
+          },
+          {
+            "title": "Evaluate the norm",
+            "detail": "Divide the squared score by the design.",
+            "math": "\\|Y\\|_{M^{-1}}^2=4/5",
+            "fallback": "The squared norm is smaller than one."
+          },
+          {
+            "title": "Estimate the energy",
+            "detail": "Add the squares of the four errors.",
+            "math": "4(1/2)^2=1",
+            "fallback": "The bound is valid for radius one quarter."
+          }
+        ],
+        "takeaway": "Summing the magnitudes would give two. The inverse norm costs at most one in this example.",
+        "boundary": "An empty prefix or a sequence of zero errors makes the score zero. The proof allows dimension zero."
+      },
+      "proof_bridge": {
+        "title": "Eliminate the projections",
+        "summary": "Write D for the dot product of z and Y. Two inequalities contain the same sum of squared projections.",
+        "steps": [
+          {
+            "title": "Expand the design",
+            "detail": "The contribution from V is nonnegative.",
+            "math": "\\sum_{t<n}a_t^2\\le z^\\top Mz=D",
+            "fallback": "Keep only the observed features."
+          },
+          {
+            "title": "Compare each product",
+            "detail": "Sum the elementary square inequality for projections and errors.",
+            "math": "2D\\le\\sum_{t<n}(a_t^2+u_t^2)",
+            "fallback": "Each squared difference is nonnegative."
+          },
+          {
+            "title": "Subtract and take roots",
+            "detail": "An error at most 2r in absolute value contributes at most four times r squared.",
+            "math": "\\sqrt D\\le 2r\\sqrt n",
+            "fallback": "No bound on the feature norms is needed."
+          }
+        ],
+        "boundary": "This argument gives the contraction used on p. 195 for every positive definite initial matrix. The matrix identity in the printed proof is a separate algebraic statement."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The self-normalized score in A.9",
+          "pages": "printed p. 191 / PDF p. 203",
+          "pdf_page": 203,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=203"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Noise differences in (A.2)",
+          "pages": "printed p. 194 / PDF p. 206",
+          "pdf_page": 206,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=206"
+        }
+      ]
+    },
+    {
+      "slug": "rl-conditional-proxy",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section A.6.1, conditional sub-Gaussianity in the proof of A.16",
+        "pages": "printed p. 195 / PDF p. 207",
+        "pdf_page": 207,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=207"
+      },
+      "notation": [
+        {
+          "term": "Fᵢ",
+          "meaning": "Information just before the noise is observed."
+        },
+        {
+          "term": "X",
+          "meaning": "Real noise observed at the next time."
+        },
+        {
+          "term": "H",
+          "meaning": "Positive bound on the absolute noise."
+        },
+        {
+          "term": "K",
+          "meaning": "The conditional probability kernel given the current information."
+        }
+      ],
+      "algorithm": {
+        "title": "Read the same variable under the conditional law",
+        "kind": "Conditional noise",
+        "steps": [
+          {
+            "title": "Check integrability",
+            "detail": "Boundedness on a probability space gives an integrable variable.",
+            "math": "\\mathbb E|X|\\le H",
+            "fallback": "The observation is measurable in the ambient space."
+          },
+          {
+            "title": "Transfer the mean",
+            "detail": "Use the conditional expectation as an integral under K.",
+            "math": "\\int X\\,dK_w=0",
+            "fallback": "This identity holds for almost every conditioning point."
+          },
+          {
+            "title": "Transfer the interval",
+            "detail": "The conditional probability of the original null set is zero almost surely.",
+            "math": "K_w(|X|\\le H)=1",
+            "fallback": "The ordinary bounded centered inequality now applies."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.UniformNoise.conditional_proxy"
+      ],
+      "source_theorems": [
+        {
+          "label": "Bounded centered noise given the past",
+          "pages": "printed 195 / PDF 207",
+          "pdf_page": 207,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=207",
+          "math": "\\mathbb E[e^{sX}\\mid F_i]\\le e^{s^2 H^2/2}",
+          "fallback": "For a fixed time and noise variable the conditional sub-Gaussian variance proxy is H².",
+          "plain": "For a fixed time and noise variable the conditional sub-Gaussian variance proxy is H².",
+          "relationship": "Transfer the bound and mean to the conditional kernel and use the bounded centered estimate there.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a standard Borel probability space with a filtration. A real observation at time i+1 is strongly measurable at that time, centered given time i and bounded by H almost surely.",
+            "assumptions": "Standard Borel probability, strong measurability at the next time, zero conditional mean and absolute bound H almost surely.",
+            "parameters": "Any time i and positive H.",
+            "guarantee": "For a fixed time and noise variable the conditional sub-Gaussian variance proxy is H².",
+            "evaluation": "Derive the conditional sub-Gaussian property with squared proxy H² from the interval and the conditional mean."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Proof step",
+            "boundary": "The standard Borel assumption is used in the conditional kernel construction."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two equally likely signs",
+        "intro": "Let the next observation equal either two or minus two with equal probability given the past.",
+        "steps": [
+          {
+            "title": "Check the mean",
+            "detail": "The two weighted outcomes cancel.",
+            "math": "\\tfrac12(2)+\\tfrac12(-2)=0",
+            "fallback": "The noise is centered conditionally."
+          },
+          {
+            "title": "Measure the interval",
+            "detail": "Use the smallest symmetric interval containing both signs.",
+            "math": "2-(-2)=4",
+            "fallback": "Its length is twice the noise bound."
+          },
+          {
+            "title": "Compute the proxy",
+            "detail": "Divide the squared width by four.",
+            "math": "4^2/4=4",
+            "fallback": "The variance proxy is four."
+          }
+        ],
+        "takeaway": "The tail bound uses the scale two. The formal exponential moment property stores its square.",
+        "boundary": "The zero observation also satisfies the estimate for every positive H. Symmetry of the distribution is unnecessary."
+      },
+      "proof_bridge": {
+        "title": "From an interval to a conditional moment",
+        "summary": "The library already gives the ordinary bounded centered inequality. Apply it to the distribution of X inside each conditional law.",
+        "steps": [
+          {
+            "title": "Square the half-width",
+            "detail": "Use the interval from minus H to H.",
+            "math": "(H-(-H))^2/4=H^2",
+            "fallback": "The coefficient is exact."
+          },
+          {
+            "title": "Apply the ordinary bound",
+            "detail": "Under the conditional law the shifted variable equals X since its mean is zero.",
+            "math": "\\int e^{sX}dK_w\\le e^{s^2H^2/2}",
+            "fallback": "The tilt s is real."
+          },
+          {
+            "title": "Use the conditional interface",
+            "detail": "The distribution is the pushforward of K by X.",
+            "math": "\\mathbb E[e^{sX}\\mid F_i]\\le e^{s^2H^2/2}",
+            "fallback": "The noise is conditionally sub-Gaussian."
+          }
+        ],
+        "boundary": "The conditional estimate holds for each fixed noise variable. A common event over the entire function class requires an additional argument."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Bounded noise and conditional centering",
+          "pages": "printed p. 194 / PDF p. 206",
+          "pdf_page": 206,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=206"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Predictable features in A.9",
+          "pages": "printed p. 191 / PDF p. 203",
+          "pdf_page": 203,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=203"
+        }
+      ]
+    },
+    {
+      "slug": "rl-uniform-net",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section A.6.1, Lemma A.16 with a common event in (A.2)",
+        "pages": "printed p. 194 / PDF p. 206",
+        "pdf_page": 206,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=206"
+      },
+      "notation": [
+        {
+          "term": "N",
+          "meaning": "Nonempty finite internal net of radius r, with size m."
+        },
+        {
+          "term": "Mₙ",
+          "meaning": "Design matrix V plus the feature outer products before n, with V = λI."
+        },
+        {
+          "term": "Yₙ(f)",
+          "meaning": "Sum of each feature times the noise of f before n."
+        },
+        {
+          "term": "Dₙ",
+          "meaning": "Ratio of the square roots of the determinants of Mₙ and V."
+        }
+      ],
+      "algorithm": {
+        "title": "Construct the success event",
+        "kind": "Uniform net",
+        "steps": [
+          {
+            "title": "Assign each center a budget",
+            "detail": "Apply the predictable self-normalized bound at every prefix for that center.",
+            "math": "q=\\delta/m",
+            "fallback": "The net is finite and nonempty."
+          },
+          {
+            "title": "Combine the centers",
+            "detail": "Remove the union of their failure events and a measurable null set covering the exceptions to the simultaneous comparison.",
+            "math": "\\Pr(E)\\ge 1-mq=1-\\delta",
+            "fallback": "The event E is measurable."
+          },
+          {
+            "title": "Extend at each outcome",
+            "detail": "Choose a net center g for f and use the common comparison at all times.",
+            "math": "|e_t(f)-e_t(g)|\\le 2r",
+            "fallback": "The choice uses the uniform distance."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.UniformNoise.one_path",
+        "BanditRLProof.RL.UniformNoise.finite_intersection",
+        "BanditRLProof.RL.UniformNoise.path_extension",
+        "BanditRLProof.RL.UniformNoise.simultaneous"
+      ],
+      "source_theorems": [
+        {
+          "label": "One center at every prefix",
+          "pages": "printed 195 / PDF 207",
+          "pdf_page": 207,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=207",
+          "math": "\\|Y_n\\|_{M_n^{-1}}\\le H\\sqrt{2\\log(D_n/q)}",
+          "fallback": "A measurable event controls every prefix of one fixed noise sequence with failure probability at most q.",
+          "plain": "A measurable event controls every prefix of one fixed noise sequence with failure probability at most q.",
+          "relationship": "Transfer conditional centering and boundedness to the proxy and use the predictable version of A.9.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a standard Borel probability space and dimension d greater than zero. The feature at t is known then. For each fixed function the noise is observed at t+1, conditionally centered at t and bounded by H almost surely. The class has the uniform metric.",
+            "assumptions": "Predictable features and bounded, centered next-step noise on a standard Borel probability space.",
+            "parameters": "Positive d and H, with q between zero and one.",
+            "guarantee": "A measurable event controls every prefix of one fixed noise sequence with failure probability at most q.",
+            "evaluation": "Find one measurable event of probability at least 1−δ on which the regularized score bound holds simultaneously at all times for all functions."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Proof step",
+            "boundary": "The event is obtained by countably many measurable inequalities. Any positive definite initial matrix is allowed."
+          }
+        },
+        {
+          "label": "One measurable event for the net",
+          "pages": "printed 195 / PDF 207",
+          "pdf_page": 207,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=207",
+          "math": "\\Pr(E)\\ge 1-\\delta",
+          "fallback": "All finite center events and an almost sure property hold throughout a measurable event of probability at least 1−δ.",
+          "plain": "All finite center events and an almost sure property hold throughout a measurable event of probability at least 1−δ.",
+          "relationship": "Remove a measurable null superset of the exceptional outcomes along with all center failures.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a standard Borel probability space and dimension d greater than zero. The feature at t is known then. For each fixed function the noise is observed at t+1, conditionally centered at t and bounded by H almost surely. The class has the uniform metric.",
+            "assumptions": "Nonempty finite index set, measurable events and an almost sure property.",
+            "parameters": "Positive δ and failure probability at most δ divided by the number of indices for each event.",
+            "guarantee": "All finite center events and an almost sure property hold throughout a measurable event of probability at least 1−δ.",
+            "evaluation": "Find one measurable event of probability at least 1−δ on which the regularized score bound holds simultaneously at all times for all functions."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Proof step",
+            "boundary": "The almost sure property need not itself define a measurable event."
+          }
+        },
+        {
+          "label": "From the center to a nearby score",
+          "pages": "printed 195 / PDF 207",
+          "pdf_page": 207,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=207",
+          "math": "\\|Y_n(f)\\|_{M_n^{-1}}\\le b+2r\\sqrt n",
+          "fallback": "On a path where the center bound is b and all noise differences are at most 2r, the target score has norm at most b+2r√n.",
+          "plain": "On a path where the center bound is b and all noise differences are at most 2r, the target score has norm at most b+2r√n.",
+          "relationship": "Split the score into the center and the residual. Apply the triangle inequality.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a standard Borel probability space and dimension d greater than zero. The feature at t is known then. For each fixed function the noise is observed at t+1, conditionally centered at t and bounded by H almost surely. The class has the uniform metric.",
+            "assumptions": "Positive definite initial matrix and a path satisfying both the center bound and the noise comparison.",
+            "parameters": "Any nonnegative radius and any prefix.",
+            "guarantee": "On a path where the center bound is b and all noise differences are at most 2r, the target score has norm at most b+2r√n.",
+            "evaluation": "Find one measurable event of probability at least 1−δ on which the regularized score bound holds simultaneously at all times for all functions."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Proof step",
+            "boundary": "The comparison and bound are both evaluated at the same outcome."
+          }
+        },
+        {
+          "label": "A.16 with a common event in (A.2)",
+          "pages": "printed 195 / PDF 207",
+          "pdf_page": 207,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=207",
+          "math": "\\begin{gathered}\\|Y_n(f)\\|_{M_n^{-1}}\\\\{}\\le H\\sqrt{2\\log(D_n m/\\delta)}+2r\\sqrt n\\end{gathered}",
+          "fallback": "One measurable event of probability at least 1−δ controls all functions and every prefix with the stated determinant term and additive 2r√n.",
+          "plain": "One measurable event of probability at least 1−δ controls all functions and every prefix with the stated determinant term and additive 2r√n.",
+          "relationship": "Intersect the finite center events and the common comparison event before applying the pathwise extension.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a standard Borel probability space and dimension d greater than zero. The feature at t is known then. For each fixed function the noise is observed at t+1, conditionally centered at t and bounded by H almost surely. The class has the uniform metric.",
+            "assumptions": "Finite nonempty internal net. Almost surely for all functions f and g and all times, the noise difference is bounded by twice their uniform distance. Each noise has the stated centering, timing and absolute bound.",
+            "parameters": "Positive λ, H and dimension, 0 < δ < 1 and 0 < r ≤ 1.",
+            "guarantee": "One measurable event of probability at least 1−δ controls all functions and every prefix with the stated determinant term and additive 2r√n.",
+            "evaluation": "Find one measurable event of probability at least 1−δ on which the regularized score bound holds simultaneously at all times for all functions."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Common-event repair",
+            "boundary": "This repaired statement requires a simultaneous probability-one comparison. Feature lengths and function value bounds are unnecessary once the noise hypotheses hold."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A budget shared by five centers",
+        "intro": "Take a failure budget of one twentieth, a cover radius of one eighth and a prefix of length sixteen.",
+        "steps": [
+          {
+            "title": "Allocate",
+            "detail": "Give each center an equal share.",
+            "math": "q=1/(20\\cdot5)=1/100",
+            "fallback": "The probability bound is uniform in time."
+          },
+          {
+            "title": "Add the risks",
+            "detail": "The simultaneous comparison fails only on a null set.",
+            "math": "5q=1/20",
+            "fallback": "All centers succeed with probability at least nineteen twentieths."
+          },
+          {
+            "title": "Pay for the approximation",
+            "detail": "The difference between the two scores has bounded inverse norm.",
+            "math": "2(1/8)\\sqrt{16}=1",
+            "fallback": "Add one to the center radius at this prefix."
+          }
+        ],
+        "takeaway": "The cardinality enters through the confidence budget. The distance to the center adds a separate term.",
+        "boundary": "At the empty prefix all scores vanish. A singleton net uses the whole failure budget for its unique center."
+      },
+      "proof_bridge": {
+        "title": "Pass to the class on the same event",
+        "summary": "Use D for the determinant ratio at the current prefix and b for the common radius of the centers. All norms below use the current inverse design.",
+        "steps": [
+          {
+            "title": "Substitute the budget",
+            "detail": "The one-center estimate holds on the intersection.",
+            "math": "b=H\\sqrt{2\\log(Dm/\\delta)}",
+            "fallback": "The determinant factor depends on the observed features."
+          },
+          {
+            "title": "Control the difference",
+            "detail": "The energy estimate bounds the score of the residual noise.",
+            "math": "\\|Y_n(f)-Y_n(g)\\|\\le 2r\\sqrt n",
+            "fallback": "The paired bound must be available for this f and g at the chosen outcome."
+          },
+          {
+            "title": "Add both bounds",
+            "detail": "Apply the matrix norm triangle inequality.",
+            "math": "\\|Y_n(f)\\|\\le b+2r\\sqrt n",
+            "fallback": "All functions and all prefixes use the event already constructed."
+          }
+        ],
+        "boundary": "The proof assumes the simultaneous version of (A.2). Its output is a measurable event implying the desired inequalities, so measurability of an uncountable intersection is unnecessary. The discrete topology covers arbitrary bounded functions."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The uniform radius and proof of A.16",
+          "pages": "printed p. 195 / PDF p. 207",
+          "pdf_page": 207,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=207"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The fixed-sequence estimate in A.9",
+          "pages": "printed p. 191 / PDF p. 203",
+          "pdf_page": 203,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=203"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Internal nets in A.12",
+          "pages": "printed p. 193 / PDF p. 205",
+          "pdf_page": 205,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=205"
+        }
+      ]
     }
   ]
 }

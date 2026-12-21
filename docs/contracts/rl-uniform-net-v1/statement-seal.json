@@ -1,0 +1,48 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section A.6.1, Lemma A.16 with a common event in (A.2), printed p. 194 / PDF p. 206",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=206"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use a standard Borel probability space and dimension d greater than zero. The feature at t is known then. For each fixed function the noise is observed at t+1, conditionally centered at t and bounded by H almost surely. The class has the uniform metric.",
+    "Predictable features and bounded, centered next-step noise on a standard Borel probability space.",
+    "Nonempty finite index set, measurable events and an almost sure property.",
+    "Positive definite initial matrix and a path satisfying both the center bound and the noise comparison.",
+    "Finite nonempty internal net. Almost surely for all functions f and g and all times, the noise difference is bounded by twice their uniform distance. Each noise has the stated centering, timing and absolute bound."
+  ],
+  "representation": [
+    "The proof assumes the simultaneous version of (A.2). Its output is a measurable event implying the desired inequalities, so measurability of an uncountable intersection is unnecessary. The discrete topology covers arbitrary bounded functions.",
+    "Require a single probability-one event for every pair and time. Positive dimension and noise scale, a standard Borel probability space and a nonempty finite net are explicit. The assumption on noise replaces any need for bounds on features or function values. Use bounded continuous functions in the uniform metric, with the discrete topology for arbitrary states."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.UniformNoise.one_path": {
+      "header": "theorem one_path {Ω : Type*} [m : MeasurableSpace Ω] [StandardBorelSpace Ω]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] {d : ℕ} (hd : 0 < d) (F : Filtration ℕ m)\n    (V : Matrix (Fin d) (Fin d) ℝ) (hV : V.PosDef)\n    (x : ℕ → Ω → Fin d → ℝ) (e : ℕ → Ω → ℝ)\n    (H p : ℝ) (hH : 0 < H) (hp : 0 < p) (hp' : p < 1)\n    (hx : ∀ t j, StronglyMeasurable[F t] (fun w => x t w j))\n    (he : ∀ t, StronglyMeasurable[F (t+1)] (e t) ∧\n      (μ[e t | F t] =ᵐ[μ] 0) ∧ ∀ᵐ w ∂μ, |e t w| ≤ H) :\n    ∃ E : Set Ω, MeasurableSet E ∧ μ Eᶜ ≤ ENNReal.ofReal p ∧\n      ∀ w ∈ E, ∀ n : ℕ,\n        let M := V + finiteHorizonFeatureGram x n w\n        let y := finiteHorizonNoiseScore x e n w\n        matrixNorm M⁻¹ y ≤ H * Real.sqrt (2 * Real.log\n          (Real.sqrt M.det / Real.sqrt V.det / p))",
+      "sha256": "941c1cf77d082dd78a15f30d9efafa71f2d0cbeb546c5969a757581fdbfb327f"
+    },
+    "BanditRLProof.RL.UniformNoise.finite_intersection": {
+      "header": "theorem finite_intersection {Ω ι : Type*} [MeasurableSpace Ω] [Fintype ι] [Nonempty ι]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] (p : ℝ) (hp : 0 < p) (E : ι → Set Ω)\n    (hm : ∀ i, MeasurableSet (E i))\n    (hb : ∀ i, μ (E i)ᶜ ≤ ENNReal.ofReal (p / Fintype.card ι))\n    (P : Ω → Prop) (hP : ∀ᵐ w ∂μ, P w) :\n    ∃ A : Set Ω, MeasurableSet A ∧ ENNReal.ofReal (1-p) ≤ μ A ∧\n      ∀ w ∈ A, P w ∧ ∀ i, w ∈ E i",
+      "sha256": "1150764ab7b0af9695a1185132ffaf05f5ac4c5fe2226f278b5f310be1980170"
+    },
+    "BanditRLProof.RL.UniformNoise.path_extension": {
+      "header": "theorem path_extension {Ω : Type*} {d : ℕ}\n    (V : Matrix (Fin d) (Fin d) ℝ) (hV : V.PosDef)\n    (x : ℕ → Ω → Fin d → ℝ) (e g : ℕ → Ω → ℝ) (w : Ω) (n : ℕ)\n    (b r : ℝ) (hr : 0 ≤ r) (he : ∀ i, |e i w - g i w| ≤ 2*r)\n    (hg : matrixNorm (V + finiteHorizonFeatureGram x n w)⁻¹\n      (finiteHorizonNoiseScore x g n w) ≤ b) :\n    matrixNorm (V + finiteHorizonFeatureGram x n w)⁻¹\n      (finiteHorizonNoiseScore x e n w) ≤ b + 2 * r * Real.sqrt n",
+      "sha256": "f8c5b265e296d634474055dd71dbc9764adb065c6d505c743ec0682ab4dd71e5"
+    },
+    "BanditRLProof.RL.UniformNoise.simultaneous": {
+      "header": "theorem simultaneous :\n  ∀ {Ω S : Type*} [m : MeasurableSpace Ω] [StandardBorelSpace Ω] [TopologicalSpace S]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] {d : ℕ} (F : Filtration ℕ m)\n    (x : ℕ → Ω → Fin d → ℝ) (C : Set (BoundedContinuousFunction S ℝ))\n    (N : Finset (BoundedContinuousFunction S ℝ)) (e : BoundedContinuousFunction S ℝ → ℕ → Ω → ℝ)\n    (l H p : ℝ) (r : ℝ≥0),\n    0 < d → 0 < l → 0 < H → 0 < p → p < 1 → 0 < r → r ≤ 1 →\n    N.Nonempty → (N : Set _) ⊆ C → IsCover r C (N : Set _) →\n    (∀ t j, StronglyMeasurable[F t] (fun w => x t w j)) →\n    (∀ f ∈ C, ∀ t, StronglyMeasurable[F (t+1)] (e f t) ∧\n      (μ[e f t | F t] =ᵐ[μ] 0) ∧ ∀ᵐ w ∂μ, |e f t w| ≤ H) →\n    (∀ᵐ w ∂μ, ∀ f ∈ C, ∀ g ∈ C, ∀ t, |e f t w - e g t w| ≤ 2 * dist f g) →\n    ∃ E : Set Ω, MeasurableSet E ∧ ENNReal.ofReal (1-p) ≤ μ E ∧\n    ∀ w ∈ E, ∀ n : ℕ, ∀ f ∈ C,\n      let V := Matrix.scalar (Fin d) l\n      let M := V + finiteHorizonFeatureGram x n w\n      let y := finiteHorizonNoiseScore x (e f) n w\n      matrixNorm M⁻¹ y ≤ H * Real.sqrt (2 * Real.log\n        (Real.sqrt M.det / Real.sqrt V.det * N.card / p)) + 2 * (r : ℝ) * Real.sqrt n",
+      "sha256": "451743833bc533f7b93e7bc1e209750b74326ad6a5a66f281f840adb0394eff8"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/UniformNet.lean": "7c75313a5da5c21429b76f0d097a9c131bbd0a33a24311e44d789cfca377b81e"
+  },
+  "blind_packet_sha256": "11ef5cc375a10645986f7fae5b2b5068c22a968221c5e45aa292acd9a0a16bbc",
+  "packet_digests": [
+    "11ef5cc375a10645986f7fae5b2b5068c22a968221c5e45aa292acd9a0a16bbc"
+  ],
+  "reviewed_statement": "def simultaneousTarget : Prop :=\n  ∀ {Ω S : Type*} [m : MeasurableSpace Ω] [StandardBorelSpace Ω] [TopologicalSpace S]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] {d : ℕ} (F : Filtration ℕ m)\n    (x : ℕ → Ω → Fin d → ℝ) (C : Set (BoundedContinuousFunction S ℝ))\n    (N : Finset (BoundedContinuousFunction S ℝ)) (e : BoundedContinuousFunction S ℝ → ℕ → Ω → ℝ)\n    (l H p : ℝ) (r : ℝ≥0),\n    0 < d → 0 < l → 0 < H → 0 < p → p < 1 → 0 < r → r ≤ 1 →\n    N.Nonempty → (N : Set _) ⊆ C → IsCover r C (N : Set _) →\n    (∀ t j, StronglyMeasurable[F t] (fun w => x t w j)) →\n    (∀ f ∈ C, ∀ t, StronglyMeasurable[F (t+1)] (e f t) ∧\n      (μ[e f t | F t] =ᵐ[μ] 0) ∧ ∀ᵐ w ∂μ, |e f t w| ≤ H) →\n    (∀ᵐ w ∂μ, ∀ f ∈ C, ∀ g ∈ C, ∀ t, |e f t w - e g t w| ≤ 2 * dist f g) →\n    ∃ E : Set Ω, MeasurableSet E ∧ ENNReal.ofReal (1-p) ≤ μ E ∧\n    ∀ w ∈ E, ∀ n : ℕ, ∀ f ∈ C,\n      let V := Matrix.scalar (Fin d) l\n      let M := V + finiteHorizonFeatureGram x n w\n      let y := finiteHorizonNoiseScore x (e f) n w\n      matrixNorm M⁻¹ y ≤ H * Real.sqrt (2 * Real.log\n        (Real.sqrt M.det / Real.sqrt V.det * N.card / p)) + 2 * (r : ℝ) * Real.sqrt n",
+  "correspondence": "Common-event version of A.16. The original pairwise reading has a separate counterexample. Arbitrary bounded functions are included with discrete states."
+}

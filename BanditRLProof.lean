@@ -1005,3 +1005,7 @@ import BanditRLProof.RL.SymmetricDimension
 import BanditRLProof.RL.InverseGeometry
 import BanditRLProof.RL.ScorePerturbation
 import BanditRLProof.RL.OptimisticCover
+import BanditRLProof.RL.NoiseDiagonal
+import BanditRLProof.RL.ScoreEnergy
+import BanditRLProof.RL.ConditionalProxy
+import BanditRLProof.RL.UniformNet

@@ -30316,6 +30316,177 @@
         "BanditRLProof.RL.Covering.parameter_log",
         "BanditRLProof.RL.Covering.product_cover"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.UniformNoise.spike_null",
+      "title": "One fixed spike vanishes almost surely",
+      "chapter": "rl-noise-diagonal",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "For a fixed function the noise equals zero almost everywhere.",
+      "math": "\\Pr(w=16z)=0",
+      "intuition": "A singleton has Lebesgue measure zero, also after restricting to the unit interval.",
+      "why": "A fixed function can have zero noise almost surely while every outcome has a function whose noise is always one. Even a single center can cover this whole class. The example separates two readings of the almost sure condition in (A.2).",
+      "position": "One fixed spike vanishes almost surely",
+      "proof_idea": "A singleton has Lebesgue measure zero, also after restricting to the unit interval.",
+      "lean_notes": "The null set may depend on the function.",
+      "dependencies": [
+        "BanditRLProof.RL.UniformNoise.spike"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.UniformNoise.diagonal_excess",
+      "title": "The score exceeds the radius",
+      "chapter": "rl-noise-diagonal",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The predicted bound is strictly smaller than the norm of the all-ones score.",
+      "math": "\\begin{gathered}\\sqrt{2\\log(2\\sqrt{65})}+1\\\\{}<64/\\sqrt{65}\\end{gathered}",
+      "intuition": "Compare both sides with seven.",
+      "why": "A fixed function can have zero noise almost surely while every outcome has a function whose noise is always one. Even a single center can cover this whole class. The example separates two readings of the almost sure condition in (A.2).",
+      "position": "The score exceeds the radius",
+      "proof_idea": "Compare both sides with seven.",
+      "lean_notes": "This is a strict real inequality with no rounding.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.UniformNoise.diagonal_failure",
+      "title": "A.16 fails under the pairwise reading",
+      "chapter": "rl-noise-diagonal",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "All fixed pairs obey (A.2) almost surely, yet the event that every function obeys the stated bound at time 64 has probability zero.",
+      "math": "\\Pr(\\forall f,\\ \\text{success at }64)=0",
+      "intuition": "For each outcome choose the function whose value is the outcome divided by sixteen.",
+      "why": "A fixed function can have zero noise almost surely while every outcome has a function whose noise is always one. Even a single center can cover this whole class. The example separates two readings of the almost sure condition in (A.2).",
+      "position": "A.16 fails under the pairwise reading",
+      "proof_idea": "For each outcome choose the function whose value is the outcome divided by sixteen.",
+      "lean_notes": "Only the pairwise interpretation is refuted. The common-event interpretation has a separate proof.",
+      "dependencies": [
+        "BanditRLProof.RL.UniformNoise.spike_null",
+        "BanditRLProof.RL.UniformNoise.diagonal_excess",
+        "BanditRLProof.RL.Covering.internal_cover"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.UniformNoise.score_energy",
+      "title": "Energy of a regularized score",
+      "chapter": "rl-score-energy",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The squared inverse norm is at most the sum of squared errors. Uniform error at most 2r gives norm at most 2r√n.",
+      "math": "\\begin{gathered}\\|Y\\|_{M^{-1}}^2\\le\\sum_{t<n}u_t^2\\\\|u_t|\\le 2r\\ \\Longrightarrow\\ \\|Y\\|_{M^{-1}}\\le 2r\\sqrt n\\end{gathered}",
+      "intuition": "Use the inverse equation and add the squared differences between scalar errors and projections.",
+      "why": "A regularized design matrix contains the same features that form the score. Solving one linear equation turns this shared structure into a bound by the sum of squared scalar errors. The estimate holds on every path.",
+      "position": "Energy of a regularized score",
+      "proof_idea": "Use the inverse equation and add the squared differences between scalar errors and projections.",
+      "lean_notes": "Positive definiteness of V suffices. The proof is deterministic.",
+      "dependencies": [
+        "BanditRLProof.OFUL.posDef_mulVec_nonsingInv_mulVec",
+        "BanditRLProof.OFUL.prefixFeatureGram_quadraticForm_eq_sum_sq",
+        "BanditRLProof.OFUL.inner_finiteHorizonNoiseScore_eq_sum_projection_mul_noise",
+        "BanditRLProof.OFUL.matrixNorm_sq"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.UniformNoise.conditional_proxy",
+      "title": "Bounded centered noise given the past",
+      "chapter": "rl-conditional-proxy",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "For a fixed time and noise variable the conditional sub-Gaussian variance proxy is H².",
+      "math": "\\mathbb E[e^{sX}\\mid F_i]\\le e^{s^2 H^2/2}",
+      "intuition": "Transfer the bound and mean to the conditional kernel and use the bounded centered estimate there.",
+      "why": "A bounded noise variable with conditional mean zero has a conditional exponential moment bound. On a standard Borel probability space we can apply the bounded centered inequality inside almost every conditional law.",
+      "position": "Bounded centered noise given the past",
+      "proof_idea": "Transfer the bound and mean to the conditional kernel and use the bounded centered estimate there.",
+      "lean_notes": "The standard Borel assumption is used in the conditional kernel construction.",
+      "dependencies": [
+        "BanditRLProof.Concentration.boundedCentered_hasSubgaussianMGF_of_mem_Icc_integral_eq",
+        "BanditRLProof.ConditionalExpectationReward.hasCondSubgaussianMGF_of_condExpKernel_map_eq",
+        "BanditRLProof.OFUL.constantSquaredVarianceProxy"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.UniformNoise.one_path",
+      "title": "One center at every prefix",
+      "chapter": "rl-uniform-net",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A measurable event controls every prefix of one fixed noise sequence with failure probability at most q.",
+      "math": "\\|Y_n\\|_{M_n^{-1}}\\le H\\sqrt{2\\log(D_n/q)}",
+      "intuition": "Transfer conditional centering and boundedness to the proxy and use the predictable version of A.9.",
+      "why": "Allocate the failure budget across the centers of a finite net. On one event where every noise comparison holds at every time, the deterministic error estimate extends those bounds to all functions. This common event is essential for the argument.",
+      "position": "One center at every prefix",
+      "proof_idea": "Transfer conditional centering and boundedness to the proxy and use the predictable version of A.9.",
+      "lean_notes": "The event is obtained by countably many measurable inequalities. Any positive definite initial matrix is allowed.",
+      "dependencies": [
+        "BanditRLProof.RL.UniformNoise.conditional_proxy",
+        "BanditRLProof.RL.SelfNormalized.uniform",
+        "BanditRLProof.OFUL.measurable_finiteHorizonFeatureGram_apply"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.UniformNoise.finite_intersection",
+      "title": "One measurable event for the net",
+      "chapter": "rl-uniform-net",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "All finite center events and an almost sure property hold throughout a measurable event of probability at least 1−δ.",
+      "math": "\\Pr(E)\\ge 1-\\delta",
+      "intuition": "Remove a measurable null superset of the exceptional outcomes along with all center failures.",
+      "why": "Allocate the failure budget across the centers of a finite net. On one event where every noise comparison holds at every time, the deterministic error estimate extends those bounds to all functions. This common event is essential for the argument.",
+      "position": "One measurable event for the net",
+      "proof_idea": "Remove a measurable null superset of the exceptional outcomes along with all center failures.",
+      "lean_notes": "The almost sure property need not itself define a measurable event.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.UniformNoise.path_extension",
+      "title": "From the center to a nearby score",
+      "chapter": "rl-uniform-net",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "On a path where the center bound is b and all noise differences are at most 2r, the target score has norm at most b+2r√n.",
+      "math": "\\|Y_n(f)\\|_{M_n^{-1}}\\le b+2r\\sqrt n",
+      "intuition": "Split the score into the center and the residual. Apply the triangle inequality.",
+      "why": "Allocate the failure budget across the centers of a finite net. On one event where every noise comparison holds at every time, the deterministic error estimate extends those bounds to all functions. This common event is essential for the argument.",
+      "position": "From the center to a nearby score",
+      "proof_idea": "Split the score into the center and the residual. Apply the triangle inequality.",
+      "lean_notes": "The comparison and bound are both evaluated at the same outcome.",
+      "dependencies": [
+        "BanditRLProof.RL.UniformNoise.score_energy",
+        "BanditRLProof.OFUL.matrixNorm_add_le"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.UniformNoise.simultaneous",
+      "title": "A.16 with a common event in (A.2)",
+      "chapter": "rl-uniform-net",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "One measurable event of probability at least 1−δ controls all functions and every prefix with the stated determinant term and additive 2r√n.",
+      "math": "\\begin{gathered}\\|Y_n(f)\\|_{M_n^{-1}}\\\\{}\\le H\\sqrt{2\\log(D_n m/\\delta)}+2r\\sqrt n\\end{gathered}",
+      "intuition": "Intersect the finite center events and the common comparison event before applying the pathwise extension.",
+      "why": "Allocate the failure budget across the centers of a finite net. On one event where every noise comparison holds at every time, the deterministic error estimate extends those bounds to all functions. This common event is essential for the argument.",
+      "position": "A.16 with a common event in (A.2)",
+      "proof_idea": "Intersect the finite center events and the common comparison event before applying the pathwise extension.",
+      "lean_notes": "This repaired statement requires a simultaneous probability-one comparison. Feature lengths and function value bounds are unnecessary once the noise hypotheses hold.",
+      "dependencies": [
+        "BanditRLProof.RL.UniformNoise.one_path",
+        "BanditRLProof.RL.UniformNoise.finite_intersection",
+        "BanditRLProof.RL.UniformNoise.path_extension",
+        "BanditRLProof.RL.Covering.internal_cover"
+      ]
     }
   ]
 }

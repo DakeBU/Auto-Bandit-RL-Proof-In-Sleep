@@ -392,3 +392,7 @@ import Tests.SymmetricDimension
 import Tests.InverseGeometry
 import Tests.ScorePerturbation
 import Tests.OptimisticCover
+import Tests.NoiseDiagonal
+import Tests.ScoreEnergy
+import Tests.ConditionalProxy
+import Tests.UniformNet
