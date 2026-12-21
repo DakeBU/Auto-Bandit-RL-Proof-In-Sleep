@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 7.7, a conditional correction to the substitution on printed page 117, printed p. 117 / PDF p. 129",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=129"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Integer number of groups at least two and positive feature bound.",
+    "Assume the preceding regret estimate and the two comparisons of squared norms for the scalar substitution."
+  ],
+  "representation": [
+    "Use the square root of the exponent in the new parameter.",
+    "Replace the squared comparator and feature sizes by real variables V and M. B is the comparator size with outer exponent one."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.GroupNorm.exponent_large": {
+      "header": "theorem exponent_large {n : ℕ} (hn : 3 ≤ n) : 1 < Real.log n",
+      "sha256": "c01ed6091a8f988833138d1fd75b24eb01c46a878f009f484973aa1e02514615"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.factor_value": {
+      "header": "theorem factor_value (n : ℕ) (hn : 2 ≤ n) :\n    Real.sqrt (groupExponent n) * (n:ℝ) ^ (1 / groupExponent n) = groupCoefficient n",
+      "sha256": "ee29d61a5a5bc34988fa75b88a98ca4b42ae08f919601ec58d44efb9517c9b3c"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.balanced_identity": {
+      "header": "theorem balanced_identity :\n  ∀ (n : ℕ) (L : ℝ), 2 ≤ n → 0 < L →\n    let q := groupExponent n\n    let α := balancedScale n L\n    0 < α ∧ α = L * groupCoefficient n ∧\n      q * (L^2 * ((n:ℝ) ^ (1/q))^2) / α = α",
+      "sha256": "91bbbe0ff5e2d1a00b978a31d49e2a9a8bd3329a0d3e93c5813f4713cabda795"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.corrected_tuning": {
+      "header": "theorem corrected_tuning :\n  ∀ (n T : ℕ) (L V B M R : ℝ), 2 ≤ n → 0 < L →\n    let q := groupExponent n\n    let α := balancedScale n L\n    V ≤ B^2 → M ≤ L^2 * ((n:ℝ) ^ (1/q))^2 →\n    R ≤ α * Real.sqrt T / 2 * V + q * Real.sqrt T / α * M →\n      R ≤ L * groupCoefficient n * (B^2 / 2 + 1) * Real.sqrt T",
+      "sha256": "3d5ad598ecc0822398f7f92cde82f961f87d831479bfb62de9e16b24fa7029f6"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineBalancedScale.lean": "236d62f153906c488c84aa30d723ae1e14395fe79c3eeb91b26a6bd557e77da9"
+  },
+  "blind_packet_sha256": "65593cf044cb88390db7dfe9295335c3c113ddf2916a60db0474b37f7dec1769",
+  "packet_digests": [
+    "65593cf044cb88390db7dfe9295335c3c113ddf2916a60db0474b37f7dec1769"
+  ],
+  "reviewed_statement": "def groupExponent (n : ℕ) := max (2 * Real.log n) 2\n\ndef groupCoefficient (n : ℕ) := max (Real.sqrt (2 * Real.exp 1 * Real.log n)) 2\n\ndef balancedScale (n : ℕ) (L : ℝ) :=\n  Real.sqrt (groupExponent n) * L * (n:ℝ) ^ (1 / groupExponent n)\n\ndef scaleIdentityTarget : Prop :=\n  ∀ (n : ℕ) (L : ℝ), 2 ≤ n → 0 < L →\n    let q := groupExponent n\n    let α := balancedScale n L\n    0 < α ∧ α = L * groupCoefficient n ∧\n      q * (L^2 * ((n:ℝ) ^ (1/q))^2) / α = α\n\ndef balanceTarget : Prop :=\n  ∀ (n T : ℕ) (L V B M R : ℝ), 2 ≤ n → 0 < L →\n    let q := groupExponent n\n    let α := balancedScale n L\n    V ≤ B^2 → M ≤ L^2 * ((n:ℝ) ^ (1/q))^2 →\n    R ≤ α * Real.sqrt T / 2 * V + q * Real.sqrt T / α * M →\n      R ≤ L * groupCoefficient n * (B^2 / 2 + 1) * Real.sqrt T",
+  "correspondence": "The conditional correction uses the square root of q in place of q. The original substitution is not validated."
+}

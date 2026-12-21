@@ -37046,6 +37046,775 @@
           "url": "https://arxiv.org/pdf/1912.13213v10#page=126"
         }
       ]
+    },
+    {
+      "slug": "online-group-regression",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Algorithm 7.4 and the final choice of parameter on printed pages 116 and 117",
+        "pages": "printed p. 117 / PDF p. 129",
+        "pdf_page": 129,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=129"
+      },
+      "notation": [
+        {
+          "term": "k",
+          "meaning": "Number of observations before this decision."
+        },
+        {
+          "term": "Z",
+          "meaning": "Tuple of observed feature columns."
+        },
+        {
+          "term": "θ",
+          "meaning": "Negative sum of preceding selected subgradients."
+        },
+        {
+          "term": "U",
+          "meaning": "Fixed comparator."
+        },
+        {
+          "term": "α",
+          "meaning": "Parameter multiplying the square root of the decision date."
+        }
+      ],
+      "algorithm": {
+        "title": "Run Algorithm 7.4 in the quadratic case",
+        "kind": "Check the last substitution",
+        "steps": [
+          {
+            "title": "Read the old score",
+            "detail": "At index k use the first k observations.",
+            "math": "X_k=\\theta_k/(\\alpha\\sqrt{k+1})",
+            "fallback": "The all-zero branch gives the same formula."
+          },
+          {
+            "title": "Predict and observe",
+            "detail": "Sum the column pairings, then observe the real label.",
+            "math": "\\widehat y_k=\\sum_i\\langle Z_{ki},X_{ki}\\rangle",
+            "fallback": "The current label cannot affect this prediction."
+          },
+          {
+            "title": "Update",
+            "detail": "Use the sign of prediction minus label.",
+            "math": "\\theta_{k+1}=\\theta_k-s_k Z_k",
+            "fallback": "A negative residual adds the active feature to the score."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.GroupNorm.loss_tangent",
+        "BanditRL.OnlineLearning.GroupNorm.linear_gap",
+        "BanditRL.OnlineLearning.GroupNorm.quadratic_play",
+        "BanditRL.OnlineLearning.GroupNorm.regression_path",
+        "BanditRL.OnlineLearning.GroupNorm.prediction_total",
+        "BanditRL.OnlineLearning.GroupNorm.tuned_failure"
+      ],
+      "source_theorems": [
+        {
+          "label": "Support absolute error",
+          "pages": "printed 116 / PDF 128",
+          "pdf_page": 128,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=128",
+          "math": "|x-y|-|u-y|\\le s(x-y)(x-u)",
+          "fallback": "The selected sign bounds the excess loss against any prediction.",
+          "plain": "The selected sign bounds the excess loss against any prediction.",
+          "relationship": "Split by the sign of the residual.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Group regression with real inner products and absolute loss. Use the score before the current label and select zero slope at equality.",
+            "assumptions": "Real predictions and labels.",
+            "parameters": "All residuals.",
+            "guarantee": "The selected sign bounds the excess loss against any prediction.",
+            "evaluation": "Subtract the absolute loss of one fixed comparator over the full prefix. Evaluate the algorithm with the printed parameter."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "At zero the selected slope vanishes."
+          }
+        },
+        {
+          "label": "Use the score increments",
+          "pages": "printed 116 / PDF 128",
+          "pdf_page": 128,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=128",
+          "math": "R_T\\le\\sum_k\\langle g_k,X_k-U\\rangle",
+          "fallback": "The absolute-loss gap is bounded by the linearized gap for the actual score increments.",
+          "plain": "The absolute-loss gap is bounded by the linearized gap for the actual score increments.",
+          "relationship": "Expand the recursion and distribute real inner products.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Group regression with real inner products and absolute loss. Use the score before the current label and select zero slope at equality.",
+            "assumptions": "Real inner-product columns and a finite index set.",
+            "parameters": "All labels, dates and fixed comparators.",
+            "guarantee": "The absolute-loss gap is bounded by the linearized gap for the actual score increments.",
+            "evaluation": "Subtract the absolute loss of one fixed comparator over the full prefix. Evaluate the algorithm with the printed parameter."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The inequality itself uses total arithmetic. The textbook requires a positive scale and exponent at least two."
+          }
+        },
+        {
+          "label": "Simplify the prediction",
+          "pages": "printed 116 / PDF 128",
+          "pdf_page": 128,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=128",
+          "math": "X_k=\\theta_k/(\\alpha\\sqrt{k+1})",
+          "fallback": "At exponent two the formula reduces to scaling the entire score.",
+          "plain": "At exponent two the formula reduces to scaling the entire score.",
+          "relationship": "Both zero powers equal one and the zero-score branch agrees.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Group regression with real inner products and absolute loss. Use the score before the current label and select zero slope at equality.",
+            "assumptions": "Exponent two.",
+            "parameters": "Every score and index.",
+            "guarantee": "At exponent two the formula reduces to scaling the entire score.",
+            "evaluation": "Subtract the absolute loss of one fixed comparator over the full prefix. Evaluate the algorithm with the printed parameter."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The first date corresponds to index zero."
+          }
+        },
+        {
+          "label": "Verify the exact trajectory",
+          "pages": "printed 117 / PDF 129",
+          "pdf_page": 129,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=129",
+          "math": "\\theta_k=(k,0)",
+          "fallback": "The score and prediction agree with the proposed trajectory at every decision in the example.",
+          "plain": "The score and prediction agree with the proposed trajectory at every decision in the example.",
+          "relationship": "Induct using the strictly negative residual.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Group regression with real inner products and absolute loss. Use the score before the current label and select zero slope at equality.",
+            "assumptions": "Printed scale at two groups and unit feature bound.",
+            "parameters": "All 256 decisions.",
+            "guarantee": "The score and prediction agree with the proposed trajectory at every decision in the example.",
+            "evaluation": "Subtract the absolute loss of one fixed comparator over the full prefix. Evaluate the algorithm with the printed parameter."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The feature and label are constant."
+          }
+        },
+        {
+          "label": "Bound the prefix sum",
+          "pages": "printed 117 / PDF 129",
+          "pdf_page": 129,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=129",
+          "math": "3\\sqrt2\\sum_k\\widehat y_k\\le T^{3/2}",
+          "fallback": "The proposed scalar predictions have a telescoping upper bound for any prefix.",
+          "plain": "The proposed scalar predictions have a telescoping upper bound for any prefix.",
+          "relationship": "Sum the consecutive differences of cubes.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Group regression with real inner products and absolute loss. Use the score before the current label and select zero slope at equality.",
+            "assumptions": "The explicit scalar formula with the printed scale.",
+            "parameters": "Any natural prefix length.",
+            "guarantee": "The proposed scalar predictions have a telescoping upper bound for any prefix.",
+            "evaluation": "Subtract the absolute loss of one fixed comparator over the full prefix. Evaluate the algorithm with the printed parameter."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The identification of these predictions with the actual run is only needed up to 256."
+          }
+        },
+        {
+          "label": "Refute the final substitution",
+          "pages": "printed 117 / PDF 129",
+          "pdf_page": 129,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=129",
+          "math": "R_{256}>2(8^2/2+1)16",
+          "fallback": "The printed parameter yields an admissible instance with regret strictly above the displayed bound.",
+          "plain": "The printed parameter yields an admissible instance with regret strictly above the displayed bound.",
+          "relationship": "Check the exponent, parameter, column constraint, comparator size and numerical threshold.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Group regression with real inner products and absolute loss. Use the score before the current label and select zero slope at equality.",
+            "assumptions": "Two scalar columns, feature bound one and the printed parameter.",
+            "parameters": "Horizon 256 and comparator (8,0).",
+            "guarantee": "The printed parameter yields an admissible instance with regret strictly above the displayed bound.",
+            "evaluation": "Subtract the absolute loss of one fixed comparator over the full prefix. Evaluate the algorithm with the printed parameter."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Counterexample",
+            "boundary": "This targets the last tuning only."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Only one column is active",
+        "intro": "Take feature bound one, constant label eight, features (1,0) and comparator (8,0). The printed exponent is two and the parameter is twice the square root of two.",
+        "steps": [
+          {
+            "title": "Start at zero",
+            "detail": "The first prediction is zero and the first loss is eight.",
+            "math": "\\theta_1=(1,0)",
+            "fallback": "The comparator already fits exactly."
+          },
+          {
+            "title": "Continue underpredicting",
+            "detail": "Every decision index below 256 gives a prediction below eight.",
+            "math": "\\widehat y_k=k/(2\\sqrt{2}\\sqrt{k+1})",
+            "fallback": "The score at the next date increases by one in its first coordinate."
+          },
+          {
+            "title": "Compare with the display",
+            "detail": "The comparator has grouped size eight. The outer coefficient and horizon factor are two and sixteen.",
+            "math": "2(8^2/2+1)\\cdot16=1056",
+            "fallback": "The actual cumulative gap is strictly larger."
+          }
+        ],
+        "takeaway": "A poor substitution can change the predictions enough to violate the proposed guarantee.",
+        "boundary": "The preceding regret inequalities still contain a free parameter. This witness targets the bound after tuning."
+      },
+      "proof_bridge": {
+        "title": "Bound an entire path with one telescoping sum",
+        "summary": "Write x and y for the square roots of two consecutive dates.",
+        "steps": [
+          {
+            "title": "Control one prediction",
+            "detail": "Expand the difference of cubes using the difference of the two squares.",
+            "math": "3\\sqrt2\\,\\widehat y_k\\le y^3-x^3",
+            "fallback": "The remaining term factors into a square times a nonnegative expression."
+          },
+          {
+            "title": "Sum the differences",
+            "detail": "Only the first and final endpoints survive.",
+            "math": "3\\sqrt2\\sum_{k<256}\\widehat y_k\\le4096",
+            "fallback": "Thus the predictions sum to less than 992."
+          },
+          {
+            "title": "Subtract from total labels",
+            "detail": "Each absolute error is at least the label minus the prediction.",
+            "math": "R>256\\cdot8-992=1056",
+            "fallback": "The proof needs only a rational lower estimate on the square root of two."
+          }
+        ],
+        "boundary": "The calculation uses signed regression outputs and the printed absolute loss. The label domain is unrestricted."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Algorithm 7.4 and group regularizers",
+          "pages": "printed p. 116 / PDF p. 128",
+          "pdf_page": 128,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=128"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Columns and the outer norm",
+          "pages": "printed p. 115 / PDF p. 127",
+          "pdf_page": 127,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=127"
+        }
+      ]
+    },
+    {
+      "slug": "online-balanced-scale",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 7.7, a conditional correction to the substitution on printed page 117",
+        "pages": "printed p. 117 / PDF p. 129",
+        "pdf_page": 129,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=129"
+      },
+      "notation": [
+        {
+          "term": "n",
+          "meaning": "Number of groups."
+        },
+        {
+          "term": "L",
+          "meaning": "Positive bound on each feature column."
+        },
+        {
+          "term": "B",
+          "meaning": "Comparator size with outer exponent one."
+        },
+        {
+          "term": "M",
+          "meaning": "Upper bound on squared feature sizes."
+        }
+      ],
+      "algorithm": {
+        "title": "Choose a scale for both terms",
+        "kind": "Replace q by its square root",
+        "steps": [
+          {
+            "title": "Keep the original exponent",
+            "detail": "Use the larger of two and twice the logarithm of the group count.",
+            "math": "q=\\max(2\\log n,2)",
+            "fallback": "At n equal to two the first expression is smaller."
+          },
+          {
+            "title": "Set the two factors equal",
+            "detail": "Equate the coefficient of half the comparator square to the worst allowed feature coefficient.",
+            "math": "\\alpha^2=qL^2n^{2/q}",
+            "fallback": "Take the positive square root."
+          },
+          {
+            "title": "Read the replacement",
+            "detail": "The square root applies to q as well.",
+            "math": "\\alpha=\\sqrt q\\,L n^{1/q}",
+            "fallback": "The printed choice would multiply this by another square root of q."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.GroupNorm.exponent_large",
+        "BanditRL.OnlineLearning.GroupNorm.factor_value",
+        "BanditRL.OnlineLearning.GroupNorm.balanced_identity",
+        "BanditRL.OnlineLearning.GroupNorm.corrected_tuning"
+      ],
+      "source_theorems": [
+        {
+          "label": "Locate the branch point",
+          "pages": "printed 117 / PDF 129",
+          "pdf_page": 129,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=129",
+          "math": "1<\\log n",
+          "fallback": "At least three groups put the logarithm above one.",
+          "plain": "At least three groups put the logarithm above one.",
+          "relationship": "Compare n to the exponential of one.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A scalar implication with a positive feature bound and an integer number of groups of at least two.",
+            "assumptions": "Integer at least three.",
+            "parameters": "Every such group count.",
+            "guarantee": "At least three groups put the logarithm above one.",
+            "evaluation": "Keep the prior regret estimate as a hypothesis and compare the two terms separately."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "Use the natural logarithm."
+          }
+        },
+        {
+          "label": "Evaluate the dimension factor",
+          "pages": "printed 117 / PDF 129",
+          "pdf_page": 129,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=129",
+          "math": "\\sqrt q\\,n^{1/q}=\\max(\\sqrt{2e\\log n},2)",
+          "fallback": "The factor obtained by balancing has the displayed logarithmic form.",
+          "plain": "The factor obtained by balancing has the displayed logarithmic form.",
+          "relationship": "Split into two groups or at least three and evaluate the real powers.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A scalar implication with a positive feature bound and an integer number of groups of at least two.",
+            "assumptions": "Integer group count at least two.",
+            "parameters": "All eligible counts.",
+            "guarantee": "The factor obtained by balancing has the displayed logarithmic form.",
+            "evaluation": "Keep the prior regret estimate as a hypothesis and compare the two terms separately."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The integer assumption matters."
+          }
+        },
+        {
+          "label": "Match both coefficients",
+          "pages": "printed 117 / PDF 129",
+          "pdf_page": 129,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=129",
+          "math": "qL^2n^{2/q}/\\alpha=\\alpha",
+          "fallback": "The balanced scale is positive and equals both the desired coefficient and the worst allowed feature coefficient.",
+          "plain": "The balanced scale is positive and equals both the desired coefficient and the worst allowed feature coefficient.",
+          "relationship": "Square the positive parameter and use the factor formula.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A scalar implication with a positive feature bound and an integer number of groups of at least two.",
+            "assumptions": "At least two groups and positive feature bound.",
+            "parameters": "All such inputs.",
+            "guarantee": "The balanced scale is positive and equals both the desired coefficient and the worst allowed feature coefficient.",
+            "evaluation": "Keep the prior regret estimate as a hypothesis and compare the two terms separately."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The feature bound is strictly positive."
+          }
+        },
+        {
+          "label": "Recover the final expression",
+          "pages": "printed 117 / PDF 129",
+          "pdf_page": 129,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=129",
+          "math": "R\\le LC_n(B^2/2+1)\\sqrt T",
+          "fallback": "The prior regret inequality and the two size bounds imply the final estimate for the new parameter.",
+          "plain": "The prior regret inequality and the two size bounds imply the final estimate for the new parameter.",
+          "relationship": "Increase both size terms to their upper bounds, then substitute the common factor.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A scalar implication with a positive feature bound and an integer number of groups of at least two.",
+            "assumptions": "At least two groups, positive feature bound and the prior three scalar inequalities.",
+            "parameters": "Every natural horizon and real size variables satisfying the premises.",
+            "guarantee": "The prior regret inequality and the two size bounds imply the final estimate for the new parameter.",
+            "evaluation": "Keep the prior regret estimate as a hypothesis and compare the two terms separately."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "This claim is conditional."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two groups with unit-sized features",
+        "intro": "Compare the factors before multiplying by the comparator contribution and the horizon.",
+        "steps": [
+          {
+            "title": "Compute the exponent",
+            "detail": "Two groups give exponent two.",
+            "math": "q=2",
+            "fallback": "Each feature square can contribute one."
+          },
+          {
+            "title": "Try the printed choice",
+            "detail": "The comparator coefficient is already above two.",
+            "math": "\\alpha=2\\sqrt2>2",
+            "fallback": "A smaller feature coefficient cannot justify the termwise estimate."
+          },
+          {
+            "title": "Use the balanced choice",
+            "detail": "The worst allowed feature coefficient now agrees with the comparator coefficient.",
+            "math": "\\alpha=2,\\qquad qM/\\alpha\\le2",
+            "fallback": "Both terms have the desired common factor."
+          }
+        ],
+        "takeaway": "The arithmetic works with a square root on the exponent.",
+        "boundary": "A failed coefficient comparison alone does not prove that any learner actually violates a bound. The trajectory example provides that separate evidence."
+      },
+      "proof_bridge": {
+        "title": "Why separate two groups from three?",
+        "summary": "The exponent changes branch at the first integer above e.",
+        "steps": [
+          {
+            "title": "Start at two",
+            "detail": "The logarithmic coefficient is smaller than two.",
+            "math": "\\max(\\sqrt{2e\\log2},2)=2",
+            "fallback": "The corrected scale is twice the feature bound."
+          },
+          {
+            "title": "Move to three or more",
+            "detail": "The logarithm exceeds one.",
+            "math": "n^{1/(2\\log n)}=\\sqrt e",
+            "fallback": "The factor becomes the square root of twice e times the logarithm."
+          },
+          {
+            "title": "Insert the upper bounds",
+            "detail": "Use the balanced coefficient on both terms.",
+            "math": "R\\le\\alpha(B^2/2+1)\\sqrt T",
+            "fallback": "This argument also covers the empty horizon."
+          }
+        ],
+        "boundary": "For two groups a separate quadratic proof supplies the full corrected result."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Algorithm 7.4 and group regularizers",
+          "pages": "printed p. 116 / PDF p. 128",
+          "pdf_page": 128,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=128"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Columns and the outer norm",
+          "pages": "printed p. 115 / PDF p. 127",
+          "pdf_page": 127,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=127"
+        }
+      ]
+    },
+    {
+      "slug": "online-quadratic-groups",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 7.7, direct quadratic analysis of Algorithm 7.4 and a two-group repair",
+        "pages": "printed p. 117 / PDF p. 129",
+        "pdf_page": 129,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=129"
+      },
+      "notation": [
+        {
+          "term": "C",
+          "meaning": "Sum of squared column norms."
+        },
+        {
+          "term": "G",
+          "meaning": "One score decrement."
+        },
+        {
+          "term": "M",
+          "meaning": "Uniform upper bound on the feature energy over the observed prefix."
+        },
+        {
+          "term": "D",
+          "meaning": "Comparator pairing minus scaled score energy."
+        }
+      ],
+      "algorithm": {
+        "title": "Price one increment and telescope",
+        "kind": "Telescope the squared score",
+        "steps": [
+          {
+            "title": "Use the actual update",
+            "detail": "The selected slope has magnitude at most one.",
+            "math": "C(G_k)\\le C(Z_k)",
+            "fallback": "At a tie the increment vanishes."
+          },
+          {
+            "title": "Expand the square",
+            "detail": "Keep the cross term rather than bounding it with a norm product.",
+            "math": "C(X-Y)=C(X)+C(Y)-2P",
+            "fallback": "Here P is the sum of the column pairings. Its coefficient two gives the improvement."
+          },
+          {
+            "title": "Sum the increments",
+            "detail": "Differences of the comparator potential leave only the endpoints.",
+            "math": "\\sum_{k<T}(D_{k+1}-D_k)=D_T-D_0",
+            "fallback": "The initial score and potential are zero."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.GroupNorm.energy_difference",
+        "BanditRL.OnlineLearning.GroupNorm.terminal_energy",
+        "BanditRL.OnlineLearning.GroupNorm.energy_step",
+        "BanditRL.OnlineLearning.GroupNorm.quadratic_regret",
+        "BanditRL.OnlineLearning.GroupNorm.maximum_regret",
+        "BanditRL.OnlineLearning.GroupNorm.two_group_regret"
+      ],
+      "source_theorems": [
+        {
+          "label": "Expand a squared difference",
+          "pages": "printed 116 / PDF 128",
+          "pdf_page": 128,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=128",
+          "math": "C(X-Y)=C(X)+C(Y)-2P",
+          "fallback": "Here P is the sum of the column inner products of X and Y.",
+          "plain": "Here P is the sum of the column inner products of X and Y.",
+          "relationship": "Sum the identity over the columns.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finitely many real inner-product columns and absolute loss. Use exponent two and a positive regularization parameter.",
+            "assumptions": "Finite index type and real inner-product columns.",
+            "parameters": "Any pair of column tuples.",
+            "guarantee": "Here P is the sum of the column inner products of X and Y.",
+            "evaluation": "Compare with an arbitrary fixed column tuple over a prefix of decisions. The labels may be any real numbers."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The column count can be zero."
+          }
+        },
+        {
+          "label": "Pay the terminal pairing",
+          "pages": "printed 117 / PDF 129",
+          "pdf_page": 129,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=129",
+          "math": "\\langle X,U\\rangle-C(X)/(2a)\\le aC(U)/2",
+          "fallback": "The final comparator potential is bounded by half the scale times comparator energy.",
+          "plain": "The final comparator potential is bounded by half the scale times comparator energy.",
+          "relationship": "Expand the nonnegative energy of the difference from the scaled comparator.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finitely many real inner-product columns and absolute loss. Use exponent two and a positive regularization parameter.",
+            "assumptions": "Real inner-product columns and a positive scalar.",
+            "parameters": "Every score and comparator.",
+            "guarantee": "The final comparator potential is bounded by half the scale times comparator energy.",
+            "evaluation": "Compare with an arbitrary fixed column tuple over a prefix of decisions. The labels may be any real numbers."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The scale must be positive."
+          }
+        },
+        {
+          "label": "Compare consecutive potentials",
+          "pages": "printed 117 / PDF 129",
+          "pdf_page": 129,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=129",
+          "math": "\\langle G_k,X_k-U\\rangle\\le\\Delta D_k+c_k",
+          "fallback": "Linearized regret is bounded by the potential increment plus the feature energy divided by twice the current scale.",
+          "plain": "Linearized regret is bounded by the potential increment plus the feature energy divided by twice the current scale.",
+          "relationship": "Use the square expansion and the decrease of the reciprocal scale.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finitely many real inner-product columns and absolute loss. Use exponent two and a positive regularization parameter.",
+            "assumptions": "Quadratic exponent and positive parameter.",
+            "parameters": "Every decision and comparator.",
+            "guarantee": "Linearized regret is bounded by the potential increment plus the feature energy divided by twice the current scale.",
+            "evaluation": "Compare with an arbitrary fixed column tuple over a prefix of decisions. The labels may be any real numbers."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "Check the initial score separately."
+          }
+        },
+        {
+          "label": "Keep the weighted sum",
+          "pages": "printed 117 / PDF 129",
+          "pdf_page": 129,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=129",
+          "math": "R_T\\le\\alpha\\sqrt T C(U)/2+\\sum_k c_k",
+          "fallback": "The feature charge at k is its energy divided by twice the parameter times the square root of k plus one.",
+          "plain": "The feature charge at k is its energy divided by twice the parameter times the square root of k plus one.",
+          "relationship": "Sum the step inequality and use the terminal estimate.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finitely many real inner-product columns and absolute loss. Use exponent two and a positive regularization parameter.",
+            "assumptions": "Quadratic exponent and positive parameter.",
+            "parameters": "All real labels, comparators and horizons.",
+            "guarantee": "The feature charge at k is its energy divided by twice the parameter times the square root of k plus one.",
+            "evaluation": "Compare with an arbitrary fixed column tuple over a prefix of decisions. The labels may be any real numbers."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "This halves the printed feature coefficient at exponent two."
+          }
+        },
+        {
+          "label": "Use a common energy bound",
+          "pages": "printed 117 / PDF 129",
+          "pdf_page": 129,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=129",
+          "math": "R_T\\le\\alpha\\sqrt T C(U)/2+M\\sqrt T/\\alpha",
+          "fallback": "A nonnegative bound on the feature energy yields the stated maximum estimate.",
+          "plain": "A nonnegative bound on the feature energy yields the stated maximum estimate.",
+          "relationship": "Reuse the shifted inverse square root sum from the Tsallis library.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finitely many real inner-product columns and absolute loss. Use exponent two and a positive regularization parameter.",
+            "assumptions": "Positive parameter and nonnegative energy bound valid on the prefix.",
+            "parameters": "All finite groups, labels and horizons.",
+            "guarantee": "A nonnegative bound on the feature energy yields the stated maximum estimate.",
+            "evaluation": "Compare with an arbitrary fixed column tuple over a prefix of decisions. The labels may be any real numbers."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The bound also covers zero rounds."
+          }
+        },
+        {
+          "label": "Recover the corrected guarantee",
+          "pages": "printed 117 / PDF 129",
+          "pdf_page": 129,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=129",
+          "math": "R_T\\le2L(B^2/2+1)\\sqrt T",
+          "fallback": "With two groups the corrected parameter gives the final estimate, with B the sum of the comparator column norms.",
+          "plain": "With two groups the corrected parameter gives the final estimate, with B the sum of the comparator column norms.",
+          "relationship": "Use the energy bound and compare squared norms with the squared sum of norms.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finitely many real inner-product columns and absolute loss. Use exponent two and a positive regularization parameter.",
+            "assumptions": "Exactly two groups, positive L and every observed column norm at most L.",
+            "parameters": "Every real inner-product space, comparator and horizon.",
+            "guarantee": "With two groups the corrected parameter gives the final estimate, with B the sum of the comparator column norms.",
+            "evaluation": "Compare with an arbitrary fixed column tuple over a prefix of decisions. The labels may be any real numbers."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "This result requires no earlier regret inequality as a premise."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Change only the parameter",
+        "intro": "Return to the one-feature example with 256 rounds, two groups, unit feature bound and comparator size eight.",
+        "steps": [
+          {
+            "title": "Choose the balanced parameter",
+            "detail": "Use twice the feature bound.",
+            "math": "\\alpha=2",
+            "fallback": "The features, labels and comparator stay fixed."
+          },
+          {
+            "title": "Apply the proven two-group estimate",
+            "detail": "Use the sum of column norms for the comparator.",
+            "math": "R\\le 2(8^2/2+1)16",
+            "fallback": "The right side is 1056."
+          },
+          {
+            "title": "Compare with the earlier run",
+            "detail": "The old setting fails the same threshold.",
+            "math": "R(2)\\le1056<R(2\\sqrt2)",
+            "fallback": "The same Lean recursion appears on both sides."
+          }
+        ],
+        "takeaway": "The parameter affects the predictions as well as the displayed upper bound.",
+        "boundary": "This comparison concerns a single input. It does not establish pointwise dominance of one parameter on all inputs."
+      },
+      "proof_bridge": {
+        "title": "Finish with a square and an existing summation bound",
+        "summary": "There is no restriction on the comparator or the size of the labels.",
+        "steps": [
+          {
+            "title": "Complete the terminal square",
+            "detail": "The energy of the final score minus a scaled comparator is nonnegative.",
+            "math": "D_T\\le\\alpha\\sqrt T\\,C(U)/2",
+            "fallback": "Handle the empty horizon directly."
+          },
+          {
+            "title": "Reuse the shifted sum",
+            "detail": "The existing Tsallis estimate uses precisely the required dates.",
+            "math": "\\sum_{k<T}1/\\sqrt{k+1}\\le2\\sqrt T",
+            "fallback": "A uniform feature bound can now leave the sum."
+          },
+          {
+            "title": "Specialize to two groups",
+            "detail": "Bound each squared column size by the squared feature limit.",
+            "math": "C(Z_k)\\le2L^2",
+            "fallback": "The corrected parameter gives the final estimate."
+          }
+        ],
+        "boundary": "The factor-of-two improvement applies to the quadratic specialization of the two earlier inequalities."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Algorithm 7.4 and group regularizers",
+          "pages": "printed p. 116 / PDF p. 128",
+          "pdf_page": 128,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=128"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Columns and the outer norm",
+          "pages": "printed p. 115 / PDF p. 127",
+          "pdf_page": 127,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=127"
+        }
+      ]
     }
   ]
 }

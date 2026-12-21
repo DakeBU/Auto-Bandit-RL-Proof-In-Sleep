@@ -24505,6 +24505,462 @@
       "dependencies": [
         "BanditRL.OnlineEntropy.KLBoundary.two_cost_formula"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.loss_tangent",
+      "title": "Support absolute error",
+      "chapter": "online-group-regression",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The selected sign bounds the excess loss against any prediction.",
+      "math": "|x-y|-|u-y|\\le s(x-y)(x-u)",
+      "intuition": "Split by the sign of the residual.",
+      "why": "For two scalar feature groups the printed choice gives a bound of 1056. A constant sequence over 256 rounds incurs strictly more regret. The counterexample concerns the final choice of scale.",
+      "position": "Support absolute error",
+      "proof_idea": "Split by the sign of the residual.",
+      "lean_notes": "At zero the selected slope vanishes.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.lossSlope"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.linear_gap",
+      "title": "Use the score increments",
+      "chapter": "online-group-regression",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The absolute-loss gap is bounded by the linearized gap for the actual score increments.",
+      "math": "R_T\\le\\sum_k\\langle g_k,X_k-U\\rangle",
+      "intuition": "Expand the recursion and distribute real inner products.",
+      "why": "For two scalar feature groups the printed choice gives a bound of 1056. A constant sequence over 256 rounds incurs strictly more regret. The counterexample concerns the final choice of scale.",
+      "position": "Use the score increments",
+      "proof_idea": "Expand the recursion and distribute real inner products.",
+      "lean_notes": "The inequality itself uses total arithmetic. The textbook requires a positive scale and exponent at least two.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.groupGap",
+        "BanditRL.OnlineLearning.GroupNorm.groupScore",
+        "BanditRL.OnlineLearning.GroupNorm.groupPlay",
+        "BanditRL.OnlineLearning.GroupNorm.paired",
+        "BanditRL.OnlineLearning.GroupNorm.loss_tangent"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.quadratic_play",
+      "title": "Simplify the prediction",
+      "chapter": "online-group-regression",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "At exponent two the formula reduces to scaling the entire score.",
+      "math": "X_k=\\theta_k/(\\alpha\\sqrt{k+1})",
+      "intuition": "Both zero powers equal one and the zero-score branch agrees.",
+      "why": "For two scalar feature groups the printed choice gives a bound of 1056. A constant sequence over 256 rounds incurs strictly more regret. The counterexample concerns the final choice of scale.",
+      "position": "Simplify the prediction",
+      "proof_idea": "Both zero powers equal one and the zero-score branch agrees.",
+      "lean_notes": "The first date corresponds to index zero.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.groupPlay"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.first_pair",
+      "title": "Select the active column",
+      "chapter": "online-group-regression",
+      "featured": false,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The constant feature selects the first scalar.",
+      "math": "\\langle(1,0),X\\rangle=X_0",
+      "intuition": "Expand the two real inner products.",
+      "why": "For two scalar feature groups the printed choice gives a bound of 1056. A constant sequence over 256 rounds incurs strictly more regret. The counterexample concerns the final choice of scale.",
+      "position": "Select the active column",
+      "proof_idea": "Expand the two real inner products.",
+      "lean_notes": "All other coordinates contribute zero.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.oneFeature",
+        "BanditRL.OnlineLearning.GroupNorm.paired"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.scalar_prediction",
+      "title": "Evaluate a proposed score",
+      "chapter": "online-group-regression",
+      "featured": false,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "For score k times the feature, the prediction is a single quotient.",
+      "math": "\\widehat y=k/(\\alpha\\sqrt{k+1})",
+      "intuition": "Use the quadratic rule and first coordinate pairing.",
+      "why": "For two scalar feature groups the printed choice gives a bound of 1056. A constant sequence over 256 rounds incurs strictly more regret. The counterexample concerns the final choice of scale.",
+      "position": "Evaluate a proposed score",
+      "proof_idea": "Use the quadratic rule and first coordinate pairing.",
+      "lean_notes": "The score hypothesis is verified separately.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.first_pair",
+        "BanditRL.OnlineLearning.GroupNorm.quadratic_play"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.prediction_small",
+      "title": "Stay below the label",
+      "chapter": "online-group-regression",
+      "featured": false,
+      "teaching_order": 6,
+      "source_match": "consumer",
+      "plain": "Each proposed prediction lies strictly below eight through the 256th decision.",
+      "math": "\\widehat y_k<8",
+      "intuition": "Bound the square root of the decision date by sixteen.",
+      "why": "For two scalar feature groups the printed choice gives a bound of 1056. A constant sequence over 256 rounds incurs strictly more regret. The counterexample concerns the final choice of scale.",
+      "position": "Stay below the label",
+      "proof_idea": "Bound the square root of the decision date by sixteen.",
+      "lean_notes": "No slope tie occurs.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.regression_path",
+      "title": "Verify the exact trajectory",
+      "chapter": "online-group-regression",
+      "featured": true,
+      "teaching_order": 7,
+      "source_match": "consumer",
+      "plain": "The score and prediction agree with the proposed trajectory at every decision in the example.",
+      "math": "\\theta_k=(k,0)",
+      "intuition": "Induct using the strictly negative residual.",
+      "why": "For two scalar feature groups the printed choice gives a bound of 1056. A constant sequence over 256 rounds incurs strictly more regret. The counterexample concerns the final choice of scale.",
+      "position": "Verify the exact trajectory",
+      "proof_idea": "Induct using the strictly negative residual.",
+      "lean_notes": "The feature and label are constant.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.groupScore",
+        "BanditRL.OnlineLearning.GroupNorm.lossSlope",
+        "BanditRL.OnlineLearning.GroupNorm.prediction_small",
+        "BanditRL.OnlineLearning.GroupNorm.scalar_prediction"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.root_step",
+      "title": "Compare consecutive roots",
+      "chapter": "online-group-regression",
+      "featured": false,
+      "teaching_order": 8,
+      "source_match": "consumer",
+      "plain": "A one-step comparison bounds the scaled quotient by a difference of cubes.",
+      "math": "3x^2\\le2y(y^3-x^3)",
+      "intuition": "Factor the difference as a nonnegative product.",
+      "why": "For two scalar feature groups the printed choice gives a bound of 1056. A constant sequence over 256 rounds incurs strictly more regret. The counterexample concerns the final choice of scale.",
+      "position": "Compare consecutive roots",
+      "proof_idea": "Factor the difference as a nonnegative product.",
+      "lean_notes": "Here the squares differ by one.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.prediction_total",
+      "title": "Bound the prefix sum",
+      "chapter": "online-group-regression",
+      "featured": true,
+      "teaching_order": 9,
+      "source_match": "consumer",
+      "plain": "The proposed scalar predictions have a telescoping upper bound for any prefix.",
+      "math": "3\\sqrt2\\sum_k\\widehat y_k\\le T^{3/2}",
+      "intuition": "Sum the consecutive differences of cubes.",
+      "why": "For two scalar feature groups the printed choice gives a bound of 1056. A constant sequence over 256 rounds incurs strictly more regret. The counterexample concerns the final choice of scale.",
+      "position": "Bound the prefix sum",
+      "proof_idea": "Sum the consecutive differences of cubes.",
+      "lean_notes": "The identification of these predictions with the actual run is only needed up to 256.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.root_step"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.log_factor",
+      "title": "Evaluate the displayed factor",
+      "chapter": "online-group-regression",
+      "featured": false,
+      "teaching_order": 10,
+      "source_match": "consumer",
+      "plain": "The final maximum selects two at two groups.",
+      "math": "\\max(\\sqrt{2e\\log2},2)=2",
+      "intuition": "Use rigorous exponential and logarithm bounds.",
+      "why": "For two scalar feature groups the printed choice gives a bound of 1056. A constant sequence over 256 rounds incurs strictly more regret. The counterexample concerns the final choice of scale.",
+      "position": "Evaluate the displayed factor",
+      "proof_idea": "Use rigorous exponential and logarithm bounds.",
+      "lean_notes": "The logarithm is natural.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.excess_gap",
+      "title": "Exceed the proposed threshold",
+      "chapter": "online-group-regression",
+      "featured": false,
+      "teaching_order": 11,
+      "source_match": "consumer",
+      "plain": "The actual gap on the fixed input exceeds 1056.",
+      "math": "R_{256}>1056",
+      "intuition": "Use the trajectory and the telescoping estimate, subtracting zero comparator loss.",
+      "why": "For two scalar feature groups the printed choice gives a bound of 1056. A constant sequence over 256 rounds incurs strictly more regret. The counterexample concerns the final choice of scale.",
+      "position": "Exceed the proposed threshold",
+      "proof_idea": "Use the trajectory and the telescoping estimate, subtracting zero comparator loss.",
+      "lean_notes": "This is a strict exact inequality.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.prediction_total",
+        "BanditRL.OnlineLearning.GroupNorm.regression_path",
+        "BanditRL.OnlineLearning.GroupNorm.first_pair",
+        "BanditRL.OnlineLearning.GroupNorm.exactFit",
+        "BanditRL.OnlineLearning.GroupNorm.groupGap"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.tuned_failure",
+      "title": "Refute the final substitution",
+      "chapter": "online-group-regression",
+      "featured": true,
+      "teaching_order": 12,
+      "source_match": "consumer",
+      "plain": "The printed parameter yields an admissible instance with regret strictly above the displayed bound.",
+      "math": "R_{256}>2(8^2/2+1)16",
+      "intuition": "Check the exponent, parameter, column constraint, comparator size and numerical threshold.",
+      "why": "For two scalar feature groups the printed choice gives a bound of 1056. A constant sequence over 256 rounds incurs strictly more regret. The counterexample concerns the final choice of scale.",
+      "position": "Refute the final substitution",
+      "proof_idea": "Check the exponent, parameter, column constraint, comparator size and numerical threshold.",
+      "lean_notes": "This targets the last tuning only.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.excess_gap",
+        "BanditRL.OnlineLearning.GroupNorm.log_factor",
+        "BanditRL.OnlineLearning.GroupNorm.grouped",
+        "BanditRL.OnlineLearning.GroupNorm.oneFeature",
+        "BanditRL.OnlineLearning.GroupNorm.exactFit"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.exponent_large",
+      "title": "Locate the branch point",
+      "chapter": "online-balanced-scale",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "At least three groups put the logarithm above one.",
+      "math": "1<\\log n",
+      "intuition": "Compare n to the exponential of one.",
+      "why": "The comparator term grows with the parameter. The feature term decreases with it. Equating their scale factors recovers the displayed coefficient under the preceding regret and size estimates.",
+      "position": "Locate the branch point",
+      "proof_idea": "Compare n to the exponential of one.",
+      "lean_notes": "Use the natural logarithm.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.factor_value",
+      "title": "Evaluate the dimension factor",
+      "chapter": "online-balanced-scale",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The factor obtained by balancing has the displayed logarithmic form.",
+      "math": "\\sqrt q\\,n^{1/q}=\\max(\\sqrt{2e\\log n},2)",
+      "intuition": "Split into two groups or at least three and evaluate the real powers.",
+      "why": "The comparator term grows with the parameter. The feature term decreases with it. Equating their scale factors recovers the displayed coefficient under the preceding regret and size estimates.",
+      "position": "Evaluate the dimension factor",
+      "proof_idea": "Split into two groups or at least three and evaluate the real powers.",
+      "lean_notes": "The integer assumption matters.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.log_factor",
+        "BanditRL.OnlineLearning.GroupNorm.exponent_large",
+        "BanditRL.OnlineLearning.GroupNorm.groupExponent",
+        "BanditRL.OnlineLearning.GroupNorm.groupCoefficient"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.balanced_identity",
+      "title": "Match both coefficients",
+      "chapter": "online-balanced-scale",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The balanced scale is positive and equals both the desired coefficient and the worst allowed feature coefficient.",
+      "math": "qL^2n^{2/q}/\\alpha=\\alpha",
+      "intuition": "Square the positive parameter and use the factor formula.",
+      "why": "The comparator term grows with the parameter. The feature term decreases with it. Equating their scale factors recovers the displayed coefficient under the preceding regret and size estimates.",
+      "position": "Match both coefficients",
+      "proof_idea": "Square the positive parameter and use the factor formula.",
+      "lean_notes": "The feature bound is strictly positive.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.balancedScale",
+        "BanditRL.OnlineLearning.GroupNorm.factor_value"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.corrected_tuning",
+      "title": "Recover the final expression",
+      "chapter": "online-balanced-scale",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The prior regret inequality and the two size bounds imply the final estimate for the new parameter.",
+      "math": "R\\le LC_n(B^2/2+1)\\sqrt T",
+      "intuition": "Increase both size terms to their upper bounds, then substitute the common factor.",
+      "why": "The comparator term grows with the parameter. The feature term decreases with it. Equating their scale factors recovers the displayed coefficient under the preceding regret and size estimates.",
+      "position": "Recover the final expression",
+      "proof_idea": "Increase both size terms to their upper bounds, then substitute the common factor.",
+      "lean_notes": "This claim is conditional.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.balanced_identity"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.energy_difference",
+      "title": "Expand a squared difference",
+      "chapter": "online-quadratic-groups",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Here P is the sum of the column inner products of X and Y.",
+      "math": "C(X-Y)=C(X)+C(Y)-2P",
+      "intuition": "Sum the identity over the columns.",
+      "why": "At exponent two the score update gives a direct regret calculation. It halves the feature coefficients in the two estimates on page 117. For two groups the corrected scale then gives the desired bound.",
+      "position": "Expand a squared difference",
+      "proof_idea": "Sum the identity over the columns.",
+      "lean_notes": "The column count can be zero.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.columnEnergy",
+        "BanditRL.OnlineLearning.GroupNorm.paired"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.scaled_energy",
+      "title": "Scale a column tuple",
+      "chapter": "online-quadratic-groups",
+      "featured": false,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Real scaling multiplies the energy by the squared scalar.",
+      "math": "C(aU)=a^2 C(U)",
+      "intuition": "Use norm homogeneity and square the absolute value.",
+      "why": "At exponent two the score update gives a direct regret calculation. It halves the feature coefficients in the two estimates on page 117. For two groups the corrected scale then gives the desired bound.",
+      "position": "Scale a column tuple",
+      "proof_idea": "Use norm homogeneity and square the absolute value.",
+      "lean_notes": "The scalar may have either sign.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.columnEnergy"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.terminal_energy",
+      "title": "Pay the terminal pairing",
+      "chapter": "online-quadratic-groups",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The final comparator potential is bounded by half the scale times comparator energy.",
+      "math": "\\langle X,U\\rangle-C(X)/(2a)\\le aC(U)/2",
+      "intuition": "Expand the nonnegative energy of the difference from the scaled comparator.",
+      "why": "At exponent two the score update gives a direct regret calculation. It halves the feature coefficients in the two estimates on page 117. For two groups the corrected scale then gives the desired bound.",
+      "position": "Pay the terminal pairing",
+      "proof_idea": "Expand the nonnegative energy of the difference from the scaled comparator.",
+      "lean_notes": "The scale must be positive.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.energy_difference",
+        "BanditRL.OnlineLearning.GroupNorm.scaled_energy"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.increment_cost",
+      "title": "Control score motion",
+      "chapter": "online-quadratic-groups",
+      "featured": false,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The score decrement has at most the energy of the observed input.",
+      "math": "C(G_k)\\le C(Z_k)",
+      "intuition": "Each signed update multiplies the feature by a scalar of magnitude at most one.",
+      "why": "At exponent two the score update gives a direct regret calculation. It halves the feature coefficients in the two estimates on page 117. For two groups the corrected scale then gives the desired bound.",
+      "position": "Control score motion",
+      "proof_idea": "Each signed update multiplies the feature by a scalar of magnitude at most one.",
+      "lean_notes": "A tie gives zero energy.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.scaled_energy",
+        "BanditRL.OnlineLearning.GroupNorm.lossSlope",
+        "BanditRL.OnlineLearning.GroupNorm.groupScore"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.energy_step",
+      "title": "Compare consecutive potentials",
+      "chapter": "online-quadratic-groups",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "Linearized regret is bounded by the potential increment plus the feature energy divided by twice the current scale.",
+      "math": "\\langle G_k,X_k-U\\rangle\\le\\Delta D_k+c_k",
+      "intuition": "Use the square expansion and the decrease of the reciprocal scale.",
+      "why": "At exponent two the score update gives a direct regret calculation. It halves the feature coefficients in the two estimates on page 117. For two groups the corrected scale then gives the desired bound.",
+      "position": "Compare consecutive potentials",
+      "proof_idea": "Use the square expansion and the decrease of the reciprocal scale.",
+      "lean_notes": "Check the initial score separately.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.increment_cost",
+        "BanditRL.OnlineLearning.GroupNorm.energy_difference",
+        "BanditRL.OnlineLearning.GroupNorm.quadratic_play"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.quadratic_regret",
+      "title": "Keep the weighted sum",
+      "chapter": "online-quadratic-groups",
+      "featured": true,
+      "teaching_order": 6,
+      "source_match": "consumer",
+      "plain": "The feature charge at k is its energy divided by twice the parameter times the square root of k plus one.",
+      "math": "R_T\\le\\alpha\\sqrt T C(U)/2+\\sum_k c_k",
+      "intuition": "Sum the step inequality and use the terminal estimate.",
+      "why": "At exponent two the score update gives a direct regret calculation. It halves the feature coefficients in the two estimates on page 117. For two groups the corrected scale then gives the desired bound.",
+      "position": "Keep the weighted sum",
+      "proof_idea": "Sum the step inequality and use the terminal estimate.",
+      "lean_notes": "This halves the printed feature coefficient at exponent two.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.linear_gap",
+        "BanditRL.OnlineLearning.GroupNorm.energy_step",
+        "BanditRL.OnlineLearning.GroupNorm.terminal_energy"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.maximum_regret",
+      "title": "Use a common energy bound",
+      "chapter": "online-quadratic-groups",
+      "featured": true,
+      "teaching_order": 7,
+      "source_match": "consumer",
+      "plain": "A nonnegative bound on the feature energy yields the stated maximum estimate.",
+      "math": "R_T\\le\\alpha\\sqrt T C(U)/2+M\\sqrt T/\\alpha",
+      "intuition": "Reuse the shifted inverse square root sum from the Tsallis library.",
+      "why": "At exponent two the score update gives a direct regret calculation. It halves the feature coefficients in the two estimates on page 117. For two groups the corrected scale then gives the desired bound.",
+      "position": "Use a common energy bound",
+      "proof_idea": "Reuse the shifted inverse square root sum from the Tsallis library.",
+      "lean_notes": "The bound also covers zero rounds.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.quadratic_regret",
+        "BanditRLProof.Tsallis.sum_range_one_div_sqrt_natSucc_le_two_sqrt"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.two_group_regret",
+      "title": "Recover the corrected guarantee",
+      "chapter": "online-quadratic-groups",
+      "featured": true,
+      "teaching_order": 8,
+      "source_match": "consumer",
+      "plain": "With two groups the corrected parameter gives the final estimate, with B the sum of the comparator column norms.",
+      "math": "R_T\\le2L(B^2/2+1)\\sqrt T",
+      "intuition": "Use the energy bound and compare squared norms with the squared sum of norms.",
+      "why": "At exponent two the score update gives a direct regret calculation. It halves the feature coefficients in the two estimates on page 117. For two groups the corrected scale then gives the desired bound.",
+      "position": "Recover the corrected guarantee",
+      "proof_idea": "Use the energy bound and compare squared norms with the squared sum of norms.",
+      "lean_notes": "This result requires no earlier regret inequality as a premise.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.maximum_regret",
+        "BanditRL.OnlineLearning.GroupNorm.balanced_identity",
+        "BanditRL.OnlineLearning.GroupNorm.log_factor"
+      ]
     }
   ]
 }

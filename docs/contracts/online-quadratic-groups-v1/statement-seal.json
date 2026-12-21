@@ -1,0 +1,62 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 7.7, direct quadratic analysis of Algorithm 7.4 and a two-group repair, printed p. 117 / PDF p. 129",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=129"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Finite index type, real inner-product columns, positive scale and exponent two.",
+    "The maximum version needs a nonnegative upper bound on column energy at every observed round.",
+    "The corrected application uses two groups, a positive bound on each column norm and the balanced scale."
+  ],
+  "representation": [
+    "The column energy is the sum of squares of the individual norms.",
+    "Apply the actual recursive group score to real labels with no bound on their magnitude. Empty horizons are allowed."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.GroupNorm.energy_difference": {
+      "header": "theorem energy_difference {I E : Type*} [Fintype I] [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (X Y : I → E) :\n    columnEnergy (X-Y) = columnEnergy X - 2 * paired X Y + columnEnergy Y",
+      "sha256": "79ae4f339c0a42468eec7e72f4729e7897a785b17573a8912007e09be4eb9701"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.scaled_energy": {
+      "header": "theorem scaled_energy {I E : Type*} [Fintype I] [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (a : ℝ) (U : I → E) : columnEnergy (a • U) = a^2 * columnEnergy U",
+      "sha256": "7b01ee18fe4111d20d39a3381599dcfca817ceb63c8b46925fd38db544d1a0d8"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.terminal_energy": {
+      "header": "theorem terminal_energy {I E : Type*} [Fintype I] [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (X U : I → E) (a : ℝ) (ha : 0 < a) :\n    paired X U - columnEnergy X / (2*a) ≤ a / 2 * columnEnergy U",
+      "sha256": "47dcb8d6691fa9bc45be926ea17f7f48e8f222f002f00aecae2f48a402d08830"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.increment_cost": {
+      "header": "theorem increment_cost {I E : Type*} [Fintype I] [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (α : ℝ) (Z : ℕ → I → E) (y : ℕ → ℝ) (k : ℕ) :\n    let θ := groupScore 2 α Z y\n    columnEnergy (θ k - θ (k+1)) ≤ columnEnergy (Z k)",
+      "sha256": "6b801647fd5c7f93deb44a5e2b945d21c289d6563f0cb982197a29f2a39cc31b"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.energy_step": {
+      "header": "theorem energy_step {I E : Type*} [Fintype I] [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (α : ℝ) (ha : 0 < α) (Z : ℕ → I → E) (y : ℕ → ℝ) (U : I → E) (k : ℕ) :\n    let θ := groupScore 2 α Z y\n    let D := fun t : ℕ => paired (θ t) U - columnEnergy (θ t) / (2*(α*Real.sqrt t))\n    paired (θ k - θ (k+1)) (groupPlay 2 α k (θ k) - U) ≤\n      D (k+1) - D k + 1/(2*α) * (columnEnergy (Z k) / Real.sqrt ((k:ℝ)+1))",
+      "sha256": "869b814b451160501eb91907c400307eda1fe596bf0a87b0d9092827f6de8959"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.quadratic_regret": {
+      "header": "theorem quadratic_regret :\n  ∀ {I E : Type*} [Fintype I] [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (α : ℝ), 0 < α → ∀ (Z : ℕ → I → E) (y : ℕ → ℝ) (U : I → E) (T : ℕ),\n    groupGap 2 α Z y U T ≤ α * Real.sqrt T / 2 * columnEnergy U +\n      1 / (2*α) * ∑ k ∈ range T, columnEnergy (Z k) / Real.sqrt ((k:ℝ)+1)",
+      "sha256": "c532c77e593fbb646fd580ba892bd316d9d379e21c8b3514a28b32d496e58191"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.maximum_regret": {
+      "header": "theorem maximum_regret :\n  ∀ {I E : Type*} [Fintype I] [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (α M : ℝ), 0 < α → 0 ≤ M →\n    ∀ (Z : ℕ → I → E) (y : ℕ → ℝ) (U : I → E) (T : ℕ),\n    (∀ k < T, columnEnergy (Z k) ≤ M) →\n    groupGap 2 α Z y U T ≤ α * Real.sqrt T / 2 * columnEnergy U + Real.sqrt T / α * M",
+      "sha256": "343bd1614ba5708ace1477deedc161e6cbaee00c3355e0833a0d604901a52c0d"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.two_group_regret": {
+      "header": "theorem two_group_regret :\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (L : ℝ), 0 < L → ∀ (Z : ℕ → Fin 2 → E) (y : ℕ → ℝ) (U : Fin 2 → E) (T : ℕ),\n    (∀ k < T, ∀ i, ‖Z k i‖ ≤ L) →\n    groupGap (groupExponent 2) (balancedScale 2 L) Z y U T ≤\n      L * groupCoefficient 2 * ((∑ i, ‖U i‖)^2 / 2 + 1) * Real.sqrt T",
+      "sha256": "d6a12ff19266e10b50ef0c0b641fb000aacb32c65d1a2e7e93eccc6c87de6137"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineQuadraticGroups.lean": "28a7dbea3d79e480e9eb633df63572a89aaa9c28ba399a54d6f40513df856bdb"
+  },
+  "blind_packet_sha256": "c49157e5af801abfedea828265c5662f1b2d21ee5e573f86228a87c8866842f0",
+  "packet_digests": [
+    "c49157e5af801abfedea828265c5662f1b2d21ee5e573f86228a87c8866842f0"
+  ],
+  "reviewed_statement": "def columnEnergy {I E : Type*} [Fintype I] [NormedAddCommGroup E] (X : I → E) :=\n  ∑ i, ‖X i‖^2\n\ndef quadraticTarget : Prop :=\n  ∀ {I E : Type*} [Fintype I] [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (α : ℝ), 0 < α → ∀ (Z : ℕ → I → E) (y : ℕ → ℝ) (U : I → E) (T : ℕ),\n    groupGap 2 α Z y U T ≤ α * Real.sqrt T / 2 * columnEnergy U +\n      1 / (2*α) * ∑ k ∈ range T, columnEnergy (Z k) / Real.sqrt ((k:ℝ)+1)\n\ndef maximumTarget : Prop :=\n  ∀ {I E : Type*} [Fintype I] [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (α M : ℝ), 0 < α → 0 ≤ M →\n    ∀ (Z : ℕ → I → E) (y : ℕ → ℝ) (U : I → E) (T : ℕ),\n    (∀ k < T, columnEnergy (Z k) ≤ M) →\n    groupGap 2 α Z y U T ≤ α * Real.sqrt T / 2 * columnEnergy U + Real.sqrt T / α * M\n\ndef twoGroupTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (L : ℝ), 0 < L → ∀ (Z : ℕ → Fin 2 → E) (y : ℕ → ℝ) (U : Fin 2 → E) (T : ℕ),\n    (∀ k < T, ∀ i, ‖Z k i‖ ≤ L) →\n    groupGap (groupExponent 2) (balancedScale 2 L) Z y U T ≤\n      L * groupCoefficient 2 * ((∑ i, ‖U i‖)^2 / 2 + 1) * Real.sqrt T",
+  "correspondence": "Direct proof at exponent two. The last theorem uses the corrected parameter. General powers and the printed choice remain outside this result."
+}

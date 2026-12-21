@@ -921,3 +921,6 @@ import BanditRLProof.RL.PackedTreeBound
 import BanditRLProof.OnlineGroupedNorm
 import BanditRLProof.OnlineGroupedDual
 import BanditRLProof.OnlineAdaSwitch
+import BanditRLProof.OnlineGroupRegression
+import BanditRLProof.OnlineBalancedScale
+import BanditRLProof.OnlineQuadraticGroups

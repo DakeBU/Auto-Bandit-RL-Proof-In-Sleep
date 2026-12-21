@@ -1,0 +1,200 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-QUADRATIC-GROUPS-20261221",
+  "route": "online-learning/chapter-7/quadratic-groups",
+  "frontier_cell": "online-quadratic-groups",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 7.7, direct quadratic analysis of Algorithm 7.4 and a two-group repair, printed p. 117 / PDF p. 129",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=129"
+  },
+  "target": "Derive the weighted and maximum regret estimates and prove the corrected two-group result from the actual recursion.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineQuadraticGroups.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineLearning.GroupNorm.energy_difference",
+    "BanditRL.OnlineLearning.GroupNorm.scaled_energy",
+    "BanditRL.OnlineLearning.GroupNorm.terminal_energy",
+    "BanditRL.OnlineLearning.GroupNorm.increment_cost",
+    "BanditRL.OnlineLearning.GroupNorm.energy_step",
+    "BanditRL.OnlineLearning.GroupNorm.quadratic_regret",
+    "BanditRL.OnlineLearning.GroupNorm.maximum_regret",
+    "BanditRL.OnlineLearning.GroupNorm.two_group_regret"
+  ],
+  "source_assumptions": [
+    "Finite index type, real inner-product columns, positive scale and exponent two.",
+    "The maximum version needs a nonnegative upper bound on column energy at every observed round.",
+    "The corrected application uses two groups, a positive bound on each column norm and the balanced scale."
+  ],
+  "representation": [
+    "The column energy is the sum of squares of the individual norms.",
+    "Apply the actual recursive group score to real labels with no bound on their magnitude. Empty horizons are allowed."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Reuse the absolute-loss linearization and the Tsallis shifted inverse square root estimate for the same date convention."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineLearning.GroupNorm.linear_gap",
+      "BanditRL.OnlineLearning.GroupNorm.quadratic_play",
+      "BanditRL.OnlineLearning.GroupNorm.balanced_identity",
+      "norm_sub_sq_real",
+      "norm_smul",
+      "BanditRLProof.Tsallis.sum_range_one_div_sqrt_natSucc_le_two_sqrt"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineLearning.GroupNorm.energy_difference",
+      "BanditRL.OnlineLearning.GroupNorm.scaled_energy",
+      "BanditRL.OnlineLearning.GroupNorm.terminal_energy",
+      "BanditRL.OnlineLearning.GroupNorm.increment_cost",
+      "BanditRL.OnlineLearning.GroupNorm.energy_step",
+      "BanditRL.OnlineLearning.GroupNorm.quadratic_regret",
+      "BanditRL.OnlineLearning.GroupNorm.maximum_regret",
+      "BanditRL.OnlineLearning.GroupNorm.two_group_regret",
+      "BanditRL.OnlineLearning.GroupNorm.columnEnergy"
+    ],
+    "known_consumers": [
+      "BanditRL.OnlineLearning.GroupNorm.quadratic_regret",
+      "BanditRL.OnlineLearning.GroupNorm.maximum_regret",
+      "BanditRL.OnlineLearning.GroupNorm.two_group_regret",
+      "Tests.OnlineQuadraticGroupsCanary.repaired_example"
+    ],
+    "planned_consumers": [
+      "Compare the general group-power stability constant against the quadratic specialization."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Derive the corrected two-group bound from the actual algorithm. Keep the stronger feature coefficients visible."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-quadratic-groups",
+    "blind_decoder": "Independent neutral_b recovered the two sharper constants, general real columns, the corrected two-group parameter and zero horizon. Packet SHA256 values c49157e5af801abfedea828265c5662f1b2d21ee5e573f86228a87c8866842f0",
+    "source_reviewer": "Independent source_review separately computed the printed specialization, identified the factor of two improvement and accepted the two-group application.",
+    "remaining_semantic_delta": "The column energy is the sum of squares of the individual norms. Apply the actual recursive group score to real labels with no bound on their magnitude. Empty horizons are allowed."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The quadratic identity prices the increment directly. It avoids a general smoothness hypothesis and halves the printed feature coefficient.",
+    "focus_targets": [
+      "BanditRL.OnlineLearning.GroupNorm.energy_difference",
+      "BanditRL.OnlineLearning.GroupNorm.scaled_energy",
+      "BanditRL.OnlineLearning.GroupNorm.terminal_energy",
+      "BanditRL.OnlineLearning.GroupNorm.increment_cost",
+      "BanditRL.OnlineLearning.GroupNorm.energy_step",
+      "BanditRL.OnlineLearning.GroupNorm.quadratic_regret",
+      "BanditRL.OnlineLearning.GroupNorm.maximum_regret",
+      "BanditRL.OnlineLearning.GroupNorm.two_group_regret"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Prove the corrected two-group guarantee",
+    "banditrlwiki": "no-change-with-reason: finite Bandit model unaffected.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "Direct proof at exponent two. The last theorem uses the corrected parameter. General powers and the printed choice remain outside this result.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineQuadraticGroups",
+      "python -B -m unittest tools.test_book_registry",
+      "No rounds, all input columns zero and the 256-round example with corrected parameter two."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineQuadraticGroups.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-quadratic-groups:c49157e5af801abfedea828265c5662f1b2d21ee5e573f86228a87c8866842f0"
+      ],
+      "expected_information_gain": "Derive the weighted and maximum regret estimates and prove the corrected two-group result from the actual recursion.",
+      "shared_verified_context_digest": "c49157e5af801abfedea828265c5662f1b2d21ee5e573f86228a87c8866842f0"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Expand squared energy under subtraction.",
+      "selection_reason": "Derive the corrected two-group bound from the actual algorithm. Keep the stronger feature coefficients visible."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 8,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Algorithm 7.4",
+        "Section 7.7 quadratic regret and two-group case"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineLearning.GroupNorm.energy_difference",
+        "BanditRL.OnlineLearning.GroupNorm.scaled_energy",
+        "BanditRL.OnlineLearning.GroupNorm.terminal_energy",
+        "BanditRL.OnlineLearning.GroupNorm.increment_cost",
+        "BanditRL.OnlineLearning.GroupNorm.energy_step",
+        "BanditRL.OnlineLearning.GroupNorm.quadratic_regret",
+        "BanditRL.OnlineLearning.GroupNorm.maximum_regret",
+        "BanditRL.OnlineLearning.GroupNorm.two_group_regret"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

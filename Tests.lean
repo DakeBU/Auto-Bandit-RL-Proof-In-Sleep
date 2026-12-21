@@ -308,3 +308,6 @@ import Tests.PackedTreeBound
 import Tests.OnlineGroupedNorm
 import Tests.OnlineGroupedDual
 import Tests.OnlineAdaSwitch
+import Tests.OnlineGroupRegression
+import Tests.OnlineBalancedScale
+import Tests.OnlineQuadraticGroups
