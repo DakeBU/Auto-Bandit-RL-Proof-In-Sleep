@@ -268,3 +268,4 @@ import Tests.LayeredValues
 import Tests.OfflineLower
 import Tests.OnlineStrongAttainment
 import Tests.OnlineLeaderStep
+import Tests.OnlineVariableLeader

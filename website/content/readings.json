@@ -26478,6 +26478,281 @@
           "url": "https://arxiv.org/pdf/1912.13213v10#page=78"
         }
       ]
+    },
+    {
+      "slug": "online-variable-leader",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Corollary 7.6 with variable rates and the square-root schedule",
+        "pages": "printed p. 102 / PDF p. 114",
+        "pdf_page": 114,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=114"
+      },
+      "notation": [
+        {
+          "term": "P",
+          "meaning": "Penalty above its attained minimum."
+        },
+        {
+          "term": "ηᵢ",
+          "meaning": "Positive learning rate used at zero-based round i."
+        },
+        {
+          "term": "C",
+          "meaning": "Sum of reciprocal-rate differences times the next penalty gap."
+        },
+        {
+          "term": "μ",
+          "meaning": "Positive strong convexity parameter of the original penalty."
+        },
+        {
+          "term": "R",
+          "meaning": "Regret of the actual plays against a fixed feasible comparator."
+        }
+      ],
+      "algorithm": {
+        "title": "Use the past losses and the current rate",
+        "kind": "Variable-rate leaders",
+        "steps": [
+          {
+            "title": "Center the penalty",
+            "detail": "Obtain a minimizer p before scaling the penalty. The gap is nonnegative on the whole carrier.",
+            "math": "P(z)=\\psi(z)-\\psi(p)",
+            "fallback": "Closedness and strong convexity suffice in finite dimension."
+          },
+          {
+            "title": "Choose the next decision",
+            "detail": "Minimize the current scaled gap plus the strictly earlier losses.",
+            "math": "F_i(z)=P(z)/\\eta_i+\\sum_{j<i}\\ell_j(z)",
+            "fallback": "The zero-based rate must be available before receiving this loss."
+          },
+          {
+            "title": "Freeze the final rate",
+            "detail": "Use the same regularizer in the auxiliary minimization after the last actual loss.",
+            "math": "\\eta_T=\\eta_{T-1}",
+            "fallback": "No extra decision is required from the caller."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.Leader.closed_minimum",
+        "BanditRL.OnlineLearning.Leader.choices_available",
+        "BanditRL.OnlineLearning.Leader.aggregate",
+        "BanditRL.OnlineLearning.Leader.variable_regret",
+        "BanditRL.OnlineLearning.Leader.lipschitz_cost",
+        "BanditRL.OnlineLearning.Leader.root_regret"
+      ],
+      "source_theorems": [
+        {
+          "label": "Attain the penalty minimum",
+          "pages": "printed 102 / PDF 114",
+          "pdf_page": 114,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=114",
+          "math": "\\exists! p\\in\\arg\\min_V\\psi",
+          "fallback": "The regularizer has exactly one feasible minimum.",
+          "plain": "The regularizer has exactly one feasible minimum.",
+          "relationship": "Bound its sublevel via a unit ball minimum, minimize again on that compact sublevel and use strict convexity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nonempty closed convex set in a finite-dimensional normed space, with a finite closed strongly convex penalty. Each loss is finite and has a supporting functional at every feasible point. Values away from the set can be infinite.",
+            "assumptions": "A finite closed strongly convex penalty on a nonempty closed convex set.",
+            "parameters": "Any norm in finite dimension.",
+            "guarantee": "The regularizer has exactly one feasible minimum.",
+            "evaluation": "Regret against a fixed feasible comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The proof does not require a bounded feasible set."
+          }
+        },
+        {
+          "label": "Supply the terminal minimizer",
+          "pages": "printed 102 / PDF 114",
+          "pdf_page": 114,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=114",
+          "math": "\\forall i\\le T,\\quad |C_i|=1",
+          "fallback": "A legal path exists and each choice through the auxiliary date is unique.",
+          "plain": "A legal path exists and each choice through the auxiliary date is unique.",
+          "relationship": "Apply closed attainment to each scaled prefix and then assemble the choices.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nonempty closed convex set in a finite-dimensional normed space, with a finite closed strongly convex penalty. Each loss is finite and has a supporting functional at every feasible point. Values away from the set can be infinite.",
+            "assumptions": "Regular penalty and supported losses.",
+            "parameters": "Positive horizon and positive rates, any offset.",
+            "guarantee": "A legal path exists and each choice through the auxiliary date is unique.",
+            "evaluation": "Regret against a fixed feasible comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The auxiliary date repeats the last rate."
+          }
+        },
+        {
+          "label": "Collect the corrections",
+          "pages": "printed 102 / PDF 114",
+          "pdf_page": 114,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=114",
+          "math": "R\\le P(u)/\\eta_{T-1}+\\sum_i c_i+C",
+          "fallback": "Any valid step costs give a regret bound after adding the signed scale changes.",
+          "plain": "Any valid step costs give a regret bound after adding the signed scale changes.",
+          "relationship": "Supply the last minimizer, apply the leader identity and cancel the terminal correction.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nonempty closed convex set in a finite-dimensional normed space, with a finite closed strongly convex penalty. Each loss is finite and has a supporting functional at every feasible point. Values away from the set can be infinite.",
+            "assumptions": "A minimizing penalty anchor and actual plays.",
+            "parameters": "Every feasible comparator and valid step budget.",
+            "guarantee": "Any valid step costs give a regret bound after adding the signed scale changes.",
+            "evaluation": "Regret against a fixed feasible comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The correction uses the following decision."
+          }
+        },
+        {
+          "label": "Retain signed rate changes",
+          "pages": "printed 102 / PDF 114",
+          "pdf_page": 114,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=114",
+          "math": "R\\le P(u)/\\eta_{T-1}+B+C",
+          "fallback": "B sums the squared dual norms with weights ηᵢ divided by twice μ. C sums the signed reciprocal-rate changes weighted by the next penalty gap.",
+          "plain": "B sums the squared dual norms with weights ηᵢ divided by twice μ. C sums the signed reciprocal-rate changes weighted by the next penalty gap.",
+          "relationship": "Apply ordinary stability to each updated sum and collect the corrections.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A nonempty closed convex set in a finite-dimensional normed space, with a finite closed strongly convex penalty. Each loss is finite and has a supporting functional at every feasible point. Values away from the set can be infinite.",
+            "assumptions": "Regular penalty, supported losses and any supporting feedback at the actual plays.",
+            "parameters": "Positive horizon and rates, any feasible comparator.",
+            "guarantee": "B sums the squared dual norms with weights ηᵢ divided by twice μ. C sums the signed reciprocal-rate changes weighted by the next penalty gap.",
+            "evaluation": "Regret against a fixed feasible comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Rates need only be positive. The initial minimum is used to center the penalty."
+          }
+        },
+        {
+          "label": "Use loss differences directly",
+          "pages": "printed 102 / PDF 114",
+          "pdf_page": 114,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=114",
+          "math": "c_i=\\eta_i L^2/(2\\mu)",
+          "fallback": "The current objective controls distance while loss variation controls the linear term.",
+          "plain": "The current objective controls distance while loss variation controls the linear term.",
+          "relationship": "At a current minimizer use zero support, then complete the square.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nonempty closed convex set in a finite-dimensional normed space, with a finite closed strongly convex penalty. Each loss is finite and has a supporting functional at every feasible point. Values away from the set can be infinite.",
+            "assumptions": "Loss variation bounded between the two feasible points.",
+            "parameters": "A current leader and any feasible comparison.",
+            "guarantee": "The current objective controls distance while loss variation controls the linear term.",
+            "evaluation": "Regret against a fixed feasible comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "There is no bound here on the norm of every relative support."
+          }
+        },
+        {
+          "label": "Obtain the square-root bound",
+          "pages": "printed 102 / PDF 114",
+          "pdf_page": 114,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=114",
+          "math": "R\\le(P(u)/\\alpha+\\alpha)L\\sqrt{T/\\mu}",
+          "fallback": "Regret is bounded for every feasible comparator, even on an unbounded domain.",
+          "plain": "Regret is bounded for every feasible comparator, even on an unbounded domain.",
+          "relationship": "Drop the nonpositive correction and combine the movement and comparator estimates.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A nonempty closed convex set in a finite-dimensional normed space, with a finite closed strongly convex penalty. Each loss is finite and has a supporting functional at every feasible point. Values away from the set can be infinite.",
+            "assumptions": "Regular penalty and supported losses with common Lipschitz constant on V.",
+            "parameters": "Positive horizon, scale and Lipschitz constant.",
+            "guarantee": "Regret is bounded for every feasible comparator, even on an unbounded domain.",
+            "evaluation": "Regret against a fixed feasible comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The argument uses Lipschitz values only on V."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A two-round increase",
+        "intro": "Use the square penalty on the real line. The first loss is twice the decision, the second is zero and the comparator is minus two. Choose rates one and two.",
+        "steps": [
+          {
+            "title": "Compute the leaders",
+            "detail": "Minimize the square first and then half the square plus twice the input.",
+            "math": "x_0=0,\\quad x_1=-2",
+            "fallback": "Only the first round contributes to regret."
+          },
+          {
+            "title": "Try omitting the correction",
+            "detail": "The comparator term is two and the two support costs add to one. The actual regret is four.",
+            "math": "R=4>2+1",
+            "fallback": "The shorter expression fails."
+          },
+          {
+            "title": "Restore the change of scale",
+            "detail": "The reciprocal-rate difference is one half and the next penalty gap is four.",
+            "math": "C=(1-1/2)\\cdot4=2",
+            "fallback": "The complete bound is five."
+          }
+        ],
+        "takeaway": "A decreasing schedule lets us discard a nonpositive correction. An increasing rate can reverse the sign.",
+        "boundary": "The example uses a fixed two-round schedule. It does not choose the rate after seeing the loss of its own round."
+      },
+      "proof_bridge": {
+        "title": "How the square-root rate avoids a boundary problem",
+        "summary": "Use the current objective at its own minimizer. Its quadratic growth pays for moving the decision. Bound the change of the actual loss by its Lipschitz constant times the distance r.",
+        "steps": [
+          {
+            "title": "Collect the signed changes",
+            "detail": "Every nonterminal change multiplies the penalty gap at the following leader.",
+            "math": "C_i=(1/\\eta_i-1/\\eta_{i+1})P(x_{i+1})",
+            "fallback": "There are T minus one changes."
+          },
+          {
+            "title": "Bound the movement cost",
+            "detail": "Complete the square directly using loss values.",
+            "math": "Lr-\\mu r^2/(2\\eta_i)\\le\\eta_i L^2/(2\\mu)",
+            "fallback": "A relative supporting slope at a boundary can have arbitrarily large norm."
+          },
+          {
+            "title": "Sum the rate terms",
+            "detail": "The cost sum uses the prefix-energy estimate with unit increments.",
+            "math": "\\sum_{j=1}^T 1/\\sqrt j\\le 2\\sqrt T",
+            "fallback": "The final comparator term uses the rate indexed by T minus one."
+          }
+        ],
+        "boundary": "The bound for the square-root schedule needs Lipschitz values only on V. It makes no norm claim for an arbitrary relative support at a boundary."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Ordinary stability in Lemma 7.5",
+          "pages": "printed p. 101 / PDF p. 113",
+          "pdf_page": 113,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=113"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The leader identity in Lemma 7.1",
+          "pages": "printed p. 100 / PDF p. 112",
+          "pdf_page": 112,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=112"
+        }
+      ]
     }
   ]
 }

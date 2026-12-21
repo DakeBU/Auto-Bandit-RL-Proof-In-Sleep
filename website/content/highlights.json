@@ -16820,6 +16820,394 @@
         "BanditRL.OnlineConvex.stronglyConvex_sourceSubgradient_growth",
         "BanditRL.OnlineConvex.subgradient_point_finite"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.cuts_iff",
+      "title": "Check closed restricted sublevels",
+      "chapter": "online-variable-leader",
+      "featured": false,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Closed restricted cuts for all thresholds characterize relative lower semicontinuity.",
+      "math": "V\\cap\\{f\\le r\\}\\ \\mathrm{closed}",
+      "intuition": "Intersect each ambient closed witness with the closed carrier.",
+      "why": "A change of rate reweights the next decision. Keeping that signed correction gives a bound for every positive schedule. Two rounds suffice to see why an increase can make the correction essential.",
+      "position": "Check closed restricted sublevels",
+      "proof_idea": "Intersect each ambient closed witness with the closed carrier.",
+      "lean_notes": "Closedness of the carrier matters.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.radial_bound",
+      "title": "Bound every improvement",
+      "chapter": "online-variable-leader",
+      "featured": false,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "A local minimum x on the feasible unit ball bounds the radius needed for the full search.",
+      "math": "\\|z-p\\|\\le 1+2(f(p)-f(x))/\\mu",
+      "intuition": "On a long chord take one unit step and compare with x.",
+      "why": "A change of rate reweights the next decision. Keeping that signed correction gives a bound for every positive schedule. Two rounds suffice to see why an increase can make the correction essential.",
+      "position": "Bound every improvement",
+      "proof_idea": "On a long chord take one unit step and compare with x.",
+      "lean_notes": "No supplied subgradient of the penalty is needed.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.closed_minimum",
+      "title": "Attain the penalty minimum",
+      "chapter": "online-variable-leader",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The regularizer has exactly one feasible minimum.",
+      "math": "\\exists! p\\in\\arg\\min_V\\psi",
+      "intuition": "Bound its sublevel via a unit ball minimum, minimize again on that compact sublevel and use strict convexity.",
+      "why": "A change of rate reweights the next decision. Keeping that signed correction gives a bound for every positive schedule. Two rounds suffice to see why an increase can make the correction essential.",
+      "position": "Attain the penalty minimum",
+      "proof_idea": "Bound its sublevel via a unit ball minimum, minimize again on that compact sublevel and use strict convexity.",
+      "lean_notes": "The proof does not require a bounded feasible set.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.penaltyLaw",
+        "BanditRL.OnlineLearning.Leader.cuts_iff",
+        "BanditRL.OnlineLearning.Leader.radial_bound"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.supported_regular",
+      "title": "Read regularity from supports",
+      "chapter": "online-variable-leader",
+      "featured": false,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "A relative support at every point gives convexity and lower semicontinuity on V.",
+      "math": "f(y)\\ge f(x)+g_x(y-x)",
+      "intuition": "Use a support at the mixture and continuity of each supporting affine function.",
+      "why": "A change of rate reweights the next decision. Keeping that signed correction gives a bound for every positive schedule. Two rounds suffice to see why an increase can make the correction essential.",
+      "position": "Read regularity from supports",
+      "proof_idea": "Use a support at the mixture and continuity of each supporting affine function.",
+      "lean_notes": "No global extension of the support is required.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.penalty_add",
+      "title": "Add a supported loss",
+      "chapter": "online-variable-leader",
+      "featured": false,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "A convex lower semicontinuous addition preserves the certified modulus.",
+      "math": "\\mu_{f+\\ell}\\ge\\mu_f",
+      "intuition": "Add the chord inequalities and the semicontinuity estimates.",
+      "why": "A change of rate reweights the next decision. Keeping that signed correction gives a bound for every positive schedule. Two rounds suffice to see why an increase can make the correction essential.",
+      "position": "Add a supported loss",
+      "proof_idea": "Add the chord inequalities and the semicontinuity estimates.",
+      "lean_notes": "The functions need only satisfy these assumptions on V.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.cuts_iff",
+        "BanditRL.OnlineLearning.Leader.penaltyLaw"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.penalty_scale",
+      "title": "Rescale the penalty",
+      "chapter": "online-variable-leader",
+      "featured": false,
+      "teaching_order": 6,
+      "source_match": "consumer",
+      "plain": "A positive scaling divisor divides the certified modulus.",
+      "math": "\\mu_{(\\psi-m)/a}=\\mu/a",
+      "intuition": "Translate the cut threshold and divide the chord inequality.",
+      "why": "A change of rate reweights the next decision. Keeping that signed correction gives a bound for every positive schedule. Two rounds suffice to see why an increase can make the correction essential.",
+      "position": "Rescale the penalty",
+      "proof_idea": "Translate the cut threshold and divide the chord inequality.",
+      "lean_notes": "The offset is arbitrary.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.penaltyLaw"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.prefix_law",
+      "title": "Accumulate past losses",
+      "chapter": "online-variable-leader",
+      "featured": false,
+      "teaching_order": 7,
+      "source_match": "consumer",
+      "plain": "Every prefix keeps the modulus supplied by its penalty.",
+      "math": "F_i=\\psi_i+\\sum_{j<i}\\ell_j",
+      "intuition": "Apply the addition lemma one loss at a time.",
+      "why": "A change of rate reweights the next decision. Keeping that signed correction gives a bound for every positive schedule. Two rounds suffice to see why an increase can make the correction essential.",
+      "position": "Accumulate past losses",
+      "proof_idea": "Apply the addition lemma one loss at a time.",
+      "lean_notes": "Only earlier losses are used.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.supported_regular",
+        "BanditRL.OnlineLearning.Leader.penalty_add",
+        "BanditRL.OnlineLearning.Leader.supportedLosses"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.obj_on_set",
+      "title": "Check the real restriction",
+      "chapter": "online-variable-leader",
+      "featured": false,
+      "teaching_order": 8,
+      "source_match": "consumer",
+      "plain": "Converting each feasible loss to a real value preserves the extended objective.",
+      "math": "F_i(z)=\\psi_i(z)+\\sum_{j<i}l_j(z)",
+      "intuition": "Cast the real sum back and use finiteness term by term.",
+      "why": "A change of rate reweights the next decision. Keeping that signed correction gives a bound for every positive schedule. Two rounds suffice to see why an increase can make the correction essential.",
+      "position": "Check the real restriction",
+      "proof_idea": "Cast the real sum back and use finiteness term by term.",
+      "lean_notes": "The identity is used only at feasible points.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.obj",
+        "BanditRL.OnlineLearning.Leader.sum_cast",
+        "BanditRL.OnlineLearning.Leader.supportedLosses"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.choices_iff_min",
+      "title": "Preserve all decisions",
+      "chapter": "online-variable-leader",
+      "featured": false,
+      "teaching_order": 9,
+      "source_match": "consumer",
+      "plain": "Extended choices agree with minima of the real restriction on V.",
+      "math": "x_i\\in\\arg\\min_V F_i",
+      "intuition": "Compare the real objective values after casting back.",
+      "why": "A change of rate reweights the next decision. Keeping that signed correction gives a bound for every positive schedule. Two rounds suffice to see why an increase can make the correction essential.",
+      "position": "Preserve all decisions",
+      "proof_idea": "Compare the real objective values after casting back.",
+      "lean_notes": "Ties are preserved.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.obj_on_set",
+        "BanditRL.OnlineLearning.Leader.choices"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.choices_available",
+      "title": "Supply the terminal minimizer",
+      "chapter": "online-variable-leader",
+      "featured": true,
+      "teaching_order": 10,
+      "source_match": "consumer",
+      "plain": "A legal path exists and each choice through the auxiliary date is unique.",
+      "math": "\\forall i\\le T,\\quad |C_i|=1",
+      "intuition": "Apply closed attainment to each scaled prefix and then assemble the choices.",
+      "why": "A change of rate reweights the next decision. Keeping that signed correction gives a bound for every positive schedule. Two rounds suffice to see why an increase can make the correction essential.",
+      "position": "Supply the terminal minimizer",
+      "proof_idea": "Apply closed attainment to each scaled prefix and then assemble the choices.",
+      "lean_notes": "The auxiliary date repeats the last rate.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.scaledPenalty",
+        "BanditRL.OnlineLearning.Leader.closed_minimum",
+        "BanditRL.OnlineLearning.Leader.prefix_law",
+        "BanditRL.OnlineLearning.Leader.choices_iff_min",
+        "BanditRL.OnlineLearning.Leader.decisions",
+        "BanditRL.OnlineLearning.Leader.penalty_scale"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.play_restrict",
+      "title": "Transfer a legal path",
+      "chapter": "online-variable-leader",
+      "featured": false,
+      "teaching_order": 11,
+      "source_match": "consumer",
+      "plain": "A legal path stays legal for the real restrictions cast to extended values.",
+      "math": "x_i\\in C_i",
+      "intuition": "Apply the minimum equivalence date by date.",
+      "why": "A change of rate reweights the next decision. Keeping that signed correction gives a bound for every positive schedule. Two rounds suffice to see why an increase can make the correction essential.",
+      "position": "Transfer a legal path",
+      "proof_idea": "Apply the minimum equivalence date by date.",
+      "lean_notes": "The same path is retained.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.choices_iff_min",
+        "BanditRL.OnlineLearning.Leader.sum_cast"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.aggregate",
+      "title": "Collect the corrections",
+      "chapter": "online-variable-leader",
+      "featured": true,
+      "teaching_order": 12,
+      "source_match": "consumer",
+      "plain": "Any valid step costs give a regret bound after adding the signed scale changes.",
+      "math": "R\\le P(u)/\\eta_{T-1}+\\sum_i c_i+C",
+      "intuition": "Supply the last minimizer, apply the leader identity and cancel the terminal correction.",
+      "why": "A change of rate reweights the next decision. Keeping that signed correction gives a bound for every positive schedule. Two rounds suffice to see why an increase can make the correction essential.",
+      "position": "Collect the corrections",
+      "proof_idea": "Supply the last minimizer, apply the leader identity and cancel the terminal correction.",
+      "lean_notes": "The correction uses the following decision.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.choices_available",
+        "BanditRL.OnlineLearning.Leader.play_restrict",
+        "BanditRL.OnlineLearning.Leader.real_balance",
+        "BanditRL.OnlineLearning.Leader.choices_iff_min",
+        "BanditRL.OnlineLearning.Leader.obj_on_set"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.scaled_law",
+      "title": "Use the actual rate",
+      "chapter": "online-variable-leader",
+      "featured": false,
+      "teaching_order": 13,
+      "source_match": "consumer",
+      "plain": "The certified modulus at an actual decision uses its own rate.",
+      "math": "\\mu_i=\\mu/\\eta_i",
+      "intuition": "Resolve the truncated index before scaling.",
+      "why": "A change of rate reweights the next decision. Keeping that signed correction gives a bound for every positive schedule. Two rounds suffice to see why an increase can make the correction essential.",
+      "position": "Use the actual rate",
+      "proof_idea": "Resolve the truncated index before scaling.",
+      "lean_notes": "This statement is for dates below T.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.scaledPenalty",
+        "BanditRL.OnlineLearning.Leader.penalty_scale"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.added_law",
+      "title": "Include the latest loss",
+      "chapter": "online-variable-leader",
+      "featured": false,
+      "teaching_order": 14,
+      "source_match": "consumer",
+      "plain": "The updated sum with the old penalty is finite and keeps the scaled curvature.",
+      "math": "H_i=F_i+\\ell_i",
+      "intuition": "Use one more term of the loss prefix.",
+      "why": "A change of rate reweights the next decision. Keeping that signed correction gives a bound for every positive schedule. Two rounds suffice to see why an increase can make the correction essential.",
+      "position": "Include the latest loss",
+      "proof_idea": "Use one more term of the loss prefix.",
+      "lean_notes": "The penalty has not changed yet.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.scaled_law",
+        "BanditRL.OnlineLearning.Leader.prefix_law",
+        "BanditRL.OnlineLearning.Leader.obj_on_set"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.variable_regret",
+      "title": "Retain signed rate changes",
+      "chapter": "online-variable-leader",
+      "featured": true,
+      "teaching_order": 15,
+      "source_match": "closest-source",
+      "plain": "B sums the squared dual norms with weights ηᵢ divided by twice μ. C sums the signed reciprocal-rate changes weighted by the next penalty gap.",
+      "math": "R\\le P(u)/\\eta_{T-1}+B+C",
+      "intuition": "Apply ordinary stability to each updated sum and collect the corrections.",
+      "why": "A change of rate reweights the next decision. Keeping that signed correction gives a bound for every positive schedule. Two rounds suffice to see why an increase can make the correction essential.",
+      "position": "Retain signed rate changes",
+      "proof_idea": "Apply ordinary stability to each updated sum and collect the corrections.",
+      "lean_notes": "Rates need only be positive. The initial minimum is used to center the penalty.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.aggregate",
+        "BanditRL.OnlineLearning.Leader.added_law",
+        "BanditRL.OnlineLearning.Leader.ordinary_step"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.rate_order",
+      "title": "Compare consecutive rates",
+      "chapter": "online-variable-leader",
+      "featured": false,
+      "teaching_order": 16,
+      "source_match": "consumer",
+      "plain": "The square-root rates are positive and nonincreasing.",
+      "math": "\\eta_i=\\alpha\\sqrt{\\mu}/(L\\sqrt{i+1})",
+      "intuition": "Compare the denominators.",
+      "why": "A change of rate reweights the next decision. Keeping that signed correction gives a bound for every positive schedule. Two rounds suffice to see why an increase can make the correction essential.",
+      "position": "Compare consecutive rates",
+      "proof_idea": "Compare the denominators.",
+      "lean_notes": "The first denominator uses the square root of one.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.rootRate"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.rate_total",
+      "title": "Sum the step costs",
+      "chapter": "online-variable-leader",
+      "featured": false,
+      "teaching_order": 17,
+      "source_match": "consumer",
+      "plain": "The total movement cost grows at most as the square root of the horizon.",
+      "math": "\\sum_i \\eta_i L^2/(2\\mu)\\le\\alpha L\\sqrt{T/\\mu}",
+      "intuition": "Use the existing adaptive energy estimate with every increment equal to one.",
+      "why": "A change of rate reweights the next decision. Keeping that signed correction gives a bound for every positive schedule. Two rounds suffice to see why an increase can make the correction essential.",
+      "position": "Sum the step costs",
+      "proof_idea": "Use the existing adaptive energy estimate with every increment equal to one.",
+      "lean_notes": "The coefficient includes the Lipschitz constant only once.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.rootRate",
+        "BanditRL.OnlineAdaptiveEnergy.sum_div_sqrt_prefix"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.rate_last",
+      "title": "Evaluate the comparator scale",
+      "chapter": "online-variable-leader",
+      "featured": false,
+      "teaching_order": 18,
+      "source_match": "consumer",
+      "plain": "The final scale uses the exact square root of T.",
+      "math": "1/\\eta_{T-1}=L\\sqrt T/(\\alpha\\sqrt\\mu)",
+      "intuition": "Convert the predecessor index to a real number.",
+      "why": "A change of rate reweights the next decision. Keeping that signed correction gives a bound for every positive schedule. Two rounds suffice to see why an increase can make the correction essential.",
+      "position": "Evaluate the comparator scale",
+      "proof_idea": "Convert the predecessor index to a real number.",
+      "lean_notes": "The horizon must be positive.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.rootRate"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.lipschitz_cost",
+      "title": "Use loss differences directly",
+      "chapter": "online-variable-leader",
+      "featured": true,
+      "teaching_order": 19,
+      "source_match": "consumer",
+      "plain": "The current objective controls distance while loss variation controls the linear term.",
+      "math": "c_i=\\eta_i L^2/(2\\mu)",
+      "intuition": "At a current minimizer use zero support, then complete the square.",
+      "why": "A change of rate reweights the next decision. Keeping that signed correction gives a bound for every positive schedule. Two rounds suffice to see why an increase can make the correction essential.",
+      "position": "Use loss differences directly",
+      "proof_idea": "At a current minimizer use zero support, then complete the square.",
+      "lean_notes": "There is no bound here on the norm of every relative support.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.support_improvement",
+        "BanditRL.OnlineLearning.Leader.scaled_law",
+        "BanditRL.OnlineLearning.Leader.prefix_law",
+        "BanditRL.OnlineLearning.Leader.added_law",
+        "BanditRL.OnlineLearning.Leader.update_real",
+        "BanditRL.OnlineLearning.Leader.choices_iff_min",
+        "BanditRL.OnlineLearning.Leader.obj_on_set"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.root_regret",
+      "title": "Obtain the square-root bound",
+      "chapter": "online-variable-leader",
+      "featured": true,
+      "teaching_order": 20,
+      "source_match": "closest-source",
+      "plain": "Regret is bounded for every feasible comparator, even on an unbounded domain.",
+      "math": "R\\le(P(u)/\\alpha+\\alpha)L\\sqrt{T/\\mu}",
+      "intuition": "Drop the nonpositive correction and combine the movement and comparator estimates.",
+      "why": "A change of rate reweights the next decision. Keeping that signed correction gives a bound for every positive schedule. Two rounds suffice to see why an increase can make the correction essential.",
+      "position": "Obtain the square-root bound",
+      "proof_idea": "Drop the nonpositive correction and combine the movement and comparator estimates.",
+      "lean_notes": "The argument uses Lipschitz values only on V.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.rate_order",
+        "BanditRL.OnlineLearning.Leader.aggregate",
+        "BanditRL.OnlineLearning.Leader.rate_last",
+        "BanditRL.OnlineLearning.Leader.rate_total",
+        "BanditRL.OnlineLearning.Leader.lipschitz_cost"
+      ]
     }
   ]
 }
