@@ -30296,6 +30296,277 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=68"
         }
       ]
+    },
+    {
+      "slug": "online-mirror-leader",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 7.3.1, Example 7.13 and Remark 7.14",
+        "pages": "printed p. 107 / PDF p. 119",
+        "pdf_page": 119,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=119"
+      },
+      "notation": [
+        {
+          "term": "ψ",
+          "meaning": "A fixed real potential on the entire space."
+        },
+        {
+          "term": "η",
+          "meaning": "A positive constant rate."
+        },
+        {
+          "term": "θᵢ",
+          "meaning": "Negative sum of feedback vectors before decision i."
+        },
+        {
+          "term": "T",
+          "meaning": "Number of feedback vectors. The last update is decision T, starting from decision zero."
+        }
+      ],
+      "algorithm": {
+        "title": "Two ways to use the same feedback",
+        "kind": "Mirror descent and fixed leaders",
+        "steps": [
+          {
+            "title": "Choose the initial point",
+            "detail": "Select a global minimizer of the potential.",
+            "math": "x_0\\in\\arg\\min_z\\psi(z)",
+            "fallback": "With no past loss, positive scaling preserves every minimizer."
+          },
+          {
+            "title": "Keep a running sum",
+            "detail": "The next leader minimizes the fixed penalty divided by the rate plus all observed linear losses.",
+            "math": "\\theta_{i+1}=\\theta_i-g_i",
+            "fallback": "The sign convention absorbs the minus sign in descent."
+          },
+          {
+            "title": "Use the current point instead",
+            "detail": "A mirror move uses one vector and the Bregman expression at the current point.",
+            "math": "x_{i+1}\\in\\arg\\min_z\\{\\eta\\langle g_i,z\\rangle+D_\\psi(z,x_i)\\}",
+            "fallback": "The two objectives agree up to positive scaling and a constant at a differentiable leader."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.Leader.leader_gradient",
+        "BanditRL.OnlineLearning.Leader.mirror_move",
+        "BanditRL.OnlineLearning.Leader.same_paths",
+        "BanditRL.OnlineLearning.Leader.common_gradient",
+        "BanditRL.OnlineLearning.Leader.quadratic_paths",
+        "BanditRL.OnlineLearning.Leader.shift_failure"
+      ],
+      "source_theorems": [
+        {
+          "label": "Recover the earlier vectors",
+          "pages": "printed 107 / PDF 119",
+          "pdf_page": 119,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=119",
+          "math": "\\nabla\\psi(x_i)=\\eta\\theta_i",
+          "fallback": "At a differentiable leader the gradient is the scaled history.",
+          "plain": "At a differentiable leader the gradient is the scaled history.",
+          "relationship": "Set the derivative of the scaled objective to zero.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite-dimensional real inner product space, linear feedback and a real potential on the whole space. General paths assume differentiability at the visited points.",
+            "assumptions": "A global leader and differentiability there.",
+            "parameters": "Any date.",
+            "guarantee": "At a differentiable leader the gradient is the scaled history.",
+            "evaluation": "Minimizer sets and the resulting prediction paths."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The condition is necessary even without convexity."
+          }
+        },
+        {
+          "label": "Compare the entire next choice set",
+          "pages": "printed 107 / PDF 119",
+          "pdf_page": 119,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=119",
+          "math": "M_i=A_{i+1}",
+          "fallback": "Every mirror minimizer is a next leader and conversely.",
+          "plain": "Every mirror minimizer is a next leader and conversely.",
+          "relationship": "Substitute the gradient and discard the constant.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite-dimensional real inner product space, linear feedback and a real potential on the whole space. General paths assume differentiability at the visited points.",
+            "assumptions": "Differentiability at the current global leader and positive rate.",
+            "parameters": "Any next feedback.",
+            "guarantee": "Every mirror minimizer is a next leader and conversely.",
+            "evaluation": "Minimizer sets and the resulting prediction paths."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The algebra does not require nonnegativity of the Bregman expression."
+          }
+        },
+        {
+          "label": "Identify admissible paths",
+          "pages": "printed 107 / PDF 119",
+          "pdf_page": 119,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=119",
+          "math": "M(x,T)\\iff L(x,T+1)",
+          "fallback": "A path with T mirror moves is precisely a leader path with T plus one decisions.",
+          "plain": "A path with T mirror moves is precisely a leader path with T plus one decisions.",
+          "relationship": "Induct from the common initial choice and use equality of next choice sets.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A finite-dimensional real inner product space, linear feedback and a real potential on the whole space. General paths assume differentiability at the visited points.",
+            "assumptions": "Positive rate and differentiability along the path.",
+            "parameters": "Any history, path and horizon.",
+            "guarantee": "A path with T mirror moves is precisely a leader path with T plus one decisions.",
+            "evaluation": "Minimizer sets and the resulting prediction paths."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "A fixed finite real potential is used on the entire space."
+          }
+        },
+        {
+          "label": "Identify two selected paths",
+          "pages": "printed 107 / PDF 119",
+          "pdf_page": 119,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=119",
+          "math": "x_i=y_i",
+          "fallback": "A mirror path and a leader path agree at each date when the gradient is injective.",
+          "plain": "A mirror path and a leader path agree at each date when the gradient is injective.",
+          "relationship": "Recover the same gradient on both paths.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite-dimensional real inner product space, linear feedback and a real potential on the whole space. General paths assume differentiability at the visited points.",
+            "assumptions": "Differentiability on both paths, global injectivity and positive rate.",
+            "parameters": "Two given paths through date T.",
+            "guarantee": "A mirror path and a leader path agree at each date when the gradient is injective.",
+            "evaluation": "Minimizer sets and the resulting prediction paths."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "Injectivity here is global for the total gradient function in Lean."
+          }
+        },
+        {
+          "label": "Construct the common path",
+          "pages": "printed 107 / PDF 119",
+          "pdf_page": 119,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=119",
+          "math": "x_{i+1}=\\eta\\theta_{i+1}=x_i-\\eta g_i",
+          "fallback": "The scaled history gives the unique leader at every date and follows the quadratic mirror rule.",
+          "plain": "The scaled history gives the unique leader at every date and follows the quadratic mirror rule.",
+          "relationship": "Start at zero and unroll one update.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A finite-dimensional real inner product space, linear feedback and a real potential on the whole space. General paths assume differentiability at the visited points.",
+            "assumptions": "Positive fixed rate.",
+            "parameters": "All histories and finite horizons.",
+            "guarantee": "The scaled history gives the unique leader at every date and follows the quadratic mirror rule.",
+            "evaluation": "Minimizer sets and the resulting prediction paths."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The potential is the half squared norm on the entire space."
+          }
+        },
+        {
+          "label": "Move a leader without any feedback",
+          "pages": "printed 107 / PDF 119",
+          "pdf_page": 119,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=119",
+          "math": "x_1^{\\rm FTRL}=1,\\quad x_1^{\\rm MD}=0",
+          "fallback": "Changing the quadratic center from zero to one separates the two predictions even after zero feedback.",
+          "plain": "Changing the quadratic center from zero to one separates the two predictions even after zero feedback.",
+          "relationship": "Compute both minimizing sets and test the penalties at opposite inputs.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite-dimensional real inner product space, linear feedback and a real potential on the whole space. General paths assume differentiability at the visited points.",
+            "assumptions": "Real line with zero loss.",
+            "parameters": "Every positive mirror rate.",
+            "guarantee": "Changing the quadratic center from zero to one separates the two predictions even after zero feedback.",
+            "evaluation": "Minimizer sets and the resulting prediction paths."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "An original illustration of Remark 7.14."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Can the prediction move after a zero loss?",
+        "intro": "Start on the real line with the half squared norm. Give the learner zero feedback.",
+        "steps": [
+          {
+            "title": "Keep the quadratic center",
+            "detail": "The only initial minimizer is zero.",
+            "math": "\\psi_0(z)=z^2/2,\\quad x_0=0",
+            "fallback": "This fixes the same starting point for both methods."
+          },
+          {
+            "title": "Take a mirror step",
+            "detail": "Every positive step size gives the same answer.",
+            "math": "x_1=0-\\eta\\cdot0=0",
+            "fallback": "A change in step size cannot move this point."
+          },
+          {
+            "title": "Move the next penalty",
+            "detail": "Recenter the quadratic at one. The previous loss contributes nothing.",
+            "math": "\\psi_1(z)=(z-1)^2/2,\\quad x_1=1",
+            "fallback": "Evaluate at one and minus one to rule out rescaling and adding a constant."
+          }
+        ],
+        "takeaway": "A changing regularizer can move the leader without a new loss signal.",
+        "boundary": "This example compares the fixed quadratic mirror update with one particular sequence of regularizers."
+      },
+      "proof_bridge": {
+        "title": "Where did the earlier vectors go?",
+        "summary": "At an unconstrained differentiable minimum the derivative vanishes. This recovers the entire vector sum from the gradient.",
+        "steps": [
+          {
+            "title": "Read the history",
+            "detail": "Multiply the leader objective by the positive rate before differentiating.",
+            "math": "\\nabla\\psi(x_i)=\\eta\\theta_i",
+            "fallback": "Only the necessary condition for a minimum is used."
+          },
+          {
+            "title": "Expand the Bregman expression",
+            "detail": "Write the mirror objective as mᵢ. Collect the terms independent of the candidate into a constant.",
+            "math": "m_i(z)=\\psi(z)-\\langle\\eta\\theta_{i+1},z\\rangle+c_i",
+            "fallback": "Both minimization problems allow the same ties."
+          },
+          {
+            "title": "Solve the quadratic case",
+            "detail": "The gradient of the half squared norm is the identity.",
+            "math": "x_i=\\eta\\theta_i,\\quad x_{i+1}=x_i-\\eta g_i",
+            "fallback": "Two feedback vectors 2 and minus 1 at rate one half give a final prediction of minus one half."
+          }
+        ],
+        "boundary": "The equivalence concerns admissible paths. A linear potential may have no minimum. A constant potential with zero losses allows different choices. Gradient injectivity suffices to identify two chosen paths."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Algorithm 7.2 and linearized feedback",
+          "pages": "printed p. 105 / PDF p. 117",
+          "pdf_page": 117,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=117"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Example 7.12 on a constrained domain",
+          "pages": "printed p. 106 / PDF p. 118",
+          "pdf_page": 118,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=118"
+        }
+      ]
     }
   ]
 }

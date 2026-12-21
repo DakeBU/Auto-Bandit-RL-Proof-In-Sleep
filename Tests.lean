@@ -282,3 +282,4 @@ import Tests.Countdown
 import Tests.Pulse
 import Tests.CountdownFailure
 import Tests.FittedFloor
+import Tests.OnlineMirrorLeader

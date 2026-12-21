@@ -20850,6 +20850,255 @@
         "BanditRLProof.DiscountedRL.FittedFloor.split_cost",
         "BanditRLProof.DiscountedRL.FittedGuarantee.uniform_bound"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.scaled_choice",
+      "title": "Rescale without changing the leader",
+      "chapter": "online-mirror-leader",
+      "featured": false,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A candidate is a leader exactly when it minimizes this scaled objective.",
+      "math": "F_i(z)=\\psi(z)-\\langle\\eta\\theta_i,z\\rangle",
+      "intuition": "Multiply by the positive rate.",
+      "why": "With a fixed potential on the whole space, a mirror step stores past linear feedback in the gradient at the current minimizer. The quadratic case gives ordinary descent. Moving the center of the penalty breaks the equivalence even after zero feedback.",
+      "position": "Rescale without changing the leader",
+      "proof_idea": "Multiply by the positive rate.",
+      "lean_notes": "All real linear losses are embedded into the extended reals.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.linear_objective",
+        "BanditRL.OnlineLearning.Leader.dualState"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.leader_gradient",
+      "title": "Recover the earlier vectors",
+      "chapter": "online-mirror-leader",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "At a differentiable leader the gradient is the scaled history.",
+      "math": "\\nabla\\psi(x_i)=\\eta\\theta_i",
+      "intuition": "Set the derivative of the scaled objective to zero.",
+      "why": "With a fixed potential on the whole space, a mirror step stores past linear feedback in the gradient at the current minimizer. The quadratic case gives ordinary descent. Moving the center of the penalty breaks the equivalence even after zero feedback.",
+      "position": "Recover the earlier vectors",
+      "proof_idea": "Set the derivative of the scaled objective to zero.",
+      "lean_notes": "The condition is necessary even without convexity.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.scaled_choice"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.update_state",
+      "title": "Append one feedback vector",
+      "chapter": "online-mirror-leader",
+      "featured": false,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Each feedback vector enters exactly once.",
+      "math": "\\theta_{i+1}=\\theta_i-g_i",
+      "intuition": "Split the final summand from the range.",
+      "why": "With a fixed potential on the whole space, a mirror step stores past linear feedback in the gradient at the current minimizer. The quadratic case gives ordinary descent. Moving the center of the penalty breaks the equivalence even after zero feedback.",
+      "position": "Append one feedback vector",
+      "proof_idea": "Split the final summand from the range.",
+      "lean_notes": "The sum is empty at decision zero.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.dualState"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.mirror_move",
+      "title": "Compare the entire next choice set",
+      "chapter": "online-mirror-leader",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "Every mirror minimizer is a next leader and conversely.",
+      "math": "M_i=A_{i+1}",
+      "intuition": "Substitute the gradient and discard the constant.",
+      "why": "With a fixed potential on the whole space, a mirror step stores past linear feedback in the gradient at the current minimizer. The quadratic case gives ordinary descent. Moving the center of the penalty breaks the equivalence even after zero feedback.",
+      "position": "Compare the entire next choice set",
+      "proof_idea": "Substitute the gradient and discard the constant.",
+      "lean_notes": "The algebra does not require nonnegativity of the Bregman expression.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.mirrorChoices",
+        "BanditRL.OnlineLearning.Leader.scaled_choice",
+        "BanditRL.OnlineLearning.Leader.leader_gradient",
+        "BanditRL.OnlineLearning.Leader.update_state",
+        "BanditRL.OnlineBregman.divergence_eq_gradient"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.mirror_init",
+      "title": "Agree on the first decision",
+      "chapter": "online-mirror-leader",
+      "featured": false,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "The leader at date zero must minimize the potential and every such minimum qualifies.",
+      "math": "A_0=\\arg\\min_z\\psi(z)",
+      "intuition": "Use the empty sum.",
+      "why": "With a fixed potential on the whole space, a mirror step stores past linear feedback in the gradient at the current minimizer. The quadratic case gives ordinary descent. Moving the center of the penalty breaks the equivalence even after zero feedback.",
+      "position": "Agree on the first decision",
+      "proof_idea": "Use the empty sum.",
+      "lean_notes": "This assertion does not supply existence.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.scaled_choice"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.same_paths",
+      "title": "Identify admissible paths",
+      "chapter": "online-mirror-leader",
+      "featured": true,
+      "teaching_order": 6,
+      "source_match": "closest-source",
+      "plain": "A path with T mirror moves is precisely a leader path with T plus one decisions.",
+      "math": "M(x,T)\\iff L(x,T+1)",
+      "intuition": "Induct from the common initial choice and use equality of next choice sets.",
+      "why": "With a fixed potential on the whole space, a mirror step stores past linear feedback in the gradient at the current minimizer. The quadratic case gives ordinary descent. Moving the center of the penalty breaks the equivalence even after zero feedback.",
+      "position": "Identify admissible paths",
+      "proof_idea": "Induct from the common initial choice and use equality of next choice sets.",
+      "lean_notes": "A fixed finite real potential is used on the entire space.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.mirrorPath",
+        "BanditRL.OnlineLearning.Leader.mirror_init",
+        "BanditRL.OnlineLearning.Leader.mirror_move",
+        "BanditRL.OnlineLearning.Leader.play"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.common_gradient",
+      "title": "Identify two selected paths",
+      "chapter": "online-mirror-leader",
+      "featured": true,
+      "teaching_order": 7,
+      "source_match": "consumer",
+      "plain": "A mirror path and a leader path agree at each date when the gradient is injective.",
+      "math": "x_i=y_i",
+      "intuition": "Recover the same gradient on both paths.",
+      "why": "With a fixed potential on the whole space, a mirror step stores past linear feedback in the gradient at the current minimizer. The quadratic case gives ordinary descent. Moving the center of the penalty breaks the equivalence even after zero feedback.",
+      "position": "Identify two selected paths",
+      "proof_idea": "Recover the same gradient on both paths.",
+      "lean_notes": "Injectivity here is global for the total gradient function in Lean.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.same_paths",
+        "BanditRL.OnlineLearning.Leader.leader_gradient"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.quadratic_leaders",
+      "title": "Read off the quadratic leader",
+      "chapter": "online-mirror-leader",
+      "featured": false,
+      "teaching_order": 8,
+      "source_match": "consumer",
+      "plain": "The quadratic leader is unique and equals the scaled history.",
+      "math": "A_i=\\{\\eta\\theta_i\\}",
+      "intuition": "The scaled history is at distance zero from the quadratic center.",
+      "why": "With a fixed potential on the whole space, a mirror step stores past linear feedback in the gradient at the current minimizer. The quadratic case gives ordinary descent. Moving the center of the penalty breaks the equivalence even after zero feedback.",
+      "position": "Read off the quadratic leader",
+      "proof_idea": "The scaled history is at distance zero from the quadratic center.",
+      "lean_notes": "There is no projection on the whole space.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.ball_order",
+        "BanditRL.OnlineLearning.Leader.ballPenalty",
+        "BanditRL.OnlineLearning.Leader.dualState"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.half_gradient",
+      "title": "Differentiate the half squared norm",
+      "chapter": "online-mirror-leader",
+      "featured": false,
+      "teaching_order": 9,
+      "source_match": "consumer",
+      "plain": "The gradient equals the argument.",
+      "math": "\\nabla(\\|x\\|^2/2)=x",
+      "intuition": "Halve the derivative of the squared norm.",
+      "why": "With a fixed potential on the whole space, a mirror step stores past linear feedback in the gradient at the current minimizer. The quadratic case gives ordinary descent. Moving the center of the penalty breaks the equivalence even after zero feedback.",
+      "position": "Differentiate the half squared norm",
+      "proof_idea": "Halve the derivative of the squared norm.",
+      "lean_notes": "The computation includes the origin.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.mirror_square",
+      "title": "Locate the center of the mirror objective",
+      "chapter": "online-mirror-leader",
+      "featured": false,
+      "teaching_order": 10,
+      "source_match": "consumer",
+      "plain": "The mirror objective is a half squared distance to the descent point plus a constant.",
+      "math": "c=x-\\eta v",
+      "intuition": "Expand both squares.",
+      "why": "With a fixed potential on the whole space, a mirror step stores past linear feedback in the gradient at the current minimizer. The quadratic case gives ordinary descent. Moving the center of the penalty breaks the equivalence even after zero feedback.",
+      "position": "Locate the center of the mirror objective",
+      "proof_idea": "Expand both squares.",
+      "lean_notes": "The constant is independent of the candidate.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.half_gradient",
+        "BanditRL.OnlineBregman.divergence"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.mirror_single",
+      "title": "Solve one mirror move",
+      "chapter": "online-mirror-leader",
+      "featured": false,
+      "teaching_order": 11,
+      "source_match": "consumer",
+      "plain": "The unique mirror minimizer is the descent point.",
+      "math": "M(x,v)=\\{x-\\eta v\\}",
+      "intuition": "Compare against the center itself.",
+      "why": "With a fixed potential on the whole space, a mirror step stores past linear feedback in the gradient at the current minimizer. The quadratic case gives ordinary descent. Moving the center of the penalty breaks the equivalence even after zero feedback.",
+      "position": "Solve one mirror move",
+      "proof_idea": "Compare against the center itself.",
+      "lean_notes": "This local formula also holds at zero rate.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.mirrorChoices",
+        "BanditRL.OnlineLearning.Leader.mirror_square"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.quadratic_paths",
+      "title": "Construct the common path",
+      "chapter": "online-mirror-leader",
+      "featured": true,
+      "teaching_order": 12,
+      "source_match": "closest-source",
+      "plain": "The scaled history gives the unique leader at every date and follows the quadratic mirror rule.",
+      "math": "x_{i+1}=\\eta\\theta_{i+1}=x_i-\\eta g_i",
+      "intuition": "Start at zero and unroll one update.",
+      "why": "With a fixed potential on the whole space, a mirror step stores past linear feedback in the gradient at the current minimizer. The quadratic case gives ordinary descent. Moving the center of the penalty breaks the equivalence even after zero feedback.",
+      "position": "Construct the common path",
+      "proof_idea": "Start at zero and unroll one update.",
+      "lean_notes": "The potential is the half squared norm on the entire space.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.quadratic_leaders",
+        "BanditRL.OnlineLearning.Leader.mirror_single",
+        "BanditRL.OnlineLearning.Leader.update_state"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.shift_failure",
+      "title": "Move a leader without any feedback",
+      "chapter": "online-mirror-leader",
+      "featured": true,
+      "teaching_order": 13,
+      "source_match": "consumer",
+      "plain": "Changing the quadratic center from zero to one separates the two predictions even after zero feedback.",
+      "math": "x_1^{\\rm FTRL}=1,\\quad x_1^{\\rm MD}=0",
+      "intuition": "Compute both minimizing sets and test the penalties at opposite inputs.",
+      "why": "With a fixed potential on the whole space, a mirror step stores past linear feedback in the gradient at the current minimizer. The quadratic case gives ordinary descent. Moving the center of the penalty breaks the equivalence even after zero feedback.",
+      "position": "Move a leader without any feedback",
+      "proof_idea": "Compute both minimizing sets and test the penalties at opposite inputs.",
+      "lean_notes": "An original illustration of Remark 7.14.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.choices",
+        "BanditRL.OnlineLearning.Leader.obj",
+        "BanditRL.OnlineLearning.Leader.mirror_single"
+      ]
     }
   ]
 }
