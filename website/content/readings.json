@@ -46184,6 +46184,941 @@
           "url": "https://arxiv.org/pdf/1912.13213v10#page=81"
         }
       ]
+    },
+    {
+      "slug": "online-dual-size",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Definition 4.15, Remark 4.16, Example 4.17 and Lemma 4.20",
+        "pages": "printed p. 41 / PDF p. 53",
+        "pdf_page": 53,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=53"
+      },
+      "notation": [
+        {
+          "term": "p",
+          "meaning": "An arbitrary norm on the vector space."
+        },
+        {
+          "term": "D(u)",
+          "meaning": "Maximum of the pairing with u over the closed p-unit ball."
+        },
+        {
+          "term": "a",
+          "meaning": "A prescribed nonnegative radius."
+        },
+        {
+          "term": "v",
+          "meaning": "A unit ball maximizer."
+        }
+      ],
+      "algorithm": {
+        "title": "Choose a tight vector",
+        "kind": "Dual norm witnesses",
+        "steps": [
+          {
+            "title": "Maximize on the ball",
+            "detail": "A continuous linear functional attains its maximum on a compact ball in finite dimension.",
+            "math": "D(u)=\\max_{p(v)\\le1}\\langle u,v\\rangle",
+            "fallback": "Zero belongs to the ball."
+          },
+          {
+            "title": "Locate the maximum",
+            "detail": "For nonzero u the dual value is positive. Tightness gives a lower bound of one on the size of a maximizer.",
+            "math": "D(u)\\le D(u)p(v)",
+            "fallback": "The constraint supplies the opposite inequality."
+          },
+          {
+            "title": "Scale the vector",
+            "detail": "Multiply a unit maximizer by the desired radius.",
+            "math": "x=av,\\quad p(x)=a",
+            "fallback": "When u is zero, every unit vector is a maximizer."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.dual_bounds",
+        "BanditRL.OnlineConvex.dual_norm_law",
+        "BanditRL.OnlineConvex.euclidean_dual",
+        "BanditRL.OnlineConvex.prescribed_radius"
+      ],
+      "source_theorems": [
+        {
+          "label": "A maximum and an absolute bound",
+          "pages": "printed 41 / PDF 53",
+          "pdf_page": 53,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=53",
+          "math": "|\\langle u,x\\rangle|\\le D(u)p(x)",
+          "fallback": "The maximum is attained, nonnegative, and bounds the absolute value of every pairing after scaling by p(x).",
+          "plain": "The maximum is attained, nonnegative, and bounds the absolute value of every pairing after scaling by p(x).",
+          "relationship": "Use the signed support estimate on x and its negative.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let p be any norm on a finite-dimensional real inner product space. The pairing uses the ambient inner product. The ball is defined by p, which can differ from the ambient norm.",
+            "assumptions": "The function p satisfies the four norm axioms.",
+            "parameters": "Finite-dimensional real space and arbitrary u.",
+            "guarantee": "The maximum is attained, nonnegative, and bounds the absolute value of every pairing after scaling by p(x).",
+            "evaluation": "Compare the largest signed pairing on the unit ball with the pairing at an arbitrary prescribed radius."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The maximum is taken over the ball, which includes zero."
+          }
+        },
+        {
+          "label": "The dual is itself a norm",
+          "pages": "printed 41 / PDF 53",
+          "pdf_page": 53,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=53",
+          "math": "D(au)=|a|D(u)",
+          "fallback": "The dual size is nonnegative, vanishes exactly at zero, is absolutely homogeneous and satisfies the triangle inequality.",
+          "plain": "The dual size is nonnegative, vanishes exactly at zero, is absolutely homogeneous and satisfies the triangle inequality.",
+          "relationship": "Compare values at maximizing points. Test the direction u to detect a nonzero functional.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let p be any norm on a finite-dimensional real inner product space. The pairing uses the ambient inner product. The ball is defined by p, which can differ from the ambient norm.",
+            "assumptions": "Norm p.",
+            "parameters": "Vectors in the same finite-dimensional real inner product space.",
+            "guarantee": "The dual size is nonnegative, vanishes exactly at zero, is absolutely homogeneous and satisfies the triangle inequality.",
+            "evaluation": "Compare the largest signed pairing on the unit ball with the pairing at an arbitrary prescribed radius."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "This proves the norm laws implicit in the terminology of Definition 4.15."
+          }
+        },
+        {
+          "label": "Euclidean self-duality",
+          "pages": "printed 41 / PDF 53",
+          "pdf_page": 53,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=53",
+          "math": "D(u)=\\|u\\|_2",
+          "fallback": "For the Euclidean norm the dual value equals the length of u.",
+          "plain": "For the Euclidean norm the dual value equals the length of u.",
+          "relationship": "Combine Cauchy–Schwarz with the bound tested at u.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Let p be any norm on a finite-dimensional real inner product space. The pairing uses the ambient inner product. The ball is defined by p, which can differ from the ambient norm.",
+            "assumptions": "The primal norm is the ambient Euclidean norm.",
+            "parameters": "Any u and any finite dimension.",
+            "guarantee": "For the Euclidean norm the dual value equals the length of u.",
+            "evaluation": "Compare the largest signed pairing on the unit ball with the pairing at an arbitrary prescribed radius."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Includes the zero vector."
+          }
+        },
+        {
+          "label": "Characterize the attainable radii",
+          "pages": "printed 41 / PDF 53",
+          "pdf_page": 53,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=53",
+          "math": "p(x)=a,\\quad\\langle u,x\\rangle=aD(u)",
+          "fallback": "A tight vector of radius a exists exactly when a is zero or the space contains a nonzero vector.",
+          "plain": "A tight vector of radius a exists exactly when a is zero or the space contains a nonzero vector.",
+          "relationship": "Use a unit maximizer for nonzero u or normalize any nonzero vector when u vanishes.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let p be any norm on a finite-dimensional real inner product space. The pairing uses the ambient inner product. The ball is defined by p, which can differ from the ambient norm.",
+            "assumptions": "A norm p and nonnegative radius a.",
+            "parameters": "Every u, including zero.",
+            "guarantee": "A tight vector of radius a exists exactly when a is zero or the space contains a nonzero vector.",
+            "evaluation": "Compare the largest signed pairing on the unit ball with the pairing at an arbitrary prescribed radius."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Exact radius criterion",
+            "boundary": "For positive radius the zero space is an exception to the unrestricted reading of Lemma 4.20."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A rescaled norm on the line",
+        "intro": "Take p(x) equal to twice the absolute value of x and let u be four.",
+        "steps": [
+          {
+            "title": "Find the feasible interval",
+            "detail": "The unit ball extends only halfway to one on either side.",
+            "math": "|x|\\le 1/2",
+            "fallback": "The pairing is four times x."
+          },
+          {
+            "title": "Choose the positive endpoint",
+            "detail": "The functional increases with x.",
+            "math": "D(4)=4\\cdot(1/2)=2",
+            "fallback": "The primal and dual scales change in opposite directions."
+          },
+          {
+            "title": "Prescribe radius three",
+            "detail": "Triple the positive endpoint.",
+            "math": "p(3/2)=3,\\quad 4(3/2)=6",
+            "fallback": "The pairing equals three times the dual value."
+          }
+        ],
+        "takeaway": "An arbitrary radius follows from one unit vector. The zero functional needs a unit vector too when the prescribed radius is positive.",
+        "boundary": "In the zero space the ball has a maximizer but the unit sphere is empty. At radius zero choose the origin in every dimension."
+      },
+      "proof_bridge": {
+        "title": "From signed support to a norm",
+        "summary": "Apply the bound first at x, then at its negative. This gives the absolute pairing estimate used throughout the route.",
+        "steps": [
+          {
+            "title": "Prove definiteness",
+            "detail": "If the dual size vanishes, substitute the vector u itself.",
+            "math": "\\langle u,u\\rangle\\le D(u)p(u)",
+            "fallback": "Positive definiteness forces u to vanish."
+          },
+          {
+            "title": "Compare maximizers",
+            "detail": "At a maximizing vector for a sum, control each summand separately. Two maximizing vectors give the two homogeneity inequalities.",
+            "math": "D(u+v)\\le D(u)+D(v)",
+            "fallback": "The absolute estimate handles a negative multiplier."
+          },
+          {
+            "title": "Specialize to Euclidean size",
+            "detail": "Cauchy–Schwarz bounds the maximum from above. Testing the pairing at u supplies the reverse inequality when u is nonzero.",
+            "math": "D(u)=\\|u\\|_2",
+            "fallback": "The zero case follows from nonnegativity and the zero pairing."
+          }
+        ],
+        "boundary": "The exact radius criterion states the dimension condition suppressed in Lemma 4.20. Example 4.17 holds in dimension zero as well."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Boundary point argument for Lemma 4.20",
+          "pages": "printed p. 42 / PDF p. 54",
+          "pdf_page": 54,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=54"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Conjugate of a squared norm",
+          "pages": "printed p. 71 / PDF p. 83",
+          "pdf_page": 83,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=83"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Conjugate of a norm",
+          "pages": "printed p. 72 / PDF p. 84",
+          "pdf_page": 84,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=84"
+        }
+      ]
+    },
+    {
+      "slug": "online-fenchel-norm",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Example 6.19 and Example 6.21",
+        "pages": "printed p. 71 / PDF p. 83",
+        "pdf_page": 83,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=83"
+      },
+      "notation": [
+        {
+          "term": "p(x)",
+          "meaning": "The primal norm, chosen independently of the ambient norm."
+        },
+        {
+          "term": "D(u)",
+          "meaning": "The dual norm at the candidate slope."
+        },
+        {
+          "term": "r",
+          "meaning": "The nonnegative scalar p(x)."
+        }
+      ],
+      "algorithm": {
+        "title": "Separate the direction and the radius",
+        "kind": "Two norm conjugates",
+        "steps": [
+          {
+            "title": "Fix a radius",
+            "detail": "The largest possible gain at radius r is bounded by the dual norm times r.",
+            "math": "\\langle u,x\\rangle\\le rD(u)",
+            "fallback": "A tight direction exists whenever the sphere is nonempty."
+          },
+          {
+            "title": "Subtract a quadratic penalty",
+            "detail": "Complete the square in r. The best scalar choice equals the dual norm.",
+            "math": "rD-r^2/2\\le D^2/2",
+            "fallback": "The difference from the bound is half the square of r minus D."
+          },
+          {
+            "title": "Subtract a linear penalty",
+            "detail": "The coefficient of r controls whether growing the radius helps.",
+            "math": "rD-r=r(D-1)",
+            "fallback": "Equality at D equal to one belongs to the finite branch."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.squared_norm_conjugate",
+        "BanditRL.OnlineConvex.norm_conjugate"
+      ],
+      "source_theorems": [
+        {
+          "label": "Half the squared dual norm",
+          "pages": "printed 71 / PDF 83",
+          "pdf_page": 83,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=83",
+          "math": "(p^2/2)^*(u)=D(u)^2/2",
+          "fallback": "The conjugate of half the squared norm is half the squared dual norm.",
+          "plain": "The conjugate of half the squared norm is half the squared dual norm.",
+          "relationship": "Subtract the nonnegative square of the radius error and construct a tight vector.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Let p be any norm on a finite-dimensional real inner product space. Its signed support on the unit ball is the dual norm D. Both input functions take real values.",
+            "assumptions": "Any genuine norm p.",
+            "parameters": "Every u, including zero.",
+            "guarantee": "The conjugate of half the squared norm is half the squared dual norm.",
+            "evaluation": "Take the extended-real supremum over every vector x at a fixed slope u."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The real square and division precede the embedding into extended reals."
+          }
+        },
+        {
+          "label": "The dual ball indicator",
+          "pages": "printed 72 / PDF 84",
+          "pdf_page": 84,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=84",
+          "math": "p^*(u)=0\\iff D(u)\\le1",
+          "fallback": "The conjugate of the norm is zero on the closed dual unit ball and positive infinity outside it.",
+          "plain": "The conjugate of the norm is zero on the closed dual unit ball and positive infinity outside it.",
+          "relationship": "Evaluate at zero and compare growth on a maximizing ray.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Let p be any norm on a finite-dimensional real inner product space. Its signed support on the unit ball is the dual norm D. Both input functions take real values.",
+            "assumptions": "Any genuine norm p.",
+            "parameters": "Every u and any finite dimension.",
+            "guarantee": "The conjugate of the norm is zero on the closed dual unit ball and positive infinity outside it.",
+            "evaluation": "Take the extended-real supremum over every vector x at a fixed slope u."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The star on p denotes Fenchel conjugation. The dual norm is written D."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Twice the absolute value",
+        "intro": "On the line take p(x) equal to twice the absolute value of x. Evaluate both conjugates at u equal to four.",
+        "steps": [
+          {
+            "title": "Locate the dual value",
+            "detail": "Over the ball the largest x is one half.",
+            "math": "D(4)=2",
+            "fallback": "The maximizer is the right endpoint."
+          },
+          {
+            "title": "Choose x equal to one",
+            "detail": "Its size p(x) is two. The pairing is four.",
+            "math": "4-2^2/2=2",
+            "fallback": "The half square of the dual norm is attained."
+          },
+          {
+            "title": "Scale x upward",
+            "detail": "For the unsquared norm at positive x the objective increases linearly.",
+            "math": "4x-2x=2x",
+            "fallback": "Its supremum is positive infinity."
+          }
+        ],
+        "takeaway": "Scaling the primal norm by two divides the dual norm by two. Confusing the two sizes would change both conclusions.",
+        "boundary": "At zero slope both conjugates are zero, even on the zero space."
+      },
+      "proof_bridge": {
+        "title": "Check both inequalities",
+        "summary": "The upper estimate follows from the absolute pairing bound. A matching lower bound requires a vector or a direction of growth.",
+        "steps": [
+          {
+            "title": "Match the quadratic bound",
+            "detail": "Use the prescribed radius lemma at the dual value itself.",
+            "math": "p(x)=D(u)",
+            "fallback": "A zero-dimensional space has only the zero slope, whose dual value is zero."
+          },
+          {
+            "title": "Use the origin",
+            "detail": "Inside the dual unit ball every linear objective minus the norm is nonpositive.",
+            "math": "\\langle u,0\\rangle-p(0)=0",
+            "fallback": "The origin attains the bound including the boundary."
+          },
+          {
+            "title": "Test a finite bound",
+            "detail": "Apply the ray inequality to a maximizing vector v in the primal unit ball.",
+            "math": "D(u)\\le p(v)\\le1",
+            "fallback": "A proposed finite bound outside the dual ball contradicts this inequality."
+          }
+        ],
+        "boundary": "These are exact value formulas. The norm and its half square have different sets of maximizing points."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Dual norm and prescribed radius",
+          "pages": "printed p. 41 / PDF p. 53",
+          "pdf_page": 53,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=53"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Definition 6.12",
+          "pages": "printed p. 68 / PDF p. 80",
+          "pdf_page": 80,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=80"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Example 6.21",
+          "pages": "printed p. 72 / PDF p. 84",
+          "pdf_page": 84,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=84"
+        }
+      ]
+    },
+    {
+      "slug": "online-fenchel-affine",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Lemmas 6.22 and 6.23",
+        "pages": "printed p. 72 / PDF p. 84",
+        "pdf_page": 84,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=84"
+      },
+      "notation": [
+        {
+          "term": "h",
+          "meaning": "The function a times f plus b plus the pairing with g."
+        },
+        {
+          "term": "v",
+          "meaning": "The transformed slope, obtained by subtracting g and dividing by a."
+        },
+        {
+          "term": "r",
+          "meaning": "A finite trial upper bound."
+        }
+      ],
+      "algorithm": {
+        "title": "Move the added terms across the supremum",
+        "kind": "Affine changes",
+        "steps": [
+          {
+            "title": "Remove the linear term",
+            "detail": "Subtracting h from the pairing leaves a difference of slopes.",
+            "math": "\\langle u-g,x\\rangle",
+            "fallback": "The inner product is linear in the first variable over the reals."
+          },
+          {
+            "title": "Factor out a positive number",
+            "detail": "Divide the remaining slope by a.",
+            "math": "v=(u-g)/a",
+            "fallback": "Positive scaling preserves the order of the candidates."
+          },
+          {
+            "title": "Account for the vertical shift",
+            "detail": "Every candidate also loses the constant b.",
+            "math": "h^*(u)=af^*(v)-b",
+            "fallback": "No maximizer is necessary."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.scaled_cap",
+        "BanditRL.OnlineConvex.affine_conjugate",
+        "BanditRL.OnlineConvex.conjugate_antitone"
+      ],
+      "source_theorems": [
+        {
+          "label": "Transform a finite upper bound",
+          "pages": "printed 72 / PDF 84",
+          "pdf_page": 84,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=84",
+          "math": "az-b\\le r\\iff z\\le(r+b)/a",
+          "fallback": "The scaled and translated inequality is equivalent to a real upper bound on z.",
+          "plain": "The scaled and translated inequality is equivalent to a real upper bound on z.",
+          "relationship": "Check positive infinity, negative infinity and finite values separately.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use any extended-real function f on a real inner product space. The perturbation adds a finite real constant b and a linear term with slope g after multiplication by a positive real a.",
+            "assumptions": "Positive a.",
+            "parameters": "Finite b and r, extended-real z.",
+            "guarantee": "The scaled and translated inequality is equivalent to a real upper bound on z.",
+            "evaluation": "Compare conjugate values at every vector u, including infinite values."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "Only z can be infinite."
+          }
+        },
+        {
+          "label": "Rescale and shift a conjugate",
+          "pages": "printed 72 / PDF 84",
+          "pdf_page": 84,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=84",
+          "math": "h^*(u)=af^*((u-g)/a)-b",
+          "fallback": "The conjugate of h is the transformed conjugate of f at every vector u.",
+          "plain": "The conjugate of h is the transformed conjugate of f at every vector u.",
+          "relationship": "Show the two sides have the same finite upper bounds.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Use any extended-real function f on a real inner product space. The perturbation adds a finite real constant b and a linear term with slope g after multiplication by a positive real a.",
+            "assumptions": "An arbitrary extended-real f and a positive real a.",
+            "parameters": "Finite b and arbitrary vectors g and u.",
+            "guarantee": "The conjugate of h is the transformed conjugate of f at every vector u.",
+            "evaluation": "Compare conjugate values at every vector u, including infinite values."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The theorem retains both infinite cases and requires a positive multiplier."
+          }
+        },
+        {
+          "label": "Reverse pointwise order",
+          "pages": "printed 72 / PDF 84",
+          "pdf_page": 84,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=84",
+          "math": "f\\le h\\Rightarrow h^*\\le f^*",
+          "fallback": "A pointwise larger input has a pointwise smaller or equal conjugate.",
+          "plain": "A pointwise larger input has a pointwise smaller or equal conjugate.",
+          "relationship": "Compare the two objectives at each x and take suprema.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Use any extended-real function f on a real inner product space. The perturbation adds a finite real constant b and a linear term with slope g after multiplication by a positive real a.",
+            "assumptions": "The pointwise inequality holds over the whole space.",
+            "parameters": "Any two extended-real functions and any u.",
+            "guarantee": "A pointwise larger input has a pointwise smaller or equal conjugate.",
+            "evaluation": "Compare conjugate values at every vector u, including infinite values."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The order need not be strict."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Move a quadratic",
+        "intro": "Take the scalar function x² divided by two, multiply by two, add three, then add the linear term x.",
+        "steps": [
+          {
+            "title": "Evaluate at slope five",
+            "detail": "Subtract the linear coefficient one before dividing by two.",
+            "math": "v=(5-1)/2=2",
+            "fallback": "The original quadratic is its own conjugate."
+          },
+          {
+            "title": "Transform the value",
+            "detail": "Evaluate the old conjugate at two and undo the scaling and shift.",
+            "math": "h^*(5)=2(2^2/2)-3=1",
+            "fallback": "The constant enters with a minus sign."
+          },
+          {
+            "title": "Check directly",
+            "detail": "Complete the square in the new objective.",
+            "math": "4x-x^2-3=1-(x-2)^2",
+            "fallback": "The largest value is one at x equal to two."
+          }
+        ],
+        "takeaway": "A linear shift acts on the argument. A constant shift acts on the value.",
+        "boundary": "The scalar calculation has a maximizing point. The identities also hold without attainment."
+      },
+      "proof_bridge": {
+        "title": "Compare every finite upper bound",
+        "summary": "Moving a finite constant and a positive multiplier through an inequality is valid at both infinities. This avoids subtracting one infinite quantity from another.",
+        "steps": [
+          {
+            "title": "Transform a trial bound",
+            "detail": "Compare the scaled value to a real number r.",
+            "math": "az-b\\le r\\iff z\\le(r+b)/a",
+            "fallback": "Check the two infinite values of z separately."
+          },
+          {
+            "title": "Identify the supremum",
+            "detail": "Use the affine lower bound characterization on each side.",
+            "math": "h^*(u)\\le r\\iff f^*(v)\\le(r+b)/a",
+            "fallback": "Two distinct extended-real values can be separated by a finite real number."
+          },
+          {
+            "title": "Compare functions",
+            "detail": "A larger penalty leaves a smaller objective at every point.",
+            "math": "f\\le h\\Rightarrow h^*\\le f^*",
+            "fallback": "Taking suprema preserves that comparison."
+          }
+        ],
+        "boundary": "No properness, convexity, continuity or finite dimension is required. The pairing uses two vectors of the same space."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Definition 6.12",
+          "pages": "printed p. 68 / PDF p. 80",
+          "pdf_page": 80,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=80"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Conjugacy and affine support",
+          "pages": "printed p. 69 / PDF p. 81",
+          "pdf_page": 81,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=81"
+        }
+      ]
+    },
+    {
+      "slug": "online-fenchel-radial",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Lemma 6.24 under the positive-dimension convention",
+        "pages": "printed p. 72 / PDF p. 84",
+        "pdf_page": 84,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=84"
+      },
+      "notation": [
+        {
+          "term": "F(x)",
+          "meaning": "The scalar function f evaluated at the Euclidean length of x."
+        },
+        {
+          "term": "u",
+          "meaning": "The vector slope."
+        },
+        {
+          "term": "t",
+          "meaning": "A signed scalar candidate on the conjugate side."
+        }
+      ],
+      "algorithm": {
+        "title": "Compare candidates in both directions",
+        "kind": "Even radial functions",
+        "steps": [
+          {
+            "title": "Project to a length",
+            "detail": "Bound each pairing by the product of lengths.",
+            "math": "\\langle u,x\\rangle\\le\\|u\\|_2\\|x\\|_2",
+            "fallback": "Every vector candidate is dominated at its own length."
+          },
+          {
+            "title": "Remove the sign",
+            "detail": "Taking the absolute value leaves the penalty unchanged and cannot decrease the gain.",
+            "math": "f(|t|)=f(t)",
+            "fallback": "The scalar slope is a norm and hence nonnegative."
+          },
+          {
+            "title": "Lift the radius",
+            "detail": "Choose an equality vector of radius equal to the absolute value of t.",
+            "math": "\\langle u,x\\rangle=\\|u\\|_2|t|",
+            "fallback": "The prescribed radius lemma also treats the zero slope."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.radial_conjugate"
+      ],
+      "source_theorems": [
+        {
+          "label": "Conjugate of an even radial function",
+          "pages": "printed 72 / PDF 84",
+          "pdf_page": 84,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=84",
+          "math": "F^*(u)=f^*(\\|u\\|_2)",
+          "fallback": "Applying an even function to the Euclidean norm gives a conjugate obtained by applying the scalar conjugate to the same norm.",
+          "plain": "Applying an even function to the Euclidean norm gives a conjugate obtained by applying the scalar conjugate to the same norm.",
+          "relationship": "Compare a vector with its length and lift the absolute value of each signed scalar to an equality vector.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the Euclidean norm in a nontrivial finite-dimensional real inner product space. Let f be even on the whole real line. It may take positive infinity and never takes minus infinity.",
+            "assumptions": "Even f with no negative infinity value.",
+            "parameters": "Any vector u in a finite-dimensional real inner product space of positive dimension.",
+            "guarantee": "Applying an even function to the Euclidean norm gives a conjugate obtained by applying the scalar conjugate to the same norm.",
+            "evaluation": "Compare the supremum over vectors with the scalar supremum over the entire real line."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Positive dimension",
+            "boundary": "Positive dimension repairs the unrestricted reading of the statement. No convexity or monotonicity is needed."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Why the zero space is exceptional",
+        "intro": "Use the even function f(t) equal to the square of the difference between the absolute value of t and one.",
+        "steps": [
+          {
+            "title": "Minimize over real numbers",
+            "detail": "Both one and minus one give zero penalty.",
+            "math": "f^*(0)=0",
+            "fallback": "The negative penalty cannot exceed zero."
+          },
+          {
+            "title": "Restrict to the zero space",
+            "detail": "The only available vector has length zero. Its penalty is one.",
+            "math": "F^*(0)=-1",
+            "fallback": "The missing radius is one."
+          },
+          {
+            "title": "Restore a direction",
+            "detail": "In positive dimension any unit vector gives zero penalty.",
+            "math": "\\|x\\|_2=1\\Rightarrow F(x)=0",
+            "fallback": "The two values now agree at zero slope."
+          }
+        ],
+        "takeaway": "A zero slope is harmless if the space still contains vectors of every nonnegative length.",
+        "boundary": "The dimension-zero counterexample concerns uniform validity over all even penalties. It does not rule out equality for particular penalties."
+      },
+      "proof_bridge": {
+        "title": "Dominate each candidate separately",
+        "summary": "Write the vector and scalar conjugates as suprema. Neither needs to be finite or attained.",
+        "steps": [
+          {
+            "title": "Bound the vector objective",
+            "detail": "The scalar candidate at the vector length has at least the same value.",
+            "math": "F^*(u)\\le f^*(\\|u\\|_2)",
+            "fallback": "Cauchy–Schwarz gives the comparison."
+          },
+          {
+            "title": "Bound the scalar objective",
+            "detail": "Match the absolute value of each real t with a tight vector.",
+            "math": "t\\|u\\|_2\\le |t|\\|u\\|_2",
+            "fallback": "Evenness gives equality of the subtracted values."
+          },
+          {
+            "title": "Take the reverse supremum",
+            "detail": "Each scalar objective is bounded by the vector supremum.",
+            "math": "f^*(\\|u\\|_2)\\le F^*(u)",
+            "fallback": "The two inequalities yield equality."
+          }
+        ],
+        "boundary": "The positive dimension condition is explicit. The scalar function can be identically positive infinity. Logical use of the equality does not require a maximizing point."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Prescribed radius",
+          "pages": "printed p. 41 / PDF p. 53",
+          "pdf_page": 53,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=53"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Definition of conjugacy",
+          "pages": "printed p. 68 / PDF p. 80",
+          "pdf_page": 80,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=80"
+        }
+      ]
+    },
+    {
+      "slug": "online-dual-lipschitz",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem 4.21 with Definition 2.29",
+        "pages": "printed p. 42 / PDF p. 54",
+        "pdf_page": 54,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=54"
+      },
+      "notation": [
+        {
+          "term": "V",
+          "meaning": "Interior of the set where f is below positive infinity."
+        },
+        {
+          "term": "p",
+          "meaning": "Norm used to measure an input displacement."
+        },
+        {
+          "term": "D",
+          "meaning": "Dual norm used to measure a supporting vector."
+        },
+        {
+          "term": "∂f(x)",
+          "meaning": "All vectors giving a global affine lower bound through x."
+        }
+      ],
+      "algorithm": {
+        "title": "Probe a supporting slope locally",
+        "kind": "Dual bounds on supports",
+        "steps": [
+          {
+            "title": "Choose the direction",
+            "detail": "Select a maximizer v in the primal unit ball for a given subgradient g.",
+            "math": "D(g)=\\langle g,v\\rangle",
+            "fallback": "The ball is compact in finite dimension."
+          },
+          {
+            "title": "Stay inside the domain",
+            "detail": "For a small positive t the displaced point remains in V.",
+            "math": "y=x+tv",
+            "fallback": "An ambient open ball gives the required step size."
+          },
+          {
+            "title": "Cancel the step size",
+            "detail": "The support lower bound and the Lipschitz upper bound constrain the same increment.",
+            "math": "tD(g)\\le Lt p(v)\\le Lt",
+            "fallback": "Divide by t to bound the dual size."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.support_difference",
+        "BanditRL.OnlineConvex.dual_lipschitz"
+      ],
+      "source_theorems": [
+        {
+          "label": "Pass to two finite values",
+          "pages": "printed 42 / PDF 54",
+          "pdf_page": 54,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=54",
+          "math": "\\langle g,y-x\\rangle\\le f(y)-f(x)",
+          "fallback": "The pairing of a support at x with the displacement is bounded above by the real difference.",
+          "plain": "The pairing of a support at x with the displacement is bounded above by the real difference.",
+          "relationship": "Use properness and domain membership before taking real values.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let f be proper and convex on a finite-dimensional real inner product space. Use the ambient interior V of its effective domain, an arbitrary norm p and a nonnegative real constant L.",
+            "assumptions": "Proper f, interior points x and y and a subgradient at x.",
+            "parameters": "Any real inner product space.",
+            "guarantee": "The pairing of a support at x with the displacement is bounded above by the real difference.",
+            "evaluation": "Compare the differences at all pairs in V with the dual sizes of all global subgradients at points of V."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The support inequality itself still quantifies over the whole space."
+          }
+        },
+        {
+          "label": "Bound every supporting slope",
+          "pages": "printed 42 / PDF 54",
+          "pdf_page": 54,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=54",
+          "math": "D(g)\\le L\\quad(g\\in\\partial f(x))",
+          "fallback": "On the interior, the all-pairs Lipschitz bound with respect to p holds exactly when all subgradients there have dual size at most L.",
+          "plain": "On the interior, the all-pairs Lipschitz bound with respect to p holds exactly when all subgradients there have dual size at most L.",
+          "relationship": "Probe a maximizing direction in the forward implication and take supports at the two endpoints in the reverse implication.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Let f be proper and convex on a finite-dimensional real inner product space. Use the ambient interior V of its effective domain, an arbitrary norm p and a nonnegative real constant L.",
+            "assumptions": "Proper convex input and arbitrary norm p.",
+            "parameters": "Finite-dimensional real inner product space and L at least zero.",
+            "guarantee": "On the interior, the all-pairs Lipschitz bound with respect to p holds exactly when all subgradients there have dual size at most L.",
+            "evaluation": "Compare the differences at all pairs in V with the dual sizes of all global subgradients at points of V."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "L is explicitly nonnegative. The finite witnesses follow from properness at points of the effective domain."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A linear function on a rescaled line",
+        "intro": "Use f(x) equal to four times x and p(x) equal to twice its absolute value.",
+        "steps": [
+          {
+            "title": "Compute a difference",
+            "detail": "The absolute difference is four times the absolute displacement.",
+            "math": "|f(x)-f(y)|=2p(x-y)",
+            "fallback": "The Lipschitz constant can be two."
+          },
+          {
+            "title": "Measure the slope",
+            "detail": "The subgradient is four. The dual norm divides the absolute value by two.",
+            "math": "D(4)=2",
+            "fallback": "Its size matches the Lipschitz constant."
+          },
+          {
+            "title": "Check a pair",
+            "detail": "At zero and one, the difference is four and the distance is two.",
+            "math": "4\\le 2\\cdot2",
+            "fallback": "A smaller constant would fail."
+          }
+        ],
+        "takeaway": "The primal size of the slope would be eight. Measuring it in the dual norm yields the exact constant.",
+        "boundary": "In dimension zero a negative constant could satisfy every difference bound while violating the bound on the zero subgradient. The sign hypothesis prevents this."
+      },
+      "proof_bridge": {
+        "title": "Recover both signs from two supports",
+        "summary": "A proper convex function has a supporting vector at every interior point. No global selection rule is assumed.",
+        "steps": [
+          {
+            "title": "Use the support at x",
+            "detail": "Apply the support inequality to y and reverse the displacement.",
+            "math": "f(x)-f(y)\\le\\langle g_x,x-y\\rangle",
+            "fallback": "Both values are real on V."
+          },
+          {
+            "title": "Apply the dual bound",
+            "detail": "Bound the pairing by the dual size times the primal distance.",
+            "math": "f(x)-f(y)\\le Lp(x-y)",
+            "fallback": "Use the assumed estimate at x."
+          },
+          {
+            "title": "Exchange the endpoints",
+            "detail": "Use a support at y and symmetry of p to get the other sign.",
+            "math": "|f(x)-f(y)|\\le Lp(x-y)",
+            "fallback": "This step is vacuous when V is empty."
+          }
+        ],
+        "boundary": "The sign convention L at least zero is explicit. Lower semicontinuity, nonempty interior and differentiability are unnecessary."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Global supporting vectors",
+          "pages": "printed p. 16 / PDF p. 28",
+          "pdf_page": 28,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=28"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Lipschitz continuity and the Euclidean case",
+          "pages": "printed p. 19 / PDF p. 31",
+          "pdf_page": 31,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=31"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Definition of the dual norm",
+          "pages": "printed p. 41 / PDF p. 53",
+          "pdf_page": 53,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=53"
+        }
+      ]
     }
   ]
 }

@@ -21,6 +21,7 @@ ONLINE_LEARNING_ROUTES = {
     "online-affine-subgradient", "online-barycenter", "online-closed-proper", "online-combine",
     "online-convex", "online-convex-closures", "online-convex-nonsmooth",
     "online-fenchel-shape", "online-fenchel-recovery", "online-fenchel-contact", "online-fenchel-domain", "online-fenchel-losses",
+    "online-dual-size", "online-fenchel-norm", "online-fenchel-affine", "online-fenchel-radial", "online-dual-lipschitz",
     "online-entropy-gap", "online-entropy-geometry", "online-entropy-edge", "online-gibbs", "online-expectation",
     "online-first-order", "online-foundations", "online-ftl-failure",
     "online-gamma-curvature-estimates", "online-gamma-properties", "online-gamma-simplex",
@@ -1298,6 +1299,35 @@ class BookRegistryTests(unittest.TestCase):
             )),
             ("online-fenchel-losses", (
                 "bounded_slope", "linear_conjugate", "hinge_conjugate",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineConvex." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_online_dual_size_and_norm_conjugate_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-dual-size", (
+                "dual_bounds", "dual_norm_law", "euclidean_dual",
+                "prescribed_radius", "dualSize",
+            )),
+            ("online-fenchel-norm", (
+                "squared_norm_conjugate", "norm_conjugate",
+            )),
+            ("online-fenchel-affine", (
+                "scaled_cap", "affine_conjugate", "conjugate_antitone",
+            )),
+            ("online-fenchel-radial", (
+                "radial_conjugate",
+            )),
+            ("online-dual-lipschitz", (
+                "support_difference", "dual_lipschitz",
             )),
         ):
             chapter = "teaching:" + slug

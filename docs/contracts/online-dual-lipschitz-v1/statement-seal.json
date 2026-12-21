@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Theorem 4.21 with Definition 2.29, printed p. 42 / PDF p. 54",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=54"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Let f be proper and convex on a finite-dimensional real inner product space. Use the ambient interior V of its effective domain, an arbitrary norm p and a nonnegative real constant L.",
+    "Proper f, interior points x and y and a subgradient at x.",
+    "Proper convex input and arbitrary norm p."
+  ],
+  "representation": [
+    "The sign convention L at least zero is explicit. Lower semicontinuity, nonempty interior and differentiability are unnecessary.",
+    "The ambient inner product supplies the pairing. The independent real function p satisfies all four norm axioms. Signed support is the existing real supremum over its closed unit ball and is attained by finite-dimensional compactness."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.support_difference": {
+      "header": "theorem support_difference {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    {f : E → EReal} (hf : SourceProper f) {x y g : E}\n    (hx : x ∈ interior (effectiveDomain f)) (hy : y ∈ interior (effectiveDomain f))\n    (hg : g ∈ SourceSubdifferential f x) :\n    inner ℝ g (y-x) ≤ (f y).toReal - (f x).toReal",
+      "sha256": "00244adcdd46d106c9c10e487aa5a5e6ca2569e4f37f76dd40da551f52030b36"
+    },
+    "BanditRL.OnlineConvex.dual_lipschitz": {
+      "header": "theorem dual_lipschitz :\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {p : E → ℝ}, normLaw p → ∀ f : E → EReal, SourceProper f → IsConvexExtended f →\n    ∀ L : ℝ, 0 ≤ L →\n    let V := interior (effectiveDomain f)\n    ((∀ x ∈ V, ∃ a : ℝ, f x = (a : EReal)) ∧\n      ∀ x ∈ V, ∀ y ∈ V, |(f x).toReal - (f y).toReal| ≤ L * p (x-y)) ↔\n      ∀ x ∈ V, ∀ g ∈ SourceSubdifferential f x, dualSize p g ≤ L",
+      "sha256": "c679cb9bfb7316356bc9d0f6a2c7f7d07fe7fccb2eae805ddc96ae66b709ed26"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineDualLipschitz.lean": "24fd4df9706bf6fa8e6c20bb9840694bd2cac0231b5fa8a7412c69bef230ee4e"
+  },
+  "blind_packet_sha256": "f95563db9aefce356d111f323393f9ab405ad4cb7e3db7306dd23169ca6aefc8",
+  "packet_digests": [
+    "f95563db9aefce356d111f323393f9ab405ad4cb7e3db7306dd23169ca6aefc8"
+  ],
+  "reviewed_statement": "def lipschitzTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {p : E → ℝ}, normLaw p → ∀ f : E → EReal, SourceProper f → IsConvexExtended f →\n    ∀ L : ℝ, 0 ≤ L →\n    let V := interior (effectiveDomain f)\n    ((∀ x ∈ V, ∃ a : ℝ, f x = (a : EReal)) ∧\n      ∀ x ∈ V, ∀ y ∈ V, |(f x).toReal - (f y).toReal| ≤ L * p (x-y)) ↔\n      ∀ x ∈ V, ∀ g ∈ SourceSubdifferential f x, dualSize p g ≤ L",
+  "correspondence": "Theorem 4.21 under its nonnegative Lipschitz convention. No assertion on the relative interior or boundary. No closedness or preselected subgradient assumption."
+}

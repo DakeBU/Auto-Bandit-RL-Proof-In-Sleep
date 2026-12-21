@@ -28115,6 +28115,234 @@
         "BanditRL.OnlineConvex.bounded_slope",
         "BanditRL.OnlineConvex.fenchel_cap"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.dual_bounds",
+      "title": "A maximum and an absolute bound",
+      "chapter": "online-dual-size",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The maximum is attained, nonnegative, and bounds the absolute value of every pairing after scaling by p(x).",
+      "math": "|\\langle u,x\\rangle|\\le D(u)p(x)",
+      "intuition": "Use the signed support estimate on x and its negative.",
+      "why": "Maximizing a linear functional on the unit ball determines its dual norm. A maximizer can be rescaled to a prescribed radius, provided that the sphere at that radius is nonempty.",
+      "position": "A maximum and an absolute bound",
+      "proof_idea": "Use the signed support estimate on x and its negative.",
+      "lean_notes": "The maximum is taken over the ball, which includes zero.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.dualSize",
+        "BanditRL.OnlineLearning.GroupNorm.support_attained"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.dual_norm_law",
+      "title": "The dual is itself a norm",
+      "chapter": "online-dual-size",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The dual size is nonnegative, vanishes exactly at zero, is absolutely homogeneous and satisfies the triangle inequality.",
+      "math": "D(au)=|a|D(u)",
+      "intuition": "Compare values at maximizing points. Test the direction u to detect a nonzero functional.",
+      "why": "Maximizing a linear functional on the unit ball determines its dual norm. A maximizer can be rescaled to a prescribed radius, provided that the sphere at that radius is nonempty.",
+      "position": "The dual is itself a norm",
+      "proof_idea": "Compare values at maximizing points. Test the direction u to detect a nonzero functional.",
+      "lean_notes": "This proves the norm laws implicit in the terminology of Definition 4.15.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.dual_bounds"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.euclidean_dual",
+      "title": "Euclidean self-duality",
+      "chapter": "online-dual-size",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "For the Euclidean norm the dual value equals the length of u.",
+      "math": "D(u)=\\|u\\|_2",
+      "intuition": "Combine Cauchy–Schwarz with the bound tested at u.",
+      "why": "Maximizing a linear functional on the unit ball determines its dual norm. A maximizer can be rescaled to a prescribed radius, provided that the sphere at that radius is nonempty.",
+      "position": "Euclidean self-duality",
+      "proof_idea": "Combine Cauchy–Schwarz with the bound tested at u.",
+      "lean_notes": "Includes the zero vector.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.dual_bounds"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.prescribed_radius",
+      "title": "Characterize the attainable radii",
+      "chapter": "online-dual-size",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "A tight vector of radius a exists exactly when a is zero or the space contains a nonzero vector.",
+      "math": "p(x)=a,\\quad\\langle u,x\\rangle=aD(u)",
+      "intuition": "Use a unit maximizer for nonzero u or normalize any nonzero vector when u vanishes.",
+      "why": "Maximizing a linear functional on the unit ball determines its dual norm. A maximizer can be rescaled to a prescribed radius, provided that the sphere at that radius is nonempty.",
+      "position": "Characterize the attainable radii",
+      "proof_idea": "Use a unit maximizer for nonzero u or normalize any nonzero vector when u vanishes.",
+      "lean_notes": "For positive radius the zero space is an exception to the unrestricted reading of Lemma 4.20.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.dual_bounds",
+        "BanditRL.OnlineConvex.dual_norm_law"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.squared_norm_conjugate",
+      "title": "Half the squared dual norm",
+      "chapter": "online-fenchel-norm",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "The conjugate of half the squared norm is half the squared dual norm.",
+      "math": "(p^2/2)^*(u)=D(u)^2/2",
+      "intuition": "Subtract the nonnegative square of the radius error and construct a tight vector.",
+      "why": "The same pairing bound gives two different answers. A quadratic penalty balances a linear gain at a finite radius. A linear penalty can either dominate that gain everywhere or leave it unbounded along a ray.",
+      "position": "Half the squared dual norm",
+      "proof_idea": "Subtract the nonnegative square of the radius error and construct a tight vector.",
+      "lean_notes": "The real square and division precede the embedding into extended reals.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.dual_bounds",
+        "BanditRL.OnlineConvex.dual_norm_law",
+        "BanditRL.OnlineConvex.prescribed_radius",
+        "BanditRL.OnlineConvex.fenchel_cap"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.norm_conjugate",
+      "title": "The dual ball indicator",
+      "chapter": "online-fenchel-norm",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The conjugate of the norm is zero on the closed dual unit ball and positive infinity outside it.",
+      "math": "p^*(u)=0\\iff D(u)\\le1",
+      "intuition": "Evaluate at zero and compare growth on a maximizing ray.",
+      "why": "The same pairing bound gives two different answers. A quadratic penalty balances a linear gain at a finite radius. A linear penalty can either dominate that gain everywhere or leave it unbounded along a ray.",
+      "position": "The dual ball indicator",
+      "proof_idea": "Evaluate at zero and compare growth on a maximizing ray.",
+      "lean_notes": "The star on p denotes Fenchel conjugation. The dual norm is written D.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.dual_bounds",
+        "BanditRL.OnlineConvex.bounded_slope",
+        "BanditRL.OnlineConvex.fenchel_cap"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.scaled_cap",
+      "title": "Transform a finite upper bound",
+      "chapter": "online-fenchel-affine",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The scaled and translated inequality is equivalent to a real upper bound on z.",
+      "math": "az-b\\le r\\iff z\\le(r+b)/a",
+      "intuition": "Check positive infinity, negative infinity and finite values separately.",
+      "why": "Adding a linear term shifts the slope. Multiplying by a positive constant rescales it. A vertical shift changes sign, and increasing the function decreases its conjugate.",
+      "position": "Transform a finite upper bound",
+      "proof_idea": "Check positive infinity, negative infinity and finite values separately.",
+      "lean_notes": "Only z can be infinite.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.affine_conjugate",
+      "title": "Rescale and shift a conjugate",
+      "chapter": "online-fenchel-affine",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The conjugate of h is the transformed conjugate of f at every vector u.",
+      "math": "h^*(u)=af^*((u-g)/a)-b",
+      "intuition": "Show the two sides have the same finite upper bounds.",
+      "why": "Adding a linear term shifts the slope. Multiplying by a positive constant rescales it. A vertical shift changes sign, and increasing the function decreases its conjugate.",
+      "position": "Rescale and shift a conjugate",
+      "proof_idea": "Show the two sides have the same finite upper bounds.",
+      "lean_notes": "The theorem retains both infinite cases and requires a positive multiplier.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.scaled_cap",
+        "BanditRL.OnlineConvex.fenchel_cap"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.conjugate_antitone",
+      "title": "Reverse pointwise order",
+      "chapter": "online-fenchel-affine",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "A pointwise larger input has a pointwise smaller or equal conjugate.",
+      "math": "f\\le h\\Rightarrow h^*\\le f^*",
+      "intuition": "Compare the two objectives at each x and take suprema.",
+      "why": "Adding a linear term shifts the slope. Multiplying by a positive constant rescales it. A vertical shift changes sign, and increasing the function decreases its conjugate.",
+      "position": "Reverse pointwise order",
+      "proof_idea": "Compare the two objectives at each x and take suprema.",
+      "lean_notes": "The order need not be strict.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.fenchelConjugate"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.radial_conjugate",
+      "title": "Conjugate of an even radial function",
+      "chapter": "online-fenchel-radial",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Applying an even function to the Euclidean norm gives a conjugate obtained by applying the scalar conjugate to the same norm.",
+      "math": "F^*(u)=f^*(\\|u\\|_2)",
+      "intuition": "Compare a vector with its length and lift the absolute value of each signed scalar to an equality vector.",
+      "why": "An even scalar penalty loses no information when its argument is replaced by an absolute value. For each nonnegative radius a vector aligned with the given slope realizes the largest possible pairing.",
+      "position": "Conjugate of an even radial function",
+      "proof_idea": "Compare a vector with its length and lift the absolute value of each signed scalar to an equality vector.",
+      "lean_notes": "Positive dimension repairs the unrestricted reading of the statement. No convexity or monotonicity is needed.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.prescribed_radius",
+        "BanditRL.OnlineConvex.euclidean_dual",
+        "BanditRL.OnlineConvex.fenchelConjugate"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.support_difference",
+      "title": "Pass to two finite values",
+      "chapter": "online-dual-lipschitz",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The pairing of a support at x with the displacement is bounded above by the real difference.",
+      "math": "\\langle g,y-x\\rangle\\le f(y)-f(x)",
+      "intuition": "Use properness and domain membership before taking real values.",
+      "why": "A Lipschitz bound on the interior controls every supporting slope in the dual norm. Conversely, bounds on supports at the two endpoints control the absolute difference of the function values.",
+      "position": "Pass to two finite values",
+      "proof_idea": "Use properness and domain membership before taking real values.",
+      "lean_notes": "The support inequality itself still quantifies over the whole space.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.SourceSubdifferential",
+        "BanditRL.OnlineConvex.effectiveDomain",
+        "BanditRL.OnlineConvex.SourceProper"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.dual_lipschitz",
+      "title": "Bound every supporting slope",
+      "chapter": "online-dual-lipschitz",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "On the interior, the all-pairs Lipschitz bound with respect to p holds exactly when all subgradients there have dual size at most L.",
+      "math": "D(g)\\le L\\quad(g\\in\\partial f(x))",
+      "intuition": "Probe a maximizing direction in the forward implication and take supports at the two endpoints in the reverse implication.",
+      "why": "A Lipschitz bound on the interior controls every supporting slope in the dual norm. Conversely, bounds on supports at the two endpoints control the absolute difference of the function values.",
+      "position": "Bound every supporting slope",
+      "proof_idea": "Probe a maximizing direction in the forward implication and take supports at the two endpoints in the reverse implication.",
+      "lean_notes": "L is explicitly nonnegative. The finite witnesses follow from properness at points of the effective domain.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.dual_bounds",
+        "BanditRL.OnlineConvex.support_difference",
+        "BanditRL.OnlineConvex.subgradient_exists_of_domain_interior"
+      ]
     }
   ]
 }

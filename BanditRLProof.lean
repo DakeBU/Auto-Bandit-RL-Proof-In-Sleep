@@ -959,3 +959,8 @@ import BanditRLProof.OnlineFenchelRecovery
 import BanditRLProof.OnlineFenchelContact
 import BanditRLProof.OnlineFenchelDomain
 import BanditRLProof.OnlineFenchelLosses
+import BanditRLProof.OnlineDualSize
+import BanditRLProof.OnlineFenchelNorm
+import BanditRLProof.OnlineFenchelAffine
+import BanditRLProof.OnlineFenchelRadial
+import BanditRLProof.OnlineDualLipschitz

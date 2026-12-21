@@ -346,3 +346,8 @@ import Tests.OnlineFenchelRecovery
 import Tests.OnlineFenchelContact
 import Tests.OnlineFenchelDomain
 import Tests.OnlineFenchelLosses
+import Tests.OnlineDualSize
+import Tests.OnlineFenchelNorm
+import Tests.OnlineFenchelAffine
+import Tests.OnlineFenchelRadial
+import Tests.OnlineDualLipschitz
