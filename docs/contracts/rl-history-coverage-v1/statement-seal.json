@@ -1,0 +1,95 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Assumption 4.1, coverage for all policies, printed p. 54 / PDF p. 66",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=66"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Countable measurable states and finite actions, with measurable singletons. A Markov kernel, an initial probability distribution and a discount strictly between zero and one.",
+    "A population probability measure on pairs. One real constant at least one for all history policies, including randomized and nonstationary policies.",
+    "The squared error is integrable under the sampling law. The converse tests every such error."
+  ],
+  "representation": [
+    "The pair at each date is read from an augmented record with the past stored newest first. For fixed deterministic rewards the pairs determine all past rewards.",
+    "Assumption 4.1 asks for existence of a common C. The predicate tests a given C. Zero sampling mass requires zero visit mass. No numerical value for zero divided by zero is needed.",
+    "Occupancy is computed from infinite trajectories, including the initial action. The converse compares all square-integrable errors. The failure example uses an alternative three-state construction."
+  ],
+  "signatures": {
+    "BanditRLProof.DiscountedRL.HistoryCoverage.start_probability": {
+      "header": "theorem start_probability (π : Policy S A) : IsProbabilityMeasure (start μ π)",
+      "sha256": "1214cf54801517ff9c6bd839f14414577c4b3609f21d64aa0784f700ca8f792a"
+    },
+    "BanditRLProof.DiscountedRL.HistoryCoverage.date_probability": {
+      "header": "theorem date_probability (π : Policy S A) (t : ℕ) : IsProbabilityMeasure (atDate P μ π t)",
+      "sha256": "700066264421398afb18ab62538186b8bd39e02b170fd205a30bbf4bacf810d1"
+    },
+    "BanditRLProof.DiscountedRL.HistoryCoverage.visits_probability": {
+      "header": "theorem visits_probability (hγ : 0 < γ) (hlt : γ < 1) (π : Policy S A) :\n    IsProbabilityMeasure (visits P μ γ π)",
+      "sha256": "fc168b10ccc6ea22a779245704903ec9d29dbb49e7976f52bb1a1517b00b8d2d"
+    },
+    "BanditRLProof.DiscountedRL.HistoryCoverage.visits_formula": {
+      "header": "theorem visits_formula :\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n  [Countable S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (μ : Measure S) [IsProbabilityMeasure μ]\n    (γ : ℝ), 0 < γ → γ < 1 → ∀ π : Policy S A,\n    IsProbabilityMeasure (visits P μ γ π) ∧\n    ∀ D : Set (S × A), (visits P μ γ π).real D =\n      (1-γ) * ∑' t : ℕ, γ^t * (atDate P μ π t).real D",
+      "sha256": "8b8fb4088d58ac1651a0cad0741aca2f9aa0aec38a01abc80c05152e57380212"
+    },
+    "BanditRLProof.DiscountedRL.HistoryCoverage.ratio_iff": {
+      "header": "theorem ratio_iff :\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n  [Countable S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (μ : Measure S) [IsProbabilityMeasure μ]\n    (γ : ℝ) (ν : Measure (S × A)) [IsProbabilityMeasure ν] (C : ℝ), 0 < γ → γ < 1 →\n    (covers P μ γ ν C ↔ 1 ≤ C ∧ ∀ (π : Policy S A) (x : S × A),\n      (ν {x} = 0 → visits P μ γ π {x} = 0) ∧\n      (0 < ν.real {x} → (visits P μ γ π).real {x} / ν.real {x} ≤ C))",
+      "sha256": "c924813acee4038c8afa43950931e51d14f10a9cb5903cb7932915bb34321b15"
+    },
+    "BanditRLProof.DiscountedRL.HistoryCoverage.singleton_domination": {
+      "header": "theorem singleton_domination {X : Type*} [MeasurableSpace X] [Countable X]\n    [MeasurableSingletonClass X] {ρ ν : Measure X} (h : ∀ x : X, ρ {x} ≤ ν {x}) : ρ ≤ ν",
+      "sha256": "786b7898855c83ceee81e9ebe1022dfba69d3cfbf9fefbc0be8015494e26f649"
+    },
+    "BanditRLProof.DiscountedRL.HistoryCoverage.visits_le": {
+      "header": "theorem visits_le {ν : Measure (S × A)} [IsProbabilityMeasure ν] {C : ℝ}\n    (hγ : 0 < γ) (hlt : γ < 1) (hc : covers P μ γ ν C) (π : Policy S A) :\n    visits P μ γ π ≤ ENNReal.ofReal C • ν",
+      "sha256": "722b77a3a4cd28ca70243fd72268f80778b2cb96eedc0631ae9b23d5e03c9276"
+    },
+    "BanditRLProof.DiscountedRL.HistoryCoverage.square_transfer": {
+      "header": "theorem square_transfer :\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n  [Countable S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (μ : Measure S) [IsProbabilityMeasure μ]\n    (γ : ℝ) (ν : Measure (S × A)) [IsProbabilityMeasure ν] (C : ℝ), 0 < γ → γ < 1 →\n    covers P μ γ ν C → ∀ (π : Policy S A) (f : S × A → ℝ),\n    Integrable (fun x => f x ^ 2) ν →\n    Integrable (fun x => f x ^ 2) (visits P μ γ π) ∧\n    (∫ x, f x ^ 2 ∂visits P μ γ π) ≤ C * ∫ x, f x ^ 2 ∂ν",
+      "sha256": "7f788c46f0fbc3a6d9d977cf23ad80a3731135232b6110c40682290fc6e95119"
+    },
+    "BanditRLProof.DiscountedRL.HistoryCoverage.point_occupancy": {
+      "header": "theorem point_occupancy (π : Policy S A) (z : Record S A) (h : start μ π = Measure.dirac z) :\n    visits P μ γ π = (occupancy (evolve P π) γ z).map Record.now",
+      "sha256": "294d5071ec187f0b49fed652cfcc858bfefb27d72b22f3e0a861bf0e1c097660"
+    },
+    "BanditRLProof.DiscountedRL.HistoryCoverage.point_start": {
+      "header": "theorem point_start (s : S) (f : S → A) :\n    start (Measure.dirac s) (fixedRule f) = Measure.dirac ⟨[],s,f s⟩",
+      "sha256": "fed80112d3455dec073ea2768a53bcfb3875b2eab3cc4856aca878a44ef41c9e"
+    },
+    "BanditRLProof.DiscountedRL.HistoryCoverage.point_date": {
+      "header": "theorem point_date (s : S) (f : S → A) :\n    atDate P (Measure.dirac s) (fixedRule f) 0 = Measure.dirac (s,f s)",
+      "sha256": "2ff6f52eae0ab6939e73893e0a28994263d7743c9b9c5e73902fdca00e399177"
+    },
+    "BanditRLProof.DiscountedRL.HistoryCoverage.first_mass": {
+      "header": "theorem first_mass (hγ : 0 < γ) (hlt : γ < 1) (s : S) (f : S → A) :\n    1-γ ≤ (visits P (Measure.dirac s) γ (fixedRule f)).real {(s,f s)}",
+      "sha256": "ee36aa1a8188492350aae8cad919060985acfa7aa46886fb666354019bbe7a1e"
+    },
+    "BanditRLProof.DiscountedRL.HistoryCoverage.fork_uncovered": {
+      "header": "theorem fork_uncovered :\n  ∀ γ : ℝ, 0 < γ → γ < 1 →\n    1-γ ≤ (visits OfflineFork.transition (Measure.dirac 0) γ\n      (fixedRule (fun _ => true))).real {(0,true)} ∧\n    ¬ ∃ C : ℝ, covers OfflineFork.transition (Measure.dirac 0) γ OfflineFork.sampleLaw C",
+      "sha256": "f7df9f12584f73e32a6ad9912a63eb7fcec59480c1b505f29c8986012b5f842b"
+    },
+    "BanditRLProof.DiscountedRL.HistoryCoverage.covers_of_floor": {
+      "header": "theorem covers_of_floor {ν : Measure (S × A)} {C : ℝ} (hγ : 0 < γ) (hlt : γ < 1)\n    (hc : 1 ≤ C) (hf : ∀ x, 1 ≤ C * ν.real {x}) : covers P μ γ ν C",
+      "sha256": "0b81883e66e6a2c58ccfa5d1b160bfc8a45c070159108db7e2a3d9b2cac56964"
+    },
+    "BanditRLProof.DiscountedRL.HistoryCoverage.tests_force": {
+      "header": "theorem tests_force {ν : Measure (S × A)} [IsProbabilityMeasure ν] {C : ℝ}\n    (hc : 1 ≤ C) (ht : ∀ (π : Policy S A) (f : S × A → ℝ),\n      Integrable (fun x => f x ^ 2) ν →\n      (∫ x, f x ^ 2 ∂visits P μ γ π) ≤ C * ∫ x, f x ^ 2 ∂ν) :\n    covers P μ γ ν C",
+      "sha256": "6a23bc145a448ec76319ffa44db3437e7a86735796668071338ce781f9eb1fab"
+    },
+    "BanditRLProof.DiscountedRL.HistoryCoverage.square_iff": {
+      "header": "theorem square_iff {ν : Measure (S × A)} [IsProbabilityMeasure ν] {C : ℝ}\n    (hγ : 0 < γ) (hlt : γ < 1) (hc : 1 ≤ C) :\n    covers P μ γ ν C ↔ ∀ (π : Policy S A) (f : S × A → ℝ),\n      Integrable (fun x => f x ^ 2) ν →\n      (∫ x, f x ^ 2 ∂visits P μ γ π) ≤ C * ∫ x, f x ^ 2 ∂ν",
+      "sha256": "1285b20011a0e0cc8cdc89b9e579e2b8bb9689d57acb17dea9bff365451439c8"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/HistoryCoverage.lean": "3c60ce5dff123c6dd61d049e0c17c94b1e82da37e32de820d1d34fbad1bebc39"
+  },
+  "blind_packet_sha256": "22bb373e7cde42c503883e5069a20a9706d73f886b0b4867e2847422b69fabe4",
+  "packet_digests": [
+    "22bb373e7cde42c503883e5069a20a9706d73f886b0b4867e2847422b69fabe4"
+  ],
+  "reviewed_statement": "section\nvariable {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n  [Countable S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n  (P : Kernel (S × A) S) [IsMarkovKernel P] (μ : Measure S) (γ : ℝ)\n\ndef start (π : Policy S A) : Measure (Record S A) := draw π [] ∘ₘ μ\n\ndef atDate (π : Policy S A) (t : ℕ) : Measure (S × A) :=\n  (marginal (evolve P π) (start μ π) t).map Record.now\n\ndef visits (π : Policy S A) : Measure (S × A) :=\n  Measure.sum fun t : ℕ => ENNReal.ofReal ((1-γ) * γ^t) • atDate P μ π t\n\ndef covers (ν : Measure (S × A)) (C : ℝ) : Prop :=\n  1 ≤ C ∧ ∀ (π : Policy S A) (x : S × A),\n    (visits P μ γ π).real {x} ≤ C * ν.real {x}\n\nend\n\ndef visitsTarget : Prop :=\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n  [Countable S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (μ : Measure S) [IsProbabilityMeasure μ]\n    (γ : ℝ), 0 < γ → γ < 1 → ∀ π : Policy S A,\n    IsProbabilityMeasure (visits P μ γ π) ∧\n    ∀ D : Set (S × A), (visits P μ γ π).real D =\n      (1-γ) * ∑' t : ℕ, γ^t * (atDate P μ π t).real D\n\ndef ratioTarget : Prop :=\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n  [Countable S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (μ : Measure S) [IsProbabilityMeasure μ]\n    (γ : ℝ) (ν : Measure (S × A)) [IsProbabilityMeasure ν] (C : ℝ), 0 < γ → γ < 1 →\n    (covers P μ γ ν C ↔ 1 ≤ C ∧ ∀ (π : Policy S A) (x : S × A),\n      (ν {x} = 0 → visits P μ γ π {x} = 0) ∧\n      (0 < ν.real {x} → (visits P μ γ π).real {x} / ν.real {x} ≤ C))\n\ndef squareTarget : Prop :=\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n  [Countable S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (μ : Measure S) [IsProbabilityMeasure μ]\n    (γ : ℝ) (ν : Measure (S × A)) [IsProbabilityMeasure ν] (C : ℝ), 0 < γ → γ < 1 →\n    covers P μ γ ν C → ∀ (π : Policy S A) (f : S × A → ℝ),\n    Integrable (fun x => f x ^ 2) ν →\n    Integrable (fun x => f x ^ 2) (visits P μ γ π) ∧\n    (∫ x, f x ^ 2 ∂visits P μ γ π) ≤ C * ∫ x, f x ^ 2 ∂ν\n\ndef missingTarget : Prop :=\n  ∀ γ : ℝ, 0 < γ → γ < 1 →\n    1-γ ≤ (visits OfflineFork.transition (Measure.dirac 0) γ\n      (fixedRule (fun _ => true))).real {(0,true)} ∧\n    ¬ ∃ C : ℝ, covers OfflineFork.transition (Measure.dirac 0) γ OfflineFork.sampleLaw C",
+  "correspondence": "Assumption 4.1 for countable states and finite actions, expressed as a condition on the logging law. The squared-error converse uses all square-integrable errors. The missing-pair test concerns the replacement construction for Proposition 4.6."
+}

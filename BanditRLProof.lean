@@ -887,3 +887,4 @@ import BanditRLProof.OnlineLinearizedLeader
 import BanditRLProof.OnlineLeaderPotential
 import BanditRLProof.OnlineBallLeader
 import BanditRLProof.RL.OfflineFork
+import BanditRLProof.RL.HistoryCoverage

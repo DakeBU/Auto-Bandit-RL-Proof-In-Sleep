@@ -18578,6 +18578,313 @@
         "BanditRLProof.DiscountedRL.OfflineFork.initial_value",
         "BanditRLProof.DiscountedRL.OfflineFork.optimal_each"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.HistoryCoverage.start_probability",
+      "title": "Draw an initial record",
+      "chapter": "rl-history-coverage",
+      "featured": false,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The first record has a probability law.",
+      "math": "P(Z_0\\in\\mathcal Z)=1",
+      "intuition": "Compose the starting state distribution with the draw kernel.",
+      "why": "A policy may visit states and actions missing from a log. Compare its discounted visit probabilities with the logging distribution. The same constant controls squared errors, and checking individual pairs is enough to recover that constant.",
+      "position": "Draw an initial record",
+      "proof_idea": "Compose the starting state distribution with the draw kernel.",
+      "lean_notes": "The empty past is included in this record.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.HistoryCoverage.start",
+        "BanditRLProof.DiscountedRL.draw"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.HistoryCoverage.date_probability",
+      "title": "Read one date",
+      "chapter": "rl-history-coverage",
+      "featured": false,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The present pair at each date has total probability one.",
+      "math": "d_t(S\\times A)=1",
+      "intuition": "Project a trajectory marginal.",
+      "why": "A policy may visit states and actions missing from a log. Compare its discounted visit probabilities with the logging distribution. The same constant controls squared errors, and checking individual pairs is enough to recover that constant.",
+      "position": "Read one date",
+      "proof_idea": "Project a trajectory marginal.",
+      "lean_notes": "The record chain still remembers the past.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.HistoryCoverage.atDate",
+        "BanditRLProof.DiscountedRL.HistoryCoverage.start_probability",
+        "BanditRLProof.DiscountedRL.marginal"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.HistoryCoverage.visits_probability",
+      "title": "Normalize the random date",
+      "chapter": "rl-history-coverage",
+      "featured": false,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The discounted visit measure has total mass one.",
+      "math": "\\sum_{t\\ge0}(1-\\gamma)\\gamma^t=1",
+      "intuition": "Sum the geometric series using the mass of every date.",
+      "why": "A policy may visit states and actions missing from a log. Compare its discounted visit probabilities with the logging distribution. The same constant controls squared errors, and checking individual pairs is enough to recover that constant.",
+      "position": "Normalize the random date",
+      "proof_idea": "Sum the geometric series using the mass of every date.",
+      "lean_notes": "Time starts at zero.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.HistoryCoverage.visits",
+        "BanditRLProof.DiscountedRL.HistoryCoverage.date_probability"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.HistoryCoverage.visits_formula",
+      "title": "Evaluate an event",
+      "chapter": "rl-history-coverage",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "For any set of pairs its probability is the weighted sum of its date probabilities.",
+      "math": "d(D)=\\sum_{t\\ge0}w_t d_t(D)",
+      "intuition": "Bound every event probability by one to justify the real series.",
+      "why": "A policy may visit states and actions missing from a log. Compare its discounted visit probabilities with the logging distribution. The same constant controls squared errors, and checking individual pairs is enough to recover that constant.",
+      "position": "Evaluate an event",
+      "proof_idea": "Bound every event probability by one to justify the real series.",
+      "lean_notes": "The weights are the geometric probabilities.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.HistoryCoverage.visits_probability",
+        "BanditRLProof.DiscountedRL.HistoryCoverage.date_probability",
+        "BanditRLProof.DiscountedRL.HistoryCoverage.atDate"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.HistoryCoverage.ratio_iff",
+      "title": "Check the zero denominator",
+      "chapter": "rl-history-coverage",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "closest-source",
+      "plain": "Coverage requires zero visit mass outside support and a ratio at most C on support.",
+      "math": "\\nu(x)=0\\Rightarrow d(x)=0",
+      "intuition": "Split on whether the logged probability vanishes.",
+      "why": "A policy may visit states and actions missing from a log. Compare its discounted visit probabilities with the logging distribution. The same constant controls squared errors, and checking individual pairs is enough to recover that constant.",
+      "position": "Check the zero denominator",
+      "proof_idea": "Split on whether the logged probability vanishes.",
+      "lean_notes": "Assumption 4.1 requires some common finite C satisfying this test.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.HistoryCoverage.covers",
+        "BanditRLProof.DiscountedRL.HistoryCoverage.visits_probability"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.HistoryCoverage.singleton_domination",
+      "title": "Extend singleton bounds",
+      "chapter": "rl-history-coverage",
+      "featured": false,
+      "teaching_order": 6,
+      "source_match": "consumer",
+      "plain": "Domination on points implies domination on arbitrary events.",
+      "math": "\\rho(D)\\le\\nu(D)",
+      "intuition": "Sum the singleton masses within the event.",
+      "why": "A policy may visit states and actions missing from a log. Compare its discounted visit probabilities with the logging distribution. The same constant controls squared errors, and checking individual pairs is enough to recover that constant.",
+      "position": "Extend singleton bounds",
+      "proof_idea": "Sum the singleton masses within the event.",
+      "lean_notes": "The proof needs a countable space with measurable singletons.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.HistoryCoverage.visits_le",
+      "title": "Compare measures",
+      "chapter": "rl-history-coverage",
+      "featured": false,
+      "teaching_order": 7,
+      "source_match": "consumer",
+      "plain": "Coverage bounds the full policy measure by the scaled sampling measure.",
+      "math": "d\\le C\\nu",
+      "intuition": "Translate the real singleton inequalities into measure inequalities.",
+      "why": "A policy may visit states and actions missing from a log. Compare its discounted visit probabilities with the logging distribution. The same constant controls squared errors, and checking individual pairs is enough to recover that constant.",
+      "position": "Compare measures",
+      "proof_idea": "Translate the real singleton inequalities into measure inequalities.",
+      "lean_notes": "No common finite support is required.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.HistoryCoverage.singleton_domination",
+        "BanditRLProof.DiscountedRL.HistoryCoverage.covers",
+        "BanditRLProof.DiscountedRL.HistoryCoverage.visits_probability"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.HistoryCoverage.square_transfer",
+      "title": "Transfer a squared error",
+      "chapter": "rl-history-coverage",
+      "featured": true,
+      "teaching_order": 8,
+      "source_match": "consumer",
+      "plain": "Finite logged second moment gives a finite policy second moment with multiplier C.",
+      "math": "\\mathbb E_d[f^2]\\le C\\mathbb E_\\nu[f^2]",
+      "intuition": "Integrate the nonnegative square against the dominated measure.",
+      "why": "A policy may visit states and actions missing from a log. Compare its discounted visit probabilities with the logging distribution. The same constant controls squared errors, and checking individual pairs is enough to recover that constant.",
+      "position": "Transfer a squared error",
+      "proof_idea": "Integrate the nonnegative square against the dominated measure.",
+      "lean_notes": "Square roots would give a norm factor of the square root of C.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.HistoryCoverage.visits_le"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.HistoryCoverage.point_occupancy",
+      "title": "Recover Chapter 1",
+      "chapter": "rl-history-coverage",
+      "featured": false,
+      "teaching_order": 9,
+      "source_match": "consumer",
+      "plain": "With a deterministic first record the visit law is the projection of the earlier point-start occupancy.",
+      "math": "d=\\mathrm{now}_{\\#}d_Z",
+      "intuition": "Push each weighted marginal through the current-pair projection.",
+      "why": "A policy may visit states and actions missing from a log. Compare its discounted visit probabilities with the logging distribution. The same constant controls squared errors, and checking individual pairs is enough to recover that constant.",
+      "position": "Recover Chapter 1",
+      "proof_idea": "Push each weighted marginal through the current-pair projection.",
+      "lean_notes": "The point here is an entire record.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.HistoryCoverage.visits",
+        "BanditRLProof.DiscountedRL.HistoryCoverage.atDate",
+        "BanditRLProof.DiscountedRL.occupancy"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.HistoryCoverage.point_start",
+      "title": "Start at a chosen pair",
+      "chapter": "rl-history-coverage",
+      "featured": false,
+      "teaching_order": 10,
+      "source_match": "consumer",
+      "plain": "A deterministic rule at a fixed state gives a single initial record.",
+      "math": "Z_0=([],s,f(s))",
+      "intuition": "Evaluate the initial kernel at the given state.",
+      "why": "A policy may visit states and actions missing from a log. Compare its discounted visit probabilities with the logging distribution. The same constant controls squared errors, and checking individual pairs is enough to recover that constant.",
+      "position": "Start at a chosen pair",
+      "proof_idea": "Evaluate the initial kernel at the given state.",
+      "lean_notes": "There are no past observations.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.HistoryCoverage.start",
+        "BanditRLProof.DiscountedRL.fixedRule"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.HistoryCoverage.point_date",
+      "title": "Identify the first pair",
+      "chapter": "rl-history-coverage",
+      "featured": false,
+      "teaching_order": 11,
+      "source_match": "consumer",
+      "plain": "Date zero puts all mass on the chosen pair.",
+      "math": "d_0=\\delta_{(s,f(s))}",
+      "intuition": "Project the initial record using the marginal at time zero.",
+      "why": "A policy may visit states and actions missing from a log. Compare its discounted visit probabilities with the logging distribution. The same constant controls squared errors, and checking individual pairs is enough to recover that constant.",
+      "position": "Identify the first pair",
+      "proof_idea": "Project the initial record using the marginal at time zero.",
+      "lean_notes": "No transition has occurred yet.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.HistoryCoverage.point_start",
+        "BanditRLProof.DiscountedRL.HistoryCoverage.atDate",
+        "BanditRLProof.DiscountedRL.marginal_zero"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.HistoryCoverage.first_mass",
+      "title": "Keep the first term",
+      "chapter": "rl-history-coverage",
+      "featured": false,
+      "teaching_order": 12,
+      "source_match": "consumer",
+      "plain": "The first selected pair has at least the first geometric weight.",
+      "math": "d(s,f(s))\\ge1-\\gamma",
+      "intuition": "Keep one nonnegative term in the sum.",
+      "why": "A policy may visit states and actions missing from a log. Compare its discounted visit probabilities with the logging distribution. The same constant controls squared errors, and checking individual pairs is enough to recover that constant.",
+      "position": "Keep the first term",
+      "proof_idea": "Keep one nonnegative term in the sum.",
+      "lean_notes": "Later visits can increase the bound.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.HistoryCoverage.point_date",
+        "BanditRLProof.DiscountedRL.HistoryCoverage.visits_probability",
+        "BanditRLProof.DiscountedRL.HistoryCoverage.visits"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.HistoryCoverage.fork_uncovered",
+      "title": "Find an uncovered pair",
+      "chapter": "rl-history-coverage",
+      "featured": true,
+      "teaching_order": 13,
+      "source_match": "consumer",
+      "plain": "The logging distribution in the three-state example fails coverage.",
+      "math": "\\nexists C:\\ d^\\pi\\le C\\nu\\ \\forall\\pi",
+      "intuition": "Compare the positive first weight with zero logged probability.",
+      "why": "A policy may visit states and actions missing from a log. Compare its discounted visit probabilities with the logging distribution. The same constant controls squared errors, and checking individual pairs is enough to recover that constant.",
+      "position": "Find an uncovered pair",
+      "proof_idea": "Compare the positive first weight with zero logged probability.",
+      "lean_notes": "This checks the alternative witness for Proposition 4.6.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.HistoryCoverage.first_mass",
+        "BanditRLProof.DiscountedRL.HistoryCoverage.covers",
+        "BanditRLProof.DiscountedRL.OfflineFork.identical_data"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.HistoryCoverage.covers_of_floor",
+      "title": "Give a sufficient constant",
+      "chapter": "rl-history-coverage",
+      "featured": true,
+      "teaching_order": 14,
+      "source_match": "consumer",
+      "plain": "A common positive probability floor yields coverage.",
+      "math": "1\\le C\\nu(x)\\ \\forall x",
+      "intuition": "Each singleton visit probability is at most one.",
+      "why": "A policy may visit states and actions missing from a log. Compare its discounted visit probabilities with the logging distribution. The same constant controls squared errors, and checking individual pairs is enough to recover that constant.",
+      "position": "Give a sufficient constant",
+      "proof_idea": "Each singleton visit probability is at most one.",
+      "lean_notes": "This sufficient condition can be conservative.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.HistoryCoverage.covers",
+        "BanditRLProof.DiscountedRL.HistoryCoverage.visits_probability"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.HistoryCoverage.tests_force",
+      "title": "Probe one pair at a time",
+      "chapter": "rl-history-coverage",
+      "featured": false,
+      "teaching_order": 15,
+      "source_match": "consumer",
+      "plain": "An inequality for every square-integrable error implies coverage.",
+      "math": "f=\\mathbf1_{\\{x\\}}",
+      "intuition": "Use the indicator of each pair as the error.",
+      "why": "A policy may visit states and actions missing from a log. Compare its discounted visit probabilities with the logging distribution. The same constant controls squared errors, and checking individual pairs is enough to recover that constant.",
+      "position": "Probe one pair at a time",
+      "proof_idea": "Use the indicator of each pair as the error.",
+      "lean_notes": "A restricted class might omit these functions.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.HistoryCoverage.covers",
+        "BanditRLProof.DiscountedRL.HistoryCoverage.visits"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.HistoryCoverage.square_iff",
+      "title": "Characterize coverage by error",
+      "chapter": "rl-history-coverage",
+      "featured": true,
+      "teaching_order": 16,
+      "source_match": "consumer",
+      "plain": "Coverage is equivalent to uniform comparison of squared errors.",
+      "math": "d\\le C\\nu\\iff L_d\\le C L_\\nu",
+      "intuition": "Combine the two directions with the same constant.",
+      "why": "A policy may visit states and actions missing from a log. Compare its discounted visit probabilities with the logging distribution. The same constant controls squared errors, and checking individual pairs is enough to recover that constant.",
+      "position": "Characterize coverage by error",
+      "proof_idea": "Combine the two directions with the same constant.",
+      "lean_notes": "Here L is the second moment of f.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.HistoryCoverage.tests_force",
+        "BanditRLProof.DiscountedRL.HistoryCoverage.square_transfer"
+      ]
     }
   ]
 }

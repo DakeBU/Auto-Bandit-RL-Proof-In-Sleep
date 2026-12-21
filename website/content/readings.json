@@ -28112,6 +28112,285 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=66"
         }
       ]
+    },
+    {
+      "slug": "rl-history-coverage",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Assumption 4.1, coverage for all policies",
+        "pages": "printed p. 54 / PDF p. 66",
+        "pdf_page": 66,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=66"
+      },
+      "notation": [
+        {
+          "term": "ν",
+          "meaning": "Population distribution of the logged state-action pair."
+        },
+        {
+          "term": "dₜ",
+          "meaning": "Law of the current pair at date t under a given policy."
+        },
+        {
+          "term": "d",
+          "meaning": "Mixture of these laws at an independent geometric time."
+        },
+        {
+          "term": "C",
+          "meaning": "One finite constant at least one, shared by all policies."
+        }
+      ],
+      "algorithm": {
+        "title": "Construct a visit distribution",
+        "kind": "Coverage for history policies",
+        "steps": [
+          {
+            "title": "Start with an empty history",
+            "detail": "Sample the initial state from its distribution. Then choose an action using the history policy.",
+            "math": "s_0\\sim\\mu,\\quad a_0\\sim\\pi(\\cdot\\mid s_0)",
+            "fallback": "This pair already counts toward occupancy."
+          },
+          {
+            "title": "Keep the past while acting",
+            "detail": "Store the current pair before drawing the next action. Project the resulting record to read the pair at the chosen date.",
+            "math": "d_t=\\mathcal L(s_t,a_t)",
+            "fallback": "Different histories may lead to different actions in the same state."
+          },
+          {
+            "title": "Choose a random date",
+            "detail": "Weight each date by its geometric probability, beginning at zero.",
+            "math": "d=(1-\\gamma)\\sum_{t\\ge0}\\gamma^t d_t",
+            "fallback": "The weights sum to one."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.DiscountedRL.HistoryCoverage.visits_formula",
+        "BanditRLProof.DiscountedRL.HistoryCoverage.ratio_iff",
+        "BanditRLProof.DiscountedRL.HistoryCoverage.square_transfer",
+        "BanditRLProof.DiscountedRL.HistoryCoverage.fork_uncovered",
+        "BanditRLProof.DiscountedRL.HistoryCoverage.covers_of_floor",
+        "BanditRLProof.DiscountedRL.HistoryCoverage.square_iff"
+      ],
+      "source_theorems": [
+        {
+          "label": "Evaluate an event",
+          "pages": "printed 54 / PDF 66",
+          "pdf_page": 66,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=66",
+          "math": "d(D)=\\sum_{t\\ge0}w_t d_t(D)",
+          "fallback": "For any set of pairs its probability is the weighted sum of its date probabilities.",
+          "plain": "For any set of pairs its probability is the weighted sum of its date probabilities.",
+          "relationship": "Bound every event probability by one to justify the real series.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Countable states, finite actions, a probability law for the starting state and a fixed transition kernel. A policy samples its action given the current state and all earlier pairs. In a fixed deterministic reward model each pair also determines its reward.",
+            "assumptions": "A probability law for the initial state.",
+            "parameters": "Countable states and finite actions.",
+            "guarantee": "For any set of pairs its probability is the weighted sum of its date probabilities.",
+            "evaluation": "Squared errors under the logging law and the discounted policy law."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The weights are the geometric probabilities."
+          }
+        },
+        {
+          "label": "Check the zero denominator",
+          "pages": "printed 54 / PDF 66",
+          "pdf_page": 66,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=66",
+          "math": "\\nu(x)=0\\Rightarrow d(x)=0",
+          "fallback": "Coverage requires zero visit mass outside support and a ratio at most C on support.",
+          "plain": "Coverage requires zero visit mass outside support and a ratio at most C on support.",
+          "relationship": "Split on whether the logged probability vanishes.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Countable states, finite actions, a probability law for the starting state and a fixed transition kernel. A policy samples its action given the current state and all earlier pairs. In a fixed deterministic reward model each pair also determines its reward.",
+            "assumptions": "A population law on state-action pairs.",
+            "parameters": "Fixed C tested on all policies and all pairs.",
+            "guarantee": "Coverage requires zero visit mass outside support and a ratio at most C on support.",
+            "evaluation": "Squared errors under the logging law and the discounted policy law."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Assumption 4.1 requires some common finite C satisfying this test."
+          }
+        },
+        {
+          "label": "Transfer a squared error",
+          "pages": "printed 54 / PDF 66",
+          "pdf_page": 66,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=66",
+          "math": "\\mathbb E_d[f^2]\\le C\\mathbb E_\\nu[f^2]",
+          "fallback": "Finite logged second moment gives a finite policy second moment with multiplier C.",
+          "plain": "Finite logged second moment gives a finite policy second moment with multiplier C.",
+          "relationship": "Integrate the nonnegative square against the dominated measure.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Countable states, finite actions, a probability law for the starting state and a fixed transition kernel. A policy samples its action given the current state and all earlier pairs. In a fixed deterministic reward model each pair also determines its reward.",
+            "assumptions": "Coverage and a square-integrable real function.",
+            "parameters": "Any history policy.",
+            "guarantee": "Finite logged second moment gives a finite policy second moment with multiplier C.",
+            "evaluation": "Squared errors under the logging law and the discounted policy law."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "Square roots would give a norm factor of the square root of C."
+          }
+        },
+        {
+          "label": "Find an uncovered pair",
+          "pages": "printed 57 / PDF 69",
+          "pdf_page": 69,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=69",
+          "math": "\\nexists C:\\ d^\\pi\\le C\\nu\\ \\forall\\pi",
+          "fallback": "The logging distribution in the three-state example fails coverage.",
+          "plain": "The logging distribution in the three-state example fails coverage.",
+          "relationship": "Compare the positive first weight with zero logged probability.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Countable states, finite actions, a probability law for the starting state and a fixed transition kernel. A policy samples its action given the current state and all earlier pairs. In a fixed deterministic reward model each pair also determines its reward.",
+            "assumptions": "A safe-only log at the root.",
+            "parameters": "Every discount strictly between zero and one.",
+            "guarantee": "The logging distribution in the three-state example fails coverage.",
+            "evaluation": "Squared errors under the logging law and the discounted policy law."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "This checks the alternative witness for Proposition 4.6."
+          }
+        },
+        {
+          "label": "Give a sufficient constant",
+          "pages": "printed 54 / PDF 66",
+          "pdf_page": 66,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=66",
+          "math": "1\\le C\\nu(x)\\ \\forall x",
+          "fallback": "A common positive probability floor yields coverage.",
+          "plain": "A common positive probability floor yields coverage.",
+          "relationship": "Each singleton visit probability is at most one.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Countable states, finite actions, a probability law for the starting state and a fixed transition kernel. A policy samples its action given the current state and all earlier pairs. In a fixed deterministic reward model each pair also determines its reward.",
+            "assumptions": "C at least one and the mass bound on every pair.",
+            "parameters": "All policies at once.",
+            "guarantee": "A common positive probability floor yields coverage.",
+            "evaluation": "Squared errors under the logging law and the discounted policy law."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "This sufficient condition can be conservative."
+          }
+        },
+        {
+          "label": "Characterize coverage by error",
+          "pages": "printed 54 / PDF 66",
+          "pdf_page": 66,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=66",
+          "math": "d\\le C\\nu\\iff L_d\\le C L_\\nu",
+          "fallback": "Coverage is equivalent to uniform comparison of squared errors.",
+          "plain": "Coverage is equivalent to uniform comparison of squared errors.",
+          "relationship": "Combine the two directions with the same constant.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Countable states, finite actions, a probability law for the starting state and a fixed transition kernel. A policy samples its action given the current state and all earlier pairs. In a fixed deterministic reward model each pair also determines its reward.",
+            "assumptions": "A common C at least one.",
+            "parameters": "Every policy and every error square-integrable under the log law.",
+            "guarantee": "Coverage is equivalent to uniform comparison of squared errors.",
+            "evaluation": "Squared errors under the logging law and the discounted policy law."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "Here L is the second moment of f."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Keep the environment and change the log",
+        "intro": "Use the three-state example from Proposition 4.6. The discount is three quarters. The safe and risky actions lead to distinct absorbing states.",
+        "steps": [
+          {
+            "title": "Check the risky pair",
+            "detail": "Always trying the risky action places at least the first geometric weight on it at the initial state.",
+            "math": "d(0,1)\\ge1/4",
+            "fallback": "The first action is counted at time zero."
+          },
+          {
+            "title": "Log only the safe pair",
+            "detail": "For an error equal to one on the risky initial pair and zero elsewhere, the logged mean square vanishes.",
+            "math": "\\mathbb E_\\nu[f^2]=0",
+            "fallback": "The policy still sees positive error. No finite multiplier suffices."
+          },
+          {
+            "title": "Log uniformly instead",
+            "detail": "There are six pairs. Each receives a sixth of the sampling mass and no visit probability exceeds one.",
+            "math": "d(x)\\le 6\\nu(x)",
+            "fallback": "The same bound works for every policy, even with history."
+          }
+        ],
+        "takeaway": "Changing the logging distribution alone can restore a finite comparison. Six is a sufficient constant in the uniform example.",
+        "boundary": "A positive lower bound on pair probabilities is sufficient. Missing pairs that no policy can reach cause no obstruction."
+      },
+      "proof_bridge": {
+        "title": "What an error can reveal",
+        "summary": "Start from one common bound for the mass of each pair. The state and action space is countable, so the comparison extends to every event.",
+        "steps": [
+          {
+            "title": "Check support first",
+            "detail": "A pair with no logged probability must also have zero visit probability. On the remaining pairs divide by the logged mass.",
+            "math": "d(x)\\le C\\nu(x)",
+            "fallback": "Both masses may vanish."
+          },
+          {
+            "title": "Integrate a square",
+            "detail": "Nonnegative integrands respect domination of measures. The same argument transfers integrability.",
+            "math": "\\mathbb E_d[f^2]\\le C\\mathbb E_\\nu[f^2]",
+            "fallback": "The multiplier on the squared norm is C."
+          },
+          {
+            "title": "Reverse the test",
+            "detail": "Take the indicator of one pair. Its square equals itself, so its expectation is precisely that pair probability.",
+            "math": "f=\\mathbf1_{\\{x\\}},\\quad f^2=f",
+            "fallback": "The reverse direction requires a sufficiently rich set of errors."
+          }
+        ],
+        "boundary": "The equivalence below quantifies over all square-integrable real errors. A comparison restricted to a single fitted function class need not permit these indicator tests."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Policies and histories",
+          "pages": "printed p. 4 / PDF p. 16",
+          "pdf_page": 16,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=16"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Discounted occupancy",
+          "pages": "printed p. 6 / PDF p. 18",
+          "pdf_page": 18,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=18"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "What breaks without coverage",
+          "pages": "printed p. 57 / PDF p. 69",
+          "pdf_page": 69,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=69"
+        }
+      ]
     }
   ]
 }

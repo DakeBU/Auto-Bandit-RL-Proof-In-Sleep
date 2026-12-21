@@ -274,3 +274,4 @@ import Tests.OnlineLinearizedLeader
 import Tests.OnlineLeaderPotential
 import Tests.OnlineBallLeader
 import Tests.OfflineFork
+import Tests.HistoryCoverage
