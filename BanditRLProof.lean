@@ -1037,3 +1037,7 @@ import BanditRLProof.OnlineLambertIdentities
 import BanditRLProof.OnlineLambertLimit
 import BanditRLProof.OnlineLambertFamily
 import BanditRLProof.OnlineLambertBounds
+import BanditRLProof.OnlineSquareScale
+import BanditRLProof.OnlineSquareOptimizer
+import BanditRLProof.OnlineSquareQuotient
+import BanditRLProof.OnlineSquareWindow

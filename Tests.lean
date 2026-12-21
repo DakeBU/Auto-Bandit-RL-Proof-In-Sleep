@@ -424,3 +424,7 @@ import Tests.OnlineLambertIdentities
 import Tests.OnlineLambertLimit
 import Tests.OnlineLambertFamily
 import Tests.OnlineLambertBounds
+import Tests.OnlineSquareScale
+import Tests.OnlineSquareOptimizer
+import Tests.OnlineSquareQuotient
+import Tests.OnlineSquareWindow

@@ -1,0 +1,180 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-SQUARE-OPTIMIZER-20261222",
+  "route": "online-learning/appendix-a/square-optimizer",
+  "frontier_cell": "online-square-optimizer",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Proof of Theorem A.7, the two maximizers, printed p. 293 / PDF p. 305",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=305"
+  },
+  "target": "Show strict optimality of both displayed signed maximizers in A.7 and attainment of the original Fenchel conjugate.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineSquareOptimizer.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineConvex.square_stationary",
+    "BanditRL.OnlineConvex.square_standard",
+    "BanditRL.OnlineConvex.square_optimizer"
+  ],
+  "source_assumptions": [
+    "Let a and b be positive real scales, θ any real dual input and g the map sending x to θx minus b times the exponential of x squared divided by twice a. The conjugate is the supremum of g over all real x.",
+    "No sign restriction on the real input.",
+    "Any real standardized input.",
+    "Strictly positive a and b."
+  ],
+  "representation": [
+    "The proof in A.7 displays both optimizers. The formal statements give the strict inequalities that certify uniqueness.",
+    "Sign is the real cast of SignType.sign, zero at zero. The full real supremum takes values in EReal. Strict comparison with every other point explicitly yields uniqueness."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Checked OnlineFenchel, the public value theorem in OnlineLambert, its private weak support lemma, the nonnegative inverse identities, the bounds in Theorem A.6 and the real sign and square-root libraries. Use the sign times absolute value identity to recover the unsquared equation."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineConvex.lambertW_spec",
+      "BanditRL.OnlineConvex.square_strict",
+      "BanditRL.OnlineConvex.square_rescale",
+      "BanditRL.OnlineConvex.fenchelConjugate",
+      "sign_mul_abs",
+      "Real.sqrt_sq_eq_abs",
+      "EReal.coe_sub"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineConvex.square_stationary",
+      "BanditRL.OnlineConvex.square_standard",
+      "BanditRL.OnlineConvex.square_optimizer"
+    ],
+    "known_consumers": [
+      "Tests.OnlineSquareOptimizerCanary.negative_sign",
+      "Tests.OnlineSquareOptimizerCanary.zero_unique"
+    ],
+    "planned_consumers": [
+      "Apply strict attainment when a learning rule chooses a unique dual optimizer."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Solve the signed scalar equation before applying strict comparison. Transfer optimality through the scaling bijection and bound the extended-real supremum in both directions."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-square-optimizer",
+    "blind_decoder": "Independent neutral_o reconstructed the five statements of AL29 without the source or implementation. The signed square root maximizes the standardized objective uniquely. The scaled optimizer is also unique and attains the finite conjugate for all θ including zero. Packet SHA256 values 0580cf45306a51c3ef11399bf323aaf9667006be6c27445cbeb45ba23355ea61",
+    "source_reviewer": "Independent dual_source read the typeset p. 293 of Orabona v10 before examining the signatures and the blind reading. Both expressions agree with the source. The explicit strict inequalities and attainment spell out the meaning of the displayed maximizers.",
+    "remaining_semantic_delta": "The proof in A.7 displays both optimizers. The formal statements give the strict inequalities that certify uniqueness. Sign is the real cast of SignType.sign, zero at zero. The full real supremum takes values in EReal. Strict comparison with every other point explicitly yields uniqueness."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "This is a scalar optimization identity and a domain correction in the same extended-real conjugate. Rescaling variables does not transfer guarantees across learning models.",
+    "focus_targets": [
+      "BanditRL.OnlineConvex.square_stationary",
+      "BanditRL.OnlineConvex.square_standard",
+      "BanditRL.OnlineConvex.square_optimizer"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Find the unique signed optimizer",
+    "banditrlwiki": "no-change-with-reason: the change of variables concerns one real conjugate and does not transfer an algorithm across learning models.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The optimizer is unique at every real input. The finite value is embedded into the extended reals without a reciprocal of the inverse.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineSquareOptimizer",
+      "python -B -m unittest tools.test_book_registry",
+      "Test a negative dual input and strict optimality of zero when the standardized input vanishes."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineSquareOptimizer.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-square-optimizer:0580cf45306a51c3ef11399bf323aaf9667006be6c27445cbeb45ba23355ea61"
+      ],
+      "expected_information_gain": "Show strict optimality of both displayed signed maximizers in A.7 and attainment of the original Fenchel conjugate.",
+      "shared_verified_context_digest": "0580cf45306a51c3ef11399bf323aaf9667006be6c27445cbeb45ba23355ea61"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "The signed point solves the stationary equation.",
+      "selection_reason": "Solve the signed scalar equation before applying strict comparison. Transfer optimality through the scaling bijection and bound the extended-real supremum in both directions."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 3,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Proof of Theorem A.7, the two maximizers",
+        "Nonnegative inverse in equation (A.1)",
+        "Scaling of the maximization problem"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineConvex.square_stationary",
+        "BanditRL.OnlineConvex.square_standard",
+        "BanditRL.OnlineConvex.square_optimizer"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

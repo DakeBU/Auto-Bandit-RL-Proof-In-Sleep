@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Proof of Theorem A.7, the first change of variables, printed p. 293 / PDF p. 305",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=305"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Take positive real scales a and b and a real dual input θ. The original objective is θx minus b times the exponential of x squared divided by twice a.",
+    "Both scales are strictly positive.",
+    "The stationary equation holds and y differs from q."
+  ],
+  "representation": [
+    "The scaling identity is from the proof of A.7. The strict comparison makes uniqueness explicit.",
+    "The scaling statement is a bijection together with pointwise equality. The strict inequality is a sufficient condition at a stationary point."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.square_rescale": {
+      "header": "theorem square_rescale :\n  ∀ (a b θ : ℝ), 0 < a → 0 < b →\n    let u := Real.sqrt a * θ / b\n    Function.Bijective (fun y : ℝ => Real.sqrt a * y) ∧\n    ∀ y : ℝ, θ * (Real.sqrt a * y) - b * Real.exp ((Real.sqrt a * y)^2/(2*a)) =\n      b * (u * y - Real.exp (y^2/2))",
+      "sha256": "9825f8b64e2aaaf33ff1853fb873ec16110b3bf2cbfb93db192da33d7da8a95d"
+    },
+    "BanditRL.OnlineConvex.square_strict": {
+      "header": "theorem square_strict (q y u : ℝ) (h : Real.exp (q^2/2) * q = u) (hne : y ≠ q) :\n    u*y - Real.exp (y^2/2) < u*q - Real.exp (q^2/2)",
+      "sha256": "797320cbb9aec902b10dc642212d6e939b2983c7d8db59a85a6a64c03b4aba5d"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineSquareScale.lean": "b5f4486141fe1610d168a5dd75f8a21cdd62be6c9b99dacaf22280b1149b6797"
+  },
+  "blind_packet_sha256": "0580cf45306a51c3ef11399bf323aaf9667006be6c27445cbeb45ba23355ea61",
+  "packet_digests": [
+    "0580cf45306a51c3ef11399bf323aaf9667006be6c27445cbeb45ba23355ea61"
+  ],
+  "reviewed_statement": "def rescaleTarget : Prop :=\n  ∀ (a b θ : ℝ), 0 < a → 0 < b →\n    let u := Real.sqrt a * θ / b\n    Function.Bijective (fun y : ℝ => Real.sqrt a * y) ∧\n    ∀ y : ℝ, θ * (Real.sqrt a * y) - b * Real.exp ((Real.sqrt a * y)^2/(2*a)) =\n      b * (u * y - Real.exp (y^2/2))",
+  "correspondence": "The substitution covers the whole real line. The strict comparison assumes a stationary equation. Existence follows in the next module."
+}

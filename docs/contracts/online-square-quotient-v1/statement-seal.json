@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Theorem A.7, the two exact expressions and the zero-input correction, printed p. 293 / PDF p. 305",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=305"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "For positive real a and b let f of x equal b times the exponential of x squared divided by twice a. Let v be its Fenchel conjugate at any real θ.",
+    "Positive scales a and b."
+  ],
+  "representation": [
+    "The original second equality omits the nonzero condition. This page gives the corrected domain and separates it from the all-input formula.",
+    "At zero the real quotient in ordinary arithmetic is undefined. In Lean the reciprocal of zero is zero. A separate equivalence gives exactly the domain of equality, plus the true endpoint value."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.square_quotient": {
+      "header": "theorem square_quotient :\n  ∀ (a b θ : ℝ), 0 < a → 0 < b →\n    let w : ℝ := lambertW (a*θ^2/b^2).toNNReal\n    let c := Real.sqrt a * |θ|\n    let v := fenchelConjugate (fun x : ℝ => ((b*Real.exp (x^2/(2*a)) : ℝ) : EReal)) θ\n    v = ((c * Real.sqrt w - b * Real.exp (w/2) : ℝ) : EReal) ∧\n    (v = ((c * (Real.sqrt w - 1/Real.sqrt w) : ℝ) : EReal) ↔ θ ≠ 0) ∧\n    (θ = 0 → w = 0 ∧ v = ((-b : ℝ) : EReal))",
+      "sha256": "6eeb53e63ae72b574efe37cfba6330a9c78779a74a03f673df2a9a60603bfb14"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineSquareQuotient.lean": "1067613b8fe640f05279e4f3da6b83dd5f8bfed26d685969442b2f6cde0d5a2d"
+  },
+  "blind_packet_sha256": "0580cf45306a51c3ef11399bf323aaf9667006be6c27445cbeb45ba23355ea61",
+  "packet_digests": [
+    "0580cf45306a51c3ef11399bf323aaf9667006be6c27445cbeb45ba23355ea61"
+  ],
+  "reviewed_statement": "def quotientTarget : Prop :=\n  ∀ (a b θ : ℝ), 0 < a → 0 < b →\n    let w : ℝ := lambertW (a*θ^2/b^2).toNNReal\n    let c := Real.sqrt a * |θ|\n    let v := fenchelConjugate (fun x : ℝ => ((b*Real.exp (x^2/(2*a)) : ℝ) : EReal)) θ\n    v = ((c * Real.sqrt w - b * Real.exp (w/2) : ℝ) : EReal) ∧\n    (v = ((c * (Real.sqrt w - 1/Real.sqrt w) : ℝ) : EReal) ↔ θ ≠ 0) ∧\n    (θ = 0 → w = 0 ∧ v = ((-b : ℝ) : EReal))",
+  "correspondence": "The first formula is an all-input result. The second needs nonzero θ. The formal equivalence is a checked repair of the source domain."
+}

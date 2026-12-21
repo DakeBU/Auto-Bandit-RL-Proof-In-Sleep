@@ -37,6 +37,7 @@ ONLINE_LEARNING_ROUTES = {
     "online-guessing-ogd", "online-guessing-osd", "online-hinge", "online-huber",
     "online-jensen", "online-kt-endpoints", "online-leader-balance", "online-leader-step", "online-variable-leader", "online-proximal-leader", "online-linearized-leader", "online-leader-potential", "online-ball-leader", "online-mirror-leader", "online-local-split", "online-local-norms", "online-entropic-leader", "online-weighted-leader", "online-gap-recurrence", "online-mix-charge", "online-adahedge", "online-binary-bets", "online-kt-wealth", "online-kt-penalty", "online-kt-oco", "online-fenchel", "online-lambert",
     "online-lambert-identities", "online-lambert-limit", "online-lambert-family", "online-lambert-bounds",
+    "online-square-scale", "online-square-optimizer", "online-square-quotient", "online-square-window",
     "online-kt-coordinate", "online-linearization", "online-lipschitz",
     "online-magnitude-direction", "online-kt-counterexample", "online-kt-rate", "online-minorant", "online-mixed", "online-quantile", "online-betting-reduction", "online-kt-advice", "online-paced-betting", "online-paced-oco", "online-ray-reduction", "online-sleeping-reduction", "online-skipping-kt", "online-sleeping-kt", "online-countable-kt", "online-normal-cone", "online-ogd", "online-optimal-step",
     "online-optimality", "online-osd", "online-osd-policy", "online-support-growth", "online-strong-monotonicity", "online-strong-attainment",
@@ -1850,6 +1851,31 @@ class BookRegistryTests(unittest.TestCase):
             ("online-lambert-bounds", (
                 "exponential_bridge", "lambert_two_thirds", "lambert_sandwich",
                 "exact_crossing",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineConvex." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_online_square_optimizer_quotient_and_window_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-square-scale", (
+                "square_rescale", "square_strict",
+            )),
+            ("online-square-optimizer", (
+                "square_stationary", "square_standard", "square_optimizer",
+            )),
+            ("online-square-quotient", (
+                "square_quotient",
+            )),
+            ("online-square-window", (
+                "square_penalty", "square_window",
             )),
         ):
             chapter = "teaching:" + slug

@@ -60534,6 +60534,698 @@
           "url": "https://arxiv.org/pdf/1912.13213v10#page=304"
         }
       ]
+    },
+    {
+      "slug": "online-square-scale",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Proof of Theorem A.7, the first change of variables",
+        "pages": "printed p. 293 / PDF p. 305",
+        "pdf_page": 305,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=305"
+      },
+      "notation": [
+        {
+          "term": "g",
+          "meaning": "Original objective at the fixed dual input."
+        },
+        {
+          "term": "u",
+          "meaning": "Rescaled input, the square root of a times θ divided by b."
+        },
+        {
+          "term": "h",
+          "meaning": "Standard objective, uy minus the exponential of half y squared."
+        },
+        {
+          "term": "q",
+          "meaning": "A stationary point of h."
+        }
+      ],
+      "algorithm": {
+        "title": "Make the exponent independent of the scales",
+        "kind": "Changing the scale",
+        "steps": [
+          {
+            "title": "Change variables",
+            "detail": "Use a positive square root as the scale.",
+            "math": "x=\\sqrt a\\,y",
+            "fallback": "Every real x corresponds to a unique y."
+          },
+          {
+            "title": "Cancel the variance scale",
+            "detail": "Squaring the substitution produces a factor a.",
+            "math": "\\frac{x^2}{2a}=\\frac{y^2}{2}",
+            "fallback": "This cancellation uses positivity of a."
+          },
+          {
+            "title": "Factor out the multiplier",
+            "detail": "The coefficient of y after the division is the new input u.",
+            "math": "g(\\sqrt a\\,y)=b(uy-e^{y^2/2})",
+            "fallback": "The order of objective values is unchanged because b is positive."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.square_rescale",
+        "BanditRL.OnlineConvex.square_strict"
+      ],
+      "source_theorems": [
+        {
+          "label": "The change of variables in A.7",
+          "pages": "printed 293 / PDF 305",
+          "pdf_page": 305,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=305",
+          "math": "\\begin{gathered}u=\\sqrt a\\,\\theta/b\\\\g(\\sqrt a\\,y)=b(uy-e^{y^2/2})\\end{gathered}",
+          "fallback": "The scaling map is bijective on the real line and the objectives agree after the displayed multiplication.",
+          "plain": "The scaling map is bijective on the real line and the objectives agree after the displayed multiplication.",
+          "relationship": "Use the inverse map x divided by the square root of a, then simplify both terms.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Take positive real scales a and b and a real dual input θ. The original objective is θx minus b times the exponential of x squared divided by twice a.",
+            "assumptions": "Both scales are strictly positive.",
+            "parameters": "Any real θ and y.",
+            "guarantee": "The scaling map is bijective on the real line and the objectives agree after the displayed multiplication.",
+            "evaluation": "Match every objective value after rescaling and prove strict optimality whenever the standardized stationary equation holds."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The equality is pointwise, so it also preserves the supremum after multiplying by b."
+          }
+        },
+        {
+          "label": "A strict comparison at a stationary point",
+          "pages": "printed 293 / PDF 305",
+          "pdf_page": 305,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=305",
+          "math": "\\begin{gathered}u=q e^{q^2/2},\\quad y\\ne q\\\\\\Longrightarrow h(y)<h(q)\\end{gathered}",
+          "fallback": "Every point distinct from a stationary point gives a strictly smaller standardized objective.",
+          "plain": "Every point distinct from a stationary point gives a strictly smaller standardized objective.",
+          "relationship": "The tangent inequality retains a positive square after cancellation.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take positive real scales a and b and a real dual input θ. The original objective is θx minus b times the exponential of x squared divided by twice a.",
+            "assumptions": "The stationary equation holds and y differs from q.",
+            "parameters": "Real u, q and y.",
+            "guarantee": "Every point distinct from a stationary point gives a strictly smaller standardized objective.",
+            "evaluation": "Match every objective value after rescaling and prove strict optimality whenever the standardized stationary equation holds."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This comparison does not require choosing an inverse branch."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Check a matched pair of scales",
+        "intro": "Let a be four and b be two. The substitution doubles the decision while keeping the dual input unchanged.",
+        "steps": [
+          {
+            "title": "Find the argument",
+            "detail": "The square root of four is two.",
+            "math": "x=2y",
+            "fallback": "The inverse substitution divides by two."
+          },
+          {
+            "title": "Find the input",
+            "detail": "The two factors of two cancel.",
+            "math": "u=2\\theta/2=\\theta",
+            "fallback": "The optimizer is sought at the same input."
+          },
+          {
+            "title": "Compare values",
+            "detail": "The original objective is twice the standardized one.",
+            "math": "g(2y)=2(\\theta y-e^{y^2/2})",
+            "fallback": "Every feasible decision is accounted for."
+          }
+        ],
+        "takeaway": "The change of variables works for zero and negative dual inputs as well.",
+        "boundary": "A zero scale a would collapse the substitution. A zero b would prevent defining u."
+      },
+      "proof_bridge": {
+        "title": "Strict loss away from a stationary point",
+        "summary": "Set E to the exponential of half q squared and assume u equals Eq. View the difference in exponents as a linear displacement plus a square.",
+        "steps": [
+          {
+            "title": "Expand the difference",
+            "detail": "The new exponent is half y squared.",
+            "math": "\\begin{gathered}t=(y^2-q^2)/2\\\\=q(y-q)+(y-q)^2/2\\end{gathered}",
+            "fallback": "The last term is positive for distinct inputs."
+          },
+          {
+            "title": "Use a tangent",
+            "detail": "Scale the inequality for the exponential by E.",
+            "math": "e^{y^2/2}\\ge E(1+t)",
+            "fallback": "The positive quadratic term remains after applying the tangent."
+          },
+          {
+            "title": "Cancel the linear part",
+            "detail": "Substitute the stationary equation.",
+            "math": "y\\ne q\\Rightarrow h(y)<h(q)",
+            "fallback": "The square forces strictness."
+          }
+        ],
+        "boundary": "The scaling identity is from the proof of A.7. The strict comparison makes uniqueness explicit."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The nonnegative inverse in equation (A.1)",
+          "pages": "printed p. 291 / PDF p. 303",
+          "pdf_page": 303,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=303"
+        }
+      ]
+    },
+    {
+      "slug": "online-square-optimizer",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Proof of Theorem A.7, the two maximizers",
+        "pages": "printed p. 293 / PDF p. 305",
+        "pdf_page": 305,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=305"
+      },
+      "notation": [
+        {
+          "term": "u",
+          "meaning": "Standardized dual input."
+        },
+        {
+          "term": "q",
+          "meaning": "Standardized maximizing point."
+        },
+        {
+          "term": "w",
+          "meaning": "Lambert inverse at the square of u."
+        },
+        {
+          "term": "p",
+          "meaning": "Maximizing point in the original variable."
+        }
+      ],
+      "algorithm": {
+        "title": "Solve the stationary equation without losing the sign",
+        "kind": "The signed maximizer",
+        "steps": [
+          {
+            "title": "Solve for the square",
+            "detail": "The squared equation has the form of the inverse definition.",
+            "math": "w=W(u^2),\\quad we^w=u^2",
+            "fallback": "The value w is nonnegative."
+          },
+          {
+            "title": "Take nonnegative roots",
+            "detail": "Both factors on the left have nonnegative roots.",
+            "math": "\\sqrt w\\,e^{w/2}=|u|",
+            "fallback": "The absolute value is essential for negative u."
+          },
+          {
+            "title": "Restore direction",
+            "detail": "Use the sign of the original standardized input.",
+            "math": "q=\\operatorname{sgn}(u)\\sqrt w",
+            "fallback": "Then q times the exponential of half q squared equals u."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.square_stationary",
+        "BanditRL.OnlineConvex.square_standard",
+        "BanditRL.OnlineConvex.square_optimizer"
+      ],
+      "source_theorems": [
+        {
+          "label": "The stationary equation at the signed root",
+          "pages": "printed 293 / PDF 305",
+          "pdf_page": 305,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=305",
+          "math": "\\begin{gathered}q=\\operatorname{sgn}(u)\\sqrt{W(u^2)}\\\\q^2=W(u^2),\\quad qe^{q^2/2}=u\\end{gathered}",
+          "fallback": "The signed root has the required square and exactly solves the unsquared equation.",
+          "plain": "The signed root has the required square and exactly solves the unsquared equation.",
+          "relationship": "Take the positive square root of the inverse equation and multiply by the sign.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let a and b be positive real scales, θ any real dual input and g the map sending x to θx minus b times the exponential of x squared divided by twice a. The conjugate is the supremum of g over all real x.",
+            "assumptions": "No sign restriction on the real input.",
+            "parameters": "Any real u.",
+            "guarantee": "The signed root has the required square and exactly solves the unsquared equation.",
+            "evaluation": "Find the unique optimizer of each objective and identify the attained value in the extended reals."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No division by the square root occurs."
+          }
+        },
+        {
+          "label": "The unit-scale optimizer",
+          "pages": "printed 293 / PDF 305",
+          "pdf_page": 305,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=305",
+          "math": "\\begin{gathered}q=\\operatorname{sgn}(u)\\sqrt{W(u^2)}\\\\y\\ne q\\Rightarrow h(y)<h(q)\\end{gathered}",
+          "fallback": "The unit-scale objective has a unique global maximizer at the signed root.",
+          "plain": "The unit-scale objective has a unique global maximizer at the signed root.",
+          "relationship": "Apply the strict comparison at the verified stationary point.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Let a and b be positive real scales, θ any real dual input and g the map sending x to θx minus b times the exponential of x squared divided by twice a. The conjugate is the supremum of g over all real x.",
+            "assumptions": "Any real standardized input.",
+            "parameters": "Every real y distinct from q.",
+            "guarantee": "The unit-scale objective has a unique global maximizer at the signed root.",
+            "evaluation": "Find the unique optimizer of each objective and identify the attained value in the extended reals."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The proof also covers the zero input."
+          }
+        },
+        {
+          "label": "The unique optimizer and the conjugate",
+          "pages": "printed 293 / PDF 305",
+          "pdf_page": 305,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=305",
+          "math": "\\begin{gathered}w=W(a\\theta^2/b^2)\\\\p=\\operatorname{sgn}(\\theta)\\sqrt a\\sqrt w\\\\x\\ne p\\Rightarrow g(x)<g(p)\\\\f^*(\\theta)=g(p)\\end{gathered}",
+          "fallback": "The original objective is strictly smaller away from its signed optimizer, where it equals the Fenchel conjugate.",
+          "plain": "The original objective is strictly smaller away from its signed optimizer, where it equals the Fenchel conjugate.",
+          "relationship": "Use the bijection and the positive scaling factor, then prove both inequalities for the supremum.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Let a and b be positive real scales, θ any real dual input and g the map sending x to θx minus b times the exponential of x squared divided by twice a. The conjugate is the supremum of g over all real x.",
+            "assumptions": "Strictly positive a and b.",
+            "parameters": "Any real θ, with all real alternatives x.",
+            "guarantee": "The original objective is strictly smaller away from its signed optimizer, where it equals the Fenchel conjugate.",
+            "evaluation": "Find the unique optimizer of each objective and identify the attained value in the extended reals."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Lean embeds the attained finite value into the extended reals."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two inputs with opposite signs",
+        "intro": "Take the two standardized inputs whose absolute value is the square root of e.",
+        "steps": [
+          {
+            "title": "Check their common square",
+            "detail": "Both inputs have square e.",
+            "math": "u=\\pm\\sqrt e,\\quad W(u^2)=1",
+            "fallback": "This follows from the forward equation at one."
+          },
+          {
+            "title": "Select the sign",
+            "detail": "The positive input chooses one and the negative input chooses minus one.",
+            "math": "q=\\pm1",
+            "fallback": "The stationary products have the required signs."
+          },
+          {
+            "title": "Compare objective values",
+            "detail": "The linear and exponential terms have equal magnitude at either optimizer.",
+            "math": "uq-e^{q^2/2}=0",
+            "fallback": "The maximum is zero for each input."
+          }
+        ],
+        "takeaway": "The value depends on the magnitude of the dual input. The location also records its sign.",
+        "boundary": "When the input vanishes, the sign and optimizer are both zero. At unit scale the maximum then equals minus one."
+      },
+      "proof_bridge": {
+        "title": "Transfer strict optimality to the original decision",
+        "summary": "For the original scales the standardized input is the square root of a times θ divided by b.",
+        "steps": [
+          {
+            "title": "Apply the strict comparison",
+            "detail": "The signed point solves the stationary equation.",
+            "math": "y\\ne q\\Rightarrow h(y)<h(q)",
+            "fallback": "Here h is the unit-scale objective at u."
+          },
+          {
+            "title": "Undo the substitution",
+            "detail": "Set p to the scaled point and use bijectivity.",
+            "math": "\\begin{gathered}p=\\sqrt a\\,q\\\\x\\ne p\\Rightarrow g(x)<g(p)\\end{gathered}",
+            "fallback": "The positive multiplier b preserves the inequality."
+          },
+          {
+            "title": "Evaluate the supremum",
+            "detail": "All values are bounded by g at p, and p itself is available.",
+            "math": "\\sup_{x\\in\\mathbb R}g(x)=g(p)",
+            "fallback": "This supremum is finite and attained."
+          }
+        ],
+        "boundary": "The proof in A.7 displays both optimizers. The formal statements give the strict inequalities that certify uniqueness."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Nonnegative inverse in equation (A.1)",
+          "pages": "printed p. 291 / PDF p. 303",
+          "pdf_page": 303,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=303"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Scaling of the maximization problem",
+          "pages": "printed p. 293 / PDF p. 305",
+          "pdf_page": 305,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=305"
+        }
+      ]
+    },
+    {
+      "slug": "online-square-quotient",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem A.7, the two exact expressions and the zero-input correction",
+        "pages": "printed p. 293 / PDF p. 305",
+        "pdf_page": 305,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=305"
+      },
+      "notation": [
+        {
+          "term": "t",
+          "meaning": "Nonnegative input a times θ squared divided by b squared."
+        },
+        {
+          "term": "w",
+          "meaning": "Nonnegative inverse W at t."
+        },
+        {
+          "term": "c",
+          "meaning": "Square root of a times the absolute value of θ."
+        },
+        {
+          "term": "v",
+          "meaning": "The conjugate value at θ."
+        }
+      ],
+      "algorithm": {
+        "title": "Track the denominator",
+        "kind": "A quotient at zero",
+        "steps": [
+          {
+            "title": "Start with the exact value",
+            "detail": "Use the exponential expression from the attained supremum.",
+            "math": "v=c\\sqrt w-be^{w/2}",
+            "fallback": "The exponential is defined at zero."
+          },
+          {
+            "title": "Check the sign",
+            "detail": "Positive scales make t positive when θ is nonzero.",
+            "math": "\\theta\\ne0\\Rightarrow t>0,\\ w>0",
+            "fallback": "Only this case allows the quotient substitution."
+          },
+          {
+            "title": "Eliminate the exponential",
+            "detail": "Use the half-exponential identity and the definition of c.",
+            "math": "be^{w/2}=b\\sqrt{t/w}=c/\\sqrt w",
+            "fallback": "This yields the second expression."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.square_quotient"
+      ],
+      "source_theorems": [
+        {
+          "label": "Exact value and corrected quotient",
+          "pages": "printed 293 / PDF 305",
+          "pdf_page": 305,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=305",
+          "math": "\\begin{gathered}v=c\\sqrt w-be^{w/2}\\\\v=c(\\sqrt w-1/\\sqrt w)\\\\\\iff\\theta\\ne0\\\\\\theta=0\\Rightarrow w=0,\\ v=-b\\end{gathered}",
+          "fallback": "The first formula always holds. Under total real division the quotient equals the conjugate precisely for nonzero input. At zero the value is minus b.",
+          "plain": "The first formula always holds. Under total real division the quotient equals the conjugate precisely for nonzero input. At zero the value is minus b.",
+          "relationship": "Use the half-exponential identity off zero and compute both sides separately at zero.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For positive real a and b let f of x equal b times the exponential of x squared divided by twice a. Let v be its Fenchel conjugate at any real θ.",
+            "assumptions": "Positive scales a and b.",
+            "parameters": "Any real θ.",
+            "guarantee": "The first formula always holds. Under total real division the quotient equals the conjugate precisely for nonzero input. At zero the value is minus b.",
+            "evaluation": "Give the all-input value, the precise domain of equality for the quotient and the true value at zero."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The original quotient in A.7 lacks the restriction. The corrected equivalence is stated separately from the source."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Set the dual input to zero",
+        "intro": "Let a be any positive scale and choose b equal to two.",
+        "steps": [
+          {
+            "title": "Determine the inverse",
+            "detail": "The unique nonnegative solution at zero is zero.",
+            "math": "t=w=c=0",
+            "fallback": "The stationary point also vanishes."
+          },
+          {
+            "title": "Use the exponential formula",
+            "detail": "The linear term vanishes while the exponential remains one.",
+            "math": "v=0-2e^0=-2",
+            "fallback": "This is the true supremum."
+          },
+          {
+            "title": "Test the reciprocal",
+            "detail": "In Lean the reciprocal of zero is zero.",
+            "math": "0(0-1/0)=0\\quad\\text{in Lean}",
+            "fallback": "This gives a different value from minus two."
+          }
+        ],
+        "takeaway": "Use the first expression whenever the dual input can vanish.",
+        "boundary": "The usual quotient is undefined at the origin. Assigning zero to the inverse of zero does not recover the missing value."
+      },
+      "proof_bridge": {
+        "title": "Keep both implications explicit",
+        "summary": "The original expression is available from the earlier conjugate theorem. Only the transformation of its penalty needs a case split.",
+        "steps": [
+          {
+            "title": "Use the nonzero case",
+            "detail": "Factor c out of the two terms.",
+            "math": "v=c(\\sqrt w-1/\\sqrt w)",
+            "fallback": "Positivity of w justifies the division."
+          },
+          {
+            "title": "Compute the endpoint",
+            "detail": "Use the inverse equation and positivity of the exponential.",
+            "math": "\\theta=0\\Rightarrow w=0,\\ v=-b",
+            "fallback": "Here b is strictly positive."
+          },
+          {
+            "title": "Exclude equality at zero",
+            "detail": "Compare the actual value to the totalized expression.",
+            "math": "-b<0",
+            "fallback": "The quotient equality thus implies a nonzero input."
+          }
+        ],
+        "boundary": "The original second equality omits the nonzero condition. This page gives the corrected domain and separates it from the all-input formula."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The square root identity after (A.1)",
+          "pages": "printed p. 291 / PDF p. 303",
+          "pdf_page": 303,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=303"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "First exact expression in Theorem A.7",
+          "pages": "printed p. 293 / PDF p. 305",
+          "pdf_page": 305,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=305"
+        }
+      ]
+    },
+    {
+      "slug": "online-square-window",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem A.7, the two bounds on the conjugate",
+        "pages": "printed p. 293 / PDF p. 305",
+        "pdf_page": 305,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=305"
+      },
+      "notation": [
+        {
+          "term": "c",
+          "meaning": "Square root of a times the absolute value of θ."
+        },
+        {
+          "term": "w",
+          "meaning": "Nonnegative inverse W at the ratio of c squared to b squared."
+        },
+        {
+          "term": "L",
+          "meaning": "Natural log of one plus c squared divided by b squared, with the entire sum inside the log."
+        },
+        {
+          "term": "P",
+          "meaning": "Positive penalty b times the exponential of half w."
+        }
+      ],
+      "algorithm": {
+        "title": "Separate reward from penalty",
+        "kind": "Conjugate bounds",
+        "steps": [
+          {
+            "title": "Write the two terms",
+            "detail": "Use the first formula, with no reciprocal square root.",
+            "math": "v=c\\sqrt w-P",
+            "fallback": "Both c and w are nonnegative."
+          },
+          {
+            "title": "Apply A.6",
+            "detail": "The logarithm L bounds the inverse on both sides.",
+            "math": "0.6321L\\le w\\le L",
+            "fallback": "The decimal stands for the exact fraction 6321 over 10000."
+          },
+          {
+            "title": "Control the penalty",
+            "detail": "The lower bound uses nonnegativity of w. The upper bound uses w at most L.",
+            "math": "b\\le P\\le\\sqrt{c^2+b^2}\\le c+b",
+            "fallback": "All factors being squared are nonnegative."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.square_penalty",
+        "BanditRL.OnlineConvex.square_window"
+      ],
+      "source_theorems": [
+        {
+          "label": "An upper and lower estimate for the penalty",
+          "pages": "printed 293 / PDF 305",
+          "pdf_page": 305,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=305",
+          "math": "\\begin{gathered}L=\\log(1+c^2/b^2),\\quad 0\\le w\\le L\\\\b\\le be^{w/2}\\le\\sqrt{c^2+b^2}\\\\{}\\le c+b\\end{gathered}",
+          "fallback": "A nonnegative w bounded by L gives an exponential penalty between b and the displayed square root, which is at most c plus b.",
+          "plain": "A nonnegative w bounded by L gives an exponential penalty between b and the displayed square root, which is at most c plus b.",
+          "relationship": "Compare squares after exponentiating the logarithmic upper bound.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take a and b strictly positive and let θ be real. The conjugate v is the supremum of θx minus b times the exponential of x squared divided by twice a over real x.",
+            "assumptions": "Positive b and nonnegative c and w, with w at most L.",
+            "parameters": "Real b, c and w.",
+            "guarantee": "A nonnegative w bounded by L gives an exponential penalty between b and the displayed square root, which is at most c plus b.",
+            "evaluation": "Keep the coefficient inside the lower square root, subtract one before multiplying by c and retain minus b on both sides."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This numerical estimate allows any w in the given interval."
+          }
+        },
+        {
+          "label": "The two inequalities in Theorem A.7",
+          "pages": "printed 293 / PDF 305",
+          "pdf_page": 305,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=305",
+          "math": "\\begin{gathered}L=\\log(1+a\\theta^2/b^2)\\\\c(\\sqrt{0.6321L}-1)-b\\\\{}\\le f^*(\\theta)\\le c\\sqrt L-b\\end{gathered}",
+          "fallback": "The full conjugate lies between the two displayed bounds for all real θ.",
+          "plain": "The full conjugate lies between the two displayed bounds for all real θ.",
+          "relationship": "Apply the exact exponential formula, both inequalities in A.6 and the penalty comparison.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Take a and b strictly positive and let θ be real. The conjugate v is the supremum of θx minus b times the exponential of x squared divided by twice a over real x.",
+            "assumptions": "Positive scales a and b.",
+            "parameters": "Every real θ including zero.",
+            "guarantee": "The full conjugate lies between the two displayed bounds for all real θ.",
+            "evaluation": "Keep the coefficient inside the lower square root, subtract one before multiplying by c and retain minus b on both sides."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Both endpoints of the bound specialize to minus b at θ equal to zero."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "See why the shift matters",
+        "intro": "Use a zero dual input and positive b.",
+        "steps": [
+          {
+            "title": "Evaluate the terms",
+            "detail": "The log and the inverse both vanish.",
+            "math": "c=w=L=0,\\quad P=b",
+            "fallback": "The objective at its maximum is minus b."
+          },
+          {
+            "title": "Read the lower bound",
+            "detail": "The coefficient c cancels the whole parenthesis.",
+            "math": "0(\\sqrt0-1)-b=-b",
+            "fallback": "The outside term remains."
+          },
+          {
+            "title": "Read the upper bound",
+            "detail": "The reward vanishes here too.",
+            "math": "0\\sqrt0-b=-b",
+            "fallback": "Both bounds are exact."
+          }
+        ],
+        "takeaway": "The negative shift preserves the true value at the origin.",
+        "boundary": "The estimate uses only the exponential form. No limiting convention for a reciprocal is needed."
+      },
+      "proof_bridge": {
+        "title": "Choose the correct direction for each term",
+        "summary": "Use the larger penalty for the lower bound and the smaller penalty for the upper bound.",
+        "steps": [
+          {
+            "title": "Square the penalty",
+            "detail": "Use the exponential of the logarithmic upper bound.",
+            "math": "P^2=b^2e^w\\le c^2+b^2",
+            "fallback": "The cross term in the square of c plus b is nonnegative."
+          },
+          {
+            "title": "Bound from below",
+            "detail": "Multiply the lower square root by c and subtract at most c plus b.",
+            "math": "c(\\sqrt{0.6321L}-1)-b\\le v",
+            "fallback": "The subtraction by one is outside the radical."
+          },
+          {
+            "title": "Bound from above",
+            "detail": "Use the upper square root and subtract at least b.",
+            "math": "v\\le c\\sqrt L-b",
+            "fallback": "This closes the two-sided estimate."
+          }
+        ],
+        "boundary": "The lower and upper inequalities retain their original domains and constants. Only the separate quotient identity needs a correction."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Theorem A.6 with coefficient 0.6321",
+          "pages": "printed p. 292 / PDF p. 304",
+          "pdf_page": 304,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=304"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The first conjugate formula in Theorem A.7",
+          "pages": "printed p. 293 / PDF p. 305",
+          "pdf_page": 305,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=305"
+        }
+      ]
     }
   ]
 }

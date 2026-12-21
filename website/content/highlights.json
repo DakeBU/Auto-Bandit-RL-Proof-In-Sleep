@@ -31477,6 +31477,151 @@
       "proof_idea": "Use log e equal to one and a certified numerical lower estimate for e.",
       "lean_notes": "This corrects the approximate value for b and makes no uniqueness claim.",
       "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.square_rescale",
+      "title": "The change of variables in A.7",
+      "chapter": "online-square-scale",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "The scaling map is bijective on the real line and the objectives agree after the displayed multiplication.",
+      "math": "\\begin{gathered}u=\\sqrt a\\,\\theta/b\\\\g(\\sqrt a\\,y)=b(uy-e^{y^2/2})\\end{gathered}",
+      "intuition": "Use the inverse map x divided by the square root of a, then simplify both terms.",
+      "why": "At a fixed dual input, the conjugate is a supremum over the whole real line. A bijective substitution reduces the maximization to a unit-scale problem. A strict comparison then separates a stationary point from every other point.",
+      "position": "The change of variables in A.7",
+      "proof_idea": "Use the inverse map x divided by the square root of a, then simplify both terms.",
+      "lean_notes": "The equality is pointwise, so it also preserves the supremum after multiplying by b.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.square_strict",
+      "title": "A strict comparison at a stationary point",
+      "chapter": "online-square-scale",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Every point distinct from a stationary point gives a strictly smaller standardized objective.",
+      "math": "\\begin{gathered}u=q e^{q^2/2},\\quad y\\ne q\\\\\\Longrightarrow h(y)<h(q)\\end{gathered}",
+      "intuition": "The tangent inequality retains a positive square after cancellation.",
+      "why": "At a fixed dual input, the conjugate is a supremum over the whole real line. A bijective substitution reduces the maximization to a unit-scale problem. A strict comparison then separates a stationary point from every other point.",
+      "position": "A strict comparison at a stationary point",
+      "proof_idea": "The tangent inequality retains a positive square after cancellation.",
+      "lean_notes": "This comparison does not require choosing an inverse branch.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.square_stationary",
+      "title": "The stationary equation at the signed root",
+      "chapter": "online-square-optimizer",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The signed root has the required square and exactly solves the unsquared equation.",
+      "math": "\\begin{gathered}q=\\operatorname{sgn}(u)\\sqrt{W(u^2)}\\\\q^2=W(u^2),\\quad qe^{q^2/2}=u\\end{gathered}",
+      "intuition": "Take the positive square root of the inverse equation and multiply by the sign.",
+      "why": "Squaring the stationary equation determines the size of the optimizer. The sign of the dual input restores the direction. The resulting point attains the supremum even at zero input.",
+      "position": "The stationary equation at the signed root",
+      "proof_idea": "Take the positive square root of the inverse equation and multiply by the sign.",
+      "lean_notes": "No division by the square root occurs.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.lambertW_spec"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.square_standard",
+      "title": "The unit-scale optimizer",
+      "chapter": "online-square-optimizer",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The unit-scale objective has a unique global maximizer at the signed root.",
+      "math": "\\begin{gathered}q=\\operatorname{sgn}(u)\\sqrt{W(u^2)}\\\\y\\ne q\\Rightarrow h(y)<h(q)\\end{gathered}",
+      "intuition": "Apply the strict comparison at the verified stationary point.",
+      "why": "Squaring the stationary equation determines the size of the optimizer. The sign of the dual input restores the direction. The resulting point attains the supremum even at zero input.",
+      "position": "The unit-scale optimizer",
+      "proof_idea": "Apply the strict comparison at the verified stationary point.",
+      "lean_notes": "The proof also covers the zero input.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.square_stationary",
+        "BanditRL.OnlineConvex.square_strict"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.square_optimizer",
+      "title": "The unique optimizer and the conjugate",
+      "chapter": "online-square-optimizer",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "The original objective is strictly smaller away from its signed optimizer, where it equals the Fenchel conjugate.",
+      "math": "\\begin{gathered}w=W(a\\theta^2/b^2)\\\\p=\\operatorname{sgn}(\\theta)\\sqrt a\\sqrt w\\\\x\\ne p\\Rightarrow g(x)<g(p)\\\\f^*(\\theta)=g(p)\\end{gathered}",
+      "intuition": "Use the bijection and the positive scaling factor, then prove both inequalities for the supremum.",
+      "why": "Squaring the stationary equation determines the size of the optimizer. The sign of the dual input restores the direction. The resulting point attains the supremum even at zero input.",
+      "position": "The unique optimizer and the conjugate",
+      "proof_idea": "Use the bijection and the positive scaling factor, then prove both inequalities for the supremum.",
+      "lean_notes": "Lean embeds the attained finite value into the extended reals.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.square_rescale",
+        "BanditRL.OnlineConvex.square_standard",
+        "BanditRL.OnlineConvex.fenchelConjugate"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.square_quotient",
+      "title": "Exact value and corrected quotient",
+      "chapter": "online-square-quotient",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The first formula always holds. Under total real division the quotient equals the conjugate precisely for nonzero input. At zero the value is minus b.",
+      "math": "\\begin{gathered}v=c\\sqrt w-be^{w/2}\\\\v=c(\\sqrt w-1/\\sqrt w)\\\\\\iff\\theta\\ne0\\\\\\theta=0\\Rightarrow w=0,\\ v=-b\\end{gathered}",
+      "intuition": "Use the half-exponential identity off zero and compute both sides separately at zero.",
+      "why": "The exponential formula gives a finite value at every real dual input. Replacing the exponential by a reciprocal square root introduces a division by zero. Keeping the endpoint separate restores the exact statement.",
+      "position": "Exact value and corrected quotient",
+      "proof_idea": "Use the half-exponential identity off zero and compute both sides separately at zero.",
+      "lean_notes": "The original quotient in A.7 lacks the restriction. The corrected equivalence is stated separately from the source.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.exp_square_conjugate",
+        "BanditRL.OnlineConvex.lambert_identities",
+        "BanditRL.OnlineConvex.lambertW_spec"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.square_penalty",
+      "title": "An upper and lower estimate for the penalty",
+      "chapter": "online-square-window",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A nonnegative w bounded by L gives an exponential penalty between b and the displayed square root, which is at most c plus b.",
+      "math": "\\begin{gathered}L=\\log(1+c^2/b^2),\\quad 0\\le w\\le L\\\\b\\le be^{w/2}\\le\\sqrt{c^2+b^2}\\\\{}\\le c+b\\end{gathered}",
+      "intuition": "Compare squares after exponentiating the logarithmic upper bound.",
+      "why": "The first formula for the conjugate separates a square root reward from an exponential penalty. Comparing each with a logarithm produces the two printed bounds, including the input where the reciprocal formula fails.",
+      "position": "An upper and lower estimate for the penalty",
+      "proof_idea": "Compare squares after exponentiating the logarithmic upper bound.",
+      "lean_notes": "This numerical estimate allows any w in the given interval.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.square_window",
+      "title": "The two inequalities in Theorem A.7",
+      "chapter": "online-square-window",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The full conjugate lies between the two displayed bounds for all real θ.",
+      "math": "\\begin{gathered}L=\\log(1+a\\theta^2/b^2)\\\\c(\\sqrt{0.6321L}-1)-b\\\\{}\\le f^*(\\theta)\\le c\\sqrt L-b\\end{gathered}",
+      "intuition": "Apply the exact exponential formula, both inequalities in A.6 and the penalty comparison.",
+      "why": "The first formula for the conjugate separates a square root reward from an exponential penalty. Comparing each with a logarithm produces the two printed bounds, including the input where the reciprocal formula fails.",
+      "position": "The two inequalities in Theorem A.7",
+      "proof_idea": "Apply the exact exponential formula, both inequalities in A.6 and the penalty comparison.",
+      "lean_notes": "Both endpoints of the bound specialize to minus b at θ equal to zero.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.square_quotient",
+        "BanditRL.OnlineConvex.square_penalty",
+        "BanditRL.OnlineConvex.lambert_sandwich"
+      ]
     }
   ]
 }
