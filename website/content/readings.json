@@ -31125,6 +31125,285 @@
           "url": "https://arxiv.org/pdf/1912.13213v10#page=121"
         }
       ]
+    },
+    {
+      "slug": "online-entropy-edge",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Remark 6.34 and the simplex boundary after Lemma 6.33",
+        "pages": "printed p. 81 / PDF p. 93",
+        "pdf_page": 93,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=93"
+      },
+      "notation": [
+        {
+          "term": "x",
+          "meaning": "Comparator distribution, possibly on the boundary."
+        },
+        {
+          "term": "y",
+          "meaning": "Strictly positive reference distribution."
+        },
+        {
+          "term": "eⱼ",
+          "meaning": "Unit mass at action j."
+        },
+        {
+          "term": "d",
+          "meaning": "Number of available actions."
+        }
+      ],
+      "algorithm": {
+        "title": "Approach the boundary from inside",
+        "kind": "Entropy at the simplex boundary",
+        "steps": [
+          {
+            "title": "Mix with the reference",
+            "detail": "Move the comparator a little toward the positive distribution.",
+            "math": "p_t=(1-t)x+ty",
+            "fallback": "Every coordinate is positive for t between zero and one."
+          },
+          {
+            "title": "Use the interior lower bound",
+            "detail": "The existing entropy geometry gives a quadratic lower bound.",
+            "math": "\\|p_t-y\\|_1^2/2\\le D(p_t,y)",
+            "fallback": "Both vectors have unit mass."
+          },
+          {
+            "title": "Send the weight to zero",
+            "detail": "The continuous extension of the first coordinate contribution preserves the inequality.",
+            "math": "\\lim_{t\\downarrow0}D(p_t,y)=D(x,y)",
+            "fallback": "The second argument is fixed throughout."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineEntropy.KLBoundary.boundary_lower",
+        "BanditRL.OnlineEntropy.KLBoundary.vertex_value",
+        "BanditRL.OnlineEntropy.KLBoundary.small_mass",
+        "BanditRL.OnlineEntropy.KLBoundary.closed_comparator",
+        "BanditRL.OnlineEntropy.KLBoundary.arbitrary_diameter",
+        "BanditRL.OnlineEntropy.KLBoundary.singleton_diameter"
+      ],
+      "source_theorems": [
+        {
+          "label": "Let comparator entries vanish",
+          "pages": "printed 80 / PDF 92",
+          "pdf_page": 92,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=92",
+          "math": "\\|x-y\\|_1^2/2\\le D(x,y)",
+          "fallback": "The interior lower bound extends to any comparator distribution on the closed simplex.",
+          "plain": "The interior lower bound extends to any comparator distribution on the closed simplex.",
+          "relationship": "Apply the existing result to a positive mixture and take a limit.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite probability vectors with natural logarithms. The first argument can have zeros and the reference vector is strictly positive.",
+            "assumptions": "Unit masses and positive reference.",
+            "parameters": "All nonnegative comparators.",
+            "guarantee": "The interior lower bound extends to any comparator distribution on the closed simplex.",
+            "evaluation": "The first distribution may lie on a face of the simplex."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The second argument remains strictly positive."
+          }
+        },
+        {
+          "label": "Compute the cost of a vertex",
+          "pages": "printed 81 / PDF 93",
+          "pdf_page": 93,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=93",
+          "math": "D(e_j,y)=-\\log y_j",
+          "fallback": "The entropy divergence from a vertex is the negative log probability assigned to its action.",
+          "plain": "The entropy divergence from a vertex is the negative log probability assigned to its action.",
+          "relationship": "Apply the shared simplex identity and sum one term.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite probability vectors with natural logarithms. The first argument can have zeros and the reference vector is strictly positive.",
+            "assumptions": "Positive reference of mass one.",
+            "parameters": "All vertices.",
+            "guarantee": "The entropy divergence from a vertex is the negative log probability assigned to its action.",
+            "evaluation": "The first distribution may lie on a face of the simplex."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The reference has positive mass on every action."
+          }
+        },
+        {
+          "label": "Keep all coordinates positive",
+          "pages": "printed 81 / PDF 93",
+          "pdf_page": 93,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=93",
+          "math": "0<y_j\\le t",
+          "fallback": "There is a positive distribution with as little probability as desired on a chosen coordinate.",
+          "plain": "There is a positive distribution with as little probability as desired on a chosen coordinate.",
+          "relationship": "Mix a different vertex with the uniform distribution.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite probability vectors with natural logarithms. The first argument can have zeros and the reference vector is strictly positive.",
+            "assumptions": "At least two actions and a threshold strictly between zero and one.",
+            "parameters": "Each chosen coordinate.",
+            "guarantee": "There is a positive distribution with as little probability as desired on a chosen coordinate.",
+            "evaluation": "The first distribution may lie on a face of the simplex."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The extra action receives the remaining mass."
+          }
+        },
+        {
+          "label": "Characterize zero divergence",
+          "pages": "printed 80 / PDF 92",
+          "pdf_page": 92,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=92",
+          "math": "D(x,y)=0\\iff x=y",
+          "fallback": "The squared one-norm lower bound holds at the boundary and equality to zero forces identical vectors.",
+          "plain": "The squared one-norm lower bound holds at the boundary and equality to zero forces identical vectors.",
+          "relationship": "Every absolute difference is nonnegative and the sum vanishes.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite probability vectors with natural logarithms. The first argument can have zeros and the reference vector is strictly positive.",
+            "assumptions": "Probability vectors with positive reference.",
+            "parameters": "Every finite dimension.",
+            "guarantee": "The squared one-norm lower bound holds at the boundary and equality to zero forces identical vectors.",
+            "evaluation": "The first distribution may lie on a face of the simplex."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "Only the comparator may have zero entries."
+          }
+        },
+        {
+          "label": "Exceed every finite threshold",
+          "pages": "printed 81 / PDF 93",
+          "pdf_page": 93,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=93",
+          "math": "\\forall M\\ \\exists y,\\ D(e_j,y)>M",
+          "fallback": "For every vertex the divergence exceeds any real threshold at some positive reference.",
+          "plain": "For every vertex the divergence exceeds any real threshold at some positive reference.",
+          "relationship": "Make the selected probability smaller than an exponential threshold.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite probability vectors with natural logarithms. The first argument can have zeros and the reference vector is strictly positive.",
+            "assumptions": "At least two actions.",
+            "parameters": "Each fixed vertex and each real threshold.",
+            "guarantee": "For every vertex the divergence exceeds any real threshold at some positive reference.",
+            "evaluation": "The first distribution may lie on a face of the simplex."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "This explains the worst-case term in Remark 6.34."
+          }
+        },
+        {
+          "label": "Check the one-action exception",
+          "pages": "printed 81 / PDF 93",
+          "pdf_page": 93,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=93",
+          "math": "d=1\\implies D(x,y)=0",
+          "fallback": "With one action every probability vector is the same.",
+          "plain": "With one action every probability vector is the same.",
+          "relationship": "Unit mass determines the only coordinate.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite probability vectors with natural logarithms. The first argument can have zeros and the reference vector is strictly positive.",
+            "assumptions": "One action.",
+            "parameters": "Any two probability vectors.",
+            "guarantee": "With one action every probability vector is the same.",
+            "evaluation": "The first distribution may lie on a face of the simplex."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The unboundedness argument requires another action."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Watch one probability shrink",
+        "intro": "Hold the comparator fixed at the first of two actions. Compare it with positive reference distributions.",
+        "steps": [
+          {
+            "title": "Start with equal weights",
+            "detail": "The divergence only sees the probability of the chosen action.",
+            "math": "D(e_1,(1/2,1/2))=\\log 2",
+            "fallback": "The unused coordinate contributes zero."
+          },
+          {
+            "title": "Halve that probability",
+            "detail": "The same comparator now costs twice as much.",
+            "math": "D(e_1,(1/4,3/4))=\\log 4",
+            "fallback": "Both coordinates are still positive."
+          },
+          {
+            "title": "Repeat",
+            "detail": "Each halving adds a fixed amount.",
+            "math": "y_1=2^{-k}\\implies D(e_1,y)=k\\log 2",
+            "fallback": "Take any positive integer k."
+          }
+        ],
+        "takeaway": "A bound using the largest divergence over all pairs has an infinite term for two or more actions.",
+        "boundary": "This calculation ranges over reference distributions. It does not imply that a given algorithm visits them all."
+      },
+      "proof_bridge": {
+        "title": "Why the two arguments have different boundary rules",
+        "summary": "The comparator enters through a continuous entropy term. The reference probability appears inside a logarithm without that protection.",
+        "steps": [
+          {
+            "title": "Expose the continuous term",
+            "detail": "A positive denominator lets us separate the logarithms, with the zero numerator handled explicitly.",
+            "math": "x_i\\log(x_i/y_i)=x_i\\log x_i-x_i\\log y_i",
+            "fallback": "The zero numerator contributes zero."
+          },
+          {
+            "title": "Evaluate a vertex",
+            "detail": "Only one summand survives.",
+            "math": "D(e_j,y)=-\\log y_j",
+            "fallback": "Use the simplex identity between the Bregman expression and KL."
+          },
+          {
+            "title": "Put most mass elsewhere",
+            "detail": "Mix a different vertex with a small uniform distribution.",
+            "math": "y_j=t/d,\\quad 0<t<1",
+            "fallback": "This needs at least two actions. For one action both distributions are identical."
+          }
+        ],
+        "boundary": "The real-valued Lean definition uses total division and logarithm. With a zero denominator it need not match the extended KL convention. The positivity hypothesis is essential."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Lemma 6.33 on weighted entropy",
+          "pages": "printed p. 80 / PDF p. 92",
+          "pdf_page": 92,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=92"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Section 7.5 on a time-varying penalty",
+          "pages": "printed p. 109 / PDF p. 121",
+          "pdf_page": 121,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=121"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Worst-case divergence in the mirror analysis",
+          "pages": "printed p. 110 / PDF p. 122",
+          "pdf_page": 122,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=122"
+        }
+      ]
     }
   ]
 }

@@ -285,3 +285,4 @@ import Tests.FittedFloor
 import Tests.OnlineMirrorLeader
 import Tests.OnlineLocalSplit
 import Tests.OnlineLocalNorms
+import Tests.OnlineEntropyEdge

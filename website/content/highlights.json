@@ -21503,6 +21503,159 @@
         "BanditRL.OnlineLearning.Leader.curved",
         "BanditRL.OnlineLearning.Leader.localCost"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.continuous_first",
+      "title": "Vary the first argument",
+      "chapter": "online-entropy-edge",
+      "featured": false,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The real finite sum is continuous in the comparator for each fixed reference.",
+      "math": "x\\mapsto\\sum_i x_i\\log(x_i/y_i)",
+      "intuition": "Separate the continuous product from the linear term.",
+      "why": "A comparator may assign zero probability to some actions. The reference distribution must stay positive. Under these conditions the squared one-norm lower bound still holds, yet there is no finite upper bound even at a single fixed vertex when there are at least two actions.",
+      "position": "Vary the first argument",
+      "proof_idea": "Separate the continuous product from the linear term.",
+      "lean_notes": "For a zero denominator the Lean expression is a constant zero contribution. Only positive references are used for KL.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.finiteKL"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.boundary_lower",
+      "title": "Let comparator entries vanish",
+      "chapter": "online-entropy-edge",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The interior lower bound extends to any comparator distribution on the closed simplex.",
+      "math": "\\|x-y\\|_1^2/2\\le D(x,y)",
+      "intuition": "Apply the existing result to a positive mixture and take a limit.",
+      "why": "A comparator may assign zero probability to some actions. The reference distribution must stay positive. Under these conditions the squared one-norm lower bound still holds, yet there is no finite upper bound even at a single fixed vertex when there are at least two actions.",
+      "position": "Let comparator entries vanish",
+      "proof_idea": "Apply the existing result to a positive mixture and take a limit.",
+      "lean_notes": "The second argument remains strictly positive.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.interior_lower_bound",
+        "BanditRL.OnlineEntropy.KLBoundary.continuous_first",
+        "BanditRL.OnlineGamma.nonnegativeMassSimplex"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.vertex_mass",
+      "title": "Check the vertex",
+      "chapter": "online-entropy-edge",
+      "featured": false,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "A vector with unit mass on one action is a probability distribution.",
+      "math": "\\sum_i(e_j)_i=1",
+      "intuition": "Sum the one nonzero entry.",
+      "why": "A comparator may assign zero probability to some actions. The reference distribution must stay positive. Under these conditions the squared one-norm lower bound still holds, yet there is no finite upper bound even at a single fixed vertex when there are at least two actions.",
+      "position": "Check the vertex",
+      "proof_idea": "Sum the one nonzero entry.",
+      "lean_notes": "The vertex need not be interior.",
+      "dependencies": [
+        "BanditRL.OnlineGamma.massSimplexVertex",
+        "BanditRL.OnlineGamma.nonnegativeMassSimplex"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.vertex_value",
+      "title": "Compute the cost of a vertex",
+      "chapter": "online-entropy-edge",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The entropy divergence from a vertex is the negative log probability assigned to its action.",
+      "math": "D(e_j,y)=-\\log y_j",
+      "intuition": "Apply the shared simplex identity and sum one term.",
+      "why": "A comparator may assign zero probability to some actions. The reference distribution must stay positive. Under these conditions the squared one-norm lower bound still holds, yet there is no finite upper bound even at a single fixed vertex when there are at least two actions.",
+      "position": "Compute the cost of a vertex",
+      "proof_idea": "Apply the shared simplex identity and sum one term.",
+      "lean_notes": "The reference has positive mass on every action.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.vertex_mass",
+        "BanditRL.OnlineEntropy.KLBoundary.simplex_identity",
+        "BanditRL.OnlineEntropy.KLBoundary.finiteKL"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.small_mass",
+      "title": "Keep all coordinates positive",
+      "chapter": "online-entropy-edge",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "There is a positive distribution with as little probability as desired on a chosen coordinate.",
+      "math": "0<y_j\\le t",
+      "intuition": "Mix a different vertex with the uniform distribution.",
+      "why": "A comparator may assign zero probability to some actions. The reference distribution must stay positive. Under these conditions the squared one-norm lower bound still holds, yet there is no finite upper bound even at a single fixed vertex when there are at least two actions.",
+      "position": "Keep all coordinates positive",
+      "proof_idea": "Mix a different vertex with the uniform distribution.",
+      "lean_notes": "The extra action receives the remaining mass.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.vertex_mass"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.closed_comparator",
+      "title": "Characterize zero divergence",
+      "chapter": "online-entropy-edge",
+      "featured": true,
+      "teaching_order": 6,
+      "source_match": "consumer",
+      "plain": "The squared one-norm lower bound holds at the boundary and equality to zero forces identical vectors.",
+      "math": "D(x,y)=0\\iff x=y",
+      "intuition": "Every absolute difference is nonnegative and the sum vanishes.",
+      "why": "A comparator may assign zero probability to some actions. The reference distribution must stay positive. Under these conditions the squared one-norm lower bound still holds, yet there is no finite upper bound even at a single fixed vertex when there are at least two actions.",
+      "position": "Characterize zero divergence",
+      "proof_idea": "Every absolute difference is nonnegative and the sum vanishes.",
+      "lean_notes": "Only the comparator may have zero entries.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.boundary_lower",
+        "BanditRL.OnlineEntropy.KLBoundary.finiteKL"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.arbitrary_diameter",
+      "title": "Exceed every finite threshold",
+      "chapter": "online-entropy-edge",
+      "featured": true,
+      "teaching_order": 7,
+      "source_match": "consumer",
+      "plain": "For every vertex the divergence exceeds any real threshold at some positive reference.",
+      "math": "\\forall M\\ \\exists y,\\ D(e_j,y)>M",
+      "intuition": "Make the selected probability smaller than an exponential threshold.",
+      "why": "A comparator may assign zero probability to some actions. The reference distribution must stay positive. Under these conditions the squared one-norm lower bound still holds, yet there is no finite upper bound even at a single fixed vertex when there are at least two actions.",
+      "position": "Exceed every finite threshold",
+      "proof_idea": "Make the selected probability smaller than an exponential threshold.",
+      "lean_notes": "This explains the worst-case term in Remark 6.34.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.vertex_value",
+        "BanditRL.OnlineEntropy.KLBoundary.vertex_mass",
+        "BanditRL.OnlineEntropy.KLBoundary.small_mass"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.singleton_diameter",
+      "title": "Check the one-action exception",
+      "chapter": "online-entropy-edge",
+      "featured": true,
+      "teaching_order": 8,
+      "source_match": "consumer",
+      "plain": "With one action every probability vector is the same.",
+      "math": "d=1\\implies D(x,y)=0",
+      "intuition": "Unit mass determines the only coordinate.",
+      "why": "A comparator may assign zero probability to some actions. The reference distribution must stay positive. Under these conditions the squared one-norm lower bound still holds, yet there is no finite upper bound even at a single fixed vertex when there are at least two actions.",
+      "position": "Check the one-action exception",
+      "proof_idea": "Unit mass determines the only coordinate.",
+      "lean_notes": "The unboundedness argument requires another action.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.divergence",
+        "BanditRL.OnlineGamma.nonnegativeMassSimplex"
+      ]
     }
   ]
 }
