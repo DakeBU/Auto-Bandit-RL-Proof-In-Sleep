@@ -21312,6 +21312,197 @@
         "BanditRL.OnlineLearning.Leader.split_cost",
         "BanditRL.OnlineLearning.Leader.initial_minimum"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.line_remainder",
+      "title": "Locate curvature on the parameter interval",
+      "chapter": "online-local-norms",
+      "featured": false,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Some interior parameter gives the exact remainder.",
+      "math": "f(1)-f(0)-f^\\prime(0)=f^{\\prime\\prime}(t)/2",
+      "intuition": "Subtract a quadratic so the residual vanishes at both ends and has derivative zero at the start. Apply Rolle twice.",
+      "why": "Take a convex feasible set and a potential with positive definite Hessian on the whole space. A Taylor point on the way to the next leader gives one cost. A second point on the way to an unconstrained mirror solution gives another. Choose the smaller cost on each round.",
+      "position": "Locate curvature on the parameter interval",
+      "proof_idea": "Subtract a quadratic so the residual vanishes at both ends and has derivative zero at the start. Apply Rolle twice.",
+      "lean_notes": "No continuity of the second derivative is assumed.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.invert_positive",
+      "title": "Invert the Hessian",
+      "chapter": "online-local-norms",
+      "featured": false,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Positive definiteness gives an invertible operator in finite dimension.",
+      "math": "Hv=0\\implies v=0",
+      "intuition": "Test a hypothetical nonzero null vector in the quadratic form.",
+      "why": "Take a convex feasible set and a potential with positive definite Hessian on the whole space. A Taylor point on the way to the next leader gives one cost. A second point on the way to an unconstrained mirror solution gives another. Choose the smaller cost on each round.",
+      "position": "Invert the Hessian",
+      "proof_idea": "Test a hypothetical nonzero null vector in the quadratic form.",
+      "lean_notes": "Self-adjointness is unnecessary for this step.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.local_square",
+      "title": "Complete the inverse Hessian square",
+      "chapter": "online-local-norms",
+      "featured": false,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Choose v as the displacement plus the inverse Hessian applied to feedback. Expansion gives the desired cost bound.",
+      "math": "0\\le\\langle v,Hv\\rangle",
+      "intuition": "Self-adjointness identifies both cross terms.",
+      "why": "Take a convex feasible set and a potential with positive definite Hessian on the whole space. A Taylor point on the way to the next leader gives one cost. A second point on the way to an unconstrained mirror solution gives another. Choose the smaller cost on each round.",
+      "position": "Complete the inverse Hessian square",
+      "proof_idea": "Self-adjointness identifies both cross terms.",
+      "lean_notes": "No uniform eigenvalue bound is needed.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.invert_positive"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.segment_remainder",
+      "title": "Find a Taylor point on a segment",
+      "chapter": "online-local-norms",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "For displacement d from x to y there is a point z on the segment giving the exact remainder.",
+      "math": "D(y,x)=\\langle d,H(z)d\\rangle/2",
+      "intuition": "Differentiate the restriction along the segment twice.",
+      "why": "Take a convex feasible set and a potential with positive definite Hessian on the whole space. A Taylor point on the way to the next leader gives one cost. A second point on the way to an unconstrained mirror solution gives another. Choose the smaller cost on each round.",
+      "position": "Find a Taylor point on a segment",
+      "proof_idea": "Differentiate the restriction along the segment twice.",
+      "lean_notes": "Coincident endpoints are allowed.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.line_remainder",
+        "BanditRL.OnlineLearning.Leader.curved",
+        "BanditRL.OnlineBregman.divergence_eq_gradient"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.local_step",
+      "title": "Price one displacement",
+      "chapter": "online-local-norms",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "A single intermediate point bounds the net gain.",
+      "math": "\\langle g,x-y\\rangle-D(y,x)\\le C(z)",
+      "intuition": "Insert the Taylor identity into the quadratic estimate.",
+      "why": "Take a convex feasible set and a potential with positive definite Hessian on the whole space. A Taylor point on the way to the next leader gives one cost. A second point on the way to an unconstrained mirror solution gives another. Choose the smaller cost on each round.",
+      "position": "Price one displacement",
+      "proof_idea": "Insert the Taylor identity into the quadratic estimate.",
+      "lean_notes": "This argument is independent of the feasible set.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.local_square",
+        "BanditRL.OnlineLearning.Leader.segment_remainder",
+        "BanditRL.OnlineLearning.Leader.localCost"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.constrained_gain",
+      "title": "Use a feasible direction",
+      "chapter": "online-local-norms",
+      "featured": true,
+      "teaching_order": 6,
+      "source_match": "consumer",
+      "plain": "The current objective can drop by at most the negative divergence when comparing a leader with another feasible point.",
+      "math": "F(a)-F(b)\\le-D(b,a)",
+      "intuition": "Apply the necessary first-order condition along the feasible segment.",
+      "why": "Take a convex feasible set and a potential with positive definite Hessian on the whole space. A Taylor point on the way to the next leader gives one cost. A second point on the way to an unconstrained mirror solution gives another. Choose the smaller cost on each round.",
+      "position": "Use a feasible direction",
+      "proof_idea": "Apply the necessary first-order condition along the feasible segment.",
+      "lean_notes": "This is precisely the step that fails for two isolated points.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.choices",
+        "BanditRL.OnlineLearning.Leader.linear_objective",
+        "BanditRL.OnlineBregman.divergence"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.mirror_gain",
+      "title": "Compare against the mirror point",
+      "chapter": "online-local-norms",
+      "featured": true,
+      "teaching_order": 7,
+      "source_match": "consumer",
+      "plain": "Write G for the linear gain minus divergence. A mirror solution maximizes G over the whole space.",
+      "math": "G(b)\\le G(c)",
+      "intuition": "The gain equals a constant minus the mirror objective.",
+      "why": "Take a convex feasible set and a potential with positive definite Hessian on the whole space. A Taylor point on the way to the next leader gives one cost. A second point on the way to an unconstrained mirror solution gives another. Choose the smaller cost on each round.",
+      "position": "Compare against the mirror point",
+      "proof_idea": "The gain equals a constant minus the mirror objective.",
+      "lean_notes": "No feasibility condition is imposed on the mirror point.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.mirrorChoices"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.stability_transfer",
+      "title": "Retain the signed penalty changes",
+      "chapter": "online-local-norms",
+      "featured": false,
+      "teaching_order": 8,
+      "source_match": "consumer",
+      "plain": "Any per-round control of stability transfers to regret with the initial minimum and the signed drift sum.",
+      "math": "r_i=\\psi_i(b)-\\psi_{i+1}(b)",
+      "intuition": "Use the exact leader identity and discard only the nonpositive terminal comparison.",
+      "why": "Take a convex feasible set and a potential with positive definite Hessian on the whole space. A Taylor point on the way to the next leader gives one cost. A second point on the way to an unconstrained mirror solution gives another. Choose the smaller cost on each round.",
+      "position": "Retain the signed penalty changes",
+      "proof_idea": "Use the exact leader identity and discard only the nonpositive terminal comparison.",
+      "lean_notes": "The last drift vanishes because the last two penalties agree.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.real_balance",
+        "BanditRL.OnlineLearning.Leader.initial_minimum",
+        "BanditRL.OnlineLearning.Leader.linear_objective"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.two_segments",
+      "title": "Use both segment witnesses",
+      "chapter": "online-local-norms",
+      "featured": true,
+      "teaching_order": 9,
+      "source_match": "consumer",
+      "plain": "Two points give simultaneous upper bounds on one stability term.",
+      "math": "\\min\\{C(z),C(w)\\}",
+      "intuition": "Bound the direct gain and the larger mirror gain separately.",
+      "why": "Take a convex feasible set and a potential with positive definite Hessian on the whole space. A Taylor point on the way to the next leader gives one cost. A second point on the way to an unconstrained mirror solution gives another. Choose the smaller cost on each round.",
+      "position": "Use both segment witnesses",
+      "proof_idea": "Bound the direct gain and the larger mirror gain separately.",
+      "lean_notes": "The order of the two costs may vary by round.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.constrained_gain",
+        "BanditRL.OnlineLearning.Leader.mirror_gain",
+        "BanditRL.OnlineLearning.Leader.local_step"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.local_regret",
+      "title": "Select witnesses before the comparator",
+      "chapter": "online-local-norms",
+      "featured": true,
+      "teaching_order": 10,
+      "source_match": "consumer",
+      "plain": "Regret is at most the final comparator penalty minus the initial minimum, plus signed drift and the sum of the smaller local costs.",
+      "math": "\\sum_{i<T}\\min\\{C_i(z_i),C_i(w_i)\\}",
+      "intuition": "Select both witnesses for each round and apply the transfer inequality.",
+      "why": "Take a convex feasible set and a potential with positive definite Hessian on the whole space. A Taylor point on the way to the next leader gives one cost. A second point on the way to an unconstrained mirror solution gives another. Choose the smaller cost on each round.",
+      "position": "Select witnesses before the comparator",
+      "proof_idea": "Select both witnesses for each round and apply the transfer inequality.",
+      "lean_notes": "Corrected scope for Lemma 7.15. Closedness is unnecessary once minimizers are supplied.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.two_segments",
+        "BanditRL.OnlineLearning.Leader.stability_transfer",
+        "BanditRL.OnlineLearning.Leader.play",
+        "BanditRL.OnlineLearning.Leader.mirrorChoices",
+        "BanditRL.OnlineLearning.Leader.curved",
+        "BanditRL.OnlineLearning.Leader.localCost"
+      ]
     }
   ]
 }

@@ -1,0 +1,211 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-LOCAL-NORMS-20261221",
+  "route": "online-learning/chapter-7/local-norms",
+  "frontier_cell": "online-local-norms",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Lemma 7.15 with convex feasibility and full-space potentials, printed p. 108 / PDF p. 120",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=120"
+  },
+  "target": "Verify the repaired inequality with two sequences of witnesses chosen independently of the comparator.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineLocalNorms.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineLearning.Leader.line_remainder",
+    "BanditRL.OnlineLearning.Leader.invert_positive",
+    "BanditRL.OnlineLearning.Leader.local_square",
+    "BanditRL.OnlineLearning.Leader.segment_remainder",
+    "BanditRL.OnlineLearning.Leader.local_step",
+    "BanditRL.OnlineLearning.Leader.constrained_gain",
+    "BanditRL.OnlineLearning.Leader.mirror_gain",
+    "BanditRL.OnlineLearning.Leader.stability_transfer",
+    "BanditRL.OnlineLearning.Leader.two_segments",
+    "BanditRL.OnlineLearning.Leader.local_regret"
+  ],
+  "source_assumptions": [
+    "A convex feasible set with the leader choices supplied at all dates, including the terminal decision. Feedback is linear.",
+    "Full-space real potentials are differentiable with differentiable gradients and symmetric positive definite Hessians. The last penalty is copied.",
+    "A unit-rate mirror minimizer over the entire space is supplied for each round."
+  ],
+  "representation": [
+    "The library counts decisions from zero. T rounds have T plus one leaders and T mirror points. Natural subtraction also covers zero rounds.",
+    "Both sequences of Taylor points are selected before the comparator. Each round contributes the smaller cost.",
+    "Closedness is unnecessary with given minimizers. The full-space hypothesis avoids assuming differentiability across the boundary of a restricted effective domain."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Shared exact leader balance, linear objective, local costs, mirror minimizers and Bregman identity."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineLearning.Leader.linear_objective",
+      "BanditRL.OnlineLearning.Leader.choices",
+      "BanditRL.OnlineLearning.Leader.play",
+      "BanditRL.OnlineLearning.Leader.initial_minimum",
+      "BanditRL.OnlineLearning.Leader.mirrorChoices",
+      "BanditRL.OnlineLearning.Leader.real_balance",
+      "BanditRL.OnlineLearning.Leader.localCost",
+      "BanditRL.OnlineLearning.Leader.curved",
+      "BanditRL.OnlineBregman.divergence_eq_gradient"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineLearning.Leader.line_remainder",
+      "BanditRL.OnlineLearning.Leader.invert_positive",
+      "BanditRL.OnlineLearning.Leader.local_square",
+      "BanditRL.OnlineLearning.Leader.segment_remainder",
+      "BanditRL.OnlineLearning.Leader.local_step",
+      "BanditRL.OnlineLearning.Leader.constrained_gain",
+      "BanditRL.OnlineLearning.Leader.mirror_gain",
+      "BanditRL.OnlineLearning.Leader.stability_transfer",
+      "BanditRL.OnlineLearning.Leader.two_segments",
+      "BanditRL.OnlineLearning.Leader.local_regret"
+    ],
+    "known_consumers": [
+      "BanditRL.OnlineLearning.Leader.local_regret",
+      "BanditRL.OnlineLearning.Leader.two_segments",
+      "Tests.LocalCanary.first_round",
+      "Tests.LocalCanary.zero_round"
+    ],
+    "planned_consumers": [
+      "Use a separate segment argument when the effective domain has a boundary."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Restrict to convex feasible sets and full-space potentials. Retain both costs and the signed drift. Keep the two-point counterexample to the printed assumptions."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-local-norms",
+    "blind_decoder": "Independent neutral_b recovered the exact remainder, inverse Hessian bound and simultaneous witnesses in the local regret theorem, including the indexing and zero rounds. Packet SHA256 values 7aefdc90ac7b7f632d2f2aa0599239a6ba7ca27bf7b4564c140ab5560067cdd6",
+    "source_reviewer": "Independent source_review accepted this bounded repair after checking the original source. Convexity is added, closedness omitted with given minima, and only full-space potentials are treated.",
+    "remaining_semantic_delta": "The library counts decisions from zero. T rounds have T plus one leaders and T mirror points. Natural subtraction also covers zero rounds. Both sequences of Taylor points are selected before the comparator. Each round contributes the smaller cost. Closedness is unnecessary with given minimizers. The full-space hypothesis avoids assuming differentiability across the boundary of a restricted effective domain."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The same segment estimate applies to the feasible displacement and the unconstrained mirror comparison.",
+    "focus_targets": [
+      "BanditRL.OnlineLearning.Leader.line_remainder",
+      "BanditRL.OnlineLearning.Leader.invert_positive",
+      "BanditRL.OnlineLearning.Leader.local_square",
+      "BanditRL.OnlineLearning.Leader.segment_remainder",
+      "BanditRL.OnlineLearning.Leader.local_step",
+      "BanditRL.OnlineLearning.Leader.constrained_gain",
+      "BanditRL.OnlineLearning.Leader.mirror_gain",
+      "BanditRL.OnlineLearning.Leader.stability_transfer",
+      "BanditRL.OnlineLearning.Leader.two_segments",
+      "BanditRL.OnlineLearning.Leader.local_regret"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Which of two local costs controls regret?",
+    "banditrlwiki": "no-change-with-reason: finite Bandit model unaffected.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "A corrected scope for Lemma 7.15. The feasible set is convex, given minimizers suffice and the potentials are real on the entire space. No assertion for arbitrary closed sets or general restricted effective domains.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineLocalNorms",
+      "python -B -m unittest tools.test_book_registry",
+      "A degenerate segment, a uniform scalar charge, equality in a unit step, a full first round and a zero-round invocation."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineLocalNorms.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-local-norms:7aefdc90ac7b7f632d2f2aa0599239a6ba7ca27bf7b4564c140ab5560067cdd6"
+      ],
+      "expected_information_gain": "Verify the repaired inequality with two sequences of witnesses chosen independently of the comparator.",
+      "shared_verified_context_digest": "7aefdc90ac7b7f632d2f2aa0599239a6ba7ca27bf7b4564c140ab5560067cdd6"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Prove a scalar Taylor formula by applying Rolle twice and restrict the potential to a segment.",
+      "selection_reason": "Restrict to convex feasible sets and full-space potentials. Retain both costs and the signed drift. Keep the two-point counterexample to the printed assumptions."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 10,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Lemma 7.15",
+        "Convex feasibility repair"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineLearning.Leader.line_remainder",
+        "BanditRL.OnlineLearning.Leader.invert_positive",
+        "BanditRL.OnlineLearning.Leader.local_square",
+        "BanditRL.OnlineLearning.Leader.segment_remainder",
+        "BanditRL.OnlineLearning.Leader.local_step",
+        "BanditRL.OnlineLearning.Leader.constrained_gain",
+        "BanditRL.OnlineLearning.Leader.mirror_gain",
+        "BanditRL.OnlineLearning.Leader.stability_transfer",
+        "BanditRL.OnlineLearning.Leader.two_segments",
+        "BanditRL.OnlineLearning.Leader.local_regret"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

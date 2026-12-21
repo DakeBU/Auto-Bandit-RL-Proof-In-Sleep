@@ -30846,6 +30846,285 @@
           "url": "https://arxiv.org/pdf/1912.13213v10#page=121"
         }
       ]
+    },
+    {
+      "slug": "online-local-norms",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Lemma 7.15 with convex feasibility and full-space potentials",
+        "pages": "printed p. 108 / PDF p. 120",
+        "pdf_page": 120,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=120"
+      },
+      "notation": [
+        {
+          "term": "a, b",
+          "meaning": "Current and next leader."
+        },
+        {
+          "term": "c",
+          "meaning": "Unconstrained mirror minimizer at the current point using unit rate."
+        },
+        {
+          "term": "H(z)",
+          "meaning": "Derivative of the gradient at z for the current potential."
+        },
+        {
+          "term": "C(z)",
+          "meaning": "One half of the inverse Hessian quadratic form on the current feedback vector."
+        }
+      ],
+      "algorithm": {
+        "title": "Keep both comparison paths",
+        "kind": "Two local norms on convex sets",
+        "steps": [
+          {
+            "title": "Choose the next leader",
+            "detail": "Use the next potential and all feedback through this round.",
+            "math": "b=x_{i+1}",
+            "fallback": "Convexity makes the path from the current decision to b feasible."
+          },
+          {
+            "title": "Solve the mirror comparison",
+            "detail": "Keep the current potential and optimize over the entire space.",
+            "math": "c\\in\\arg\\min_v\\{\\langle g,v\\rangle+D(v,a)\\}",
+            "fallback": "The mirror point can lie outside the feasible set."
+          },
+          {
+            "title": "Use the smaller cost",
+            "detail": "Choose one Taylor point on each path. Take a minimum within the round.",
+            "math": "z\\in[a,b],\\quad w\\in[a,c]",
+            "fallback": "These points need no information about the comparator."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.Leader.segment_remainder",
+        "BanditRL.OnlineLearning.Leader.local_step",
+        "BanditRL.OnlineLearning.Leader.constrained_gain",
+        "BanditRL.OnlineLearning.Leader.mirror_gain",
+        "BanditRL.OnlineLearning.Leader.two_segments",
+        "BanditRL.OnlineLearning.Leader.local_regret"
+      ],
+      "source_theorems": [
+        {
+          "label": "Find a Taylor point on a segment",
+          "pages": "printed 108 / PDF 120",
+          "pdf_page": 120,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=120",
+          "math": "D(y,x)=\\langle d,H(z)d\\rangle/2",
+          "fallback": "For displacement d from x to y there is a point z on the segment giving the exact remainder.",
+          "plain": "For displacement d from x to y there is a point z on the segment giving the exact remainder.",
+          "relationship": "Differentiate the restriction along the segment twice.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite-dimensional real inner product space, linear feedback, convex feasible set and given minimizers. Real potentials and their gradients are differentiable everywhere with symmetric positive definite Hessians.",
+            "assumptions": "Differentiable potential and gradient on the entire space with positive definite symmetric Hessian.",
+            "parameters": "Every pair of endpoints.",
+            "guarantee": "For displacement d from x to y there is a point z on the segment giving the exact remainder.",
+            "evaluation": "Both witness sequences work for every feasible comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "Coincident endpoints are allowed."
+          }
+        },
+        {
+          "label": "Price one displacement",
+          "pages": "printed 108 / PDF 120",
+          "pdf_page": 120,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=120",
+          "math": "\\langle g,x-y\\rangle-D(y,x)\\le C(z)",
+          "fallback": "A single intermediate point bounds the net gain.",
+          "plain": "A single intermediate point bounds the net gain.",
+          "relationship": "Insert the Taylor identity into the quadratic estimate.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite-dimensional real inner product space, linear feedback, convex feasible set and given minimizers. Real potentials and their gradients are differentiable everywhere with symmetric positive definite Hessians.",
+            "assumptions": "Full-space potential with positive definite Hessian.",
+            "parameters": "Every displacement and feedback.",
+            "guarantee": "A single intermediate point bounds the net gain.",
+            "evaluation": "Both witness sequences work for every feasible comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "This argument is independent of the feasible set."
+          }
+        },
+        {
+          "label": "Use a feasible direction",
+          "pages": "printed 108 / PDF 120",
+          "pdf_page": 120,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=120",
+          "math": "F(a)-F(b)\\le-D(b,a)",
+          "fallback": "The current objective can drop by at most the negative divergence when comparing a leader with another feasible point.",
+          "plain": "The current objective can drop by at most the negative divergence when comparing a leader with another feasible point.",
+          "relationship": "Apply the necessary first-order condition along the feasible segment.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite-dimensional real inner product space, linear feedback, convex feasible set and given minimizers. Real potentials and their gradients are differentiable everywhere with symmetric positive definite Hessians.",
+            "assumptions": "Convex feasible set and differentiability at the current leader.",
+            "parameters": "Every feasible comparison point.",
+            "guarantee": "The current objective can drop by at most the negative divergence when comparing a leader with another feasible point.",
+            "evaluation": "Both witness sequences work for every feasible comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "This is precisely the step that fails for two isolated points."
+          }
+        },
+        {
+          "label": "Compare against the mirror point",
+          "pages": "printed 109 / PDF 121",
+          "pdf_page": 121,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=121",
+          "math": "G(b)\\le G(c)",
+          "fallback": "Write G for the linear gain minus divergence. A mirror solution maximizes G over the whole space.",
+          "plain": "Write G for the linear gain minus divergence. A mirror solution maximizes G over the whole space.",
+          "relationship": "The gain equals a constant minus the mirror objective.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite-dimensional real inner product space, linear feedback, convex feasible set and given minimizers. Real potentials and their gradients are differentiable everywhere with symmetric positive definite Hessians.",
+            "assumptions": "Given unit-rate mirror solution.",
+            "parameters": "Every candidate.",
+            "guarantee": "Write G for the linear gain minus divergence. A mirror solution maximizes G over the whole space.",
+            "evaluation": "Both witness sequences work for every feasible comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "No feasibility condition is imposed on the mirror point."
+          }
+        },
+        {
+          "label": "Use both segment witnesses",
+          "pages": "printed 109 / PDF 121",
+          "pdf_page": 121,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=121",
+          "math": "\\min\\{C(z),C(w)\\}",
+          "fallback": "Two points give simultaneous upper bounds on one stability term.",
+          "plain": "Two points give simultaneous upper bounds on one stability term.",
+          "relationship": "Bound the direct gain and the larger mirror gain separately.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite-dimensional real inner product space, linear feedback, convex feasible set and given minimizers. Real potentials and their gradients are differentiable everywhere with symmetric positive definite Hessians.",
+            "assumptions": "Convex feasibility and full-space curvature.",
+            "parameters": "A current leader, another feasible point and a mirror solution.",
+            "guarantee": "Two points give simultaneous upper bounds on one stability term.",
+            "evaluation": "Both witness sequences work for every feasible comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The order of the two costs may vary by round."
+          }
+        },
+        {
+          "label": "Select witnesses before the comparator",
+          "pages": "printed 108 / PDF 120",
+          "pdf_page": 120,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=120",
+          "math": "\\sum_{i<T}\\min\\{C_i(z_i),C_i(w_i)\\}",
+          "fallback": "Regret is at most the final comparator penalty minus the initial minimum, plus signed drift and the sum of the smaller local costs.",
+          "plain": "Regret is at most the final comparator penalty minus the initial minimum, plus signed drift and the sum of the smaller local costs.",
+          "relationship": "Select both witnesses for each round and apply the transfer inequality.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite-dimensional real inner product space, linear feedback, convex feasible set and given minimizers. Real potentials and their gradients are differentiable everywhere with symmetric positive definite Hessians.",
+            "assumptions": "Convex feasible set, full-space potentials, copied terminal penalty and given leaders and mirror solutions.",
+            "parameters": "Any finite horizon and all feasible comparators simultaneously.",
+            "guarantee": "Regret is at most the final comparator penalty minus the initial minimum, plus signed drift and the sum of the smaller local costs.",
+            "evaluation": "Both witness sequences work for every feasible comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "Corrected scope for Lemma 7.15. Closedness is unnecessary once minimizers are supplied."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A single step attains the coefficient",
+        "intro": "Use the shifted penalty from the two-point counterexample, now on the entire real line. Give it one unit of feedback.",
+        "steps": [
+          {
+            "title": "Start at the actual unconstrained minimum",
+            "detail": "The initial gradient is zero at one half.",
+            "math": "\\psi(v)=v^2/2-v/2",
+            "fallback": "Both leader problems have unique minimizers."
+          },
+          {
+            "title": "Take a unit step",
+            "detail": "The next leader and mirror solution are both minus one half.",
+            "math": "a=1/2,\\quad b=c=-1/2",
+            "fallback": "The prediction changes by exactly one."
+          },
+          {
+            "title": "Choose the next leader as comparator",
+            "detail": "Regret is one. The penalty gap and the local charge each contribute one half.",
+            "math": "1=1/2+1/2",
+            "fallback": "The inequality is tight for this comparator."
+          }
+        ],
+        "takeaway": "The same smooth penalty that failed on two isolated points gives equality on the line.",
+        "boundary": "All decisions and mirror solutions are given in the general theorem. The scalar test constructs them explicitly."
+      },
+      "proof_bridge": {
+        "title": "Pay for a linear gain with curvature",
+        "summary": "The directional inequality controls the current objective drop. Two applications of the mean value argument identify the curvature that remains.",
+        "steps": [
+          {
+            "title": "Restrict to a segment",
+            "detail": "Along the displacement d, subtract the tangent and a quadratic that interpolates the endpoint.",
+            "math": "D(a+d,a)=\\langle d,H(z)d\\rangle/2",
+            "fallback": "Apply Rolle twice. The second derivative need not be continuous."
+          },
+          {
+            "title": "Complete a square",
+            "detail": "Positive definiteness gives an inverse and bounds the linear gain after paying the divergence.",
+            "math": "C(z)=\\langle g,H(z)^{-1}g\\rangle/2",
+            "fallback": "The mirror solution maximizes the same gain over the whole space."
+          },
+          {
+            "title": "Sum over rounds",
+            "detail": "Use the smaller of the two charges, retaining the change in penalty at each next leader.",
+            "math": "\\sum_{i<T}\\min\\{C_i(z_i),C_i(w_i)\\}",
+            "fallback": "The copied terminal penalty cancels the last change."
+          }
+        ],
+        "boundary": "The directional step uses convex feasibility. The local argument uses full-space real potentials. The exact ledger also works for zero rounds."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Theorem 2.8 on feasible directions",
+          "pages": "printed p. 11 / PDF p. 23",
+          "pdf_page": 23,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=23"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Lemma 7.1 on the exact regret identity",
+          "pages": "printed p. 100 / PDF p. 112",
+          "pdf_page": 112,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=112"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Second segment in Lemma 7.15",
+          "pages": "printed p. 109 / PDF p. 121",
+          "pdf_page": 121,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=121"
+        }
+      ]
     }
   ]
 }
