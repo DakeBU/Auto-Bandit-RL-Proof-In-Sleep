@@ -341,3 +341,8 @@ import Tests.PredictableCrossing
 import Tests.PredictableSelfNormalized
 import Tests.LinUCBRadius
 import Tests.LinUCBConfidence
+import Tests.OnlineFenchelShape
+import Tests.OnlineFenchelRecovery
+import Tests.OnlineFenchelContact
+import Tests.OnlineFenchelDomain
+import Tests.OnlineFenchelLosses

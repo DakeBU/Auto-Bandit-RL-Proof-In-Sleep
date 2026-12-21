@@ -20,6 +20,7 @@ ONLINE_LEARNING_ROUTES = {
     "online-grouped-norm", "online-grouped-dual", "online-ada-switch",
     "online-affine-subgradient", "online-barycenter", "online-closed-proper", "online-combine",
     "online-convex", "online-convex-closures", "online-convex-nonsmooth",
+    "online-fenchel-shape", "online-fenchel-recovery", "online-fenchel-contact", "online-fenchel-domain", "online-fenchel-losses",
     "online-entropy-gap", "online-entropy-geometry", "online-entropy-edge", "online-gibbs", "online-expectation",
     "online-first-order", "online-foundations", "online-ftl-failure",
     "online-gamma-curvature-estimates", "online-gamma-properties", "online-gamma-simplex",
@@ -1276,6 +1277,35 @@ class BookRegistryTests(unittest.TestCase):
                 self.assertIn(key, by_id[chapter])
                 self.assertEqual([chapter], nodes[key]["chapters"])
                 self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
+    def test_online_fenchel_conjugacy_and_recovery_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-fenchel-shape", (
+                "fenchel_cap", "fenchel_shape", "fenchel_ne_bot",
+                "fenchel_of_bottom", "fenchel_of_top", "fenchel_proper",
+            )),
+            ("online-fenchel-recovery", (
+                "exact_recovery", "failed_recovery", "well",
+            )),
+            ("online-fenchel-contact", (
+                "fenchel_contact", "fenchel_exchange",
+            )),
+            ("online-fenchel-domain", (
+                "fenchel_domain", "exp_strict_peak", "exp_conjugate",
+            )),
+            ("online-fenchel-losses", (
+                "bounded_slope", "linear_conjugate", "hinge_conjugate",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineConvex." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
 
     def test_sleeping_kt_and_policy_comparisons_have_distinct_owners(self):
         registry = self.registry(verified=True)

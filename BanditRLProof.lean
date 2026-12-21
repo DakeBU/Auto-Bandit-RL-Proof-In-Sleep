@@ -954,3 +954,8 @@ import BanditRLProof.RL.PredictableCrossing
 import BanditRLProof.RL.PredictableSelfNormalized
 import BanditRLProof.RL.LinUCBRadius
 import BanditRLProof.RL.LinUCBConfidence
+import BanditRLProof.OnlineFenchelShape
+import BanditRLProof.OnlineFenchelRecovery
+import BanditRLProof.OnlineFenchelContact
+import BanditRLProof.OnlineFenchelDomain
+import BanditRLProof.OnlineFenchelLosses

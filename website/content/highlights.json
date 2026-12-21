@@ -27815,6 +27815,306 @@
         "BanditRLProof.RL.LinUCB.local_coverage",
         "BanditRLProof.RL.SelfNormalized.uniform"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.fenchel_cap",
+      "title": "Test one finite upper bound",
+      "chapter": "online-fenchel-shape",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The bound holds exactly when the pairing minus r is below f at every point.",
+      "math": "f^*(u)\\le r",
+      "intuition": "Expand the supremum and move finite terms across each inequality.",
+      "why": "An upper bound on a conjugate gives an affine lower bound on the original function. Intersect the resulting half spaces to recover the shape of the conjugate. Finding one finite value takes a separate argument.",
+      "position": "Test one finite upper bound",
+      "proof_idea": "Expand the supremum and move finite terms across each inequality.",
+      "lean_notes": "No subtraction of two infinities is required.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.fenchelConjugate"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.fenchel_shape",
+      "title": "Intersect closed half spaces",
+      "chapter": "online-fenchel-shape",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The conjugate is closed and convex for every input function.",
+      "math": "\\operatorname{epi} f^*\\ \\text{is closed and convex}",
+      "intuition": "Real sublevels are intersections of closed constraints. Convex combinations preserve the joint inequalities.",
+      "why": "An upper bound on a conjugate gives an affine lower bound on the original function. Intersect the resulting half spaces to recover the shape of the conjugate. Finding one finite value takes a separate argument.",
+      "position": "Intersect closed half spaces",
+      "proof_idea": "Real sublevels are intersections of closed constraints. Convex combinations preserve the joint inequalities.",
+      "lean_notes": "Closedness is encoded by real sublevel sets. Convexity uses the real epigraph.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.fenchel_cap"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.fenchel_ne_bot",
+      "title": "Use a single finite point",
+      "chapter": "online-fenchel-shape",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "A proper input has a conjugate strictly above minus infinity at every vector.",
+      "math": "f^*(u)>-\\infty",
+      "intuition": "Evaluate the supremum at the finite point supplied by properness.",
+      "why": "An upper bound on a conjugate gives an affine lower bound on the original function. Intersect the resulting half spaces to recover the shape of the conjugate. Finding one finite value takes a separate argument.",
+      "position": "Use a single finite point",
+      "proof_idea": "Evaluate the supremum at the finite point supplied by properness.",
+      "lean_notes": "This leaves open the possibility of positive infinity.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.fenchelConjugate"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.fenchel_of_bottom",
+      "title": "A value of minus infinity",
+      "chapter": "online-fenchel-shape",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "One value of minus infinity forces the conjugate to be everywhere positive infinity.",
+      "math": "f(x)=-\\infty\\Rightarrow f^*\\equiv+\\infty",
+      "intuition": "The same point makes every objective infinite.",
+      "why": "An upper bound on a conjugate gives an affine lower bound on the original function. Intersect the resulting half spaces to recover the shape of the conjugate. Finding one finite value takes a separate argument.",
+      "position": "A value of minus infinity",
+      "proof_idea": "The same point makes every objective infinite.",
+      "lean_notes": "No assumption on the other values is needed.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.fenchelConjugate"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.fenchel_of_top",
+      "title": "An empty effective domain",
+      "chapter": "online-fenchel-shape",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "An input constantly equal to positive infinity gives the constant negative infinity conjugate.",
+      "math": "f\\equiv+\\infty\\Rightarrow f^*\\equiv-\\infty",
+      "intuition": "Every term of the supremum equals minus infinity.",
+      "why": "An upper bound on a conjugate gives an affine lower bound on the original function. Intersect the resulting half spaces to recover the shape of the conjugate. Finding one finite value takes a separate argument.",
+      "position": "An empty effective domain",
+      "proof_idea": "Every term of the supremum equals minus infinity.",
+      "lean_notes": "The empty domain matters for the converse direction.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.fenchelConjugate"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.fenchel_proper",
+      "title": "Compare properness in both directions",
+      "chapter": "online-fenchel-shape",
+      "featured": true,
+      "teaching_order": 6,
+      "source_match": "closest-source",
+      "plain": "For convex f in finite dimension, f and its conjugate are proper together.",
+      "math": "f^*\\ \\text{proper}\\iff f\\ \\text{proper}",
+      "intuition": "A global affine minorant and one finite point prove the forward construction. The two improper cases prove the converse.",
+      "why": "An upper bound on a conjugate gives an affine lower bound on the original function. Intersect the resulting half spaces to recover the shape of the conjugate. Finding one finite value takes a separate argument.",
+      "position": "Compare properness in both directions",
+      "proof_idea": "A global affine minorant and one finite point prove the forward construction. The two improper cases prove the converse.",
+      "lean_notes": "The input need not be closed.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.fenchel_cap",
+        "BanditRL.OnlineConvex.fenchel_ne_bot",
+        "BanditRL.OnlineConvex.fenchel_of_bottom",
+        "BanditRL.OnlineConvex.fenchel_of_top",
+        "BanditRL.OnlineConvex.convex_affine_minorant"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.exact_recovery",
+      "title": "Classify all recovery cases",
+      "chapter": "online-fenchel-recovery",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Recovery holds exactly for proper functions and the two infinite constants among closed convex inputs.",
+      "math": "f^{**}=f",
+      "intuition": "Combine the proper theorem with the effect of conjugation on each infinity.",
+      "why": "The last sentence of Theorem 6.13 in this edition states recovery for a closed convex function. Definition 2.3 allows both infinities. With that convention there is a counterexample, and the functions that do recover admit an exact classification.",
+      "position": "Classify all recovery cases",
+      "proof_idea": "Combine the proper theorem with the effect of conjugation on each infinity.",
+      "lean_notes": "This is a corrected criterion for the last sentence of Theorem 6.13.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.fenchel_biconjugate",
+        "BanditRL.OnlineConvex.fenchel_of_top",
+        "BanditRL.OnlineConvex.fenchel_of_bottom"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.failed_recovery",
+      "title": "Check a closed convex counterexample",
+      "chapter": "online-fenchel-recovery",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The function w is closed and convex but improper. Its first conjugate is identically positive infinity and recovery fails at one.",
+      "math": "w^{**}(1)=-\\infty<+\\infty=w(1)",
+      "intuition": "Real sublevels are singletons. Evaluating the first supremum at zero settles every slope.",
+      "why": "The last sentence of Theorem 6.13 in this edition states recovery for a closed convex function. Definition 2.3 allows both infinities. With that convention there is a counterexample, and the functions that do recover admit an exact classification.",
+      "position": "Check a closed convex counterexample",
+      "proof_idea": "Real sublevels are singletons. Evaluating the first supremum at zero settles every slope.",
+      "lean_notes": "A counterexample to the unrestricted recovery sentence in this edition.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.well",
+        "BanditRL.OnlineConvex.fenchel_of_bottom",
+        "BanditRL.OnlineConvex.fenchel_of_top"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.fenchel_contact",
+      "title": "Equality, support and attainment",
+      "chapter": "online-fenchel-contact",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "Equality holds exactly when u supports f at x, equivalently when x maximizes the objective at u.",
+      "math": "\\langle u,x\\rangle\\le f(x)+f^*(u)",
+      "intuition": "Compare the objective with its supremum and turn a finite upper bound into a global affine lower bound.",
+      "why": "A slope supports the graph at x exactly when x attains the conjugate supremum at that slope. Equality in Fenchel–Young expresses the same condition and lets us exchange the point and the slope.",
+      "position": "Equality, support and attainment",
+      "proof_idea": "Compare the objective with its supremum and turn a finite upper bound into a global affine lower bound.",
+      "lean_notes": "At an excluded point none of the three conditions holds. The inequality still holds.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.fenchel_ne_bot",
+        "BanditRL.OnlineConvex.fenchel_cap",
+        "BanditRL.OnlineConvex.subgradient_point_finite"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.fenchel_exchange",
+      "title": "Exchange a point and a slope",
+      "chapter": "online-fenchel-contact",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "A slope supporting f at x has x as a subgradient of its conjugate, and conversely.",
+      "math": "u\\in\\partial f(x)\\iff x\\in\\partial f^*(u)",
+      "intuition": "Apply the equality condition twice using properness of the conjugate and recovery.",
+      "why": "A slope supports the graph at x exactly when x attains the conjugate supremum at that slope. Equality in Fenchel–Young expresses the same condition and lets us exchange the point and the slope.",
+      "position": "Exchange a point and a slope",
+      "proof_idea": "Apply the equality condition twice using properness of the conjugate and recovery.",
+      "lean_notes": "The statement concerns membership and allows set-valued subgradients.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.fenchel_contact",
+        "BanditRL.OnlineConvex.fenchel_proper",
+        "BanditRL.OnlineConvex.fenchel_biconjugate"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.fenchel_domain",
+      "title": "Put every supporting slope in the domain",
+      "chapter": "online-fenchel-domain",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "Every subgradient lies in the effective domain of the conjugate.",
+      "math": "\\bigcup_x\\partial f(x)\\subseteq\\operatorname{dom} f^*",
+      "intuition": "At a supporting point the sum is finite and the original value cannot be minus infinity.",
+      "why": "Every subgradient of a proper function belongs to the domain of its conjugate. The exponential function shows why a finite conjugate value alone cannot supply a subgradient.",
+      "position": "Put every supporting slope in the domain",
+      "proof_idea": "At a supporting point the sum is finite and the original value cannot be minus infinity.",
+      "lean_notes": "Convexity and closedness are unnecessary for this direction.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.fenchel_contact"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.exp_strict_peak",
+      "title": "Compare a competing point",
+      "chapter": "online-fenchel-domain",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "At every point other than log u the objective for positive u is strictly smaller.",
+      "math": "xu-e^x<u\\log u-u",
+      "intuition": "Translate the strict exponential tangent inequality by log u.",
+      "why": "Every subgradient of a proper function belongs to the domain of its conjugate. The exponential function shows why a finite conjugate value alone cannot supply a subgradient.",
+      "position": "Compare a competing point",
+      "proof_idea": "Translate the strict exponential tangent inequality by log u.",
+      "lean_notes": "Positivity of u justifies division.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.exp_conjugate",
+      "title": "Find the three branches and the missing slope",
+      "chapter": "online-fenchel-domain",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "For positive u the value is u log u minus u with unique maximizer log u. At zero it is zero. At negative u it is positive infinity. Zero is neither a derivative nor a subgradient anywhere, so inclusion is strict.",
+      "math": "\\operatorname{dom}\\exp^*=[0,\\infty)",
+      "intuition": "Use the strict peak for positive u. At zero approximate the supremum from below. For negative u exceed each proposed bound.",
+      "why": "Every subgradient of a proper function belongs to the domain of its conjugate. The exponential function shows why a finite conjugate value alone cannot supply a subgradient.",
+      "position": "Find the three branches and the missing slope",
+      "proof_idea": "Use the strict peak for positive u. At zero approximate the supremum from below. For negative u exceed each proposed bound.",
+      "lean_notes": "At zero finiteness does not imply attainment.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.fenchel_domain",
+        "BanditRL.OnlineConvex.fenchel_contact",
+        "BanditRL.OnlineConvex.exp_strict_peak"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.bounded_slope",
+      "title": "Read a slope from its ray bound",
+      "chapter": "online-fenchel-losses",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "If the displayed inequality holds for every nonnegative t, then the pairing of u and v is at most k.",
+      "math": "\\langle u,tv\\rangle\\le tk+r",
+      "intuition": "For a positive slope gap choose t large enough to exceed the additive constant.",
+      "why": "The conjugate of a linear function is finite at a single slope. Introducing a hinge enlarges that point to a segment. Looking along rays identifies the admissible slopes, and one point at margin one gives the exact value.",
+      "position": "Read a slope from its ray bound",
+      "proof_idea": "For a positive slope gap choose t large enough to exceed the additive constant.",
+      "lean_notes": "The additive constant need not be positive.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.linear_conjugate",
+      "title": "Conjugate of a linear function",
+      "chapter": "online-fenchel-losses",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "For the linear function with slope z the conjugate is zero at z and positive infinity everywhere else.",
+      "math": "f^*(z)=0",
+      "intuition": "Apply the ray bound along u minus z.",
+      "why": "The conjugate of a linear function is finite at a single slope. Introducing a hinge enlarges that point to a segment. Looking along rays identifies the admissible slopes, and one point at margin one gives the exact value.",
+      "position": "Conjugate of a linear function",
+      "proof_idea": "Apply the ray bound along u minus z.",
+      "lean_notes": "The proof includes the extra case z equal to zero.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.bounded_slope",
+        "BanditRL.OnlineConvex.fenchel_cap"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.hinge_conjugate",
+      "title": "Conjugate of the hinge loss",
+      "chapter": "online-fenchel-losses",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "The finite domain is the segment from minus z to zero. At u equal to a times z the value is a on that segment, attained at margin one. It is positive infinity elsewhere.",
+      "math": "f^*(az)=a\\quad(-1\\le a\\le0)",
+      "intuition": "Rule out all other slopes by testing rays and obtain equality with a scaled copy of z.",
+      "why": "The conjugate of a linear function is finite at a single slope. Introducing a hinge enlarges that point to a segment. Looking along rays identifies the admissible slopes, and one point at margin one gives the exact value.",
+      "position": "Conjugate of the hinge loss",
+      "proof_idea": "Rule out all other slopes by testing rays and obtain equality with a scaled copy of z.",
+      "lean_notes": "The endpoints are included. There is no uniqueness claim.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.bounded_slope",
+        "BanditRL.OnlineConvex.fenchel_cap"
+      ]
     }
   ]
 }

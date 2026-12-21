@@ -45137,6 +45137,1053 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=203"
         }
       ]
+    },
+    {
+      "slug": "online-fenchel-shape",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Definition 6.12 and the first sentence of Theorem 6.13",
+        "pages": "printed p. 69 / PDF p. 81",
+        "pdf_page": 81,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=81"
+      },
+      "notation": [
+        {
+          "term": "u",
+          "meaning": "The vector paired with x."
+        },
+        {
+          "term": "f*",
+          "meaning": "The supremum of the pairing minus f."
+        },
+        {
+          "term": "r",
+          "meaning": "A finite real upper bound for the conjugate."
+        },
+        {
+          "term": "dom f",
+          "meaning": "The set of inputs at which f is below positive infinity."
+        }
+      ],
+      "algorithm": {
+        "title": "Read the supremum as a family of constraints",
+        "kind": "Conjugate geometry",
+        "steps": [
+          {
+            "title": "Fix a proposed bound",
+            "detail": "For each x subtract the same real r from the pairing.",
+            "math": "\\langle u,x\\rangle-r\\le f(x)",
+            "fallback": "Require the inequality at every x."
+          },
+          {
+            "title": "Intersect over x",
+            "detail": "With x fixed, each constraint is closed in u and convex in the pair of variables u and r.",
+            "math": "f^*(u)\\le r",
+            "fallback": "The infinite values of f yield either no restriction or an impossible constraint."
+          },
+          {
+            "title": "Find a witness",
+            "detail": "A global affine lower bound supplies a finite upper bound at its slope.",
+            "math": "f(x)\\ge\\langle u,x\\rangle+b",
+            "fallback": "One finite value of f supplies a real lower bound there."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.fenchel_cap",
+        "BanditRL.OnlineConvex.fenchel_shape",
+        "BanditRL.OnlineConvex.fenchel_ne_bot",
+        "BanditRL.OnlineConvex.fenchel_of_bottom",
+        "BanditRL.OnlineConvex.fenchel_of_top",
+        "BanditRL.OnlineConvex.fenchel_proper"
+      ],
+      "source_theorems": [
+        {
+          "label": "Test one finite upper bound",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=80",
+          "math": "f^*(u)\\le r",
+          "fallback": "The bound holds exactly when the pairing minus r is below f at every point.",
+          "plain": "The bound holds exactly when the pairing minus r is below f at every point.",
+          "relationship": "Expand the supremum and move finite terms across each inequality.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Pair vectors in the same real inner product space. The function may take either infinity. Proper means that it never takes minus infinity and takes a real value somewhere.",
+            "assumptions": "Any extended-real function.",
+            "parameters": "Vectors u and x with a finite real r.",
+            "guarantee": "The bound holds exactly when the pairing minus r is below f at every point.",
+            "evaluation": "Prove closedness of every real sublevel set and convexity of the real epigraph. Compare properness in finite dimensions."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Proof step",
+            "boundary": "No subtraction of two infinities is required."
+          }
+        },
+        {
+          "label": "Intersect closed half spaces",
+          "pages": "printed 69 / PDF 81",
+          "pdf_page": 81,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=81",
+          "math": "\\operatorname{epi} f^*\\ \\text{is closed and convex}",
+          "fallback": "The conjugate is closed and convex for every input function.",
+          "plain": "The conjugate is closed and convex for every input function.",
+          "relationship": "Real sublevels are intersections of closed constraints. Convex combinations preserve the joint inequalities.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Pair vectors in the same real inner product space. The function may take either infinity. Proper means that it never takes minus infinity and takes a real value somewhere.",
+            "assumptions": "An arbitrary extended-real input.",
+            "parameters": "Real inner product space, with no dimension bound.",
+            "guarantee": "The conjugate is closed and convex for every input function.",
+            "evaluation": "Prove closedness of every real sublevel set and convexity of the real epigraph. Compare properness in finite dimensions."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Closedness is encoded by real sublevel sets. Convexity uses the real epigraph."
+          }
+        },
+        {
+          "label": "Use a single finite point",
+          "pages": "printed 69 / PDF 81",
+          "pdf_page": 81,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=81",
+          "math": "f^*(u)>-\\infty",
+          "fallback": "A proper input has a conjugate strictly above minus infinity at every vector.",
+          "plain": "A proper input has a conjugate strictly above minus infinity at every vector.",
+          "relationship": "Evaluate the supremum at the finite point supplied by properness.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Pair vectors in the same real inner product space. The function may take either infinity. Proper means that it never takes minus infinity and takes a real value somewhere.",
+            "assumptions": "Proper input.",
+            "parameters": "Any vector u.",
+            "guarantee": "A proper input has a conjugate strictly above minus infinity at every vector.",
+            "evaluation": "Prove closedness of every real sublevel set and convexity of the real epigraph. Compare properness in finite dimensions."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Proof step",
+            "boundary": "This leaves open the possibility of positive infinity."
+          }
+        },
+        {
+          "label": "A value of minus infinity",
+          "pages": "printed 69 / PDF 81",
+          "pdf_page": 81,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=81",
+          "math": "f(x)=-\\infty\\Rightarrow f^*\\equiv+\\infty",
+          "fallback": "One value of minus infinity forces the conjugate to be everywhere positive infinity.",
+          "plain": "One value of minus infinity forces the conjugate to be everywhere positive infinity.",
+          "relationship": "The same point makes every objective infinite.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Pair vectors in the same real inner product space. The function may take either infinity. Proper means that it never takes minus infinity and takes a real value somewhere.",
+            "assumptions": "One value of f equals minus infinity.",
+            "parameters": "The point x is fixed before choosing u.",
+            "guarantee": "One value of minus infinity forces the conjugate to be everywhere positive infinity.",
+            "evaluation": "Prove closedness of every real sublevel set and convexity of the real epigraph. Compare properness in finite dimensions."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Proof step",
+            "boundary": "No assumption on the other values is needed."
+          }
+        },
+        {
+          "label": "An empty effective domain",
+          "pages": "printed 69 / PDF 81",
+          "pdf_page": 81,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=81",
+          "math": "f\\equiv+\\infty\\Rightarrow f^*\\equiv-\\infty",
+          "fallback": "An input constantly equal to positive infinity gives the constant negative infinity conjugate.",
+          "plain": "An input constantly equal to positive infinity gives the constant negative infinity conjugate.",
+          "relationship": "Every term of the supremum equals minus infinity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Pair vectors in the same real inner product space. The function may take either infinity. Proper means that it never takes minus infinity and takes a real value somewhere.",
+            "assumptions": "Constant positive infinity.",
+            "parameters": "Every vector u.",
+            "guarantee": "An input constantly equal to positive infinity gives the constant negative infinity conjugate.",
+            "evaluation": "Prove closedness of every real sublevel set and convexity of the real epigraph. Compare properness in finite dimensions."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Proof step",
+            "boundary": "The empty domain matters for the converse direction."
+          }
+        },
+        {
+          "label": "Compare properness in both directions",
+          "pages": "printed 69 / PDF 81",
+          "pdf_page": 81,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=81",
+          "math": "f^*\\ \\text{proper}\\iff f\\ \\text{proper}",
+          "fallback": "For convex f in finite dimension, f and its conjugate are proper together.",
+          "plain": "For convex f in finite dimension, f and its conjugate are proper together.",
+          "relationship": "A global affine minorant and one finite point prove the forward construction. The two improper cases prove the converse.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Pair vectors in the same real inner product space. The function may take either infinity. Proper means that it never takes minus infinity and takes a real value somewhere.",
+            "assumptions": "The input is convex in the extended-real sense.",
+            "parameters": "Finite-dimensional real inner product space.",
+            "guarantee": "For convex f in finite dimension, f and its conjugate are proper together.",
+            "evaluation": "Prove closedness of every real sublevel set and convexity of the real epigraph. Compare properness in finite dimensions."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The input need not be closed."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "An open half line",
+        "intro": "Set f to zero on the positive real numbers and to positive infinity elsewhere. Its effective domain is open.",
+        "steps": [
+          {
+            "title": "Test a positive slope",
+            "detail": "Taking x arbitrarily large makes the objective unbounded.",
+            "math": "f^*(1)=+\\infty",
+            "fallback": "All positive slopes behave the same way."
+          },
+          {
+            "title": "Test a negative slope",
+            "detail": "For u equal to minus one the values approach zero as x decreases to zero.",
+            "math": "\\sup_{x>0}(-x)=0",
+            "fallback": "The point zero is excluded from the input domain."
+          },
+          {
+            "title": "Include zero slope",
+            "detail": "At u equal to zero every positive point attains the supremum.",
+            "math": "\\operatorname{dom} f^*=(-\\infty,0]",
+            "fallback": "The conjugate is proper and closed."
+          }
+        ],
+        "takeaway": "A closed input is unnecessary for a proper conjugate. The supporting affine function need not touch the input.",
+        "boundary": "The test checks the structural conclusions for the open half line. The explicit calculation explains them."
+      },
+      "proof_bridge": {
+        "title": "Separate the finite and infinite cases",
+        "summary": "The closedness argument uses a closed constraint for each x. The convexity argument combines two inequalities at the same x.",
+        "steps": [
+          {
+            "title": "Bound from below",
+            "detail": "At a point with finite value the objective is real for every u.",
+            "math": "f^*(u)\\ge\\langle u,x_0\\rangle-f(x_0)",
+            "fallback": "This rules out minus infinity."
+          },
+          {
+            "title": "Bound at one slope",
+            "detail": "An affine minorant of a proper convex function has a vector slope in finite dimension.",
+            "math": "f^*(u)\\le -b",
+            "fallback": "The minorant comes from the existing separation result."
+          },
+          {
+            "title": "Reverse the implication",
+            "detail": "A value of minus infinity would force the whole conjugate to equal plus infinity. An everywhere infinite input has the opposite effect.",
+            "math": "f\\equiv+\\infty\\Rightarrow f^*\\equiv-\\infty",
+            "fallback": "Either case excludes a proper conjugate."
+          }
+        ],
+        "boundary": "The pairing always uses vectors from the same space. Only the equivalence of properness uses finite dimension."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Convexity and proper functions",
+          "pages": "printed p. 10 / PDF p. 22",
+          "pdf_page": 22,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=22"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Definition 6.12",
+          "pages": "printed p. 68 / PDF p. 80",
+          "pdf_page": 80,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=80"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Subgradients and conjugacy",
+          "pages": "printed p. 70 / PDF p. 82",
+          "pdf_page": 82,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=82"
+        }
+      ]
+    },
+    {
+      "slug": "online-fenchel-recovery",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem 6.13, final recovery clause under Definition 2.3",
+        "pages": "printed p. 69 / PDF p. 81",
+        "pdf_page": 81,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=81"
+      },
+      "notation": [
+        {
+          "term": "f**",
+          "meaning": "The conjugate of the conjugate."
+        },
+        {
+          "term": "w",
+          "meaning": "The function equal to minus infinity at zero and plus infinity elsewhere."
+        },
+        {
+          "term": "epi w",
+          "meaning": "Pairs of a point and a real upper bound for its value."
+        }
+      ],
+      "algorithm": {
+        "title": "Split by the values of f",
+        "kind": "Exact recovery",
+        "steps": [
+          {
+            "title": "Find a real point",
+            "detail": "If there is one and f never reaches minus infinity, use proper closed convex recovery.",
+            "math": "f^{**}=f",
+            "fallback": "The existing separation proof also treats points outside the domain."
+          },
+          {
+            "title": "Check the empty domain",
+            "detail": "If every value is positive infinity, conjugation exchanges the two infinite constants.",
+            "math": "(+\\infty)^*=-\\infty",
+            "fallback": "Taking the conjugate twice returns the starting constant."
+          },
+          {
+            "title": "Check a negative infinite value",
+            "detail": "A single such point makes the first conjugate everywhere positive infinity.",
+            "math": "f^{**}\\equiv-\\infty",
+            "fallback": "Recovery then forces the input to be constant."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.exact_recovery",
+        "BanditRL.OnlineConvex.failed_recovery"
+      ],
+      "source_theorems": [
+        {
+          "label": "Classify all recovery cases",
+          "pages": "printed 69 / PDF 81",
+          "pdf_page": 81,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=81",
+          "math": "f^{**}=f",
+          "fallback": "Recovery holds exactly for proper functions and the two infinite constants among closed convex inputs.",
+          "plain": "Recovery holds exactly for proper functions and the two infinite constants among closed convex inputs.",
+          "relationship": "Combine the proper theorem with the effect of conjugation on each infinity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take a closed convex extended-real function on a finite-dimensional real inner product space. Proper functions never take minus infinity and have at least one real value.",
+            "assumptions": "Closed and convex, with both infinities permitted.",
+            "parameters": "Finite-dimensional real inner product space.",
+            "guarantee": "Recovery holds exactly for proper functions and the two infinite constants among closed convex inputs.",
+            "evaluation": "Compare the full functions, including values outside the effective domain."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Corrected criterion",
+            "boundary": "This is a corrected criterion for the last sentence of Theorem 6.13."
+          }
+        },
+        {
+          "label": "Check a closed convex counterexample",
+          "pages": "printed 69 / PDF 81",
+          "pdf_page": 81,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=81",
+          "math": "w^{**}(1)=-\\infty<+\\infty=w(1)",
+          "fallback": "The function w is closed and convex but improper. Its first conjugate is identically positive infinity and recovery fails at one.",
+          "plain": "The function w is closed and convex but improper. Its first conjugate is identically positive infinity and recovery fails at one.",
+          "relationship": "Real sublevels are singletons. Evaluating the first supremum at zero settles every slope.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take a closed convex extended-real function on a finite-dimensional real inner product space. Proper functions never take minus infinity and have at least one real value.",
+            "assumptions": "The specified scalar w on the entire real line.",
+            "parameters": "Evaluate its second conjugate at one.",
+            "guarantee": "The function w is closed and convex but improper. Its first conjugate is identically positive infinity and recovery fails at one.",
+            "evaluation": "Compare the full functions, including values outside the effective domain."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Counterexample",
+            "boundary": "A counterexample to the unrestricted recovery sentence in this edition."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A vertical line as an epigraph",
+        "intro": "On the real line assign w the value minus infinity at zero and plus infinity elsewhere.",
+        "steps": [
+          {
+            "title": "Check closedness",
+            "detail": "For any real level the sublevel set consists of exactly one point.",
+            "math": "\\{x:w(x)\\le r\\}=\\{0\\}",
+            "fallback": "Every real sublevel is closed."
+          },
+          {
+            "title": "Check convexity",
+            "detail": "All real heights are allowed at zero and nowhere else.",
+            "math": "\\operatorname{epi}w=\\{0\\}\\times\\mathbb R",
+            "fallback": "The vertical line is convex."
+          },
+          {
+            "title": "Evaluate at one",
+            "detail": "The first conjugate is everywhere positive infinity.",
+            "math": "w^{**}(1)=-\\infty\\ne w(1)",
+            "fallback": "The original value at one is positive infinity."
+          }
+        ],
+        "takeaway": "A real epigraph can be closed and convex even though its function takes both infinities. The double conjugate loses every value away from zero in this example.",
+        "boundary": "Both properness and the two constant cases must be accounted for in an exact criterion."
+      },
+      "proof_bridge": {
+        "title": "Locate the lost information",
+        "summary": "The two exceptional constants are exchanged by conjugation, whereas a function with mixed infinite values becomes constant after one step.",
+        "steps": [
+          {
+            "title": "Use the proper theorem",
+            "detail": "Apply separation on the proper branch.",
+            "math": "f^{**}(x)=f(x)",
+            "fallback": "No differentiability is needed."
+          },
+          {
+            "title": "Exhaust the remaining cases",
+            "detail": "Without a minus infinity value, failure of properness excludes every real value.",
+            "math": "f\\equiv+\\infty",
+            "fallback": "Otherwise a minus infinity point fixes the entire conjugate."
+          },
+          {
+            "title": "Test necessity",
+            "detail": "In the latter case compare f to the constant negative infinity function.",
+            "math": "f^{**}=f\\Rightarrow f\\equiv-\\infty",
+            "fallback": "This last implication assumes that a minus infinity point exists."
+          }
+        ],
+        "boundary": "The first claims of Theorem 6.13 about shape and properness remain valid. Only the unrestricted recovery sentence fails under these definitions."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Extended-real convexity",
+          "pages": "printed p. 10 / PDF p. 22",
+          "pdf_page": 22,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=22"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Definition 6.12",
+          "pages": "printed p. 68 / PDF p. 80",
+          "pdf_page": 80,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=80"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Supporting affine functions",
+          "pages": "printed p. 70 / PDF p. 82",
+          "pdf_page": 82,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=82"
+        }
+      ]
+    },
+    {
+      "slug": "online-fenchel-contact",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Fenchel–Young inequality and Theorem 6.14",
+        "pages": "printed p. 69 / PDF p. 81",
+        "pdf_page": 81,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=81"
+      },
+      "notation": [
+        {
+          "term": "∂f(x)",
+          "meaning": "Vectors u giving a global affine lower bound through x."
+        },
+        {
+          "term": "h(y)",
+          "meaning": "The pairing of u with y minus f(y)."
+        },
+        {
+          "term": "f*(u)",
+          "meaning": "The supremum of h over the whole space."
+        }
+      ],
+      "algorithm": {
+        "title": "Test one proposed pair",
+        "kind": "Supports and maximizers",
+        "steps": [
+          {
+            "title": "Take one term",
+            "detail": "The supremum dominates the objective at x.",
+            "math": "h(x)\\le f^*(u)",
+            "fallback": "Properness permits the extended-real rearrangement."
+          },
+          {
+            "title": "Look for equality",
+            "detail": "At a finite point, rearrange the condition that x is a maximizer.",
+            "math": "f(y)\\ge f(x)+\\langle u,y-x\\rangle",
+            "fallback": "This must hold for every y."
+          },
+          {
+            "title": "Reverse the pair",
+            "detail": "For a closed convex input in finite dimension, use recovery and the same equality for the conjugate.",
+            "math": "x\\in\\partial f^*(u)",
+            "fallback": "This step needs the extra hypotheses."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.fenchel_contact",
+        "BanditRL.OnlineConvex.fenchel_exchange"
+      ],
+      "source_theorems": [
+        {
+          "label": "Equality, support and attainment",
+          "pages": "printed 69 / PDF 81",
+          "pdf_page": 81,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=81",
+          "math": "\\langle u,x\\rangle\\le f(x)+f^*(u)",
+          "fallback": "Equality holds exactly when u supports f at x, equivalently when x maximizes the objective at u.",
+          "plain": "Equality holds exactly when u supports f at x, equivalently when x maximizes the objective at u.",
+          "relationship": "Compare the objective with its supremum and turn a finite upper bound into a global affine lower bound.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Use a proper extended-real function f and two vectors x and u in one real inner product space. The support inequality is global.",
+            "assumptions": "Proper f, with no convexity or closedness hypothesis.",
+            "parameters": "Any x and u in the same real inner product space.",
+            "guarantee": "Equality holds exactly when u supports f at x, equivalently when x maximizes the objective at u.",
+            "evaluation": "Test whether the objective at x dominates its value at every y. An attaining point need not exist for every slope."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "At an excluded point none of the three conditions holds. The inequality still holds."
+          }
+        },
+        {
+          "label": "Exchange a point and a slope",
+          "pages": "printed 69 / PDF 81",
+          "pdf_page": 81,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=81",
+          "math": "u\\in\\partial f(x)\\iff x\\in\\partial f^*(u)",
+          "fallback": "A slope supporting f at x has x as a subgradient of its conjugate, and conversely.",
+          "plain": "A slope supporting f at x has x as a subgradient of its conjugate, and conversely.",
+          "relationship": "Apply the equality condition twice using properness of the conjugate and recovery.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Use a proper extended-real function f and two vectors x and u in one real inner product space. The support inequality is global.",
+            "assumptions": "Proper closed convex function.",
+            "parameters": "Finite-dimensional real inner product space and any pair x and u.",
+            "guarantee": "A slope supporting f at x has x as a subgradient of its conjugate, and conversely.",
+            "evaluation": "Test whether the objective at x dominates its value at every y. An attaining point need not exist for every slope."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The statement concerns membership and allows set-valued subgradients."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Every slope supports a singleton",
+        "intro": "Let f be zero at the origin and positive infinity elsewhere. The only finite point is zero.",
+        "steps": [
+          {
+            "title": "Choose any slope",
+            "detail": "Every affine function through the origin lies below f.",
+            "math": "\\partial f(0)=\\mathbb R",
+            "fallback": "At every other point f is positive infinity."
+          },
+          {
+            "title": "Take the supremum",
+            "detail": "Only the origin contributes a finite term, equal to zero.",
+            "math": "f^*(u)=0",
+            "fallback": "The conjugate is constant."
+          },
+          {
+            "title": "Reverse the relation",
+            "detail": "The zero vector supports this constant function at each slope.",
+            "math": "0\\in\\partial f^*(u)",
+            "fallback": "At x equal to one the original support and equality conditions both fail."
+          }
+        ],
+        "takeaway": "A fixed point can admit many slopes. The exchange theorem reverses membership in two sets.",
+        "boundary": "The singleton example is closed and convex. The first three conditions hold for every proper input."
+      },
+      "proof_bridge": {
+        "title": "Control the infinite values before subtracting",
+        "summary": "A finite witness for f rules out negative infinity in the conjugate. This justifies moving terms in the inequality.",
+        "steps": [
+          {
+            "title": "Start with an inequality",
+            "detail": "Use x as a candidate even when it lies outside the effective domain.",
+            "math": "\\langle u,x\\rangle\\le f(x)+f^*(u)",
+            "fallback": "Equality forces both values to be finite."
+          },
+          {
+            "title": "Check attainment",
+            "detail": "A maximum at x also bounds the supremum from above.",
+            "math": "f^*(u)\\le h(x)",
+            "fallback": "For a finite point the affine bound criterion gives the support inequality."
+          },
+          {
+            "title": "Use recovery once",
+            "detail": "Write the equality again with the conjugate in place of f.",
+            "math": "f^*(u)+f^{**}(x)=\\langle x,u\\rangle",
+            "fallback": "Replace the double conjugate by the original function."
+          }
+        ],
+        "boundary": "The first equivalences use neither closedness nor convexity. The last equivalence uses finite-dimensional proper closed convex recovery."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Subgradients",
+          "pages": "printed p. 16 / PDF p. 28",
+          "pdf_page": 28,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=28"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Definition 6.12",
+          "pages": "printed p. 68 / PDF p. 80",
+          "pdf_page": 80,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=80"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Affine supports and the domain",
+          "pages": "printed p. 70 / PDF p. 82",
+          "pdf_page": 82,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=82"
+        }
+      ]
+    },
+    {
+      "slug": "online-fenchel-domain",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Corollary 6.15 and Example 6.16",
+        "pages": "printed p. 70 / PDF p. 82",
+        "pdf_page": 82,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=82"
+      },
+      "notation": [
+        {
+          "term": "u",
+          "meaning": "A candidate slope."
+        },
+        {
+          "term": "x",
+          "meaning": "A point of the original domain."
+        },
+        {
+          "term": "dom f*",
+          "meaning": "Slopes with conjugate below positive infinity."
+        }
+      ],
+      "algorithm": {
+        "title": "Separate slopes by sign",
+        "kind": "The missing slope",
+        "steps": [
+          {
+            "title": "Positive slope",
+            "detail": "The point log u gives the unique maximum.",
+            "math": "f^*(u)=u\\log u-u",
+            "fallback": "Compare every other point with the strict exponential tangent bound."
+          },
+          {
+            "title": "Zero slope",
+            "detail": "Moving left makes the objective approach zero from below.",
+            "math": "f^*(0)=0",
+            "fallback": "Every finite x gives a strictly negative objective."
+          },
+          {
+            "title": "Negative slope",
+            "detail": "Send x toward minus infinity. The linear term grows and the exponential stays bounded.",
+            "math": "f^*(u)=+\\infty",
+            "fallback": "One can exceed any proposed real upper bound."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.fenchel_domain",
+        "BanditRL.OnlineConvex.exp_strict_peak",
+        "BanditRL.OnlineConvex.exp_conjugate"
+      ],
+      "source_theorems": [
+        {
+          "label": "Put every supporting slope in the domain",
+          "pages": "printed 70 / PDF 82",
+          "pdf_page": 82,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=82",
+          "math": "\\bigcup_x\\partial f(x)\\subseteq\\operatorname{dom} f^*",
+          "fallback": "Every subgradient lies in the effective domain of the conjugate.",
+          "plain": "Every subgradient lies in the effective domain of the conjugate.",
+          "relationship": "At a supporting point the sum is finite and the original value cannot be minus infinity.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A proper function may take positive infinity. The scalar example uses the ordinary exponential on the whole real line.",
+            "assumptions": "Proper f.",
+            "parameters": "Any pair of vectors in a real inner product space.",
+            "guarantee": "Every subgradient lies in the effective domain of the conjugate.",
+            "evaluation": "Compare the union of all subgradients with the effective domain of the conjugate."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Convexity and closedness are unnecessary for this direction."
+          }
+        },
+        {
+          "label": "Compare a competing point",
+          "pages": "printed 70 / PDF 82",
+          "pdf_page": 82,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=82",
+          "math": "xu-e^x<u\\log u-u",
+          "fallback": "At every point other than log u the objective for positive u is strictly smaller.",
+          "plain": "At every point other than log u the objective for positive u is strictly smaller.",
+          "relationship": "Translate the strict exponential tangent inequality by log u.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A proper function may take positive infinity. The scalar example uses the ordinary exponential on the whole real line.",
+            "assumptions": "Positive slope and a point distinct from log u.",
+            "parameters": "Real scalars x and u.",
+            "guarantee": "At every point other than log u the objective for positive u is strictly smaller.",
+            "evaluation": "Compare the union of all subgradients with the effective domain of the conjugate."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Proof step",
+            "boundary": "Positivity of u justifies division."
+          }
+        },
+        {
+          "label": "Find the three branches and the missing slope",
+          "pages": "printed 70 / PDF 82",
+          "pdf_page": 82,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=82",
+          "math": "\\operatorname{dom}\\exp^*=[0,\\infty)",
+          "fallback": "For positive u the value is u log u minus u with unique maximizer log u. At zero it is zero. At negative u it is positive infinity. Zero is neither a derivative nor a subgradient anywhere, so inclusion is strict.",
+          "plain": "For positive u the value is u log u minus u with unique maximizer log u. At zero it is zero. At negative u it is positive infinity. Zero is neither a derivative nor a subgradient anywhere, so inclusion is strict.",
+          "relationship": "Use the strict peak for positive u. At zero approximate the supremum from below. For negative u exceed each proposed bound.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A proper function may take positive infinity. The scalar example uses the ordinary exponential on the whole real line.",
+            "assumptions": "The exponential on the full real line.",
+            "parameters": "All real slopes u.",
+            "guarantee": "For positive u the value is u log u minus u with unique maximizer log u. At zero it is zero. At negative u it is positive infinity. Zero is neither a derivative nor a subgradient anywhere, so inclusion is strict.",
+            "evaluation": "Compare the union of all subgradients with the effective domain of the conjugate."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "At zero finiteness does not imply attainment."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Approach the value at slope zero",
+        "intro": "Ask for a point with objective within a positive tolerance ε of zero. Set the slope to zero throughout.",
+        "steps": [
+          {
+            "title": "Choose a point",
+            "detail": "Take the logarithm of half the tolerance.",
+            "math": "x=\\log(\\varepsilon/2)",
+            "fallback": "The logarithm is defined since ε is positive."
+          },
+          {
+            "title": "Check the value",
+            "detail": "Substitute the point into the objective.",
+            "math": "-e^x=-\\varepsilon/2",
+            "fallback": "This exceeds minus ε."
+          },
+          {
+            "title": "Check for equality",
+            "detail": "Every real point gives a strictly positive exponential.",
+            "math": "-e^x<0",
+            "fallback": "No real x attains zero."
+          }
+        ],
+        "takeaway": "Zero belongs to the conjugate domain but is missing from the union of subgradients.",
+        "boundary": "The derivative is positive at every finite point. The support argument also proves the claim directly from the definition."
+      },
+      "proof_bridge": {
+        "title": "Use equality to rule out a missing maximizer",
+        "summary": "At a subgradient, the original and conjugate values sum to the finite pairing. Neither value can be minus infinity.",
+        "steps": [
+          {
+            "title": "Obtain finiteness",
+            "detail": "Insert a subgradient into the equality case of Fenchel–Young.",
+            "math": "u\\in\\partial f(x)\\Rightarrow f^*(u)<+\\infty",
+            "fallback": "The argument uses properness."
+          },
+          {
+            "title": "Prove uniqueness for positive slopes",
+            "detail": "Apply the strict tangent bound at the displacement from log u.",
+            "math": "e^t>1+t\\quad(t\\ne0)",
+            "fallback": "The candidate log u attains the exact upper bound."
+          },
+          {
+            "title": "Exclude slope zero",
+            "detail": "A supporting line with zero slope would have to attain the zero supremum.",
+            "math": "0\\notin\\partial\\exp(x)",
+            "fallback": "This fails at every finite point."
+          }
+        ],
+        "boundary": "Strict inclusion is witnessed by the exponential. Other functions can have equality of the two sets."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Subgradients",
+          "pages": "printed p. 16 / PDF p. 28",
+          "pdf_page": 28,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=28"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Theorem 6.14",
+          "pages": "printed p. 69 / PDF p. 81",
+          "pdf_page": 81,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=81"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Further conjugate examples",
+          "pages": "printed p. 71 / PDF p. 83",
+          "pdf_page": 83,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=83"
+        }
+      ]
+    },
+    {
+      "slug": "online-fenchel-losses",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Examples 6.17 and 6.18, linear functions and hinge losses",
+        "pages": "printed p. 71 / PDF p. 83",
+        "pdf_page": 83,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=83"
+      },
+      "notation": [
+        {
+          "term": "z",
+          "meaning": "The fixed vector defining the margin."
+        },
+        {
+          "term": "u",
+          "meaning": "The vector at which the conjugate is evaluated."
+        },
+        {
+          "term": "a",
+          "meaning": "The scalar in u equal to a times z."
+        },
+        {
+          "term": "t",
+          "meaning": "The margin of x against z."
+        }
+      ],
+      "algorithm": {
+        "title": "Identify the possible finite slopes",
+        "kind": "Linear and hinge losses",
+        "steps": [
+          {
+            "title": "Test the linear function",
+            "detail": "If u differs from z, the ray in the direction of their difference has positive growth.",
+            "math": "\\langle u-z,u-z\\rangle>0",
+            "fallback": "At u equal to z the objective is identically zero."
+          },
+          {
+            "title": "Remove an orthogonal component",
+            "detail": "Move along the component of u perpendicular to z. The margin stays fixed.",
+            "math": "u=az+v,\\quad v\\perp z",
+            "fallback": "Any nonzero v makes the supremum infinite."
+          },
+          {
+            "title": "Check the remaining line",
+            "detail": "Require bounded growth along both z and its negative.",
+            "math": "-1\\le a\\le0",
+            "fallback": "These are precisely the slopes that remain."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.bounded_slope",
+        "BanditRL.OnlineConvex.linear_conjugate",
+        "BanditRL.OnlineConvex.hinge_conjugate"
+      ],
+      "source_theorems": [
+        {
+          "label": "Read a slope from its ray bound",
+          "pages": "printed 70 / PDF 82",
+          "pdf_page": 82,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=82",
+          "math": "\\langle u,tv\\rangle\\le tk+r",
+          "fallback": "If the displayed inequality holds for every nonnegative t, then the pairing of u and v is at most k.",
+          "plain": "If the displayed inequality holds for every nonnegative t, then the pairing of u and v is at most k.",
+          "relationship": "For a positive slope gap choose t large enough to exceed the additive constant.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Pair real vectors in a common inner product space. The linear function has slope z. The hinge is the positive part of one minus the margin, with z nonzero.",
+            "assumptions": "The ray inequality for every nonnegative t.",
+            "parameters": "Vectors u and v and finite scalars k and r.",
+            "guarantee": "If the displayed inequality holds for every nonnegative t, then the pairing of u and v is at most k.",
+            "evaluation": "Determine the extended-real value for every vector u, including both endpoints and vectors outside the line through z."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Proof step",
+            "boundary": "The additive constant need not be positive."
+          }
+        },
+        {
+          "label": "Conjugate of a linear function",
+          "pages": "printed 70 / PDF 82",
+          "pdf_page": 82,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=82",
+          "math": "f^*(z)=0",
+          "fallback": "For the linear function with slope z the conjugate is zero at z and positive infinity everywhere else.",
+          "plain": "For the linear function with slope z the conjugate is zero at z and positive infinity everywhere else.",
+          "relationship": "Apply the ray bound along u minus z.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Pair real vectors in a common inner product space. The linear function has slope z. The hinge is the positive part of one minus the margin, with z nonzero.",
+            "assumptions": "Linear function given by pairing with z.",
+            "parameters": "Any vectors z and u.",
+            "guarantee": "For the linear function with slope z the conjugate is zero at z and positive infinity everywhere else.",
+            "evaluation": "Determine the extended-real value for every vector u, including both endpoints and vectors outside the line through z."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The proof includes the extra case z equal to zero."
+          }
+        },
+        {
+          "label": "Conjugate of the hinge loss",
+          "pages": "printed 71 / PDF 83",
+          "pdf_page": 83,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=83",
+          "math": "f^*(az)=a\\quad(-1\\le a\\le0)",
+          "fallback": "The finite domain is the segment from minus z to zero. At u equal to a times z the value is a on that segment, attained at margin one. It is positive infinity elsewhere.",
+          "plain": "The finite domain is the segment from minus z to zero. At u equal to a times z the value is a on that segment, attained at margin one. It is positive infinity elsewhere.",
+          "relationship": "Rule out all other slopes by testing rays and obtain equality with a scaled copy of z.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Pair real vectors in a common inner product space. The linear function has slope z. The hinge is the positive part of one minus the margin, with z nonzero.",
+            "assumptions": "Nonzero z and the hinge loss with unit threshold.",
+            "parameters": "Every u in the same real inner product space.",
+            "guarantee": "The finite domain is the segment from minus z to zero. At u equal to a times z the value is a on that segment, attained at margin one. It is positive infinity elsewhere.",
+            "evaluation": "Determine the extended-real value for every vector u, including both endpoints and vectors outside the line through z."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The endpoints are included. There is no uniqueness claim."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A slope halfway along the segment",
+        "intro": "Take z equal to one on the real line and u equal to minus one half. The margin t is the input x.",
+        "steps": [
+          {
+            "title": "Below the hinge",
+            "detail": "For t at most one the objective increases with t.",
+            "math": "-t/2-(1-t)=t/2-1",
+            "fallback": "The largest value on this side occurs at one."
+          },
+          {
+            "title": "Above the hinge",
+            "detail": "For t at least one the loss vanishes.",
+            "math": "-t/2\\le-1/2",
+            "fallback": "The largest value on this side also occurs at one."
+          },
+          {
+            "title": "At the hinge",
+            "detail": "The two expressions agree when the margin is one.",
+            "math": "f^*(-1/2)=-1/2",
+            "fallback": "The negative sign comes from the slope."
+          }
+        ],
+        "takeaway": "At either endpoint the maximizing set can be larger. Margin one always works.",
+        "boundary": "The two-dimensional test takes perpendicular coordinate vectors and checks that the conjugate is infinite."
+      },
+      "proof_bridge": {
+        "title": "Match an upper bound with an attained value",
+        "summary": "A finite bound on the conjugate controls every scaled input. On long rays an excess slope would exceed any fixed additive constant.",
+        "steps": [
+          {
+            "title": "Eliminate the constant",
+            "detail": "Compare the growth of the pairing and the loss along a direction v.",
+            "math": "\\langle u,v\\rangle\\le\\max(-\\langle z,v\\rangle,0)",
+            "fallback": "Use both signs and the orthogonal residual to force membership in the segment."
+          },
+          {
+            "title": "Check the two pieces",
+            "detail": "For a between minus one and zero, bound the objective on both sides of margin one.",
+            "math": "at-\\max(1-t,0)\\le a",
+            "fallback": "The sign conditions give the two inequalities."
+          },
+          {
+            "title": "Attain the bound",
+            "detail": "Divide the nonzero margin vector by its squared length.",
+            "math": "x=z/\\langle z,z\\rangle",
+            "fallback": "This x has margin one and gives value a."
+          }
+        ],
+        "boundary": "The linear calculation includes z equal to zero as an extension. The hinge calculation retains the nonzero hypothesis in the book."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Definition 6.12",
+          "pages": "printed p. 68 / PDF p. 80",
+          "pdf_page": 80,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=80"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Example 6.17",
+          "pages": "printed p. 70 / PDF p. 82",
+          "pdf_page": 82,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=82"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Theorem 6.14",
+          "pages": "printed p. 69 / PDF p. 81",
+          "pdf_page": 81,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=81"
+        }
+      ]
     }
   ]
 }

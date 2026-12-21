@@ -1,0 +1,179 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-FENCHEL-LOSSES-20261221",
+  "route": "online-learning/chapter-6/fenchel-losses",
+  "frontier_cell": "online-fenchel-losses",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Examples 6.17 and 6.18, linear functions and hinge losses, printed p. 71 / PDF p. 83",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=83"
+  },
+  "target": "Compute both conjugates, prove the infinite branches, and exhibit a margin-one optimizer throughout the finite hinge segment.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineFenchelLosses.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineConvex.bounded_slope",
+    "BanditRL.OnlineConvex.linear_conjugate",
+    "BanditRL.OnlineConvex.hinge_conjugate"
+  ],
+  "source_assumptions": [
+    "Pair real vectors in a common inner product space. The linear function has slope z. The hinge is the positive part of one minus the margin, with z nonzero.",
+    "The ray inequality for every nonnegative t.",
+    "Linear function given by pairing with z.",
+    "Nonzero z and the hinge loss with unit threshold."
+  ],
+  "representation": [
+    "The pairing uses vectors of a single real inner product space. It need not exhaust the continuous dual in a general space. The properness equivalence, recovery and subgradient reciprocity retain finite dimension.",
+    "The linear calculation includes z equal to zero as an extension. The hinge calculation retains the nonzero hypothesis in the book."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Checked OnlineFenchel, OnlineSubgradientBasic, OnlineClosedProper and OnlineConvexMinorant, and the Mathlib inner product, extended-real and exponential APIs. A shared ray test derived from a real conjugate bound treats both the linear and hinge losses."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineConvex.fenchel_cap",
+      "BanditRL.OnlineConvex.fenchelConjugate"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineConvex.bounded_slope",
+      "BanditRL.OnlineConvex.linear_conjugate",
+      "BanditRL.OnlineConvex.hinge_conjugate"
+    ],
+    "known_consumers": [
+      "Tests.OnlineFenchelLossesCanary.zero_linear",
+      "Tests.OnlineFenchelLossesCanary.hinge_endpoints",
+      "Tests.OnlineFenchelLossesCanary.hinge_off_line",
+      "BanditRL.OnlineConvex.linear_conjugate",
+      "BanditRL.OnlineConvex.hinge_conjugate"
+    ],
+    "planned_consumers": [
+      "Reuse the bounded slope criterion in other piecewise linear loss calculations."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Derive the necessary slope inequalities in every direction and use the residual after projection. Obtain equality at a normalized margin-one vector."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-fenchel-losses",
+    "blind_decoder": "Independent neutral_n recovered both formulas including the nonzero hinge direction, the full segment, its endpoints, the attainable value a and the infinite branch. Packet SHA256 values 972289221432be456dca6b1e45200953a595ba9fcc09d791661e45fc70f1ab95",
+    "source_reviewer": "Independent lin_source accepted F11 against Examples 6.17 and 6.18, noting that the linear case also covers z equal to zero. Neither endpoint requires a unique optimizer.",
+    "remaining_semantic_delta": "The pairing uses vectors of a single real inner product space. It need not exhaust the continuous dual in a general space. The properness equivalence, recovery and subgradient reciprocity retain finite dimension. The linear calculation includes z equal to zero as an extension. The hinge calculation retains the nonzero hypothesis in the book."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "All steps use the same vector pairing and extended-real supremum. The results stay within the same optimization model.",
+    "focus_targets": [
+      "BanditRL.OnlineConvex.bounded_slope",
+      "BanditRL.OnlineConvex.linear_conjugate",
+      "BanditRL.OnlineConvex.hinge_conjugate"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Why the hinge conjugate is finite on a segment",
+    "banditrlwiki": "no-change-with-reason: these declarations stay in the shared OnlineConvex library and the book route. There is no new cross-model theorem.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "Example 6.17 extends to the zero linear coefficient. Example 6.18 keeps the nonzero hinge direction and makes no uniqueness claim.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineFenchelLosses",
+      "python -B -m unittest tools.test_book_registry",
+      "Zero linear coefficient. Hinge endpoints, slopes above and below the segment and two perpendicular coordinate vectors in the Euclidean plane."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineFenchelLosses.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-fenchel-losses:972289221432be456dca6b1e45200953a595ba9fcc09d791661e45fc70f1ab95"
+      ],
+      "expected_information_gain": "Compute both conjugates, prove the infinite branches, and exhibit a margin-one optimizer throughout the finite hinge segment.",
+      "shared_verified_context_digest": "972289221432be456dca6b1e45200953a595ba9fcc09d791661e45fc70f1ab95"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Compare the growth of the pairing and the loss along a direction v.",
+      "selection_reason": "Derive the necessary slope inequalities in every direction and use the residual after projection. Obtain equality at a normalized margin-one vector."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 3,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Examples 6.17 and 6.18, linear functions and hinge losses",
+        "Definition 6.12",
+        "Example 6.17",
+        "Theorem 6.14"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineConvex.bounded_slope",
+        "BanditRL.OnlineConvex.linear_conjugate",
+        "BanditRL.OnlineConvex.hinge_conjugate"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}
