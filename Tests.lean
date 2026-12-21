@@ -336,3 +336,6 @@ import Tests.LinUCBFailure
 import Tests.LinUCBRegion
 import Tests.LinUCBPotential
 import Tests.LinUCBRegret
+import Tests.AdaptedDesign
+import Tests.PredictableCrossing
+import Tests.PredictableSelfNormalized

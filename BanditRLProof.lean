@@ -949,3 +949,6 @@ import BanditRLProof.RL.LinUCBFailure
 import BanditRLProof.RL.LinUCBRegion
 import BanditRLProof.RL.LinUCBPotential
 import BanditRLProof.RL.LinUCBRegret
+import BanditRLProof.RL.AdaptedDesign
+import BanditRLProof.RL.PredictableCrossing
+import BanditRLProof.RL.PredictableSelfNormalized
