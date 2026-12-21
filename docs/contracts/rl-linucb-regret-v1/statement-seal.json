@@ -1,0 +1,49 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Proposition 5.8 and Lemma 5.10 in Sections 5.3–5.3.1, printed p. 69 / PDF p. 81",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=81"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A positive regularizer and an Algorithm 5 trajectory, with an attained best action for the true mean.",
+    "All linear means on the action set have absolute value at most one.",
+    "The squared-radius schedule is nondecreasing. The local comparison needs the floor of one and coverage at the selected time.",
+    "For the sum, positive dimension, a squared action norm bound, a global floor of one and confidence at every time strictly below T are required."
+  ],
+  "representation": [
+    "The path predicate maximizes at each natural time, with arbitrary tie choices. The comparator is supplied with membership and maximality. Compactness would ensure those choices exist.",
+    "The proof of the final comparison in Lemma 5.10 uses monotonicity inherited from Proposition 5.8. The local floor alone does not imply that comparison.",
+    "Only coverage through time T minus one is needed, although the right side uses the squared radius at index T. The arbitrary real B in the squared action constraint has absolute value as its norm bound.",
+    "Rewards can be arbitrary along a trajectory satisfying the deterministic premises. The cumulative quantity is a sum of squared mean gaps."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.LinUCB.transfer_clip": {
+      "header": "theorem transfer_clip (w p q : ℝ) (hw : 0 ≤ w) (hp : 1 ≤ p) (hpq : p ≤ q) :\n    min (2 * p * w) 2 = 2 * min (p * w) 1 ∧\n      2 * min (p * w) 1 ≤ 2 * q * min w 1",
+      "sha256": "e2ced451b3ab818517b599362c0c4c0952fb689c3ceed66303daae5bc3f1caaf"
+    },
+    "BanditRLProof.RL.LinUCB.clipped": {
+      "header": "theorem clipped :\n  ∀ {d : ℕ} (D : Set (Fin d → ℝ)) (l : ℝ) (b : ℕ → ℝ) (x : ℕ → Fin d → ℝ)\n    (r : ℕ → ℝ) (u a : Fin d → ℝ) (t T : ℕ), 0 < l → follows D l b x r →\n    (∀ y ∈ D, |u ⬝ᵥ y| ≤ 1) → a ∈ D → IsMaxOn (fun y => u ⬝ᵥ y) D a →\n    t < T → covered l b x r u t → 1 ≤ b t → Monotone b →\n    let w := widthAt l x t\n    let g := lossAt u a x t\n    0 ≤ g ∧ g ≤ min (2 * Real.sqrt (b t) * w) 2 ∧\n      min (2 * Real.sqrt (b t) * w) 2 = 2 * min (Real.sqrt (b t) * w) 1 ∧\n      2 * min (Real.sqrt (b t) * w) 1 ≤ 2 * Real.sqrt (b T) * min w 1",
+      "sha256": "a06996b8e3d61fee918173ddb9f01561d74a5502a9fb3b16ce2d82f09dc880dd"
+    },
+    "BanditRLProof.RL.LinUCB.square_clip": {
+      "header": "theorem square_clip (w z b : ℝ) (hw : 0 ≤ w) (hz : 0 ≤ z) (hb : 0 ≤ b)\n    (h : z ≤ 2 * Real.sqrt b * min w 1) :\n    z^2 ≤ 4 * b * min (w^2) 1",
+      "sha256": "466f6e62edf7a7c93d3816c789517edb012b4e07fbb87f1cfc70bc6d67658002"
+    },
+    "BanditRLProof.RL.LinUCB.total": {
+      "header": "theorem total :\n  ∀ {d : ℕ} (D : Set (Fin d → ℝ)) (l B : ℝ) (b : ℕ → ℝ) (x : ℕ → Fin d → ℝ)\n    (r : ℕ → ℝ) (u a : Fin d → ℝ) (T : ℕ), 0 < d → 0 < l →\n    follows D l b x r → (∀ y ∈ D, |u ⬝ᵥ y| ≤ 1) → (∀ y ∈ D, y ⬝ᵥ y ≤ B^2) →\n    a ∈ D → IsMaxOn (fun y => u ⬝ᵥ y) D a → Monotone b → (∀ t, 1 ≤ b t) →\n    (∀ t < T, covered l b x r u t) →\n    (∑ t ∈ Finset.range T, (lossAt u a x t)^2) ≤ 8 * b T * logCost d T l B",
+      "sha256": "ec4aeac6ad03f4a5d4d89a369d79aa7180cb7d0f439d2e4b689f7e5454f085c6"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/LinUCBRegret.lean": "ad1f6233d6f2fea9c1760136a61aea34bf4962ae036d2e1a62934b2da0a9a1eb"
+  },
+  "blind_packet_sha256": "8b3e382ae16f9ee7006b890c1217b5ae775f4b4dabe87426e5760b94c822516d",
+  "packet_digests": [
+    "8b3e382ae16f9ee7006b890c1217b5ae775f4b4dabe87426e5760b94c822516d"
+  ],
+  "reviewed_statement": "def covered {d : ℕ} (l : ℝ) (b : ℕ → ℝ) (x : ℕ → Fin d → ℝ) (r : ℕ → ℝ)\n    (u : Fin d → ℝ) (t : ℕ) : Prop :=\n  u ∈ region (regularizedPrefixFeatureGram l x t)\n    (finiteHorizonRidgeEstimate (Matrix.scalar (Fin d) l)\n      (fun i (_ : Unit) => x i) (fun i (_ : Unit) => r i) t ()) (b t)\n\ndef lossAt {d : ℕ} (u a : Fin d → ℝ) (x : ℕ → Fin d → ℝ) (t : ℕ) : ℝ :=\n  u ⬝ᵥ a - u ⬝ᵥ x t\n\ndef clippedTarget : Prop :=\n  ∀ {d : ℕ} (D : Set (Fin d → ℝ)) (l : ℝ) (b : ℕ → ℝ) (x : ℕ → Fin d → ℝ)\n    (r : ℕ → ℝ) (u a : Fin d → ℝ) (t T : ℕ), 0 < l → follows D l b x r →\n    (∀ y ∈ D, |u ⬝ᵥ y| ≤ 1) → a ∈ D → IsMaxOn (fun y => u ⬝ᵥ y) D a →\n    t < T → covered l b x r u t → 1 ≤ b t → Monotone b →\n    let w := widthAt l x t\n    let g := lossAt u a x t\n    0 ≤ g ∧ g ≤ min (2 * Real.sqrt (b t) * w) 2 ∧\n      min (2 * Real.sqrt (b t) * w) 2 = 2 * min (Real.sqrt (b t) * w) 1 ∧\n      2 * min (Real.sqrt (b t) * w) 1 ≤ 2 * Real.sqrt (b T) * min w 1\n\ndef totalTarget : Prop :=\n  ∀ {d : ℕ} (D : Set (Fin d → ℝ)) (l B : ℝ) (b : ℕ → ℝ) (x : ℕ → Fin d → ℝ)\n    (r : ℕ → ℝ) (u a : Fin d → ℝ) (T : ℕ), 0 < d → 0 < l →\n    follows D l b x r → (∀ y ∈ D, |u ⬝ᵥ y| ≤ 1) → (∀ y ∈ D, y ⬝ᵥ y ≤ B^2) →\n    a ∈ D → IsMaxOn (fun y => u ⬝ᵥ y) D a → Monotone b → (∀ t, 1 ≤ b t) →\n    (∀ t < T, covered l b x r u t) →\n    (∑ t ∈ Finset.range T, (lossAt u a x t)^2) ≤ 8 * b T * logCost d T l B",
+  "correspondence": "Pathwise conditional regret estimates. Coverage and the floor are hypotheses. This proof gives no statistical guarantee, no unconditional regret rate and no repair of Theorem 5.4."
+}

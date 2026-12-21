@@ -333,3 +333,6 @@ import Tests.RLIndexRegret
 import Tests.LinUCBRule
 import Tests.LinUCBScale
 import Tests.LinUCBFailure
+import Tests.LinUCBRegion
+import Tests.LinUCBPotential
+import Tests.LinUCBRegret

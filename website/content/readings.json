@@ -43497,6 +43497,635 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=82"
         }
       ]
+    },
+    {
+      "slug": "rl-linucb-region",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Equation (5.1), the support identity and Lemma 5.9",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+      },
+      "notation": [
+        {
+          "term": "m",
+          "meaning": "Center of the confidence set, given by the ridge estimate in the algorithm."
+        },
+        {
+          "term": "V",
+          "meaning": "Positive definite design matrix, written Σₜ in the draft."
+        },
+        {
+          "term": "b",
+          "meaning": "Squared radius, written βₜ in the draft."
+        },
+        {
+          "term": "w",
+          "meaning": "Square root of the inverse quadratic form in direction x."
+        }
+      ],
+      "algorithm": {
+        "title": "Maximize along a single direction",
+        "kind": "Support of the ellipsoid",
+        "steps": [
+          {
+            "title": "Solve a linear system",
+            "detail": "Apply the inverse design to the action. This direction pairs with any displacement to give its projection on x.",
+            "math": "v=V^{-1}x",
+            "fallback": "The geometry of the confidence set determines the direction."
+          },
+          {
+            "title": "Measure the width",
+            "detail": "Evaluate the quadratic form with the inverse design.",
+            "math": "w=\\sqrt{x^\\top v}",
+            "fallback": "The product of w and the radius gives the bonus."
+          },
+          {
+            "title": "Take the boundary point",
+            "detail": "For positive width, scale v to exhaust the squared-radius budget. For zero width the center attains the maximum.",
+            "math": "u_+=m+(\\sqrt b/w)v",
+            "fallback": "The displayed division is used only when w is positive."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.LinUCB.band",
+        "BanditRLProof.RL.LinUCB.attain"
+      ],
+      "source_theorems": [
+        {
+          "label": "Bound every projection",
+          "pages": "printed 70 / PDF 82",
+          "pdf_page": 82,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=82",
+          "math": "|(u-m)^\\top x|\\le\\sqrt b\\,w",
+          "fallback": "Every member of the confidence ellipsoid has projected error at most the radius times the inverse width.",
+          "plain": "Every member of the confidence ellipsoid has projected error at most the radius times the inverse width.",
+          "relationship": "Use the matrix Cauchy–Schwarz inequality and the bound defining membership.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Take a real positive definite matrix V, a center m and an action vector x. The confidence set contains the parameters u with squared distance from m in the V metric at most b.",
+            "assumptions": "V is positive definite and u belongs to the ellipsoid.",
+            "parameters": "Arbitrary finite dimension, center, action and squared radius.",
+            "guarantee": "Every member of the confidence ellipsoid has projected error at most the radius times the inverse width.",
+            "evaluation": "Maximize the linear reward of a fixed action over the closed confidence ellipsoid."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Source result",
+            "boundary": "The projection bound holds in any direction. For a negative squared radius the membership premise is impossible."
+          }
+        },
+        {
+          "label": "Attain the optimistic score",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\max_{u\\in E}u^\\top x=m^\\top x+\\sqrt b\\,w",
+          "fallback": "The optimistic score is the greatest reward in the image of the ellipsoid E under projection onto x.",
+          "plain": "The optimistic score is the greatest reward in the image of the ellipsoid E under projection onto x.",
+          "relationship": "At positive width take the scaled inverse direction. At zero width use the center.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Take a real positive definite matrix V, a center m and an action vector x. The confidence set contains the parameters u with squared distance from m in the V metric at most b.",
+            "assumptions": "V is positive definite and the squared radius is nonnegative.",
+            "parameters": "Any center and action, including the zero vector.",
+            "guarantee": "The optimistic score is the greatest reward in the image of the ellipsoid E under projection onto x.",
+            "evaluation": "Maximize the linear reward of a fixed action over the closed confidence ellipsoid."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Source result",
+            "boundary": "The statement proves membership of the maximum in the reward image as well as the upper bound."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "An ellipse with one short axis",
+        "intro": "Use the diagonal design with entries 4 and 1, center (1, 0) and squared radius one. Evaluate the action (1, 1).",
+        "steps": [
+          {
+            "title": "Find the inverse direction",
+            "detail": "The first coordinate costs four times as much energy as the second.",
+            "math": "v=(1/4,1),\\quad w=\\sqrt 5/2",
+            "fallback": "The fitted reward is one."
+          },
+          {
+            "title": "Spend the radius",
+            "detail": "The displacement has squared design length one. Its second coordinate is four times its first.",
+            "math": "u_+-m=\\frac{(1,4)}{2\\sqrt 5}",
+            "fallback": "The point lies on the ellipse."
+          },
+          {
+            "title": "Read off its reward",
+            "detail": "Sum the two coordinates. This reaches the fitted reward plus the entire bonus.",
+            "math": "u_+^\\top x=1+\\sqrt{5}/2",
+            "fallback": "No other point on or inside the ellipse has a larger projection."
+          }
+        ],
+        "takeaway": "The most favorable parameter can depend on the chosen action. A single parameter need not maximize every direction.",
+        "boundary": "At x equal to zero the score is zero everywhere. At squared radius zero the center already gives the fitted reward."
+      },
+      "proof_bridge": {
+        "title": "An upper bound with an attaining point",
+        "summary": "Apply Cauchy–Schwarz in the inner product defined by V, pairing the displacement with the inverse direction.",
+        "steps": [
+          {
+            "title": "Bound every projection",
+            "detail": "The displacement has design length at most the radius. The inverse direction has design length w.",
+            "math": "|(u-m)^\\top x|\\le\\sqrt b\\,w",
+            "fallback": "Membership already implies that the squared radius is nonnegative."
+          },
+          {
+            "title": "Check feasibility",
+            "detail": "For positive width the factor used to scale v cancels its design length.",
+            "math": "(u_+-m)^\\top V(u_+-m)=b",
+            "fallback": "At zero width choose the center directly."
+          },
+          {
+            "title": "Establish a maximum",
+            "detail": "The chosen point belongs to the ellipsoid and attains the common upper bound.",
+            "math": "\\max_u u^\\top x=m^\\top x+\\sqrt b\\,w",
+            "fallback": "The maximum ranges over the confidence ellipsoid."
+          }
+        ],
+        "boundary": "No compactness of the action set or uniqueness of a maximizing parameter is needed to evaluate a fixed action."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Algorithm 5 and the ridge estimate",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Ellipsoid width and the regret comparison",
+          "pages": "printed p. 70 / PDF p. 82",
+          "pdf_page": 82,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=82"
+        }
+      ]
+    },
+    {
+      "slug": "rl-linucb-potential",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section 5.3.1, Lemmas 5.11 and 5.12",
+        "pages": "printed p. 71 / PDF p. 83",
+        "pdf_page": 83,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=83"
+      },
+      "notation": [
+        {
+          "term": "Vₜ",
+          "meaning": "Regularized Gram matrix of the first t actions."
+        },
+        {
+          "term": "wₜ",
+          "meaning": "Width of action xₜ measured with the inverse of Vₜ."
+        },
+        {
+          "term": "G",
+          "meaning": "Sum of observed outer products through the prefix."
+        },
+        {
+          "term": "L",
+          "meaning": "Dimension d times the natural logarithm of one plus TB² divided by dλ."
+        }
+      ],
+      "algorithm": {
+        "title": "Track the design before adding each observation",
+        "kind": "Elliptical potential",
+        "steps": [
+          {
+            "title": "Measure",
+            "detail": "Compute the squared width using only earlier actions.",
+            "math": "w_t^2=x_t^\\top V_t^{-1}x_t",
+            "fallback": "The update at time t has yet to be added."
+          },
+          {
+            "title": "Update",
+            "detail": "Add the outer product of the current action. The determinant ratio depends only on the previous width.",
+            "math": "\\frac{\\det V_{t+1}}{\\det V_t}=1+w_t^2",
+            "fallback": "A wide direction increases the determinant rapidly."
+          },
+          {
+            "title": "Count large widths",
+            "detail": "A squared width of at least one already contributes a factor of at least two.",
+            "math": "\\min(w_t^2,1)\\le 2\\log(1+w_t^2)",
+            "fallback": "Summing the clipped widths now costs at most twice the logarithm of the determinant ratio."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.LinUCB.width_square",
+        "BanditRLProof.RL.LinUCB.growth",
+        "BanditRLProof.RL.LinUCB.normalize_det",
+        "BanditRLProof.RL.LinUCB.potential"
+      ],
+      "source_theorems": [
+        {
+          "label": "Square the inverse width",
+          "pages": "printed 70 / PDF 82",
+          "pdf_page": 82,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=82",
+          "math": "w_t^2=x_t^\\top V_t^{-1}x_t",
+          "fallback": "Squaring the width gives the inverse quadratic form of the current action.",
+          "plain": "Squaring the width gives the inverse quadratic form of the current action.",
+          "relationship": "Positive definiteness of the inverse justifies eliminating the square root.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Start from λ times the identity, with λ positive. Add one outer product per observation. The action sequence can be arbitrary. The trace estimate uses a squared Euclidean bound on the observed prefix.",
+            "assumptions": "Positive regularization.",
+            "parameters": "Every index and any action sequence.",
+            "guarantee": "Squaring the width gives the inverse quadratic form of the current action.",
+            "evaluation": "Compare the final and initial determinants, then bound the sum of squared widths each capped at one."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The width uses the prefix ending before the current action."
+          }
+        },
+        {
+          "label": "Multiply the growth factors",
+          "pages": "printed 70 / PDF 82",
+          "pdf_page": 82,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=82",
+          "math": "\\frac{\\det V_T}{\\det V_0}=\\prod_{t<T}(1+w_t^2)",
+          "fallback": "The final determinant is the initial determinant times the product of the successive growth factors.",
+          "plain": "The final determinant is the initial determinant times the product of the successive growth factors.",
+          "relationship": "Induct on the horizon and insert the rank-one determinant identity.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Start from λ times the identity, with λ positive. Add one outer product per observation. The action sequence can be arbitrary. The trace estimate uses a squared Euclidean bound on the observed prefix.",
+            "assumptions": "Positive regularization.",
+            "parameters": "Any dimension, time horizon and sequence of actions.",
+            "guarantee": "The final determinant is the initial determinant times the product of the successive growth factors.",
+            "evaluation": "Compare the final and initial determinants, then bound the sum of squared widths each capped at one."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Source result",
+            "boundary": "The formal statement multiplies by the initial determinant. It includes zero dimension and the empty prefix."
+          }
+        },
+        {
+          "label": "Remove the scale of the initial matrix",
+          "pages": "printed 71 / PDF 83",
+          "pdf_page": 83,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=83",
+          "math": "\\frac{\\det V_T}{\\det V_0}=\\det(I+\\lambda^{-1}G)",
+          "fallback": "The determinant ratio is the determinant of the identity plus the rescaled unregularized Gram matrix.",
+          "plain": "The determinant ratio is the determinant of the identity plus the rescaled unregularized Gram matrix.",
+          "relationship": "Factor λ out of the matrix. Its dth power cancels the initial determinant.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Start from λ times the identity, with λ positive. Add one outer product per observation. The action sequence can be arbitrary. The trace estimate uses a squared Euclidean bound on the observed prefix.",
+            "assumptions": "Positive regularization.",
+            "parameters": "Arbitrary finite prefix.",
+            "guarantee": "The determinant ratio is the determinant of the identity plus the rescaled unregularized Gram matrix.",
+            "evaluation": "Compare the final and initial determinants, then bound the sum of squared widths each capped at one."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "This equality holds before applying the logarithm."
+          }
+        },
+        {
+          "label": "Bound the clipped squared widths",
+          "pages": "printed 71 / PDF 83",
+          "pdf_page": 83,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=83",
+          "math": "\\sum_{t<T}\\min(w_t^2,1)\\le2L",
+          "fallback": "The normalized log determinant equals the log of the rescaled determinant and is at most L. The clipped sum is at most twice L.",
+          "plain": "The normalized log determinant equals the log of the rescaled determinant and is at most L. The clipped sum is at most twice L.",
+          "relationship": "Combine determinant normalization with the trace estimate and the existing clipped potential inequality.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Start from λ times the identity, with λ positive. Add one outer product per observation. The action sequence can be arbitrary. The trace estimate uses a squared Euclidean bound on the observed prefix.",
+            "assumptions": "Positive dimension and regularizer. Every prefix action has squared length at most B².",
+            "parameters": "Any horizon T, including zero. L equals d times log of one plus TB² divided by dλ.",
+            "guarantee": "The normalized log determinant equals the log of the rescaled determinant and is at most L. The clipped sum is at most twice L.",
+            "evaluation": "Compare the final and initial determinants, then bound the sum of squared widths each capped at one."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Source result",
+            "boundary": "Only the prefix is constrained. The squared bound allows negative B by using its absolute value."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two observations in the same direction",
+        "intro": "Set the regularizer to one in dimension two. Choose the first coordinate vector twice. Each vector has Euclidean length one.",
+        "steps": [
+          {
+            "title": "Start with the identity",
+            "detail": "The first direction has squared width one. The first diagonal entry grows from one to two.",
+            "math": "w_0^2=1,\\quad \\det V_1=2",
+            "fallback": "The other diagonal entry stays at one."
+          },
+          {
+            "title": "Repeat the observation",
+            "detail": "The inverse design now puts weight one half on that same direction.",
+            "math": "w_1^2=1/2,\\quad\\det V_2=3",
+            "fallback": "The product of the two growth factors is three."
+          },
+          {
+            "title": "Check the estimates",
+            "detail": "The clipped sum is one and a half. The exact log ratio is log three. The dimension bound is twice log two.",
+            "math": "3/2\\le2\\log 3\\le4\\log 2",
+            "fallback": "Repeated observations have diminishing width."
+          }
+        ],
+        "takeaway": "Choosing the second coordinate instead would give determinant four. Equal total squared length can produce different determinants.",
+        "boundary": "The empty product is one and the empty sum is zero. Positive dimension is required for division by d in the logarithmic bound."
+      },
+      "proof_bridge": {
+        "title": "From determinant growth to a sum",
+        "summary": "Write G for the unregularized prefix Gram matrix. The regularized matrix is λ times the identity plus G.",
+        "steps": [
+          {
+            "title": "Multiply the rank-one factors",
+            "detail": "Iterate the determinant update from time zero, then take logarithms.",
+            "math": "\\log\\frac{\\det V_T}{\\det V_0}=\\sum_{t<T}\\log(1+w_t^2)",
+            "fallback": "Every factor is positive."
+          },
+          {
+            "title": "Control the trace",
+            "detail": "The sum of the eigenvalues of G is at most the total squared length. Apply the arithmetic–geometric mean inequality after factoring out λ.",
+            "math": "L=d\\log(1+TB^2/(d\\lambda))",
+            "fallback": "The log ratio is at most L."
+          },
+          {
+            "title": "Clip each term",
+            "detail": "For a nonnegative scalar, twice the logarithm of one plus that scalar dominates its minimum with one.",
+            "math": "\\sum_{t<T}\\min(w_t^2,1)\\le2L",
+            "fallback": "The factor two survives the summation."
+          }
+        ],
+        "boundary": "The determinant identity holds without a size bound. The trace comparison uses the bound only for times strictly before T."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Regularized design in Algorithm 5",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Width and determinant growth",
+          "pages": "printed p. 70 / PDF p. 82",
+          "pdf_page": 82,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=82"
+        }
+      ]
+    },
+    {
+      "slug": "rl-linucb-regret",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Proposition 5.8 and Lemma 5.10 in Sections 5.3–5.3.1",
+        "pages": "printed p. 69 / PDF p. 81",
+        "pdf_page": 81,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=81"
+      },
+      "notation": [
+        {
+          "term": "gₜ",
+          "meaning": "Mean of a best action minus the mean of the selected action."
+        },
+        {
+          "term": "wₜ",
+          "meaning": "Width of the selected action in the inverse design before observing its reward."
+        },
+        {
+          "term": "βₜ",
+          "meaning": "Squared radius at time t. The score bonus uses its square root."
+        },
+        {
+          "term": "L",
+          "meaning": "Dimension times the logarithm of one plus TB² divided by dλ."
+        }
+      ],
+      "algorithm": {
+        "title": "Keep the two caps separate",
+        "kind": "Conditional squared regret",
+        "steps": [
+          {
+            "title": "Compare the scores",
+            "detail": "The best mean is at most its optimistic score. The selected action has at least that score and incurs at most two bonuses of error.",
+            "math": "0\\le g_t\\le2\\sqrt{\\beta_t}w_t",
+            "fallback": "The true coefficient must belong to the confidence set at time t."
+          },
+          {
+            "title": "Use bounded rewards",
+            "detail": "The mean gap cannot exceed two. Take the smaller upper bound.",
+            "math": "g_t\\le2\\min(\\sqrt{\\beta_t}w_t,1)",
+            "fallback": "This cap uses the unit bound on the absolute mean."
+          },
+          {
+            "title": "Use the radius assumptions",
+            "detail": "When the width exceeds one, the unit floor makes the new bound at least two. When the width is smaller, use the ordering of the radii.",
+            "math": "g_t\\le2\\sqrt{\\beta_T}\\min(w_t,1)",
+            "fallback": "The change to the terminal index requires a comparison between the two radii."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.LinUCB.transfer_clip",
+        "BanditRLProof.RL.LinUCB.clipped",
+        "BanditRLProof.RL.LinUCB.square_clip",
+        "BanditRLProof.RL.LinUCB.total"
+      ],
+      "source_theorems": [
+        {
+          "label": "Move the cap past a radius",
+          "pages": "printed 70 / PDF 82",
+          "pdf_page": 82,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=82",
+          "math": "2\\min(pw,1)\\le2q\\min(w,1)",
+          "fallback": "For nonnegative width and radii with one at most p at most q, the cap can be placed on the width after multiplying by q.",
+          "plain": "For nonnegative width and radii with one at most p at most q, the cap can be placed on the width after multiplying by q.",
+          "relationship": "Split at width one. Below one use the radius ordering. Above one use the unit floor.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A LinUCB trajectory maximizes the prescribed score over its action set at every time. The true linear mean lies between minus one and one. A fixed optimal action attains its largest value. The squared-radius schedule is nondecreasing.",
+            "assumptions": "Width is nonnegative and the two radii satisfy 1 ≤ p ≤ q.",
+            "parameters": "Any real width and ordered radii.",
+            "guarantee": "For nonnegative width and radii with one at most p at most q, the cap can be placed on the width after multiplying by q.",
+            "evaluation": "On each trajectory with confidence coverage before T, bound the sum of the squares of the individual pseudo-regret gaps. The right side uses the squared radius at T."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "Here p and q are the square roots of the corresponding squared radii."
+          }
+        },
+        {
+          "label": "Bound one selected gap",
+          "pages": "printed 70 / PDF 82",
+          "pdf_page": 82,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=82",
+          "math": "g_t\\le2\\sqrt{\\beta_T}\\min(w_t,1)",
+          "fallback": "The gap is nonnegative and at most the smaller of two and twice the current bonus. The latter cap is bounded by twice the terminal radius times the clipped width.",
+          "plain": "The gap is nonnegative and at most the smaller of two and twice the current bonus. The latter cap is bounded by twice the terminal radius times the clipped width.",
+          "relationship": "Apply the projection inequality to the optimal and selected actions. Compare their optimistic scores, impose the absolute mean bound and transfer the cap.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A LinUCB trajectory maximizes the prescribed score over its action set at every time. The true linear mean lies between minus one and one. A fixed optimal action attains its largest value. The squared-radius schedule is nondecreasing.",
+            "assumptions": "Positive regularization, a maximizing trajectory, an optimal comparator, unit mean bound, current coverage, current squared radius at least one and a nondecreasing schedule.",
+            "parameters": "Any t strictly before T and any finite dimension.",
+            "guarantee": "The gap is nonnegative and at most the smaller of two and twice the current bonus. The latter cap is bounded by twice the terminal radius times the clipped width.",
+            "evaluation": "On each trajectory with confidence coverage before T, bound the sum of the squares of the individual pseudo-regret gaps. The right side uses the squared radius at T."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Source result",
+            "boundary": "Monotonicity comes from Proposition 5.8. The unit mean bound comes from the reward model. Only current coverage and the current floor are needed for this step."
+          }
+        },
+        {
+          "label": "Square the capped estimate",
+          "pages": "printed 71 / PDF 83",
+          "pdf_page": 83,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=83",
+          "math": "g^2\\le4b\\min(w^2,1)",
+          "fallback": "A nonnegative gap bounded by twice the radius times the clipped width has this squared bound.",
+          "plain": "A nonnegative gap bounded by twice the radius times the clipped width has this squared bound.",
+          "relationship": "The square of the minimum of a nonnegative width and one is the minimum of its square and one.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A LinUCB trajectory maximizes the prescribed score over its action set at every time. The true linear mean lies between minus one and one. A fixed optimal action attains its largest value. The squared-radius schedule is nondecreasing.",
+            "assumptions": "Nonnegative gap, width and squared radius, with the clipped upper bound.",
+            "parameters": "One real gap g, width w and squared radius b.",
+            "guarantee": "A nonnegative gap bounded by twice the radius times the clipped width has this squared bound.",
+            "evaluation": "On each trajectory with confidence coverage before T, bound the sum of the squares of the individual pseudo-regret gaps. The right side uses the squared radius at T."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The nonnegative gap assumption is necessary when squaring an upper bound."
+          }
+        },
+        {
+          "label": "Sum the squared gaps",
+          "pages": "printed 69 / PDF 81",
+          "pdf_page": 81,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=81",
+          "math": "\\sum_{t<T}g_t^2\\le8\\beta_T L",
+          "fallback": "The sum of the squared pseudo-regret gaps is at most eight times the terminal squared radius times the logarithmic cost.",
+          "plain": "The sum of the squared pseudo-regret gaps is at most eight times the terminal squared radius times the logarithmic cost.",
+          "relationship": "Sum the pointwise squared bounds, factor out the common terminal term and use the clipped potential theorem.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A LinUCB trajectory maximizes the prescribed score over its action set at every time. The true linear mean lies between minus one and one. A fixed optimal action attains its largest value. The squared-radius schedule is nondecreasing.",
+            "assumptions": "Positive dimension and regularizer, Algorithm 5, unit mean bound, squared action norm at most B², an optimal comparator, a nondecreasing squared radius at least one and prefix confidence.",
+            "parameters": "The horizon is T. L is d times log of one plus TB² divided by dλ.",
+            "guarantee": "The sum of the squared pseudo-regret gaps is at most eight times the terminal squared radius times the logarithmic cost.",
+            "evaluation": "On each trajectory with confidence coverage before T, bound the sum of the squares of the individual pseudo-regret gaps. The right side uses the squared radius at T."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Source result",
+            "boundary": "Assume coverage only at t strictly before T. The schedule satisfies the floor at every time. The empty horizon is allowed."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "What if the radius falls after one step?",
+        "intro": "Take actions minus one half and one, coefficient minus one, regularizer four and squared radius four at time zero. Suppose the squared radius then drops to one.",
+        "steps": [
+          {
+            "title": "Check coverage",
+            "detail": "The zero estimate has squared error four in the initial design. Both absolute mean rewards are at most one.",
+            "math": "V_0=4,\\quad\\beta_0=4",
+            "fallback": "The true coefficient lies on the confidence boundary."
+          },
+          {
+            "title": "Choose an action",
+            "detail": "With the zero estimate the two scores are one half and one. Action one wins and the better reward is one half.",
+            "math": "w_0=1/2,\\quad g_0=3/2",
+            "fallback": "The current radius allows a gap of two."
+          },
+          {
+            "title": "Try the smaller terminal radius",
+            "detail": "At T equal to one the proposed terminal expression is only one, below the actual gap.",
+            "math": "2\\sqrt{\\beta_1}\\min(w_0,1)=1",
+            "fallback": "The schedule violates monotonicity even though both squared radii meet the unit floor."
+          }
+        ],
+        "takeaway": "The final comparison in Lemma 5.10 uses the nondecreasing schedule assumed in Proposition 5.8. The local coverage and floor alone do not imply it.",
+        "boundary": "This calculation deliberately drops one hypothesis. Proposition 5.8 retains it. The calculation illustrates that dependence without asserting a separate formal theorem about a decreasing schedule."
+      },
+      "proof_bridge": {
+        "title": "Why the coefficient is eight",
+        "summary": "Each gap is nonnegative because the comparator is optimal. This allows the proof to square the clipped inequality and then sum it over the horizon.",
+        "steps": [
+          {
+            "title": "Square one gap",
+            "detail": "Squaring the two in the pointwise estimate produces four. The clipped width is nonnegative.",
+            "math": "g_t^2\\le4\\beta_T\\min(w_t^2,1)",
+            "fallback": "The radius factor is common to every term."
+          },
+          {
+            "title": "Apply the potential estimate",
+            "detail": "The trace bound applies to the actual chosen prefix because every selected action satisfies the norm bound.",
+            "math": "\\sum_{t<T}\\min(w_t^2,1)\\le2L",
+            "fallback": "The factor two comes from Lemma 5.12."
+          },
+          {
+            "title": "Combine the estimates",
+            "detail": "Take four times the terminal squared radius outside the sum and multiply the two bounds.",
+            "math": "\\sum_{t<T}g_t^2\\le8\\beta_T L",
+            "fallback": "Coverage at time T itself is unnecessary."
+          }
+        ],
+        "boundary": "The conclusion is a pathwise sum of squared gaps. It gives no probability for the confidence event and makes no claim about the sum of realized rewards."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Bounded means and Algorithm 5",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The clipping step in Lemma 5.10",
+          "pages": "printed p. 70 / PDF p. 82",
+          "pdf_page": 82,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=82"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Proof of Proposition 5.8",
+          "pages": "printed p. 71 / PDF p. 83",
+          "pdf_page": 83,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=83"
+        }
+      ]
     }
   ]
 }

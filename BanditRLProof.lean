@@ -946,3 +946,6 @@ import BanditRLProof.RL.RLIndexRegret
 import BanditRLProof.RL.LinUCBRule
 import BanditRLProof.RL.LinUCBScale
 import BanditRLProof.RL.LinUCBFailure
+import BanditRLProof.RL.LinUCBRegion
+import BanditRLProof.RL.LinUCBPotential
+import BanditRLProof.RL.LinUCBRegret

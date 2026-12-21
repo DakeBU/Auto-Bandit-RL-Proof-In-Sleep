@@ -27328,6 +27328,200 @@
         "BanditRLProof.RL.LinUCB.first_forced",
         "BanditRLProof.RL.LinUCB.schedule_pos"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.LinUCB.band",
+      "title": "Bound every projection",
+      "chapter": "rl-linucb-region",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "Every member of the confidence ellipsoid has projected error at most the radius times the inverse width.",
+      "math": "|(u-m)^\\top x|\\le\\sqrt b\\,w",
+      "intuition": "Use the matrix Cauchy–Schwarz inequality and the bound defining membership.",
+      "why": "A confidence ellipsoid describes the parameters still under consideration. Fix one action. The largest reward it can have over the ellipsoid is exactly the fitted reward plus the bonus in Algorithm 5. One inverse-matrix direction supplies a maximizing parameter.",
+      "position": "Bound every projection",
+      "proof_idea": "Use the matrix Cauchy–Schwarz inequality and the bound defining membership.",
+      "lean_notes": "The projection bound holds in any direction. For a negative squared radius the membership premise is impossible.",
+      "dependencies": [
+        "BanditRLProof.RL.LinUCB.region",
+        "BanditRLProof.OFUL.abs_dotProduct_le_matrixNorm_mul_confidenceWidth"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.LinUCB.attain",
+      "title": "Attain the optimistic score",
+      "chapter": "rl-linucb-region",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The optimistic score is the greatest reward in the image of the ellipsoid E under projection onto x.",
+      "math": "\\max_{u\\in E}u^\\top x=m^\\top x+\\sqrt b\\,w",
+      "intuition": "At positive width take the scaled inverse direction. At zero width use the center.",
+      "why": "A confidence ellipsoid describes the parameters still under consideration. Fix one action. The largest reward it can have over the ellipsoid is exactly the fitted reward plus the bonus in Algorithm 5. One inverse-matrix direction supplies a maximizing parameter.",
+      "position": "Attain the optimistic score",
+      "proof_idea": "At positive width take the scaled inverse direction. At zero width use the center.",
+      "lean_notes": "The statement proves membership of the maximum in the reward image as well as the upper bound.",
+      "dependencies": [
+        "BanditRLProof.RL.LinUCB.band",
+        "BanditRLProof.OFUL.matrixNorm_sq",
+        "BanditRLProof.OFUL.posDef_mulVec_nonsingInv_mulVec"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.LinUCB.width_square",
+      "title": "Square the inverse width",
+      "chapter": "rl-linucb-potential",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Squaring the width gives the inverse quadratic form of the current action.",
+      "math": "w_t^2=x_t^\\top V_t^{-1}x_t",
+      "intuition": "Positive definiteness of the inverse justifies eliminating the square root.",
+      "why": "Each action adds an outer product to the design matrix. The determinant grows by a factor of one plus the squared width measured just before that action. Taking logarithms turns these factors into a sum, which controls how often the learner can face large uncertainty.",
+      "position": "Square the inverse width",
+      "proof_idea": "Positive definiteness of the inverse justifies eliminating the square root.",
+      "lean_notes": "The width uses the prefix ending before the current action.",
+      "dependencies": [
+        "BanditRLProof.RL.LinUCB.widthAt",
+        "BanditRLProof.OFUL.matrixNorm_sq",
+        "BanditRLProof.OFUL.regularizedPrefixFeatureGram_posDef"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.LinUCB.growth",
+      "title": "Multiply the growth factors",
+      "chapter": "rl-linucb-potential",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The final determinant is the initial determinant times the product of the successive growth factors.",
+      "math": "\\frac{\\det V_T}{\\det V_0}=\\prod_{t<T}(1+w_t^2)",
+      "intuition": "Induct on the horizon and insert the rank-one determinant identity.",
+      "why": "Each action adds an outer product to the design matrix. The determinant grows by a factor of one plus the squared width measured just before that action. Taking logarithms turns these factors into a sum, which controls how often the learner can face large uncertainty.",
+      "position": "Multiply the growth factors",
+      "proof_idea": "Induct on the horizon and insert the rank-one determinant identity.",
+      "lean_notes": "The formal statement multiplies by the initial determinant. It includes zero dimension and the empty prefix.",
+      "dependencies": [
+        "BanditRLProof.RL.LinUCB.width_square",
+        "BanditRLProof.OFUL.det_regularizedPrefixFeatureGram_succ"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.LinUCB.normalize_det",
+      "title": "Remove the scale of the initial matrix",
+      "chapter": "rl-linucb-potential",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The determinant ratio is the determinant of the identity plus the rescaled unregularized Gram matrix.",
+      "math": "\\frac{\\det V_T}{\\det V_0}=\\det(I+\\lambda^{-1}G)",
+      "intuition": "Factor λ out of the matrix. Its dth power cancels the initial determinant.",
+      "why": "Each action adds an outer product to the design matrix. The determinant grows by a factor of one plus the squared width measured just before that action. Taking logarithms turns these factors into a sum, which controls how often the learner can face large uncertainty.",
+      "position": "Remove the scale of the initial matrix",
+      "proof_idea": "Factor λ out of the matrix. Its dth power cancels the initial determinant.",
+      "lean_notes": "This equality holds before applying the logarithm.",
+      "dependencies": [
+        "BanditRLProof.OFUL.det_regularizedPrefixFeatureGram_zero"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.LinUCB.potential",
+      "title": "Bound the clipped squared widths",
+      "chapter": "rl-linucb-potential",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "closest-source",
+      "plain": "The normalized log determinant equals the log of the rescaled determinant and is at most L. The clipped sum is at most twice L.",
+      "math": "\\sum_{t<T}\\min(w_t^2,1)\\le2L",
+      "intuition": "Combine determinant normalization with the trace estimate and the existing clipped potential inequality.",
+      "why": "Each action adds an outer product to the design matrix. The determinant grows by a factor of one plus the squared width measured just before that action. Taking logarithms turns these factors into a sum, which controls how often the learner can face large uncertainty.",
+      "position": "Bound the clipped squared widths",
+      "proof_idea": "Combine determinant normalization with the trace estimate and the existing clipped potential inequality.",
+      "lean_notes": "Only the prefix is constrained. The squared bound allows negative B by using its absolute value.",
+      "dependencies": [
+        "BanditRLProof.RL.LinUCB.width_square",
+        "BanditRLProof.RL.LinUCB.normalize_det",
+        "BanditRLProof.RL.LinUCB.logCost",
+        "BanditRLProof.OFUL.sum_range_min_prefix_update_le_two_trace_average_log",
+        "BanditRLProof.OFUL.det_regularizedPrefixFeatureGram_le_mul_exp_trace_average_log"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.LinUCB.transfer_clip",
+      "title": "Move the cap past a radius",
+      "chapter": "rl-linucb-regret",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "For nonnegative width and radii with one at most p at most q, the cap can be placed on the width after multiplying by q.",
+      "math": "2\\min(pw,1)\\le2q\\min(w,1)",
+      "intuition": "Split at width one. Below one use the radius ordering. Above one use the unit floor.",
+      "why": "A wide action may have a large bonus, yet its reward gap is always at most two. To turn this observation into a clipped width bound, the proof needs a floor on the squared radius. Monotonicity then lets every round use the same terminal radius.",
+      "position": "Move the cap past a radius",
+      "proof_idea": "Split at width one. Below one use the radius ordering. Above one use the unit floor.",
+      "lean_notes": "Here p and q are the square roots of the corresponding squared radii.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.LinUCB.clipped",
+      "title": "Bound one selected gap",
+      "chapter": "rl-linucb-regret",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The gap is nonnegative and at most the smaller of two and twice the current bonus. The latter cap is bounded by twice the terminal radius times the clipped width.",
+      "math": "g_t\\le2\\sqrt{\\beta_T}\\min(w_t,1)",
+      "intuition": "Apply the projection inequality to the optimal and selected actions. Compare their optimistic scores, impose the absolute mean bound and transfer the cap.",
+      "why": "A wide action may have a large bonus, yet its reward gap is always at most two. To turn this observation into a clipped width bound, the proof needs a floor on the squared radius. Monotonicity then lets every round use the same terminal radius.",
+      "position": "Bound one selected gap",
+      "proof_idea": "Apply the projection inequality to the optimal and selected actions. Compare their optimistic scores, impose the absolute mean bound and transfer the cap.",
+      "lean_notes": "Monotonicity comes from Proposition 5.8. The unit mean bound comes from the reward model. Only current coverage and the current floor are needed for this step.",
+      "dependencies": [
+        "BanditRLProof.RL.LinUCB.follows",
+        "BanditRLProof.RL.LinUCB.covered",
+        "BanditRLProof.RL.LinUCB.lossAt",
+        "BanditRLProof.RL.LinUCB.band",
+        "BanditRLProof.RL.LinUCB.widthAt",
+        "BanditRLProof.RL.LinUCB.transfer_clip"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.LinUCB.square_clip",
+      "title": "Square the capped estimate",
+      "chapter": "rl-linucb-regret",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "A nonnegative gap bounded by twice the radius times the clipped width has this squared bound.",
+      "math": "g^2\\le4b\\min(w^2,1)",
+      "intuition": "The square of the minimum of a nonnegative width and one is the minimum of its square and one.",
+      "why": "A wide action may have a large bonus, yet its reward gap is always at most two. To turn this observation into a clipped width bound, the proof needs a floor on the squared radius. Monotonicity then lets every round use the same terminal radius.",
+      "position": "Square the capped estimate",
+      "proof_idea": "The square of the minimum of a nonnegative width and one is the minimum of its square and one.",
+      "lean_notes": "The nonnegative gap assumption is necessary when squaring an upper bound.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.LinUCB.total",
+      "title": "Sum the squared gaps",
+      "chapter": "rl-linucb-regret",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "closest-source",
+      "plain": "The sum of the squared pseudo-regret gaps is at most eight times the terminal squared radius times the logarithmic cost.",
+      "math": "\\sum_{t<T}g_t^2\\le8\\beta_T L",
+      "intuition": "Sum the pointwise squared bounds, factor out the common terminal term and use the clipped potential theorem.",
+      "why": "A wide action may have a large bonus, yet its reward gap is always at most two. To turn this observation into a clipped width bound, the proof needs a floor on the squared radius. Monotonicity then lets every round use the same terminal radius.",
+      "position": "Sum the squared gaps",
+      "proof_idea": "Sum the pointwise squared bounds, factor out the common terminal term and use the clipped potential theorem.",
+      "lean_notes": "Assume coverage only at t strictly before T. The schedule satisfies the floor at every time. The empty horizon is allowed.",
+      "dependencies": [
+        "BanditRLProof.RL.LinUCB.clipped",
+        "BanditRLProof.RL.LinUCB.square_clip",
+        "BanditRLProof.RL.LinUCB.potential",
+        "BanditRLProof.RL.LinUCB.logCost"
+      ]
     }
   ]
 }
