@@ -16441,6 +16441,138 @@
         "BanditRLProof.FixedRegression.layer_exists",
         "BanditRLProof.FixedRegression.layer_span"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.compact_minimum",
+      "title": "Attain a compact minimum",
+      "chapter": "online-strong-attainment",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "A lower semicontinuous function attains a value below positive infinity on the compact set.",
+      "math": "\\exists x\\in V:\\ f(x)=\\inf_V f<+\\infty",
+      "intuition": "Take a minimum and compare it with a point in the effective domain.",
+      "why": "A support at one point traps every point that does at least as well inside an explicit ball. Closed sublevels make this search compact. Curvature then rules out a tie.",
+      "position": "Attain a compact minimum",
+      "proof_idea": "Take a minimum and compare it with a point in the effective domain.",
+      "lean_notes": "No separation axiom is needed. Negative infinity remains possible.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.effectiveDomain"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.compact_restricted",
+      "title": "Extend the feasible objective",
+      "chapter": "online-strong-attainment",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Closed restricted sublevels suffice to minimize on a compact feasible subset.",
+      "math": "\\min_{z\\in K} f(z)\\text{ exists}",
+      "intuition": "Give infeasible points the value positive infinity and apply compact attainment.",
+      "why": "A support at one point traps every point that does at least as well inside an explicit ball. Closed sublevels make this search compact. Curvature then rules out a tie.",
+      "position": "Extend the feasible objective",
+      "proof_idea": "Give infeasible points the value positive infinity and apply compact attainment.",
+      "lean_notes": "The cuts must be closed in the surrounding space.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.compact_minimum",
+        "BanditRL.OnlineConvex.sourceClosed_iff_lowerSemicontinuous"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.support_radius",
+      "title": "Bound the search radius",
+      "chapter": "online-strong-attainment",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Every feasible point no worse than p lies in the support ball.",
+      "math": "\\|z-p\\|\\le 2\\|g\\|_*/\\mu",
+      "intuition": "Compare quadratic growth with the operator norm bound.",
+      "why": "A support at one point traps every point that does at least as well inside an explicit ball. Closed sublevels make this search compact. Curvature then rules out a tie.",
+      "position": "Bound the search radius",
+      "proof_idea": "Compare quadratic growth with the operator norm bound.",
+      "lean_notes": "No compactness is used here.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.curvature",
+        "BanditRL.OnlineConvex.stronglyConvex_support_growth"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.minimizer_eq",
+      "title": "Rule out a tie",
+      "chapter": "online-strong-attainment",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "Two feasible minimizers coincide.",
+      "math": "f(p)=f(q)=\\min_V f\\implies q=p",
+      "intuition": "Apply the growth estimate with a zero supporting functional at the minimum.",
+      "why": "A support at one point traps every point that does at least as well inside an explicit ball. Closed sublevels make this search compact. Curvature then rules out a tie.",
+      "position": "Rule out a tie",
+      "proof_idea": "Apply the growth estimate with a zero supporting functional at the minimum.",
+      "lean_notes": "This comparison assumes both minimizers exist.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.curvature",
+        "BanditRL.OnlineConvex.stronglyConvex_minimum_growth"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.carrier_minimum",
+      "title": "Minimize on a feasible set",
+      "chapter": "online-strong-attainment",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "Exactly one feasible point minimizes the objective.",
+      "math": "\\exists! x\\in V:\\ f(x)=\\inf_V f",
+      "intuition": "Minimize on the compact sublevel through the support point and compare with every omitted point.",
+      "why": "A support at one point traps every point that does at least as well inside an explicit ball. Closed sublevels make this search compact. Curvature then rules out a tie.",
+      "position": "Minimize on a feasible set",
+      "proof_idea": "Minimize on the compact sublevel through the support point and compare with every omitted point.",
+      "lean_notes": "The carrier itself need not be closed.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.support_radius",
+        "BanditRL.OnlineConvex.compact_restricted",
+        "BanditRL.OnlineConvex.minimizer_eq"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.global_minimum",
+      "title": "Recover the global minimizer",
+      "chapter": "online-strong-attainment",
+      "featured": true,
+      "teaching_order": 6,
+      "source_match": "closest-source",
+      "plain": "A closed proper strongly convex function with a subgradient somewhere has exactly one global minimizer.",
+      "math": "\\exists! x:\\ \\forall z,\\ f(x)\\le f(z)",
+      "intuition": "Transport the support through linear coordinates. Minimize over the effective domain and compare with positive infinity elsewhere.",
+      "why": "A support at one point traps every point that does at least as well inside an explicit ball. Closed sublevels make this search compact. Curvature then rules out a tie.",
+      "position": "Recover the global minimizer",
+      "proof_idea": "Transport the support through linear coordinates. Minimize over the effective domain and compare with positive infinity elsewhere.",
+      "lean_notes": "The norm in the curvature assumption is unchanged.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.carrier_minimum",
+        "BanditRL.OnlineConvex.subgradient_point_finite"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.real_minimum",
+      "title": "Apply the result to real losses",
+      "chapter": "online-strong-attainment",
+      "featured": false,
+      "teaching_order": 7,
+      "source_match": "consumer",
+      "plain": "A real objective with closed restricted cuts, positive strong convexity and a feasible support has a unique constrained solution.",
+      "math": "\\exists! x\\in V:\\ \\forall z\\in V,\\ f(x)\\le f(z)",
+      "intuition": "Embed the values in the extended reals and transport the inequalities back.",
+      "why": "A support at one point traps every point that does at least as well inside an explicit ball. Closed sublevels make this search compact. Curvature then rules out a tie.",
+      "position": "Apply the result to real losses",
+      "proof_idea": "Embed the values in the extended reals and transport the inequalities back.",
+      "lean_notes": "The supporting inequality only needs to hold on the feasible set.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.carrier_minimum"
+      ]
     }
   ]
 }

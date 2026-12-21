@@ -879,3 +879,4 @@ import BanditRLProof.RL.OptimalSpan
 import BanditRLProof.RL.SignTesting
 import BanditRLProof.RL.LayeredValues
 import BanditRLProof.RL.OfflineLower
+import BanditRLProof.OnlineStrongAttainment

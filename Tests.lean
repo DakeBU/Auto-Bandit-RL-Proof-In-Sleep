@@ -266,3 +266,4 @@ import Tests.OptimalSpan
 import Tests.SignTesting
 import Tests.LayeredValues
 import Tests.OfflineLower
+import Tests.OnlineStrongAttainment

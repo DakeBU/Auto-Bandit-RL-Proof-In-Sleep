@@ -1,0 +1,59 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Theorem 6.9 and compact attainment in Theorem A.3, printed p. 66 / PDF p. 78",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=78"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "For A.3 take a lower semicontinuous extended-real objective on a compact set meeting its effective domain. Hausdorff separation is unnecessary.",
+    "For 6.9 assume a proper closed objective with positive strong convexity on its effective domain and at least one point admitting a subgradient. Finite-dimensional linear coordinates identify the pairing without changing the chosen norm.",
+    "For the constrained variant the carrier lies in the effective domain, the restricted real sublevels are closed in the ambient space and one support holds on that carrier."
+  ],
+  "representation": [
+    "IsMinOn together with membership expresses attainment. The value may be negative infinity in A.3.",
+    "Properness excludes negative infinity. The linear coordinate map need not preserve the norm. One covector at a single point supplies the continuous supporting functional.",
+    "The constrained and real-valued results are derived forms. Closed restricted sublevels do not require the whole carrier to be closed."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.compact_minimum": {
+      "header": "theorem compact_minimum :\n  ∀ {X : Type*} [TopologicalSpace X] (f : X → EReal) (V : Set X),\n    LowerSemicontinuous f → IsCompact V → (V ∩ effectiveDomain f).Nonempty →\n    ∃ x ∈ V, IsMinOn f V x ∧ f x < ⊤",
+      "sha256": "b91820ee3342e4ce243c550c20aaeb36bb5406add46b5b86cfbdf32215eeb6cc"
+    },
+    "BanditRL.OnlineConvex.compact_restricted": {
+      "header": "theorem compact_restricted {X : Type*} [TopologicalSpace X] (f : X → EReal) (V K : Set X)\n    (hc : ∀ r : ℝ, IsClosed {x | x ∈ V ∧ f x ≤ (r : EReal)})\n    (hk : IsCompact K) (hs : K ⊆ V) (hp : (K ∩ effectiveDomain f).Nonempty) :\n    ∃ x ∈ K, IsMinOn f K x",
+      "sha256": "f4709a17ce4aad6c6e6c423e776575a424f993f8e5a5af952f290922b3f0949f"
+    },
+    "BanditRL.OnlineConvex.support_radius": {
+      "header": "theorem support_radius (hf : SourceProper f) (hd : V ⊆ effectiveDomain f)\n    (hm : 0 < μ) (hc : curvature f V μ) {p : E} (hp : p ∈ V) {g : E →L[ℝ] ℝ}\n    (hg : ∀ z ∈ V, f p + (g (z-p) : EReal) ≤ f z) {z : E} (hz : z ∈ V)\n    (hle : f z ≤ f p) : ‖z-p‖ ≤ 2*‖g‖/μ",
+      "sha256": "9fd186951644bb32dffa9fff1bfe3a82b1c91f3991ab65dada4a6af215aefeb2"
+    },
+    "BanditRL.OnlineConvex.minimizer_eq": {
+      "header": "theorem minimizer_eq (hf : SourceProper f) (hd : V ⊆ effectiveDomain f)\n    (hm : 0 < μ) (hc : curvature f V μ) {p q : E}\n    (hp : p ∈ V) (hp' : IsMinOn f V p) (hq : q ∈ V) (hq' : IsMinOn f V q) :\n    q = p",
+      "sha256": "b68541ac8f74d5cbfa81eb1d787cf210d10991ecb83934c731055fbc0c1f2224"
+    },
+    "BanditRL.OnlineConvex.carrier_minimum": {
+      "header": "theorem carrier_minimum :\n  ∀ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n    (f : E → EReal) (V : Set E) (μ : ℝ),\n    SourceProper f → V ⊆ effectiveDomain f → 0 < μ → curvature f V μ →\n    (∀ r : ℝ, IsClosed {x | x ∈ V ∧ f x ≤ (r : EReal)}) →\n    (∃ p ∈ V, ∃ g : E →L[ℝ] ℝ, ∀ z ∈ V, f p + (g (z-p) : EReal) ≤ f z) →\n    ∃! x, x ∈ V ∧ IsMinOn f V x",
+      "sha256": "d8182529fb11b281a4ee47625b5a9417142fc970e63122f200a37b9dea42e6c0"
+    },
+    "BanditRL.OnlineConvex.global_minimum": {
+      "header": "theorem global_minimum :\n  ∀ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (d : ℕ) (e : E ≃ₗ[ℝ] EuclideanSpace ℝ (Fin d))\n    (f : E → EReal) (μ : ℝ),\n    SourceProper f → SourceClosed f → 0 < μ → curvature f (effectiveDomain f) μ →\n    (∃ p, (SourceSubdifferential (fun u => f (e.symm u)) (e p)).Nonempty) →\n    ∃! x, ∀ z, f x ≤ f z",
+      "sha256": "af5750461f48a4eea533b162a2a3e7a3f93116c84e990209b8fa59b5b86ceecd"
+    },
+    "BanditRL.OnlineConvex.real_minimum": {
+      "header": "theorem real_minimum {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    [FiniteDimensional ℝ E] (f : E → ℝ) (V : Set E) (μ : ℝ)\n    (hm : 0 < μ) (hc : StrongConvexOn V μ f)\n    (hclosed : ∀ r : ℝ, IsClosed {x | x ∈ V ∧ f x ≤ r})\n    (hs : ∃ p ∈ V, ∃ g : E →L[ℝ] ℝ, ∀ z ∈ V, f p + g (z-p) ≤ f z) :\n    ∃! x, x ∈ V ∧ IsMinOn f V x",
+      "sha256": "a07e65e243a54e80f1adfc7c9894fb4c1e410e98260b6fd7f05630fd0504cc43"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineStrongAttainment.lean": "fa8d65357a9d0633e7233220fa9113f6c32e3451305d6ee87ddf6d97b7338520"
+  },
+  "blind_packet_sha256": "bb6435dad2a83f6292f0d970e10609ab3bdbc3dcba138b7b0099011a70c42976",
+  "packet_digests": [
+    "bb6435dad2a83f6292f0d970e10609ab3bdbc3dcba138b7b0099011a70c42976"
+  ],
+  "reviewed_statement": "def curvature {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (f : E → EReal) (V : Set E) (μ : ℝ) : Prop :=\n  Convex ℝ V ∧ ∀ x ∈ V, ∀ y ∈ V, ∀ a : ℝ, 0 < a → a < 1 →\n    f (a • x + (1-a) • y) ≤\n      (a : EReal) * f x + ((1-a : ℝ) : EReal) * f y -\n        (((μ/2)*a*(1-a)*‖x-y‖^2 : ℝ) : EReal)\n\ndef compactTarget : Prop :=\n  ∀ {X : Type*} [TopologicalSpace X] (f : X → EReal) (V : Set X),\n    LowerSemicontinuous f → IsCompact V → (V ∩ effectiveDomain f).Nonempty →\n    ∃ x ∈ V, IsMinOn f V x ∧ f x < ⊤\n\ndef carrierTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n    (f : E → EReal) (V : Set E) (μ : ℝ),\n    SourceProper f → V ⊆ effectiveDomain f → 0 < μ → curvature f V μ →\n    (∀ r : ℝ, IsClosed {x | x ∈ V ∧ f x ≤ (r : EReal)}) →\n    (∃ p ∈ V, ∃ g : E →L[ℝ] ℝ, ∀ z ∈ V, f p + (g (z-p) : EReal) ≤ f z) →\n    ∃! x, x ∈ V ∧ IsMinOn f V x\n\ndef minimizerTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (d : ℕ) (e : E ≃ₗ[ℝ] EuclideanSpace ℝ (Fin d))\n    (f : E → EReal) (μ : ℝ),\n    SourceProper f → SourceClosed f → 0 < μ → curvature f (effectiveDomain f) μ →\n    (∃ p, (SourceSubdifferential (fun u => f (e.symm u)) (e p)).Nonempty) →\n    ∃! x, ∀ z, f x ≤ f z",
+  "correspondence": "Theorem A.3 in arbitrary topology and Theorem 6.9 for an arbitrary norm with finite-dimensional linear coordinates. The carrier and real-valued statements are additional consequences. No claim of existence without the closed-cut or support hypotheses."
+}
