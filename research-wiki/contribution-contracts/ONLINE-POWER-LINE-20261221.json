@@ -1,0 +1,185 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-POWER-LINE-20261221",
+  "route": "online-learning/chapter-7/power-line",
+  "frontier_cell": "online-power-line",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Directional identities used to prove Corollary 7.22, printed p. 116 / PDF p. 128",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=128"
+  },
+  "target": "Derive both directional identities with the exact factors p and p minus one, allowing arbitrary coordinate zeros.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlinePowerLine.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineLearning.GroupNorm.absolute_square_power",
+    "BanditRL.OnlineLearning.GroupNorm.absolute_power_derivative",
+    "BanditRL.OnlineLearning.GroupNorm.origin_weight",
+    "BanditRL.OnlineLearning.GroupNorm.weight_derivative",
+    "BanditRL.OnlineLearning.GroupNorm.line_power"
+  ],
+  "source_assumptions": [
+    "Finite real exponent at least two and two real vectors on the same finite coordinate set.",
+    "Every real line parameter is allowed, including a zero coordinate at the evaluation point."
+  ],
+  "representation": [
+    "S denotes the power sum. Its derivative is p times a signed directional sum.",
+    "At p equal to two every zeroth power has value one. The derivative at a zero coordinate follows by a separate quotient."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Use the slope limit at zero and real power derivatives away from zero. Apply finite sum differentiation to both identities."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineLearning.GroupNorm.powerEnergy",
+      "Real.rpow_natCast_mul",
+      "hasDerivAt_iff_tendsto_slope_zero",
+      "HasDerivAt.fun_sum"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineLearning.GroupNorm.absolute_square_power",
+      "BanditRL.OnlineLearning.GroupNorm.absolute_power_derivative",
+      "BanditRL.OnlineLearning.GroupNorm.origin_weight",
+      "BanditRL.OnlineLearning.GroupNorm.weight_derivative",
+      "BanditRL.OnlineLearning.GroupNorm.line_power",
+      "BanditRL.OnlineLearning.GroupNorm.powerSlope",
+      "BanditRL.OnlineLearning.GroupNorm.powerCharge"
+    ],
+    "known_consumers": [
+      "BanditRL.OnlineLearning.GroupNorm.line_power",
+      "BanditRL.OnlineLearning.GroupNorm.square_line_derivative",
+      "Tests.OnlinePowerLineCanary.fractional_origin"
+    ],
+    "planned_consumers": [
+      "Apply the outer real power to obtain the line derivative of the squared norm."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Keep both derivatives at every real parameter and allow coordinate crossings."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-power-line",
+    "blind_decoder": "Independent neutral_b recovered both directional formulas, including the convention for zero exponent. Packet SHA256 values eccb1911bcab7c8f7cb322ed807ad66869b78801221a46dfc803930d95932872",
+    "source_reviewer": "Independent source_review checked the real exponent range and accepted both auxiliary identities.",
+    "remaining_semantic_delta": "S denotes the power sum. Its derivative is p times a signed directional sum. At p equal to two every zeroth power has value one. The derivative at a zero coordinate follows by a separate quotient."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The absolute value at a zero coordinate cannot be differentiated in isolation.",
+    "focus_targets": [
+      "BanditRL.OnlineLearning.GroupNorm.absolute_square_power",
+      "BanditRL.OnlineLearning.GroupNorm.absolute_power_derivative",
+      "BanditRL.OnlineLearning.GroupNorm.origin_weight",
+      "BanditRL.OnlineLearning.GroupNorm.weight_derivative",
+      "BanditRL.OnlineLearning.GroupNorm.line_power"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Differentiate real powers through zero",
+    "banditrlwiki": "no-change-with-reason: finite Bandit model unaffected.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "Derived directional identities for the power sum used in the proof of Corollary 7.22.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlinePowerLine",
+      "python -B -m unittest tools.test_book_registry",
+      "Endpoint derivative, a fractional power at zero and the directional energy at the origin."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlinePowerLine.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-power-line:eccb1911bcab7c8f7cb322ed807ad66869b78801221a46dfc803930d95932872"
+      ],
+      "expected_information_gain": "Derive both directional identities with the exact factors p and p minus one, allowing arbitrary coordinate zeros.",
+      "shared_verified_context_digest": "eccb1911bcab7c8f7cb322ed807ad66869b78801221a46dfc803930d95932872"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Apply the real power chain rule to a squared input.",
+      "selection_reason": "Keep both derivatives at every real parameter and allow coordinate crossings."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 5,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Corollary 7.22",
+        "Single power calculation"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineLearning.GroupNorm.absolute_square_power",
+        "BanditRL.OnlineLearning.GroupNorm.absolute_power_derivative",
+        "BanditRL.OnlineLearning.GroupNorm.origin_weight",
+        "BanditRL.OnlineLearning.GroupNorm.weight_derivative",
+        "BanditRL.OnlineLearning.GroupNorm.line_power"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

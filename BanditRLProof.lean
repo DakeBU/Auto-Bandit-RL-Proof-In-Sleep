@@ -930,3 +930,6 @@ import BanditRLProof.OnlineOrthantWeights
 import BanditRLProof.OnlineGroupedSmooth
 import BanditRLProof.OnlinePowerSize
 import BanditRLProof.OnlineWeightedPower
+import BanditRLProof.OnlinePowerLine
+import BanditRLProof.OnlinePowerCurvature
+import BanditRLProof.OnlineGroupPower

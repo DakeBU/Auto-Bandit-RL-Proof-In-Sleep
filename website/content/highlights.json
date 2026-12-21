@@ -25576,6 +25576,352 @@
         "BanditRL.OnlineLearning.GroupNorm.power_weight_sum",
         "BanditRL.OnlineLearning.GroupNorm.power_increment_sum"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.absolute_square_power",
+      "title": "Replace an absolute power",
+      "chapter": "online-power-line",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The squared input followed by the half exponent gives the same real power.",
+      "math": "|u|^p=(u^2)^{p/2}",
+      "intuition": "Combine powers of the nonnegative absolute value.",
+      "why": "Differentiate a sum of absolute powers along a line. A separate difference quotient at zero captures the endpoint exponent two as well as larger, noninteger powers.",
+      "position": "Replace an absolute power",
+      "proof_idea": "Combine powers of the nonnegative absolute value.",
+      "lean_notes": "The algebraic identity uses total real powers.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.absolute_power_derivative",
+      "title": "Differentiate the absolute power",
+      "chapter": "online-power-line",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The derivative of the absolute power is the signed power scaled by p.",
+      "math": "D|u|^p=p|u|^{p-2}u",
+      "intuition": "Differentiate the square and the outer power with exponent at least one.",
+      "why": "Differentiate a sum of absolute powers along a line. A separate difference quotient at zero captures the endpoint exponent two as well as larger, noninteger powers.",
+      "position": "Differentiate the absolute power",
+      "proof_idea": "Differentiate the square and the outer power with exponent at least one.",
+      "lean_notes": "Includes the origin.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.absolute_square_power"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.origin_weight",
+      "title": "Use the quotient at zero",
+      "chapter": "online-power-line",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The signed weight has derivative one at zero for r equal to zero, and zero for larger r.",
+      "math": "D(|u|^ru)(0)=(r+1)0^r",
+      "intuition": "Cancel the nonzero displacement and use continuity.",
+      "why": "Differentiate a sum of absolute powers along a line. A separate difference quotient at zero captures the endpoint exponent two as well as larger, noninteger powers.",
+      "position": "Use the quotient at zero",
+      "proof_idea": "Cancel the nonzero displacement and use continuity.",
+      "lean_notes": "The quotient is evaluated away from zero before taking its limit.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.weight_derivative",
+      "title": "Differentiate the signed weight",
+      "chapter": "online-power-line",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The derivative formula holds across both signs and at zero.",
+      "math": "w'(u)=(p-1)|u|^{p-2}",
+      "intuition": "Use the quotient at zero and a product of powers elsewhere.",
+      "why": "Differentiate a sum of absolute powers along a line. A separate difference quotient at zero captures the endpoint exponent two as well as larger, noninteger powers.",
+      "position": "Differentiate the signed weight",
+      "proof_idea": "Use the quotient at zero and a product of powers elsewhere.",
+      "lean_notes": "The zero case precedes division.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.origin_weight",
+        "BanditRL.OnlineLearning.GroupNorm.absolute_square_power"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.line_power",
+      "title": "Sum along a line",
+      "chapter": "online-power-line",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "The energy and directional sum have the two stated derivatives along the line.",
+      "math": "S'=pA,\\quad A'=(p-1)C",
+      "intuition": "Compose each scalar derivative with the affine path and sum.",
+      "why": "Differentiate a sum of absolute powers along a line. A separate difference quotient at zero captures the endpoint exponent two as well as larger, noninteger powers.",
+      "position": "Sum along a line",
+      "proof_idea": "Compose each scalar derivative with the affine path and sum.",
+      "lean_notes": "Coordinates may vanish at different times.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.absolute_power_derivative",
+        "BanditRL.OnlineLearning.GroupNorm.weight_derivative",
+        "BanditRL.OnlineLearning.GroupNorm.powerEnergy",
+        "BanditRL.OnlineLearning.GroupNorm.powerSlope",
+        "BanditRL.OnlineLearning.GroupNorm.powerCharge"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.energy_positive",
+      "title": "Check the denominator",
+      "chapter": "online-power-curvature",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Any nonzero vector has positive energy.",
+      "math": "z\\ne0\\Rightarrow S(z)>0",
+      "intuition": "Otherwise the corresponding norm would vanish.",
+      "why": "At a nonzero point differentiate the powered energy and discard a nonpositive term. At a zero of the whole vector the entire line has a simple quadratic formula. Both routes give the same uniform upper bound.",
+      "position": "Check the denominator",
+      "proof_idea": "Otherwise the corresponding norm would vanish.",
+      "lean_notes": "An empty index set has no nonzero vector.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.power_norm",
+        "BanditRL.OnlineLearning.GroupNorm.powerEnergy"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.through_origin",
+      "title": "Factor the crossing line",
+      "chapter": "online-power-curvature",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "If the line reaches zero at t the squared norm on the entire line is quadratic.",
+      "math": "F(s)=(s-t)^2N(h)^2",
+      "intuition": "Use absolute homogeneity and square the scalar factor.",
+      "why": "At a nonzero point differentiate the powered energy and discard a nonpositive term. At a zero of the whole vector the entire line has a simple quadratic formula. Both routes give the same uniform upper bound.",
+      "position": "Factor the crossing line",
+      "proof_idea": "Use absolute homogeneity and square the scalar factor.",
+      "lean_notes": "The direction may be zero.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.power_norm"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.square_line_derivative",
+      "title": "Compute the slope",
+      "chapter": "online-power-curvature",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The directional derivative formula holds even at a crossing.",
+      "math": "F'=2S^{2/p-1}A",
+      "intuition": "Use the chain rule at positive energy and the polynomial at zero.",
+      "why": "At a nonzero point differentiate the powered energy and discard a nonpositive term. At a zero of the whole vector the entire line has a simple quadratic formula. Both routes give the same uniform upper bound.",
+      "position": "Compute the slope",
+      "proof_idea": "Use the chain rule at positive energy and the polynomial at zero.",
+      "lean_notes": "At zero the signed directional sum vanishes.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.line_power",
+        "BanditRL.OnlineLearning.GroupNorm.through_origin",
+        "BanditRL.OnlineLearning.GroupNorm.energy_positive",
+        "BanditRL.OnlineLearning.GroupNorm.power_square",
+        "BanditRL.OnlineLearning.GroupNorm.squareSlope"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.zero_line_curvature",
+      "title": "Differentiate at the crossing",
+      "chapter": "online-power-curvature",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "At a crossing the derivative of the slope equals twice the squared direction norm.",
+      "math": "F''(t)=2N(h)^2",
+      "intuition": "Identify the slope everywhere using uniqueness of the derivative.",
+      "why": "At a nonzero point differentiate the powered energy and discard a nonpositive term. At a zero of the whole vector the entire line has a simple quadratic formula. Both routes give the same uniform upper bound.",
+      "position": "Differentiate at the crossing",
+      "proof_idea": "Identify the slope everywhere using uniqueness of the derivative.",
+      "lean_notes": "This is a scalar second derivative.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.square_line_derivative",
+        "BanditRL.OnlineLearning.GroupNorm.through_origin"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.powered_charge",
+      "title": "Cancel energy powers",
+      "chapter": "online-power-curvature",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "The positive curvature term is bounded after multiplication by the energy factor.",
+      "math": "S^{2/p-1}C\\le N(h)^2",
+      "intuition": "Apply the weighted power estimate and combine exponents.",
+      "why": "At a nonzero point differentiate the powered energy and discard a nonpositive term. At a zero of the whole vector the entire line has a simple quadratic formula. Both routes give the same uniform upper bound.",
+      "position": "Cancel energy powers",
+      "proof_idea": "Apply the weighted power estimate and combine exponents.",
+      "lean_notes": "The base energy must be positive.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.weighted_power",
+        "BanditRL.OnlineLearning.GroupNorm.energy_positive",
+        "BanditRL.OnlineLearning.GroupNorm.powerCharge"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.second_bound",
+      "title": "Drop the nonpositive term",
+      "chapter": "online-power-curvature",
+      "featured": false,
+      "teaching_order": 6,
+      "source_match": "consumer",
+      "plain": "The scalar product-rule expression is at most twice p minus two times the upper bound R on the weighted term.",
+      "math": "F''\\le 2(p-1)R",
+      "intuition": "The remaining term is a nonpositive coefficient times a square and positive factors.",
+      "why": "At a nonzero point differentiate the powered energy and discard a nonpositive term. At a zero of the whole vector the entire line has a simple quadratic formula. Both routes give the same uniform upper bound.",
+      "position": "Drop the nonpositive term",
+      "proof_idea": "The remaining term is a nonpositive coefficient times a square and positive factors.",
+      "lean_notes": "This is a scalar inequality.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.line_curvature",
+      "title": "Use one bound everywhere",
+      "chapter": "online-power-curvature",
+      "featured": true,
+      "teaching_order": 7,
+      "source_match": "consumer",
+      "plain": "The squared power norm has a line derivative whose derivative obeys this uniform upper bound.",
+      "math": "F''\\le2(p-1)N(h)^2",
+      "intuition": "Separate an exact crossing from the positive-energy product rule.",
+      "why": "At a nonzero point differentiate the powered energy and discard a nonpositive term. At a zero of the whole vector the entire line has a simple quadratic formula. Both routes give the same uniform upper bound.",
+      "position": "Use one bound everywhere",
+      "proof_idea": "Separate an exact crossing from the positive-energy product rule.",
+      "lean_notes": "No second Fréchet derivative is asserted.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.zero_line_curvature",
+        "BanditRL.OnlineLearning.GroupNorm.powered_charge",
+        "BanditRL.OnlineLearning.GroupNorm.second_bound",
+        "BanditRL.OnlineLearning.GroupNorm.line_power",
+        "BanditRL.OnlineLearning.GroupNorm.square_line_derivative"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.slope_growth",
+      "title": "Compare the slope to a line",
+      "chapter": "online-group-power",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A derivative bounded above by K gives this one-sided estimate at nonnegative times.",
+      "math": "g(t)-g(0)\\le Kt",
+      "intuition": "The difference between the line and the function is monotone.",
+      "why": "A uniform upper bound on line curvature gives the correct smoothness of each squared power norm. Apply the grouped theorem to the two full squares and divide by two to get the constant for the half square.",
+      "position": "Compare the slope to a line",
+      "proof_idea": "The difference between the line and the function is monotone.",
+      "lean_notes": "An upper bound suffices.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.power_upper",
+      "title": "Integrate the line bound",
+      "chapter": "online-group-power",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The squared norm minus its initial value and initial directional term has at most this error.",
+      "math": "R\\le(p-1)N(h)^2",
+      "intuition": "Use the slope comparison and then the scalar endpoint comparison.",
+      "why": "A uniform upper bound on line curvature gives the correct smoothness of each squared power norm. Apply the grouped theorem to the two full squares and divide by two to get the constant for the half square.",
+      "position": "Integrate the line bound",
+      "proof_idea": "Use the slope comparison and then the scalar endpoint comparison.",
+      "lean_notes": "The initial slope is evaluated at the original point.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.slope_growth",
+        "BanditRL.OnlineLearning.GroupNorm.line_curvature",
+        "BanditRL.OnlineLearning.GroupNorm.segment_compare"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.power_functional",
+      "title": "Bundle the initial slope",
+      "chapter": "online-group-power",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "At fixed x the directional formula is a continuous linear functional of h.",
+      "math": "L_x(h)=2S^{2/p-1}A",
+      "intuition": "The sum A is linear in h and the power sum S depends only on x.",
+      "why": "A uniform upper bound on line curvature gives the correct smoothness of each squared power norm. Apply the grouped theorem to the two full squares and divide by two to get the constant for the half square.",
+      "position": "Bundle the initial slope",
+      "proof_idea": "The sum A is linear in h and the power sum S depends only on x.",
+      "lean_notes": "Continuity follows from finite dimension.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.squareSlope",
+        "BanditRL.OnlineLearning.GroupNorm.powerSlope"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.single_power_smooth",
+      "title": "Prove the single norm bound",
+      "chapter": "online-group-power",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The full square of the power norm has modulus twice the exponent minus two.",
+      "math": "L(N_p^2)=2(p-1)",
+      "intuition": "Apply the squared norm criterion to the new linear model.",
+      "why": "A uniform upper bound on line curvature gives the correct smoothness of each squared power norm. Apply the grouped theorem to the two full squares and divide by two to get the constant for the half square.",
+      "position": "Prove the single norm bound",
+      "proof_idea": "Apply the squared norm criterion to the new linear model.",
+      "lean_notes": "The constant applies to the full square.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.power_upper",
+        "BanditRL.OnlineLearning.GroupNorm.power_functional",
+        "BanditRL.OnlineLearning.GroupNorm.power_norm",
+        "BanditRL.OnlineLearning.GroupNorm.model_smooth"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.half_smooth",
+      "title": "Scale by one half",
+      "chapter": "online-group-power",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "Halving a globally smooth function halves its valid smoothness constant.",
+      "math": "D(f/2)=Df/2",
+      "intuition": "Use linearity of the derivative and compare on every unit-ball direction.",
+      "why": "A uniform upper bound on line curvature gives the correct smoothness of each squared power norm. Apply the grouped theorem to the two full squares and divide by two to get the constant for the half square.",
+      "position": "Scale by one half",
+      "proof_idea": "Use linearity of the derivative and compare on every unit-ball direction.",
+      "lean_notes": "This statement is independent of power norms.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.directional_change",
+        "BanditRL.OnlineLearning.GroupNorm.smoothRelative"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.group_power_smooth",
+      "title": "Prove the power corollary",
+      "chapter": "online-group-power",
+      "featured": true,
+      "teaching_order": 6,
+      "source_match": "closest-source",
+      "plain": "The grouped half square is smooth relative to the same grouped norm with constant q plus s minus two.",
+      "math": "L(G^2/2)=q+s-2",
+      "intuition": "Use the group theorem on both full squares and halve the resulting function.",
+      "why": "A uniform upper bound on line curvature gives the correct smoothness of each squared power norm. Apply the grouped theorem to the two full squares and divide by two to get the constant for the half square.",
+      "position": "Prove the power corollary",
+      "proof_idea": "Use the group theorem on both full squares and halve the resulting function.",
+      "lean_notes": "The first exponent acts inside columns.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.single_power_smooth",
+        "BanditRL.OnlineLearning.GroupNorm.grouped_smooth",
+        "BanditRL.OnlineLearning.GroupNorm.power_norm",
+        "BanditRL.OnlineLearning.GroupNorm.power_orthant",
+        "BanditRL.OnlineLearning.GroupNorm.grouped_norm",
+        "BanditRL.OnlineLearning.GroupNorm.half_smooth",
+        "BanditRL.OnlineLearning.GroupNorm.halfGroupPower"
+      ]
     }
   ]
 }

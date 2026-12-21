@@ -1,0 +1,57 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Line curvature bound used in Corollary 7.22, printed p. 116 / PDF p. 128",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=128"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Finite real exponent at least two. Arbitrary base, increment and time.",
+    "The power sum may vanish at the evaluation point."
+  ],
+  "representation": [
+    "Use a scalar second derivative on each affine line. The first derivative is the total real expression with a vanishing directional sum at the origin.",
+    "At a vector crossing derive the full path as a quadratic before using any negative power."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.GroupNorm.energy_positive": {
+      "header": "theorem energy_positive {I : Type*} [Fintype I] {p : ℝ} (hp : 2 ≤ p)\n    {x : I → ℝ} (hx : x ≠ 0) : 0 < powerEnergy p x",
+      "sha256": "524f5c127054a224430d1b69efe41ccdc938e8bce4621220739c57ecfde2ea7d"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.through_origin": {
+      "header": "theorem through_origin {I : Type*} [Fintype I] {p : ℝ} (hp : 2 ≤ p)\n    (x h : I → ℝ) {t : ℝ} (hz : x + t • h = 0) :\n    (fun s : ℝ => (powerSize p (x + s • h))^2) =\n      (fun s : ℝ => (s-t)^2 * (powerSize p h)^2)",
+      "sha256": "83c7afb3d4efc5979d2421dbaba0151f9fe9a3c3b123f8f74499e0483a509daa"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.square_line_derivative": {
+      "header": "theorem square_line_derivative {I : Type*} [Fintype I] {p : ℝ} (hp : 2 ≤ p)\n    (x h : I → ℝ) (t : ℝ) :\n    HasDerivAt (fun s : ℝ => (powerSize p (x + s • h))^2)\n      (squareSlope p (x + t • h) h) t",
+      "sha256": "9ac4fc27638f72865bb9c6580caea19da591246e0e79cca1b1ed8788df1311af"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.zero_line_curvature": {
+      "header": "theorem zero_line_curvature {I : Type*} [Fintype I] {p : ℝ} (hp : 2 ≤ p)\n    (x h : I → ℝ) {t : ℝ} (hz : x + t • h = 0) :\n    HasDerivAt (fun s : ℝ => squareSlope p (x + s • h) h)\n      (2 * (powerSize p h)^2) t",
+      "sha256": "a6550aa6d1b61c4f80bbfe220e00027ac9b4454157c50abe9e5f3e8827c68bf9"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.powered_charge": {
+      "header": "theorem powered_charge {I : Type*} [Fintype I] {p : ℝ} (hp : 2 ≤ p)\n    {z : I → ℝ} (hz : z ≠ 0) (h : I → ℝ) :\n    (powerEnergy p z) ^ (2/p - 1) * powerCharge p z h ≤ (powerSize p h)^2",
+      "sha256": "045be199be8c4ceeb8d2d048080a166016c939313df5cf0f08be61ce35892edd"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.second_bound": {
+      "header": "theorem second_bound {p S A C R : ℝ} (hp : 2 ≤ p) (hS : 0 < S)\n    (hc : S ^ (2/p-1) * C ≤ R) :\n    2 * ((p*A) * (2/p-1) * S ^ (2/p-1-1)) * A +\n      2 * S ^ (2/p-1) * ((p-1)*C) ≤ 2 * (p-1) * R",
+      "sha256": "8f02fa10e2a4838bbeaaec94cf7d01dd65a63a704829ac7640895b44514f62cc"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.line_curvature": {
+      "header": "theorem line_curvature :\n  ∀ {I : Type*} [Fintype I] {p : ℝ}, 2 ≤ p → ∀ (x h : I → ℝ) (t : ℝ),\n    HasDerivAt (fun s : ℝ => (powerSize p (x + s • h))^2)\n      (squareSlope p (x + t • h) h) t ∧\n    ∃ B : ℝ, HasDerivAt (fun s : ℝ => squareSlope p (x + s • h) h) B t ∧\n      B ≤ 2 * (p-1) * (powerSize p h)^2",
+      "sha256": "6b665f3f62fd57c71f52ccff19bbc80a5e210fbe0fe3f082a04fd42d3f9f463f"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlinePowerCurvature.lean": "1baeaeb2c51118082ade5f9a0b80946a3dd327cc0b183d96c4fb1310c77fa9dd"
+  },
+  "blind_packet_sha256": "7d95430d76f34f6fa9ee32995d4ed353e6a80f35212367181b03808b158eaabb",
+  "packet_digests": [
+    "7d95430d76f34f6fa9ee32995d4ed353e6a80f35212367181b03808b158eaabb"
+  ],
+  "reviewed_statement": "def squareSlope {I : Type*} [Fintype I] (p : ℝ) (x h : I → ℝ) : ℝ :=\n  2 * (powerEnergy p x) ^ (2/p - 1) * powerSlope p x h\n\ndef curvatureTarget : Prop :=\n  ∀ {I : Type*} [Fintype I] {p : ℝ}, 2 ≤ p → ∀ (x h : I → ℝ) (t : ℝ),\n    HasDerivAt (fun s : ℝ => (powerSize p (x + s • h))^2)\n      (squareSlope p (x + t • h) h) t ∧\n    ∃ B : ℝ, HasDerivAt (fun s : ℝ => squareSlope p (x + s • h) h) B t ∧\n      B ≤ 2 * (p-1) * (powerSize p h)^2",
+  "correspondence": "Derived curvature bound along all lines, including the exact scalar quadratic at a crossing."
+}

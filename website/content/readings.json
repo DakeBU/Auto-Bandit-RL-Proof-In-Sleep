@@ -39361,6 +39361,795 @@
           "url": "https://arxiv.org/pdf/1912.13213v10#page=127"
         }
       ]
+    },
+    {
+      "slug": "online-power-line",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Directional identities used to prove Corollary 7.22",
+        "pages": "printed p. 116 / PDF p. 128",
+        "pdf_page": 128,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=128"
+      },
+      "notation": [
+        {
+          "term": "z",
+          "meaning": "Point x plus t times the direction h."
+        },
+        {
+          "term": "S",
+          "meaning": "Sum of the absolute pth powers of z."
+        },
+        {
+          "term": "A",
+          "meaning": "Sum of the weighted products of coordinates of z and h."
+        },
+        {
+          "term": "C",
+          "meaning": "Weighted sum of squared coordinates of h."
+        }
+      ],
+      "algorithm": {
+        "title": "Follow a coordinate along a line",
+        "kind": "Keep the zero coordinates",
+        "steps": [
+          {
+            "title": "Square first",
+            "detail": "Avoid differentiating an absolute value at its corner.",
+            "math": "|u|^p=(u^2)^{p/2}",
+            "fallback": "The outer exponent is at least one."
+          },
+          {
+            "title": "Differentiate the signed power",
+            "detail": "At nonzero u use the product rule.",
+            "math": "w(u)=|u|^{p-2}u",
+            "fallback": "At zero the difference quotient reduces to a single continuous power."
+          },
+          {
+            "title": "Sum over coordinates",
+            "detail": "Each derivative brings down one more factor of the direction.",
+            "math": "S'=pA,\\quad A'=(p-1)C",
+            "fallback": "All sums are finite."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.GroupNorm.absolute_square_power",
+        "BanditRL.OnlineLearning.GroupNorm.absolute_power_derivative",
+        "BanditRL.OnlineLearning.GroupNorm.origin_weight",
+        "BanditRL.OnlineLearning.GroupNorm.weight_derivative",
+        "BanditRL.OnlineLearning.GroupNorm.line_power"
+      ],
+      "source_theorems": [
+        {
+          "label": "Replace an absolute power",
+          "pages": "printed 116 / PDF 128",
+          "pdf_page": 128,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=128",
+          "math": "|u|^p=(u^2)^{p/2}",
+          "fallback": "The squared input followed by the half exponent gives the same real power.",
+          "plain": "The squared input followed by the half exponent gives the same real power.",
+          "relationship": "Combine powers of the nonnegative absolute value.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Two real vectors on the same finite index set and a finite real exponent p at least two.",
+            "assumptions": "Real input.",
+            "parameters": "All finite real exponents.",
+            "guarantee": "The squared input followed by the half exponent gives the same real power.",
+            "evaluation": "Evaluate the energy and its first derivative along the entire line through the two vectors."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The algebraic identity uses total real powers."
+          }
+        },
+        {
+          "label": "Differentiate the absolute power",
+          "pages": "printed 116 / PDF 128",
+          "pdf_page": 128,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=128",
+          "math": "D|u|^p=p|u|^{p-2}u",
+          "fallback": "The derivative of the absolute power is the signed power scaled by p.",
+          "plain": "The derivative of the absolute power is the signed power scaled by p.",
+          "relationship": "Differentiate the square and the outer power with exponent at least one.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Two real vectors on the same finite index set and a finite real exponent p at least two.",
+            "assumptions": "Exponent at least two.",
+            "parameters": "All real inputs.",
+            "guarantee": "The derivative of the absolute power is the signed power scaled by p.",
+            "evaluation": "Evaluate the energy and its first derivative along the entire line through the two vectors."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "Includes the origin."
+          }
+        },
+        {
+          "label": "Use the quotient at zero",
+          "pages": "printed 116 / PDF 128",
+          "pdf_page": 128,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=128",
+          "math": "D(|u|^ru)(0)=(r+1)0^r",
+          "fallback": "The signed weight has derivative one at zero for r equal to zero, and zero for larger r.",
+          "plain": "The signed weight has derivative one at zero for r equal to zero, and zero for larger r.",
+          "relationship": "Cancel the nonzero displacement and use continuity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Two real vectors on the same finite index set and a finite real exponent p at least two.",
+            "assumptions": "Nonnegative exponent r.",
+            "parameters": "At the origin.",
+            "guarantee": "The signed weight has derivative one at zero for r equal to zero, and zero for larger r.",
+            "evaluation": "Evaluate the energy and its first derivative along the entire line through the two vectors."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The quotient is evaluated away from zero before taking its limit."
+          }
+        },
+        {
+          "label": "Differentiate the signed weight",
+          "pages": "printed 116 / PDF 128",
+          "pdf_page": 128,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=128",
+          "math": "w'(u)=(p-1)|u|^{p-2}",
+          "fallback": "The derivative formula holds across both signs and at zero.",
+          "plain": "The derivative formula holds across both signs and at zero.",
+          "relationship": "Use the quotient at zero and a product of powers elsewhere.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Two real vectors on the same finite index set and a finite real exponent p at least two.",
+            "assumptions": "Exponent at least two.",
+            "parameters": "All real coordinates.",
+            "guarantee": "The derivative formula holds across both signs and at zero.",
+            "evaluation": "Evaluate the energy and its first derivative along the entire line through the two vectors."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The zero case precedes division."
+          }
+        },
+        {
+          "label": "Sum along a line",
+          "pages": "printed 116 / PDF 128",
+          "pdf_page": 128,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=128",
+          "math": "S'=pA,\\quad A'=(p-1)C",
+          "fallback": "The energy and directional sum have the two stated derivatives along the line.",
+          "plain": "The energy and directional sum have the two stated derivatives along the line.",
+          "relationship": "Compose each scalar derivative with the affine path and sum.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Two real vectors on the same finite index set and a finite real exponent p at least two.",
+            "assumptions": "Finite coordinates and exponent at least two.",
+            "parameters": "All real base points, directions and dates.",
+            "guarantee": "The energy and directional sum have the two stated derivatives along the line.",
+            "evaluation": "Evaluate the energy and its first derivative along the entire line through the two vectors."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "Coordinates may vanish at different times."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two exponents at a coordinate crossing",
+        "intro": "Let a scalar coordinate move as t and evaluate the signed power at t equal to zero.",
+        "steps": [
+          {
+            "title": "Take exponent two",
+            "detail": "The weight is one everywhere.",
+            "math": "w(t)=t",
+            "fallback": "The derivative is one at the origin."
+          },
+          {
+            "title": "Raise the exponent",
+            "detail": "At five halves the quotient is a square root.",
+            "math": "w(t)/t=\\sqrt{|t|}\\quad(t\\ne0)",
+            "fallback": "The quotient tends to zero."
+          },
+          {
+            "title": "Use the common formula",
+            "detail": "The power convention includes zero to the zeroth power.",
+            "math": "w'(0)=(p-1)0^{p-2}",
+            "fallback": "The same formula returns one or zero as required."
+          }
+        ],
+        "takeaway": "The endpoint is part of the same derivative identity even though its value differs from every larger exponent.",
+        "boundary": "The proof relies on the nonnegativity of p minus two."
+      },
+      "proof_bridge": {
+        "title": "Track the two factors of the direction",
+        "summary": "The scalar signed power supplies the first derivative after extracting the exponent.",
+        "steps": [
+          {
+            "title": "Record the path",
+            "detail": "Every coordinate moves at a fixed rate.",
+            "math": "z_i=x_i+th_i",
+            "fallback": "This rate is the corresponding coordinate of h."
+          },
+          {
+            "title": "Read the first derivative",
+            "detail": "Each term contains one factor of the movement.",
+            "math": "A=\\sum_i w(z_i)h_i",
+            "fallback": "Multiply A by p for the energy derivative."
+          },
+          {
+            "title": "Read the next derivative",
+            "detail": "The same factor appears again.",
+            "math": "C=\\sum_i |z_i|^{p-2}h_i^2",
+            "fallback": "The remaining scalar multiplier is p minus one."
+          }
+        ],
+        "boundary": "These are derivatives along fixed lines. Passing from the energy to the squared norm needs another chain rule."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Smoothness relative to a norm",
+          "pages": "printed p. 42 / PDF p. 54",
+          "pdf_page": 54,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=54"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Group norms",
+          "pages": "printed p. 115 / PDF p. 127",
+          "pdf_page": 127,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=127"
+        }
+      ]
+    },
+    {
+      "slug": "online-power-curvature",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Line curvature bound used in Corollary 7.22",
+        "pages": "printed p. 116 / PDF p. 128",
+        "pdf_page": 128,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=128"
+      },
+      "notation": [
+        {
+          "term": "N",
+          "meaning": "Power norm with finite exponent p."
+        },
+        {
+          "term": "S",
+          "meaning": "Power sum before taking the root."
+        },
+        {
+          "term": "F",
+          "meaning": "Squared norm evaluated at x plus t times h."
+        },
+        {
+          "term": "C",
+          "meaning": "Weighted sum of the squared coordinates of h."
+        }
+      ],
+      "algorithm": {
+        "title": "Decide which derivative calculation applies",
+        "kind": "Bound the second derivative",
+        "steps": [
+          {
+            "title": "Check the vector",
+            "detail": "A single zero coordinate need not force the energy to vanish.",
+            "math": "z=x+th",
+            "fallback": "Only the all-zero vector requires a separate line formula."
+          },
+          {
+            "title": "At positive energy",
+            "detail": "Write the square as a power of the sum.",
+            "math": "F(t)=S(z)^{2/p}",
+            "fallback": "The chain rule now permits negative exponents of S."
+          },
+          {
+            "title": "At zero energy",
+            "detail": "Rewrite the whole line using the crossing time t.",
+            "math": "F(s)=(s-t)^2N(h)^2",
+            "fallback": "Differentiate this polynomial twice."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.GroupNorm.energy_positive",
+        "BanditRL.OnlineLearning.GroupNorm.through_origin",
+        "BanditRL.OnlineLearning.GroupNorm.square_line_derivative",
+        "BanditRL.OnlineLearning.GroupNorm.zero_line_curvature",
+        "BanditRL.OnlineLearning.GroupNorm.powered_charge",
+        "BanditRL.OnlineLearning.GroupNorm.line_curvature"
+      ],
+      "source_theorems": [
+        {
+          "label": "Check the denominator",
+          "pages": "printed 116 / PDF 128",
+          "pdf_page": 128,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=128",
+          "math": "z\\ne0\\Rightarrow S(z)>0",
+          "fallback": "Any nonzero vector has positive energy.",
+          "plain": "Any nonzero vector has positive energy.",
+          "relationship": "Otherwise the corresponding norm would vanish.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite real coordinate vectors and an exponent p at least two. The line may be constant or pass through the origin.",
+            "assumptions": "Exponent at least two and nonzero input.",
+            "parameters": "Every finite coordinate set.",
+            "guarantee": "Any nonzero vector has positive energy.",
+            "evaluation": "The second derivative is taken along one real parameter with direction h fixed."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "An empty index set has no nonzero vector."
+          }
+        },
+        {
+          "label": "Factor the crossing line",
+          "pages": "printed 116 / PDF 128",
+          "pdf_page": 128,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=128",
+          "math": "F(s)=(s-t)^2N(h)^2",
+          "fallback": "If the line reaches zero at t the squared norm on the entire line is quadratic.",
+          "plain": "If the line reaches zero at t the squared norm on the entire line is quadratic.",
+          "relationship": "Use absolute homogeneity and square the scalar factor.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite real coordinate vectors and an exponent p at least two. The line may be constant or pass through the origin.",
+            "assumptions": "The vector vanishes at t and the exponent is at least two.",
+            "parameters": "All real s.",
+            "guarantee": "If the line reaches zero at t the squared norm on the entire line is quadratic.",
+            "evaluation": "The second derivative is taken along one real parameter with direction h fixed."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The direction may be zero."
+          }
+        },
+        {
+          "label": "Compute the slope",
+          "pages": "printed 116 / PDF 128",
+          "pdf_page": 128,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=128",
+          "math": "F'=2S^{2/p-1}A",
+          "fallback": "The directional derivative formula holds even at a crossing.",
+          "plain": "The directional derivative formula holds even at a crossing.",
+          "relationship": "Use the chain rule at positive energy and the polynomial at zero.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite real coordinate vectors and an exponent p at least two. The line may be constant or pass through the origin.",
+            "assumptions": "Exponent at least two.",
+            "parameters": "Every real parameter and direction.",
+            "guarantee": "The directional derivative formula holds even at a crossing.",
+            "evaluation": "The second derivative is taken along one real parameter with direction h fixed."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "At zero the signed directional sum vanishes."
+          }
+        },
+        {
+          "label": "Differentiate at the crossing",
+          "pages": "printed 116 / PDF 128",
+          "pdf_page": 128,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=128",
+          "math": "F''(t)=2N(h)^2",
+          "fallback": "At a crossing the derivative of the slope equals twice the squared direction norm.",
+          "plain": "At a crossing the derivative of the slope equals twice the squared direction norm.",
+          "relationship": "Identify the slope everywhere using uniqueness of the derivative.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite real coordinate vectors and an exponent p at least two. The line may be constant or pass through the origin.",
+            "assumptions": "The line passes through zero at t.",
+            "parameters": "All directions and exponents at least two.",
+            "guarantee": "At a crossing the derivative of the slope equals twice the squared direction norm.",
+            "evaluation": "The second derivative is taken along one real parameter with direction h fixed."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "This is a scalar second derivative."
+          }
+        },
+        {
+          "label": "Cancel energy powers",
+          "pages": "printed 116 / PDF 128",
+          "pdf_page": 128,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=128",
+          "math": "S^{2/p-1}C\\le N(h)^2",
+          "fallback": "The positive curvature term is bounded after multiplication by the energy factor.",
+          "plain": "The positive curvature term is bounded after multiplication by the energy factor.",
+          "relationship": "Apply the weighted power estimate and combine exponents.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite real coordinate vectors and an exponent p at least two. The line may be constant or pass through the origin.",
+            "assumptions": "Nonzero base and exponent at least two.",
+            "parameters": "All directions.",
+            "guarantee": "The positive curvature term is bounded after multiplication by the energy factor.",
+            "evaluation": "The second derivative is taken along one real parameter with direction h fixed."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The base energy must be positive."
+          }
+        },
+        {
+          "label": "Use one bound everywhere",
+          "pages": "printed 116 / PDF 128",
+          "pdf_page": 128,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=128",
+          "math": "F''\\le2(p-1)N(h)^2",
+          "fallback": "The squared power norm has a line derivative whose derivative obeys this uniform upper bound.",
+          "plain": "The squared power norm has a line derivative whose derivative obeys this uniform upper bound.",
+          "relationship": "Separate an exact crossing from the positive-energy product rule.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite real coordinate vectors and an exponent p at least two. The line may be constant or pass through the origin.",
+            "assumptions": "Finite coordinates and exponent at least two.",
+            "parameters": "Every base, direction and real time.",
+            "guarantee": "The squared power norm has a line derivative whose derivative obeys this uniform upper bound.",
+            "evaluation": "The second derivative is taken along one real parameter with direction h fixed."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "No second Fréchet derivative is asserted."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "An exact crossing at one",
+        "intro": "Use direction h and start at its negative. The line reaches zero at time one.",
+        "steps": [
+          {
+            "title": "Factor the line",
+            "detail": "All displacements are multiples of h.",
+            "math": "z(s)=(s-1)h",
+            "fallback": "This holds before and after the crossing."
+          },
+          {
+            "title": "Check the slope",
+            "detail": "The squared norm is a scalar quadratic.",
+            "math": "F'(s)=2(s-1)N(h)^2",
+            "fallback": "The first derivative vanishes at the crossing."
+          },
+          {
+            "title": "Differentiate again",
+            "detail": "The acceleration is constant.",
+            "math": "F''(1)=2N(h)^2",
+            "fallback": "It fits the general bound because p minus one is at least one."
+          }
+        ],
+        "takeaway": "A potential division by zero disappears when the line is factored first.",
+        "boundary": "Second derivatives along each line do not by themselves give a second Fréchet derivative at the origin."
+      },
+      "proof_bridge": {
+        "title": "What happens away from the origin",
+        "summary": "Let A denote the directional power sum from the first derivative calculation.",
+        "steps": [
+          {
+            "title": "Apply the chain rule",
+            "detail": "The factor p cancels.",
+            "math": "F'=2S^{2/p-1}A",
+            "fallback": "Use strictly positive energy."
+          },
+          {
+            "title": "Inspect the product rule",
+            "detail": "The derivative of the energy factor contributes a multiple of a square.",
+            "math": "(2/p-1)A^2\\le0",
+            "fallback": "This term can only decrease the upper bound."
+          },
+          {
+            "title": "Use the weight estimate",
+            "detail": "The opposite energy powers cancel.",
+            "math": "S^{2/p-1}C\\le N(h)^2",
+            "fallback": "The remaining coefficient is twice p minus two."
+          }
+        ],
+        "boundary": "Energy cancellation is only used at a nonzero vector."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Smoothness relative to a norm",
+          "pages": "printed p. 42 / PDF p. 54",
+          "pdf_page": 54,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=54"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Group norms",
+          "pages": "printed p. 115 / PDF p. 127",
+          "pdf_page": 127,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=127"
+        }
+      ]
+    },
+    {
+      "slug": "online-group-power",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Corollary 7.22, using the whole-space smoothness of Definition 4.22",
+        "pages": "printed p. 116 / PDF p. 128",
+        "pdf_page": 128,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=128"
+      },
+      "notation": [
+        {
+          "term": "N",
+          "meaning": "Single power norm at exponent p."
+        },
+        {
+          "term": "G",
+          "meaning": "Grouped power norm with inner exponent q and outer exponent s."
+        },
+        {
+          "term": "K",
+          "meaning": "Upper bound on scalar curvature along one fixed direction."
+        },
+        {
+          "term": "L",
+          "meaning": "A valid smoothness coefficient, possibly larger than the best one."
+        }
+      ],
+      "algorithm": {
+        "title": "From a scalar path to the matrix estimate",
+        "kind": "Recover the half-square constant",
+        "steps": [
+          {
+            "title": "Control the slope",
+            "detail": "The line derivative can increase by at most K times the step.",
+            "math": "F'(t)-F'(0)\\le Kt\\quad(t\\ge0)",
+            "fallback": "Compare the slope with an affine function."
+          },
+          {
+            "title": "Control the remainder",
+            "detail": "Apply the segment comparison after removing the initial slope.",
+            "math": "F(1)-F(0)-F'(0)\\le K/2",
+            "fallback": "The half factor comes from the linear growth bound."
+          },
+          {
+            "title": "Identify the derivative",
+            "detail": "The initial slope depends linearly on the increment.",
+            "math": "K=2(p-1)N(h)^2",
+            "fallback": "Use the squared norm criterion with this coefficient."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.GroupNorm.slope_growth",
+        "BanditRL.OnlineLearning.GroupNorm.power_upper",
+        "BanditRL.OnlineLearning.GroupNorm.power_functional",
+        "BanditRL.OnlineLearning.GroupNorm.single_power_smooth",
+        "BanditRL.OnlineLearning.GroupNorm.half_smooth",
+        "BanditRL.OnlineLearning.GroupNorm.group_power_smooth"
+      ],
+      "source_theorems": [
+        {
+          "label": "Compare the slope to a line",
+          "pages": "printed 116 / PDF 128",
+          "pdf_page": 128,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=128",
+          "math": "g(t)-g(0)\\le Kt",
+          "fallback": "A derivative bounded above by K gives this one-sided estimate at nonnegative times.",
+          "plain": "A derivative bounded above by K gives this one-sided estimate at nonnegative times.",
+          "relationship": "The difference between the line and the function is monotone.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite real matrix with exponent q within columns and exponent s across columns. Both exponents are finite real numbers at least two.",
+            "assumptions": "A real function differentiable everywhere with derivative bounded above.",
+            "parameters": "All nonnegative t.",
+            "guarantee": "A derivative bounded above by K gives this one-sided estimate at nonnegative times.",
+            "evaluation": "Use full-space differentiability and compare derivative differences in the dual of the same grouped norm."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "An upper bound suffices."
+          }
+        },
+        {
+          "label": "Integrate the line bound",
+          "pages": "printed 116 / PDF 128",
+          "pdf_page": 128,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=128",
+          "math": "R\\le(p-1)N(h)^2",
+          "fallback": "The squared norm minus its initial value and initial directional term has at most this error.",
+          "plain": "The squared norm minus its initial value and initial directional term has at most this error.",
+          "relationship": "Use the slope comparison and then the scalar endpoint comparison.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite real matrix with exponent q within columns and exponent s across columns. Both exponents are finite real numbers at least two.",
+            "assumptions": "Real exponent at least two.",
+            "parameters": "All finite coordinate vectors and increments.",
+            "guarantee": "The squared norm minus its initial value and initial directional term has at most this error.",
+            "evaluation": "Use full-space differentiability and compare derivative differences in the dual of the same grouped norm."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The initial slope is evaluated at the original point."
+          }
+        },
+        {
+          "label": "Bundle the initial slope",
+          "pages": "printed 116 / PDF 128",
+          "pdf_page": 128,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=128",
+          "math": "L_x(h)=2S^{2/p-1}A",
+          "fallback": "At fixed x the directional formula is a continuous linear functional of h.",
+          "plain": "At fixed x the directional formula is a continuous linear functional of h.",
+          "relationship": "The sum A is linear in h and the power sum S depends only on x.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite real matrix with exponent q within columns and exponent s across columns. Both exponents are finite real numbers at least two.",
+            "assumptions": "A finite real coordinate set.",
+            "parameters": "Every base point and finite real parameter.",
+            "guarantee": "At fixed x the directional formula is a continuous linear functional of h.",
+            "evaluation": "Use full-space differentiability and compare derivative differences in the dual of the same grouped norm."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "Continuity follows from finite dimension."
+          }
+        },
+        {
+          "label": "Prove the single norm bound",
+          "pages": "printed 116 / PDF 128",
+          "pdf_page": 128,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=128",
+          "math": "L(N_p^2)=2(p-1)",
+          "fallback": "The full square of the power norm has modulus twice the exponent minus two.",
+          "plain": "The full square of the power norm has modulus twice the exponent minus two.",
+          "relationship": "Apply the squared norm criterion to the new linear model.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite real matrix with exponent q within columns and exponent s across columns. Both exponents are finite real numbers at least two.",
+            "assumptions": "Finite exponent at least two.",
+            "parameters": "Whole finite-dimensional coordinate space.",
+            "guarantee": "The full square of the power norm has modulus twice the exponent minus two.",
+            "evaluation": "Use full-space differentiability and compare derivative differences in the dual of the same grouped norm."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The constant applies to the full square."
+          }
+        },
+        {
+          "label": "Scale by one half",
+          "pages": "printed 116 / PDF 128",
+          "pdf_page": 128,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=128",
+          "math": "D(f/2)=Df/2",
+          "fallback": "Halving a globally smooth function halves its valid smoothness constant.",
+          "plain": "Halving a globally smooth function halves its valid smoothness constant.",
+          "relationship": "Use linearity of the derivative and compare on every unit-ball direction.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite real matrix with exponent q within columns and exponent s across columns. Both exponents are finite real numbers at least two.",
+            "assumptions": "Finite dimension and whole-space smoothness relative to a norm.",
+            "parameters": "All points and nonnegative moduli.",
+            "guarantee": "Halving a globally smooth function halves its valid smoothness constant.",
+            "evaluation": "Use full-space differentiability and compare derivative differences in the dual of the same grouped norm."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "This statement is independent of power norms."
+          }
+        },
+        {
+          "label": "Prove the power corollary",
+          "pages": "printed 116 / PDF 128",
+          "pdf_page": 128,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=128",
+          "math": "L(G^2/2)=q+s-2",
+          "fallback": "The grouped half square is smooth relative to the same grouped norm with constant q plus s minus two.",
+          "plain": "The grouped half square is smooth relative to the same grouped norm with constant q plus s minus two.",
+          "relationship": "Use the group theorem on both full squares and halve the resulting function.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A finite real matrix with exponent q within columns and exponent s across columns. Both exponents are finite real numbers at least two.",
+            "assumptions": "Both finite real exponents at least two.",
+            "parameters": "All finite real matrices.",
+            "guarantee": "The grouped half square is smooth relative to the same grouped norm with constant q plus s minus two.",
+            "evaluation": "Use full-space differentiability and compare derivative differences in the dual of the same grouped norm."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The first exponent acts inside columns."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Read the coefficient for linear regression",
+        "intro": "Use Euclidean lengths inside columns and any finite real exponent p at least two across columns.",
+        "steps": [
+          {
+            "title": "Set the inner exponent",
+            "detail": "The full Euclidean square has modulus two.",
+            "math": "q=2",
+            "fallback": "This describes the column norm."
+          },
+          {
+            "title": "Set the outer exponent",
+            "detail": "The outer full square contributes twice p minus two.",
+            "math": "s=p",
+            "fallback": "Add the two coefficients to obtain twice p."
+          },
+          {
+            "title": "Use a half square",
+            "detail": "The coefficient is divided by two.",
+            "math": "q+s-2=p",
+            "fallback": "This is the specialization needed to price a step of Algorithm 7.4."
+          }
+        ],
+        "takeaway": "The scaling of the function matters when using the smoothness constant in a regret calculation.",
+        "boundary": "This is a sufficient global coefficient. Individual choices of the norms can admit sharper constants."
+      },
+      "proof_bridge": {
+        "title": "Check the normalization",
+        "summary": "The preceding grouped theorem concerns the full square.",
+        "steps": [
+          {
+            "title": "Add the two full coefficients",
+            "detail": "Each has a factor two.",
+            "math": "L=2(q-1)+2(s-1)",
+            "fallback": "Both hypotheses use their own norms."
+          },
+          {
+            "title": "Scale the derivative",
+            "detail": "Multiplying the function by one half scales each derivative.",
+            "math": "D(F/2)=DF/2",
+            "fallback": "Use the same unit ball for the dual estimate."
+          },
+          {
+            "title": "Read the result",
+            "detail": "Take the supremum of the directional comparisons.",
+            "math": "L/2=q+s-2",
+            "fallback": "The matrix norm is unchanged."
+          }
+        ],
+        "boundary": "The proof uses finite real exponents. It does not pass to an infinite exponent."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Smoothness relative to a norm",
+          "pages": "printed p. 42 / PDF p. 54",
+          "pdf_page": 54,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=54"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Group norms",
+          "pages": "printed p. 115 / PDF p. 127",
+          "pdf_page": 127,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=127"
+        }
+      ]
     }
   ]
 }

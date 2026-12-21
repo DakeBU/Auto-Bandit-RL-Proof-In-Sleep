@@ -317,3 +317,6 @@ import Tests.OnlineOrthantWeights
 import Tests.OnlineGroupedSmooth
 import Tests.OnlinePowerSize
 import Tests.OnlineWeightedPower
+import Tests.OnlinePowerLine
+import Tests.OnlinePowerCurvature
+import Tests.OnlineGroupPower
