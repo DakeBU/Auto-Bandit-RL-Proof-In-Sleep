@@ -1,0 +1,67 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 3.13, two-point testing step in the proof sketch, printed p. 50 / PDF p. 62",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=62"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Independent signs with mean zero in one experiment and mean delta in the other, with delta between zero and one. The corresponding target values are zero and one.",
+    "The conditional output distribution on the real line is the same for a given sign sequence in either model. Randomization is unrestricted.",
+    "Success at least nine tenths in each model on a closed interval of radius strictly below one half for the lower bound. Radius exactly one half for the midpoint example."
+  ],
+  "representation": [
+    "A sign sequence is a function from a finite index set to Bool. True denotes the positive reward. Its probability is a finite product.",
+    "Use a probability measure for the estimate at every observed sequence. The finite sum computes its unconditional interval success probability.",
+    "The signal is the reciprocal square root of m raised to the horizon. The count is for the last batch."
+  ],
+  "signatures": {
+    "BanditRLProof.FixedRegression.tape_total": {
+      "header": "theorem tape_total (n : ℕ) (δ : ℝ) :\n    ∑ ω : Fin n → Bool, tapeMass δ ω = 1",
+      "sha256": "066a7243f637a85bf47c95be98f1753295473208f786a6dbac7eb84e626ba654"
+    },
+    "BanditRLProof.FixedRegression.fair_positive": {
+      "header": "theorem fair_positive (ω : Fin n → Bool) : 0 < tapeMass 0 ω",
+      "sha256": "a7d354ce606c5164a7870446683db003634386376eed3cf459d6568c5cfe21a1"
+    },
+    "BanditRLProof.FixedRegression.tape_second": {
+      "header": "theorem tape_second (n : ℕ) (δ : ℝ) :\n    ∑ ω : Fin n → Bool, tapeMass δ ω ^ 2 / tapeMass 0 ω = (1 + δ^2)^n",
+      "sha256": "4e1d2ed18681c32a54d92c2b301dfde37553d1959a3b3b3f87d71766d771b02c"
+    },
+    "BanditRLProof.FixedRegression.tape_small": {
+      "header": "theorem tape_small (δ : ℝ) (h : δ ∈ Set.Icc (0:ℝ) 1) (hn : (n:ℝ)*δ^2 ≤ 1/2) :\n    (1+δ^2)^n ≤ 2",
+      "sha256": "42f68a9008c462c6dd448172c97c8662b7c8f38000e050b8e172b6634a93e9cd"
+    },
+    "BanditRLProof.FixedRegression.separated_output": {
+      "header": "theorem separated_output (μ : Measure ℝ) [IsProbabilityMeasure μ] {r : ℝ}\n    (hr : r < 1/2) :\n    μ.real (Set.Icc (0-r) (0+r)) + μ.real (Set.Icc (1-r) (1+r)) ≤ 1",
+      "sha256": "5d0058821a0c0c244c813adbfb1bef7ff32f4ad8d9949e142e4cbeb1bb7f7f35"
+    },
+    "BanditRLProof.FixedRegression.compare_output": {
+      "header": "theorem compare_output {a b p q : ℝ} (ha : 0 < a) (hq : 0 ≤ q) (hq' : q ≤ 1)\n    (hs : p+q ≤ 1) : 4*(a*p + b*q) ≤ 4*a + b^2/a",
+      "sha256": "5d079136e092f0bf529a0ebfa7f929f33ba528a0a8334e939edc16058e129dd0"
+    },
+    "BanditRLProof.FixedRegression.sign_cost": {
+      "header": "theorem sign_cost :\n  ∀ {n : ℕ} (δ r : ℝ) (T : (Fin n → Bool) → Measure ℝ),\n    (∀ ω, IsProbabilityMeasure (T ω)) → δ ∈ Set.Icc (0:ℝ) 1 →\n    0 ≤ r → r < 1/2 →\n    9/10 ≤ successAt 0 0 r T → 9/10 ≤ successAt δ 1 r T →\n    1/2 < n * δ^2",
+      "sha256": "48588d6863c62ac0665527b2a389af79086d66d5b872be83887ec2cf2dae686a"
+    },
+    "BanditRLProof.FixedRegression.half_success": {
+      "header": "theorem half_success :\n  ∀ (n : ℕ) (δ : ℝ), δ ∈ Set.Icc (0:ℝ) 1 →\n    ∃ T : (Fin n → Bool) → Measure ℝ, (∀ ω, T ω = Measure.dirac (1/2)) ∧\n      successAt 0 0 (1/2) T = 1 ∧ successAt δ 1 (1/2) T = 1",
+      "sha256": "d313522578780975a73b5f814e3f42bcfe0d8d80a967d0734ea6d0626e5fc29e"
+    },
+    "BanditRLProof.FixedRegression.sign_scale": {
+      "header": "theorem sign_scale :\n  ∀ (m H n : ℕ) (r : ℝ) (T : (Fin n → Bool) → Measure ℝ),\n    0 < m → 0 < H → (∀ ω, IsProbabilityMeasure (T ω)) →\n    0 ≤ r → r < 1/2 →\n    9/10 ≤ successAt 0 0 r T →\n    9/10 ≤ successAt ((Real.sqrt m)⁻¹ ^ H) 1 r T →\n    m^H < 2*n",
+      "sha256": "914f5851067fd8e46812eabfe4c3e5609eff32d129ec29e678ea771853d8d6e0"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/SignTesting.lean": "d8b5246ba569942ec2a1be60fced844876c82d7956c88efd1f3074217c3851a5"
+  },
+  "blind_packet_sha256": "b98b06de02c7ad51c73b63874c00a35d354d0a7a28b7b9c32fff44aefc547d8d",
+  "packet_digests": [
+    "b98b06de02c7ad51c73b63874c00a35d354d0a7a28b7b9c32fff44aefc547d8d"
+  ],
+  "reviewed_statement": "noncomputable def signMass (δ : ℝ) (b : Bool) : ℝ :=\n  if b then (1+δ)/2 else (1-δ)/2\n\nnoncomputable def tapeMass (δ : ℝ) (ω : Fin n → Bool) : ℝ :=\n  ∏ i, signMass δ (ω i)\n\nnoncomputable def successAt (δ v r : ℝ) (T : (Fin n → Bool) → Measure ℝ) : ℝ :=\n  ∑ ω, tapeMass δ ω * (T ω).real (Set.Icc (v-r) (v+r))\n\ndef signCostTarget : Prop :=\n  ∀ {n : ℕ} (δ r : ℝ) (T : (Fin n → Bool) → Measure ℝ),\n    (∀ ω, IsProbabilityMeasure (T ω)) → δ ∈ Set.Icc (0:ℝ) 1 →\n    0 ≤ r → r < 1/2 →\n    9/10 ≤ successAt 0 0 r T → 9/10 ≤ successAt δ 1 r T →\n    1/2 < n * δ^2\n\ndef halfTarget : Prop :=\n  ∀ (n : ℕ) (δ : ℝ), δ ∈ Set.Icc (0:ℝ) 1 →\n    ∃ T : (Fin n → Bool) → Measure ℝ, (∀ ω, T ω = Measure.dirac (1/2)) ∧\n      successAt 0 0 (1/2) T = 1 ∧ successAt δ 1 (1/2) T = 1\n\ndef scaleTarget : Prop :=\n  ∀ (m H n : ℕ) (r : ℝ) (T : (Fin n → Bool) → Measure ℝ),\n    0 < m → 0 < H → (∀ ω, IsProbabilityMeasure (T ω)) →\n    0 ≤ r → r < 1/2 →\n    9/10 ≤ successAt 0 0 r T →\n    9/10 ≤ successAt ((Real.sqrt m)⁻¹ ^ H) 1 r T →\n    m^H < 2*n",
+  "correspondence": "Partial result for Theorem 3.13. The two-point statistical implication works below radius one half. The closed-radius example on page 50 fails at equality. This contribution does not establish the MDP reduction, all-policy realizability or a single model hard for all policies."
+}

@@ -15738,6 +15738,170 @@
         "BanditRLProof.FixedRegression.completeFor",
         "BanditRLProof.FixedRegression.closedBackups"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.tape_total",
+      "title": "Normalize the sign law",
+      "chapter": "rl-sign-testing",
+      "featured": false,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The weights sum to one, including for the empty sequence.",
+      "math": "\\sum_\\omega P_\\delta(\\omega)=1",
+      "intuition": "Factor the finite sum into a product of sums over a single sign.",
+      "why": "Values zero and one can be distinguished through accurate estimates only when the success intervals are disjoint. Independent signs give a quantitative lower bound for every randomized estimator in this experiment.",
+      "position": "Normalize the sign law",
+      "proof_idea": "Factor the finite sum into a product of sums over a single sign.",
+      "lean_notes": "The identity is algebraic for any real parameter. Probability interpretation requires nonnegative masses.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.signMass",
+        "BanditRLProof.FixedRegression.tapeMass"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.fair_positive",
+      "title": "Check the denominator",
+      "chapter": "rl-sign-testing",
+      "featured": false,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Every sign sequence has positive fair mass.",
+      "math": "P_0(\\omega)>0",
+      "intuition": "Each factor is one half.",
+      "why": "Values zero and one can be distinguished through accurate estimates only when the success intervals are disjoint. Independent signs give a quantitative lower bound for every randomized estimator in this experiment.",
+      "position": "Check the denominator",
+      "proof_idea": "Each factor is one half.",
+      "lean_notes": "There is no exceptional sequence in the division.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.tapeMass"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.tape_second",
+      "title": "Compute the second moment",
+      "chapter": "rl-sign-testing",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The second moment of the likelihood ratio has a closed form.",
+      "math": "\\sum_\\omega b^2/a=(1+\\delta^2)^n",
+      "intuition": "One sign gives one plus the squared mean. Multiply the single-sign contributions.",
+      "why": "Values zero and one can be distinguished through accurate estimates only when the success intervals are disjoint. Independent signs give a quantitative lower bound for every randomized estimator in this experiment.",
+      "position": "Compute the second moment",
+      "proof_idea": "One sign gives one plus the squared mean. Multiply the single-sign contributions.",
+      "lean_notes": "The denominator is the probability under the fair law.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.signMass",
+        "BanditRLProof.FixedRegression.tapeMass"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.tape_small",
+      "title": "Bound the second moment",
+      "chapter": "rl-sign-testing",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "Low total squared signal keeps the second moment at most two.",
+      "math": "n\\delta^2\\le1/2\\Rightarrow(1+\\delta^2)^n\\le2",
+      "intuition": "Use the lower bound on the power of one minus squared signal and multiply the two powers.",
+      "why": "Values zero and one can be distinguished through accurate estimates only when the success intervals are disjoint. Independent signs give a quantitative lower bound for every randomized estimator in this experiment.",
+      "position": "Bound the second moment",
+      "proof_idea": "Use the lower bound on the power of one minus squared signal and multiply the two powers.",
+      "lean_notes": "No logarithm or small-bias approximation is needed.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.separated_output",
+      "title": "Separate the success intervals",
+      "chapter": "rl-sign-testing",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "No output can succeed in both models.",
+      "math": "T(I_0)+T(I_1)\\le1",
+      "intuition": "The upper endpoint of the first interval is below the lower endpoint of the second.",
+      "why": "Values zero and one can be distinguished through accurate estimates only when the success intervals are disjoint. Independent signs give a quantitative lower bound for every randomized estimator in this experiment.",
+      "position": "Separate the success intervals",
+      "proof_idea": "The upper endpoint of the first interval is below the lower endpoint of the second.",
+      "lean_notes": "The strict radius restriction is essential for closed intervals.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.compare_output",
+      "title": "Compare one conditional output",
+      "chapter": "rl-sign-testing",
+      "featured": false,
+      "teaching_order": 6,
+      "source_match": "consumer",
+      "plain": "The contribution from both models is controlled by a second moment term.",
+      "math": "4(ap+bq)\\le4a+b^2/a",
+      "intuition": "Complete a square and use the disjointness bound.",
+      "why": "Values zero and one can be distinguished through accurate estimates only when the success intervals are disjoint. Independent signs give a quantitative lower bound for every randomized estimator in this experiment.",
+      "position": "Compare one conditional output",
+      "proof_idea": "Complete a square and use the disjointness bound.",
+      "lean_notes": "The estimate may randomize after seeing the whole sequence.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.sign_cost",
+      "title": "Lower bound the signal budget",
+      "chapter": "rl-sign-testing",
+      "featured": true,
+      "teaching_order": 7,
+      "source_match": "consumer",
+      "plain": "Both success probabilities reaching 90 percent forces the stated signal budget.",
+      "math": "n\\delta^2>1/2",
+      "intuition": "Sum the conditional inequalities and substitute the exact second moment.",
+      "why": "Values zero and one can be distinguished through accurate estimates only when the success intervals are disjoint. Independent signs give a quantitative lower bound for every randomized estimator in this experiment.",
+      "position": "Lower bound the signal budget",
+      "proof_idea": "Sum the conditional inequalities and substitute the exact second moment.",
+      "lean_notes": "The same conditional output law is used on both sides.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.fair_positive",
+        "BanditRLProof.FixedRegression.tape_total",
+        "BanditRLProof.FixedRegression.tape_second",
+        "BanditRLProof.FixedRegression.tape_small",
+        "BanditRLProof.FixedRegression.separated_output",
+        "BanditRLProof.FixedRegression.compare_output"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.half_success",
+      "title": "Check the touching endpoint",
+      "chapter": "rl-sign-testing",
+      "featured": true,
+      "teaching_order": 8,
+      "source_match": "consumer",
+      "plain": "Always returning the midpoint succeeds with probability one under both laws at radius one half.",
+      "math": "1/2\\in I_0\\cap I_1",
+      "intuition": "Apply the point mass formula and the total sign mass identity.",
+      "why": "Values zero and one can be distinguished through accurate estimates only when the success intervals are disjoint. Independent signs give a quantitative lower bound for every randomized estimator in this experiment.",
+      "position": "Check the touching endpoint",
+      "proof_idea": "Apply the point mass formula and the total sign mass identity.",
+      "lean_notes": "This refutes only the closed-radius testing inference on page 50.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.tape_total",
+        "BanditRLProof.FixedRegression.successAt"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.sign_scale",
+      "title": "Count last-layer signs",
+      "chapter": "rl-sign-testing",
+      "featured": true,
+      "teaching_order": 9,
+      "source_match": "consumer",
+      "plain": "For this signal size, more than half of the H-th power of m is necessary.",
+      "math": "\\delta=m^{-H/2}\\Rightarrow m^H<2n",
+      "intuition": "Square the signal and clear the positive denominator.",
+      "why": "Values zero and one can be distinguished through accurate estimates only when the success intervals are disjoint. Independent signs give a quantitative lower bound for every randomized estimator in this experiment.",
+      "position": "Count last-layer signs",
+      "proof_idea": "Square the signal and clear the positive denominator.",
+      "lean_notes": "This counts last-layer observations in the two-point experiment.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.sign_cost"
+      ]
     }
   ]
 }

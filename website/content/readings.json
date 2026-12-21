@@ -24868,6 +24868,285 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=57"
         }
       ]
+    },
+    {
+      "slug": "rl-sign-testing",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 3.13, two-point testing step in the proof sketch",
+        "pages": "printed p. 50 / PDF p. 62",
+        "pdf_page": 62,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=62"
+      },
+      "notation": [
+        {
+          "term": "δ",
+          "meaning": "Difference in sign means. This symbol denotes signal size here."
+        },
+        {
+          "term": "n",
+          "meaning": "Number of independent signs in the last batch."
+        },
+        {
+          "term": "r",
+          "meaning": "Allowed absolute error, including both endpoints."
+        },
+        {
+          "term": "T",
+          "meaning": "Distribution of the estimate given the sign sequence."
+        }
+      ],
+      "algorithm": {
+        "title": "Compare the two success probabilities",
+        "kind": "Testing two reward laws",
+        "steps": [
+          {
+            "title": "Fix an estimator",
+            "detail": "For every sign sequence fix the distribution of the output.",
+            "math": "T_\\omega\\in\\mathcal P(\\mathbb R)",
+            "fallback": "The estimator can still use private randomness."
+          },
+          {
+            "title": "Mark the acceptable values",
+            "detail": "Use closed intervals centered at the proposed true values.",
+            "math": "I_v=[v-r,v+r]",
+            "fallback": "An endpoint counts as success."
+          },
+          {
+            "title": "Average over signs",
+            "detail": "Weight the conditional chance of success by the sign probabilities.",
+            "math": "S_v=\\sum_\\omega P_v(\\omega)T_\\omega(I_v)",
+            "fallback": "The two sign laws differ. The estimator is the same."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.FixedRegression.tape_second",
+        "BanditRLProof.FixedRegression.tape_small",
+        "BanditRLProof.FixedRegression.separated_output",
+        "BanditRLProof.FixedRegression.sign_cost",
+        "BanditRLProof.FixedRegression.half_success",
+        "BanditRLProof.FixedRegression.sign_scale"
+      ],
+      "source_theorems": [
+        {
+          "label": "Compute the second moment",
+          "pages": "printed 50 / PDF 62",
+          "pdf_page": 62,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=62",
+          "math": "\\sum_\\omega b^2/a=(1+\\delta^2)^n",
+          "fallback": "The second moment of the likelihood ratio has a closed form.",
+          "plain": "The second moment of the likelihood ratio has a closed form.",
+          "relationship": "One sign gives one plus the squared mean. Multiply the single-sign contributions.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A fixed target policy and two proposed values, zero and one. The observations here are independent signs with mean zero or δ. For each sign sequence the estimator has the same conditional distribution of real outputs under both hypotheses.",
+            "assumptions": "Independent signs.",
+            "parameters": "Length n.",
+            "guarantee": "The second moment of the likelihood ratio has a closed form.",
+            "evaluation": "Success probability for a fixed estimator in two experiments."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The denominator is the probability under the fair law."
+          }
+        },
+        {
+          "label": "Bound the second moment",
+          "pages": "printed 50 / PDF 62",
+          "pdf_page": 62,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=62",
+          "math": "n\\delta^2\\le1/2\\Rightarrow(1+\\delta^2)^n\\le2",
+          "fallback": "Low total squared signal keeps the second moment at most two.",
+          "plain": "Low total squared signal keeps the second moment at most two.",
+          "relationship": "Use the lower bound on the power of one minus squared signal and multiply the two powers.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A fixed target policy and two proposed values, zero and one. The observations here are independent signs with mean zero or δ. For each sign sequence the estimator has the same conditional distribution of real outputs under both hypotheses.",
+            "assumptions": "Signal between zero and one.",
+            "parameters": "Squared signal budget at most one half.",
+            "guarantee": "Low total squared signal keeps the second moment at most two.",
+            "evaluation": "Success probability for a fixed estimator in two experiments."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "No logarithm or small-bias approximation is needed."
+          }
+        },
+        {
+          "label": "Separate the success intervals",
+          "pages": "printed 50 / PDF 62",
+          "pdf_page": 62,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=62",
+          "math": "T(I_0)+T(I_1)\\le1",
+          "fallback": "No output can succeed in both models.",
+          "plain": "No output can succeed in both models.",
+          "relationship": "The upper endpoint of the first interval is below the lower endpoint of the second.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A fixed target policy and two proposed values, zero and one. The observations here are independent signs with mean zero or δ. For each sign sequence the estimator has the same conditional distribution of real outputs under both hypotheses.",
+            "assumptions": "A probability distribution on the real line.",
+            "parameters": "Radius below one half.",
+            "guarantee": "No output can succeed in both models.",
+            "evaluation": "Success probability for a fixed estimator in two experiments."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The strict radius restriction is essential for closed intervals."
+          }
+        },
+        {
+          "label": "Lower bound the signal budget",
+          "pages": "printed 50 / PDF 62",
+          "pdf_page": 62,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=62",
+          "math": "n\\delta^2>1/2",
+          "fallback": "Both success probabilities reaching 90 percent forces the stated signal budget.",
+          "plain": "Both success probabilities reaching 90 percent forces the stated signal budget.",
+          "relationship": "Sum the conditional inequalities and substitute the exact second moment.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A fixed target policy and two proposed values, zero and one. The observations here are independent signs with mean zero or δ. For each sign sequence the estimator has the same conditional distribution of real outputs under both hypotheses.",
+            "assumptions": "Independent signs and radii from zero up to but excluding one half.",
+            "parameters": "Signal between zero and one.",
+            "guarantee": "Both success probabilities reaching 90 percent forces the stated signal budget.",
+            "evaluation": "Success probability for a fixed estimator in two experiments."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The same conditional output law is used on both sides."
+          }
+        },
+        {
+          "label": "Check the touching endpoint",
+          "pages": "printed 50 / PDF 62",
+          "pdf_page": 62,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=62",
+          "math": "1/2\\in I_0\\cap I_1",
+          "fallback": "Always returning the midpoint succeeds with probability one under both laws at radius one half.",
+          "plain": "Always returning the midpoint succeeds with probability one under both laws at radius one half.",
+          "relationship": "Apply the point mass formula and the total sign mass identity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A fixed target policy and two proposed values, zero and one. The observations here are independent signs with mean zero or δ. For each sign sequence the estimator has the same conditional distribution of real outputs under both hypotheses.",
+            "assumptions": "Closed intervals.",
+            "parameters": "Radius exactly one half.",
+            "guarantee": "Always returning the midpoint succeeds with probability one under both laws at radius one half.",
+            "evaluation": "Success probability for a fixed estimator in two experiments."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "This refutes only the closed-radius testing inference on page 50."
+          }
+        },
+        {
+          "label": "Count last-layer signs",
+          "pages": "printed 50 / PDF 62",
+          "pdf_page": 62,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=62",
+          "math": "\\delta=m^{-H/2}\\Rightarrow m^H<2n",
+          "fallback": "For this signal size, more than half of the H-th power of m is necessary.",
+          "plain": "For this signal size, more than half of the H-th power of m is necessary.",
+          "relationship": "Square the signal and clear the positive denominator.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A fixed target policy and two proposed values, zero and one. The observations here are independent signs with mean zero or δ. For each sign sequence the estimator has the same conditional distribution of real outputs under both hypotheses.",
+            "assumptions": "Both models meet the 90 percent requirement with a common estimator and radius below one half.",
+            "parameters": "Positive integers m and H.",
+            "guarantee": "For this signal size, more than half of the H-th power of m is necessary.",
+            "evaluation": "Success probability for a fixed estimator in two experiments."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "This counts last-layer observations in the two-point experiment."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "What changes at exactly one half?",
+        "intro": "Suppose the sign means differ by one in 256 and we demand 90 percent success in both models.",
+        "steps": [
+          {
+            "title": "Report the midpoint",
+            "detail": "At radius one half the same answer is acceptable for both models.",
+            "math": "|0-1/2|=|1-1/2|=1/2",
+            "fallback": "Even an empty sequence suffices."
+          },
+          {
+            "title": "Shrink the radius",
+            "detail": "At radius one quarter the acceptable intervals are separated.",
+            "math": "[{-}1/4,1/4]\\cap[3/4,5/4]=\\varnothing",
+            "fallback": "The answer now carries information about the model."
+          },
+          {
+            "title": "Apply the sample bound",
+            "detail": "The squared signal must accumulate to more than one half.",
+            "math": "n>256^2/2=32768",
+            "fallback": "This is necessary for both success probabilities."
+          }
+        ],
+        "takeaway": "A weak inequality at the touching point changes the conclusion from a sample lower bound to a zero-sample solution.",
+        "boundary": "The midpoint addresses one step of the proof sketch. A smaller constant error tolerance still gives an exponential lower bound in the sign experiment."
+      },
+      "proof_bridge": {
+        "title": "A second moment controls both success probabilities",
+        "summary": "Write a and b for the masses of one sequence under the fair and biased laws. Let p and q be the conditional probabilities of reporting a value in the respective success intervals.",
+        "steps": [
+          {
+            "title": "Separate outputs",
+            "detail": "Disjoint intervals imply that the conditional probabilities sum to at most one.",
+            "math": "p+q\\le1",
+            "fallback": "This works for any randomized output."
+          },
+          {
+            "title": "Bound the weighted sum",
+            "detail": "Complete the square at each sequence. The fair mass is always positive.",
+            "math": "4(ap+bq)\\le4a+b^2/a",
+            "fallback": "The last term factors across independent observations."
+          },
+          {
+            "title": "Sum over sequences",
+            "detail": "If the signal budget is at most one half, the second moment is at most two.",
+            "math": "4(S_0+S_1)\\le 4+2",
+            "fallback": "Two probabilities of at least 0.9 would give at least 7.2 on the left."
+          }
+        ],
+        "boundary": "Fix the same policy and conditional estimator for both inputs. Which model fails can depend on that policy."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Theorem 3.13, offline evaluation",
+          "pages": "printed p. 46 / PDF p. 58",
+          "pdf_page": 58,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=58"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Last-layer reward construction",
+          "pages": "printed p. 47 / PDF p. 59",
+          "pdf_page": 59,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=59"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Lemma 3.14, realizability of the example",
+          "pages": "printed p. 49 / PDF p. 61",
+          "pdf_page": 61,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=61"
+        }
+      ]
     }
   ]
 }
