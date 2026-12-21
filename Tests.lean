@@ -457,3 +457,9 @@ import Tests.BernsteinMoment
 import Tests.BernsteinSum
 import Tests.BernsteinAverage
 import Tests.BernsteinRadius
+import Tests.ActivityFiltration
+import Tests.FreedmanCounter
+import Tests.ConditionalBernstein
+import Tests.VarianceAdjustment
+import Tests.CompensatedSum
+import Tests.FreedmanBound

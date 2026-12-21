@@ -2057,6 +2057,38 @@ class BookRegistryTests(unittest.TestCase):
                 self.assertEqual([chapter], nodes[key]["chapters"])
                 self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
 
+    def test_freedman_comparison_and_joint_event_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-activity-filtration", (
+                "four_integral", "four_conditioning", "fourLaw",
+                "fourStep", "fourInfo",
+            )),
+            ("rl-freedman-counter", (
+                "four_exponents", "four_event", "four_comparison",
+            )),
+            ("rl-conditional-bernstein", (
+                "conditional_square", "conditional_bernstein",
+            )),
+            ("rl-variance-adjustment", (
+                "adjusted_integrable", "adjusted_step",
+            )),
+            ("rl-compensated-sum", (
+                "compensated_moment", "joint_exponential",
+            )),
+            ("rl-freedman-bound", (
+                "variance_choice", "freedman_bound",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.RL.ScalarConcentration." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
     def test_sleeping_kt_and_policy_comparisons_have_distinct_owners(self):
         registry = self.registry(verified=True)
         nodes = membership_index(registry)

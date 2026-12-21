@@ -1070,3 +1070,9 @@ import BanditRLProof.RL.BernsteinMoment
 import BanditRLProof.RL.BernsteinSum
 import BanditRLProof.RL.BernsteinAverage
 import BanditRLProof.RL.BernsteinRadius
+import BanditRLProof.RL.ActivityFiltration
+import BanditRLProof.RL.FreedmanCounter
+import BanditRLProof.RL.ConditionalBernstein
+import BanditRLProof.RL.VarianceAdjustment
+import BanditRLProof.RL.CompensatedSum
+import BanditRLProof.RL.FreedmanBound

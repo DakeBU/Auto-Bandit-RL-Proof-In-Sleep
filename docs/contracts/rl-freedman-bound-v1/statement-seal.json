@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Correction to Lemma A.7, deterministic cap, printed p. 190 / PDF p. 202",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=202"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Fix n bounded martingale differences for a filtration. The step indexed by i is integrable, measurable at time i plus one, conditionally centered at time i and bounded in magnitude by b almost surely. Fix a positive threshold x and a nonnegative cap v.",
+    "Positive x, nonnegative cap and step bound.",
+    "Bounded martingale differences, common absolute bound b and fixed finite horizon."
+  ],
+  "representation": [
+    "This is a correction to the printed statement. It is a fixed-horizon joint bound and an upper tail under a deterministic almost sure cap.",
+    "The fixed cap is separate from the actual predictable variation. The zero-denominator bound is defined explicitly."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.ScalarConcentration.variance_choice": {
+      "header": "theorem variance_choice (b e v : ℝ) (hb : 0 ≤ b) (he : 0 < e) (hv : 0 ≤ v)\n    (hd : 0 < v+b*e/3) :\n    ∃ t : ℝ, 0 ≤ t ∧ t*b < 3 ∧\n      -t*e+t^2/(2*(1-t*b/3))*v = -(e^2)/(2*(v+b*e/3))",
+      "sha256": "0817927b747e6d17bed45665de70b8c8e172b93508d54fd28aabe39659cf710a"
+    },
+    "BanditRLProof.RL.ScalarConcentration.freedman_bound": {
+      "header": "theorem freedman_bound :\n  ∀ {Ω : Type*} [mΩ : MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n    (F : Filtration ℕ mΩ) (n : ℕ) (X : ℕ → Ω → ℝ) (b : ℝ),\n    0 ≤ b → (∀ i < n, Measurable[F (i+1)] (X i)) →\n    (∀ i < n, Integrable (X i) P ∧ P[X i | F i] =ᵐ[P] (fun _ => 0)) →\n    (∀ i < n, ∀ᵐ w ∂P, |X i w| ≤ b) →\n    let S := fun w => ∑ i ∈ Finset.range n, X i w\n    let V := fun w => ∑ i ∈ Finset.range n, P[fun a => X i a ^ 2 | F i] w\n    ∀ e v : ℝ, 0 < e → 0 ≤ v →\n    let z := if v+b*e/3 = 0 then (0:ℝ) else Real.exp (-(e^2)/(2*(v+b*e/3)))\n    P.real {w | e ≤ S w ∧ V w ≤ v} ≤ z ∧\n      ((∀ᵐ w ∂P, V w ≤ v) → P.real {w | e ≤ S w} ≤ z)",
+      "sha256": "72f02795caef352b48bfc703ccf1794a3bc84a269108ff9efffe225617d70e03"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/FreedmanBound.lean": "11ff17a12d614e8730622dc1478cf49370935bf1e693a31824383a73347278de"
+  },
+  "blind_packet_sha256": "4ba89051f527306aa8b2e3ffb0f62fe64e42bde321deb8f09b39b10cc9b216f8",
+  "packet_digests": [
+    "4ba89051f527306aa8b2e3ffb0f62fe64e42bde321deb8f09b39b10cc9b216f8"
+  ],
+  "reviewed_statement": "def eventTarget : Prop :=\n  ∀ {Ω : Type*} [mΩ : MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n    (F : Filtration ℕ mΩ) (n : ℕ) (X : ℕ → Ω → ℝ) (b : ℝ),\n    0 ≤ b → (∀ i < n, Measurable[F (i+1)] (X i)) →\n    (∀ i < n, Integrable (X i) P ∧ P[X i | F i] =ᵐ[P] (fun _ => 0)) →\n    (∀ i < n, ∀ᵐ w ∂P, |X i w| ≤ b) →\n    let S := fun w => ∑ i ∈ Finset.range n, X i w\n    let V := fun w => ∑ i ∈ Finset.range n, P[fun a => X i a ^ 2 | F i] w\n    ∀ e v : ℝ, 0 < e → 0 ≤ v →\n    let z := if v+b*e/3 = 0 then (0:ℝ) else Real.exp (-(e^2)/(2*(v+b*e/3)))\n    P.real {w | e ≤ S w ∧ V w ≤ v} ≤ z ∧\n      ((∀ᵐ w ∂P, V w ≤ v) → P.real {w | e ≤ S w} ≤ z)",
+  "correspondence": "A corrected fixed-horizon statement. The counterexample to the printed almost sure comparison remains separate."
+}

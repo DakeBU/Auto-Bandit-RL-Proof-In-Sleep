@@ -32839,6 +32839,240 @@
         "BanditRLProof.RL.ScalarConcentration.zero_variance_average",
         "BanditRLProof.RL.ScalarConcentration.bernstein_invert"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.ScalarConcentration.four_integral",
+      "title": "Integration on four equiprobable points",
+      "chapter": "rl-activity-filtration",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The integral of any real function is its four-point arithmetic mean.",
+      "math": "\\mathbb E f=\\tfrac14\\sum_{j=0}^3 f(j)",
+      "intuition": "Evaluate each singleton mass of the uniform measure.",
+      "why": "Take four equiprobable outcomes. Before seeing the step we learn whether it will be zero. When it is nonzero, its sign remains equally likely to be positive or negative.",
+      "position": "Integration on four equiprobable points",
+      "proof_idea": "Evaluate each singleton mass of the uniform measure.",
+      "lean_notes": "This is an auxiliary calculation for a specific finite law.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.ScalarConcentration.four_conditioning",
+      "title": "Zero mean and a random second moment",
+      "chapter": "rl-activity-filtration",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The unit-bounded step has conditional mean zero and a conditional second moment that is one or zero.",
+      "math": "\\begin{gathered}\\mathbb E[X\\mid\\mathcal G]=0\\\\\\mathbb E[X^2\\mid\\mathcal G]=X^2\\end{gathered}",
+      "intuition": "Integrate on past events and use the measurability of the square.",
+      "why": "Take four equiprobable outcomes. Before seeing the step we learn whether it will be zero. When it is nonzero, its sign remains equally likely to be positive or negative.",
+      "position": "Zero mean and a random second moment",
+      "proof_idea": "Integrate on past events and use the measurability of the square.",
+      "lean_notes": "This is the model for a counterexample to one reading of A.7.",
+      "dependencies": [
+        "BanditRLProof.RL.ScalarConcentration.four_integral"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.ScalarConcentration.four_exponents",
+      "title": "Strict comparisons on both groups",
+      "chapter": "rl-freedman-counter",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The two possible exponential values lie on opposite sides of the unconditional tail probability.",
+      "math": "e^{-3/2}<1/4<e^{-3/8}",
+      "intuition": "Use a short lower estimate of the exponential and the tangent inequality.",
+      "why": "The left side in A.7 is an unconditional probability. The right side uses the predictable variation, which can be random. In this example the proposed right side falls below the probability on half the outcomes.",
+      "position": "Strict comparisons on both groups",
+      "proof_idea": "Use a short lower estimate of the exponential and the tangent inequality.",
+      "lean_notes": "Both comparisons are exact.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.ScalarConcentration.four_event",
+      "title": "Probability from four indicators",
+      "chapter": "rl-freedman-counter",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The mass of any event is one quarter times its number of outcomes.",
+      "math": "P(B)=\\tfrac14\\sum_{j=0}^3\\mathbf1_B(j)",
+      "intuition": "Integrate the indicator under the uniform law.",
+      "why": "The left side in A.7 is an unconditional probability. The right side uses the predictable variation, which can be random. In this example the proposed right side falls below the probability on half the outcomes.",
+      "position": "Probability from four indicators",
+      "proof_idea": "Integrate the indicator under the uniform law.",
+      "lean_notes": "Every subset is measurable.",
+      "dependencies": [
+        "BanditRLProof.RL.ScalarConcentration.four_integral"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.ScalarConcentration.four_comparison",
+      "title": "Counterexample to the almost sure comparison",
+      "chapter": "rl-freedman-counter",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "There exists a one-step bounded martingale difference for which the displayed right side is smaller than the unconditional probability on half of the space.",
+      "math": "\\begin{gathered}P(X\\ge1)=1/4\\\\P(B(V)<1/4)=1/2\\end{gathered}",
+      "intuition": "Exhibit the filtration and compute the strict failure event using both conditional moments.",
+      "why": "The left side in A.7 is an unconditional probability. The right side uses the predictable variation, which can be random. In this example the proposed right side falls below the probability on half the outcomes.",
+      "position": "Counterexample to the almost sure comparison",
+      "proof_idea": "Exhibit the filtration and compute the strict failure event using both conditional moments.",
+      "lean_notes": "The result refutes this reading of the printed inequality. It gives no counterexample to a bound on a joint event.",
+      "dependencies": [
+        "BanditRLProof.RL.ScalarConcentration.four_conditioning",
+        "BanditRLProof.RL.ScalarConcentration.four_exponents",
+        "BanditRLProof.RL.ScalarConcentration.four_event"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.ScalarConcentration.conditional_square",
+      "title": "The predictable term is bounded",
+      "chapter": "rl-conditional-bernstein",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The conditional second moment lies between zero and the squared increment bound.",
+      "math": "0\\le V\\le b^2\\quad\\text{a.s.}",
+      "intuition": "Apply conditional monotonicity to both sides of the squared bound.",
+      "why": "The second moment of the next observation may depend on the past. Integrating a quadratic upper estimate conditionally keeps that dependence visible.",
+      "position": "The predictable term is bounded",
+      "proof_idea": "Apply conditional monotonicity to both sides of the squared bound.",
+      "lean_notes": "This step does not require zero conditional mean.",
+      "dependencies": [
+        "BanditRLProof.RL.ScalarConcentration.bounded_square"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.ScalarConcentration.conditional_bernstein",
+      "title": "A conditional quadratic estimate",
+      "chapter": "rl-conditional-bernstein",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The conditional exponential moment is at most one plus c times the predictable second moment.",
+      "math": "\\mathbb E[e^{tX}\\mid\\mathcal G]\\le1+cV",
+      "intuition": "Use the scalar majorant and the vanishing conditional mean.",
+      "why": "The second moment of the next observation may depend on the past. Integrating a quadratic upper estimate conditionally keeps that dependence visible.",
+      "position": "A conditional quadratic estimate",
+      "proof_idea": "Use the scalar majorant and the vanishing conditional mean.",
+      "lean_notes": "Measurability of X refers to the ambient space.",
+      "dependencies": [
+        "BanditRLProof.RL.ScalarConcentration.conditional_square",
+        "BanditRLProof.RL.ScalarConcentration.third_remainder",
+        "BanditRLProof.RL.ScalarConcentration.bounded_square"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.ScalarConcentration.adjusted_integrable",
+      "title": "Integrability for any real multiplier",
+      "chapter": "rl-variance-adjustment",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The exponential of every real multiple of the adjusted step is integrable.",
+      "math": "e^{u(tX-cV)}\\in L^1(P)",
+      "intuition": "Bound the absolute exponent by a finite constant.",
+      "why": "Subtracting a multiple of the conditional second moment turns a random upper bound for the conditional exponential moment into the constant one.",
+      "position": "Integrability for any real multiplier",
+      "proof_idea": "Bound the absolute exponent by a finite constant.",
+      "lean_notes": "This estimate allows any real t and c.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.ScalarConcentration.adjusted_step",
+      "title": "The conditional exponential is at most one",
+      "chapter": "rl-variance-adjustment",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "All real exponential moments exist and the conditional expectation at multiplier one is bounded by one.",
+      "math": "\\mathbb E[e^Y\\mid\\mathcal G]\\le1",
+      "intuition": "Pull out the predictable factor and apply the tangent inequality.",
+      "why": "Subtracting a multiple of the conditional second moment turns a random upper bound for the conditional exponential moment into the constant one.",
+      "position": "The conditional exponential is at most one",
+      "proof_idea": "Pull out the predictable factor and apply the tangent inequality.",
+      "lean_notes": "The conditional mean assumption is imposed on X.",
+      "dependencies": [
+        "BanditRLProof.RL.ScalarConcentration.conditional_bernstein",
+        "BanditRLProof.RL.ScalarConcentration.adjusted_integrable"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.ScalarConcentration.compensated_moment",
+      "title": "Moment of the adjusted sum",
+      "chapter": "rl-compensated-sum",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The exponential of the adjusted sum is integrable and has expectation at most one.",
+      "math": "\\mathbb E[e^{tS-cV}]\\le1",
+      "intuition": "Apply the filtered iteration at parameter one and collect the finite sums.",
+      "why": "Iterating a unit conditional exponential bound gives a single expectation bound for the entire path. A deterministic cap on the variation can then be imposed as part of the event.",
+      "position": "Moment of the adjusted sum",
+      "proof_idea": "Apply the filtered iteration at parameter one and collect the finite sums.",
+      "lean_notes": "Each conditional correction is measurable one step earlier.",
+      "dependencies": [
+        "BanditRLProof.RL.ScalarConcentration.adjusted_step",
+        "BanditRLProof.RL.ScalarConcentration.filtered_tilts"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.ScalarConcentration.joint_exponential",
+      "title": "Markov on two constraints",
+      "chapter": "rl-compensated-sum",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "A unit exponential moment bound gives a probability estimate on the intersection.",
+      "math": "P(S\\ge x,V\\le v)\\le e^{-tx+cv}",
+      "intuition": "Use monotonicity for both comparisons and apply the exponential Markov inequality.",
+      "why": "Iterating a unit conditional exponential bound gives a single expectation bound for the entire path. A deterministic cap on the variation can then be imposed as part of the event.",
+      "position": "Markov on two constraints",
+      "proof_idea": "Use monotonicity for both comparisons and apply the exponential Markov inequality.",
+      "lean_notes": "The signs of both coefficients matter.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.ScalarConcentration.variance_choice",
+      "title": "An admissible tilt including zero cap",
+      "chapter": "rl-freedman-bound",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "For positive D there is a legal parameter realizing the claimed exponent.",
+      "math": "\\begin{gathered}0\\le t,\\quad tb<3\\\\-tx+cv=-x^2/(2D)\\end{gathered}",
+      "intuition": "Split off zero cap and use the scalar Bernstein choice in the positive case.",
+      "why": "The sum can be large while its predictable variation is small only with a controlled probability. A deterministic almost sure cap also yields the ordinary upper tail.",
+      "position": "An admissible tilt including zero cap",
+      "proof_idea": "Split off zero cap and use the scalar Bernstein choice in the positive case.",
+      "lean_notes": "The zero-cap branch assumes a positive step bound as forced by D.",
+      "dependencies": [
+        "BanditRLProof.RL.ScalarConcentration.third_choice"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.ScalarConcentration.freedman_bound",
+      "title": "Joint tail and the almost sure cap corollary",
+      "chapter": "rl-freedman-bound",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The joint probability is bounded by z, defined as zero when D vanishes. If V is at most v almost surely, the ordinary tail obeys the same bound.",
+      "math": "\\begin{gathered}P(S\\ge x,V\\le v)\\le z\\\\z=e^{-x^2/(2D)}\\ (D>0)\\end{gathered}",
+      "intuition": "Apply the moment estimate at the chosen tilt. A zero step bound forces every increment to vanish.",
+      "why": "The sum can be large while its predictable variation is small only with a controlled probability. A deterministic almost sure cap also yields the ordinary upper tail.",
+      "position": "Joint tail and the almost sure cap corollary",
+      "proof_idea": "Apply the moment estimate at the chosen tilt. A zero step bound forces every increment to vanish.",
+      "lean_notes": "The cap is a deterministic real parameter.",
+      "dependencies": [
+        "BanditRLProof.RL.ScalarConcentration.variance_choice",
+        "BanditRLProof.RL.ScalarConcentration.compensated_moment",
+        "BanditRLProof.RL.ScalarConcentration.joint_exponential"
+      ]
     }
   ]
 }
