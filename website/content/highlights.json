@@ -25922,6 +25922,301 @@
         "BanditRL.OnlineLearning.GroupNorm.half_smooth",
         "BanditRL.OnlineLearning.GroupNorm.halfGroupPower"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.block_norm",
+      "title": "Verify the block norm",
+      "chapter": "online-play-model",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Taking the power norm of the column lengths defines a norm.",
+      "math": "B(X)=N_q((\\Vert X_i\\Vert)_i)",
+      "intuition": "Use the grouped norm law and absolute symmetry of the power norm.",
+      "why": "Apply the scalar power norm model to the vector of column lengths. Expanding a column square produces the pairing with the actual play in Algorithm 7.4 and a second-order charge.",
+      "position": "Verify the block norm",
+      "proof_idea": "Use the grouped norm law and absolute symmetry of the power norm.",
+      "lean_notes": "The block norm law holds from exponent one.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.blockSize",
+        "BanditRL.OnlineLearning.GroupNorm.power_norm",
+        "BanditRL.OnlineLearning.GroupNorm.grouped_norm"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.column_linear",
+      "title": "Control the length change",
+      "chapter": "online-play-model",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The weighted sum of length changes is bounded by the weighted column products plus half the weighted increment energy.",
+      "math": "2r(z-r)\\le z^2-r^2",
+      "intuition": "Expand the column square and discard a nonnegative squared length change.",
+      "why": "Apply the scalar power norm model to the vector of column lengths. Expanding a column square produces the pairing with the actual play in Algorithm 7.4 and a second-order charge.",
+      "position": "Control the length change",
+      "proof_idea": "Expand the column square and discard a nonnegative squared length change.",
+      "lean_notes": "Zero columns require no division.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.powerSlope",
+        "BanditRL.OnlineLearning.GroupNorm.powerCharge"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.play_pair",
+      "title": "Read the scaled play",
+      "chapter": "online-play-model",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "A is the sum of the column products weighted by the old lengths to power q minus two.",
+      "math": "cP(H,W)=S^{2/q-1}A",
+      "intuition": "Convert the reciprocal energy power in the actual play.",
+      "why": "Apply the scalar power norm model to the vector of column lengths. Expanding a column square produces the pairing with the actual play in Algorithm 7.4 and a second-order charge.",
+      "position": "Read the scaled play",
+      "proof_idea": "Convert the reciprocal energy power in the actual play.",
+      "lean_notes": "The score must be nonzero here.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.groupPlay",
+        "BanditRL.OnlineLearning.GroupNorm.paired",
+        "BanditRL.OnlineLearning.GroupNorm.energy_positive"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.play_linear",
+      "title": "Transfer the outer slope",
+      "chapter": "online-play-model",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The directional term D for the full outer square has a linear play term and a bounded increment charge.",
+      "math": "D\\le2cP(H,W)+B(H)^2",
+      "intuition": "Use the column expansion and the weighted power estimate.",
+      "why": "Apply the scalar power norm model to the vector of column lengths. Expanding a column square produces the pairing with the actual play in Algorithm 7.4 and a second-order charge.",
+      "position": "Transfer the outer slope",
+      "proof_idea": "Use the column expansion and the weighted power estimate.",
+      "lean_notes": "D uses the change of column lengths.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.column_linear",
+        "BanditRL.OnlineLearning.GroupNorm.play_pair",
+        "BanditRL.OnlineLearning.GroupNorm.powered_charge",
+        "BanditRL.OnlineLearning.GroupNorm.squareSlope"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.play_model",
+      "title": "Use the actual play",
+      "chapter": "online-play-model",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "The increase of the half square is bounded by the scaled play pairing and the quadratic cost.",
+      "math": "R\\le qB(H)^2/2",
+      "intuition": "Combine the outer upper estimate with contraction of lengths and treat a zero score directly.",
+      "why": "Apply the scalar power norm model to the vector of column lengths. Expanding a column square produces the pairing with the actual play in Algorithm 7.4 and a second-order charge.",
+      "position": "Use the actual play",
+      "proof_idea": "Combine the outer upper estimate with contraction of lengths and treat a zero score directly.",
+      "lean_notes": "The coefficient applies to half the square.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.play_linear",
+        "BanditRL.OnlineLearning.GroupNorm.power_upper",
+        "BanditRL.OnlineLearning.GroupNorm.size_change",
+        "BanditRL.OnlineLearning.GroupNorm.power_norm"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.block_holder",
+      "title": "Pair conjugate sizes",
+      "chapter": "online-power-regret",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The comparator pairing is bounded by the product of conjugate block norms.",
+      "math": "P(X,U)\\le B_q(X)B_p(U)",
+      "intuition": "Apply Cauchy–Schwarz within columns and Hölder across them.",
+      "why": "For absolute loss, control regret by the comparator cost plus a weighted sum of feature sizes. A uniform upper bound gives the second estimate on page 117. Both statements hold before choosing the scale.",
+      "position": "Pair conjugate sizes",
+      "proof_idea": "Apply Cauchy–Schwarz within columns and Hölder across them.",
+      "lean_notes": "The order of the two exponents follows the arguments.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.paired",
+        "BanditRL.OnlineLearning.GroupNorm.blockSize"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.block_end",
+      "title": "Close the potential",
+      "chapter": "online-power-regret",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The comparator cost bounds the terminal potential.",
+      "math": "D_T\\le\\alpha\\sqrt T B_p(U)^2/2",
+      "intuition": "Complete the square after bounding the pairing.",
+      "why": "For absolute loss, control regret by the comparator cost plus a weighted sum of feature sizes. A uniform upper bound gives the second estimate on page 117. Both statements hold before choosing the scale.",
+      "position": "Close the potential",
+      "proof_idea": "Complete the square after bounding the pairing.",
+      "lean_notes": "Positive time allows division by the scale.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.block_holder",
+        "BanditRL.OnlineLearning.GroupNorm.blockPotential"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.block_change",
+      "title": "Price the score update",
+      "chapter": "online-power-regret",
+      "featured": false,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The signed update has at most the squared norm of the feature.",
+      "math": "B_q(\\Delta\\theta)^2\\le B_q(Z_k)^2",
+      "intuition": "The selected slope has magnitude at most one.",
+      "why": "For absolute loss, control regret by the comparator cost plus a weighted sum of feature sizes. A uniform upper bound gives the second estimate on page 117. Both statements hold before choosing the scale.",
+      "position": "Price the score update",
+      "proof_idea": "The selected slope has magnitude at most one.",
+      "lean_notes": "Ties leave the score unchanged.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.block_norm",
+        "BanditRL.OnlineLearning.GroupNorm.lossSlope",
+        "BanditRL.OnlineLearning.GroupNorm.groupScore"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.block_step",
+      "title": "Pay for a single decision",
+      "chapter": "online-power-regret",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The linearized loss difference is bounded by the change in potential and the feature cost.",
+      "math": "P(-\\Delta\\theta,W-U)\\le\\Delta D+c_k",
+      "intuition": "Use the play model with the actual increment and compare successive scales.",
+      "why": "For absolute loss, control regret by the comparator cost plus a weighted sum of feature sizes. A uniform upper bound gives the second estimate on page 117. Both statements hold before choosing the scale.",
+      "position": "Pay for a single decision",
+      "proof_idea": "Use the play model with the actual increment and compare successive scales.",
+      "lean_notes": "The proof checks zero time separately.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.block_change",
+        "BanditRL.OnlineLearning.GroupNorm.play_model",
+        "BanditRL.OnlineLearning.GroupNorm.blockPotential"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.power_regret",
+      "title": "Prove weighted regret",
+      "chapter": "online-power-regret",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "closest-source",
+      "plain": "The actual regret is bounded by the comparator charge plus the weighted sum of squared features.",
+      "math": "R_T\\le A+\\sum_{k<T}c_k",
+      "intuition": "Linearize absolute loss, sum the step estimate and bound the terminal potential.",
+      "why": "For absolute loss, control regret by the comparator cost plus a weighted sum of feature sizes. A uniform upper bound gives the second estimate on page 117. Both statements hold before choosing the scale.",
+      "position": "Prove weighted regret",
+      "proof_idea": "Linearize absolute loss, sum the step estimate and bound the terminal potential.",
+      "lean_notes": "The formula includes the empty prefix.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.linear_gap",
+        "BanditRL.OnlineLearning.GroupNorm.block_step",
+        "BanditRL.OnlineLearning.GroupNorm.block_end"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.feature_maximum",
+      "title": "Compare the feature charges",
+      "chapter": "online-power-regret",
+      "featured": true,
+      "teaching_order": 6,
+      "source_match": "consumer",
+      "plain": "A uniform upper bound M turns the weighted charge into the maximum charge.",
+      "math": "\\sum_{k<T}c_k\\le q\\sqrt T M/\\alpha",
+      "intuition": "Use the existing inverse square root sum over the shifted dates.",
+      "why": "For absolute loss, control regret by the comparator cost plus a weighted sum of feature sizes. A uniform upper bound gives the second estimate on page 117. Both statements hold before choosing the scale.",
+      "position": "Compare the feature charges",
+      "proof_idea": "Use the existing inverse square root sum over the shifted dates.",
+      "lean_notes": "The scalar estimate also permits zero coefficient.",
+      "dependencies": [
+        "BanditRLProof.Tsallis.sum_range_one_div_sqrt_natSucc_le_two_sqrt"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.power_maximum",
+      "title": "Prove uniform regret",
+      "chapter": "online-power-regret",
+      "featured": true,
+      "teaching_order": 7,
+      "source_match": "closest-source",
+      "plain": "Actual regret satisfies the second displayed estimate for any valid uniform bound.",
+      "math": "R_T\\le A+q\\sqrt T M/\\alpha",
+      "intuition": "Apply the scalar comparison to the weighted theorem.",
+      "why": "For absolute loss, control regret by the comparator cost plus a weighted sum of feature sizes. A uniform upper bound gives the second estimate on page 117. Both statements hold before choosing the scale.",
+      "position": "Prove uniform regret",
+      "proof_idea": "Apply the scalar comparison to the weighted theorem.",
+      "lean_notes": "The chosen upper bound need only hold on the observed prefix.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.power_regret",
+        "BanditRL.OnlineLearning.GroupNorm.feature_maximum"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.block_sum_le",
+      "title": "Bound the comparator size",
+      "chapter": "online-balanced-regret",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The block norm is no greater than the sum of the column norms.",
+      "math": "B_p(U)\\le\\sum_i\\Vert U_i\\Vert",
+      "intuition": "Induct on finite sums of nonnegative powers and take the root.",
+      "why": "Use the square root of the exponent in the regularization parameter. For every group count at least two, the actual regret then satisfies the logarithmic estimate with the coefficient in the last display on page 117.",
+      "position": "Bound the comparator size",
+      "proof_idea": "Induct on finite sums of nonnegative powers and take the root.",
+      "lean_notes": "The comparison includes exponent one.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.blockSize",
+        "BanditRL.OnlineLearning.GroupNorm.columnSum"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.block_uniform",
+      "title": "Use the column cap",
+      "chapter": "online-balanced-regret",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "A common cap on column lengths gives the dimension-dependent squared bound.",
+      "math": "B_q(Z)^2\\le L^2n^{2/q}",
+      "intuition": "Sum the qth powers and simplify the outer power.",
+      "why": "Use the square root of the exponent in the regularization parameter. For every group count at least two, the actual regret then satisfies the logarithmic estimate with the coefficient in the last display on page 117.",
+      "position": "Use the column cap",
+      "proof_idea": "Sum the qth powers and simplify the outer power.",
+      "lean_notes": "The cap can vanish in this size estimate.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.blockSize"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.tuned_regret",
+      "title": "Prove the corrected guarantee",
+      "chapter": "online-balanced-regret",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The actual regret of Algorithm 7.4 with the corrected scale obeys the final logarithmic bound.",
+      "math": "R_T\\le LC(B^2/2+1)\\sqrt T",
+      "intuition": "Use both norm comparisons in the uniform regret theorem and invoke the balanced parameter identity.",
+      "why": "Use the square root of the exponent in the regularization parameter. For every group count at least two, the actual regret then satisfies the logarithmic estimate with the coefficient in the last display on page 117.",
+      "position": "Prove the corrected guarantee",
+      "proof_idea": "Use both norm comparisons in the uniform regret theorem and invoke the balanced parameter identity.",
+      "lean_notes": "The square root on the exponent is a correction. The printed choice has a strict counterexample.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.power_maximum",
+        "BanditRL.OnlineLearning.GroupNorm.corrected_tuning",
+        "BanditRL.OnlineLearning.GroupNorm.balanced_identity",
+        "BanditRL.OnlineLearning.GroupNorm.block_sum_le",
+        "BanditRL.OnlineLearning.GroupNorm.block_uniform"
+      ]
     }
   ]
 }

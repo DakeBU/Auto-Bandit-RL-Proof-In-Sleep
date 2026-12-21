@@ -933,3 +933,6 @@ import BanditRLProof.OnlineWeightedPower
 import BanditRLProof.OnlinePowerLine
 import BanditRLProof.OnlinePowerCurvature
 import BanditRLProof.OnlineGroupPower
+import BanditRLProof.OnlinePlayModel
+import BanditRLProof.OnlinePowerRegret
+import BanditRLProof.OnlineBalancedRegret

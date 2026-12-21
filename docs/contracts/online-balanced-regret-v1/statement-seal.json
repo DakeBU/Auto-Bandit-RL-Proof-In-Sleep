@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Corrected parameter choice for Algorithm 7.4 and the last display on printed page 117, printed p. 117 / PDF p. 129",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=129"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "At least two columns, a strictly positive bound L on each observed column norm, and an arbitrary comparator.",
+    "Use the maximum of two and twice the logarithm of the column count. Multiply the dimension power by L and the square root of this exponent."
+  ],
+  "representation": [
+    "Use columnSum for the outer exponent one. The regret uses exactly the Algorithm 7.4 recursion.",
+    "The parameter is corrected. Its printed counterpart has a separate counterexample."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.GroupNorm.block_sum_le": {
+      "header": "theorem block_sum_le {I E : Type*} [Fintype I] [NormedAddCommGroup E] {p : ℝ}\n    (hp : 1 ≤ p) (U : I → E) : blockSize p U ≤ columnSum U",
+      "sha256": "7089c8f1f0dfb450202c4221ca4733ad033a86b134d4b0305118848d1cdd461e"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.block_uniform": {
+      "header": "theorem block_uniform {n : ℕ} {E : Type*} [NormedAddCommGroup E] {q L : ℝ}\n    (hq : 0 < q) (hL : 0 ≤ L) (Z : Fin n → E) (hz : ∀ i, ‖Z i‖ ≤ L) :\n    (blockSize q Z)^2 ≤ L^2 * ((n:ℝ) ^ (1/q))^2",
+      "sha256": "a8e58f94415ca462e7b8f32b2977cd53afc3b5601ae05e7bc8fae61456aaefaa"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.tuned_regret": {
+      "header": "theorem tuned_regret :\n  ∀ {n : ℕ} {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    {L : ℝ}, 2 ≤ n → 0 < L →\n    ∀ (Z : ℕ → Fin n → E) (y : ℕ → ℝ) (U : Fin n → E) (T : ℕ),\n      (∀ k < T, ∀ i, ‖Z k i‖ ≤ L) →\n      groupGap (groupExponent n) (balancedScale n L) Z y U T ≤\n        L * groupCoefficient n * ((columnSum U)^2 / 2 + 1) * Real.sqrt T",
+      "sha256": "b1f225f29e9090f3d38c50cc064c651a86bc0887324cad8215fa86421833b2b9"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineBalancedRegret.lean": "71b63aeb1292cd41672d78402058ccaf1d47fdd0e0ba22853f9d354f0ac7514e"
+  },
+  "blind_packet_sha256": "a3b2fdb3271d5753ce240272d440cb799271edf9f6ae5e4aca47e2ffbb602e82",
+  "packet_digests": [
+    "a3b2fdb3271d5753ce240272d440cb799271edf9f6ae5e4aca47e2ffbb602e82"
+  ],
+  "reviewed_statement": "def columnSum {I E : Type*} [Fintype I] [NormedAddCommGroup E] (U : I → E) :=\n  ∑ i, ‖U i‖\n\ndef tunedRegretTarget : Prop :=\n  ∀ {n : ℕ} {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    {L : ℝ}, 2 ≤ n → 0 < L →\n    ∀ (Z : ℕ → Fin n → E) (y : ℕ → ℝ) (U : Fin n → E) (T : ℕ),\n      (∀ k < T, ∀ i, ‖Z k i‖ ≤ L) →\n      groupGap (groupExponent n) (balancedScale n L) Z y U T ≤\n        L * groupCoefficient n * ((columnSum U)^2 / 2 + 1) * Real.sqrt T",
+  "correspondence": "The logarithmic estimate holds for the corrected parameter for every permitted group count. The printed parameter remains refuted."
+}

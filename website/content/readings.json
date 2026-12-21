@@ -40150,6 +40150,723 @@
           "url": "https://arxiv.org/pdf/1912.13213v10#page=127"
         }
       ]
+    },
+    {
+      "slug": "online-play-model",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "One-step estimate for Algorithm 7.4 on printed page 116",
+        "pages": "printed p. 116 / PDF p. 128",
+        "pdf_page": 128,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=128"
+      },
+      "notation": [
+        {
+          "term": "B",
+          "meaning": "Power norm of the column lengths."
+        },
+        {
+          "term": "c",
+          "meaning": "Positive scale α times the square root of k plus one, with k observations already seen."
+        },
+        {
+          "term": "W",
+          "meaning": "Play computed from the preceding score."
+        },
+        {
+          "term": "P",
+          "meaning": "Sum of the column inner products."
+        }
+      ],
+      "algorithm": {
+        "title": "Match the score formula",
+        "kind": "Match the linear term to the play",
+        "steps": [
+          {
+            "title": "Read the score",
+            "detail": "The current state contains exactly k earlier observations.",
+            "math": "c=\\alpha\\sqrt{k+1}",
+            "fallback": "The label for this decision is still unknown."
+          },
+          {
+            "title": "Use the nonzero branch",
+            "detail": "Let S be the sum of the qth powers of the column lengths.",
+            "math": "cW_i=S^{2/q-1}\\Vert X_i\\Vert^{q-2}X_i",
+            "fallback": "Handle the all-zero score separately."
+          },
+          {
+            "title": "Pair with an increment",
+            "detail": "The weighted column products form one linear term.",
+            "math": "cP(H,W)",
+            "fallback": "This term will cancel against the linearized loss."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.GroupNorm.block_norm",
+        "BanditRL.OnlineLearning.GroupNorm.column_linear",
+        "BanditRL.OnlineLearning.GroupNorm.play_pair",
+        "BanditRL.OnlineLearning.GroupNorm.play_linear",
+        "BanditRL.OnlineLearning.GroupNorm.play_model"
+      ],
+      "source_theorems": [
+        {
+          "label": "Verify the block norm",
+          "pages": "printed 116 / PDF 128",
+          "pdf_page": 128,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=128",
+          "math": "B(X)=N_q((\\Vert X_i\\Vert)_i)",
+          "fallback": "Taking the power norm of the column lengths defines a norm.",
+          "plain": "Taking the power norm of the column lengths defines a norm.",
+          "relationship": "Use the grouped norm law and absolute symmetry of the power norm.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite tuple of real inner product columns with outer exponent q at least two and positive parameter α.",
+            "assumptions": "Normed real columns and exponent at least one.",
+            "parameters": "Every finite column set.",
+            "guarantee": "Taking the power norm of the column lengths defines a norm.",
+            "evaluation": "Use the score before the current prediction and compare it with any proposed score increment."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The block norm law holds from exponent one."
+          }
+        },
+        {
+          "label": "Control the length change",
+          "pages": "printed 116 / PDF 128",
+          "pdf_page": 128,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=128",
+          "math": "2r(z-r)\\le z^2-r^2",
+          "fallback": "The weighted sum of length changes is bounded by the weighted column products plus half the weighted increment energy.",
+          "plain": "The weighted sum of length changes is bounded by the weighted column products plus half the weighted increment energy.",
+          "relationship": "Expand the column square and discard a nonnegative squared length change.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite tuple of real inner product columns with outer exponent q at least two and positive parameter α.",
+            "assumptions": "Real inner product columns.",
+            "parameters": "Every pair of tuples and real weight exponent.",
+            "guarantee": "The weighted sum of length changes is bounded by the weighted column products plus half the weighted increment energy.",
+            "evaluation": "Use the score before the current prediction and compare it with any proposed score increment."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "Zero columns require no division."
+          }
+        },
+        {
+          "label": "Read the scaled play",
+          "pages": "printed 116 / PDF 128",
+          "pdf_page": 128,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=128",
+          "math": "cP(H,W)=S^{2/q-1}A",
+          "fallback": "A is the sum of the column products weighted by the old lengths to power q minus two.",
+          "plain": "A is the sum of the column products weighted by the old lengths to power q minus two.",
+          "relationship": "Convert the reciprocal energy power in the actual play.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite tuple of real inner product columns with outer exponent q at least two and positive parameter α.",
+            "assumptions": "Nonzero score, positive scale and exponent at least two.",
+            "parameters": "Every decision index and increment.",
+            "guarantee": "A is the sum of the column products weighted by the old lengths to power q minus two.",
+            "evaluation": "Use the score before the current prediction and compare it with any proposed score increment."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The score must be nonzero here."
+          }
+        },
+        {
+          "label": "Transfer the outer slope",
+          "pages": "printed 116 / PDF 128",
+          "pdf_page": 128,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=128",
+          "math": "D\\le2cP(H,W)+B(H)^2",
+          "fallback": "The directional term D for the full outer square has a linear play term and a bounded increment charge.",
+          "plain": "The directional term D for the full outer square has a linear play term and a bounded increment charge.",
+          "relationship": "Use the column expansion and the weighted power estimate.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite tuple of real inner product columns with outer exponent q at least two and positive parameter α.",
+            "assumptions": "Nonzero score, positive scale and exponent at least two.",
+            "parameters": "Every tuple of increments.",
+            "guarantee": "The directional term D for the full outer square has a linear play term and a bounded increment charge.",
+            "evaluation": "Use the score before the current prediction and compare it with any proposed score increment."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "D uses the change of column lengths."
+          }
+        },
+        {
+          "label": "Use the actual play",
+          "pages": "printed 116 / PDF 128",
+          "pdf_page": 128,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=128",
+          "math": "R\\le qB(H)^2/2",
+          "fallback": "The increase of the half square is bounded by the scaled play pairing and the quadratic cost.",
+          "plain": "The increase of the half square is bounded by the scaled play pairing and the quadratic cost.",
+          "relationship": "Combine the outer upper estimate with contraction of lengths and treat a zero score directly.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite tuple of real inner product columns with outer exponent q at least two and positive parameter α.",
+            "assumptions": "Positive scale and exponent at least two.",
+            "parameters": "All scores and increments.",
+            "guarantee": "The increase of the half square is bounded by the scaled play pairing and the quadratic cost.",
+            "evaluation": "Use the score before the current prediction and compare it with any proposed score increment."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The coefficient applies to half the square."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "The first two predictions",
+        "intro": "Use a single active scalar feature equal to one, with the label strictly positive on the first round.",
+        "steps": [
+          {
+            "title": "Start at zero",
+            "detail": "The initial score selects the zero play.",
+            "math": "W_0=0",
+            "fallback": "There is no normalization by a zero energy."
+          },
+          {
+            "title": "Observe the first label",
+            "detail": "The residual is negative. The active score increases by one.",
+            "math": "X_1=1",
+            "fallback": "All other entries stay zero."
+          },
+          {
+            "title": "Compute the next play",
+            "detail": "The sum of powers is one.",
+            "math": "W_1=1/(\\alpha\\sqrt 2)",
+            "fallback": "The second decision uses the square root of two."
+          }
+        ],
+        "takeaway": "The time factor follows the decision number even when the score counts past observations.",
+        "boundary": "At a tie the chosen subgradient is zero and the score does not move."
+      },
+      "proof_bridge": {
+        "title": "Two contributions to the quadratic cost",
+        "summary": "The change of an individual column length can be controlled without dividing by that length.",
+        "steps": [
+          {
+            "title": "Compare lengths",
+            "detail": "For old length r and new length z, expand the square.",
+            "math": "2r(z-r)\\le z^2-r^2",
+            "fallback": "The difference is the square of the change in length."
+          },
+          {
+            "title": "Use the power estimate",
+            "detail": "Column increments contribute at most half the squared block norm.",
+            "math": "C\\le B(H)^2/2",
+            "fallback": "Use the positive-energy weight bound at a nonzero score."
+          },
+          {
+            "title": "Add the outer cost",
+            "detail": "The outer contribution has coefficient half of q minus one.",
+            "math": "R\\le qB(H)^2/2",
+            "fallback": "Here R is the error after subtracting the actual linear term."
+          }
+        ],
+        "boundary": "The statement proves the required upper estimate for the play. It does not require a separate conjugacy theorem."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Grouped smoothness and the prediction rule",
+          "pages": "printed p. 116 / PDF p. 128",
+          "pdf_page": 128,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=128"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The regret estimates",
+          "pages": "printed p. 117 / PDF p. 129",
+          "pdf_page": 129,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=129"
+        }
+      ]
+    },
+    {
+      "slug": "online-power-regret",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Algorithm 7.4 and both regret inequalities at the top of printed page 117",
+        "pages": "printed p. 117 / PDF p. 129",
+        "pdf_page": 129,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=129"
+      },
+      "notation": [
+        {
+          "term": "B",
+          "meaning": "Block norm with the indicated outer exponent."
+        },
+        {
+          "term": "D",
+          "meaning": "Comparator pairing minus the scaled squared score."
+        },
+        {
+          "term": "A",
+          "meaning": "Terminal comparator charge."
+        },
+        {
+          "term": "M",
+          "meaning": "Any nonnegative upper bound on the observed squared feature sizes."
+        }
+      ],
+      "algorithm": {
+        "title": "Account for each round",
+        "kind": "Telescope the score potential",
+        "steps": [
+          {
+            "title": "Predict at the old score",
+            "detail": "The time index k counts earlier observations.",
+            "math": "W_k=W(k,\\theta_k)",
+            "fallback": "Predict before observing the label."
+          },
+          {
+            "title": "Apply the signed feedback",
+            "detail": "At equality the selected sign is zero.",
+            "math": "\\theta_{k+1}=\\theta_k-g_kZ_k",
+            "fallback": "The change of score is no larger in norm than the feature."
+          },
+          {
+            "title": "Pay one feature cost",
+            "detail": "Let v be the squared block size of the feature.",
+            "math": "c_k=qv_k/(2\\alpha\\sqrt{k+1})",
+            "fallback": "The potential differences will cancel."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.GroupNorm.block_holder",
+        "BanditRL.OnlineLearning.GroupNorm.block_end",
+        "BanditRL.OnlineLearning.GroupNorm.block_step",
+        "BanditRL.OnlineLearning.GroupNorm.power_regret",
+        "BanditRL.OnlineLearning.GroupNorm.feature_maximum",
+        "BanditRL.OnlineLearning.GroupNorm.power_maximum"
+      ],
+      "source_theorems": [
+        {
+          "label": "Pair conjugate sizes",
+          "pages": "printed 117 / PDF 129",
+          "pdf_page": 129,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=129",
+          "math": "P(X,U)\\le B_q(X)B_p(U)",
+          "fallback": "The comparator pairing is bounded by the product of conjugate block norms.",
+          "plain": "The comparator pairing is bounded by the product of conjugate block norms.",
+          "relationship": "Apply Cauchy–Schwarz within columns and Hölder across them.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Real inner product columns, conjugate exponents p and q with q at least two, positive α and zero initial score.",
+            "assumptions": "Conjugate real exponents and real inner product columns.",
+            "parameters": "Every pair of score and comparator tuples.",
+            "guarantee": "The comparator pairing is bounded by the product of conjugate block norms.",
+            "evaluation": "Sum actual absolute loss minus that of a fixed comparator over a finite prefix, with arbitrary real labels."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The order of the two exponents follows the arguments."
+          }
+        },
+        {
+          "label": "Close the potential",
+          "pages": "printed 117 / PDF 129",
+          "pdf_page": 129,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=129",
+          "math": "D_T\\le\\alpha\\sqrt T B_p(U)^2/2",
+          "fallback": "The comparator cost bounds the terminal potential.",
+          "plain": "The comparator cost bounds the terminal potential.",
+          "relationship": "Complete the square after bounding the pairing.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Real inner product columns, conjugate exponents p and q with q at least two, positive α and zero initial score.",
+            "assumptions": "Conjugate exponents, positive α and positive time.",
+            "parameters": "Every terminal tuple.",
+            "guarantee": "The comparator cost bounds the terminal potential.",
+            "evaluation": "Sum actual absolute loss minus that of a fixed comparator over a finite prefix, with arbitrary real labels."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "Positive time allows division by the scale."
+          }
+        },
+        {
+          "label": "Pay for a single decision",
+          "pages": "printed 117 / PDF 129",
+          "pdf_page": 129,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=129",
+          "math": "P(-\\Delta\\theta,W-U)\\le\\Delta D+c_k",
+          "fallback": "The linearized loss difference is bounded by the change in potential and the feature cost.",
+          "plain": "The linearized loss difference is bounded by the change in potential and the feature cost.",
+          "relationship": "Use the play model with the actual increment and compare successive scales.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Real inner product columns, conjugate exponents p and q with q at least two, positive α and zero initial score.",
+            "assumptions": "Positive parameter and exponent at least two.",
+            "parameters": "Every comparator and decision index.",
+            "guarantee": "The linearized loss difference is bounded by the change in potential and the feature cost.",
+            "evaluation": "Sum actual absolute loss minus that of a fixed comparator over a finite prefix, with arbitrary real labels."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The proof checks zero time separately."
+          }
+        },
+        {
+          "label": "Prove weighted regret",
+          "pages": "printed 117 / PDF 129",
+          "pdf_page": 129,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=129",
+          "math": "R_T\\le A+\\sum_{k<T}c_k",
+          "fallback": "The actual regret is bounded by the comparator charge plus the weighted sum of squared features.",
+          "plain": "The actual regret is bounded by the comparator charge plus the weighted sum of squared features.",
+          "relationship": "Linearize absolute loss, sum the step estimate and bound the terminal potential.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Real inner product columns, conjugate exponents p and q with q at least two, positive α and zero initial score.",
+            "assumptions": "Conjugate exponents with q at least two and positive α.",
+            "parameters": "All horizons, labels, features and comparators.",
+            "guarantee": "The actual regret is bounded by the comparator charge plus the weighted sum of squared features.",
+            "evaluation": "Sum actual absolute loss minus that of a fixed comparator over a finite prefix, with arbitrary real labels."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The formula includes the empty prefix."
+          }
+        },
+        {
+          "label": "Compare the feature charges",
+          "pages": "printed 117 / PDF 129",
+          "pdf_page": 129,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=129",
+          "math": "\\sum_{k<T}c_k\\le q\\sqrt T M/\\alpha",
+          "fallback": "A uniform upper bound M turns the weighted charge into the maximum charge.",
+          "plain": "A uniform upper bound M turns the weighted charge into the maximum charge.",
+          "relationship": "Use the existing inverse square root sum over the shifted dates.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Real inner product columns, conjugate exponents p and q with q at least two, positive α and zero initial score.",
+            "assumptions": "Nonnegative coefficient and upper bound, positive parameter.",
+            "parameters": "Every sequence bounded above on the prefix.",
+            "guarantee": "A uniform upper bound M turns the weighted charge into the maximum charge.",
+            "evaluation": "Sum actual absolute loss minus that of a fixed comparator over a finite prefix, with arbitrary real labels."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The scalar estimate also permits zero coefficient."
+          }
+        },
+        {
+          "label": "Prove uniform regret",
+          "pages": "printed 117 / PDF 129",
+          "pdf_page": 129,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=129",
+          "math": "R_T\\le A+q\\sqrt T M/\\alpha",
+          "fallback": "Actual regret satisfies the second displayed estimate for any valid uniform bound.",
+          "plain": "Actual regret satisfies the second displayed estimate for any valid uniform bound.",
+          "relationship": "Apply the scalar comparison to the weighted theorem.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Real inner product columns, conjugate exponents p and q with q at least two, positive α and zero initial score.",
+            "assumptions": "The weighted theorem assumptions and a nonnegative bound on squared feature sizes.",
+            "parameters": "All finite horizons including zero.",
+            "guarantee": "Actual regret satisfies the second displayed estimate for any valid uniform bound.",
+            "evaluation": "Sum actual absolute loss minus that of a fixed comparator over a finite prefix, with arbitrary real labels."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The chosen upper bound need only hold on the observed prefix."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A two-round comparison of the two bounds",
+        "intro": "Set q equal to two and α equal to one. Suppose only the first feature has squared size one, and the second is zero.",
+        "steps": [
+          {
+            "title": "Use the actual sizes",
+            "detail": "Only the first term contributes.",
+            "math": "c_0+c_1=1",
+            "fallback": "The weighted bound preserves the zero feature."
+          },
+          {
+            "title": "Use a common maximum",
+            "detail": "One is a valid maximum for both rounds.",
+            "math": "M=1",
+            "fallback": "The information about the zero feature is lost."
+          },
+          {
+            "title": "Read the second charge",
+            "detail": "Use the closed form with horizon two.",
+            "math": "q\\sqrt{T}M/\\alpha=2\\sqrt2",
+            "fallback": "The comparator term is identical in the two bounds."
+          }
+        ],
+        "takeaway": "The weighted estimate can remain much smaller on a sparse feature sequence.",
+        "boundary": "The calculation compares guarantees. Realized losses also depend on the labels."
+      },
+      "proof_bridge": {
+        "title": "Inspect both endpoints",
+        "summary": "The estimator accumulates signed features. Its potential uses the same current score on both sides of the comparator pairing.",
+        "steps": [
+          {
+            "title": "Start at zero",
+            "detail": "The initial pairing and energy vanish.",
+            "math": "D_0=0",
+            "fallback": "The proof separates this date before comparing reciprocal scales."
+          },
+          {
+            "title": "Sum the increments",
+            "detail": "The intermediate terms cancel.",
+            "math": "\\sum_{k<T}\\Delta D_k=D_T-D_0",
+            "fallback": "Each comparison uses the current decision scale."
+          },
+          {
+            "title": "Use Hölder at the end",
+            "detail": "Bound the final pairing and complete a scalar square.",
+            "math": "D_T\\le A=\\alpha\\sqrt T B_p(U)^2/2",
+            "fallback": "A zero horizon is evaluated directly."
+          }
+        ],
+        "boundary": "The uniform form uses an arbitrary upper bound. For a nonempty prefix the observed maximum is one such choice."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Grouped smoothness and the prediction rule",
+          "pages": "printed p. 116 / PDF p. 128",
+          "pdf_page": 128,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=128"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The regret estimates",
+          "pages": "printed p. 117 / PDF p. 129",
+          "pdf_page": 129,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=129"
+        }
+      ]
+    },
+    {
+      "slug": "online-balanced-regret",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Corrected parameter choice for Algorithm 7.4 and the last display on printed page 117",
+        "pages": "printed p. 117 / PDF p. 129",
+        "pdf_page": 129,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=129"
+      },
+      "notation": [
+        {
+          "term": "n",
+          "meaning": "Number of columns."
+        },
+        {
+          "term": "L",
+          "meaning": "Positive bound on each observed column norm."
+        },
+        {
+          "term": "B",
+          "meaning": "Sum of comparator column lengths."
+        },
+        {
+          "term": "C",
+          "meaning": "Maximum of two and the square root of twice e times the natural logarithm of n."
+        }
+      ],
+      "algorithm": {
+        "title": "Balance two coefficients",
+        "kind": "Choose the scale for any group count",
+        "steps": [
+          {
+            "title": "Choose a real exponent",
+            "detail": "Use the larger of two and twice the logarithm.",
+            "math": "q=\\max(2\\log n,2)",
+            "fallback": "The proof uses natural logarithms."
+          },
+          {
+            "title": "Set the corrected scale",
+            "detail": "Use the square root of this exponent.",
+            "math": "\\alpha=\\sqrt q\\,L n^{1/q}",
+            "fallback": "This differs from the printed multiplier q."
+          },
+          {
+            "title": "Check the balance",
+            "detail": "Both coefficients now agree.",
+            "math": "qL^2n^{2/q}/\\alpha=\\alpha",
+            "fallback": "The dimension identity gives α equal to LC."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.GroupNorm.block_sum_le",
+        "BanditRL.OnlineLearning.GroupNorm.block_uniform",
+        "BanditRL.OnlineLearning.GroupNorm.tuned_regret"
+      ],
+      "source_theorems": [
+        {
+          "label": "Bound the comparator size",
+          "pages": "printed 117 / PDF 129",
+          "pdf_page": 129,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=129",
+          "math": "B_p(U)\\le\\sum_i\\Vert U_i\\Vert",
+          "fallback": "The block norm is no greater than the sum of the column norms.",
+          "plain": "The block norm is no greater than the sum of the column norms.",
+          "relationship": "Induct on finite sums of nonnegative powers and take the root.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At least two groups, a positive column bound L, real inner product columns and absolute loss. The parameter is the corrected scale.",
+            "assumptions": "Normed columns and real exponent at least one.",
+            "parameters": "Every finite tuple.",
+            "guarantee": "The block norm is no greater than the sum of the column norms.",
+            "evaluation": "Compare cumulative loss with an arbitrary fixed tuple of columns over the entire observed prefix."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The comparison includes exponent one."
+          }
+        },
+        {
+          "label": "Use the column cap",
+          "pages": "printed 117 / PDF 129",
+          "pdf_page": 129,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=129",
+          "math": "B_q(Z)^2\\le L^2n^{2/q}",
+          "fallback": "A common cap on column lengths gives the dimension-dependent squared bound.",
+          "plain": "A common cap on column lengths gives the dimension-dependent squared bound.",
+          "relationship": "Sum the qth powers and simplify the outer power.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At least two groups, a positive column bound L, real inner product columns and absolute loss. The parameter is the corrected scale.",
+            "assumptions": "Positive exponent and nonnegative cap on the columns.",
+            "parameters": "All finite column counts.",
+            "guarantee": "A common cap on column lengths gives the dimension-dependent squared bound.",
+            "evaluation": "Compare cumulative loss with an arbitrary fixed tuple of columns over the entire observed prefix."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The cap can vanish in this size estimate."
+          }
+        },
+        {
+          "label": "Prove the corrected guarantee",
+          "pages": "printed 117 / PDF 129",
+          "pdf_page": 129,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=129",
+          "math": "R_T\\le LC(B^2/2+1)\\sqrt T",
+          "fallback": "The actual regret of Algorithm 7.4 with the corrected scale obeys the final logarithmic bound.",
+          "plain": "The actual regret of Algorithm 7.4 with the corrected scale obeys the final logarithmic bound.",
+          "relationship": "Use both norm comparisons in the uniform regret theorem and invoke the balanced parameter identity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At least two groups, a positive column bound L, real inner product columns and absolute loss. The parameter is the corrected scale.",
+            "assumptions": "At least two columns, a positive cap and all observed column norms within the cap.",
+            "parameters": "Every finite horizon, label sequence and comparator.",
+            "guarantee": "The actual regret of Algorithm 7.4 with the corrected scale obeys the final logarithmic bound.",
+            "evaluation": "Compare cumulative loss with an arbitrary fixed tuple of columns over the entire observed prefix."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The square root on the exponent is a correction. The printed choice has a strict counterexample."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Return to the counterexample",
+        "intro": "There are two scalar columns, the feature is always (1,0), and the label and first comparator coordinate are both eight.",
+        "steps": [
+          {
+            "title": "Use the corrected parameter",
+            "detail": "Set the feature bound to one.",
+            "math": "q=2,\\quad\\alpha=2",
+            "fallback": "Only the parameter changes from the failed example."
+          },
+          {
+            "title": "Apply the general theorem",
+            "detail": "There are 256 decisions.",
+            "math": "R\\le 2(8^2/2+1)16=1056",
+            "fallback": "The same formal definition of the gap is used."
+          },
+          {
+            "title": "Check the old choice",
+            "detail": "The earlier counterexample uses the printed parameter.",
+            "math": "R(2\\sqrt2)>1056",
+            "fallback": "The correction changes the prediction path."
+          }
+        ],
+        "takeaway": "The upper bound holds at the new parameter, including on the original failing input.",
+        "boundary": "These two inequalities do not establish a pointwise ranking of parameters across all possible sequences."
+      },
+      "proof_bridge": {
+        "title": "Eliminate both unknown norms",
+        "summary": "Let p be conjugate to q. The comparator and feature appear with different exponents.",
+        "steps": [
+          {
+            "title": "Bound the comparator",
+            "detail": "Its block size cannot exceed the sum of the column lengths.",
+            "math": "B_p(U)\\le B",
+            "fallback": "Use the triangle inequality for scalar powers."
+          },
+          {
+            "title": "Bound every feature",
+            "detail": "Each of n terms is at most L to the power q.",
+            "math": "B_q(Z_k)^2\\le L^2 n^{2/q}",
+            "fallback": "The upper bound only needs to hold up to the horizon."
+          },
+          {
+            "title": "Insert the common scale",
+            "detail": "Apply the maximum regret estimate and the coefficient identity.",
+            "math": "R_T\\le LC(B^2/2+1)\\sqrt T",
+            "fallback": "There is no additional bound on the labels or comparator."
+          }
+        ],
+        "boundary": "A strictly positive L keeps the prescribed parameter positive. The empty horizon is allowed."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Grouped smoothness and the prediction rule",
+          "pages": "printed p. 116 / PDF p. 128",
+          "pdf_page": 128,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=128"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The regret estimates",
+          "pages": "printed p. 117 / PDF p. 129",
+          "pdf_page": 129,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=129"
+        }
+      ]
     }
   ]
 }

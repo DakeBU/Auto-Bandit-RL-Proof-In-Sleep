@@ -12,6 +12,7 @@ from website.scripts.check_site import declaration_has_expected_badge, expected_
 
 
 ONLINE_LEARNING_ROUTES = {
+    "online-play-model", "online-power-regret", "online-balanced-regret",
     "online-power-line", "online-power-curvature", "online-group-power",
     "online-grouped-smooth", "online-power-size", "online-weighted-power",
     "online-smooth-relative", "online-smooth-criterion", "online-orthant-weights",
@@ -1103,6 +1104,22 @@ class BookRegistryTests(unittest.TestCase):
             ('online-power-line', ('BanditRL.OnlineLearning.GroupNorm.absolute_square_power', 'BanditRL.OnlineLearning.GroupNorm.absolute_power_derivative', 'BanditRL.OnlineLearning.GroupNorm.origin_weight', 'BanditRL.OnlineLearning.GroupNorm.weight_derivative', 'BanditRL.OnlineLearning.GroupNorm.line_power', 'BanditRL.OnlineLearning.GroupNorm.powerSlope', 'BanditRL.OnlineLearning.GroupNorm.powerCharge')),
             ('online-power-curvature', ('BanditRL.OnlineLearning.GroupNorm.energy_positive', 'BanditRL.OnlineLearning.GroupNorm.through_origin', 'BanditRL.OnlineLearning.GroupNorm.square_line_derivative', 'BanditRL.OnlineLearning.GroupNorm.zero_line_curvature', 'BanditRL.OnlineLearning.GroupNorm.powered_charge', 'BanditRL.OnlineLearning.GroupNorm.second_bound', 'BanditRL.OnlineLearning.GroupNorm.line_curvature', 'BanditRL.OnlineLearning.GroupNorm.squareSlope')),
             ('online-group-power', ('BanditRL.OnlineLearning.GroupNorm.slope_growth', 'BanditRL.OnlineLearning.GroupNorm.power_upper', 'BanditRL.OnlineLearning.GroupNorm.power_functional', 'BanditRL.OnlineLearning.GroupNorm.single_power_smooth', 'BanditRL.OnlineLearning.GroupNorm.half_smooth', 'BanditRL.OnlineLearning.GroupNorm.group_power_smooth', 'BanditRL.OnlineLearning.GroupNorm.halfGroupPower')),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:" + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_power_regression_bound_teaching_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ('online-play-model', ('BanditRL.OnlineLearning.GroupNorm.block_norm', 'BanditRL.OnlineLearning.GroupNorm.column_linear', 'BanditRL.OnlineLearning.GroupNorm.play_pair', 'BanditRL.OnlineLearning.GroupNorm.play_linear', 'BanditRL.OnlineLearning.GroupNorm.play_model', 'BanditRL.OnlineLearning.GroupNorm.blockSize')),
+            ('online-power-regret', ('BanditRL.OnlineLearning.GroupNorm.block_holder', 'BanditRL.OnlineLearning.GroupNorm.block_end', 'BanditRL.OnlineLearning.GroupNorm.block_change', 'BanditRL.OnlineLearning.GroupNorm.block_step', 'BanditRL.OnlineLearning.GroupNorm.power_regret', 'BanditRL.OnlineLearning.GroupNorm.feature_maximum', 'BanditRL.OnlineLearning.GroupNorm.power_maximum', 'BanditRL.OnlineLearning.GroupNorm.blockPotential')),
+            ('online-balanced-regret', ('BanditRL.OnlineLearning.GroupNorm.block_sum_le', 'BanditRL.OnlineLearning.GroupNorm.block_uniform', 'BanditRL.OnlineLearning.GroupNorm.tuned_regret', 'BanditRL.OnlineLearning.GroupNorm.columnSum')),
         ):
             chapter = "teaching:" + slug
             for name in names:

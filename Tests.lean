@@ -320,3 +320,6 @@ import Tests.OnlineWeightedPower
 import Tests.OnlinePowerLine
 import Tests.OnlinePowerCurvature
 import Tests.OnlineGroupPower
+import Tests.OnlinePlayModel
+import Tests.OnlinePowerRegret
+import Tests.OnlineBalancedRegret
