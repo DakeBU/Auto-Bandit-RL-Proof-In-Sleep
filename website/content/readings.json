@@ -34385,6 +34385,492 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=217"
         }
       ]
+    },
+    {
+      "slug": "rl-tree-identification",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Appendix B, Step 1 with a randomized Markov policy in the adjusted model",
+        "pages": "printed p. 205 / PDF p. 217",
+        "pdf_page": 217,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=217"
+      },
+      "notation": [
+        {
+          "term": "k",
+          "meaning": "The action of interest."
+        },
+        {
+          "term": "p",
+          "meaning": "Probability of choosing k at the given date and state."
+        },
+        {
+          "term": "g",
+          "meaning": "Lower bound on the loss of any competing action with optimal continuation."
+        },
+        {
+          "term": "V",
+          "meaning": "Optimal value at the given state and date."
+        }
+      ],
+      "algorithm": {
+        "title": "Decode a policy at the root",
+        "kind": "Identify the hidden action from a policy",
+        "steps": [
+          {
+            "title": "Read the distribution",
+            "detail": "Use the action kernel at date zero and the empty list.",
+            "math": "\\mu=\\pi_0(\\cdot\\mid [])",
+            "fallback": "This is a probability law on the finite actions."
+          },
+          {
+            "title": "Compare its masses",
+            "detail": "Choose a largest singleton mass.",
+            "math": "\\hat k\\in\\arg\\max_a\\mu(\\{a\\})",
+            "fallback": "Any maximizer suffices in the presence of a strict majority."
+          },
+          {
+            "title": "Use near optimality",
+            "detail": "For a successful policy the peak is unique.",
+            "math": "\\mu(\\{k\\})\\ge47/50",
+            "fallback": "Reading the distribution avoids a further action sample."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.LinearTree.action_loss",
+        "BanditRLProof.LinearTree.majority_unique",
+        "BanditRLProof.LinearTree.identify_root"
+      ],
+      "source_theorems": [
+        {
+          "label": "Convert gaps to policy loss",
+          "pages": "printed 205 / PDF 217",
+          "pdf_page": 217,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=217",
+          "math": "V-V^\\pi\\ge g(1-p)",
+          "fallback": "If all actions other than k lose at least g with optimal continuation, the policy loses at least g times the probability of avoiding k.",
+          "plain": "If all actions other than k lose at least g with optimal continuation, the policy loses at least g times the probability of avoiding k.",
+          "relationship": "Compare continuations, integrate a singleton indicator and rearrange.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite discrete states and actions with a Markov action kernel at each decision. For the root corollary use the adjusted mean, positive horizon and separated unit directions.",
+            "assumptions": "Finite discrete spaces, nonempty actions and the competitor gap premise.",
+            "parameters": "Every policy, state and date before the horizon.",
+            "guarantee": "If all actions other than k lose at least g with optimal continuation, the policy loses at least g times the probability of avoiding k.",
+            "evaluation": "Value is the expected sum of rewards from the stated date. Root identification reads the policy distribution."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The implication allows any real g and any state, even one that is never visited."
+          }
+        },
+        {
+          "label": "Decode a strict majority",
+          "pages": "printed 205 / PDF 217",
+          "pdf_page": 217,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=217",
+          "math": "p>1/2\\Rightarrow\\hat k=k",
+          "fallback": "A strict majority atom must be the chosen most probable action.",
+          "plain": "A strict majority atom must be the chosen most probable action.",
+          "relationship": "Two disjoint singletons cannot together have probability above one.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite discrete states and actions with a Markov action kernel at each decision. For the root corollary use the adjusted mean, positive horizon and separated unit directions.",
+            "assumptions": "Finite nonempty actions with measurable singletons.",
+            "parameters": "Any probability assigning more than half to k.",
+            "guarantee": "A strict majority atom must be the chosen most probable action.",
+            "evaluation": "Value is the expected sum of rewards from the stated date. Root identification reads the policy distribution."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "This requires a probability measure."
+          }
+        },
+        {
+          "label": "Recover the hidden action",
+          "pages": "printed 205 / PDF 217",
+          "pdf_page": 217,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=217",
+          "math": "p\\ge47/50,\\quad\\hat k=k",
+          "fallback": "A Markov policy with root loss at most one twentieth assigns at least 47 fiftieths to k and identifies k by its mode.",
+          "plain": "A Markov policy with root loss at most one twentieth assigns at least 47 fiftieths to k and identifies k by its mode.",
+          "relationship": "Combine the root scores with the general loss bound.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite discrete states and actions with a Markov action kernel at each decision. For the root corollary use the adjusted mean, positive horizon and separated unit directions.",
+            "assumptions": "Separated directions, discrete finite spaces and a policy meeting the value threshold.",
+            "parameters": "Any positive horizon.",
+            "guarantee": "A Markov policy with root loss at most one twentieth assigns at least 47 fiftieths to k and identifies k by its mode.",
+            "evaluation": "Value is the expected sum of rewards from the stated date. Root identification reads the policy distribution."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "This pointwise claim concerns the second repair."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Test the endpoint with one decision",
+        "intro": "Use two unit directions with inner product one sixth. The best action pays one in expectation.",
+        "steps": [
+          {
+            "title": "Allow a small loss",
+            "detail": "Set the target to nineteen twentieths.",
+            "math": "V^\\pi\\ge 1-1/20",
+            "fallback": "There is no continuation."
+          },
+          {
+            "title": "Mix the two actions",
+            "detail": "Put 47 parts out of 50 on the best one.",
+            "math": "47/50+(3/50)/6=19/20",
+            "fallback": "The target is attained exactly."
+          },
+          {
+            "title": "Decrease that weight",
+            "detail": "Every transfer to the competitor loses five sixths per unit mass.",
+            "math": "p<47/50\\Rightarrow V^\\pi<19/20",
+            "fallback": "This shows why the endpoint is included."
+          }
+        ],
+        "takeaway": "A policy can randomize and still meet the target. Its most probable action is uniquely determined.",
+        "boundary": "For a smaller correlation the chance of the best action may have to be larger."
+      },
+      "proof_bridge": {
+        "title": "Compare the continuations before averaging",
+        "summary": "The policy may make additional mistakes later. Giving it an optimal continuation only increases its value.",
+        "steps": [
+          {
+            "title": "Dominate the policy value",
+            "detail": "Average the optimal action values under the actual policy.",
+            "math": "V^\\pi\\le\\mathbb E_\\pi Q^*",
+            "fallback": "Use the policy Bellman recursion and monotonicity."
+          },
+          {
+            "title": "Isolate one atom",
+            "detail": "Upper-bound the competing scores by the optimal value minus g.",
+            "math": "Q^*(a)\\le V-g+g\\,1_{a=k}",
+            "fallback": "At k the right side equals the optimal value."
+          },
+          {
+            "title": "Integrate and rearrange",
+            "detail": "The indicator integrates to p.",
+            "math": "V-V^\\pi\\ge g(1-p)",
+            "fallback": "At the root the gap is at least five sixths."
+          }
+        ],
+        "boundary": "The conclusion assumes access to the action law. It makes no measurability claim for a choice among arbitrary ties."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The construction and the return criterion",
+          "pages": "printed p. 201 / PDF p. 213",
+          "pdf_page": 213,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=213"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Transition and reward model",
+          "pages": "printed p. 202 / PDF p. 214",
+          "pdf_page": 214,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=214"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Root scores in the linear candidate",
+          "pages": "printed p. 204 / PDF p. 216",
+          "pdf_page": 216,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=216"
+        }
+      ]
+    },
+    {
+      "slug": "rl-tree-exposure",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Appendix B, Steps 2–4 on adaptive query counts and observable successors",
+        "pages": "printed p. 205 / PDF p. 217",
+        "pdf_page": 217,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=217"
+      },
+      "notation": [
+        {
+          "term": "k",
+          "meaning": "Hidden action."
+        },
+        {
+          "term": "A",
+          "meaning": "Number of available actions."
+        },
+        {
+          "term": "m",
+          "meaning": "Positive cutoff at most the horizon for the mean comparison."
+        },
+        {
+          "term": "T",
+          "meaning": "Number of queries in the list."
+        }
+      ],
+      "algorithm": {
+        "title": "Make two early queries at the root",
+        "kind": "Adaptive hits and exposed actions",
+        "steps": [
+          {
+            "title": "Start with a fixed action",
+            "detail": "Choose two distinct actions a and b. Query a at the empty history.",
+            "math": "y=T_k([],a)",
+            "fallback": "Use at least two decisions so date zero is early."
+          },
+          {
+            "title": "Use the successor",
+            "detail": "If the first query stops, try a again at the root.",
+            "math": "y=\\bot\\iff k=a",
+            "fallback": "This gives two hits whenever the first one succeeds."
+          },
+          {
+            "title": "Try another action otherwise",
+            "detail": "When the list grows, return to the root and query b.",
+            "math": "y\\ne\\bot\\Rightarrow a_2=b",
+            "fallback": "The rule reads no reward observations."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.LinearTree.hits_eq",
+        "BanditRLProof.LinearTree.excess_count",
+        "BanditRLProof.LinearTree.last_signal",
+        "BanditRLProof.LinearTree.exposed_size",
+        "BanditRLProof.LinearTree.outside_exposed",
+        "BanditRLProof.LinearTree.transcript_cover"
+      ],
+      "source_theorems": [
+        {
+          "label": "Separate the two kinds of hits",
+          "pages": "printed 205 / PDF 217",
+          "pdf_page": 217,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=217",
+          "math": "N_k=2\\,1_{k=a}+1_{k=b}",
+          "fallback": "The two-query rule hits twice for the first action and once for the alternative.",
+          "plain": "The two-query rule hits twice for the first action and once for the alternative.",
+          "relationship": "Inspect the terminal response at the root.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The original transition returns the successor at every decision, including the last. For mean differences use the second repaired reward on legal layers. The exposure count is a deterministic property of a list.",
+            "assumptions": "Distinct actions a and b.",
+            "parameters": "Any hidden action.",
+            "guarantee": "The two-query rule hits twice for the first action and once for the alternative.",
+            "evaluation": "A fresh simulator call can select any legal state and returns its successor. A hit counts the current action equaling the hidden one."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "For the early-query interpretation take a horizon of at least two."
+          }
+        },
+        {
+          "label": "Refute the expected-count bound",
+          "pages": "printed 205 / PDF 217",
+          "pdf_page": 217,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=217",
+          "math": "\\mathbb E N_k=3/A>2/A",
+          "fallback": "The sum of hit counts over hidden actions is three, yet exactly two hidden actions yield any hit.",
+          "plain": "The sum of hit counts over hidden actions is three, yet exactly two hidden actions yield any hit.",
+          "relationship": "Sum the pointwise indicators and count the support separately.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The original transition returns the successor at every decision, including the last. For mean differences use the second repaired reward on legal layers. The exposure count is a deterministic property of a list.",
+            "assumptions": "Finite actions with two different choices.",
+            "parameters": "A uniform hidden action and two calls.",
+            "guarantee": "The sum of hit counts over hidden actions is three, yet exactly two hidden actions yield any hit.",
+            "evaluation": "A fresh simulator call can select any legal state and returns its successor. A hit counts the current action equaling the hidden one."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Counterexample",
+            "boundary": "This refutes the expected-count step. The event probability here still equals two divided by the action count."
+          }
+        },
+        {
+          "label": "Observe the final successor",
+          "pages": "printed 202 / PDF 214",
+          "pdf_page": 214,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=214",
+          "math": "T_k([b],a)=\\bot\\iff k=a",
+          "fallback": "The one-entry history is legal and its successor tests whether a is hidden.",
+          "plain": "The one-entry history is legal and its successor tests whether a is hidden.",
+          "relationship": "A fresh action cannot trigger the repeat case.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The original transition returns the successor at every decision, including the last. For mean differences use the second repaired reward on legal layers. The exposure count is a deterministic property of a list.",
+            "assumptions": "Two distinct actions.",
+            "parameters": "Every hidden action.",
+            "guarantee": "The one-entry history is legal and its successor tests whether a is hidden.",
+            "evaluation": "A fresh simulator call can select any legal state and returns its successor. A hit counts the current action equaling the hidden one."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "At horizon two this is the final decision. The test requires a returned successor."
+          }
+        },
+        {
+          "label": "Count candidates per query",
+          "pages": "printed 205 / PDF 217",
+          "pdf_page": 217,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=217",
+          "math": "|E(s,a)|\\le m",
+          "fallback": "The current action plus any included shallow history covers at most m actions.",
+          "plain": "The current action plus any included shallow history covers at most m actions.",
+          "relationship": "Bound the number of list elements before adding one action.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The original transition returns the successor at every decision, including the last. For mean differences use the second repaired reward on legal layers. The exposure count is a deterministic property of a list.",
+            "assumptions": "A positive natural cutoff.",
+            "parameters": "Any optional list and action.",
+            "guarantee": "The current action plus any included shallow history covers at most m actions.",
+            "evaluation": "A fresh simulator call can select any legal state and returns its successor. A hit counts the current action equaling the hidden one."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "Duplicate actions can only reduce the count."
+          }
+        },
+        {
+          "label": "Compare an unexposed instance",
+          "pages": "printed 205 / PDF 217",
+          "pdf_page": 217,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=217",
+          "math": "|\\Delta r|\\le(3/2)2^{-m}",
+          "fallback": "At most m actions are exposed. For every other hidden action the reference successor agrees and the adjusted mean is close to the reference.",
+          "plain": "At most m actions are exposed. For every other hidden action the reference successor agrees and the adjusted mean is close to the reference.",
+          "relationship": "Use the shallow-history exclusion and the geometric depth bound.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The original transition returns the successor at every decision, including the last. For mean differences use the second repaired reward on legal layers. The exposure count is a deterministic property of a list.",
+            "assumptions": "Finite separated family and a listed state below the horizon.",
+            "parameters": "Positive cutoff at most the horizon.",
+            "guarantee": "At most m actions are exposed. For every other hidden action the reference successor agrees and the adjusted mean is close to the reference.",
+            "evaluation": "A fresh simulator call can select any legal state and returns its successor. A hit counts the current action equaling the hidden one."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "A single mean comparison does not control an adaptive transcript."
+          }
+        },
+        {
+          "label": "Bound the union on a fixed list",
+          "pages": "printed 205 / PDF 217",
+          "pdf_page": 217,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=217",
+          "math": "|\\bigcup_t E_t|\\le Tm",
+          "fallback": "The number of distinct exposed actions is at most the query count times the cutoff.",
+          "plain": "The number of distinct exposed actions is at most the query count times the cutoff.",
+          "relationship": "Sum the cardinalities over the distinct queries.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The original transition returns the successor at every decision, including the last. For mean differences use the second repaired reward on legal layers. The exposure count is a deterministic property of a list.",
+            "assumptions": "Positive cutoff.",
+            "parameters": "Any list, including an empty list.",
+            "guarantee": "The number of distinct exposed actions is at most the query count times the cutoff.",
+            "evaluation": "A fresh simulator call can select any legal state and returns its successor. A hit counts the current action equaling the hidden one."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "No assumption of independence appears in this deterministic assertion."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Average over three equally likely instances",
+        "intro": "Let the actions be zero, one and two. Start with zero and use one as the fallback.",
+        "steps": [
+          {
+            "title": "Hide zero",
+            "detail": "The first answer stops the path.",
+            "math": "(0,0)\\mapsto 2",
+            "fallback": "Both queries hit."
+          },
+          {
+            "title": "Hide one",
+            "detail": "The first answer grows the list.",
+            "math": "(0,1)\\mapsto 1",
+            "fallback": "Only the second query hits."
+          },
+          {
+            "title": "Hide two",
+            "detail": "The same pair of actions misses twice.",
+            "math": "(0,1)\\mapsto 0",
+            "fallback": "The total across three instances is three."
+          }
+        ],
+        "takeaway": "Expected hits equal one. The chance of any hit is two thirds. The counting step that bounds expected hits by two thirds fails.",
+        "boundary": "This example does not contradict the two-thirds bound for the event of at least one hit."
+      },
+      "proof_bridge": {
+        "title": "Compare each query to a reference answer",
+        "summary": "For the adjusted mean, a query can reveal information through its action and through the supplied history.",
+        "steps": [
+          {
+            "title": "Include the current action",
+            "detail": "A hidden action can force a deterministic stop even at the last decision.",
+            "math": "a\\in E(s,a)",
+            "fallback": "This observation survives arbitrary additive reward noise."
+          },
+          {
+            "title": "Include shallow histories",
+            "detail": "When the stored length plus one is below m, add every action on the list.",
+            "math": "|E(s,a)|\\le m",
+            "fallback": "Outside this set the successors agree and the mean gap decays geometrically."
+          },
+          {
+            "title": "Take the union",
+            "detail": "For a fixed list, count a repeated candidate only once.",
+            "math": "|\\bigcup_{t=1}^T E_t|\\le mT",
+            "fallback": "The argument is deterministic and permits duplicate queries."
+          }
+        ],
+        "boundary": "Uniform averaging over hidden actions needs a reference list independent of the hidden instance. Transferring a probability to the true adaptive run remains a further step."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The construction and the return criterion",
+          "pages": "printed p. 201 / PDF p. 213",
+          "pdf_page": 213,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=213"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Transition and reward model",
+          "pages": "printed p. 202 / PDF p. 214",
+          "pdf_page": 214,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=214"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Root scores in the linear candidate",
+          "pages": "printed p. 204 / PDF p. 216",
+          "pdf_page": 216,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=216"
+        }
+      ]
     }
   ]
 }

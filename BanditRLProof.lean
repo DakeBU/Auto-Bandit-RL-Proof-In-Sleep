@@ -910,3 +910,5 @@ import BanditRLProof.RL.TreeBackup
 import BanditRLProof.RL.CommonTree
 import BanditRLProof.RL.AdjustedTree
 import BanditRLProof.RL.TreeOptimalValue
+import BanditRLProof.RL.TreeIdentification
+import BanditRLProof.RL.TreeExposure

@@ -23549,6 +23549,182 @@
         "BanditRLProof.LinearTree.treeFeature",
         "BanditRLProof.LinearTree.separated"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.LinearTree.action_loss",
+      "title": "Convert gaps to policy loss",
+      "chapter": "rl-tree-identification",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "If all actions other than k lose at least g with optimal continuation, the policy loses at least g times the probability of avoiding k.",
+      "math": "V-V^\\pi\\ge g(1-p)",
+      "intuition": "Compare continuations, integrate a singleton indicator and rearrange.",
+      "why": "The loss of a randomized policy controls the mass it can assign to inferior actions. On the repaired tree a policy within one twentieth of optimal must assign at least 94 percent to the hidden root action.",
+      "position": "Convert gaps to policy loss",
+      "proof_idea": "Compare continuations, integrate a singleton indicator and rearrange.",
+      "lean_notes": "The implication allows any real g and any state, even one that is never visited.",
+      "dependencies": [
+        "BanditRLProof.FiniteHorizonRL.MarkovPolicy.valueAt_bellman",
+        "BanditRLProof.FiniteHorizonRL.MarkovPolicy.bellman_mono",
+        "BanditRLProof.FiniteHorizonRL.MarkovPolicy.valueAt_le_optimalValueAt",
+        "BanditRLProof.FiniteHorizonRL.MDP.optimalValueAt_bellman"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.LinearTree.majority_unique",
+      "title": "Decode a strict majority",
+      "chapter": "rl-tree-identification",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "A strict majority atom must be the chosen most probable action.",
+      "math": "p>1/2\\Rightarrow\\hat k=k",
+      "intuition": "Two disjoint singletons cannot together have probability above one.",
+      "why": "The loss of a randomized policy controls the mass it can assign to inferior actions. On the repaired tree a policy within one twentieth of optimal must assign at least 94 percent to the hidden root action.",
+      "position": "Decode a strict majority",
+      "proof_idea": "Two disjoint singletons cannot together have probability above one.",
+      "lean_notes": "This requires a probability measure.",
+      "dependencies": [
+        "BanditRLProof.LinearTree.mostLikely"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.LinearTree.identify_root",
+      "title": "Recover the hidden action",
+      "chapter": "rl-tree-identification",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "A Markov policy with root loss at most one twentieth assigns at least 47 fiftieths to k and identifies k by its mode.",
+      "math": "p\\ge47/50,\\quad\\hat k=k",
+      "intuition": "Combine the root scores with the general loss bound.",
+      "why": "The loss of a randomized policy controls the mass it can assign to inferior actions. On the repaired tree a policy within one twentieth of optimal must assign at least 94 percent to the hidden root action.",
+      "position": "Recover the hidden action",
+      "proof_idea": "Combine the root scores with the general loss bound.",
+      "lean_notes": "This pointwise claim concerns the second repair.",
+      "dependencies": [
+        "BanditRLProof.LinearTree.root_scores",
+        "BanditRLProof.LinearTree.action_loss",
+        "BanditRLProof.LinearTree.majority_unique",
+        "BanditRLProof.LinearTree.adjustedMDP"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.LinearTree.hits_eq",
+      "title": "Separate the two kinds of hits",
+      "chapter": "rl-tree-exposure",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The two-query rule hits twice for the first action and once for the alternative.",
+      "math": "N_k=2\\,1_{k=a}+1_{k=b}",
+      "intuition": "Inspect the terminal response at the root.",
+      "why": "A simulator can react to a terminal successor by trying the same action again. That simple rule separates the number of hits from the event of ever hitting. A bound on distinct candidates instead starts with a fixed reference list.",
+      "position": "Separate the two kinds of hits",
+      "proof_idea": "Inspect the terminal response at the root.",
+      "lean_notes": "For the early-query interpretation take a horizon of at least two.",
+      "dependencies": [
+        "BanditRLProof.LinearTree.retry",
+        "BanditRLProof.LinearTree.hits",
+        "BanditRLProof.LinearTree.treeNext"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.LinearTree.excess_count",
+      "title": "Refute the expected-count bound",
+      "chapter": "rl-tree-exposure",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The sum of hit counts over hidden actions is three, yet exactly two hidden actions yield any hit.",
+      "math": "\\mathbb E N_k=3/A>2/A",
+      "intuition": "Sum the pointwise indicators and count the support separately.",
+      "why": "A simulator can react to a terminal successor by trying the same action again. That simple rule separates the number of hits from the event of ever hitting. A bound on distinct candidates instead starts with a fixed reference list.",
+      "position": "Refute the expected-count bound",
+      "proof_idea": "Sum the pointwise indicators and count the support separately.",
+      "lean_notes": "This refutes the expected-count step. The event probability here still equals two divided by the action count.",
+      "dependencies": [
+        "BanditRLProof.LinearTree.hits_eq",
+        "BanditRLProof.LinearTree.hits"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.LinearTree.last_signal",
+      "title": "Observe the final successor",
+      "chapter": "rl-tree-exposure",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The one-entry history is legal and its successor tests whether a is hidden.",
+      "math": "T_k([b],a)=\\bot\\iff k=a",
+      "intuition": "A fresh action cannot trigger the repeat case.",
+      "why": "A simulator can react to a terminal successor by trying the same action again. That simple rule separates the number of hits from the event of ever hitting. A bound on distinct candidates instead starts with a fixed reference list.",
+      "position": "Observe the final successor",
+      "proof_idea": "A fresh action cannot trigger the repeat case.",
+      "lean_notes": "At horizon two this is the final decision. The test requires a returned successor.",
+      "dependencies": [
+        "BanditRLProof.LinearTree.treeNext",
+        "BanditRLProof.LinearTree.listed"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.LinearTree.exposed_size",
+      "title": "Count candidates per query",
+      "chapter": "rl-tree-exposure",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The current action plus any included shallow history covers at most m actions.",
+      "math": "|E(s,a)|\\le m",
+      "intuition": "Bound the number of list elements before adding one action.",
+      "why": "A simulator can react to a terminal successor by trying the same action again. That simple rule separates the number of hits from the event of ever hitting. A bound on distinct candidates instead starts with a fixed reference list.",
+      "position": "Count candidates per query",
+      "proof_idea": "Bound the number of list elements before adding one action.",
+      "lean_notes": "Duplicate actions can only reduce the count.",
+      "dependencies": [
+        "BanditRLProof.LinearTree.exposed"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.LinearTree.outside_exposed",
+      "title": "Compare an unexposed instance",
+      "chapter": "rl-tree-exposure",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "At most m actions are exposed. For every other hidden action the reference successor agrees and the adjusted mean is close to the reference.",
+      "math": "|\\Delta r|\\le(3/2)2^{-m}",
+      "intuition": "Use the shallow-history exclusion and the geometric depth bound.",
+      "why": "A simulator can react to a terminal successor by trying the same action again. That simple rule separates the number of hits from the event of ever hitting. A bound on distinct candidates instead starts with a fixed reference list.",
+      "position": "Compare an unexposed instance",
+      "proof_idea": "Use the shallow-history exclusion and the geometric depth bound.",
+      "lean_notes": "A single mean comparison does not control an adaptive transcript.",
+      "dependencies": [
+        "BanditRLProof.LinearTree.exposed_size",
+        "BanditRLProof.LinearTree.depth_bound",
+        "BanditRLProof.LinearTree.reference_gap",
+        "BanditRLProof.LinearTree.adjustedMean"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.LinearTree.transcript_cover",
+      "title": "Bound the union on a fixed list",
+      "chapter": "rl-tree-exposure",
+      "featured": true,
+      "teaching_order": 6,
+      "source_match": "consumer",
+      "plain": "The number of distinct exposed actions is at most the query count times the cutoff.",
+      "math": "|\\bigcup_t E_t|\\le Tm",
+      "intuition": "Sum the cardinalities over the distinct queries.",
+      "why": "A simulator can react to a terminal successor by trying the same action again. That simple rule separates the number of hits from the event of ever hitting. A bound on distinct candidates instead starts with a fixed reference list.",
+      "position": "Bound the union on a fixed list",
+      "proof_idea": "Sum the cardinalities over the distinct queries.",
+      "lean_notes": "No assumption of independence appears in this deterministic assertion.",
+      "dependencies": [
+        "BanditRLProof.LinearTree.exposed_size",
+        "BanditRLProof.LinearTree.exposed"
+      ]
     }
   ]
 }

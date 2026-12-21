@@ -1,0 +1,53 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Appendix B, Steps 2–4 on adaptive query counts and observable successors, printed p. 205 / PDF p. 217",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=217"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "The simulator returns the successor, including at the final date. Two distinct actions suffice for the count and transition examples.",
+    "For the adjusted comparison require separated directions, a legal state and a positive cutoff at most the horizon. The list union result uses only a positive cutoff."
+  ],
+  "representation": [
+    "Queries at the empty history can be repeated with the same date. A deterministic retry function sees only the first returned state.",
+    "A fixed list of queries has an exposed set per query. The input is not conditioned on any no-hit event."
+  ],
+  "signatures": {
+    "BanditRLProof.LinearTree.hits_eq": {
+      "header": "theorem hits_eq {A : Type*} [DecidableEq A] (a b k : A) (hab : a ≠ b) :\n    hits a b k = (if a = k then 2 else 0) + (if b = k then 1 else 0)",
+      "sha256": "8d6caa2f76972ead9613fbda313466b4f08b42bfb2d1a2aeb8546661122d5e91"
+    },
+    "BanditRLProof.LinearTree.excess_count": {
+      "header": "theorem excess_count :\n  ∀ {A : Type*} [DecidableEq A] [Fintype A] (a b : A), a ≠ b →\n    (∑ k : A, hits a b k) = 3 ∧\n    (2:ℝ) / Fintype.card A < (∑ k : A, (hits a b k : ℝ)) / Fintype.card A ∧\n    (Finset.univ.filter (fun k => hits a b k ≠ 0)).card = 2",
+      "sha256": "274bd7a08dbc5b22a7bc4b8ca1a97af4f8de57719407c941a766e625d1585378"
+    },
+    "BanditRLProof.LinearTree.last_signal": {
+      "header": "theorem last_signal :\n  ∀ {A : Type*} [DecidableEq A] (a b : A), a ≠ b →\n    listed 1 (some [b]) ∧ ∀ k, (treeNext k (some [b]) a = none ↔ k = a)",
+      "sha256": "bfeafb7078386bf5c2917e2d711f0b815a6f99af3b9f876bb2ff3b68f915a1be"
+    },
+    "BanditRLProof.LinearTree.exposed_size": {
+      "header": "theorem exposed_size {A : Type*} [DecidableEq A] {m : ℕ} (hm : 0 < m)\n    (s : Option (List A)) (a : A) : (exposed m s a).card ≤ m",
+      "sha256": "dedb06bb35a60f2ea6647c9b9acacad00129da04e1dba6a44d5f69da86f722a4"
+    },
+    "BanditRLProof.LinearTree.outside_exposed": {
+      "header": "theorem outside_exposed :\n  ∀ {A : Type*} [DecidableEq A] [Finite A] {d : ℕ} (ρ : ℝ) (v : A → Fin d → ℝ),\n    separated ρ v → ∀ (H h m : ℕ) (s : Option (List A)) (a : A),\n      0 < m → m ≤ H → h < H → listed h s →\n      (exposed m s a).card ≤ m ∧\n      ∀ k, k ∉ exposed m s a →\n        treeNext k s a = referenceNext s a ∧\n        |adjustedMean ρ v k H h s a - referenceMean ρ H h s a| ≤ 3/2 * (1/2:ℝ)^m",
+      "sha256": "a71d1c79f5b5e45775ad1dd5f7b1cb3c1bbe79f8dbaa1facd3234a382fef61c8"
+    },
+    "BanditRLProof.LinearTree.transcript_cover": {
+      "header": "theorem transcript_cover :\n  ∀ {A : Type*} [DecidableEq A] (m : ℕ) (xs : List (Option (List A) × A)),\n    0 < m →\n    (xs.toFinset.biUnion (fun z => exposed m z.1 z.2)).card ≤ xs.length * m",
+      "sha256": "9219cf7a6dd39527f88c3d2c1fe792fe6664ee081a2eb179ebe2ef7590a45f71"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/TreeExposure.lean": "77a5c98d4bffa3a747b8215a627b302b5300c83a72708428e4be007094751839"
+  },
+  "blind_packet_sha256": "d09a4a30c6b3425ec1f7b2688ff60bce0192889e97deedc8ad9b7b0d53801732",
+  "packet_digests": [
+    "d09a4a30c6b3425ec1f7b2688ff60bce0192889e97deedc8ad9b7b0d53801732"
+  ],
+  "reviewed_statement": "def retry {A : Type*} (a b : A) (y : Option (List A)) : A :=\n  match y with\n  | none => a\n  | some _ => b\n\ndef hits {A : Type*} [DecidableEq A] (a b k : A) : ℕ :=\n  (if a = k then 1 else 0) +\n    if retry a b (treeNext k (some []) a) = k then 1 else 0\n\ndef exposed {A : Type*} [DecidableEq A] (m : ℕ) (s : Option (List A)) (a : A) : Finset A :=\n  insert a (if (s.getD []).length + 1 < m then (s.getD []).toFinset else ∅)\n\ndef countTarget : Prop :=\n  ∀ {A : Type*} [DecidableEq A] [Fintype A] (a b : A), a ≠ b →\n    (∑ k : A, hits a b k) = 3 ∧\n    (2:ℝ) / Fintype.card A < (∑ k : A, (hits a b k : ℝ)) / Fintype.card A ∧\n    (Finset.univ.filter (fun k => hits a b k ≠ 0)).card = 2\n\ndef lastTarget : Prop :=\n  ∀ {A : Type*} [DecidableEq A] (a b : A), a ≠ b →\n    listed 1 (some [b]) ∧ ∀ k, (treeNext k (some [b]) a = none ↔ k = a)\n\ndef exposeTarget : Prop :=\n  ∀ {A : Type*} [DecidableEq A] [Finite A] {d : ℕ} (ρ : ℝ) (v : A → Fin d → ℝ),\n    separated ρ v → ∀ (H h m : ℕ) (s : Option (List A)) (a : A),\n      0 < m → m ≤ H → h < H → listed h s →\n      (exposed m s a).card ≤ m ∧\n      ∀ k, k ∉ exposed m s a →\n        treeNext k s a = referenceNext s a ∧\n        |adjustedMean ρ v k H h s a - referenceMean ρ H h s a| ≤ 3/2 * (1/2:ℝ)^m\n\ndef coverTarget : Prop :=\n  ∀ {A : Type*} [DecidableEq A] (m : ℕ) (xs : List (Option (List A) × A)),\n    0 < m →\n    (xs.toFinset.biUnion (fun z => exposed m z.1 z.2)).card ≤ xs.length * m",
+  "correspondence": "The average number of hits in Step 3 need not be at most T divided by the action count. This example has event probability exactly two divided by the action count. The final successor can also reveal the instance. The comparison results concern a separate repair."
+}

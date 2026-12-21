@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Appendix B, Step 1 with a randomized Markov policy in the adjusted model, printed p. 205 / PDF p. 217",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=217"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Finite discrete states, finite nonempty discrete actions, a Markov action kernel at each date and a real competitor gap.",
+    "For the identification result take the adjusted tree, separated unit directions, a positive horizon and a policy with root value within one twentieth of optimal."
+  ],
+  "representation": [
+    "Use chronological policy values and optimal continuations in the same finite-horizon MDP.",
+    "The decoder reads the root action distribution. It chooses a maximum mass, which is unique under the conclusion."
+  ],
+  "signatures": {
+    "BanditRLProof.LinearTree.action_loss": {
+      "header": "theorem action_loss :\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [Fintype S] [Fintype A]\n    [MeasurableSingletonClass S] [MeasurableSingletonClass A] [Nonempty A]\n    (M : MDP S A) (π : MarkovPolicy M) (h : ℕ) (hh : h < M.horizon)\n    (s : S) (k : A) (g : ℝ),\n    (∀ a, a ≠ k → M.bellmanQ (M.optimalValueAt (h+1) hh) s a ≤\n      M.optimalValueAt h hh.le s - g) →\n    g * (1 - (π.actionKernel ⟨h,hh⟩ s).real {k}) ≤\n      M.optimalValueAt h hh.le s - π.valueAt h hh.le s",
+      "sha256": "d0ac40e7a3b9d17446c5471b868dff55b3db36087090430f94e5294f760b10e0"
+    },
+    "BanditRLProof.LinearTree.majority_unique": {
+      "header": "theorem majority_unique {A : Type*} [Fintype A] [Nonempty A] [MeasurableSpace A]\n    [MeasurableSingletonClass A] (μ : Measure A) [IsProbabilityMeasure μ] (k : A)\n    (hk : 1/2 < μ.real {k}) : mostLikely μ = k",
+      "sha256": "91bbe448223ad83b70693c30ea0d464d61e29b9d9d9ba4d1ac82a365f1e2759a"
+    },
+    "BanditRLProof.LinearTree.identify_root": {
+      "header": "theorem identify_root :\n  ∀ {A : Type*} [DecidableEq A] [Fintype A] [MeasurableSpace A]\n    [MeasurableSingletonClass A] [MeasurableSpace (PathState A)]\n    [MeasurableSingletonClass (PathState A)] [Nonempty A]\n    {d : ℕ} (ρ : ℝ) (v : A → Fin d → ℝ), separated ρ v →\n    ∀ (k : A) (H : ℕ) (hh : 0 < H),\n      let M := adjustedMDP ρ v k H\n      let s : PathState A := some ⟨[],List.nodup_nil⟩\n      ∀ π : MarkovPolicy M,\n        π.valueAt 0 hh.le s ≥ M.optimalValueAt 0 hh.le s - 1/20 →\n        let μ := π.actionKernel ⟨0,hh⟩ s\n        47/50 ≤ μ.real {k} ∧ mostLikely μ = k",
+      "sha256": "85f5f53489d71df71e8726bf516ecb53fb2b4a5d6bf66e22d4f372bb8dba580a"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/TreeIdentification.lean": "fec1f1ddfd9d36fbeeb181d014fb0235d7be1e082163ccd28d69e60c9462c62d"
+  },
+  "blind_packet_sha256": "d6c0fc25fdcc426bbf6b5702fc0a696344ef06572fb7f2690488486c51798e4b",
+  "packet_digests": [
+    "d6c0fc25fdcc426bbf6b5702fc0a696344ef06572fb7f2690488486c51798e4b"
+  ],
+  "reviewed_statement": "def mostLikely {A : Type*} [Fintype A] [Nonempty A] [MeasurableSpace A]\n    (μ : Measure A) : A :=\n  Classical.choose (Finite.exists_max (fun a => μ.real {a}))\n\ndef lossTarget : Prop :=\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [Fintype S] [Fintype A]\n    [MeasurableSingletonClass S] [MeasurableSingletonClass A] [Nonempty A]\n    (M : MDP S A) (π : MarkovPolicy M) (h : ℕ) (hh : h < M.horizon)\n    (s : S) (k : A) (g : ℝ),\n    (∀ a, a ≠ k → M.bellmanQ (M.optimalValueAt (h+1) hh) s a ≤\n      M.optimalValueAt h hh.le s - g) →\n    g * (1 - (π.actionKernel ⟨h,hh⟩ s).real {k}) ≤\n      M.optimalValueAt h hh.le s - π.valueAt h hh.le s\n\ndef identifyTarget : Prop :=\n  ∀ {A : Type*} [DecidableEq A] [Fintype A] [MeasurableSpace A]\n    [MeasurableSingletonClass A] [MeasurableSpace (PathState A)]\n    [MeasurableSingletonClass (PathState A)] [Nonempty A]\n    {d : ℕ} (ρ : ℝ) (v : A → Fin d → ℝ), separated ρ v →\n    ∀ (k : A) (H : ℕ) (hh : 0 < H),\n      let M := adjustedMDP ρ v k H\n      let s : PathState A := some ⟨[],List.nodup_nil⟩\n      ∀ π : MarkovPolicy M,\n        π.valueAt 0 hh.le s ≥ M.optimalValueAt 0 hh.le s - 1/20 →\n        let μ := π.actionKernel ⟨0,hh⟩ s\n        47/50 ≤ μ.real {k} ∧ mostLikely μ = k",
+  "correspondence": "A pointwise quantitative version of Step 1 for the second repair. Choosing a different action has a conditional cost. A randomized policy can still be near optimal."
+}

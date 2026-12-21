@@ -297,3 +297,5 @@ import Tests.TreeBackup
 import Tests.CommonTree
 import Tests.AdjustedTree
 import Tests.TreeOptimalValue
+import Tests.TreeIdentification
+import Tests.TreeExposure
