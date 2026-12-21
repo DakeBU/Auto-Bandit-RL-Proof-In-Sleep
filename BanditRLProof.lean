@@ -1050,3 +1050,8 @@ import BanditRLProof.OnlineBinomialEntropy
 import BanditRLProof.OnlineBinomialPoint
 import BanditRLProof.OnlineBinomialLaw
 import BanditRLProof.OnlineBinomialTail
+import BanditRLProof.OnlineSupportSlopes
+import BanditRLProof.OnlineSupportIntegral
+import BanditRLProof.OnlineInteriorSegment
+import BanditRLProof.OnlineConvexIntegral
+import BanditRLProof.OnlineHausdorff

@@ -437,3 +437,8 @@ import Tests.OnlineBinomialEntropy
 import Tests.OnlineBinomialPoint
 import Tests.OnlineBinomialLaw
 import Tests.OnlineBinomialTail
+import Tests.OnlineSupportSlopes
+import Tests.OnlineSupportIntegral
+import Tests.OnlineInteriorSegment
+import Tests.OnlineConvexIntegral
+import Tests.OnlineHausdorff

@@ -36,6 +36,7 @@ ONLINE_LEARNING_ROUTES = {
     "online-gamma-curvature-estimates", "online-gamma-properties", "online-gamma-simplex",
     "online-guessing-ogd", "online-guessing-osd", "online-hinge", "online-huber",
     "online-jensen", "online-kt-endpoints", "online-leader-balance", "online-leader-step", "online-variable-leader", "online-proximal-leader", "online-linearized-leader", "online-leader-potential", "online-ball-leader", "online-mirror-leader", "online-local-split", "online-local-norms", "online-entropic-leader", "online-weighted-leader", "online-gap-recurrence", "online-mix-charge", "online-adahedge", "online-binary-bets", "online-kt-wealth", "online-kt-penalty", "online-kt-oco", "online-fenchel", "online-lambert",
+    "online-support-slopes", "online-support-integral", "online-interior-segment", "online-convex-integral", "online-hausdorff",
     "online-lambert-identities", "online-lambert-limit", "online-lambert-family", "online-lambert-bounds",
     "online-square-scale", "online-square-optimizer", "online-square-quotient", "online-square-window",
     "online-tail-shift", "online-tail-denominator", "online-choose-tail", "online-even-tail",
@@ -1939,6 +1940,34 @@ class BookRegistryTests(unittest.TestCase):
             chapter = "teaching:" + slug
             for name in names:
                 key = "declaration:BanditRL.OnlineBinomial." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_online_convex_integral_and_hausdorff_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-support-slopes", (
+                "support_control", "support_secant",
+            )),
+            ("online-support-integral", (
+                "support_derivative", "support_exceptions", "support_integral",
+            )),
+            ("online-interior-segment", (
+                "interior_segment",
+            )),
+            ("online-convex-integral", (
+                "support_line", "segment_difference",
+            )),
+            ("online-hausdorff", (
+                "separation_open", "euclidean_open",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineConvex." + name
                 self.assertIn(key, by_id[chapter])
                 self.assertEqual([chapter], nodes[key]["chapters"])
                 self.assertEqual(["online-learning"], nodes[key]["books"])

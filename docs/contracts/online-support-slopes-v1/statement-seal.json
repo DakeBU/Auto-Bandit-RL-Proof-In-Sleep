@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Theorem A.1, the supporting lines along a segment, printed p. 291 / PDF p. 303",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=303"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Let u and v be real functions. At each s in the closed unit interval the line with height u(s) and slope v(s) stays below u at every point of that interval.",
+    "Support at every point of the closed unit interval.",
+    "The interval support inequality and distinct x and y in the interval."
+  ],
+  "representation": [
+    "Only the scalar restriction has this Lipschitz estimate. No regularity of an ambient vector selection has been assumed.",
+    "Functions are total on the reals. Both support arguments are restricted to the closed unit interval. The Lipschitz constant is a nonnegative real constructed from a nonnegative maximum."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.support_control": {
+      "header": "theorem support_control :\n  ∀ u v : ℝ → ℝ,\n    (∀ s ∈ Icc (0:ℝ) 1, ∀ t ∈ Icc (0:ℝ) 1, u s + v s * (t-s) ≤ u t) →\n    MonotoneOn v (Icc 0 1) ∧\n    LipschitzOnWith (Real.toNNReal (max |v 0| |v 1|)) u (Icc 0 1)",
+      "sha256": "08013342b070c23207c67e34f4d8c52db093bcb3c1901e7f316da0d18a5e82c7"
+    },
+    "BanditRL.OnlineConvex.support_secant": {
+      "header": "theorem support_secant (u v : ℝ → ℝ)\n    (h : ∀ s ∈ Icc (0:ℝ) 1, ∀ t ∈ Icc (0:ℝ) 1, u s + v s * (t-s) ≤ u t)\n    (x y : ℝ) (hx : x ∈ Icc (0:ℝ) 1) (hy : y ∈ Icc (0:ℝ) 1) (hne : y ≠ x) :\n    min (v x) (v y) ≤ slope u x y ∧ slope u x y ≤ max (v x) (v y)",
+      "sha256": "fa483274417bdb746b5c2ec72aa75d91425361b8e2622a797f421458fe2f5eaa"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineSupportSlopes.lean": "b85e68ecad0e59bb71be6f6dd800331083366d06abcfebe5d0c431bfb903aeca"
+  },
+  "blind_packet_sha256": "d981ffc07d7168bff0ac2e4152e953f74e9980e2f893bbac261e8ecb74934c48",
+  "packet_digests": [
+    "d981ffc07d7168bff0ac2e4152e953f74e9980e2f893bbac261e8ecb74934c48"
+  ],
+  "reviewed_statement": "def supportTarget : Prop :=\n  ∀ u v : ℝ → ℝ,\n    (∀ s ∈ Icc (0:ℝ) 1, ∀ t ∈ Icc (0:ℝ) 1, u s + v s * (t-s) ≤ u t) →\n    MonotoneOn v (Icc 0 1) ∧\n    LipschitzOnWith (Real.toNNReal (max |v 0| |v 1|)) u (Icc 0 1)",
+  "correspondence": "The real scalar argument uses just the support inequalities. The Lipschitz estimate is along the parameter interval."
+}

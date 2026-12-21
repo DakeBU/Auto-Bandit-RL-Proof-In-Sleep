@@ -32067,6 +32067,190 @@
         "BanditRL.OnlineBinomial.fair_tail_sum",
         "BanditRL.OnlineBinomial.entropy_top"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.support_control",
+      "title": "Control from the endpoint slopes",
+      "chapter": "online-support-slopes",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The selected slopes are nondecreasing and the function is Lipschitz with the endpoint constant.",
+      "math": "\\begin{gathered}s\\le t\\Rightarrow v(s)\\le v(t)\\\\|u(t)-u(s)|\\le L|t-s|\\end{gathered}",
+      "intuition": "Add two support inequalities and compare slopes with the endpoints.",
+      "why": "Suppose a line touches the graph from below at every point of the unit interval. Its slope can only increase as the contact point moves to the right. The slopes at the two endpoints already control every change in function value.",
+      "position": "Control from the endpoint slopes",
+      "proof_idea": "Add two support inequalities and compare slopes with the endpoints.",
+      "lean_notes": "No differentiability premise is required.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.support_secant",
+      "title": "A bound in either direction",
+      "chapter": "online-support-slopes",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Every secant lies between the supporting slopes at its two ends.",
+      "math": "\\begin{gathered}\\min(v(x),v(y))\\le S(x,y)\\\\{}\\le\\max(v(x),v(y))\\end{gathered}",
+      "intuition": "Use the positive distance in the forward order and symmetry in the reverse order.",
+      "why": "Suppose a line touches the graph from below at every point of the unit interval. Its slope can only increase as the contact point moves to the right. The slopes at the two endpoints already control every change in function value.",
+      "position": "A bound in either direction",
+      "proof_idea": "Use the positive distance in the forward order and symmetry in the reverse order.",
+      "lean_notes": "The secant excludes repeated points.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.support_control"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.support_derivative",
+      "title": "Differentiate at a continuity point",
+      "chapter": "online-support-integral",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "At an interior continuity point of the slope, u has that ordinary derivative.",
+      "math": "u'(x)=v(x)",
+      "intuition": "Take limits of the minimum and maximum of the endpoint slopes.",
+      "why": "Where the chosen slopes are continuous, they squeeze the secant to the derivative. Their discontinuities form at most a countable set. Absolute continuity of the height then recovers its total change by integration.",
+      "position": "Differentiate at a continuity point",
+      "proof_idea": "Take limits of the minimum and maximum of the endpoint slopes.",
+      "lean_notes": "The point must be interior for this local argument.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.support_secant"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.support_exceptions",
+      "title": "Count points with no matching derivative",
+      "chapter": "online-support-integral",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The set where the ordinary derivative fails to exist or fails to equal v is at most countable.",
+      "math": "|N|\\le\\aleph_0",
+      "intuition": "Combine monotonicity, continuity off a countable set and the two endpoints.",
+      "why": "Where the chosen slopes are continuous, they squeeze the secant to the derivative. Their discontinuities form at most a countable set. Absolute continuity of the height then recovers its total change by integration.",
+      "position": "Count points with no matching derivative",
+      "proof_idea": "Combine monotonicity, continuity off a countable set and the two endpoints.",
+      "lean_notes": "The theorem counts failure of a specified derivative.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.support_control",
+        "BanditRL.OnlineConvex.support_derivative"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.support_integral",
+      "title": "Integrate the chosen slopes",
+      "chapter": "online-support-integral",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The selected slopes are interval integrable and their integral recovers the endpoint difference.",
+      "math": "u(1)-u(0)=\\int_0^1v(t)\\,dt",
+      "intuition": "Use absolute continuity and almost-everywhere equality of the integrands.",
+      "why": "Where the chosen slopes are continuous, they squeeze the secant to the derivative. Their discontinuities form at most a countable set. Absolute continuity of the height then recovers its total change by integration.",
+      "position": "Integrate the chosen slopes",
+      "proof_idea": "Use absolute continuity and almost-everywhere equality of the integrands.",
+      "lean_notes": "The integration is with respect to Lebesgue measure.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.support_control",
+        "BanditRL.OnlineConvex.support_exceptions"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.interior_segment",
+      "title": "Finite heights and a choice of supports",
+      "chapter": "online-interior-segment",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Every segment point is interior, all heights are finite and a supporting vector can be selected at each parameter.",
+      "math": "\\begin{gathered}z(t)\\in\\mathrm{int}\\,D,\\ f(z(t))\\in\\mathbb R\\\\\\exists g\\ \\forall t\\in[0,1],\\ g(t)\\in\\partial f(z(t))\\end{gathered}",
+      "intuition": "Use convexity of the interior, properness and pointwise existence of subgradients.",
+      "why": "Two interior endpoints keep every intermediate point inside the effective domain. This gives a finite height and at least one supporting vector at every parameter. A choice of these vectors makes the integral formula meaningful.",
+      "position": "Finite heights and a choice of supports",
+      "proof_idea": "Use convexity of the interior, properness and pointwise existence of subgradients.",
+      "lean_notes": "The proof uses choice. No vector regularity follows.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.convex_effectiveDomain",
+        "BanditRL.OnlineConvex.subgradient_exists_of_domain_interior",
+        "BanditRL.OnlineConvex.SourceProper"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.support_line",
+      "title": "Project a subgradient inequality",
+      "chapter": "online-convex-integral",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A global supporting vector at every segment point yields the scalar support inequality along the path.",
+      "math": "u(s)+v(s)(t-s)\\le u(t)",
+      "intuition": "Factor the displacement and use exact conversion of all finite heights.",
+      "why": "A subgradient is a vector, while the integral in A.1 uses just one number from each vector. Project it onto the fixed direction from x to y. That projection is a supporting slope of the restricted height, so its integral recovers the full change in height.",
+      "position": "Project a subgradient inequality",
+      "proof_idea": "Factor the displacement and use exact conversion of all finite heights.",
+      "lean_notes": "Finiteness and supports are the inputs to this intermediate step.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.interior_segment",
+        "BanditRL.OnlineConvex.SourceSubdifferential"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.segment_difference",
+      "title": "The integral formula in A.1",
+      "chapter": "online-convex-integral",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "For any selection the scalar projection gives the derivative except on a countable set, is integrable and has integral equal to the endpoint difference.",
+      "math": "\\begin{gathered}f(y)-f(x)\\\\{}=\\int_0^1\\langle g(t),y-x\\rangle\\,dt\\end{gathered}",
+      "intuition": "Use the scalar integral theorem and identify the two finite endpoints.",
+      "why": "A subgradient is a vector, while the integral in A.1 uses just one number from each vector. Project it onto the fixed direction from x to y. That projection is a supporting slope of the restricted height, so its integral recovers the full change in height.",
+      "position": "The integral formula in A.1",
+      "proof_idea": "Use the scalar integral theorem and identify the two finite endpoints.",
+      "lean_notes": "The result states both the real difference and its extended-real form. Only the projection is integrated.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.support_line",
+        "BanditRL.OnlineConvex.interior_segment",
+        "BanditRL.OnlineConvex.support_integral",
+        "BanditRL.OnlineConvex.support_exceptions"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.separation_open",
+      "title": "The open-set characterization",
+      "chapter": "online-hausdorff",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "A space is Hausdorff exactly when each distinct pair lies in disjoint open sets.",
+      "math": "\\begin{gathered}X\\text{ Hausdorff}\\iff\\forall x\\ne y,\\\\\\exists U,V\\text{ open},\\ x\\in U,\\ y\\in V,\\\\ U\\cap V=\\varnothing\\end{gathered}",
+      "intuition": "Keep the open witnesses and translate disjointness in either direction.",
+      "why": "A Hausdorff space lets us surround any two distinct points by open neighborhoods that do not meet. The standard T2Space class expresses exactly this property. Every finite-dimensional Euclidean space provides an example.",
+      "position": "The open-set characterization",
+      "proof_idea": "Keep the open witnesses and translate disjointness in either direction.",
+      "lean_notes": "This uses the standard T2Space class.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.euclidean_open",
+      "title": "The Euclidean instance",
+      "chapter": "online-hausdorff",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "For every pair of distinct Euclidean points there are disjoint open sets containing the respective points.",
+      "math": "\\mathbb R^d\\text{ is Hausdorff}",
+      "intuition": "Apply the characterization to the Euclidean T2Space instance.",
+      "why": "A Hausdorff space lets us surround any two distinct points by open neighborhoods that do not meet. The standard T2Space class expresses exactly this property. Every finite-dimensional Euclidean space provides an example.",
+      "position": "The Euclidean instance",
+      "proof_idea": "Apply the characterization to the Euclidean T2Space instance.",
+      "lean_notes": "The statement directly returns the open sets and includes dimension zero.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.separation_open"
+      ]
     }
   ]
 }

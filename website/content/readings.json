@@ -62901,6 +62901,853 @@
           "url": "https://arxiv.org/pdf/1912.13213v10#page=308"
         }
       ]
+    },
+    {
+      "slug": "online-support-slopes",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem A.1, the supporting lines along a segment",
+        "pages": "printed p. 291 / PDF p. 303",
+        "pdf_page": 303,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=303"
+      },
+      "notation": [
+        {
+          "term": "u",
+          "meaning": "Height of the restricted function."
+        },
+        {
+          "term": "v",
+          "meaning": "One supporting slope at each point."
+        },
+        {
+          "term": "L",
+          "meaning": "Maximum absolute slope at the two endpoints."
+        },
+        {
+          "term": "S",
+          "meaning": "Slope of a secant."
+        }
+      ],
+      "algorithm": {
+        "title": "Touch the graph twice",
+        "kind": "Slopes on a segment",
+        "steps": [
+          {
+            "title": "Start at the left point",
+            "detail": "Fix s smaller than t.",
+            "math": "u(s)+v(s)(t-s)\\le u(t)",
+            "fallback": "This line gives a lower estimate for the change."
+          },
+          {
+            "title": "Start at the right point",
+            "detail": "Switch the points in the support inequality.",
+            "math": "u(t)+v(t)(s-t)\\le u(s)",
+            "fallback": "This gives the upper estimate."
+          },
+          {
+            "title": "Divide by the distance",
+            "detail": "The distance is strictly positive.",
+            "math": "v(s)\\le\\frac{u(t)-u(s)}{t-s}\\le v(t)",
+            "fallback": "In particular the chosen slopes are nondecreasing."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.support_control",
+        "BanditRL.OnlineConvex.support_secant"
+      ],
+      "source_theorems": [
+        {
+          "label": "Control from the endpoint slopes",
+          "pages": "printed 291 / PDF 303",
+          "pdf_page": 303,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=303",
+          "math": "\\begin{gathered}s\\le t\\Rightarrow v(s)\\le v(t)\\\\|u(t)-u(s)|\\le L|t-s|\\end{gathered}",
+          "fallback": "The selected slopes are nondecreasing and the function is Lipschitz with the endpoint constant.",
+          "plain": "The selected slopes are nondecreasing and the function is Lipschitz with the endpoint constant.",
+          "relationship": "Add two support inequalities and compare slopes with the endpoints.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let u and v be real functions. At each s in the closed unit interval the line with height u(s) and slope v(s) stays below u at every point of that interval.",
+            "assumptions": "Support at every point of the closed unit interval.",
+            "parameters": "Any real functions u and v.",
+            "guarantee": "The selected slopes are nondecreasing and the function is Lipschitz with the endpoint constant.",
+            "evaluation": "Deduce monotonicity of the slopes, a Lipschitz bound for the heights and bounds on every nontrivial secant."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No differentiability premise is required."
+          }
+        },
+        {
+          "label": "A bound in either direction",
+          "pages": "printed 291 / PDF 303",
+          "pdf_page": 303,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=303",
+          "math": "\\begin{gathered}\\min(v(x),v(y))\\le S(x,y)\\\\{}\\le\\max(v(x),v(y))\\end{gathered}",
+          "fallback": "Every secant lies between the supporting slopes at its two ends.",
+          "plain": "Every secant lies between the supporting slopes at its two ends.",
+          "relationship": "Use the positive distance in the forward order and symmetry in the reverse order.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let u and v be real functions. At each s in the closed unit interval the line with height u(s) and slope v(s) stays below u at every point of that interval.",
+            "assumptions": "The interval support inequality and distinct x and y in the interval.",
+            "parameters": "Real functions and two interval points.",
+            "guarantee": "Every secant lies between the supporting slopes at its two ends.",
+            "evaluation": "Deduce monotonicity of the slopes, a Lipschitz bound for the heights and bounds on every nontrivial secant."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The secant excludes repeated points."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A parabola with the points reversed",
+        "intro": "Take the square function with supporting slopes twice the input. Read the secant from one back to zero.",
+        "steps": [
+          {
+            "title": "Check support",
+            "detail": "Subtract the supporting line from the function.",
+            "math": "t^2-s^2-2s(t-s)=(t-s)^2",
+            "fallback": "A square is nonnegative."
+          },
+          {
+            "title": "Use the reversed pair",
+            "detail": "Both signs change in the quotient.",
+            "math": "S(1,0)=(0-1)/(0-1)=1",
+            "fallback": "The value agrees with the forward secant."
+          },
+          {
+            "title": "Compare with the endpoints",
+            "detail": "The two slopes are two and zero.",
+            "math": "0\\le S(1,0)\\le 2",
+            "fallback": "Ordering the two slopes avoids an orientation convention."
+          }
+        ],
+        "takeaway": "The same two inequalities bound the secant from both sides.",
+        "boundary": "At the same point twice the difference in heights vanishes. The secant estimate is stated only for distinct inputs."
+      },
+      "proof_bridge": {
+        "title": "Control absolute changes",
+        "summary": "Nondecreasing slopes keep all intermediate values between the two endpoint values.",
+        "steps": [
+          {
+            "title": "Choose the constant",
+            "detail": "Take both signs into account.",
+            "math": "L=\\max(|v(0)|,|v(1)|)",
+            "fallback": "This may be zero."
+          },
+          {
+            "title": "Use the endpoint order",
+            "detail": "Each selected slope is bounded in absolute value.",
+            "math": "|v(s)|\\le L",
+            "fallback": "Apply the bound to the supporting line at either end of a secant."
+          },
+          {
+            "title": "Bound both differences",
+            "detail": "Combine the estimates in opposite directions.",
+            "math": "|u(t)-u(s)|\\le L|t-s|",
+            "fallback": "The restricted function is Lipschitz."
+          }
+        ],
+        "boundary": "Only the scalar restriction has this Lipschitz estimate. No regularity of an ambient vector selection has been assumed."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The source subgradient inequality in Chapter 2",
+          "pages": "printed p. 16 / PDF p. 28",
+          "pdf_page": 28,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=28"
+        }
+      ]
+    },
+    {
+      "slug": "online-support-integral",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "The countable exceptional set in the observation after Theorem A.1",
+        "pages": "printed p. 291 / PDF p. 303",
+        "pdf_page": 303,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=303"
+      },
+      "notation": [
+        {
+          "term": "u",
+          "meaning": "Height on the segment."
+        },
+        {
+          "term": "v",
+          "meaning": "Selected support slope."
+        },
+        {
+          "term": "S",
+          "meaning": "Secant quotient."
+        },
+        {
+          "term": "N",
+          "meaning": "Points without the specified derivative."
+        }
+      ],
+      "algorithm": {
+        "title": "Squeeze the secant at an interior point",
+        "kind": "From supporting slopes to an integral",
+        "steps": [
+          {
+            "title": "Choose a continuity point",
+            "detail": "Let x lie strictly between zero and one.",
+            "math": "v(t)\\to v(x)\\quad(t\\to x)",
+            "fallback": "The continuity required here is relative to the interval."
+          },
+          {
+            "title": "Take the two envelopes",
+            "detail": "Both the lesser and greater of the two slopes tend to the same value.",
+            "math": "\\min(v(x),v(t))\\to v(x)",
+            "fallback": "The maximum has the same limit."
+          },
+          {
+            "title": "Pass to the derivative",
+            "detail": "The secant lies between these two quantities.",
+            "math": "S(x,t)\\to v(x)",
+            "fallback": "This is the ordinary two-sided derivative at x."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.support_derivative",
+        "BanditRL.OnlineConvex.support_exceptions",
+        "BanditRL.OnlineConvex.support_integral"
+      ],
+      "source_theorems": [
+        {
+          "label": "Differentiate at a continuity point",
+          "pages": "printed 291 / PDF 303",
+          "pdf_page": 303,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=303",
+          "math": "u'(x)=v(x)",
+          "fallback": "At an interior continuity point of the slope, u has that ordinary derivative.",
+          "plain": "At an interior continuity point of the slope, u has that ordinary derivative.",
+          "relationship": "Take limits of the minimum and maximum of the endpoint slopes.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let u and v be functions on the reals. At any two points s and t of the closed unit interval assume that the line through u(s) of slope v(s) lies below u(t).",
+            "assumptions": "Support on the closed interval and relative continuity of v at x.",
+            "parameters": "All x strictly between zero and one.",
+            "guarantee": "At an interior continuity point of the slope, u has that ordinary derivative.",
+            "evaluation": "Find where v must be the derivative of u and prove that its integral equals the endpoint difference."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The point must be interior for this local argument."
+          }
+        },
+        {
+          "label": "Count points with no matching derivative",
+          "pages": "printed 291 / PDF 303",
+          "pdf_page": 303,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=303",
+          "math": "|N|\\le\\aleph_0",
+          "fallback": "The set where the ordinary derivative fails to exist or fails to equal v is at most countable.",
+          "plain": "The set where the ordinary derivative fails to exist or fails to equal v is at most countable.",
+          "relationship": "Combine monotonicity, continuity off a countable set and the two endpoints.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let u and v be functions on the reals. At any two points s and t of the closed unit interval assume that the line through u(s) of slope v(s) lies below u(t).",
+            "assumptions": "Scalar support at all points of the closed unit interval.",
+            "parameters": "Arbitrary real functions u and v.",
+            "guarantee": "The set where the ordinary derivative fails to exist or fails to equal v is at most countable.",
+            "evaluation": "Find where v must be the derivative of u and prove that its integral equals the endpoint difference."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The theorem counts failure of a specified derivative."
+          }
+        },
+        {
+          "label": "Integrate the chosen slopes",
+          "pages": "printed 291 / PDF 303",
+          "pdf_page": 303,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=303",
+          "math": "u(1)-u(0)=\\int_0^1v(t)\\,dt",
+          "fallback": "The selected slopes are interval integrable and their integral recovers the endpoint difference.",
+          "plain": "The selected slopes are interval integrable and their integral recovers the endpoint difference.",
+          "relationship": "Use absolute continuity and almost-everywhere equality of the integrands.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let u and v be functions on the reals. At any two points s and t of the closed unit interval assume that the line through u(s) of slope v(s) lies below u(t).",
+            "assumptions": "Scalar support on the closed unit interval.",
+            "parameters": "Arbitrary real functions u and v.",
+            "guarantee": "The selected slopes are interval integrable and their integral recovers the endpoint difference.",
+            "evaluation": "Find where v must be the derivative of u and prove that its integral equals the endpoint difference."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The integration is with respect to Lebesgue measure."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A hinge at one half",
+        "intro": "The height is zero on the first half of the interval and grows with slope two on the second.",
+        "steps": [
+          {
+            "title": "Define the height",
+            "detail": "Take the larger of two affine functions.",
+            "math": "u(t)=\\max(0,2t-1)",
+            "fallback": "The graph has one corner."
+          },
+          {
+            "title": "Choose any intermediate slope",
+            "detail": "Away from the corner the slope is fixed.",
+            "math": "0\\le v(1/2)\\le 2",
+            "fallback": "Every such slope supports the graph there."
+          },
+          {
+            "title": "Integrate the selected slope",
+            "detail": "Only the second half contributes positive area.",
+            "math": "\\int_0^1 v(t)\\,dt=1=u(1)-u(0)",
+            "fallback": "The value at the single corner makes no difference."
+          }
+        ],
+        "takeaway": "Choice at a corner can affect the slope there without affecting the integral.",
+        "boundary": "Values of the functions outside the unit interval are arbitrary. Both endpoints are allowed in the exceptional set for a two-sided derivative."
+      },
+      "proof_bridge": {
+        "title": "Why integration is justified",
+        "summary": "There are two separate issues. The projected slope must be integrable, and integrating the derivative must recover the change in height.",
+        "steps": [
+          {
+            "title": "Count the exceptions",
+            "detail": "Use monotonicity to bound the set of discontinuities and add the two endpoints.",
+            "math": "N\\subseteq\\mathrm{Disc}(v)\\cup\\{0,1\\}",
+            "fallback": "The union is at most countable."
+          },
+          {
+            "title": "Identify the integrands",
+            "detail": "A countable set has Lebesgue measure zero.",
+            "math": "v=u'\\quad\\text{a.e.}",
+            "fallback": "The selected slope is itself integrable by monotonicity."
+          },
+          {
+            "title": "Use absolute continuity",
+            "detail": "The Lipschitz bound ensures this property for u.",
+            "math": "\\int_0^1 u'(t)\\,dt=u(1)-u(0)",
+            "fallback": "Changing the integrand on the exceptional set leaves this value unchanged."
+          }
+        ],
+        "boundary": "The proof establishes countability for each chosen slope function. It makes no claim that a vector selection is measurable."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Supporting inequalities in Definition 2.20",
+          "pages": "printed p. 16 / PDF p. 28",
+          "pdf_page": 28,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=28"
+        }
+      ]
+    },
+    {
+      "slug": "online-interior-segment",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem A.1, domain and existence of a subgradient selection",
+        "pages": "printed p. 291 / PDF p. 303",
+        "pdf_page": 303,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=303"
+      },
+      "notation": [
+        {
+          "term": "D",
+          "meaning": "Effective domain, where f is below positive infinity."
+        },
+        {
+          "term": "x, y",
+          "meaning": "Interior endpoints."
+        },
+        {
+          "term": "z(t)",
+          "meaning": "Segment point at parameter t."
+        },
+        {
+          "term": "g(t)",
+          "meaning": "One supporting vector at that point."
+        }
+      ],
+      "algorithm": {
+        "title": "Stay inside the domain",
+        "kind": "Interior points along a segment",
+        "steps": [
+          {
+            "title": "Fix the segment",
+            "detail": "At t zero the point is x and at one it is y.",
+            "math": "z(t)=ty+(1-t)x",
+            "fallback": "Both weights are nonnegative and sum to one."
+          },
+          {
+            "title": "Use convexity of the interior",
+            "detail": "Convexity of the real epigraph gives convexity of the domain.",
+            "math": "z(t)\\in\\mathrm{int}\\,D",
+            "fallback": "The ambient interior of a convex set is convex."
+          },
+          {
+            "title": "Exclude both infinities",
+            "detail": "Domain membership supplies the upper restriction. Properness supplies the lower one.",
+            "math": "-\\infty<f(z(t))<+\\infty",
+            "fallback": "Thus each height is a genuine real number."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.interior_segment"
+      ],
+      "source_theorems": [
+        {
+          "label": "Finite heights and a choice of supports",
+          "pages": "printed 291 / PDF 303",
+          "pdf_page": 303,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=303",
+          "math": "\\begin{gathered}z(t)\\in\\mathrm{int}\\,D,\\ f(z(t))\\in\\mathbb R\\\\\\exists g\\ \\forall t\\in[0,1],\\ g(t)\\in\\partial f(z(t))\\end{gathered}",
+          "fallback": "Every segment point is interior, all heights are finite and a supporting vector can be selected at each parameter.",
+          "plain": "Every segment point is interior, all heights are finite and a supporting vector can be selected at each parameter.",
+          "relationship": "Use convexity of the interior, properness and pointwise existence of subgradients.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take a proper convex extended-real function on a finite-dimensional real inner-product space. The two endpoints belong to the ambient interior of its effective domain.",
+            "assumptions": "Proper convex f and two points interior to its effective domain.",
+            "parameters": "Finite-dimensional real inner-product space.",
+            "guarantee": "Every segment point is interior, all heights are finite and a supporting vector can be selected at each parameter.",
+            "evaluation": "Verify interior membership and finite height along the closed segment and prove existence of a subgradient selection."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The proof uses choice. No vector regularity follows."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "The midpoint of a real segment",
+        "intro": "Suppose zero and one both lie in the interior of the effective domain of a real-line function.",
+        "steps": [
+          {
+            "title": "Set the parameter",
+            "detail": "Move halfway along the segment.",
+            "math": "z(1/2)=(1/2)1+(1/2)0=1/2",
+            "fallback": "The midpoint is an interior point."
+          },
+          {
+            "title": "Read the height",
+            "detail": "Neither infinite value is possible.",
+            "math": "f(1/2)\\in\\mathbb R",
+            "fallback": "The real projection is exact at this point."
+          },
+          {
+            "title": "Choose a support",
+            "detail": "An interior point of this proper convex function has a subgradient.",
+            "math": "\\partial f(1/2)\\ne\\varnothing",
+            "fallback": "The very same argument works for every other parameter."
+          }
+        ],
+        "takeaway": "The domain assumptions ensure that the later formula never subtracts two infinite heights.",
+        "boundary": "The endpoints may coincide. Then the point of contact is constant but the supporting vector can still depend on t."
+      },
+      "proof_bridge": {
+        "title": "From pointwise existence to one choice",
+        "summary": "Apply the earlier interior subgradient result at each point and choose a vector from each resulting nonempty set.",
+        "steps": [
+          {
+            "title": "Invoke the interior theorem",
+            "detail": "All spaces in this step are finite-dimensional.",
+            "math": "\\partial f(z(t))\\ne\\varnothing",
+            "fallback": "Use the original global support inequality."
+          },
+          {
+            "title": "Complete the family",
+            "detail": "Outside the interval any vector will do.",
+            "math": "t\\notin[0,1]\\Rightarrow g(t)=0",
+            "fallback": "Zero is one possible extension for the existence proof."
+          },
+          {
+            "title": "Choose all values",
+            "detail": "The family of allowed vectors is nonempty at each parameter.",
+            "math": "\\forall t\\in[0,1],\\quad g(t)\\in\\partial f(z(t))",
+            "fallback": "This gives one selection. The integral will hold for every selection."
+          }
+        ],
+        "boundary": "The result gives an unrestricted choice on the segment. The later argument establishes integrability only for its scalar projection."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Properness and supporting inequalities in Chapter 2",
+          "pages": "printed p. 16 / PDF p. 28",
+          "pdf_page": 28,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=28"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Subgradients at interior points",
+          "pages": "printed p. 17 / PDF p. 29",
+          "pdf_page": 29,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=29"
+        }
+      ]
+    },
+    {
+      "slug": "online-convex-integral",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem A.1, Fundamental Theorem of Calculus for Extended-real-valued Convex Functions",
+        "pages": "printed p. 291 / PDF p. 303",
+        "pdf_page": 303,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=303"
+      },
+      "notation": [
+        {
+          "term": "z(t)",
+          "meaning": "Point on the segment from x to y."
+        },
+        {
+          "term": "u(t)",
+          "meaning": "Real value of the height at z(t)."
+        },
+        {
+          "term": "g(t)",
+          "meaning": "Any subgradient at z(t)."
+        },
+        {
+          "term": "v(t)",
+          "meaning": "Inner product of g(t) with y minus x."
+        }
+      ],
+      "algorithm": {
+        "title": "Restrict the support to a line",
+        "kind": "The endpoint difference",
+        "steps": [
+          {
+            "title": "Parameterize the path",
+            "detail": "Travel once from x to y.",
+            "math": "z(t)=ty+(1-t)x",
+            "fallback": "The segment stays inside the domain."
+          },
+          {
+            "title": "Subtract path points",
+            "detail": "Only a scalar factor changes with the two times.",
+            "math": "z(t)-z(s)=(t-s)(y-x)",
+            "fallback": "The fixed direction is y minus x."
+          },
+          {
+            "title": "Project the support",
+            "detail": "The inner product is linear in its real second argument.",
+            "math": "v(s)=\\langle g(s),y-x\\rangle",
+            "fallback": "This is the only projection the integral needs."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.support_line",
+        "BanditRL.OnlineConvex.segment_difference"
+      ],
+      "source_theorems": [
+        {
+          "label": "Project a subgradient inequality",
+          "pages": "printed 291 / PDF 303",
+          "pdf_page": 303,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=303",
+          "math": "u(s)+v(s)(t-s)\\le u(t)",
+          "fallback": "A global supporting vector at every segment point yields the scalar support inequality along the path.",
+          "plain": "A global supporting vector at every segment point yields the scalar support inequality along the path.",
+          "relationship": "Factor the displacement and use exact conversion of all finite heights.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let f be proper and convex with extended-real values on a finite-dimensional real inner-product space. Let x and y be in the ambient interior of its effective domain. At every point on the closed segment choose any subgradient.",
+            "assumptions": "Finite real heights and a supporting vector at each segment point.",
+            "parameters": "Any real inner-product space.",
+            "guarantee": "A global supporting vector at every segment point yields the scalar support inequality along the path.",
+            "evaluation": "Prove that the scalar projection is integrable and that its integral equals the difference of the finite endpoint values."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Finiteness and supports are the inputs to this intermediate step."
+          }
+        },
+        {
+          "label": "The integral formula in A.1",
+          "pages": "printed 291 / PDF 303",
+          "pdf_page": 303,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=303",
+          "math": "\\begin{gathered}f(y)-f(x)\\\\{}=\\int_0^1\\langle g(t),y-x\\rangle\\,dt\\end{gathered}",
+          "fallback": "For any selection the scalar projection gives the derivative except on a countable set, is integrable and has integral equal to the endpoint difference.",
+          "plain": "For any selection the scalar projection gives the derivative except on a countable set, is integrable and has integral equal to the endpoint difference.",
+          "relationship": "Use the scalar integral theorem and identify the two finite endpoints.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Let f be proper and convex with extended-real values on a finite-dimensional real inner-product space. Let x and y be in the ambient interior of its effective domain. At every point on the closed segment choose any subgradient.",
+            "assumptions": "Proper convex f, both endpoints interior to its domain and any subgradient selection along the segment.",
+            "parameters": "Finite-dimensional real inner-product space, including coincident endpoints.",
+            "guarantee": "For any selection the scalar projection gives the derivative except on a countable set, is integrable and has integral equal to the endpoint difference.",
+            "evaluation": "Prove that the scalar projection is integrable and that its integral equals the difference of the finite endpoint values."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The result states both the real difference and its extended-real form. Only the projection is integrated."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two choices at the same corner",
+        "intro": "On the real line take the absolute value and move from minus one to one. The corner occurs halfway along the path.",
+        "steps": [
+          {
+            "title": "Restrict the function",
+            "detail": "The direction has length two.",
+            "math": "u(t)=|2t-1|",
+            "fallback": "Both endpoint heights are one."
+          },
+          {
+            "title": "Read the slopes",
+            "detail": "At the corner every number between minus two and two can be a supporting slope.",
+            "math": "\\begin{gathered}v(t)=-2\\quad(t<1/2)\\\\v(t)=2\\quad(t>1/2)\\end{gathered}",
+            "fallback": "The vector choice at zero may vary."
+          },
+          {
+            "title": "Integrate",
+            "detail": "The negative and positive contributions cancel.",
+            "math": "\\int_0^1v(t)\\,dt=-1+1=0",
+            "fallback": "Either choice at the corner gives the same change in height."
+          }
+        ],
+        "takeaway": "The scalar integral is fixed by the endpoint heights even when the subgradients are not unique.",
+        "boundary": "If the endpoints coincide then the direction is zero. The projection vanishes identically, regardless of the chosen support."
+      },
+      "proof_bridge": {
+        "title": "Use the scalar theorem",
+        "summary": "Finiteness on the segment justifies the real version of the support inequality. The final equality can also be read in the extended reals.",
+        "steps": [
+          {
+            "title": "Apply support at time s",
+            "detail": "Test the global support at the point reached at t.",
+            "math": "u(s)+v(s)(t-s)\\le u(t)",
+            "fallback": "The functions satisfy the hypotheses of the scalar argument."
+          },
+          {
+            "title": "Read the derivative",
+            "detail": "Outside a countable set the projected slope is the ordinary derivative.",
+            "math": "u'(t)=v(t)\\quad(t\\notin N)",
+            "fallback": "The countable set may include the endpoints."
+          },
+          {
+            "title": "Recover the heights",
+            "detail": "Use the two endpoint identities.",
+            "math": "f(y)-f(x)=\\int_0^1 v(t)\\,dt",
+            "fallback": "The scalar integrability follows from the support inequalities."
+          }
+        ],
+        "boundary": "The source attributes the result to Hiriart-Urruty and Lemaréchal (2004). The library argument implements the countable exception observation for finite-dimensional real inner-product spaces."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Definition 2.20, subgradients of a proper function",
+          "pages": "printed p. 16 / PDF p. 28",
+          "pdf_page": 28,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=28"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Interior existence of subgradients",
+          "pages": "printed p. 17 / PDF p. 29",
+          "pdf_page": 29,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=29"
+        }
+      ]
+    },
+    {
+      "slug": "online-hausdorff",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Definition A.2 and the Euclidean example",
+        "pages": "printed p. 291 / PDF p. 303",
+        "pdf_page": 303,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=303"
+      },
+      "notation": [
+        {
+          "term": "X",
+          "meaning": "Topological space."
+        },
+        {
+          "term": "x, y",
+          "meaning": "Distinct points."
+        },
+        {
+          "term": "U, V",
+          "meaning": "Disjoint open neighborhoods."
+        }
+      ],
+      "algorithm": {
+        "title": "Read the quantifiers",
+        "kind": "Hausdorff separation",
+        "steps": [
+          {
+            "title": "Choose the points first",
+            "detail": "The choice of neighborhoods may depend on the points.",
+            "math": "x,y\\in X,\\quad x\\ne y",
+            "fallback": "The property must hold for every such pair."
+          },
+          {
+            "title": "Find two open sets",
+            "detail": "Require the specified memberships.",
+            "math": "x\\in U,\\qquad y\\in V",
+            "fallback": "Each point has its own neighborhood."
+          },
+          {
+            "title": "Check disjointness",
+            "detail": "There is no point common to the two sets.",
+            "math": "U\\cap V=\\varnothing",
+            "fallback": "Different open sets alone would be insufficient."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.separation_open",
+        "BanditRL.OnlineConvex.euclidean_open"
+      ],
+      "source_theorems": [
+        {
+          "label": "The open-set characterization",
+          "pages": "printed 291 / PDF 303",
+          "pdf_page": 303,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=303",
+          "math": "\\begin{gathered}X\\text{ Hausdorff}\\iff\\forall x\\ne y,\\\\\\exists U,V\\text{ open},\\ x\\in U,\\ y\\in V,\\\\ U\\cap V=\\varnothing\\end{gathered}",
+          "fallback": "A space is Hausdorff exactly when each distinct pair lies in disjoint open sets.",
+          "plain": "A space is Hausdorff exactly when each distinct pair lies in disjoint open sets.",
+          "relationship": "Keep the open witnesses and translate disjointness in either direction.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Start with an arbitrary topological space X. The separation property quantifies over distinct pairs. For the Euclidean example use real coordinates indexed by a finite set of size d.",
+            "assumptions": "A topological space X.",
+            "parameters": "All topological spaces.",
+            "guarantee": "A space is Hausdorff exactly when each distinct pair lies in disjoint open sets.",
+            "evaluation": "Match the open-set definition to T2Space in both directions and obtain the same witnesses for Euclidean points."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This uses the standard T2Space class."
+          }
+        },
+        {
+          "label": "The Euclidean instance",
+          "pages": "printed 291 / PDF 303",
+          "pdf_page": 303,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=303",
+          "math": "\\mathbb R^d\\text{ is Hausdorff}",
+          "fallback": "For every pair of distinct Euclidean points there are disjoint open sets containing the respective points.",
+          "plain": "For every pair of distinct Euclidean points there are disjoint open sets containing the respective points.",
+          "relationship": "Apply the characterization to the Euclidean T2Space instance.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Start with an arbitrary topological space X. The separation property quantifies over distinct pairs. For the Euclidean example use real coordinates indexed by a finite set of size d.",
+            "assumptions": "Distinct points in real Euclidean space.",
+            "parameters": "All natural dimensions d.",
+            "guarantee": "For every pair of distinct Euclidean points there are disjoint open sets containing the respective points.",
+            "evaluation": "Match the open-set definition to T2Space in both directions and obtain the same witnesses for Euclidean points."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The statement directly returns the open sets and includes dimension zero."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two real points",
+        "intro": "For zero and one choose open intervals of radius one third.",
+        "steps": [
+          {
+            "title": "Surround zero",
+            "detail": "Use a small interval about zero.",
+            "math": "U=(-1/3,1/3)",
+            "fallback": "Zero lies inside it."
+          },
+          {
+            "title": "Surround one",
+            "detail": "Choose an interval of the same radius.",
+            "math": "V=(2/3,4/3)",
+            "fallback": "One lies inside it."
+          },
+          {
+            "title": "Compare the inner ends",
+            "detail": "There is a positive gap.",
+            "math": "1/3<2/3\\Rightarrow U\\cap V=\\varnothing",
+            "fallback": "The two intervals are disjoint and open."
+          }
+        ],
+        "takeaway": "The example uses a metric. The definition itself only needs a topology.",
+        "boundary": "In dimension zero there are no distinct Euclidean points to separate. The universal implication still holds."
+      },
+      "proof_bridge": {
+        "title": "Use the existing separation class",
+        "summary": "The only translation needed in the abstract characterization concerns the last condition on the two sets.",
+        "steps": [
+          {
+            "title": "Start with the class",
+            "detail": "The standard separation property gives two open witnesses.",
+            "math": "\\mathrm{Disjoint}(U,V)",
+            "fallback": "All membership requirements are retained."
+          },
+          {
+            "title": "Translate the last condition",
+            "detail": "For sets this is equivalent to an empty intersection.",
+            "math": "\\mathrm{Disjoint}(U,V)\\iff U\\cap V=\\varnothing",
+            "fallback": "The equivalence works in either direction."
+          },
+          {
+            "title": "Specialize",
+            "detail": "Euclidean space carries its usual metric topology.",
+            "math": "X=\\mathbb R^d",
+            "fallback": "The existing Hausdorff instance supplies the witnesses."
+          }
+        ],
+        "boundary": "A.2 identifies a hypothesis of the following theorem. The compact minimum result needs additional assumptions."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Theorem A.3, a compact minimum in a Hausdorff space",
+          "pages": "printed p. 291 / PDF p. 303",
+          "pdf_page": 303,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=303"
+        }
+      ]
     }
   ]
 }
