@@ -568,6 +568,20 @@ class BookRegistryTests(unittest.TestCase):
                 self.assertEqual([chapter], nodes[key]["chapters"])
                 self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
 
+    def test_layered_values_has_one_owner(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ('rl-layered-values', ('observed_basis', 'special_dot', 'observed_gram', 'layer_coverage', 'amplitude_bounds', 'amplitude_step', 'layer_bounded', 'layer_singletons', 'layer_exists', 'state_lift', 'forced_state', 'layer_return', 'special_value', 'jump_value', 'special_action', 'layer_linear', 'layer_span', 'Layer', 'observedInput', 'layerFeature', 'layerStep', 'amplitude', 'layerMean', 'layerSpec', 'stateOnly', 'policySpan')),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.FixedRegression." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
     def test_sleeping_kt_and_policy_comparisons_have_distinct_owners(self):
         registry = self.registry(verified=True)
         nodes = membership_index(registry)

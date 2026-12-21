@@ -877,3 +877,4 @@ import BanditRLProof.RL.OfflinePlanning
 import BanditRLProof.RL.OfflineEvaluation
 import BanditRLProof.RL.OptimalSpan
 import BanditRLProof.RL.SignTesting
+import BanditRLProof.RL.LayeredValues

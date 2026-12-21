@@ -15902,6 +15902,332 @@
       "dependencies": [
         "BanditRLProof.FixedRegression.sign_cost"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.observed_basis",
+      "title": "Identify each coordinate",
+      "chapter": "rl-layered-values",
+      "featured": false,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "An observed pair activates exactly one coordinate.",
+      "math": "\\phi(i,a)_j=\\mathbf 1_{j=(a,i)}",
+      "intuition": "Read the ordinary branch of the feature definition.",
+      "why": "Every ordinary state and action supplies a distinct coordinate. The initial state never appears as an input. Its feature combines the jump coordinates, amplifying a small change in the final mean.",
+      "position": "Identify each coordinate",
+      "proof_idea": "Read the ordinary branch of the feature definition.",
+      "lean_notes": "The coordinate order is action then ordinary index.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.observedInput",
+        "BanditRLProof.FixedRegression.layerFeature"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.special_dot",
+      "title": "Read the aggregate prediction",
+      "chapter": "rl-layered-values",
+      "featured": false,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Only the jump coordinates contribute at the aggregate.",
+      "math": "w^\\top\\phi(g,a)=\\sum_i w_{1,i}/\\sqrt m",
+      "intuition": "Split the sum by action.",
+      "why": "Every ordinary state and action supplies a distinct coordinate. The initial state never appears as an input. Its feature combines the jump coordinates, amplifying a small change in the final mean.",
+      "position": "Read the aggregate prediction",
+      "proof_idea": "Split the sum by action.",
+      "lean_notes": "Both current actions give the same prediction.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.layerFeature"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.observed_gram",
+      "title": "Sum the outer products",
+      "chapter": "rl-layered-values",
+      "featured": false,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The observed vectors form an orthonormal basis.",
+      "math": "\\sum_j e_je_j^\\top=I",
+      "intuition": "Each diagonal entry receives one unit and all off-diagonal entries vanish.",
+      "why": "Every ordinary state and action supplies a distinct coordinate. The initial state never appears as an input. Its feature combines the jump coordinates, amplifying a small change in the final mean.",
+      "position": "Sum the outer products",
+      "proof_idea": "Each diagonal entry receives one unit and all off-diagonal entries vanish.",
+      "lean_notes": "This sum has no probability weights yet.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.observed_basis"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.layer_coverage",
+      "title": "Check the coverage assumption",
+      "chapter": "rl-layered-values",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "closest-source",
+      "plain": "Uniform ordinary inputs give isotropy and every feature has unit norm.",
+      "math": "\\mathbb E[\\phi\\phi^\\top]=I/(2m)",
+      "intuition": "Normalize the identity sum and check the special vector separately.",
+      "why": "Every ordinary state and action supplies a distinct coordinate. The initial state never appears as an input. Its feature combines the jump coordinates, amplifying a small change in the final mean.",
+      "position": "Check the coverage assumption",
+      "proof_idea": "Normalize the identity sum and check the special vector separately.",
+      "lean_notes": "No aggregate inputs are sampled. This is the population matrix.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.observed_gram",
+        "BanditRLProof.FixedRegression.special_dot"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.amplitude_bounds",
+      "title": "Bound aggregate values",
+      "chapter": "rl-layered-values",
+      "featured": false,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "All aggregate values stay in the unit interval.",
+      "math": "0\\le\\alpha_h\\le1",
+      "intuition": "The initial amplification dominates all later powers.",
+      "why": "Every ordinary state and action supplies a distinct coordinate. The initial state never appears as an input. Its feature combines the jump coordinates, amplifying a small change in the final mean.",
+      "position": "Bound aggregate values",
+      "proof_idea": "The initial amplification dominates all later powers.",
+      "lean_notes": "At index H the auxiliary expression is t.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.amplitude"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.amplitude_step",
+      "title": "Take out one factor",
+      "chapter": "rl-layered-values",
+      "featured": false,
+      "teaching_order": 6,
+      "source_match": "consumer",
+      "plain": "Earlier values gain a square root of m.",
+      "math": "\\alpha_h=\\sqrt m\\,\\alpha_{h+1}",
+      "intuition": "Split one power from the remaining horizon.",
+      "why": "Every ordinary state and action supplies a distinct coordinate. The initial state never appears as an input. Its feature combines the jump coordinates, amplifying a small change in the final mean.",
+      "position": "Take out one factor",
+      "proof_idea": "Split one power from the remaining horizon.",
+      "lean_notes": "The last step uses the scalar t.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.amplitude"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.layer_bounded",
+      "title": "Check the rewards",
+      "chapter": "rl-layered-values",
+      "featured": false,
+      "teaching_order": 7,
+      "source_match": "consumer",
+      "plain": "Each expected reward lies in the unit interval.",
+      "math": "0\\le r_h\\le1",
+      "intuition": "Use monotonicity for the difference of adjacent aggregate values.",
+      "why": "Every ordinary state and action supplies a distinct coordinate. The initial state never appears as an input. Its feature combines the jump coordinates, amplifying a small change in the final mean.",
+      "position": "Check the rewards",
+      "proof_idea": "Use monotonicity for the difference of adjacent aggregate values.",
+      "lean_notes": "The observed sign itself can be negative.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.amplitude_bounds",
+        "BanditRLProof.FixedRegression.amplitude_step",
+        "BanditRLProof.FixedRegression.layerMean"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.layer_singletons",
+      "title": "Measure individual states",
+      "chapter": "rl-layered-values",
+      "featured": false,
+      "teaching_order": 8,
+      "source_match": "consumer",
+      "plain": "Every state singleton is measurable.",
+      "math": "\\{s\\}\\in\\mathcal S",
+      "intuition": "Check the two preimages in the finite disjoint union.",
+      "why": "Every ordinary state and action supplies a distinct coordinate. The initial state never appears as an input. Its feature combines the jump coordinates, amplifying a small change in the final mean.",
+      "position": "Measure individual states",
+      "proof_idea": "Check the two preimages in the finite disjoint union.",
+      "lean_notes": "This permits deterministic transitions.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.Layer"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.layer_exists",
+      "title": "Build the mean model",
+      "chapter": "rl-layered-values",
+      "featured": true,
+      "teaching_order": 9,
+      "source_match": "consumer",
+      "plain": "A model realizes the specified transitions and expected rewards.",
+      "math": "P_h(z)=\\delta_{F(z)}",
+      "intuition": "Use deterministic kernels and the pointwise reward bounds.",
+      "why": "Every ordinary state and action supplies a distinct coordinate. The initial state never appears as an input. Its feature combines the jump coordinates, amplifying a small change in the final mean.",
+      "position": "Build the mean model",
+      "proof_idea": "Use deterministic kernels and the pointwise reward bounds.",
+      "lean_notes": "Each calendar date reuses the same labels.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.layer_bounded",
+        "BanditRLProof.FixedRegression.layer_singletons",
+        "BanditRLProof.FixedRegression.layerSpec",
+        "BanditRLProof.FixedRegression.layerStep"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.state_lift",
+      "title": "Allow randomized action choices",
+      "chapter": "rl-layered-values",
+      "featured": false,
+      "teaching_order": 10,
+      "source_match": "consumer",
+      "plain": "Every sequence of state kernels defines a history-independent rule.",
+      "math": "\\pi_k(p,s)=K_k(s)",
+      "intuition": "Precompose each kernel with state projection.",
+      "why": "Every ordinary state and action supplies a distinct coordinate. The initial state never appears as an input. Its feature combines the jump coordinates, amplifying a small change in the final mean.",
+      "position": "Allow randomized action choices",
+      "proof_idea": "Precompose each kernel with state projection.",
+      "lean_notes": "This index counts remaining decisions after the current action.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.stateOnly"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.forced_state",
+      "title": "Eliminate dependence on the prefix",
+      "chapter": "rl-layered-values",
+      "featured": false,
+      "teaching_order": 11,
+      "source_match": "consumer",
+      "plain": "The forced return is unchanged by previous history.",
+      "math": "Q^\\pi(p,z)=Q^\\pi(q,z)",
+      "intuition": "Induct on the remaining decisions using equality of the action laws.",
+      "why": "Every ordinary state and action supplies a distinct coordinate. The initial state never appears as an input. Its feature combines the jump coordinates, amplifying a small change in the final mean.",
+      "position": "Eliminate dependence on the prefix",
+      "proof_idea": "Induct on the remaining decisions using equality of the action laws.",
+      "lean_notes": "The action rule can vary by date.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.stateOnly",
+        "BanditRLProof.StageControl.runQ"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.layer_return",
+      "title": "Evaluate the deterministic successor",
+      "chapter": "rl-layered-values",
+      "featured": false,
+      "teaching_order": 12,
+      "source_match": "consumer",
+      "plain": "One Bellman step uses the reward mean and one next value.",
+      "math": "Q_h=r_h+V_{h+1}(F(z))",
+      "intuition": "Integrate over a point mass after converting the date to remaining steps.",
+      "why": "Every ordinary state and action supplies a distinct coordinate. The initial state never appears as an input. Its feature combines the jump coordinates, amplifying a small change in the final mean.",
+      "position": "Evaluate the deterministic successor",
+      "proof_idea": "Integrate over a point mass after converting the date to remaining steps.",
+      "lean_notes": "The next history includes the current input.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.layerSpec",
+        "BanditRLProof.FixedRegression.layer_singletons",
+        "BanditRLProof.StageControl.runQ_step"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.special_value",
+      "title": "Telescope the aggregate chain",
+      "chapter": "rl-layered-values",
+      "featured": true,
+      "teaching_order": 13,
+      "source_match": "consumer",
+      "plain": "At any decision the aggregate value equals its prescribed amplitude.",
+      "math": "V_h^\\pi(g)=\\alpha_h\\quad(h<H)",
+      "intuition": "Both actions preserve the aggregate. The reward increment cancels the next value.",
+      "why": "Every ordinary state and action supplies a distinct coordinate. The initial state never appears as an input. Its feature combines the jump coordinates, amplifying a small change in the final mean.",
+      "position": "Telescope the aggregate chain",
+      "proof_idea": "Both actions preserve the aggregate. The reward increment cancels the next value.",
+      "lean_notes": "The terminal value is zero. No history restriction is needed.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.layer_return",
+        "BanditRLProof.FixedRegression.layerMean"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.jump_value",
+      "title": "Identify each jump value",
+      "chapter": "rl-layered-values",
+      "featured": true,
+      "teaching_order": 14,
+      "source_match": "consumer",
+      "plain": "Each ordinary jump coordinate is the same.",
+      "math": "Q_h^\\pi(i,1)=\\alpha_{h+1}",
+      "intuition": "A jump reaches the aggregate with zero earlier reward. The final reward has mean t.",
+      "why": "Every ordinary state and action supplies a distinct coordinate. The initial state never appears as an input. Its feature combines the jump coordinates, amplifying a small change in the final mean.",
+      "position": "Identify each jump value",
+      "proof_idea": "A jump reaches the aggregate with zero earlier reward. The final reward has mean t.",
+      "lean_notes": "The last equality uses the formula evaluated at index H.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.layer_return",
+        "BanditRLProof.FixedRegression.special_value"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.special_action",
+      "title": "Ignore the first action at the aggregate",
+      "chapter": "rl-layered-values",
+      "featured": false,
+      "teaching_order": 15,
+      "source_match": "consumer",
+      "plain": "Both actions give the same aggregate return.",
+      "math": "Q_h^\\pi(g,a)=\\alpha_h",
+      "intuition": "Apply the deterministic step and the value at the next date.",
+      "why": "Every ordinary state and action supplies a distinct coordinate. The initial state never appears as an input. Its feature combines the jump coordinates, amplifying a small change in the final mean.",
+      "position": "Ignore the first action at the aggregate",
+      "proof_idea": "Apply the deterministic step and the value at the next date.",
+      "lean_notes": "This remains true with history dependence.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.layer_return",
+        "BanditRLProof.FixedRegression.special_value"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.layer_linear",
+      "title": "Construct the coefficient vector",
+      "chapter": "rl-layered-values",
+      "featured": true,
+      "teaching_order": 16,
+      "source_match": "closest-source",
+      "plain": "Every stochastic Markov policy has a single vector at each date representing all forced pairs.",
+      "math": "Q_h^\\pi(z)=w_{\\pi,h}^\\top\\phi(z)",
+      "intuition": "Use the ordinary values as coordinates and the normalized jump sum at the aggregate.",
+      "why": "Every ordinary state and action supplies a distinct coordinate. The initial state never appears as an input. Its feature combines the jump coordinates, amplifying a small change in the final mean.",
+      "position": "Construct the coefficient vector",
+      "proof_idea": "Use the ordinary values as coordinates and the normalized jump sum at the aggregate.",
+      "lean_notes": "The vector is shared over prefixes.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.forced_state",
+        "BanditRLProof.FixedRegression.special_action",
+        "BanditRLProof.FixedRegression.jump_value",
+        "BanditRLProof.FixedRegression.special_dot",
+        "BanditRLProof.FixedRegression.observed_basis",
+        "BanditRLProof.FixedRegression.amplitude_step"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.layer_span",
+      "title": "Read the starting value",
+      "chapter": "rl-layered-values",
+      "featured": true,
+      "teaching_order": 17,
+      "source_match": "closest-source",
+      "plain": "The model realizes all state policies and its initial value agrees across all policies.",
+      "math": "V_0^\\pi(g)=t(\\sqrt m)^H",
+      "intuition": "Combine the representation with the aggregate calculation at date zero.",
+      "why": "Every ordinary state and action supplies a distinct coordinate. The initial state never appears as an input. Its feature combines the jump coordinates, amplifying a small change in the final mean.",
+      "position": "Read the starting value",
+      "proof_idea": "Combine the representation with the aggregate calculation at date zero.",
+      "lean_notes": "The initial value also covers rules depending on previous history.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.layer_linear",
+        "BanditRLProof.FixedRegression.special_value",
+        "BanditRLProof.FixedRegression.policySpan"
+      ]
     }
   ]
 }

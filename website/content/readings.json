@@ -25147,6 +25147,285 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=61"
         }
       ]
+    },
+    {
+      "slug": "rl-layered-values",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Assumptions 3.11 and 3.12, the layered construction and Lemma 3.14",
+        "pages": "printed p. 49 / PDF p. 61",
+        "pdf_page": 61,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=61"
+      },
+      "notation": [
+        {
+          "term": "m",
+          "meaning": "Ordinary states per layer. There are 2m coordinates."
+        },
+        {
+          "term": "g",
+          "meaning": "Aggregate state and initial state."
+        },
+        {
+          "term": "t",
+          "meaning": "Mean of a random sign in the final ordinary layer."
+        },
+        {
+          "term": "α",
+          "meaning": "Value of the aggregate state at the indicated date."
+        }
+      ],
+      "algorithm": {
+        "title": "Read the construction by state type",
+        "kind": "Values in the layered model",
+        "steps": [
+          {
+            "title": "Index the coordinates",
+            "detail": "Each ordinary pair contributes one distinct unit vector.",
+            "math": "\\phi(i,a)=e_{(a,i)}",
+            "fallback": "Both actions occur for each ordinary state."
+          },
+          {
+            "title": "Combine jump coordinates",
+            "detail": "At the aggregate state both actions have the same feature.",
+            "math": "\\phi(g,a)=m^{-1/2}\\sum_i e_{(1,i)}",
+            "fallback": "The vector is normalized."
+          },
+          {
+            "title": "Set the reward increments",
+            "detail": "Successive aggregate values determine the reward before the last decision.",
+            "math": "r_h(g,a)=\\alpha_h-\\alpha_{h+1}",
+            "fallback": "At the final decision pay the remaining aggregate value."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.FixedRegression.layer_coverage",
+        "BanditRLProof.FixedRegression.layer_exists",
+        "BanditRLProof.FixedRegression.special_value",
+        "BanditRLProof.FixedRegression.jump_value",
+        "BanditRLProof.FixedRegression.layer_linear",
+        "BanditRLProof.FixedRegression.layer_span"
+      ],
+      "source_theorems": [
+        {
+          "label": "Check the coverage assumption",
+          "pages": "printed 49 / PDF 61",
+          "pdf_page": 61,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=61",
+          "math": "\\mathbb E[\\phi\\phi^\\top]=I/(2m)",
+          "fallback": "Uniform ordinary inputs give isotropy and every feature has unit norm.",
+          "plain": "Uniform ordinary inputs give isotropy and every feature has unit norm.",
+          "relationship": "Normalize the identity sum and check the special vector separately.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "There are m ordinary states and one aggregate state at every date. True jumps to the aggregate and false preserves the state label. The action values use expected rewards, including the mean of a last-layer sign. Ordinary input pairs are uniform in the population.",
+            "assumptions": "Positive m.",
+            "parameters": "Dimension twice m.",
+            "guarantee": "Uniform ordinary inputs give isotropy and every feature has unit norm.",
+            "evaluation": "Population coverage and policy values in the layered model."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No aggregate inputs are sampled. This is the population matrix."
+          }
+        },
+        {
+          "label": "Build the mean model",
+          "pages": "printed 47 / PDF 59",
+          "pdf_page": 59,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=59",
+          "math": "P_h(z)=\\delta_{F(z)}",
+          "fallback": "A model realizes the specified transitions and expected rewards.",
+          "plain": "A model realizes the specified transitions and expected rewards.",
+          "relationship": "Use deterministic kernels and the pointwise reward bounds.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "There are m ordinary states and one aggregate state at every date. True jumps to the aggregate and false preserves the state label. The action values use expected rewards, including the mean of a last-layer sign. Ordinary input pairs are uniform in the population.",
+            "assumptions": "Positive m and horizon with an admissible signal.",
+            "parameters": "All means in the specified range.",
+            "guarantee": "A model realizes the specified transitions and expected rewards.",
+            "evaluation": "Population coverage and policy values in the layered model."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "Each calendar date reuses the same labels."
+          }
+        },
+        {
+          "label": "Telescope the aggregate chain",
+          "pages": "printed 49 / PDF 61",
+          "pdf_page": 61,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=61",
+          "math": "V_h^\\pi(g)=\\alpha_h\\quad(h<H)",
+          "fallback": "At any decision the aggregate value equals its prescribed amplitude.",
+          "plain": "At any decision the aggregate value equals its prescribed amplitude.",
+          "relationship": "Both actions preserve the aggregate. The reward increment cancels the next value.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "There are m ordinary states and one aggregate state at every date. True jumps to the aggregate and false preserves the state label. The action values use expected rewards, including the mean of a last-layer sign. Ordinary input pairs are uniform in the population.",
+            "assumptions": "Any policy in the layered model.",
+            "parameters": "Through the terminal date.",
+            "guarantee": "At any decision the aggregate value equals its prescribed amplitude.",
+            "evaluation": "Population coverage and policy values in the layered model."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The terminal value is zero. No history restriction is needed."
+          }
+        },
+        {
+          "label": "Identify each jump value",
+          "pages": "printed 49 / PDF 61",
+          "pdf_page": 61,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=61",
+          "math": "Q_h^\\pi(i,1)=\\alpha_{h+1}",
+          "fallback": "Each ordinary jump coordinate is the same.",
+          "plain": "Each ordinary jump coordinate is the same.",
+          "relationship": "A jump reaches the aggregate with zero earlier reward. The final reward has mean t.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "There are m ordinary states and one aggregate state at every date. True jumps to the aggregate and false preserves the state label. The action values use expected rewards, including the mean of a last-layer sign. Ordinary input pairs are uniform in the population.",
+            "assumptions": "Specified layered dynamics.",
+            "parameters": "Every ordinary index.",
+            "guarantee": "Each ordinary jump coordinate is the same.",
+            "evaluation": "Population coverage and policy values in the layered model."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The last equality uses the formula evaluated at index H."
+          }
+        },
+        {
+          "label": "Construct the coefficient vector",
+          "pages": "printed 49 / PDF 61",
+          "pdf_page": 61,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=61",
+          "math": "Q_h^\\pi(z)=w_{\\pi,h}^\\top\\phi(z)",
+          "fallback": "Every stochastic Markov policy has a single vector at each date representing all forced pairs.",
+          "plain": "Every stochastic Markov policy has a single vector at each date representing all forced pairs.",
+          "relationship": "Use the ordinary values as coordinates and the normalized jump sum at the aggregate.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "There are m ordinary states and one aggregate state at every date. True jumps to the aggregate and false preserves the state label. The action values use expected rewards, including the mean of a last-layer sign. Ordinary input pairs are uniform in the population.",
+            "assumptions": "Positive m and specified layered dynamics.",
+            "parameters": "All stochastic state rules.",
+            "guarantee": "Every stochastic Markov policy has a single vector at each date representing all forced pairs.",
+            "evaluation": "Population coverage and policy values in the layered model."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The vector is shared over prefixes."
+          }
+        },
+        {
+          "label": "Read the starting value",
+          "pages": "printed 49 / PDF 61",
+          "pdf_page": 61,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=61",
+          "math": "V_0^\\pi(g)=t(\\sqrt m)^H",
+          "fallback": "The model realizes all state policies and its initial value agrees across all policies.",
+          "plain": "The model realizes all state policies and its initial value agrees across all policies.",
+          "relationship": "Combine the representation with the aggregate calculation at date zero.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "There are m ordinary states and one aggregate state at every date. True jumps to the aggregate and false preserves the state label. The action values use expected rewards, including the mean of a last-layer sign. Ordinary input pairs are uniform in the population.",
+            "assumptions": "Positive horizon and m with an admissible mean.",
+            "parameters": "Any model meeting the mean specification.",
+            "guarantee": "The model realizes all state policies and its initial value agrees across all policies.",
+            "evaluation": "Population coverage and policy values in the layered model."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The initial value also covers rules depending on previous history."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Eight dates and eight coordinates",
+        "intro": "Take four ordinary states and two actions over eight decisions. Compare mean zero with a last-layer sign mean of one in 256.",
+        "steps": [
+          {
+            "title": "Inspect the input distribution",
+            "detail": "Each of the eight ordinary pairs has probability one eighth. The aggregate never occurs as an input.",
+            "math": "\\mathbb E[\\phi\\phi^\\top]=I_8/8",
+            "fallback": "All directions have equal second moment."
+          },
+          {
+            "title": "Evaluate a jump",
+            "detail": "The aggregate feature adds four jump coordinates with weight one half each.",
+            "math": "4\\times(1/2)=2",
+            "fallback": "One layer doubles a common jump value."
+          },
+          {
+            "title": "Return to the start",
+            "detail": "The last ordinary mean is multiplied by two eight times.",
+            "math": "2^8/256=1",
+            "fallback": "The other model has zero starting value."
+          }
+        ],
+        "takeaway": "A small signal in the sampled final rewards can determine a large change at an unsampled starting input.",
+        "boundary": "Isotropy is a population statement. A jump can record the aggregate as a successor even though it never appears as a sampled input."
+      },
+      "proof_bridge": {
+        "title": "One coefficient vector per date and policy",
+        "summary": "Use ordinary action values as coordinates. This leaves just the aggregate prediction to verify.",
+        "steps": [
+          {
+            "title": "Drop the prefix",
+            "detail": "Under a Markov rule the return after a forced pair is independent of previous history.",
+            "math": "w_{a,i}=Q_h^\\pi(i,a)",
+            "fallback": "The vector can depend on the policy and date."
+          },
+          {
+            "title": "Evaluate every jump",
+            "detail": "Each ordinary jump reaches the aggregate. At the final date the mean is t.",
+            "math": "w_{1,i}=t(\\sqrt m)^{H-h-1}",
+            "fallback": "Every jump coordinate agrees."
+          },
+          {
+            "title": "Sum the equal terms",
+            "detail": "Their normalized sum gives the aggregate action value for either action.",
+            "math": "m\\alpha_{h+1}/\\sqrt m=\\alpha_h",
+            "fallback": "At the last decision the algebraic factor indexed by H is t. The actual terminal continuation is zero."
+          }
+        ],
+        "boundary": "The aggregate value is common to all history-dependent rules. The full linear representation here uses Markov rules."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Assumptions 3.11 and 3.12",
+          "pages": "printed p. 46 / PDF p. 58",
+          "pdf_page": 58,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=58"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Rewards and transitions",
+          "pages": "printed p. 47 / PDF p. 59",
+          "pdf_page": 59,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=59"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Feature map and Figure 3.1",
+          "pages": "printed p. 48 / PDF p. 60",
+          "pdf_page": 60,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=60"
+        }
+      ]
     }
   ]
 }
