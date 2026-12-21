@@ -1041,3 +1041,7 @@ import BanditRLProof.OnlineSquareScale
 import BanditRLProof.OnlineSquareOptimizer
 import BanditRLProof.OnlineSquareQuotient
 import BanditRLProof.OnlineSquareWindow
+import BanditRLProof.OnlineTailShift
+import BanditRLProof.OnlineTailDenominator
+import BanditRLProof.OnlineChooseTail
+import BanditRLProof.OnlineEvenTail

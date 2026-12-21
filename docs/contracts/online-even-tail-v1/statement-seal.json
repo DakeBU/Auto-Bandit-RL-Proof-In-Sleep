@@ -1,0 +1,48 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Remark A.16, the center and the far end of an even row, printed p. 297 / PDF p. 309",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=309"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Let n be twice a positive integer m. Start the tail at k equal to m plus an integer q from zero through m. The tail includes both endpoints.",
+    "Positive real n and nonnegative q.",
+    "Positive integer m and natural q at most m.",
+    "Positive real n.",
+    "Positive integer m and n equal to twice m."
+  ],
+  "representation": [
+    "The coefficient comparison does not use a probability measure. The simplification here also prepares the final denominator in A.17.",
+    "Take n equal to twice a positive natural m, with natural q no larger than m. The original factor at q zero always exceeds one. The simplified factor has a separate threshold."
+  ],
+  "signatures": {
+    "BanditRL.OnlineBinomial.offset_denom": {
+      "header": "theorem offset_denom (n q : ℝ) (hn : 0 < n) (hq : 0 ≤ q) :\n    tailDenom (n/2+q) n = q + Real.sqrt (q^2+n+1) - 1 ∧\n    q + Real.sqrt (q^2+n+1) - 1 ≤ 2*q + Real.sqrt n",
+      "sha256": "87342daf39552c9d2a21fe39664d57435f121e0663a1f4afbabaa1d315cee201"
+    },
+    "BanditRL.OnlineBinomial.even_tail": {
+      "header": "theorem even_tail :\n  ∀ m q : ℕ, 1 ≤ m → q ≤ m →\n    let n := 2*m\n    let k := m+q\n    let D := (q:ℝ) + Real.sqrt ((q:ℝ)^2+n+1) - 1\n    0 < D ∧ D = tailDenom k n ∧\n    (n.choose k : ℝ) * ((k:ℝ)/D) ≤ chooseTail n k ∧\n    (n.choose k : ℝ) * ((k:ℝ)/(2*(q:ℝ)+Real.sqrt n)) ≤ (n.choose k : ℝ) * ((k:ℝ)/D) ∧\n    (q=m → (n.choose k : ℝ) * ((k:ℝ)/D) = chooseTail n k)",
+      "sha256": "9158cb69075923a9c73af81eb41150421890d610ae656977c6436a36f2c10391"
+    },
+    "BanditRL.OnlineBinomial.center_factor": {
+      "header": "theorem center_factor (n : ℝ) (hn : 0 < n) :\n    (n/2) / (Real.sqrt (n+1) - 1) = (Real.sqrt (n+1)+1)/2 ∧\n    1 < (Real.sqrt (n+1)+1)/2",
+      "sha256": "2d15bdb6f78d87256b2b7f696d28ee7d84bfb3046f05ee2306ea96624cd98743"
+    },
+    "BanditRL.OnlineBinomial.central_tail": {
+      "header": "theorem central_tail :\n  ∀ m : ℕ, 1 ≤ m →\n    let n := 2*m\n    let C := (n.choose m : ℝ)\n    let R := C * ((m:ℝ)/(Real.sqrt ((n:ℝ)+1)-1))\n    R ≤ chooseTail n m ∧ C * ((m:ℝ)/Real.sqrt n) ≤ R ∧\n    C * ((m:ℝ)/Real.sqrt n) = C * (Real.sqrt n/2) ∧\n    (C < C * (Real.sqrt n/2) ↔ 4 < n)",
+      "sha256": "973374993db564c86be86146a5385bf508ba18082f4efcab1c174fd627844288"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineEvenTail.lean": "542976f5c60927328aea7740742cf1639d89e82e31c60f3f0cdf1e3454471314"
+  },
+  "blind_packet_sha256": "c913a8e897526552794b1168a9998f9510129ce7d1a5e40044e5f4f31c8c023f",
+  "packet_digests": [
+    "c913a8e897526552794b1168a9998f9510129ce7d1a5e40044e5f4f31c8c023f"
+  ],
+  "reviewed_statement": "def evenTarget : Prop :=\n  ∀ m q : ℕ, 1 ≤ m → q ≤ m →\n    let n := 2*m\n    let k := m+q\n    let D := (q:ℝ) + Real.sqrt ((q:ℝ)^2+n+1) - 1\n    0 < D ∧ D = tailDenom k n ∧\n    (n.choose k : ℝ) * ((k:ℝ)/D) ≤ chooseTail n k ∧\n    (n.choose k : ℝ) * ((k:ℝ)/(2*(q:ℝ)+Real.sqrt n)) ≤ (n.choose k : ℝ) * ((k:ℝ)/D) ∧\n    (q=m → (n.choose k : ℝ) * ((k:ℝ)/D) = chooseTail n k)\n\ndef centralTarget : Prop :=\n  ∀ m : ℕ, 1 ≤ m →\n    let n := 2*m\n    let C := (n.choose m : ℝ)\n    let R := C * ((m:ℝ)/(Real.sqrt ((n:ℝ)+1)-1))\n    R ≤ chooseTail n m ∧ C * ((m:ℝ)/Real.sqrt n) ≤ R ∧\n    C * ((m:ℝ)/Real.sqrt n) = C * (Real.sqrt n/2) ∧\n    (C < C * (Real.sqrt n/2) ↔ 4 < n)",
+  "correspondence": "The displayed inequalities hold at all positive even sizes. Only the simplified strict comparison requires n greater than four."
+}

@@ -31622,6 +31622,213 @@
         "BanditRL.OnlineConvex.square_penalty",
         "BanditRL.OnlineConvex.lambert_sandwich"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineBinomial.shift_decrease",
+      "title": "The derivative and the order of the shift",
+      "chapter": "online-tail-shift",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "For each positive real n the shift is non-increasing on the real line and has the displayed derivative at every k.",
+      "math": "\\begin{gathered}\\partial_k\\phi=(2k-n)/\\sqrt R-1\\\\k\\le l\\Rightarrow\\phi(l,n)\\le\\phi(k,n)\\end{gathered}",
+      "intuition": "Complete the square to justify differentiation and to control the derivative.",
+      "why": "The binomial tail estimate uses a real correction to the index. The derivative of this shift is nonpositive. That fact lets the backward induction compare two successive denominators.",
+      "position": "The derivative and the order of the shift",
+      "proof_idea": "Complete the square to justify differentiation and to control the derivative.",
+      "lean_notes": "The lemma uses integer indices in the upper half of a row. The extension to real arguments is explicit.",
+      "dependencies": [
+        "BanditRL.OnlineBinomial.tailShift"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineBinomial.denominator_form",
+      "title": "Center the denominator",
+      "chapter": "online-tail-denominator",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "For any real k and n the denominator has the centered form.",
+      "math": "D=s+\\sqrt{s^2+n+1}-1",
+      "intuition": "Factor four out of the original radicand.",
+      "why": "The square root in A.15 solves a quadratic equation. Its positive root lets us add the current coefficient to a bound on the next tail and recover the required factor at the current index.",
+      "position": "Center the denominator",
+      "proof_idea": "Factor four out of the original radicand.",
+      "lean_notes": "The algebraic identity uses the real square root convention.",
+      "dependencies": [
+        "BanditRL.OnlineBinomial.tailDenom",
+        "BanditRL.OnlineBinomial.tailShift"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineBinomial.denominator_pos",
+      "title": "Strict positivity in the upper half",
+      "chapter": "online-tail-denominator",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The denominator is positive throughout the upper half-line.",
+      "math": "n>0,\\ k\\ge n/2\\Rightarrow D>0",
+      "intuition": "The root is larger than one and the displacement is nonnegative.",
+      "why": "The square root in A.15 solves a quadratic equation. Its positive root lets us add the current coefficient to a bound on the next tail and recover the required factor at the current index.",
+      "position": "Strict positivity in the upper half",
+      "proof_idea": "The root is larger than one and the displacement is nonnegative.",
+      "lean_notes": "No upper limit on k is needed here.",
+      "dependencies": [
+        "BanditRL.OnlineBinomial.denominator_form"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineBinomial.denominator_top",
+      "title": "Exact value at the top",
+      "chapter": "online-tail-denominator",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "At the last index the denominator equals the row parameter.",
+      "math": "D(n)=n",
+      "intuition": "Evaluate the square root of a perfect square.",
+      "why": "The square root in A.15 solves a quadratic equation. Its positive root lets us add the current coefficient to a bound on the next tail and recover the required factor at the current index.",
+      "position": "Exact value at the top",
+      "proof_idea": "Evaluate the square root of a perfect square.",
+      "lean_notes": "The identity includes n zero. Its use as a divisor requires positivity.",
+      "dependencies": [
+        "BanditRL.OnlineBinomial.denominator_form"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineBinomial.tail_step",
+      "title": "The rational comparison",
+      "chapter": "online-tail-denominator",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The denominator is positive and the two-step comparison holds on the closed upper half of the row.",
+      "math": "\\begin{gathered}D>0,\\quad 1+\\frac{n-k}{D(k+1)}\\\\{}\\ge 1+\\frac{n-k}{D+2}=\\frac{k}{D}\\end{gathered}",
+      "intuition": "Use the shift inequality and clear both positive denominators in the last identity.",
+      "why": "The square root in A.15 solves a quadratic equation. Its positive root lets us add the current coefficient to a bound on the next tail and recover the required factor at the current index.",
+      "position": "The rational comparison",
+      "proof_idea": "Use the shift inequality and clear both positive denominators in the last identity.",
+      "lean_notes": "The proof treats real k, including the right endpoint.",
+      "dependencies": [
+        "BanditRL.OnlineBinomial.denominator_form",
+        "BanditRL.OnlineBinomial.denominator_pos",
+        "BanditRL.OnlineBinomial.shift_decrease"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineBinomial.choose_split",
+      "title": "Separate the first coefficient",
+      "chapter": "online-choose-tail",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "For k at most n the inclusive sum equals its first coefficient plus the next tail.",
+      "math": "T(k)=C(k)+T(k+1)",
+      "intuition": "Insert k into the interval beginning at k plus one.",
+      "why": "One binomial coefficient gives a lower bound on the tail starting there. A.15 sharpens this estimate by adding information from the next tail. The proof starts at the last coefficient and walks toward the center.",
+      "position": "Separate the first coefficient",
+      "proof_idea": "Insert k into the interval beginning at k plus one.",
+      "lean_notes": "When k equals n the next tail is empty.",
+      "dependencies": [
+        "BanditRL.OnlineBinomial.chooseTail"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineBinomial.choose_upper_tail",
+      "title": "The coefficient bound in A.15",
+      "chapter": "online-choose-tail",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The sum of all row entries from k through n is at least the first entry times the displayed factor.",
+      "math": "\\begin{gathered}\\sum_{i=k}^n\\binom ni\\\\{}\\ge\\binom nk\\frac{k}{2k+\\phi(k,n)}\\end{gathered}",
+      "intuition": "Induct backward using the adjacent coefficient identity and the denominator recurrence.",
+      "why": "One binomial coefficient gives a lower bound on the tail starting there. A.15 sharpens this estimate by adding information from the next tail. The proof starts at the last coefficient and walks toward the center.",
+      "position": "The coefficient bound in A.15",
+      "proof_idea": "Induct backward using the adjacent coefficient identity and the denominator recurrence.",
+      "lean_notes": "The condition n at most twice k applies exactly to odd as well as even rows.",
+      "dependencies": [
+        "BanditRL.OnlineBinomial.choose_split",
+        "BanditRL.OnlineBinomial.tail_step",
+        "BanditRL.OnlineBinomial.denominator_top",
+        "BanditRL.OnlineBinomial.tailDenom",
+        "BanditRL.OnlineBinomial.tailShift"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineBinomial.offset_denom",
+      "title": "Shift the index",
+      "chapter": "online-even-tail",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The denominator at displacement q has the stated form and upper bound.",
+      "math": "\\begin{gathered}D(n/2+q)=q+\\sqrt{q^2+n+1}-1\\\\{}\\le 2q+\\sqrt n\\end{gathered}",
+      "intuition": "Complete the square and compare the two roots by squaring.",
+      "why": "At the last entry of an even binomial row the tail bound is exact. At the center its exact multiplier exceeds one. Replacing the denominator by a simpler expression can lose that strict improvement in the two smallest even rows.",
+      "position": "Shift the index",
+      "proof_idea": "Complete the square and compare the two roots by squaring.",
+      "lean_notes": "This auxiliary estimate holds for all nonnegative real displacements.",
+      "dependencies": [
+        "BanditRL.OnlineBinomial.denominator_form"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineBinomial.even_tail",
+      "title": "The even-row bound and its endpoint",
+      "chapter": "online-even-tail",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The original denominator is positive. The sharper lower bound is exact at the final index.",
+      "math": "\\begin{gathered}T\\ge C\\frac{k}{D}\\ge C\\frac{k}{2q+\\sqrt n}\\\\q=m\\Rightarrow T=Ck/D\\end{gathered}",
+      "intuition": "Specialize the general sum and evaluate the only term at the top.",
+      "why": "At the last entry of an even binomial row the tail bound is exact. At the center its exact multiplier exceeds one. Replacing the denominator by a simpler expression can lose that strict improvement in the two smallest even rows.",
+      "position": "The even-row bound and its endpoint",
+      "proof_idea": "Specialize the general sum and evaluate the only term at the top.",
+      "lean_notes": "The final equality is for the first bound.",
+      "dependencies": [
+        "BanditRL.OnlineBinomial.choose_upper_tail",
+        "BanditRL.OnlineBinomial.denominator_pos",
+        "BanditRL.OnlineBinomial.denominator_top",
+        "BanditRL.OnlineBinomial.offset_denom"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineBinomial.center_factor",
+      "title": "The exact central multiplier",
+      "chapter": "online-even-tail",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The central multiplier strictly exceeds one for every positive real n.",
+      "math": "\\frac{n/2}{\\sqrt{n+1}-1}=\\frac{\\sqrt{n+1}+1}{2}>1",
+      "intuition": "Multiply out using the square of the root.",
+      "why": "At the last entry of an even binomial row the tail bound is exact. At the center its exact multiplier exceeds one. Replacing the denominator by a simpler expression can lose that strict improvement in the two smallest even rows.",
+      "position": "The exact central multiplier",
+      "proof_idea": "Multiply out using the square of the root.",
+      "lean_notes": "No rounding of the radical is needed.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineBinomial.central_tail",
+      "title": "When the simpler estimate improves",
+      "chapter": "online-even-tail",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "closest-source",
+      "plain": "At q zero both central estimates hold. The last strictly improves on the first term exactly when the row size exceeds four.",
+      "math": "\\begin{gathered}T\\ge C\\frac{m}{\\sqrt{n+1}-1}\\ge C\\frac{\\sqrt n}{2}\\\\C<C\\frac{\\sqrt n}{2}\\iff n>4\\end{gathered}",
+      "intuition": "Specialize at zero and compare the square root with two.",
+      "why": "At the last entry of an even binomial row the tail bound is exact. At the center its exact multiplier exceeds one. Replacing the denominator by a simpler expression can lose that strict improvement in the two smallest even rows.",
+      "position": "When the simpler estimate improves",
+      "proof_idea": "Specialize at zero and compare the square root with two.",
+      "lean_notes": "The equality at four and failure of strict improvement at two qualify the wording in A.16.",
+      "dependencies": [
+        "BanditRL.OnlineBinomial.even_tail",
+        "BanditRL.OnlineBinomial.center_factor"
+      ]
     }
   ]
 }

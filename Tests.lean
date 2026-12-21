@@ -428,3 +428,7 @@ import Tests.OnlineSquareScale
 import Tests.OnlineSquareOptimizer
 import Tests.OnlineSquareQuotient
 import Tests.OnlineSquareWindow
+import Tests.OnlineTailShift
+import Tests.OnlineTailDenominator
+import Tests.OnlineChooseTail
+import Tests.OnlineEvenTail

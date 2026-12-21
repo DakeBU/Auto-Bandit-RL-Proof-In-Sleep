@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Lemma A.15, the lower bound on a sum of binomial coefficients, printed p. 296 / PDF p. 308",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=308"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Take a positive integer n and an integer k in the upper half of its binomial row. Require twice k at least n and k at most n. The sum includes the coefficients at both endpoints.",
+    "Natural indices with k at most n.",
+    "Positive integer n and integer k with n at most twice k and k at most n."
+  ],
+  "representation": [
+    "The result is a coefficient sum for both parity classes. The even specialization on the next page is used later for a probability lower bound.",
+    "The inclusive interval is a finite set of natural numbers. Each coefficient is cast to a real number before summation. The lower cutoff uses n at most twice k."
+  ],
+  "signatures": {
+    "BanditRL.OnlineBinomial.choose_split": {
+      "header": "theorem choose_split (n k : ℕ) (hk : k ≤ n) :\n    chooseTail n k = (n.choose k : ℝ) + chooseTail n (k+1)",
+      "sha256": "b1ff39ab4888ddca47fb22abc9b93c38a3d1d4e02bf23515cfa3134ae3c880d5"
+    },
+    "BanditRL.OnlineBinomial.choose_upper_tail": {
+      "header": "theorem choose_upper_tail :\n  ∀ n k : ℕ, 1 ≤ n → n ≤ 2*k → k ≤ n →\n    (n.choose k : ℝ) * ((k:ℝ) / (2*(k:ℝ) + tailShift k n)) ≤ chooseTail n k",
+      "sha256": "e4708704b9b4dbfdf9ac68cdd2bd6b8b0ad7e32ee7a5fa7c3c3aa2932eb324cc"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineChooseTail.lean": "e1934990a4da68db65a130325a2b730f5c5d2cfdc334d4a3f8fabee67aed54d6"
+  },
+  "blind_packet_sha256": "c913a8e897526552794b1168a9998f9510129ce7d1a5e40044e5f4f31c8c023f",
+  "packet_digests": [
+    "c913a8e897526552794b1168a9998f9510129ce7d1a5e40044e5f4f31c8c023f"
+  ],
+  "reviewed_statement": "def chooseTail (n k : ℕ) : ℝ := ∑ i ∈ Finset.Icc k n, (n.choose i : ℝ)\n\ndef tailTarget : Prop :=\n  ∀ n k : ℕ, 1 ≤ n → n ≤ 2*k → k ≤ n →\n    (n.choose k : ℝ) * ((k:ℝ) / (2*(k:ℝ) + tailShift k n)) ≤ chooseTail n k",
+  "correspondence": "The bound holds on the full integer domain. The inclusive sum by itself is a count."
+}

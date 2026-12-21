@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Lemma A.15 in Appendix A.3.2, printed p. 296 / PDF p. 308",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=308"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "The book uses a positive integer row n and integer indices from half the row through n. The derivative argument works for every positive real n and every real first argument k.",
+    "Positive real parameter n."
+  ],
+  "representation": [
+    "The continuous extension strengthens the integer monotonicity used in the proof. It does not assign binomial coefficients to noninteger row indices.",
+    "The shift is a real function in both arguments. The derivative varies only the first argument. A positive real row size suffices."
+  ],
+  "signatures": {
+    "BanditRL.OnlineBinomial.shift_decrease": {
+      "header": "theorem shift_decrease :\n  ∀ n : ℝ, 0 < n →\n    Antitone (fun k : ℝ => tailShift k n) ∧\n    ∀ k : ℝ, HasDerivAt (fun z => tailShift z n)\n      ((2*k-n) / Real.sqrt (4*k^2 - 4*k*n + (n+2)^2) - 1) k",
+      "sha256": "6033254995a088f227d58438e0445d796faec1bed7bf7b8a3af7bd0650db3bf3"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineTailShift.lean": "9c8580e5f32e6ee5673b01c54f2ab53ae19795d7034e0133df558ff837152927"
+  },
+  "blind_packet_sha256": "c913a8e897526552794b1168a9998f9510129ce7d1a5e40044e5f4f31c8c023f",
+  "packet_digests": [
+    "c913a8e897526552794b1168a9998f9510129ce7d1a5e40044e5f4f31c8c023f"
+  ],
+  "reviewed_statement": "def tailShift (k n : ℝ) : ℝ :=\n  (1/2) * Real.sqrt (4*k^2 - 4*k*n + (n+2)^2) - k - n/2 - 1\n\ndef shiftTarget : Prop :=\n  ∀ n : ℝ, 0 < n →\n    Antitone (fun k : ℝ => tailShift k n) ∧\n    ∀ k : ℝ, HasDerivAt (fun z => tailShift z n)\n      ((2*k-n) / Real.sqrt (4*k^2 - 4*k*n + (n+2)^2) - 1) k",
+  "correspondence": "The derivative controls a shift in the denominator. The sum of coefficients enters at the next stages."
+}

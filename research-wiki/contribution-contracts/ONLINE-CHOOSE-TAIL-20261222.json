@@ -1,0 +1,176 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-CHOOSE-TAIL-20261222",
+  "route": "online-learning/appendix-a/choose-tail",
+  "frontier_cell": "online-choose-tail",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Lemma A.15, the lower bound on a sum of binomial coefficients, printed p. 296 / PDF p. 308",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=308"
+  },
+  "target": "Prove Lemma A.15 for all allowed integer indices, including odd rows and the final singleton.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineChooseTail.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineBinomial.choose_split",
+    "BanditRL.OnlineBinomial.choose_upper_tail"
+  ],
+  "source_assumptions": [
+    "Take a positive integer n and an integer k in the upper half of its binomial row. Require twice k at least n and k at most n. The sum includes the coefficients at both endpoints.",
+    "Natural indices with k at most n.",
+    "Positive integer n and integer k with n at most twice k and k at most n."
+  ],
+  "representation": [
+    "The result is a coefficient sum for both parity classes. The even specialization on the next page is used later for a probability lower bound.",
+    "The inclusive interval is a finite set of natural numbers. Each coefficient is cast to a real number before summation. The lower cutoff uses n at most twice k."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Checked the common library for an existing shift or binomial tail recurrence, and mathlib for derivatives, order transport, adjacent coefficients and backward induction. Use the exact adjacent identity after transporting the natural subtraction to the reals."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineBinomial.tail_step",
+      "BanditRL.OnlineBinomial.denominator_top",
+      "Nat.decreasingInduction",
+      "Nat.choose_succ_right_eq",
+      "Finset.insert_Icc_succ_left_eq_Icc",
+      "Finset.sum_insert"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineBinomial.choose_split",
+      "BanditRL.OnlineBinomial.choose_upper_tail",
+      "BanditRL.OnlineBinomial.chooseTail"
+    ],
+    "known_consumers": [
+      "Tests.OnlineChooseTailCanary.odd_threshold",
+      "Tests.OnlineChooseTailCanary.singleton_tail",
+      "BanditRL.OnlineBinomial.even_tail"
+    ],
+    "planned_consumers": [
+      "Separate the role of the tail estimate from the point-mass estimate in A.17."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Use backward induction with a varying lower-half condition, so the odd threshold is preserved without rounding."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-choose-tail",
+    "blind_decoder": "Independent neutral_o reconstructed the five statements from AN31 with neutral identifiers, without the source or implementation. Each positive integer row and upper-half index yield a lower bound on the inclusive sum by its first coefficient times k over twice k plus the real shift. Packet SHA256 values c913a8e897526552794b1168a9998f9510129ce7d1a5e40044e5f4f31c8c023f",
+    "source_reviewer": "Independent dual_source inspected the typeset pp. 296–298 of Orabona v10 before comparing the statements and the blind reading. A.15 applies to both parity classes and has no normalizing power of two. The hypotheses match including the final index.",
+    "remaining_semantic_delta": "The result is a coefficient sum for both parity classes. The even specialization on the next page is used later for a probability lower bound. The inclusive interval is a finite set of natural numbers. Each coefficient is cast to a real number before summation. The lower cutoff uses n at most twice k."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "This numerical argument sharpens a tail estimate in a fixed row of binomial coefficients. It does not transfer a learning guarantee to another model.",
+    "focus_targets": [
+      "BanditRL.OnlineBinomial.choose_split",
+      "BanditRL.OnlineBinomial.choose_upper_tail"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Walk backward along a binomial row",
+    "banditrlwiki": "no-change-with-reason: the argument concerns unnormalized binomial coefficients within one numerical estimate.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The bound holds on the full integer domain. The inclusive sum by itself is a count.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineChooseTail",
+      "python -B -m unittest tools.test_book_registry",
+      "Test the first admissible index in row five and a singleton at the upper endpoint of any row."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineChooseTail.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-choose-tail:c913a8e897526552794b1168a9998f9510129ce7d1a5e40044e5f4f31c8c023f"
+      ],
+      "expected_information_gain": "Prove Lemma A.15 for all allowed integer indices, including odd rows and the final singleton.",
+      "shared_verified_context_digest": "c913a8e897526552794b1168a9998f9510129ce7d1a5e40044e5f4f31c8c023f"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Start from the split sum.",
+      "selection_reason": "Use backward induction with a varying lower-half condition, so the odd threshold is preserved without rounding."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 2,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Lemma A.15, the lower bound on a sum of binomial coefficients",
+        "Proof by backward induction",
+        "From a coefficient sum to a fair binomial probability"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineBinomial.choose_split",
+        "BanditRL.OnlineBinomial.choose_upper_tail"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}
