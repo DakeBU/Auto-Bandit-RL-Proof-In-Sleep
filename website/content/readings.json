@@ -23569,6 +23569,285 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=203"
         }
       ]
+    },
+    {
+      "slug": "rl-generative-lsvi",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 3.2, least squares value iteration with a generative model",
+        "pages": "printed p. 39 / PDF p. 51",
+        "pdf_page": 51,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=51"
+      },
+      "notation": [
+        {
+          "term": "H, d",
+          "meaning": "Horizon and feature dimension."
+        },
+        {
+          "term": "N, n",
+          "meaning": "Nominal per-date budget and realized row count after rounding."
+        },
+        {
+          "term": "η",
+          "meaning": "Allowed absolute Bellman error, ε divided by twice the horizon."
+        },
+        {
+          "term": "k",
+          "meaning": "Number of later dates already fitted."
+        }
+      ],
+      "algorithm": {
+        "title": "Build a successful suffix",
+        "kind": "Planning with fresh batches",
+        "steps": [
+          {
+            "title": "Start at terminal zero",
+            "detail": "There are no regression errors yet.",
+            "math": "\\hat w_H=0",
+            "fallback": "The first regression has deterministic targets."
+          },
+          {
+            "title": "Fix the later fits",
+            "detail": "On success at the last k dates, the fitted continuation lies in a known interval.",
+            "math": "-k\\eta\\le\\hat V\\le k(1+\\eta)",
+            "fallback": "A fresh batch does not change these values."
+          },
+          {
+            "title": "Fit the preceding date",
+            "detail": "Allow the same failure probability at each stage.",
+            "math": "\\Pr(E_{k+1})\\ge\\Pr(E_k)-\\delta/H",
+            "fallback": "Here E records success on the fitted suffix."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.FixedRegression.suffix_range",
+        "BanditRLProof.FixedRegression.conditional_stage",
+        "BanditRLProof.FixedRegression.all_stages",
+        "BanditRLProof.FixedRegression.policy_average",
+        "BanditRLProof.FixedRegression.efficient_lsvi",
+        "BanditRLProof.FixedRegression.generative_lsvi"
+      ],
+      "source_theorems": [
+        {
+          "label": "Bound unclipped predictions",
+          "pages": "printed 41 / PDF 53",
+          "pdf_page": 53,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=53",
+          "math": "-j\\eta\\le\\hat V_h\\le j(1+\\eta)",
+          "fallback": "With j decisions left, successful fits stay in this interval.",
+          "plain": "With j decisions left, successful fits stay in this interval.",
+          "relationship": "Integrate the next interval, add a bounded reward and then allow one residual.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite nonempty actions, a positive horizon and feature dimension, measurable features, rewards between zero and one, Markov transitions and linear optimal backups. A supplied design has positive weights, full rank, the support cap and leverage at most d. Sample successors independently with the rounded multiplicities.",
+            "assumptions": "A successful suffix and measurable features.",
+            "parameters": "Every state in the suffix.",
+            "guarantee": "With j decisions left, successful fits stay in this interval.",
+            "evaluation": "Expected initial loss of the greedy policy under the true transitions."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "Taking the maximum preserves both endpoints."
+          }
+        },
+        {
+          "label": "Draw a fresh batch",
+          "pages": "printed 41 / PDF 53",
+          "pdf_page": 53,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=53",
+          "math": "P(G_h\\mid\\omega)\\ge1-\\delta/H",
+          "fallback": "Each fixed successful suffix extends with high probability under the next batch law.",
+          "plain": "Each fixed successful suffix extends with high probability under the next batch law.",
+          "relationship": "Use the range of the later predictions in the fresh regression theorem.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite nonempty actions, a positive horizon and feature dimension, measurable features, rewards between zero and one, Markov transitions and linear optimal backups. A supplied design has positive weights, full rank, the support cap and leverage at most d. Sample successors independently with the rounded multiplicities.",
+            "assumptions": "A successful suffix and the fourth-power budget.",
+            "parameters": "One independent product batch.",
+            "guarantee": "Each fixed successful suffix extends with high probability under the next batch law.",
+            "evaluation": "Expected initial loss of the greedy policy under the true transitions."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The displayed probability is over the new batch with the suffix held fixed."
+          }
+        },
+        {
+          "label": "Control every residual",
+          "pages": "printed 42 / PDF 54",
+          "pdf_page": 54,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=54",
+          "math": "P(E_H)\\ge1-\\delta",
+          "fallback": "One measurable event covers all dates and all inputs.",
+          "plain": "One measurable event covers all dates and all inputs.",
+          "relationship": "Integrate the section bound at each step.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite nonempty actions, a positive horizon and feature dimension, measurable features, rewards between zero and one, Markov transitions and linear optimal backups. A supplied design has positive weights, full rank, the support cap and leverage at most d. Sample successors independently with the rounded multiplicities.",
+            "assumptions": "Independent batches and the fourth-power budget.",
+            "parameters": "Any fixed legal allocation.",
+            "guarantee": "One measurable event covers all dates and all inputs.",
+            "evaluation": "Expected initial loss of the greedy policy under the true transitions."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "Each allocation has its own event."
+          }
+        },
+        {
+          "label": "Average the policy loss",
+          "pages": "printed 40 / PDF 52",
+          "pdf_page": 52,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=52",
+          "math": "\\mathbb E_\\mu[V^*_0-V^f_0]\\le2H\\eta",
+          "fallback": "Every measurable greedy choice satisfies the expected return bound.",
+          "plain": "Every measurable greedy choice satisfies the expected return bound.",
+          "relationship": "Apply the linear residual bound pointwise and integrate.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite nonempty actions, a positive horizon and feature dimension, measurable features, rewards between zero and one, Markov transitions and linear optimal backups. A supplied design has positive weights, full rank, the support cap and leverage at most d. Sample successors independently with the rounded multiplicities.",
+            "assumptions": "All dates successful and nonnegative tolerance.",
+            "parameters": "Every measurable greedy choice.",
+            "guarantee": "Every measurable greedy choice satisfies the expected return bound.",
+            "evaluation": "Expected initial loss of the greedy policy under the true transitions."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The same statement holds for every initial law."
+          }
+        },
+        {
+          "label": "Use a smaller budget",
+          "pages": "printed 42 / PDF 54",
+          "pdf_page": 54,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=54",
+          "math": "N\\ge\\frac{32H^4d^2}{\\epsilon^2}\\log(H/\\delta)",
+          "fallback": "This sufficient per-date budget gives expected loss at most ε with probability at least one minus δ.",
+          "plain": "This sufficient per-date budget gives expected loss at most ε with probability at least one minus δ.",
+          "relationship": "Combine the simultaneous residual event, trajectory uniqueness and the two linear comparisons.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite nonempty actions, a positive horizon and feature dimension, measurable features, rewards between zero and one, Markov transitions and linear optimal backups. A supplied design has positive weights, full rank, the support cap and leverage at most d. Sample successors independently with the rounded multiplicities.",
+            "assumptions": "Valid supplied design and linear backups.",
+            "parameters": "Every allocation, fit, measurable greedy rule and initial law.",
+            "guarantee": "This sufficient per-date budget gives expected loss at most ε with probability at least one minus δ.",
+            "evaluation": "Expected initial loss of the greedy policy under the true transitions."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The actual total is at most H times the sum of N and d(d+1)/2. This is a separate strengthening."
+          }
+        },
+        {
+          "label": "Recover Theorem 3.2",
+          "pages": "printed 39 / PDF 51",
+          "pdf_page": 51,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=51",
+          "math": "N=\\lceil\\frac{cH^6d^2}{\\epsilon^2}\\log(H/\\delta)\\rceil",
+          "fallback": "The source budget gives expected policy loss at most ε with probability at least one minus δ.",
+          "plain": "The source budget gives expected policy loss at most ε with probability at least one minus δ.",
+          "relationship": "A sixth power dominates a fourth power for positive integer horizons.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Finite nonempty actions, a positive horizon and feature dimension, measurable features, rewards between zero and one, Markov transitions and linear optimal backups. A supplied design has positive weights, full rank, the support cap and leverage at most d. Sample successors independently with the rounded multiplicities.",
+            "assumptions": "Supplied design, finite nonempty actions, linear backups and independent samples.",
+            "parameters": "Accuracy and failure probability strictly between zero and one.",
+            "guarantee": "The source budget gives expected policy loss at most ε with probability at least one minus δ.",
+            "evaluation": "Expected initial loss of the greedy policy under the true transitions."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Use any c at least 32. The same event works for all measurable greedy choices at a fixed allocation."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Why avoid clipping?",
+        "intro": "Take three states with coordinates zero, one and two. There is one action, no reward and each state transitions to itself. Features are a constant and the coordinate.",
+        "steps": [
+          {
+            "title": "Check closure",
+            "detail": "The backup leaves any affine function unchanged.",
+            "math": "B(a+bx)=a+bx",
+            "fallback": "The model satisfies linear Bellman completeness."
+          },
+          {
+            "title": "Cap one linear input",
+            "detail": "Start with the coordinate itself and cap predictions at one.",
+            "math": "(0,1,2)\\longmapsto(0,1,1)",
+            "fallback": "The next backup keeps these capped values."
+          },
+          {
+            "title": "Check the third state",
+            "detail": "Matching zero and one forces intercept zero and slope one. That line takes value two at the third state.",
+            "math": "0+1\\cdot2\\ne1",
+            "fallback": "The capped backup has no linear representative."
+          }
+        ],
+        "takeaway": "A linear class can be closed under optimal backups and fail to represent the backup of a clipped input.",
+        "boundary": "This example tests closure for a proposed proof step. It makes no claim that a particular sampled fit reaches the chosen coefficient."
+      },
+      "proof_bridge": {
+        "title": "From stage errors to a policy",
+        "summary": "The same residual controls two comparisons. Each costs at most one tolerance per remaining decision.",
+        "steps": [
+          {
+            "title": "Compare to optimal values",
+            "detail": "Expectation and finite maximization preserve a uniform error bound.",
+            "math": "\\|\\hat V_0-V_0^*\\|_\\infty\\le H\\eta",
+            "fallback": "The horizon multiplies the residual once."
+          },
+          {
+            "title": "Compare to greedy returns",
+            "detail": "The chosen action attains the fitted maximum. Follow this same rule through the true transition law.",
+            "math": "\\|\\hat V_0-V_0^f\\|_\\infty\\le H\\eta",
+            "fallback": "Every measurable greedy tie resolution works."
+          },
+          {
+            "title": "Integrate the gap",
+            "detail": "Add the two bounds and average under any initial distribution.",
+            "math": "2H\\eta=\\epsilon",
+            "fallback": "A single success event covers every initial distribution."
+          }
+        ],
+        "boundary": "The source takes a sixth power of H per date. The separate fourth-power sufficient budget uses the linear residual conversion. Total sample counts include all H dates and rounding."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Algorithm 1, least squares value iteration",
+          "pages": "printed p. 39 / PDF p. 51",
+          "pdf_page": 51,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=51"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Lemma 3.3, performance from residuals",
+          "pages": "printed p. 40 / PDF p. 52",
+          "pdf_page": 52,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=52"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Theorem A.10, fixed-design least squares",
+          "pages": "printed p. 191 / PDF p. 203",
+          "pdf_page": 203,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=203"
+        }
+      ]
     }
   ]
 }

@@ -14787,6 +14787,387 @@
         "BanditRLProof.FixedRegression.measurable_update",
         "BanditRLProof.FixedRegression.accurate"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.fresh_product",
+      "title": "Integrate successful sections",
+      "chapter": "rl-generative-lsvi",
+      "featured": false,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "If every good first draw admits a successful second draw with probability at least one minus e, the joint loss of probability is at most e.",
+      "math": "P(B)\\ge P(A)-e",
+      "intuition": "Integrate the indicator lower bound over the first draw.",
+      "why": "Fit the last date first. Whenever the later fits have small errors, their values lie in a controlled interval. This makes a new independent batch enough to extend the guarantee one date earlier.",
+      "position": "Integrate successful sections",
+      "proof_idea": "Integrate the indicator lower bound over the first draw.",
+      "lean_notes": "Only good sections need the conditional bound.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.write_measurable",
+      "title": "Write a batch",
+      "chapter": "rl-generative-lsvi",
+      "featured": false,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Replacing one date by a new batch is measurable.",
+      "math": "\\omega_h\\gets Y",
+      "intuition": "Check each evaluation separately.",
+      "why": "Fit the last date first. Whenever the later fits have small errors, their values lie in a controlled interval. This makes a new independent batch enough to extend the guarantee one date earlier.",
+      "position": "Write a batch",
+      "proof_idea": "Check each evaluation separately.",
+      "lean_notes": "Unused dates retain their old entries.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.fitted_terminal",
+      "title": "Anchor the recursion",
+      "chapter": "rl-generative-lsvi",
+      "featured": false,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Terminal coefficients vanish for every array.",
+      "math": "\\hat w_H=0",
+      "intuition": "No backward steps have run at the terminal date.",
+      "why": "Fit the last date first. Whenever the later fits have small errors, their values lie in a controlled interval. This makes a new independent batch enough to extend the guarantee one date earlier.",
+      "position": "Anchor the recursion",
+      "proof_idea": "No backward steps have run at the terminal date.",
+      "lean_notes": "The seed pads unused entries only.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.fittedAt"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.fitted_at_step",
+      "title": "Read an update",
+      "chapter": "rl-generative-lsvi",
+      "featured": false,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "Each date uses its own observations and the next fitted values.",
+      "math": "\\hat w_h=F_h(\\hat w_{h+1})",
+      "intuition": "Convert the reverse iteration count to the calendar date.",
+      "why": "Fit the last date first. Whenever the later fits have small errors, their values lie in a controlled interval. This makes a new independent batch enough to extend the guarantee one date earlier.",
+      "position": "Read an update",
+      "proof_idea": "Convert the reverse iteration count to the calendar date.",
+      "lean_notes": "The last decision is at H minus one.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.fittedAt",
+        "BanditRLProof.FixedRegression.datedFit_step"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.update_future",
+      "title": "Keep later fits fixed",
+      "chapter": "rl-generative-lsvi",
+      "featured": false,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "Replacing the batch at h preserves every later coefficient through the horizon.",
+      "math": "i>h\\Rightarrow \\hat w_i^\\prime=\\hat w_i",
+      "intuition": "Work backward from terminal zero.",
+      "why": "Fit the last date first. Whenever the later fits have small errors, their values lie in a controlled interval. This makes a new independent batch enough to extend the guarantee one date earlier.",
+      "position": "Keep later fits fixed",
+      "proof_idea": "Work backward from terminal zero.",
+      "lean_notes": "This justifies fixing the continuation before drawing new successors.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.fitted_terminal",
+        "BanditRLProof.FixedRegression.fitted_at_step"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.stage_insert",
+      "title": "Extend the suffix",
+      "chapter": "rl-generative-lsvi",
+      "featured": false,
+      "teaching_order": 6,
+      "source_match": "consumer",
+      "plain": "A successful current regression extends the successful suffix.",
+      "math": "E_k\\cap G_h\\Rightarrow E_{k+1}",
+      "intuition": "Reuse the unchanged future fits and check the new residual.",
+      "why": "Fit the last date first. Whenever the later fits have small errors, their values lie in a controlled interval. This makes a new independent batch enough to extend the guarantee one date earlier.",
+      "position": "Extend the suffix",
+      "proof_idea": "Reuse the unchanged future fits and check the new residual.",
+      "lean_notes": "The new date immediately precedes the suffix.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.update_future",
+        "BanditRLProof.FixedRegression.stageSuccess"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.joint_envelope",
+      "title": "Measure a maximum",
+      "chapter": "rl-generative-lsvi",
+      "featured": false,
+      "teaching_order": 7,
+      "source_match": "consumer",
+      "plain": "The fitted envelope is jointly measurable.",
+      "math": "(w,s)\\mapsto\\max_b w^\\top\\phi(s,b)",
+      "intuition": "Take the maximum of a finite family of measurable functions.",
+      "why": "Fit the last date first. Whenever the later fits have small errors, their values lie in a controlled interval. This makes a new independent batch enough to extend the guarantee one date earlier.",
+      "position": "Measure a maximum",
+      "proof_idea": "Take the maximum of a finite family of measurable functions.",
+      "lean_notes": "The parameter is the coefficient.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.table"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.measurable_fit",
+      "title": "Measure the coefficients",
+      "chapter": "rl-generative-lsvi",
+      "featured": false,
+      "teaching_order": 8,
+      "source_match": "consumer",
+      "plain": "The coefficient at each date is measurable in the observation array.",
+      "math": "\\omega\\mapsto\\hat w_h",
+      "intuition": "Compose the next fit and the current coordinate with the measurable update.",
+      "why": "Fit the last date first. Whenever the later fits have small errors, their values lie in a controlled interval. This makes a new independent batch enough to extend the guarantee one date earlier.",
+      "position": "Measure the coefficients",
+      "proof_idea": "Compose the next fit and the current coordinate with the measurable update.",
+      "lean_notes": "This concerns the inverse recursion.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.joint_envelope",
+        "BanditRLProof.FixedRegression.measurable_update",
+        "BanditRLProof.FixedRegression.fitted_at_step",
+        "BanditRLProof.FixedRegression.fitted_terminal"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.stage_measurable",
+      "title": "Measure success",
+      "chapter": "rl-generative-lsvi",
+      "featured": false,
+      "teaching_order": 9,
+      "source_match": "consumer",
+      "plain": "The event of uniform accuracy throughout a suffix is measurable.",
+      "math": "E_k\\in\\mathcal F",
+      "intuition": "Pull back the one-stage event at every required date.",
+      "why": "Fit the last date first. Whenever the later fits have small errors, their values lie in a controlled interval. This makes a new independent batch enough to extend the guarantee one date earlier.",
+      "position": "Measure success",
+      "proof_idea": "Pull back the one-stage event at every required date.",
+      "lean_notes": "The state space may be uncountable.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.joint_envelope",
+        "BanditRLProof.FixedRegression.measurable_fit",
+        "BanditRLProof.FixedRegression.measurable_accurate",
+        "BanditRLProof.FixedRegression.closedBackups"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.suffix_residual",
+      "title": "Read the absolute error",
+      "chapter": "rl-generative-lsvi",
+      "featured": false,
+      "teaching_order": 10,
+      "source_match": "consumer",
+      "plain": "Squared success gives the required absolute residual.",
+      "math": "|\\hat Q_h-B_h|\\le\\eta",
+      "intuition": "Use the inverse update at the current date.",
+      "why": "Fit the last date first. Whenever the later fits have small errors, their values lie in a controlled interval. This makes a new independent batch enough to extend the guarantee one date earlier.",
+      "position": "Read the absolute error",
+      "proof_idea": "Use the inverse update at the current date.",
+      "lean_notes": "The backup uses the fitted continuation.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.stageSuccess",
+        "BanditRLProof.FixedRegression.fitted_at_step"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.suffix_range",
+      "title": "Bound unclipped predictions",
+      "chapter": "rl-generative-lsvi",
+      "featured": true,
+      "teaching_order": 11,
+      "source_match": "consumer",
+      "plain": "With j decisions left, successful fits stay in this interval.",
+      "math": "-j\\eta\\le\\hat V_h\\le j(1+\\eta)",
+      "intuition": "Integrate the next interval, add a bounded reward and then allow one residual.",
+      "why": "Fit the last date first. Whenever the later fits have small errors, their values lie in a controlled interval. This makes a new independent batch enough to extend the guarantee one date earlier.",
+      "position": "Bound unclipped predictions",
+      "proof_idea": "Integrate the next interval, add a bounded reward and then allow one residual.",
+      "lean_notes": "Taking the maximum preserves both endpoints.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.suffix_residual",
+        "BanditRLProof.FixedRegression.fitted_terminal"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.interval_suffix",
+      "title": "Pay for the noise scale",
+      "chapter": "rl-generative-lsvi",
+      "featured": false,
+      "teaching_order": 12,
+      "source_match": "consumer",
+      "plain": "The range has width at most twice the horizon.",
+      "math": "\\sigma=H\\quad(H\\ge2)",
+      "intuition": "Use the suffix interval and a tolerance at most one half.",
+      "why": "Fit the last date first. Whenever the later fits have small errors, their values lie in a controlled interval. This makes a new independent batch enough to extend the guarantee one date earlier.",
+      "position": "Pay for the noise scale",
+      "proof_idea": "Use the suffix interval and a tolerance at most one half.",
+      "lean_notes": "The one-date case uses scale zero.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.suffix_range"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.budget_positive",
+      "title": "Check a nonempty batch",
+      "chapter": "rl-generative-lsvi",
+      "featured": false,
+      "teaching_order": 13,
+      "source_match": "consumer",
+      "plain": "The budget condition forces a positive count.",
+      "math": "0<N",
+      "intuition": "The logarithm is positive.",
+      "why": "Fit the last date first. Whenever the later fits have small errors, their values lie in a controlled interval. This makes a new independent batch enough to extend the guarantee one date earlier.",
+      "position": "Check a nonempty batch",
+      "proof_idea": "The logarithm is positive.",
+      "lean_notes": "This includes a single decision.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.budget_radius",
+      "title": "Check the constant",
+      "chapter": "rl-generative-lsvi",
+      "featured": false,
+      "teaching_order": 14,
+      "source_match": "consumer",
+      "plain": "The one-stage squared radius is at most the chosen tolerance squared.",
+      "math": "b\\le(\\epsilon/(2H))^2",
+      "intuition": "For two or more dates use log of two as a lower bound.",
+      "why": "Fit the last date first. Whenever the later fits have small errors, their values lie in a controlled interval. This makes a new independent batch enough to extend the guarantee one date earlier.",
+      "position": "Check the constant",
+      "proof_idea": "For two or more dates use log of two as a lower bound.",
+      "lean_notes": "For a single date the noise vanishes.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.conditional_stage",
+      "title": "Draw a fresh batch",
+      "chapter": "rl-generative-lsvi",
+      "featured": true,
+      "teaching_order": 15,
+      "source_match": "consumer",
+      "plain": "Each fixed successful suffix extends with high probability under the next batch law.",
+      "math": "P(G_h\\mid\\omega)\\ge1-\\delta/H",
+      "intuition": "Use the range of the later predictions in the fresh regression theorem.",
+      "why": "Fit the last date first. Whenever the later fits have small errors, their values lie in a controlled interval. This makes a new independent batch enough to extend the guarantee one date earlier.",
+      "position": "Draw a fresh batch",
+      "proof_idea": "Use the range of the later predictions in the fresh regression theorem.",
+      "lean_notes": "The displayed probability is over the new batch with the suffix held fixed.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.interval_suffix",
+        "BanditRLProof.FixedRegression.budget_radius",
+        "BanditRLProof.FixedRegression.budget_positive",
+        "BanditRLProof.FixedRegression.fresh_fit",
+        "BanditRLProof.FixedRegression.stage_insert"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.all_stages",
+      "title": "Control every residual",
+      "chapter": "rl-generative-lsvi",
+      "featured": true,
+      "teaching_order": 16,
+      "source_match": "consumer",
+      "plain": "One measurable event covers all dates and all inputs.",
+      "math": "P(E_H)\\ge1-\\delta",
+      "intuition": "Integrate the section bound at each step.",
+      "why": "Fit the last date first. Whenever the later fits have small errors, their values lie in a controlled interval. This makes a new independent batch enough to extend the guarantee one date earlier.",
+      "position": "Control every residual",
+      "proof_idea": "Integrate the section bound at each step.",
+      "lean_notes": "Each allocation has its own event.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.fresh_product",
+        "BanditRLProof.FixedRegression.write_measurable",
+        "BanditRLProof.FixedRegression.stage_measurable",
+        "BanditRLProof.FixedRegression.conditional_stage",
+        "BanditRLProof.FixedRegression.calibration",
+        "BanditRLProof.FixedRegression.batchLaw"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.trajectory_eq",
+      "title": "Identify every valid fit",
+      "chapter": "rl-generative-lsvi",
+      "featured": false,
+      "teaching_order": 17,
+      "source_match": "consumer",
+      "plain": "Every exact minimizing run agrees with the inverse recursion through the terminal date.",
+      "math": "w_h=\\hat w_h",
+      "intuition": "Apply uniqueness backward from zero.",
+      "why": "Fit the last date first. Whenever the later fits have small errors, their values lie in a controlled interval. This makes a new independent batch enough to extend the guarantee one date earlier.",
+      "position": "Identify every valid fit",
+      "proof_idea": "Apply uniqueness backward from zero.",
+      "lean_notes": "No constraint is placed on dates after the horizon.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.inverse_run",
+        "BanditRLProof.FixedRegression.fitted_at_step",
+        "BanditRLProof.FixedRegression.fitted_terminal",
+        "BanditRLProof.FixedRegression.observations"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.policy_average",
+      "title": "Average the policy loss",
+      "chapter": "rl-generative-lsvi",
+      "featured": true,
+      "teaching_order": 18,
+      "source_match": "consumer",
+      "plain": "Every measurable greedy choice satisfies the expected return bound.",
+      "math": "\\mathbb E_\\mu[V^*_0-V^f_0]\\le2H\\eta",
+      "intuition": "Apply the linear residual bound pointwise and integrate.",
+      "why": "Fit the last date first. Whenever the later fits have small errors, their values lie in a controlled interval. This makes a new independent batch enough to extend the guarantee one date earlier.",
+      "position": "Average the policy loss",
+      "proof_idea": "Apply the linear residual bound pointwise and integrate.",
+      "lean_notes": "The same statement holds for every initial law.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.suffix_residual",
+        "BanditRLProof.StageControl.residual_bound"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.efficient_lsvi",
+      "title": "Use a smaller budget",
+      "chapter": "rl-generative-lsvi",
+      "featured": true,
+      "teaching_order": 19,
+      "source_match": "consumer",
+      "plain": "This sufficient per-date budget gives expected loss at most ε with probability at least one minus δ.",
+      "math": "N\\ge\\frac{32H^4d^2}{\\epsilon^2}\\log(H/\\delta)",
+      "intuition": "Combine the simultaneous residual event, trajectory uniqueness and the two linear comparisons.",
+      "why": "Fit the last date first. Whenever the later fits have small errors, their values lie in a controlled interval. This makes a new independent batch enough to extend the guarantee one date earlier.",
+      "position": "Use a smaller budget",
+      "proof_idea": "Combine the simultaneous residual event, trajectory uniqueness and the two linear comparisons.",
+      "lean_notes": "The actual total is at most H times the sum of N and d(d+1)/2. This is a separate strengthening.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.budget_positive",
+        "BanditRLProof.FixedRegression.calibration",
+        "BanditRLProof.FixedRegression.all_stages",
+        "BanditRLProof.FixedRegression.fitted",
+        "BanditRLProof.FixedRegression.trajectory_eq",
+        "BanditRLProof.FixedRegression.policy_average"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.generative_lsvi",
+      "title": "Recover Theorem 3.2",
+      "chapter": "rl-generative-lsvi",
+      "featured": true,
+      "teaching_order": 20,
+      "source_match": "closest-source",
+      "plain": "The source budget gives expected policy loss at most ε with probability at least one minus δ.",
+      "math": "N=\\lceil\\frac{cH^6d^2}{\\epsilon^2}\\log(H/\\delta)\\rceil",
+      "intuition": "A sixth power dominates a fourth power for positive integer horizons.",
+      "why": "Fit the last date first. Whenever the later fits have small errors, their values lie in a controlled interval. This makes a new independent batch enough to extend the guarantee one date earlier.",
+      "position": "Recover Theorem 3.2",
+      "proof_idea": "A sixth power dominates a fourth power for positive integer horizons.",
+      "lean_notes": "Use any c at least 32. The same event works for all measurable greedy choices at a fixed allocation.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.efficient_lsvi"
+      ]
     }
   ]
 }
