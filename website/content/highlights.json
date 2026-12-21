@@ -21832,6 +21832,241 @@
         "BanditRL.OnlineEntropy.KLBoundary.mirror_entropy",
         "BanditRL.OnlineEntropy.KLBoundary.normalized_weight"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.eg_mass",
+      "title": "Keep every coordinate positive",
+      "chapter": "online-entropic-leader",
+      "featured": false,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The prediction is a probability vector with strictly positive entries.",
+      "math": "p_i\\in\\Delta",
+      "intuition": "Apply the existing softmax normalization and positivity theorems.",
+      "why": "Divide the cumulative losses by the current scale before applying softmax. The exact KL gap controls the extra loss on each round. A square-root scale gives the three regret estimates in Equation (7.4) with an explicit bound on the chosen support vectors.",
+      "position": "Keep every coordinate positive",
+      "proof_idea": "Apply the existing softmax normalization and positivity theorems.",
+      "lean_notes": "Even the first prediction with empty history is covered.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.egPredict",
+        "BanditRL.OnlineEntropy.KLBoundary.softmax_mass",
+        "BanditRLProof.StochasticGradientBandit.softmaxProbability_pos"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.history_scores",
+      "title": "Recover the cumulative loss",
+      "chapter": "online-entropic-leader",
+      "featured": false,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Pairing the scaled scores with any candidate gives the negative cumulative linear loss.",
+      "math": "a_i\\theta_i=-\\sum_{k<i}g_k",
+      "intuition": "Swap the two finite sums.",
+      "why": "Divide the cumulative losses by the current scale before applying softmax. The exact KL gap controls the extra loss on each round. A square-root scale gives the three regret estimates in Equation (7.4) with an explicit bound on the chosen support vectors.",
+      "position": "Recover the cumulative loss",
+      "proof_idea": "Swap the two finite sums.",
+      "lean_notes": "The candidate need not be a distribution.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.egScores"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.scaled_gap",
+      "title": "Read off the exact penalty gap",
+      "chapter": "online-entropic-leader",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The scaled KL divergence equals the difference of the regularized cumulative objectives.",
+      "math": "F_i(u)-F_i(p_i)=a_iD(u,p_i)",
+      "intuition": "Subtract the equality at the softmax point from the identity at the comparator.",
+      "why": "Divide the cumulative losses by the current scale before applying softmax. The exact KL gap controls the extra loss on each round. A square-root scale gives the three regret estimates in Equation (7.4) with an explicit bound on the chosen support vectors.",
+      "position": "Read off the exact penalty gap",
+      "proof_idea": "Subtract the equality at the softmax point from the identity at the comparator.",
+      "lean_notes": "The comparator may lie on the boundary.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.log_gap",
+        "BanditRL.OnlineEntropy.KLBoundary.history_scores",
+        "BanditRL.OnlineEntropy.KLBoundary.closed_comparator",
+        "BanditRL.OnlineEntropy.KLBoundary.eg_mass"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.entropy_range",
+      "title": "Center negative entropy",
+      "chapter": "online-entropic-leader",
+      "featured": false,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "Negative entropy plus log dimension is nonnegative and at most log dimension.",
+      "math": "-\\log d\\le H(u)\\le0",
+      "intuition": "Use the zero-score optimum and the coordinate upper bound of one.",
+      "why": "Divide the cumulative losses by the current scale before applying softmax. The exact KL gap controls the extra loss on each round. A square-root scale gives the three regret estimates in Equation (7.4) with an explicit bound on the chosen support vectors.",
+      "position": "Center negative entropy",
+      "proof_idea": "Use the zero-score optimum and the coordinate upper bound of one.",
+      "lean_notes": "The endpoints include point masses.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.log_gap",
+        "BanditRL.OnlineEntropy.KLBoundary.closed_comparator",
+        "BanditRL.OnlineEntropy.KLBoundary.entropy"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.entropy_cost",
+      "title": "Pay for a linear gain",
+      "chapter": "online-entropic-leader",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "The inner product gain less the scaled divergence is at most this charge.",
+      "math": "C_i=\\|g_i\\|_\\infty^2/(2a_i)",
+      "intuition": "Apply the closed-comparator bound and complete a square.",
+      "why": "Divide the cumulative losses by the current scale before applying softmax. The exact KL gap controls the extra loss on each round. A square-root scale gives the three regret estimates in Equation (7.4) with an explicit bound on the chosen support vectors.",
+      "position": "Pay for a linear gain",
+      "proof_idea": "Apply the closed-comparator bound and complete a square.",
+      "lean_notes": "The ordinary norm on the finite function space is the sup norm.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.boundary_lower",
+        "BanditRL.OnlineEntropy.KLBoundary.finiteKL"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.eg_choice",
+      "title": "Identify the entropic leader",
+      "chapter": "online-entropic-leader",
+      "featured": true,
+      "teaching_order": 6,
+      "source_match": "closest-source",
+      "plain": "The scaled-entropy leader set is exactly the singleton containing the exponential prediction.",
+      "math": "A_i=\\{p_i\\}",
+      "intuition": "Scale the maximization objective by the negative coefficient.",
+      "why": "Divide the cumulative losses by the current scale before applying softmax. The exact KL gap controls the extra loss on each round. A square-root scale gives the three regret estimates in Equation (7.4) with an explicit bound on the chosen support vectors.",
+      "position": "Identify the entropic leader",
+      "proof_idea": "Scale the maximization objective by the negative coefficient.",
+      "lean_notes": "The coefficient at the queried decision determines the score.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.gibbs_maximum",
+        "BanditRL.OnlineEntropy.KLBoundary.history_scores",
+        "BanditRL.OnlineEntropy.KLBoundary.egPredict",
+        "BanditRL.OnlineLearning.Leader.choices"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.entropy_transfer",
+      "title": "Transfer one-round charges to regret",
+      "chapter": "online-entropic-leader",
+      "featured": true,
+      "teaching_order": 7,
+      "source_match": "consumer",
+      "plain": "The final scale times B plus the sum of any valid charges bounds linear regret.",
+      "math": "B(u)=H(u)+\\log d",
+      "intuition": "Induct on the prefix with the current prediction as comparator.",
+      "why": "Divide the cumulative losses by the current scale before applying softmax. The exact KL gap controls the extra loss on each round. A square-root scale gives the three regret estimates in Equation (7.4) with an explicit bound on the chosen support vectors.",
+      "position": "Transfer one-round charges to regret",
+      "proof_idea": "Induct on the prefix with the current prediction as comparator.",
+      "lean_notes": "The argument uses no auxiliary terminal prediction.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.scaled_gap",
+        "BanditRL.OnlineEntropy.KLBoundary.entropy_range",
+        "BanditRL.OnlineEntropy.KLBoundary.eg_mass"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.variable_entropy",
+      "title": "Allow a general scale schedule",
+      "chapter": "online-entropic-leader",
+      "featured": true,
+      "teaching_order": 8,
+      "source_match": "consumer",
+      "plain": "Linear regret is controlled by the final centered penalty plus the sum of sup norm charges.",
+      "math": "R_T\\le a_{T-1}B(u)+\\sum_{i<T}C_i",
+      "intuition": "Use the divergence estimate at each prediction.",
+      "why": "Divide the cumulative losses by the current scale before applying softmax. The exact KL gap controls the extra loss on each round. A square-root scale gives the three regret estimates in Equation (7.4) with an explicit bound on the chosen support vectors.",
+      "position": "Allow a general scale schedule",
+      "proof_idea": "Use the divergence estimate at each prediction.",
+      "lean_notes": "Feedback magnitude does not need a uniform bound for this result.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.entropy_transfer",
+        "BanditRL.OnlineEntropy.KLBoundary.entropy_cost",
+        "BanditRL.OnlineEntropy.KLBoundary.eg_mass"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.scale_pos",
+      "title": "Check the first scale",
+      "chapter": "online-entropic-leader",
+      "featured": false,
+      "teaching_order": 9,
+      "source_match": "consumer",
+      "plain": "The square-root rule starts positive and stays positive.",
+      "math": "a_i>0",
+      "intuition": "Add one before taking the root.",
+      "why": "Divide the cumulative losses by the current scale before applying softmax. The exact KL gap controls the extra loss on each round. A square-root scale gives the three regret estimates in Equation (7.4) with an explicit bound on the chosen support vectors.",
+      "position": "Check the first scale",
+      "proof_idea": "Add one before taking the root.",
+      "lean_notes": "No special initialization of a reciprocal is needed.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.egScale"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.scale_mono",
+      "title": "Check the scale order",
+      "chapter": "online-entropic-leader",
+      "featured": false,
+      "teaching_order": 10,
+      "source_match": "consumer",
+      "plain": "The multipliers are nondecreasing.",
+      "math": "a_i\\le a_{i+1}",
+      "intuition": "Use monotonicity of the square root.",
+      "why": "Divide the cumulative losses by the current scale before applying softmax. The exact KL gap controls the extra loss on each round. A square-root scale gives the three regret estimates in Equation (7.4) with an explicit bound on the chosen support vectors.",
+      "position": "Check the scale order",
+      "proof_idea": "Use monotonicity of the square root.",
+      "lean_notes": "This permits enlarging the previous centered penalty.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.egScale"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.prefix_cost",
+      "title": "Sum the inverse roots",
+      "chapter": "online-entropic-leader",
+      "featured": false,
+      "teaching_order": 11,
+      "source_match": "consumer",
+      "plain": "The weighted sum of squared sup norms is at most twice the squared vector bound times the square root of the horizon.",
+      "math": "\\sum_{t=1}^T1/\\sqrt t\\le2\\sqrt T",
+      "intuition": "Apply the shared prefix energy estimate to a constant sequence.",
+      "why": "Divide the cumulative losses by the current scale before applying softmax. The exact KL gap controls the extra loss on each round. A square-root scale gives the three regret estimates in Equation (7.4) with an explicit bound on the chosen support vectors.",
+      "position": "Sum the inverse roots",
+      "proof_idea": "Apply the shared prefix energy estimate to a constant sequence.",
+      "lean_notes": "The empty sum is included.",
+      "dependencies": [
+        "BanditRL.OnlineAdaptiveEnergy.sum_div_sqrt_prefix"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.anytime_entropy",
+      "title": "Recover all three estimates",
+      "chapter": "online-entropic-leader",
+      "featured": true,
+      "teaching_order": 12,
+      "source_match": "closest-source",
+      "plain": "The theorem also gives the vector-dependent sum and the comparator-dependent estimate before this last bound.",
+      "math": "R_T\\le L\\sqrt T(\\alpha\\log d+1/\\alpha)",
+      "intuition": "Use the support inequalities, then the prefix estimate and entropy range.",
+      "why": "Divide the cumulative losses by the current scale before applying softmax. The exact KL gap controls the extra loss on each round. A square-root scale gives the three regret estimates in Equation (7.4) with an explicit bound on the chosen support vectors.",
+      "position": "Recover all three estimates",
+      "proof_idea": "Use the support inequalities, then the prefix estimate and entropy range.",
+      "lean_notes": "Assume the chosen vector norm bound explicitly. The loss need only satisfy the stated support inequalities.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.variable_entropy",
+        "BanditRL.OnlineEntropy.KLBoundary.scale_pos",
+        "BanditRL.OnlineEntropy.KLBoundary.scale_mono",
+        "BanditRL.OnlineEntropy.KLBoundary.prefix_cost",
+        "BanditRL.OnlineEntropy.KLBoundary.entropy_range"
+      ]
     }
   ]
 }

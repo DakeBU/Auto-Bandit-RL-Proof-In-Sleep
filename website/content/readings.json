@@ -31683,6 +31683,285 @@
           "url": "https://arxiv.org/pdf/1912.13213v10#page=121"
         }
       ]
+    },
+    {
+      "slug": "online-entropic-leader",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 7.5, exponential weights without knowing the horizon and Equation (7.4)",
+        "pages": "printed p. 109 / PDF p. 121",
+        "pdf_page": 121,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=121"
+      },
+      "notation": [
+        {
+          "term": "aᵢ",
+          "meaning": "Multiplier of negative entropy at decision i, counting from zero."
+        },
+        {
+          "term": "pᵢ",
+          "meaning": "Probability vector obtained by applying the shared softmax rule."
+        },
+        {
+          "term": "H",
+          "meaning": "Negative entropy with zero contribution from a zero coordinate."
+        },
+        {
+          "term": "L",
+          "meaning": "Positive upper bound on the largest absolute coordinate of the chosen vectors."
+        }
+      ],
+      "algorithm": {
+        "title": "Rescale the whole history",
+        "kind": "Entropic leaders at any horizon",
+        "steps": [
+          {
+            "title": "Set the current scale",
+            "detail": "The scale uses the date and two positive parameters.",
+            "math": "a_i=\\alpha L\\sqrt{i+1}",
+            "fallback": "The number of future rounds does not enter."
+          },
+          {
+            "title": "Compute each score",
+            "detail": "Only coordinates observed before this decision contribute.",
+            "math": "\\theta_{i,j}=-\\frac{\\sum_{k<i}g_{k,j}}{a_i}",
+            "fallback": "The empty history gives equal initial scores."
+          },
+          {
+            "title": "Choose the probability vector",
+            "detail": "The unique optimizer is the shared softmax law.",
+            "math": "p_{i,j}=\\frac{e^{\\theta_{i,j}}}{\\sum_k e^{\\theta_{i,k}}}",
+            "fallback": "Every coordinate stays positive."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineEntropy.KLBoundary.scaled_gap",
+        "BanditRL.OnlineEntropy.KLBoundary.entropy_cost",
+        "BanditRL.OnlineEntropy.KLBoundary.eg_choice",
+        "BanditRL.OnlineEntropy.KLBoundary.entropy_transfer",
+        "BanditRL.OnlineEntropy.KLBoundary.variable_entropy",
+        "BanditRL.OnlineEntropy.KLBoundary.anytime_entropy"
+      ],
+      "source_theorems": [
+        {
+          "label": "Read off the exact penalty gap",
+          "pages": "printed 109 / PDF 121",
+          "pdf_page": 121,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=121",
+          "math": "F_i(u)-F_i(p_i)=a_iD(u,p_i)",
+          "fallback": "The scaled KL divergence equals the difference of the regularized cumulative objectives.",
+          "plain": "The scaled KL divergence equals the difference of the regularized cumulative objectives.",
+          "relationship": "Subtract the equality at the softmax point from the identity at the comparator.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite nonempty action set and the closed probability simplex. Each chosen vector supports the real loss at the prediction against every feasible comparator. The scheduled result bounds the sup norm of each chosen vector.",
+            "assumptions": "Positive current scale.",
+            "parameters": "Any feasible comparator.",
+            "guarantee": "The scaled KL divergence equals the difference of the regularized cumulative objectives.",
+            "evaluation": "Use the current scale and only earlier feedback."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The comparator may lie on the boundary."
+          }
+        },
+        {
+          "label": "Pay for a linear gain",
+          "pages": "printed 109 / PDF 121",
+          "pdf_page": 121,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=121",
+          "math": "C_i=\\|g_i\\|_\\infty^2/(2a_i)",
+          "fallback": "The inner product gain less the scaled divergence is at most this charge.",
+          "plain": "The inner product gain less the scaled divergence is at most this charge.",
+          "relationship": "Apply the closed-comparator bound and complete a square.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite nonempty action set and the closed probability simplex. Each chosen vector supports the real loss at the prediction against every feasible comparator. The scheduled result bounds the sup norm of each chosen vector.",
+            "assumptions": "Positive scale and positive reference distribution.",
+            "parameters": "Any real feedback and comparator distribution.",
+            "guarantee": "The inner product gain less the scaled divergence is at most this charge.",
+            "evaluation": "Use the current scale and only earlier feedback."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The ordinary norm on the finite function space is the sup norm."
+          }
+        },
+        {
+          "label": "Identify the entropic leader",
+          "pages": "printed 109 / PDF 121",
+          "pdf_page": 121,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=121",
+          "math": "A_i=\\{p_i\\}",
+          "fallback": "The scaled-entropy leader set is exactly the singleton containing the exponential prediction.",
+          "plain": "The scaled-entropy leader set is exactly the singleton containing the exponential prediction.",
+          "relationship": "Scale the maximization objective by the negative coefficient.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A finite nonempty action set and the closed probability simplex. Each chosen vector supports the real loss at the prediction against every feasible comparator. The scheduled result bounds the sup norm of each chosen vector.",
+            "assumptions": "Positive current scale.",
+            "parameters": "Every date and history.",
+            "guarantee": "The scaled-entropy leader set is exactly the singleton containing the exponential prediction.",
+            "evaluation": "Use the current scale and only earlier feedback."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The coefficient at the queried decision determines the score."
+          }
+        },
+        {
+          "label": "Transfer one-round charges to regret",
+          "pages": "printed 109 / PDF 121",
+          "pdf_page": 121,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=121",
+          "math": "B(u)=H(u)+\\log d",
+          "fallback": "The final scale times B plus the sum of any valid charges bounds linear regret.",
+          "plain": "The final scale times B plus the sum of any valid charges bounds linear regret.",
+          "relationship": "Induct on the prefix with the current prediction as comparator.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite nonempty action set and the closed probability simplex. Each chosen vector supports the real loss at the prediction against every feasible comparator. The scheduled result bounds the sup norm of each chosen vector.",
+            "assumptions": "Nondecreasing scale positive on the played prefix and a valid charge at every round.",
+            "parameters": "Every feasible comparator and positive horizon.",
+            "guarantee": "The final scale times B plus the sum of any valid charges bounds linear regret.",
+            "evaluation": "Use the current scale and only earlier feedback."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The argument uses no auxiliary terminal prediction."
+          }
+        },
+        {
+          "label": "Allow a general scale schedule",
+          "pages": "printed 109 / PDF 121",
+          "pdf_page": 121,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=121",
+          "math": "R_T\\le a_{T-1}B(u)+\\sum_{i<T}C_i",
+          "fallback": "Linear regret is controlled by the final centered penalty plus the sum of sup norm charges.",
+          "plain": "Linear regret is controlled by the final centered penalty plus the sum of sup norm charges.",
+          "relationship": "Use the divergence estimate at each prediction.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite nonempty action set and the closed probability simplex. Each chosen vector supports the real loss at the prediction against every feasible comparator. The scheduled result bounds the sup norm of each chosen vector.",
+            "assumptions": "Positive horizon and a nondecreasing scale positive on the prefix.",
+            "parameters": "All linear feedback and feasible comparators.",
+            "guarantee": "Linear regret is controlled by the final centered penalty plus the sum of sup norm charges.",
+            "evaluation": "Use the current scale and only earlier feedback."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "Feedback magnitude does not need a uniform bound for this result."
+          }
+        },
+        {
+          "label": "Recover all three estimates",
+          "pages": "printed 109 / PDF 121",
+          "pdf_page": 121,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=121",
+          "math": "R_T\\le L\\sqrt T(\\alpha\\log d+1/\\alpha)",
+          "fallback": "The theorem also gives the vector-dependent sum and the comparator-dependent estimate before this last bound.",
+          "plain": "The theorem also gives the vector-dependent sum and the comparator-dependent estimate before this last bound.",
+          "relationship": "Use the support inequalities, then the prefix estimate and entropy range.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A finite nonempty action set and the closed probability simplex. Each chosen vector supports the real loss at the prediction against every feasible comparator. The scheduled result bounds the sup norm of each chosen vector.",
+            "assumptions": "Positive parameters, bounded selected vectors and a supporting inequality against every feasible comparator.",
+            "parameters": "All horizons and probability comparators.",
+            "guarantee": "The theorem also gives the vector-dependent sum and the comparator-dependent estimate before this last bound.",
+            "evaluation": "Use the current scale and only earlier feedback."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Assume the chosen vector norm bound explicitly. The loss need only satisfy the stated support inequalities."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Can the simplex alone bound the gradient?",
+        "intro": "Consider a linear loss on two coordinates that takes the same value at every probability distribution.",
+        "steps": [
+          {
+            "title": "Evaluate the loss",
+            "detail": "On the simplex the coordinates sum to one.",
+            "math": "\\ell(x)=3(x_1+x_2)=3",
+            "fallback": "The loss is constant on this domain."
+          },
+          {
+            "title": "Check a global supporting vector",
+            "detail": "The linear formula holds in the whole ambient space.",
+            "math": "g=(3,3),\\quad\\|g\\|_\\infty=3",
+            "fallback": "A bound of one for this vector is false."
+          },
+          {
+            "title": "Inspect the cost",
+            "detail": "Using one as the vector bound would replace nine halves by one half at unit scale.",
+            "math": "\\|g\\|_\\infty^2/2=9/2",
+            "fallback": "The comparison step fails even though actual regret is zero."
+          }
+        ],
+        "takeaway": "Check the norm of the support vector used by the algorithm. Restricted Lipschitz continuity does not control a common shift of its coordinates.",
+        "boundary": "This example tests the bound on a chosen vector. It gives no lower bound on regret."
+      },
+      "proof_bridge": {
+        "title": "Use the current prediction as the earlier comparator",
+        "summary": "For each prefix the minimum of the regularized objective is attained at the prediction. The gap from any comparator has an exact expression.",
+        "steps": [
+          {
+            "title": "Compare with the current leader",
+            "detail": "Use the earlier regret guarantee at the new prediction and enlarge the previous scale.",
+            "math": "0\\le H(p_i)+\\log d",
+            "fallback": "The centered entropy is nonnegative."
+          },
+          {
+            "title": "Pay the cost of changing comparators",
+            "detail": "The objective gap is the current scale times KL divergence.",
+            "math": "F_i(u)-F_i(p_i)=a_iD(u,p_i)",
+            "fallback": "The one-norm lower bound and a square completion give the cost per round."
+          },
+          {
+            "title": "Sum the charges",
+            "detail": "The scale at the final played point multiplies the centered comparator entropy.",
+            "math": "\\sum_{i<T}\\frac{\\|g_i\\|_\\infty^2}{2a_i}",
+            "fallback": "The shared square-root prefix estimate converts the sum to a horizon bound."
+          }
+        ],
+        "boundary": "The general scale result uses a positive horizon. The scheduled result also covers zero rounds and one action. The optimizer of the parameter expression for more than one action is outside this statement."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Entropy on the probability simplex",
+          "pages": "printed p. 78 / PDF p. 90",
+          "pdf_page": 90,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=90"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Closed comparator and the positive reference",
+          "pages": "printed p. 80 / PDF p. 92",
+          "pdf_page": 92,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=92"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "General leader decisions",
+          "pages": "printed p. 99 / PDF p. 111",
+          "pdf_page": 111,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=111"
+        }
+      ]
     }
   ]
 }
