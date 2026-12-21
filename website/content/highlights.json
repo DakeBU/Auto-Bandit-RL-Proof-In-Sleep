@@ -26217,6 +26217,361 @@
         "BanditRL.OnlineLearning.GroupNorm.block_sum_le",
         "BanditRL.OnlineLearning.GroupNorm.block_uniform"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.Exploration.radius_eq",
+      "title": "Normalize the radius",
+      "chapter": "rl-prefix-confidence",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The textbook radius agrees with the arm-average confidence radius at the allocated budget.",
+      "math": "r_B(n)=\\sqrt{2n\\ln(2B/\\delta)}/n",
+      "intuition": "Move the positive count under the square root.",
+      "why": "Allocate the error probability to arms and prefix lengths before play. Every observed arm average is one of the protected prefixes, even when its length depends on the data.",
+      "position": "Normalize the radius",
+      "proof_idea": "Move the positive count under the square root.",
+      "lean_notes": "The algebra uses total real division.",
+      "dependencies": [
+        "BanditRLProof.RL.Exploration.bookRadius",
+        "BanditRLProof.UCB.armPrefixAverageConfidenceRadius"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.Exploration.prefix_tail",
+      "title": "Protect one prefix",
+      "chapter": "rl-prefix-confidence",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "One prefix violates the strict radius with probability at most its allocated share.",
+      "math": "\\Pr(|\\bar X_{a,n}-\\mu_a|\\ge r_B(n))\\le\\delta/B",
+      "intuition": "Center the bounded reward, compute its proxy and apply the fixed-count tail.",
+      "why": "Allocate the error probability to arms and prefix lengths before play. Every observed arm average is one of the protected prefixes, even when its length depends on the data.",
+      "position": "Protect one prefix",
+      "proof_idea": "Center the bounded reward, compute its proxy and apply the fixed-count tail.",
+      "lean_notes": "Only this arm needs the interval bound.",
+      "dependencies": [
+        "BanditRLProof.RL.Exploration.radius_eq",
+        "BanditRLProof.UCB.measure_armPrefixAverageConfidenceRadius_le_abs_empiricalMean_sub"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.Exploration.prefix_family",
+      "title": "Combine a finite family",
+      "chapter": "rl-prefix-confidence",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The combined failure measure is at most the original budget.",
+      "math": "B=|I|,\\quad\\Pr(\\bigcup_{i\\in I}F_i)\\le\\delta",
+      "intuition": "Allocate the same share to each index.",
+      "why": "Allocate the error probability to arms and prefix lengths before play. Every observed arm average is one of the protected prefixes, even when its length depends on the data.",
+      "position": "Combine a finite family",
+      "proof_idea": "Allocate the same share to each index.",
+      "lean_notes": "Repeated pairs in the family are permitted.",
+      "dependencies": [
+        "BanditRLProof.RL.Exploration.prefix_tail"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.Exploration.fixed_confidence",
+      "title": "Fix one exploration length",
+      "chapter": "rl-prefix-confidence",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "All arms have strict confidence at a common fixed length except on a set of measure at most delta.",
+      "math": "\\Pr(\\exists a:|\\bar X_{a,m}-\\mu_a|\\ge r_K(m))\\le\\delta",
+      "intuition": "Take one index per arm.",
+      "why": "Allocate the error probability to arms and prefix lengths before play. Every observed arm average is one of the protected prefixes, even when its length depends on the data.",
+      "position": "Fix one exploration length",
+      "proof_idea": "Take one index per arm.",
+      "lean_notes": "The length is fixed before sampling.",
+      "dependencies": [
+        "BanditRLProof.RL.Exploration.prefix_family"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.Exploration.all_prefixes",
+      "title": "Protect all lengths",
+      "chapter": "rl-prefix-confidence",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "A single failure bound covers every arm and every positive prefix through the horizon.",
+      "math": "1\\le n\\le T,\\quad B=TK",
+      "intuition": "Pair the arm with a zero-based index and add one to the index.",
+      "why": "Allocate the error probability to arms and prefix lengths before play. Every observed arm average is one of the protected prefixes, even when its length depends on the data.",
+      "position": "Protect all lengths",
+      "proof_idea": "Pair the arm with a zero-based index and add one to the index.",
+      "lean_notes": "At zero horizon the failure event is empty.",
+      "dependencies": [
+        "BanditRLProof.RL.Exploration.prefix_family"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.Exploration.observed_confidence",
+      "title": "Read the available rewards",
+      "chapter": "rl-prefix-confidence",
+      "featured": true,
+      "teaching_order": 6,
+      "source_match": "consumer",
+      "plain": "The measure of any failure of this strict inequality over initialized times and arms is at most delta.",
+      "math": "|\\widehat\\mu_t(a)-\\mu_a|<r_{TK}(N_t(a))",
+      "intuition": "The next-unused-coordinate identity converts the observed sum to a protected prefix.",
+      "why": "Allocate the error probability to arms and prefix lengths before play. Every observed arm average is one of the protected prefixes, even when its length depends on the data.",
+      "position": "Read the available rewards",
+      "proof_idea": "The next-unused-coordinate identity converts the observed sum to a protected prefix.",
+      "lean_notes": "The statement controls outer measure even without assuming action measurability.",
+      "dependencies": [
+        "BanditRLProof.RL.Exploration.all_prefixes",
+        "BanditRLProof.UCB.sumRewards_rewardFromArmStream_eq_armPrefixSum"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.Exploration.optimal_gap",
+      "title": "Remove optimal pulls",
+      "chapter": "rl-exploration-cost",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Any maximizing arm has zero gap.",
+      "math": "\\Delta_b=0",
+      "intuition": "Use both inequalities between the maximum and its attaining value.",
+      "why": "Each exploration pull pays one mean gap. A successful commitment costs zero thereafter. Rounding a real threshold up to an integer can therefore increase the regret even with deterministic rewards.",
+      "position": "Remove optimal pulls",
+      "proof_idea": "Use both inequalities between the maximum and its attaining value.",
+      "lean_notes": "Multiple optimal arms are allowed.",
+      "dependencies": [
+        "BanditRLProof.realMeanGap"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.Exploration.exact_cost",
+      "title": "Sum the prefix",
+      "chapter": "rl-exploration-cost",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "On a trace with a successful commitment the full pseudo-regret equals the exploration cost.",
+      "math": "R_T=m\\sum_a\\Delta_a",
+      "intuition": "Drop the suffix of zero gaps and apply the pull-count identity.",
+      "why": "Each exploration pull pays one mean gap. A successful commitment costs zero thereafter. Rounding a real threshold up to an integer can therefore increase the regret even with deterministic rewards.",
+      "position": "Sum the prefix",
+      "proof_idea": "Drop the suffix of zero gaps and apply the pull-count identity.",
+      "lean_notes": "This deterministic identity allows zero exploration.",
+      "dependencies": [
+        "BanditRLProof.RL.Exploration.optimal_gap",
+        "BanditRLProof.realMeanRegret_eq_sum_gap_mul_pullCount"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.Exploration.rounded_cost",
+      "title": "Bound rounding overhead",
+      "chapter": "rl-exploration-cost",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Rounding up adds less than one pass of regret when S is positive.",
+      "math": "zS\\le\\lceil z\\rceil S<(z+1)S",
+      "intuition": "Multiply both ceiling inequalities by the positive gap sum.",
+      "why": "Each exploration pull pays one mean gap. A successful commitment costs zero thereafter. Rounding a real threshold up to an integer can therefore increase the regret even with deterministic rewards.",
+      "position": "Bound rounding overhead",
+      "proof_idea": "Multiply both ceiling inequalities by the positive gap sum.",
+      "lean_notes": "Larger integers require their actual costs.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.Exploration.two_gaps",
+      "title": "Compute both gaps",
+      "chapter": "rl-exploration-cost",
+      "featured": false,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "For the two means zero and one the gap sum is one.",
+      "math": "(\\Delta_0,\\Delta_1)=(1,0)",
+      "intuition": "Evaluate the supremum at the second arm.",
+      "why": "Each exploration pull pays one mean gap. A successful commitment costs zero thereafter. Rounding a real threshold up to an integer can therefore increase the regret even with deterministic rewards.",
+      "position": "Compute both gaps",
+      "proof_idea": "Evaluate the supremum at the second arm.",
+      "lean_notes": "This calculation supports both checks.",
+      "dependencies": [
+        "BanditRLProof.RL.Exploration.optimal_gap"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.Exploration.tie_selection",
+      "title": "Test the half-gap step",
+      "chapter": "rl-exploration-cost",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "Both errors can equal half the gap and the first maximizing index can be suboptimal.",
+      "math": "s_0=s_1=1/2",
+      "intuition": "Evaluate the deterministic fold on two equal inputs.",
+      "why": "Each exploration pull pays one mean gap. A successful commitment costs zero thereafter. Rounding a real threshold up to an integer can therefore increase the regret even with deterministic rewards.",
+      "position": "Test the half-gap step",
+      "proof_idea": "Evaluate the deterministic fold on two equal inputs.",
+      "lean_notes": "This is a logical witness on scores only.",
+      "dependencies": [
+        "BanditRLProof.RL.Exploration.two_gaps",
+        "BanditRLProof.ETC.realArgmaxCommit"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.Exploration.threshold_interval",
+      "title": "Locate the threshold",
+      "chapter": "rl-exploration-cost",
+      "featured": true,
+      "teaching_order": 6,
+      "source_match": "consumer",
+      "plain": "The required real length lies strictly inside one integer interval.",
+      "math": "16<8\\ln8<17",
+      "intuition": "Use the certified logarithm bounds for two.",
+      "why": "Each exploration pull pays one mean gap. A successful commitment costs zero thereafter. Rounding a real threshold up to an integer can therefore increase the regret even with deterministic rewards.",
+      "position": "Locate the threshold",
+      "proof_idea": "Use the certified logarithm bounds for two.",
+      "lean_notes": "No floating-point approximation enters the proof.",
+      "dependencies": [
+        "BanditRLProof.RL.Exploration.sampleThreshold"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.Exploration.ceiling_failure",
+      "title": "Run the rounded instance",
+      "chapter": "rl-exploration-cost",
+      "featured": true,
+      "teaching_order": 7,
+      "source_match": "consumer",
+      "plain": "Even with optimal commitment and the least legal integer, regret exceeds the printed real expression.",
+      "math": "R_{35}=17>zS",
+      "intuition": "Evaluate the constant-stream averages and apply the exact cost identity.",
+      "why": "Each exploration pull pays one mean gap. A successful commitment costs zero thereafter. Rounding a real threshold up to an integer can therefore increase the regret even with deterministic rewards.",
+      "position": "Run the rounded instance",
+      "proof_idea": "Evaluate the constant-stream averages and apply the exact cost identity.",
+      "lean_notes": "This refutes the final equality and a real-threshold upper bound.",
+      "dependencies": [
+        "BanditRLProof.RL.Exploration.threshold_interval",
+        "BanditRLProof.RL.Exploration.two_gaps",
+        "BanditRLProof.RL.Exploration.exact_cost"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.Exploration.threshold_radius",
+      "title": "Invert the threshold",
+      "chapter": "rl-explore-commit-bound",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Every admissible integer length is positive and has radius at most half the separation.",
+      "math": "0<m,\\qquad r_K(m)\\le d/2",
+      "intuition": "Clear the positive denominators before squaring.",
+      "why": "The same strict confidence event works for every ordering of the exploration pulls and every maximizing choice. Success gives exact pseudo-regret in terms of the integer sample size.",
+      "position": "Invert the threshold",
+      "proof_idea": "Clear the positive denominators before squaring.",
+      "lean_notes": "Equality in the sample condition is allowed.",
+      "dependencies": [
+        "BanditRLProof.RL.Exploration.sampleThreshold",
+        "BanditRLProof.RL.Exploration.bookRadius"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.Exploration.empirical_prefix",
+      "title": "Recover the observed average",
+      "chapter": "rl-explore-commit-bound",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "When arm a has count m its observed mean equals its stream average.",
+      "math": "\\widehat\\mu_{mK}(a)=\\bar X_{a,m}",
+      "intuition": "Rewrite its observed sum using the pull-count identity.",
+      "why": "The same strict confidence event works for every ordering of the exploration pulls and every maximizing choice. Success gives exact pseudo-regret in terms of the integer sample size.",
+      "position": "Recover the observed average",
+      "proof_idea": "Rewrite its observed sum using the pull-count identity.",
+      "lean_notes": "The algebraic identity also uses the Lean division convention at zero.",
+      "dependencies": [
+        "BanditRLProof.UCB.sumRewards_rewardFromArmStream_eq_armPrefixSum"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.Exploration.identify",
+      "title": "Exclude tied winners",
+      "chapter": "rl-explore-commit-bound",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Any score matching or beating the optimal score must belong to the optimal arm.",
+      "math": "s_b\\ge s_u\\Longrightarrow b=u",
+      "intuition": "Add one upper and one lower strict error inequality.",
+      "why": "The same strict confidence event works for every ordering of the exploration pulls and every maximizing choice. Success gives exact pseudo-regret in terms of the integer sample size.",
+      "position": "Exclude tied winners",
+      "proof_idea": "Add one upper and one lower strict error inequality.",
+      "lean_notes": "Weak error bounds permit a tie.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.Exploration.explore_bound",
+      "title": "Cover every legal trace",
+      "chapter": "rl-explore-commit-bound",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "Except on a set of measure at most delta every legal trace selects u and incurs exactly m times the sum of gaps.",
+      "math": "\\Pr(\\exists\\text{ legal failure})\\le\\delta",
+      "intuition": "Reduce any bad trace to one fixed-length confidence failure.",
+      "why": "The same strict confidence event works for every ordering of the exploration pulls and every maximizing choice. Success gives exact pseudo-regret in terms of the integer sample size.",
+      "position": "Cover every legal trace",
+      "proof_idea": "Reduce any bad trace to one fixed-length confidence failure.",
+      "lean_notes": "This is the repaired proposition under the stated product law.",
+      "dependencies": [
+        "BanditRLProof.RL.Exploration.exploreCommit",
+        "BanditRLProof.RL.Exploration.threshold_radius",
+        "BanditRLProof.RL.Exploration.empirical_prefix",
+        "BanditRLProof.RL.Exploration.identify",
+        "BanditRLProof.RL.Exploration.fixed_confidence",
+        "BanditRLProof.RL.Exploration.exact_cost"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.Exploration.round_robin_path",
+      "title": "Verify the implementation",
+      "chapter": "rl-explore-commit-bound",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "Cycling through the arms and choosing the first empirical maximizer realizes the algorithm.",
+      "math": "I_t=t\\bmod K\\quad(t<mK)",
+      "intuition": "Use the existing count and argmax lemmas with the prefix identity.",
+      "why": "The same strict confidence event works for every ordering of the exploration pulls and every maximizing choice. Success gives exact pseudo-regret in terms of the integer sample size.",
+      "position": "Verify the implementation",
+      "proof_idea": "Use the existing count and argmax lemmas with the prefix identity.",
+      "lean_notes": "This implementation specifies one tie rule.",
+      "dependencies": [
+        "BanditRLProof.RL.Exploration.selectedArm",
+        "BanditRLProof.RL.Exploration.empirical_prefix",
+        "BanditRLProof.ETC.realArgmaxCommit_spec",
+        "BanditRLProof.ETC.pullCount_actionWithCommit_explorationPulls_mul_K_eq"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.Exploration.round_robin_bound",
+      "title": "Use the concrete trace",
+      "chapter": "rl-explore-commit-bound",
+      "featured": true,
+      "teaching_order": 6,
+      "source_match": "consumer",
+      "plain": "The specific round-robin rule satisfies identification and exact cost on one common event.",
+      "math": "\\Pr(b\\ne u\\ \\lor\\ R_T\\ne m\\sum_a\\Delta_a)\\le\\delta",
+      "intuition": "An implementation failure witnesses a legal trace failure.",
+      "why": "The same strict confidence event works for every ordering of the exploration pulls and every maximizing choice. Success gives exact pseudo-regret in terms of the integer sample size.",
+      "position": "Use the concrete trace",
+      "proof_idea": "An implementation failure witnesses a legal trace failure.",
+      "lean_notes": "At one arm the gap separation from competitors is vacuous.",
+      "dependencies": [
+        "BanditRLProof.RL.Exploration.round_robin_path",
+        "BanditRLProof.RL.Exploration.explore_bound"
+      ]
     }
   ]
 }

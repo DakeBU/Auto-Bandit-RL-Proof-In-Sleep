@@ -1128,6 +1128,22 @@ class BookRegistryTests(unittest.TestCase):
                 self.assertEqual([chapter], nodes[key]["chapters"])
                 self.assertEqual(["online-learning"], nodes[key]["books"])
 
+    def test_prefix_cost_and_explore_commit_teaching_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ('rl-prefix-confidence', ('BanditRLProof.RL.Exploration.radius_eq', 'BanditRLProof.RL.Exploration.prefix_tail', 'BanditRLProof.RL.Exploration.prefix_family', 'BanditRLProof.RL.Exploration.fixed_confidence', 'BanditRLProof.RL.Exploration.all_prefixes', 'BanditRLProof.RL.Exploration.observed_confidence', 'BanditRLProof.RL.Exploration.bookRadius')),
+            ('rl-exploration-cost', ('BanditRLProof.RL.Exploration.optimal_gap', 'BanditRLProof.RL.Exploration.exact_cost', 'BanditRLProof.RL.Exploration.rounded_cost', 'BanditRLProof.RL.Exploration.two_gaps', 'BanditRLProof.RL.Exploration.tie_selection', 'BanditRLProof.RL.Exploration.threshold_interval', 'BanditRLProof.RL.Exploration.ceiling_failure', 'BanditRLProof.RL.Exploration.sampleThreshold')),
+            ('rl-explore-commit-bound', ('BanditRLProof.RL.Exploration.threshold_radius', 'BanditRLProof.RL.Exploration.empirical_prefix', 'BanditRLProof.RL.Exploration.identify', 'BanditRLProof.RL.Exploration.explore_bound', 'BanditRLProof.RL.Exploration.round_robin_path', 'BanditRLProof.RL.Exploration.round_robin_bound', 'BanditRLProof.RL.Exploration.exploreCommit', 'BanditRLProof.RL.Exploration.selectedArm')),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:" + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
     def test_sleeping_kt_and_policy_comparisons_have_distinct_owners(self):
         registry = self.registry(verified=True)
         nodes = membership_index(registry)

@@ -323,3 +323,6 @@ import Tests.OnlineGroupPower
 import Tests.OnlinePlayModel
 import Tests.OnlinePowerRegret
 import Tests.OnlineBalancedRegret
+import Tests.RLPrefixConfidence
+import Tests.RLExplorationCost
+import Tests.RLExploreCommitBound

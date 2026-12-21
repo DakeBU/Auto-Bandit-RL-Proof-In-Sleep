@@ -40867,6 +40867,819 @@
           "url": "https://arxiv.org/pdf/1912.13213v10#page=129"
         }
       ]
+    },
+    {
+      "slug": "rl-prefix-confidence",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section 5.1, Proposition 5.1 and Lemma 5.3",
+        "pages": "printed p. 65 / PDF p. 77",
+        "pdf_page": 77,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=77"
+      },
+      "notation": [
+        {
+          "term": "B",
+          "meaning": "Number of tests in the union bound."
+        },
+        {
+          "term": "n",
+          "meaning": "Length of one arm prefix."
+        },
+        {
+          "term": "N",
+          "meaning": "Number of earlier pulls of this arm."
+        },
+        {
+          "term": "δ",
+          "meaning": "Total failure budget."
+        }
+      ],
+      "algorithm": {
+        "title": "Reserve the budget before choosing arms",
+        "kind": "Confidence at random pull counts",
+        "steps": [
+          {
+            "title": "Generate the table",
+            "detail": "A pull reads the next unused entry of its arm.",
+            "math": "r_t=\\omega_{N_t(I_t),I_t}",
+            "fallback": "Each column contains one arm stream."
+          },
+          {
+            "title": "Protect fixed lengths",
+            "detail": "For simultaneous control, give each arm and length an equal share.",
+            "math": "B=TK",
+            "fallback": "For a single fixed length use K tests."
+          },
+          {
+            "title": "Read the selected prefix",
+            "detail": "At time t the current reward has yet to arrive.",
+            "math": "n=N_t(a)",
+            "fallback": "Initialization makes the denominator positive."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.Exploration.radius_eq",
+        "BanditRLProof.RL.Exploration.prefix_tail",
+        "BanditRLProof.RL.Exploration.prefix_family",
+        "BanditRLProof.RL.Exploration.fixed_confidence",
+        "BanditRLProof.RL.Exploration.all_prefixes",
+        "BanditRLProof.RL.Exploration.observed_confidence"
+      ],
+      "source_theorems": [
+        {
+          "label": "Normalize the radius",
+          "pages": "printed 65 / PDF 77",
+          "pdf_page": 77,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=77",
+          "math": "r_B(n)=\\sqrt{2n\\ln(2B/\\delta)}/n",
+          "fallback": "The textbook radius agrees with the arm-average confidence radius at the allocated budget.",
+          "plain": "The textbook radius agrees with the arm-average confidence radius at the allocated budget.",
+          "relationship": "Move the positive count under the square root.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Each arm has a stationary distribution on the interval from minus one to one. Its successive draws form a stream. The probability law is the independent product over indices and arms.",
+            "assumptions": "Positive prefix length.",
+            "parameters": "Natural B and real budget.",
+            "guarantee": "The textbook radius agrees with the arm-average confidence radius at the allocated budget.",
+            "evaluation": "Bound the measure of a two-sided failure event, including equality. The confidence parameter is strictly between zero and one."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The algebra uses total real division."
+          }
+        },
+        {
+          "label": "Protect one prefix",
+          "pages": "printed 65 / PDF 77",
+          "pdf_page": 77,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=77",
+          "math": "\\Pr(|\\bar X_{a,n}-\\mu_a|\\ge r_B(n))\\le\\delta/B",
+          "fallback": "One prefix violates the strict radius with probability at most its allocated share.",
+          "plain": "One prefix violates the strict radius with probability at most its allocated share.",
+          "relationship": "Center the bounded reward, compute its proxy and apply the fixed-count tail.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Each arm has a stationary distribution on the interval from minus one to one. Its successive draws form a stream. The probability law is the independent product over indices and arms.",
+            "assumptions": "One bounded arm, positive B and n, admissible budget.",
+            "parameters": "Every fixed arm and count.",
+            "guarantee": "One prefix violates the strict radius with probability at most its allocated share.",
+            "evaluation": "Bound the measure of a two-sided failure event, including equality. The confidence parameter is strictly between zero and one."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "Only this arm needs the interval bound."
+          }
+        },
+        {
+          "label": "Combine a finite family",
+          "pages": "printed 65 / PDF 77",
+          "pdf_page": 77,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=77",
+          "math": "B=|I|,\\quad\\Pr(\\bigcup_{i\\in I}F_i)\\le\\delta",
+          "fallback": "The combined failure measure is at most the original budget.",
+          "plain": "The combined failure measure is at most the original budget.",
+          "relationship": "Allocate the same share to each index.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Each arm has a stationary distribution on the interval from minus one to one. Its successive draws form a stream. The probability law is the independent product over indices and arms.",
+            "assumptions": "Bounded arms, positive lengths, admissible budget.",
+            "parameters": "Any finite nonempty index type.",
+            "guarantee": "The combined failure measure is at most the original budget.",
+            "evaluation": "Bound the measure of a two-sided failure event, including equality. The confidence parameter is strictly between zero and one."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "Repeated pairs in the family are permitted."
+          }
+        },
+        {
+          "label": "Fix one exploration length",
+          "pages": "printed 64 / PDF 76",
+          "pdf_page": 76,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=76",
+          "math": "\\Pr(\\exists a:|\\bar X_{a,m}-\\mu_a|\\ge r_K(m))\\le\\delta",
+          "fallback": "All arms have strict confidence at a common fixed length except on a set of measure at most delta.",
+          "plain": "All arms have strict confidence at a common fixed length except on a set of measure at most delta.",
+          "relationship": "Take one index per arm.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Each arm has a stationary distribution on the interval from minus one to one. Its successive draws form a stream. The probability law is the independent product over indices and arms.",
+            "assumptions": "Positive arm count and length, bounded arms, admissible budget.",
+            "parameters": "Any one exploration length.",
+            "guarantee": "All arms have strict confidence at a common fixed length except on a set of measure at most delta.",
+            "evaluation": "Bound the measure of a two-sided failure event, including equality. The confidence parameter is strictly between zero and one."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The length is fixed before sampling."
+          }
+        },
+        {
+          "label": "Protect all lengths",
+          "pages": "printed 65 / PDF 77",
+          "pdf_page": 77,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=77",
+          "math": "1\\le n\\le T,\\quad B=TK",
+          "fallback": "A single failure bound covers every arm and every positive prefix through the horizon.",
+          "plain": "A single failure bound covers every arm and every positive prefix through the horizon.",
+          "relationship": "Pair the arm with a zero-based index and add one to the index.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Each arm has a stationary distribution on the interval from minus one to one. Its successive draws form a stream. The probability law is the independent product over indices and arms.",
+            "assumptions": "Positive arm count, bounded arms, admissible budget.",
+            "parameters": "All natural horizons.",
+            "guarantee": "A single failure bound covers every arm and every positive prefix through the horizon.",
+            "evaluation": "Bound the measure of a two-sided failure event, including equality. The confidence parameter is strictly between zero and one."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "At zero horizon the failure event is empty."
+          }
+        },
+        {
+          "label": "Read the available rewards",
+          "pages": "printed 65 / PDF 77",
+          "pdf_page": 77,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=77",
+          "math": "|\\widehat\\mu_t(a)-\\mu_a|<r_{TK}(N_t(a))",
+          "fallback": "The measure of any failure of this strict inequality over initialized times and arms is at most delta.",
+          "plain": "The measure of any failure of this strict inequality over initialized times and arms is at most delta.",
+          "relationship": "The next-unused-coordinate identity converts the observed sum to a protected prefix.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Each arm has a stationary distribution on the interval from minus one to one. Its successive draws form a stream. The probability law is the independent product over indices and arms.",
+            "assumptions": "Positive arm count, bounded arms, admissible budget and one initial pull of each arm in order.",
+            "parameters": "Every trace and all rounds from K through T minus one.",
+            "guarantee": "The measure of any failure of this strict inequality over initialized times and arms is at most delta.",
+            "evaluation": "Bound the measure of a two-sided failure event, including equality. The confidence parameter is strictly between zero and one."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The statement controls outer measure even without assuming action measurability."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Which samples enter the estimate?",
+        "intro": "Play arms 0, 1, 0 in the first three rounds of a five-round experiment.",
+        "steps": [
+          {
+            "title": "Count earlier observations",
+            "detail": "Before round three the first arm has two observations.",
+            "math": "N_3(0)=2",
+            "fallback": "The two rewards come from rounds zero and two."
+          },
+          {
+            "title": "Read the column",
+            "detail": "The row index in a stream counts pulls of that arm.",
+            "math": "\\widehat\\mu_3(0)=(\\omega_{0,0}+\\omega_{1,0})/2",
+            "fallback": "There is no missing entry in that column."
+          },
+          {
+            "title": "Choose the budget",
+            "detail": "The common event also covers the other arm and every positive length through five.",
+            "math": "B=2\\cdot5=10",
+            "fallback": "No further split by decision time is needed."
+          }
+        ],
+        "takeaway": "Ten fixed tests suffice for every initialized trace in this example.",
+        "boundary": "Repeated observations need the stated sampling law. Knowledge of each one-step mean alone gives no independence."
+      },
+      "proof_bridge": {
+        "title": "Transport one event to every decision",
+        "summary": "The bounded centered reward has variance proxy one. Apply the existing two-sided arm-stream estimate.",
+        "steps": [
+          {
+            "title": "Normalize the tail",
+            "detail": "Divide the confidence radius for the sum by the number of pulls.",
+            "math": "r_B(n)=\\sqrt{2\\ln(2B/\\delta)/n}",
+            "fallback": "The count is positive."
+          },
+          {
+            "title": "Take the finite union",
+            "detail": "Count equality as a failure to retain strict success.",
+            "math": "B\\cdot(\\delta/B)=\\delta",
+            "fallback": "Overlapping prefixes need no independence from each other."
+          },
+          {
+            "title": "Substitute the realized count",
+            "detail": "Each observed violating average would witness a violating fixed prefix.",
+            "math": "1\\le N_t(a)\\le t<T",
+            "fallback": "The observation identity is pathwise."
+          }
+        ],
+        "boundary": "The proof covers the concentration step in Lemma 5.3. Regret for the maximizing policy needs separate counting and optimism arguments."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Reward model",
+          "pages": "printed p. 63 / PDF p. 75",
+          "pdf_page": 75,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=75"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Explore then commit",
+          "pages": "printed p. 64 / PDF p. 76",
+          "pdf_page": 76,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=76"
+        }
+      ]
+    },
+    {
+      "slug": "rl-exploration-cost",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section 5.1.1, Algorithm 3 and Proposition 5.1",
+        "pages": "printed p. 64 / PDF p. 76",
+        "pdf_page": 76,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=76"
+      },
+      "notation": [
+        {
+          "term": "m",
+          "meaning": "Integer pulls of each arm."
+        },
+        {
+          "term": "z",
+          "meaning": "Real threshold in Proposition 5.1."
+        },
+        {
+          "term": "S",
+          "meaning": "Sum of all gaps."
+        },
+        {
+          "term": "T",
+          "meaning": "Horizon including exploration."
+        }
+      ],
+      "algorithm": {
+        "title": "Account for the two phases",
+        "kind": "Exact exploration cost",
+        "steps": [
+          {
+            "title": "Count exploration pulls",
+            "detail": "Each arm makes the same contribution count.",
+            "math": "N_{mK}(a)=m",
+            "fallback": "Order is immaterial."
+          },
+          {
+            "title": "Commit to an optimal arm",
+            "detail": "Each later pull contributes zero gap.",
+            "math": "\\Delta_b=0",
+            "fallback": "The suffix may be empty."
+          },
+          {
+            "title": "Keep the integer",
+            "detail": "Each extra full exploration pass costs S.",
+            "math": "R_T=m S",
+            "fallback": "This uses mean rewards."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.Exploration.optimal_gap",
+        "BanditRLProof.RL.Exploration.exact_cost",
+        "BanditRLProof.RL.Exploration.rounded_cost",
+        "BanditRLProof.RL.Exploration.tie_selection",
+        "BanditRLProof.RL.Exploration.threshold_interval",
+        "BanditRLProof.RL.Exploration.ceiling_failure"
+      ],
+      "source_theorems": [
+        {
+          "label": "Remove optimal pulls",
+          "pages": "printed 63 / PDF 75",
+          "pdf_page": 75,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=75",
+          "math": "\\Delta_b=0",
+          "fallback": "Any maximizing arm has zero gap.",
+          "plain": "Any maximizing arm has zero gap.",
+          "relationship": "Use both inequalities between the maximum and its attaining value.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite list of arm means and a trace with exactly m pulls of each arm before commitment. The numerical example uses deterministic rewards in the source interval.",
+            "assumptions": "Arm b maximizes the means.",
+            "parameters": "Finite real mean vectors.",
+            "guarantee": "Any maximizing arm has zero gap.",
+            "evaluation": "Sum the gaps of the chosen arms over the stated horizon. These are statements about pseudo-regret and arithmetic."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "Multiple optimal arms are allowed."
+          }
+        },
+        {
+          "label": "Sum the prefix",
+          "pages": "printed 64 / PDF 76",
+          "pdf_page": 76,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=76",
+          "math": "R_T=m\\sum_a\\Delta_a",
+          "fallback": "On a trace with a successful commitment the full pseudo-regret equals the exploration cost.",
+          "plain": "On a trace with a successful commitment the full pseudo-regret equals the exploration cost.",
+          "relationship": "Drop the suffix of zero gaps and apply the pull-count identity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite list of arm means and a trace with exactly m pulls of each arm before commitment. The numerical example uses deterministic rewards in the source interval.",
+            "assumptions": "Exploration fits, every arm is pulled m times, and a fixed optimal arm is used thereafter.",
+            "parameters": "Any exploration order and finite horizon.",
+            "guarantee": "On a trace with a successful commitment the full pseudo-regret equals the exploration cost.",
+            "evaluation": "Sum the gaps of the chosen arms over the stated horizon. These are statements about pseudo-regret and arithmetic."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "This deterministic identity allows zero exploration."
+          }
+        },
+        {
+          "label": "Bound rounding overhead",
+          "pages": "printed 64 / PDF 76",
+          "pdf_page": 76,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=76",
+          "math": "zS\\le\\lceil z\\rceil S<(z+1)S",
+          "fallback": "Rounding up adds less than one pass of regret when S is positive.",
+          "plain": "Rounding up adds less than one pass of regret when S is positive.",
+          "relationship": "Multiply both ceiling inequalities by the positive gap sum.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite list of arm means and a trace with exactly m pulls of each arm before commitment. The numerical example uses deterministic rewards in the source interval.",
+            "assumptions": "Nonnegative real threshold and positive gap sum.",
+            "parameters": "All finite mean vectors.",
+            "guarantee": "Rounding up adds less than one pass of regret when S is positive.",
+            "evaluation": "Sum the gaps of the chosen arms over the stated horizon. These are statements about pseudo-regret and arithmetic."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "Larger integers require their actual costs."
+          }
+        },
+        {
+          "label": "Test the half-gap step",
+          "pages": "printed 64 / PDF 76",
+          "pdf_page": 76,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=76",
+          "math": "s_0=s_1=1/2",
+          "fallback": "Both errors can equal half the gap and the first maximizing index can be suboptimal.",
+          "plain": "Both errors can equal half the gap and the first maximizing index can be suboptimal.",
+          "relationship": "Evaluate the deterministic fold on two equal inputs.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite list of arm means and a trace with exactly m pulls of each arm before commitment. The numerical example uses deterministic rewards in the source interval.",
+            "assumptions": "Specified means and scores.",
+            "parameters": "First-index selection.",
+            "guarantee": "Both errors can equal half the gap and the first maximizing index can be suboptimal.",
+            "evaluation": "Sum the gaps of the chosen arms over the stated horizon. These are statements about pseudo-regret and arithmetic."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Counterexample",
+            "boundary": "This is a logical witness on scores only."
+          }
+        },
+        {
+          "label": "Locate the threshold",
+          "pages": "printed 64 / PDF 76",
+          "pdf_page": 76,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=76",
+          "math": "16<8\\ln8<17",
+          "fallback": "The required real length lies strictly inside one integer interval.",
+          "plain": "The required real length lies strictly inside one integer interval.",
+          "relationship": "Use the certified logarithm bounds for two.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite list of arm means and a trace with exactly m pulls of each arm before commitment. The numerical example uses deterministic rewards in the source interval.",
+            "assumptions": "Two arms, unit gap and failure budget one half.",
+            "parameters": "One threshold.",
+            "guarantee": "The required real length lies strictly inside one integer interval.",
+            "evaluation": "Sum the gaps of the chosen arms over the stated horizon. These are statements about pseudo-regret and arithmetic."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "No floating-point approximation enters the proof."
+          }
+        },
+        {
+          "label": "Run the rounded instance",
+          "pages": "printed 64 / PDF 76",
+          "pdf_page": 76,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=76",
+          "math": "R_{35}=17>zS",
+          "fallback": "Even with optimal commitment and the least legal integer, regret exceeds the printed real expression.",
+          "plain": "Even with optimal commitment and the least legal integer, regret exceeds the printed real expression.",
+          "relationship": "Evaluate the constant-stream averages and apply the exact cost identity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite list of arm means and a trace with exactly m pulls of each arm before commitment. The numerical example uses deterministic rewards in the source interval.",
+            "assumptions": "Deterministic rewards zero and one, failure budget one half, horizon 35.",
+            "parameters": "Round-robin exploration followed by one pull.",
+            "guarantee": "Even with optimal commitment and the least legal integer, regret exceeds the printed real expression.",
+            "evaluation": "Sum the gaps of the chosen arms over the stated horizon. These are statements about pseudo-regret and arithmetic."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Counterexample",
+            "boundary": "This refutes the final equality and a real-threshold upper bound."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "One more pass than the real formula pays for",
+        "intro": "Use constant rewards zero and one with failure budget one half. The gap sum and minimum gap are both one.",
+        "steps": [
+          {
+            "title": "Compute the real threshold",
+            "detail": "The natural logarithm places the threshold strictly between consecutive integers.",
+            "math": "16<8\\ln 8<17",
+            "fallback": "The threshold is approximately 16.636."
+          },
+          {
+            "title": "Run the algorithm",
+            "detail": "Use the least admissible integer. The observed averages are zero and one.",
+            "math": "m=17,\\quad T=35",
+            "fallback": "Round robin takes 34 rounds and the last pull is optimal."
+          },
+          {
+            "title": "Compare costs",
+            "detail": "The zero-reward arm was pulled 17 times.",
+            "math": "R_{35}=17>8\\ln8",
+            "fallback": "The claimed real cost is too small even on success."
+          }
+        ],
+        "takeaway": "Keep m in the bound, or specify ceiling rounding and include its cost.",
+        "boundary": "An arbitrary larger exploration length can exceed the threshold by many complete passes."
+      },
+      "proof_bridge": {
+        "title": "Separate the cost error from the tie issue",
+        "summary": "The last equality and the proof of a strict empirical ordering need separate checks.",
+        "steps": [
+          {
+            "title": "Read the gap sum",
+            "detail": "Regroup the mean loss by arm in the initial segment.",
+            "math": "S=\\sum_a(\\mu_*-\\mu_a)",
+            "fallback": "All optimal arms have zero gap."
+          },
+          {
+            "title": "Price the ceiling",
+            "detail": "For positive total gap the extra cost is strictly below one pass.",
+            "math": "0\\le(\\lceil z\\rceil-z)S<S",
+            "fallback": "Here z is nonnegative."
+          },
+          {
+            "title": "Check a boundary tie",
+            "detail": "For means zero and one, scores of one half meet both weak error bounds.",
+            "math": "|s_a-\\mu_a|=1/2",
+            "fallback": "A first-index rule then returns arm zero."
+          }
+        ],
+        "boundary": "The tie tests an implication about numbers. Under the reward bound, an arm of mean one has constant reward one almost surely. The ceiling example itself uses actual constant rewards."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Reward model and pseudo-regret",
+          "pages": "printed p. 63 / PDF p. 75",
+          "pdf_page": 75,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=75"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Algorithm 4 and concentration",
+          "pages": "printed p. 65 / PDF p. 77",
+          "pdf_page": 77,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=77"
+        }
+      ]
+    },
+    {
+      "slug": "rl-explore-commit-bound",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section 5.1.1, Algorithm 3 and the corrected Proposition 5.1",
+        "pages": "printed p. 64 / PDF p. 76",
+        "pdf_page": 76,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=76"
+      },
+      "notation": [
+        {
+          "term": "u",
+          "meaning": "Unique optimal arm."
+        },
+        {
+          "term": "d",
+          "meaning": "Positive lower bound on the differences from u to all other means."
+        },
+        {
+          "term": "m",
+          "meaning": "Fixed integer pulls per arm."
+        },
+        {
+          "term": "δ",
+          "meaning": "Allowed failure probability between zero and one."
+        }
+      ],
+      "algorithm": {
+        "title": "Observe, compare and commit",
+        "kind": "Explore then commit",
+        "steps": [
+          {
+            "title": "Set a feasible length",
+            "detail": "Use a positive gap lower bound and check that exploration fits.",
+            "math": "m\\ge8\\ln(2K/\\delta)/d^2,\\quad mK\\le T",
+            "fallback": "The natural sample size is chosen before the experiment."
+          },
+          {
+            "title": "Read each column",
+            "detail": "Pull every arm m times in any order.",
+            "math": "\\widehat\\mu_a=m^{-1}\\sum_{i<m}\\omega_{i,a}",
+            "fallback": "A column sum is independent of the ordering of pulls."
+          },
+          {
+            "title": "Choose and hold",
+            "detail": "Select any arm maximizing the observed averages.",
+            "math": "I_t=b\\quad(mK\\le t<T)",
+            "fallback": "When exploration fills the horizon identification is still required."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.Exploration.threshold_radius",
+        "BanditRLProof.RL.Exploration.empirical_prefix",
+        "BanditRLProof.RL.Exploration.identify",
+        "BanditRLProof.RL.Exploration.explore_bound",
+        "BanditRLProof.RL.Exploration.round_robin_path",
+        "BanditRLProof.RL.Exploration.round_robin_bound"
+      ],
+      "source_theorems": [
+        {
+          "label": "Invert the threshold",
+          "pages": "printed 64 / PDF 76",
+          "pdf_page": 76,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=76",
+          "math": "0<m,\\qquad r_K(m)\\le d/2",
+          "fallback": "Every admissible integer length is positive and has radius at most half the separation.",
+          "plain": "Every admissible integer length is positive and has radius at most half the separation.",
+          "relationship": "Clear the positive denominators before squaring.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Arm draws are independent across arms and pull indices with stationary distributions on the interval from minus one to one. The learner observes the next unused draw whenever it pulls an arm.",
+            "assumptions": "Positive arm count and d, admissible budget and threshold condition.",
+            "parameters": "Each qualifying integer length.",
+            "guarantee": "Every admissible integer length is positive and has radius at most half the separation.",
+            "evaluation": "For each fixed choice of parameters, bound the measure of streams with even one legal failing trace by the stated failure budget."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "Equality in the sample condition is allowed."
+          }
+        },
+        {
+          "label": "Recover the observed average",
+          "pages": "printed 64 / PDF 76",
+          "pdf_page": 76,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=76",
+          "math": "\\widehat\\mu_{mK}(a)=\\bar X_{a,m}",
+          "fallback": "When arm a has count m its observed mean equals its stream average.",
+          "plain": "When arm a has count m its observed mean equals its stream average.",
+          "relationship": "Rewrite its observed sum using the pull-count identity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Arm draws are independent across arms and pull indices with stationary distributions on the interval from minus one to one. The learner observes the next unused draw whenever it pulls an arm.",
+            "assumptions": "The stated count at the end of exploration.",
+            "parameters": "Every stream and trace.",
+            "guarantee": "When arm a has count m its observed mean equals its stream average.",
+            "evaluation": "For each fixed choice of parameters, bound the measure of streams with even one legal failing trace by the stated failure budget."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The algebraic identity also uses the Lean division convention at zero."
+          }
+        },
+        {
+          "label": "Exclude tied winners",
+          "pages": "printed 64 / PDF 76",
+          "pdf_page": 76,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=76",
+          "math": "s_b\\ge s_u\\Longrightarrow b=u",
+          "fallback": "Any score matching or beating the optimal score must belong to the optimal arm.",
+          "plain": "Any score matching or beating the optimal score must belong to the optimal arm.",
+          "relationship": "Add one upper and one lower strict error inequality.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Arm draws are independent across arms and pull indices with stationary distributions on the interval from minus one to one. The learner observes the next unused draw whenever it pulls an arm.",
+            "assumptions": "Every other mean is lower by at least d and all score errors are strictly below half d.",
+            "parameters": "Finite score and mean vectors.",
+            "guarantee": "Any score matching or beating the optimal score must belong to the optimal arm.",
+            "evaluation": "For each fixed choice of parameters, bound the measure of streams with even one legal failing trace by the stated failure budget."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "Weak error bounds permit a tie."
+          }
+        },
+        {
+          "label": "Cover every legal trace",
+          "pages": "printed 64 / PDF 76",
+          "pdf_page": 76,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=76",
+          "math": "\\Pr(\\exists\\text{ legal failure})\\le\\delta",
+          "fallback": "Except on a set of measure at most delta every legal trace selects u and incurs exactly m times the sum of gaps.",
+          "plain": "Except on a set of measure at most delta every legal trace selects u and incurs exactly m times the sum of gaps.",
+          "relationship": "Reduce any bad trace to one fixed-length confidence failure.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Arm draws are independent across arms and pull indices with stationary distributions on the interval from minus one to one. The learner observes the next unused draw whenever it pulls an arm.",
+            "assumptions": "Bounded product streams, separated optimum, positive d, admissible budget and feasible length meeting the threshold.",
+            "parameters": "Any fixed m and T, every exploration order and empirical maximizer.",
+            "guarantee": "Except on a set of measure at most delta every legal trace selects u and incurs exactly m times the sum of gaps.",
+            "evaluation": "For each fixed choice of parameters, bound the measure of streams with even one legal failing trace by the stated failure budget."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "This is the repaired proposition under the stated product law."
+          }
+        },
+        {
+          "label": "Verify the implementation",
+          "pages": "printed 64 / PDF 76",
+          "pdf_page": 76,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=76",
+          "math": "I_t=t\\bmod K\\quad(t<mK)",
+          "fallback": "Cycling through the arms and choosing the first empirical maximizer realizes the algorithm.",
+          "plain": "Cycling through the arms and choosing the first empirical maximizer realizes the algorithm.",
+          "relationship": "Use the existing count and argmax lemmas with the prefix identity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Arm draws are independent across arms and pull indices with stationary distributions on the interval from minus one to one. The learner observes the next unused draw whenever it pulls an arm.",
+            "assumptions": "Positive arm count.",
+            "parameters": "Every stream, natural length and horizon.",
+            "guarantee": "Cycling through the arms and choosing the first empirical maximizer realizes the algorithm.",
+            "evaluation": "For each fixed choice of parameters, bound the measure of streams with even one legal failing trace by the stated failure budget."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "This implementation specifies one tie rule."
+          }
+        },
+        {
+          "label": "Use the concrete trace",
+          "pages": "printed 64 / PDF 76",
+          "pdf_page": 76,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=76",
+          "math": "\\Pr(b\\ne u\\ \\lor\\ R_T\\ne m\\sum_a\\Delta_a)\\le\\delta",
+          "fallback": "The specific round-robin rule satisfies identification and exact cost on one common event.",
+          "plain": "The specific round-robin rule satisfies identification and exact cost on one common event.",
+          "relationship": "An implementation failure witnesses a legal trace failure.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Arm draws are independent across arms and pull indices with stationary distributions on the interval from minus one to one. The learner observes the next unused draw whenever it pulls an arm.",
+            "assumptions": "Bounded product streams, positive separation, admissible budget, feasible exploration and sample threshold.",
+            "parameters": "Fixed parameters and a deterministic tie rule.",
+            "guarantee": "The specific round-robin rule satisfies identification and exact cost on one common event.",
+            "evaluation": "For each fixed choice of parameters, bound the measure of streams with even one legal failing trace by the stated failure budget."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "At one arm the gap separation from competitors is vacuous."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Does the order matter?",
+        "intro": "Take two arms, 17 samples each and a horizon of 35. Use the same reward table for both experiments.",
+        "steps": [
+          {
+            "title": "Alternate arms",
+            "detail": "Round robin reads each stream once every two rounds.",
+            "math": "I_t=t\\bmod 2\\quad(t<34)",
+            "fallback": "Both counts reach seventeen."
+          },
+          {
+            "title": "Use blocks instead",
+            "detail": "Read arm zero seventeen times and then arm one seventeen times.",
+            "math": "N_{34}(0)=N_{34}(1)=17",
+            "fallback": "The observed means are unchanged."
+          },
+          {
+            "title": "Compare on success",
+            "detail": "With unit gap the last pull pays zero in both experiments.",
+            "math": "R_{35}=17",
+            "fallback": "This is the mean loss of exploration."
+          }
+        ],
+        "takeaway": "The certificate quantifies over both traces on the same successful streams.",
+        "boundary": "A length chosen after seeing the rewards needs a separate argument."
+      },
+      "proof_bridge": {
+        "title": "Why the sample condition may be non-strict",
+        "summary": "The fixed-length tail already treats equality at the confidence radius as failure.",
+        "steps": [
+          {
+            "title": "Bound the width",
+            "detail": "Use the sample condition with positive d.",
+            "math": "r_K(m)\\le d/2",
+            "fallback": "The logarithm is positive, so m is positive."
+          },
+          {
+            "title": "Compare points strictly",
+            "detail": "On the protected event the two errors sum to less than d.",
+            "math": "\\widehat\\mu_a<\\mu_a+d/2\\le\\mu_u-d/2<\\widehat\\mu_u",
+            "fallback": "No other arm can tie the optimum."
+          },
+          {
+            "title": "Price all eligible traces",
+            "detail": "The chosen arm is optimal, so apply the deterministic cost formula.",
+            "math": "R_T=m\\sum_a\\Delta_a",
+            "fallback": "The optimal term vanishes."
+          }
+        ],
+        "boundary": "This proves the identified-arm conclusion and corrects the cost in Proposition 5.1. It concerns pseudo-regret. The product law supplies the sampling assumption used in concentration."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Reward model and pseudo-regret",
+          "pages": "printed p. 63 / PDF p. 75",
+          "pdf_page": 75,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=75"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Algorithm 4 and concentration",
+          "pages": "printed p. 65 / PDF p. 77",
+          "pdf_page": 77,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=77"
+        }
+      ]
     }
   ]
 }

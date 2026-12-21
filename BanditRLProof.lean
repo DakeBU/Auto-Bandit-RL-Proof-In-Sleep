@@ -936,3 +936,6 @@ import BanditRLProof.OnlineGroupPower
 import BanditRLProof.OnlinePlayModel
 import BanditRLProof.OnlinePowerRegret
 import BanditRLProof.OnlineBalancedRegret
+import BanditRLProof.RL.RLPrefixConfidence
+import BanditRLProof.RL.RLExplorationCost
+import BanditRLProof.RL.RLExploreCommitBound
