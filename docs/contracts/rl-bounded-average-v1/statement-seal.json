@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Lemma A.1, the Hoeffding bounds for an empirical mean, printed p. 189 / PDF p. 201",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=201"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use a positive number n of independent real observations. All have the same mean m and lie almost surely in the same closed interval from a to b. The book assumes identical distributions. This argument uses only the specified common mean and bounds.",
+    "Independent almost everywhere measurable observations with common mean and bounds.",
+    "Independent observations with a common mean and almost sure bounds."
+  ],
+  "representation": [
+    "Independence and a common mean suffice for this extension. The absolute bound alone would not recover the two smaller one-sided constants.",
+    "Index the n observations by Fin n. Keep mutual independence, a common finite mean and common almost sure bounds. Identical distribution from the book is sufficient and can be omitted. Equal bounds are treated separately."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.ScalarConcentration.average_proxy": {
+      "header": "theorem average_proxy {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)\n    [IsProbabilityMeasure P] (n : ℕ) (hn : 1 ≤ n)\n    (X : Fin n → Ω → ℝ) (a b m : ℝ)\n    (hi : iIndepFun X P) (hm : ∀ i, AEMeasurable (X i) P)\n    (hb : ∀ i, ∀ᵐ w ∂P, X i w ∈ Icc a b) (he : ∀ i, P[X i] = m) :\n    HasSubgaussianMGF (fun w => (∑ i, X i w)/n - m)\n      (Real.toNNReal ((b-a)^2/(4*(n:ℝ)))) P",
+      "sha256": "cd1ae04ce680b78e96c800b3ed105738aa2e256013b3864f070c8a2ff296d2cb"
+    },
+    "BanditRLProof.RL.ScalarConcentration.average_tails": {
+      "header": "theorem average_tails :\n  ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n    (n : ℕ), 1 ≤ n → ∀ (X : Fin n → Ω → ℝ) (a b m : ℝ), a ≤ b →\n    iIndepFun X P → (∀ i, AEMeasurable (X i) P) →\n    (∀ i, ∀ᵐ w ∂P, X i w ∈ Icc a b) → (∀ i, P[X i] = m) →\n    let Z := fun w => (∑ i, X i w)/n\n    ∀ e : ℝ, 0 < e →\n    let z := Real.exp (-(2*(n:ℝ)*e^2)/(b-a)^2)\n    (a < b → P.real {w | e ≤ Z w - m} ≤ z ∧ P.real {w | e ≤ m - Z w} ≤ z ∧\n      P.real {w | e ≤ |Z w - m|} ≤ 2*z) ∧\n    (a = b → P.real {w | e ≤ |Z w - m|} = 0)",
+      "sha256": "37cafbcecdd137cc63c918ae54cfb99006a713da367bba64733ec2a0dd960a41"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/BoundedAverage.lean": "4dbd7280375ecc23e269b2e5b48575aac71fef19190c5df8e97be9f89a1da841"
+  },
+  "blind_packet_sha256": "031a690d12ea69cb9a21f3a1b778480ea8a2a802bae4fbb8ca22cb7f94a4594e",
+  "packet_digests": [
+    "031a690d12ea69cb9a21f3a1b778480ea8a2a802bae4fbb8ca22cb7f94a4594e"
+  ],
+  "reviewed_statement": "def averageTarget : Prop :=\n  ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n    (n : ℕ), 1 ≤ n → ∀ (X : Fin n → Ω → ℝ) (a b m : ℝ), a ≤ b →\n    iIndepFun X P → (∀ i, AEMeasurable (X i) P) →\n    (∀ i, ∀ᵐ w ∂P, X i w ∈ Icc a b) → (∀ i, P[X i] = m) →\n    let Z := fun w => (∑ i, X i w)/n\n    ∀ e : ℝ, 0 < e →\n    let z := Real.exp (-(2*(n:ℝ)*e^2)/(b-a)^2)\n    (a < b → P.real {w | e ≤ Z w - m} ≤ z ∧ P.real {w | e ≤ m - Z w} ≤ z ∧\n      P.real {w | e ≤ |Z w - m|} ≤ 2*z) ∧\n    (a = b → P.real {w | e ≤ |Z w - m|} = 0)",
+  "correspondence": "The exponent is used at positive width only. The result is proved directly for each of the two signs and the absolute event."
+}

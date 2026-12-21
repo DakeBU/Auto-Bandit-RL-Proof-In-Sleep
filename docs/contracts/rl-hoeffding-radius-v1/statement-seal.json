@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Lemma A.1, the high-probability radius after inversion, printed p. 189 / PDF p. 201",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=201"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use a positive number of independent observations with common mean m and common almost sure bounds a and b. Choose a failure probability strictly between zero and one.",
+    "Positive real n and width w with budget between zero and one.",
+    "Independent observations with common mean and bounds."
+  ],
+  "representation": [
+    "The print statement uses identical distributions. The proof keeps the common mean, common bounds and independence throughout.",
+    "Take positive n and a failure budget strictly between zero and one. The confidence event uses a weak inequality. At zero width it has probability one."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.ScalarConcentration.radius_exponent": {
+      "header": "theorem radius_exponent (n w d : ℝ) (hn : 0 < n) (hw : 0 < w) (hd : 0 < d)\n    (hd' : d < 1) :\n    let r := w * Real.sqrt (Real.log (2/d)/(2*n))\n    0 < r ∧ 2 * Real.exp (-(2*n*r^2)/w^2) = d",
+      "sha256": "f6e59e14256d08debda69e1fd41e66071bf28b03ee71a6b17afa6584c9888d5e"
+    },
+    "BanditRLProof.RL.ScalarConcentration.average_radius": {
+      "header": "theorem average_radius :\n  ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n    (n : ℕ), 1 ≤ n → ∀ (X : Fin n → Ω → ℝ) (a b m : ℝ), a ≤ b →\n    iIndepFun X P → (∀ i, AEMeasurable (X i) P) →\n    (∀ i, ∀ᵐ w ∂P, X i w ∈ Icc a b) → (∀ i, P[X i] = m) →\n    let Z := fun w => (∑ i, X i w)/n\n    ∀ d : ℝ, 0 < d → d < 1 →\n      1-d ≤ P.real {w | |Z w-m| ≤ (b-a) * Real.sqrt (Real.log (2/d)/(2*(n:ℝ)))}",
+      "sha256": "244ee8a53e9233150d351cd4340257cb10e2958ef9edbb4d474665ca52f532e3"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/HoeffdingRadius.lean": "ef274e824f69db78c7396c9c12673cbb21707548ace32e17bea295abf09d9225"
+  },
+  "blind_packet_sha256": "031a690d12ea69cb9a21f3a1b778480ea8a2a802bae4fbb8ca22cb7f94a4594e",
+  "packet_digests": [
+    "031a690d12ea69cb9a21f3a1b778480ea8a2a802bae4fbb8ca22cb7f94a4594e"
+  ],
+  "reviewed_statement": "def radiusTarget : Prop :=\n  ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n    (n : ℕ), 1 ≤ n → ∀ (X : Fin n → Ω → ℝ) (a b m : ℝ), a ≤ b →\n    iIndepFun X P → (∀ i, AEMeasurable (X i) P) →\n    (∀ i, ∀ᵐ w ∂P, X i w ∈ Icc a b) → (∀ i, P[X i] = m) →\n    let Z := fun w => (∑ i, X i w)/n\n    ∀ d : ℝ, 0 < d → d < 1 →\n      1-d ≤ P.real {w | |Z w-m| ≤ (b-a) * Real.sqrt (Real.log (2/d)/(2*(n:ℝ)))}",
+  "correspondence": "The budget is fixed. A simultaneous confidence sequence would require a further argument."
+}

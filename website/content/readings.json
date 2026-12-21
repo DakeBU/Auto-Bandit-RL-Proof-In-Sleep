@@ -63748,6 +63748,869 @@
           "url": "https://arxiv.org/pdf/1912.13213v10#page=303"
         }
       ]
+    },
+    {
+      "slug": "rl-centered-proxy",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Definition A.2 and the centered Gaussian example",
+        "pages": "printed p. 189 / PDF p. 201",
+        "pdf_page": 201,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=201"
+      },
+      "notation": [
+        {
+          "term": "Y",
+          "meaning": "X minus its expectation."
+        },
+        {
+          "term": "s",
+          "meaning": "Nonnegative scale in Definition A.2."
+        },
+        {
+          "term": "v",
+          "meaning": "Variance proxy, equal to the square of s."
+        },
+        {
+          "term": "M",
+          "meaning": "Moment-generating function of the centered variable."
+        }
+      ],
+      "algorithm": {
+        "title": "Read the exponential test",
+        "kind": "The centered moment bound",
+        "steps": [
+          {
+            "title": "Subtract the mean",
+            "detail": "The shape of the bound is independent of a constant shift.",
+            "math": "Y=X-\\mathbb E X",
+            "fallback": "The expectation must be finite."
+          },
+          {
+            "title": "Test both signs",
+            "detail": "Every real value of t is allowed.",
+            "math": "M(t)=\\mathbb E[e^{tY}]",
+            "fallback": "The exponential must be integrable for each t."
+          },
+          {
+            "title": "Enter the squared scale",
+            "detail": "The exponent uses the proxy only once.",
+            "math": "M(t)\\le e^{vt^2/2},\\quad v=s^2",
+            "fallback": "A scale of two gives proxy four."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.ScalarConcentration.centered_expression",
+        "BanditRLProof.RL.ScalarConcentration.gaussian_centered"
+      ],
+      "source_theorems": [
+        {
+          "label": "Definition A.2 in the library",
+          "pages": "printed 189 / PDF 201",
+          "pdf_page": 201,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=201",
+          "math": "\\forall t\\in\\mathbb R,\\quad M(t)\\le e^{t^2s^2/2}",
+          "fallback": "The centered library condition is equivalent to integrability of X and all the exponentials together with the displayed moment inequality.",
+          "plain": "The centered library condition is equivalent to integrability of X and all the exponentials together with the displayed moment inequality.",
+          "relationship": "Recover integrability of X and align the two exponents.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Let X be a real random variable on a probability space and let s be nonnegative. Use the usual finite expectation of X and finite expectations of its centered exponentials at every real tilt.",
+            "assumptions": "A real function on a probability space and nonnegative scale.",
+            "parameters": "Every real tilt.",
+            "guarantee": "The centered library condition is equivalent to integrability of X and all the exponentials together with the displayed moment inequality.",
+            "evaluation": "Match the moment inequality with the library condition in both directions and apply it to a centered Gaussian of variance s squared."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The library takes the squared scale."
+          }
+        },
+        {
+          "label": "The Gaussian example",
+          "pages": "printed 189 / PDF 201",
+          "pdf_page": 201,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=201",
+          "math": "\\begin{gathered}X\\sim\\mathcal N(0,s^2),\\quad \\mathbb E X=0\\\\ M(t)\\le e^{t^2s^2/2}\\end{gathered}",
+          "fallback": "A variable with the specified centered Gaussian law has mean zero and the required centered moment bound.",
+          "plain": "A variable with the specified centered Gaussian law has mean zero and the required centered moment bound.",
+          "relationship": "Transfer the existing estimate for the identity function along the law of X.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Let X be a real random variable on a probability space and let s be nonnegative. Use the usual finite expectation of X and finite expectations of its centered exponentials at every real tilt.",
+            "assumptions": "Centered Gaussian law of variance s squared.",
+            "parameters": "Any probability space, nonnegative s.",
+            "guarantee": "A variable with the specified centered Gaussian law has mean zero and the required centered moment bound.",
+            "evaluation": "Match the moment inequality with the library condition in both directions and apply it to a centered Gaussian of variance s squared."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The result includes the degenerate law."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A Gaussian of variance four",
+        "intro": "Take a centered Gaussian whose standard deviation is two.",
+        "steps": [
+          {
+            "title": "Center the observation",
+            "detail": "The expectation is already zero.",
+            "math": "X\\sim\\mathcal N(0,4),\\quad Y=X",
+            "fallback": "The variance is the second argument of the Gaussian law."
+          },
+          {
+            "title": "Enter the scale",
+            "detail": "Square two exactly once.",
+            "math": "s=2,\\quad v=4",
+            "fallback": "The theorem expects a nonnegative scale."
+          },
+          {
+            "title": "Read the bound",
+            "detail": "The right side is unchanged when t changes sign.",
+            "math": "M(t)\\le e^{2t^2}",
+            "fallback": "At t zero both sides are one."
+          }
+        ],
+        "takeaway": "For a centered normal law its variance is a valid variance proxy.",
+        "boundary": "The zero-variance Gaussian is included. The tail formula with a denominator involving the variance requires separate treatment there."
+      },
+      "proof_bridge": {
+        "title": "Connect the two conventions",
+        "summary": "An explicit integrability requirement keeps the displayed expectations meaningful. The proof uses the existing Gaussian result for the identity function.",
+        "steps": [
+          {
+            "title": "Check the mean",
+            "detail": "The centered variable is integrable under the library condition.",
+            "math": "X=Y+\\mathbb E X",
+            "fallback": "Adding back a constant proves integrability of X."
+          },
+          {
+            "title": "Align the exponents",
+            "detail": "The two products agree by commutativity.",
+            "math": "vt^2/2=t^2s^2/2",
+            "fallback": "The library also supplies integrability at each tilt."
+          },
+          {
+            "title": "Use the law of X",
+            "detail": "Push X to the real line and apply the shared Gaussian estimate.",
+            "math": "X\\sim\\mathcal N(0,s^2)\\Rightarrow\\mathbb E X=0",
+            "fallback": "The identity function under this law has the requested proxy."
+          }
+        ],
+        "boundary": "The integrability clauses express finiteness of the expectations in the definition. A variance proxy need not be the smallest possible proxy."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Sub-Gaussian tails in Theorem A.3",
+          "pages": "printed p. 189 / PDF p. 201",
+          "pdf_page": 201,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=201"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The conditional version in Theorem A.5",
+          "pages": "printed p. 190 / PDF p. 202",
+          "pdf_page": 202,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=202"
+        }
+      ]
+    },
+    {
+      "slug": "rl-proxy-stability",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Lemma A.4, Stability under scaling and sums",
+        "pages": "printed p. 189 / PDF p. 201",
+        "pdf_page": 201,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=201"
+      },
+      "notation": [
+        {
+          "term": "s, r",
+          "meaning": "Scales of the two variables."
+        },
+        {
+          "term": "c",
+          "meaning": "A real multiplier."
+        },
+        {
+          "term": "M",
+          "meaning": "Moment-generating function of a centered variable."
+        }
+      ],
+      "algorithm": {
+        "title": "Do the calculation with proxies",
+        "kind": "How the proxy changes",
+        "steps": [
+          {
+            "title": "Change the tilt",
+            "detail": "For a fixed variable Y the product can be regrouped.",
+            "math": "t(cY)=(tc)Y",
+            "fallback": "The old moment bound applies at the new tilt."
+          },
+          {
+            "title": "Read the new proxy",
+            "detail": "Only the square of c enters the exponent.",
+            "math": "(tc)^2s^2=t^2(|c|s)^2",
+            "fallback": "The new scale is nonnegative even for negative c."
+          },
+          {
+            "title": "Combine an independent pair",
+            "detail": "Independence factors the exponential moment.",
+            "math": "M_{X+Y}(t)=M_X(t)M_Y(t)",
+            "fallback": "Adding the exponents adds the proxies."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.ScalarConcentration.scaled_mgf",
+        "BanditRLProof.RL.ScalarConcentration.centered_scale",
+        "BanditRLProof.RL.ScalarConcentration.centered_pair"
+      ],
+      "source_theorems": [
+        {
+          "label": "Scale a moment estimate directly",
+          "pages": "printed 189 / PDF 201",
+          "pdf_page": 201,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=201",
+          "math": "M_{cY}(t)\\le e^{c^2vt^2/2}",
+          "fallback": "If the moment-generating function of Y satisfies the proxy bound with v, then c times Y has proxy c squared times v.",
+          "plain": "If the moment-generating function of Y satisfies the proxy bound with v, then c times Y has proxy c squared times v.",
+          "relationship": "Regroup the tilt with c and square the absolute value.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use real random variables with centered moment bounds on one probability space. A multiplier may have either sign. The addition result assumes the two variables are independent.",
+            "assumptions": "An exponential moment bound with nonnegative proxy v.",
+            "parameters": "Any real c and tilt t.",
+            "guarantee": "If the moment-generating function of Y satisfies the proxy bound with v, then c times Y has proxy c squared times v.",
+            "evaluation": "Track the new scale after multiplying a variable or adding an independent pair, using the actual expectation of the result."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This helper acts on the supplied moment bound directly."
+          }
+        },
+        {
+          "label": "Scale the original variable",
+          "pages": "printed 189 / PDF 201",
+          "pdf_page": 201,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=201",
+          "math": "s_{cX}=|c|s",
+          "fallback": "An admissible scale for c times X is the absolute multiplier times the original scale.",
+          "plain": "An admissible scale for c times X is the absolute multiplier times the original scale.",
+          "relationship": "Center by the true expectation after multiplication.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Use real random variables with centered moment bounds on one probability space. A multiplier may have either sign. The addition result assumes the two variables are independent.",
+            "assumptions": "X satisfies Definition A.2 at scale s.",
+            "parameters": "All real multipliers.",
+            "guarantee": "An admissible scale for c times X is the absolute multiplier times the original scale.",
+            "evaluation": "Track the new scale after multiplying a variable or adding an independent pair, using the actual expectation of the result."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The equation designates a valid choice of scale."
+          }
+        },
+        {
+          "label": "Add independent variables",
+          "pages": "printed 189 / PDF 201",
+          "pdf_page": 201,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=201",
+          "math": "s_{X+Y}=\\sqrt{s^2+r^2}",
+          "fallback": "The sum admits the square root of the sum of squared scales.",
+          "plain": "The sum admits the square root of the sum of squared scales.",
+          "relationship": "Apply independence to the centered pair and add the proxies.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Use real random variables with centered moment bounds on one probability space. A multiplier may have either sign. The addition result assumes the two variables are independent.",
+            "assumptions": "Independent X and Y satisfying Definition A.2.",
+            "parameters": "Nonnegative scales s and r.",
+            "guarantee": "The sum admits the square root of the sum of squared scales.",
+            "evaluation": "Track the new scale after multiplying a variable or adding an independent pair, using the actual expectation of the result."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No assumption of identical distributions is needed."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two independent variables of unit scale",
+        "intro": "The variables may have different means and distributions.",
+        "steps": [
+          {
+            "title": "Center each input",
+            "detail": "Subtract the two expectations separately.",
+            "math": "\\begin{gathered}X_0=X-\\mathbb E X\\\\Y_0=Y-\\mathbb E Y\\end{gathered}",
+            "fallback": "Centering preserves independence."
+          },
+          {
+            "title": "Multiply the upper bounds",
+            "detail": "Each centered moment is bounded by the same exponential.",
+            "math": "e^{t^2/2}e^{t^2/2}=e^{t^2}",
+            "fallback": "The variance proxy is now two."
+          },
+          {
+            "title": "Return to the scale",
+            "detail": "Take the nonnegative square root.",
+            "math": "s_{\\rm sum}=\\sqrt{1^2+1^2}=\\sqrt2",
+            "fallback": "The two input means may both be nonzero."
+          }
+        ],
+        "takeaway": "For independent variables the squares of the scales add.",
+        "boundary": "Reflection changes the sign of the tilt and leaves the scale unchanged. At multiplier zero the centered variable vanishes."
+      },
+      "proof_bridge": {
+        "title": "Keep the expectation in each statement",
+        "summary": "The library combines variables whose exponential moments already obey a centered bound. The original lemma centers the transformed variable.",
+        "steps": [
+          {
+            "title": "Center after multiplication",
+            "detail": "Use linearity of integration.",
+            "math": "cX-\\mathbb E[cX]=c(X-\\mathbb E X)",
+            "fallback": "The absolute value appears only in the scale."
+          },
+          {
+            "title": "Center after addition",
+            "detail": "Integrability follows from the centered moment hypotheses.",
+            "math": "\\begin{gathered}X+Y-\\mathbb E[X+Y]\\\\{}=(X-\\mathbb E X)+(Y-\\mathbb E Y)\\end{gathered}",
+            "fallback": "The shifted variables are still independent."
+          },
+          {
+            "title": "Translate the proxy",
+            "detail": "The sum of the proxies is nonnegative.",
+            "math": "\\left(\\sqrt{s^2+r^2}\\right)^2=s^2+r^2",
+            "fallback": "This aligns the two scale conventions."
+          }
+        ],
+        "boundary": "The scaling argument uses every real tilt. The particular additive proxy in the second part uses independence."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Definition A.2 on the same page",
+          "pages": "printed p. 189 / PDF p. 201",
+          "pdf_page": 201,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=201"
+        }
+      ]
+    },
+    {
+      "slug": "rl-proxy-tails",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem A.3, Sub-Gaussian tail bound",
+        "pages": "printed p. 189 / PDF p. 201",
+        "pdf_page": 201,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=201"
+      },
+      "notation": [
+        {
+          "term": "Y",
+          "meaning": "Centered random variable."
+        },
+        {
+          "term": "e",
+          "meaning": "Strictly positive threshold."
+        },
+        {
+          "term": "s",
+          "meaning": "Nonnegative scale."
+        },
+        {
+          "term": "z",
+          "meaning": "One-sided exponential bound at a positive scale."
+        }
+      ],
+      "algorithm": {
+        "title": "Take one tail at a time",
+        "kind": "One-sided and absolute tails",
+        "steps": [
+          {
+            "title": "Center the variable",
+            "detail": "The same expectation appears in both tails.",
+            "math": "Y=X-\\mathbb E X",
+            "fallback": "The positive tail corresponds to Y at least e."
+          },
+          {
+            "title": "Use a positive scale",
+            "detail": "Write the exponential only when the denominator is positive.",
+            "math": "z=\\exp\\left(-\\frac{e^2}{2s^2}\\right)",
+            "fallback": "Each direction has the same upper bound."
+          },
+          {
+            "title": "Reflect",
+            "detail": "The negative of Y has the same variance proxy.",
+            "math": "-Y=\\mathbb E X-X",
+            "fallback": "Apply the positive-tail lemma to the reflected variable."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.ScalarConcentration.proxy_tails",
+        "BanditRLProof.RL.ScalarConcentration.centered_deviation"
+      ],
+      "source_theorems": [
+        {
+          "label": "Bounds for a given proxy",
+          "pages": "printed 189 / PDF 201",
+          "pdf_page": 201,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=201",
+          "math": "\\begin{gathered}v>0,\\ z=\\exp(-e^2/(2v))\\\\ P(\\pm Y\\ge e)\\le z\\\\P(|Y|\\ge e)\\le2z\\end{gathered}",
+          "fallback": "A bound on the moment-generating function gives both signed tails and the absolute tail. At proxy zero the absolute tail vanishes.",
+          "plain": "A bound on the moment-generating function gives both signed tails and the absolute tail. At proxy zero the absolute tail vanishes.",
+          "relationship": "Use the tail theorem twice and bound the union.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let X be a real variable with the centered sub-Gaussian moment bound at scale s. Choose a strictly positive threshold e. Treat zero scale separately.",
+            "assumptions": "A moment bound at nonnegative proxy v and a positive threshold.",
+            "parameters": "Any probability space and variable Y.",
+            "guarantee": "A bound on the moment-generating function gives both signed tails and the absolute tail. At proxy zero the absolute tail vanishes.",
+            "evaluation": "Prove the positive and negative one-sided bounds and the two-sided bound on closed tail events."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The notation with two signs denotes two separate inequalities."
+          }
+        },
+        {
+          "label": "A.3 for the centered variable",
+          "pages": "printed 189 / PDF 201",
+          "pdf_page": 201,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=201",
+          "math": "\\begin{gathered}P(X-\\mathbb E X\\ge e)\\le z\\\\P(|X-\\mathbb E X|\\ge e)\\le2z\\end{gathered}",
+          "fallback": "For positive scale the original one-sided and absolute estimates hold, as does the reflected estimate. For zero scale a positive absolute deviation has probability zero.",
+          "plain": "For positive scale the original one-sided and absolute estimates hold, as does the reflected estimate. For zero scale a positive absolute deviation has probability zero.",
+          "relationship": "Insert the centered variable and the squared scale.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Let X be a real variable with the centered sub-Gaussian moment bound at scale s. Choose a strictly positive threshold e. Treat zero scale separately.",
+            "assumptions": "Definition A.2 at scale s and a strictly positive threshold.",
+            "parameters": "Nonnegative scale and every positive threshold.",
+            "guarantee": "For positive scale the original one-sided and absolute estimates hold, as does the reflected estimate. For zero scale a positive absolute deviation has probability zero.",
+            "evaluation": "Prove the positive and negative one-sided bounds and the two-sided bound on closed tail events."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The exponential is used only at positive scale."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A deviation of two at unit scale",
+        "intro": "A unit scale gives a variance proxy of one.",
+        "steps": [
+          {
+            "title": "Set the parameters",
+            "detail": "Take the threshold to be two.",
+            "math": "e=2,\\quad s=1",
+            "fallback": "The two-sided event uses either sign."
+          },
+          {
+            "title": "Calculate one side",
+            "detail": "The square of the threshold is four.",
+            "math": "P(Y\\ge2)\\le\\exp(-2)",
+            "fallback": "The same number bounds the reflected event."
+          },
+          {
+            "title": "Take their union",
+            "detail": "Add the two one-sided probabilities.",
+            "math": "P(|Y|\\ge2)\\le2\\exp(-2)",
+            "fallback": "The multiplier comes from the two events."
+          }
+        ],
+        "takeaway": "Proving both one-sided statements retains their smaller individual constants.",
+        "boundary": "At scale zero the centered variable vanishes almost surely. For every positive threshold the absolute tail has probability zero."
+      },
+      "proof_bridge": {
+        "title": "Use both signs of the same bound",
+        "summary": "The library estimates the probability of a weak inequality using the proxy in the exponential moment condition.",
+        "steps": [
+          {
+            "title": "Apply the tail theorem",
+            "detail": "Use both Y and its negative.",
+            "math": "P(Y\\ge e),\\ P(-Y\\ge e)\\le z",
+            "fallback": "Both inequalities include equality at the threshold."
+          },
+          {
+            "title": "Cover the absolute event",
+            "detail": "One of the two signed deviations must occur.",
+            "math": "\\begin{gathered}\\{|Y|\\ge e\\}\\\\{}=\\{Y\\ge e\\}\\cup\\{-Y\\ge e\\}\\end{gathered}",
+            "fallback": "Subadditivity is sufficient."
+          },
+          {
+            "title": "Add the upper bounds",
+            "detail": "Both directions have the same exponent.",
+            "math": "P(|Y|\\ge e)\\le2z",
+            "fallback": "There is no independence assumption between the two events."
+          }
+        ],
+        "boundary": "The positive and absolute tails are the two conclusions on the page. The reflected tail is an additional conclusion. The zero proxy case avoids a zero denominator."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The centered moment hypothesis in A.2",
+          "pages": "printed p. 189 / PDF p. 201",
+          "pdf_page": 201,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=201"
+        }
+      ]
+    },
+    {
+      "slug": "rl-bounded-average",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Lemma A.1, the Hoeffding bounds for an empirical mean",
+        "pages": "printed p. 189 / PDF p. 201",
+        "pdf_page": 201,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=201"
+      },
+      "notation": [
+        {
+          "term": "Z",
+          "meaning": "Empirical mean."
+        },
+        {
+          "term": "w",
+          "meaning": "Width b minus a."
+        },
+        {
+          "term": "v",
+          "meaning": "Proxy for the centered empirical mean."
+        },
+        {
+          "term": "e",
+          "meaning": "Positive deviation threshold."
+        }
+      ],
+      "algorithm": {
+        "title": "Track the normalization",
+        "kind": "Hoeffding for a bounded average",
+        "steps": [
+          {
+            "title": "Apply the bounded-variable lemma",
+            "detail": "Each centered observation has a common proxy.",
+            "math": "v_1=(w/2)^2",
+            "fallback": "The mean can be nonzero."
+          },
+          {
+            "title": "Add the proxies",
+            "detail": "Subtracting the common mean preserves independence.",
+            "math": "v_{\\rm sum}=nw^2/4",
+            "fallback": "The count must be positive for the next step."
+          },
+          {
+            "title": "Average the sum",
+            "detail": "Scaling by the reciprocal squares that factor in the proxy.",
+            "math": "v=\\frac{1}{n^2}\\frac{nw^2}{4}=\\frac{w^2}{4n}",
+            "fallback": "The centered average has scale w divided by twice the square root of n."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.ScalarConcentration.average_proxy",
+        "BanditRLProof.RL.ScalarConcentration.average_tails"
+      ],
+      "source_theorems": [
+        {
+          "label": "Center and average independent samples",
+          "pages": "printed 189 / PDF 201",
+          "pdf_page": 201,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=201",
+          "math": "v=\\frac{(b-a)^2}{4n}",
+          "fallback": "The centered average has this valid variance proxy under the common bounds.",
+          "plain": "The centered average has this valid variance proxy under the common bounds.",
+          "relationship": "Apply the shared bounded-variable estimate to each summand and scale the independent sum.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a positive number n of independent real observations. All have the same mean m and lie almost surely in the same closed interval from a to b. The book assumes identical distributions. This argument uses only the specified common mean and bounds.",
+            "assumptions": "Independent almost everywhere measurable observations with common mean and bounds.",
+            "parameters": "Positive sample size n.",
+            "guarantee": "The centered average has this valid variance proxy under the common bounds.",
+            "evaluation": "Bound both one-sided deviations of the empirical mean and the absolute deviation. Retain the exact exponent of A.1."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The square of the inverse sample size is essential."
+          }
+        },
+        {
+          "label": "The three Hoeffding inequalities",
+          "pages": "printed 189 / PDF 201",
+          "pdf_page": 201,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=201",
+          "math": "\\begin{gathered}z=\\exp(-2ne^2/(b-a)^2)\\\\P(Z-m\\ge e)\\le z\\\\P(m-Z\\ge e)\\le z\\\\P(|Z-m|\\ge e)\\le 2z\\end{gathered}",
+          "fallback": "Both one-sided bounds and the absolute bound hold with the printed constants. Zero width gives zero absolute tail probability.",
+          "plain": "Both one-sided bounds and the absolute bound hold with the printed constants. Zero width gives zero absolute tail probability.",
+          "relationship": "Use the average proxy and simplify the exponent at positive width.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Use a positive number n of independent real observations. All have the same mean m and lie almost surely in the same closed interval from a to b. The book assumes identical distributions. This argument uses only the specified common mean and bounds.",
+            "assumptions": "Independent observations with a common mean and almost sure bounds.",
+            "parameters": "Positive n and threshold e, with a at most b.",
+            "guarantee": "Both one-sided bounds and the absolute bound hold with the printed constants. Zero width gives zero absolute tail probability.",
+            "evaluation": "Bound both one-sided deviations of the empirical mean and the absolute deviation. Retain the exact exponent of A.1."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The identical distribution assumption can be dropped. The displayed exponential assumes a positive width."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two observations in the unit interval",
+        "intro": "Assume a common mean and independence. Consider an upward deviation of at least one half.",
+        "steps": [
+          {
+            "title": "Calculate the proxy",
+            "detail": "Use n equal to two and width one.",
+            "math": "v=1/(4\\cdot2)=1/8",
+            "fallback": "A single observation had proxy one quarter."
+          },
+          {
+            "title": "Compute the exponent",
+            "detail": "The threshold is one half.",
+            "math": "-\\frac{(1/2)^2}{2(1/8)}=-1",
+            "fallback": "This is a one-sided calculation."
+          },
+          {
+            "title": "Read the bound",
+            "detail": "Use the upper event with the original mean.",
+            "math": "P(Z-m\\ge1/2)\\le\\exp(-1)",
+            "fallback": "The test expands the average of the two observations explicitly."
+          }
+        ],
+        "takeaway": "The factor of n comes from independent addition followed by scaling the sum.",
+        "boundary": "If a equals b, all observations are the same constant almost surely. Positive deviations have probability zero."
+      },
+      "proof_bridge": {
+        "title": "Substitute the variance proxy",
+        "summary": "For a positive interval width use the two one-sided estimates before taking a union.",
+        "steps": [
+          {
+            "title": "Center once",
+            "detail": "Every term has expectation m.",
+            "math": "Z-m=\\frac1n\\sum_i(X_i-m)",
+            "fallback": "The sample size is positive."
+          },
+          {
+            "title": "Simplify the quotient",
+            "detail": "Substitute the computed proxy.",
+            "math": "-\\frac{e^2}{2v}=-\\frac{2ne^2}{w^2}",
+            "fallback": "Both denominators are positive."
+          },
+          {
+            "title": "Use both tails",
+            "detail": "Each one-sided estimate has leading constant one.",
+            "math": "\\begin{gathered}P(|Z-m|\\ge e)\\\\{}\\le2\\exp(-2ne^2/w^2)\\end{gathered}",
+            "fallback": "The absolute bound follows from a union."
+          }
+        ],
+        "boundary": "Independence and a common mean suffice for this extension. The absolute bound alone would not recover the two smaller one-sided constants."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The moment convention and scalar tails in A.2–A.3",
+          "pages": "printed p. 189 / PDF p. 201",
+          "pdf_page": 201,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=201"
+        }
+      ]
+    },
+    {
+      "slug": "rl-hoeffding-radius",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Lemma A.1, the high-probability radius after inversion",
+        "pages": "printed p. 189 / PDF p. 201",
+        "pdf_page": 201,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=201"
+      },
+      "notation": [
+        {
+          "term": "Z",
+          "meaning": "Average of the observations."
+        },
+        {
+          "term": "w",
+          "meaning": "Width of the common interval."
+        },
+        {
+          "term": "δ",
+          "meaning": "Requested failure budget."
+        },
+        {
+          "term": "r",
+          "meaning": "Radius of the confidence interval."
+        }
+      ],
+      "algorithm": {
+        "title": "Invert the exponential at positive width",
+        "kind": "Inverting the Hoeffding bound",
+        "steps": [
+          {
+            "title": "Choose the budget",
+            "detail": "The two-sided bound has an initial factor of two.",
+            "math": "2e^{-2nr^2/w^2}=\\delta",
+            "fallback": "This calculation assumes w is positive."
+          },
+          {
+            "title": "Take a logarithm",
+            "detail": "Move the constant inside the logarithm.",
+            "math": "2nr^2/w^2=\\log(2/\\delta)",
+            "fallback": "The logarithm is positive."
+          },
+          {
+            "title": "Choose the positive root",
+            "detail": "The radius is a distance.",
+            "math": "r=w\\sqrt{\\frac{\\log(2/\\delta)}{2n}}",
+            "fallback": "At positive width this qualifies as a positive tail threshold."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.ScalarConcentration.radius_exponent",
+        "BanditRLProof.RL.ScalarConcentration.average_radius"
+      ],
+      "source_theorems": [
+        {
+          "label": "Evaluate the exponent at the chosen radius",
+          "pages": "printed 189 / PDF 201",
+          "pdf_page": 201,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=201",
+          "math": "\\begin{gathered}r=w\\sqrt{\\log(2/\\delta)/(2n)}>0\\\\2e^{-2nr^2/w^2}=\\delta\\end{gathered}",
+          "fallback": "At a positive width the radius is strictly positive and the exponential bound equals the chosen budget.",
+          "plain": "At a positive width the radius is strictly positive and the exponential bound equals the chosen budget.",
+          "relationship": "Square the root and use the inverse relation between log and exp.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a positive number of independent observations with common mean m and common almost sure bounds a and b. Choose a failure probability strictly between zero and one.",
+            "assumptions": "Positive real n and width w with budget between zero and one.",
+            "parameters": "Real parameters.",
+            "guarantee": "At a positive width the radius is strictly positive and the exponential bound equals the chosen budget.",
+            "evaluation": "Show that the closed interval of the specified radius around the mean contains the empirical average with probability at least one minus the budget."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The numerical calculation permits any positive real n."
+          }
+        },
+        {
+          "label": "The closed confidence event",
+          "pages": "printed 189 / PDF 201",
+          "pdf_page": 201,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=201",
+          "math": "\\begin{gathered}r=(b-a)\\sqrt{\\frac{\\log(2/\\delta)}{2n}}\\\\P(|Z-m|\\le r)\\ge1-\\delta\\end{gathered}",
+          "fallback": "The average lies within the displayed radius of its common mean with at least the requested probability.",
+          "plain": "The average lies within the displayed radius of its common mean with at least the requested probability.",
+          "relationship": "Use a union covering the sample space, with a separate argument at zero width.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Use a positive number of independent observations with common mean m and common almost sure bounds a and b. Choose a failure probability strictly between zero and one.",
+            "assumptions": "Independent observations with common mean and bounds.",
+            "parameters": "Positive integer n and a failure budget strictly between zero and one.",
+            "guarantee": "The average lies within the displayed radius of its common mean with at least the requested probability.",
+            "evaluation": "Show that the closed interval of the specified radius around the mean contains the empirical average with probability at least one minus the budget."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Common means and bounds suffice without identical distributions."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Half the probability budget",
+        "intro": "Consider two independent observations in an interval of width one. Request coverage of at least one half.",
+        "steps": [
+          {
+            "title": "Compute the logarithm",
+            "detail": "Set the budget to one half.",
+            "math": "\\log(2/\\delta)=\\log4",
+            "fallback": "The leading two comes from using two tails."
+          },
+          {
+            "title": "Choose the radius",
+            "detail": "Substitute the sample count and width.",
+            "math": "r=\\sqrt{\\log4/4}",
+            "fallback": "The positive root applies here."
+          },
+          {
+            "title": "Substitute it back",
+            "detail": "The original tail estimate returns the requested number.",
+            "math": "2e^{-4r^2}=2e^{-\\log4}=1/2",
+            "fallback": "This verifies the inversion exactly."
+          }
+        ],
+        "takeaway": "The two in the logarithm is needed to offset the two-sided leading constant.",
+        "boundary": "When the width is zero the radius vanishes. A positive-threshold estimate cannot be applied at zero. Instead, the centered average vanishes almost surely."
+      },
+      "proof_bridge": {
+        "title": "Keep the endpoints in the confidence event",
+        "summary": "Use two events whose union covers the sample space. Equality at the threshold belongs to both.",
+        "steps": [
+          {
+            "title": "Choose the good event",
+            "detail": "The average may lie on the boundary.",
+            "math": "G=\\{|Z-m|\\le r\\}",
+            "fallback": "The target uses a weak inequality."
+          },
+          {
+            "title": "Use the closed tail",
+            "detail": "This is the event controlled by the exponential.",
+            "math": "T=\\{|Z-m|\\ge r\\}",
+            "fallback": "The two events may overlap."
+          },
+          {
+            "title": "Cover the sample space",
+            "detail": "Use subadditivity and the budget.",
+            "math": "1\\le P(G)+P(T)\\le P(G)+\\delta",
+            "fallback": "Subtract the budget from both sides."
+          }
+        ],
+        "boundary": "The print statement uses identical distributions. The proof keeps the common mean, common bounds and independence throughout."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The double-sided estimate in Lemma A.1",
+          "pages": "printed p. 189 / PDF p. 201",
+          "pdf_page": 201,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=201"
+        }
+      ]
     }
   ]
 }

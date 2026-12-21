@@ -1055,3 +1055,8 @@ import BanditRLProof.OnlineSupportIntegral
 import BanditRLProof.OnlineInteriorSegment
 import BanditRLProof.OnlineConvexIntegral
 import BanditRLProof.OnlineHausdorff
+import BanditRLProof.RL.CenteredProxy
+import BanditRLProof.RL.ProxyStability
+import BanditRLProof.RL.ProxyTails
+import BanditRLProof.RL.BoundedAverage
+import BanditRLProof.RL.HoeffdingRadius

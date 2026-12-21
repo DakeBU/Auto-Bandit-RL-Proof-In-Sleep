@@ -442,3 +442,8 @@ import Tests.OnlineSupportIntegral
 import Tests.OnlineInteriorSegment
 import Tests.OnlineConvexIntegral
 import Tests.OnlineHausdorff
+import Tests.CenteredProxy
+import Tests.ProxyStability
+import Tests.ProxyTails
+import Tests.BoundedAverage
+import Tests.HoeffdingRadius

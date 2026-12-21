@@ -32251,6 +32251,204 @@
       "dependencies": [
         "BanditRL.OnlineConvex.separation_open"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.ScalarConcentration.centered_expression",
+      "title": "Definition A.2 in the library",
+      "chapter": "rl-centered-proxy",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "The centered library condition is equivalent to integrability of X and all the exponentials together with the displayed moment inequality.",
+      "math": "\\forall t\\in\\mathbb R,\\quad M(t)\\le e^{t^2s^2/2}",
+      "intuition": "Recover integrability of X and align the two exponents.",
+      "why": "Center a variable by subtracting its expectation before measuring exponential growth. The book calls the scale s. The probability library takes the square of that number as its variance proxy.",
+      "position": "Definition A.2 in the library",
+      "proof_idea": "Recover integrability of X and align the two exponents.",
+      "lean_notes": "The library takes the squared scale.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.ScalarConcentration.gaussian_centered",
+      "title": "The Gaussian example",
+      "chapter": "rl-centered-proxy",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "A variable with the specified centered Gaussian law has mean zero and the required centered moment bound.",
+      "math": "\\begin{gathered}X\\sim\\mathcal N(0,s^2),\\quad \\mathbb E X=0\\\\ M(t)\\le e^{t^2s^2/2}\\end{gathered}",
+      "intuition": "Transfer the existing estimate for the identity function along the law of X.",
+      "why": "Center a variable by subtracting its expectation before measuring exponential growth. The book calls the scale s. The probability library takes the square of that number as its variance proxy.",
+      "position": "The Gaussian example",
+      "proof_idea": "Transfer the existing estimate for the identity function along the law of X.",
+      "lean_notes": "The result includes the degenerate law.",
+      "dependencies": [
+        "BanditRLProof.RL.ScalarConcentration.centered_expression",
+        "BanditRLProof.LowerBounds.hasSubgaussianMGF_id_gaussianReal_zero"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.ScalarConcentration.scaled_mgf",
+      "title": "Scale a moment estimate directly",
+      "chapter": "rl-proxy-stability",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "If the moment-generating function of Y satisfies the proxy bound with v, then c times Y has proxy c squared times v.",
+      "math": "M_{cY}(t)\\le e^{c^2vt^2/2}",
+      "intuition": "Regroup the tilt with c and square the absolute value.",
+      "why": "Multiplying by a real number multiplies the variance proxy by its square. Independent centered variables have additive proxies. Taking a square root turns the result back into the scale used by the book.",
+      "position": "Scale a moment estimate directly",
+      "proof_idea": "Regroup the tilt with c and square the absolute value.",
+      "lean_notes": "This helper acts on the supplied moment bound directly.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.ScalarConcentration.centered_scale",
+      "title": "Scale the original variable",
+      "chapter": "rl-proxy-stability",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "An admissible scale for c times X is the absolute multiplier times the original scale.",
+      "math": "s_{cX}=|c|s",
+      "intuition": "Center by the true expectation after multiplication.",
+      "why": "Multiplying by a real number multiplies the variance proxy by its square. Independent centered variables have additive proxies. Taking a square root turns the result back into the scale used by the book.",
+      "position": "Scale the original variable",
+      "proof_idea": "Center by the true expectation after multiplication.",
+      "lean_notes": "The equation designates a valid choice of scale.",
+      "dependencies": [
+        "BanditRLProof.RL.ScalarConcentration.scaled_mgf",
+        "BanditRLProof.RL.ScalarConcentration.centered_expression"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.ScalarConcentration.centered_pair",
+      "title": "Add independent variables",
+      "chapter": "rl-proxy-stability",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "The sum admits the square root of the sum of squared scales.",
+      "math": "s_{X+Y}=\\sqrt{s^2+r^2}",
+      "intuition": "Apply independence to the centered pair and add the proxies.",
+      "why": "Multiplying by a real number multiplies the variance proxy by its square. Independent centered variables have additive proxies. Taking a square root turns the result back into the scale used by the book.",
+      "position": "Add independent variables",
+      "proof_idea": "Apply independence to the centered pair and add the proxies.",
+      "lean_notes": "No assumption of identical distributions is needed.",
+      "dependencies": [
+        "BanditRLProof.RL.ScalarConcentration.centered_expression"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.ScalarConcentration.proxy_tails",
+      "title": "Bounds for a given proxy",
+      "chapter": "rl-proxy-tails",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A bound on the moment-generating function gives both signed tails and the absolute tail. At proxy zero the absolute tail vanishes.",
+      "math": "\\begin{gathered}v>0,\\ z=\\exp(-e^2/(2v))\\\\ P(\\pm Y\\ge e)\\le z\\\\P(|Y|\\ge e)\\le2z\\end{gathered}",
+      "intuition": "Use the tail theorem twice and bound the union.",
+      "why": "An exponential moment bound controls positive deviations. Applying it to the negative of the same centered variable controls the opposite tail. Their union gives the factor of two.",
+      "position": "Bounds for a given proxy",
+      "proof_idea": "Use the tail theorem twice and bound the union.",
+      "lean_notes": "The notation with two signs denotes two separate inequalities.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.ScalarConcentration.centered_deviation",
+      "title": "A.3 for the centered variable",
+      "chapter": "rl-proxy-tails",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "For positive scale the original one-sided and absolute estimates hold, as does the reflected estimate. For zero scale a positive absolute deviation has probability zero.",
+      "math": "\\begin{gathered}P(X-\\mathbb E X\\ge e)\\le z\\\\P(|X-\\mathbb E X|\\ge e)\\le2z\\end{gathered}",
+      "intuition": "Insert the centered variable and the squared scale.",
+      "why": "An exponential moment bound controls positive deviations. Applying it to the negative of the same centered variable controls the opposite tail. Their union gives the factor of two.",
+      "position": "A.3 for the centered variable",
+      "proof_idea": "Insert the centered variable and the squared scale.",
+      "lean_notes": "The exponential is used only at positive scale.",
+      "dependencies": [
+        "BanditRLProof.RL.ScalarConcentration.centered_expression",
+        "BanditRLProof.RL.ScalarConcentration.proxy_tails"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.ScalarConcentration.average_proxy",
+      "title": "Center and average independent samples",
+      "chapter": "rl-bounded-average",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The centered average has this valid variance proxy under the common bounds.",
+      "math": "v=\\frac{(b-a)^2}{4n}",
+      "intuition": "Apply the shared bounded-variable estimate to each summand and scale the independent sum.",
+      "why": "An average combines n independent centered variables and then divides the sum by n. The sum gains a factor of n in its variance proxy. The division contributes the square of the reciprocal and leaves one factor of n in the denominator.",
+      "position": "Center and average independent samples",
+      "proof_idea": "Apply the shared bounded-variable estimate to each summand and scale the independent sum.",
+      "lean_notes": "The square of the inverse sample size is essential.",
+      "dependencies": [
+        "BanditRLProof.Concentration.boundedCentered_hasSubgaussianMGF_of_mem_Icc_integral_eq",
+        "BanditRLProof.Concentration.intervalVarianceProxy",
+        "BanditRLProof.RL.ScalarConcentration.scaled_mgf"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.ScalarConcentration.average_tails",
+      "title": "The three Hoeffding inequalities",
+      "chapter": "rl-bounded-average",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "Both one-sided bounds and the absolute bound hold with the printed constants. Zero width gives zero absolute tail probability.",
+      "math": "\\begin{gathered}z=\\exp(-2ne^2/(b-a)^2)\\\\P(Z-m\\ge e)\\le z\\\\P(m-Z\\ge e)\\le z\\\\P(|Z-m|\\ge e)\\le 2z\\end{gathered}",
+      "intuition": "Use the average proxy and simplify the exponent at positive width.",
+      "why": "An average combines n independent centered variables and then divides the sum by n. The sum gains a factor of n in its variance proxy. The division contributes the square of the reciprocal and leaves one factor of n in the denominator.",
+      "position": "The three Hoeffding inequalities",
+      "proof_idea": "Use the average proxy and simplify the exponent at positive width.",
+      "lean_notes": "The identical distribution assumption can be dropped. The displayed exponential assumes a positive width.",
+      "dependencies": [
+        "BanditRLProof.RL.ScalarConcentration.average_proxy",
+        "BanditRLProof.RL.ScalarConcentration.proxy_tails"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.ScalarConcentration.radius_exponent",
+      "title": "Evaluate the exponent at the chosen radius",
+      "chapter": "rl-hoeffding-radius",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "At a positive width the radius is strictly positive and the exponential bound equals the chosen budget.",
+      "math": "\\begin{gathered}r=w\\sqrt{\\log(2/\\delta)/(2n)}>0\\\\2e^{-2nr^2/w^2}=\\delta\\end{gathered}",
+      "intuition": "Square the root and use the inverse relation between log and exp.",
+      "why": "Start from the largest probability of failure you will allow. Solving the two-sided exponential estimate for its threshold gives a radius around the common mean. A collapsed interval gives the exact mean.",
+      "position": "Evaluate the exponent at the chosen radius",
+      "proof_idea": "Square the root and use the inverse relation between log and exp.",
+      "lean_notes": "The numerical calculation permits any positive real n.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.ScalarConcentration.average_radius",
+      "title": "The closed confidence event",
+      "chapter": "rl-hoeffding-radius",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The average lies within the displayed radius of its common mean with at least the requested probability.",
+      "math": "\\begin{gathered}r=(b-a)\\sqrt{\\frac{\\log(2/\\delta)}{2n}}\\\\P(|Z-m|\\le r)\\ge1-\\delta\\end{gathered}",
+      "intuition": "Use a union covering the sample space, with a separate argument at zero width.",
+      "why": "Start from the largest probability of failure you will allow. Solving the two-sided exponential estimate for its threshold gives a radius around the common mean. A collapsed interval gives the exact mean.",
+      "position": "The closed confidence event",
+      "proof_idea": "Use a union covering the sample space, with a separate argument at zero width.",
+      "lean_notes": "Common means and bounds suffice without identical distributions.",
+      "dependencies": [
+        "BanditRLProof.RL.ScalarConcentration.average_tails",
+        "BanditRLProof.RL.ScalarConcentration.average_proxy",
+        "BanditRLProof.RL.ScalarConcentration.radius_exponent"
+      ]
     }
   ]
 }
