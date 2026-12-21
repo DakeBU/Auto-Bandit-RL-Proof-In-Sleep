@@ -276,3 +276,4 @@ import Tests.OnlineBallLeader
 import Tests.OfflineFork
 import Tests.HistoryCoverage
 import Tests.FittedControl
+import Tests.FiniteLS

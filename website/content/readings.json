@@ -28662,6 +28662,277 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=68"
         }
       ]
+    },
+    {
+      "slug": "rl-finite-ls",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Lemma A.11, least-squares generalization with a finite class",
+        "pages": "printed p. 191 / PDF p. 203",
+        "pdf_page": 203,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=203"
+      },
+      "notation": [
+        {
+          "term": "m",
+          "meaning": "Conditional mean response given the input."
+        },
+        {
+          "term": "R(f)",
+          "meaning": "Expected squared difference between the candidate and the conditional mean."
+        },
+        {
+          "term": "Z",
+          "meaning": "Loss of the candidate minus loss of the conditional mean on the same row."
+        },
+        {
+          "term": "L",
+          "meaning": "Natural logarithm of twice the class size divided by the failure probability."
+        }
+      ],
+      "algorithm": {
+        "title": "Fit by squared loss",
+        "kind": "Finite-class regression",
+        "steps": [
+          {
+            "title": "Fix a class",
+            "detail": "The regression function may be absent from the class. Let e be the best squared prediction error.",
+            "math": "e=\\min_{g\\in F} R(g)",
+            "fallback": "A nonempty finite class attains its minimum."
+          },
+          {
+            "title": "Score each member",
+            "detail": "Add the row losses for a data set of n independent copies.",
+            "math": "S(f)=\\sum_i (f(X_i)-Y_i)^2",
+            "fallback": "Candidate scores use the same data."
+          },
+          {
+            "title": "Retain all ties",
+            "detail": "Any member attaining the smallest observed score is a valid output.",
+            "math": "\\hat f\\in\\arg\\min_{f\\in F}S(f)",
+            "fallback": "A common event avoids selecting a particular tie rule."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.FiniteLS.excess_moments",
+        "BanditRLProof.FiniteLS.signed_tail",
+        "BanditRLProof.FiniteLS.simultaneous",
+        "BanditRLProof.FiniteLS.compare_on_event",
+        "BanditRLProof.FiniteLS.erm_bound",
+        "BanditRLProof.FiniteLS.success_measurable"
+      ],
+      "source_theorems": [
+        {
+          "label": "Obtain a relative second moment",
+          "pages": "printed 192 / PDF 204",
+          "pdf_page": 204,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=204",
+          "math": "\\mathbb E[Z^2]\\le4B^2R(f)",
+          "fallback": "The second moment shrinks in proportion to risk.",
+          "plain": "The second moment shrinks in proportion to risk.",
+          "relationship": "Integrate the factored row bound and collect the range and mean identities.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Independent copies of a measurable input and response, with response between zero and B almost surely. The conditional mean and all candidate functions take values in that interval. The finite nonempty class is fixed before sampling.",
+            "assumptions": "One bounded regression problem.",
+            "parameters": "Fixed measurable predictor.",
+            "guarantee": "The second moment shrinks in proportion to risk.",
+            "evaluation": "Expected squared prediction error under the input marginal."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "This controls the raw second moment directly."
+          }
+        },
+        {
+          "label": "Test one direction",
+          "pages": "printed 192 / PDF 204",
+          "pdf_page": 204,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=204",
+          "math": "P(s\\Delta\\ge b)\\le e^{-L}",
+          "fallback": "The signed difference between total excess and n times risk has a one-sided probability bound.",
+          "plain": "The signed difference between total excess and n times risk has a one-sided probability bound.",
+          "relationship": "Combine the one-row moment and product tail.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Independent copies of a measurable input and response, with response between zero and B almost surely. The conditional mean and all candidate functions take values in that interval. The finite nonempty class is fixed before sampling.",
+            "assumptions": "Fixed predictor and independent sample.",
+            "parameters": "Unit sign and any real L.",
+            "guarantee": "The signed difference between total excess and n times risk has a one-sided probability bound.",
+            "evaluation": "Expected squared prediction error under the input marginal."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "Here b is half the total expected excess plus five times the squared range times L."
+          }
+        },
+        {
+          "label": "Use one common event",
+          "pages": "printed 192 / PDF 204",
+          "pdf_page": 204,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=204",
+          "math": "P(\\bigcap_f E_f^c)\\ge1-\\delta",
+          "fallback": "All candidates meet both deviation tests together with high probability.",
+          "plain": "All candidates meet both deviation tests together with high probability.",
+          "relationship": "Sum the failure bounds over the class.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Independent copies of a measurable input and response, with response between zero and B almost surely. The conditional mean and all candidate functions take values in that interval. The finite nonempty class is fixed before sampling.",
+            "assumptions": "Fixed finite nonempty class of bounded measurable functions.",
+            "parameters": "Any number of independent copies.",
+            "guarantee": "All candidates meet both deviation tests together with high probability.",
+            "evaluation": "Expected squared prediction error under the input marginal."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The tests use the same sample."
+          }
+        },
+        {
+          "label": "Compare two candidates",
+          "pages": "printed 192 / PDF 204",
+          "pdf_page": 204,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=204",
+          "math": "R(f)\\le3R(g)+20B^2L/n",
+          "fallback": "On the common event a candidate scoring no worse than another has a population bound.",
+          "plain": "On the common event a candidate scoring no worse than another has a population bound.",
+          "relationship": "Use the lower deviation for the winner and the upper one for its comparator.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Independent copies of a measurable input and response, with response between zero and B almost surely. The conditional mean and all candidate functions take values in that interval. The finite nonempty class is fixed before sampling.",
+            "assumptions": "Neither candidate fails its test.",
+            "parameters": "Positive sample size.",
+            "guarantee": "On the common event a candidate scoring no worse than another has a population bound.",
+            "evaluation": "Expected squared prediction error under the input marginal."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The conclusion includes equal scores."
+          }
+        },
+        {
+          "label": "Control every empirical winner",
+          "pages": "printed 192 / PDF 204",
+          "pdf_page": 204,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=204",
+          "math": "R(\\hat f)\\le3e+20B^2L/n",
+          "fallback": "With probability at least one minus delta, every empirical minimizer satisfies the finite-class bound.",
+          "plain": "With probability at least one minus delta, every empirical minimizer satisfies the finite-class bound.",
+          "relationship": "Take a true risk minimizer as the comparator on the common event.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Independent copies of a measurable input and response, with response between zero and B almost surely. The conditional mean and all candidate functions take values in that interval. The finite nonempty class is fixed before sampling.",
+            "assumptions": "Bounded measurable regression model and finite nonempty class.",
+            "parameters": "Positive sample size and delta strictly between zero and one.",
+            "guarantee": "With probability at least one minus delta, every empirical minimizer satisfies the finite-class bound.",
+            "evaluation": "Expected squared prediction error under the input marginal."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The constants agree with the source. The exponential proof bypasses display (A.1)."
+          }
+        },
+        {
+          "label": "Include ties in the event",
+          "pages": "printed 192 / PDF 204",
+          "pdf_page": 204,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=204",
+          "math": "\\forall f\\in\\arg\\min S_D:\\ R_f",
+          "fallback": "Testing any fixed property of all empirical minimizers is measurable.",
+          "plain": "Testing any fixed property of all empirical minimizers is measurable.",
+          "relationship": "Intersect the score comparisons and take complements for failed properties.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Independent copies of a measurable input and response, with response between zero and B almost surely. The conditional mean and all candidate functions take values in that interval. The finite nonempty class is fixed before sampling.",
+            "assumptions": "Fixed property of each predictor.",
+            "parameters": "Finite class.",
+            "guarantee": "Testing any fixed property of all empirical minimizers is measurable.",
+            "evaluation": "Expected squared prediction error under the input marginal."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "No measurable tie-breaking rule is required."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two constants and a fair bit",
+        "intro": "Use a constant input and a fair zero-or-one response. The two candidates always predict zero or always predict one half. Their prediction errors are one quarter and zero.",
+        "steps": [
+          {
+            "title": "Look for a tie",
+            "detail": "On four rows with exactly one positive bit both total losses equal one.",
+            "math": "S(0)=S(1/2)=1",
+            "fallback": "An empirical tie can hide a population difference."
+          },
+          {
+            "title": "Increase the sample",
+            "detail": "Use a thousand independent rows and allow failure probability one quarter. The response bound is one and the approximation error vanishes.",
+            "math": "L=\\log 16",
+            "fallback": "The class has two members."
+          },
+          {
+            "title": "Exclude the worse guess",
+            "detail": "The bound is below one quarter. With probability at least three quarters, no empirical minimizer is the zero predictor.",
+            "math": "20\\log(16)/1000<1/4",
+            "fallback": "The confidence guarantee is a lower bound on success probability."
+          }
+        ],
+        "takeaway": "A common event can rule out the inferior candidate even if the algorithm resolves ties in its favor.",
+        "boundary": "The example assumes independent fair bits. With four rows, observing a tie is compatible with the theorem."
+      },
+      "proof_bridge": {
+        "title": "Where do twenty and three come from?",
+        "summary": "The conditional mean makes the expected excess equal the prediction error. Its second moment is at most four times the squared range times that error.",
+        "steps": [
+          {
+            "title": "Control a signed exponential",
+            "detail": "Use the exponent scale one over five times the squared range. Apply the moment argument to both signs.",
+            "math": "|t|=1/(5B^2)",
+            "fallback": "This proof uses a fixed exponential scale."
+          },
+          {
+            "title": "Control every candidate",
+            "detail": "Outside a union of failure events, the excess sum differs from n times the risk by at most the following amount.",
+            "math": "nR(f)/2+5B^2L",
+            "fallback": "Count each sign for each function."
+          },
+          {
+            "title": "Compare the empirical winner",
+            "detail": "Cancel the empirical loss of the conditional mean and use the deviation once per competitor.",
+            "math": "R(\\hat f)\\le3e+20B^2L/n",
+            "fallback": "The two additive costs are doubled when moving half of the winning risk to the left."
+          }
+        ],
+        "boundary": "The proof establishes the final constants by a different deviation estimate. It does not separately verify the Bernstein display (A.1)."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Squared excess and empirical comparison",
+          "pages": "printed p. 192 / PDF p. 204",
+          "pdf_page": 204,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=204"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Application to fitted Q-iteration",
+          "pages": "printed p. 56 / PDF p. 68",
+          "pdf_page": 68,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=68"
+        }
+      ]
     }
   ]
 }

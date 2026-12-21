@@ -750,6 +750,20 @@ class BookRegistryTests(unittest.TestCase):
                 self.assertEqual([chapter], nodes[key]["chapters"])
                 self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
 
+    def test_finite_ls_has_one_owner(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ('rl-finite-ls', ('loss_bounds', 'small_exp', 'risk_integrable', 'excess_range', 'excess_mean', 'excess_moments', 'tilt_range', 'tilt_budget', 'tilted_moment', 'product_tail', 'threshold_scale', 'signed_tail', 'outside_measurable', 'outside_bound', 'log_cost', 'simultaneous', 'sum_excess', 'compare_on_event', 'erm_bound', 'all_tests', 'sum_measurable', 'success_measurable', 'marginal_risk', 'excess', 'sumLoss', 'regression', 'risk', 'samples', 'outside')),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.FiniteLS." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
     def test_sleeping_kt_and_policy_comparisons_have_distinct_owners(self):
         registry = self.registry(verified=True)
         nodes = membership_index(registry)
