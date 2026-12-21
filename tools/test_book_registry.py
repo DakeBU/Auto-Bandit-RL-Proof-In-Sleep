@@ -18,7 +18,7 @@ ONLINE_LEARNING_ROUTES = {
     "online-first-order", "online-foundations", "online-ftl-failure",
     "online-gamma-curvature-estimates", "online-gamma-properties", "online-gamma-simplex",
     "online-guessing-ogd", "online-guessing-osd", "online-hinge", "online-huber",
-    "online-jensen", "online-kt-endpoints", "online-leader-balance", "online-leader-step", "online-variable-leader", "online-proximal-leader", "online-binary-bets", "online-kt-wealth", "online-kt-penalty", "online-kt-oco", "online-fenchel", "online-lambert", "online-kt-coordinate", "online-linearization", "online-lipschitz",
+    "online-jensen", "online-kt-endpoints", "online-leader-balance", "online-leader-step", "online-variable-leader", "online-proximal-leader", "online-linearized-leader", "online-binary-bets", "online-kt-wealth", "online-kt-penalty", "online-kt-oco", "online-fenchel", "online-lambert", "online-kt-coordinate", "online-linearization", "online-lipschitz",
     "online-magnitude-direction", "online-kt-counterexample", "online-kt-rate", "online-minorant", "online-mixed", "online-quantile", "online-betting-reduction", "online-kt-advice", "online-paced-betting", "online-paced-oco", "online-ray-reduction", "online-sleeping-reduction", "online-skipping-kt", "online-sleeping-kt", "online-countable-kt", "online-normal-cone", "online-ogd", "online-optimal-step",
     "online-optimality", "online-osd", "online-osd-policy", "online-support-growth", "online-strong-monotonicity", "online-strong-attainment",
     "online-subgradient-absolute", "online-subgradient-basic",
@@ -658,6 +658,20 @@ class BookRegistryTests(unittest.TestCase):
         by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
         for slug, names in (
             ('online-proximal-leader', ('fixed_bounds', 'centers_succ', 'distance_curvature', 'centers_geometry', 'linear_supported', 'centers_regular', 'centers_initial', 'centers_history', 'centers_extend', 'centers_past', 'centers_path', 'centers_cost', 'centers_regret', 'centers')),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineLearning.Leader." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_linearized_leader_has_one_owner(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ('online-linearized-leader', ('linear_past', 'selected_vec', 'linear_extend', 'linear_run', 'relative_transfer', 'corrections_nonpos', 'dual_chain', 'linear_support', 'linear_transfer', 'linear_cost', 'linearized')),
         ):
             chapter = "teaching:" + slug
             for name in names:

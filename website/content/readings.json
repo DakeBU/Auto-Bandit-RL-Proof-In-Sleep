@@ -27020,6 +27020,277 @@
           "url": "https://arxiv.org/pdf/1912.13213v10#page=112"
         }
       ]
+    },
+    {
+      "slug": "online-linearized-leader",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Algorithm 7.2 and the regret comparison before Lemma 7.10",
+        "pages": "printed p. 105 / PDF p. 117",
+        "pdf_page": 117,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=117"
+      },
+      "notation": [
+        {
+          "term": "φᵢ",
+          "meaning": "Regularizer available before decision i, with indices starting at zero."
+        },
+        {
+          "term": "gᵢ",
+          "meaning": "Functional selected after paying the loss at the current point."
+        },
+        {
+          "term": "B",
+          "meaning": "Terminal penalty gap divided by the last rate, plus the weighted sum of squared dual norms."
+        },
+        {
+          "term": "C",
+          "meaning": "Signed sum of changes in reciprocal rates times the next penalty gaps."
+        }
+      ],
+      "algorithm": {
+        "title": "One round of linearized FTRL",
+        "kind": "Linearized leaders",
+        "steps": [
+          {
+            "title": "Choose a point",
+            "detail": "Use only earlier functionals and the regularizer for the current round.",
+            "math": "x_i\\in\\arg\\min_{z\\in V}\\{\\phi_i(z)+\\sum_{j<i}g_j(z)\\}",
+            "fallback": "If the minimum is unattained, the run cannot make this move."
+          },
+          {
+            "title": "Pay the original loss",
+            "detail": "The current loss is evaluated at the point already chosen.",
+            "math": "\\ell_i(x_i)",
+            "fallback": "A supporting functional and properness ensure the value is finite."
+          },
+          {
+            "title": "Keep the selected support",
+            "detail": "Use this functional in every later objective.",
+            "math": "g_i\\in\\partial\\ell_i(x_i)",
+            "fallback": "A different valid support at the same point can give a different future history."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.Leader.linear_past",
+        "BanditRL.OnlineLearning.Leader.linear_extend",
+        "BanditRL.OnlineLearning.Leader.linear_run",
+        "BanditRL.OnlineLearning.Leader.dual_chain",
+        "BanditRL.OnlineLearning.Leader.linear_transfer",
+        "BanditRL.OnlineLearning.Leader.linear_cost"
+      ],
+      "source_theorems": [
+        {
+          "label": "Read only earlier feedback",
+          "pages": "printed 105 / PDF 117",
+          "pdf_page": 117,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=117",
+          "math": "C_i(\\phi,g)=C_i(\\chi,h)",
+          "fallback": "The same current penalty on the carrier and the same strict history give the same set of minimizers.",
+          "plain": "The same current penalty on the carrier and the same strict history give the same set of minimizers.",
+          "relationship": "Each summand in the objective is fixed before the current loss arrives.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "The source run uses a finite-dimensional real inner product space, a nonempty closed convex set and proper losses admitting global supports on that set. The regret chain for given plays works in any finite-dimensional real normed space.",
+            "assumptions": "Current penalties agree on the carrier.",
+            "parameters": "Any set and two histories equal before the chosen date.",
+            "guarantee": "The same current penalty on the carrier and the same strict history give the same set of minimizers.",
+            "evaluation": "Actual regret versus linear regret and the rate correction."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The set can be empty or have several points. The current penalty must itself be available."
+          }
+        },
+        {
+          "label": "Choose before observing feedback",
+          "pages": "printed 105 / PDF 117",
+          "pdf_page": 117,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=117",
+          "math": "g_i=J(s_i)",
+          "fallback": "A legal prefix with the specified support selector extends by one round when a current minimizer is supplied.",
+          "plain": "A legal prefix with the specified support selector extends by one round when a current minimizer is supplied.",
+          "relationship": "Update just the current decision and feedback. Earlier minimizing sets remain unchanged.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The source run uses a finite-dimensional real inner product space, a nonempty closed convex set and proper losses admitting global supports on that set. The regret chain for given plays works in any finite-dimensional real normed space.",
+            "assumptions": "Legal prefix and subdifferentiable current loss.",
+            "parameters": "Any current minimizer.",
+            "guarantee": "A legal prefix with the specified support selector extends by one round when a current minimizer is supplied.",
+            "evaluation": "Actual regret versus linear regret and the rate correction."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The chosen support sees the current loss and decision."
+          }
+        },
+        {
+          "label": "Construct a legal run",
+          "pages": "printed 105 / PDF 117",
+          "pdf_page": 117,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=117",
+          "math": "\\phi_i=(\\psi-m)/\\eta_i",
+          "fallback": "The scaled closed strongly convex regularizer admits a run using a fixed choice of current subgradient.",
+          "plain": "The scaled closed strongly convex regularizer admits a run using a fixed choice of current subgradient.",
+          "relationship": "At every step choose a minimizer against the accumulated feedback. Extend only after a decision is in hand.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The source run uses a finite-dimensional real inner product space, a nonempty closed convex set and proper losses admitting global supports on that set. The regret chain for given plays works in any finite-dimensional real normed space.",
+            "assumptions": "Positive rates at all actual dates. Subdifferentiability on the domain.",
+            "parameters": "Any horizon, offset and positive curvature.",
+            "guarantee": "The scaled closed strongly convex regularizer admits a run using a fixed choice of current subgradient.",
+            "evaluation": "Actual regret versus linear regret and the rate correction."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The selection uses classical choice. The claim includes the empty run."
+          }
+        },
+        {
+          "label": "Keep both inequalities",
+          "pages": "printed 105 / PDF 117",
+          "pdf_page": 117,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=117",
+          "math": "R_T\\le L_T\\le B+C",
+          "fallback": "Actual regret is bounded by the linear regret, which is bounded by the two usual costs plus the signed correction. Nonincreasing rates allow the last term to be dropped.",
+          "plain": "Actual regret is bounded by the linear regret, which is bounded by the two usual costs plus the signed correction. Nonincreasing rates allow the last term to be dropped.",
+          "relationship": "Apply the variable-rate estimate to the functionals that generated the decisions.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The source run uses a finite-dimensional real inner product space, a nonempty closed convex set and proper losses admitting global supports on that set. The regret chain for given plays works in any finite-dimensional real normed space.",
+            "assumptions": "Closed strongly convex penalty with a given minimum, positive rates and a legal linear trajectory.",
+            "parameters": "Real losses, positive horizon and feasible comparator.",
+            "guarantee": "Actual regret is bounded by the linear regret, which is bounded by the two usual costs plus the signed correction. Nonincreasing rates allow the last term to be dropped.",
+            "evaluation": "Actual regret versus linear regret and the rate correction."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "Any finite-dimensional real norm is allowed. The loss only needs a supporting functional on the feasible set at each actual decision."
+          }
+        },
+        {
+          "label": "Use the actual feedback",
+          "pages": "printed 105 / PDF 117",
+          "pdf_page": 117,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=117",
+          "math": "R_T(u)\\le L_T(u)",
+          "fallback": "Regret against each feasible point is bounded by linear regret for the same trajectory.",
+          "plain": "Regret against each feasible point is bounded by linear regret for the same trajectory.",
+          "relationship": "Take the finite support comparison and sum over the rounds.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "The source run uses a finite-dimensional real inner product space, a nonempty closed convex set and proper losses admitting global supports on that set. The regret chain for given plays works in any finite-dimensional real normed space.",
+            "assumptions": "The played supports satisfy the global source condition.",
+            "parameters": "Every feasible comparator and every horizon.",
+            "guarantee": "Regret against each feasible point is bounded by linear regret for the same trajectory.",
+            "evaluation": "Actual regret versus linear regret and the rate correction."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The penalty may vary arbitrarily if the run is legal."
+          }
+        },
+        {
+          "label": "Check the rate condition",
+          "pages": "printed 105 / PDF 117",
+          "pdf_page": 117,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=117",
+          "math": "R_T\\le B+C",
+          "fallback": "The source run satisfies the signed bound. With nonincreasing rates the shorter upper bound is valid.",
+          "plain": "The source run satisfies the signed bound. With nonincreasing rates the shorter upper bound is valid.",
+          "relationship": "Apply the general normed comparison to real values on the domain.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The source run uses a finite-dimensional real inner product space, a nonempty closed convex set and proper losses admitting global supports on that set. The regret chain for given plays works in any finite-dimensional real normed space.",
+            "assumptions": "Scaled closed strongly convex penalty centered at its minimum.",
+            "parameters": "A positive horizon, positive rates, a legal run and a feasible comparator.",
+            "guarantee": "The source run satisfies the signed bound. With nonincreasing rates the shorter upper bound is valid.",
+            "evaluation": "Actual regret versus linear regret and the rate correction."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The two-round example disproves the shorter bound for arbitrary positive rates."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two rates on the real line",
+        "intro": "Use the square penalty, rates one and two, losses twice the input and then zero, and comparator minus two.",
+        "steps": [
+          {
+            "title": "Start from the minimum",
+            "detail": "The first decision is zero. The first support has slope two.",
+            "math": "x_0=0,\\quad g_0(z)=2z",
+            "fallback": "The first loss at the comparator is minus four."
+          },
+          {
+            "title": "Compute the next decision",
+            "detail": "The new rate halves the square penalty.",
+            "math": "F_1(z)=z^2/2+2z",
+            "fallback": "The second decision is minus two. The second support is zero."
+          },
+          {
+            "title": "Check both bounds",
+            "detail": "The comparator penalty contributes two and the gradient cost contributes one.",
+            "math": "B=3< R=4\\le B+C=5",
+            "fallback": "The change in reciprocal rates contributes two."
+          }
+        ],
+        "takeaway": "Both losses are already linear. Their linearization is exact, yet omitting the rate correction gives a false bound.",
+        "boundary": "This example uses an increasing rate. It does not contradict the bound for a nonincreasing sequence."
+      },
+      "proof_bridge": {
+        "title": "From the loss to its supporting plane",
+        "summary": "Compare each actual loss difference with its linearization at the point the learner chose.",
+        "steps": [
+          {
+            "title": "Take the comparator as a test point",
+            "detail": "Apply the global support condition after recovering both finite loss values.",
+            "math": "\\ell_i(x_i)-\\ell_i(u)\\le g_i(x_i-u)",
+            "fallback": "This inequality can be strict for a curved loss."
+          },
+          {
+            "title": "Add over the plays",
+            "detail": "Apply the variable-rate bound to the linear losses in that run.",
+            "math": "R_T\\le R_T^{\\rm lin}\\le B+C",
+            "fallback": "Every term involves the selected support."
+          },
+          {
+            "title": "Check the sign",
+            "detail": "When the rates decrease, each change of reciprocals is nonpositive and the next penalty gap is nonnegative.",
+            "math": "\\eta_{i+1}\\le\\eta_i\\implies 1/\\eta_i\\le 1/\\eta_{i+1}",
+            "fallback": "It is then safe to omit the correction."
+          }
+        ],
+        "boundary": "The signed estimate allows any positive rate sequence and uses no auxiliary decision as an input. Causality of the rate selection rule must be checked separately."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Corollary 7.6 on the rate correction",
+          "pages": "printed p. 102 / PDF p. 114",
+          "pdf_page": 114,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=114"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Definition 2.20 on global subgradients",
+          "pages": "printed p. 16 / PDF p. 28",
+          "pdf_page": 28,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=28"
+        }
+      ]
     }
   ]
 }

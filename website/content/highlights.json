@@ -17465,6 +17465,198 @@
         "BanditRL.OnlineLearning.Leader.real_balance",
         "BanditRL.OnlineLearning.Leader.sum_cast"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.linear_past",
+      "title": "Read only earlier feedback",
+      "chapter": "online-linearized-leader",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "The same current penalty on the carrier and the same strict history give the same set of minimizers.",
+      "math": "C_i(\\phi,g)=C_i(\\chi,h)",
+      "intuition": "Each summand in the objective is fixed before the current loss arrives.",
+      "why": "The learner chooses a point using earlier linear losses. After paying the actual loss, it chooses a supporting functional at that point. The same functional enters the next objective and the regret bound.",
+      "position": "Read only earlier feedback",
+      "proof_idea": "Each summand in the objective is fixed before the current loss arrives.",
+      "lean_notes": "The set can be empty or have several points. The current penalty must itself be available.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.choices",
+        "BanditRL.OnlineLearning.Leader.obj",
+        "BanditRL.OnlineKTRate.linear"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.selected_vec",
+      "title": "Return to the same vector",
+      "chapter": "online-linearized-leader",
+      "featured": false,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The vector representing the functional obtained from a selected subgradient is the original vector.",
+      "math": "v(J(s))=s",
+      "intuition": "Use the inverse of the Riesz map.",
+      "why": "The learner chooses a point using earlier linear losses. After paying the actual loss, it chooses a supporting functional at that point. The same functional enters the next objective and the regret bound.",
+      "position": "Return to the same vector",
+      "proof_idea": "Use the inverse of the Riesz map.",
+      "lean_notes": "This identity alone gives no support condition.",
+      "dependencies": [
+        "BanditRL.OnlineKTRate.vec",
+        "BanditRL.OnlineSubgradientDescent.currentSubgradient"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.linear_extend",
+      "title": "Choose before observing feedback",
+      "chapter": "online-linearized-leader",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "A legal prefix with the specified support selector extends by one round when a current minimizer is supplied.",
+      "math": "g_i=J(s_i)",
+      "intuition": "Update just the current decision and feedback. Earlier minimizing sets remain unchanged.",
+      "why": "The learner chooses a point using earlier linear losses. After paying the actual loss, it chooses a supporting functional at that point. The same functional enters the next objective and the regret bound.",
+      "position": "Choose before observing feedback",
+      "proof_idea": "Update just the current decision and feedback. Earlier minimizing sets remain unchanged.",
+      "lean_notes": "The chosen support sees the current loss and decision.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.linearized",
+        "BanditRL.OnlineLearning.Leader.linear_past",
+        "BanditRL.OnlineLearning.Leader.selected_vec",
+        "BanditRL.OnlineSubgradientDescent.currentSubgradient_mem"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.linear_run",
+      "title": "Construct a legal run",
+      "chapter": "online-linearized-leader",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The scaled closed strongly convex regularizer admits a run using a fixed choice of current subgradient.",
+      "math": "\\phi_i=(\\psi-m)/\\eta_i",
+      "intuition": "At every step choose a minimizer against the accumulated feedback. Extend only after a decision is in hand.",
+      "why": "The learner chooses a point using earlier linear losses. After paying the actual loss, it chooses a supporting functional at that point. The same functional enters the next objective and the regret bound.",
+      "position": "Construct a legal run",
+      "proof_idea": "At every step choose a minimizer against the accumulated feedback. Extend only after a decision is in hand.",
+      "lean_notes": "The selection uses classical choice. The claim includes the empty run.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.linear_extend",
+        "BanditRL.OnlineLearning.Leader.choices_available",
+        "BanditRL.OnlineLearning.Leader.linear_supported"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.relative_transfer",
+      "title": "Compare at just one point",
+      "chapter": "online-linearized-leader",
+      "featured": false,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "A relative support at each played point bounds actual regret by the regret on the selected linear functionals.",
+      "math": "R_T\\le L_T",
+      "intuition": "Test the support inequality at the comparator and sum the differences.",
+      "why": "The learner chooses a point using earlier linear losses. After paying the actual loss, it chooses a supporting functional at that point. The same functional enters the next objective and the regret bound.",
+      "position": "Compare at just one point",
+      "proof_idea": "Test the support inequality at the comparator and sum the differences.",
+      "lean_notes": "Neither the update rule nor global supports are needed here.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.comparatorRegret_eq_sum"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.corrections_nonpos",
+      "title": "Determine the sign",
+      "chapter": "online-linearized-leader",
+      "featured": false,
+      "teaching_order": 6,
+      "source_match": "consumer",
+      "plain": "The signed correction is nonpositive for positive nonincreasing rates.",
+      "math": "C\\le 0",
+      "intuition": "Taking reciprocals reverses order and the next penalty gap is nonnegative.",
+      "why": "The learner chooses a point using earlier linear losses. After paying the actual loss, it chooses a supporting functional at that point. The same functional enters the next objective and the regret bound.",
+      "position": "Determine the sign",
+      "proof_idea": "Taking reciprocals reverses order and the next penalty gap is nonnegative.",
+      "lean_notes": "A constant rate makes each term zero.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.dual_chain",
+      "title": "Keep both inequalities",
+      "chapter": "online-linearized-leader",
+      "featured": true,
+      "teaching_order": 7,
+      "source_match": "consumer",
+      "plain": "Actual regret is bounded by the linear regret, which is bounded by the two usual costs plus the signed correction. Nonincreasing rates allow the last term to be dropped.",
+      "math": "R_T\\le L_T\\le B+C",
+      "intuition": "Apply the variable-rate estimate to the functionals that generated the decisions.",
+      "why": "The learner chooses a point using earlier linear losses. After paying the actual loss, it chooses a supporting functional at that point. The same functional enters the next objective and the regret bound.",
+      "position": "Keep both inequalities",
+      "proof_idea": "Apply the variable-rate estimate to the functionals that generated the decisions.",
+      "lean_notes": "Any finite-dimensional real norm is allowed. The loss only needs a supporting functional on the feasible set at each actual decision.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.relative_transfer",
+        "BanditRL.OnlineLearning.Leader.variable_regret",
+        "BanditRL.OnlineLearning.Leader.corrections_nonpos"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.linear_support",
+      "title": "Recover finite values",
+      "chapter": "online-linearized-leader",
+      "featured": false,
+      "teaching_order": 8,
+      "source_match": "consumer",
+      "plain": "The chosen ambient subgradient yields a real support inequality on the domain.",
+      "math": "\\ell_i(x_i)+g_i(z-x_i)\\le\\ell_i(z)",
+      "intuition": "Properness and a support at every feasible point exclude both infinite values.",
+      "why": "The learner chooses a point using earlier linear losses. After paying the actual loss, it chooses a supporting functional at that point. The same functional enters the next objective and the regret bound.",
+      "position": "Recover finite values",
+      "proof_idea": "Properness and a support at every feasible point exclude both infinite values.",
+      "lean_notes": "The comparison is between finite values even for losses that take infinity elsewhere.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.linearized",
+        "BanditRL.OnlineSubgradientDescent.finite_loss",
+        "BanditRL.OnlineKTRate.vec"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.linear_transfer",
+      "title": "Use the actual feedback",
+      "chapter": "online-linearized-leader",
+      "featured": true,
+      "teaching_order": 9,
+      "source_match": "closest-source",
+      "plain": "Regret against each feasible point is bounded by linear regret for the same trajectory.",
+      "math": "R_T(u)\\le L_T(u)",
+      "intuition": "Take the finite support comparison and sum over the rounds.",
+      "why": "The learner chooses a point using earlier linear losses. After paying the actual loss, it chooses a supporting functional at that point. The same functional enters the next objective and the regret bound.",
+      "position": "Use the actual feedback",
+      "proof_idea": "Take the finite support comparison and sum over the rounds.",
+      "lean_notes": "The penalty may vary arbitrarily if the run is legal.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.linear_support",
+        "BanditRL.OnlineLearning.Leader.relative_transfer"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.linear_cost",
+      "title": "Check the rate condition",
+      "chapter": "online-linearized-leader",
+      "featured": true,
+      "teaching_order": 10,
+      "source_match": "consumer",
+      "plain": "The source run satisfies the signed bound. With nonincreasing rates the shorter upper bound is valid.",
+      "math": "R_T\\le B+C",
+      "intuition": "Apply the general normed comparison to real values on the domain.",
+      "why": "The learner chooses a point using earlier linear losses. After paying the actual loss, it chooses a supporting functional at that point. The same functional enters the next objective and the regret bound.",
+      "position": "Check the rate condition",
+      "proof_idea": "Apply the general normed comparison to real values on the domain.",
+      "lean_notes": "The two-round example disproves the shorter bound for arbitrary positive rates.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.dual_chain",
+        "BanditRL.OnlineLearning.Leader.linear_support"
+      ]
     }
   ]
 }
