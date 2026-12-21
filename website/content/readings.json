@@ -23298,6 +23298,277 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=52"
         }
       ]
+    },
+    {
+      "slug": "rl-fresh-regression",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 3.2, proof steps 1 and 3 for a fixed continuation",
+        "pages": "printed p. 41 / PDF p. 53",
+        "pdf_page": 53,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=53"
+      },
+      "notation": [
+        {
+          "term": "V",
+          "meaning": "Continuation evaluated on a successor."
+        },
+        {
+          "term": "B",
+          "meaning": "Reward plus mean continuation at an input."
+        },
+        {
+          "term": "σ",
+          "meaning": "Half the width of an interval containing all continuation values."
+        },
+        {
+          "term": "N, n",
+          "meaning": "Nominal budget and actual row count after rounding."
+        }
+      ],
+      "algorithm": {
+        "title": "Take a fresh batch",
+        "kind": "Fresh samples in a Bellman update",
+        "steps": [
+          {
+            "title": "Fix the continuation",
+            "detail": "Hold the later observations fixed while sampling the current successors.",
+            "math": "V(y)\\in[l,l+2\\sigma]",
+            "fallback": "This interval must be justified for the chosen continuation."
+          },
+          {
+            "title": "Sample each row",
+            "detail": "Each occurrence of an input gets its own independent draw.",
+            "math": "Y_i\\sim P_{a_i}",
+            "fallback": "The laws may differ across rows."
+          },
+          {
+            "title": "Fit the responses",
+            "detail": "Add the immediate reward before fitting the linear model.",
+            "math": "y_i=r(a_i)+V(Y_i)",
+            "fallback": "Compare to the backup at every input."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.FixedRegression.fresh_noise",
+        "BanditRLProof.FixedRegression.fresh_fit",
+        "BanditRLProof.FixedRegression.recover_mean",
+        "BanditRLProof.FixedRegression.closed_errors",
+        "BanditRLProof.FixedRegression.measurable_update",
+        "BanditRLProof.FixedRegression.measurable_accurate"
+      ],
+      "source_theorems": [
+        {
+          "label": "Center each row",
+          "pages": "printed 41 / PDF 53",
+          "pdf_page": 53,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=53",
+          "math": "\\xi_i=V(Y_i)-\\mathbb E V(Y_i)",
+          "fallback": "The centered evaluations are independent and sub-Gaussian with scale σ.",
+          "plain": "The centered evaluations are independent and sub-Gaussian with scale σ.",
+          "relationship": "Apply the bounded-variable inequality under the product law.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Each row receives an independent successor from its own probability law. The bounded measurable continuation is fixed for the probability bound. A separate measurability result permits a jointly measurable family of continuations with linear backups.",
+            "assumptions": "A measurable continuation in an interval of width twice the scale.",
+            "parameters": "Every row.",
+            "guarantee": "The centered evaluations are independent and sub-Gaussian with scale σ.",
+            "evaluation": "A one-stage uniform error bound and a parameterized measurable event."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "Repeated queries have separate coordinates."
+          }
+        },
+        {
+          "label": "Control one fresh fit",
+          "pages": "printed 41 / PDF 53",
+          "pdf_page": 53,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=53",
+          "math": "b=\\frac{d\\sigma^2}N(\\sqrt d+\\sqrt{2u})^2",
+          "fallback": "With probability at least one minus δ the squared residual is at most b at every input.",
+          "plain": "With probability at least one minus δ the squared residual is at most b at every input.",
+          "relationship": "Apply the rounded-design bound with independent centered responses.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Each row receives an independent successor from its own probability law. The bounded measurable continuation is fixed for the probability bound. A separate measurability result permits a jointly measurable family of continuations with linear backups.",
+            "assumptions": "Valid rounded design, measurable continuation of range width at most twice the scale and linear backup.",
+            "parameters": "One fixed continuation and positive budget.",
+            "guarantee": "With probability at least one minus δ the squared residual is at most b at every input.",
+            "evaluation": "A one-stage uniform error bound and a parameterized measurable event."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "Here u is the natural logarithm of the reciprocal failure probability."
+          }
+        },
+        {
+          "label": "Recover a linear backup",
+          "pages": "printed 41 / PDF 53",
+          "pdf_page": 53,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=53",
+          "math": "\\hat\\theta(X,Xu)=u",
+          "fallback": "Fitting exact linear responses recovers the predictions everywhere.",
+          "plain": "Fitting exact linear responses recovers the predictions everywhere.",
+          "relationship": "A coefficient with zero objective minimizes the loss. Full rank gives uniqueness.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Each row receives an independent successor from its own probability law. The bounded measurable continuation is fixed for the probability bound. A separate measurability result permits a jointly measurable family of continuations with linear backups.",
+            "assumptions": "Positive row count and invertible moment.",
+            "parameters": "Any linear target.",
+            "guarantee": "Fitting exact linear responses recovers the predictions everywhere.",
+            "evaluation": "A one-stage uniform error bound and a parameterized measurable event."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "Only finitely many rows are needed."
+          }
+        },
+        {
+          "label": "Intersect all constraints",
+          "pages": "printed 41 / PDF 53",
+          "pdf_page": 53,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=53",
+          "math": "\\bigcap_z\\{e:(e^\\top\\phi(z))^2\\le b\\}",
+          "fallback": "Uniform accuracy is closed in coefficient space.",
+          "plain": "Uniform accuracy is closed in coefficient space.",
+          "relationship": "Every feature defines one continuous evaluation.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Each row receives an independent successor from its own probability law. The bounded measurable continuation is fixed for the probability bound. A separate measurability result permits a jointly measurable family of continuations with linear backups.",
+            "assumptions": "An arbitrary feature map.",
+            "parameters": "Any real threshold.",
+            "guarantee": "Uniform accuracy is closed in coefficient space.",
+            "evaluation": "A one-stage uniform error bound and a parameterized measurable event."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The input type needs no measurable structure."
+          }
+        },
+        {
+          "label": "Vary the continuation",
+          "pages": "printed 41 / PDF 53",
+          "pdf_page": 53,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=53",
+          "math": "(t,Y)\\mapsto\\hat\\theta_t(Y)",
+          "fallback": "The fitted coefficient is jointly measurable in the parameter and successor batch.",
+          "plain": "The fitted coefficient is jointly measurable in the parameter and successor batch.",
+          "relationship": "Compose joint evaluation with each coordinate projection.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Each row receives an independent successor from its own probability law. The bounded measurable continuation is fixed for the probability bound. A separate measurability result permits a jointly measurable family of continuations with linear backups.",
+            "assumptions": "Jointly measurable continuation family.",
+            "parameters": "Every fixed design.",
+            "guarantee": "The fitted coefficient is jointly measurable in the parameter and successor batch.",
+            "evaluation": "A one-stage uniform error bound and a parameterized measurable event."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "This statement requires no distribution on the parameters."
+          }
+        },
+        {
+          "label": "Measure the success event",
+          "pages": "printed 41 / PDF 53",
+          "pdf_page": 53,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=53",
+          "math": "\\{(t,Y):e_t(Y)\\in C_b\\}",
+          "fallback": "The simultaneous accuracy event is measurable in both arguments.",
+          "plain": "The simultaneous accuracy event is measurable in both arguments.",
+          "relationship": "Take the inverse image of the closed error set under the measurable coefficient difference.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Each row receives an independent successor from its own probability law. The bounded measurable continuation is fixed for the probability bound. A separate measurability result permits a jointly measurable family of continuations with linear backups.",
+            "assumptions": "Jointly measurable family, linear backups, positive row count and invertible moment.",
+            "parameters": "All inputs and any fixed threshold.",
+            "guarantee": "The simultaneous accuracy event is measurable in both arguments.",
+            "evaluation": "A one-stage uniform error bound and a parameterized measurable event."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "Lean gives a nonintegrable section integral zero. Bounded sections have ordinary expectations."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Memorizing sixteen draws",
+        "intro": "There is one input with feature one and reward zero. Draw sixteen successors uniformly from thirty-two states. Let V be one on the states seen in this batch and zero elsewhere.",
+        "steps": [
+          {
+            "title": "Compute the true mean",
+            "detail": "If k distinct states appear, an independent successor lands in the set with probability k over thirty-two.",
+            "math": "B=k/32\\le 1/2",
+            "fallback": "The backup is linear with this scalar coefficient."
+          },
+          {
+            "title": "Reuse the observations",
+            "detail": "Every recorded successor belongs to the set by construction. The fitted value is one.",
+            "math": "(1-B)^2\\ge 1/4",
+            "fallback": "The same lower bound holds for every possible batch."
+          },
+          {
+            "title": "Compare the claimed tolerance",
+            "detail": "With failure probability one half and scale one half, the fixed-function squared tolerance is smaller.",
+            "math": "(1+\\sqrt{2\\log 2})^2/64<1/4",
+            "fallback": "Reusing the batch fails on every draw."
+          }
+        ],
+        "takeaway": "Draw a second batch after fixing the set of seen states. Conditional on the set, each fresh indicator has mean k over thirty-two.",
+        "boundary": "The counterexample targets a change in the sampling rule. It leaves the fresh-sample guarantee intact."
+      },
+      "proof_bridge": {
+        "title": "One event over all inputs",
+        "summary": "Even an uncountable collection of feature vectors can be handled in finite-dimensional coefficient space.",
+        "steps": [
+          {
+            "title": "Recover the mean vector",
+            "detail": "Fit the exact backups at the design rows. Full rank recovers the coefficient representing the backup everywhere.",
+            "math": "B(z)=\\theta^\\top\\phi(z)",
+            "fallback": "The parameterized mean coefficient is measurable."
+          },
+          {
+            "title": "Take a closed intersection",
+            "detail": "Each input imposes a closed constraint on the coefficient error e.",
+            "math": "(e^\\top\\phi(z))^2\\le b",
+            "fallback": "An arbitrary intersection of closed sets is closed."
+          },
+          {
+            "title": "Pull back the set",
+            "detail": "The estimated and mean coefficients are measurable in the parameter and observations.",
+            "math": "e=\\hat\\theta-\\theta",
+            "fallback": "The inverse image of the closed set is measurable."
+          }
+        ],
+        "boundary": "The probability bound applies separately to each fixed bounded continuation. Joint measurability alone gives no independence."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Algorithm 1, least squares value iteration",
+          "pages": "printed p. 39 / PDF p. 51",
+          "pdf_page": 51,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=51"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Theorem A.10, fixed-design regression",
+          "pages": "printed p. 191 / PDF p. 203",
+          "pdf_page": 203,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=203"
+        }
+      ]
     }
   ]
 }

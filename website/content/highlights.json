@@ -14654,6 +14654,139 @@
         "BanditRLProof.FixedRegression.follows_of_min",
         "BanditRLProof.FixedRegression.greedy_tables"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.fresh_noise",
+      "title": "Center each row",
+      "chapter": "rl-fresh-regression",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The centered evaluations are independent and sub-Gaussian with scale σ.",
+      "math": "\\xi_i=V(Y_i)-\\mathbb E V(Y_i)",
+      "intuition": "Apply the bounded-variable inequality under the product law.",
+      "why": "A fixed continuation turns the next states into independent regression responses. Choosing the continuation on those same states can break the guarantee on every possible batch.",
+      "position": "Center each row",
+      "proof_idea": "Apply the bounded-variable inequality under the product law.",
+      "lean_notes": "Repeated queries have separate coordinates.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.rowLaw"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.recover_mean",
+      "title": "Recover a linear backup",
+      "chapter": "rl-fresh-regression",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Fitting exact linear responses recovers the predictions everywhere.",
+      "math": "\\hat\\theta(X,Xu)=u",
+      "intuition": "A coefficient with zero objective minimizes the loss. Full rank gives uniqueness.",
+      "why": "A fixed continuation turns the next states into independent regression responses. Choosing the continuation on those same states can break the guarantee on every possible batch.",
+      "position": "Recover a linear backup",
+      "proof_idea": "A coefficient with zero objective minimizes the loss. Full rank gives uniqueness.",
+      "lean_notes": "Only finitely many rows are needed.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.fit_iff",
+        "BanditRLProof.FixedRegression.estimate"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.measurable_estimate",
+      "title": "Vary the responses",
+      "chapter": "rl-fresh-regression",
+      "featured": false,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The coefficient is measurable in a measurable response vector.",
+      "math": "y\\mapsto G^{-1}X^\\top y/n",
+      "intuition": "Use finite sums of measurable coordinates.",
+      "why": "A fixed continuation turns the next states into independent regression responses. Choosing the continuation on those same states can break the guarantee on every possible batch.",
+      "position": "Vary the responses",
+      "proof_idea": "Use finite sums of measurable coordinates.",
+      "lean_notes": "The matrix is fixed.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.estimate"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.closed_errors",
+      "title": "Intersect all constraints",
+      "chapter": "rl-fresh-regression",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "Uniform accuracy is closed in coefficient space.",
+      "math": "\\bigcap_z\\{e:(e^\\top\\phi(z))^2\\le b\\}",
+      "intuition": "Every feature defines one continuous evaluation.",
+      "why": "A fixed continuation turns the next states into independent regression responses. Choosing the continuation on those same states can break the guarantee on every possible batch.",
+      "position": "Intersect all constraints",
+      "proof_idea": "Every feature defines one continuous evaluation.",
+      "lean_notes": "The input type needs no measurable structure.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.fresh_fit",
+      "title": "Control one fresh fit",
+      "chapter": "rl-fresh-regression",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "With probability at least one minus δ the squared residual is at most b at every input.",
+      "math": "b=\\frac{d\\sigma^2}N(\\sqrt d+\\sqrt{2u})^2",
+      "intuition": "Apply the rounded-design bound with independent centered responses.",
+      "why": "A fixed continuation turns the next states into independent regression responses. Choosing the continuation on those same states can break the guarantee on every possible batch.",
+      "position": "Control one fresh fit",
+      "proof_idea": "Apply the rounded-design bound with independent centered responses.",
+      "lean_notes": "Here u is the natural logarithm of the reciprocal failure probability.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.fresh_noise",
+        "BanditRLProof.FixedRegression.uniform_fit",
+        "BanditRLProof.FixedRegression.backup",
+        "BanditRLProof.FixedRegression.accurate"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.measurable_update",
+      "title": "Vary the continuation",
+      "chapter": "rl-fresh-regression",
+      "featured": true,
+      "teaching_order": 6,
+      "source_match": "consumer",
+      "plain": "The fitted coefficient is jointly measurable in the parameter and successor batch.",
+      "math": "(t,Y)\\mapsto\\hat\\theta_t(Y)",
+      "intuition": "Compose joint evaluation with each coordinate projection.",
+      "why": "A fixed continuation turns the next states into independent regression responses. Choosing the continuation on those same states can break the guarantee on every possible batch.",
+      "position": "Vary the continuation",
+      "proof_idea": "Compose joint evaluation with each coordinate projection.",
+      "lean_notes": "This statement requires no distribution on the parameters.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.regStep",
+        "BanditRLProof.FixedRegression.measurable_estimate"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.measurable_accurate",
+      "title": "Measure the success event",
+      "chapter": "rl-fresh-regression",
+      "featured": true,
+      "teaching_order": 7,
+      "source_match": "consumer",
+      "plain": "The simultaneous accuracy event is measurable in both arguments.",
+      "math": "\\{(t,Y):e_t(Y)\\in C_b\\}",
+      "intuition": "Take the inverse image of the closed error set under the measurable coefficient difference.",
+      "why": "A fixed continuation turns the next states into independent regression responses. Choosing the continuation on those same states can break the guarantee on every possible batch.",
+      "position": "Measure the success event",
+      "proof_idea": "Take the inverse image of the closed error set under the measurable coefficient difference.",
+      "lean_notes": "Lean gives a nonintegrable section integral zero. Bounded sections have ordinary expectations.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.recover_mean",
+        "BanditRLProof.FixedRegression.measurable_estimate",
+        "BanditRLProof.FixedRegression.closed_errors",
+        "BanditRLProof.FixedRegression.measurable_update",
+        "BanditRLProof.FixedRegression.accurate"
+      ]
     }
   ]
 }

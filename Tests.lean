@@ -257,3 +257,4 @@ import Tests.OptimalDesign
 import Tests.FixedRegression
 import Tests.RoundedDesign
 import Tests.FittedIteration
+import Tests.FreshRegression

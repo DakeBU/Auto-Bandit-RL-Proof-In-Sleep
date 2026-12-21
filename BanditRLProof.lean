@@ -870,3 +870,4 @@ import BanditRLProof.RL.OptimalDesign
 import BanditRLProof.RL.FixedRegression
 import BanditRLProof.RL.RoundedDesign
 import BanditRLProof.RL.FittedIteration
+import BanditRLProof.RL.FreshRegression
