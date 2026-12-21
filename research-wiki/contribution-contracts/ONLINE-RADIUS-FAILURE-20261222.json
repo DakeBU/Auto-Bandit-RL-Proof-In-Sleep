@@ -1,0 +1,178 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-RADIUS-FAILURE-20261222",
+  "route": "online-learning/chapter-6/radius-failure",
+  "frontier_cell": "online-radius-failure",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Two qualifications to the discussion before equation (6.2), printed p. 62 / PDF p. 74",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=74"
+  },
+  "target": "Give the two counterexamples on p. 62 and the implication from a penalized minimizer to a linear optimum at its own radius.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineRadiusFailure.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineConvex.disk_linear_optimum",
+    "BanditRL.OnlineConvex.actual_radius",
+    "BanditRL.OnlineConvex.radius_failure"
+  ],
+  "source_assumptions": [
+    "For base x and direction g, compare a linear cost on a distance-constrained subset of V with that same cost plus a positive quadratic penalty over V.",
+    "A unit vector z in a subset W of the closed unit ball.",
+    "A minimum comparison for a positive quadratic penalty on V.",
+    "A scalar half-line and a two-dimensional closed unit disk."
+  ],
+  "representation": [
+    "The actual radius may be zero. The implication preserves a chosen minimizer and does not assert equality of the two solution sets.",
+    "Radius two is the squared cutoff four. In the reverse direction the actual displacement can be zero and only the chosen minimizer is transferred."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Inspected OnlineBregmanProximal, OnlineMirrorLeader, OnlineBallLeader, OnlineBregmanProjection, OnlineMirrorUpdate, OnlineEntropyKLBoundary and OnlineMirrorTwoStep. The nearest-point and clipping results evaluate every penalized cost on the unit disk without a new projection operator."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineConvex.square_step",
+      "BanditRL.OnlineLearning.Leader.nearest_iff",
+      "BanditRL.OnlineLearning.Leader.ball_projection",
+      "BanditRL.OnlineLearning.Leader.radialClip"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineConvex.disk_linear_optimum",
+      "BanditRL.OnlineConvex.actual_radius",
+      "BanditRL.OnlineConvex.radius_failure"
+    ],
+    "known_consumers": [
+      "Tests.OnlineRadiusFailureCanary.halfline_minimum",
+      "Tests.OnlineRadiusFailureCanary.zero_radius"
+    ],
+    "planned_consumers": [
+      "Distinguish fixed-radius models from penalized online updates."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Give a strict slack example with a unique optimum and prove the valid implication by comparing penalty values."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-radius-failure",
+    "blind_decoder": "Independent neutral_o reconstructed all six propositions from the types and definitions in packet Y16. The disk optimum is missed for all positive steps. The actual-radius comparison needs no closedness, convexity or uniqueness. Packet SHA256 values 9138271bda63b40f3de9ab4fca3a6c80fc91a421ee708655ebf914bf8f1e8eca",
+    "source_reviewer": "Independent dual_source read printed pp. 62–65 and 77 before checking the packet and the reconstructed statements. Accepted both counterexamples and the one-way implication. The fixed-radius linear objective has the same direction as a linear loss gradient.",
+    "remaining_semantic_delta": "The actual radius may be zero. The implication preserves a chosen minimizer and does not assert equality of the two solution sets. Radius two is the squared cutoff four. In the reverse direction the actual displacement can be zero and only the chosen minimizer is transferred."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The vector pairing and the optimization domain belong to a single convex analysis model. No transfer to a distinct learning or observation model is claimed.",
+    "focus_targets": [
+      "BanditRL.OnlineConvex.disk_linear_optimum",
+      "BanditRL.OnlineConvex.actual_radius",
+      "BanditRL.OnlineConvex.radius_failure"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Can a quadratic penalty reproduce every radius?",
+    "banditrlwiki": "no-change-with-reason: the chord, projection and divergence arguments use the same real convex optimization model.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "Two qualifications to the prose before (6.2). Valid penalized identities are unaffected. No general equality of solution sets at the actual radius is asserted.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineRadiusFailure",
+      "python -B -m unittest tools.test_book_registry",
+      "The nonnegative ray with identity cost and the comparison at zero displacement. The plane proof uses the north and east poles of the disk."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineRadiusFailure.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-radius-failure:9138271bda63b40f3de9ab4fca3a6c80fc91a421ee708655ebf914bf8f1e8eca"
+      ],
+      "expected_information_gain": "Give the two counterexamples on p. 62 and the implication from a penalized minimizer to a linear optimum at its own radius.",
+      "shared_verified_context_digest": "9138271bda63b40f3de9ab4fca3a6c80fc91a421ee708655ebf914bf8f1e8eca"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "For every feasible y within the actual radius, the penalty cannot exceed the penalty at z.",
+      "selection_reason": "Give a strict slack example with a unique optimum and prove the valid implication by comparing penalty values."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 3,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Two qualifications to the discussion before equation (6.2)",
+        "The quadratic penalty and projection",
+        "The unit ball inverse map in Example 6.29",
+        "Positive step sizes in Algorithm 6.1"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineConvex.disk_linear_optimum",
+        "BanditRL.OnlineConvex.actual_radius",
+        "BanditRL.OnlineConvex.radius_failure"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

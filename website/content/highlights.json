@@ -29072,6 +29072,288 @@
         "BanditRL.OnlineConvex.strict_divergence",
         "BanditRL.OnlineConvex.projection_unique"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.chord_iff",
+      "title": "Match the chord weights",
+      "chapter": "online-strict-chord",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "On a convex set strict convexity is equivalent to the one-weight inequality for distinct endpoints.",
+      "math": "\\psi(ax+by)<a\\psi(x)+b\\psi(y)",
+      "intuition": "Replace b by one minus a and recover the two positive weights in the other direction.",
+      "why": "At a differentiable base, a strictly convex function touches its tangent at just one point. Subtracting the tangent gives an ordered divergence whose only zero is the base itself.",
+      "position": "Match the chord weights",
+      "proof_idea": "Replace b by one minus a and recover the two positive weights in the other direction.",
+      "lean_notes": "This algebraic equivalence works on a real module.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.strict_tangent",
+      "title": "Only the base has zero gap",
+      "chapter": "online-strict-chord",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "For a strictly convex generator the divergence is nonnegative, agrees with the gradient formula and is strictly positive away from its base.",
+      "math": "B_\\psi(x;y)=0\\iff x=y",
+      "intuition": "Strict convexity of the tangent gap gives uniqueness of a zero-valued minimizer.",
+      "why": "At a differentiable base, a strictly convex function touches its tangent at just one point. Subtracting the tangent gives an ordered divergence whose only zero is the base itself.",
+      "position": "Only the base has zero gap",
+      "proof_idea": "Strict convexity of the tangent gap gives uniqueness of a zero-valued minimizer.",
+      "lean_notes": "Definition 6.4 is recovered on its stated domain. Pointwise ambient differentiability is enough for the proof.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.chord_iff",
+        "BanditRL.OnlineConvex.strict_divergence",
+        "BanditRL.OnlineBregman.divergence_eq_gradient",
+        "BanditRL.OnlineBregman.divergence_nonneg",
+        "BanditRL.OnlineBregman.divergence_self"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.chord_strong",
+      "title": "Strong chords are strict",
+      "chapter": "online-strong-gap",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "Strong convexity in any norm with a positive modulus implies strict convexity.",
+      "math": "\\tfrac{\\mu}{2}a(1-a)p(x-y)^2>0",
+      "intuition": "The chord correction is positive at distinct endpoints for weights strictly between zero and one.",
+      "why": "The strong chord inequality removes a definite amount from the ordinary convex combination. At a differentiable base that same curvature gives a lower bound on the divergence in the chosen norm.",
+      "position": "Strong chords are strict",
+      "proof_idea": "The chord correction is positive at distinct endpoints for weights strictly between zero and one.",
+      "lean_notes": "No differentiability is required.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.chord_iff",
+        "BanditRL.OnlineLearning.GroupNorm.normLaw"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.strong_gap",
+      "title": "The quadratic remainder",
+      "chapter": "online-strong-gap",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "Strong convexity implies strict convexity and a quadratic lower bound on the tangent gap at each differentiable base.",
+      "math": "B_\\psi(x;y)\\ge\\tfrac{\\mu}{2}p(x-y)^2",
+      "intuition": "Use the derivative as a supporting vector of the restriction and apply quadratic support.",
+      "why": "The strong chord inequality removes a definite amount from the ordinary convex combination. At a differentiable base that same curvature gives a lower bound on the divergence in the chosen norm.",
+      "position": "The quadratic remainder",
+      "proof_idea": "Use the derivative as a supporting vector of the restriction and apply quadratic support.",
+      "lean_notes": "Take the carrier to be the interior for the statement of (6.4).",
+      "dependencies": [
+        "BanditRL.OnlineConvex.chord_strong",
+        "BanditRL.OnlineConvex.restriction_geometry",
+        "BanditRL.OnlineBregman.divergence_nonneg",
+        "BanditRL.OnlineBregman.divergence_eq_gradient"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.half_square_gap",
+      "title": "The quadratic divergence",
+      "chapter": "online-square-step",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "For half the squared Euclidean norm the Bregman divergence is half the squared distance.",
+      "math": "B_\\psi(x;y)=\\tfrac12\\|x-y\\|^2",
+      "intuition": "Insert the known gradient and expand the squared norm of the difference.",
+      "why": "A linearized loss with a quadratic penalty has the same minimizers as the squared distance to the gradient step. The Bregman update for the half-square generator gives exactly this penalty.",
+      "position": "The quadratic divergence",
+      "proof_idea": "Insert the known gradient and expand the squared norm of the difference.",
+      "lean_notes": "This is a symmetric instance of an ordered definition.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.half_gradient",
+        "BanditRL.OnlineBregman.divergence"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.square_step",
+      "title": "Equality of the full solution sets",
+      "chapter": "online-square-step",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The affine model plus its penalty, the linear term plus that penalty and the half-square mirror objective all have the unique projected minimizer.",
+      "math": "\\arg\\min_V L=\\{\\Pi_V(x-\\eta g)\\}",
+      "intuition": "Complete the square and compare distances before using uniqueness of the projection.",
+      "why": "A linearized loss with a quadratic penalty has the same minimizers as the squared distance to the gradient step. The Bregman update for the half-square generator gives exactly this penalty.",
+      "position": "Equality of the full solution sets",
+      "proof_idea": "Complete the square and compare distances before using uniqueness of the projection.",
+      "lean_notes": "No boundedness of V or feasibility of the base is needed.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.half_square_gap",
+        "BanditRL.OnlineLearning.Leader.mirror_square",
+        "BanditRL.OnlineLearning.Leader.nearest_iff"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.disk_linear_optimum",
+      "title": "An exposed point of the ball",
+      "chapter": "online-radius-failure",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "If the subset W of the unit ball contains the unit vector z, then z uniquely minimizes the shifted linear cost in direction minus z.",
+      "math": "\\arg\\min_{w\\in W}\\langle-z,w-x\\rangle=\\{z\\}",
+      "intuition": "Bound the squared distance to z by twice the linear cost difference.",
+      "why": "A penalized optimum solves the linear problem at the distance it actually travels. In the other direction, a fixed radius can give a unique optimum that every finite positive step misses. The unit disk supplies a concrete example.",
+      "position": "An exposed point of the ball",
+      "proof_idea": "Bound the squared distance to z by twice the linear cost difference.",
+      "lean_notes": "No convexity of W is needed.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.actual_radius",
+      "title": "A valid direction of implication",
+      "chapter": "online-radius-failure",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "A point matching or improving on all feasible penalized costs has linear cost no larger than any feasible point within its actual radius.",
+      "math": "\\forall y\\in W_{\\|x-z\\|},\\ l(z)\\le l(y)",
+      "intuition": "Subtract the penalty bounds from the cost comparison.",
+      "why": "A penalized optimum solves the linear problem at the distance it actually travels. In the other direction, a fixed radius can give a unique optimum that every finite positive step misses. The unit disk supplies a concrete example.",
+      "position": "A valid direction of implication",
+      "proof_idea": "Subtract the penalty bounds from the cost comparison.",
+      "lean_notes": "The helper proves the comparison. A feasible selected point also belongs to the new constraint set.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.radius_failure",
+      "title": "A prescribed cutoff may fail",
+      "chapter": "online-radius-failure",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "An unbounded ray supports a finite linear minimum. On a unit disk a unique radius-constrained optimum fails for every finite positive penalty step. A penalized optimum still works at its actual radius.",
+      "math": "\\forall\\eta>0,\\ z\\notin\\arg\\min_V L_\\eta",
+      "intuition": "Compare the projected second coordinate with zero and use the cost inequality for the valid direction.",
+      "why": "A penalized optimum solves the linear problem at the distance it actually travels. In the other direction, a fixed radius can give a unique optimum that every finite positive step misses. The unit disk supplies a concrete example.",
+      "position": "A prescribed cutoff may fail",
+      "proof_idea": "Compare the projected second coordinate with zero and use the cost inequality for the valid direction.",
+      "lean_notes": "This corrects the discussion preceding (6.2). The displayed positive-penalty square completion is unaffected.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.disk_linear_optimum",
+        "BanditRL.OnlineConvex.actual_radius",
+        "BanditRL.OnlineConvex.square_step",
+        "BanditRL.OnlineLearning.Leader.nearest_iff",
+        "BanditRL.OnlineLearning.Leader.ball_projection"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.nonnegative_interior",
+      "title": "Interior of the orthant",
+      "chapter": "online-orthant-gap",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The ordinary interior of the nonnegative orthant consists exactly of the strictly positive coordinate vectors.",
+      "math": "\\operatorname{int}X=\\{y:\\forall i,\\ y_i>0\\}",
+      "intuition": "Take interiors in a finite product.",
+      "why": "Negative entropy is strictly convex on the entire nonnegative orthant. Its tangent uses a strictly positive base. The first point can have zero coordinates, and the two vectors can have different total masses.",
+      "position": "Interior of the orthant",
+      "proof_idea": "Take interiors in a finite product.",
+      "lean_notes": "In dimension zero the coordinate conditions are vacuous.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.entropy_strict",
+      "title": "A strict chord including the boundary",
+      "chapter": "online-orthant-gap",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Negative entropy is strictly convex on the closed nonnegative orthant.",
+      "math": "H(ax+bz)<aH(x)+bH(z)",
+      "intuition": "Find one coordinate with a strict inequality and add the weak bounds for all remaining coordinates.",
+      "why": "Negative entropy is strictly convex on the entire nonnegative orthant. Its tangent uses a strictly positive base. The first point can have zero coordinates, and the two vectors can have different total masses.",
+      "position": "A strict chord including the boundary",
+      "proof_idea": "Find one coordinate with a strict inequality and add the weak bounds for all remaining coordinates.",
+      "lean_notes": "The scalar result includes zero.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.entropy"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.entropy_asymmetry",
+      "title": "An asymmetric pair",
+      "chapter": "online-orthant-gap",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Two strictly positive one-dimensional vectors can give different divergences when reversed.",
+      "math": "B_H(1;e^2)\\ne B_H(e^2;1)",
+      "intuition": "Evaluate the two finite sums at one and the exponential of two.",
+      "why": "Negative entropy is strictly convex on the entire nonnegative orthant. Its tangent uses a strictly positive base. The first point can have zero coordinates, and the two vectors can have different total masses.",
+      "position": "An asymmetric pair",
+      "proof_idea": "Evaluate the two finite sums at one and the exponential of two.",
+      "lean_notes": "This is an existence statement. The half-square divergence is symmetric.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.generalized_identity",
+        "BanditRL.OnlineBregman.divergence"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.orthant_gap",
+      "title": "Generalized relative entropy",
+      "chapter": "online-orthant-gap",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "closest-source",
+      "plain": "On the full orthant the generator is strictly convex, differentiable in its interior and has the generalized KL divergence. Symmetry can fail.",
+      "math": "\\begin{gathered}B_H(x;y)=\\sum_i b_i\\\\ b_i=x_i\\log(x_i/y_i)-x_i+y_i\\end{gathered}",
+      "intuition": "Combine the domain and strict convexity proofs with the existing coordinate identity.",
+      "why": "Negative entropy is strictly convex on the entire nonnegative orthant. Its tangent uses a strictly positive base. The first point can have zero coordinates, and the two vectors can have different total masses.",
+      "position": "Generalized relative entropy",
+      "proof_idea": "Combine the domain and strict convexity proofs with the existing coordinate identity.",
+      "lean_notes": "The first point may have zero entries. The formula includes both mass terms.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.nonnegative_interior",
+        "BanditRL.OnlineConvex.entropy_strict",
+        "BanditRL.OnlineConvex.entropy_asymmetry",
+        "BanditRL.OnlineEntropy.KLBoundary.generalized_identity"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.affine_gap",
+      "title": "Affine additions disappear",
+      "chapter": "online-affine-gap",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "Adding any linear functional and a constant leaves the divergence unchanged.",
+      "math": "B_{\\psi+A}(z;y)=B_\\psi(z;y)",
+      "intuition": "Differentiate the linear term and cancel the same increment in the values.",
+      "why": "A difference of three divergences leaves a gradient difference paired with a displacement. A fixed affine addition disappears entirely. Both identities follow by keeping track of which point supplies each tangent.",
+      "position": "Affine additions disappear",
+      "proof_idea": "Differentiate the linear term and cancel the same increment in the values.",
+      "lean_notes": "The constant generalizes the linear display and is used in the following two-step argument.",
+      "dependencies": [
+        "BanditRL.OnlineBregman.divergence"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.three_point_affine",
+      "title": "The gradient order in Lemma 6.7",
+      "chapter": "online-affine-gap",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The three-point residual pairs the gradient at y minus that at x with z minus x. The affine identity holds with just a derivative at y.",
+      "math": "\\begin{gathered}B(z;x)+B(x;y)-B(z;y)\\\\=\\langle\\nabla\\psi(y)-\\nabla\\psi(x),z-x\\rangle\\end{gathered}",
+      "intuition": "Use the continuous-dual identity and evaluate its two derivatives by gradients.",
+      "why": "A difference of three divergences leaves a gradient difference paired with a displacement. A fixed affine addition disappears entirely. Both identities follow by keeping track of which point supplies each tangent.",
+      "position": "The gradient order in Lemma 6.7",
+      "proof_idea": "Use the continuous-dual identity and evaluate its two derivatives by gradients.",
+      "lean_notes": "The two identities need no convexity. The source applies them to admissible Bregman arguments.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.affine_gap",
+        "BanditRL.OnlineBregman.three_point_identity"
+      ]
     }
   ]
 }

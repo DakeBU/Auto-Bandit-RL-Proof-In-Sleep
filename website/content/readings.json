@@ -49968,6 +49968,1176 @@
           "url": "https://arxiv.org/pdf/1912.13213v10#page=88"
         }
       ]
+    },
+    {
+      "slug": "online-strict-chord",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Definitions 6.3 and 6.4, strict chords and the order of Bregman arguments",
+        "pages": "printed p. 63 / PDF p. 75",
+        "pdf_page": 75,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=75"
+      },
+      "notation": [
+        {
+          "term": "X",
+          "meaning": "A convex set in a real inner product space."
+        },
+        {
+          "term": "x",
+          "meaning": "The comparison point."
+        },
+        {
+          "term": "y",
+          "meaning": "The base of the tangent."
+        },
+        {
+          "term": "B",
+          "meaning": "The cost minus the tangent at y."
+        }
+      ],
+      "algorithm": {
+        "title": "Evaluate a tangent gap",
+        "kind": "Strict chords and tangent gaps",
+        "steps": [
+          {
+            "title": "Choose a base",
+            "detail": "Take a point where the generator has an ambient derivative.",
+            "math": "y\\in\\operatorname{int}X",
+            "fallback": "The source assumes differentiability throughout the interior."
+          },
+          {
+            "title": "Evaluate the tangent",
+            "detail": "Use the gradient at y for the displacement to x.",
+            "math": "T_y(x)=\\psi(y)+\\langle\\nabla\\psi(y),x-y\\rangle",
+            "fallback": "Keep this base fixed as x varies."
+          },
+          {
+            "title": "Subtract the tangent",
+            "detail": "The resulting value detects equality.",
+            "math": "B_\\psi(x;y)=\\psi(x)-T_y(x)",
+            "fallback": "Convexity gives a nonnegative difference."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.chord_iff",
+        "BanditRL.OnlineConvex.strict_tangent"
+      ],
+      "source_theorems": [
+        {
+          "label": "Match the chord weights",
+          "pages": "printed 63 / PDF 75",
+          "pdf_page": 75,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=75",
+          "math": "\\psi(ax+by)<a\\psi(x)+b\\psi(y)",
+          "fallback": "On a convex set strict convexity is equivalent to the one-weight inequality for distinct endpoints.",
+          "plain": "On a convex set strict convexity is equivalent to the one-weight inequality for distinct endpoints.",
+          "relationship": "Replace b by one minus a and recover the two positive weights in the other direction.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Use a real function on a convex set X. In Definition 6.4 the generator is strictly convex on X and differentiable on its nonempty interior. The first point belongs to X and the base is interior.",
+            "assumptions": "A convex set and a real function.",
+            "parameters": "Different endpoints, positive weights summing to one.",
+            "guarantee": "On a convex set strict convexity is equivalent to the one-weight inequality for distinct endpoints.",
+            "evaluation": "Identify the strict chord condition and characterize equality with the tangent at a differentiable base."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This algebraic equivalence works on a real module."
+          }
+        },
+        {
+          "label": "Only the base has zero gap",
+          "pages": "printed 64 / PDF 76",
+          "pdf_page": 76,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=76",
+          "math": "B_\\psi(x;y)=0\\iff x=y",
+          "fallback": "For a strictly convex generator the divergence is nonnegative, agrees with the gradient formula and is strictly positive away from its base.",
+          "plain": "For a strictly convex generator the divergence is nonnegative, agrees with the gradient formula and is strictly positive away from its base.",
+          "relationship": "Strict convexity of the tangent gap gives uniqueness of a zero-valued minimizer.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Use a real function on a convex set X. In Definition 6.4 the generator is strictly convex on X and differentiable on its nonempty interior. The first point belongs to X and the base is interior.",
+            "assumptions": "Strict convexity on X and a derivative at y.",
+            "parameters": "Any x and y in X.",
+            "guarantee": "For a strictly convex generator the divergence is nonnegative, agrees with the gradient formula and is strictly positive away from its base.",
+            "evaluation": "Identify the strict chord condition and characterize equality with the tangent at a differentiable base."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Definition 6.4 is recovered on its stated domain. Pointwise ambient differentiability is enough for the proof."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A zero at the base",
+        "intro": "Use the square function on the line with base two.",
+        "steps": [
+          {
+            "title": "Find the tangent",
+            "detail": "The value is four and the derivative is four.",
+            "math": "T_2(x)=4+4(x-2)",
+            "fallback": "The tangent agrees at two."
+          },
+          {
+            "title": "Try another point",
+            "detail": "At three the function has value nine and the tangent has value eight.",
+            "math": "B_\\psi(3;2)=9-8=1",
+            "fallback": "The gap is strictly positive."
+          },
+          {
+            "title": "Check all points",
+            "detail": "Subtracting the tangent leaves a square.",
+            "math": "B_\\psi(x;2)=(x-2)^2",
+            "fallback": "Only the base has zero gap."
+          }
+        ],
+        "takeaway": "The strict tangent inequality can be read as a uniqueness statement about a minimum.",
+        "boundary": "The source definition restricts the second argument to the interior. The pointwise proof also works at a boundary point with an ambient derivative."
+      },
+      "proof_bridge": {
+        "title": "Rule out a second contact",
+        "summary": "The library already proves nonnegativity of the divergence and strict convexity in its first argument. Combine those results on the same set.",
+        "steps": [
+          {
+            "title": "Express both weights",
+            "detail": "The positive chord weights sum to one.",
+            "math": "b=1-a,\\quad 0<a<1",
+            "fallback": "This recovers the definition in the text."
+          },
+          {
+            "title": "Identify a minimum",
+            "detail": "The gap vanishes at its base and cannot be negative.",
+            "math": "B_\\psi(y;y)=0\\le B_\\psi(x;y)",
+            "fallback": "Equality would give two minimizing points."
+          },
+          {
+            "title": "Use strict convexity",
+            "detail": "A strict chord cannot join two different minimizers.",
+            "math": "B_\\psi(x;y)=0\\implies x=y",
+            "fallback": "This gives the strict tangent bound at every other point."
+          }
+        ],
+        "boundary": "The comparison point can be on the boundary. The argument requires an actual derivative at the base and no derivative at the comparison point."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The tangent gap and its zero set",
+          "pages": "printed p. 64 / PDF p. 76",
+          "pdf_page": 76,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=76"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Algorithm 6.1 and admissible bases",
+          "pages": "printed p. 65 / PDF p. 77",
+          "pdf_page": 77,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=77"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Definition 6.30 and projection",
+          "pages": "printed p. 76 / PDF p. 88",
+          "pdf_page": 88,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=88"
+        }
+      ]
+    },
+    {
+      "slug": "online-strong-gap",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Strong convexity after Definition 6.3 and divergence bound (6.4)",
+        "pages": "printed p. 64 / PDF p. 76",
+        "pdf_page": 76,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=76"
+      },
+      "notation": [
+        {
+          "term": "p",
+          "meaning": "The chosen norm on displacements."
+        },
+        {
+          "term": "μ",
+          "meaning": "A positive strong convexity modulus."
+        },
+        {
+          "term": "y",
+          "meaning": "A differentiable base in V."
+        },
+        {
+          "term": "h",
+          "meaning": "The displacement x minus y."
+        }
+      ],
+      "algorithm": {
+        "title": "Convert curvature to a divergence bound",
+        "kind": "Strong convexity and divergence",
+        "steps": [
+          {
+            "title": "Check a chord",
+            "detail": "At distinct endpoints the norm of their difference is positive.",
+            "math": "x\\ne y\\implies p(x-y)>0",
+            "fallback": "The strict chord follows by dropping a positive term."
+          },
+          {
+            "title": "Support the restricted penalty",
+            "detail": "The derivative supplies a valid supporting vector at the base.",
+            "math": "\\nabla\\psi(y)\\in\\partial(\\psi+\\iota_V)(y)",
+            "fallback": "Only comparisons in V have finite cost."
+          },
+          {
+            "title": "Apply the growth estimate",
+            "detail": "After subtracting the tangent only the quadratic term remains.",
+            "math": "B_\\psi(x;y)\\ge \\mu p(x-y)^2/2",
+            "fallback": "The norm in the chord is unchanged."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.chord_strong",
+        "BanditRL.OnlineConvex.strong_gap"
+      ],
+      "source_theorems": [
+        {
+          "label": "Strong chords are strict",
+          "pages": "printed 63 / PDF 75",
+          "pdf_page": 75,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=75",
+          "math": "\\tfrac{\\mu}{2}a(1-a)p(x-y)^2>0",
+          "fallback": "Strong convexity in any norm with a positive modulus implies strict convexity.",
+          "plain": "Strong convexity in any norm with a positive modulus implies strict convexity.",
+          "relationship": "The chord correction is positive at distinct endpoints for weights strictly between zero and one.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Work on a convex set V with a positive strong convexity modulus μ in a norm p. The norm may differ from the ambient inner product norm. For equation (6.4) take V to be the interior of the generator domain.",
+            "assumptions": "A norm, a convex set and the strong chord bound.",
+            "parameters": "Positive modulus and distinct endpoints.",
+            "guarantee": "Strong convexity in any norm with a positive modulus implies strict convexity.",
+            "evaluation": "Compare the divergence with half the modulus times the squared displacement in p."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No differentiability is required."
+          }
+        },
+        {
+          "label": "The quadratic remainder",
+          "pages": "printed 64 / PDF 76",
+          "pdf_page": 76,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=76",
+          "math": "B_\\psi(x;y)\\ge\\tfrac{\\mu}{2}p(x-y)^2",
+          "fallback": "Strong convexity implies strict convexity and a quadratic lower bound on the tangent gap at each differentiable base.",
+          "plain": "Strong convexity implies strict convexity and a quadratic lower bound on the tangent gap at each differentiable base.",
+          "relationship": "Use the derivative as a supporting vector of the restriction and apply quadratic support.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Work on a convex set V with a positive strong convexity modulus μ in a norm p. The norm may differ from the ambient inner product norm. For equation (6.4) take V to be the interior of the generator domain.",
+            "assumptions": "The strong chord bound on a convex carrier for norm p.",
+            "parameters": "Positive modulus and a derivative at y.",
+            "guarantee": "Strong convexity implies strict convexity and a quadratic lower bound on the tangent gap at each differentiable base.",
+            "evaluation": "Compare the divergence with half the modulus times the squared displacement in p."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Take the carrier to be the interior for the statement of (6.4)."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Rescaling a norm",
+        "intro": "On the line measure displacements by three times their absolute value. Use the generator nine times the square.",
+        "steps": [
+          {
+            "title": "Compute the gap",
+            "detail": "The linear and constant terms cancel exactly.",
+            "math": "B_\\psi(x;y)=9(x-y)^2",
+            "fallback": "Take the strong convexity modulus two."
+          },
+          {
+            "title": "Use the chosen size",
+            "detail": "The lower bound is exact for this generator.",
+            "math": "2p(h)^2/2=9h^2",
+            "fallback": "The factor three is squared."
+          },
+          {
+            "title": "Move one unit",
+            "detail": "At x equal to one and y equal to zero both values are nine.",
+            "math": "B_\\psi(1;0)=9",
+            "fallback": "The arbitrary norm is essential to the scale."
+          }
+        ],
+        "takeaway": "A modulus is meaningful together with the norm in which it is measured.",
+        "boundary": "At coincident points both sides are zero. On the empty set the strict chord condition is vacuous."
+      },
+      "proof_bridge": {
+        "title": "Keep the original geometry",
+        "summary": "Fix a base y before constructing the restriction. It supplies a finite feasible point even when the general theorem allows empty sets.",
+        "steps": [
+          {
+            "title": "Restrict the cost",
+            "detail": "On V the extended penalty F and the real generator agree.",
+            "math": "F=\\psi+\\iota_V",
+            "fallback": "The restricted curvature lemma gives quadratic supports."
+          },
+          {
+            "title": "Test the gradient",
+            "detail": "Nonnegative divergence gives the support inequality on every finite comparison.",
+            "math": "\\psi(x)\\ge\\psi(y)+D\\psi(y)[h]",
+            "fallback": "Comparisons off V cost infinity."
+          },
+          {
+            "title": "Read the remainder",
+            "detail": "Use the quadratic support with the gradient at y and move the tangent to the other side.",
+            "math": "B_\\psi(x;y)\\ge\\mu p(h)^2/2",
+            "fallback": "No smoothness of a conjugate is needed here."
+          }
+        ],
+        "boundary": "Equation (6.4) uses two interior points. The proof also works on any convex carrier where the chord inequality holds and the base has an ambient derivative."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Strict chords and the divergence definition",
+          "pages": "printed p. 63 / PDF p. 75",
+          "pdf_page": 75,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=75"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The one-step inequality",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=79"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Theorem 6.26 and global quadratic supports",
+          "pages": "printed p. 73 / PDF p. 85",
+          "pdf_page": 85,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=85"
+        }
+      ]
+    },
+    {
+      "slug": "online-square-step",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Equations (6.2) and (6.3), completing the square in a penalized update",
+        "pages": "printed p. 62 / PDF p. 74",
+        "pdf_page": 74,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=74"
+      },
+      "notation": [
+        {
+          "term": "x",
+          "meaning": "Base of the approximation."
+        },
+        {
+          "term": "g",
+          "meaning": "The linear coefficient."
+        },
+        {
+          "term": "u",
+          "meaning": "The unconstrained step x minus η times g."
+        },
+        {
+          "term": "P",
+          "meaning": "The set of points in V nearest to u."
+        }
+      ],
+      "algorithm": {
+        "title": "Evaluate the penalized model",
+        "kind": "Completing the square",
+        "steps": [
+          {
+            "title": "Drop the additive constant",
+            "detail": "The affine model differs from a linear function by a constant independent of the candidate.",
+            "math": "c+\\langle g,y-x\\rangle=\\langle g,y\\rangle+C",
+            "fallback": "The comparison between candidates stays the same."
+          },
+          {
+            "title": "Add the quadratic term",
+            "detail": "Positive η makes the model a nearest-point problem after scaling.",
+            "math": "L(y)=\\langle g,y\\rangle+\\|x-y\\|^2/(2\\eta)",
+            "fallback": "The coefficient of the penalty is positive."
+          },
+          {
+            "title": "Project the shifted point",
+            "detail": "Minimize distance to u over the same set V.",
+            "math": "u=x-\\eta g,\\quad x^+=\\Pi_V(u)",
+            "fallback": "Closedness and convexity yield unique existence."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.half_square_gap",
+        "BanditRL.OnlineConvex.square_step"
+      ],
+      "source_theorems": [
+        {
+          "label": "The quadratic divergence",
+          "pages": "printed 64 / PDF 76",
+          "pdf_page": 76,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=76",
+          "math": "B_\\psi(x;y)=\\tfrac12\\|x-y\\|^2",
+          "fallback": "For half the squared Euclidean norm the Bregman divergence is half the squared distance.",
+          "plain": "For half the squared Euclidean norm the Bregman divergence is half the squared distance.",
+          "relationship": "Insert the known gradient and expand the squared norm of the difference.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Use the Euclidean norm on a finite-dimensional real inner product space. For projection take a nonempty closed convex set V and a positive step size η.",
+            "assumptions": "The generator is half the squared norm.",
+            "parameters": "Any two points in finite dimension.",
+            "guarantee": "For half the squared Euclidean norm the Bregman divergence is half the squared distance.",
+            "evaluation": "Compare the complete minimizer sets of the affine model, its linear version and the half-square mirror step."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This is a symmetric instance of an ordered definition."
+          }
+        },
+        {
+          "label": "Equality of the full solution sets",
+          "pages": "printed 62 / PDF 74",
+          "pdf_page": 74,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=74",
+          "math": "\\arg\\min_V L=\\{\\Pi_V(x-\\eta g)\\}",
+          "fallback": "The affine model plus its penalty, the linear term plus that penalty and the half-square mirror objective all have the unique projected minimizer.",
+          "plain": "The affine model plus its penalty, the linear term plus that penalty and the half-square mirror objective all have the unique projected minimizer.",
+          "relationship": "Complete the square and compare distances before using uniqueness of the projection.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Use the Euclidean norm on a finite-dimensional real inner product space. For projection take a nonempty closed convex set V and a positive step size η.",
+            "assumptions": "V nonempty, closed and convex in a finite-dimensional Euclidean space.",
+            "parameters": "Any base, linear coefficient, additive constant and positive step.",
+            "guarantee": "The affine model plus its penalty, the linear term plus that penalty and the half-square mirror objective all have the unique projected minimizer.",
+            "evaluation": "Compare the complete minimizer sets of the affine model, its linear version and the half-square mirror step."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No boundedness of V or feasibility of the base is needed."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A step that hits the lower endpoint",
+        "intro": "Take the interval from zero to two, base one, slope three and step one half.",
+        "steps": [
+          {
+            "title": "Compute the shift",
+            "detail": "The ordinary step leaves the interval.",
+            "math": "u=1-3/2=-1/2",
+            "fallback": "The closest feasible point is zero."
+          },
+          {
+            "title": "Check the original cost",
+            "detail": "Expand the square and collect the coefficient of y.",
+            "math": "L(y)=3y+(1-y)^2=y^2+y+1",
+            "fallback": "Its minimum on the interval occurs at zero."
+          },
+          {
+            "title": "Compare two feasible points",
+            "detail": "The difference in objectives equals the difference in squared distances here.",
+            "math": "L(1)-L(0)=3-1=2",
+            "fallback": "The scale factor twice η equals one."
+          }
+        ],
+        "takeaway": "The projection uses the original feasible set and the ordinary shifted point.",
+        "boundary": "The base may be outside V in the algebraic comparison. The algorithm in the book uses a feasible current point."
+      },
+      "proof_bridge": {
+        "title": "Track the candidate-independent term",
+        "summary": "The half-square gradient is the identity. Pairing it with the displacement gives the usual squared distance after expansion.",
+        "steps": [
+          {
+            "title": "Compute the tangent gap",
+            "detail": "Use the identity for the norm squared of a difference.",
+            "math": "B_\\psi(y;x)=\\|y-x\\|^2/2",
+            "fallback": "Here ψ is half the squared norm."
+          },
+          {
+            "title": "Complete the square",
+            "detail": "Multiply the penalized objective by twice the positive step size.",
+            "math": "2\\eta L(y)=\\|u-y\\|^2+C",
+            "fallback": "The constant is the squared norm of x minus that of u."
+          },
+          {
+            "title": "Recover every minimizer",
+            "detail": "Squared distances order candidates exactly as distances do.",
+            "math": "\\arg\\min_V L=P=\\{\\Pi_V(u)\\}",
+            "fallback": "The existing nearest-point characterization identifies the singleton."
+          }
+        ],
+        "boundary": "The result applies for any additive constant and direction. When the direction is a loss subgradient the affine term has the intended lower-model interpretation."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Projection onto V and the local model",
+          "pages": "printed p. 63 / PDF p. 75",
+          "pdf_page": 75,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=75"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Example 6.5, the Euclidean divergence",
+          "pages": "printed p. 64 / PDF p. 76",
+          "pdf_page": 76,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=76"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Algorithm 6.1 with a quadratic generator",
+          "pages": "printed p. 65 / PDF p. 77",
+          "pdf_page": 77,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=77"
+        }
+      ]
+    },
+    {
+      "slug": "online-radius-failure",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Two qualifications to the discussion before equation (6.2)",
+        "pages": "printed p. 62 / PDF p. 74",
+        "pdf_page": 74,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=74"
+      },
+      "notation": [
+        {
+          "term": "V",
+          "meaning": "The original feasible set."
+        },
+        {
+          "term": "r",
+          "meaning": "A distance cutoff, with squared cutoff equal to its square."
+        },
+        {
+          "term": "η",
+          "meaning": "A finite positive step size."
+        },
+        {
+          "term": "z",
+          "meaning": "A selected optimizer."
+        }
+      ],
+      "algorithm": {
+        "title": "Check the two directions separately",
+        "kind": "Radius and penalty",
+        "steps": [
+          {
+            "title": "Prescribe a radius",
+            "detail": "Restrict the original set by a distance cutoff.",
+            "math": "W_r=\\{y\\in V:\\|x-y\\|\\le r\\}",
+            "fallback": "Minimize the linear objective on this smaller set."
+          },
+          {
+            "title": "Prescribe a penalty",
+            "detail": "Minimize the penalized cost on the original set.",
+            "math": "L(y)=\\langle g,y-x\\rangle+\\|x-y\\|^2/(2\\eta)",
+            "fallback": "A finite positive step enforces a positive penalty."
+          },
+          {
+            "title": "Measure the displacement",
+            "detail": "Starting from a penalized optimum z, set the radius to the observed distance.",
+            "math": "r=\\|x-z\\|",
+            "fallback": "The point remains an optimum of the radius problem."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.disk_linear_optimum",
+        "BanditRL.OnlineConvex.actual_radius",
+        "BanditRL.OnlineConvex.radius_failure"
+      ],
+      "source_theorems": [
+        {
+          "label": "An exposed point of the ball",
+          "pages": "printed 62 / PDF 74",
+          "pdf_page": 74,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=74",
+          "math": "\\arg\\min_{w\\in W}\\langle-z,w-x\\rangle=\\{z\\}",
+          "fallback": "If the subset W of the unit ball contains the unit vector z, then z uniquely minimizes the shifted linear cost in direction minus z.",
+          "plain": "If the subset W of the unit ball contains the unit vector z, then z uniquely minimizes the shifted linear cost in direction minus z.",
+          "relationship": "Bound the squared distance to z by twice the linear cost difference.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For base x and direction g, compare a linear cost on a distance-constrained subset of V with that same cost plus a positive quadratic penalty over V.",
+            "assumptions": "A unit vector z in a subset W of the closed unit ball.",
+            "parameters": "Any base x.",
+            "guarantee": "If the subset W of the unit ball contains the unit vector z, then z uniquely minimizes the shifted linear cost in direction minus z.",
+            "evaluation": "Test the proposed equivalence for all positive finite steps and isolate the valid implication."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No convexity of W is needed."
+          }
+        },
+        {
+          "label": "A valid direction of implication",
+          "pages": "printed 62 / PDF 74",
+          "pdf_page": 74,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=74",
+          "math": "\\forall y\\in W_{\\|x-z\\|},\\ l(z)\\le l(y)",
+          "fallback": "A point matching or improving on all feasible penalized costs has linear cost no larger than any feasible point within its actual radius.",
+          "plain": "A point matching or improving on all feasible penalized costs has linear cost no larger than any feasible point within its actual radius.",
+          "relationship": "Subtract the penalty bounds from the cost comparison.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For base x and direction g, compare a linear cost on a distance-constrained subset of V with that same cost plus a positive quadratic penalty over V.",
+            "assumptions": "A minimum comparison for a positive quadratic penalty on V.",
+            "parameters": "Any base, direction, candidate and positive step.",
+            "guarantee": "A point matching or improving on all feasible penalized costs has linear cost no larger than any feasible point within its actual radius.",
+            "evaluation": "Test the proposed equivalence for all positive finite steps and isolate the valid implication."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The helper proves the comparison. A feasible selected point also belongs to the new constraint set."
+          }
+        },
+        {
+          "label": "A prescribed cutoff may fail",
+          "pages": "printed 62 / PDF 74",
+          "pdf_page": 74,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=74",
+          "math": "\\forall\\eta>0,\\ z\\notin\\arg\\min_V L_\\eta",
+          "fallback": "An unbounded ray supports a finite linear minimum. On a unit disk a unique radius-constrained optimum fails for every finite positive penalty step. A penalized optimum still works at its actual radius.",
+          "plain": "An unbounded ray supports a finite linear minimum. On a unit disk a unique radius-constrained optimum fails for every finite positive penalty step. A penalized optimum still works at its actual radius.",
+          "relationship": "Compare the projected second coordinate with zero and use the cost inequality for the valid direction.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For base x and direction g, compare a linear cost on a distance-constrained subset of V with that same cost plus a positive quadratic penalty over V.",
+            "assumptions": "A scalar half-line and a two-dimensional closed unit disk.",
+            "parameters": "Disk radius cutoff two, nonzero direction and arbitrary positive finite step.",
+            "guarantee": "An unbounded ray supports a finite linear minimum. On a unit disk a unique radius-constrained optimum fails for every finite positive penalty step. A penalized optimum still works at its actual radius.",
+            "evaluation": "Test the proposed equivalence for all positive finite steps and isolate the valid implication."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This corrects the discussion preceding (6.2). The displayed positive-penalty square completion is unaffected."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A finite step always misses the east pole",
+        "intro": "Take the closed unit disk, start at its north pole and minimize the negative first coordinate. Use radius two, or squared cutoff four.",
+        "steps": [
+          {
+            "title": "Find the linear optimum",
+            "detail": "The unique maximizer of the first coordinate is the east pole, strictly inside the radius cutoff.",
+            "math": "x=(0,1),\\quad z=(1,0)",
+            "fallback": "The distance between these points is the square root of two."
+          },
+          {
+            "title": "Compute a penalized step",
+            "detail": "The negative first-coordinate direction moves the base horizontally.",
+            "math": "x-\\eta g=(\\eta,1)",
+            "fallback": "The second coordinate stays positive."
+          },
+          {
+            "title": "Project onto the disk",
+            "detail": "Dividing by a finite length leaves a positive second coordinate.",
+            "math": "P(\\eta,1)_2=1/\\sqrt{1+\\eta^2}>0",
+            "fallback": "This projected point cannot equal the east pole."
+          }
+        ],
+        "takeaway": "The mismatch occurs even with a compact convex domain, a nonzero direction and a unique linear optimum.",
+        "boundary": "Unboundedness alone also fails to force an infinite negative infimum. On the nonnegative real half-line the identity function attains its minimum at zero."
+      },
+      "proof_bridge": {
+        "title": "What the actual radius guarantees",
+        "summary": "Write l for the linear objective and q for the squared distance divided by twice the step size. Suppose z minimizes their sum on V.",
+        "steps": [
+          {
+            "title": "Compare with a nearby point",
+            "detail": "For every feasible y within the actual radius, the penalty cannot exceed the penalty at z.",
+            "math": "q(y)\\le q(z)",
+            "fallback": "Positive scaling preserves the ordering."
+          },
+          {
+            "title": "Use the penalized minimum",
+            "detail": "The comparison holds for all feasible points, hence also the nearby ones.",
+            "math": "l(z)+q(z)\\le l(y)+q(y)",
+            "fallback": "Both comparisons use the same z."
+          },
+          {
+            "title": "Subtract the penalties",
+            "detail": "The difference in the penalties has the required sign.",
+            "math": "l(z)\\le l(y)",
+            "fallback": "The selected point is a linear minimizer at its own radius."
+          }
+        ],
+        "boundary": "The actual radius may be zero. The implication preserves a chosen minimizer and does not assert equality of the two solution sets."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The quadratic penalty and projection",
+          "pages": "printed p. 63 / PDF p. 75",
+          "pdf_page": 75,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=75"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The unit ball inverse map in Example 6.29",
+          "pages": "printed p. 76 / PDF p. 88",
+          "pdf_page": 88,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=88"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Positive step sizes in Algorithm 6.1",
+          "pages": "printed p. 65 / PDF p. 77",
+          "pdf_page": 77,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=77"
+        }
+      ]
+    },
+    {
+      "slug": "online-orthant-gap",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Example 6.6 and the possible asymmetry of Bregman divergence",
+        "pages": "printed p. 64 / PDF p. 76",
+        "pdf_page": 76,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=76"
+      },
+      "notation": [
+        {
+          "term": "X",
+          "meaning": "The nonnegative orthant."
+        },
+        {
+          "term": "H",
+          "meaning": "The sum of the coordinate functions t log t."
+        },
+        {
+          "term": "x",
+          "meaning": "The comparison vector, possibly on the boundary."
+        },
+        {
+          "term": "y",
+          "meaning": "A strictly positive base."
+        }
+      ],
+      "algorithm": {
+        "title": "Evaluate the generalized KL expression",
+        "kind": "The generalized KL formula",
+        "steps": [
+          {
+            "title": "Check the base",
+            "detail": "Every logarithm used in the derivative has a positive argument.",
+            "math": "y_i>0\\quad\\text{for all }i",
+            "fallback": "The first vector only needs nonnegative coordinates."
+          },
+          {
+            "title": "Form the coordinate cost",
+            "detail": "Keep the two mass terms in each summand.",
+            "math": "b_i=x_i\\log(x_i/y_i)-x_i+y_i",
+            "fallback": "At a zero first coordinate the log product contributes zero."
+          },
+          {
+            "title": "Sum the costs",
+            "detail": "The result is the divergence with base y.",
+            "math": "B_H(x;y)=\\sum_i b_i",
+            "fallback": "Only equal total masses cancel the two extra terms."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.nonnegative_interior",
+        "BanditRL.OnlineConvex.entropy_strict",
+        "BanditRL.OnlineConvex.entropy_asymmetry",
+        "BanditRL.OnlineConvex.orthant_gap"
+      ],
+      "source_theorems": [
+        {
+          "label": "Interior of the orthant",
+          "pages": "printed 64 / PDF 76",
+          "pdf_page": 76,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=76",
+          "math": "\\operatorname{int}X=\\{y:\\forall i,\\ y_i>0\\}",
+          "fallback": "The ordinary interior of the nonnegative orthant consists exactly of the strictly positive coordinate vectors.",
+          "plain": "The ordinary interior of the nonnegative orthant consists exactly of the strictly positive coordinate vectors.",
+          "relationship": "Take interiors in a finite product.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use d real coordinates with coordinatewise nonnegativity. Sum the functions t log t with value zero at zero. The derivative acts on a direction by the coordinate pairing.",
+            "assumptions": "The full nonnegative orthant.",
+            "parameters": "Any finite coordinate count.",
+            "guarantee": "The ordinary interior of the nonnegative orthant consists exactly of the strictly positive coordinate vectors.",
+            "evaluation": "Identify the interior, regularity, divergence formula and an explicit failure of symmetry."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "In dimension zero the coordinate conditions are vacuous."
+          }
+        },
+        {
+          "label": "A strict chord including the boundary",
+          "pages": "printed 64 / PDF 76",
+          "pdf_page": 76,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=76",
+          "math": "H(ax+bz)<aH(x)+bH(z)",
+          "fallback": "Negative entropy is strictly convex on the closed nonnegative orthant.",
+          "plain": "Negative entropy is strictly convex on the closed nonnegative orthant.",
+          "relationship": "Find one coordinate with a strict inequality and add the weak bounds for all remaining coordinates.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use d real coordinates with coordinatewise nonnegativity. Sum the functions t log t with value zero at zero. The derivative acts on a direction by the coordinate pairing.",
+            "assumptions": "Two distinct nonnegative vectors.",
+            "parameters": "Positive weights summing to one.",
+            "guarantee": "Negative entropy is strictly convex on the closed nonnegative orthant.",
+            "evaluation": "Identify the interior, regularity, divergence formula and an explicit failure of symmetry."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The scalar result includes zero."
+          }
+        },
+        {
+          "label": "An asymmetric pair",
+          "pages": "printed 64 / PDF 76",
+          "pdf_page": 76,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=76",
+          "math": "B_H(1;e^2)\\ne B_H(e^2;1)",
+          "fallback": "Two strictly positive one-dimensional vectors can give different divergences when reversed.",
+          "plain": "Two strictly positive one-dimensional vectors can give different divergences when reversed.",
+          "relationship": "Evaluate the two finite sums at one and the exponential of two.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use d real coordinates with coordinatewise nonnegativity. Sum the functions t log t with value zero at zero. The derivative acts on a direction by the coordinate pairing.",
+            "assumptions": "The one-coordinate entropy generator.",
+            "parameters": "Two positive scalar values.",
+            "guarantee": "Two strictly positive one-dimensional vectors can give different divergences when reversed.",
+            "evaluation": "Identify the interior, regularity, divergence formula and an explicit failure of symmetry."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This is an existence statement. The half-square divergence is symmetric."
+          }
+        },
+        {
+          "label": "Generalized relative entropy",
+          "pages": "printed 64 / PDF 76",
+          "pdf_page": 76,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=76",
+          "math": "\\begin{gathered}B_H(x;y)=\\sum_i b_i\\\\ b_i=x_i\\log(x_i/y_i)-x_i+y_i\\end{gathered}",
+          "fallback": "On the full orthant the generator is strictly convex, differentiable in its interior and has the generalized KL divergence. Symmetry can fail.",
+          "plain": "On the full orthant the generator is strictly convex, differentiable in its interior and has the generalized KL divergence. Symmetry can fail.",
+          "relationship": "Combine the domain and strict convexity proofs with the existing coordinate identity.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Use d real coordinates with coordinatewise nonnegativity. Sum the functions t log t with value zero at zero. The derivative acts on a direction by the coordinate pairing.",
+            "assumptions": "Nonnegative comparison vector and strictly positive base.",
+            "parameters": "Any finite dimension and any total masses.",
+            "guarantee": "On the full orthant the generator is strictly convex, differentiable in its interior and has the generalized KL divergence. Symmetry can fail.",
+            "evaluation": "Identify the interior, regularity, divergence formula and an explicit failure of symmetry."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The first point may have zero entries. The formula includes both mass terms."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "What happens at a zero coordinate?",
+        "intro": "Use a single coordinate with first value zero and base value two. This pair is outside the probability simplex.",
+        "steps": [
+          {
+            "title": "Check the domain",
+            "detail": "The comparison point is allowed on the boundary.",
+            "math": "x=0,\\quad y=2",
+            "fallback": "The derivative is evaluated at two."
+          },
+          {
+            "title": "Use the zero convention",
+            "detail": "The product involving the logarithm contributes zero.",
+            "math": "0\\log(0/2)=0",
+            "fallback": "This is the continuous value of the product."
+          },
+          {
+            "title": "Keep the mass terms",
+            "detail": "The base contributes two units.",
+            "math": "B_H(0;2)=0-0+2=2",
+            "fallback": "Discarding the mass correction would give the wrong result."
+          }
+        ],
+        "takeaway": "The general formula works even when the two masses differ.",
+        "boundary": "At positive scalar inputs one and exp(2), the two orders give exp(2) minus three and exp(2) plus one. This proves that symmetry can fail."
+      },
+      "proof_bridge": {
+        "title": "From coordinate curvature to the shared divergence",
+        "summary": "Work in finite coordinate space, so the interior of the product is the product of the coordinate interiors.",
+        "steps": [
+          {
+            "title": "Choose a differing coordinate",
+            "detail": "Two different vectors differ at some index. The scalar entropy is strictly convex there and convex on the remaining coordinates.",
+            "math": "x\\ne z\\implies\\exists i,\\ x_i\\ne z_i",
+            "fallback": "Summing gives a strict chord for the whole function."
+          },
+          {
+            "title": "Use the derivative on the positive orthant",
+            "detail": "The existing entropy differential evaluates the linear term.",
+            "math": "DH(y)[v]=\\sum_i(1+\\log y_i)v_i",
+            "fallback": "The pairing needs no additional choice of a Euclidean basis."
+          },
+          {
+            "title": "Transfer the identity",
+            "detail": "Let ΔH be H at x minus H at y. Unfold the entropy gap and use the same derivative in the shared definition.",
+            "math": "B_H(x;y)=\\Delta H-DH(y)[x-y]",
+            "fallback": "The logarithm rule is used away from zero, with a separate zero case."
+          }
+        ],
+        "boundary": "The coordinate formula holds also in zero dimensions. The nonsymmetric pair lives in one dimension and has positive entries in both orders."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Definition 6.4 and the order of the arguments",
+          "pages": "printed p. 63 / PDF p. 75",
+          "pdf_page": 75,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=75"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Algorithm 6.1 and the boundary issue",
+          "pages": "printed p. 65 / PDF p. 77",
+          "pdf_page": 77,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=77"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Example 6.29 for comparison with Euclidean geometry",
+          "pages": "printed p. 76 / PDF p. 88",
+          "pdf_page": 88,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=88"
+        }
+      ]
+    },
+    {
+      "slug": "online-affine-gap",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Lemma 6.7 after Chen and Teboulle (1993), and the affine identity on p. 77",
+        "pages": "printed p. 64 / PDF p. 76",
+        "pdf_page": 76,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=76"
+      },
+      "notation": [
+        {
+          "term": "B",
+          "meaning": "Divergence from the point in the second argument."
+        },
+        {
+          "term": "x, y",
+          "meaning": "Two derivative bases."
+        },
+        {
+          "term": "z",
+          "meaning": "A comparison point."
+        },
+        {
+          "term": "A",
+          "meaning": "An affine function with slope g and constant K."
+        }
+      ],
+      "algorithm": {
+        "title": "Track the surviving terms",
+        "kind": "Three points and affine shifts",
+        "steps": [
+          {
+            "title": "Form the residual",
+            "detail": "Add the first two divergences and subtract the direct comparison.",
+            "math": "R=B(z;x)+B(x;y)-B(z;y)",
+            "fallback": "The values of the generator cancel."
+          },
+          {
+            "title": "Keep the derivative order",
+            "detail": "The two derivatives at y combine on the difference from x to z.",
+            "math": "R=(D\\psi(y)-D\\psi(x))[z-x]",
+            "fallback": "The derivative at x carries a minus sign."
+          },
+          {
+            "title": "Try an affine perturbation",
+            "detail": "The new tangent includes the entire affine function.",
+            "math": "B_{\\psi+A}(z;y)=B_\\psi(z;y)",
+            "fallback": "The constant cancels with the base value."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.affine_gap",
+        "BanditRL.OnlineConvex.three_point_affine"
+      ],
+      "source_theorems": [
+        {
+          "label": "Affine additions disappear",
+          "pages": "printed 77 / PDF 89",
+          "pdf_page": 89,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=89",
+          "math": "B_{\\psi+A}(z;y)=B_\\psi(z;y)",
+          "fallback": "Adding any linear functional and a constant leaves the divergence unchanged.",
+          "plain": "Adding any linear functional and a constant leaves the divergence unchanged.",
+          "relationship": "Differentiate the linear term and cancel the same increment in the values.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Use a real function on a finite-dimensional real inner product space. The two derivative bases are x and y for the three-point identity. Only y is needed for the affine calculation.",
+            "assumptions": "Differentiability at the base y.",
+            "parameters": "Any comparison point, vector g and constant K.",
+            "guarantee": "Adding any linear functional and a constant leaves the divergence unchanged.",
+            "evaluation": "Check the order of the gradient difference against the displacement and cancel the extra affine term."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The constant generalizes the linear display and is used in the following two-step argument."
+          }
+        },
+        {
+          "label": "The gradient order in Lemma 6.7",
+          "pages": "printed 64 / PDF 76",
+          "pdf_page": 76,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=76",
+          "math": "\\begin{gathered}B(z;x)+B(x;y)-B(z;y)\\\\=\\langle\\nabla\\psi(y)-\\nabla\\psi(x),z-x\\rangle\\end{gathered}",
+          "fallback": "The three-point residual pairs the gradient at y minus that at x with z minus x. The affine identity holds with just a derivative at y.",
+          "plain": "The three-point residual pairs the gradient at y minus that at x with z minus x. The affine identity holds with just a derivative at y.",
+          "relationship": "Use the continuous-dual identity and evaluate its two derivatives by gradients.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Use a real function on a finite-dimensional real inner product space. The two derivative bases are x and y for the three-point identity. Only y is needed for the affine calculation.",
+            "assumptions": "Derivatives at x and y for the three-point result.",
+            "parameters": "Arbitrary comparison point z.",
+            "guarantee": "The three-point residual pairs the gradient at y minus that at x with z minus x. The affine identity holds with just a derivative at y.",
+            "evaluation": "Check the order of the gradient difference against the displacement and cancel the extra affine term."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The two identities need no convexity. The source applies them to admissible Bregman arguments."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Check the sign with a half-square",
+        "intro": "Take x equal to one, y equal to three and z equal to four on the real line. The derivative of half the square is the identity.",
+        "steps": [
+          {
+            "title": "Compute the three gaps",
+            "detail": "The differences of the inputs are three, minus two and one.",
+            "math": "R=9/2+2-1/2=6",
+            "fallback": "Each squared distance contributes one half of its square."
+          },
+          {
+            "title": "Compute the gradient term",
+            "detail": "Use the derivative at y minus the derivative at x.",
+            "math": "(3-1)(4-1)=6",
+            "fallback": "Reversing just the derivatives would give minus six."
+          },
+          {
+            "title": "Add a linear tilt and a constant",
+            "detail": "Take the affine function with slope five and constant seven.",
+            "math": "A(4)-A(3)-5(4-3)=0",
+            "fallback": "The direct gap is unchanged."
+          }
+        ],
+        "takeaway": "The sign follows from the argument order of the three divergences.",
+        "boundary": "Neither identity requires a derivative at z. The affine identity does not require differentiability at any other base."
+      },
+      "proof_bridge": {
+        "title": "Move from derivatives to gradients",
+        "summary": "The existing three-point theorem is stated for continuous linear maps. In an inner product space a derivative can be evaluated by pairing with the gradient.",
+        "steps": [
+          {
+            "title": "Use the functional identity",
+            "detail": "Apply the three-point lemma before converting either derivative.",
+            "math": "R=(D\\psi(y)-D\\psi(x))[z-x]",
+            "fallback": "The order is fixed by the left-hand side."
+          },
+          {
+            "title": "Evaluate the pairings",
+            "detail": "Both derivatives exist at the indicated bases.",
+            "math": "R=\\langle\\nabla\\psi(y)-\\nabla\\psi(x),z-x\\rangle",
+            "fallback": "This is the source gradient formulation."
+          },
+          {
+            "title": "Differentiate an affine shift",
+            "detail": "Only the linear part contributes to the derivative.",
+            "math": "DA(y)[z-y]=A(z)-A(y)",
+            "fallback": "Subtracting the new tangent cancels the entire shift."
+          }
+        ],
+        "boundary": "The identities use only the stated derivatives. Applying the source divergence on a restricted domain requires both bases to be interior in the three-point formula."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Definition 6.4 and the derivative base",
+          "pages": "printed p. 63 / PDF p. 75",
+          "pdf_page": 75,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=75"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "One-step mirror descent analysis",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=79"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Cancellation in the two-step projection argument",
+          "pages": "printed p. 77 / PDF p. 89",
+          "pdf_page": 89,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=89"
+        }
+      ]
     }
   ]
 }

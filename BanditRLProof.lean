@@ -979,3 +979,9 @@ import BanditRLProof.OnlineBallConjugate
 import BanditRLProof.OnlineBregmanProjection
 import BanditRLProof.OnlineStrictAttainment
 import BanditRLProof.OnlineMirrorTwoStep
+import BanditRLProof.OnlineStrictChord
+import BanditRLProof.OnlineStrongGap
+import BanditRLProof.OnlineSquareStep
+import BanditRLProof.OnlineRadiusFailure
+import BanditRLProof.OnlineOrthantGap
+import BanditRLProof.OnlineAffineGap

@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Lemma 6.7 after Chen and Teboulle (1993), and the affine identity on p. 77, printed p. 64 / PDF p. 76",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=76"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Use a real function on a finite-dimensional real inner product space. The two derivative bases are x and y for the three-point identity. Only y is needed for the affine calculation.",
+    "Differentiability at the base y.",
+    "Derivatives at x and y for the three-point result."
+  ],
+  "representation": [
+    "The identities use only the stated derivatives. Applying the source divergence on a restricted domain requires both bases to be interior in the three-point formula.",
+    "The derivative at the second point is sufficient for affine invariance. The three-point identity uses derivatives at the first two bases."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.affine_gap": {
+      "header": "theorem affine_gap {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] {ψ : E → ℝ} {y : E} (hy : DifferentiableAt ℝ ψ y)\n    (g : E) (K : ℝ) (z : E) :\n    divergence (fun u => ψ u + inner ℝ g u + K) z y = divergence ψ z y",
+      "sha256": "42c34fe45fae8ba895c66d2ffa1bf2628020688354907eb15837b1e9442fdde2"
+    },
+    "BanditRL.OnlineConvex.three_point_affine": {
+      "header": "theorem three_point_affine :\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (ψ : E → ℝ) (x y z : E), DifferentiableAt ℝ ψ y →\n    (DifferentiableAt ℝ ψ x →\n      divergence ψ z x + divergence ψ x y - divergence ψ z y =\n        inner ℝ (gradient ψ y - gradient ψ x) (z-x)) ∧\n    ∀ (g : E) (K : ℝ),\n      divergence (fun u => ψ u + inner ℝ g u + K) z y = divergence ψ z y",
+      "sha256": "feee6228339a29ab4acddd93072548c9b42db90287387c63b126d5101504d2a6"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineAffineGap.lean": "e61e6a8995fa23769afa1ed11f35c146341e862dc043f1525f4450bc28c048a2"
+  },
+  "blind_packet_sha256": "9138271bda63b40f3de9ab4fca3a6c80fc91a421ee708655ebf914bf8f1e8eca",
+  "packet_digests": [
+    "9138271bda63b40f3de9ab4fca3a6c80fc91a421ee708655ebf914bf8f1e8eca"
+  ],
+  "reviewed_statement": "def invariantTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (ψ : E → ℝ) (x y z : E), DifferentiableAt ℝ ψ y →\n    (DifferentiableAt ℝ ψ x →\n      divergence ψ z x + divergence ψ x y - divergence ψ z y =\n        inner ℝ (gradient ψ y - gradient ψ x) (z-x)) ∧\n    ∀ (g : E) (K : ℝ),\n      divergence (fun u => ψ u + inner ℝ g u + K) z y = divergence ψ z y",
+  "correspondence": "Lemma 6.7 and affine invariance with only the derivatives required in each identity. The Taylor remainder and Hessian conditions remain separate."
+}

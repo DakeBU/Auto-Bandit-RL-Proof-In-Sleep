@@ -366,3 +366,9 @@ import Tests.OnlineBallConjugate
 import Tests.OnlineBregmanProjection
 import Tests.OnlineStrictAttainment
 import Tests.OnlineMirrorTwoStep
+import Tests.OnlineStrictChord
+import Tests.OnlineStrongGap
+import Tests.OnlineSquareStep
+import Tests.OnlineRadiusFailure
+import Tests.OnlineOrthantGap
+import Tests.OnlineAffineGap
