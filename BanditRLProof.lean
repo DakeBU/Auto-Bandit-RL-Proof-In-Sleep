@@ -927,3 +927,6 @@ import BanditRLProof.OnlineQuadraticGroups
 import BanditRLProof.OnlineSmoothRelative
 import BanditRLProof.OnlineSmoothCriterion
 import BanditRLProof.OnlineOrthantWeights
+import BanditRLProof.OnlineGroupedSmooth
+import BanditRLProof.OnlinePowerSize
+import BanditRLProof.OnlineWeightedPower

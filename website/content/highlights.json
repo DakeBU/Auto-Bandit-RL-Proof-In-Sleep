@@ -25271,6 +25271,311 @@
         "BanditRL.OnlineLearning.GroupNorm.orthant_square",
         "BanditRL.OnlineLearning.GroupNorm.sublinear_touch"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.square_upper",
+      "title": "Read one side of the error bound",
+      "chapter": "online-grouped-smooth",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "For F equal to the square of p, subtract the value and the linear term at x from the value at x plus h. The resulting error has upper coefficient a over two.",
+      "math": "R_F(x,h)\\le ap(h)^2/2",
+      "intuition": "Apply the segment theorem on the whole space.",
+      "why": "Write the grouped norm as the outer norm of the column lengths. A positive linear functional touching the outer square transfers the column estimates. The outer estimate contributes a second error, giving the sum of the two original constants.",
+      "position": "Read one side of the error bound",
+      "proof_idea": "Apply the segment theorem on the whole space.",
+      "lean_notes": "The parameter a belongs to the full square.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.squareSmooth",
+        "BanditRL.OnlineLearning.GroupNorm.smooth_remainder"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.weight_tangent",
+      "title": "Control the outer linear term",
+      "chapter": "online-grouped-smooth",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The positive support bounds the outer derivative in the direction of the new lengths.",
+      "math": "D(q^2)(r)[z-r]\\le c(z^2)-q(r)^2",
+      "intuition": "Compare on a short backward step and remove the step size.",
+      "why": "Write the grouped norm as the outer norm of the column lengths. A positive linear functional touching the outer square transfers the column estimates. The outer estimate contributes a second error, giving the sum of the two original constants.",
+      "position": "Control the outer linear term",
+      "proof_idea": "Compare on a short backward step and remove the step size.",
+      "lean_notes": "The functional is fixed at the original lengths.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.square_upper",
+        "BanditRL.OnlineLearning.GroupNorm.vanishing_step"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.size_change",
+      "title": "Bound the change of lengths",
+      "chapter": "online-grouped-smooth",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The outer size of the length change is bounded by the grouped increment.",
+      "math": "q(z-r)\\le G(H)",
+      "intuition": "Use both directions of the triangle inequality and coordinate monotonicity.",
+      "why": "Write the grouped norm as the outer norm of the column lengths. A positive linear functional touching the outer square transfers the column estimates. The outer estimate contributes a second error, giving the sum of the two original constants.",
+      "position": "Bound the change of lengths",
+      "proof_idea": "Use both directions of the triangle inequality and coordinate monotonicity.",
+      "lean_notes": "No length is used as a divisor.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.coordinate_mono",
+        "BanditRL.OnlineLearning.GroupNorm.grouped"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.weighted_columns",
+      "title": "Sum the inner errors",
+      "chapter": "online-grouped-smooth",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The weighted column remainder has the original inner coefficient.",
+      "math": "c(z^2)\\le c(r^2)+L(H)+aG(H)^2/2",
+      "intuition": "Apply the positive functional to each column estimate and use domination on squares.",
+      "why": "Write the grouped norm as the outer norm of the column lengths. A positive linear functional touching the outer square transfers the column estimates. The outer estimate contributes a second error, giving the sum of the two original constants.",
+      "position": "Sum the inner errors",
+      "proof_idea": "Apply the positive functional to each column estimate and use domination on squares.",
+      "lean_notes": "The outer smoothness constant is unused here.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.square_upper",
+        "BanditRL.OnlineLearning.GroupNorm.grouped"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.group_model",
+      "title": "Build the joint model",
+      "chapter": "online-grouped-smooth",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "A continuous linear candidate at each matrix gives the required upper estimate.",
+      "math": "R\\le(a+b)G(H)^2/2",
+      "intuition": "Use touching weights at the current lengths and add the two remainder bounds.",
+      "why": "Write the grouped norm as the outer norm of the column lengths. A positive linear functional touching the outer square transfers the column estimates. The outer estimate contributes a second error, giving the sum of the two original constants.",
+      "position": "Build the joint model",
+      "proof_idea": "Use touching weights at the current lengths and add the two remainder bounds.",
+      "lean_notes": "Finite dimension makes the linear candidate continuous.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.orthant_weights",
+        "BanditRL.OnlineLearning.GroupNorm.weight_tangent",
+        "BanditRL.OnlineLearning.GroupNorm.size_change",
+        "BanditRL.OnlineLearning.GroupNorm.weighted_columns",
+        "BanditRL.OnlineLearning.GroupNorm.square_upper"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.grouped_smooth",
+      "title": "Prove the sum rule",
+      "chapter": "online-grouped-smooth",
+      "featured": true,
+      "teaching_order": 6,
+      "source_match": "closest-source",
+      "plain": "The full squared grouped norm is smooth relative to G with modulus a plus b.",
+      "math": "G^2\\text{ is }(a+b)\\text{-smooth}",
+      "intuition": "Use the grouped norm law and the squared norm criterion on the joint model.",
+      "why": "Write the grouped norm as the outer norm of the column lengths. A positive linear functional touching the outer square transfers the column estimates. The outer estimate contributes a second error, giving the sum of the two original constants.",
+      "position": "Prove the sum rule",
+      "proof_idea": "Use the grouped norm law and the squared norm criterion on the joint model.",
+      "lean_notes": "This extends the original inner symmetry hypothesis to any finite-dimensional inner norm.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.group_model",
+        "BanditRL.OnlineLearning.GroupNorm.grouped_norm",
+        "BanditRL.OnlineLearning.GroupNorm.model_smooth"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.power_piLp",
+      "title": "Use the library norm",
+      "chapter": "online-power-size",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The power formula equals the norm of the corresponding PiLp element.",
+      "math": "N_p(x)=\\Vert x\\Vert_{\\ell_p}",
+      "intuition": "Convert the exponent back to a positive real number.",
+      "why": "For a finite real exponent p at least one, the coordinate formula agrees with the library power norm. On the nonnegative orthant the square after coordinate square roots has exponent p divided by two.",
+      "position": "Use the library norm",
+      "proof_idea": "Convert the exponent back to a positive real number.",
+      "lean_notes": "Finite real exponents only.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.powerSize"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.power_norm",
+      "title": "Verify symmetry and the norm law",
+      "chapter": "online-power-size",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The coordinate power function is a norm and is absolutely symmetric.",
+      "math": "N_p(s\\cdot x_\\sigma)=N_p(x)",
+      "intuition": "Use the library norm and reindex the finite sum.",
+      "why": "For a finite real exponent p at least one, the coordinate formula agrees with the library power norm. On the nonnegative orthant the square after coordinate square roots has exponent p divided by two.",
+      "position": "Verify symmetry and the norm law",
+      "proof_idea": "Use the library norm and reindex the finite sum.",
+      "lean_notes": "The exponent need not be an integer.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.power_piLp",
+        "BanditRL.OnlineLearning.GroupNorm.absoluteSymmetry",
+        "BanditRL.OnlineLearning.GroupNorm.normLaw"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.power_square",
+      "title": "Square the coordinate formula",
+      "chapter": "online-power-size",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Squaring doubles the exponent on the sum.",
+      "math": "N_p(x)^2=(\\sum_i|x_i|^p)^{2/p}",
+      "intuition": "Combine nonnegative real powers.",
+      "why": "For a finite real exponent p at least one, the coordinate formula agrees with the library power norm. On the nonnegative orthant the square after coordinate square roots has exponent p divided by two.",
+      "position": "Square the coordinate formula",
+      "proof_idea": "Combine nonnegative real powers.",
+      "lean_notes": "This algebraic identity uses total real operations.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.powerSize"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.orthant_half",
+      "title": "Halve the inner power",
+      "chapter": "online-power-size",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The transformed function equals the power formula at half the exponent.",
+      "math": "N_p(\\sqrt z)^2=N_{p/2}(z)",
+      "intuition": "Move the square root into each coordinate exponent.",
+      "why": "For a finite real exponent p at least one, the coordinate formula agrees with the library power norm. On the nonnegative orthant the square after coordinate square roots has exponent p divided by two.",
+      "position": "Halve the inner power",
+      "proof_idea": "Move the square root into each coordinate exponent.",
+      "lean_notes": "The equality is used for nonnegative entries.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.power_square",
+        "BanditRL.OnlineLearning.GroupNorm.squareOrthant"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.power_orthant",
+      "title": "Verify the orthant inequality",
+      "chapter": "online-power-size",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "The squared norm after square roots is subadditive on the nonnegative orthant.",
+      "math": "F(x+y)\\le F(x)+F(y)",
+      "intuition": "Apply the triangle inequality at half the exponent.",
+      "why": "For a finite real exponent p at least one, the coordinate formula agrees with the library power norm. On the nonnegative orthant the square after coordinate square roots has exponent p divided by two.",
+      "position": "Verify the orthant inequality",
+      "proof_idea": "Apply the triangle inequality at half the exponent.",
+      "lean_notes": "At two the transformed norm is the sum on this orthant.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.orthant_half",
+        "BanditRL.OnlineLearning.GroupNorm.power_norm",
+        "BanditRL.OnlineLearning.GroupNorm.orthantTriangle"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.power_pair",
+      "title": "Choose conjugates",
+      "chapter": "online-weighted-power",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The two exponents form a Hölder conjugate pair.",
+      "math": "(p/(p-2))^{-1}+(p/2)^{-1}=1",
+      "intuition": "Simplify their reciprocals using strict positivity.",
+      "why": "For powers above two, split the sum with conjugate exponents chosen to recover the same power in each factor. At two a direct identity gives the result, including zero coordinates.",
+      "position": "Choose conjugates",
+      "proof_idea": "Simplify their reciprocals using strict positivity.",
+      "lean_notes": "The strict inequality is essential for this pair.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.power_weight_sum",
+      "title": "Simplify the weight factor",
+      "chapter": "online-weighted-power",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The first factor is the base energy raised to the complementary power.",
+      "math": "\\Vert |x|^{p-2}\\Vert_u=S(x)^{1-2/p}",
+      "intuition": "Multiply the exponents inside the sum.",
+      "why": "For powers above two, split the sum with conjugate exponents chosen to recover the same power in each factor. At two a direct identity gives the result, including zero coordinates.",
+      "position": "Simplify the weight factor",
+      "proof_idea": "Multiply the exponents inside the sum.",
+      "lean_notes": "Here u is p divided by p minus two.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.powerEnergy"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.power_increment_sum",
+      "title": "Simplify the increment factor",
+      "chapter": "online-weighted-power",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The second power expression is the square of the size of h.",
+      "math": "\\Vert h^2\\Vert_{p/2}=N_p(h)^2",
+      "intuition": "Rewrite each square using absolute value and combine exponents.",
+      "why": "For powers above two, split the sum with conjugate exponents chosen to recover the same power in each factor. At two a direct identity gives the result, including zero coordinates.",
+      "position": "Simplify the increment factor",
+      "proof_idea": "Rewrite each square using absolute value and combine exponents.",
+      "lean_notes": "The norm interpretation uses p at least two.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.power_square"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.weighted_endpoint",
+      "title": "Check equality at two",
+      "chapter": "online-weighted-power",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "At two the weight and base-energy factors both equal one.",
+      "math": "W=N_2(h)^2",
+      "intuition": "Simplify zero powers before applying any inequality.",
+      "why": "For powers above two, split the sum with conjugate exponents chosen to recover the same power in each factor. At two a direct identity gives the result, including zero coordinates.",
+      "position": "Check equality at two",
+      "proof_idea": "Simplify zero powers before applying any inequality.",
+      "lean_notes": "This includes the all-zero base.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.power_increment_sum",
+        "BanditRL.OnlineLearning.GroupNorm.powerEnergy"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.weighted_power",
+      "title": "Bound the weighted square",
+      "chapter": "online-weighted-power",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "The sum of weighted squares is bounded by the product of the two energy factors.",
+      "math": "W\\le S(x)^{1-2/p}N_p(h)^2",
+      "intuition": "Use the direct endpoint or Hölder with matching powers.",
+      "why": "For powers above two, split the sum with conjugate exponents chosen to recover the same power in each factor. At two a direct identity gives the result, including zero coordinates.",
+      "position": "Bound the weighted square",
+      "proof_idea": "Use the direct endpoint or Hölder with matching powers.",
+      "lean_notes": "This auxiliary estimate precedes the smoothness calculation.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.weighted_endpoint",
+        "BanditRL.OnlineLearning.GroupNorm.power_pair",
+        "BanditRL.OnlineLearning.GroupNorm.power_weight_sum",
+        "BanditRL.OnlineLearning.GroupNorm.power_increment_sum"
+      ]
     }
   ]
 }

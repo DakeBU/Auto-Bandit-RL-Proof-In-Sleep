@@ -12,6 +12,7 @@ from website.scripts.check_site import declaration_has_expected_badge, expected_
 
 
 ONLINE_LEARNING_ROUTES = {
+    "online-grouped-smooth", "online-power-size", "online-weighted-power",
     "online-smooth-relative", "online-smooth-criterion", "online-orthant-weights",
     "online-group-regression", "online-balanced-scale", "online-quadratic-groups",
     "online-grouped-norm", "online-grouped-dual", "online-ada-switch",
@@ -1069,6 +1070,22 @@ class BookRegistryTests(unittest.TestCase):
             ('online-smooth-relative', ('BanditRL.OnlineLearning.GroupNorm.directional_change', 'BanditRL.OnlineLearning.GroupNorm.segment_compare', 'BanditRL.OnlineLearning.GroupNorm.smooth_remainder', 'BanditRL.OnlineLearning.GroupNorm.quadratic_test', 'BanditRL.OnlineLearning.GroupNorm.smooth_gradient', 'BanditRL.OnlineLearning.GroupNorm.negative_square', 'BanditRL.OnlineLearning.GroupNorm.smoothRelative')),
             ('online-smooth-criterion', ('BanditRL.OnlineLearning.GroupNorm.vanishing_step', 'BanditRL.OnlineLearning.GroupNorm.model_lower', 'BanditRL.OnlineLearning.GroupNorm.norm_comparison', 'BanditRL.OnlineLearning.GroupNorm.model_derivative', 'BanditRL.OnlineLearning.GroupNorm.model_lipschitz', 'BanditRL.OnlineLearning.GroupNorm.model_smooth', 'BanditRL.OnlineLearning.GroupNorm.upperModel')),
             ('online-orthant-weights', ('BanditRL.OnlineLearning.GroupNorm.orthant_scale', 'BanditRL.OnlineLearning.GroupNorm.orthant_add', 'BanditRL.OnlineLearning.GroupNorm.orthant_square', 'BanditRL.OnlineLearning.GroupNorm.sublinear_touch', 'BanditRL.OnlineLearning.GroupNorm.orthant_weights', 'BanditRL.OnlineLearning.GroupNorm.squareOrthant', 'BanditRL.OnlineLearning.GroupNorm.orthantTriangle')),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:" + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_grouped_smoothness_and_power_norm_teaching_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ('online-grouped-smooth', ('BanditRL.OnlineLearning.GroupNorm.square_upper', 'BanditRL.OnlineLearning.GroupNorm.weight_tangent', 'BanditRL.OnlineLearning.GroupNorm.size_change', 'BanditRL.OnlineLearning.GroupNorm.weighted_columns', 'BanditRL.OnlineLearning.GroupNorm.group_model', 'BanditRL.OnlineLearning.GroupNorm.grouped_smooth', 'BanditRL.OnlineLearning.GroupNorm.squareSmooth')),
+            ('online-power-size', ('BanditRL.OnlineLearning.GroupNorm.power_piLp', 'BanditRL.OnlineLearning.GroupNorm.power_norm', 'BanditRL.OnlineLearning.GroupNorm.power_square', 'BanditRL.OnlineLearning.GroupNorm.orthant_half', 'BanditRL.OnlineLearning.GroupNorm.power_orthant', 'BanditRL.OnlineLearning.GroupNorm.powerSize')),
+            ('online-weighted-power', ('BanditRL.OnlineLearning.GroupNorm.power_pair', 'BanditRL.OnlineLearning.GroupNorm.power_weight_sum', 'BanditRL.OnlineLearning.GroupNorm.power_increment_sum', 'BanditRL.OnlineLearning.GroupNorm.weighted_endpoint', 'BanditRL.OnlineLearning.GroupNorm.weighted_power', 'BanditRL.OnlineLearning.GroupNorm.powerEnergy')),
         ):
             chapter = "teaching:" + slug
             for name in names:

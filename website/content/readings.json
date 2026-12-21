@@ -38600,6 +38600,767 @@
           "url": "https://arxiv.org/pdf/1912.13213v10#page=127"
         }
       ]
+    },
+    {
+      "slug": "online-grouped-smooth",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem 7.21, attributed to Kakade et al. (2009), Theorem 18",
+        "pages": "printed p. 116 / PDF p. 128",
+        "pdf_page": 128,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=128"
+      },
+      "notation": [
+        {
+          "term": "p, q",
+          "meaning": "Inner and outer norms."
+        },
+        {
+          "term": "a, b",
+          "meaning": "Smoothness constants of their full squares."
+        },
+        {
+          "term": "G",
+          "meaning": "Grouped norm obtained by applying q to column lengths."
+        },
+        {
+          "term": "c",
+          "meaning": "Positive linear functional touching the outer square at the initial lengths."
+        }
+      ],
+      "algorithm": {
+        "title": "Build a common linear model",
+        "kind": "Combine column and outer errors",
+        "steps": [
+          {
+            "title": "Freeze the reference lengths",
+            "detail": "Take lengths before changing any columns.",
+            "math": "r_i=p(X_i),\\quad c(r^2)=q(r)^2",
+            "fallback": "Squares of vectors are taken coordinatewise."
+          },
+          {
+            "title": "Transfer the column estimates",
+            "detail": "Combine the linear parts with the same positive functional.",
+            "math": "L(H)=c((D(p^2)(X_i)[H_i])_i)",
+            "fallback": "A zero column requires no division."
+          },
+          {
+            "title": "Pay for the outer change",
+            "detail": "Write z for the new lengths.",
+            "math": "q(z-r)\\le G(H)",
+            "fallback": "Each length change is bounded by the length of its own increment."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.GroupNorm.square_upper",
+        "BanditRL.OnlineLearning.GroupNorm.weight_tangent",
+        "BanditRL.OnlineLearning.GroupNorm.size_change",
+        "BanditRL.OnlineLearning.GroupNorm.weighted_columns",
+        "BanditRL.OnlineLearning.GroupNorm.group_model",
+        "BanditRL.OnlineLearning.GroupNorm.grouped_smooth"
+      ],
+      "source_theorems": [
+        {
+          "label": "Read one side of the error bound",
+          "pages": "printed 116 / PDF 128",
+          "pdf_page": 128,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=128",
+          "math": "R_F(x,h)\\le ap(h)^2/2",
+          "fallback": "For F equal to the square of p, subtract the value and the linear term at x from the value at x plus h. The resulting error has upper coefficient a over two.",
+          "plain": "For F equal to the square of p, subtract the value and the linear term at x from the value at x plus h. The resulting error has upper coefficient a over two.",
+          "relationship": "Apply the segment theorem on the whole space.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite collection of columns from a finite-dimensional real space. The outer norm is absolutely symmetric and satisfies the square-root orthant condition.",
+            "assumptions": "A norm with smooth square in finite dimension.",
+            "parameters": "All points and increments.",
+            "guarantee": "For F equal to the square of p, subtract the value and the linear term at x from the value at x plus h. The resulting error has upper coefficient a over two.",
+            "evaluation": "Control the full squared grouped norm at all matrices, including those with vanishing columns."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The parameter a belongs to the full square."
+          }
+        },
+        {
+          "label": "Control the outer linear term",
+          "pages": "printed 116 / PDF 128",
+          "pdf_page": 128,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=128",
+          "math": "D(q^2)(r)[z-r]\\le c(z^2)-q(r)^2",
+          "fallback": "The positive support bounds the outer derivative in the direction of the new lengths.",
+          "plain": "The positive support bounds the outer derivative in the direction of the new lengths.",
+          "relationship": "Compare on a short backward step and remove the step size.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite collection of columns from a finite-dimensional real space. The outer norm is absolutely symmetric and satisfies the square-root orthant condition.",
+            "assumptions": "Smooth outer square and a positive functional dominated on squares with contact at r.",
+            "parameters": "All new lengths z.",
+            "guarantee": "The positive support bounds the outer derivative in the direction of the new lengths.",
+            "evaluation": "Control the full squared grouped norm at all matrices, including those with vanishing columns."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The functional is fixed at the original lengths."
+          }
+        },
+        {
+          "label": "Bound the change of lengths",
+          "pages": "printed 116 / PDF 128",
+          "pdf_page": 128,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=128",
+          "math": "q(z-r)\\le G(H)",
+          "fallback": "The outer size of the length change is bounded by the grouped increment.",
+          "plain": "The outer size of the length change is bounded by the grouped increment.",
+          "relationship": "Use both directions of the triangle inequality and coordinate monotonicity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite collection of columns from a finite-dimensional real space. The outer norm is absolutely symmetric and satisfies the square-root orthant condition.",
+            "assumptions": "Norm laws and an absolutely symmetric outer norm.",
+            "parameters": "All inputs and increments.",
+            "guarantee": "The outer size of the length change is bounded by the grouped increment.",
+            "evaluation": "Control the full squared grouped norm at all matrices, including those with vanishing columns."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "No length is used as a divisor."
+          }
+        },
+        {
+          "label": "Sum the inner errors",
+          "pages": "printed 116 / PDF 128",
+          "pdf_page": 128,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=128",
+          "math": "c(z^2)\\le c(r^2)+L(H)+aG(H)^2/2",
+          "fallback": "The weighted column remainder has the original inner coefficient.",
+          "plain": "The weighted column remainder has the original inner coefficient.",
+          "relationship": "Apply the positive functional to each column estimate and use domination on squares.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite collection of columns from a finite-dimensional real space. The outer norm is absolutely symmetric and satisfies the square-root orthant condition.",
+            "assumptions": "Smooth inner square and a positive functional dominated on squares.",
+            "parameters": "Every column tuple and increment.",
+            "guarantee": "The weighted column remainder has the original inner coefficient.",
+            "evaluation": "Control the full squared grouped norm at all matrices, including those with vanishing columns."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The outer smoothness constant is unused here."
+          }
+        },
+        {
+          "label": "Build the joint model",
+          "pages": "printed 116 / PDF 128",
+          "pdf_page": 128,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=128",
+          "math": "R\\le(a+b)G(H)^2/2",
+          "fallback": "A continuous linear candidate at each matrix gives the required upper estimate.",
+          "plain": "A continuous linear candidate at each matrix gives the required upper estimate.",
+          "relationship": "Use touching weights at the current lengths and add the two remainder bounds.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite collection of columns from a finite-dimensional real space. The outer norm is absolutely symmetric and satisfies the square-root orthant condition.",
+            "assumptions": "Both smooth squares, absolute outer symmetry and orthant subadditivity.",
+            "parameters": "All matrices including zero columns.",
+            "guarantee": "A continuous linear candidate at each matrix gives the required upper estimate.",
+            "evaluation": "Control the full squared grouped norm at all matrices, including those with vanishing columns."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "Finite dimension makes the linear candidate continuous."
+          }
+        },
+        {
+          "label": "Prove the sum rule",
+          "pages": "printed 116 / PDF 128",
+          "pdf_page": 128,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=128",
+          "math": "G^2\\text{ is }(a+b)\\text{-smooth}",
+          "fallback": "The full squared grouped norm is smooth relative to G with modulus a plus b.",
+          "plain": "The full squared grouped norm is smooth relative to G with modulus a plus b.",
+          "relationship": "Use the grouped norm law and the squared norm criterion on the joint model.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A finite collection of columns from a finite-dimensional real space. The outer norm is absolutely symmetric and satisfies the square-root orthant condition.",
+            "assumptions": "Norm laws, outer absolute symmetry, orthant subadditivity and two smooth squares.",
+            "parameters": "All finite group counts and finite-dimensional real columns.",
+            "guarantee": "The full squared grouped norm is smooth relative to G with modulus a plus b.",
+            "evaluation": "Control the full squared grouped norm at all matrices, including those with vanishing columns."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This extends the original inner symmetry hypothesis to any finite-dimensional inner norm."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Start at a zero column",
+        "intro": "Let both norms be Euclidean. Take two scalar columns and move only the first.",
+        "steps": [
+          {
+            "title": "Read the base lengths",
+            "detail": "The first column is zero.",
+            "math": "X=(0,3),\\quad r=(0,3)",
+            "fallback": "The norm alone has a corner at the first coordinate."
+          },
+          {
+            "title": "Choose the weights",
+            "detail": "The sum of squares already equals the outer square.",
+            "math": "c(v)=v_1+v_2",
+            "fallback": "The derivative of the first squared column at zero vanishes."
+          },
+          {
+            "title": "Compare the increase",
+            "detail": "For an increment of size t the exact increase is quadratic.",
+            "math": "G((t,3))^2-G(X)^2=t^2",
+            "fallback": "The theorem permits twice this error in this example."
+          }
+        ],
+        "takeaway": "The argument handles zero columns and gives a sufficient constant that can be loose.",
+        "boundary": "Both individual squared Euclidean norms have modulus two. Their grouped square also has modulus two, while the sum rule supplies four."
+      },
+      "proof_bridge": {
+        "title": "Separate the two sources of error",
+        "summary": "The lower supporting quadratic agrees with the outer square at the reference lengths.",
+        "steps": [
+          {
+            "title": "Bound the outer linear term",
+            "detail": "Move backward by an arbitrarily short step to compare slopes.",
+            "math": "D(q^2)(r)[z-r]\\le c(z^2)-q(r)^2",
+            "fallback": "The extra quadratic in the backward step is nonnegative."
+          },
+          {
+            "title": "Collect the remainder terms",
+            "detail": "The positive weights control the inner remainder and the length comparison controls the outer one.",
+            "math": "G(X+H)^2\\le G(X)^2+L(H)+R",
+            "fallback": "Here R is at most half the sum of the moduli times the squared grouped increment."
+          },
+          {
+            "title": "Use the squared norm criterion",
+            "detail": "The model identifies the derivative and yields full smoothness.",
+            "math": "G_*(\\Delta DF)\\le(a+b)G(X-Y)",
+            "fallback": "Here F is the full square of G and ΔDF is its derivative at X minus its derivative at Y."
+          }
+        ],
+        "boundary": "The source assumes absolute symmetry for both norms. The proof only uses it on the outer norm."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The dual norm definition of smoothness",
+          "pages": "printed p. 42 / PDF p. 54",
+          "pdf_page": 54,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=54"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Group norm definitions",
+          "pages": "printed p. 115 / PDF p. 127",
+          "pdf_page": 127,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=127"
+        }
+      ]
+    },
+    {
+      "slug": "online-power-size",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Norm and closed orthant requirements for Corollary 7.22",
+        "pages": "printed p. 116 / PDF p. 128",
+        "pdf_page": 128,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=128"
+      },
+      "notation": [
+        {
+          "term": "p",
+          "meaning": "Finite real exponent."
+        },
+        {
+          "term": "N",
+          "meaning": "Coordinate power norm with the specified exponent."
+        },
+        {
+          "term": "z",
+          "meaning": "A vector with nonnegative entries in the orthant calculation."
+        }
+      ],
+      "algorithm": {
+        "title": "Change the exponent",
+        "kind": "Check the power norm hypotheses",
+        "steps": [
+          {
+            "title": "Start on the orthant",
+            "detail": "Write a square root as a half power.",
+            "math": "(\\sqrt{z_i})^p=z_i^{p/2}",
+            "fallback": "Zero coordinates are included."
+          },
+          {
+            "title": "Square the outer norm",
+            "detail": "The exponent on the whole sum doubles.",
+            "math": "N_p(\\sqrt z)^2=(\\sum_i z_i^{p/2})^{2/p}",
+            "fallback": "The outside power equals the reciprocal of the new exponent."
+          },
+          {
+            "title": "Apply the triangle inequality",
+            "detail": "The new exponent is at least one.",
+            "math": "N_{p/2}(u+v)\\le N_{p/2}(u)+N_{p/2}(v)",
+            "fallback": "This gives the exact orthant condition."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.GroupNorm.power_piLp",
+        "BanditRL.OnlineLearning.GroupNorm.power_norm",
+        "BanditRL.OnlineLearning.GroupNorm.power_square",
+        "BanditRL.OnlineLearning.GroupNorm.orthant_half",
+        "BanditRL.OnlineLearning.GroupNorm.power_orthant"
+      ],
+      "source_theorems": [
+        {
+          "label": "Use the library norm",
+          "pages": "printed 116 / PDF 128",
+          "pdf_page": 128,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=128",
+          "math": "N_p(x)=\\Vert x\\Vert_{\\ell_p}",
+          "fallback": "The power formula equals the norm of the corresponding PiLp element.",
+          "plain": "The power formula equals the norm of the corresponding PiLp element.",
+          "relationship": "Convert the exponent back to a positive real number.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite real coordinate vectors, with an exponent at least one for the norm and at least two for the orthant condition.",
+            "assumptions": "Exponent at least one.",
+            "parameters": "Every finite real tuple.",
+            "guarantee": "The power formula equals the norm of the corresponding PiLp element.",
+            "evaluation": "Test all coordinate signs and permutations and check subadditivity on the closed nonnegative orthant."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "Finite real exponents only."
+          }
+        },
+        {
+          "label": "Verify symmetry and the norm law",
+          "pages": "printed 116 / PDF 128",
+          "pdf_page": 128,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=128",
+          "math": "N_p(s\\cdot x_\\sigma)=N_p(x)",
+          "fallback": "The coordinate power function is a norm and is absolutely symmetric.",
+          "plain": "The coordinate power function is a norm and is absolutely symmetric.",
+          "relationship": "Use the library norm and reindex the finite sum.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite real coordinate vectors, with an exponent at least one for the norm and at least two for the orthant condition.",
+            "assumptions": "Exponent at least one.",
+            "parameters": "All permutations and independent sign choices.",
+            "guarantee": "The coordinate power function is a norm and is absolutely symmetric.",
+            "evaluation": "Test all coordinate signs and permutations and check subadditivity on the closed nonnegative orthant."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The exponent need not be an integer."
+          }
+        },
+        {
+          "label": "Square the coordinate formula",
+          "pages": "printed 116 / PDF 128",
+          "pdf_page": 128,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=128",
+          "math": "N_p(x)^2=(\\sum_i|x_i|^p)^{2/p}",
+          "fallback": "Squaring doubles the exponent on the sum.",
+          "plain": "Squaring doubles the exponent on the sum.",
+          "relationship": "Combine nonnegative real powers.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite real coordinate vectors, with an exponent at least one for the norm and at least two for the orthant condition.",
+            "assumptions": "No sign conditions on the coordinates.",
+            "parameters": "Every real exponent in the algebraic formula.",
+            "guarantee": "Squaring doubles the exponent on the sum.",
+            "evaluation": "Test all coordinate signs and permutations and check subadditivity on the closed nonnegative orthant."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "This algebraic identity uses total real operations."
+          }
+        },
+        {
+          "label": "Halve the inner power",
+          "pages": "printed 116 / PDF 128",
+          "pdf_page": 128,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=128",
+          "math": "N_p(\\sqrt z)^2=N_{p/2}(z)",
+          "fallback": "The transformed function equals the power formula at half the exponent.",
+          "plain": "The transformed function equals the power formula at half the exponent.",
+          "relationship": "Move the square root into each coordinate exponent.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite real coordinate vectors, with an exponent at least one for the norm and at least two for the orthant condition.",
+            "assumptions": "Coordinatewise nonnegative input.",
+            "parameters": "All finite tuples.",
+            "guarantee": "The transformed function equals the power formula at half the exponent.",
+            "evaluation": "Test all coordinate signs and permutations and check subadditivity on the closed nonnegative orthant."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The equality is used for nonnegative entries."
+          }
+        },
+        {
+          "label": "Verify the orthant inequality",
+          "pages": "printed 116 / PDF 128",
+          "pdf_page": 128,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=128",
+          "math": "F(x+y)\\le F(x)+F(y)",
+          "fallback": "The squared norm after square roots is subadditive on the nonnegative orthant.",
+          "plain": "The squared norm after square roots is subadditive on the nonnegative orthant.",
+          "relationship": "Apply the triangle inequality at half the exponent.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite real coordinate vectors, with an exponent at least one for the norm and at least two for the orthant condition.",
+            "assumptions": "Exponent at least two.",
+            "parameters": "Every pair of nonnegative vectors.",
+            "guarantee": "The squared norm after square roots is subadditive on the nonnegative orthant.",
+            "evaluation": "Test all coordinate signs and permutations and check subadditivity on the closed nonnegative orthant."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "At two the transformed norm is the sum on this orthant."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Compare two exponents",
+        "intro": "Take the nonnegative vector with coordinates three and four.",
+        "steps": [
+          {
+            "title": "Use exponent two",
+            "detail": "The transformed quantity is the sum.",
+            "math": "N_2(\\sqrt z)^2=3+4=7",
+            "fallback": "The new exponent is one."
+          },
+          {
+            "title": "Use exponent four",
+            "detail": "The transformed quantity is the Euclidean norm.",
+            "math": "N_4(\\sqrt z)^2=\\sqrt{9+16}=5",
+            "fallback": "The new exponent is two."
+          },
+          {
+            "title": "Use a fractional power",
+            "detail": "An exponent of five halves also passes the test.",
+            "math": "p/2=5/4",
+            "fallback": "The power need not be an integer."
+          }
+        ],
+        "takeaway": "The condition on the transformed function follows from an ordinary triangle inequality.",
+        "boundary": "Below two the halved exponent is less than one, so this argument no longer supplies a norm."
+      },
+      "proof_bridge": {
+        "title": "Transport the norm law",
+        "summary": "Use the existing norm on the finite product and prove a separate symmetry identity.",
+        "steps": [
+          {
+            "title": "Match the exponent",
+            "detail": "Map the finite real exponent into the extended nonnegative reals.",
+            "math": "1\\le p<\\infty",
+            "fallback": "Converting back recovers the original exponent."
+          },
+          {
+            "title": "Read the same norm",
+            "detail": "The coordinate formula is the norm of the corresponding product vector.",
+            "math": "N_p(x)=(\\sum_i|x_i|^p)^{1/p}",
+            "fallback": "This transfers positivity, homogeneity and the triangle inequality."
+          },
+          {
+            "title": "Permute and change signs",
+            "detail": "Absolute values remove the signs and a bijection reindexes the sum.",
+            "math": "N_p((s_ix_{\\sigma(i)})_i)=N_p(x)",
+            "fallback": "Every sign has absolute value one."
+          }
+        ],
+        "boundary": "The maximum norm is outside this finite real parameterization."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The dual norm definition of smoothness",
+          "pages": "printed p. 42 / PDF p. 54",
+          "pdf_page": 54,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=54"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Group norm definitions",
+          "pages": "printed p. 115 / PDF p. 127",
+          "pdf_page": 127,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=127"
+        }
+      ]
+    },
+    {
+      "slug": "online-weighted-power",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "A weighted square estimate for the single-norm calculation in Corollary 7.22",
+        "pages": "printed p. 116 / PDF p. 128",
+        "pdf_page": 128,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=128"
+      },
+      "notation": [
+        {
+          "term": "S",
+          "meaning": "Sum of the absolute coordinates to power p."
+        },
+        {
+          "term": "N",
+          "meaning": "Corresponding power norm."
+        },
+        {
+          "term": "W",
+          "meaning": "Weighted sum of the squared increments."
+        },
+        {
+          "term": "h",
+          "meaning": "Increment vector."
+        }
+      ],
+      "algorithm": {
+        "title": "Choose matching powers",
+        "kind": "Use Hölder above two",
+        "steps": [
+          {
+            "title": "Read the weights",
+            "detail": "The base contributes power p minus two.",
+            "math": "W=\\sum_i |x_i|^{p-2}h_i^2",
+            "fallback": "The increment contributes a square."
+          },
+          {
+            "title": "Pick exponents above two",
+            "detail": "Both resulting powers will be p.",
+            "math": "u=p/(p-2),\\quad v=p/2",
+            "fallback": "Their reciprocals add to one."
+          },
+          {
+            "title": "Apply Hölder",
+            "detail": "Collect the base and increment factors.",
+            "math": "W\\le S(x)^{1-2/p}N(h)^2",
+            "fallback": "The factor depending on x will cancel in the curvature estimate."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.GroupNorm.power_pair",
+        "BanditRL.OnlineLearning.GroupNorm.power_weight_sum",
+        "BanditRL.OnlineLearning.GroupNorm.power_increment_sum",
+        "BanditRL.OnlineLearning.GroupNorm.weighted_endpoint",
+        "BanditRL.OnlineLearning.GroupNorm.weighted_power"
+      ],
+      "source_theorems": [
+        {
+          "label": "Choose conjugates",
+          "pages": "printed 116 / PDF 128",
+          "pdf_page": 128,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=128",
+          "math": "(p/(p-2))^{-1}+(p/2)^{-1}=1",
+          "fallback": "The two exponents form a Hölder conjugate pair.",
+          "plain": "The two exponents form a Hölder conjugate pair.",
+          "relationship": "Simplify their reciprocals using strict positivity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Two finite real vectors x and h with the same index set, and a finite real exponent p at least two.",
+            "assumptions": "Exponent strictly above two.",
+            "parameters": "All finite real p in this range.",
+            "guarantee": "The two exponents form a Hölder conjugate pair.",
+            "evaluation": "Compare the weighted quadratic sum with a power of the base energy times the squared size of the increment."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The strict inequality is essential for this pair."
+          }
+        },
+        {
+          "label": "Simplify the weight factor",
+          "pages": "printed 116 / PDF 128",
+          "pdf_page": 128,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=128",
+          "math": "\\Vert |x|^{p-2}\\Vert_u=S(x)^{1-2/p}",
+          "fallback": "The first factor is the base energy raised to the complementary power.",
+          "plain": "The first factor is the base energy raised to the complementary power.",
+          "relationship": "Multiply the exponents inside the sum.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Two finite real vectors x and h with the same index set, and a finite real exponent p at least two.",
+            "assumptions": "Exponent strictly above two.",
+            "parameters": "Every finite real tuple.",
+            "guarantee": "The first factor is the base energy raised to the complementary power.",
+            "evaluation": "Compare the weighted quadratic sum with a power of the base energy times the squared size of the increment."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "Here u is p divided by p minus two."
+          }
+        },
+        {
+          "label": "Simplify the increment factor",
+          "pages": "printed 116 / PDF 128",
+          "pdf_page": 128,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=128",
+          "math": "\\Vert h^2\\Vert_{p/2}=N_p(h)^2",
+          "fallback": "The second power expression is the square of the size of h.",
+          "plain": "The second power expression is the square of the size of h.",
+          "relationship": "Rewrite each square using absolute value and combine exponents.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Two finite real vectors x and h with the same index set, and a finite real exponent p at least two.",
+            "assumptions": "Algebraic identity using total real powers.",
+            "parameters": "All real exponents and finite increments.",
+            "guarantee": "The second power expression is the square of the size of h.",
+            "evaluation": "Compare the weighted quadratic sum with a power of the base energy times the squared size of the increment."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The norm interpretation uses p at least two."
+          }
+        },
+        {
+          "label": "Check equality at two",
+          "pages": "printed 116 / PDF 128",
+          "pdf_page": 128,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=128",
+          "math": "W=N_2(h)^2",
+          "fallback": "At two the weight and base-energy factors both equal one.",
+          "plain": "At two the weight and base-energy factors both equal one.",
+          "relationship": "Simplify zero powers before applying any inequality.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Two finite real vectors x and h with the same index set, and a finite real exponent p at least two.",
+            "assumptions": "Exponent equal to two.",
+            "parameters": "Every pair of real vectors.",
+            "guarantee": "At two the weight and base-energy factors both equal one.",
+            "evaluation": "Compare the weighted quadratic sum with a power of the base energy times the squared size of the increment."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "This includes the all-zero base."
+          }
+        },
+        {
+          "label": "Bound the weighted square",
+          "pages": "printed 116 / PDF 128",
+          "pdf_page": 128,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=128",
+          "math": "W\\le S(x)^{1-2/p}N_p(h)^2",
+          "fallback": "The sum of weighted squares is bounded by the product of the two energy factors.",
+          "plain": "The sum of weighted squares is bounded by the product of the two energy factors.",
+          "relationship": "Use the direct endpoint or Hölder with matching powers.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Two finite real vectors x and h with the same index set, and a finite real exponent p at least two.",
+            "assumptions": "Finite real exponent at least two.",
+            "parameters": "All pairs of real vectors of the same finite size.",
+            "guarantee": "The sum of weighted squares is bounded by the product of the two energy factors.",
+            "evaluation": "Compare the weighted quadratic sum with a power of the base energy times the squared size of the increment."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "This auxiliary estimate precedes the smoothness calculation."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A fourth-power calculation",
+        "intro": "Take x with entries one and two, and h with entries two and one.",
+        "steps": [
+          {
+            "title": "Form the weighted sum",
+            "detail": "The weights are one and four.",
+            "math": "W=1\\cdot4+4\\cdot1=8",
+            "fallback": "Both coordinates contribute equally."
+          },
+          {
+            "title": "Calculate each energy",
+            "detail": "Both fourth-power sums agree.",
+            "math": "S(x)=S(h)=17",
+            "fallback": "The two Hölder exponents are both two."
+          },
+          {
+            "title": "Compare the quantities",
+            "detail": "The upper bound is the product of two square roots.",
+            "math": "8\\le\\sqrt{17}\\sqrt{17}=17",
+            "fallback": "Here the inequality is strict."
+          }
+        ],
+        "takeaway": "The exponents are chosen to match the available norm control.",
+        "boundary": "For p equal to two the first conjugate exponent formula has a zero denominator."
+      },
+      "proof_bridge": {
+        "title": "Inspect the endpoint separately",
+        "summary": "The weights remain defined when the base vector vanishes.",
+        "steps": [
+          {
+            "title": "Set p equal to two",
+            "detail": "All coordinate weights are one.",
+            "math": "|x_i|^0=1",
+            "fallback": "The real power convention includes a zero base."
+          },
+          {
+            "title": "Evaluate the other side",
+            "detail": "The base energy also has exponent zero.",
+            "math": "S(x)^0=1",
+            "fallback": "The increment term is the Euclidean square."
+          },
+          {
+            "title": "Read equality",
+            "detail": "The two sides agree for every input.",
+            "math": "W=\\sum_i h_i^2=N_2(h)^2",
+            "fallback": "The identity includes empty sums."
+          }
+        ],
+        "boundary": "This estimate concerns two finite vectors and makes no second differentiability claim."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The dual norm definition of smoothness",
+          "pages": "printed p. 42 / PDF p. 54",
+          "pdf_page": 54,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=54"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Group norm definitions",
+          "pages": "printed p. 115 / PDF p. 127",
+          "pdf_page": 127,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=127"
+        }
+      ]
     }
   ]
 }

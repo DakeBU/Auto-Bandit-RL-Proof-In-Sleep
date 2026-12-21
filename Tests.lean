@@ -314,3 +314,6 @@ import Tests.OnlineQuadraticGroups
 import Tests.OnlineSmoothRelative
 import Tests.OnlineSmoothCriterion
 import Tests.OnlineOrthantWeights
+import Tests.OnlineGroupedSmooth
+import Tests.OnlinePowerSize
+import Tests.OnlineWeightedPower

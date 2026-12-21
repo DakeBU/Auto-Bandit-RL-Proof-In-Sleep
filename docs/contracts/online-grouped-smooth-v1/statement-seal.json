@@ -1,0 +1,53 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Theorem 7.21, attributed to Kakade et al. (2009), Theorem 18, printed p. 116 / PDF p. 128",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=128"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A finite-dimensional real column space and a finite collection of columns. Both functions are norms. The outer norm is absolutely symmetric and its square after coordinate square roots is subadditive on the closed nonnegative orthant.",
+    "Each full square has a global derivative Lipschitz bound relative to its own norm."
+  ],
+  "representation": [
+    "Use Fréchet derivatives and signed unit-ball support as in Definition 4.22. The grouped norm law is proved separately.",
+    "The source requires absolute symmetry of the inner norm. The theorem here allows an arbitrary inner norm. The original coordinate setting is a test."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.GroupNorm.square_upper": {
+      "header": "theorem square_upper {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    [FiniteDimensional ℝ E] {p : E → ℝ} {a : ℝ} (hp : normLaw p) (ha : squareSmooth p a)\n    (x h : E) : (p (x+h))^2 ≤ (p x)^2 +\n      fderiv ℝ (fun z => (p z)^2) x h + a/2 * (p h)^2",
+      "sha256": "c1a9330b8fcc7d22279b093287c2d5d3d2f45497c244761964d7a871b18b2990"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.weight_tangent": {
+      "header": "theorem weight_tangent {I : Type*} [Fintype I] {q : (I → ℝ) → ℝ} {b : ℝ}\n    (hq : normLaw q) (hb : squareSmooth q b) (r z : I → ℝ) (c : (I → ℝ) →ₗ[ℝ] ℝ)\n    (hc : ∀ u, (∀ i, 0 ≤ u i) → 0 ≤ c u)\n    (hu : ∀ u : I → ℝ, c (fun i => (u i)^2) ≤ (q u)^2)\n    (he : c (fun i => (r i)^2) = (q r)^2) :\n    fderiv ℝ (fun u => (q u)^2) r (z-r) ≤ c (fun i => (z i)^2) - (q r)^2",
+      "sha256": "9833c7fc66ca43d9b094dfc173766c88a55372f671991b7502966cd801f47225"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.size_change": {
+      "header": "theorem size_change {I E : Type*} [Fintype I] [AddCommGroup E] [Module ℝ E]\n    {p : E → ℝ} {q : (I → ℝ) → ℝ} (hp : normLaw p) (hq : normLaw q)\n    (ha : absoluteSymmetry q) (X H : I → E) :\n    q ((fun i => p (X i + H i)) - (fun i => p (X i))) ≤ grouped p q H",
+      "sha256": "19198ba84e17556492f967fdc70344d493214cb760e284a702c2f51514003a76"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.weighted_columns": {
+      "header": "theorem weighted_columns {I E : Type*} [Fintype I] [NormedAddCommGroup E] [NormedSpace ℝ E]\n    [FiniteDimensional ℝ E] {p : E → ℝ} {q : (I → ℝ) → ℝ} {a : ℝ}\n    (hp : normLaw p) (ha : squareSmooth p a) (X H : I → E)\n    (c : (I → ℝ) →ₗ[ℝ] ℝ) (hc : ∀ u, (∀ i, 0 ≤ u i) → 0 ≤ c u)\n    (hu : ∀ u : I → ℝ, c (fun i => (u i)^2) ≤ (q u)^2) :\n    c (fun i => (p (X i + H i))^2) ≤ c (fun i => (p (X i))^2) +\n      c (fun i => fderiv ℝ (fun z => (p z)^2) (X i) (H i)) + a/2 * (grouped p q H)^2",
+      "sha256": "3f7df059e52163025a54bd3ee67fc7ded326c74dd457bc1a0e4843d98ebb5345"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.group_model": {
+      "header": "theorem group_model {I E : Type*} [Fintype I] [NormedAddCommGroup E] [NormedSpace ℝ E]\n    [FiniteDimensional ℝ E] {p : E → ℝ} {q : (I → ℝ) → ℝ} {a b : ℝ}\n    (hp : normLaw p) (hq : normLaw q) (hs : absoluteSymmetry q) (ht : orthantTriangle q)\n    (ha : squareSmooth p a) (hb : squareSmooth q b) :\n    ∃ G, upperModel (grouped p q) (a+b) G",
+      "sha256": "a2434de8d180d31cc74a9347a6e2d44ce8b3f2b8b7acb7f6a50d31d3c7d76733"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.grouped_smooth": {
+      "header": "theorem grouped_smooth :\n  ∀ {I E : Type*} [Fintype I] [NormedAddCommGroup E] [NormedSpace ℝ E]\n    [FiniteDimensional ℝ E] {p : E → ℝ} {q : (I → ℝ) → ℝ} {a b : ℝ},\n    normLaw p → normLaw q → absoluteSymmetry q → orthantTriangle q →\n    squareSmooth p a → squareSmooth q b → squareSmooth (grouped p q) (a+b)",
+      "sha256": "ff01e3b1c4984c29dc0a69d278a9cadc001fcb322bfabe0353fe88101e045d88"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineGroupedSmooth.lean": "1a72f7ec2edba1db37bfef822b28a8968a8ac630404a88f3a1d6f30184801e77"
+  },
+  "blind_packet_sha256": "21594a88887527ad6f59c4472536c9051a0a4d860d70eb4b35552c25f5891b7a",
+  "packet_digests": [
+    "21594a88887527ad6f59c4472536c9051a0a4d860d70eb4b35552c25f5891b7a"
+  ],
+  "reviewed_statement": "def squareSmooth {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (p : E → ℝ) (s : ℝ) : Prop :=\n  smoothRelative p (fun x => (p x)^2) Set.univ s\n\ndef groupSmoothTarget : Prop :=\n  ∀ {I E : Type*} [Fintype I] [NormedAddCommGroup E] [NormedSpace ℝ E]\n    [FiniteDimensional ℝ E] {p : E → ℝ} {q : (I → ℝ) → ℝ} {a b : ℝ},\n    normLaw p → normLaw q → absoluteSymmetry q → orthantTriangle q →\n    squareSmooth p a → squareSmooth q b → squareSmooth (grouped p q) (a+b)",
+  "correspondence": "Theorem 7.21 follows by specialization. The proof also applies to inner norms without absolute symmetry."
+}
