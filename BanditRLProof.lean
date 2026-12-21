@@ -874,3 +874,4 @@ import BanditRLProof.RL.FreshRegression
 import BanditRLProof.RL.GenerativeLSVI
 import BanditRLProof.RL.OfflineCoverage
 import BanditRLProof.RL.OfflinePlanning
+import BanditRLProof.RL.OfflineEvaluation

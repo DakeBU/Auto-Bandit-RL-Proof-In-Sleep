@@ -15485,6 +15485,160 @@
       "dependencies": [
         "BanditRLProof.FixedRegression.offline_planning"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.complete_split",
+      "title": "Separate the last backup",
+      "chapter": "rl-offline-evaluation",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "At the final decision only the reward needs a linear representation.",
+      "math": "T^\\pi_{H-1}0=r_{H-1}",
+      "intuition": "Expand the zero continuation at the boundary. Earlier dates use the next policy action.",
+      "why": "Fit each date using the action that the policy will take next. A small error in every fitted backup then controls the value estimate at every starting state.",
+      "position": "Separate the last backup",
+      "proof_idea": "Expand the zero continuation at the boundary. Earlier dates use the next policy action.",
+      "lean_notes": "Definition 3.6 is read with the terminal convention of Algorithm 2.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.completeFor",
+        "BanditRLProof.FixedRegression.policyRead"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.lspe",
+      "title": "Fit backward under the policy",
+      "chapter": "rl-offline-evaluation",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "A minimizing sequence exists even for singular batches. Positive sample size and full rank give the inverse formula.",
+      "math": "\\hat w_h\\in\\arg\\min_w\\sum_i(w^\\top\\phi_i-y_i)^2",
+      "intuition": "Choose a minimizer for each possible next coefficient and recurse backward.",
+      "why": "Fit each date using the action that the policy will take next. A small error in every fitted backup then controls the value estimate at every starting state.",
+      "position": "Fit backward under the policy",
+      "proof_idea": "Choose a minimizer for each possible next coefficient and recurse backward.",
+      "lean_notes": "The terminal coefficient is a zero placeholder.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.fit_exists",
+        "BanditRLProof.FixedRegression.datedFit_step",
+        "BanditRLProof.FixedRegression.fit_iff"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.evaluation_error",
+      "title": "Accumulate one residual per date",
+      "chapter": "rl-offline-evaluation",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "Each remaining decision adds at most one local error.",
+      "math": "|V_h^\\pi(s)-\\hat V_h(s)|\\le (H-h)\\eta",
+      "intuition": "Compare the two values at the same policy action and integrate the next error.",
+      "why": "Fit each date using the action that the policy will take next. A small error in every fitted backup then controls the value estimate at every starting state.",
+      "position": "Accumulate one residual per date",
+      "proof_idea": "Compare the two values at the same policy action and integrate the next error.",
+      "lean_notes": "The state estimate must equal the fitted action estimate at the policy action.",
+      "dependencies": [
+        "BanditRLProof.StageControl.residual_step",
+        "BanditRLProof.StageControl.dated_value"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.evaluation_average",
+      "title": "Pass to an initial law",
+      "chapter": "rl-offline-evaluation",
+      "featured": false,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "A uniformly close measurable estimate is integrable and has a close mean.",
+      "math": "|\\mathbb E v-\\mathbb E u|\\le\\epsilon",
+      "intuition": "Integrate the bounded difference and recover integrability by subtraction.",
+      "why": "Fit each date using the action that the policy will take next. A small error in every fitted backup then controls the value estimate at every starting state.",
+      "position": "Pass to an initial law",
+      "proof_idea": "Integrate the bounded difference and recover integrability by subtraction.",
+      "lean_notes": "A probability law has total mass one.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.read_measurable",
+      "title": "Read the fitted table measurably",
+      "chapter": "rl-offline-evaluation",
+      "featured": false,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "The coefficient and state can vary together measurably.",
+      "math": "(w,s)\\mapsto w^\\top\\phi(s,\\pi_h(s))",
+      "intuition": "Compose the policy and feature maps before taking the dot product.",
+      "why": "Fit each date using the action that the policy will take next. A small error in every fitted backup then controls the value estimate at every starting state.",
+      "position": "Read the fitted table measurably",
+      "proof_idea": "Compose the policy and feature maps before taking the dot product.",
+      "lean_notes": "After the horizon the output is constant.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.policyRead",
+        "BanditRLProof.FixedRegression.table"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.read_compatible",
+      "title": "Reuse the regression event",
+      "chapter": "rl-offline-evaluation",
+      "featured": true,
+      "teaching_order": 6,
+      "source_match": "consumer",
+      "plain": "Reading one action preserves the prediction interval.",
+      "math": "0\\in I,\\ \\hat Q_h\\in I\\Rightarrow\\hat V_h\\in I",
+      "intuition": "Use the interval bound at the policy action or zero at the terminal date.",
+      "why": "Fit each date using the action that the policy will take next. A small error in every fitted backup then controls the value estimate at every starting state.",
+      "position": "Reuse the regression event",
+      "proof_idea": "Use the interval bound at the policy action or zero at the terminal date.",
+      "lean_notes": "Closure is required only for this policy.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.read_measurable",
+        "BanditRLProof.FixedRegression.compatible",
+        "BanditRLProof.FixedRegression.completeFor"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.evaluation_unique",
+      "title": "Identify all minimizing fits",
+      "chapter": "rl-offline-evaluation",
+      "featured": true,
+      "teaching_order": 7,
+      "source_match": "consumer",
+      "plain": "Every fit agrees with the inverse recursion through the horizon.",
+      "math": "w_h=w_h^{\\rm inv}\\quad(h\\le H)",
+      "intuition": "Use the full rank characterization and backward induction.",
+      "why": "Fit each date using the action that the policy will take next. A small error in every fitted backup then controls the value estimate at every starting state.",
+      "position": "Identify all minimizing fits",
+      "proof_idea": "Use the full rank characterization and backward induction.",
+      "lean_notes": "No coefficient beyond the horizon is constrained.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.lspe",
+        "BanditRLProof.FixedRegression.offline_step"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.evaluation_rate",
+      "title": "Recover Theorem 3.8",
+      "chapter": "rl-offline-evaluation",
+      "featured": true,
+      "teaching_order": 8,
+      "source_match": "closest-source",
+      "plain": "With probability at least one minus δ the absolute error is at most ε for every state and every initial law.",
+      "math": "n\\ge\\frac{c\\kappa H^4 d^2}{\\epsilon^2}\\log(H/\\delta)",
+      "intuition": "Combine the shared regression event with uniqueness and the fixed-policy residual bound.",
+      "why": "Fit each date using the action that the policy will take next. A small error in every fitted backup then controls the value estimate at every starting state.",
+      "position": "Recover Theorem 3.8",
+      "proof_idea": "Combine the shared regression event with uniqueness and the fixed-policy residual bound.",
+      "lean_notes": "Take c at least 32. Fix the policy before sampling.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.read_compatible",
+        "BanditRLProof.FixedRegression.evaluation_unique",
+        "BanditRLProof.FixedRegression.offline_uniform",
+        "BanditRLProof.FixedRegression.evaluation_error",
+        "BanditRLProof.FixedRegression.evaluation_average"
+      ]
     }
   ]
 }

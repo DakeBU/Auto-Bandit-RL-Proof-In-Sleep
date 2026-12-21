@@ -24334,6 +24334,285 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=52"
         }
       ]
+    },
+    {
+      "slug": "rl-offline-evaluation",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section 3.3.3, Definition 3.6, Algorithm 2, Lemma 3.7 and Theorem 3.8",
+        "pages": "printed p. 44 / PDF p. 56",
+        "pdf_page": 56,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=56"
+      },
+      "notation": [
+        {
+          "term": "π",
+          "meaning": "The action rule fixed before seeing the samples."
+        },
+        {
+          "term": "H",
+          "meaning": "Number of decisions. The terminal date has zero value."
+        },
+        {
+          "term": "κ",
+          "meaning": "Coverage factor in the covariance comparison."
+        },
+        {
+          "term": "η",
+          "meaning": "Maximum allowed error in any one backup."
+        }
+      ],
+      "algorithm": {
+        "title": "Evaluate a given policy by least squares",
+        "kind": "Policy evaluation",
+        "steps": [
+          {
+            "title": "Start at the boundary",
+            "detail": "No reward remains after the last decision.",
+            "math": "\\hat V_H=0",
+            "fallback": "A terminal action is unnecessary."
+          },
+          {
+            "title": "Build one response per row",
+            "detail": "Use the fitted continuation at the recorded successor state.",
+            "math": "y_i=r_i+\\hat V_{h+1}(s_i^\\prime)",
+            "fallback": "Use the next date for the continuation."
+          },
+          {
+            "title": "Read the current value",
+            "detail": "Choose any least squares fit. Evaluate its table at the current policy action.",
+            "math": "\\hat V_h(s)=\\hat Q_h(s,\\pi_h(s))",
+            "fallback": "Repeat at earlier dates."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.FixedRegression.complete_split",
+        "BanditRLProof.FixedRegression.lspe",
+        "BanditRLProof.FixedRegression.evaluation_error",
+        "BanditRLProof.FixedRegression.read_compatible",
+        "BanditRLProof.FixedRegression.evaluation_unique",
+        "BanditRLProof.FixedRegression.evaluation_rate"
+      ],
+      "source_theorems": [
+        {
+          "label": "Separate the last backup",
+          "pages": "printed 43 / PDF 55",
+          "pdf_page": 55,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=55",
+          "math": "T^\\pi_{H-1}0=r_{H-1}",
+          "fallback": "At the final decision only the reward needs a linear representation.",
+          "plain": "At the final decision only the reward needs a linear representation.",
+          "relationship": "Expand the zero continuation at the boundary. Earlier dates use the next policy action.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A fixed measurable deterministic policy, measurable features, rewards in the unit interval and policy completeness with zero terminal continuation. For the sampling guarantee use covered fixed inputs, positive dimension and horizon, and independent successors within and across dates.",
+            "assumptions": "Closure for every coefficient.",
+            "parameters": "A fixed policy.",
+            "guarantee": "At the final decision only the reward needs a linear representation.",
+            "evaluation": "Absolute error in the value of a fixed policy."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Definition 3.6 is read with the terminal convention of Algorithm 2."
+          }
+        },
+        {
+          "label": "Fit backward under the policy",
+          "pages": "printed 44 / PDF 56",
+          "pdf_page": 56,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=56",
+          "math": "\\hat w_h\\in\\arg\\min_w\\sum_i(w^\\top\\phi_i-y_i)^2",
+          "fallback": "A minimizing sequence exists even for singular batches. Positive sample size and full rank give the inverse formula.",
+          "plain": "A minimizing sequence exists even for singular batches. Positive sample size and full rank give the inverse formula.",
+          "relationship": "Choose a minimizer for each possible next coefficient and recurse backward.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A fixed measurable deterministic policy, measurable features, rewards in the unit interval and policy completeness with zero terminal continuation. For the sampling guarantee use covered fixed inputs, positive dimension and horizon, and independent successors within and across dates.",
+            "assumptions": "Arbitrary finite batches.",
+            "parameters": "Sample sizes can vary by date.",
+            "guarantee": "A minimizing sequence exists even for singular batches. Positive sample size and full rank give the inverse formula.",
+            "evaluation": "Absolute error in the value of a fixed policy."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The terminal coefficient is a zero placeholder."
+          }
+        },
+        {
+          "label": "Accumulate one residual per date",
+          "pages": "printed 44 / PDF 56",
+          "pdf_page": 56,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=56",
+          "math": "|V_h^\\pi(s)-\\hat V_h(s)|\\le (H-h)\\eta",
+          "fallback": "Each remaining decision adds at most one local error.",
+          "plain": "Each remaining decision adds at most one local error.",
+          "relationship": "Compare the two values at the same policy action and integrate the next error.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A fixed measurable deterministic policy, measurable features, rewards in the unit interval and policy completeness with zero terminal continuation. For the sampling guarantee use covered fixed inputs, positive dimension and horizon, and independent successors within and across dates.",
+            "assumptions": "Measurable estimates, linked state and action values, zero terminal estimate and uniform residual control.",
+            "parameters": "Any date through the horizon and any history.",
+            "guarantee": "Each remaining decision adds at most one local error.",
+            "evaluation": "Absolute error in the value of a fixed policy."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The state estimate must equal the fitted action estimate at the policy action."
+          }
+        },
+        {
+          "label": "Reuse the regression event",
+          "pages": "printed 43 / PDF 55",
+          "pdf_page": 55,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=55",
+          "math": "0\\in I,\\ \\hat Q_h\\in I\\Rightarrow\\hat V_h\\in I",
+          "fallback": "Reading one action preserves the prediction interval.",
+          "plain": "Reading one action preserves the prediction interval.",
+          "relationship": "Use the interval bound at the policy action or zero at the terminal date.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A fixed measurable deterministic policy, measurable features, rewards in the unit interval and policy completeness with zero terminal continuation. For the sampling guarantee use covered fixed inputs, positive dimension and horizon, and independent successors within and across dates.",
+            "assumptions": "Policy completeness and measurable inputs.",
+            "parameters": "Intervals containing zero.",
+            "guarantee": "Reading one action preserves the prediction interval.",
+            "evaluation": "Absolute error in the value of a fixed policy."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "Closure is required only for this policy."
+          }
+        },
+        {
+          "label": "Identify all minimizing fits",
+          "pages": "printed 44 / PDF 56",
+          "pdf_page": 56,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=56",
+          "math": "w_h=w_h^{\\rm inv}\\quad(h\\le H)",
+          "fallback": "Every fit agrees with the inverse recursion through the horizon.",
+          "plain": "Every fit agrees with the inverse recursion through the horizon.",
+          "relationship": "Use the full rank characterization and backward induction.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A fixed measurable deterministic policy, measurable features, rewards in the unit interval and policy completeness with zero terminal continuation. For the sampling guarantee use covered fixed inputs, positive dimension and horizon, and independent successors within and across dates.",
+            "assumptions": "Positive sample count and invertible empirical moments.",
+            "parameters": "Every recorded successor array.",
+            "guarantee": "Every fit agrees with the inverse recursion through the horizon.",
+            "evaluation": "Absolute error in the value of a fixed policy."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "No coefficient beyond the horizon is constrained."
+          }
+        },
+        {
+          "label": "Recover Theorem 3.8",
+          "pages": "printed 44 / PDF 56",
+          "pdf_page": 56,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=56",
+          "math": "n\\ge\\frac{c\\kappa H^4 d^2}{\\epsilon^2}\\log(H/\\delta)",
+          "fallback": "With probability at least one minus δ the absolute error is at most ε for every state and every initial law.",
+          "plain": "With probability at least one minus δ the absolute error is at most ε for every state and every initial law.",
+          "relationship": "Combine the shared regression event with uniqueness and the fixed-policy residual bound.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A fixed measurable deterministic policy, measurable features, rewards in the unit interval and policy completeness with zero terminal continuation. For the sampling guarantee use covered fixed inputs, positive dimension and horizon, and independent successors within and across dates.",
+            "assumptions": "Policy completeness, covered fixed inputs and independent batches.",
+            "parameters": "Accuracy and failure probability strictly between zero and one.",
+            "guarantee": "With probability at least one minus δ the absolute error is at most ε for every state and every initial law.",
+            "evaluation": "Absolute error in the value of a fixed policy."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Take c at least 32. Fix the policy before sampling."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Can a perfect residual hide an error?",
+        "intro": "Consider one state, one action and one decision. Reward is zero, the feature is one and the fitted coefficient is zero.",
+        "steps": [
+          {
+            "title": "Test the fitted action value",
+            "detail": "The zero prediction equals immediate reward plus terminal continuation.",
+            "math": "|0-(0+0)|=0",
+            "fallback": "The residual vanishes."
+          },
+          {
+            "title": "Break the link",
+            "detail": "Suppose a separate state estimate reports one. The action residual still vanishes.",
+            "math": "|V_0-\\hat V_0|=|0-1|=1",
+            "fallback": "The value error is one."
+          },
+          {
+            "title": "Apply line 5",
+            "detail": "Algorithm 2 reads the estimate from the table at the policy action.",
+            "math": "\\hat V_0=\\hat Q_0(s,\\pi_0(s))=0",
+            "fallback": "The actual value estimate is now exact."
+          }
+        ],
+        "takeaway": "Check that the reported state value really comes from the fitted action table before using a residual certificate.",
+        "boundary": "The counterexample concerns a detached state estimate. Algorithm 2 already supplies the link used in Lemma 3.7."
+      },
+      "proof_bridge": {
+        "title": "From a regression error to a value error",
+        "summary": "Keep the policy fixed. The true and estimated returns follow the same action at every decision.",
+        "steps": [
+          {
+            "title": "Control every date",
+            "detail": "Use coverage and independent batches to obtain a joint residual event.",
+            "math": "\\eta=\\epsilon/(2H)",
+            "fallback": "One event controls all states."
+          },
+          {
+            "title": "Move back one date",
+            "detail": "The expectation of the next error is bounded by its uniform upper bound.",
+            "math": "e_h\\le\\eta+e_{h+1}",
+            "fallback": "Here e denotes a uniform error bound."
+          },
+          {
+            "title": "Average over the start",
+            "detail": "The terminal error is zero. Integrating the initial bound keeps the same accuracy.",
+            "math": "e_0\\le H\\eta\\le\\epsilon",
+            "fallback": "Every initial probability distribution is allowed."
+          }
+        ],
+        "boundary": "The fixed policy may use a general measurable action space. The result does not give simultaneous guarantees over a class of policies."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Definition 3.6, policy completeness",
+          "pages": "printed p. 43 / PDF p. 55",
+          "pdf_page": 55,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=55"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Assumption 3.4, coverage",
+          "pages": "printed p. 42 / PDF p. 54",
+          "pdf_page": 54,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=54"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Theorem 3.5, policy optimization",
+          "pages": "printed p. 43 / PDF p. 55",
+          "pdf_page": 55,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=55"
+        }
+      ]
     }
   ]
 }

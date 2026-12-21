@@ -1,0 +1,64 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 3.3.3, Definition 3.6, Algorithm 2, Lemma 3.7 and Theorem 3.8, printed p. 44 / PDF p. 56",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=56"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "The policy is deterministic, measurable and fixed before sampling. At the terminal date continuation is zero. Earlier state estimates equal fitted action values at the policy action.",
+    "Regression minimizers exist for arbitrary finite batches. For the rate use a positive horizon and dimension, measurable features, rewards in the unit interval and policy completeness.",
+    "Fixed date-specific inputs with covariance coverage relative to a positive definite reference with leverage bounded by d. Independent successors within and across dates. Accuracy and failure probability in the open unit interval."
+  ],
+  "representation": [
+    "Use the next policy at nonterminal successors. The last decision only requires linear reward because Algorithm 2 initializes terminal continuation to zero.",
+    "The residual lemma treats arbitrary measurable linked state estimates without linearity, at every date and history. The detached version fails in a one-state model.",
+    "The sampling guarantee holds on one event for all fits and initial laws for this fixed policy. No union over policies is asserted."
+  ],
+  "signatures": {
+    "BanditRLProof.FixedRegression.complete_split": {
+      "header": "theorem complete_split {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] {d : ℕ}\n    (M : Model S A) (H : ℕ) (φ : S × A → Fin d → ℝ) (f : ℕ → S → A) :\n    completeFor M H φ f ↔\n      (∀ h, h+1 < H → ∀ w, ∃ u, ∀ z, u ⬝ᵥ φ z =\n        backup (M.P h) (M.r h) (fun y => table φ w (y,f (h+1) y)) z) ∧\n      (∀ h, h+1 = H → ∃ u, ∀ z, u ⬝ᵥ φ z = M.r h z)",
+      "sha256": "f3bb0ba2a424a00da26507ee1e91f9bbe8510e562f8df151db87c770587e8779"
+    },
+    "BanditRLProof.FixedRegression.lspe": {
+      "header": "theorem lspe :\n  ∀ {S A : Type*} {d : ℕ} {m : ℕ → ℕ} (H : ℕ) (φ : S × A → Fin d → ℝ)\n    (f : ℕ → S → A) (B : ∀ h, Batch S A (m h)),\n    (∃ w, evaluates H φ f B w) ∧\n    ((∀ h < H, 0 < m h ∧ IsUnit (moment (φ ∘ (B h).pair))) →\n      ∀ w, evaluates H φ f B w ↔ w H = 0 ∧ ∀ h < H,\n        w h = estimate (φ ∘ (B h).pair)\n          (fun i => (B h).reward i + policyRead H φ f (h+1) (w (h+1)) ((B h).next i)))",
+      "sha256": "9ff92becae93242a17b5f46cd95dc6cac930e69b1a87505fa77710019485c012"
+    },
+    "BanditRLProof.FixedRegression.evaluation_error": {
+      "header": "theorem evaluation_error :\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] (M : Model S A)\n    (H : ℕ) (f : ℕ → S → A) (hf : ∀ h, Measurable (f h))\n    (Q : ℕ → S × A → ℝ) (V : ℕ → S → ℝ) (η : ℝ),\n    0 ≤ η → (∀ h ≤ H, Measurable (V h)) → (∀ y, V H y = 0) →\n    (∀ h < H, ∀ y, V h y = Q h (y,f h y)) →\n    (∀ h < H, ∀ z, |Q h z - backup (M.P h) (M.r h) (V (h+1)) z| ≤ η) →\n    ∀ h ≤ H, ∀ q y,\n      |runV (reverseData M H) (dated H f hf) (H-h) q y - V h y| ≤ ((H-h:ℕ):ℝ)*η",
+      "sha256": "66eca566680b3e942d031cb2867e37abec2df34d2a3eb1518889af9fc6726d15"
+    },
+    "BanditRLProof.FixedRegression.evaluation_average": {
+      "header": "theorem evaluation_average {S : Type*} [MeasurableSpace S] {u v : S → ℝ} {ε : ℝ}\n    (μ : Measure S) [IsProbabilityMeasure μ] (hm : Measurable u) (hv : Integrable v μ)\n    (h : ∀ y, |v y - u y| ≤ ε) :\n    Integrable u μ ∧ |(∫ y, v y ∂μ) - ∫ y, u y ∂μ| ≤ ε",
+      "sha256": "1fc91e7b9619ab84b9883b9387f3265cee9e444b4bd7fed3de6de794b62906c3"
+    },
+    "BanditRLProof.FixedRegression.read_measurable": {
+      "header": "theorem read_measurable (hm : Measurable φ) (hf : ∀ h, Measurable (f h)) (h : ℕ) :\n    Measurable (Function.uncurry (policyRead H φ f h))",
+      "sha256": "5bf9b8c73a273df72d4a0be10d9dc63a41bcb6ef2c8ec445aa3a6c63df2e4646"
+    },
+    "BanditRLProof.FixedRegression.read_compatible": {
+      "header": "theorem read_compatible (hm : Measurable φ) (hf : ∀ h, Measurable (f h))\n    (hc : completeFor M H φ f) : compatible M H φ (policyRead H φ f)",
+      "sha256": "52b37bb9ae096ec8459638ab45b9a983bbeac4375f9f59311da3fd941585c332"
+    },
+    "BanditRLProof.FixedRegression.evaluation_unique": {
+      "header": "theorem evaluation_unique (a : ℕ → Fin n → S × A)\n    (hn : 0 < n) (hg : ∀ h < H, IsUnit (moment (φ ∘ a h)))\n    (ω : ℕ → Fin n → S) (w : ℕ → Fin d → ℝ)\n    (hw : evaluates (m := fun _ => n) H φ f (fun h => observations M (a h) ω h) w)\n    (h : ℕ) (hh : h ≤ H) :\n    w h = offlineAt M H φ a (policyRead H φ f) ω h",
+      "sha256": "c4ef9c3b7381dc2d269bf9b9eaeec181e448b9cf003c543aba2c67021fc3b4cf"
+    },
+    "BanditRLProof.FixedRegression.evaluation_rate": {
+      "header": "theorem evaluation_rate :\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] {d n : ℕ} [NeZero d]\n    (M : Model S A) (H : ℕ) (φ : S × A → Fin d → ℝ)\n    (f : ℕ → S → A) (hf : ∀ h, Measurable (f h))\n    (D : Matrix (Fin d) (Fin d) ℝ) (κ : ℝ) (a : ℕ → Fin n → S × A)\n    (seed : S) (ε δ c : ℝ),\n    0 < H → Measurable φ → completeFor M H φ f →\n    D.PosDef → (∀ z, φ z ⬝ᵥ (D⁻¹ *ᵥ φ z) ≤ (d:ℝ)) → covered φ D κ H a →\n    0 < ε → ε < 1 → 0 < δ → δ < 1 → 32 ≤ c →\n    c * κ * (H:ℝ)^4 * (d:ℝ)^2 * Real.log (H / δ) / ε^2 ≤ n →\n    ∃ E, MeasurableSet E ∧ 1 - δ ≤ (dataLaw M H a seed H).real E ∧\n      ∀ ω ∈ E,\n        let B := fun h => observations M (a h) ω h\n        (∃ w, evaluates (m := fun _ => n) H φ f B w) ∧\n        ∀ w, evaluates (m := fun _ => n) H φ f B w → ∀ q : Past S A,\n          let v := runV (reverseData M H) (dated H f hf) H q\n          let u := policyRead H φ f 0 (w 0)\n          (∀ y, |v y - u y| ≤ ε) ∧\n          ∀ (μ : Measure S) [IsProbabilityMeasure μ],\n            Integrable u μ ∧ |(∫ y, v y ∂μ) - ∫ y, u y ∂μ| ≤ ε",
+      "sha256": "95adfee7a83df5b3a993469e81b69ac1065457439b30ea84e7c2701e1e6cd8c7"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/OfflineEvaluation.lean": "7be1745bd0f2763b118c85e832e1f3c6d29834328b3b60f5a37b7943c2e336ba"
+  },
+  "blind_packet_sha256": "62578f69e7cd852f62c9fedf14476e17a020d56e0598e0404cc7a45f4ec7dfec",
+  "packet_digests": [
+    "62578f69e7cd852f62c9fedf14476e17a020d56e0598e0404cc7a45f4ec7dfec",
+    "e283e68f263055bb4d81bb0b8eecffafe8eef833227382437c07da2ff009777f"
+  ],
+  "reviewed_statement": "noncomputable def policyRead (H : ℕ) (φ : S × A → Fin d → ℝ)\n    (f : ℕ → S → A) (h : ℕ) (u : Fin d → ℝ) (y : S) : ℝ :=\n  if h < H then table φ u (y,f h y) else 0\n\ndef evaluates {m : ℕ → ℕ} (H : ℕ) (φ : S × A → Fin d → ℝ)\n    (f : ℕ → S → A) (B : ∀ h, Batch S A (m h)) (w : ℕ → Fin d → ℝ) : Prop :=\n  w H = 0 ∧ ∀ h < H, IsMinOn\n    (objective (φ ∘ (B h).pair)\n      (fun i => (B h).reward i + policyRead H φ f (h+1) (w (h+1)) ((B h).next i)))\n    Set.univ (w h)\n\ndef completeFor [MeasurableSpace S] [MeasurableSpace A] (M : Model S A) (H : ℕ)\n    (φ : S × A → Fin d → ℝ) (f : ℕ → S → A) : Prop :=\n  ∀ h < H, ∀ w, ∃ u, ∀ z, u ⬝ᵥ φ z =\n    backup (M.P h) (M.r h) (policyRead H φ f (h+1) w) z\n\ndef lspeTarget : Prop :=\n  ∀ {S A : Type*} {d : ℕ} {m : ℕ → ℕ} (H : ℕ) (φ : S × A → Fin d → ℝ)\n    (f : ℕ → S → A) (B : ∀ h, Batch S A (m h)),\n    (∃ w, evaluates H φ f B w) ∧\n    ((∀ h < H, 0 < m h ∧ IsUnit (moment (φ ∘ (B h).pair))) →\n      ∀ w, evaluates H φ f B w ↔ w H = 0 ∧ ∀ h < H,\n        w h = estimate (φ ∘ (B h).pair)\n          (fun i => (B h).reward i + policyRead H φ f (h+1) (w (h+1)) ((B h).next i)))\n\ndef evalBoundTarget : Prop :=\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] (M : Model S A)\n    (H : ℕ) (f : ℕ → S → A) (hf : ∀ h, Measurable (f h))\n    (Q : ℕ → S × A → ℝ) (V : ℕ → S → ℝ) (η : ℝ),\n    0 ≤ η → (∀ h ≤ H, Measurable (V h)) → (∀ y, V H y = 0) →\n    (∀ h < H, ∀ y, V h y = Q h (y,f h y)) →\n    (∀ h < H, ∀ z, |Q h z - backup (M.P h) (M.r h) (V (h+1)) z| ≤ η) →\n    ∀ h ≤ H, ∀ q y,\n      |runV (reverseData M H) (dated H f hf) (H-h) q y - V h y| ≤ ((H-h:ℕ):ℝ)*η\n\ndef lspeRateTarget : Prop :=\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] {d n : ℕ} [NeZero d]\n    (M : Model S A) (H : ℕ) (φ : S × A → Fin d → ℝ)\n    (f : ℕ → S → A) (hf : ∀ h, Measurable (f h))\n    (D : Matrix (Fin d) (Fin d) ℝ) (κ : ℝ) (a : ℕ → Fin n → S × A)\n    (seed : S) (ε δ c : ℝ),\n    0 < H → Measurable φ → completeFor M H φ f →\n    D.PosDef → (∀ z, φ z ⬝ᵥ (D⁻¹ *ᵥ φ z) ≤ (d:ℝ)) → covered φ D κ H a →\n    0 < ε → ε < 1 → 0 < δ → δ < 1 → 32 ≤ c →\n    c * κ * (H:ℝ)^4 * (d:ℝ)^2 * Real.log (H / δ) / ε^2 ≤ n →\n    ∃ E, MeasurableSet E ∧ 1 - δ ≤ (dataLaw M H a seed H).real E ∧\n      ∀ ω ∈ E,\n        let B := fun h => observations M (a h) ω h\n        (∃ w, evaluates (m := fun _ => n) H φ f B w) ∧\n        ∀ w, evaluates (m := fun _ => n) H φ f B w → ∀ q : Past S A,\n          let v := runV (reverseData M H) (dated H f hf) H q\n          let u := policyRead H φ f 0 (w 0)\n          (∀ y, |v y - u y| ≤ ε) ∧\n          ∀ (μ : Measure S) [IsProbabilityMeasure μ],\n            Integrable u μ ∧ |(∫ y, v y ∂μ) - ∫ y, u y ∂μ| ≤ ε\n\ndef detachedTarget : Prop :=\n  ¬ (∀ {S A : Type} [MeasurableSpace S] [MeasurableSpace A] (M : Model S A)\n    (H d : ℕ) (φ : S × A → Fin d → ℝ)\n    (f : ℕ → S → A) (hf : ∀ h, Measurable (f h))\n    (w : ℕ → Fin d → ℝ) (V : ℕ → S → ℝ) (η : ℝ),\n    0 < H → 0 < d → Measurable φ → 0 ≤ η → (∀ h ≤ H, Measurable (V h)) →\n    (∀ y, V H y = 0) →\n    (∀ h < H, ∀ z, |table φ (w h) z - backup (M.P h) (M.r h) (V (h+1)) z| ≤ η) →\n    ∀ q y, |runV (reverseData M H) (dated H f hf) H q y - V 0 y| ≤ (H:ℝ)*η)",
+  "correspondence": "Definition 3.6 with the terminal convention of Algorithm 2. Lemma 3.7 under the linked estimates specified in the surrounding text. Theorem 3.8 for a fixed measurable deterministic policy, fixed covered designs and independent successors within and across dates. The constant c can be any real at least 32. General measurable action spaces are allowed."
+}
