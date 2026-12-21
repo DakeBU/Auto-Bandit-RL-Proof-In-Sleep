@@ -1,0 +1,220 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-COUNTDOWN-20261221",
+  "route": "reinforcement-learning/chapter-4/countdown",
+  "frontier_cell": "rl-countdown",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Assumption 4.1, a countdown example of coverage, printed p. 54 / PDF p. 66",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=66"
+  },
+  "target": "Check a concrete logging law, its common coverage constant for all policies and the value loss of stationary waiting.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/Countdown.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.DiscountedRL.Countdown.mass",
+    "BanditRLProof.DiscountedRL.Countdown.event_return",
+    "BanditRLProof.DiscountedRL.Countdown.next_level",
+    "BanditRLProof.DiscountedRL.Countdown.level_inequality",
+    "BanditRLProof.DiscountedRL.Countdown.single_visit",
+    "BanditRLProof.DiscountedRL.Countdown.coverage",
+    "BanditRLProof.DiscountedRL.Countdown.gain_range",
+    "BanditRLProof.DiscountedRL.Countdown.optimum",
+    "BanditRLProof.DiscountedRL.Countdown.down_wait",
+    "BanditRLProof.DiscountedRL.Countdown.waiting_value",
+    "BanditRLProof.DiscountedRL.Countdown.loss"
+  ],
+  "source_assumptions": [
+    "Finite countdown chain with two actions and discount 99 over 100. Start at level 1001. Only waiting at the start earns zero. All other pairs earn one.",
+    "The logger gives one ticket to each departing pair and 100 to each repeatable pair.",
+    "The coverage quantifier includes randomized policies using the entire preceding state and action history."
+  ],
+  "representation": [
+    "An original instance for the book definition. Transient means departure from a positive level. Both actions at zero repeat and continue to pay one.",
+    "Coverage uses the normalized discounted occupancy at a geometric time. This differs from the event of ever visiting the pair.",
+    "The optimal value ranges over all history policies. The zero value concerns stationary rules waiting at the initial state."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Reuse normalized geometric history occupancy, expected indicator returns, potential comparison and the optimality candidate."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.DiscountedRL.HistoryCoverage.visits_formula",
+      "BanditRLProof.DiscountedRL.expected_hasSum",
+      "BanditRLProof.DiscountedRL.point_le_potential",
+      "BanditRLProof.DiscountedRL.Candidate.identify",
+      "BanditRLProof.DiscountedRL.point_eq_potential"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.DiscountedRL.Countdown.mass",
+      "BanditRLProof.DiscountedRL.Countdown.event_return",
+      "BanditRLProof.DiscountedRL.Countdown.next_level",
+      "BanditRLProof.DiscountedRL.Countdown.level_inequality",
+      "BanditRLProof.DiscountedRL.Countdown.single_visit",
+      "BanditRLProof.DiscountedRL.Countdown.coverage",
+      "BanditRLProof.DiscountedRL.Countdown.gain_range",
+      "BanditRLProof.DiscountedRL.Countdown.optimum",
+      "BanditRLProof.DiscountedRL.Countdown.down_wait",
+      "BanditRLProof.DiscountedRL.Countdown.waiting_value",
+      "BanditRLProof.DiscountedRL.Countdown.loss",
+      "BanditRLProof.DiscountedRL.Countdown.initial",
+      "BanditRLProof.DiscountedRL.Countdown.waitAt",
+      "BanditRLProof.DiscountedRL.Countdown.down",
+      "BanditRLProof.DiscountedRL.Countdown.step",
+      "BanditRLProof.DiscountedRL.Countdown.gain",
+      "BanditRLProof.DiscountedRL.Countdown.transient",
+      "BanditRLProof.DiscountedRL.Countdown.logging"
+    ],
+    "known_consumers": [
+      "BanditRLProof.DiscountedRL.Countdown.single_visit",
+      "BanditRLProof.DiscountedRL.Countdown.coverage",
+      "BanditRLProof.DiscountedRL.Countdown.loss",
+      "Tests.CountdownCanary.necessary",
+      "Tests.CountdownCanary.stuck"
+    ],
+    "planned_consumers": [
+      "Test fitted iteration on the same chain, including approximation error and sample dependence."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Bound a single departing pair by its threshold. A uniform lower mass argument alone loses the factor one minus the discount."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-countdown",
+    "blind_decoder": "Independent neutral_b recovered all three targets, the two weights, common constant, history quantifier and stationary waiting qualification. Packet SHA256 values f5c84214a0e1f718f55775a8a1530a13560060e1c51926c2beb4f18df42c8bbd",
+    "source_reviewer": "Independent rl_source checked printed pages 54 to 56 and accepted this new model as an application of Assumption 4.1. The model alone does not settle any performance theorem.",
+    "remaining_semantic_delta": "An original instance for the book definition. Transient means departure from a positive level. Both actions at zero repeat and continue to pay one. Coverage uses the normalized discounted occupancy at a geometric time. This differs from the event of ever visiting the pair. The optimal value ranges over all history policies. The zero value concerns stationary rules waiting at the initial state."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "A threshold controls every history policy on one deterministic chain. This is an application of existing occupancy and comparison results.",
+    "focus_targets": [
+      "BanditRLProof.DiscountedRL.Countdown.mass",
+      "BanditRLProof.DiscountedRL.Countdown.event_return",
+      "BanditRLProof.DiscountedRL.Countdown.next_level",
+      "BanditRLProof.DiscountedRL.Countdown.level_inequality",
+      "BanditRLProof.DiscountedRL.Countdown.single_visit",
+      "BanditRLProof.DiscountedRL.Countdown.coverage",
+      "BanditRLProof.DiscountedRL.Countdown.gain_range",
+      "BanditRLProof.DiscountedRL.Countdown.optimum",
+      "BanditRLProof.DiscountedRL.Countdown.down_wait",
+      "BanditRLProof.DiscountedRL.Countdown.waiting_value",
+      "BanditRLProof.DiscountedRL.Countdown.loss"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: How much data does a one-time exit need?",
+    "banditrlwiki": "no-change-with-reason: finite Bandit model unaffected.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "An original test case for the printed coverage definition. All randomized history policies satisfy the bound. The two policy values are exact. No statement about a fitted path follows here.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.Countdown",
+      "python -B -m unittest tools.test_book_registry",
+      "At immediate departure the ratio is exactly 23.01. A stationary policy that waits at the initial level loses one hundred."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/Countdown.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-countdown:f5c84214a0e1f718f55775a8a1530a13560060e1c51926c2beb4f18df42c8bbd"
+      ],
+      "expected_information_gain": "Check a concrete logging law, its common coverage constant for all policies and the value loss of stationary waiting.",
+      "shared_verified_context_digest": "f5c84214a0e1f718f55775a8a1530a13560060e1c51926c2beb4f18df42c8bbd"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Project the indicator return to the occupancy of a pair.",
+      "selection_reason": "Bound a single departing pair by its threshold. A uniform lower mass argument alone loses the factor one minus the discount."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 11,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Assumption 4.1 applied to a finite countdown",
+        "Normalized visits for history policies",
+        "Stationary waiting in the discounted model"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.DiscountedRL.Countdown.mass",
+        "BanditRLProof.DiscountedRL.Countdown.event_return",
+        "BanditRLProof.DiscountedRL.Countdown.next_level",
+        "BanditRLProof.DiscountedRL.Countdown.level_inequality",
+        "BanditRLProof.DiscountedRL.Countdown.single_visit",
+        "BanditRLProof.DiscountedRL.Countdown.coverage",
+        "BanditRLProof.DiscountedRL.Countdown.gain_range",
+        "BanditRLProof.DiscountedRL.Countdown.optimum",
+        "BanditRLProof.DiscountedRL.Countdown.down_wait",
+        "BanditRLProof.DiscountedRL.Countdown.waiting_value",
+        "BanditRLProof.DiscountedRL.Countdown.loss"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

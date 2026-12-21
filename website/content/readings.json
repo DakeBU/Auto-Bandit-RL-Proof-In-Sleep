@@ -29212,6 +29212,277 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=203"
         }
       ]
+    },
+    {
+      "slug": "rl-countdown",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Assumption 4.1, a countdown example of coverage",
+        "pages": "printed p. 54 / PDF p. 66",
+        "pdf_page": 66,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=66"
+      },
+      "notation": [
+        {
+          "term": "x",
+          "meaning": "One level paired with one action."
+        },
+        {
+          "term": "d",
+          "meaning": "Law of a pair observed at an independent geometric time."
+        },
+        {
+          "term": "C",
+          "meaning": "Common upper bound on occupancy divided by logging mass."
+        },
+        {
+          "term": "v",
+          "meaning": "Indicator that the current level is at least the target level."
+        }
+      ],
+      "algorithm": {
+        "title": "Count departures",
+        "kind": "Countdown coverage",
+        "steps": [
+          {
+            "title": "Assign one ticket to each pair",
+            "detail": "There are 1002 levels and two actions.",
+            "math": "2\\cdot1002=2004",
+            "fallback": "Every pair can appear in the log."
+          },
+          {
+            "title": "Add tickets for repetition",
+            "detail": "Give 99 more tickets to waiting and to each of the two actions at zero.",
+            "math": "2004+3\\cdot99=2301",
+            "fallback": "Only those three pairs can occur repeatedly."
+          },
+          {
+            "title": "Sample a ticket uniformly",
+            "detail": "Each departure receives one ticket, each repeatable pair a hundred.",
+            "math": "\\nu(x)\\in\\{1,100\\}/2301",
+            "fallback": "All the tickets together have probability one."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.DiscountedRL.Countdown.mass",
+        "BanditRLProof.DiscountedRL.Countdown.event_return",
+        "BanditRLProof.DiscountedRL.Countdown.level_inequality",
+        "BanditRLProof.DiscountedRL.Countdown.single_visit",
+        "BanditRLProof.DiscountedRL.Countdown.coverage",
+        "BanditRLProof.DiscountedRL.Countdown.loss"
+      ],
+      "source_theorems": [
+        {
+          "label": "Normalize the log",
+          "pages": "printed 54 / PDF 66",
+          "pdf_page": 66,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=66",
+          "math": "\\sum_x\\nu(x)=1",
+          "fallback": "The logging law gives each departure one ticket and each repeatable pair a hundred.",
+          "plain": "The logging law gives each departure one ticket and each repeatable pair a hundred.",
+          "relationship": "Add three weighted point masses to counting measure.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "An original test of the book’s coverage assumption. Start at level 1001 with two actions and discount 0.99. The false action at the start waits for zero reward. All other pairs earn one and descend a level, stopping at zero. At zero the reward continues forever.",
+            "assumptions": "Fixed finite chain.",
+            "parameters": "All pairs.",
+            "guarantee": "The logging law gives each departure one ticket and each repeatable pair a hundred.",
+            "evaluation": "Normalized discounted occupancy and initial state return."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The 2001 departures and three repeatable pairs use 2301 tickets."
+          }
+        },
+        {
+          "label": "Read probability as return",
+          "pages": "printed 54 / PDF 66",
+          "pdf_page": 66,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=66",
+          "math": "d(D)=(1-\\gamma)V_{1_D}",
+          "fallback": "Discounted occupancy of a set is its normalized indicator return.",
+          "plain": "Discounted occupancy of a set is its normalized indicator return.",
+          "relationship": "Project the history marginal at each time and sum the discounted integrals.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "An original test of the book’s coverage assumption. Start at level 1001 with two actions and discount 0.99. The false action at the start waits for zero reward. All other pairs earn one and descend a level, stopping at zero. At zero the reward continues forever.",
+            "assumptions": "Countable states and finite actions.",
+            "parameters": "Every history policy and set of pairs.",
+            "guarantee": "Discounted occupancy of a set is its normalized indicator return.",
+            "evaluation": "Normalized discounted occupancy and initial state return."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The initial state is fixed."
+          }
+        },
+        {
+          "label": "Charge a departure",
+          "pages": "printed 54 / PDF 66",
+          "pdf_page": 66,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=66",
+          "math": "1_x+\\gamma v^\\prime\\le v",
+          "fallback": "The indicator of a chosen departure fits within the loss of its level mark.",
+          "plain": "The indicator of a chosen departure fits within the loss of its level mark.",
+          "relationship": "Distinguish the chosen pair from every other pair.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "An original test of the book’s coverage assumption. Start at level 1001 with two actions and discount 0.99. The false action at the start waits for zero reward. All other pairs earn one and descend a level, stopping at zero. At zero the reward continues forever.",
+            "assumptions": "The target is a departure.",
+            "parameters": "All current pairs.",
+            "guarantee": "The indicator of a chosen departure fits within the loss of its level mark.",
+            "evaluation": "Normalized discounted occupancy and initial state return."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The chosen pair must leave a positive level."
+          }
+        },
+        {
+          "label": "Bound the geometric mass",
+          "pages": "printed 54 / PDF 66",
+          "pdf_page": 66,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=66",
+          "math": "d(x)\\le1/100",
+          "fallback": "A departure has discounted occupancy at most one hundredth.",
+          "plain": "A departure has discounted occupancy at most one hundredth.",
+          "relationship": "Compare the indicator return with the level mark.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "An original test of the book’s coverage assumption. Start at level 1001 with two actions and discount 0.99. The false action at the start waits for zero reward. All other pairs earn one and descend a level, stopping at zero. At zero the reward continues forever.",
+            "assumptions": "Positive level and departing action.",
+            "parameters": "Any history policy.",
+            "guarantee": "A departure has discounted occupancy at most one hundredth.",
+            "evaluation": "Normalized discounted occupancy and initial state return."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "Actions can depend on the whole past."
+          }
+        },
+        {
+          "label": "Use one constant",
+          "pages": "printed 54 / PDF 66",
+          "pdf_page": 66,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=66",
+          "math": "d(x)\\le23.01\\nu(x)",
+          "fallback": "Assumption 4.1 holds for this entire model.",
+          "plain": "Assumption 4.1 holds for this entire model.",
+          "relationship": "Use the one-visit bound on departures and total probability on repeatable pairs.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "An original test of the book’s coverage assumption. Start at level 1001 with two actions and discount 0.99. The false action at the start waits for zero reward. All other pairs earn one and descend a level, stopping at zero. At zero the reward continues forever.",
+            "assumptions": "Fixed logging law.",
+            "parameters": "All history policies and all pairs.",
+            "guarantee": "Assumption 4.1 holds for this entire model.",
+            "evaluation": "Normalized discounted occupancy and initial state return."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The test of immediate departure also shows sharpness."
+          }
+        },
+        {
+          "label": "Compare the two decisions",
+          "pages": "printed 54 / PDF 66",
+          "pdf_page": 66,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=66",
+          "math": "V^*-V^{\\rm wait}=100",
+          "fallback": "Permanent waiting loses the full return of one hundred.",
+          "plain": "Permanent waiting loses the full return of one hundred.",
+          "relationship": "Identify the Bellman candidate with the optimum over all history policies.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "An original test of the book’s coverage assumption. Start at level 1001 with two actions and discount 0.99. The false action at the start waits for zero reward. All other pairs earn one and descend a level, stopping at zero. At zero the reward continues forever.",
+            "assumptions": "Fixed initial state.",
+            "parameters": "Any stationary rule choosing to wait there.",
+            "guarantee": "Permanent waiting loses the full return of one hundred.",
+            "evaluation": "Normalized discounted occupancy and initial state return."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The zero value concerns stationary waiting."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "An exit taken with certainty",
+        "intro": "The policy that leaves immediately uses the initial exit on every trajectory. How often would a geometric observation see it?",
+        "steps": [
+          {
+            "title": "Observe at time zero",
+            "detail": "The exit takes place only at the first step. A geometric draw picks that step one time in a hundred.",
+            "math": "d(x)=1-\\gamma=0.01",
+            "fallback": "The chance of ever taking an action differs from its discounted occupancy."
+          },
+          {
+            "title": "Divide by logging mass",
+            "detail": "One ticket suffices for the exit under this coverage constant.",
+            "math": "C=2301/100=23.01",
+            "fallback": "The immediate departure policy attains this ratio."
+          },
+          {
+            "title": "Compare permanent waiting",
+            "detail": "A stationary rule that chooses to wait at the start never leaves. Immediate departure earns one forever.",
+            "math": "V^*-V^{\\rm wait}=100",
+            "fallback": "A large value difference can turn on a pair with small discounted occupancy."
+          }
+        ],
+        "takeaway": "When comparing coverage assumptions, check whether time is fixed in advance or sampled geometrically.",
+        "boundary": "A history-dependent policy can wait today and leave tomorrow. Only the stationary waiting rule is forced to wait forever."
+      },
+      "proof_bridge": {
+        "title": "Why a threshold works for every policy",
+        "summary": "Choose any positive level and mark the states at or above it. Descending through that level spends the mark. No subsequent action can bring it back.",
+        "steps": [
+          {
+            "title": "Follow the mark",
+            "detail": "At a departure the mark falls from one to zero. At other times it cannot increase.",
+            "math": "1_x+\\gamma v(s^\\prime)\\le v(s)",
+            "fallback": "Here the indicator selects one particular departure pair."
+          },
+          {
+            "title": "Sum the discounted charges",
+            "detail": "The expected discounted count is at most one, even if the action choices depend on the full past.",
+            "math": "d(x)\\le1-\\gamma",
+            "fallback": "Normalization multiplies the discounted count by one minus the discount."
+          },
+          {
+            "title": "Handle repeated pairs",
+            "detail": "For a repeated pair the trivial upper bound of one suffices.",
+            "math": "23.01\\cdot100/2301=1",
+            "fallback": "Both cases use the same coverage constant."
+          }
+        ],
+        "boundary": "This is a new example for the printed definition. It makes no assertion about a particular learning algorithm."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Fitted iteration and policy performance",
+          "pages": "printed p. 55 / PDF p. 67",
+          "pdf_page": 67,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=67"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Residual propagation argument",
+          "pages": "printed p. 56 / PDF p. 68",
+          "pdf_page": 68,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=68"
+        }
+      ]
     }
   ]
 }

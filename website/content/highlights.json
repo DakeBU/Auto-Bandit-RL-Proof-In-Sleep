@@ -19743,6 +19743,219 @@
         "BanditRLProof.DiscountedRL.FittedGuarantee.horizon_log",
         "BanditRLProof.DiscountedRL.FittedControl.uniform_to_sequence"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.Countdown.mass",
+      "title": "Normalize the log",
+      "chapter": "rl-countdown",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The logging law gives each departure one ticket and each repeatable pair a hundred.",
+      "math": "\\sum_x\\nu(x)=1",
+      "intuition": "Add three weighted point masses to counting measure.",
+      "why": "A policy can wait at the start for any length of time. Once it leaves, it cannot return. This makes the exit rare under discounted sampling even when every trajectory takes it.",
+      "position": "Normalize the log",
+      "proof_idea": "Add three weighted point masses to counting measure.",
+      "lean_notes": "The 2001 departures and three repeatable pairs use 2301 tickets.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.Countdown.logging",
+        "BanditRLProof.DiscountedRL.Countdown.transient"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.Countdown.event_return",
+      "title": "Read probability as return",
+      "chapter": "rl-countdown",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Discounted occupancy of a set is its normalized indicator return.",
+      "math": "d(D)=(1-\\gamma)V_{1_D}",
+      "intuition": "Project the history marginal at each time and sum the discounted integrals.",
+      "why": "A policy can wait at the start for any length of time. Once it leaves, it cannot return. This makes the exit rare under discounted sampling even when every trajectory takes it.",
+      "position": "Read probability as return",
+      "proof_idea": "Project the history marginal at each time and sum the discounted integrals.",
+      "lean_notes": "The initial state is fixed.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.HistoryCoverage.visits_formula",
+        "BanditRLProof.DiscountedRL.expected_hasSum"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.Countdown.next_level",
+      "title": "Average the next level",
+      "chapter": "rl-countdown",
+      "featured": false,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Away from the waiting pair, the level decreases down to zero. Waiting keeps the initial level.",
+      "math": "S^\\prime=\\mathrm{down}(x)",
+      "intuition": "Integrate over the next action after the deterministic transition.",
+      "why": "A policy can wait at the start for any length of time. Once it leaves, it cannot return. This makes the exit rare under discounted sampling even when every trajectory takes it.",
+      "position": "Average the next level",
+      "proof_idea": "Integrate over the next action after the deterministic transition.",
+      "lean_notes": "The tested function reads only the successor level.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.Countdown.step",
+        "BanditRLProof.DiscountedRL.Countdown.down"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.Countdown.level_inequality",
+      "title": "Charge a departure",
+      "chapter": "rl-countdown",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The indicator of a chosen departure fits within the loss of its level mark.",
+      "math": "1_x+\\gamma v^\\prime\\le v",
+      "intuition": "Distinguish the chosen pair from every other pair.",
+      "why": "A policy can wait at the start for any length of time. Once it leaves, it cannot return. This makes the exit rare under discounted sampling even when every trajectory takes it.",
+      "position": "Charge a departure",
+      "proof_idea": "Distinguish the chosen pair from every other pair.",
+      "lean_notes": "The chosen pair must leave a positive level.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.Countdown.transient",
+        "BanditRLProof.DiscountedRL.Countdown.down"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.Countdown.single_visit",
+      "title": "Bound the geometric mass",
+      "chapter": "rl-countdown",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "A departure has discounted occupancy at most one hundredth.",
+      "math": "d(x)\\le1/100",
+      "intuition": "Compare the indicator return with the level mark.",
+      "why": "A policy can wait at the start for any length of time. Once it leaves, it cannot return. This makes the exit rare under discounted sampling even when every trajectory takes it.",
+      "position": "Bound the geometric mass",
+      "proof_idea": "Compare the indicator return with the level mark.",
+      "lean_notes": "Actions can depend on the whole past.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.Countdown.event_return",
+        "BanditRLProof.DiscountedRL.Countdown.next_level",
+        "BanditRLProof.DiscountedRL.Countdown.level_inequality",
+        "BanditRLProof.DiscountedRL.point_le_potential"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.Countdown.coverage",
+      "title": "Use one constant",
+      "chapter": "rl-countdown",
+      "featured": true,
+      "teaching_order": 6,
+      "source_match": "consumer",
+      "plain": "Assumption 4.1 holds for this entire model.",
+      "math": "d(x)\\le23.01\\nu(x)",
+      "intuition": "Use the one-visit bound on departures and total probability on repeatable pairs.",
+      "why": "A policy can wait at the start for any length of time. Once it leaves, it cannot return. This makes the exit rare under discounted sampling even when every trajectory takes it.",
+      "position": "Use one constant",
+      "proof_idea": "Use the one-visit bound on departures and total probability on repeatable pairs.",
+      "lean_notes": "The test of immediate departure also shows sharpness.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.Countdown.single_visit",
+        "BanditRLProof.DiscountedRL.Countdown.mass",
+        "BanditRLProof.DiscountedRL.HistoryCoverage.visits_probability"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.Countdown.gain_range",
+      "title": "Check the reward scale",
+      "chapter": "rl-countdown",
+      "featured": false,
+      "teaching_order": 7,
+      "source_match": "consumer",
+      "plain": "Only the waiting pair earns zero.",
+      "math": "0\\le r\\le1",
+      "intuition": "Split on whether the action waits.",
+      "why": "A policy can wait at the start for any length of time. Once it leaves, it cannot return. This makes the exit rare under discounted sampling even when every trajectory takes it.",
+      "position": "Check the reward scale",
+      "proof_idea": "Split on whether the action waits.",
+      "lean_notes": "The terminal reward continues.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.Countdown.gain"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.Countdown.optimum",
+      "title": "Choose departure",
+      "chapter": "rl-countdown",
+      "featured": false,
+      "teaching_order": 8,
+      "source_match": "consumer",
+      "plain": "Leaving immediately attains the largest possible reward at every step.",
+      "math": "V^*(s)=100",
+      "intuition": "Check a constant state value and the action values 99 and 100.",
+      "why": "A policy can wait at the start for any length of time. Once it leaves, it cannot return. This makes the exit rare under discounted sampling even when every trajectory takes it.",
+      "position": "Choose departure",
+      "proof_idea": "Check a constant state value and the action values 99 and 100.",
+      "lean_notes": "Waiting once followed by optimal play has value 99.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.Countdown.gain_range"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.Countdown.down_wait",
+      "title": "Follow stationary waiting",
+      "chapter": "rl-countdown",
+      "featured": false,
+      "teaching_order": 9,
+      "source_match": "consumer",
+      "plain": "Under a rule that waits at the top, the reward persists after one transition.",
+      "math": "r(x^\\prime)=r(x)",
+      "intuition": "A descent can never return to the top.",
+      "why": "A policy can wait at the start for any length of time. Once it leaves, it cannot return. This makes the exit rare under discounted sampling even when every trajectory takes it.",
+      "position": "Follow stationary waiting",
+      "proof_idea": "A descent can never return to the top.",
+      "lean_notes": "The first action can be arbitrary.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.Countdown.down",
+        "BanditRLProof.DiscountedRL.Countdown.gain"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.Countdown.waiting_value",
+      "title": "Evaluate the waiting rule",
+      "chapter": "rl-countdown",
+      "featured": false,
+      "teaching_order": 10,
+      "source_match": "consumer",
+      "plain": "The waiting rule receives zero forever from the initial state.",
+      "math": "V^{\\rm wait}=0",
+      "intuition": "Show that a hundred times the current reward satisfies its value recursion.",
+      "why": "A policy can wait at the start for any length of time. Once it leaves, it cannot return. This makes the exit rare under discounted sampling even when every trajectory takes it.",
+      "position": "Evaluate the waiting rule",
+      "proof_idea": "Show that a hundred times the current reward satisfies its value recursion.",
+      "lean_notes": "The initial action has zero reward.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.Countdown.down_wait",
+        "BanditRLProof.DiscountedRL.Countdown.gain_range",
+        "BanditRLProof.DiscountedRL.point_eq_potential"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.Countdown.loss",
+      "title": "Compare the two decisions",
+      "chapter": "rl-countdown",
+      "featured": true,
+      "teaching_order": 11,
+      "source_match": "consumer",
+      "plain": "Permanent waiting loses the full return of one hundred.",
+      "math": "V^*-V^{\\rm wait}=100",
+      "intuition": "Identify the Bellman candidate with the optimum over all history policies.",
+      "why": "A policy can wait at the start for any length of time. Once it leaves, it cannot return. This makes the exit rare under discounted sampling even when every trajectory takes it.",
+      "position": "Compare the two decisions",
+      "proof_idea": "Identify the Bellman candidate with the optimum over all history policies.",
+      "lean_notes": "The zero value concerns stationary waiting.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.Countdown.gain_range",
+        "BanditRLProof.DiscountedRL.Countdown.optimum",
+        "BanditRLProof.DiscountedRL.Countdown.waiting_value",
+        "BanditRLProof.DiscountedRL.Candidate.identify"
+      ]
     }
   ]
 }

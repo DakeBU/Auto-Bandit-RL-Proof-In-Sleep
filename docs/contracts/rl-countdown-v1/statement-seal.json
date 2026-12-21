@@ -1,0 +1,75 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Assumption 4.1, a countdown example of coverage, printed p. 54 / PDF p. 66",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=66"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Finite countdown chain with two actions and discount 99 over 100. Start at level 1001. Only waiting at the start earns zero. All other pairs earn one.",
+    "The logger gives one ticket to each departing pair and 100 to each repeatable pair.",
+    "The coverage quantifier includes randomized policies using the entire preceding state and action history."
+  ],
+  "representation": [
+    "An original instance for the book definition. Transient means departure from a positive level. Both actions at zero repeat and continue to pay one.",
+    "Coverage uses the normalized discounted occupancy at a geometric time. This differs from the event of ever visiting the pair.",
+    "The optimal value ranges over all history policies. The zero value concerns stationary rules waiting at the initial state."
+  ],
+  "signatures": {
+    "BanditRLProof.DiscountedRL.Countdown.mass": {
+      "header": "theorem mass :\n  IsProbabilityMeasure logging ∧ ∀ x : Pair,\n    (transient x → logging.real {x} = 1/2301) ∧\n    (¬ transient x → logging.real {x} = 100/2301)",
+      "sha256": "3d07846d5fa46c8c98bd9e20c3c4b66469d8c05eddd9c202bf22ea206d24d9b5"
+    },
+    "BanditRLProof.DiscountedRL.Countdown.event_return": {
+      "header": "theorem event_return {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Countable S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (s : S) (π : Policy S A)\n    {γ : ℝ} (hγ : 0 < γ) (hlt : γ < 1) (D : Set (S × A)) :\n    (visits P (Measure.dirac s) γ π).real D =\n      (1-γ) * historyV P π (D.indicator (fun _ => (1:ℝ))) γ s",
+      "sha256": "b0cc7e0a63ffac7d6979543bb33430046cee2db907ea787e930cf12f8ff03688"
+    },
+    "BanditRLProof.DiscountedRL.Countdown.next_level": {
+      "header": "theorem next_level (π : Policy Level Bool) (v : Level → ℝ) (z : Record Level Bool) :\n    (∫ y, v y.now.1 ∂evolve step π z) = v (down z.now)",
+      "sha256": "3e9b8802741009eb83d0d4741a15da0384ee964beb7a11a31a5ab84dde17fbbc"
+    },
+    "BanditRLProof.DiscountedRL.Countdown.level_inequality": {
+      "header": "theorem level_inequality (x : Pair) (hx : transient x) (y : Pair) :\n    ({x} : Set Pair).indicator (fun _ => (1:ℝ)) y +\n      99/100 * (if x.1 ≤ down y then (1:ℝ) else 0) ≤\n      if x.1 ≤ y.1 then (1:ℝ) else 0",
+      "sha256": "327b7caacf148f23fe0bbd48a35add242b0542624bd1252b9f32936999f3474a"
+    },
+    "BanditRLProof.DiscountedRL.Countdown.single_visit": {
+      "header": "theorem single_visit (π : Policy Level Bool) (x : Pair) (hx : transient x) :\n    (visits step (Measure.dirac initial) (99/100) π).real {x} ≤ 1/100",
+      "sha256": "fb33f00eb4beaf0b48f3e34a49532db4ba533ac2ff2b4e19d4e7fc8cca9bda2c"
+    },
+    "BanditRLProof.DiscountedRL.Countdown.coverage": {
+      "header": "theorem coverage :\n  (∀ (π : Policy Level Bool) (x : Pair), transient x →\n    (visits step (Measure.dirac initial) (99/100) π).real {x} ≤ 1/100) ∧\n  covers step (Measure.dirac initial) (99/100) logging (2301/100)",
+      "sha256": "f0c588312b30e4c4bd76bcbf9dadc12901862bdce149f52fc159af67693c83c6"
+    },
+    "BanditRLProof.DiscountedRL.Countdown.gain_range": {
+      "header": "theorem gain_range (x : Pair) : gain x ∈ Set.Icc (0:ℝ) 1",
+      "sha256": "327a5fd740feb27293e97c1e51f6a06b57651196b9956d700280b56bdfa9769d"
+    },
+    "BanditRLProof.DiscountedRL.Countdown.optimum": {
+      "header": "theorem optimum :\n    Candidate step gain (99/100) (fun _ => 100) (fun x => gain x + 99) (fun _ => true)",
+      "sha256": "ba29a00ee2c2c81204dc9256d9b8ce1029c983b29cf93eca5f1373d03c29e675"
+    },
+    "BanditRLProof.DiscountedRL.Countdown.down_wait": {
+      "header": "theorem down_wait (f : Level → Bool) (hf : f initial = false) (x : Pair) :\n    gain (down x, f (down x)) = gain x",
+      "sha256": "1924439e17cef441572cd30b1ce7bf21ddd1dfcf2492065e2e331685fede89b9"
+    },
+    "BanditRLProof.DiscountedRL.Countdown.waiting_value": {
+      "header": "theorem waiting_value (f : Level → Bool) (hf : f initial = false) :\n    historyV step (fixedRule f) gain (99/100) initial = 0",
+      "sha256": "f4512a2b6f9ebdc44aeccbf6a316f85655d2c4e46b7c49b0de9f05d22ea8f3fd"
+    },
+    "BanditRLProof.DiscountedRL.Countdown.loss": {
+      "header": "theorem loss :\n  (∀ x, gain x ∈ Set.Icc (0:ℝ) 1) ∧\n  topV step gain (99/100) initial = 100 ∧\n  ∀ f : Level → Bool, f initial = false →\n    historyV step (fixedRule f) gain (99/100) initial = 0",
+      "sha256": "89b75ff04345c29f2ea9a1fb7eb8ef0db8c56828ec4bdc75d04dce9fd4ceeaf9"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/Countdown.lean": "499481d991aee203d92b6018b1f951fecd797d8841dade4d61dd2da2cbd3dc45"
+  },
+  "blind_packet_sha256": "f5c84214a0e1f718f55775a8a1530a13560060e1c51926c2beb4f18df42c8bbd",
+  "packet_digests": [
+    "f5c84214a0e1f718f55775a8a1530a13560060e1c51926c2beb4f18df42c8bbd"
+  ],
+  "reviewed_statement": "section\nabbrev Level := Fin 1002\nabbrev Pair := Level × Bool\n\ndef initial : Level := ⟨1001,by decide⟩\n\ndef waitAt (x : Pair) : Prop := x = (initial,false)\n\ninstance (x : Pair) : Decidable (waitAt x) := by\n  unfold waitAt\n  infer_instance\n\ndef down (x : Pair) : Level :=\n  if waitAt x then initial else ⟨x.1.val - 1,by omega⟩\n\ndef step : Kernel Pair Level :=\n  Kernel.deterministic down (measurable_of_countable _)\n\ninstance step_markov : IsMarkovKernel step := by\n  unfold step\n  infer_instance\n\ndef gain (x : Pair) : ℝ := if waitAt x then 0 else 1\n\ndef transient (x : Pair) : Prop := x.1 ≠ 0 ∧ ¬ waitAt x\n\ndef logging : Measure Pair :=\n  (2301 : ENNReal)⁻¹ • (Measure.count + (99 : ENNReal) • Measure.dirac (initial,false) +\n    (99 : ENNReal) • Measure.dirac (0,false) + (99 : ENNReal) • Measure.dirac (0,true))\n\nend\n\ndef massTarget : Prop :=\n  IsProbabilityMeasure logging ∧ ∀ x : Pair,\n    (transient x → logging.real {x} = 1/2301) ∧\n    (¬ transient x → logging.real {x} = 100/2301)\n\ndef coverageTarget : Prop :=\n  (∀ (π : Policy Level Bool) (x : Pair), transient x →\n    (visits step (Measure.dirac initial) (99/100) π).real {x} ≤ 1/100) ∧\n  covers step (Measure.dirac initial) (99/100) logging (2301/100)\n\ndef lossTarget : Prop :=\n  (∀ x, gain x ∈ Set.Icc (0:ℝ) 1) ∧\n  topV step gain (99/100) initial = 100 ∧\n  ∀ f : Level → Bool, f initial = false →\n    historyV step (fixedRule f) gain (99/100) initial = 0",
+  "correspondence": "An original test case for the printed coverage definition. All randomized history policies satisfy the bound. The two policy values are exact. No statement about a fitted path follows here."
+}
