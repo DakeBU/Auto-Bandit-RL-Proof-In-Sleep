@@ -997,3 +997,7 @@ import BanditRLProof.OnlineTaylorEndpoint
 import BanditRLProof.OnlineHessianMetric
 import BanditRLProof.OnlineMirrorBoundary
 import BanditRLProof.OnlineMirrorLocal
+import BanditRLProof.RL.InternalCover
+import BanditRLProof.RL.VolumeCover
+import BanditRLProof.RL.UniformGap
+import BanditRLProof.RL.ProductCover

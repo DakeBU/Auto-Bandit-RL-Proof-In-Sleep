@@ -1,0 +1,47 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section A.6.1, Lemma A.13, the volume argument, printed p. 193 / PDF p. 205",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=205"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Let F be any subset of the closed radius R ball about zero in an m-dimensional real normed space. Take R nonnegative and ε positive. The Euclidean ball in A.13 is the case where F is the entire ball.",
+    "Total boundedness in a metric space.",
+    "A finite-dimensional real normed space and a finite separated set in the ball.",
+    "An arbitrary subset of a closed ball in an m-dimensional real normed space."
+  ],
+  "representation": [
+    "Lemma A.13 states the Euclidean ball case for ε at most 2R. The proof here allows any subset, any finite-dimensional real norm and every positive ε. No measurability assumption on F is needed.",
+    "Euclidean balls are a specialization. Use any subset in a finite-dimensional real normed space, any positive radius, and even real dimension zero."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.Covering.finite_packing": {
+      "header": "theorem finite_packing {E : Type*} [MetricSpace E] {F : Set E}\n    (hb : TotallyBounded F) {ε : ℝ≥0} (he : 0 < ε) :\n    packingNumber ε F ≠ ⊤",
+      "sha256": "9a20a0335e5813753693060f0eed54869bcc9a9425f0be85acea121557893eb7"
+    },
+    "BanditRLProof.RL.Covering.finite_separated_net": {
+      "header": "theorem finite_separated_net {E : Type*} [MetricSpace E] {F : Set E}\n    (hb : TotallyBounded F) {ε : ℝ≥0} (he : 0 < ε) :\n    ∃ C : Finset E, (C : Set E) ⊆ F ∧ IsCover ε F (C : Set E) ∧\n      (C : Set E).Pairwise (fun x y => (ε : ℝ) < dist x y)",
+      "sha256": "97672c346a2c36fdb6ab6b43020c4fe4f7349b56250f0f5ec1c6623bc0553fe4"
+    },
+    "BanditRLProof.RL.Covering.separated_volume": {
+      "header": "theorem separated_volume {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n    (C : Finset E) {R ε : ℝ} (hr : 0 ≤ R) (he : 0 < ε)\n    (hs : (C : Set E) ⊆ closedBall 0 R)\n    (hsep : (C : Set E).Pairwise (fun x y => ε < dist x y)) :\n    (C.card : ℝ) ≤ (1 + 2 * R / ε) ^ Module.finrank ℝ E",
+      "sha256": "792ad2ee8d1556b9c65334662d2bb2c91c78d117c7ee9253255db92f2bae3d99"
+    },
+    "BanditRLProof.RL.Covering.volume_cover": {
+      "header": "theorem volume_cover :\n  ∀ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n    (F : Set E) (R : ℝ), 0 ≤ R → F ⊆ closedBall 0 R → ∀ ε : ℝ≥0, 0 < ε →\n    (∃ C : Finset E, (C : Set E) ⊆ F ∧ IsCover ε F (C : Set E) ∧\n      (C.card : ℝ) ≤ (1 + 2 * R / (ε : ℝ)) ^ Module.finrank ℝ E) ∧\n    coveringNumber ε F ≠ ⊤ ∧\n    ((coveringNumber ε F).toNat : ℝ) ≤ (1 + 2 * R / (ε : ℝ)) ^ Module.finrank ℝ E",
+      "sha256": "57703efab5fa94cd54f14207ea9c2285403295d15e2b2c0a9e273791abbf0256"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/VolumeCover.lean": "7ac7294dbc6cd69addadd830810c1a64f3006dba80f1ae460fa8ba0949374aab"
+  },
+  "blind_packet_sha256": "8d4283663a0c10bbb695886dea8ee24da813aaae41cc2ceeee7f33af4f100edf",
+  "packet_digests": [
+    "8d4283663a0c10bbb695886dea8ee24da813aaae41cc2ceeee7f33af4f100edf"
+  ],
+  "reviewed_statement": "def volumeTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n    (F : Set E) (R : ℝ), 0 ≤ R → F ⊆ closedBall 0 R → ∀ ε : ℝ≥0, 0 < ε →\n    (∃ C : Finset E, (C : Set E) ⊆ F ∧ IsCover ε F (C : Set E) ∧\n      (C.card : ℝ) ≤ (1 + 2 * R / (ε : ℝ)) ^ Module.finrank ℝ E) ∧\n    coveringNumber ε F ≠ ⊤ ∧\n    ((coveringNumber ε F).toNat : ℝ) ≤ (1 + 2 * R / (ε : ℝ)) ^ Module.finrank ℝ E",
+  "correspondence": "Lemma A.13 with the same factor two and dimension exponent, strengthened to arbitrary subsets and all positive scales."
+}

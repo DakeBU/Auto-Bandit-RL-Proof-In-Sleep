@@ -29942,6 +29942,125 @@
         "BanditRL.OnlineConvex.mirror_gain_on",
         "BanditRL.OnlineConvex.mirror_variation"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.Covering.internal_cover",
+      "title": "Definition A.12 · internal net size",
+      "chapter": "rl-internal-cover",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "A cover gives a nearby center for every member of F. The covering number is the least extended natural size among covers contained in F.",
+      "math": "\\begin{gathered}N\\subseteq F,\\quad F\\subseteq\\bigcup_{y\\in N}\\overline B(y,\\epsilon)\\\\\\mathcal N(F,\\epsilon)=\\min_N|N|\\end{gathered}",
+      "intuition": "Use the library minimizer in the finite case and F itself in the infinite case.",
+      "why": "A point can cover an entire set even when it lies outside that set. Definition A.12 requires each center to be a member. This distinction matters when a center will later serve as a candidate model.",
+      "position": "Definition A.12 · internal net size",
+      "proof_idea": "Use the library minimizer in the finite case and F itself in the infinite case.",
+      "lean_notes": "Metric.IsCover expresses coverage. The additional subset condition is part of the net in A.12. Infinite cardinalities are identified.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.Covering.finite_packing",
+      "title": "A finite upper bound on packing",
+      "chapter": "rl-volume-cover",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A totally bounded metric subset has a finite packing number at every positive scale.",
+      "math": "P(F,\\epsilon)<\\infty",
+      "intuition": "Use a finite external cover at half the separation scale.",
+      "why": "Choose centers farther than ε apart. At maximality their ε-balls cover the class, while their half-radius balls are disjoint. All the small balls fit into one slightly larger ball, so a volume ratio bounds the number of centers.",
+      "position": "A finite upper bound on packing",
+      "proof_idea": "Use a finite external cover at half the separation scale.",
+      "lean_notes": "The auxiliary cover is used only to prove finiteness.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.Covering.finite_separated_net",
+      "title": "A separated internal net",
+      "chapter": "rl-volume-cover",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "There is a finite internal ε-net with all distinct centers more than ε apart.",
+      "math": "\\begin{gathered}C\\subseteq F,\\quad |C|<\\infty\\\\x\\ne y\\ \\Longrightarrow\\ d(x,y)>\\epsilon\\end{gathered}",
+      "intuition": "A maximal separated set covers F, and its packing bound forces finiteness.",
+      "why": "Choose centers farther than ε apart. At maximality their ε-balls cover the class, while their half-radius balls are disjoint. All the small balls fit into one slightly larger ball, so a volume ratio bounds the number of centers.",
+      "position": "A separated internal net",
+      "proof_idea": "A maximal separated set covers F, and its packing bound forces finiteness.",
+      "lean_notes": "Strict separation allows closed half-radius balls.",
+      "dependencies": [
+        "BanditRLProof.RL.Covering.finite_packing"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.Covering.separated_volume",
+      "title": "Compare disjoint balls",
+      "chapter": "rl-volume-cover",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Any finite set of strictly ε-separated points in the radius R ball satisfies the volume bound.",
+      "math": "|C|\\le(1+2R/\\epsilon)^m",
+      "intuition": "Enclose all disjoint half-radius balls in the ball of radius R plus ε/2 and compare Haar volumes.",
+      "why": "Choose centers farther than ε apart. At maximality their ε-balls cover the class, while their half-radius balls are disjoint. All the small balls fit into one slightly larger ball, so a volume ratio bounds the number of centers.",
+      "position": "Compare disjoint balls",
+      "proof_idea": "Enclose all disjoint half-radius balls in the ball of radius R plus ε/2 and compare Haar volumes.",
+      "lean_notes": "Unit volume cancels, so no normalization is needed.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.Covering.volume_cover",
+      "title": "Lemma A.13 · an internal cover by volume",
+      "chapter": "rl-volume-cover",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "closest-source",
+      "plain": "A finite internal net satisfies the volume bound, and the minimum is finite with the same upper bound.",
+      "math": "\\mathcal N(F,\\epsilon)\\le (1+2R/\\epsilon)^m",
+      "intuition": "Use total boundedness inherited from the compact ball and count the resulting separated net.",
+      "why": "Choose centers farther than ε apart. At maximality their ε-balls cover the class, while their half-radius balls are disjoint. All the small balls fit into one slightly larger ball, so a volume ratio bounds the number of centers.",
+      "position": "Lemma A.13 · an internal cover by volume",
+      "proof_idea": "Use total boundedness inherited from the compact ball and count the resulting separated net.",
+      "lean_notes": "The proof includes the Euclidean ball of A.13 and subsets such as the admissible inverse matrices in A.15.",
+      "dependencies": [
+        "BanditRLProof.RL.Covering.finite_separated_net",
+        "BanditRLProof.RL.Covering.separated_volume"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.Covering.uniform_contractions",
+      "title": "Lemma A.14 · two uniform contractions",
+      "chapter": "rl-uniform-gap",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "Taking attained action maxima preserves the largest uniform action error bound. Clipping two functions to the same interval cannot increase their uniform gap.",
+      "math": "\\begin{gathered}D(G,H)\\le\\sup_a D(g_a,h_a)\\\\D(Cu,Cv)\\le D(u,v)\\end{gathered}",
+      "intuition": "For the first claim compare at a maximizing action of the larger value. For the second apply the real min and max inequalities pointwise.",
+      "why": "Two score functions can choose different actions. At any state, compare both scores on the action that gives the larger of the two optimal values. The resulting error bound also survives clipping to a common interval.",
+      "position": "Lemma A.14 · two uniform contractions",
+      "proof_idea": "For the first claim compare at a maximizing action of the larger value. For the second apply the real min and max inequalities pointwise.",
+      "lean_notes": "Attainment is required only for maximization. Extended nonnegative suprema cover empty state spaces and unbounded errors.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.Covering.product_cover",
+      "title": "The product step in the proof of A.15",
+      "chapter": "rl-product-cover",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The image class has internal covering number at most the product of the three internal covering numbers at the chosen scales.",
+      "math": "\\begin{gathered}\\mathcal N(V,\\epsilon)\\le \\mathcal N(F,a)\\\\{}\\cdot\\mathcal N(G,b)\\mathcal N(H,c)\\end{gathered}",
+      "intuition": "Choose minimizing internal nets, map their Cartesian product and count its image.",
+      "why": "Approximate each parameter in its own metric. If the three distance budgets together guarantee the desired output error, mapping the grid of net points through the model gives an internal output net. Different triples may give identical outputs.",
+      "position": "The product step in the proof of A.15",
+      "proof_idea": "Choose minimizing internal nets, map their Cartesian product and count its image.",
+      "lean_notes": "This is a conditional product lemma. It supplies no concrete distance estimate for the optimistic value map.",
+      "dependencies": [
+        "BanditRLProof.RL.Covering.internal_cover"
+      ]
     }
   ]
 }

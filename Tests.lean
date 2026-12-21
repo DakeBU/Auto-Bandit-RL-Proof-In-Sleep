@@ -384,3 +384,7 @@ import Tests.OnlineTaylorEndpoint
 import Tests.OnlineHessianMetric
 import Tests.OnlineMirrorBoundary
 import Tests.OnlineMirrorLocal
+import Tests.InternalCover
+import Tests.VolumeCover
+import Tests.UniformGap
+import Tests.ProductCover

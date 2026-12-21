@@ -53462,6 +53462,682 @@
           "url": "https://arxiv.org/pdf/1912.13213v10#page=90"
         }
       ]
+    },
+    {
+      "slug": "rl-internal-cover",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section A.6.1, Definition A.12, internal ε-nets",
+        "pages": "printed p. 193 / PDF p. 205",
+        "pdf_page": 205,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=205"
+      },
+      "notation": [
+        {
+          "term": "F",
+          "meaning": "Points that need to be covered."
+        },
+        {
+          "term": "N",
+          "meaning": "Candidate set of centers."
+        },
+        {
+          "term": "ε",
+          "meaning": "Maximum distance to an assigned center."
+        },
+        {
+          "term": "𝒩",
+          "meaning": "Smallest internal net size, valued in the extended naturals."
+        }
+      ],
+      "algorithm": {
+        "title": "Test two conditions before counting",
+        "kind": "Internal covers",
+        "steps": [
+          {
+            "title": "Check the centers",
+            "detail": "Only members of the class are admissible.",
+            "math": "N\\subseteq F",
+            "fallback": "Each center lies in F."
+          },
+          {
+            "title": "Cover each point",
+            "detail": "For each x choose a center y within the closed radius.",
+            "math": "\\forall x\\in F\\ \\exists y\\in N:\\ d(x,y)\\le\\epsilon",
+            "fallback": "Equality at the radius is allowed."
+          },
+          {
+            "title": "Minimize the size",
+            "detail": "Compare only sets that pass both tests.",
+            "math": "\\mathcal N(F,\\epsilon)=\\min_N |N|",
+            "fallback": "Infinity means every net is infinite."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.Covering.internal_cover"
+      ],
+      "source_theorems": [
+        {
+          "label": "Definition A.12 · internal net size",
+          "pages": "printed 193 / PDF 205",
+          "pdf_page": 205,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=205",
+          "math": "\\begin{gathered}N\\subseteq F,\\quad F\\subseteq\\bigcup_{y\\in N}\\overline B(y,\\epsilon)\\\\\\mathcal N(F,\\epsilon)=\\min_N|N|\\end{gathered}",
+          "fallback": "A cover gives a nearby center for every member of F. The covering number is the least extended natural size among covers contained in F.",
+          "plain": "A cover gives a nearby center for every member of F. The covering number is the least extended natural size among covers contained in F.",
+          "relationship": "Use the library minimizer in the finite case and F itself in the infinite case.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Work in a metric space with an arbitrary subset F and nonnegative radius ε. An internal ε-net N is a subset of F whose closed ε-balls cover F.",
+            "assumptions": "A metric space, with no finiteness or compactness assumption.",
+            "parameters": "An arbitrary subset and a nonnegative radius.",
+            "guarantee": "A cover gives a nearby center for every member of F. The covering number is the least extended natural size among covers contained in F.",
+            "evaluation": "Identify the least size of an internal net, including the empty case and the case with no finite net."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Extended natural sizes",
+            "boundary": "Metric.IsCover expresses coverage. The additional subset condition is part of the net in A.12. Infinite cardinalities are identified."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two points one unit from the origin",
+        "intro": "Take the two real numbers −1 and 1 with radius one. The origin is close enough to both.",
+        "steps": [
+          {
+            "title": "Test the origin",
+            "detail": "The distances meet the radius exactly.",
+            "math": "|{-1}-0|=|1-0|=1",
+            "fallback": "The single center covers the set."
+          },
+          {
+            "title": "Check membership",
+            "detail": "The origin fails the internal condition.",
+            "math": "0\\notin\\{-1,1\\}",
+            "fallback": "An external center cannot count."
+          },
+          {
+            "title": "Use both members",
+            "detail": "Each member is too far from the other.",
+            "math": "|1-(-1)|=2>1",
+            "fallback": "An internal net needs both points."
+          }
+        ],
+        "takeaway": "At the same radius the external optimum is one and the internal optimum is two.",
+        "boundary": "For the empty set an empty net already works, including at radius zero."
+      },
+      "proof_bridge": {
+        "title": "Why the minimum is attained",
+        "summary": "The library separates the relation that expresses coverage from the constraint that makes the covering number internal.",
+        "steps": [
+          {
+            "title": "Unpack the cover",
+            "detail": "Closed balls give the pointwise test.",
+            "math": "x\\in\\overline B(y,\\epsilon)\\iff d(x,y)\\le\\epsilon",
+            "fallback": "This relation alone permits external centers."
+          },
+          {
+            "title": "Take a finite minimizer",
+            "detail": "When the covering number is finite the library supplies an internal net of that size.",
+            "math": "|N|=\\mathcal N(F,\\epsilon)<\\infty",
+            "fallback": "The minimum is realized."
+          },
+          {
+            "title": "Handle infinite size",
+            "detail": "F covers itself. If no finite cover inside F exists, F must also be infinite.",
+            "math": "|F|=\\infty",
+            "fallback": "Every infinite size has the same extended natural value."
+          }
+        ],
+        "boundary": "The theorem uses extended natural cardinality. It gives the full finite minimum and a single infinite value for all other cases."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Volumetric bound in Lemma A.13",
+          "pages": "printed p. 193 / PDF p. 205",
+          "pdf_page": 205,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=205"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Admissible centers for inverse matrices",
+          "pages": "printed p. 194 / PDF p. 206",
+          "pdf_page": 206,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=206"
+        }
+      ]
+    },
+    {
+      "slug": "rl-volume-cover",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section A.6.1, Lemma A.13, the volume argument",
+        "pages": "printed p. 193 / PDF p. 205",
+        "pdf_page": 205,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=205"
+      },
+      "notation": [
+        {
+          "term": "C",
+          "meaning": "A finite set of centers in F."
+        },
+        {
+          "term": "m",
+          "meaning": "Real dimension of the ambient space."
+        },
+        {
+          "term": "r",
+          "meaning": "Half the desired radius ε."
+        },
+        {
+          "term": "v",
+          "meaning": "Positive finite volume of the unit ball."
+        }
+      ],
+      "algorithm": {
+        "title": "Use two radii for one set of centers",
+        "kind": "Packing and volume",
+        "steps": [
+          {
+            "title": "Separate the centers",
+            "detail": "Choose a maximal set in F whose distinct points satisfy strict separation.",
+            "math": "d(x,y)>\\epsilon",
+            "fallback": "A point outside all closed ε-balls could be added."
+          },
+          {
+            "title": "Halve the radius",
+            "detail": "Two small closed balls cannot meet by the triangle inequality.",
+            "math": "r=\\epsilon/2",
+            "fallback": "Strict separation rules out a shared boundary point."
+          },
+          {
+            "title": "Enclose the small balls",
+            "detail": "Each center has norm at most R.",
+            "math": "\\overline B(x,r)\\subseteq\\overline B(0,R+r)",
+            "fallback": "The containing radius grows by r."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.Covering.finite_packing",
+        "BanditRLProof.RL.Covering.finite_separated_net",
+        "BanditRLProof.RL.Covering.separated_volume",
+        "BanditRLProof.RL.Covering.volume_cover"
+      ],
+      "source_theorems": [
+        {
+          "label": "A finite upper bound on packing",
+          "pages": "printed 193 / PDF 205",
+          "pdf_page": 205,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=205",
+          "math": "P(F,\\epsilon)<\\infty",
+          "fallback": "A totally bounded metric subset has a finite packing number at every positive scale.",
+          "plain": "A totally bounded metric subset has a finite packing number at every positive scale.",
+          "relationship": "Use a finite external cover at half the separation scale.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let F be any subset of the closed radius R ball about zero in an m-dimensional real normed space. Take R nonnegative and ε positive. The Euclidean ball in A.13 is the case where F is the entire ball.",
+            "assumptions": "Total boundedness in a metric space.",
+            "parameters": "Any positive separation.",
+            "guarantee": "A totally bounded metric subset has a finite packing number at every positive scale.",
+            "evaluation": "Produce a finite internal net, certify that the minimum is finite, and bound the real value of its size with the same constant and exponent as the source."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Proof step",
+            "boundary": "The auxiliary cover is used only to prove finiteness."
+          }
+        },
+        {
+          "label": "A separated internal net",
+          "pages": "printed 193 / PDF 205",
+          "pdf_page": 205,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=205",
+          "math": "\\begin{gathered}C\\subseteq F,\\quad |C|<\\infty\\\\x\\ne y\\ \\Longrightarrow\\ d(x,y)>\\epsilon\\end{gathered}",
+          "fallback": "There is a finite internal ε-net with all distinct centers more than ε apart.",
+          "plain": "There is a finite internal ε-net with all distinct centers more than ε apart.",
+          "relationship": "A maximal separated set covers F, and its packing bound forces finiteness.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let F be any subset of the closed radius R ball about zero in an m-dimensional real normed space. Take R nonnegative and ε positive. The Euclidean ball in A.13 is the case where F is the entire ball.",
+            "assumptions": "Total boundedness in a metric space.",
+            "parameters": "Any positive radius and distinct centers x and y in C.",
+            "guarantee": "There is a finite internal ε-net with all distinct centers more than ε apart.",
+            "evaluation": "Produce a finite internal net, certify that the minimum is finite, and bound the real value of its size with the same constant and exponent as the source."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Proof step",
+            "boundary": "Strict separation allows closed half-radius balls."
+          }
+        },
+        {
+          "label": "Compare disjoint balls",
+          "pages": "printed 193 / PDF 205",
+          "pdf_page": 205,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=205",
+          "math": "|C|\\le(1+2R/\\epsilon)^m",
+          "fallback": "Any finite set of strictly ε-separated points in the radius R ball satisfies the volume bound.",
+          "plain": "Any finite set of strictly ε-separated points in the radius R ball satisfies the volume bound.",
+          "relationship": "Enclose all disjoint half-radius balls in the ball of radius R plus ε/2 and compare Haar volumes.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let F be any subset of the closed radius R ball about zero in an m-dimensional real normed space. Take R nonnegative and ε positive. The Euclidean ball in A.13 is the case where F is the entire ball.",
+            "assumptions": "A finite-dimensional real normed space and a finite separated set in the ball.",
+            "parameters": "Nonnegative R and positive ε.",
+            "guarantee": "Any finite set of strictly ε-separated points in the radius R ball satisfies the volume bound.",
+            "evaluation": "Produce a finite internal net, certify that the minimum is finite, and bound the real value of its size with the same constant and exponent as the source."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Proof step",
+            "boundary": "Unit volume cancels, so no normalization is needed."
+          }
+        },
+        {
+          "label": "Lemma A.13 · an internal cover by volume",
+          "pages": "printed 193 / PDF 205",
+          "pdf_page": 205,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=205",
+          "math": "\\mathcal N(F,\\epsilon)\\le (1+2R/\\epsilon)^m",
+          "fallback": "A finite internal net satisfies the volume bound, and the minimum is finite with the same upper bound.",
+          "plain": "A finite internal net satisfies the volume bound, and the minimum is finite with the same upper bound.",
+          "relationship": "Use total boundedness inherited from the compact ball and count the resulting separated net.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Let F be any subset of the closed radius R ball about zero in an m-dimensional real normed space. Take R nonnegative and ε positive. The Euclidean ball in A.13 is the case where F is the entire ball.",
+            "assumptions": "An arbitrary subset of a closed ball in an m-dimensional real normed space.",
+            "parameters": "Radius R at least zero and ε strictly positive.",
+            "guarantee": "A finite internal net satisfies the volume bound, and the minimum is finite with the same upper bound.",
+            "evaluation": "Produce a finite internal net, certify that the minimum is finite, and bound the real value of its size with the same constant and exponent as the source."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Generalized result",
+            "boundary": "The proof includes the Euclidean ball of A.13 and subsets such as the admissible inverse matrices in A.15."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Three centers on a line",
+        "intro": "Take F equal to the three numbers −2, 0 and 2. The ambient ball has radius two. Use ε equal to one.",
+        "steps": [
+          {
+            "title": "Find the net",
+            "detail": "Each member needs its own center.",
+            "math": "d(x,y)\\ge 2>1",
+            "fallback": "The maximal separated set has three members."
+          },
+          {
+            "title": "Count lengths",
+            "detail": "The small intervals have length one and fit inside an interval of length five.",
+            "math": "3\\cdot 1\\le 5",
+            "fallback": "Two units of the large interval are unused."
+          },
+          {
+            "title": "Compare with the general estimate",
+            "detail": "The dimension is one.",
+            "math": "(1+2\\cdot2/1)^1=5",
+            "fallback": "The upper bound need not equal the minimum."
+          }
+        ],
+        "takeaway": "The ambient ball can have gaps in the admissible class. Selecting centers in F from the start keeps them admissible.",
+        "boundary": "In dimension zero the bound is one. When F is empty the minimum is zero. The proof also works for ε larger than the diameter bound 2R."
+      },
+      "proof_bridge": {
+        "title": "Why the volume calculation is finite",
+        "summary": "Total boundedness gives a finite auxiliary cover. It is used only to prove that a separated set has finite size.",
+        "steps": [
+          {
+            "title": "Control packing",
+            "detail": "A half-radius ball contains at most one of the separated points.",
+            "math": "|C|\\le \\mathcal N_{\\rm ext}(F,r)",
+            "fallback": "The auxiliary cover may have centers outside F."
+          },
+          {
+            "title": "Add disjoint volumes",
+            "detail": "Use translation invariance and scaling of real Haar volume.",
+            "math": "|C|\\,r^m v\\le (R+r)^m v",
+            "fallback": "Only the finitely many balls need to be measurable."
+          },
+          {
+            "title": "Cancel positive factors",
+            "detail": "Divide by the common unit volume and by the positive radius power.",
+            "math": "|C|\\le (1+2R/\\epsilon)^m",
+            "fallback": "The minimum is bounded by this internal witness."
+          }
+        ],
+        "boundary": "Lemma A.13 states the Euclidean ball case for ε at most 2R. The proof here allows any subset, any finite-dimensional real norm and every positive ε. No measurability assumption on F is needed."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Definition A.12 and the internal condition",
+          "pages": "printed p. 193 / PDF p. 205",
+          "pdf_page": 205,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=205"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The three parameter sets in the proof of A.15",
+          "pages": "printed p. 194 / PDF p. 206",
+          "pdf_page": 206,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=206"
+        }
+      ]
+    },
+    {
+      "slug": "rl-uniform-gap",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section A.6.1, Lemma A.14, maximization and clipping",
+        "pages": "printed p. 193 / PDF p. 205",
+        "pdf_page": 205,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=205"
+      },
+      "notation": [
+        {
+          "term": "D",
+          "meaning": "Supremum of pointwise absolute differences."
+        },
+        {
+          "term": "G, H",
+          "meaning": "Statewise maxima of the two score families."
+        },
+        {
+          "term": "C",
+          "meaning": "Clipping to the interval from zero to M."
+        },
+        {
+          "term": "a",
+          "meaning": "An action that maximizes one family at the current state."
+        }
+      ],
+      "algorithm": {
+        "title": "Compare both scores at the same action",
+        "kind": "Uniform error",
+        "steps": [
+          {
+            "title": "Order the two maxima",
+            "detail": "Consider first the state where G is larger and choose its maximizing action.",
+            "math": "G(s)=g_a(s)\\ge H(s)",
+            "fallback": "The other case swaps the families."
+          },
+          {
+            "title": "Bound the smaller maximum",
+            "detail": "The second maximum is at least its own score for this action.",
+            "math": "G(s)-H(s)\\le g_a(s)-h_a(s)",
+            "fallback": "The two maximizers may differ."
+          },
+          {
+            "title": "Use a uniform envelope",
+            "detail": "Take absolute differences and then the suprema.",
+            "math": "D(G,H)\\le\\sup_a D(g_a,h_a)",
+            "fallback": "A single action need not work at every state."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.Covering.uniform_contractions"
+      ],
+      "source_theorems": [
+        {
+          "label": "Lemma A.14 · two uniform contractions",
+          "pages": "printed 193 / PDF 205",
+          "pdf_page": 205,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=205",
+          "math": "\\begin{gathered}D(G,H)\\le\\sup_a D(g_a,h_a)\\\\D(Cu,Cv)\\le D(u,v)\\end{gathered}",
+          "fallback": "Taking attained action maxima preserves the largest uniform action error bound. Clipping two functions to the same interval cannot increase their uniform gap.",
+          "plain": "Taking attained action maxima preserves the largest uniform action error bound. Clipping two functions to the same interval cannot increase their uniform gap.",
+          "relationship": "For the first claim compare at a maximizing action of the larger value. For the second apply the real min and max inequalities pointwise.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Use two real score families indexed by arbitrary actions and states. For maximization, assume each family attains its maximum separately at each state. Clipping acts on any two functions.",
+            "assumptions": "Arbitrary real functions. Pointwise attained maxima for the first claim.",
+            "parameters": "Any state and action types and a positive upper clipping level M.",
+            "guarantee": "Taking attained action maxima preserves the largest uniform action error bound. Clipping two functions to the same interval cannot increase their uniform gap.",
+            "evaluation": "Bound the uniform gap between the two maxima by the supremum of the actionwise uniform gaps. Prove the clipping inequality independently."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Source result",
+            "boundary": "Attainment is required only for maximization. Extended nonnegative suprema cover empty state spaces and unbounded errors."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "The best action changes",
+        "intro": "At one state let the first pair of action scores be 3 and 1. Let the second pair be 1 and 2. Clip to the interval from zero to two.",
+        "steps": [
+          {
+            "title": "Compare actions",
+            "detail": "The two absolute action errors are two and one.",
+            "math": "\\max\\{|3-1|,|1-2|\\}=2",
+            "fallback": "Two bounds both errors."
+          },
+          {
+            "title": "Compare maxima",
+            "detail": "The first family chooses action one and the other chooses action two.",
+            "math": "|3-2|=1",
+            "fallback": "Changing actions leaves a smaller gap."
+          },
+          {
+            "title": "Clip the values",
+            "detail": "Both clipped values equal two.",
+            "math": "|C(3)-C(2)|=0",
+            "fallback": "Clipping removes the remaining gap."
+          }
+        ],
+        "takeaway": "The optimal values can be close even when the selected actions differ.",
+        "boundary": "With infinitely many actions each maximum must still be attained. The proof never needs an action maximizing the difference."
+      },
+      "proof_bridge": {
+        "title": "Keep the two contractions separate",
+        "summary": "The extended nonnegative reals include infinite suprema and assign zero to the supremum over the empty state set.",
+        "steps": [
+          {
+            "title": "Build the uniform gap",
+            "detail": "Take the supremum after embedding the absolute differences.",
+            "math": "D(u,v)=\\sup_s|u(s)-v(s)|",
+            "fallback": "The gap may be infinite."
+          },
+          {
+            "title": "Use one maximizer",
+            "detail": "Bound the statewise difference and then take the supremum over states.",
+            "math": "|G(s)-H(s)|\\le\\sup_aD(g_a,h_a)",
+            "fallback": "The winning action can vary with s."
+          },
+          {
+            "title": "Clip twice",
+            "detail": "A maximum with zero and a minimum with M each preserve the bound.",
+            "math": "D(Cu,Cv)\\le D(u,v)",
+            "fallback": "This step has no action hypothesis."
+          }
+        ],
+        "boundary": "The stated maximum requires attainment, with no finiteness assumption on the action set. Using its maximizing action avoids assuming the difference of the scores has a maximum."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Supremum norm and internal nets",
+          "pages": "printed p. 193 / PDF p. 205",
+          "pdf_page": 205,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=205"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Pairwise score comparison in the proof of A.15",
+          "pages": "printed p. 194 / PDF p. 206",
+          "pdf_page": 206,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=206"
+        }
+      ]
+    },
+    {
+      "slug": "rl-product-cover",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section A.6.1, the product construction in the proof of Lemma A.15",
+        "pages": "printed p. 194 / PDF p. 206",
+        "pdf_page": 206,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=206"
+      },
+      "notation": [
+        {
+          "term": "a, b, c",
+          "meaning": "Three input radii."
+        },
+        {
+          "term": "ε",
+          "meaning": "Target radius in the output metric."
+        },
+        {
+          "term": "U, W, Z",
+          "meaning": "Internal nets for F, G and H."
+        },
+        {
+          "term": "V",
+          "meaning": "Image of all admissible triples under T."
+        }
+      ],
+      "algorithm": {
+        "title": "Map the parameter grid",
+        "kind": "Product covers",
+        "steps": [
+          {
+            "title": "Choose three nets",
+            "detail": "Take minimum sizes separately within the three sets.",
+            "math": "U\\subseteq F,\\ W\\subseteq G,\\ Z\\subseteq H",
+            "fallback": "The product contains only admissible triples."
+          },
+          {
+            "title": "Map their product",
+            "detail": "The image of the grid is contained in the full class.",
+            "math": "T(U\\times W\\times Z)\\subseteq V",
+            "fallback": "Every center is an allowed output."
+          },
+          {
+            "title": "Count with repetitions",
+            "detail": "Discarding repeated outputs can only decrease size.",
+            "math": "|T(U\\times W\\times Z)|\\le |U||W||Z|",
+            "fallback": "No injectivity is needed."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.Covering.product_cover"
+      ],
+      "source_theorems": [
+        {
+          "label": "The product step in the proof of A.15",
+          "pages": "printed 194 / PDF 206",
+          "pdf_page": 206,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=206",
+          "math": "\\begin{gathered}\\mathcal N(V,\\epsilon)\\le \\mathcal N(F,a)\\\\{}\\cdot\\mathcal N(G,b)\\mathcal N(H,c)\\end{gathered}",
+          "fallback": "The image class has internal covering number at most the product of the three internal covering numbers at the chosen scales.",
+          "plain": "The image class has internal covering number at most the product of the three internal covering numbers at the chosen scales.",
+          "relationship": "Choose minimizing internal nets, map their Cartesian product and count its image.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take three arbitrary subsets F, G and H of metric spaces, with a map T from triples into a fourth metric space. Let V be the image of the admissible triples.",
+            "assumptions": "For admissible triples the three input bounds together imply the output bound.",
+            "parameters": "Four metric spaces, a map and four nonnegative radii.",
+            "guarantee": "The image class has internal covering number at most the product of the three internal covering numbers at the chosen scales.",
+            "evaluation": "Use the stated joint distance implication to bound the internal covering number of V by the product of the three internal covering numbers."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Proof step",
+            "boundary": "This is a conditional product lemma. It supplies no concrete distance estimate for the optimistic value map."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Eight triples and four sums",
+        "intro": "Use the set containing zero and one for each parameter. Map a triple to its sum. Use radius zero everywhere.",
+        "steps": [
+          {
+            "title": "Count the grid",
+            "detail": "Each coordinate needs both points.",
+            "math": "2\\cdot2\\cdot2=8",
+            "fallback": "Each triple appears once."
+          },
+          {
+            "title": "Find the image",
+            "detail": "Multiple triples can have the same sum.",
+            "math": "V=\\{0,1,2,3\\}",
+            "fallback": "Four outputs remain."
+          },
+          {
+            "title": "Check the bound",
+            "detail": "At radius zero each distinct output needs a center.",
+            "math": "\\mathcal N(V,0)=4\\le 8",
+            "fallback": "The inequality can be strict."
+          }
+        ],
+        "takeaway": "A product counts all input choices even if the model forgets some of them.",
+        "boundary": "If a factor is empty the output class is empty. The extended natural product has zero size in that case even if another factor is infinite."
+      },
+      "proof_bridge": {
+        "title": "From an arbitrary output to a nearby grid value",
+        "summary": "The distance condition is imposed only on pairs of admissible triples.",
+        "steps": [
+          {
+            "title": "Choose a preimage",
+            "detail": "Represent the target by a triple in the three original sets.",
+            "math": "v=T(x,y,z)",
+            "fallback": "Image membership gives the triple."
+          },
+          {
+            "title": "Approximate each coordinate",
+            "detail": "Use the internal nets independently.",
+            "math": "\\begin{gathered}d(x,u)\\le a,\\quad d(y,w)\\le b\\\\d(z,t)\\le c\\end{gathered}",
+            "fallback": "The replacements are also admissible."
+          },
+          {
+            "title": "Apply the distance condition",
+            "detail": "Combining the three bounds yields a nearby grid output.",
+            "math": "d(v,T(u,w,t))\\le\\epsilon",
+            "fallback": "Its distance is controlled by hypothesis."
+          }
+        ],
+        "boundary": "Only the abstract product step is proved here. The distances on optimistic values and the concrete estimates for weights, coefficients and inverse matrices in A.15 are still needed."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Definition A.12 and the two contraction estimates",
+          "pages": "printed p. 193 / PDF p. 205",
+          "pdf_page": 205,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=205"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The optimistic class and the three logarithmic terms",
+          "pages": "printed p. 193 / PDF p. 205",
+          "pdf_page": 205,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=205"
+        }
+      ]
     }
   ]
 }
