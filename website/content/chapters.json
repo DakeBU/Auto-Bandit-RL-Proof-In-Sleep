@@ -5389,7 +5389,7 @@
       "short_title": "Product covers",
       "summary": "Approximate each parameter in its own metric. If the three distance budgets together guarantee the desired output error, mapping the grid of net points through the model gives an internal output net. Different triples may give identical outputs.",
       "audience": "Readers studying the final product step in the covering argument for optimistic values.",
-      "completion_definition": "Prove the abstract product inequality used in the proof of A.15. The concrete optimistic value function estimates remain separate.",
+      "completion_definition": "Prove the abstract product inequality used in the proof of A.15. The optimistic value cover applies this estimate to admissible parameters.",
       "learning_goals": [
         "Keep each parameter center admissible.",
         "Transfer the three scale conditions through the map.",
@@ -5400,7 +5400,91 @@
       ],
       "completion_blockers": [],
       "open_gaps": [
-        "Lemma A.15 still requires the three radii, the inverse matrix estimates, the symmetric dimension and the logarithmic comparison."
+        "For the concrete statement and the three radii, follow the optimistic value cover in the same appendix."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-symmetric-dimension",
+      "title": "Count the independent entries of a symmetric matrix",
+      "short_title": "Symmetric dimension",
+      "summary": "The two entries across a diagonal carry the same number. Indexing coordinates by unordered pairs with repetition counts the diagonal once and every reflected pair once. This dimension is the exponent in the inverse matrix cover.",
+      "audience": "Readers studying where the last dimension factor in the optimistic covering bound comes from.",
+      "completion_definition": "Exhibit a linear equivalence with functions on unordered pairs and derive the exact dimension d(d+1)/2.",
+      "learning_goals": [
+        "Account for every diagonal entry.",
+        "Identify the two orders of an off-diagonal index pair.",
+        "Distinguish the dimension calculation from the metric calculation."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/SymmetricDimension.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "Reading off independent entries alone does not preserve the Frobenius norm. The volume argument uses the norm inherited from the full matrix space."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-inverse-geometry",
+      "title": "Bound the inverse in one direction and in every column",
+      "short_title": "Inverse geometry",
+      "summary": "A positive lower bound on a matrix limits how far its inverse can stretch a vector. Applying this fact to a feature controls a bonus. Applying it to every coordinate vector and summing squares locates the entire inverse in a Frobenius ball.",
+      "audience": "Readers studying why the inverse matrix radius has a square root of the dimension.",
+      "completion_definition": "Derive the inverse Frobenius bound √d/λ and the quadratic interval from zero to 1/λ directly from the matrix constraint.",
+      "learning_goals": [
+        "Solve for the image of a feature under the inverse.",
+        "Bound a single column by testing a coordinate vector.",
+        "Add squared column lengths before taking the square root."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/InverseGeometry.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "A zero lower bound gives no such uniform control. The matrix assumption here requires a strictly positive λ."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-score-perturbation",
+      "title": "Separate three sources of score error",
+      "short_title": "Score perturbation",
+      "summary": "Changing a weight or a bonus coefficient has a linear effect on a score. Changing the inverse matrix enters through a square root. Separate those changes at a single feature before comparing maximal values.",
+      "audience": "Readers studying why the matrix grid in A.15 uses the square of the target accuracy.",
+      "completion_definition": "Bound the score difference by the Euclidean weight change, the coefficient change divided by √λ and B times the square root of the inverse Frobenius distance.",
+      "learning_goals": [
+        "Cancel a common offset at a fixed state and action.",
+        "Use a square-root estimate that remains valid at zero.",
+        "Match each perturbation with its own metric."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/ScorePerturbation.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "A varying offset can add another source of error. This comparison uses a single offset for both parameter triples."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-optimistic-cover",
+      "title": "Cover the class of optimistic values",
+      "short_title": "Optimistic values",
+      "summary": "Cover the weight, coefficient and inverse matrix separately. Each can spend one third of the target error. Mapping their product through the model gives an internal cover of the clipped values. Taking logarithms turns the three grid sizes into three additive terms.",
+      "audience": "Readers studying how uniform approximation of an optimistic value class reduces to finite-dimensional geometry.",
+      "completion_definition": "Prove A.15 with all three logarithmic terms and the offset extension, explicitly requiring the maxima in the definition to be attained.",
+      "learning_goals": [
+        "Choose all three grids with admissible centers.",
+        "Identify the image of the parameter map with the specified value class.",
+        "Verify finiteness and positivity before taking the logarithm."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/OptimisticCover.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "A formulation with unattained suprema would require a separate maximum argument. A.16 also needs a probabilistic estimate uniform over time."
       ],
       "status": "compiled"
     }

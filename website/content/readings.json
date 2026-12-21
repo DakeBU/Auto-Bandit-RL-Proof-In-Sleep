@@ -54118,7 +54118,7 @@
             "fallback": "Its distance is controlled by hypothesis."
           }
         ],
-        "boundary": "Only the abstract product step is proved here. The distances on optimistic values and the concrete estimates for weights, coefficients and inverse matrices in A.15 are still needed."
+        "boundary": "This page gives the abstract product step. The optimistic value cover applies it with the weight, coefficient and inverse matrix estimates of A.15."
       },
       "companions": [
         {
@@ -54133,6 +54133,858 @@
           "title": "Reinforcement Learning: Theory and Algorithms",
           "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
           "sections": "The optimistic class and the three logarithmic terms",
+          "pages": "printed p. 193 / PDF p. 205",
+          "pdf_page": 205,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=205"
+        }
+      ]
+    },
+    {
+      "slug": "rl-symmetric-dimension",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section A.6.1, symmetric matrices in the proof of Lemma A.15",
+        "pages": "printed p. 194 / PDF p. 206",
+        "pdf_page": 206,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=206"
+      },
+      "notation": [
+        {
+          "term": "d",
+          "meaning": "Number of rows and columns."
+        },
+        {
+          "term": "M",
+          "meaning": "Subspace of real self-adjoint matrices."
+        },
+        {
+          "term": "P",
+          "meaning": "Unordered index pairs, with repetition allowed."
+        },
+        {
+          "term": "m",
+          "meaning": "Real dimension of M."
+        }
+      ],
+      "algorithm": {
+        "title": "Build a symmetric matrix from independent data",
+        "kind": "Symmetric dimension",
+        "steps": [
+          {
+            "title": "Index the free values",
+            "detail": "Assign one real number to each unordered pair.",
+            "math": "f:P\\to\\mathbb R",
+            "fallback": "Pairs may repeat the same index."
+          },
+          {
+            "title": "Fill both positions",
+            "detail": "Read the value at the unordered pair for row i and column j.",
+            "math": "A_{ij}=f(\\{i,j\\})=A_{ji}",
+            "fallback": "Interchanging indices preserves the entry."
+          },
+          {
+            "title": "Read the values back",
+            "detail": "A symmetric matrix gives a well-defined value in either order.",
+            "math": "f(\\{i,j\\})=A_{ij}",
+            "fallback": "Both constructions preserve linear combinations."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.Covering.symmetric_dimension"
+      ],
+      "source_theorems": [
+        {
+          "label": "Dimension of real self-adjoint matrices",
+          "pages": "printed 194 / PDF 206",
+          "pdf_page": 206,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=206",
+          "math": "\\dim_{\\mathbb R} M=d(d+1)/2",
+          "fallback": "The real self-adjoint d by d matrices have dimension d(d+1)/2.",
+          "plain": "The real self-adjoint d by d matrices have dimension d(d+1)/2.",
+          "relationship": "Use symmetry to pass between matrices and arbitrary real functions on unordered pairs with repetitions.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Work over the reals with d rows and d columns. The self-adjoint subspace consists exactly of symmetric matrices, including the unique empty matrix at d equal to zero.",
+            "assumptions": "A real matrix with equal row and column index types.",
+            "parameters": "Any natural dimension d.",
+            "guarantee": "The real self-adjoint d by d matrices have dimension d(d+1)/2.",
+            "evaluation": "Compute the dimension of this linear subspace before applying the internal volume estimate."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Proof step",
+            "boundary": "Real conjugation acts trivially. The count includes dimension zero."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Six coordinates in a three by three matrix",
+        "intro": "Start with the nine ordered positions. Group them by reflection across the diagonal.",
+        "steps": [
+          {
+            "title": "List the diagonal",
+            "detail": "Each repeated pair gives its own value.",
+            "math": "(1,1),\\ (2,2),\\ (3,3)",
+            "fallback": "Three diagonal values remain."
+          },
+          {
+            "title": "List the pairs above it",
+            "detail": "Each entry determines its reflected partner.",
+            "math": "(1,2),\\ (1,3),\\ (2,3)",
+            "fallback": "Three further values remain."
+          },
+          {
+            "title": "Count the coordinates",
+            "detail": "Add the two groups.",
+            "math": "3+3=3(3+1)/2=6",
+            "fallback": "Six entries determine the matrix."
+          }
+        ],
+        "takeaway": "The space of possible symmetric directions has dimension six even though a matrix has nine positions.",
+        "boundary": "At dimension zero there is one empty matrix and no free real coordinate."
+      },
+      "proof_bridge": {
+        "title": "From the coordinate count to the exponent",
+        "summary": "The inverse matrices form a constrained subset. They need only lie in this linear space.",
+        "steps": [
+          {
+            "title": "Use unordered pairs",
+            "detail": "Allow repeated indices to keep the diagonal.",
+            "math": "|P|=\\binom{d+1}{2}",
+            "fallback": "There are d plus one choose two pairs."
+          },
+          {
+            "title": "Use the linear equivalence",
+            "detail": "Taking dimension commutes with this change of coordinates.",
+            "math": "M\\simeq\\mathbb R^P",
+            "fallback": "The bijection need not be an isometry."
+          },
+          {
+            "title": "Apply the count",
+            "detail": "This is the ambient dimension in the volume argument.",
+            "math": "m=d(d+1)/2",
+            "fallback": "The metric remains Frobenius."
+          }
+        ],
+        "boundary": "The parameter set need not be a subspace. Only the surrounding symmetric matrices are treated as a vector space."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The optimistic value class",
+          "pages": "printed p. 193 / PDF p. 205",
+          "pdf_page": 205,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=205"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The volume bound in A.13",
+          "pages": "printed p. 193 / PDF p. 205",
+          "pdf_page": 205,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=205"
+        }
+      ]
+    },
+    {
+      "slug": "rl-inverse-geometry",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section A.6.1, inverse matrix estimates in the proof of A.15",
+        "pages": "printed p. 194 / PDF p. 206",
+        "pdf_page": 206,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=206"
+      },
+      "notation": [
+        {
+          "term": "V",
+          "meaning": "A symmetric matrix bounded below by λ times the identity."
+        },
+        {
+          "term": "z",
+          "meaning": "The solution of Vz = x."
+        },
+        {
+          "term": "λ",
+          "meaning": "Positive lower bound for all unit directions."
+        },
+        {
+          "term": "eⱼ",
+          "meaning": "The jth coordinate vector."
+        }
+      ],
+      "algorithm": {
+        "title": "Use the equation for the inverse",
+        "kind": "Inverse geometry",
+        "steps": [
+          {
+            "title": "Solve for z",
+            "detail": "Positive definiteness makes the inverse genuine.",
+            "math": "z=V^{-1}x,\\quad Vz=x",
+            "fallback": "The regularization bound gives invertibility."
+          },
+          {
+            "title": "Use the lower bound",
+            "detail": "Evaluate the quadratic form on z.",
+            "math": "\\lambda\\|z\\|_2^2\\le z^\\top x",
+            "fallback": "The right side uses the inverse equation."
+          },
+          {
+            "title": "Apply Cauchy–Schwarz",
+            "detail": "If z is nonzero, divide by its length. Zero needs no division.",
+            "math": "\\|z\\|_2\\le\\|x\\|_2/\\lambda",
+            "fallback": "This estimate works for every vector."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.Covering.dot_bound",
+        "BanditRLProof.RL.Covering.inverse_action",
+        "BanditRLProof.RL.Covering.frobenius_columns",
+        "BanditRLProof.RL.Covering.inverse_geometry"
+      ],
+      "source_theorems": [
+        {
+          "label": "Cauchy–Schwarz in coordinates",
+          "pages": "printed 194 / PDF 206",
+          "pdf_page": 206,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=206",
+          "math": "|x^\\top y|\\le\\|x\\|_2\\|y\\|_2",
+          "fallback": "The absolute coordinate dot product is bounded by the product of Euclidean norms.",
+          "plain": "The absolute coordinate dot product is bounded by the product of Euclidean norms.",
+          "relationship": "Read the coordinate dot product as the real inner product.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use real square matrices V of size d with V minus λ times the identity positive semidefinite, where λ is strictly positive. Features have Euclidean norm at most one.",
+            "assumptions": "Real vectors in the same finite coordinate space.",
+            "parameters": "Any d and two vectors.",
+            "guarantee": "The absolute coordinate dot product is bounded by the product of Euclidean norms.",
+            "evaluation": "Prove symmetry of the inverse, a radius bound for all its entries together and upper and lower bounds on its quadratic form."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Proof step",
+            "boundary": "The vector lengths use EuclideanSpace throughout."
+          }
+        },
+        {
+          "label": "Control each inverse image",
+          "pages": "printed 194 / PDF 206",
+          "pdf_page": 206,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=206",
+          "math": "\\|V^{-1}x\\|_2\\le\\|x\\|_2/\\lambda",
+          "fallback": "The inverse stretches any vector by at most the reciprocal of the positive lower bound.",
+          "plain": "The inverse stretches any vector by at most the reciprocal of the positive lower bound.",
+          "relationship": "Use the lower quadratic bound and the equation for the inverse image.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use real square matrices V of size d with V minus λ times the identity positive semidefinite, where λ is strictly positive. Features have Euclidean norm at most one.",
+            "assumptions": "The difference V − λI is positive semidefinite and λ is positive.",
+            "parameters": "Any vector x.",
+            "guarantee": "The inverse stretches any vector by at most the reciprocal of the positive lower bound.",
+            "evaluation": "Prove symmetry of the inverse, a radius bound for all its entries together and upper and lower bounds on its quadratic form."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Proof step",
+            "boundary": "The case of a zero image is handled before division."
+          }
+        },
+        {
+          "label": "Sum the column lengths",
+          "pages": "printed 194 / PDF 206",
+          "pdf_page": 206,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=206",
+          "math": "\\|A\\|_F^2=\\sum_j\\|Ae_j\\|_2^2",
+          "fallback": "The squared Frobenius norm is the sum of squared Euclidean column lengths.",
+          "plain": "The squared Frobenius norm is the sum of squared Euclidean column lengths.",
+          "relationship": "Expand the norm and interchange the two finite sums.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use real square matrices V of size d with V minus λ times the identity positive semidefinite, where λ is strictly positive. Features have Euclidean norm at most one.",
+            "assumptions": "A real square matrix with the Frobenius norm.",
+            "parameters": "Any dimension d.",
+            "guarantee": "The squared Frobenius norm is the sum of squared Euclidean column lengths.",
+            "evaluation": "Prove symmetry of the inverse, a radius bound for all its entries together and upper and lower bounds on its quadratic form."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Proof step",
+            "boundary": "This identity holds for all real square matrices."
+          }
+        },
+        {
+          "label": "The admissible inverse ball",
+          "pages": "printed 194 / PDF 206",
+          "pdf_page": 206,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=206",
+          "math": "\\begin{gathered}\\|V^{-1}\\|_F\\le\\sqrt d/\\lambda\\\\0\\le x^\\top V^{-1}x\\le1/\\lambda\\end{gathered}",
+          "fallback": "The inverse is real self-adjoint and lies in the radius √d/λ ball. Its quadratic form on a unit-ball feature lies between zero and 1/λ.",
+          "plain": "The inverse is real self-adjoint and lies in the radius √d/λ ball. Its quadratic form on a unit-ball feature lies between zero and 1/λ.",
+          "relationship": "Test each coordinate vector, add the resulting squared bounds, and use Cauchy–Schwarz for the individual feature.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use real square matrices V of size d with V minus λ times the identity positive semidefinite, where λ is strictly positive. Features have Euclidean norm at most one.",
+            "assumptions": "V − λI positive semidefinite and λ positive.",
+            "parameters": "Any dimension and any feature of norm at most one.",
+            "guarantee": "The inverse is real self-adjoint and lies in the radius √d/λ ball. Its quadratic form on a unit-ball feature lies between zero and 1/λ.",
+            "evaluation": "Prove symmetry of the inverse, a radius bound for all its entries together and upper and lower bounds on its quadratic form."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Proof step",
+            "boundary": "Both claims follow from the lower bound on V. No eigenvalue estimate is assumed."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "The lower bound is attained",
+        "intro": "Use four coordinates and a matrix equal to twice the identity. The lower bound is two in every direction.",
+        "steps": [
+          {
+            "title": "Invert each coordinate",
+            "detail": "Every unit vector now has length one half.",
+            "math": "V^{-1}=I/2",
+            "fallback": "All four columns have the same length."
+          },
+          {
+            "title": "Compute the radius",
+            "detail": "Sum the squared column lengths.",
+            "math": "\\|V^{-1}\\|_F^2=4(1/2)^2=1",
+            "fallback": "The Frobenius norm equals one."
+          },
+          {
+            "title": "Check a single feature",
+            "detail": "The first coordinate gives the largest allowed quadratic form.",
+            "math": "e_1^\\top V^{-1}e_1=1/2",
+            "fallback": "The two bounds are sharp together."
+          }
+        ],
+        "takeaway": "The factor √d pays for all columns. A single unit feature only pays 1/λ in the quadratic form.",
+        "boundary": "In zero dimensions the sum of column squares is empty and the inverse has Frobenius norm zero."
+      },
+      "proof_bridge": {
+        "title": "Two uses of the same stretch estimate",
+        "summary": "The quadratic form and the matrix norm control different parts of the covering proof.",
+        "steps": [
+          {
+            "title": "Test the input feature",
+            "detail": "Pair x with its image using Cauchy–Schwarz.",
+            "math": "0\\le x^\\top V^{-1}x\\le 1/\\lambda",
+            "fallback": "Positive definiteness gives the lower bound."
+          },
+          {
+            "title": "Test each column",
+            "detail": "The inverse applied to a coordinate vector is a column.",
+            "math": "\\|V^{-1}e_j\\|_2^2\\le 1/\\lambda^2",
+            "fallback": "Each coordinate vector is a unit vector."
+          },
+          {
+            "title": "Add the columns",
+            "detail": "The sum of these squares equals the squared Frobenius norm.",
+            "math": "\\|V^{-1}\\|_F\\le\\sqrt d/\\lambda",
+            "fallback": "The inverse is also self-adjoint."
+          }
+        ],
+        "boundary": "The ball contains every admissible inverse. A subsequent internal net keeps its centers in the admissible subset."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Parameter constraints in Lemma A.15",
+          "pages": "printed p. 193 / PDF p. 205",
+          "pdf_page": 205,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=205"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Covering a ball by volume",
+          "pages": "printed p. 193 / PDF p. 205",
+          "pdf_page": 205,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=205"
+        }
+      ]
+    },
+    {
+      "slug": "rl-score-perturbation",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section A.6.1, the score comparison and fixed offset on p. 194",
+        "pages": "printed p. 194 / PDF p. 206",
+        "pdf_page": 206,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=206"
+      },
+      "notation": [
+        {
+          "term": "D",
+          "meaning": "First inverse matrix minus the second."
+        },
+        {
+          "term": "q, q′",
+          "meaning": "The two nonnegative quadratic forms on the same feature."
+        },
+        {
+          "term": "Δw, Δβ",
+          "meaning": "Differences of weights and bonus coefficients."
+        },
+        {
+          "term": "Δg",
+          "meaning": "First offset score minus the second."
+        }
+      ],
+      "algorithm": {
+        "title": "Change one parameter at a time",
+        "kind": "Score perturbation",
+        "steps": [
+          {
+            "title": "Cancel the offset",
+            "detail": "Compare scores at a fixed state and action.",
+            "math": "(u+g)-(u+g')=g-g'",
+            "fallback": "The offset is identical for both triples."
+          },
+          {
+            "title": "Separate the bonus",
+            "detail": "Change the coefficient first and then the quadratic form.",
+            "math": "\\begin{gathered}\\beta\\sqrt q-\\beta'\\sqrt{q'}\\\\=\\Delta\\beta\\sqrt q+\\beta'(\\sqrt q-\\sqrt{q'})\\end{gathered}",
+            "fallback": "The coefficient on the second term is at most B."
+          },
+          {
+            "title": "Estimate the two forms",
+            "detail": "Apply the square-root inequality and the matrix estimate.",
+            "math": "|\\sqrt q-\\sqrt{q'}|\\le\\sqrt{\\|D\\|_F}",
+            "fallback": "No division by the square root of a feature value is needed."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.Covering.frobenius_quadratic",
+        "BanditRLProof.RL.Covering.root_gap",
+        "BanditRLProof.RL.Covering.score_perturbation"
+      ],
+      "source_theorems": [
+        {
+          "label": "A matrix tested along one feature",
+          "pages": "printed 194 / PDF 206",
+          "pdf_page": 206,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=206",
+          "math": "|x^\\top D x|\\le\\|D\\|_F",
+          "fallback": "The absolute quadratic form along a unit-ball vector is at most the Frobenius norm.",
+          "plain": "The absolute quadratic form along a unit-ball vector is at most the Frobenius norm.",
+          "relationship": "Apply Cauchy–Schwarz after writing matrix-vector multiplication as multiplication by a single column.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Compare two OFUL scores at the same unit-ball feature x. Both design matrices dominate λI with λ positive. Both coefficients lie in the interval from zero to B. An arbitrary common real offset is added to each score.",
+            "assumptions": "A real square matrix and a feature of norm at most one.",
+            "parameters": "Any dimension d.",
+            "guarantee": "The absolute quadratic form along a unit-ball vector is at most the Frobenius norm.",
+            "evaluation": "Control the quadratic difference by the Frobenius distance and then bound the absolute change of the score by three separate parameter errors."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Proof step",
+            "boundary": "The matrix can be indefinite and need not be symmetric."
+          }
+        },
+        {
+          "label": "Square roots at zero and beyond",
+          "pages": "printed 194 / PDF 206",
+          "pdf_page": 206,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=206",
+          "math": "|\\sqrt q-\\sqrt{q'}|\\le\\sqrt{|q-q'|}",
+          "fallback": "The absolute difference between two square roots is at most the square root of the absolute difference.",
+          "plain": "The absolute difference between two square roots is at most the square root of the absolute difference.",
+          "relationship": "Order the arguments and compare squares.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Compare two OFUL scores at the same unit-ball feature x. Both design matrices dominate λI with λ positive. Both coefficients lie in the interval from zero to B. An arbitrary common real offset is added to each score.",
+            "assumptions": "Two nonnegative real numbers.",
+            "parameters": "The values may coincide or vanish.",
+            "guarantee": "The absolute difference between two square roots is at most the square root of the absolute difference.",
+            "evaluation": "Control the quadratic difference by the Frobenius distance and then bound the absolute change of the score by three separate parameter errors."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Proof step",
+            "boundary": "No positive lower bound is needed."
+          }
+        },
+        {
+          "label": "Perturbing an optimistic score",
+          "pages": "printed 194 / PDF 206",
+          "pdf_page": 206,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=206",
+          "math": "\\begin{gathered}|\\Delta g|\\le\\|\\Delta w\\|_2\\\\{}+|\\Delta\\beta|/\\sqrt\\lambda+B\\sqrt{\\|D\\|_F}\\end{gathered}",
+          "fallback": "The offset score difference is bounded by the sum of the weight change, scaled coefficient change and the square root term for the inverse matrix.",
+          "plain": "The offset score difference is bounded by the sum of the weight change, scaled coefficient change and the square root term for the inverse matrix.",
+          "relationship": "Insert the second coefficient at the first width, then use the two inverse estimates and the root inequality.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Compare two OFUL scores at the same unit-ball feature x. Both design matrices dominate λI with λ positive. Both coefficients lie in the interval from zero to B. An arbitrary common real offset is added to each score.",
+            "assumptions": "Both matrices dominate λI, λ is positive, both coefficients are between zero and B, and the feature norm is at most one.",
+            "parameters": "Any two weights and any common real offset.",
+            "guarantee": "The offset score difference is bounded by the sum of the weight change, scaled coefficient change and the square root term for the inverse matrix.",
+            "evaluation": "Control the quadratic difference by the Frobenius distance and then bound the absolute change of the score by three separate parameter errors."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Proof step",
+            "boundary": "A common offset cancels. There is no bound on the weights in this pointwise step."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A square root changes the scale",
+        "intro": "Use one feature equal to one, zero weights, and two bonus coefficients both equal to two. Take inverse matrices with entries 1/4 and 1/16. Both original matrices dominate the identity.",
+        "steps": [
+          {
+            "title": "Compare the widths",
+            "detail": "Take square roots of the two forms.",
+            "math": "1/2-1/4=1/4",
+            "fallback": "The bonus width changes by one quarter."
+          },
+          {
+            "title": "Multiply by the coefficient",
+            "detail": "The change in score is independent of the shared offset.",
+            "math": "2\\cdot(1/4)=1/2",
+            "fallback": "Only the matrix term contributes."
+          },
+          {
+            "title": "Check the bound",
+            "detail": "The inverse distance is three sixteenths.",
+            "math": "1/2\\le 2\\sqrt{3/16}",
+            "fallback": "The bound remains valid near a zero width."
+          }
+        ],
+        "takeaway": "To make the last error at most ε/3, set the inverse distance budget to the square of ε/(3B).",
+        "boundary": "The pointwise result also holds when B is zero. In that case the score reduces to a linear value. The grid calculation uses positive B."
+      },
+      "proof_bridge": {
+        "title": "Keep the estimate valid at the origin",
+        "summary": "A derivative bound for the square root would deteriorate near zero. The difference inequality works all the way to zero.",
+        "steps": [
+          {
+            "title": "Compare one quadratic form",
+            "detail": "View a vector as a single column and use the Frobenius product inequality.",
+            "math": "|x^\\top D x|\\le\\|D\\|_F",
+            "fallback": "Both appearances of the feature cost at most one."
+          },
+          {
+            "title": "Take the square root",
+            "detail": "Order the two forms and square the difference of their roots.",
+            "math": "(\\sqrt q-\\sqrt{q'})^2\\le |q-q'|",
+            "fallback": "Both forms are nonnegative."
+          },
+          {
+            "title": "Add the three errors",
+            "detail": "Write E for the sum of the first two terms.",
+            "math": "\\begin{gathered}E=\\|\\Delta w\\|_2+|\\Delta\\beta|/\\sqrt\\lambda\\\\|\\Delta g|\\le E+B\\sqrt{\\|D\\|_F}\\end{gathered}",
+            "fallback": "The estimate holds before any maximization."
+          }
+        ],
+        "boundary": "The weights may be arbitrary for this pointwise inequality. Their radius enters later when counting a finite net. No probability statement is used."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Optimistic values in Lemma A.15",
+          "pages": "printed p. 193 / PDF p. 205",
+          "pdf_page": 205,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=205"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Maximum and clipping in A.14",
+          "pages": "printed p. 193 / PDF p. 205",
+          "pdf_page": 205,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=205"
+        }
+      ]
+    },
+    {
+      "slug": "rl-optimistic-cover",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section A.6.1, Lemma A.15 and the fixed-offset remark",
+        "pages": "printed p. 193 / PDF p. 205",
+        "pdf_page": 205,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=205"
+      },
+      "notation": [
+        {
+          "term": "N",
+          "meaning": "Internal covering number of the value class at radius ε."
+        },
+        {
+          "term": "m",
+          "meaning": "Dimension d(d+1)/2 of the real symmetric matrices."
+        },
+        {
+          "term": "V",
+          "meaning": "Matrix constrained by V ≥ λI in the positive semidefinite order."
+        },
+        {
+          "term": "a, b, c",
+          "meaning": "Radii for the weight, coefficient and inverse matrix respectively."
+        }
+      ],
+      "algorithm": {
+        "title": "Allocate the uniform error",
+        "kind": "Optimistic values",
+        "steps": [
+          {
+            "title": "Approximate the weight",
+            "detail": "The feature norm is at most one, so a weight difference costs at most its own length.",
+            "math": "a=\\epsilon/3",
+            "fallback": "Use a net of the closed ball of radius L."
+          },
+          {
+            "title": "Approximate the coefficient",
+            "detail": "The width at each feature is at most the reciprocal square root of λ.",
+            "math": "b=\\sqrt\\lambda\\,\\epsilon/3",
+            "fallback": "Use a net inside the interval from zero to B."
+          },
+          {
+            "title": "Approximate the inverse",
+            "detail": "The score error scales as B times the square root of the Frobenius distance.",
+            "math": "c=(\\epsilon/(3B))^2",
+            "fallback": "Choose the centers among the admissible inverses."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.Covering.log_product_estimate",
+        "BanditRLProof.RL.Covering.max_clip_dist",
+        "BanditRLProof.RL.Covering.three_scales",
+        "BanditRLProof.RL.Covering.clipped_maximum",
+        "BanditRLProof.RL.Covering.parameter_log",
+        "BanditRLProof.RL.Covering.value_cover"
+      ],
+      "source_theorems": [
+        {
+          "label": "Count a finite product before taking logs",
+          "pages": "printed 194 / PDF 206",
+          "pdf_page": 206,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=206",
+          "math": "\\begin{gathered}0<N\\le X Y Z\\\\\\log N\\le m\\log a+\\log b+k\\log c\\end{gathered}",
+          "fallback": "An extended natural number bounded by a product of three finite counts is finite. For positive N the corresponding three real upper bounds give an additive log bound.",
+          "plain": "An extended natural number bounded by a product of three finite counts is finite. For positive N the corresponding three real upper bounds give an additive log bound.",
+          "relationship": "Convert to natural numbers only after ruling out infinity. Use monotonicity of the logarithm on positive reals.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At a state and action write x for the d-dimensional feature with Euclidean norm at most one. The score is a fixed offset u plus the inner product of w and x plus β times the square root of the inverse quadratic form. Use one triple for all states. Take the attained maximum over actions at each state and clip to the interval from zero to H.",
+            "assumptions": "Positive N and finite counts X, Y and Z with N at most their product.",
+            "parameters": "Positive bases a, b, c with X ≤ aᵐ, Y ≤ b and Z ≤ cᵏ.",
+            "guarantee": "An extended natural number bounded by a product of three finite counts is finite. For positive N the corresponding three real upper bounds give an additive log bound.",
+            "evaluation": "For positive L, B and λ, H at least one and 0 < ε ≤ 1, bound the log of the internal covering number in uniform distance. The same bound holds with a fixed offset, including the zero function."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Proof step",
+            "boundary": "Here the letters a, b and c denote positive size bounds before powers, independently of the grid radii."
+          }
+        },
+        {
+          "label": "Pass from scores to uniform distance",
+          "pages": "printed 194 / PDF 206",
+          "pdf_page": 206,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=206",
+          "math": "\\|f-\\tilde f\\|_\\infty\\le r",
+          "fallback": "A pointwise score discrepancy at most r bounds the uniform distance between the two clipped maxima by r.",
+          "plain": "A pointwise score discrepancy at most r bounds the uniform distance between the two clipped maxima by r.",
+          "relationship": "Apply both inequalities from A.14 and evaluate the resulting extended bound at each state.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At a state and action write x for the d-dimensional feature with Euclidean norm at most one. The score is a fixed offset u plus the inner product of w and x plus β times the square root of the inverse quadratic form. Use one triple for all states. Take the attained maximum over actions at each state and clip to the interval from zero to H.",
+            "assumptions": "The two families attain their maxima statewise. The pointwise error is at most r.",
+            "parameters": "Nonnegative r and a positive clipping ceiling.",
+            "guarantee": "A pointwise score discrepancy at most r bounds the uniform distance between the two clipped maxima by r.",
+            "evaluation": "For positive L, B and λ, H at least one and 0 < ε ≤ 1, bound the log of the internal covering number in uniform distance. The same bound holds with a fixed offset, including the zero function."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Proof step",
+            "boundary": "Each function is a bounded continuous representative of its clipped maximum."
+          }
+        },
+        {
+          "label": "Three radii for one error budget",
+          "pages": "printed 194 / PDF 206",
+          "pdf_page": 206,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=206",
+          "math": "\\begin{gathered}a=\\epsilon/3,\\quad b=\\sqrt\\lambda\\,\\epsilon/3\\\\c=(\\epsilon/(3B))^2\\end{gathered}",
+          "fallback": "If the three parameter distances meet their respective budgets, the corresponding value functions have uniform distance at most ε.",
+          "plain": "If the three parameter distances meet their respective budgets, the corresponding value functions have uniform distance at most ε.",
+          "relationship": "Apply the score perturbation bound before taking maxima, then simplify each term to ε/3.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At a state and action write x for the d-dimensional feature with Euclidean norm at most one. The score is a fixed offset u plus the inner product of w and x plus β times the square root of the inverse quadratic form. Use one triple for all states. Take the attained maximum over actions at each state and clip to the interval from zero to H.",
+            "assumptions": "Unit-ball features, admissible coefficients and matrices, and attained maxima followed by clipping.",
+            "parameters": "Positive B, λ, H and ε, arbitrary common offset and weights.",
+            "guarantee": "If the three parameter distances meet their respective budgets, the corresponding value functions have uniform distance at most ε.",
+            "evaluation": "For positive L, B and λ, H at least one and 0 < ε ≤ 1, bound the log of the internal covering number in uniform distance. The same bound holds with a fixed offset, including the zero function."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Proof step",
+            "boundary": "The matrix distance is measured between the inverses."
+          }
+        },
+        {
+          "label": "Represent clipped values in the uniform metric",
+          "pages": "printed 194 / PDF 206",
+          "pdf_page": 206,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=206",
+          "math": "f(s)=\\min\\{H,\\max\\{0,\\sup_a g(s,a)\\}\\}",
+          "fallback": "A clipped supremum expression determines a bounded continuous function on the discrete state type.",
+          "plain": "A clipped supremum expression determines a bounded continuous function on the discrete state type.",
+          "relationship": "Its range lies between zero and H and continuity is automatic in the discrete topology.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At a state and action write x for the d-dimensional feature with Euclidean norm at most one. The score is a fixed offset u plus the inner product of w and x plus β times the square root of the inverse quadratic form. Use one triple for all states. Take the attained maximum over actions at each state and clip to the interval from zero to H.",
+            "assumptions": "A discrete state type and an arbitrary real score.",
+            "parameters": "Any action type and positive H.",
+            "guarantee": "A clipped supremum expression determines a bounded continuous function on the discrete state type.",
+            "evaluation": "For positive L, B and λ, H at least one and 0 < ε ≤ 1, bound the log of the internal covering number in uniform distance. The same bound holds with a fixed offset, including the zero function."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Proof step",
+            "boundary": "Lean uses a total supremum expression here. Its identification with a maximum is made only under the attainment hypothesis."
+          }
+        },
+        {
+          "label": "Count the three parameter nets",
+          "pages": "printed 194 / PDF 206",
+          "pdf_page": 206,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=206",
+          "math": "\\begin{gathered}U\\le(1+6L/\\epsilon)^d\\\\W\\le1+6B/(\\sqrt\\lambda\\,\\epsilon)\\\\Z\\le(1+18B^2\\sqrt d/(\\lambda\\epsilon^2))^m\\end{gathered}",
+          "fallback": "Given the product comparison, the three volume estimates imply finiteness and the sum of the three logarithmic bounds.",
+          "plain": "Given the product comparison, the three volume estimates imply finiteness and the sum of the three logarithmic bounds.",
+          "relationship": "Use dimensions d, one and m, then substitute the three chosen scales.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At a state and action write x for the d-dimensional feature with Euclidean norm at most one. The score is a fixed offset u plus the inner product of w and x plus β times the square root of the inverse quadratic form. Use one triple for all states. Take the attained maximum over actions at each state and clip to the interval from zero to H.",
+            "assumptions": "A positive target count bounded by the product of the three covering numbers.",
+            "parameters": "Positive L, B, λ and ε and the three displayed radii.",
+            "guarantee": "Given the product comparison, the three volume estimates imply finiteness and the sum of the three logarithmic bounds.",
+            "evaluation": "For positive L, B and λ, H at least one and 0 < ε ≤ 1, bound the log of the internal covering number in uniform distance. The same bound holds with a fixed offset, including the zero function."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Proof step",
+            "boundary": "The last set can be any subset of the radius √d/λ ball in a real normed space of dimension m."
+          }
+        },
+        {
+          "label": "Lemma A.15 · optimistic values and a common offset",
+          "pages": "printed 193 / PDF 205",
+          "pdf_page": 205,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=205",
+          "math": "\\begin{gathered}0<N<\\infty,\\quad m=d(d+1)/2\\\\\\log N\\le d\\log(1+6L/\\epsilon)\\\\{}+\\log(1+6B/(\\sqrt\\lambda\\,\\epsilon))\\\\{}+m\\log(1+18B^2\\sqrt d/(\\lambda\\epsilon^2))\\end{gathered}",
+          "fallback": "The internal covering number is positive and finite. Its logarithm obeys the three-term bound for the optimistic value class, including the fixed-offset extension.",
+          "plain": "The internal covering number is positive and finite. Its logarithm obeys the three-term bound for the optimistic value class, including the fixed-offset extension.",
+          "relationship": "Identify all admissible functions with the image of the three parameter sets, then map an internal product net and apply the volume estimates.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "At a state and action write x for the d-dimensional feature with Euclidean norm at most one. The score is a fixed offset u plus the inner product of w and x plus β times the square root of the inverse quadratic form. Use one triple for all states. Take the attained maximum over actions at each state and clip to the interval from zero to H.",
+            "assumptions": "All features have norm at most one. For every feasible triple and state an action realizes the maximum. The weight norm is at most L, β lies in [0,B], and V dominates λI.",
+            "parameters": "Positive L, B and λ, ceiling H at least one, and accuracy in (0,1].",
+            "guarantee": "The internal covering number is positive and finite. Its logarithm obeys the three-term bound for the optimistic value class, including the fixed-offset extension.",
+            "evaluation": "For positive L, B and λ, H at least one and 0 < ε ≤ 1, bound the log of the internal covering number in uniform distance. The same bound holds with a fixed offset, including the zero function."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "With attained maxima",
+            "boundary": "An arbitrary state type is given the discrete topology. Maxima must be attained statewise. The fixed offset need not be uniformly bounded when these maxima exist."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "One feature and unit parameters",
+        "intro": "Set the dimension, weight radius, coefficient bound, regularization floor, clipping ceiling and accuracy all equal to one.",
+        "steps": [
+          {
+            "title": "Find the three radii",
+            "detail": "Both linear terms use one third. The square-root term needs one ninth.",
+            "math": "(a,b,c)=(1/3,1/3,1/9)",
+            "fallback": "Each error is at most one third."
+          },
+          {
+            "title": "Apply the volume bounds",
+            "detail": "All three spaces are one-dimensional in this example.",
+            "math": "(1+6,\\ 1+6,\\ 1+18)=(7,7,19)",
+            "fallback": "These are upper bounds on the three minimum sizes."
+          },
+          {
+            "title": "Take the product",
+            "detail": "The proof gives a finite upper bound.",
+            "math": "N\\le7\\cdot7\\cdot19=931",
+            "fallback": "The bound need not be sharp."
+          }
+        ],
+        "takeaway": "Here all functions take values in the unit interval. At accuracy one, any member already covers the entire class. The grid bound remains valid and can be very loose.",
+        "boundary": "The class is nonempty. Take zero weight, zero coefficient and V equal to λI. Statewise attainment provides the associated value function, including when there are no states."
+      },
+      "proof_bridge": {
+        "title": "From admissible triples to an internal value net",
+        "summary": "Use the discrete topology on the state type so that all bounded functions belong to the uniform metric space. This allows arbitrary state sets.",
+        "steps": [
+          {
+            "title": "Compare at a fixed action",
+            "detail": "A common offset cancels between the two scores. The three perturbation bounds sum to the chosen accuracy.",
+            "math": "|\\Delta g|\\le\\epsilon/3+\\epsilon/3+\\epsilon/3",
+            "fallback": "The same estimate works at every state and action."
+          },
+          {
+            "title": "Pass to values",
+            "detail": "Taking attained maxima and clipping preserve the uniform bound. The inverse of an admissible inverse recovers its original matrix.",
+            "math": "\\|f-\\tilde f\\|_\\infty\\le\\epsilon",
+            "fallback": "Every image center is a member of the required class."
+          },
+          {
+            "title": "Count the grid",
+            "detail": "Write U, W and Z for the three net sizes. Their product is an upper bound.",
+            "math": "\\log N\\le\\log U+\\log W+\\log Z",
+            "fallback": "The internal minimum is proved positive and finite first."
+          }
+        ],
+        "boundary": "The action type may be infinite, with actual maxima required for every admissible triple and state. The fixed offset can be any function satisfying that condition. The bounded offset in the remark and the zero offset in A.15 are included."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Three parameter nets and the offset remark",
+          "pages": "printed p. 194 / PDF p. 206",
+          "pdf_page": 206,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=206"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Internal covering numbers in A.12",
+          "pages": "printed p. 193 / PDF p. 205",
+          "pdf_page": 205,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=205"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The two contractions in A.14",
           "pages": "printed p. 193 / PDF p. 205",
           "pdf_page": 205,
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=205"

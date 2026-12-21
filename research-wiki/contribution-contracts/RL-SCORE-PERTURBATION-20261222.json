@@ -1,0 +1,180 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-SCORE-PERTURBATION-20261222",
+  "route": "reinforcement-learning/appendix-a/score-perturbation",
+  "frontier_cell": "rl-score-perturbation",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section A.6.1, the score comparison and fixed offset on p. 194, printed p. 194 / PDF p. 206",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=206"
+  },
+  "target": "Bound the score difference by the Euclidean weight change, the coefficient change divided by √λ and B times the square root of the inverse Frobenius distance.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/ScorePerturbation.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.Covering.frobenius_quadratic",
+    "BanditRLProof.RL.Covering.root_gap",
+    "BanditRLProof.RL.Covering.score_perturbation"
+  ],
+  "source_assumptions": [
+    "Compare two OFUL scores at the same unit-ball feature x. Both design matrices dominate λI with λ positive. Both coefficients lie in the interval from zero to B. An arbitrary common real offset is added to each score.",
+    "A real square matrix and a feature of norm at most one.",
+    "Two nonnegative real numbers.",
+    "Both matrices dominate λI, λ is positive, both coefficients are between zero and B, and the feature norm is at most one."
+  ],
+  "representation": [
+    "The weights may be arbitrary for this pointwise inequality. Their radius enters later when counting a finite net. No probability statement is used.",
+    "Use the existing OFUL.optimisticScore. Apply the comparison separately at every state and action. The pointwise result also covers B = 0 and arbitrary weights."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Checked the existing RL covering modules, OFUL confidence widths, optimistic scores, scalar regularization and inverse equation. Checked the Mathlib self-adjoint submodule, unordered pairs, matrix norms and bounded continuous functions. Reuse the existing score and the inverse estimates. The Frobenius product inequality on a single column proves the quadratic bound without introducing another matrix norm."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.OFUL.optimisticScore",
+      "BanditRLProof.OFUL.confidenceWidth",
+      "BanditRLProof.RL.Covering.inverse_geometry",
+      "BanditRLProof.RL.Covering.dot_bound",
+      "Matrix.frobenius_norm_mul",
+      "Matrix.replicateCol_mulVec"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.Covering.frobenius_quadratic",
+      "BanditRLProof.RL.Covering.root_gap",
+      "BanditRLProof.RL.Covering.score_perturbation"
+    ],
+    "known_consumers": [
+      "Tests.ScorePerturbationCanary.zero_coefficient",
+      "Tests.ScorePerturbationCanary.root_at_zero",
+      "BanditRLProof.RL.Covering.three_scales"
+    ],
+    "planned_consumers": [
+      "Compare optimistic functions built from a common reward offset and different estimates of the value coefficients."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Bound the difference of square roots without dividing by either width. The coefficients remain in the nonnegative interval."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-score-perturbation",
+    "blind_decoder": "Independent neutral_o reconstructed four signatures from only the definitions, signatures and notation of packet AC20. Both the signed quadratic difference in absolute value and the three-term score comparison are recovered. The two scores use the same offset. Packet SHA256 values 72acf4c8f0f07b4688eb037ddeffd23f336514a1f8c2ff370529a500ffd99095",
+    "source_reviewer": "Independent dual_source first reconstructed the source argument on printed pp. 193–194, then checked the signatures and blind reconstruction. Accepted with a stronger domain for the pointwise comparison. The weight radius is unnecessary here and the interval also permits B = 0.",
+    "remaining_semantic_delta": "The weights may be arbitrary for this pointwise inequality. Their radius enters later when counting a finite net. No probability statement is used. Use the existing OFUL.optimisticScore. Apply the comparison separately at every state and action. The pointwise result also covers B = 0 and arbitrary weights."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "This is deterministic geometry of the fixed optimistic score family. It does not transfer a theorem between decision processes or observation models.",
+    "focus_targets": [
+      "BanditRLProof.RL.Covering.frobenius_quadratic",
+      "BanditRLProof.RL.Covering.root_gap",
+      "BanditRLProof.RL.Covering.score_perturbation"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Separate three sources of score error",
+    "banditrlwiki": "no-change-with-reason: the comparison stays within the optimistic linear value class and its uniform metric.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The pairwise estimate in the proof of A.15 and cancellation of a common offset, including zero width.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.ScorePerturbation",
+      "python -B -m unittest tools.test_book_registry",
+      "A zero bonus coefficient removes dependence on the matrices. Check the square-root estimate at the origin."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/ScorePerturbation.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-score-perturbation:72acf4c8f0f07b4688eb037ddeffd23f336514a1f8c2ff370529a500ffd99095"
+      ],
+      "expected_information_gain": "Bound the score difference by the Euclidean weight change, the coefficient change divided by √λ and B times the square root of the inverse Frobenius distance.",
+      "shared_verified_context_digest": "72acf4c8f0f07b4688eb037ddeffd23f336514a1f8c2ff370529a500ffd99095"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "View a vector as a single column and use the Frobenius product inequality.",
+      "selection_reason": "Bound the difference of square roots without dividing by either width. The coefficients remain in the nonnegative interval."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 3,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Section A.6.1, the score comparison and fixed offset on p. 194",
+        "Optimistic values in Lemma A.15",
+        "Maximum and clipping in A.14"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.Covering.frobenius_quadratic",
+        "BanditRLProof.RL.Covering.root_gap",
+        "BanditRLProof.RL.Covering.score_perturbation"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

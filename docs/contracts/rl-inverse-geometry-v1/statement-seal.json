@@ -1,0 +1,48 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section A.6.1, inverse matrix estimates in the proof of A.15, printed p. 194 / PDF p. 206",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=206"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use real square matrices V of size d with V minus λ times the identity positive semidefinite, where λ is strictly positive. Features have Euclidean norm at most one.",
+    "Real vectors in the same finite coordinate space.",
+    "The difference V − λI is positive semidefinite and λ is positive.",
+    "A real square matrix with the Frobenius norm.",
+    "V − λI positive semidefinite and λ positive."
+  ],
+  "representation": [
+    "The ball contains every admissible inverse. A subsequent internal net keeps its centers in the admissible subset.",
+    "Use positive semidefiniteness after subtracting the scalar matrix. Enable the Frobenius norm explicitly. No invertibility or spectral bound is assumed."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.Covering.dot_bound": {
+      "header": "theorem dot_bound {d : ℕ} (x y : EuclideanSpace ℝ (Fin d)) :\n    |dotProduct x y| ≤ ‖x‖ * ‖y‖",
+      "sha256": "4cdedc27fde464c3bba5f6140c0be99c9770dc650b95270afb6d5fe610b3fdc2"
+    },
+    "BanditRLProof.RL.Covering.inverse_action": {
+      "header": "theorem inverse_action {d : ℕ} {l : ℝ} (hl : 0 < l)\n    (V : Matrix (Fin d) (Fin d) ℝ) (hp : (V - Matrix.scalar (Fin d) l).PosSemidef)\n    (x : EuclideanSpace ℝ (Fin d)) :\n    ‖WithLp.toLp 2 (V⁻¹.mulVec x)‖ ≤ ‖x‖ / l",
+      "sha256": "9b1524a7af261e6053b981b33c0b934e07d64f50dc0523ff66aed1654b529cd2"
+    },
+    "BanditRLProof.RL.Covering.frobenius_columns": {
+      "header": "theorem frobenius_columns {d : ℕ} (A : Matrix (Fin d) (Fin d) ℝ) :\n    ‖A‖ ^ 2 = ∑ j, ‖WithLp.toLp 2 (A.col j)‖ ^ 2",
+      "sha256": "153d23642792a99f4ab0a8c13901f35b2ad080b942f5541d56d7cf816a290fa1"
+    },
+    "BanditRLProof.RL.Covering.inverse_geometry": {
+      "header": "theorem inverse_geometry :\n  ∀ {d : ℕ} {l : ℝ}, 0 < l → ∀ V : Matrix (Fin d) (Fin d) ℝ,\n    (V - Matrix.scalar (Fin d) l).PosSemidef →\n    V⁻¹ ∈ selfAdjoint.submodule ℝ (Matrix (Fin d) (Fin d) ℝ) ∧\n    ‖V⁻¹‖ ≤ Real.sqrt d / l ∧\n    ∀ x : EuclideanSpace ℝ (Fin d), ‖x‖ ≤ 1 →\n      0 ≤ dotProduct x (V⁻¹.mulVec x) ∧ dotProduct x (V⁻¹.mulVec x) ≤ 1 / l",
+      "sha256": "df4dbd2180a7dceaab369d45c13d45ffb8b834c54bf28f91a87506096c9cd0f9"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/InverseGeometry.lean": "7facbd8d08f92744aae4df5678ce49636f6ebef7111d9ae300decfd7b1852e99"
+  },
+  "blind_packet_sha256": "72acf4c8f0f07b4688eb037ddeffd23f336514a1f8c2ff370529a500ffd99095",
+  "packet_digests": [
+    "72acf4c8f0f07b4688eb037ddeffd23f336514a1f8c2ff370529a500ffd99095"
+  ],
+  "reviewed_statement": "def inverseTarget : Prop :=\n  ∀ {d : ℕ} {l : ℝ}, 0 < l → ∀ V : Matrix (Fin d) (Fin d) ℝ,\n    (V - Matrix.scalar (Fin d) l).PosSemidef →\n    V⁻¹ ∈ selfAdjoint.submodule ℝ (Matrix (Fin d) (Fin d) ℝ) ∧\n    ‖V⁻¹‖ ≤ Real.sqrt d / l ∧\n    ∀ x : EuclideanSpace ℝ (Fin d), ‖x‖ ≤ 1 →\n      0 ≤ dotProduct x (V⁻¹.mulVec x) ∧ dotProduct x (V⁻¹.mulVec x) ≤ 1 / l",
+  "correspondence": "The inverse estimates on p. 194 with the positive matrix floor as the only matrix assumption."
+}

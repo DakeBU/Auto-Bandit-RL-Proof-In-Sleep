@@ -1001,3 +1001,7 @@ import BanditRLProof.RL.InternalCover
 import BanditRLProof.RL.VolumeCover
 import BanditRLProof.RL.UniformGap
 import BanditRLProof.RL.ProductCover
+import BanditRLProof.RL.SymmetricDimension
+import BanditRLProof.RL.InverseGeometry
+import BanditRLProof.RL.ScorePerturbation
+import BanditRLProof.RL.OptimisticCover

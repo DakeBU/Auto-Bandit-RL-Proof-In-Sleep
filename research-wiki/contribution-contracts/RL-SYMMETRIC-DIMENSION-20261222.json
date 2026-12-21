@@ -1,0 +1,169 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-SYMMETRIC-DIMENSION-20261222",
+  "route": "reinforcement-learning/appendix-a/symmetric-dimension",
+  "frontier_cell": "rl-symmetric-dimension",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section A.6.1, symmetric matrices in the proof of Lemma A.15, printed p. 194 / PDF p. 206",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=206"
+  },
+  "target": "Exhibit a linear equivalence with functions on unordered pairs and derive the exact dimension d(d+1)/2.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/SymmetricDimension.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.Covering.symmetric_dimension"
+  ],
+  "source_assumptions": [
+    "Work over the reals with d rows and d columns. The self-adjoint subspace consists exactly of symmetric matrices, including the unique empty matrix at d equal to zero.",
+    "A real matrix with equal row and column index types."
+  ],
+  "representation": [
+    "The parameter set need not be a subspace. Only the surrounding symmetric matrices are treated as a vector space.",
+    "The real self-adjoint submodule equals the vector space of symmetric matrices. Count unordered pairs with repetitions."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Checked the existing RL covering modules, OFUL confidence widths, optimistic scores, scalar regularization and inverse equation. Checked the Mathlib self-adjoint submodule, unordered pairs, matrix norms and bounded continuous functions. Sym2 supplies the quotient by swapping two indices and counts pairs. A linear equivalence identifies this coordinate space with the real self-adjoint submodule."
+    ],
+    "reused_declarations": [
+      "Sym2.lift",
+      "Sym2.card",
+      "Nat.choose_two_right",
+      "Module.finrank_pi",
+      "selfAdjoint.submodule"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.Covering.symmetric_dimension"
+    ],
+    "known_consumers": [
+      "Tests.SymmetricDimensionCanary.no_coordinates",
+      "Tests.SymmetricDimensionCanary.off_diagonal_once",
+      "BanditRLProof.RL.Covering.value_cover"
+    ],
+    "planned_consumers": [
+      "Reuse the dimension for any parameter cover on a subset of the real symmetric matrices."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Count coordinates by a linear equivalence and retain the matrix norm for all metric arguments."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-symmetric-dimension",
+    "blind_decoder": "Independent neutral_o reconstructed four signatures from only the definitions, signatures and notation of packet AC20. The exact dimension is asserted for every natural d, including zero. Packet SHA256 values 72acf4c8f0f07b4688eb037ddeffd23f336514a1f8c2ff370529a500ffd99095",
+    "source_reviewer": "Independent dual_source first reconstructed the source argument on printed pp. 193–194, then checked the signatures and blind reconstruction. Accepted. Over the reals the self-adjoint space is precisely the symmetric one.",
+    "remaining_semantic_delta": "The parameter set need not be a subspace. Only the surrounding symmetric matrices are treated as a vector space. The real self-adjoint submodule equals the vector space of symmetric matrices. Count unordered pairs with repetitions."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "This is deterministic geometry of the fixed optimistic score family. It does not transfer a theorem between decision processes or observation models.",
+    "focus_targets": [
+      "BanditRLProof.RL.Covering.symmetric_dimension"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Count the independent entries of a symmetric matrix",
+    "banditrlwiki": "no-change-with-reason: the comparison stays within the optimistic linear value class and its uniform metric.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "Real symmetric dimension in the proof of Lemma A.15, including zero dimension.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.SymmetricDimension",
+      "python -B -m unittest tools.test_book_registry",
+      "Empty matrices have no free coordinates. Three by three matrices have exactly six free coordinates."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/SymmetricDimension.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-symmetric-dimension:72acf4c8f0f07b4688eb037ddeffd23f336514a1f8c2ff370529a500ffd99095"
+      ],
+      "expected_information_gain": "Exhibit a linear equivalence with functions on unordered pairs and derive the exact dimension d(d+1)/2.",
+      "shared_verified_context_digest": "72acf4c8f0f07b4688eb037ddeffd23f336514a1f8c2ff370529a500ffd99095"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Allow repeated indices to keep the diagonal.",
+      "selection_reason": "Count coordinates by a linear equivalence and retain the matrix norm for all metric arguments."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 1,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Section A.6.1, symmetric matrices in the proof of Lemma A.15",
+        "The optimistic value class",
+        "The volume bound in A.13"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.Covering.symmetric_dimension"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

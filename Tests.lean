@@ -388,3 +388,7 @@ import Tests.InternalCover
 import Tests.VolumeCover
 import Tests.UniformGap
 import Tests.ProductCover
+import Tests.SymmetricDimension
+import Tests.InverseGeometry
+import Tests.ScorePerturbation
+import Tests.OptimisticCover

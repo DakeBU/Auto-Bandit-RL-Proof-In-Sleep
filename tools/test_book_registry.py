@@ -1620,6 +1620,34 @@ class BookRegistryTests(unittest.TestCase):
                 self.assertEqual([chapter], nodes[key]["chapters"])
                 self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
 
+    def test_symmetry_inverse_perturbation_and_optimistic_cover_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-symmetric-dimension", (
+                "symmetric_dimension",
+            )),
+            ("rl-inverse-geometry", (
+                "dot_bound", "inverse_action", "frobenius_columns",
+                "inverse_geometry",
+            )),
+            ("rl-score-perturbation", (
+                "frobenius_quadratic", "root_gap", "score_perturbation",
+            )),
+            ("rl-optimistic-cover", (
+                "log_product_estimate", "max_clip_dist", "three_scales",
+                "clipped_maximum", "parameter_log", "value_cover",
+                "valueSet",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.RL.Covering." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
     def test_sleeping_kt_and_policy_comparisons_have_distinct_owners(self):
         registry = self.registry(verified=True)
         nodes = membership_index(registry)
