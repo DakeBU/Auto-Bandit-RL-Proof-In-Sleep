@@ -1,0 +1,191 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-GAP-RECURRENCE-20261221",
+  "route": "online-learning/chapter-7/gap-recurrence",
+  "frontier_cell": "online-gap-recurrence",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 7.6, Lemma 7.16 and its scalar consequences, printed p. 114 / PDF p. 126",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=126"
+  },
+  "target": "Prove Lemma 7.16 with the sign convention stated explicitly, check the significance of the sign and derive its scalar applications.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineGapRecurrence.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineAdaptiveEnergy.step_square",
+    "BanditRL.OnlineAdaptiveEnergy.prefix_square",
+    "BanditRL.OnlineAdaptiveEnergy.recurrence_bound",
+    "BanditRL.OnlineAdaptiveEnergy.negative_coefficient",
+    "BanditRL.OnlineAdaptiveEnergy.scaled_prefix",
+    "BanditRL.OnlineAdaptiveEnergy.parameter_bound",
+    "BanditRL.OnlineAdaptiveEnergy.conditional_regret"
+  ],
+  "source_assumptions": [
+    "The nondecreasing real sequence starts at zero, inputs are nonnegative, and the quadratic coefficient is nonnegative.",
+    "The second cap is inactive at zero. The sign test explicitly considers a different parameter domain."
+  ],
+  "representation": [
+    "Indices start at zero. The first input contributes to D at index one.",
+    "For positive c the disabled cap at zero implements the infinity convention. At zero c the convention is explicit.",
+    "The negative coefficient test applies to the omitted cap interpretation only. The tuned scalar application assumes an independent regret bound."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "The existing prefix square root sum includes the latest observation. This recurrence instead depends on the old value and admits a zero prefix."
+    ],
+    "reused_declarations": [
+      "Real.le_sqrt_of_sq_le",
+      "Finset.sum_range_succ"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineAdaptiveEnergy.step_square",
+      "BanditRL.OnlineAdaptiveEnergy.prefix_square",
+      "BanditRL.OnlineAdaptiveEnergy.recurrence_bound",
+      "BanditRL.OnlineAdaptiveEnergy.negative_coefficient",
+      "BanditRL.OnlineAdaptiveEnergy.scaled_prefix",
+      "BanditRL.OnlineAdaptiveEnergy.parameter_bound",
+      "BanditRL.OnlineAdaptiveEnergy.conditional_regret",
+      "BanditRL.OnlineAdaptiveEnergy.stepCondition"
+    ],
+    "known_consumers": [
+      "BanditRL.OnlineEntropy.KLBoundary.ada_bounds",
+      "BanditRL.OnlineAdaptiveEnergy.scaled_prefix",
+      "Tests.GapRecurrenceCanary.empty_prefix"
+    ],
+    "planned_consumers": [
+      "Nondecreasing scales with a linear cap at zero and an inverse-scale cap elsewhere."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Represent the zero case by a guarded inequality. Test negative c separately without assigning an ambiguous product of c and infinity."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-gap-recurrence",
+    "blind_decoder": "Independent neutral_b reconstructed all four scalar statements including prefix length, unrestricted b and the negative parameter test. Packet SHA256 values 492f27cd47979ad3dcfa28de7968bef3ae81c44c2f854f5e28953b4dfcb0cd97",
+    "source_reviewer": "Independent source_review accepted the nonnegative coefficient statement and both applications. The sign counterexample concerns only the convention that drops the second cap at zero.",
+    "remaining_semantic_delta": "Indices start at zero. The first input contributes to D at index one. For positive c the disabled cap at zero implements the infinity convention. At zero c the convention is explicit. The negative coefficient test applies to the omitted cap interpretation only. The tuned scalar application assumes an independent regret bound."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "Scalar square increments require only ordered real algebra. The result also applies to realized finite prefixes.",
+    "focus_targets": [
+      "BanditRL.OnlineAdaptiveEnergy.step_square",
+      "BanditRL.OnlineAdaptiveEnergy.prefix_square",
+      "BanditRL.OnlineAdaptiveEnergy.recurrence_bound",
+      "BanditRL.OnlineAdaptiveEnergy.negative_coefficient",
+      "BanditRL.OnlineAdaptiveEnergy.scaled_prefix",
+      "BanditRL.OnlineAdaptiveEnergy.parameter_bound",
+      "BanditRL.OnlineAdaptiveEnergy.conditional_regret"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: How can a recurrence start at zero?",
+    "banditrlwiki": "no-change-with-reason: finite Bandit model unaffected.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "Lemma 7.16 for nonnegative c, with a separate convention test. The conditional regret corollary by itself supplies no algorithmic guarantee.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineGapRecurrence",
+      "python -B -m unittest tools.test_book_registry",
+      "A first jump, no growth at zero input, an active quadratic constraint and an empty prefix."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineGapRecurrence.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-gap-recurrence:492f27cd47979ad3dcfa28de7968bef3ae81c44c2f854f5e28953b4dfcb0cd97"
+      ],
+      "expected_information_gain": "Prove Lemma 7.16 with the sign convention stated explicitly, check the significance of the sign and derive its scalar applications.",
+      "shared_verified_context_digest": "492f27cd47979ad3dcfa28de7968bef3ae81c44c2f854f5e28953b4dfcb0cd97"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Separate the square increment from the cross term.",
+      "selection_reason": "Represent the zero case by a guarded inequality. Test negative c separately without assigning an ambiguous product of c and infinity."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 7,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Lemma 7.16",
+        "Scalar application with a positive multiplier"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineAdaptiveEnergy.step_square",
+        "BanditRL.OnlineAdaptiveEnergy.prefix_square",
+        "BanditRL.OnlineAdaptiveEnergy.recurrence_bound",
+        "BanditRL.OnlineAdaptiveEnergy.negative_coefficient",
+        "BanditRL.OnlineAdaptiveEnergy.scaled_prefix",
+        "BanditRL.OnlineAdaptiveEnergy.parameter_bound",
+        "BanditRL.OnlineAdaptiveEnergy.conditional_regret"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

@@ -22330,6 +22330,529 @@
         "BanditRL.OnlineEntropy.KLBoundary.entropy_transfer",
         "BanditRL.OnlineEntropy.KLBoundary.eg_mass"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineAdaptiveEnergy.step_square",
+      "title": "Bound one change",
+      "chapter": "online-gap-recurrence",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The squared increment uses the first cap and the cross term uses the second cap.",
+      "math": "D_{i+1}^2-D_i^2\\le(b^2+c)a_i^2",
+      "intuition": "At zero the cross term vanishes and the right side of its estimate is nonnegative.",
+      "why": "At a zero prefix use the linear bound. At a positive prefix also use the quadratic bound. Squaring the new value separates the two jobs and gives a finite-horizon estimate.",
+      "position": "Bound one change",
+      "proof_idea": "At zero the cross term vanishes and the right side of its estimate is nonnegative.",
+      "lean_notes": "No division by a zero value occurs.",
+      "dependencies": [
+        "BanditRL.OnlineAdaptiveEnergy.stepCondition"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineAdaptiveEnergy.prefix_square",
+      "title": "Sum a finite prefix",
+      "chapter": "online-gap-recurrence",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The terminal value is nonnegative and its square obeys the energy bound.",
+      "math": "D_T^2\\le(b^2+c)S",
+      "intuition": "Induct on the number of steps.",
+      "why": "At a zero prefix use the linear bound. At a positive prefix also use the quadratic bound. Squaring the new value separates the two jobs and gives a finite-horizon estimate.",
+      "position": "Sum a finite prefix",
+      "proof_idea": "Induct on the number of steps.",
+      "lean_notes": "Only the played prefix is constrained.",
+      "dependencies": [
+        "BanditRL.OnlineAdaptiveEnergy.step_square"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineAdaptiveEnergy.recurrence_bound",
+      "title": "Apply Lemma 7.16",
+      "chapter": "online-gap-recurrence",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "The bound holds at every horizon, even before the first positive input.",
+      "math": "D_T\\le\\sqrt{(b^2+c)S}",
+      "intuition": "Take the square root of the prefix estimate.",
+      "why": "At a zero prefix use the linear bound. At a positive prefix also use the quadratic bound. Squaring the new value separates the two jobs and gives a finite-horizon estimate.",
+      "position": "Apply Lemma 7.16",
+      "proof_idea": "Take the square root of the prefix estimate.",
+      "lean_notes": "The sign of c and the branch at zero are explicit.",
+      "dependencies": [
+        "BanditRL.OnlineAdaptiveEnergy.prefix_square"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineAdaptiveEnergy.negative_coefficient",
+      "title": "Test the sign convention",
+      "chapter": "online-gap-recurrence",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "A negative coefficient can break the result when the second cap is disabled at zero.",
+      "math": "\\sqrt3<2",
+      "intuition": "Take one jump of two and no further changes.",
+      "why": "At a zero prefix use the linear bound. At a positive prefix also use the quadratic bound. Squaring the new value separates the two jobs and gives a finite-horizon estimate.",
+      "position": "Test the sign convention",
+      "proof_idea": "Take one jump of two and no further changes.",
+      "lean_notes": "This is a test of the extended convention.",
+      "dependencies": [
+        "BanditRL.OnlineAdaptiveEnergy.stepCondition"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineAdaptiveEnergy.scaled_prefix",
+      "title": "Rescale the sequence",
+      "chapter": "online-gap-recurrence",
+      "featured": false,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "A positive multiplier q absorbs both denominators in the scale update.",
+      "math": "qL_T\\le\\sqrt{(4+q)S}",
+      "intuition": "Apply the prefix estimate to q times L.",
+      "why": "At a zero prefix use the linear bound. At a positive prefix also use the quadratic bound. Squaring the new value separates the two jobs and gives a finite-horizon estimate.",
+      "position": "Rescale the sequence",
+      "proof_idea": "Apply the prefix estimate to q times L.",
+      "lean_notes": "The linear coefficient becomes two.",
+      "dependencies": [
+        "BanditRL.OnlineAdaptiveEnergy.prefix_square"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineAdaptiveEnergy.parameter_bound",
+      "title": "Use the AdaHedge parameter",
+      "chapter": "online-gap-recurrence",
+      "featured": true,
+      "teaching_order": 6,
+      "source_match": "consumer",
+      "plain": "The scaled final value is controlled by the squared inputs.",
+      "math": "\\alpha^2 L_T\\le\\sqrt{(4+\\alpha^2)S}",
+      "intuition": "Set q to the square of the parameter.",
+      "why": "At a zero prefix use the linear bound. At a positive prefix also use the quadratic bound. Squaring the new value separates the two jobs and gives a finite-horizon estimate.",
+      "position": "Use the AdaHedge parameter",
+      "proof_idea": "Set q to the square of the parameter.",
+      "lean_notes": "Index T denotes the value after T updates.",
+      "dependencies": [
+        "BanditRL.OnlineAdaptiveEnergy.scaled_prefix"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineAdaptiveEnergy.conditional_regret",
+      "title": "Read the tuned constant",
+      "chapter": "online-gap-recurrence",
+      "featured": true,
+      "teaching_order": 7,
+      "source_match": "consumer",
+      "plain": "The scalar regret premise and logarithmic scale imply the tuned upper bound.",
+      "math": "R\\le2\\sqrt{(4+\\log d)S}",
+      "intuition": "Use the scaled prefix estimate with the logarithm as multiplier.",
+      "why": "At a zero prefix use the linear bound. At a positive prefix also use the quadratic bound. Squaring the new value separates the two jobs and gives a finite-horizon estimate.",
+      "position": "Read the tuned constant",
+      "proof_idea": "Use the scaled prefix estimate with the logarithm as multiplier.",
+      "lean_notes": "The statement assumes an upper bound on R.",
+      "dependencies": [
+        "BanditRL.OnlineAdaptiveEnergy.scaled_prefix"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.mix_mass",
+      "title": "Verify the chosen law",
+      "chapter": "online-mix-charge",
+      "featured": false,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The chosen distribution has total mass one and every entry is positive.",
+      "math": "p\\in\\Delta",
+      "intuition": "Check the uniform branch separately.",
+      "why": "At scale zero play uniformly and use a difference of maxima. At positive scale use an exponential average. Both formulas measure the change in the same optimized value at the old scale plus the loss paid.",
+      "position": "Verify the chosen law",
+      "proof_idea": "Check the uniform branch separately.",
+      "lean_notes": "No optimality assertion is needed.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.mixPoint",
+        "BanditRL.OnlineEntropy.KLBoundary.softmax_mass"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.zero_linear",
+      "title": "Recognize a tie",
+      "chapter": "online-mix-charge",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "A strictly positive distribution attains the maximum precisely at flat scores.",
+      "math": "\\theta^\\top x\\le\\max_j\\theta_j",
+      "intuition": "Sum the coordinate shortfalls with positive weights.",
+      "why": "At scale zero play uniformly and use a difference of maxima. At positive scale use an exponential average. Both formulas measure the change in the same optimized value at the old scale plus the loss paid.",
+      "position": "Recognize a tie",
+      "proof_idea": "Sum the coordinate shortfalls with positive weights.",
+      "lean_notes": "For boundary candidates only the inequality is required.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.mixValue"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.zero_maximum",
+      "title": "Attain the maximum",
+      "chapter": "online-mix-charge",
+      "featured": false,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "At scale zero a distribution supported on a maximizing coordinate attains the value.",
+      "math": "M_0=\\max_j\\theta_j",
+      "intuition": "Use a point mass at a maximizing index.",
+      "why": "At scale zero play uniformly and use a difference of maxima. At positive scale use an exponential average. Both formulas measure the change in the same optimized value at the old scale plus the loss paid.",
+      "position": "Attain the maximum",
+      "proof_idea": "Use a point mass at a maximizing index.",
+      "lean_notes": "The maximizing coordinate need not be unique.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.zero_linear"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.positive_gap",
+      "title": "Price a suboptimal law",
+      "chapter": "online-mix-charge",
+      "featured": false,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "At positive scale the optimality gap is exactly a times KL divergence.",
+      "math": "M_a-F_a(x)=aD(x,p)",
+      "intuition": "Multiply the Gibbs formula by the scale.",
+      "why": "At scale zero play uniformly and use a difference of maxima. At positive scale use an exponential average. Both formulas measure the change in the same optimized value at the old scale plus the loss paid.",
+      "position": "Price a suboptimal law",
+      "proof_idea": "Multiply the Gibbs formula by the scale.",
+      "lean_notes": "The first argument may have zero entries.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.mixPoint",
+        "BanditRL.OnlineEntropy.KLBoundary.mixValue",
+        "BanditRL.OnlineEntropy.KLBoundary.log_gap"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.mix_maximum",
+      "title": "Separate value and optimizer",
+      "chapter": "online-mix-charge",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "The maximum is attained. The chosen law is optimal if and only if a zero scale implies a tie.",
+      "math": "F_a(x)=\\theta^\\top x-aH(x)",
+      "intuition": "Use the zero and positive gap results in their respective branches.",
+      "why": "At scale zero play uniformly and use a difference of maxima. At positive scale use an exponential average. Both formulas measure the change in the same optimized value at the old scale plus the loss paid.",
+      "position": "Separate value and optimizer",
+      "proof_idea": "Use the zero and positive gap results in their respective branches.",
+      "lean_notes": "Uniform play need not optimize arbitrary scores at zero.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.positive_gap",
+        "BanditRL.OnlineEntropy.KLBoundary.mix_mass",
+        "BanditRL.OnlineEntropy.KLBoundary.zero_linear",
+        "BanditRL.OnlineEntropy.KLBoundary.zero_maximum",
+        "BanditRL.OnlineEntropy.KLBoundary.closed_comparator"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.mix_ratio",
+      "title": "Divide two normalizers",
+      "chapter": "online-mix-charge",
+      "featured": false,
+      "teaching_order": 6,
+      "source_match": "closest-source",
+      "plain": "At positive scale the quotient of normalizers equals a weighted exponential average.",
+      "math": "Z^\\prime/Z=\\sum_j p_j e^{-g_j/a}",
+      "intuition": "Expand the shared softmax probabilities.",
+      "why": "At scale zero play uniformly and use a difference of maxima. At positive scale use an exponential average. Both formulas measure the change in the same optimized value at the old scale plus the loss paid.",
+      "position": "Divide two normalizers",
+      "proof_idea": "Expand the shared softmax probabilities.",
+      "lean_notes": "Both normalizers use the same scale.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.mixPoint",
+        "BanditRLProof.StochasticGradientBandit.softmaxDenominator"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.mix_difference",
+      "title": "Unify both branches",
+      "chapter": "online-mix-charge",
+      "featured": true,
+      "teaching_order": 7,
+      "source_match": "closest-source",
+      "plain": "The charge equals the change of the raw value plus the paid loss.",
+      "math": "C=M_a(\\theta-g)-M_a(\\theta)+g^\\top p",
+      "intuition": "Use the log ratio for positive scale and expand maxima at zero.",
+      "why": "At scale zero play uniformly and use a difference of maxima. At positive scale use an exponential average. Both formulas measure the change in the same optimized value at the old scale plus the loss paid.",
+      "position": "Unify both branches",
+      "proof_idea": "Use the log ratio for positive scale and expand maxima at zero.",
+      "lean_notes": "The identity holds even away from a valid trajectory.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.mix_ratio",
+        "BanditRL.OnlineEntropy.KLBoundary.mixCharge",
+        "BanditRL.OnlineEntropy.KLBoundary.mixValue"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.centered_decrease",
+      "title": "Compare different scales",
+      "chapter": "online-mix-charge",
+      "featured": true,
+      "teaching_order": 8,
+      "source_match": "consumer",
+      "plain": "The centered value cannot increase as the scale grows.",
+      "math": "M_b-b\\log d\\le M_a-a\\log d",
+      "intuition": "Evaluate the earlier objective at a later optimizer.",
+      "why": "At scale zero play uniformly and use a difference of maxima. At positive scale use an exponential average. Both formulas measure the change in the same optimized value at the old scale plus the loss paid.",
+      "position": "Compare different scales",
+      "proof_idea": "Evaluate the earlier objective at a later optimizer.",
+      "lean_notes": "The centered negative entropy is nonnegative.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.mix_maximum",
+        "BanditRL.OnlineEntropy.KLBoundary.entropy_range"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.mean_bounds",
+      "title": "Control the expected loss",
+      "chapter": "online-mix-charge",
+      "featured": false,
+      "teaching_order": 9,
+      "source_match": "consumer",
+      "plain": "An average lies between the negative and positive sup norm.",
+      "math": "|g^\\top x|\\le\\|g\\|_\\infty",
+      "intuition": "Apply the two coordinate inequalities to each probability weight.",
+      "why": "At scale zero play uniformly and use a difference of maxima. At positive scale use an exponential average. Both formulas measure the change in the same optimized value at the old scale plus the loss paid.",
+      "position": "Control the expected loss",
+      "proof_idea": "Apply the two coordinate inequalities to each probability weight.",
+      "lean_notes": "The losses can have either sign.",
+      "dependencies": [
+        "BanditRL.OnlineGamma.nonnegativeMassSimplex"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.zero_charge",
+      "title": "Detect the first signal",
+      "chapter": "online-mix-charge",
+      "featured": true,
+      "teaching_order": 10,
+      "source_match": "consumer",
+      "plain": "At zero with tied scores, charge is zero exactly for constant feedback.",
+      "math": "C=0\\iff g_j=g_k\\ (\\forall j,k)",
+      "intuition": "Translate equality into optimality of the uniform law after the update.",
+      "why": "At scale zero play uniformly and use a difference of maxima. At positive scale use an exponential average. Both formulas measure the change in the same optimized value at the old scale plus the loss paid.",
+      "position": "Detect the first signal",
+      "proof_idea": "Translate equality into optimality of the uniform law after the update.",
+      "lean_notes": "The common loss may be nonzero.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.mix_mass",
+        "BanditRL.OnlineEntropy.KLBoundary.zero_linear",
+        "BanditRL.OnlineEntropy.KLBoundary.mix_difference"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.charge_bounds",
+      "title": "Bound one increment",
+      "chapter": "online-mix-charge",
+      "featured": true,
+      "teaching_order": 11,
+      "source_match": "closest-source",
+      "plain": "At positive scale the charge is also at most the squared sup norm divided by twice the scale.",
+      "math": "0\\le C\\le2\\|g\\|_\\infty",
+      "intuition": "Use both optimizing distributions and the scaled KL estimate.",
+      "why": "At scale zero play uniformly and use a difference of maxima. At positive scale use an exponential average. Both formulas measure the change in the same optimized value at the old scale plus the loss paid.",
+      "position": "Bound one increment",
+      "proof_idea": "Use both optimizing distributions and the scaled KL estimate.",
+      "lean_notes": "At zero scale the quadratic estimate is disabled.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.mix_maximum",
+        "BanditRL.OnlineEntropy.KLBoundary.mix_difference",
+        "BanditRL.OnlineEntropy.KLBoundary.zero_charge",
+        "BanditRL.OnlineEntropy.KLBoundary.mean_bounds",
+        "BanditRL.OnlineEntropy.KLBoundary.positive_gap",
+        "BanditRL.OnlineEntropy.KLBoundary.entropy_cost"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.ada_history",
+      "title": "Use only earlier observations",
+      "chapter": "online-adahedge",
+      "featured": false,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The score equals the negative cumulative feedback before the decision.",
+      "math": "\\theta_i=-\\sum_{k<i}g_k",
+      "intuition": "Append one summand per update.",
+      "why": "Start at zero scale with uniform play. Update the scale only after measuring a one-step charge. The sum of these charges gives an observable bound on regret, and the two increment bounds give a worst-case estimate.",
+      "position": "Use only earlier observations",
+      "proof_idea": "Append one summand per update.",
+      "lean_notes": "Index zero has an empty sum.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.adaScore"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.ada_invariant",
+      "title": "Recognize a zero scale",
+      "chapter": "online-adahedge",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Each earlier feedback vector must have equal coordinates. In particular all scores are tied at zero scale.",
+      "math": "L_i=0\\iff\\forall k<i,\\ g_k\\text{ constant}",
+      "intuition": "Use the charge test and induction.",
+      "why": "Start at zero scale with uniform play. Update the scale only after measuring a one-step charge. The sum of these charges gives an observable bound on regret, and the two increment bounds give a worst-case estimate.",
+      "position": "Recognize a zero scale",
+      "proof_idea": "Use the charge test and induction.",
+      "lean_notes": "The common feedback may vary with the round.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.adaScore",
+        "BanditRL.OnlineEntropy.KLBoundary.adaScale",
+        "BanditRL.OnlineEntropy.KLBoundary.charge_bounds"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.ada_caps",
+      "title": "Control each increment",
+      "chapter": "online-adahedge",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "The second cap is the squared norm divided by twice the old scale when that scale is positive.",
+      "math": "0\\le\\alpha^2(L_{i+1}-L_i)\\le2\\|g_i\\|_\\infty",
+      "intuition": "Apply the charge estimates at a reachable state.",
+      "why": "Start at zero scale with uniform play. Update the scale only after measuring a one-step charge. The sum of these charges gives an observable bound on regret, and the two increment bounds give a worst-case estimate.",
+      "position": "Control each increment",
+      "proof_idea": "Apply the charge estimates at a reachable state.",
+      "lean_notes": "Only the linear cap is used at zero.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.ada_invariant",
+        "BanditRL.OnlineEntropy.KLBoundary.charge_bounds"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.ada_sum",
+      "title": "Read the cumulative charge",
+      "chapter": "online-adahedge",
+      "featured": false,
+      "teaching_order": 4,
+      "source_match": "closest-source",
+      "plain": "At positive parameter the final scale equals total charge divided by the squared parameter.",
+      "math": "\\alpha^2L_T=\\sum_{k<T}C_k",
+      "intuition": "Unroll the scale recursion.",
+      "why": "Start at zero scale with uniform play. Update the scale only after measuring a one-step charge. The sum of these charges gives an observable bound on regret, and the two increment bounds give a worst-case estimate.",
+      "position": "Read the cumulative charge",
+      "proof_idea": "Unroll the scale recursion.",
+      "lean_notes": "The Lean identity uses the divided form.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.adaScale",
+        "BanditRL.OnlineEntropy.KLBoundary.mixCharge"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.ada_trace",
+      "title": "Run Algorithm 7.3",
+      "chapter": "online-adahedge",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "closest-source",
+      "plain": "The scale is nondecreasing, every play is feasible and the uniform and softmax branches agree with the score and charge histories.",
+      "math": "x_i=p(L_i,\\theta_i)",
+      "intuition": "Combine the invariant with both recursions.",
+      "why": "Start at zero scale with uniform play. Update the scale only after measuring a one-step charge. The sum of these charges gives an observable bound on regret, and the two increment bounds give a worst-case estimate.",
+      "position": "Run Algorithm 7.3",
+      "proof_idea": "Combine the invariant with both recursions.",
+      "lean_notes": "The returned trace includes the exact test for zero scale.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.ada_history",
+        "BanditRL.OnlineEntropy.KLBoundary.ada_invariant",
+        "BanditRL.OnlineEntropy.KLBoundary.ada_caps",
+        "BanditRL.OnlineEntropy.KLBoundary.ada_sum",
+        "BanditRL.OnlineEntropy.KLBoundary.mix_mass",
+        "BanditRL.OnlineEntropy.KLBoundary.adaPlay"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.ada_potential",
+      "title": "Telescope the centered value",
+      "chapter": "online-adahedge",
+      "featured": true,
+      "teaching_order": 6,
+      "source_match": "consumer",
+      "plain": "The loss paid plus the final centered value is at most the total charge.",
+      "math": "\\sum_{i<T}g_i^\\top x_i+P_T\\le\\alpha^2L_T",
+      "intuition": "First change scores, then change the scale.",
+      "why": "Start at zero scale with uniform play. Update the scale only after measuring a one-step charge. The sum of these charges gives an observable bound on regret, and the two increment bounds give a worst-case estimate.",
+      "position": "Telescope the centered value",
+      "proof_idea": "First change scores, then change the scale.",
+      "lean_notes": "The initial potential is zero.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.mix_difference",
+        "BanditRL.OnlineEntropy.KLBoundary.centered_decrease",
+        "BanditRL.OnlineEntropy.KLBoundary.ada_invariant",
+        "BanditRL.OnlineEntropy.KLBoundary.ada_caps"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.ada_data",
+      "title": "Read the observed bound",
+      "chapter": "online-adahedge",
+      "featured": false,
+      "teaching_order": 7,
+      "source_match": "closest-source",
+      "plain": "The final scale yields a comparator-dependent bound.",
+      "math": "R_T\\le(B+\\alpha^2)L_T",
+      "intuition": "Insert the comparator into the final maximum.",
+      "why": "Start at zero scale with uniform play. Update the scale only after measuring a one-step charge. The sum of these charges gives an observable bound on regret, and the two increment bounds give a worst-case estimate.",
+      "position": "Read the observed bound",
+      "proof_idea": "Insert the comparator into the final maximum.",
+      "lean_notes": "Zero coordinates of the comparator are allowed.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.ada_potential",
+        "BanditRL.OnlineEntropy.KLBoundary.ada_history",
+        "BanditRL.OnlineEntropy.KLBoundary.mix_maximum",
+        "BanditRL.OnlineEntropy.KLBoundary.ada_invariant"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.ada_bounds",
+      "title": "Compare the two bounds",
+      "chapter": "online-adahedge",
+      "featured": true,
+      "teaching_order": 8,
+      "source_match": "closest-source",
+      "plain": "The theorem proves both the observed and worst-case guarantees.",
+      "math": "R_T\\le(1+B/\\alpha^2)\\sqrt{(4+\\alpha^2)S}",
+      "intuition": "Use the scaled recurrence with the two verified increment caps.",
+      "why": "Start at zero scale with uniform play. Update the scale only after measuring a one-step charge. The sum of these charges gives an observable bound on regret, and the two increment bounds give a worst-case estimate.",
+      "position": "Compare the two bounds",
+      "proof_idea": "Use the scaled recurrence with the two verified increment caps.",
+      "lean_notes": "No prior bound on the inputs is required.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.ada_data",
+        "BanditRL.OnlineEntropy.KLBoundary.ada_caps",
+        "BanditRL.OnlineEntropy.KLBoundary.entropy_range",
+        "BanditRL.OnlineAdaptiveEnergy.parameter_bound"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.ada_tuned",
+      "title": "Choose the logarithmic parameter",
+      "chapter": "online-adahedge",
+      "featured": true,
+      "teaching_order": 9,
+      "source_match": "closest-source",
+      "plain": "Choose the square root of log dimension as the parameter.",
+      "math": "R_T\\le2\\sqrt{(4+\\log d)S}",
+      "intuition": "Use the upper bound of zero for negative entropy.",
+      "why": "Start at zero scale with uniform play. Update the scale only after measuring a one-step charge. The sum of these charges gives an observable bound on regret, and the two increment bounds give a worst-case estimate.",
+      "position": "Choose the logarithmic parameter",
+      "proof_idea": "Use the upper bound of zero for negative entropy.",
+      "lean_notes": "The dimension restriction makes the parameter positive.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.ada_bounds",
+        "BanditRL.OnlineEntropy.KLBoundary.entropy_range"
+      ]
     }
   ]
 }

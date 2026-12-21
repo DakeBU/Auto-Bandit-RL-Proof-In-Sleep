@@ -1,0 +1,73 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 7.6, Algorithm 7.3, both branches of the one-step charge, printed p. 113 / PDF p. 125",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=125"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Nonempty finite action set and arbitrary real scores and feedback.",
+    "Scales are nonnegative. Optimality of the chosen point at zero and the charge estimate require equal scores in that branch."
+  ],
+  "representation": [
+    "Scores use the negative cumulative loss convention. The point is specified explicitly at zero.",
+    "Measure the difference at the old scale and center the raw value by subtracting scale times log dimension when comparing different scales."
+  ],
+  "signatures": {
+    "BanditRL.OnlineEntropy.KLBoundary.mix_mass": {
+      "header": "theorem mix_mass {d : ℕ} [NeZero d] (a : ℝ) (θ : Fin d → ℝ) :\n    mixPoint a θ ∈ nonnegativeMassSimplex d 1 ∧ ∀ i, 0 < mixPoint a θ i",
+      "sha256": "5584e5627ab483df7592472fcec2f1f6c46efe3a09bd24abc193bc24cef25ae8"
+    },
+    "BanditRL.OnlineEntropy.KLBoundary.zero_linear": {
+      "header": "theorem zero_linear {d : ℕ} [NeZero d] (θ x : Fin d → ℝ)\n    (hx : x ∈ nonnegativeMassSimplex d 1) :\n    (∑ i, θ i * x i) ≤ mixValue 0 θ ∧\n    ((∀ i, 0 < x i) → ((∑ i, θ i * x i) = mixValue 0 θ ↔ ∀ i j, θ i = θ j))",
+      "sha256": "f18edf8c94d6fd16947c7b0bc78e89dce01c7769c585522c7ac895d78a51abfc"
+    },
+    "BanditRL.OnlineEntropy.KLBoundary.zero_maximum": {
+      "header": "theorem zero_maximum {d : ℕ} [NeZero d] (θ : Fin d → ℝ) :\n    IsGreatest ((fun x => ∑ i, θ i * x i) '' nonnegativeMassSimplex d 1) (mixValue 0 θ)",
+      "sha256": "a67d719f1cd5bf352d3bb39827eec1a670e3fdf4ffbd1ed152c1a866c01c777c"
+    },
+    "BanditRL.OnlineEntropy.KLBoundary.positive_gap": {
+      "header": "theorem positive_gap {d : ℕ} [NeZero d] (a : ℝ) (θ x : Fin d → ℝ) (ha : 0 < a)\n    (hx : x ∈ nonnegativeMassSimplex d 1) :\n    mixValue a θ - ((∑ j, θ j * x j) - a * entropy x) = a * finiteKL x (mixPoint a θ)",
+      "sha256": "35bc185d6e50d89e503f92cae4d146e95ca4d4b84f778ac85a1fe02894500233"
+    },
+    "BanditRL.OnlineEntropy.KLBoundary.mix_maximum": {
+      "header": "theorem mix_maximum :\n  ∀ {d : ℕ} [NeZero d] (a : ℝ) (θ : Fin d → ℝ), 0 ≤ a →\n    let V := nonnegativeMassSimplex d 1\n    let F := fun x => (∑ j, θ j * x j) - a * entropy x\n    IsGreatest (F '' V) (mixValue a θ) ∧\n      mixPoint a θ ∈ V ∧ (∀ j, 0 < mixPoint a θ j) ∧\n      (F (mixPoint a θ) = mixValue a θ ↔ (a = 0 → ∀ j k, θ j = θ k))",
+      "sha256": "b2c7f58ecdb5bd2ce3eda5bc2092b73decd53ecbd87d4943238da7f6c5dc7108"
+    },
+    "BanditRL.OnlineEntropy.KLBoundary.mix_ratio": {
+      "header": "theorem mix_ratio {d : ℕ} [NeZero d] (a : ℝ) (θ g : Fin d → ℝ) (ha : 0 < a) :\n    (∑ j, mixPoint a θ j * Real.exp (-(g j)/a)) =\n      softmaxDenominator (fun i => (θ-g) i / a) /\n        softmaxDenominator (fun i => θ i / a)",
+      "sha256": "aef11aca44cfa4c0e143fcc104b91c53b4c8512cf7ff4b7a9886c6c196891c16"
+    },
+    "BanditRL.OnlineEntropy.KLBoundary.mix_difference": {
+      "header": "theorem mix_difference :\n  ∀ {d : ℕ} [NeZero d] (a : ℝ) (θ g : Fin d → ℝ), 0 ≤ a →\n    mixCharge a θ g =\n      mixValue a (θ-g) - mixValue a θ + ∑ j, g j * mixPoint a θ j",
+      "sha256": "e0a1ae3011f6292d3e14703ce1783010ae5f837dafdb0a69e7c277b1f21a721e"
+    },
+    "BanditRL.OnlineEntropy.KLBoundary.centered_decrease": {
+      "header": "theorem centered_decrease :\n  ∀ {d : ℕ} [NeZero d] (a b : ℝ) (θ : Fin d → ℝ), 0 ≤ a → a ≤ b →\n    mixValue b θ - b * Real.log d ≤ mixValue a θ - a * Real.log d",
+      "sha256": "8944dab97305bcca614f2fe7ce2f23a955fc2ee1ea715d4bbac2c9fbd9e23002"
+    },
+    "BanditRL.OnlineEntropy.KLBoundary.mean_bounds": {
+      "header": "theorem mean_bounds {d : ℕ} (g x : Fin d → ℝ) (hx : x ∈ nonnegativeMassSimplex d 1) :\n    -‖g‖ ≤ (∑ j, g j * x j) ∧ (∑ j, g j * x j) ≤ ‖g‖",
+      "sha256": "15a4aa776dd511dcfd3ae40a214c1d2b61195dd1905a5666cb043edd59ffa034"
+    },
+    "BanditRL.OnlineEntropy.KLBoundary.zero_charge": {
+      "header": "theorem zero_charge {d : ℕ} [NeZero d] (θ g : Fin d → ℝ)\n    (hθ : ∀ i j, θ i = θ j) :\n    mixCharge 0 θ g = 0 ↔ ∀ i j, g i = g j",
+      "sha256": "aa0857d373fcb9b59d84d744c57c05e4192d993884c285cb605185dca366fe18"
+    },
+    "BanditRL.OnlineEntropy.KLBoundary.charge_bounds": {
+      "header": "theorem charge_bounds :\n  ∀ {d : ℕ} [NeZero d] (a : ℝ) (θ g : Fin d → ℝ), 0 ≤ a →\n    (a = 0 → ∀ j k, θ j = θ k) →\n    0 ≤ mixCharge a θ g ∧ mixCharge a θ g ≤ 2 * ‖g‖ ∧\n      (0 < a → mixCharge a θ g ≤ ‖g‖^2 / (2*a)) ∧\n      (a = 0 → (mixCharge a θ g = 0 ↔ ∀ j k, g j = g k))",
+      "sha256": "6ce83940ab0a0cbf3ad2fa45b0fea49e8899546aa6a389aad6aa52e13fbc3a87"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineMixCharge.lean": "1e1bc814a24a7d321606aa40c5f61fecd745169607c5d5450dcf2693fb48e90f"
+  },
+  "blind_packet_sha256": "fdafdf472e53520145ce52e9402962a86917ceb838e6ef7ea606755d3b29c20a",
+  "packet_digests": [
+    "fdafdf472e53520145ce52e9402962a86917ceb838e6ef7ea606755d3b29c20a"
+  ],
+  "reviewed_statement": "def mixPoint {d : ℕ} (a : ℝ) (θ : Fin d → ℝ) (j : Fin d) : ℝ :=\n  if a = 0 then 1 / (d:ℝ) else softmaxProbability (fun i => θ i / a) j\n\ndef mixValue {d : ℕ} [NeZero d] (a : ℝ) (θ : Fin d → ℝ) : ℝ :=\n  if a = 0 then univ.sup' univ_nonempty θ\n  else a * Real.log (softmaxDenominator (fun i => θ i / a))\n\ndef mixCharge {d : ℕ} [NeZero d] (a : ℝ) (θ g : Fin d → ℝ) : ℝ :=\n  (if a = 0 then -univ.sup' univ_nonempty θ + univ.sup' univ_nonempty (θ-g)\n   else a * Real.log (∑ j, mixPoint a θ j * Real.exp (-(g j)/a))) +\n  ∑ j, g j * mixPoint a θ j\n\ndef valueTarget : Prop :=\n  ∀ {d : ℕ} [NeZero d] (a : ℝ) (θ : Fin d → ℝ), 0 ≤ a →\n    let V := nonnegativeMassSimplex d 1\n    let F := fun x => (∑ j, θ j * x j) - a * entropy x\n    IsGreatest (F '' V) (mixValue a θ) ∧\n      mixPoint a θ ∈ V ∧ (∀ j, 0 < mixPoint a θ j) ∧\n      (F (mixPoint a θ) = mixValue a θ ↔ (a = 0 → ∀ j k, θ j = θ k))\n\ndef formulaTarget : Prop :=\n  ∀ {d : ℕ} [NeZero d] (a : ℝ) (θ g : Fin d → ℝ), 0 ≤ a →\n    mixCharge a θ g =\n      mixValue a (θ-g) - mixValue a θ + ∑ j, g j * mixPoint a θ j\n\ndef chargeTarget : Prop :=\n  ∀ {d : ℕ} [NeZero d] (a : ℝ) (θ g : Fin d → ℝ), 0 ≤ a →\n    (a = 0 → ∀ j k, θ j = θ k) →\n    0 ≤ mixCharge a θ g ∧ mixCharge a θ g ≤ 2 * ‖g‖ ∧\n      (0 < a → mixCharge a θ g ≤ ‖g‖^2 / (2*a)) ∧\n      (a = 0 → (mixCharge a θ g = 0 ↔ ∀ j k, g j = g k))\n\ndef centeredTarget : Prop :=\n  ∀ {d : ℕ} [NeZero d] (a b : ℝ) (θ : Fin d → ℝ), 0 ≤ a → a ≤ b →\n    mixValue b θ - b * Real.log d ≤ mixValue a θ - a * Real.log d",
+  "correspondence": "Single-step properties of Algorithm 7.3. The algorithm is responsible for the invariant when calling the charge estimate."
+}

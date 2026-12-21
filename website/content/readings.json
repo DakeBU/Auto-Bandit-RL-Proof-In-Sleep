@@ -31976,16 +31976,8 @@
       },
       "notation": [
         {
-          "term": "x",
-          "meaning": "Current probability vector with strictly positive coordinates."
-        },
-        {
-          "term": "y",
-          "meaning": "Unnormalized auxiliary minimizer at the current scale a."
-        },
-        {
-          "term": "z",
-          "meaning": "Any point on the segment from x to y."
+          "term": "x, y, z",
+          "meaning": "The positive prediction x, its unnormalized tilt y and any point z on the segment between them."
         },
         {
           "term": "M",
@@ -32247,6 +32239,827 @@
           "pages": "printed p. 109 / PDF p. 121",
           "pdf_page": 121,
           "url": "https://arxiv.org/pdf/1912.13213v10#page=121"
+        }
+      ]
+    },
+    {
+      "slug": "online-gap-recurrence",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 7.6, Lemma 7.16 and its scalar consequences",
+        "pages": "printed p. 114 / PDF p. 126",
+        "pdf_page": 126,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=126"
+      },
+      "notation": [
+        {
+          "term": "Dᵢ",
+          "meaning": "Value after i updates."
+        },
+        {
+          "term": "aᵢ",
+          "meaning": "Size of the next input, indexed from zero."
+        },
+        {
+          "term": "h",
+          "meaning": "The increment from Dᵢ to Dᵢ₊₁."
+        },
+        {
+          "term": "S",
+          "meaning": "Sum of squared inputs before the horizon."
+        }
+      ],
+      "algorithm": {
+        "title": "Check both applicable bounds",
+        "kind": "Two bounds on each increment",
+        "steps": [
+          {
+            "title": "Start with the linear bound",
+            "detail": "Use the linear bound even if several previous values vanished.",
+            "math": "0\\le h\\le ba_i",
+            "fallback": "The sign of b need not be assumed separately."
+          },
+          {
+            "title": "Check the current value",
+            "detail": "Only at a positive value is the second constraint imposed.",
+            "math": "h\\le ca_i^2/(2D_i)",
+            "fallback": "At zero the product of h and the old value already vanishes."
+          },
+          {
+            "title": "Square the update",
+            "detail": "Collect both terms of the change.",
+            "math": "(D_i+h)^2-D_i^2=h^2+2hD_i",
+            "fallback": "Use a different bound on each summand."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineAdaptiveEnergy.step_square",
+        "BanditRL.OnlineAdaptiveEnergy.prefix_square",
+        "BanditRL.OnlineAdaptiveEnergy.recurrence_bound",
+        "BanditRL.OnlineAdaptiveEnergy.negative_coefficient",
+        "BanditRL.OnlineAdaptiveEnergy.parameter_bound",
+        "BanditRL.OnlineAdaptiveEnergy.conditional_regret"
+      ],
+      "source_theorems": [
+        {
+          "label": "Bound one change",
+          "pages": "printed 114 / PDF 126",
+          "pdf_page": 126,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=126",
+          "math": "D_{i+1}^2-D_i^2\\le(b^2+c)a_i^2",
+          "fallback": "The squared increment uses the first cap and the cross term uses the second cap.",
+          "plain": "The squared increment uses the first cap and the cross term uses the second cap.",
+          "relationship": "At zero the cross term vanishes and the right side of its estimate is nonnegative.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nondecreasing real sequence D starts at zero. Inputs are nonnegative and c is nonnegative in the recurrence bound. The second cap is inactive whenever D is zero.",
+            "assumptions": "Nonnegative c and current value, nonnegative increment and both applicable caps.",
+            "parameters": "One step.",
+            "guarantee": "The squared increment uses the first cap and the cross term uses the second cap.",
+            "evaluation": "Check a finite prefix from the initial zero value."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "No division by a zero value occurs."
+          }
+        },
+        {
+          "label": "Sum a finite prefix",
+          "pages": "printed 114 / PDF 126",
+          "pdf_page": 126,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=126",
+          "math": "D_T^2\\le(b^2+c)S",
+          "fallback": "The terminal value is nonnegative and its square obeys the energy bound.",
+          "plain": "The terminal value is nonnegative and its square obeys the energy bound.",
+          "relationship": "Induct on the number of steps.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nondecreasing real sequence D starts at zero. Inputs are nonnegative and c is nonnegative in the recurrence bound. The second cap is inactive whenever D is zero.",
+            "assumptions": "Nonnegative c, zero start and monotone updates with the two caps.",
+            "parameters": "Any horizon.",
+            "guarantee": "The terminal value is nonnegative and its square obeys the energy bound.",
+            "evaluation": "Check a finite prefix from the initial zero value."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "Only the played prefix is constrained."
+          }
+        },
+        {
+          "label": "Apply Lemma 7.16",
+          "pages": "printed 114 / PDF 126",
+          "pdf_page": 126,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=126",
+          "math": "D_T\\le\\sqrt{(b^2+c)S}",
+          "fallback": "The bound holds at every horizon, even before the first positive input.",
+          "plain": "The bound holds at every horizon, even before the first positive input.",
+          "relationship": "Take the square root of the prefix estimate.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A nondecreasing real sequence D starts at zero. Inputs are nonnegative and c is nonnegative in the recurrence bound. The second cap is inactive whenever D is zero.",
+            "assumptions": "Nonnegative inputs and c, monotone sequence starting at zero, and applicable caps.",
+            "parameters": "All horizons and any real b.",
+            "guarantee": "The bound holds at every horizon, even before the first positive input.",
+            "evaluation": "Check a finite prefix from the initial zero value."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The sign of c and the branch at zero are explicit."
+          }
+        },
+        {
+          "label": "Test the sign convention",
+          "pages": "printed 114 / PDF 126",
+          "pdf_page": 126,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=126",
+          "math": "\\sqrt3<2",
+          "fallback": "A negative coefficient can break the result when the second cap is disabled at zero.",
+          "plain": "A negative coefficient can break the result when the second cap is disabled at zero.",
+          "relationship": "Take one jump of two and no further changes.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nondecreasing real sequence D starts at zero. Inputs are nonnegative and c is nonnegative in the recurrence bound. The second cap is inactive whenever D is zero.",
+            "assumptions": "Allow negative c and disable the second cap at zero.",
+            "parameters": "An existential example at one step.",
+            "guarantee": "A negative coefficient can break the result when the second cap is disabled at zero.",
+            "evaluation": "Check a finite prefix from the initial zero value."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "This is a test of the extended convention."
+          }
+        },
+        {
+          "label": "Use the AdaHedge parameter",
+          "pages": "printed 114 / PDF 126",
+          "pdf_page": 126,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=126",
+          "math": "\\alpha^2 L_T\\le\\sqrt{(4+\\alpha^2)S}",
+          "fallback": "The scaled final value is controlled by the squared inputs.",
+          "plain": "The scaled final value is controlled by the squared inputs.",
+          "relationship": "Set q to the square of the parameter.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nondecreasing real sequence D starts at zero. Inputs are nonnegative and c is nonnegative in the recurrence bound. The second cap is inactive whenever D is zero.",
+            "assumptions": "Positive parameter, zero start, nonnegative inputs and both applicable bounds.",
+            "parameters": "Any horizon.",
+            "guarantee": "The scaled final value is controlled by the squared inputs.",
+            "evaluation": "Check a finite prefix from the initial zero value."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "Index T denotes the value after T updates."
+          }
+        },
+        {
+          "label": "Read the tuned constant",
+          "pages": "printed 114 / PDF 126",
+          "pdf_page": 126,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=126",
+          "math": "R\\le2\\sqrt{(4+\\log d)S}",
+          "fallback": "The scalar regret premise and logarithmic scale imply the tuned upper bound.",
+          "plain": "The scalar regret premise and logarithmic scale imply the tuned upper bound.",
+          "relationship": "Use the scaled prefix estimate with the logarithm as multiplier.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nondecreasing real sequence D starts at zero. Inputs are nonnegative and c is nonnegative in the recurrence bound. The second cap is inactive whenever D is zero.",
+            "assumptions": "More than one action, the stated scale constraints and R at most twice log dimension times the terminal scale.",
+            "parameters": "Any real R and finite horizon.",
+            "guarantee": "The scalar regret premise and logarithmic scale imply the tuned upper bound.",
+            "evaluation": "Check a finite prefix from the initial zero value."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The statement assumes an upper bound on R."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Why specify the sign of c?",
+        "intro": "Suppose the quadratic constraint is omitted at zero. Try b equal to two and c equal to negative one.",
+        "steps": [
+          {
+            "title": "Make a first jump",
+            "detail": "Use one unit of input and take the largest permitted jump.",
+            "math": "a_0=1,\\ D_0=0,\\ D_1=2",
+            "fallback": "The linear bound holds at equality."
+          },
+          {
+            "title": "Keep the value fixed",
+            "detail": "Set every later input to zero.",
+            "math": "a_i=0,\\ D_i=2\\quad(i\\ge1)",
+            "fallback": "Both caps then permit an increment of zero."
+          },
+          {
+            "title": "Test the claimed conclusion",
+            "detail": "The coefficient under the root is positive.",
+            "math": "\\sqrt{4-1}<2",
+            "fallback": "The bound nevertheless fails for this extension."
+          }
+        ],
+        "takeaway": "A nonnegative coefficient c makes the cross term estimate valid at zero.",
+        "boundary": "The book assigns infinity to the fraction before multiplication by c. For negative c, multiplying infinity by that coefficient and omitting the second constraint give different statements. This test concerns only the omission convention."
+      },
+      "proof_bridge": {
+        "title": "Rescale before applying the lemma",
+        "summary": "A finite prefix is sufficient. For the AdaHedge application take q positive and multiply the entire scale sequence L by q.",
+        "steps": [
+          {
+            "title": "Set the new variable",
+            "detail": "The first cap becomes twice the input.",
+            "math": "D_i=qL_i",
+            "fallback": "The second coefficient becomes q."
+          },
+          {
+            "title": "Sum the square increments",
+            "detail": "The square of the initial value vanishes.",
+            "math": "D_T^2\\le (4+q)S",
+            "fallback": "This includes an empty prefix."
+          },
+          {
+            "title": "Use the logarithmic parameter",
+            "detail": "For more than one action the logarithm is positive.",
+            "math": "q=\\log d,\\quad R\\le 2qL_T",
+            "fallback": "The premise on R comes from an independent regret argument."
+          }
+        ],
+        "boundary": "These statements contain real sequences. An application still has to establish that the algorithm obeys the recurrence."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Two ways to bound the one-step cost",
+          "pages": "printed p. 113 / PDF p. 125",
+          "pdf_page": 125,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=125"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "AdaHedge and the scale recurrence",
+          "pages": "printed p. 114 / PDF p. 126",
+          "pdf_page": 126,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=126"
+        }
+      ]
+    },
+    {
+      "slug": "online-mix-charge",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 7.6, Algorithm 7.3, both branches of the one-step charge",
+        "pages": "printed p. 113 / PDF p. 125",
+        "pdf_page": 125,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=125"
+      },
+      "notation": [
+        {
+          "term": "θ",
+          "meaning": "Negative cumulative losses before the current observation."
+        },
+        {
+          "term": "Mₐ",
+          "meaning": "Maximum score minus a times negative entropy on the simplex."
+        },
+        {
+          "term": "p",
+          "meaning": "Chosen distribution, uniform at zero and softmax otherwise."
+        },
+        {
+          "term": "C",
+          "meaning": "Charge for feedback g at scale a."
+        }
+      ],
+      "algorithm": {
+        "title": "Evaluate the same scale twice",
+        "kind": "The AdaHedge charge",
+        "steps": [
+          {
+            "title": "Look at the old scale",
+            "detail": "When the scale vanishes, take the maximal score.",
+            "math": "M_0(\\theta)=\\max_j\\theta_j",
+            "fallback": "Uniform play attains this maximum only at a tie."
+          },
+          {
+            "title": "Update the score",
+            "detail": "Subtract the signed feedback coordinate by coordinate.",
+            "math": "\\theta^\\prime=\\theta-g",
+            "fallback": "The scale stays fixed for this comparison."
+          },
+          {
+            "title": "Add the loss paid",
+            "detail": "The resulting charge determines the next scale.",
+            "math": "C=M_a(\\theta^\\prime)-M_a(\\theta)+g^\\top p",
+            "fallback": "The current prediction precedes the observation."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineEntropy.KLBoundary.zero_linear",
+        "BanditRL.OnlineEntropy.KLBoundary.mix_maximum",
+        "BanditRL.OnlineEntropy.KLBoundary.mix_difference",
+        "BanditRL.OnlineEntropy.KLBoundary.centered_decrease",
+        "BanditRL.OnlineEntropy.KLBoundary.zero_charge",
+        "BanditRL.OnlineEntropy.KLBoundary.charge_bounds"
+      ],
+      "source_theorems": [
+        {
+          "label": "Recognize a tie",
+          "pages": "printed 113 / PDF 125",
+          "pdf_page": 125,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=125",
+          "math": "\\theta^\\top x\\le\\max_j\\theta_j",
+          "fallback": "A strictly positive distribution attains the maximum precisely at flat scores.",
+          "plain": "A strictly positive distribution attains the maximum precisely at flat scores.",
+          "relationship": "Sum the coordinate shortfalls with positive weights.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nonempty finite action set, closed simplex, nonnegative scale a, real scores and arbitrary real feedback. When a is zero, flat scores are required for the optimal prediction and the charge bounds.",
+            "assumptions": "Probability vector, positive for the equality test.",
+            "parameters": "All scores.",
+            "guarantee": "A strictly positive distribution attains the maximum precisely at flat scores.",
+            "evaluation": "Both values use the multiplier from before the update."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "For boundary candidates only the inequality is required."
+          }
+        },
+        {
+          "label": "Separate value and optimizer",
+          "pages": "printed 113 / PDF 125",
+          "pdf_page": 125,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=125",
+          "math": "F_a(x)=\\theta^\\top x-aH(x)",
+          "fallback": "The maximum is attained. The chosen law is optimal if and only if a zero scale implies a tie.",
+          "plain": "The maximum is attained. The chosen law is optimal if and only if a zero scale implies a tie.",
+          "relationship": "Use the zero and positive gap results in their respective branches.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nonempty finite action set, closed simplex, nonnegative scale a, real scores and arbitrary real feedback. When a is zero, flat scores are required for the optimal prediction and the charge bounds.",
+            "assumptions": "Nonnegative scale.",
+            "parameters": "Every score vector.",
+            "guarantee": "The maximum is attained. The chosen law is optimal if and only if a zero scale implies a tie.",
+            "evaluation": "Both values use the multiplier from before the update."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "Uniform play need not optimize arbitrary scores at zero."
+          }
+        },
+        {
+          "label": "Unify both branches",
+          "pages": "printed 113 / PDF 125",
+          "pdf_page": 125,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=125",
+          "math": "C=M_a(\\theta-g)-M_a(\\theta)+g^\\top p",
+          "fallback": "The charge equals the change of the raw value plus the paid loss.",
+          "plain": "The charge equals the change of the raw value plus the paid loss.",
+          "relationship": "Use the log ratio for positive scale and expand maxima at zero.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A nonempty finite action set, closed simplex, nonnegative scale a, real scores and arbitrary real feedback. When a is zero, flat scores are required for the optimal prediction and the charge bounds.",
+            "assumptions": "Nonnegative scale.",
+            "parameters": "All scores and feedback.",
+            "guarantee": "The charge equals the change of the raw value plus the paid loss.",
+            "evaluation": "Both values use the multiplier from before the update."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The identity holds even away from a valid trajectory."
+          }
+        },
+        {
+          "label": "Compare different scales",
+          "pages": "printed 112 / PDF 124",
+          "pdf_page": 124,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=124",
+          "math": "M_b-b\\log d\\le M_a-a\\log d",
+          "fallback": "The centered value cannot increase as the scale grows.",
+          "plain": "The centered value cannot increase as the scale grows.",
+          "relationship": "Evaluate the earlier objective at a later optimizer.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nonempty finite action set, closed simplex, nonnegative scale a, real scores and arbitrary real feedback. When a is zero, flat scores are required for the optimal prediction and the charge bounds.",
+            "assumptions": "Ordered nonnegative scales.",
+            "parameters": "Same score vector at both scales.",
+            "guarantee": "The centered value cannot increase as the scale grows.",
+            "evaluation": "Both values use the multiplier from before the update."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The centered negative entropy is nonnegative."
+          }
+        },
+        {
+          "label": "Detect the first signal",
+          "pages": "printed 113 / PDF 125",
+          "pdf_page": 125,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=125",
+          "math": "C=0\\iff g_j=g_k\\ (\\forall j,k)",
+          "fallback": "At zero with tied scores, charge is zero exactly for constant feedback.",
+          "plain": "At zero with tied scores, charge is zero exactly for constant feedback.",
+          "relationship": "Translate equality into optimality of the uniform law after the update.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nonempty finite action set, closed simplex, nonnegative scale a, real scores and arbitrary real feedback. When a is zero, flat scores are required for the optimal prediction and the charge bounds.",
+            "assumptions": "Zero scale and equal scores.",
+            "parameters": "Any real feedback.",
+            "guarantee": "At zero with tied scores, charge is zero exactly for constant feedback.",
+            "evaluation": "Both values use the multiplier from before the update."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The common loss may be nonzero."
+          }
+        },
+        {
+          "label": "Bound one increment",
+          "pages": "printed 113 / PDF 125",
+          "pdf_page": 125,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=125",
+          "math": "0\\le C\\le2\\|g\\|_\\infty",
+          "fallback": "At positive scale the charge is also at most the squared sup norm divided by twice the scale.",
+          "plain": "At positive scale the charge is also at most the squared sup norm divided by twice the scale.",
+          "relationship": "Use both optimizing distributions and the scaled KL estimate.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A nonempty finite action set, closed simplex, nonnegative scale a, real scores and arbitrary real feedback. When a is zero, flat scores are required for the optimal prediction and the charge bounds.",
+            "assumptions": "Nonnegative scale and flat scores if the scale vanishes.",
+            "parameters": "All real feedback.",
+            "guarantee": "At positive scale the charge is also at most the squared sup norm divided by twice the scale.",
+            "evaluation": "Both values use the multiplier from before the update."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "At zero scale the quadratic estimate is disabled."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A deliberately inconsistent state",
+        "intro": "Start at zero scale with scores one and zero. Use feedback one and zero. This is a test of the assumptions on a single state.",
+        "steps": [
+          {
+            "title": "Play uniformly",
+            "detail": "The first prediction has mass one half.",
+            "math": "g^\\top p=1/2",
+            "fallback": "The maximal score was one."
+          },
+          {
+            "title": "Subtract the feedback",
+            "detail": "The new scores are tied at zero.",
+            "math": "M_0(\\theta-g)=0",
+            "fallback": "The maximal score fell by one."
+          },
+          {
+            "title": "Compute the charge",
+            "detail": "The charge becomes negative.",
+            "math": "C=-1+1/2=-1/2",
+            "fallback": "The original scores violated the tie condition."
+          }
+        ],
+        "takeaway": "The update formula makes sense at this input, but nonnegativity fails. The trajectory proof rules this state out.",
+        "boundary": "At zero scale and flat scores the charge vanishes exactly when every coordinate of the new feedback agrees."
+      },
+      "proof_bridge": {
+        "title": "Use one optimum as a candidate for the other",
+        "summary": "Changing the score subtracts a linear function. Use the two maximizing distributions in turn.",
+        "steps": [
+          {
+            "title": "Keep the old candidate",
+            "detail": "The updated maximum is at least the updated objective at the old optimizer.",
+            "math": "0\\le C",
+            "fallback": "Flat scores justify this argument at zero."
+          },
+          {
+            "title": "Try the new optimizer",
+            "detail": "The difference between two expected losses is at most twice the maximum absolute loss.",
+            "math": "C\\le2\\|g\\|_\\infty",
+            "fallback": "This estimate works even at zero."
+          },
+          {
+            "title": "Use the exact KL gap",
+            "detail": "At a positive scale there is a second estimate.",
+            "math": "C\\le\\|g\\|_\\infty^2/(2a)",
+            "fallback": "The divergence from the prediction pays for a change of optimizer."
+          }
+        ],
+        "boundary": "The value decreases with scale after subtracting scale times log dimension. The raw value need not decrease."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Comparing regularization scales",
+          "pages": "printed p. 112 / PDF p. 124",
+          "pdf_page": 124,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=124"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Scalar recurrence",
+          "pages": "printed p. 114 / PDF p. 126",
+          "pdf_page": 126,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=126"
+        }
+      ]
+    },
+    {
+      "slug": "online-adahedge",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 7.6, Algorithm 7.3 and the regret bounds following Lemma 7.16",
+        "pages": "printed p. 113 / PDF p. 125",
+        "pdf_page": 125,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=125"
+      },
+      "notation": [
+        {
+          "term": "Lᵢ",
+          "meaning": "Scale before decision i. After T observations the book writes L_T as lambda with subscript T plus one."
+        },
+        {
+          "term": "θᵢ",
+          "meaning": "Negative sum of the first i feedback vectors."
+        },
+        {
+          "term": "B",
+          "meaning": "Negative comparator entropy plus log dimension, with the convention H(u) = sum of u times log u."
+        },
+        {
+          "term": "S",
+          "meaning": "Sum of squared sup norms through the last observed round."
+        }
+      ],
+      "algorithm": {
+        "title": "Run AdaHedge with zero-based dates",
+        "kind": "AdaHedge from the first tie",
+        "steps": [
+          {
+            "title": "Predict",
+            "detail": "At zero use the uniform distribution. At a positive scale apply softmax to the scaled scores.",
+            "math": "x_i=p(L_i,\\theta_i)",
+            "fallback": "No current feedback has entered the prediction."
+          },
+          {
+            "title": "Observe the feedback",
+            "detail": "Compute the charge at the old scale and subtract the feedback from the scores.",
+            "math": "\\theta_{i+1}=\\theta_i-g_i",
+            "fallback": "The charge uses the loss paid at the current law."
+          },
+          {
+            "title": "Increase the scale",
+            "detail": "Use the new scale on the next round.",
+            "math": "L_{i+1}=L_i+C_i/\\alpha^2",
+            "fallback": "A zero increment leaves the scale unchanged."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineEntropy.KLBoundary.ada_invariant",
+        "BanditRL.OnlineEntropy.KLBoundary.ada_caps",
+        "BanditRL.OnlineEntropy.KLBoundary.ada_trace",
+        "BanditRL.OnlineEntropy.KLBoundary.ada_potential",
+        "BanditRL.OnlineEntropy.KLBoundary.ada_bounds",
+        "BanditRL.OnlineEntropy.KLBoundary.ada_tuned"
+      ],
+      "source_theorems": [
+        {
+          "label": "Recognize a zero scale",
+          "pages": "printed 113 / PDF 125",
+          "pdf_page": 125,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=125",
+          "math": "L_i=0\\iff\\forall k<i,\\ g_k\\text{ constant}",
+          "fallback": "Each earlier feedback vector must have equal coordinates. In particular all scores are tied at zero scale.",
+          "plain": "Each earlier feedback vector must have equal coordinates. In particular all scores are tied at zero scale.",
+          "relationship": "Use the charge test and induction.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Linear losses on a nonempty finite probability simplex with arbitrary signed feedback, a positive parameter and a fixed probability comparator. No bound on the feedback size is required in advance.",
+            "assumptions": "Positive parameter and nonempty action set.",
+            "parameters": "Every prefix.",
+            "guarantee": "Each earlier feedback vector must have equal coordinates. In particular all scores are tied at zero scale.",
+            "evaluation": "Predict first and use the updated scale after the last observation in the bound."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The common feedback may vary with the round."
+          }
+        },
+        {
+          "label": "Control each increment",
+          "pages": "printed 114 / PDF 126",
+          "pdf_page": 126,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=126",
+          "math": "0\\le\\alpha^2(L_{i+1}-L_i)\\le2\\|g_i\\|_\\infty",
+          "fallback": "The second cap is the squared norm divided by twice the old scale when that scale is positive.",
+          "plain": "The second cap is the squared norm divided by twice the old scale when that scale is positive.",
+          "relationship": "Apply the charge estimates at a reachable state.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Linear losses on a nonempty finite probability simplex with arbitrary signed feedback, a positive parameter and a fixed probability comparator. No bound on the feedback size is required in advance.",
+            "assumptions": "Positive parameter.",
+            "parameters": "Any round and real feedback.",
+            "guarantee": "The second cap is the squared norm divided by twice the old scale when that scale is positive.",
+            "evaluation": "Predict first and use the updated scale after the last observation in the bound."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Only the linear cap is used at zero."
+          }
+        },
+        {
+          "label": "Run Algorithm 7.3",
+          "pages": "printed 113 / PDF 125",
+          "pdf_page": 125,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=125",
+          "math": "x_i=p(L_i,\\theta_i)",
+          "fallback": "The scale is nondecreasing, every play is feasible and the uniform and softmax branches agree with the score and charge histories.",
+          "plain": "The scale is nondecreasing, every play is feasible and the uniform and softmax branches agree with the score and charge histories.",
+          "relationship": "Combine the invariant with both recursions.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Linear losses on a nonempty finite probability simplex with arbitrary signed feedback, a positive parameter and a fixed probability comparator. No bound on the feedback size is required in advance.",
+            "assumptions": "Positive parameter and at least one action.",
+            "parameters": "All dates and all signed feedback sequences.",
+            "guarantee": "The scale is nondecreasing, every play is feasible and the uniform and softmax branches agree with the score and charge histories.",
+            "evaluation": "Predict first and use the updated scale after the last observation in the bound."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The returned trace includes the exact test for zero scale."
+          }
+        },
+        {
+          "label": "Telescope the centered value",
+          "pages": "printed 112 / PDF 124",
+          "pdf_page": 124,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=124",
+          "math": "\\sum_{i<T}g_i^\\top x_i+P_T\\le\\alpha^2L_T",
+          "fallback": "The loss paid plus the final centered value is at most the total charge.",
+          "plain": "The loss paid plus the final centered value is at most the total charge.",
+          "relationship": "First change scores, then change the scale.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Linear losses on a nonempty finite probability simplex with arbitrary signed feedback, a positive parameter and a fixed probability comparator. No bound on the feedback size is required in advance.",
+            "assumptions": "Positive parameter.",
+            "parameters": "Any finite horizon.",
+            "guarantee": "The loss paid plus the final centered value is at most the total charge.",
+            "evaluation": "Predict first and use the updated scale after the last observation in the bound."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The initial potential is zero."
+          }
+        },
+        {
+          "label": "Compare the two bounds",
+          "pages": "printed 114 / PDF 126",
+          "pdf_page": 126,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=126",
+          "math": "R_T\\le(1+B/\\alpha^2)\\sqrt{(4+\\alpha^2)S}",
+          "fallback": "The theorem proves both the observed and worst-case guarantees.",
+          "plain": "The theorem proves both the observed and worst-case guarantees.",
+          "relationship": "Use the scaled recurrence with the two verified increment caps.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Linear losses on a nonempty finite probability simplex with arbitrary signed feedback, a positive parameter and a fixed probability comparator. No bound on the feedback size is required in advance.",
+            "assumptions": "Positive parameter, linear feedback and a finite nonempty action set.",
+            "parameters": "Every probability comparator and finite horizon.",
+            "guarantee": "The theorem proves both the observed and worst-case guarantees.",
+            "evaluation": "Predict first and use the updated scale after the last observation in the bound."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No prior bound on the inputs is required."
+          }
+        },
+        {
+          "label": "Choose the logarithmic parameter",
+          "pages": "printed 114 / PDF 126",
+          "pdf_page": 126,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=126",
+          "math": "R_T\\le2\\sqrt{(4+\\log d)S}",
+          "fallback": "Choose the square root of log dimension as the parameter.",
+          "plain": "Choose the square root of log dimension as the parameter.",
+          "relationship": "Use the upper bound of zero for negative entropy.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Linear losses on a nonempty finite probability simplex with arbitrary signed feedback, a positive parameter and a fixed probability comparator. No bound on the feedback size is required in advance.",
+            "assumptions": "At least two actions and linear losses.",
+            "parameters": "All horizons and feasible comparators.",
+            "guarantee": "Choose the square root of log dimension as the parameter.",
+            "evaluation": "Predict first and use the updated scale after the last observation in the bound."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The dimension restriction makes the parameter positive."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A tie after two different losses",
+        "intro": "Use two actions and parameter one. The first feedback distinguishes the actions. The second feedback cancels that difference.",
+        "steps": [
+          {
+            "title": "Begin uniformly",
+            "detail": "The first feedback is one and zero.",
+            "math": "C_0=1/2,\\quad L_1=1/2",
+            "fallback": "The maximal score remains zero and the loss paid is one half."
+          },
+          {
+            "title": "Cancel the first score change",
+            "detail": "Give the first action feedback minus one.",
+            "math": "g_1=(-1,0),\\quad\\theta_2=(0,0)",
+            "fallback": "The total scores are tied again."
+          },
+          {
+            "title": "Check the remembered scale",
+            "detail": "The scale can only increase.",
+            "math": "L_2\\ge L_1>0",
+            "fallback": "The next prediction is uniform by softmax at equal scores."
+          }
+        ],
+        "takeaway": "Equal cumulative scores do not imply zero scale. The scale stays zero exactly when every earlier feedback vector was constant within its round.",
+        "boundary": "With one action all rounds are ties. The general bounds still apply but the logarithmic tuning would give a zero parameter."
+      },
+      "proof_bridge": {
+        "title": "Turn charges into a regret bound",
+        "summary": "The score value centered by scale times log dimension can only decrease when the scale is enlarged.",
+        "steps": [
+          {
+            "title": "Use the old scale first",
+            "detail": "Express each charge by a value difference, then enlarge the scale.",
+            "math": "P_i=M_{L_i}(\\theta_i)-L_i\\log d",
+            "fallback": "The successive centered values telescope."
+          },
+          {
+            "title": "Insert the comparator",
+            "detail": "Compare its regularized score to the terminal maximum.",
+            "math": "R_T\\le (B+\\alpha^2)L_T",
+            "fallback": "This estimate uses the scale after the last update."
+          },
+          {
+            "title": "Control the final scale",
+            "detail": "Apply Lemma 7.16 to the rescaled sequence.",
+            "math": "\\alpha^2 L_T\\le\\sqrt{(4+\\alpha^2)S}",
+            "fallback": "The last substitution gives the worst-case estimate."
+          }
+        ],
+        "boundary": "The statements concern linear regret. Similar worst-case constants do not imply similar empirical performance."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "One-step charge",
+          "pages": "printed p. 113 / PDF p. 125",
+          "pdf_page": 125,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=125"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Scalar recurrence and tuned estimate",
+          "pages": "printed p. 114 / PDF p. 126",
+          "pdf_page": 126,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=126"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Remark 7.17 on empirical behavior",
+          "pages": "printed p. 115 / PDF p. 127",
+          "pdf_page": 127,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=127"
         }
       ]
     }

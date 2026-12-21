@@ -902,3 +902,6 @@ import BanditRLProof.OnlineEntropyEdge
 import BanditRLProof.OnlineGibbs
 import BanditRLProof.OnlineEntropicLeader
 import BanditRLProof.OnlineWeightedLeader
+import BanditRLProof.OnlineGapRecurrence
+import BanditRLProof.OnlineMixCharge
+import BanditRLProof.OnlineAdaHedge

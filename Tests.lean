@@ -289,3 +289,6 @@ import Tests.OnlineEntropyEdge
 import Tests.OnlineGibbs
 import Tests.OnlineEntropicLeader
 import Tests.OnlineWeightedLeader
+import Tests.OnlineGapRecurrence
+import Tests.OnlineMixCharge
+import Tests.OnlineAdaHedge

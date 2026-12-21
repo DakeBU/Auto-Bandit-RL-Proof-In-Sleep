@@ -18,7 +18,7 @@ ONLINE_LEARNING_ROUTES = {
     "online-first-order", "online-foundations", "online-ftl-failure",
     "online-gamma-curvature-estimates", "online-gamma-properties", "online-gamma-simplex",
     "online-guessing-ogd", "online-guessing-osd", "online-hinge", "online-huber",
-    "online-jensen", "online-kt-endpoints", "online-leader-balance", "online-leader-step", "online-variable-leader", "online-proximal-leader", "online-linearized-leader", "online-leader-potential", "online-ball-leader", "online-mirror-leader", "online-local-split", "online-local-norms", "online-entropic-leader", "online-weighted-leader", "online-binary-bets", "online-kt-wealth", "online-kt-penalty", "online-kt-oco", "online-fenchel", "online-lambert", "online-kt-coordinate", "online-linearization", "online-lipschitz",
+    "online-jensen", "online-kt-endpoints", "online-leader-balance", "online-leader-step", "online-variable-leader", "online-proximal-leader", "online-linearized-leader", "online-leader-potential", "online-ball-leader", "online-mirror-leader", "online-local-split", "online-local-norms", "online-entropic-leader", "online-weighted-leader", "online-gap-recurrence", "online-mix-charge", "online-adahedge", "online-binary-bets", "online-kt-wealth", "online-kt-penalty", "online-kt-oco", "online-fenchel", "online-lambert", "online-kt-coordinate", "online-linearization", "online-lipschitz",
     "online-magnitude-direction", "online-kt-counterexample", "online-kt-rate", "online-minorant", "online-mixed", "online-quantile", "online-betting-reduction", "online-kt-advice", "online-paced-betting", "online-paced-oco", "online-ray-reduction", "online-sleeping-reduction", "online-skipping-kt", "online-sleeping-kt", "online-countable-kt", "online-normal-cone", "online-ogd", "online-optimal-step",
     "online-optimality", "online-osd", "online-osd-policy", "online-support-growth", "online-strong-monotonicity", "online-strong-attainment",
     "online-subgradient-absolute", "online-subgradient-basic",
@@ -928,6 +928,22 @@ class BookRegistryTests(unittest.TestCase):
             chapter = "teaching:" + slug
             for name in names:
                 key = "declaration:BanditRL.OnlineEntropy.KLBoundary." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_adahedge_has_one_owner_per_stage(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ('online-gap-recurrence', ('BanditRL.OnlineAdaptiveEnergy.step_square', 'BanditRL.OnlineAdaptiveEnergy.prefix_square', 'BanditRL.OnlineAdaptiveEnergy.recurrence_bound', 'BanditRL.OnlineAdaptiveEnergy.negative_coefficient', 'BanditRL.OnlineAdaptiveEnergy.scaled_prefix', 'BanditRL.OnlineAdaptiveEnergy.parameter_bound', 'BanditRL.OnlineAdaptiveEnergy.conditional_regret', 'BanditRL.OnlineAdaptiveEnergy.stepCondition')),
+            ('online-mix-charge', ('BanditRL.OnlineEntropy.KLBoundary.mix_mass', 'BanditRL.OnlineEntropy.KLBoundary.zero_linear', 'BanditRL.OnlineEntropy.KLBoundary.zero_maximum', 'BanditRL.OnlineEntropy.KLBoundary.positive_gap', 'BanditRL.OnlineEntropy.KLBoundary.mix_maximum', 'BanditRL.OnlineEntropy.KLBoundary.mix_ratio', 'BanditRL.OnlineEntropy.KLBoundary.mix_difference', 'BanditRL.OnlineEntropy.KLBoundary.centered_decrease', 'BanditRL.OnlineEntropy.KLBoundary.mean_bounds', 'BanditRL.OnlineEntropy.KLBoundary.zero_charge', 'BanditRL.OnlineEntropy.KLBoundary.charge_bounds', 'BanditRL.OnlineEntropy.KLBoundary.mixPoint', 'BanditRL.OnlineEntropy.KLBoundary.mixValue', 'BanditRL.OnlineEntropy.KLBoundary.mixCharge')),
+            ('online-adahedge', ('BanditRL.OnlineEntropy.KLBoundary.ada_history', 'BanditRL.OnlineEntropy.KLBoundary.ada_invariant', 'BanditRL.OnlineEntropy.KLBoundary.ada_caps', 'BanditRL.OnlineEntropy.KLBoundary.ada_sum', 'BanditRL.OnlineEntropy.KLBoundary.ada_trace', 'BanditRL.OnlineEntropy.KLBoundary.ada_potential', 'BanditRL.OnlineEntropy.KLBoundary.ada_data', 'BanditRL.OnlineEntropy.KLBoundary.ada_bounds', 'BanditRL.OnlineEntropy.KLBoundary.ada_tuned', 'BanditRL.OnlineEntropy.KLBoundary.adaScore', 'BanditRL.OnlineEntropy.KLBoundary.adaScale', 'BanditRL.OnlineEntropy.KLBoundary.adaPlay')),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:" + name
                 self.assertIn(key, by_id[chapter])
                 self.assertEqual([chapter], nodes[key]["chapters"])
                 self.assertEqual(["online-learning"], nodes[key]["books"])

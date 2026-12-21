@@ -1,0 +1,66 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 7.6, Algorithm 7.3 and the regret bounds following Lemma 7.16, printed p. 113 / PDF p. 125",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=125"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A positive real parameter, at least one action, arbitrary real linear feedback vectors and a probability comparator.",
+    "Only the logarithmic tuning needs dimension greater than one."
+  ],
+  "representation": [
+    "Zero-based time. The scale at T is the source multiplier at T plus one.",
+    "A separate equivalence characterizes zero scale by coordinate ties within every earlier round.",
+    "The two bounds are stated as two estimates for regret, including the empty horizon."
+  ],
+  "signatures": {
+    "BanditRL.OnlineEntropy.KLBoundary.ada_history": {
+      "header": "theorem ada_history {d : ℕ} (g : ℕ → Fin d → ℝ) (i : ℕ) (j : Fin d) :\n    adaScore g i j = -(∑ k ∈ range i, g k j)",
+      "sha256": "ea404d3afca6ff378894eca294ea094537df586f8b36b585b02416df31c670aa"
+    },
+    "BanditRL.OnlineEntropy.KLBoundary.ada_invariant": {
+      "header": "theorem ada_invariant {d : ℕ} [NeZero d] (α : ℝ) (g : ℕ → Fin d → ℝ) (ha : 0 < α)\n    (i : ℕ) :\n    0 ≤ adaScale α g i ∧\n    (adaScale α g i = 0 ↔ ∀ k < i, ∀ j l, g k j = g k l) ∧\n    (adaScale α g i = 0 → ∀ j l, adaScore g i j = adaScore g i l)",
+      "sha256": "f8c22d50d9fe8656a0c2561984dfb4b57448f4ab6a7f6b7d44713877b6e53835"
+    },
+    "BanditRL.OnlineEntropy.KLBoundary.ada_caps": {
+      "header": "theorem ada_caps {d : ℕ} [NeZero d] (α : ℝ) (g : ℕ → Fin d → ℝ) (ha : 0 < α)\n    (i : ℕ) :\n    let L := adaScale α g\n    L i ≤ L (i+1) ∧ L (i+1) ≤ L i + 2 * ‖g i‖ / α^2 ∧\n      (0 < L i → L (i+1) ≤ L i + ‖g i‖^2 / (2 * L i * α^2))",
+      "sha256": "09da68ec2238a0f700d3649de765e37896cd92cec969ecc685c182168a4745f9"
+    },
+    "BanditRL.OnlineEntropy.KLBoundary.ada_sum": {
+      "header": "theorem ada_sum {d : ℕ} [NeZero d] (α : ℝ) (g : ℕ → Fin d → ℝ) (T : ℕ) :\n    adaScale α g T =\n      (∑ k ∈ range T, mixCharge (adaScale α g k) (adaScore g k) (g k)) / α^2",
+      "sha256": "2b7b005e3ac1f896aef1e43d858ca772d00fd315ee476a6a22ac6fe193c86e51"
+    },
+    "BanditRL.OnlineEntropy.KLBoundary.ada_trace": {
+      "header": "theorem ada_trace :\n  ∀ {d : ℕ} [NeZero d] (α : ℝ) (g : ℕ → Fin d → ℝ), 0 < α →\n    let L := adaScale α g\n    let x := adaPlay α g\n    Monotone L ∧ ∀ i, 0 ≤ L i ∧ x i ∈ nonnegativeMassSimplex d 1 ∧\n      (∀ j, adaScore g i j = -(∑ k ∈ range i, g k j)) ∧\n      (L i = 0 ↔ ∀ k < i, ∀ j l, g k j = g k l) ∧\n      (L i = 0 → ∀ j, x i j = 1/(d:ℝ)) ∧\n      (0 < L i → ∀ j, x i j = softmaxProbability (fun l => adaScore g i l / L i) j) ∧\n      L i = (∑ k ∈ range i, mixCharge (L k) (adaScore g k) (g k)) / α^2",
+      "sha256": "65eaeee7bb67f06bd4056b615a96f3dbac8d3a7a888c895a44845597a0a6d8b0"
+    },
+    "BanditRL.OnlineEntropy.KLBoundary.ada_potential": {
+      "header": "theorem ada_potential {d : ℕ} [NeZero d] (α : ℝ) (g : ℕ → Fin d → ℝ) (ha : 0 < α)\n    (T : ℕ) :\n    let L := adaScale α g\n    (∑ i ∈ range T, ∑ j, g i j * adaPlay α g i j) +\n      (mixValue (L T) (adaScore g T) - L T * Real.log d) ≤ α^2 * L T",
+      "sha256": "5053955f4830385a4f65a59a0dbcd29f6cc11d0da046680efdea43878e99c199"
+    },
+    "BanditRL.OnlineEntropy.KLBoundary.ada_data": {
+      "header": "theorem ada_data {d : ℕ} [NeZero d] (α : ℝ) (g : ℕ → Fin d → ℝ) (T : ℕ)\n    (ha : 0 < α) (u : Fin d → ℝ) (hu : u ∈ nonnegativeMassSimplex d 1) :\n    (∑ i ∈ range T, ∑ j, g i j * (adaPlay α g i j - u j)) ≤\n      (entropy u + Real.log d + α^2) * adaScale α g T",
+      "sha256": "29350f687a9c19bea628904f75ea871f80678dbd62cd3735e1bba35ef9389b30"
+    },
+    "BanditRL.OnlineEntropy.KLBoundary.ada_bounds": {
+      "header": "theorem ada_bounds :\n  ∀ {d : ℕ} [NeZero d] (α : ℝ) (g : ℕ → Fin d → ℝ) (T : ℕ), 0 < α →\n    ∀ u ∈ nonnegativeMassSimplex d 1,\n      let R := ∑ i ∈ range T, ∑ j, g i j * (adaPlay α g i j - u j)\n      let B := entropy u + Real.log d\n      R ≤ (B + α^2) * adaScale α g T ∧\n      R ≤ (B / α^2 + 1) * Real.sqrt ((4 + α^2) * ∑ i ∈ range T, ‖g i‖^2)",
+      "sha256": "b0b71649e1f67ac76f9a509231fe65eb23627c7e5eb0f167a20a71c91ac77451"
+    },
+    "BanditRL.OnlineEntropy.KLBoundary.ada_tuned": {
+      "header": "theorem ada_tuned :\n  ∀ {d : ℕ} [NeZero d] (g : ℕ → Fin d → ℝ) (T : ℕ), 1 < d →\n    ∀ u ∈ nonnegativeMassSimplex d 1,\n      (∑ i ∈ range T, ∑ j, g i j * (adaPlay (Real.sqrt (Real.log d)) g i j - u j)) ≤\n        2 * Real.sqrt ((4 + Real.log d) * ∑ i ∈ range T, ‖g i‖^2)",
+      "sha256": "4c9c34cd9bb2bb010ade28280ae32551067496265203b434f24f9c3f2205e588"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineAdaHedge.lean": "33421a5e439ea477d8793a0b6bd55347be029ae51038d679f030756b5aeb4b97"
+  },
+  "blind_packet_sha256": "d0fcf7665c10691c1d6b5fa80f7cf6555f66b73d81d8a819c83c36e59b9fd2e9",
+  "packet_digests": [
+    "d0fcf7665c10691c1d6b5fa80f7cf6555f66b73d81d8a819c83c36e59b9fd2e9"
+  ],
+  "reviewed_statement": "def adaScore {d : ℕ} (g : ℕ → Fin d → ℝ) : ℕ → Fin d → ℝ\n  | 0 => 0\n  | i+1 => adaScore g i - g i\n\ndef adaScale {d : ℕ} [NeZero d] (α : ℝ) (g : ℕ → Fin d → ℝ) : ℕ → ℝ\n  | 0 => 0\n  | i+1 => adaScale α g i + mixCharge (adaScale α g i) (adaScore g i) (g i) / α^2\n\ndef adaPlay {d : ℕ} [NeZero d] (α : ℝ) (g : ℕ → Fin d → ℝ) (i : ℕ) :=\n  mixPoint (adaScale α g i) (adaScore g i)\n\ndef traceTarget : Prop :=\n  ∀ {d : ℕ} [NeZero d] (α : ℝ) (g : ℕ → Fin d → ℝ), 0 < α →\n    let L := adaScale α g\n    let x := adaPlay α g\n    Monotone L ∧ ∀ i, 0 ≤ L i ∧ x i ∈ nonnegativeMassSimplex d 1 ∧\n      (∀ j, adaScore g i j = -(∑ k ∈ range i, g k j)) ∧\n      (L i = 0 ↔ ∀ k < i, ∀ j l, g k j = g k l) ∧\n      (L i = 0 → ∀ j, x i j = 1/(d:ℝ)) ∧\n      (0 < L i → ∀ j, x i j = softmaxProbability (fun l => adaScore g i l / L i) j) ∧\n      L i = (∑ k ∈ range i, mixCharge (L k) (adaScore g k) (g k)) / α^2\n\ndef adaptiveTarget : Prop :=\n  ∀ {d : ℕ} [NeZero d] (α : ℝ) (g : ℕ → Fin d → ℝ) (T : ℕ), 0 < α →\n    ∀ u ∈ nonnegativeMassSimplex d 1,\n      let R := ∑ i ∈ range T, ∑ j, g i j * (adaPlay α g i j - u j)\n      let B := entropy u + Real.log d\n      R ≤ (B + α^2) * adaScale α g T ∧\n      R ≤ (B / α^2 + 1) * Real.sqrt ((4 + α^2) * ∑ i ∈ range T, ‖g i‖^2)\n\ndef tunedTarget : Prop :=\n  ∀ {d : ℕ} [NeZero d] (g : ℕ → Fin d → ℝ) (T : ℕ), 1 < d →\n    ∀ u ∈ nonnegativeMassSimplex d 1,\n      (∑ i ∈ range T, ∑ j, g i j * (adaPlay (Real.sqrt (Real.log d)) g i j - u j)) ≤\n        2 * Real.sqrt ((4 + Real.log d) * ∑ i ∈ range T, ‖g i‖^2)",
+  "correspondence": "Algorithm 7.3 with arbitrary signed linear feedback. No empirical performance claim, nonlinear loss transfer or analysis of the separate schedule in Equation (7.7)."
+}

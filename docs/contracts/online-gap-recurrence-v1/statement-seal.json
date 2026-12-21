@@ -1,0 +1,58 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 7.6, Lemma 7.16 and its scalar consequences, printed p. 114 / PDF p. 126",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=126"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "The nondecreasing real sequence starts at zero, inputs are nonnegative, and the quadratic coefficient is nonnegative.",
+    "The second cap is inactive at zero. The sign test explicitly considers a different parameter domain."
+  ],
+  "representation": [
+    "Indices start at zero. The first input contributes to D at index one.",
+    "For positive c the disabled cap at zero implements the infinity convention. At zero c the convention is explicit.",
+    "The negative coefficient test applies to the omitted cap interpretation only. The tuned scalar application assumes an independent regret bound."
+  ],
+  "signatures": {
+    "BanditRL.OnlineAdaptiveEnergy.step_square": {
+      "header": "theorem step_square {a D : ℕ → ℝ} {b c : ℝ} {i : ℕ}\n    (hc : 0 ≤ c) (hd : 0 ≤ D i) (hm : D i ≤ D (i+1))\n    (h : stepCondition a D b c i) :\n    D (i+1)^2 - D i^2 ≤ (b^2+c) * (a i)^2",
+      "sha256": "94124ac7f40644194c7786c65d863f9dd89e684dfa1a2c177b5d6dd329c03b8d"
+    },
+    "BanditRL.OnlineAdaptiveEnergy.prefix_square": {
+      "header": "theorem prefix_square (a D : ℕ → ℝ) (b c : ℝ) (T : ℕ)\n    (hc : 0 ≤ c) (hz : D 0 = 0)\n    (hs : ∀ i < T, D i ≤ D (i+1) ∧ stepCondition a D b c i) :\n    0 ≤ D T ∧ D T ^ 2 ≤ (b^2 + c) * ∑ i ∈ range T, (a i)^2",
+      "sha256": "8bd8d6614b17025507ad3132b523309f0d7ea2507d4759a7f89932e2629946d6"
+    },
+    "BanditRL.OnlineAdaptiveEnergy.recurrence_bound": {
+      "header": "theorem recurrence_bound :\n  ∀ (a D : ℕ → ℝ) (b c : ℝ), 0 ≤ c → (∀ i, 0 ≤ a i) →\n    D 0 = 0 → Monotone D → (∀ i, stepCondition a D b c i) →\n    ∀ T : ℕ, D T ≤ Real.sqrt ((b^2 + c) * ∑ i ∈ range T, (a i)^2)",
+      "sha256": "d0d5970d67cbb97624a5faed1611299ae97b968cd845dcfd2d311684c767e122"
+    },
+    "BanditRL.OnlineAdaptiveEnergy.negative_coefficient": {
+      "header": "theorem negative_coefficient :\n  ∃ (a D : ℕ → ℝ) (b c : ℝ), 0 < b ∧ c < 0 ∧ 0 < b^2 + c ∧\n    (∀ i, 0 ≤ a i) ∧ D 0 = 0 ∧ Monotone D ∧ (∀ i, stepCondition a D b c i) ∧\n    Real.sqrt ((b^2 + c) * ∑ i ∈ range 1, (a i)^2) < D 1",
+      "sha256": "29f30cd210bd2e9228ae35f40823212c103d78a5bb95045772266c169ce3474e"
+    },
+    "BanditRL.OnlineAdaptiveEnergy.scaled_prefix": {
+      "header": "theorem scaled_prefix (a L : ℕ → ℝ) (q : ℝ) (T : ℕ)\n    (hq : 0 < q) (hz : L 0 = 0)\n    (h : ∀ i < T, 0 ≤ a i ∧ L i ≤ L (i+1) ∧\n      L (i+1) ≤ L i + 2 * a i / q ∧\n      (0 < L i → L (i+1) ≤ L i + (a i)^2 / (2 * L i * q))) :\n    q * L T ≤ Real.sqrt ((4 + q) * ∑ i ∈ range T, (a i)^2)",
+      "sha256": "2eca7653642c10ea8cf9160d57312374dd5c98a3f8d6dd09b7d3d9e631c0ec3e"
+    },
+    "BanditRL.OnlineAdaptiveEnergy.parameter_bound": {
+      "header": "theorem parameter_bound :\n  ∀ (a L : ℕ → ℝ) (α : ℝ) (T : ℕ), 0 < α → L 0 = 0 →\n    (∀ i < T, 0 ≤ a i ∧ L i ≤ L (i+1) ∧\n      L (i+1) ≤ L i + 2 * a i / α^2 ∧\n      (0 < L i → L (i+1) ≤ L i + (a i)^2 / (2 * L i * α^2))) →\n    α^2 * L T ≤ Real.sqrt ((4 + α^2) * ∑ i ∈ range T, (a i)^2)",
+      "sha256": "7d0ef0e53da930fd2015636e64345b6a3518810f0d4930c2d55cf2d3f843e3ad"
+    },
+    "BanditRL.OnlineAdaptiveEnergy.conditional_regret": {
+      "header": "theorem conditional_regret :\n  ∀ (a L : ℕ → ℝ) (d T : ℕ) (R : ℝ), 1 < d → L 0 = 0 →\n    (∀ i < T, 0 ≤ a i ∧ L i ≤ L (i+1) ∧\n      L (i+1) ≤ L i + 2 * a i / Real.log d ∧\n      (0 < L i → L (i+1) ≤ L i + (a i)^2 / (2 * L i * Real.log d))) →\n    R ≤ (Real.log d + Real.log d) * L T →\n    R ≤ 2 * Real.sqrt ((4 + Real.log d) * ∑ i ∈ range T, (a i)^2)",
+      "sha256": "5603fb5b00d489b0dcde6b6b3e4ecaa5f314dbb7402b7483999a94a32b4d708d"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineGapRecurrence.lean": "0c5dedde5b7e3dae5eca6ad9f9ab8e59e64a364f3c4f5cf9dc2a7106a2d2cb5d"
+  },
+  "blind_packet_sha256": "492f27cd47979ad3dcfa28de7968bef3ae81c44c2f854f5e28953b4dfcb0cd97",
+  "packet_digests": [
+    "492f27cd47979ad3dcfa28de7968bef3ae81c44c2f854f5e28953b4dfcb0cd97"
+  ],
+  "reviewed_statement": "def stepCondition (a D : ℕ → ℝ) (b c : ℝ) (i : ℕ) : Prop :=\n  D (i+1) ≤ D i + b * a i ∧\n  (0 < D i → D (i+1) ≤ D i + c * (a i)^2 / (2 * D i))\n\ndef recurrenceTarget : Prop :=\n  ∀ (a D : ℕ → ℝ) (b c : ℝ), 0 ≤ c → (∀ i, 0 ≤ a i) →\n    D 0 = 0 → Monotone D → (∀ i, stepCondition a D b c i) →\n    ∀ T : ℕ, D T ≤ Real.sqrt ((b^2 + c) * ∑ i ∈ range T, (a i)^2)\n\ndef signTarget : Prop :=\n  ∃ (a D : ℕ → ℝ) (b c : ℝ), 0 < b ∧ c < 0 ∧ 0 < b^2 + c ∧\n    (∀ i, 0 ≤ a i) ∧ D 0 = 0 ∧ Monotone D ∧ (∀ i, stepCondition a D b c i) ∧\n    Real.sqrt ((b^2 + c) * ∑ i ∈ range 1, (a i)^2) < D 1\n\ndef parameterTarget : Prop :=\n  ∀ (a L : ℕ → ℝ) (α : ℝ) (T : ℕ), 0 < α → L 0 = 0 →\n    (∀ i < T, 0 ≤ a i ∧ L i ≤ L (i+1) ∧\n      L (i+1) ≤ L i + 2 * a i / α^2 ∧\n      (0 < L i → L (i+1) ≤ L i + (a i)^2 / (2 * L i * α^2))) →\n    α^2 * L T ≤ Real.sqrt ((4 + α^2) * ∑ i ∈ range T, (a i)^2)\n\ndef regretTarget : Prop :=\n  ∀ (a L : ℕ → ℝ) (d T : ℕ) (R : ℝ), 1 < d → L 0 = 0 →\n    (∀ i < T, 0 ≤ a i ∧ L i ≤ L (i+1) ∧\n      L (i+1) ≤ L i + 2 * a i / Real.log d ∧\n      (0 < L i → L (i+1) ≤ L i + (a i)^2 / (2 * L i * Real.log d))) →\n    R ≤ (Real.log d + Real.log d) * L T →\n    R ≤ 2 * Real.sqrt ((4 + Real.log d) * ∑ i ∈ range T, (a i)^2)",
+  "correspondence": "Lemma 7.16 for nonnegative c, with a separate convention test. The conditional regret corollary by itself supplies no algorithmic guarantee."
+}
