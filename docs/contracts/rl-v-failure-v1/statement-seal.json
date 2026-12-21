@@ -1,0 +1,44 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section A.6.2, Lemma A.19(2) with a fixed rule that reads a common tied score, printed p. 198 / PDF p. 210",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=210"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use one dimension, two actions, score cap two, unit weight budget, unit reward and a fair action at a uniform state. The next state repeats that state. Both actions have the same feature. A fixed measurable rule can read their common score.",
+    "Dimension and weight budget one.",
+    "Uniform states, independent fair actions and the preselected rule reading the tied score.",
+    "Two actions always tie. The selection rule reads their common score."
+  ],
+  "representation": [
+    "The example addresses the stage-local reading of A.19(2) in which a fixed selector can depend on the tied score. It does not address a fixed priority order, unique greedy actions or the full realizability assumptions of Chapter 8.",
+    "Use m = 16384, n = 4m squared, two actions, H two, dimension and weight budget one and failure probability one half. The state space is finite."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.UniformLoss.v_small": {
+      "header": "theorem v_small (m : ℕ) (hm : m = 2^14) : vRadius m < 1",
+      "sha256": "d8d074441141a360ebbb9977239093c188ab10acfda5c1807affeba5543225c3"
+    },
+    "BanditRLProof.RL.UniformLoss.tie_threshold": {
+      "header": "theorem tie_threshold (m n : ℕ) [NeZero n] (hm : 0 < m) (he : n = 4*m^2)\n    (b : ℝ) (hr : b < 1) :\n    let φ := tieFeature n\n    let r := fun (_ : Fin n) (_ : Bool) => (1:ℝ)\n    let C := weights φ 1 2\n    let ν := repeatedLaw n\n    IsProbabilityMeasure ν ∧ (∀ s a, ‖φ s a‖ ≤ 1) ∧\n    (∀ s a, r s a ∈ Icc 0 1) ∧\n    ∃ τ : ℝ → Bool, Measurable τ ∧\n      (∀ (u : EuclideanSpace ℝ (Fin 1)) s a,\n        u.ofLp ⬝ᵥ (φ s a).ofLp ≤ u.ofLp ⬝ᵥ (φ s (tiePolicy n τ u s)).ofLp) ∧\n      Measure.pi (fun _ : Fin m => ν)\n        {D | ∀ u ∈ C, ∀ v ∈ C, deviation ν (vLoss φ r (tiePolicy n τ) u v) D ≤ b}\n        ≤ (1:ℝ≥0∞)/4",
+      "sha256": "4dcfc752b8bd4f7fdaa040cf649bb5aa503d011f947828510457ad9909f969f1"
+    },
+    "BanditRLProof.RL.UniformLoss.v_failure": {
+      "header": "theorem v_failure :\n  ∀ (m n : ℕ) [NeZero n], m = 2^14 → n = 4*m^2 →\n    let φ := tieFeature n\n    let r := fun (_ : Fin n) (_ : Bool) => (1:ℝ)\n    let C := weights φ 1 2\n    let ν := repeatedLaw n\n    IsProbabilityMeasure ν ∧ (∀ s a, ‖φ s a‖ ≤ 1) ∧\n    (∀ s a, r s a ∈ Icc 0 1) ∧ vRadius m < 1 ∧\n    ∃ τ : ℝ → Bool, Measurable τ ∧\n      (∀ (u : EuclideanSpace ℝ (Fin 1)) s a,\n        u.ofLp ⬝ᵥ (φ s a).ofLp ≤ u.ofLp ⬝ᵥ (φ s (tiePolicy n τ u s)).ofLp) ∧\n      Measure.pi (fun _ : Fin m => ν)\n        {D | ∀ u ∈ C, ∀ v ∈ C, deviation ν (vLoss φ r (tiePolicy n τ) u v) D ≤ vRadius m}\n        ≤ (1:ℝ≥0∞)/4",
+      "sha256": "2819642ec8e9af5dc7252513efee7c91ba3198a74d00c2ebc302758b07a8bd3a"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/VFailure.lean": "285ad40ec69d6a2bfb417f9ba1f9972ab65ee29902a62d573f9b05e9f31a6bc8"
+  },
+  "blind_packet_sha256": "6f3436e760aec623a69e543454eeeee41c34bfb60eadf638ac125e171590fb03",
+  "packet_digests": [
+    "6f3436e760aec623a69e543454eeeee41c34bfb60eadf638ac125e171590fb03",
+    "f7841502b88db0a1a753ade0445a12d1f269df74c2e63139a92a24c097294244"
+  ],
+  "reviewed_statement": "def vRadius (m : ℕ) : ℝ :=\n  12 * Real.sqrt ((2 * Real.log (1 + 8 * (m:ℝ)) +\n    Real.log (Real.exp 1 * m * 2) + Real.log 2) / m)\n\ndef vFailureTarget : Prop :=\n  ∀ (m n : ℕ) [NeZero n], m = 2^14 → n = 4*m^2 →\n    let φ := tieFeature n\n    let r := fun (_ : Fin n) (_ : Bool) => (1:ℝ)\n    let C := weights φ 1 2\n    let ν := repeatedLaw n\n    IsProbabilityMeasure ν ∧ (∀ s a, ‖φ s a‖ ≤ 1) ∧\n    (∀ s a, r s a ∈ Icc 0 1) ∧ vRadius m < 1 ∧\n    ∃ τ : ℝ → Bool, Measurable τ ∧\n      (∀ (u : EuclideanSpace ℝ (Fin 1)) s a,\n        u.ofLp ⬝ᵥ (φ s a).ofLp ≤ u.ofLp ⬝ᵥ (φ s (tiePolicy n τ u s)).ofLp) ∧\n      Measure.pi (fun _ : Fin m => ν)\n        {D | ∀ u ∈ C, ∀ v ∈ C, deviation ν (vLoss φ r (tiePolicy n τ) u v) D ≤ vRadius m}\n        ≤ (1:ℝ≥0∞)/4",
+  "correspondence": "A counterexample to A.19(2) when a fixed choice may read the common score of tied actions. No stronger interpretation of the tie convention is refuted."
+}

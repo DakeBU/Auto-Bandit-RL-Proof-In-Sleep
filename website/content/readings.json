@@ -57826,6 +57826,690 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=205"
         }
       ]
+    },
+    {
+      "slug": "rl-tie-selection",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section A.6.2, the greedy selector in Lemma A.19(2)",
+        "pages": "printed p. 197 / PDF p. 209",
+        "pdf_page": 209,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=209"
+      },
+      "notation": [
+        {
+          "term": "j",
+          "meaning": "A state numbered from one to n."
+        },
+        {
+          "term": "h",
+          "meaning": "A binary label for each state."
+        },
+        {
+          "term": "wₕ",
+          "meaning": "Weight assigned to the labeling h."
+        },
+        {
+          "term": "τ",
+          "meaning": "A fixed function of the tied score."
+        }
+      ],
+      "algorithm": {
+        "title": "Reserve distinct scores",
+        "kind": "Selection on ties",
+        "steps": [
+          {
+            "title": "Choose the feature",
+            "detail": "The actions share a positive scalar.",
+            "math": "x_j=j/n",
+            "fallback": "The feature is at most one."
+          },
+          {
+            "title": "Assign weights",
+            "detail": "Choose a distinct number in this interval for every labeling.",
+            "math": "1/2<w_h<(n+1)/(2n)",
+            "fallback": "The interval has positive length."
+          },
+          {
+            "title": "Mark scores",
+            "detail": "Return true exactly at scores assigned a true label.",
+            "math": "\\tau(w_h x_j)=h(j)",
+            "fallback": "The marked set is finite."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.UniformLoss.score_selection"
+      ],
+      "source_theorems": [
+        {
+          "label": "A rule for every labeling",
+          "pages": "printed 197 / PDF 209",
+          "pdf_page": 209,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=209",
+          "math": "\\begin{gathered}\\exists\\tau\\ \\forall h\\ \\exists w\\in[0,1]\\\\\\forall j,\\quad\\tau(wj/n)=h(j)\\end{gathered}",
+          "fallback": "For each positive n one measurable rule can realize all binary labelings by varying a single weight.",
+          "plain": "For each positive n one measurable rule can realize all binary labelings by varying a single weight.",
+          "relationship": "Separate the scores and take a finite set of true scores.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For n states give both actions the same feature, the positive state index divided by n. A single function of the common score chooses the action.",
+            "assumptions": "Two actions with a common score at each state.",
+            "parameters": "Positive state count n and weights in the unit interval.",
+            "guarantee": "For each positive n one measurable rule can realize all binary labelings by varying a single weight.",
+            "evaluation": "Fix one measurable rule first. For each labeling find a weight realizing it at all states."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Fixed rule",
+            "boundary": "The rule is allowed to inspect the tied score."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Four labelings on two states",
+        "intro": "Use features one half and one. Encode the four labelings in the order 00, 01, 10, 11.",
+        "steps": [
+          {
+            "title": "Choose four weights",
+            "detail": "Each is between one half and three quarters.",
+            "math": "0.55,\\ 0.60,\\ 0.65,\\ 0.70",
+            "fallback": "Assign one to each labeling."
+          },
+          {
+            "title": "Mark the first state",
+            "detail": "Its label is true at the third and fourth weights.",
+            "math": "0.325,\\quad0.35",
+            "fallback": "The first feature is one half."
+          },
+          {
+            "title": "Mark the second state",
+            "detail": "Its label is true at the second and fourth weights.",
+            "math": "0.60,\\quad0.70",
+            "fallback": "Use the union of the four marked scores."
+          }
+        ],
+        "takeaway": "The rule gives 01 at weight 0.60 and 10 at weight 0.65.",
+        "boundary": "Both actions always tie. Fixed priority would give the same action at every weight."
+      },
+      "proof_bridge": {
+        "title": "Separate states and labelings",
+        "summary": "Scale each score by n to see disjoint intervals.",
+        "steps": [
+          {
+            "title": "Separate states",
+            "detail": "The index is at most n.",
+            "math": "j/2<n w_h x_j<(j+1)/2",
+            "fallback": "The endpoints are excluded."
+          },
+          {
+            "title": "Separate labelings",
+            "detail": "Each feature is positive and the weights are distinct.",
+            "math": "w_h x_j=w_k x_j\\Rightarrow h=k",
+            "fallback": "Equal scores in one state force equal weights."
+          },
+          {
+            "title": "Read the label",
+            "detail": "A finite set of marked real scores is Borel measurable.",
+            "math": "\\tau(y)=\\mathbf{1}_{\\{y\\in U\\}}",
+            "fallback": "Membership gives a binary output."
+          }
+        ],
+        "boundary": "The rule can depend on n. It is fixed before observing the sample or choosing a labeling. There is no efficiency guarantee."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Fixed choice in the case of a tie",
+          "pages": "printed p. 96 / PDF p. 108",
+          "pdf_page": 108,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=108"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Counting activation patterns",
+          "pages": "printed p. 198 / PDF p. 210",
+          "pdf_page": 210,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=210"
+        }
+      ]
+    },
+    {
+      "slug": "rl-state-collision",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section A.6.2, sampling in the test of Lemma A.19(2)",
+        "pages": "printed p. 197 / PDF p. 209",
+        "pdf_page": 209,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=209"
+      },
+      "notation": [
+        {
+          "term": "n",
+          "meaning": "Positive state count."
+        },
+        {
+          "term": "m",
+          "meaning": "Number of draws."
+        },
+        {
+          "term": "Sᵢ",
+          "meaning": "State in draw i."
+        }
+      ],
+      "algorithm": {
+        "title": "Count ordered pairs of positions",
+        "kind": "State collisions",
+        "steps": [
+          {
+            "title": "Read the state",
+            "detail": "The distribution of the first coordinate is uniform.",
+            "math": "\\Pr(S_i=s)=1/n",
+            "fallback": "The action is integrated out."
+          },
+          {
+            "title": "Compare two draws",
+            "detail": "Fix different sample indices and one state.",
+            "math": "\\Pr(S_i=S_j=s)=1/n^2",
+            "fallback": "Use independence between positions."
+          },
+          {
+            "title": "Sum over states",
+            "detail": "The same state may occur at both positions in n ways.",
+            "math": "\\Pr(S_i=S_j)=1/n",
+            "fallback": "The positions are distinct."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.UniformLoss.state_collision"
+      ],
+      "source_theorems": [
+        {
+          "label": "Repeated state probability",
+          "pages": "printed 197 / PDF 209",
+          "pdf_page": 209,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=209",
+          "math": "\\begin{gathered}\\Pr(\\exists i\\ne j,\\ S_i=S_j)\\\\\\le m^2/n\\end{gathered}",
+          "fallback": "The probability of any repeated state is at most m squared divided by n.",
+          "plain": "The probability of any repeated state is at most m squared divided by n.",
+          "relationship": "Take a union over ordered pairs of different positions and the value of a common state.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The sample consists of m independent pairs. Each state is uniform on n states and each action is a fair bit independent of the state.",
+            "assumptions": "Uniform states sampled independently with independent fair binary actions.",
+            "parameters": "Positive n and natural m.",
+            "guarantee": "The probability of any repeated state is at most m squared divided by n.",
+            "evaluation": "Bound the chance that two distinct draws share a state, regardless of their actions."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Collision bound",
+            "boundary": "The formula also holds for the empty sample."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two draws on sixteen states",
+        "intro": "The first sampled state is arbitrary. The second matches it with probability one sixteenth.",
+        "steps": [
+          {
+            "title": "Compute the exact chance",
+            "detail": "Only one unordered pair can collide.",
+            "math": "1/16",
+            "fallback": "The event concerns only the states."
+          },
+          {
+            "title": "Use the coarser estimate",
+            "detail": "Count at most four ordered positions including empty diagonal events.",
+            "math": "2^2/16=1/4",
+            "fallback": "The upper bound is sufficient."
+          },
+          {
+            "title": "Take complements",
+            "detail": "The two sampled states are distinct with probability at least three quarters.",
+            "math": "1-1/4=3/4",
+            "fallback": "The exact probability is fifteen sixteenths."
+          }
+        ],
+        "takeaway": "The looser count gives the desired constant without optimizing the combinatorics.",
+        "boundary": "For m larger than n the bound is still true but can exceed one."
+      },
+      "proof_bridge": {
+        "title": "Embed repetitions in a union",
+        "summary": "An index cannot collide with itself. Use the empty event on the diagonal.",
+        "steps": [
+          {
+            "title": "Name the event",
+            "detail": "A pair contributes only at distinct indices.",
+            "math": "B_{ij}=\\{i\\ne j,\\ S_i=S_j\\}",
+            "fallback": "Every repetition belongs to at least one event."
+          },
+          {
+            "title": "Bound every pair",
+            "detail": "For two distinct draws use the common-state estimate.",
+            "math": "\\Pr(B_{ij})\\le1/n",
+            "fallback": "Empty events obey the same bound."
+          },
+          {
+            "title": "Take the union",
+            "detail": "There are at most m squared ordered pairs.",
+            "math": "\\Pr(\\bigcup_{i,j}B_{ij})\\le m^2/n",
+            "fallback": "The events need not be independent of each other."
+          }
+        ],
+        "boundary": "Independence is used between positions for a fixed pair. The union bound applies directly to the dependent collision events."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Indicator patterns in the proof",
+          "pages": "printed p. 198 / PDF p. 210",
+          "pdf_page": 210,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=210"
+        }
+      ]
+    },
+    {
+      "slug": "rl-tie-overfit",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section A.6.2, the importance-weighted V loss of Lemma A.19(2)",
+        "pages": "printed p. 197 / PDF p. 209",
+        "pdf_page": 209,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=209"
+      },
+      "notation": [
+        {
+          "term": "πᵤ",
+          "meaning": "Greedy action read from the tied score."
+        },
+        {
+          "term": "u",
+          "meaning": "One weight used at both stages."
+        },
+        {
+          "term": "f",
+          "meaning": "The resulting importance-weighted V loss."
+        }
+      ],
+      "algorithm": {
+        "title": "Cancel the two scores",
+        "kind": "Fitting tied actions",
+        "steps": [
+          {
+            "title": "Use the same state twice",
+            "detail": "Both stages see the same state and the same weights.",
+            "math": "s^\\prime=s,\\quad v=u",
+            "fallback": "Every action has the same feature."
+          },
+          {
+            "title": "Keep only the reward",
+            "detail": "The signed Q residual equals minus one.",
+            "math": "\\ell_{uu}=x-1-x=-1",
+            "fallback": "The weight need not vanish."
+          },
+          {
+            "title": "Apply the action indicator",
+            "detail": "Uniform exploration multiplies a match by two.",
+            "math": "f=-2\\mathbf1_{\\{a=\\pi_u(s)\\}}",
+            "fallback": "An action mismatch gives zero."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.UniformLoss.tie_loss",
+        "BanditRLProof.RL.UniformLoss.tie_mean",
+        "BanditRLProof.RL.UniformLoss.score_fit"
+      ],
+      "source_theorems": [
+        {
+          "label": "Loss on a repeated state",
+          "pages": "printed 197 / PDF 209",
+          "pdf_page": 209,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=209",
+          "math": "f=-2\\mathbf1_{\\{a=\\pi_u(s)\\}}",
+          "fallback": "A match gives minus two and a mismatch gives zero.",
+          "plain": "A match gives minus two and a mismatch gives zero.",
+          "relationship": "Cancel the common score and multiply by the action count on a match.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Draw a uniform state and an independent fair binary action. Return to the same state and give reward one. Both actions have the same one-dimensional feature. The policy reads their common score using a preselected rule.",
+            "assumptions": "Binary actions with identical features and reward one.",
+            "parameters": "Any weight u, state and sampled action.",
+            "guarantee": "A match gives minus two and a mismatch gives zero.",
+            "evaluation": "Exhibit a single rule and, for each nonempty sample with distinct states, an admissible weight pair whose absolute deviation is exactly one."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Proof step",
+            "boundary": "Both weights are equal."
+          }
+        },
+        {
+          "label": "Mean at any fixed weight",
+          "pages": "printed 197 / PDF 209",
+          "pdf_page": 209,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=209",
+          "math": "\\mathbb E_\\nu f=-1",
+          "fallback": "Every fixed weight has population mean minus one.",
+          "plain": "Every fixed weight has population mean minus one.",
+          "relationship": "Average over a fresh fair action at each state.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Draw a uniform state and an independent fair binary action. Return to the same state and give reward one. Both actions have the same one-dimensional feature. The policy reads their common score using a preselected rule.",
+            "assumptions": "Uniform states, independent fair actions and the same state as successor.",
+            "parameters": "Any weight and any rule on the common score.",
+            "guarantee": "Every fixed weight has population mean minus one.",
+            "evaluation": "Exhibit a single rule and, for each nonempty sample with distinct states, an admissible weight pair whose absolute deviation is exactly one."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Proof step",
+            "boundary": "The mean is evaluated under the original law."
+          }
+        },
+        {
+          "label": "A full unit of deviation",
+          "pages": "printed 197 / PDF 209",
+          "pdf_page": 209,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=209",
+          "math": "\\begin{gathered}P_m f=-2,\\quad P f=-1\\\\|P_m f-P f|=1\\end{gathered}",
+          "fallback": "For each sample visiting distinct states one admissible weight pair has absolute deviation one.",
+          "plain": "For each sample visiting distinct states one admissible weight pair has absolute deviation one.",
+          "relationship": "Extend the observed actions to all states and use the rule that realizes every labeling.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Draw a uniform state and an independent fair binary action. Return to the same state and give reward one. Both actions have the same one-dimensional feature. The policy reads their common score using a preselected rule.",
+            "assumptions": "Nonempty sample with distinct states in the repeated-state model.",
+            "parameters": "Weight budget one, two actions and score bound two.",
+            "guarantee": "For each sample visiting distinct states one admissible weight pair has absolute deviation one.",
+            "evaluation": "Exhibit a single rule and, for each nonempty sample with distinct states, an admissible weight pair whose absolute deviation is exactly one."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Sample fit",
+            "boundary": "The rule is chosen before the sample. The weight comes afterwards."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two observed states",
+        "intro": "Suppose the first observed state has action zero and a different state has action one.",
+        "steps": [
+          {
+            "title": "Extend the observations",
+            "detail": "Assign the sampled action at each of these states and any action at the others.",
+            "math": "h(s_1)=0,\\quad h(s_2)=1",
+            "fallback": "Different states make the assignment consistent."
+          },
+          {
+            "title": "Choose one weight",
+            "detail": "Use the fixed rule to realize the extended labeling.",
+            "math": "\\pi_u(s_i)=h(s_i)=a_i",
+            "fallback": "Both sampled losses equal minus two."
+          },
+          {
+            "title": "Compare with a fresh draw",
+            "detail": "At each state a fresh fair action matches with probability one half.",
+            "math": "|-2-(-1)|=1",
+            "fallback": "The same weight has population mean minus one."
+          }
+        ],
+        "takeaway": "The weight may be selected after seeing the data in an event that must hold for all weights simultaneously.",
+        "boundary": "The rule is fixed before the sample. Only the weight depends on the observed data."
+      },
+      "proof_bridge": {
+        "title": "Check all constraints of the example",
+        "summary": "The positive feature and the representing scalar are each at most one. Thus both the norm and every score obey the class constraints.",
+        "steps": [
+          {
+            "title": "Bound the norms",
+            "detail": "The one-dimensional Euclidean norm is the absolute value.",
+            "math": "0\\le w,j/n\\le1",
+            "fallback": "The weight budget is one and the score cap is two."
+          },
+          {
+            "title": "Compute the expectation",
+            "detail": "Integrate the loss against the independent uniform action at each state.",
+            "math": "(-2)/2+0/2=-1",
+            "fallback": "Averaging over states leaves minus one."
+          },
+          {
+            "title": "Fit all observations",
+            "detail": "Injectivity permits extending the observed actions to a function of the state.",
+            "math": "P_m f=-2",
+            "fallback": "The selected weight is admissible at every state."
+          }
+        ],
+        "boundary": "The fixed choice is measurable and may use the common score. Every action is greedy, so the greedy inequality holds at every weight."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Tie convention in Chapter 8",
+          "pages": "printed p. 96 / PDF p. 108",
+          "pdf_page": 108,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=108"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Activation pattern argument",
+          "pages": "printed p. 198 / PDF p. 210",
+          "pdf_page": 210,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=210"
+        }
+      ]
+    },
+    {
+      "slug": "rl-v-failure",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section A.6.2, Lemma A.19(2) with a fixed rule that reads a common tied score",
+        "pages": "printed p. 198 / PDF p. 210",
+        "pdf_page": 210,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=210"
+      },
+      "notation": [
+        {
+          "term": "m",
+          "meaning": "Sample size."
+        },
+        {
+          "term": "n",
+          "meaning": "Number of states, chosen as four times m squared."
+        },
+        {
+          "term": "b",
+          "meaning": "Threshold on the absolute deviation."
+        },
+        {
+          "term": "Eᵦ",
+          "meaning": "Simultaneous success event over all admissible pairs."
+        }
+      ],
+      "algorithm": {
+        "title": "Use the contrapositive on each sample",
+        "kind": "V-loss counterexample",
+        "steps": [
+          {
+            "title": "Fix the selector",
+            "detail": "For a given state count choose a rule realizing all binary labelings.",
+            "math": "n=4m^2",
+            "fallback": "The rule is fixed before the sample is drawn."
+          },
+          {
+            "title": "Exclude distinct samples",
+            "detail": "For each such sample an admissible weight has deviation one.",
+            "math": "b<1\\ \\Longrightarrow\\ E_b\\subseteq B",
+            "fallback": "Here B denotes at least one repeated state."
+          },
+          {
+            "title": "Use the collision bound",
+            "detail": "Only samples with a repeated state can be successful.",
+            "math": "\\Pr(E_b)\\le m^2/n=1/4",
+            "fallback": "Some of those samples may fail as well."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.UniformLoss.v_small",
+        "BanditRLProof.RL.UniformLoss.tie_threshold",
+        "BanditRLProof.RL.UniformLoss.v_failure"
+      ],
+      "source_theorems": [
+        {
+          "label": "The proposed radius is below one",
+          "pages": "printed 198 / PDF 210",
+          "pdf_page": 210,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=210",
+          "math": "m=2^{14}\\implies b_m<1",
+          "fallback": "The numerical V radius at this sample size is strictly less than one.",
+          "plain": "The numerical V radius at this sample size is strictly less than one.",
+          "relationship": "Use upper bounds on three logarithms.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use one dimension, two actions, score cap two, unit weight budget, unit reward and a fair action at a uniform state. The next state repeats that state. Both actions have the same feature. A fixed measurable rule can read their common score.",
+            "assumptions": "Dimension and weight budget one.",
+            "parameters": "Sample size 16384.",
+            "guarantee": "The numerical V radius at this sample size is strictly less than one.",
+            "evaluation": "Compare the threshold proposed in A.19(2) with the best possible success probability for all admissible weights together."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Proof step",
+            "boundary": "The factors use A and H equal to two and failure probability one half."
+          }
+        },
+        {
+          "label": "Any threshold below one",
+          "pages": "printed 198 / PDF 210",
+          "pdf_page": 210,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=210",
+          "math": "\\begin{gathered}n=4m^2,\\quad b<1\\\\\\Pr(E_b)\\le1/4\\end{gathered}",
+          "fallback": "For each positive sample size and threshold below one a fixed measurable rule makes simultaneous success have probability at most one quarter.",
+          "plain": "For each positive sample size and threshold below one a fixed measurable rule makes simultaneous success have probability at most one quarter.",
+          "relationship": "Every sample with distinct states admits an admissible pair with deviation one.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use one dimension, two actions, score cap two, unit weight budget, unit reward and a fair action at a uniform state. The next state repeats that state. Both actions have the same feature. A fixed measurable rule can read their common score.",
+            "assumptions": "Uniform states, independent fair actions and the preselected rule reading the tied score.",
+            "parameters": "Any positive m, state count four times m squared and real b below one.",
+            "guarantee": "For each positive sample size and threshold below one a fixed measurable rule makes simultaneous success have probability at most one quarter.",
+            "evaluation": "Compare the threshold proposed in A.19(2) with the best possible success probability for all admissible weights together."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Proof step",
+            "boundary": "The rule is chosen outside the sampling event."
+          }
+        },
+        {
+          "label": "Failure under a rule that reads the score",
+          "pages": "printed 198 / PDF 210",
+          "pdf_page": 210,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=210",
+          "math": "\\begin{gathered}m=2^{14},\\quad n=4m^2\\\\\\Pr(E_{b_m})\\le1/4\\end{gathered}",
+          "fallback": "A fixed measurable choice based on the tied score gives success probability at most one quarter at the proposed radius.",
+          "plain": "A fixed measurable choice based on the tied score gives success probability at most one quarter at the proposed radius.",
+          "relationship": "Substitute the explicit threshold into the collision argument.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use one dimension, two actions, score cap two, unit weight budget, unit reward and a fair action at a uniform state. The next state repeats that state. Both actions have the same feature. A fixed measurable rule can read their common score.",
+            "assumptions": "Two actions always tie. The selection rule reads their common score.",
+            "parameters": "Dimension and budget one, H and A equal to two and failure budget one half.",
+            "guarantee": "A fixed measurable choice based on the tied score gives success probability at most one quarter at the proposed radius.",
+            "evaluation": "Compare the threshold proposed in A.19(2) with the best possible success probability for all admissible weights together."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Conditional counterexample",
+            "boundary": "The example does not cover a fixed priority order or unique maxima."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A finite instance of the printed radius",
+        "intro": "Let the failure budget be one half, and use the dimension, action count, horizon and budget from the model.",
+        "steps": [
+          {
+            "title": "Choose the sample size",
+            "detail": "Take a power of two to simplify all logarithms.",
+            "math": "m=2^{14}=16384",
+            "fallback": "The number of states is then a power of two too."
+          },
+          {
+            "title": "Bound the three terms",
+            "detail": "Use log two at most one and bound 1+8m by two to the eighteenth power.",
+            "math": "2(18)+16+1=53",
+            "fallback": "The logarithmic numerator is at most 53."
+          },
+          {
+            "title": "Compare with one",
+            "detail": "Multiply the square root by the factor twelve.",
+            "math": "12\\sqrt{53/16384}<1",
+            "fallback": "The upper estimate already suffices."
+          }
+        ],
+        "takeaway": "The success probability is at most one quarter, below the required half.",
+        "boundary": "The large instance is proved symbolically. No enumeration of its states or labelings is required."
+      },
+      "proof_bridge": {
+        "title": "Move from state-action pairs to transitions",
+        "summary": "Map each independent pair to a triple by repeating the state. The coordinatewise map has the product of the transition laws as its distribution.",
+        "steps": [
+          {
+            "title": "Push forward each draw",
+            "detail": "The third coordinate equals the first.",
+            "math": "T(s,a)=(s,a,s)",
+            "fallback": "The action remains fair."
+          },
+          {
+            "title": "Pull back the event",
+            "detail": "A successful transition sample cannot have entirely distinct states.",
+            "math": "(T^m)^{-1}E_b\\subseteq B",
+            "fallback": "Otherwise the fitted pair has deviation one."
+          },
+          {
+            "title": "Compare the probabilities",
+            "detail": "The complement of success has probability at least three quarters.",
+            "math": "\\Pr(E_b)\\le1/4<1/2",
+            "fallback": "This is a bound on a simultaneous event."
+          }
+        ],
+        "boundary": "The example addresses the stage-local reading of A.19(2) in which a fixed selector can depend on the tied score. It does not address a fixed priority order, unique greedy actions or the full realizability assumptions of Chapter 8."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Definition of the V loss",
+          "pages": "printed p. 197 / PDF p. 209",
+          "pdf_page": 209,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=209"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Tie convention in Chapter 8",
+          "pages": "printed p. 96 / PDF p. 108",
+          "pdf_page": 108,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=108"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,183 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-V-FAILURE-20261222",
+  "route": "reinforcement-learning/appendix-a/v-failure",
+  "frontier_cell": "rl-v-failure",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section A.6.2, Lemma A.19(2) with a fixed rule that reads a common tied score, printed p. 198 / PDF p. 210",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=210"
+  },
+  "target": "Prove the failure of the stated V bound under a measurable choice based on the common score, with a finite product law and explicit numerical parameters.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/VFailure.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.UniformLoss.v_small",
+    "BanditRLProof.RL.UniformLoss.tie_threshold",
+    "BanditRLProof.RL.UniformLoss.v_failure"
+  ],
+  "source_assumptions": [
+    "Use one dimension, two actions, score cap two, unit weight budget, unit reward and a fair action at a uniform state. The next state repeats that state. Both actions have the same feature. A fixed measurable rule can read their common score.",
+    "Dimension and weight budget one.",
+    "Uniform states, independent fair actions and the preselected rule reading the tied score.",
+    "Two actions always tie. The selection rule reads their common score."
+  ],
+  "representation": [
+    "The example addresses the stage-local reading of A.19(2) in which a fixed selector can depend on the tied score. It does not address a fixed priority order, unique greedy actions or the full realizability assumptions of Chapter 8.",
+    "Use m = 16384, n = 4m squared, two actions, H two, dimension and weight budget one and failure probability one half. The state space is finite."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Checked the earlier two-point loss examples, internal weight constraints, the uniform binary action law and finite product measures. Combine the product pushforward, the collision bound and the construction fitting distinct states. Check the logarithms by powers of two."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.RL.UniformLoss.state_collision",
+      "BanditRLProof.RL.UniformLoss.score_fit",
+      "BanditRLProof.RL.UniformLoss.vLoss",
+      "BanditRLProof.RL.UniformLoss.tiePolicy",
+      "MeasureTheory.Measure.pi_map_pi",
+      "MeasureTheory.Measure.map_apply",
+      "Real.log_pow",
+      "Real.log_le_sub_one_of_pos"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.UniformLoss.v_small",
+      "BanditRLProof.RL.UniformLoss.tie_threshold",
+      "BanditRLProof.RL.UniformLoss.v_failure",
+      "BanditRLProof.RL.UniformLoss.vRadius"
+    ],
+    "known_consumers": [
+      "Tests.VFailureCanary.radius_at_budget",
+      "Tests.VFailureCanary.failure_threshold"
+    ],
+    "planned_consumers": [
+      "Use the shared threshold bound to test the V rate with an arbitrary uniform multiplier in the singleton-feature case."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Prove the probability bound for all positive sample sizes at thresholds below one. Specialize it to the proposed explicit threshold."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-v-failure",
+    "blind_decoder": "Independent neutral_o reconstructed the four signatures from AH25 with no source identity. At the specified finite budget the radius is below one and uniform success has probability at most one quarter. Independent packet AI26 also reconstructs the general threshold lemma for any real threshold below one. Packet SHA256 values 6f3436e760aec623a69e543454eeeee41c34bfb60eadf638ac125e171590fb03, f7841502b88db0a1a753ade0445a12d1f269df74c2e63139a92a24c097294244",
+    "source_reviewer": "Independent dual_source read printed pp. 96 and 197–198 before comparing the frozen signatures and blind reading. Accepted conditional on a preselected measurable rule using the tied score. AI26 separately confirms the general threshold step. Fixed priority, selection by the tied set alone and unique maximizers remain outside the example.",
+    "remaining_semantic_delta": "The example addresses the stage-local reading of A.19(2) in which a fixed selector can depend on the tied score. It does not address a fixed priority order, unique greedy actions or the full realizability assumptions of Chapter 8. Use m = 16384, n = 4m squared, two actions, H two, dimension and weight budget one and failure probability one half. The state space is finite."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "This is a stage-local construction in a single transition model. No map transporting policies or guarantees between environments is used.",
+    "focus_targets": [
+      "BanditRLProof.RL.UniformLoss.v_small",
+      "BanditRLProof.RL.UniformLoss.tie_threshold",
+      "BanditRLProof.RL.UniformLoss.v_failure"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Test the V bound when a rule reads tied scores",
+    "banditrlwiki": "no-change-with-reason: the example concerns a fixed rule for resolving tied action scores in RL Appendix A.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "A counterexample to A.19(2) when a fixed choice may read the common score of tied actions. No stronger interpretation of the tie convention is refuted.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.VFailure",
+      "python -B -m unittest tools.test_book_registry",
+      "The proposed radius is strictly below one at 16384 observations. One quarter is strictly below the required probability of one half."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/VFailure.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-v-failure:6f3436e760aec623a69e543454eeeee41c34bfb60eadf638ac125e171590fb03",
+        "rl-v-failure:f7841502b88db0a1a753ade0445a12d1f269df74c2e63139a92a24c097294244"
+      ],
+      "expected_information_gain": "Prove the failure of the stated V bound under a measurable choice based on the common score, with a finite product law and explicit numerical parameters.",
+      "shared_verified_context_digest": "6f3436e760aec623a69e543454eeeee41c34bfb60eadf638ac125e171590fb03"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "The third coordinate equals the first.",
+      "selection_reason": "Prove the probability bound for all positive sample sizes at thresholds below one. Specialize it to the proposed explicit threshold."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 3,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Section A.6.2, Lemma A.19(2) with a fixed rule that reads a common tied score",
+        "Definition of the V loss",
+        "Tie convention in Chapter 8"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.UniformLoss.v_small",
+        "BanditRLProof.RL.UniformLoss.tie_threshold",
+        "BanditRLProof.RL.UniformLoss.v_failure"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section A.6.2, sampling in the test of Lemma A.19(2), printed p. 197 / PDF p. 209",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=209"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "The sample consists of m independent pairs. Each state is uniform on n states and each action is a fair bit independent of the state.",
+    "Uniform states sampled independently with independent fair binary actions."
+  ],
+  "representation": [
+    "Independence is used between positions for a fixed pair. The union bound applies directly to the dependent collision events.",
+    "Use uniform states and independent fair binary actions. The event concerns the states alone."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.UniformLoss.state_collision": {
+      "header": "theorem state_collision :\n  ∀ (n m : ℕ) [NeZero n],\n    let P := Measure.pi (fun _ : Fin m => uniformPairs n)\n    P {D | ¬ Function.Injective (fun i => (D i).1)} ≤ (m:ℝ≥0∞)^2 / n",
+      "sha256": "0cac5d5c84036d3191921077d9a5c5991149df9a4b151719e30cef0968fadecc"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/StateCollision.lean": "91b689d985142bd07da06dcae7aa4c3b712d00cb0ef4a9fcef3f7d5e74a52c8a"
+  },
+  "blind_packet_sha256": "6f3436e760aec623a69e543454eeeee41c34bfb60eadf638ac125e171590fb03",
+  "packet_digests": [
+    "6f3436e760aec623a69e543454eeeee41c34bfb60eadf638ac125e171590fb03"
+  ],
+  "reviewed_statement": "def uniformPairs (n : ℕ) [NeZero n] : Measure (Fin n × Bool) :=\n  (PMF.uniformOfFintype (Fin n)).toMeasure.prod fairBit\n\ndef collisionTarget : Prop :=\n  ∀ (n m : ℕ) [NeZero n],\n    let P := Measure.pi (fun _ : Fin m => uniformPairs n)\n    P {D | ¬ Function.Injective (fun i => (D i).1)} ≤ (m:ℝ≥0∞)^2 / n",
+  "correspondence": "A probability bound for collisions of states in the finite example, independent of which greedy selection rule will be used."
+}

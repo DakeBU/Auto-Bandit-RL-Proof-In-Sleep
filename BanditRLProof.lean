@@ -1021,3 +1021,7 @@ import BanditRLProof.RL.QStability
 import BanditRLProof.RL.DeviationTransfer
 import BanditRLProof.RL.WeightNet
 import BanditRLProof.RL.QUniform
+import BanditRLProof.RL.TieSelection
+import BanditRLProof.RL.StateCollision
+import BanditRLProof.RL.TieOverfit
+import BanditRLProof.RL.VFailure

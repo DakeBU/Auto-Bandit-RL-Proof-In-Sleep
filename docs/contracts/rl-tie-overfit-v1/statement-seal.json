@@ -1,0 +1,43 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section A.6.2, the importance-weighted V loss of Lemma A.19(2), printed p. 197 / PDF p. 209",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=209"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Draw a uniform state and an independent fair binary action. Return to the same state and give reward one. Both actions have the same one-dimensional feature. The policy reads their common score using a preselected rule.",
+    "Binary actions with identical features and reward one.",
+    "Uniform states, independent fair actions and the same state as successor.",
+    "Nonempty sample with distinct states in the repeated-state model."
+  ],
+  "representation": [
+    "The fixed choice is measurable and may use the common score. Every action is greedy, so the greedy inequality holds at every weight.",
+    "Use the uniform state and action law pushed forward by the map that repeats the initial state as successor. Represent each scalar by a one-coordinate Euclidean vector."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.UniformLoss.tie_loss": {
+      "header": "theorem tie_loss (n : ℕ) (τ : ℝ → Bool) (u : EuclideanSpace ℝ (Fin 1))\n    (s : Fin n) (a : Bool) :\n    vLoss (tieFeature n) (fun _ _ => 1) (tiePolicy n τ) u u (s,a,s) =\n      if a = tiePolicy n τ u s then -2 else 0",
+      "sha256": "c22723a23b5d20cdaff4f57a86ebfb9f9ec2ba5611252f179c48db70b33caab5"
+    },
+    "BanditRLProof.RL.UniformLoss.tie_mean": {
+      "header": "theorem tie_mean (n : ℕ) [NeZero n] (τ : ℝ → Bool) (u : EuclideanSpace ℝ (Fin 1)) :\n    (∫ z, vLoss (tieFeature n) (fun _ _ => 1) (tiePolicy n τ) u u z ∂repeatedLaw n) = -1",
+      "sha256": "ddc231f08bf7bb053d5d41b714f02b658fb0fc2a49606a856080e477ecb857d5"
+    },
+    "BanditRLProof.RL.UniformLoss.score_fit": {
+      "header": "theorem score_fit :\n  ∀ (n m : ℕ) [NeZero n], 0 < m →\n    let φ := tieFeature n\n    let r := fun (_ : Fin n) (_ : Bool) => (1:ℝ)\n    let C := weights φ 1 2\n    (∀ s a, ‖φ s a‖ ≤ 1) ∧ (∀ s a, r s a ∈ Icc 0 1) ∧\n    ∃ τ : ℝ → Bool, Measurable τ ∧\n      (∀ (u : EuclideanSpace ℝ (Fin 1)) s a, u.ofLp ⬝ᵥ (φ s a).ofLp ≤ u.ofLp ⬝ᵥ (φ s (tiePolicy n τ u s)).ofLp) ∧\n      ∀ D : Fin m → Fin n × Bool, Function.Injective (fun i => (D i).1) →\n      ∃ u ∈ C,\n        let f := vLoss φ r (tiePolicy n τ) u u\n        (∫ z, f z ∂repeatedLaw n) = -1 ∧\n        (∀ i, f ((D i).1,(D i).2,(D i).1) = -2) ∧\n        deviation (repeatedLaw n) f (fun i => ((D i).1,(D i).2,(D i).1)) = 1",
+      "sha256": "d68973f39358a45831648aee12941ec25224e9edbf4d87035b55b55faeb6ce63"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/TieOverfit.lean": "6fc2909695eb1c53dd37112fcfa29ffc996dee4b6d72593a7a2766fabeec3975"
+  },
+  "blind_packet_sha256": "6f3436e760aec623a69e543454eeeee41c34bfb60eadf638ac125e171590fb03",
+  "packet_digests": [
+    "6f3436e760aec623a69e543454eeeee41c34bfb60eadf638ac125e171590fb03"
+  ],
+  "reviewed_statement": "def repeatedLaw (n : ℕ) [NeZero n] : Measure (Fin n × Bool × Fin n) :=\n  (uniformPairs n).map (fun z => (z.1,z.2,z.1))\n\ndef vLoss {S A : Type*} [Fintype A] {d : ℕ} (φ : S → A → EuclideanSpace ℝ (Fin d))\n    (r : S → A → ℝ) (π : EuclideanSpace ℝ (Fin d) → S → A)\n    (u v : EuclideanSpace ℝ (Fin d)) (z : S × A × S) : ℝ :=\n  open Classical in\n  if z.2.1 = π u z.1 then (Fintype.card A:ℝ) * qLoss φ r u v z else 0\n\ndef tieFeature (n : ℕ) (s : Fin n) (_ : Bool) : EuclideanSpace ℝ (Fin 1) :=\n  WithLp.toLp 2 (fun _ => level n s)\n\ndef tiePolicy (n : ℕ) (τ : ℝ → Bool) (u : EuclideanSpace ℝ (Fin 1)) (s : Fin n) : Bool :=\n  τ (u.ofLp ⬝ᵥ (tieFeature n s false).ofLp)\n\ndef overfitTarget : Prop :=\n  ∀ (n m : ℕ) [NeZero n], 0 < m →\n    let φ := tieFeature n\n    let r := fun (_ : Fin n) (_ : Bool) => (1:ℝ)\n    let C := weights φ 1 2\n    (∀ s a, ‖φ s a‖ ≤ 1) ∧ (∀ s a, r s a ∈ Icc 0 1) ∧\n    ∃ τ : ℝ → Bool, Measurable τ ∧\n      (∀ (u : EuclideanSpace ℝ (Fin 1)) s a, u.ofLp ⬝ᵥ (φ s a).ofLp ≤ u.ofLp ⬝ᵥ (φ s (tiePolicy n τ u s)).ofLp) ∧\n      ∀ D : Fin m → Fin n × Bool, Function.Injective (fun i => (D i).1) →\n      ∃ u ∈ C,\n        let f := vLoss φ r (tiePolicy n τ) u u\n        (∫ z, f z ∂repeatedLaw n) = -1 ∧\n        (∀ i, f ((D i).1,(D i).2,(D i).1) = -2) ∧\n        deviation (repeatedLaw n) f (fun i => ((D i).1,(D i).2,(D i).1)) = 1",
+  "correspondence": "A construction with a fixed measurable selector. It makes no realizability claim for an entire learning problem."
+}

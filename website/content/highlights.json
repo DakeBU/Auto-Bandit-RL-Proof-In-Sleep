@@ -30935,6 +30935,164 @@
         "BanditRLProof.RL.UniformLoss.deviation_transfer",
         "BanditRLProof.RL.UniformLoss.qRadius"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.UniformLoss.score_selection",
+      "title": "A rule for every labeling",
+      "chapter": "rl-tie-selection",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "For each positive n one measurable rule can realize all binary labelings by varying a single weight.",
+      "math": "\\begin{gathered}\\exists\\tau\\ \\forall h\\ \\exists w\\in[0,1]\\\\\\forall j,\\quad\\tau(wj/n)=h(j)\\end{gathered}",
+      "intuition": "Separate the scores and take a finite set of true scores.",
+      "why": "Suppose a fixed tie rule may use the value at which two actions tie. For finitely many states one measurable rule can then realize every binary labeling by varying a single weight.",
+      "position": "A rule for every labeling",
+      "proof_idea": "Separate the scores and take a finite set of true scores.",
+      "lean_notes": "The rule is allowed to inspect the tied score.",
+      "dependencies": [
+        "BanditRLProof.RL.UniformLoss.level"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.UniformLoss.state_collision",
+      "title": "Repeated state probability",
+      "chapter": "rl-state-collision",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The probability of any repeated state is at most m squared divided by n.",
+      "math": "\\begin{gathered}\\Pr(\\exists i\\ne j,\\ S_i=S_j)\\\\\\le m^2/n\\end{gathered}",
+      "intuition": "Take a union over ordered pairs of different positions and the value of a common state.",
+      "why": "Sample a uniform state and an independent fair action on each draw. A union bound shows that the sample is likely to visit distinct states if the state count is large compared with the square of the sample size.",
+      "position": "Repeated state probability",
+      "proof_idea": "Take a union over ordered pairs of different positions and the value of a common state.",
+      "lean_notes": "The formula also holds for the empty sample.",
+      "dependencies": [
+        "BanditRLProof.RL.UniformLoss.uniformPairs"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.UniformLoss.tie_loss",
+      "title": "Loss on a repeated state",
+      "chapter": "rl-tie-overfit",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A match gives minus two and a mismatch gives zero.",
+      "math": "f=-2\\mathbf1_{\\{a=\\pi_u(s)\\}}",
+      "intuition": "Cancel the common score and multiply by the action count on a match.",
+      "why": "The state repeats as its own successor. Equal weights cancel the current and next scores. The remaining indicator has population mean one half, but a suitable weight can activate it at every sampled point.",
+      "position": "Loss on a repeated state",
+      "proof_idea": "Cancel the common score and multiply by the action count on a match.",
+      "lean_notes": "Both weights are equal.",
+      "dependencies": [
+        "BanditRLProof.RL.UniformLoss.vLoss",
+        "BanditRLProof.RL.UniformLoss.tiePolicy",
+        "BanditRLProof.RL.UniformLoss.tieFeature",
+        "BanditRLProof.RL.UniformLoss.qLoss"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.UniformLoss.tie_mean",
+      "title": "Mean at any fixed weight",
+      "chapter": "rl-tie-overfit",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Every fixed weight has population mean minus one.",
+      "math": "\\mathbb E_\\nu f=-1",
+      "intuition": "Average over a fresh fair action at each state.",
+      "why": "The state repeats as its own successor. Equal weights cancel the current and next scores. The remaining indicator has population mean one half, but a suitable weight can activate it at every sampled point.",
+      "position": "Mean at any fixed weight",
+      "proof_idea": "Average over a fresh fair action at each state.",
+      "lean_notes": "The mean is evaluated under the original law.",
+      "dependencies": [
+        "BanditRLProof.RL.UniformLoss.tie_loss",
+        "BanditRLProof.RL.UniformLoss.repeatedLaw",
+        "BanditRLProof.RL.UniformLoss.uniformPairs",
+        "BanditRLProof.DiscountedRL.fair_mass"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.UniformLoss.score_fit",
+      "title": "A full unit of deviation",
+      "chapter": "rl-tie-overfit",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "For each sample visiting distinct states one admissible weight pair has absolute deviation one.",
+      "math": "\\begin{gathered}P_m f=-2,\\quad P f=-1\\\\|P_m f-P f|=1\\end{gathered}",
+      "intuition": "Extend the observed actions to all states and use the rule that realizes every labeling.",
+      "why": "The state repeats as its own successor. Equal weights cancel the current and next scores. The remaining indicator has population mean one half, but a suitable weight can activate it at every sampled point.",
+      "position": "A full unit of deviation",
+      "proof_idea": "Extend the observed actions to all states and use the rule that realizes every labeling.",
+      "lean_notes": "The rule is chosen before the sample. The weight comes afterwards.",
+      "dependencies": [
+        "BanditRLProof.RL.UniformLoss.score_selection",
+        "BanditRLProof.RL.UniformLoss.tie_mean",
+        "BanditRLProof.RL.UniformLoss.tie_loss",
+        "BanditRLProof.RL.UniformLoss.weights",
+        "BanditRLProof.RL.UniformLoss.deviation"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.UniformLoss.v_small",
+      "title": "The proposed radius is below one",
+      "chapter": "rl-v-failure",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The numerical V radius at this sample size is strictly less than one.",
+      "math": "m=2^{14}\\implies b_m<1",
+      "intuition": "Use upper bounds on three logarithms.",
+      "why": "With a preselected measurable tie rule that can read the common score, the proposed radius is below one while simultaneous success has probability at most one quarter. The stated target probability is one half.",
+      "position": "The proposed radius is below one",
+      "proof_idea": "Use upper bounds on three logarithms.",
+      "lean_notes": "The factors use A and H equal to two and failure probability one half.",
+      "dependencies": [
+        "BanditRLProof.RL.UniformLoss.vRadius"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.UniformLoss.tie_threshold",
+      "title": "Any threshold below one",
+      "chapter": "rl-v-failure",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "For each positive sample size and threshold below one a fixed measurable rule makes simultaneous success have probability at most one quarter.",
+      "math": "\\begin{gathered}n=4m^2,\\quad b<1\\\\\\Pr(E_b)\\le1/4\\end{gathered}",
+      "intuition": "Every sample with distinct states admits an admissible pair with deviation one.",
+      "why": "With a preselected measurable tie rule that can read the common score, the proposed radius is below one while simultaneous success has probability at most one quarter. The stated target probability is one half.",
+      "position": "Any threshold below one",
+      "proof_idea": "Every sample with distinct states admits an admissible pair with deviation one.",
+      "lean_notes": "The rule is chosen outside the sampling event.",
+      "dependencies": [
+        "BanditRLProof.RL.UniformLoss.score_fit",
+        "BanditRLProof.RL.UniformLoss.state_collision",
+        "BanditRLProof.RL.UniformLoss.repeatedLaw",
+        "BanditRLProof.RL.UniformLoss.vLoss"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.UniformLoss.v_failure",
+      "title": "Failure under a rule that reads the score",
+      "chapter": "rl-v-failure",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "A fixed measurable choice based on the tied score gives success probability at most one quarter at the proposed radius.",
+      "math": "\\begin{gathered}m=2^{14},\\quad n=4m^2\\\\\\Pr(E_{b_m})\\le1/4\\end{gathered}",
+      "intuition": "Substitute the explicit threshold into the collision argument.",
+      "why": "With a preselected measurable tie rule that can read the common score, the proposed radius is below one while simultaneous success has probability at most one quarter. The stated target probability is one half.",
+      "position": "Failure under a rule that reads the score",
+      "proof_idea": "Substitute the explicit threshold into the collision argument.",
+      "lean_notes": "The example does not cover a fixed priority order or unique maxima.",
+      "dependencies": [
+        "BanditRLProof.RL.UniformLoss.v_small",
+        "BanditRLProof.RL.UniformLoss.tie_threshold"
+      ]
     }
   ]
 }

@@ -5823,6 +5823,90 @@
         "The V loss also contains a policy indicator. Its uniform bound needs separate arguments about the choice of a greedy action."
       ],
       "status": "compiled"
+    },
+    {
+      "slug": "rl-tie-selection",
+      "title": "One fixed rule can read a tied score",
+      "short_title": "Selection on ties",
+      "summary": "Suppose a fixed tie rule may use the value at which two actions tie. For finitely many states one measurable rule can then realize every binary labeling by varying a single weight.",
+      "audience": "Readers studying how greedy selection affects action patterns.",
+      "completion_definition": "Construct a measurable function of a real variable that supports every binary labeling at this state count.",
+      "learning_goals": [
+        "Keep the rule independent of the labeling.",
+        "Separate score intervals for different states.",
+        "Ensure measurability."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/TieSelection.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "Fixed action priority, selection by the tied set alone and unique maximizers fall outside this example."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-state-collision",
+      "title": "How often does a sampled state repeat?",
+      "short_title": "State collisions",
+      "summary": "Sample a uniform state and an independent fair action on each draw. A union bound shows that the sample is likely to visit distinct states if the state count is large compared with the square of the sample size.",
+      "audience": "Readers studying why fitting labels on distinct states suffices in the tie example.",
+      "completion_definition": "Prove that failure of injectivity of the sequence of states has probability at most m squared divided by n.",
+      "learning_goals": [
+        "Compute each state marginal.",
+        "Use independence across draws.",
+        "Bound the probability of any repeated state."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/StateCollision.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "A state can repeat with a different action. The event ignores the action component."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-tie-overfit",
+      "title": "Fit every observed action on distinct states",
+      "short_title": "Fitting tied actions",
+      "summary": "The state repeats as its own successor. Equal weights cancel the current and next scores. The remaining indicator has population mean one half, but a suitable weight can activate it at every sampled point.",
+      "audience": "Readers studying the difference between a fixed loss and a simultaneous deviation over a class.",
+      "completion_definition": "Obtain mean −1 and sample average −2 for one admissible pair on each sample with distinct states.",
+      "learning_goals": [
+        "Cancel the linear scores.",
+        "Integrate over the fair action first.",
+        "Choose the weight after observing the sample."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/TieOverfit.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The calculation concerns one stage. A full learning instance with a realizable optimal function at every stage is outside its scope."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-v-failure",
+      "title": "Test the V bound when a rule reads tied scores",
+      "short_title": "V-loss counterexample",
+      "summary": "With a preselected measurable tie rule that can read the common score, the proposed radius is below one while simultaneous success has probability at most one quarter. The stated target probability is one half.",
+      "audience": "Readers studying the scope of a uniform deviation estimate under different tie conventions.",
+      "completion_definition": "Prove the failure of the stated V bound under a measurable choice based on the common score, with a finite product law and explicit numerical parameters.",
+      "learning_goals": [
+        "Choose enough states to avoid most collisions.",
+        "Check the proposed numerical radius.",
+        "Identify exactly which tie rules the example uses."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/VFailure.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "Fixed action priority, rules depending only on the tied set, and unique maximizers are outside this counterexample."
+      ],
+      "status": "compiled"
     }
   ]
 }

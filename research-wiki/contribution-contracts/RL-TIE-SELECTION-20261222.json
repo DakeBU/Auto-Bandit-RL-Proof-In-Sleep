@@ -1,0 +1,169 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-TIE-SELECTION-20261222",
+  "route": "reinforcement-learning/appendix-a/tie-selection",
+  "frontier_cell": "rl-tie-selection",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section A.6.2, the greedy selector in Lemma A.19(2), printed p. 197 / PDF p. 209",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=209"
+  },
+  "target": "Construct a measurable function of a real variable that supports every binary labeling at this state count.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/TieSelection.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.UniformLoss.score_selection"
+  ],
+  "source_assumptions": [
+    "For n states give both actions the same feature, the positive state index divided by n. A single function of the common score chooses the action.",
+    "Two actions with a common score at each state."
+  ],
+  "representation": [
+    "The rule can depend on n. It is fixed before observing the sample or choosing a labeling. There is no efficiency guarantee.",
+    "Number states from one to n and represent a scalar feature by its positive index divided by n. Two tied actions may be selected using the common score."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Checked the earlier two-point loss examples, internal weight constraints, the uniform binary action law and finite product measures. Use an embedding of the finite labelings into a nonempty open interval of the reals. Finite images give measurable decision sets."
+    ],
+    "reused_declarations": [
+      "Infinite.natEmbedding",
+      "Set.Ioo_infinite",
+      "Set.Infinite.to_subtype",
+      "Set.Finite.measurableSet",
+      "Measurable.ite"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.UniformLoss.score_selection",
+      "BanditRLProof.RL.UniformLoss.level"
+    ],
+    "known_consumers": [
+      "Tests.TieSelectionCanary.both_labels",
+      "Tests.TieSelectionCanary.opposite_labels"
+    ],
+    "planned_consumers": [
+      "Use the selector to represent all observed action labels on a sample with distinct states."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Assign distinct weights to labelings and separate the state intervals after multiplying the scores by n. The true scores form a finite set."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-tie-selection",
+    "blind_decoder": "Independent neutral_o reconstructed the four signatures from AH25 with no source identity. For each nonzero n fix a measurable function on real scores. Each binary labeling has a representative scalar weight in the unit interval. Packet SHA256 values 6f3436e760aec623a69e543454eeeee41c34bfb60eadf638ac125e171590fb03",
+    "source_reviewer": "Independent dual_source read printed pp. 96 and 197–198 before comparing the frozen signatures and blind reading. Accepted as a construction for a choice that can inspect the common score. The rule is fixed before the labeling and can vary with the state count.",
+    "remaining_semantic_delta": "The rule can depend on n. It is fixed before observing the sample or choosing a labeling. There is no efficiency guarantee. Number states from one to n and represent a scalar feature by its positive index divided by n. Two tied actions may be selected using the common score."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "This is a stage-local construction in a single transition model. No map transporting policies or guarantees between environments is used.",
+    "focus_targets": [
+      "BanditRLProof.RL.UniformLoss.score_selection"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: One fixed rule can read a tied score",
+    "banditrlwiki": "no-change-with-reason: the example concerns a fixed rule for resolving tied action scores in RL Appendix A.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "A supporting result about one measurable rule for every labeling at a fixed state count. A tie rule based on action priority alone is excluded.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.TieSelection",
+      "python -B -m unittest tools.test_book_registry",
+      "For one state the same rule can output both labels at different weights. For two states it can assign false at half a score and true at the score itself."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/TieSelection.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-tie-selection:6f3436e760aec623a69e543454eeeee41c34bfb60eadf638ac125e171590fb03"
+      ],
+      "expected_information_gain": "Construct a measurable function of a real variable that supports every binary labeling at this state count.",
+      "shared_verified_context_digest": "6f3436e760aec623a69e543454eeeee41c34bfb60eadf638ac125e171590fb03"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "The index is at most n.",
+      "selection_reason": "Assign distinct weights to labelings and separate the state intervals after multiplying the scores by n. The true scores form a finite set."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 1,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Section A.6.2, the greedy selector in Lemma A.19(2)",
+        "Fixed choice in the case of a tie",
+        "Counting activation patterns"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.UniformLoss.score_selection"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

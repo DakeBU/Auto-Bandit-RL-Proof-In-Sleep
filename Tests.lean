@@ -408,3 +408,7 @@ import Tests.QStability
 import Tests.DeviationTransfer
 import Tests.WeightNet
 import Tests.QUniform
+import Tests.TieSelection
+import Tests.StateCollision
+import Tests.TieOverfit
+import Tests.VFailure
