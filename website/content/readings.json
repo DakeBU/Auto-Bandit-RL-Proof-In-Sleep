@@ -29754,6 +29754,277 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=68"
         }
       ]
+    },
+    {
+      "slug": "rl-countdown-failure",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Counterexample to Lemma 4.4 and Theorem 4.3 under Assumption 4.1",
+        "pages": "printed p. 55 / PDF p. 67",
+        "pdf_page": 67,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=67"
+      },
+      "notation": [
+        {
+          "term": "C",
+          "meaning": "Upper bound of 23.01 for the discounted occupancy ratio."
+        },
+        {
+          "term": "E",
+          "meaning": "Per-step squared residual bound of three over 15340000."
+        },
+        {
+          "term": "G",
+          "meaning": "Printed policy bound from Theorem 4.3 with failure allowance one half."
+        },
+        {
+          "term": "L",
+          "meaning": "Optimal initial value minus the returned policy value."
+        }
+      ],
+      "algorithm": {
+        "title": "Test the guarantee on the actual sample law",
+        "kind": "A policy loss of 100",
+        "steps": [
+          {
+            "title": "Choose the initial table",
+            "detail": "Put the low score 98.5 at level one. Use the same class and transitions throughout.",
+            "math": "K=1000,\\quad\\delta=1/2",
+            "fallback": "This initialization is fixed before the data are drawn."
+          },
+          {
+            "title": "Fit the shared log",
+            "detail": "A prescribed next table is always a minimizer. If every pair occurs, every minimizing choice has the same scores.",
+            "math": "Q_{t+1}\\in\\arg\\min_F L_t",
+            "fallback": "The unique path claim needs an observed occurrence of every pair."
+          },
+          {
+            "title": "Freeze the final policy",
+            "detail": "At round 1000 the waiting action strictly beats departure. Reusing that decision forever earns zero.",
+            "math": "99>98.5",
+            "fallback": "Updating once more would change the greedy action."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.DiscountedRL.CountdownFailure.finite_path",
+        "BanditRLProof.DiscountedRL.CountdownFailure.missing",
+        "BanditRLProof.DiscountedRL.CountdownFailure.propagation",
+        "BanditRLProof.DiscountedRL.CountdownFailure.guarantee_small",
+        "BanditRLProof.DiscountedRL.CountdownFailure.prefix_probability",
+        "BanditRLProof.DiscountedRL.CountdownFailure.failure"
+      ],
+      "source_theorems": [
+        {
+          "label": "Stop after any finite prefix",
+          "pages": "printed 55 / PDF 67",
+          "pdf_page": 67,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=67",
+          "math": "q_K=Q_K",
+          "fallback": "Starting at table zero, every legal sequence of K updates ends at the proposed table.",
+          "plain": "Starting at table zero, every legal sequence of K updates ends at the proposed table.",
+          "relationship": "Induct on K with the one-step uniqueness result.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the countdown chain with discount 0.99, coverage constant 23.01 and the moving score class. Fix the initial table with its low score at level one. Stop at 1000 updates. A batch contains independent draws of pairs from the countdown logger, with deterministic rewards and successors.",
+            "assumptions": "Every pair occurs.",
+            "parameters": "Every finite horizon.",
+            "guarantee": "Starting at table zero, every legal sequence of K updates ends at the proposed table.",
+            "evaluation": "Initial policy loss and probability over independent logged pairs."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "There is no condition on subsequent updates."
+          }
+        },
+        {
+          "label": "Take the union",
+          "pages": "printed 54 / PDF 66",
+          "pdf_page": 66,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=66",
+          "math": "P(A)<1/2",
+          "fallback": "An event requiring an omitted pair has probability below one half.",
+          "plain": "An event requiring an omitted pair has probability below one half.",
+          "relationship": "Use the union bound over 2004 pairs.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the countdown chain with discount 0.99, coverage constant 23.01 and the moving score class. Fix the initial table with its low score at level one. Stop at 1000 updates. A batch contains independent draws of pairs from the countdown logger, with deterministic rewards and successors.",
+            "assumptions": "Large independent batch.",
+            "parameters": "Any event requiring an omission.",
+            "guarantee": "An event requiring an omitted pair has probability below one half.",
+            "evaluation": "Initial policy loss and probability over independent logged pairs."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "No independence between omissions is used."
+          }
+        },
+        {
+          "label": "Refute the displayed Lemma 4.4",
+          "pages": "printed 55 / PDF 67",
+          "pdf_page": 67,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=67",
+          "math": "B_{4.4}<44<100=L",
+          "fallback": "Coverage and all residual hypotheses hold while the policy loss exceeds the displayed upper bound.",
+          "plain": "Coverage and all residual hypotheses hold while the policy loss exceeds the displayed upper bound.",
+          "relationship": "Combine the actual history coverage, every step error and the final action choice.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the countdown chain with discount 0.99, coverage constant 23.01 and the moving score class. Fix the initial table with its low score at level one. Stop at 1000 updates. A batch contains independent draws of pairs from the countdown logger, with deterministic rewards and successors.",
+            "assumptions": "Normalized discounted coverage.",
+            "parameters": "The specific legal path.",
+            "guarantee": "Coverage and all residual hypotheses hold while the policy loss exceeds the displayed upper bound.",
+            "evaluation": "Initial policy loss and probability over independent logged pairs."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Counterexample",
+            "boundary": "This is a counterexample to the conclusion itself."
+          }
+        },
+        {
+          "label": "Evaluate the printed guarantee",
+          "pages": "printed 55 / PDF 67",
+          "pdf_page": 67,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=67",
+          "math": "G<84",
+          "fallback": "Even after including estimation and truncation the promised bound is below 84.",
+          "plain": "Even after including estimation and truncation the promised bound is below 84.",
+          "relationship": "Add the strict bounds on the three terms.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the countdown chain with discount 0.99, coverage constant 23.01 and the moving score class. Fix the initial table with its low score at level one. Stop at 1000 updates. A batch contains independent draws of pairs from the countdown logger, with deterministic rewards and successors.",
+            "assumptions": "Specified sample range.",
+            "parameters": "Stopping at 1000.",
+            "guarantee": "Even after including estimation and truncation the promised bound is below 84.",
+            "evaluation": "Initial policy loss and probability over independent logged pairs."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The allowance is one half."
+          }
+        },
+        {
+          "label": "Allow any successful choice",
+          "pages": "printed 55 / PDF 67",
+          "pdf_page": 67,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=67",
+          "math": "P(\\exists\\text{ success})<1/2",
+          "fallback": "Even the existence of a successful finite fit and greedy output has probability below one half.",
+          "plain": "Even the existence of a successful finite fit and greedy output has probability below one half.",
+          "relationship": "Any success requires an omitted pair.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the countdown chain with discount 0.99, coverage constant 23.01 and the moving score class. Fix the initial table with its low score at level one. Stop at 1000 updates. A batch contains independent draws of pairs from the countdown logger, with deterministic rewards and successors.",
+            "assumptions": "Independent logging law.",
+            "parameters": "All permitted 1000-step paths from the chosen start.",
+            "guarantee": "Even the existence of a successful finite fit and greedy output has probability below one half.",
+            "evaluation": "Initial policy loss and probability over independent logged pairs."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The event allows favorable choices after seeing the data."
+          }
+        },
+        {
+          "label": "Refute the displayed Theorem 4.3",
+          "pages": "printed 55 / PDF 67",
+          "pdf_page": 67,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=67",
+          "math": "P(\\mathrm{success})<1/2",
+          "fallback": "The specified path is always legal and fails. Even allowing all full paths cannot give the required probability.",
+          "plain": "The specified path is always legal and fails. Even allowing all full paths cannot give the required probability.",
+          "relationship": "Combine coverage and boundedness with uniqueness on complete logs and the omission estimate.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the countdown chain with discount 0.99, coverage constant 23.01 and the moving score class. Fix the initial table with its low score at level one. Stop at 1000 updates. A batch contains independent draws of pairs from the countdown logger, with deterministic rewards and successors.",
+            "assumptions": "Independent pairs and deterministic outcomes.",
+            "parameters": "All sample sizes from ten to the fifteenth onward.",
+            "guarantee": "The specified path is always legal and fails. Even allowing all full paths cannot give the required probability.",
+            "evaluation": "Initial policy loss and probability over independent logged pairs."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Counterexample",
+            "boundary": "The initialization is fixed before the log. This is a result about policy performance."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A gap much larger than the promised error",
+        "intro": "The optimal policy earns 100. Compute the terms on the right of the two displayed inequalities with the same coverage constant.",
+        "steps": [
+          {
+            "title": "Price the residuals",
+            "detail": "Only two departures per update can have a nonzero residual. Weighting each by one over 2301 gives a small mean square.",
+            "math": "CE=9/2000000",
+            "fallback": "The residual term in Lemma 4.4 is less than 43."
+          },
+          {
+            "title": "Include truncation",
+            "detail": "After 1000 rounds the common finite-iteration term is less than one.",
+            "math": "20000(0.99)^{1000}<1",
+            "fallback": "The full propagation estimate is below 44."
+          },
+          {
+            "title": "Include estimation",
+            "detail": "At a sample size of at least ten to the fifteenth power the statistical contribution is below nine and the approximation contribution below 74.",
+            "math": "G<9+74+1=84",
+            "fallback": "The actual loss is 100. No simulation of a huge batch is needed."
+          }
+        ],
+        "takeaway": "A policy can take an exit with certainty yet encounter it at an independent geometric time with probability just one hundredth.",
+        "boundary": "The class and log meet the regression guarantee. The failure concerns the conversion of a population residual into control performance."
+      },
+      "proof_bridge": {
+        "title": "Why tie breaking cannot restore the guarantee",
+        "summary": "Count a batch as successful whenever at least one legal path and one greedy choice from the fixed initialization succeed. This gives the learner every possible advantage in selecting ties.",
+        "steps": [
+          {
+            "title": "Force a path",
+            "detail": "When every pair occurs, a different prediction raises the loss on at least one observed row and never reduces it elsewhere.",
+            "math": "q_K=Q_K",
+            "fallback": "Only the first K updates are required."
+          },
+          {
+            "title": "Identify a necessary omission",
+            "detail": "Success requires an absent pair, because otherwise the final decision is forced and loses 100.",
+            "math": "P(\\mathrm{miss}\\ x)\\le1/5000",
+            "fallback": "This loose upper bound follows from independent draws."
+          },
+          {
+            "title": "Count possible omissions",
+            "detail": "There are 2004 pairs. Add their omission probabilities to bound even the most favorable success event.",
+            "math": "2004/5000<1/2",
+            "fallback": "The printed guarantee would require at least one half."
+          }
+        ],
+        "boundary": "The contradiction uses one valid initial table and one positive iteration count. It refutes the two formulas as stated in this edition. It does not invalidate other analyses of fitted iteration with different coverage conditions."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Normalized coverage and inherent error",
+          "pages": "printed p. 54 / PDF p. 66",
+          "pdf_page": 66,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=66"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Proof using the propagation estimate",
+          "pages": "printed p. 56 / PDF p. 68",
+          "pdf_page": 68,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=68"
+        }
+      ]
     }
   ]
 }

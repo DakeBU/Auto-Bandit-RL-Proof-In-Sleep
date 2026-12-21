@@ -280,3 +280,4 @@ import Tests.FiniteLS
 import Tests.FittedGuarantee
 import Tests.Countdown
 import Tests.Pulse
+import Tests.CountdownFailure

@@ -893,3 +893,4 @@ import BanditRLProof.RL.FiniteLS
 import BanditRLProof.RL.FittedGuarantee
 import BanditRLProof.RL.Countdown
 import BanditRLProof.RL.Pulse
+import BanditRLProof.RL.CountdownFailure

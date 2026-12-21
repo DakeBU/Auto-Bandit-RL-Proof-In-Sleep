@@ -20282,6 +20282,389 @@
         "BanditRLProof.DiscountedRL.Pulse.properties",
         "BanditRLProof.DiscountedRL.FittedControl.worst_attained"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.CountdownFailure.strict_row",
+      "title": "Separate predictions",
+      "chapter": "rl-countdown-failure",
+      "featured": false,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "At every pair on which a competitor differs from the prescribed next table it incurs strictly greater squared loss.",
+      "math": "e_t^2<e_{t,f}^2",
+      "intuition": "For departures compare the two possible scores. At waiting use the exact backup.",
+      "why": "The June 27 draft uses coverage at a geometric time. On the countdown chain the printed residual bound is below 44 while the greedy policy loses 100. The printed statistical guarantee also fails. The regression result in Lemma 4.5 survives.",
+      "position": "Separate predictions",
+      "proof_idea": "For departures compare the two possible scores. At waiting use the exact backup.",
+      "lean_notes": "A tie can still arise when the data omit that pair.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.Pulse.waiting_backup",
+        "BanditRLProof.DiscountedRL.Pulse.moving_backup",
+        "BanditRLProof.DiscountedRL.Pulse.represent"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.CountdownFailure.unique_step",
+      "title": "Force one fitted update",
+      "chapter": "rl-countdown-failure",
+      "featured": false,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "A complete batch forces the next table.",
+      "math": "f=Q_{t+1}",
+      "intuition": "A different prediction incurs a strict loss on at least one observed row.",
+      "why": "The June 27 draft uses coverage at a geometric time. On the countdown chain the printed residual bound is below 44 while the greedy policy loses 100. The printed statistical guarantee also fails. The regression result in Lemma 4.5 survives.",
+      "position": "Force one fitted update",
+      "proof_idea": "A different prediction incurs a strict loss on at least one observed row.",
+      "lean_notes": "Complete means the batch contains all pairs.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.CountdownFailure.strict_row",
+        "BanditRLProof.DiscountedRL.Pulse.nearest",
+        "BanditRLProof.DiscountedRL.Pulse.actual_label"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.CountdownFailure.finite_path",
+      "title": "Stop after any finite prefix",
+      "chapter": "rl-countdown-failure",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Starting at table zero, every legal sequence of K updates ends at the proposed table.",
+      "math": "q_K=Q_K",
+      "intuition": "Induct on K with the one-step uniqueness result.",
+      "why": "The June 27 draft uses coverage at a geometric time. On the countdown chain the printed residual bound is below 44 while the greedy policy loses 100. The printed statistical guarantee also fails. The regression result in Lemma 4.5 survives.",
+      "position": "Stop after any finite prefix",
+      "proof_idea": "Induct on K with the one-step uniqueness result.",
+      "lean_notes": "There is no condition on subsequent updates.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.CountdownFailure.unique_step",
+        "BanditRLProof.DiscountedRL.Pulse.member"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.CountdownFailure.unique_path",
+      "title": "Compare full sequences",
+      "chapter": "rl-countdown-failure",
+      "featured": false,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The prescribed sequence is the only fitted sequence on a complete batch from this start.",
+      "math": "q=Q",
+      "intuition": "Apply the finite prefix result to each index.",
+      "why": "The June 27 draft uses coverage at a geometric time. On the countdown chain the printed residual bound is below 44 while the greedy policy loses 100. The printed statistical guarantee also fails. The regression result in Lemma 4.5 survives.",
+      "position": "Compare full sequences",
+      "proof_idea": "Apply the finite prefix result to each index.",
+      "lean_notes": "This extends the endpoint observation to infinite sequences.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.CountdownFailure.finite_path"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.CountdownFailure.miss_power",
+      "title": "Control repeated misses",
+      "chapter": "rl-countdown-failure",
+      "featured": false,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "A geometric power bounds the probability of missing a pair.",
+      "math": "(2300/2301)^n\\le1/5000",
+      "intuition": "Apply the elementary binomial lower bound to its reciprocal.",
+      "why": "The June 27 draft uses coverage at a geometric time. On the countdown chain the printed residual bound is below 44 while the greedy policy loses 100. The printed statistical guarantee also fails. The regression result in Lemma 4.5 survives.",
+      "position": "Control repeated misses",
+      "proof_idea": "Apply the elementary binomial lower bound to its reciprocal.",
+      "lean_notes": "The numerical threshold is sufficient.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.CountdownFailure.miss_pair",
+      "title": "Price one omission",
+      "chapter": "rl-countdown-failure",
+      "featured": false,
+      "teaching_order": 6,
+      "source_match": "consumer",
+      "plain": "The least logging mass is one over 2301.",
+      "math": "P(x\\text{ absent})\\le1/5000",
+      "intuition": "Evaluate the product law on the rectangle excluding a fixed pair.",
+      "why": "The June 27 draft uses coverage at a geometric time. On the countdown chain the printed residual bound is below 44 while the greedy policy loses 100. The printed statistical guarantee also fails. The regression result in Lemma 4.5 survives.",
+      "position": "Price one omission",
+      "proof_idea": "Evaluate the product law on the rectangle excluding a fixed pair.",
+      "lean_notes": "The rows are independent.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.CountdownFailure.miss_power",
+        "BanditRLProof.DiscountedRL.Countdown.mass"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.CountdownFailure.missing",
+      "title": "Take the union",
+      "chapter": "rl-countdown-failure",
+      "featured": true,
+      "teaching_order": 7,
+      "source_match": "consumer",
+      "plain": "An event requiring an omitted pair has probability below one half.",
+      "math": "P(A)<1/2",
+      "intuition": "Use the union bound over 2004 pairs.",
+      "why": "The June 27 draft uses coverage at a geometric time. On the countdown chain the printed residual bound is below 44 while the greedy policy loses 100. The printed statistical guarantee also fails. The regression result in Lemma 4.5 survives.",
+      "position": "Take the union",
+      "proof_idea": "Use the union bound over 2004 pairs.",
+      "lean_notes": "No independence between omissions is used.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.CountdownFailure.miss_pair"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.CountdownFailure.truncation",
+      "title": "Bound the tail",
+      "chapter": "rl-countdown-failure",
+      "featured": false,
+      "teaching_order": 8,
+      "source_match": "consumer",
+      "plain": "The iteration term is less than one.",
+      "math": "20000\\gamma^{1000}<1",
+      "intuition": "Bound the hundredth power by 0.37 and raise that bound to the tenth power.",
+      "why": "The June 27 draft uses coverage at a geometric time. On the countdown chain the printed residual bound is below 44 while the greedy policy loses 100. The printed statistical guarantee also fails. The regression result in Lemma 4.5 survives.",
+      "position": "Bound the tail",
+      "proof_idea": "Bound the hundredth power by 0.37 and raise that bound to the tenth power.",
+      "lean_notes": "The arithmetic uses rational inequalities.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.CountdownFailure.term_bound",
+      "title": "Check scaled roots",
+      "chapter": "rl-countdown-failure",
+      "featured": false,
+      "teaching_order": 9,
+      "source_match": "consumer",
+      "plain": "A strict squared comparison bounds a scaled square root.",
+      "math": "20000\\sqrt a<b",
+      "intuition": "Use the positivity of the right side.",
+      "why": "The June 27 draft uses coverage at a geometric time. On the countdown chain the printed residual bound is below 44 while the greedy policy loses 100. The printed statistical guarantee also fails. The regression result in Lemma 4.5 survives.",
+      "position": "Check scaled roots",
+      "proof_idea": "Use the positivity of the right side.",
+      "lean_notes": "The discount determines the numerical scale.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.CountdownFailure.comparison_small",
+      "title": "Check the printed residual bound",
+      "chapter": "rl-countdown-failure",
+      "featured": false,
+      "teaching_order": 10,
+      "source_match": "consumer",
+      "plain": "The residual contribution is below 43 and the tail below one.",
+      "math": "B_{4.4}<44",
+      "intuition": "Multiply the logging error bound by the common coverage constant before taking the root.",
+      "why": "The June 27 draft uses coverage at a geometric time. On the countdown chain the printed residual bound is below 44 while the greedy policy loses 100. The printed statistical guarantee also fails. The regression result in Lemma 4.5 survives.",
+      "position": "Check the printed residual bound",
+      "proof_idea": "Multiply the logging error bound by the common coverage constant before taking the root.",
+      "lean_notes": "Use the square root of the mean square as the norm.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.CountdownFailure.comparison",
+        "BanditRLProof.DiscountedRL.CountdownFailure.term_bound",
+        "BanditRLProof.DiscountedRL.CountdownFailure.truncation"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.CountdownFailure.top_loss",
+      "title": "Evaluate every greedy rule",
+      "chapter": "rl-countdown-failure",
+      "featured": false,
+      "teaching_order": 11,
+      "source_match": "consumer",
+      "plain": "Every greedy rule at the prescribed stopping table waits at the top.",
+      "math": "L=100",
+      "intuition": "Apply the strict action ordering and the waiting value.",
+      "why": "The June 27 draft uses coverage at a geometric time. On the countdown chain the printed residual bound is below 44 while the greedy policy loses 100. The printed statistical guarantee also fails. The regression result in Lemma 4.5 survives.",
+      "position": "Evaluate every greedy rule",
+      "proof_idea": "Apply the strict action ordering and the waiting value.",
+      "lean_notes": "Only the initial state contributes to the loss.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.CountdownFailure.valueLoss",
+        "BanditRLProof.DiscountedRL.Pulse.forced",
+        "BanditRLProof.DiscountedRL.Countdown.loss"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.CountdownFailure.propagation",
+      "title": "Refute the displayed Lemma 4.4",
+      "chapter": "rl-countdown-failure",
+      "featured": true,
+      "teaching_order": 12,
+      "source_match": "consumer",
+      "plain": "Coverage and all residual hypotheses hold while the policy loss exceeds the displayed upper bound.",
+      "math": "B_{4.4}<44<100=L",
+      "intuition": "Combine the actual history coverage, every step error and the final action choice.",
+      "why": "The June 27 draft uses coverage at a geometric time. On the countdown chain the printed residual bound is below 44 while the greedy policy loses 100. The printed statistical guarantee also fails. The regression result in Lemma 4.5 survives.",
+      "position": "Refute the displayed Lemma 4.4",
+      "proof_idea": "Combine the actual history coverage, every step error and the final action choice.",
+      "lean_notes": "This is a counterexample to the conclusion itself.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.CountdownFailure.top_loss",
+        "BanditRLProof.DiscountedRL.CountdownFailure.comparison_small",
+        "BanditRLProof.DiscountedRL.Countdown.coverage",
+        "BanditRLProof.DiscountedRL.Pulse.residual_step",
+        "BanditRLProof.DiscountedRL.Pulse.selects"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.CountdownFailure.log_ceiling",
+      "title": "Limit the logarithm",
+      "chapter": "rl-countdown-failure",
+      "featured": false,
+      "teaching_order": 13,
+      "source_match": "consumer",
+      "plain": "At most 1003 candidates enter the logarithm.",
+      "math": "\\log(4000|F|^2)\\le40",
+      "intuition": "Compare its argument to two raised to 40.",
+      "why": "The June 27 draft uses coverage at a geometric time. On the countdown chain the printed residual bound is below 44 while the greedy policy loses 100. The printed statistical guarantee also fails. The regression result in Lemma 4.5 survives.",
+      "position": "Limit the logarithm",
+      "proof_idea": "Compare its argument to two raised to 40.",
+      "lean_notes": "The factor includes the printed horizon and failure allowance.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.Pulse.properties"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.CountdownFailure.statistical",
+      "title": "Bound estimation",
+      "chapter": "rl-countdown-failure",
+      "featured": false,
+      "teaching_order": 14,
+      "source_match": "consumer",
+      "plain": "The statistical term contributes less than nine at the specified sample sizes.",
+      "math": "G_{\\rm stat}<9",
+      "intuition": "Insert the logarithm bound and square.",
+      "why": "The June 27 draft uses coverage at a geometric time. On the countdown chain the printed residual bound is below 44 while the greedy policy loses 100. The printed statistical guarantee also fails. The regression result in Lemma 4.5 survives.",
+      "position": "Bound estimation",
+      "proof_idea": "Insert the logarithm bound and square.",
+      "lean_notes": "This controls the full scaled term.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.CountdownFailure.log_ceiling",
+        "BanditRLProof.DiscountedRL.CountdownFailure.term_bound"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.CountdownFailure.approximation",
+      "title": "Bound approximation",
+      "chapter": "rl-countdown-failure",
+      "featured": false,
+      "teaching_order": 15,
+      "source_match": "consumer",
+      "plain": "The approximation contribution is less than 74.",
+      "math": "G_{\\rm approx}<74",
+      "intuition": "Use the worst best prediction error of the whole class.",
+      "why": "The June 27 draft uses coverage at a geometric time. On the countdown chain the printed residual bound is below 44 while the greedy policy loses 100. The printed statistical guarantee also fails. The regression result in Lemma 4.5 survives.",
+      "position": "Bound approximation",
+      "proof_idea": "Use the worst best prediction error of the whole class.",
+      "lean_notes": "The factor three stays inside the root.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.CountdownFailure.term_bound",
+        "BanditRLProof.DiscountedRL.Pulse.residual"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.CountdownFailure.guarantee_small",
+      "title": "Evaluate the printed guarantee",
+      "chapter": "rl-countdown-failure",
+      "featured": true,
+      "teaching_order": 16,
+      "source_match": "consumer",
+      "plain": "Even after including estimation and truncation the promised bound is below 84.",
+      "math": "G<84",
+      "intuition": "Add the strict bounds on the three terms.",
+      "why": "The June 27 draft uses coverage at a geometric time. On the countdown chain the printed residual bound is below 44 while the greedy policy loses 100. The printed statistical guarantee also fails. The regression result in Lemma 4.5 survives.",
+      "position": "Evaluate the printed guarantee",
+      "proof_idea": "Add the strict bounds on the three terms.",
+      "lean_notes": "The allowance is one half.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.CountdownFailure.guarantee",
+        "BanditRLProof.DiscountedRL.CountdownFailure.statistical",
+        "BanditRLProof.DiscountedRL.CountdownFailure.approximation",
+        "BanditRLProof.DiscountedRL.CountdownFailure.truncation"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.CountdownFailure.fixed_failure",
+      "title": "Compare the chosen path",
+      "chapter": "rl-countdown-failure",
+      "featured": false,
+      "teaching_order": 17,
+      "source_match": "consumer",
+      "plain": "The prescribed path misses the guarantee for any greedy output.",
+      "math": "G<L",
+      "intuition": "Compare the numerical ceiling to the actual loss.",
+      "why": "The June 27 draft uses coverage at a geometric time. On the countdown chain the printed residual bound is below 44 while the greedy policy loses 100. The printed statistical guarantee also fails. The regression result in Lemma 4.5 survives.",
+      "position": "Compare the chosen path",
+      "proof_idea": "Compare the numerical ceiling to the actual loss.",
+      "lean_notes": "Other paths are addressed by the probability argument.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.CountdownFailure.guarantee_small",
+        "BanditRLProof.DiscountedRL.CountdownFailure.top_loss"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.CountdownFailure.finite_failure",
+      "title": "Include every finite fit",
+      "chapter": "rl-countdown-failure",
+      "featured": false,
+      "teaching_order": 18,
+      "source_match": "consumer",
+      "plain": "Every legal sequence of 1000 updates fails on a complete batch from this start.",
+      "math": "G<L(q_{1000})",
+      "intuition": "Identify the final table before comparing the policy.",
+      "why": "The June 27 draft uses coverage at a geometric time. On the countdown chain the printed residual bound is below 44 while the greedy policy loses 100. The printed statistical guarantee also fails. The regression result in Lemma 4.5 survives.",
+      "position": "Include every finite fit",
+      "proof_idea": "Identify the final table before comparing the policy.",
+      "lean_notes": "Subsequent fitting is unrestricted.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.CountdownFailure.finite_path",
+        "BanditRLProof.DiscountedRL.CountdownFailure.fixed_failure"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.CountdownFailure.prefix_probability",
+      "title": "Allow any successful choice",
+      "chapter": "rl-countdown-failure",
+      "featured": true,
+      "teaching_order": 19,
+      "source_match": "consumer",
+      "plain": "Even the existence of a successful finite fit and greedy output has probability below one half.",
+      "math": "P(\\exists\\text{ success})<1/2",
+      "intuition": "Any success requires an omitted pair.",
+      "why": "The June 27 draft uses coverage at a geometric time. On the countdown chain the printed residual bound is below 44 while the greedy policy loses 100. The printed statistical guarantee also fails. The regression result in Lemma 4.5 survives.",
+      "position": "Allow any successful choice",
+      "proof_idea": "Any success requires an omitted pair.",
+      "lean_notes": "The event allows favorable choices after seeing the data.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.CountdownFailure.finite_failure",
+        "BanditRLProof.DiscountedRL.CountdownFailure.missing"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.CountdownFailure.failure",
+      "title": "Refute the displayed Theorem 4.3",
+      "chapter": "rl-countdown-failure",
+      "featured": true,
+      "teaching_order": 20,
+      "source_match": "consumer",
+      "plain": "The specified path is always legal and fails. Even allowing all full paths cannot give the required probability.",
+      "math": "P(\\mathrm{success})<1/2",
+      "intuition": "Combine coverage and boundedness with uniqueness on complete logs and the omission estimate.",
+      "why": "The June 27 draft uses coverage at a geometric time. On the countdown chain the printed residual bound is below 44 while the greedy policy loses 100. The printed statistical guarantee also fails. The regression result in Lemma 4.5 survives.",
+      "position": "Refute the displayed Theorem 4.3",
+      "proof_idea": "Combine coverage and boundedness with uniqueness on complete logs and the omission estimate.",
+      "lean_notes": "The initialization is fixed before the log. This is a result about policy performance.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.CountdownFailure.possible",
+        "BanditRLProof.DiscountedRL.CountdownFailure.unique_path",
+        "BanditRLProof.DiscountedRL.CountdownFailure.fixed_failure",
+        "BanditRLProof.DiscountedRL.CountdownFailure.guarantee_small",
+        "BanditRLProof.DiscountedRL.CountdownFailure.missing",
+        "BanditRLProof.DiscountedRL.Pulse.empirical_path",
+        "BanditRLProof.DiscountedRL.Pulse.properties",
+        "BanditRLProof.DiscountedRL.Countdown.coverage"
+      ]
     }
   ]
 }

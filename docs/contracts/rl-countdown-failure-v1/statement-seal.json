@@ -1,0 +1,112 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Counterexample to Lemma 4.4 and Theorem 4.3 under Assumption 4.1, printed p. 55 / PDF p. 67",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=67"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Countdown example satisfying normalized coverage for every history policy with constant 23.01. Discount 0.99. Rewards in the unit interval. The initial distribution is concentrated at the starting level.",
+    "Bounded finite class with the prescribed initial member and K equal to 1000. All minimizing ties are legal. The returned rule is greedy for the last table.",
+    "For the probability claim the failure allowance is one half. At least ten to the fifteenth independent pairs are sampled. The rewards and transitions are deterministic."
+  ],
+  "representation": [
+    "Original counterexample to the two displayed inequalities under the stated discounted occupancy assumption. The fixed member at index zero is legal.",
+    "The residual ceiling is the square root of three over 15340000. The theorem expression uses the actual inherent mean square and actual class size.",
+    "The sampled pair law suffices because each row has deterministic outcomes. Any successful legal finite prefix or full fitted path requires an absent pair. A finite prefix has no requirement beyond K."
+  ],
+  "signatures": {
+    "BanditRLProof.DiscountedRL.CountdownFailure.strict_row": {
+      "header": "theorem strict_row (t : ℕ) (f : Pair → ℝ) (hf : f ∈ family) (x : Pair)\n    (hne : table (t+1) x ≠ f x) :\n    (table (t+1) x - backup step gain (99/100) (table t) x)^2 <\n    (f x - backup step gain (99/100) (table t) x)^2",
+      "sha256": "fa5b57b0fd16a5a6d2ad1315d89d69cd8382da03ff0eb9009333df4c65cc1ed2"
+    },
+    "BanditRLProof.DiscountedRL.CountdownFailure.unique_step": {
+      "header": "theorem unique_step {n : ℕ} {D : Fin n → Pair} (hd : Function.Surjective D)\n    (t : ℕ) (f : Pair → ℝ) (hf : f ∈ family)\n    (h : empirical (99/100) (batch D) (table t) f ≤\n      empirical (99/100) (batch D) (table t) (table (t+1))) :\n    f = table (t+1)",
+      "sha256": "afcbdec47db7f736b09835901581137c709b411aaff3961ca49b819d12acdd7d"
+    },
+    "BanditRLProof.DiscountedRL.CountdownFailure.finite_path": {
+      "header": "theorem finite_path :\n  ∀ (n : ℕ) (D : Fin n → Pair), Function.Surjective D →\n    ∀ (K : ℕ) (q : ℕ → Pair → ℝ), q 0 = table 0 →\n      (∀ t < K, q (t+1) ∈ family ∧ ∀ f ∈ family,\n        empirical (99/100) (batch D) (q t) (q (t+1)) ≤ empirical (99/100) (batch D) (q t) f) →\n      q K = table K",
+      "sha256": "fbd0186c30877b0b1940636f7b721f3bc2c600ec50c19e84d3eb40899a3244da"
+    },
+    "BanditRLProof.DiscountedRL.CountdownFailure.unique_path": {
+      "header": "theorem unique_path :\n  ∀ (n : ℕ) (D : Fin n → Pair), Function.Surjective D →\n    ∀ q : ℕ → Pair → ℝ, q 0 = table 0 → fits (99/100) family (batch D) q → q = table",
+      "sha256": "bc5caa1e379b5d8f103df1c389b922e0c9a8ebd96628edc9977b17bc22f73d7c"
+    },
+    "BanditRLProof.DiscountedRL.CountdownFailure.miss_power": {
+      "header": "theorem miss_power {n : ℕ} (hn : 10^15 ≤ n) :\n    ((2300:ℝ)/2301)^n ≤ 1/5000",
+      "sha256": "4cc881f1947e5c107b0c8cfaf567f92d3e58b96eea574629bce5715dc5e537b0"
+    },
+    "BanditRLProof.DiscountedRL.CountdownFailure.miss_pair": {
+      "header": "theorem miss_pair {n : ℕ} (hn : 10^15 ≤ n) (x : Pair) :\n    (Measure.pi (fun _ : Fin n => logging)).real\n      (Set.pi Set.univ (fun _ : Fin n => ({x} : Set Pair)ᶜ)) ≤ 1/5000",
+      "sha256": "779d96b1f649faaff2cd9137b68e619db602719408a80a0bca2385b637195fc4"
+    },
+    "BanditRLProof.DiscountedRL.CountdownFailure.missing": {
+      "header": "theorem missing {n : ℕ} (hn : 10^15 ≤ n) (E : Set (Fin n → Pair))\n    (hE : ∀ D ∈ E, ¬ Function.Surjective D) :\n    (Measure.pi (fun _ : Fin n => logging)).real E < 1/2",
+      "sha256": "7aa1d7312dfe0a65506fca2a6dfced059545e937b7a1f1c5036ca0a1a08b94cf"
+    },
+    "BanditRLProof.DiscountedRL.CountdownFailure.truncation": {
+      "header": "theorem truncation :\n    2 * ((99:ℝ)/100)^1000 * 100 / (1-99/100) < 1",
+      "sha256": "a8944446df54c131698e99a8bddafb9a6a9dc910b47c7bd20ac97902d58be887"
+    },
+    "BanditRLProof.DiscountedRL.CountdownFailure.term_bound": {
+      "header": "theorem term_bound {a b : ℝ} (ha : 0 ≤ a) (hb : 0 < b)\n    (h : 20000^2*a < b^2) : 2/(1-(99:ℝ)/100)^2 * Real.sqrt a < b",
+      "sha256": "da596b5229441b8018bf9507c081d51cdefc6a2b68995eec67ea87b9d32d726d"
+    },
+    "BanditRLProof.DiscountedRL.CountdownFailure.comparison_small": {
+      "header": "theorem comparison_small : comparison < 44",
+      "sha256": "4f3b61421c80edefb091cf08636f62960b42909179bbaeada32e662f6eb64a1c"
+    },
+    "BanditRLProof.DiscountedRL.CountdownFailure.top_loss": {
+      "header": "theorem top_loss (f : Level → Bool) (hf : greedyFor (table 1000) f) : valueLoss f = 100",
+      "sha256": "e9606ed8ef3434b9d55b5c589e1732eba98014cc270bb8c1d70a30d0c1fffd34"
+    },
+    "BanditRLProof.DiscountedRL.CountdownFailure.propagation": {
+      "header": "theorem propagation :\n  covers step (Measure.dirac initial) (99/100) logging (2301/100) ∧\n  (∀ t < 1000, Real.sqrt (error step gain (99/100) logging (table t) (table (t+1))) ≤\n    Real.sqrt (3/15340000)) ∧\n  (∀ t, greedyFor (table t) (rule t)) ∧\n  comparison < 44 ∧ valueLoss (rule 1000) = 100 ∧ comparison < valueLoss (rule 1000)",
+      "sha256": "c61ab8de6295d6ac410304f63c999fdb839059cdcfe291ad4016b457fe24cc26"
+    },
+    "BanditRLProof.DiscountedRL.CountdownFailure.log_ceiling": {
+      "header": "theorem log_ceiling :\n    Real.log (2*(family.card:ℝ)^2*1000/(1/2)) ≤ 40",
+      "sha256": "76716b2bde0bb1bcb2417667ef54127ba6f85acf62de6073b41d3091f6193845"
+    },
+    "BanditRLProof.DiscountedRL.CountdownFailure.statistical": {
+      "header": "theorem statistical {n : ℕ} (hn : 10^15 ≤ n) :\n    2/(1-(99:ℝ)/100)^2 *\n      Real.sqrt (20*(2301/100)*100^2 * Real.log (2*(family.card:ℝ)^2*1000/(1/2)) / n) < 9",
+      "sha256": "f719950f248e89de8484fe1832a3b305317db246993adb3a80c4d51e840745e3"
+    },
+    "BanditRLProof.DiscountedRL.CountdownFailure.approximation": {
+      "header": "theorem approximation :\n    2/(1-(99:ℝ)/100)^2 *\n      Real.sqrt (3*(2301/100)*inherent step gain (99/100) logging family) < 74",
+      "sha256": "8b70650fb517e1cb0c65e6c89e158afc824294e723d979d2fe8ad5e202df4b80"
+    },
+    "BanditRLProof.DiscountedRL.CountdownFailure.guarantee_small": {
+      "header": "theorem guarantee_small {n : ℕ} (hn : 10^15 ≤ n) : guarantee n < 84",
+      "sha256": "a98efb1424406e4c5c53637301077fa6eea29e5acfcc3c96810034ac812b6ccf"
+    },
+    "BanditRLProof.DiscountedRL.CountdownFailure.fixed_failure": {
+      "header": "theorem fixed_failure {n : ℕ} (hn : 10^15 ≤ n)\n    (f : Level → Bool) (hf : greedyFor (table 1000) f) : guarantee n < valueLoss f",
+      "sha256": "90f4f2e733eabf61cf0a4c6ecbdaa91a4118267ba9be1bc49ccd1e672acc1d11"
+    },
+    "BanditRLProof.DiscountedRL.CountdownFailure.finite_failure": {
+      "header": "theorem finite_failure {n : ℕ} (hn : 10^15 ≤ n) (D : Fin n → Pair)\n    (hd : Function.Surjective D) (q : ℕ → Pair → ℝ) (hq : q 0 = table 0)\n    (hh : ∀ t < 1000, q (t+1) ∈ family ∧ ∀ f ∈ family,\n      empirical (99/100) (batch D) (q t) (q (t+1)) ≤ empirical (99/100) (batch D) (q t) f)\n    (f : Level → Bool) (hf : greedyFor (q 1000) f) : guarantee n < valueLoss f",
+      "sha256": "9fadd587dd435372cbef83c5f9dedb7827cd2194ab6e8183f2626a741acb5c21"
+    },
+    "BanditRLProof.DiscountedRL.CountdownFailure.prefix_probability": {
+      "header": "theorem prefix_probability {n : ℕ} (hn : 10^15 ≤ n) :\n    (Measure.pi (fun _ : Fin n => logging)).real\n      {D | ∃ q : ℕ → Pair → ℝ, q 0 = table 0 ∧\n        (∀ t < 1000, q (t+1) ∈ family ∧ ∀ f ∈ family,\n          empirical (99/100) (batch D) (q t) (q (t+1)) ≤ empirical (99/100) (batch D) (q t) f) ∧\n        ∃ f, greedyFor (q 1000) f ∧ valueLoss f ≤ guarantee n} < 1/2",
+      "sha256": "6affc42ce8640fd3fd64cf1ef9a6b3a3789203734bcc591b1dc3fcb308598b8b"
+    },
+    "BanditRLProof.DiscountedRL.CountdownFailure.failure": {
+      "header": "theorem failure :\n  IsProbabilityMeasure logging ∧ covers step (Measure.dirac initial) (99/100) logging (2301/100) ∧\n  family.Nonempty ∧ (∀ f ∈ family, ∀ x, f x ∈ Set.Icc 0 ((1-(99:ℝ)/100)⁻¹)) ∧\n  ∀ n : ℕ, 10^15 ≤ n → guarantee n < 84 ∧\n    (∀ D : Fin n → Pair, fits (99/100) family (batch D) table ∧\n      ∀ f, greedyFor (table 1000) f → guarantee n < valueLoss f) ∧\n    MeasurableSet (possible n) ∧\n    (Measure.pi (fun _ : Fin n => logging)).real (possible n) < 1/2",
+      "sha256": "ec8d1bbb1d3903119d051b84b463ab00b15f41fc43784b209bb611f215a19a0a"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/CountdownFailure.lean": "daa68f644bbddba18714cd701b6fcf6704553f68f4dc6e9ef5def4bdb1c91c37"
+  },
+  "blind_packet_sha256": "268a40316d7566e9b2382ac25e130feb774cc1d8d01f8571c564cf7baf618469",
+  "packet_digests": [
+    "268a40316d7566e9b2382ac25e130feb774cc1d8d01f8571c564cf7baf618469",
+    "12d98469cf24805674b820e43151855402f0b951e827e4cc9f471d349596683a"
+  ],
+  "reviewed_statement": "section\ndef valueLoss (f : Level → Bool) : ℝ :=\n  topV step gain (99/100) initial - historyV step (fixedRule f) gain (99/100) initial\n\ndef comparison : ℝ :=\n  2 * Real.sqrt (2301/100) * Real.sqrt (3/15340000) / (1-99/100)^2 +\n    2 * (99/100)^1000 * 100 / (1-99/100)\n\ndef guarantee (n : ℕ) : ℝ :=\n  2 / (1-99/100)^2 *\n    (Real.sqrt (20*(2301/100)*100^2 * Real.log (2*(family.card:ℝ)^2*1000/(1/2)) / n) +\n      Real.sqrt (3*(2301/100)*inherent step gain (99/100) logging family)) +\n    2 * (99/100)^1000 * 100 / (1-99/100)\n\ndef possible (n : ℕ) : Set (Fin n → Pair) :=\n  {D | ∃ q : ℕ → Pair → ℝ, q 0 = table 0 ∧ fits (99/100) family (batch D) q ∧\n    ∃ f, greedyFor (q 1000) f ∧ valueLoss f ≤ guarantee n}\n\nend\n\ndef uniqueTarget : Prop :=\n  ∀ (n : ℕ) (D : Fin n → Pair), Function.Surjective D →\n    ∀ q : ℕ → Pair → ℝ, q 0 = table 0 → fits (99/100) family (batch D) q → q = table\n\ndef propagationTarget : Prop :=\n  covers step (Measure.dirac initial) (99/100) logging (2301/100) ∧\n  (∀ t < 1000, Real.sqrt (error step gain (99/100) logging (table t) (table (t+1))) ≤\n    Real.sqrt (3/15340000)) ∧\n  (∀ t, greedyFor (table t) (rule t)) ∧\n  comparison < 44 ∧ valueLoss (rule 1000) = 100 ∧ comparison < valueLoss (rule 1000)\n\ndef failureTarget : Prop :=\n  IsProbabilityMeasure logging ∧ covers step (Measure.dirac initial) (99/100) logging (2301/100) ∧\n  family.Nonempty ∧ (∀ f ∈ family, ∀ x, f x ∈ Set.Icc 0 ((1-(99:ℝ)/100)⁻¹)) ∧\n  ∀ n : ℕ, 10^15 ≤ n → guarantee n < 84 ∧\n    (∀ D : Fin n → Pair, fits (99/100) family (batch D) table ∧\n      ∀ f, greedyFor (table 1000) f → guarantee n < valueLoss f) ∧\n    MeasurableSet (possible n) ∧\n    (Measure.pi (fun _ : Fin n => logging)).real (possible n) < 1/2\n\ndef prefixTarget : Prop :=\n  ∀ (n : ℕ) (D : Fin n → Pair), Function.Surjective D →\n    ∀ (K : ℕ) (q : ℕ → Pair → ℝ), q 0 = table 0 →\n      (∀ t < K, q (t+1) ∈ family ∧ ∀ f ∈ family,\n        empirical (99/100) (batch D) (q t) (q (t+1)) ≤ empirical (99/100) (batch D) (q t) f) →\n      q K = table K",
+  "correspondence": "Counterexample to the June 27 version of Lemma 4.4 and Theorem 4.3 for one initialization and stopping time. The policy loss is 100 and both proposed bounds are smaller. Success has probability below one half even under favorable tie choices. This does not refute Lemma 4.5."
+}
