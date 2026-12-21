@@ -15168,6 +15168,63 @@
       "dependencies": [
         "BanditRLProof.FixedRegression.efficient_lsvi"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.scale_cap",
+      "title": "Rescale leverage",
+      "chapter": "rl-offline-coverage",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A reference leverage cap b scales by κ.",
+      "math": "v^\\top(D/\\kappa)^{-1}v\\le\\kappa b",
+      "intuition": "Invert the scaled matrix and move the scalar out of the dot product.",
+      "why": "An offline batch may concentrate on weak features. Comparing its empirical moment with a reference design bounds the resulting increase in leverage. A one-dimensional example attains the factor exactly.",
+      "position": "Rescale leverage",
+      "proof_idea": "Invert the scaled matrix and move the scalar out of the dot product.",
+      "lean_notes": "The scale need only be positive here.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.coverage_cap",
+      "title": "Pass to the observed design",
+      "chapter": "rl-offline-coverage",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "Every covered date has a positive definite moment and all feature leverages are at most κ times the dimension.",
+      "math": "v^\\top G^{-1}v\\le\\kappa d",
+      "intuition": "Use the scaled reference as a lower bound on the empirical moment.",
+      "why": "An offline batch may concentrate on weak features. Comparing its empirical moment with a reference design bounds the resulting increase in leverage. A one-dimensional example attains the factor exactly.",
+      "position": "Pass to the observed design",
+      "proof_idea": "Use the scaled reference as a lower bound on the empirical moment.",
+      "lean_notes": "The conclusion includes the quadratic evaluation inequality. Any reference with the given cap works.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.covered",
+        "BanditRLProof.FixedRegression.scale_cap",
+        "BanditRLProof.FixedRegression.preserve_cap"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.offline_fit",
+      "title": "Control one offline regression",
+      "chapter": "rl-offline-coverage",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "With probability at least one minus δ every squared residual is at most the bound b in the proof.",
+      "math": "|\\hat Q(z)-B(z)|^2\\le b",
+      "intuition": "Apply the leverage bound to the coefficient error on the fixed-design event.",
+      "why": "An offline batch may concentrate on weak features. Comparing its empirical moment with a reference design bounds the resulting increase in leverage. A one-dimensional example attains the factor exactly.",
+      "position": "Control one offline regression",
+      "proof_idea": "Apply the leverage bound to the coefficient error on the fixed-design event.",
+      "lean_notes": "Only the actual row count appears. The continuation is fixed before the draws.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.evaluation_cap",
+        "BanditRLProof.FixedRegression.fresh_noise",
+        "BanditRLProof.FixedRegression.fixed_design",
+        "BanditRLProof.FixedRegression.accurate"
+      ]
     }
   ]
 }

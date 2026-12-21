@@ -259,3 +259,4 @@ import Tests.RoundedDesign
 import Tests.FittedIteration
 import Tests.FreshRegression
 import Tests.GenerativeLSVI
+import Tests.OfflineCoverage

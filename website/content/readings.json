@@ -23848,6 +23848,213 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=203"
         }
       ]
+    },
+    {
+      "slug": "rl-offline-coverage",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Assumption 3.4, coverage and the offline leverage inequality",
+        "pages": "printed p. 42 / PDF p. 54",
+        "pdf_page": 54,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=54"
+      },
+      "notation": [
+        {
+          "term": "D",
+          "meaning": "Reference moment, for example the one from a supplied optimal design."
+        },
+        {
+          "term": "G",
+          "meaning": "Empirical average of row outer products at a given date."
+        },
+        {
+          "term": "κ",
+          "meaning": "Coverage factor, at least one."
+        },
+        {
+          "term": "n",
+          "meaning": "Actual number of rows at the date."
+        }
+      ],
+      "algorithm": {
+        "title": "Check a fixed batch",
+        "kind": "Offline coverage",
+        "steps": [
+          {
+            "title": "Compute the empirical moment",
+            "detail": "Use the feature of every observed input, counting repetitions.",
+            "math": "G=\\frac1n\\sum_i x_i x_i^\\top",
+            "fallback": "Rows can change with the date."
+          },
+          {
+            "title": "Check the lower bound",
+            "detail": "The empirical moment must retain enough information in every direction.",
+            "math": "G\\succeq D/\\kappa",
+            "fallback": "The difference must be positive semidefinite."
+          },
+          {
+            "title": "Bound predictions",
+            "detail": "Every feature has leverage at most the dimension times the coverage factor.",
+            "math": "v^\\top G^{-1}v\\le\\kappa d",
+            "fallback": "This includes inputs missing from the observed batch."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.FixedRegression.scale_cap",
+        "BanditRLProof.FixedRegression.coverage_cap",
+        "BanditRLProof.FixedRegression.offline_fit"
+      ],
+      "source_theorems": [
+        {
+          "label": "Rescale leverage",
+          "pages": "printed 42 / PDF 54",
+          "pdf_page": 54,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=54",
+          "math": "v^\\top(D/\\kappa)^{-1}v\\le\\kappa b",
+          "fallback": "A reference leverage cap b scales by κ.",
+          "plain": "A reference leverage cap b scales by κ.",
+          "relationship": "Invert the scaled matrix and move the scalar out of the dot product.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A positive definite reference matrix has leverage at most the positive dimension. At every date the empirical moment dominates the reference divided by the coverage factor. The probability calculation fixes the inputs and draws independent successors for a bounded measurable continuation with a linear backup.",
+            "assumptions": "A positive definite reference and a positive scalar.",
+            "parameters": "One feature vector.",
+            "guarantee": "A reference leverage cap b scales by κ.",
+            "evaluation": "Leverage and uniform prediction error for fixed offline inputs."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The scale need only be positive here."
+          }
+        },
+        {
+          "label": "Pass to the observed design",
+          "pages": "printed 42 / PDF 54",
+          "pdf_page": 54,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=54",
+          "math": "v^\\top G^{-1}v\\le\\kappa d",
+          "fallback": "Every covered date has a positive definite moment and all feature leverages are at most κ times the dimension.",
+          "plain": "Every covered date has a positive definite moment and all feature leverages are at most κ times the dimension.",
+          "relationship": "Use the scaled reference as a lower bound on the empirical moment.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A positive definite reference matrix has leverage at most the positive dimension. At every date the empirical moment dominates the reference divided by the coverage factor. The probability calculation fixes the inputs and draws independent successors for a bounded measurable continuation with a linear backup.",
+            "assumptions": "Coverage with a positive definite reference whose leverage is at most the dimension.",
+            "parameters": "All decision dates and inputs.",
+            "guarantee": "Every covered date has a positive definite moment and all feature leverages are at most κ times the dimension.",
+            "evaluation": "Leverage and uniform prediction error for fixed offline inputs."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The conclusion includes the quadratic evaluation inequality. Any reference with the given cap works."
+          }
+        },
+        {
+          "label": "Control one offline regression",
+          "pages": "printed 43 / PDF 55",
+          "pdf_page": 55,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=55",
+          "math": "|\\hat Q(z)-B(z)|^2\\le b",
+          "fallback": "With probability at least one minus δ every squared residual is at most the bound b in the proof.",
+          "plain": "With probability at least one minus δ every squared residual is at most the bound b in the proof.",
+          "relationship": "Apply the leverage bound to the coefficient error on the fixed-design event.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A positive definite reference matrix has leverage at most the positive dimension. At every date the empirical moment dominates the reference divided by the coverage factor. The probability calculation fixes the inputs and draws independent successors for a bounded measurable continuation with a linear backup.",
+            "assumptions": "Positive row count and dimension, full rank, leverage at most κ times the dimension, bounded measurable continuation and linear backup.",
+            "parameters": "One fixed batch of inputs and independent successors.",
+            "guarantee": "With probability at least one minus δ every squared residual is at most the bound b in the proof.",
+            "evaluation": "Leverage and uniform prediction error for fixed offline inputs."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "Only the actual row count appears. The continuation is fixed before the draws."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A missing feature attains the cap",
+        "intro": "There are two possible scalar features, one and two. The reference design puts all mass on two. The offline batch records only one.",
+        "steps": [
+          {
+            "title": "Compute the reference",
+            "detail": "The squared feature is four. Both reference leverages are at most one.",
+            "math": "D=4",
+            "fallback": "The larger feature has reference leverage one."
+          },
+          {
+            "title": "Compute coverage",
+            "detail": "The observed moment is one. A coverage factor four gives equality.",
+            "math": "G=1=D/4",
+            "fallback": "Any smaller factor would fail the coverage condition."
+          },
+          {
+            "title": "Test the missing feature",
+            "detail": "The leverage at the unobserved input is four.",
+            "math": "2^2/G=4=\\kappa d",
+            "fallback": "Using just the dimension would predict a cap of one."
+          }
+        ],
+        "takeaway": "The factor multiplying the dimension can be necessary even when the batch has full rank.",
+        "boundary": "Sharpness here concerns leverage. It does not establish a lower bound on statistical sample complexity."
+      },
+      "proof_bridge": {
+        "title": "From matrix order to a fresh fit",
+        "summary": "The reference need only be positive definite and obey the stated leverage cap. No optimality proof is needed for this implication.",
+        "steps": [
+          {
+            "title": "Scale the reference",
+            "detail": "Dividing by a positive scalar multiplies the inverse by the same scalar.",
+            "math": "(D/\\kappa)^{-1}=\\kappa D^{-1}",
+            "fallback": "The leverage cap becomes κ times the dimension."
+          },
+          {
+            "title": "Increase the moment",
+            "detail": "Use the comparison theorem at the scaled matrix. Every coefficient error e obeys one evaluation inequality.",
+            "math": "(e^\\top v)^2\\le\\kappa d\\, e^\\top Ge",
+            "fallback": "The right side uses the empirical prediction loss."
+          },
+          {
+            "title": "Use the common event",
+            "detail": "Apply the fixed-design regression bound once. All evaluations share the same empirical loss.",
+            "math": "b=\\frac{\\kappa d\\sigma^2}n(\\sqrt d+\\sqrt{2u})^2",
+            "fallback": "Here u is log of the reciprocal failure probability and σ is half the continuation range width."
+          }
+        ],
+        "boundary": "The probability statement holds for a fixed continuation with independent successor draws. It gives no simultaneous guarantee over functions chosen from this batch."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Theorem 3.5, offline planning",
+          "pages": "printed p. 43 / PDF p. 55",
+          "pdf_page": 55,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=55"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Theorem 3.8, offline policy evaluation",
+          "pages": "printed p. 44 / PDF p. 56",
+          "pdf_page": 56,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=56"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Theorem A.10, fixed-design least squares",
+          "pages": "printed p. 191 / PDF p. 203",
+          "pdf_page": 203,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=203"
+        }
+      ]
     }
   ]
 }
