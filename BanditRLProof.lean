@@ -888,3 +888,4 @@ import BanditRLProof.OnlineLeaderPotential
 import BanditRLProof.OnlineBallLeader
 import BanditRLProof.RL.OfflineFork
 import BanditRLProof.RL.HistoryCoverage
+import BanditRLProof.RL.FittedControl

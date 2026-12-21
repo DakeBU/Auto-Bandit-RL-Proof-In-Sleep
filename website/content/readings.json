@@ -28391,6 +28391,277 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=69"
         }
       ]
+    },
+    {
+      "slug": "rl-fitted-control",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Assumption 4.2, Equation (4.1) and the fixed-function calculation in Lemma 4.5",
+        "pages": "printed p. 54 / PDF p. 66",
+        "pdf_page": 66,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=66"
+      },
+      "notation": [
+        {
+          "term": "g",
+          "meaning": "Continuation function used to make labels."
+        },
+        {
+          "term": "f",
+          "meaning": "Candidate predicting those labels."
+        },
+        {
+          "term": "Tg",
+          "meaning": "Bellman backup formed with the true transition row."
+        },
+        {
+          "term": "I",
+          "meaning": "Largest best squared approximation error under the population logging law."
+        }
+      ],
+      "algorithm": {
+        "title": "Use one log throughout",
+        "kind": "Fitted Q-iteration",
+        "steps": [
+          {
+            "title": "Choose a starting function",
+            "detail": "Take any member of the finite class. The log stores inputs, rewards and successor states.",
+            "math": "q_0\\in F",
+            "fallback": "The batch stays fixed across iterations."
+          },
+          {
+            "title": "Recompute labels",
+            "detail": "At each observed successor take the action maximum of the current table.",
+            "math": "y_i=r_i+\\gamma\\max_a q_t(s_i^\\prime,a)",
+            "fallback": "The rows stay the same while the targets change."
+          },
+          {
+            "title": "Fit and act",
+            "detail": "Pick any least-squares minimizer in the class and choose greedy actions from the fitted table.",
+            "math": "q_{t+1}\\in\\arg\\min_{f\\in F} L_t(f)",
+            "fallback": "The loss is the sum of squared prediction errors on the batch."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.DiscountedRL.FittedControl.label_mean",
+        "BanditRLProof.DiscountedRL.FittedControl.zero_error",
+        "BanditRLProof.DiscountedRL.FittedControl.inherent_bound",
+        "BanditRLProof.DiscountedRL.FittedControl.closure_iff",
+        "BanditRLProof.DiscountedRL.FittedControl.fitted_sequence",
+        "BanditRLProof.DiscountedRL.FittedControl.uniform_to_sequence"
+      ],
+      "source_theorems": [
+        {
+          "label": "Fix the input before averaging",
+          "pages": "printed 56 / PDF 68",
+          "pdf_page": 68,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=68",
+          "math": "\\mathbb E_{s^\\prime\\sim P_x}[y]=(Tg)(x)",
+          "fallback": "Each transition row produces a bounded integrable label whose mean equals the true backup.",
+          "plain": "Each transition row produces a bounded integrable label whose mean equals the true backup.",
+          "relationship": "Integrate the immediate reward and discounted maximum separately.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A countable state space, finite nonempty actions, deterministic rewards in the unit interval and discount strictly between zero and one. Each candidate lies between zero and the maximum discounted return. Use the finite nonempty class of Theorem 4.3 for the extrema.",
+            "assumptions": "Fixed bounded input and deterministic reward.",
+            "parameters": "Every transition row.",
+            "guarantee": "Each transition row produces a bounded integrable label whose mean equals the true backup.",
+            "evaluation": "Population squared error and empirical loss on a shared batch."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The input function is fixed during the row integral."
+          }
+        },
+        {
+          "label": "Locate exact agreement",
+          "pages": "printed 54 / PDF 66",
+          "pdf_page": 66,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=66",
+          "math": "E(g,f)=0\\iff f=Tg\\quad\\nu\\text{-a.e.}",
+          "fallback": "Zero squared error means equality outside a set of logging probability zero.",
+          "plain": "Zero squared error means equality outside a set of logging probability zero.",
+          "relationship": "Use nonnegativity and integrability of the square.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A countable state space, finite nonempty actions, deterministic rewards in the unit interval and discount strictly between zero and one. Each candidate lies between zero and the maximum discounted return. Use the finite nonempty class of Theorem 4.3 for the extrema.",
+            "assumptions": "A population logging law.",
+            "parameters": "A fixed pair of functions.",
+            "guarantee": "Zero squared error means equality outside a set of logging probability zero.",
+            "evaluation": "Population squared error and empirical loss on a shared batch."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The equality need not be pointwise."
+          }
+        },
+        {
+          "label": "Compute the max-min scale",
+          "pages": "printed 54 / PDF 66",
+          "pdf_page": 66,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=66",
+          "math": "0\\le I\\le B^2",
+          "fallback": "Both extrema are attained and every best approximation error is at most I.",
+          "plain": "Both extrema are attained and every best approximation error is at most I.",
+          "relationship": "Evaluate the error bound at the two attaining functions.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A countable state space, finite nonempty actions, deterministic rewards in the unit interval and discount strictly between zero and one. Each candidate lies between zero and the maximum discounted return. Use the finite nonempty class of Theorem 4.3 for the extrema.",
+            "assumptions": "Bounded nonempty finite class.",
+            "parameters": "Unit reward scale.",
+            "guarantee": "Both extrema are attained and every best approximation error is at most I.",
+            "evaluation": "Population squared error and empirical loss on a shared batch."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The finite class assumption comes from Theorem 4.3."
+          }
+        },
+        {
+          "label": "Recognize exact closure",
+          "pages": "printed 54 / PDF 66",
+          "pdf_page": 66,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=66",
+          "math": "I=0\\iff\\forall g\\in F,\\ e(g)=0",
+          "fallback": "Zero inherent error is equivalent to every backup having a representative in the class almost everywhere.",
+          "plain": "Zero inherent error is equivalent to every backup having a representative in the class almost everywhere.",
+          "relationship": "Use the minimizing representative in one direction and the hardest input in the other.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A countable state space, finite nonempty actions, deterministic rewards in the unit interval and discount strictly between zero and one. Each candidate lies between zero and the maximum discounted return. Use the finite nonempty class of Theorem 4.3 for the extrema.",
+            "assumptions": "Finite bounded nonempty class.",
+            "parameters": "All continuations in the class.",
+            "guarantee": "Zero inherent error is equivalent to every backup having a representative in the class almost everywhere.",
+            "evaluation": "Population squared error and empirical loss on a shared batch."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Representatives may depend on the input function."
+          }
+        },
+        {
+          "label": "Construct the iterates",
+          "pages": "printed 55 / PDF 67",
+          "pdf_page": 67,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=67",
+          "math": "q_{t+1}\\in\\arg\\min_{f\\in F} L_{q_t}(f)",
+          "fallback": "Any starting member admits a sequence of exact fits and greedy deterministic policies.",
+          "plain": "Any starting member admits a sequence of exact fits and greedy deterministic policies.",
+          "relationship": "Choose minimizers recursively and apply greedy selection at each date.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A countable state space, finite nonempty actions, deterministic rewards in the unit interval and discount strictly between zero and one. Each candidate lies between zero and the maximum discounted return. Use the finite nonempty class of Theorem 4.3 for the extrema.",
+            "assumptions": "Finite class and nonempty finite actions.",
+            "parameters": "Any fixed batch, any iteration count.",
+            "guarantee": "Any starting member admits a sequence of exact fits and greedy deterministic policies.",
+            "evaluation": "Population squared error and empirical loss on a shared batch."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This proves existence on a fixed batch without a measurable selection claim."
+          }
+        },
+        {
+          "label": "Apply a simultaneous event",
+          "pages": "printed 56 / PDF 68",
+          "pdf_page": 68,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=68",
+          "math": "R(q_t,q_{t+1})\\quad\\forall t",
+          "fallback": "A relation covering all inputs and their empirical minimizers holds along every fitted path.",
+          "plain": "A relation covering all inputs and their empirical minimizers holds along every fitted path.",
+          "relationship": "Apply the common relation to the two successive members.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A countable state space, finite nonempty actions, deterministic rewards in the unit interval and discount strictly between zero and one. Each candidate lies between zero and the maximum discounted return. Use the finite nonempty class of Theorem 4.3 for the extrema.",
+            "assumptions": "Uniform implication covering all ties.",
+            "parameters": "Same log throughout.",
+            "guarantee": "A relation covering all inputs and their empirical minimizers holds along every fitted path.",
+            "evaluation": "Population squared error and empirical loss on a shared batch."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The probability of such an event needs a separate proof."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A single row breaks the naive expectation calculation",
+        "intro": "Use one action and two states. The input is state zero, the reward is zero, the discount is one half and the successor is a fair bit. Start with the zero function. The class contains zero and the indicator of state one.",
+        "steps": [
+          {
+            "title": "Make a legal tie choice",
+            "detail": "Both functions predict zero at the input and fit the first target exactly. Choose the indicator if the successor is one and zero otherwise.",
+            "math": "q_1(x)=s^\\prime\\mathbf 1_{\\{x=1\\}}",
+            "fallback": "The fit now depends on the observed successor."
+          },
+          {
+            "title": "Reuse that successor",
+            "detail": "On the same row, the new label is one half when the successor is one and zero otherwise.",
+            "math": "\\mathbb E[y_{\\rm reuse}]=1/4",
+            "fallback": "The row determined which function won the tie."
+          },
+          {
+            "title": "Average the true backup",
+            "detail": "After selecting the indicator, the backup averages its two possible successor values. Selecting zero gives zero.",
+            "math": "\\mathbb E[(Tq_1)(0)]=1/8",
+            "fallback": "The two expectations differ even though the chosen function minimized the first loss."
+          }
+        ],
+        "takeaway": "The label identity holds for each fixed input function. To use a fitted input from the same batch, first establish a common event for the whole class.",
+        "boundary": "The example uses a permitted tie choice. The proof of Lemma 4.5 fixes the input function before seeking a uniform estimate."
+      },
+      "proof_bridge": {
+        "title": "What does zero inherent error buy?",
+        "summary": "The approximation problem uses the population logging law. Its minimum may differ from the empirical minimum on a particular sample.",
+        "steps": [
+          {
+            "title": "Minimize for each continuation",
+            "detail": "Compare the candidate with the true backup, squaring before taking the logging average.",
+            "math": "e(g)=\\min_{f\\in F}\\|f-Tg\\|^2_{2,\\nu}",
+            "fallback": "Finiteness and nonemptiness give attainment."
+          },
+          {
+            "title": "Choose the hardest continuation",
+            "detail": "Take the largest of these attained minima.",
+            "math": "I=\\max_{g\\in F}e(g)",
+            "fallback": "Both the candidate and backup are bounded."
+          },
+          {
+            "title": "Set the error to zero",
+            "detail": "A nonnegative integrable square averages to zero exactly when the functions agree almost everywhere.",
+            "math": "I=0\\Rightarrow f_g=Tg\\quad\\nu\\text{-a.e.}",
+            "fallback": "The converse follows by choosing a representative for every input."
+          }
+        ],
+        "boundary": "A zero-error representative may differ from the true backup outside the logging support. In the test with only state zero logged, the zero function fits exactly there while the true backup at state one is one."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Fitted Q-iteration and the greedy policy",
+          "pages": "printed p. 55 / PDF p. 67",
+          "pdf_page": 67,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=67"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The fixed continuation in Lemma 4.5",
+          "pages": "printed p. 56 / PDF p. 68",
+          "pdf_page": 68,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=68"
+        }
+      ]
     }
   ]
 }

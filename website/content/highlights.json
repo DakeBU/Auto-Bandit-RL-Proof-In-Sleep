@@ -18885,6 +18885,252 @@
         "BanditRLProof.DiscountedRL.HistoryCoverage.tests_force",
         "BanditRLProof.DiscountedRL.HistoryCoverage.square_transfer"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.FittedControl.maximum_range",
+      "title": "Bound the action maximum",
+      "chapter": "rl-fitted-control",
+      "featured": false,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The action maximum stays inside the table range.",
+      "math": "0\\le\\max_a g(s,a)\\le B",
+      "intuition": "Use one action for the lower bound and the common upper bound for all actions.",
+      "why": "Form a regression label from a fixed continuation, find the best approximation in a finite class, and fit the next function on the same rows. A one-row example explains why fixed-function reasoning needs a uniform guarantee before reuse.",
+      "position": "Bound the action maximum",
+      "proof_idea": "Use one action for the lower bound and the common upper bound for all actions.",
+      "lean_notes": "A nonempty finite action space is enough.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.maxValue"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.FittedControl.label_range",
+      "title": "Bound a realized label",
+      "chapter": "rl-fitted-control",
+      "featured": false,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Each sampled label lies between zero and the largest discounted return.",
+      "math": "0\\le y\\le1+\\gamma B=B",
+      "intuition": "Use the action maximum bound and the geometric scale.",
+      "why": "Form a regression label from a fixed continuation, find the best approximation in a finite class, and fit the next function on the same rows. A one-row example explains why fixed-function reasoning needs a uniform guarantee before reuse.",
+      "position": "Bound a realized label",
+      "proof_idea": "Use the action maximum bound and the geometric scale.",
+      "lean_notes": "This is pointwise in the successor.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.FittedControl.maximum_range",
+        "BanditRLProof.DiscountedRL.FittedControl.label"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.FittedControl.label_mean",
+      "title": "Fix the input before averaging",
+      "chapter": "rl-fitted-control",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "Each transition row produces a bounded integrable label whose mean equals the true backup.",
+      "math": "\\mathbb E_{s^\\prime\\sim P_x}[y]=(Tg)(x)",
+      "intuition": "Integrate the immediate reward and discounted maximum separately.",
+      "why": "Form a regression label from a fixed continuation, find the best approximation in a finite class, and fit the next function on the same rows. A one-row example explains why fixed-function reasoning needs a uniform guarantee before reuse.",
+      "position": "Fix the input before averaging",
+      "proof_idea": "Integrate the immediate reward and discounted maximum separately.",
+      "lean_notes": "The input function is fixed during the row integral.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.FittedControl.label_range",
+        "BanditRLProof.DiscountedRL.FittedControl.maximum_range",
+        "BanditRLProof.DiscountedRL.backup"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.FittedControl.square_range",
+      "title": "Bound a squared gap",
+      "chapter": "rl-fitted-control",
+      "featured": false,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The squared difference of two values in the same interval is at most its squared length.",
+      "math": "(a-b)^2\\le B^2",
+      "intuition": "Bound the absolute difference before squaring.",
+      "why": "Form a regression label from a fixed continuation, find the best approximation in a finite class, and fit the next function on the same rows. A one-row example explains why fixed-function reasoning needs a uniform guarantee before reuse.",
+      "position": "Bound a squared gap",
+      "proof_idea": "Bound the absolute difference before squaring.",
+      "lean_notes": "The interval starts at zero.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.FittedControl.error_control",
+      "title": "Integrate a residual",
+      "chapter": "rl-fitted-control",
+      "featured": false,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "The squared backup residual is integrable and its mean has a uniform bound.",
+      "math": "0\\le E(g,f)\\le B^2",
+      "intuition": "Compare it with the constant squared range.",
+      "why": "Form a regression label from a fixed continuation, find the best approximation in a finite class, and fit the next function on the same rows. A one-row example explains why fixed-function reasoning needs a uniform guarantee before reuse.",
+      "position": "Integrate a residual",
+      "proof_idea": "Compare it with the constant squared range.",
+      "lean_notes": "The logging law is a probability measure.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.FittedControl.label_mean",
+        "BanditRLProof.DiscountedRL.FittedControl.square_range",
+        "BanditRLProof.DiscountedRL.FittedControl.error"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.FittedControl.zero_error",
+      "title": "Locate exact agreement",
+      "chapter": "rl-fitted-control",
+      "featured": true,
+      "teaching_order": 6,
+      "source_match": "consumer",
+      "plain": "Zero squared error means equality outside a set of logging probability zero.",
+      "math": "E(g,f)=0\\iff f=Tg\\quad\\nu\\text{-a.e.}",
+      "intuition": "Use nonnegativity and integrability of the square.",
+      "why": "Form a regression label from a fixed continuation, find the best approximation in a finite class, and fit the next function on the same rows. A one-row example explains why fixed-function reasoning needs a uniform guarantee before reuse.",
+      "position": "Locate exact agreement",
+      "proof_idea": "Use nonnegativity and integrability of the square.",
+      "lean_notes": "The equality need not be pointwise.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.FittedControl.error_control",
+        "BanditRLProof.DiscountedRL.FittedControl.error"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.FittedControl.best_attained",
+      "title": "Find a best approximation",
+      "chapter": "rl-fitted-control",
+      "featured": false,
+      "teaching_order": 7,
+      "source_match": "consumer",
+      "plain": "Some class member realizes the inner minimum.",
+      "math": "e(g)=E(g,f_g)",
+      "intuition": "Minimize over a finite nonempty class.",
+      "why": "Form a regression label from a fixed continuation, find the best approximation in a finite class, and fit the next function on the same rows. A one-row example explains why fixed-function reasoning needs a uniform guarantee before reuse.",
+      "position": "Find a best approximation",
+      "proof_idea": "Minimize over a finite nonempty class.",
+      "lean_notes": "This is a population minimizer.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.FittedControl.bestError",
+        "BanditRLProof.DiscountedRL.FittedControl.error"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.FittedControl.worst_attained",
+      "title": "Find a hardest input",
+      "chapter": "rl-fitted-control",
+      "featured": false,
+      "teaching_order": 8,
+      "source_match": "consumer",
+      "plain": "The class contains a continuation attaining the worst best error.",
+      "math": "I=e(g_*)",
+      "intuition": "Maximize the best value over the class.",
+      "why": "Form a regression label from a fixed continuation, find the best approximation in a finite class, and fit the next function on the same rows. A one-row example explains why fixed-function reasoning needs a uniform guarantee before reuse.",
+      "position": "Find a hardest input",
+      "proof_idea": "Maximize the best value over the class.",
+      "lean_notes": "The input and its best approximation can be different members.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.FittedControl.inherent",
+        "BanditRLProof.DiscountedRL.FittedControl.bestError"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.FittedControl.inherent_bound",
+      "title": "Compute the max-min scale",
+      "chapter": "rl-fitted-control",
+      "featured": true,
+      "teaching_order": 9,
+      "source_match": "closest-source",
+      "plain": "Both extrema are attained and every best approximation error is at most I.",
+      "math": "0\\le I\\le B^2",
+      "intuition": "Evaluate the error bound at the two attaining functions.",
+      "why": "Form a regression label from a fixed continuation, find the best approximation in a finite class, and fit the next function on the same rows. A one-row example explains why fixed-function reasoning needs a uniform guarantee before reuse.",
+      "position": "Compute the max-min scale",
+      "proof_idea": "Evaluate the error bound at the two attaining functions.",
+      "lean_notes": "The finite class assumption comes from Theorem 4.3.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.FittedControl.best_attained",
+        "BanditRLProof.DiscountedRL.FittedControl.worst_attained",
+        "BanditRLProof.DiscountedRL.FittedControl.error_control"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.FittedControl.closure_iff",
+      "title": "Recognize exact closure",
+      "chapter": "rl-fitted-control",
+      "featured": true,
+      "teaching_order": 10,
+      "source_match": "closest-source",
+      "plain": "Zero inherent error is equivalent to every backup having a representative in the class almost everywhere.",
+      "math": "I=0\\iff\\forall g\\in F,\\ e(g)=0",
+      "intuition": "Use the minimizing representative in one direction and the hardest input in the other.",
+      "why": "Form a regression label from a fixed continuation, find the best approximation in a finite class, and fit the next function on the same rows. A one-row example explains why fixed-function reasoning needs a uniform guarantee before reuse.",
+      "position": "Recognize exact closure",
+      "proof_idea": "Use the minimizing representative in one direction and the hardest input in the other.",
+      "lean_notes": "Representatives may depend on the input function.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.FittedControl.zero_error",
+        "BanditRLProof.DiscountedRL.FittedControl.inherent_bound"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.FittedControl.empirical_min",
+      "title": "Minimize on the data",
+      "chapter": "rl-fitted-control",
+      "featured": false,
+      "teaching_order": 11,
+      "source_match": "consumer",
+      "plain": "At least one class member minimizes empirical squared loss.",
+      "math": "L_g(f_g)\\le L_g(f)",
+      "intuition": "Apply finite minimization to the actual batch.",
+      "why": "Form a regression label from a fixed continuation, find the best approximation in a finite class, and fit the next function on the same rows. A one-row example explains why fixed-function reasoning needs a uniform guarantee before reuse.",
+      "position": "Minimize on the data",
+      "proof_idea": "Apply finite minimization to the actual batch.",
+      "lean_notes": "An empty batch gives a tie.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.FittedControl.empirical"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.FittedControl.fitted_sequence",
+      "title": "Construct the iterates",
+      "chapter": "rl-fitted-control",
+      "featured": true,
+      "teaching_order": 12,
+      "source_match": "closest-source",
+      "plain": "Any starting member admits a sequence of exact fits and greedy deterministic policies.",
+      "math": "q_{t+1}\\in\\arg\\min_{f\\in F} L_{q_t}(f)",
+      "intuition": "Choose minimizers recursively and apply greedy selection at each date.",
+      "why": "Form a regression label from a fixed continuation, find the best approximation in a finite class, and fit the next function on the same rows. A one-row example explains why fixed-function reasoning needs a uniform guarantee before reuse.",
+      "position": "Construct the iterates",
+      "proof_idea": "Choose minimizers recursively and apply greedy selection at each date.",
+      "lean_notes": "This proves existence on a fixed batch without a measurable selection claim.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.FittedControl.fits",
+        "BanditRLProof.DiscountedRL.FittedControl.empirical_min",
+        "BanditRLProof.DiscountedRL.greedy_exists"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.FittedControl.uniform_to_sequence",
+      "title": "Apply a simultaneous event",
+      "chapter": "rl-fitted-control",
+      "featured": true,
+      "teaching_order": 13,
+      "source_match": "consumer",
+      "plain": "A relation covering all inputs and their empirical minimizers holds along every fitted path.",
+      "math": "R(q_t,q_{t+1})\\quad\\forall t",
+      "intuition": "Apply the common relation to the two successive members.",
+      "why": "Form a regression label from a fixed continuation, find the best approximation in a finite class, and fit the next function on the same rows. A one-row example explains why fixed-function reasoning needs a uniform guarantee before reuse.",
+      "position": "Apply a simultaneous event",
+      "proof_idea": "Apply the common relation to the two successive members.",
+      "lean_notes": "The probability of such an event needs a separate proof.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.FittedControl.fits",
+        "BanditRLProof.DiscountedRL.FittedControl.empirical"
+      ]
     }
   ]
 }

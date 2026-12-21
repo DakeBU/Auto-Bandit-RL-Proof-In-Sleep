@@ -275,3 +275,4 @@ import Tests.OnlineLeaderPotential
 import Tests.OnlineBallLeader
 import Tests.OfflineFork
 import Tests.HistoryCoverage
+import Tests.FittedControl

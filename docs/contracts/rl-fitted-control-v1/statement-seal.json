@@ -1,0 +1,83 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Assumption 4.2, Equation (4.1) and the fixed-function calculation in Lemma 4.5, printed p. 54 / PDF p. 66",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=66"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Countable states and finite nonempty actions with measurable singletons. A deterministic reward in the unit interval and discount strictly between zero and one.",
+    "Use a nonempty finite function class with values between zero and the maximum discounted return as in Theorem 4.3. Population errors are measured under the probability law on logged inputs.",
+    "The batch formulation uses one fixed array of pairs, rewards and successors. Every step reuses the same rows. The initial function belongs to the class."
+  ],
+  "representation": [
+    "The extrema are represented by infimum and supremum with proofs of attainment in the finite case. An arbitrary bounded infinite class need not attain either extremum.",
+    "Almost-everywhere equality concerns the population logging law. The transition-row identity integrates the label for a fixed input function at every pair.",
+    "Existence of an iteration on a fixed batch permits arbitrary real rewards, arbitrary discount and an empty batch. It does not assert measurability of a selection as a function of a random batch."
+  ],
+  "signatures": {
+    "BanditRLProof.DiscountedRL.FittedControl.maximum_range": {
+      "header": "theorem maximum_range {S A : Type*} [Fintype A] [Nonempty A] {B : ℝ}\n    {g : S × A → ℝ} (hg : ∀ x, g x ∈ Set.Icc 0 B) (s : S) :\n    maxValue g s ∈ Set.Icc 0 B",
+      "sha256": "423e0ee3340ab408b0837d00d2deae508b5a200ae3cb24919a171826f6b3119f"
+    },
+    "BanditRLProof.DiscountedRL.FittedControl.label_range": {
+      "header": "theorem label_range {S A : Type*} [Fintype A] [Nonempty A] {γ y : ℝ}\n    {g : S × A → ℝ} (hγ : 0 < γ) (hlt : γ < 1) (hy : y ∈ Set.Icc 0 1)\n    (hg : ∀ x, g x ∈ Set.Icc 0 ((1-γ)⁻¹)) (s : S) :\n    label γ g y s ∈ Set.Icc 0 ((1-γ)⁻¹)",
+      "sha256": "5356d7a38c4e5799f94b094acb08ac97d69b3598106d53796b9443e2729dc838"
+    },
+    "BanditRLProof.DiscountedRL.FittedControl.label_mean": {
+      "header": "theorem label_mean :\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Countable S] [Fintype A] [Nonempty A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (r : S × A → ℝ) (γ : ℝ)\n    (g : S × A → ℝ), 0 < γ → γ < 1 → (∀ x, r x ∈ Set.Icc 0 1) →\n    (∀ x, g x ∈ Set.Icc 0 ((1-γ)⁻¹)) → ∀ x,\n    (∀ s, label γ g (r x) s ∈ Set.Icc 0 ((1-γ)⁻¹)) ∧\n    Integrable (label γ g (r x)) (P x) ∧\n    (∫ s, label γ g (r x) s ∂P x) = backup P r γ g x ∧\n    backup P r γ g x ∈ Set.Icc 0 ((1-γ)⁻¹)",
+      "sha256": "77f828337629dd4aed9ac89ca303b73b7e2aa8423df696473ed7ffc729b84fb3"
+    },
+    "BanditRLProof.DiscountedRL.FittedControl.square_range": {
+      "header": "theorem square_range {a b B : ℝ} (ha : a ∈ Set.Icc 0 B) (hb : b ∈ Set.Icc 0 B) :\n    (a-b)^2 ≤ B^2",
+      "sha256": "22acbd82f81b2fb0c9357045e42afeb7a783be591bf396ce63ffbd2a5684f1be"
+    },
+    "BanditRLProof.DiscountedRL.FittedControl.error_control": {
+      "header": "theorem error_control (hγ : 0 < γ) (hlt : γ < 1) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (hg : ∀ x, g x ∈ Set.Icc 0 ((1-γ)⁻¹)) (hf : ∀ x, f x ∈ Set.Icc 0 ((1-γ)⁻¹)) :\n    Integrable (fun x => (f x - backup P r γ g x)^2) ν ∧\n    error P r γ ν g f ∈ Set.Icc 0 (((1-γ)⁻¹)^2)",
+      "sha256": "dc623a4c86c86c2720741ea5bfefa70ab18e9ef4a4f1c13a9b1ce46130beb374"
+    },
+    "BanditRLProof.DiscountedRL.FittedControl.zero_error": {
+      "header": "theorem zero_error (hγ : 0 < γ) (hlt : γ < 1) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (hg : ∀ x, g x ∈ Set.Icc 0 ((1-γ)⁻¹)) (hf : ∀ x, f x ∈ Set.Icc 0 ((1-γ)⁻¹)) :\n    error P r γ ν g f = 0 ↔ f =ᵐ[ν] backup P r γ g",
+      "sha256": "3d40819f42d32ebc488dafba82574bf60ea339b964cb4faf447547594f3144dc"
+    },
+    "BanditRLProof.DiscountedRL.FittedControl.best_attained": {
+      "header": "theorem best_attained (hne : F.Nonempty) (g : S × A → ℝ) :\n    ∃ f ∈ F, error P r γ ν g f = bestError P r γ ν F g",
+      "sha256": "be005af96d19fb416aeb9f102dfb9b99a0dd337736700ebc358b1909965cced5"
+    },
+    "BanditRLProof.DiscountedRL.FittedControl.worst_attained": {
+      "header": "theorem worst_attained (hne : F.Nonempty) :\n    ∃ g ∈ F, bestError P r γ ν F g = inherent P r γ ν F",
+      "sha256": "b958114406f15060ac5a3a3163af12129fea4c05ad2ad363016d59fe819b2055"
+    },
+    "BanditRLProof.DiscountedRL.FittedControl.inherent_bound": {
+      "header": "theorem inherent_bound :\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Countable S] [Fintype A] [Nonempty A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (r : S × A → ℝ) (γ : ℝ)\n    (ν : Measure (S × A)) [IsProbabilityMeasure ν] (F : Finset (S × A → ℝ)),\n    0 < γ → γ < 1 → (∀ x, r x ∈ Set.Icc 0 1) → F.Nonempty →\n    (∀ f ∈ F, ∀ x, f x ∈ Set.Icc 0 ((1-γ)⁻¹)) →\n    (∃ g ∈ F, bestError P r γ ν F g = inherent P r γ ν F) ∧\n    (∀ g ∈ F, ∃ f ∈ F, error P r γ ν g f = bestError P r γ ν F g ∧\n      bestError P r γ ν F g ≤ inherent P r γ ν F) ∧\n    inherent P r γ ν F ∈ Set.Icc 0 (((1-γ)⁻¹)^2)",
+      "sha256": "ba2520067e6b9565871905d7ef9e92a37ef2b90fccf36ef3622310d90912ca41"
+    },
+    "BanditRLProof.DiscountedRL.FittedControl.closure_iff": {
+      "header": "theorem closure_iff :\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Countable S] [Fintype A] [Nonempty A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (r : S × A → ℝ) (γ : ℝ)\n    (ν : Measure (S × A)) [IsProbabilityMeasure ν] (F : Finset (S × A → ℝ)),\n    0 < γ → γ < 1 → (∀ x, r x ∈ Set.Icc 0 1) → F.Nonempty →\n    (∀ f ∈ F, ∀ x, f x ∈ Set.Icc 0 ((1-γ)⁻¹)) →\n    (inherent P r γ ν F = 0 ↔ ∀ g ∈ F, ∃ f ∈ F, f =ᵐ[ν] backup P r γ g)",
+      "sha256": "758e4143040a578bf8cbdc90866118a56b08596d9728ccff7da64d48e068faf9"
+    },
+    "BanditRLProof.DiscountedRL.FittedControl.empirical_min": {
+      "header": "theorem empirical_min (γ : ℝ) {F : Finset (S × A → ℝ)} (hF : F.Nonempty)\n    (D : Batch S A n) (g : S × A → ℝ) :\n    ∃ f ∈ F, ∀ u ∈ F, empirical γ D g f ≤ empirical γ D g u",
+      "sha256": "8a6ef453c7ff23df796195c357f85aee0a7e9c1b4175793e3cc41ed4f603bcd7"
+    },
+    "BanditRLProof.DiscountedRL.FittedControl.fitted_sequence": {
+      "header": "theorem fitted_sequence :\n  ∀ {S A : Type*} [Fintype A] [Nonempty A] (n : ℕ) (γ : ℝ)\n    (F : Finset (S × A → ℝ)) (D : Batch S A n) (q₀ : S × A → ℝ), q₀ ∈ F →\n    ∃ (q : ℕ → S × A → ℝ) (π : ℕ → S → A), q 0 = q₀ ∧ fits γ F D q ∧\n      ∀ k, greedyFor (q k) (π k)",
+      "sha256": "347d79f06c3b013b7eaa134bf1e5bfee1e9fe8efc8f0c340925bfdf062652271"
+    },
+    "BanditRLProof.DiscountedRL.FittedControl.uniform_to_sequence": {
+      "header": "theorem uniform_to_sequence {γ : ℝ} {F : Finset (S × A → ℝ)} {D : Batch S A n}\n    {q : ℕ → S × A → ℝ} (hq : fits γ F D q)\n    (R : (S × A → ℝ) → (S × A → ℝ) → Prop)\n    (hu : ∀ g ∈ F, ∀ f ∈ F, (∀ u ∈ F, empirical γ D g f ≤ empirical γ D g u) → R g f)\n    (t : ℕ) : R (q t) (q (t+1))",
+      "sha256": "a959b8742aaa3c7c3276d8ad368dd33b7286b44abcab4f1237700c88fd664f8b"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/FittedControl.lean": "84d6b9699b4fa4dc97176ac2077309b648d83d943ad32e20a448f676b942dad9"
+  },
+  "blind_packet_sha256": "3dc86db3dc5f008cc7b9a2bc02ea71ac2ebcf22496b9a3891e3c3a527c05acda",
+  "packet_digests": [
+    "3dc86db3dc5f008cc7b9a2bc02ea71ac2ebcf22496b9a3891e3c3a527c05acda"
+  ],
+  "reviewed_statement": "section\nvariable {S A : Type*} {n : ℕ}\n\ndef label (γ : ℝ) (g : S × A → ℝ) (y : ℝ) (s : S) : ℝ :=\n  y + γ * maxValue g s\n\ndef empirical (γ : ℝ) (D : Batch S A n) (g f : S × A → ℝ) : ℝ :=\n  ∑ i, (f (D.pair i) - label γ g (D.reward i) (D.next i)) ^ 2\n\ndef fits (γ : ℝ) (F : Finset (S × A → ℝ)) (D : Batch S A n)\n    (q : ℕ → S × A → ℝ) : Prop :=\n  (∀ t, q t ∈ F) ∧ ∀ t, ∀ f ∈ F, empirical γ D (q t) (q (t+1)) ≤ empirical γ D (q t) f\n\nvariable [MeasurableSpace S] [MeasurableSpace A]\n  (P : Kernel (S × A) S) (r : S × A → ℝ) (γ : ℝ)\n  (ν : Measure (S × A)) (F : Finset (S × A → ℝ))\n\ndef error (g f : S × A → ℝ) : ℝ :=\n  ∫ x, (f x - backup P r γ g x)^2 ∂ν\n\ndef bestError (g : S × A → ℝ) : ℝ :=\n  sInf (error P r γ ν g '' (F : Set (S × A → ℝ)))\n\ndef inherent : ℝ :=\n  sSup (bestError P r γ ν F '' (F : Set (S × A → ℝ)))\n\nend\n\ndef meanTarget : Prop :=\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Countable S] [Fintype A] [Nonempty A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (r : S × A → ℝ) (γ : ℝ)\n    (g : S × A → ℝ), 0 < γ → γ < 1 → (∀ x, r x ∈ Set.Icc 0 1) →\n    (∀ x, g x ∈ Set.Icc 0 ((1-γ)⁻¹)) → ∀ x,\n    (∀ s, label γ g (r x) s ∈ Set.Icc 0 ((1-γ)⁻¹)) ∧\n    Integrable (label γ g (r x)) (P x) ∧\n    (∫ s, label γ g (r x) s ∂P x) = backup P r γ g x ∧\n    backup P r γ g x ∈ Set.Icc 0 ((1-γ)⁻¹)\n\ndef inherentTarget : Prop :=\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Countable S] [Fintype A] [Nonempty A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (r : S × A → ℝ) (γ : ℝ)\n    (ν : Measure (S × A)) [IsProbabilityMeasure ν] (F : Finset (S × A → ℝ)),\n    0 < γ → γ < 1 → (∀ x, r x ∈ Set.Icc 0 1) → F.Nonempty →\n    (∀ f ∈ F, ∀ x, f x ∈ Set.Icc 0 ((1-γ)⁻¹)) →\n    (∃ g ∈ F, bestError P r γ ν F g = inherent P r γ ν F) ∧\n    (∀ g ∈ F, ∃ f ∈ F, error P r γ ν g f = bestError P r γ ν F g ∧\n      bestError P r γ ν F g ≤ inherent P r γ ν F) ∧\n    inherent P r γ ν F ∈ Set.Icc 0 (((1-γ)⁻¹)^2)\n\ndef closureTarget : Prop :=\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Countable S] [Fintype A] [Nonempty A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (r : S × A → ℝ) (γ : ℝ)\n    (ν : Measure (S × A)) [IsProbabilityMeasure ν] (F : Finset (S × A → ℝ)),\n    0 < γ → γ < 1 → (∀ x, r x ∈ Set.Icc 0 1) → F.Nonempty →\n    (∀ f ∈ F, ∀ x, f x ∈ Set.Icc 0 ((1-γ)⁻¹)) →\n    (inherent P r γ ν F = 0 ↔ ∀ g ∈ F, ∃ f ∈ F, f =ᵐ[ν] backup P r γ g)\n\ndef fitTarget : Prop :=\n  ∀ {S A : Type*} [Fintype A] [Nonempty A] (n : ℕ) (γ : ℝ)\n    (F : Finset (S × A → ℝ)) (D : Batch S A n) (q₀ : S × A → ℝ), q₀ ∈ F →\n    ∃ (q : ℕ → S × A → ℝ) (π : ℕ → S → A), q 0 = q₀ ∧ fits γ F D q ∧\n      ∀ k, greedyFor (q k) (π k)",
+  "correspondence": "Finite nonempty class version of Assumption 4.2 and exact fixed-batch Equation (4.1) with arbitrary initial member. The row calculation fixes the continuation. No claim of convergence, statistical accuracy or achieved performance."
+}
