@@ -311,3 +311,6 @@ import Tests.OnlineAdaSwitch
 import Tests.OnlineGroupRegression
 import Tests.OnlineBalancedScale
 import Tests.OnlineQuadraticGroups
+import Tests.OnlineSmoothRelative
+import Tests.OnlineSmoothCriterion
+import Tests.OnlineOrthantWeights

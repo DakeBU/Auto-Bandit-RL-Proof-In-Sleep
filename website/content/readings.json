@@ -37811,6 +37811,795 @@
           "url": "https://arxiv.org/pdf/1912.13213v10#page=127"
         }
       ]
+    },
+    {
+      "slug": "online-smooth-relative",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Definition 4.22, Remark 4.23, Lemma 4.24 and Theorem 4.25",
+        "pages": "printed p. 43 / PDF p. 55",
+        "pdf_page": 55,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=55"
+      },
+      "notation": [
+        {
+          "term": "p",
+          "meaning": "Chosen norm on increments."
+        },
+        {
+          "term": "D",
+          "meaning": "Fréchet derivative, a continuous linear functional."
+        },
+        {
+          "term": "s",
+          "meaning": "Nonnegative smoothness constant."
+        },
+        {
+          "term": "m",
+          "meaning": "Infimum of the function on the full space."
+        }
+      ],
+      "algorithm": {
+        "title": "Test one line through x",
+        "kind": "From slope change to a quadratic error",
+        "steps": [
+          {
+            "title": "Set the direction",
+            "detail": "Join the endpoints of the segment.",
+            "math": "h=y-x",
+            "fallback": "The segment must stay in the given region."
+          },
+          {
+            "title": "Subtract the initial slope",
+            "detail": "Compare the derivative at each point to its value at the start.",
+            "math": "g(t)=f(x+th)-tDf(x)[h]",
+            "fallback": "This removes the linear part."
+          },
+          {
+            "title": "Bound both signs",
+            "detail": "The slope difference grows at most linearly.",
+            "math": "|g'(t)|\\le st\\,p(h)^2",
+            "fallback": "Apply the comparison once to each sign."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.GroupNorm.directional_change",
+        "BanditRL.OnlineLearning.GroupNorm.segment_compare",
+        "BanditRL.OnlineLearning.GroupNorm.smooth_remainder",
+        "BanditRL.OnlineLearning.GroupNorm.quadratic_test",
+        "BanditRL.OnlineLearning.GroupNorm.smooth_gradient",
+        "BanditRL.OnlineLearning.GroupNorm.negative_square"
+      ],
+      "source_theorems": [
+        {
+          "label": "Evaluate a derivative difference",
+          "pages": "printed 42 / PDF 54",
+          "pdf_page": 54,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=54",
+          "math": "|\\Delta D[u]|\\le sp(u)p(y-x)",
+          "fallback": "The dual norm controls the change in any fixed direction.",
+          "plain": "The dual norm controls the change in any fixed direction.",
+          "relationship": "Test the difference on the direction and its negative.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite-dimensional real space with a chosen norm. The function is differentiable on an open set containing the region of interest.",
+            "assumptions": "Norm law and smoothness on the region.",
+            "parameters": "Both points in the region and every direction.",
+            "guarantee": "The dual norm controls the change in any fixed direction.",
+            "evaluation": "Use the entire closed segment for the error estimate and the full domain for the gradient bound."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The norm can differ from the ambient norm."
+          }
+        },
+        {
+          "label": "Compare scalar slopes",
+          "pages": "printed 43 / PDF 55",
+          "pdf_page": 55,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=55",
+          "math": "g(1)-g(0)\\le c/2",
+          "fallback": "A derivative bounded above by ct gives an endpoint increase at most c over two.",
+          "plain": "A derivative bounded above by ct gives an endpoint increase at most c over two.",
+          "relationship": "Subtract the function from the comparison quadratic and use monotonicity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite-dimensional real space with a chosen norm. The function is differentiable on an open set containing the region of interest.",
+            "assumptions": "Derivatives on the unit interval bounded above by ct.",
+            "parameters": "Any real comparison coefficient.",
+            "guarantee": "A derivative bounded above by ct gives an endpoint increase at most c over two.",
+            "evaluation": "Use the entire closed segment for the error estimate and the full domain for the gradient bound."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "This scalar step takes derivatives on the closed interval."
+          }
+        },
+        {
+          "label": "Bound the absolute remainder",
+          "pages": "printed 43 / PDF 55",
+          "pdf_page": 55,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=55",
+          "math": "|f(y)-f(x)-Df(x)[h]|\\le sp(h)^2/2",
+          "fallback": "The linearization error in either direction is at most half the modulus times the squared distance.",
+          "plain": "The linearization error in either direction is at most half the modulus times the squared distance.",
+          "relationship": "Apply the scalar comparison to the residual and its negative.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A finite-dimensional real space with a chosen norm. The function is differentiable on an open set containing the region of interest.",
+            "assumptions": "A genuine norm, smoothness and the entire segment inside the region.",
+            "parameters": "Every admissible segment.",
+            "guarantee": "The linearization error in either direction is at most half the modulus times the squared distance.",
+            "evaluation": "Use the entire closed segment for the error estimate and the full domain for the gradient bound."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Here h is y minus x. The region need only contain this segment."
+          }
+        },
+        {
+          "label": "Optimize a trial inequality",
+          "pages": "printed 43 / PDF 55",
+          "pdf_page": 55,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=55",
+          "math": "B^2\\le2sA",
+          "fallback": "If tB is at most A plus half s times the squared step for every t, this bound follows.",
+          "plain": "If tB is at most A plus half s times the squared step for every t, this bound follows.",
+          "relationship": "Split at zero modulus before choosing the step.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite-dimensional real space with a chosen norm. The function is differentiable on an open set containing the region of interest.",
+            "assumptions": "Nonnegative s and the global trial inequality.",
+            "parameters": "All real A and B.",
+            "guarantee": "If tB is at most A plus half s times the squared step for every t, this bound follows.",
+            "evaluation": "Use the entire closed segment for the error estimate and the full domain for the gradient bound."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "All real steps are available."
+          }
+        },
+        {
+          "label": "Control the dual gradient",
+          "pages": "printed 43 / PDF 55",
+          "pdf_page": 55,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=55",
+          "math": "p_*(Df(x))^2\\le2s(f(x)-m)",
+          "fallback": "The squared dual gradient is bounded by twice the modulus times the gap to the infimum.",
+          "plain": "The squared dual gradient is bounded by twice the modulus times the gap to the infimum.",
+          "relationship": "Move in a maximizing direction and apply the trial inequality.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A finite-dimensional real space with a chosen norm. The function is differentiable on an open set containing the region of interest.",
+            "assumptions": "Whole-space smoothness and a lower bound.",
+            "parameters": "All points including stationary ones.",
+            "guarantee": "The squared dual gradient is bounded by twice the modulus times the gap to the infimum.",
+            "evaluation": "Use the entire closed segment for the error estimate and the full domain for the gradient bound."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The infimum need not be attained."
+          }
+        },
+        {
+          "label": "Separate smoothness from convexity",
+          "pages": "printed 42 / PDF 54",
+          "pdf_page": 54,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=54",
+          "math": "f(x)=-x^2",
+          "fallback": "The negative square is two-smooth and violates convexity.",
+          "plain": "The negative square is two-smooth and violates convexity.",
+          "relationship": "Evaluate the derivative and test the midpoint of minus one and one.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite-dimensional real space with a chosen norm. The function is differentiable on an open set containing the region of interest.",
+            "assumptions": "Real line and absolute value.",
+            "parameters": "All real inputs.",
+            "guarantee": "The negative square is two-smooth and violates convexity.",
+            "evaluation": "Use the entire closed segment for the error estimate and the full domain for the gradient bound."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Counterexample",
+            "boundary": "This witness for the remark is supplied here."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A downward parabola",
+        "intro": "Consider the negative square on the real line with the absolute value norm.",
+        "steps": [
+          {
+            "title": "Calculate the slope",
+            "detail": "The derivative is linear in the base point.",
+            "math": "f'(x)=-2x",
+            "fallback": "The slope difference has magnitude twice the distance."
+          },
+          {
+            "title": "Check a midpoint",
+            "detail": "Both endpoints have value minus one.",
+            "math": "f(0)=0>-1",
+            "fallback": "The midpoint inequality for convexity fails."
+          },
+          {
+            "title": "Test the remainder",
+            "detail": "The error is exactly minus the squared step.",
+            "math": "f(x+h)-f(x)+2xh=-h^2",
+            "fallback": "Its magnitude reaches the bound for modulus two."
+          }
+        ],
+        "takeaway": "Smoothness restricts the rate of slope change while allowing negative curvature.",
+        "boundary": "This example is unbounded below. The whole-space gradient theorem requires a lower bound."
+      },
+      "proof_bridge": {
+        "title": "Why the infimum is enough",
+        "summary": "Take a unit-ball maximizer u of the derivative and call its value B.",
+        "steps": [
+          {
+            "title": "Move against u",
+            "detail": "Apply the upper error bound to a trial point.",
+            "math": "y=x-tu",
+            "fallback": "There is no constraint on the trial point."
+          },
+          {
+            "title": "Compare with the infimum",
+            "detail": "Every trial value is at least m.",
+            "math": "tB\\le f(x)-m+st^2/2",
+            "fallback": "Only a lower bound is needed."
+          },
+          {
+            "title": "Choose the step",
+            "detail": "For positive s choose B divided by s.",
+            "math": "B^2\\le2s(f(x)-m)",
+            "fallback": "For zero s the linear expression must stay bounded for all steps, forcing B to vanish."
+          }
+        ],
+        "boundary": "On a restricted region the trial point can leave the domain."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Dual support",
+          "pages": "printed p. 41 / PDF p. 53",
+          "pdf_page": 53,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=53"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Group norms",
+          "pages": "printed p. 115 / PDF p. 127",
+          "pdf_page": 127,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=127"
+        }
+      ]
+    },
+    {
+      "slug": "online-smooth-criterion",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Auxiliary criterion for Theorem 7.21 using the smoothness standard in Definition 4.22",
+        "pages": "printed p. 116 / PDF p. 128",
+        "pdf_page": 128,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=128"
+      },
+      "notation": [
+        {
+          "term": "F",
+          "meaning": "Square of the chosen norm p."
+        },
+        {
+          "term": "G(x)",
+          "meaning": "Candidate linear functional at x."
+        },
+        {
+          "term": "s",
+          "meaning": "Nonnegative coefficient of the upper model."
+        },
+        {
+          "term": "h",
+          "meaning": "Increment from a base point."
+        }
+      ],
+      "algorithm": {
+        "title": "Use the upper model in both directions",
+        "kind": "Recover smoothness of a squared norm",
+        "steps": [
+          {
+            "title": "Start with one inequality",
+            "detail": "At x take any displacement h.",
+            "math": "F(x+h)\\le F(x)+G(x)[h]+sp(h)^2/2",
+            "fallback": "The candidate can initially be any continuous linear functional."
+          },
+          {
+            "title": "Move backward",
+            "detail": "Combine the estimate on a short backward step with the triangle inequality.",
+            "math": "(1+t)x=(x-th)+t(x+h)",
+            "fallback": "A positive step t permits division before taking arbitrarily small values."
+          },
+          {
+            "title": "Trap the error",
+            "detail": "The lower affine estimate follows.",
+            "math": "0\\le F(x+h)-F(x)-G(x)[h]",
+            "fallback": "The remaining quadratic term vanishes faster than the displacement."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.GroupNorm.vanishing_step",
+        "BanditRL.OnlineLearning.GroupNorm.model_lower",
+        "BanditRL.OnlineLearning.GroupNorm.norm_comparison",
+        "BanditRL.OnlineLearning.GroupNorm.model_derivative",
+        "BanditRL.OnlineLearning.GroupNorm.model_lipschitz",
+        "BanditRL.OnlineLearning.GroupNorm.model_smooth"
+      ],
+      "source_theorems": [
+        {
+          "label": "Remove an arbitrary step",
+          "pages": "printed 116 / PDF 128",
+          "pdf_page": 128,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=128",
+          "math": "B\\le ct\\ (\\forall t>0)\\Rightarrow B\\le0",
+          "fallback": "A fixed number below every positive step times a nonnegative constant cannot be positive.",
+          "plain": "A fixed number below every positive step times a nonnegative constant cannot be positive.",
+          "relationship": "If B were positive use B divided by c plus one, with the whole sum in the denominator.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A real norm p and a continuous linear functional G at each point. Differentiability is a conclusion.",
+            "assumptions": "Nonnegative c and the estimate for every positive t.",
+            "parameters": "All real B.",
+            "guarantee": "A fixed number below every positive step times a nonnegative constant cannot be positive.",
+            "evaluation": "Require the upper estimate at every point for every increment, with one nonnegative constant."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The constant may vanish."
+          }
+        },
+        {
+          "label": "Recover the affine support",
+          "pages": "printed 116 / PDF 128",
+          "pdf_page": 128,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=128",
+          "math": "F(x)+G(x)[h]\\le F(x+h)",
+          "fallback": "The chosen functional supports the squared norm globally.",
+          "plain": "The chosen functional supports the squared norm globally.",
+          "relationship": "Use the triangle inequality and evaluate the upper model on a small negative multiple of h.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A real norm p and a continuous linear functional G at each point. Differentiability is a conclusion.",
+            "assumptions": "A norm and a global upper model with nonnegative modulus.",
+            "parameters": "Any point and increment.",
+            "guarantee": "The chosen functional supports the squared norm globally.",
+            "evaluation": "Require the upper estimate at every point for every increment, with one nonnegative constant."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "There is no assumption of differentiability."
+          }
+        },
+        {
+          "label": "Compare two norms",
+          "pages": "printed 116 / PDF 128",
+          "pdf_page": 128,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=128",
+          "math": "p(Lh)\\le C\\Vert h\\Vert",
+          "fallback": "A linear map from a finite-dimensional space is bounded in the supplied target norm.",
+          "plain": "A linear map from a finite-dimensional space is bounded in the supplied target norm.",
+          "relationship": "Equip the target with its norm and use continuity in finite dimension.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A real norm p and a continuous linear functional G at each point. Differentiability is a conclusion.",
+            "assumptions": "A real linear map and a genuine norm on its target.",
+            "parameters": "One nonnegative constant valid for all h.",
+            "guarantee": "A linear map from a finite-dimensional space is bounded in the supplied target norm.",
+            "evaluation": "Require the upper estimate at every point for every increment, with one nonnegative constant."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "Only the domain must be finite-dimensional."
+          }
+        },
+        {
+          "label": "Identify the derivative",
+          "pages": "printed 116 / PDF 128",
+          "pdf_page": 128,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=128",
+          "math": "DF(x)=G(x)",
+          "fallback": "The candidate at every point is the Fréchet derivative of the squared norm.",
+          "plain": "The candidate at every point is the Fréchet derivative of the squared norm.",
+          "relationship": "Bound the error by a constant times the squared ambient norm.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A real norm p and a continuous linear functional G at each point. Differentiability is a conclusion.",
+            "assumptions": "Finite dimension and the global upper model.",
+            "parameters": "Every point including zero.",
+            "guarantee": "The candidate at every point is the Fréchet derivative of the squared norm.",
+            "evaluation": "Require the upper estimate at every point for every increment, with one nonnegative constant."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The candidate is already linear and continuous at each fixed base point."
+          }
+        },
+        {
+          "label": "Test a unit direction",
+          "pages": "printed 116 / PDF 128",
+          "pdf_page": 128,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=128",
+          "math": "(G(x)-G(y))[u]\\le sp(x-y)",
+          "fallback": "The difference on any unit-ball direction is bounded by the modulus times the distance.",
+          "plain": "The difference on any unit-ball direction is bounded by the modulus times the distance.",
+          "relationship": "Compare both models at a common trial point.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A real norm p and a continuous linear functional G at each point. Differentiability is a conclusion.",
+            "assumptions": "Norm, global upper model and unit-ball direction.",
+            "parameters": "Every pair of points.",
+            "guarantee": "The difference on any unit-ball direction is bounded by the modulus times the distance.",
+            "evaluation": "Require the upper estimate at every point for every increment, with one nonnegative constant."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "Handle equal points before dividing."
+          }
+        },
+        {
+          "label": "Obtain full smoothness",
+          "pages": "printed 116 / PDF 128",
+          "pdf_page": 128,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=128",
+          "math": "p_*(DF(x)-DF(y))\\le sp(x-y)",
+          "fallback": "The criterion identifies the derivative and establishes the requested smoothness.",
+          "plain": "The criterion identifies the derivative and establishes the requested smoothness.",
+          "relationship": "Take the supremum of the directional estimate.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A real norm p and a continuous linear functional G at each point. Differentiability is a conclusion.",
+            "assumptions": "Finite dimension, norm law and global upper model.",
+            "parameters": "All nonnegative moduli.",
+            "guarantee": "The criterion identifies the derivative and establishes the requested smoothness.",
+            "evaluation": "Require the upper estimate at every point for every increment, with one nonnegative constant."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "This is an auxiliary criterion for squares derived here."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "An exact upper model on the line",
+        "intro": "Use the absolute value norm, so the squared norm is the usual square.",
+        "steps": [
+          {
+            "title": "Expand",
+            "detail": "Separate the two orders of h.",
+            "math": "(x+h)^2=x^2+2xh+h^2",
+            "fallback": "The cross term is linear in the displacement."
+          },
+          {
+            "title": "Read the modulus",
+            "detail": "Use the normalization with one half.",
+            "math": "G(x)[h]=2xh,\\quad s=2",
+            "fallback": "The upper model holds with equality."
+          },
+          {
+            "title": "Compare points",
+            "detail": "The slopes change by twice the distance.",
+            "math": "|2x-2y|=2|x-y|",
+            "fallback": "The conclusion retains the original coefficient."
+          }
+        ],
+        "takeaway": "The scalar square realizes equality throughout the comparison.",
+        "boundary": "For an arbitrary function a one-sided estimate alone may leave a downward corner. This argument uses the squared norm structure."
+      },
+      "proof_bridge": {
+        "title": "A common trial point",
+        "summary": "Compare supports at distinct points x and y in any direction u from the unit ball.",
+        "steps": [
+          {
+            "title": "Use the lower support at x",
+            "detail": "Evaluate it at the trial point.",
+            "math": "z=y+tu",
+            "fallback": "Use the upper model at y for the same point."
+          },
+          {
+            "title": "Bound the remaining gap",
+            "detail": "The estimate from x to y pays for the change of base.",
+            "math": "t\\Delta G[u]\\le s(p(y-x)^2+t^2)/2",
+            "fallback": "Here the difference is G at x minus G at y."
+          },
+          {
+            "title": "Balance the two distances",
+            "detail": "Set the step equal to the distance between the base points.",
+            "math": "t=p(y-x)",
+            "fallback": "Divide by the positive step and take the supremum over u."
+          }
+        ],
+        "boundary": "Coincident points give zero directly. Finite dimension enters when comparing the two norm topologies."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Smoothness",
+          "pages": "printed p. 42 / PDF p. 54",
+          "pdf_page": 54,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=54"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Forward error estimate",
+          "pages": "printed p. 43 / PDF p. 55",
+          "pdf_page": 55,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=55"
+        }
+      ]
+    },
+    {
+      "slug": "online-orthant-weights",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Positive supporting weights for the outer norm hypothesis of Theorem 7.21",
+        "pages": "printed p. 116 / PDF p. 128",
+        "pdf_page": 128,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=128"
+      },
+      "notation": [
+        {
+          "term": "q",
+          "meaning": "Absolutely symmetric outer norm."
+        },
+        {
+          "term": "N",
+          "meaning": "Square of q applied to coordinate square roots."
+        },
+        {
+          "term": "r",
+          "meaning": "Reference vector where equality is required."
+        },
+        {
+          "term": "c",
+          "meaning": "Linear functional on the squared coordinates."
+        }
+      ],
+      "algorithm": {
+        "title": "Extend and support",
+        "kind": "Choose weights at one vector",
+        "steps": [
+          {
+            "title": "Truncate before taking roots",
+            "detail": "Negative inputs contribute zero.",
+            "math": "N(z)=q(\\sqrt{z_+})^2",
+            "fallback": "Positive inputs retain their original meaning."
+          },
+          {
+            "title": "Use coordinate monotonicity",
+            "detail": "The positive part of a sum is bounded by the sum of the positive parts.",
+            "math": "N(x+y)\\le N(x)+N(y)",
+            "fallback": "The assumed triangle inequality is only needed on nonnegative inputs."
+          },
+          {
+            "title": "Touch at the chosen vector",
+            "detail": "Extend a linear map on the span of the squared coordinates.",
+            "math": "c(r^2)=N(r^2)",
+            "fallback": "The extension remains dominated by N."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.GroupNorm.orthant_scale",
+        "BanditRL.OnlineLearning.GroupNorm.orthant_add",
+        "BanditRL.OnlineLearning.GroupNorm.orthant_square",
+        "BanditRL.OnlineLearning.GroupNorm.sublinear_touch",
+        "BanditRL.OnlineLearning.GroupNorm.orthant_weights"
+      ],
+      "source_theorems": [
+        {
+          "label": "Scale the extended function",
+          "pages": "printed 116 / PDF 128",
+          "pdf_page": 128,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=128",
+          "math": "N(tz)=tN(z)",
+          "fallback": "Scaling the input by a positive number scales N by the same amount.",
+          "plain": "Scaling the input by a positive number scales N by the same amount.",
+          "relationship": "Pull the square root of the scale through the norm.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "An absolutely symmetric norm on finitely many real coordinates. Its square after coordinate square roots is subadditive on the nonnegative orthant.",
+            "assumptions": "A genuine norm and a positive multiplier.",
+            "parameters": "Every signed input.",
+            "guarantee": "Scaling the input by a positive number scales N by the same amount.",
+            "evaluation": "Choose a reference vector first. The resulting functional acts on every vector of coordinate squares."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "Negative coordinates remain truncated."
+          }
+        },
+        {
+          "label": "Extend subadditivity",
+          "pages": "printed 116 / PDF 128",
+          "pdf_page": 128,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=128",
+          "math": "N(x+y)\\le N(x)+N(y)",
+          "fallback": "The extended function is subadditive on the whole space.",
+          "plain": "The extended function is subadditive on the whole space.",
+          "relationship": "Compare positive parts coordinate by coordinate before applying the orthant inequality.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "An absolutely symmetric norm on finitely many real coordinates. Its square after coordinate square roots is subadditive on the nonnegative orthant.",
+            "assumptions": "Finite coordinates, absolute symmetry and orthant subadditivity.",
+            "parameters": "All signed inputs.",
+            "guarantee": "The extended function is subadditive on the whole space.",
+            "evaluation": "Choose a reference vector first. The resulting functional acts on every vector of coordinate squares."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The original hypothesis only concerns nonnegative inputs."
+          }
+        },
+        {
+          "label": "Recover the squared norm",
+          "pages": "printed 116 / PDF 128",
+          "pdf_page": 128,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=128",
+          "math": "N(z^2)=q(z)^2",
+          "fallback": "Evaluating the extension on coordinate squares recovers the squared norm.",
+          "plain": "Evaluating the extension on coordinate squares recovers the squared norm.",
+          "relationship": "Compare absolute coordinates in both directions.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "An absolutely symmetric norm on finitely many real coordinates. Its square after coordinate square roots is subadditive on the nonnegative orthant.",
+            "assumptions": "An absolutely symmetric norm.",
+            "parameters": "All finite real tuples.",
+            "guarantee": "Evaluating the extension on coordinate squares recovers the squared norm.",
+            "evaluation": "Choose a reference vector first. The resulting functional acts on every vector of coordinate squares."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The reference vector can have either sign."
+          }
+        },
+        {
+          "label": "Extend a support on one line",
+          "pages": "printed 116 / PDF 128",
+          "pdf_page": 128,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=128",
+          "math": "c\\le N,\\quad c(r)=N(r)",
+          "fallback": "A nonnegative sublinear function vanishing at zero has a supporting linear functional at each point.",
+          "plain": "A nonnegative sublinear function vanishing at zero has a supporting linear functional at each point.",
+          "relationship": "Extend from the span by Hahn–Banach, choosing the zero map at zero.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "An absolutely symmetric norm on finitely many real coordinates. Its square after coordinate square roots is subadditive on the nonnegative orthant.",
+            "assumptions": "Positive homogeneity, subadditivity, nonnegativity and value zero at the origin.",
+            "parameters": "Every real vector space and reference point.",
+            "guarantee": "A nonnegative sublinear function vanishing at zero has a supporting linear functional at each point.",
+            "evaluation": "Choose a reference vector first. The resulting functional acts on every vector of coordinate squares."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "No differentiability is assumed."
+          }
+        },
+        {
+          "label": "Extract nonnegative weights",
+          "pages": "printed 116 / PDF 128",
+          "pdf_page": 128,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=128",
+          "math": "c(z^2)\\le q(z)^2",
+          "fallback": "The linear functional is nonnegative on nonnegative inputs and attains equality at the reference squares.",
+          "plain": "The linear functional is nonnegative on nonnegative inputs and attains equality at the reference squares.",
+          "relationship": "Support the extended function at the reference squares and test negative inputs.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "An absolutely symmetric norm on finitely many real coordinates. Its square after coordinate square roots is subadditive on the nonnegative orthant.",
+            "assumptions": "An absolutely symmetric norm with the stated orthant inequality.",
+            "parameters": "All finite coordinate sets and reference vectors.",
+            "guarantee": "The linear functional is nonnegative on nonnegative inputs and attains equality at the reference squares.",
+            "evaluation": "Choose a reference vector first. The resulting functional acts on every vector of coordinate squares."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The reference vector can vanish."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two coordinates with a maximum norm",
+        "intro": "For the maximum norm, squaring after square roots gives the largest coordinate on the nonnegative orthant.",
+        "steps": [
+          {
+            "title": "Pick a reference",
+            "detail": "Take a vector whose first coordinate has larger magnitude.",
+            "math": "r=(3,-1)",
+            "fallback": "Its squared norm is nine."
+          },
+          {
+            "title": "Choose the first coordinate",
+            "detail": "A single weight achieves equality.",
+            "math": "c(z^2)=z_1^2\\le\\max_i z_i^2",
+            "fallback": "The weights are one and zero."
+          },
+          {
+            "title": "Change the reference",
+            "detail": "Now the second coordinate is larger.",
+            "math": "r=(0,2)",
+            "fallback": "The first weight no longer gives equality. Choose the second coordinate instead."
+          }
+        ],
+        "takeaway": "Contact is local to the reference vector while domination is global.",
+        "boundary": "The maximum norm illustrates the weight construction. Its square need not be differentiable at ties."
+      },
+      "proof_bridge": {
+        "title": "Why the weights cannot be negative",
+        "summary": "Domination extends to signed vectors, including negatives of nonnegative vectors.",
+        "steps": [
+          {
+            "title": "Test a negative input",
+            "detail": "For nonnegative z all negative coordinates are truncated.",
+            "math": "N(-z)=0",
+            "fallback": "Domination makes the functional nonpositive there."
+          },
+          {
+            "title": "Use linearity",
+            "detail": "Negating the input negates its image.",
+            "math": "c(z)=-c(-z)\\ge0",
+            "fallback": "In particular each basis coefficient is nonnegative."
+          },
+          {
+            "title": "Restore signs",
+            "detail": "The coordinate square roots of squares are absolute values.",
+            "math": "N(z^2)=q(|z|)^2=q(z)^2",
+            "fallback": "Absolute symmetry gives the last equality."
+          }
+        ],
+        "boundary": "The functional may depend on the reference vector. No normalization or uniqueness is asserted."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Dual support",
+          "pages": "printed p. 41 / PDF p. 53",
+          "pdf_page": 53,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=53"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Group norms",
+          "pages": "printed p. 115 / PDF p. 127",
+          "pdf_page": 127,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=127"
+        }
+      ]
     }
   ]
 }

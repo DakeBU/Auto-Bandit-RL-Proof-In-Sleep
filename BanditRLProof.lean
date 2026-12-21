@@ -924,3 +924,6 @@ import BanditRLProof.OnlineAdaSwitch
 import BanditRLProof.OnlineGroupRegression
 import BanditRLProof.OnlineBalancedScale
 import BanditRLProof.OnlineQuadraticGroups
+import BanditRLProof.OnlineSmoothRelative
+import BanditRLProof.OnlineSmoothCriterion
+import BanditRLProof.OnlineOrthantWeights

@@ -12,6 +12,7 @@ from website.scripts.check_site import declaration_has_expected_badge, expected_
 
 
 ONLINE_LEARNING_ROUTES = {
+    "online-smooth-relative", "online-smooth-criterion", "online-orthant-weights",
     "online-group-regression", "online-balanced-scale", "online-quadratic-groups",
     "online-grouped-norm", "online-grouped-dual", "online-ada-switch",
     "online-affine-subgradient", "online-barycenter", "online-closed-proper", "online-combine",
@@ -1052,6 +1053,22 @@ class BookRegistryTests(unittest.TestCase):
             ('online-group-regression', ('BanditRL.OnlineLearning.GroupNorm.loss_tangent', 'BanditRL.OnlineLearning.GroupNorm.linear_gap', 'BanditRL.OnlineLearning.GroupNorm.quadratic_play', 'BanditRL.OnlineLearning.GroupNorm.first_pair', 'BanditRL.OnlineLearning.GroupNorm.scalar_prediction', 'BanditRL.OnlineLearning.GroupNorm.prediction_small', 'BanditRL.OnlineLearning.GroupNorm.regression_path', 'BanditRL.OnlineLearning.GroupNorm.root_step', 'BanditRL.OnlineLearning.GroupNorm.prediction_total', 'BanditRL.OnlineLearning.GroupNorm.log_factor', 'BanditRL.OnlineLearning.GroupNorm.excess_gap', 'BanditRL.OnlineLearning.GroupNorm.tuned_failure', 'BanditRL.OnlineLearning.GroupNorm.lossSlope', 'BanditRL.OnlineLearning.GroupNorm.paired', 'BanditRL.OnlineLearning.GroupNorm.groupPlay', 'BanditRL.OnlineLearning.GroupNorm.groupScore', 'BanditRL.OnlineLearning.GroupNorm.groupGap', 'BanditRL.OnlineLearning.GroupNorm.oneFeature', 'BanditRL.OnlineLearning.GroupNorm.exactFit')),
             ('online-balanced-scale', ('BanditRL.OnlineLearning.GroupNorm.exponent_large', 'BanditRL.OnlineLearning.GroupNorm.factor_value', 'BanditRL.OnlineLearning.GroupNorm.balanced_identity', 'BanditRL.OnlineLearning.GroupNorm.corrected_tuning', 'BanditRL.OnlineLearning.GroupNorm.groupExponent', 'BanditRL.OnlineLearning.GroupNorm.groupCoefficient', 'BanditRL.OnlineLearning.GroupNorm.balancedScale')),
             ('online-quadratic-groups', ('BanditRL.OnlineLearning.GroupNorm.energy_difference', 'BanditRL.OnlineLearning.GroupNorm.scaled_energy', 'BanditRL.OnlineLearning.GroupNorm.terminal_energy', 'BanditRL.OnlineLearning.GroupNorm.increment_cost', 'BanditRL.OnlineLearning.GroupNorm.energy_step', 'BanditRL.OnlineLearning.GroupNorm.quadratic_regret', 'BanditRL.OnlineLearning.GroupNorm.maximum_regret', 'BanditRL.OnlineLearning.GroupNorm.two_group_regret', 'BanditRL.OnlineLearning.GroupNorm.columnEnergy')),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:" + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_relative_smoothness_and_weight_teaching_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ('online-smooth-relative', ('BanditRL.OnlineLearning.GroupNorm.directional_change', 'BanditRL.OnlineLearning.GroupNorm.segment_compare', 'BanditRL.OnlineLearning.GroupNorm.smooth_remainder', 'BanditRL.OnlineLearning.GroupNorm.quadratic_test', 'BanditRL.OnlineLearning.GroupNorm.smooth_gradient', 'BanditRL.OnlineLearning.GroupNorm.negative_square', 'BanditRL.OnlineLearning.GroupNorm.smoothRelative')),
+            ('online-smooth-criterion', ('BanditRL.OnlineLearning.GroupNorm.vanishing_step', 'BanditRL.OnlineLearning.GroupNorm.model_lower', 'BanditRL.OnlineLearning.GroupNorm.norm_comparison', 'BanditRL.OnlineLearning.GroupNorm.model_derivative', 'BanditRL.OnlineLearning.GroupNorm.model_lipschitz', 'BanditRL.OnlineLearning.GroupNorm.model_smooth', 'BanditRL.OnlineLearning.GroupNorm.upperModel')),
+            ('online-orthant-weights', ('BanditRL.OnlineLearning.GroupNorm.orthant_scale', 'BanditRL.OnlineLearning.GroupNorm.orthant_add', 'BanditRL.OnlineLearning.GroupNorm.orthant_square', 'BanditRL.OnlineLearning.GroupNorm.sublinear_touch', 'BanditRL.OnlineLearning.GroupNorm.orthant_weights', 'BanditRL.OnlineLearning.GroupNorm.squareOrthant', 'BanditRL.OnlineLearning.GroupNorm.orthantTriangle')),
         ):
             chapter = "teaching:" + slug
             for name in names:

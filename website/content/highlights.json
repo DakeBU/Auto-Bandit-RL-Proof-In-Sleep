@@ -24961,6 +24961,316 @@
         "BanditRL.OnlineLearning.GroupNorm.balanced_identity",
         "BanditRL.OnlineLearning.GroupNorm.log_factor"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.directional_change",
+      "title": "Evaluate a derivative difference",
+      "chapter": "online-smooth-relative",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The dual norm controls the change in any fixed direction.",
+      "math": "|\\Delta D[u]|\\le sp(u)p(y-x)",
+      "intuition": "Test the difference on the direction and its negative.",
+      "why": "Compare two derivatives using the dual of the chosen norm. Integrate the comparison along one segment to bound the linearization error. A lower bound on the whole space then controls the gradient.",
+      "position": "Evaluate a derivative difference",
+      "proof_idea": "Test the difference on the direction and its negative.",
+      "lean_notes": "The norm can differ from the ambient norm.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.smoothRelative",
+        "BanditRL.OnlineLearning.GroupNorm.support_attained"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.segment_compare",
+      "title": "Compare scalar slopes",
+      "chapter": "online-smooth-relative",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "A derivative bounded above by ct gives an endpoint increase at most c over two.",
+      "math": "g(1)-g(0)\\le c/2",
+      "intuition": "Subtract the function from the comparison quadratic and use monotonicity.",
+      "why": "Compare two derivatives using the dual of the chosen norm. Integrate the comparison along one segment to bound the linearization error. A lower bound on the whole space then controls the gradient.",
+      "position": "Compare scalar slopes",
+      "proof_idea": "Subtract the function from the comparison quadratic and use monotonicity.",
+      "lean_notes": "This scalar step takes derivatives on the closed interval.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.smooth_remainder",
+      "title": "Bound the absolute remainder",
+      "chapter": "online-smooth-relative",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "The linearization error in either direction is at most half the modulus times the squared distance.",
+      "math": "|f(y)-f(x)-Df(x)[h]|\\le sp(h)^2/2",
+      "intuition": "Apply the scalar comparison to the residual and its negative.",
+      "why": "Compare two derivatives using the dual of the chosen norm. Integrate the comparison along one segment to bound the linearization error. A lower bound on the whole space then controls the gradient.",
+      "position": "Bound the absolute remainder",
+      "proof_idea": "Apply the scalar comparison to the residual and its negative.",
+      "lean_notes": "Here h is y minus x. The region need only contain this segment.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.directional_change",
+        "BanditRL.OnlineLearning.GroupNorm.segment_compare"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.quadratic_test",
+      "title": "Optimize a trial inequality",
+      "chapter": "online-smooth-relative",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "If tB is at most A plus half s times the squared step for every t, this bound follows.",
+      "math": "B^2\\le2sA",
+      "intuition": "Split at zero modulus before choosing the step.",
+      "why": "Compare two derivatives using the dual of the chosen norm. Integrate the comparison along one segment to bound the linearization error. A lower bound on the whole space then controls the gradient.",
+      "position": "Optimize a trial inequality",
+      "proof_idea": "Split at zero modulus before choosing the step.",
+      "lean_notes": "All real steps are available.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.smooth_gradient",
+      "title": "Control the dual gradient",
+      "chapter": "online-smooth-relative",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "closest-source",
+      "plain": "The squared dual gradient is bounded by twice the modulus times the gap to the infimum.",
+      "math": "p_*(Df(x))^2\\le2s(f(x)-m)",
+      "intuition": "Move in a maximizing direction and apply the trial inequality.",
+      "why": "Compare two derivatives using the dual of the chosen norm. Integrate the comparison along one segment to bound the linearization error. A lower bound on the whole space then controls the gradient.",
+      "position": "Control the dual gradient",
+      "proof_idea": "Move in a maximizing direction and apply the trial inequality.",
+      "lean_notes": "The infimum need not be attained.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.smooth_remainder",
+        "BanditRL.OnlineLearning.GroupNorm.quadratic_test",
+        "BanditRL.OnlineLearning.GroupNorm.support_attained"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.negative_square",
+      "title": "Separate smoothness from convexity",
+      "chapter": "online-smooth-relative",
+      "featured": true,
+      "teaching_order": 6,
+      "source_match": "consumer",
+      "plain": "The negative square is two-smooth and violates convexity.",
+      "math": "f(x)=-x^2",
+      "intuition": "Evaluate the derivative and test the midpoint of minus one and one.",
+      "why": "Compare two derivatives using the dual of the chosen norm. Integrate the comparison along one segment to bound the linearization error. A lower bound on the whole space then controls the gradient.",
+      "position": "Separate smoothness from convexity",
+      "proof_idea": "Evaluate the derivative and test the midpoint of minus one and one.",
+      "lean_notes": "This witness for the remark is supplied here.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.smoothRelative"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.vanishing_step",
+      "title": "Remove an arbitrary step",
+      "chapter": "online-smooth-criterion",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A fixed number below every positive step times a nonnegative constant cannot be positive.",
+      "math": "B\\le ct\\ (\\forall t>0)\\Rightarrow B\\le0",
+      "intuition": "If B were positive use B divided by c plus one, with the whole sum in the denominator.",
+      "why": "Suppose a continuous linear functional at each point gives a quadratic upper estimate for a squared norm. The triangle inequality supplies the missing lower bound. The candidate then equals the derivative and its dual Lipschitz constant is at most the proposed modulus.",
+      "position": "Remove an arbitrary step",
+      "proof_idea": "If B were positive use B divided by c plus one, with the whole sum in the denominator.",
+      "lean_notes": "The constant may vanish.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.model_lower",
+      "title": "Recover the affine support",
+      "chapter": "online-smooth-criterion",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The chosen functional supports the squared norm globally.",
+      "math": "F(x)+G(x)[h]\\le F(x+h)",
+      "intuition": "Use the triangle inequality and evaluate the upper model on a small negative multiple of h.",
+      "why": "Suppose a continuous linear functional at each point gives a quadratic upper estimate for a squared norm. The triangle inequality supplies the missing lower bound. The candidate then equals the derivative and its dual Lipschitz constant is at most the proposed modulus.",
+      "position": "Recover the affine support",
+      "proof_idea": "Use the triangle inequality and evaluate the upper model on a small negative multiple of h.",
+      "lean_notes": "There is no assumption of differentiability.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.upperModel",
+        "BanditRL.OnlineLearning.GroupNorm.vanishing_step"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.norm_comparison",
+      "title": "Compare two norms",
+      "chapter": "online-smooth-criterion",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "A linear map from a finite-dimensional space is bounded in the supplied target norm.",
+      "math": "p(Lh)\\le C\\Vert h\\Vert",
+      "intuition": "Equip the target with its norm and use continuity in finite dimension.",
+      "why": "Suppose a continuous linear functional at each point gives a quadratic upper estimate for a squared norm. The triangle inequality supplies the missing lower bound. The candidate then equals the derivative and its dual Lipschitz constant is at most the proposed modulus.",
+      "position": "Compare two norms",
+      "proof_idea": "Equip the target with its norm and use continuity in finite dimension.",
+      "lean_notes": "Only the domain must be finite-dimensional.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.model_derivative",
+      "title": "Identify the derivative",
+      "chapter": "online-smooth-criterion",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The candidate at every point is the Fréchet derivative of the squared norm.",
+      "math": "DF(x)=G(x)",
+      "intuition": "Bound the error by a constant times the squared ambient norm.",
+      "why": "Suppose a continuous linear functional at each point gives a quadratic upper estimate for a squared norm. The triangle inequality supplies the missing lower bound. The candidate then equals the derivative and its dual Lipschitz constant is at most the proposed modulus.",
+      "position": "Identify the derivative",
+      "proof_idea": "Bound the error by a constant times the squared ambient norm.",
+      "lean_notes": "The candidate is already linear and continuous at each fixed base point.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.model_lower",
+        "BanditRL.OnlineLearning.GroupNorm.norm_comparison"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.model_lipschitz",
+      "title": "Test a unit direction",
+      "chapter": "online-smooth-criterion",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "The difference on any unit-ball direction is bounded by the modulus times the distance.",
+      "math": "(G(x)-G(y))[u]\\le sp(x-y)",
+      "intuition": "Compare both models at a common trial point.",
+      "why": "Suppose a continuous linear functional at each point gives a quadratic upper estimate for a squared norm. The triangle inequality supplies the missing lower bound. The candidate then equals the derivative and its dual Lipschitz constant is at most the proposed modulus.",
+      "position": "Test a unit direction",
+      "proof_idea": "Compare both models at a common trial point.",
+      "lean_notes": "Handle equal points before dividing.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.model_lower"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.model_smooth",
+      "title": "Obtain full smoothness",
+      "chapter": "online-smooth-criterion",
+      "featured": true,
+      "teaching_order": 6,
+      "source_match": "consumer",
+      "plain": "The criterion identifies the derivative and establishes the requested smoothness.",
+      "math": "p_*(DF(x)-DF(y))\\le sp(x-y)",
+      "intuition": "Take the supremum of the directional estimate.",
+      "why": "Suppose a continuous linear functional at each point gives a quadratic upper estimate for a squared norm. The triangle inequality supplies the missing lower bound. The candidate then equals the derivative and its dual Lipschitz constant is at most the proposed modulus.",
+      "position": "Obtain full smoothness",
+      "proof_idea": "Take the supremum of the directional estimate.",
+      "lean_notes": "This is an auxiliary criterion for squares derived here.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.model_derivative",
+        "BanditRL.OnlineLearning.GroupNorm.model_lipschitz",
+        "BanditRL.OnlineLearning.GroupNorm.smoothRelative"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.orthant_scale",
+      "title": "Scale the extended function",
+      "chapter": "online-orthant-weights",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Scaling the input by a positive number scales N by the same amount.",
+      "math": "N(tz)=tN(z)",
+      "intuition": "Pull the square root of the scale through the norm.",
+      "why": "At any chosen vector there are nonnegative weights whose weighted sum of coordinate squares equals the squared outer norm. The same sum gives a lower bound at every other vector. This construction works even when some coordinates vanish.",
+      "position": "Scale the extended function",
+      "proof_idea": "Pull the square root of the scale through the norm.",
+      "lean_notes": "Negative coordinates remain truncated.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.squareOrthant"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.orthant_add",
+      "title": "Extend subadditivity",
+      "chapter": "online-orthant-weights",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The extended function is subadditive on the whole space.",
+      "math": "N(x+y)\\le N(x)+N(y)",
+      "intuition": "Compare positive parts coordinate by coordinate before applying the orthant inequality.",
+      "why": "At any chosen vector there are nonnegative weights whose weighted sum of coordinate squares equals the squared outer norm. The same sum gives a lower bound at every other vector. This construction works even when some coordinates vanish.",
+      "position": "Extend subadditivity",
+      "proof_idea": "Compare positive parts coordinate by coordinate before applying the orthant inequality.",
+      "lean_notes": "The original hypothesis only concerns nonnegative inputs.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.coordinate_mono",
+        "BanditRL.OnlineLearning.GroupNorm.orthantTriangle",
+        "BanditRL.OnlineLearning.GroupNorm.squareOrthant"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.orthant_square",
+      "title": "Recover the squared norm",
+      "chapter": "online-orthant-weights",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Evaluating the extension on coordinate squares recovers the squared norm.",
+      "math": "N(z^2)=q(z)^2",
+      "intuition": "Compare absolute coordinates in both directions.",
+      "why": "At any chosen vector there are nonnegative weights whose weighted sum of coordinate squares equals the squared outer norm. The same sum gives a lower bound at every other vector. This construction works even when some coordinates vanish.",
+      "position": "Recover the squared norm",
+      "proof_idea": "Compare absolute coordinates in both directions.",
+      "lean_notes": "The reference vector can have either sign.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.coordinate_mono",
+        "BanditRL.OnlineLearning.GroupNorm.squareOrthant"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.sublinear_touch",
+      "title": "Extend a support on one line",
+      "chapter": "online-orthant-weights",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "A nonnegative sublinear function vanishing at zero has a supporting linear functional at each point.",
+      "math": "c\\le N,\\quad c(r)=N(r)",
+      "intuition": "Extend from the span by Hahn–Banach, choosing the zero map at zero.",
+      "why": "At any chosen vector there are nonnegative weights whose weighted sum of coordinate squares equals the squared outer norm. The same sum gives a lower bound at every other vector. This construction works even when some coordinates vanish.",
+      "position": "Extend a support on one line",
+      "proof_idea": "Extend from the span by Hahn–Banach, choosing the zero map at zero.",
+      "lean_notes": "No differentiability is assumed.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.orthant_weights",
+      "title": "Extract nonnegative weights",
+      "chapter": "online-orthant-weights",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "The linear functional is nonnegative on nonnegative inputs and attains equality at the reference squares.",
+      "math": "c(z^2)\\le q(z)^2",
+      "intuition": "Support the extended function at the reference squares and test negative inputs.",
+      "why": "At any chosen vector there are nonnegative weights whose weighted sum of coordinate squares equals the squared outer norm. The same sum gives a lower bound at every other vector. This construction works even when some coordinates vanish.",
+      "position": "Extract nonnegative weights",
+      "proof_idea": "Support the extended function at the reference squares and test negative inputs.",
+      "lean_notes": "The reference vector can vanish.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.orthant_scale",
+        "BanditRL.OnlineLearning.GroupNorm.orthant_add",
+        "BanditRL.OnlineLearning.GroupNorm.orthant_square",
+        "BanditRL.OnlineLearning.GroupNorm.sublinear_touch"
+      ]
     }
   ]
 }

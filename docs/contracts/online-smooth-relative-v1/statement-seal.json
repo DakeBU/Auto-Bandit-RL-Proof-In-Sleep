@@ -1,0 +1,53 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Definition 4.22, Remark 4.23, Lemma 4.24 and Theorem 4.25, printed p. 43 / PDF p. 55",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=55"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Finite-dimensional real space with a supplied norm. Nonnegative modulus. Differentiability on an open superset and dual derivative control on the given region.",
+    "The error estimate requires the segment. The gradient theorem requires the whole space and boundedness below."
+  ],
+  "representation": [
+    "The dual norm is signed support of the unit ball. Pairing uses the Fréchet derivative.",
+    "The negative square is our example. The zero modulus case is handled directly."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.GroupNorm.directional_change": {
+      "header": "theorem directional_change {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n    {p f : E → ℝ} {V : Set E} {s : ℝ}\n    (hp : normLaw p) (hf : smoothRelative p f V s) {x y : E} (hx : x ∈ V) (hy : y ∈ V)\n    (u : E) : |fderiv ℝ f y u - fderiv ℝ f x u| ≤ p u * (s * p (y-x))",
+      "sha256": "993e2be180b53ee6553d256a388f183a6527f6c328e8d88542a0fe38f404fe11"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.segment_compare": {
+      "header": "theorem segment_compare {g D : ℝ → ℝ} {c : ℝ}\n    (hd : ∀ t ∈ Icc (0:ℝ) 1, HasDerivAt g (D t) t)\n    (hb : ∀ t ∈ Icc (0:ℝ) 1, D t ≤ c*t) : g 1 - g 0 ≤ c/2",
+      "sha256": "a0097133b0af8d8356b13f59a1bff4d05dd19582db732616034cc49701dc0dc6"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.smooth_remainder": {
+      "header": "theorem smooth_remainder :\n  ∀ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n    {p f : E → ℝ} {V : Set E} {s : ℝ}, normLaw p → smoothRelative p f V s →\n    ∀ x y, (∀ t ∈ Set.Icc (0:ℝ) 1, x + t • (y-x) ∈ V) →\n      |f y - f x - fderiv ℝ f x (y-x)| ≤ s / 2 * (p (y-x))^2",
+      "sha256": "cae0dd6906bad3342adf50f32e16211585501a46064e4d3a8e3e1d1b9e64ef3b"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.quadratic_test": {
+      "header": "theorem quadratic_test {s b a : ℝ} (hs : 0 ≤ s)\n    (h : ∀ t : ℝ, t * b ≤ a + s/2 * t^2) : b^2 ≤ 2 * s * a",
+      "sha256": "5b87e411f80a9d381e0c68154e3d6c08f5c64a8b838208aa8a8ff709888c0bcc"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.smooth_gradient": {
+      "header": "theorem smooth_gradient :\n  ∀ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n    {p f : E → ℝ} {s : ℝ}, normLaw p → smoothRelative p f Set.univ s →\n    BddBelow (Set.range f) → ∀ x,\n      (supportValue p (fderiv ℝ f x))^2 ≤ 2 * s * (f x - sInf (Set.range f))",
+      "sha256": "99af2086ab7deae09a226eb6ddd91f085eca24d6e9b4d224ce731b93efdf665e"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.negative_square": {
+      "header": "theorem negative_square :\n  let f := fun x : ℝ => -(x^2)\n  smoothRelative (fun x => |x|) f Set.univ 2 ∧ ¬ ConvexOn ℝ Set.univ f",
+      "sha256": "d0933779e3f29a8c19e3ee711a3ccf36cdb46cf46586b53cbc134aba299b2e48"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineSmoothRelative.lean": "51c79b1ae94c05b70c59a618ec09556cd0e6a40e639b7a9f9c7d03522e0bd00b"
+  },
+  "blind_packet_sha256": "62d6a378c0e838e71d36e5b69fb894ac574b201cdd704fa01c09ab1816406d30",
+  "packet_digests": [
+    "62d6a378c0e838e71d36e5b69fb894ac574b201cdd704fa01c09ab1816406d30"
+  ],
+  "reviewed_statement": "def smoothRelative {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (p f : E → ℝ) (V : Set E) (s : ℝ) : Prop :=\n  0 ≤ s ∧ (∃ W : Set E, IsOpen W ∧ V ⊆ W ∧ DifferentiableOn ℝ f W) ∧\n  ∀ x ∈ V, ∀ y ∈ V,\n    supportValue p (fun u => fderiv ℝ f x u - fderiv ℝ f y u) ≤ s * p (x-y)\n\ndef remainderTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n    {p f : E → ℝ} {V : Set E} {s : ℝ}, normLaw p → smoothRelative p f V s →\n    ∀ x y, (∀ t ∈ Set.Icc (0:ℝ) 1, x + t • (y-x) ∈ V) →\n      |f y - f x - fderiv ℝ f x (y-x)| ≤ s / 2 * (p (y-x))^2\n\ndef gradientTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n    {p f : E → ℝ} {s : ℝ}, normLaw p → smoothRelative p f Set.univ s →\n    BddBelow (Set.range f) → ∀ x,\n      (supportValue p (fderiv ℝ f x))^2 ≤ 2 * s * (f x - sInf (Set.range f))\n\ndef concaveTarget : Prop :=\n  let f := fun x : ℝ => -(x^2)\n  smoothRelative (fun x => |x|) f Set.univ 2 ∧ ¬ ConvexOn ℝ Set.univ f",
+  "correspondence": "The two estimates retain their full constants. The negative square witnesses the remark. No convexity is required."
+}

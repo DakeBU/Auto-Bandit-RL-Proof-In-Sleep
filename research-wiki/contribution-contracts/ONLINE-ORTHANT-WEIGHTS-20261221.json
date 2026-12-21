@@ -1,0 +1,185 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-ORTHANT-WEIGHTS-20261221",
+  "route": "online-learning/chapter-7/orthant-weights",
+  "frontier_cell": "online-orthant-weights",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Positive supporting weights for the outer norm hypothesis of Theorem 7.21, printed p. 116 / PDF p. 128",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=128"
+  },
+  "target": "Construct nonnegative supporting weights for the squared outer norm, with equality at the chosen vector.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineOrthantWeights.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineLearning.GroupNorm.orthant_scale",
+    "BanditRL.OnlineLearning.GroupNorm.orthant_add",
+    "BanditRL.OnlineLearning.GroupNorm.orthant_square",
+    "BanditRL.OnlineLearning.GroupNorm.sublinear_touch",
+    "BanditRL.OnlineLearning.GroupNorm.orthant_weights"
+  ],
+  "source_assumptions": [
+    "An absolutely symmetric real norm on finitely many coordinates. Its square after square roots is subadditive on the nonnegative orthant.",
+    "Allow zero entries, the zero vector and the empty index set."
+  ],
+  "representation": [
+    "Outside the original orthant the extension uses coordinatewise positive parts through real square root.",
+    "Weights are represented by a linear functional nonnegative on the closed orthant."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Use coordinate monotonicity with the real square root and a dominated extension from the span of the squared reference point."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineLearning.GroupNorm.coordinate_mono",
+      "LinearPMap.mkSpanSingleton",
+      "exists_extension_of_le_sublinear",
+      "Real.sqrt_sq_eq_abs"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineLearning.GroupNorm.orthant_scale",
+      "BanditRL.OnlineLearning.GroupNorm.orthant_add",
+      "BanditRL.OnlineLearning.GroupNorm.orthant_square",
+      "BanditRL.OnlineLearning.GroupNorm.sublinear_touch",
+      "BanditRL.OnlineLearning.GroupNorm.orthant_weights",
+      "BanditRL.OnlineLearning.GroupNorm.squareOrthant",
+      "BanditRL.OnlineLearning.GroupNorm.orthantTriangle"
+    ],
+    "known_consumers": [
+      "BanditRL.OnlineLearning.GroupNorm.orthant_weights",
+      "Tests.OnlineOrthantWeightsCanary.zero_contact",
+      "Tests.OnlineOrthantWeightsCanary.empty_columns"
+    ],
+    "planned_consumers": [
+      "Transfer the upper estimates for individual columns through the positive functional."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Use only subadditivity in addition to the outer norm assumptions. Preserve all zero coordinates."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-orthant-weights",
+    "blind_decoder": "Independent neutral_b recovered global domination on squares and contact at the chosen vector without normalization. Packet SHA256 values 5d42182b67543c83d07a3cb1328b7f88f4970f61ad0976ddc769adfaa15c2ad9",
+    "source_reviewer": "Independent source_review confirmed the closed orthant and accepted the supporting functional as an auxiliary result.",
+    "remaining_semantic_delta": "Outside the original orthant the extension uses coordinatewise positive parts through real square root. Weights are represented by a linear functional nonnegative on the closed orthant."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "No smoothness of the auxiliary orthant function is available at the boundary.",
+    "focus_targets": [
+      "BanditRL.OnlineLearning.GroupNorm.orthant_scale",
+      "BanditRL.OnlineLearning.GroupNorm.orthant_add",
+      "BanditRL.OnlineLearning.GroupNorm.orthant_square",
+      "BanditRL.OnlineLearning.GroupNorm.sublinear_touch",
+      "BanditRL.OnlineLearning.GroupNorm.orthant_weights"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Support the outer square with nonnegative weights",
+    "banditrlwiki": "no-change-with-reason: finite Bandit model unaffected.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "A derived construction for the outer norm condition of Theorem 7.21. The group smoothness conclusion needs additional hypotheses.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineOrthantWeights",
+      "python -B -m unittest tools.test_book_registry",
+      "Negative inputs, zero contact and empty coordinates."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineOrthantWeights.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-orthant-weights:5d42182b67543c83d07a3cb1328b7f88f4970f61ad0976ddc769adfaa15c2ad9"
+      ],
+      "expected_information_gain": "Construct nonnegative supporting weights for the squared outer norm, with equality at the chosen vector.",
+      "shared_verified_context_digest": "5d42182b67543c83d07a3cb1328b7f88f4970f61ad0976ddc769adfaa15c2ad9"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Use coordinate monotonicity to extend subadditivity.",
+      "selection_reason": "Use only subadditivity in addition to the outer norm assumptions. Preserve all zero coordinates."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 5,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Theorem 7.21",
+        "Nonnegative orthant hypothesis"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineLearning.GroupNorm.orthant_scale",
+        "BanditRL.OnlineLearning.GroupNorm.orthant_add",
+        "BanditRL.OnlineLearning.GroupNorm.orthant_square",
+        "BanditRL.OnlineLearning.GroupNorm.sublinear_touch",
+        "BanditRL.OnlineLearning.GroupNorm.orthant_weights"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}
