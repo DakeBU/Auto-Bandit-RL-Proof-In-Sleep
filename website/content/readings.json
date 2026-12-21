@@ -58510,6 +58510,666 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=108"
         }
       ]
+    },
+    {
+      "slug": "rl-q-scale",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section A.6.2, Q rate in Lemma A.20",
+        "pages": "printed p. 198 / PDF p. 210",
+        "pdf_page": 210,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=210"
+      },
+      "notation": [
+        {
+          "term": "K",
+          "meaning": "Proposed positive multiplier."
+        },
+        {
+          "term": "W",
+          "meaning": "Positive weight budget."
+        },
+        {
+          "term": "p",
+          "meaning": "Failure probability."
+        },
+        {
+          "term": "b",
+          "meaning": "Resulting threshold for one observation."
+        }
+      ],
+      "algorithm": {
+        "title": "Make both logarithms small",
+        "kind": "Q rate at small budgets",
+        "steps": [
+          {
+            "title": "Choose the budget",
+            "detail": "For any positive K choose a positive W.",
+            "math": "W=1/(16K^2)",
+            "fallback": "Larger multipliers give smaller budgets."
+          },
+          {
+            "title": "Set the failure probability",
+            "detail": "Match the arguments of the two logarithms.",
+            "math": "p=1/(1+W)",
+            "fallback": "This lies strictly between zero and one."
+          },
+          {
+            "title": "Bound the threshold",
+            "detail": "Apply the logarithm tangent at one.",
+            "math": "b\\le K\\sqrt{2W}<1/2",
+            "fallback": "The leading multiplier cancels."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.UniformLoss.shrinking_radius",
+        "BanditRLProof.RL.UniformLoss.scale_q"
+      ],
+      "source_theorems": [
+        {
+          "label": "Shrink the proposed rate",
+          "pages": "printed 198 / PDF 210",
+          "pdf_page": 210,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=210",
+          "math": "\\begin{gathered}L=\\log(1+W)+\\log(1/p)\\\\\\forall K>0\\ \\exists W,p\\\\K\\sqrt L<1/2\\end{gathered}",
+          "fallback": "Every positive multiplier admits parameters making the threshold smaller than one half.",
+          "plain": "Every positive multiplier admits parameters making the threshold smaller than one half.",
+          "relationship": "Choose the two logarithms equal and bound each by W.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The feature vanishes at both states. The single action receives the binary state as reward. The successor is fixed. The dimension, horizon, sample size and number of feature maps are all one.",
+            "assumptions": "Positive multiplier K.",
+            "parameters": "Positive W and failure budget p in the open unit interval.",
+            "guarantee": "Every positive multiplier admits parameters making the threshold smaller than one half.",
+            "evaluation": "For each positive multiplier find admissible parameters making the simultaneous success event empty."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Proof step",
+            "boundary": "The parameters may depend on K."
+          }
+        },
+        {
+          "label": "No uniform Q multiplier on the full range",
+          "pages": "printed 198 / PDF 210",
+          "pdf_page": 210,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=210",
+          "math": "\\begin{gathered}\\forall K>0\\ \\exists W,p\\\\ b<1/2,\\quad\\Pr(E_b)=0\\end{gathered}",
+          "fallback": "The probability of simultaneous success is zero for some admissible parameters at every candidate multiplier.",
+          "plain": "The probability of simultaneous success is zero for some admissible parameters at every candidate multiplier.",
+          "relationship": "Use the zero-weight pair and the two-point reward law.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The feature vanishes at both states. The single action receives the binary state as reward. The successor is fixed. The dimension, horizon, sample size and number of feature maps are all one.",
+            "assumptions": "One zero feature, unit dimension, one action and a fair binary reward.",
+            "parameters": "H and m equal one. Any positive multiplier K.",
+            "guarantee": "The probability of simultaneous success is zero for some admissible parameters at every candidate multiplier.",
+            "evaluation": "For each positive multiplier find admissible parameters making the simultaneous success event empty."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Q multiplier",
+            "boundary": "The test uses a single feature and a single observation."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Try a multiplier of ten",
+        "intro": "Use the construction with K equal to ten.",
+        "steps": [
+          {
+            "title": "Choose W",
+            "detail": "The feature remains zero.",
+            "math": "W=1/1600",
+            "fallback": "All predictions vanish."
+          },
+          {
+            "title": "Choose p",
+            "detail": "The success requirement is positive.",
+            "math": "1-p=1/1601",
+            "fallback": "Even a small success probability matters here."
+          },
+          {
+            "title": "Compare with the error",
+            "detail": "The squared threshold is at most one eighth.",
+            "math": "b^2\\le1/8<1/4",
+            "fallback": "Each possible observation has squared error one quarter."
+          }
+        ],
+        "takeaway": "The extra multiplier can be arbitrarily large if the parameters are chosen afterwards.",
+        "boundary": "The data distribution and the zero feature are fixed. The budget and failure probability depend on K."
+      },
+      "proof_bridge": {
+        "title": "Test the zero weights",
+        "summary": "The class is nonempty. Both zero weights are admissible for every positive budget.",
+        "steps": [
+          {
+            "title": "Compute the mean",
+            "detail": "The signed residual at zero is minus the reward.",
+            "math": "P\\ell=-1/2",
+            "fallback": "Use the two-point law of the earlier example."
+          },
+          {
+            "title": "Compute the empirical error",
+            "detail": "A single observation gives zero or minus one.",
+            "math": "|P_1\\ell-P\\ell|=1/2",
+            "fallback": "This holds for both outcomes."
+          },
+          {
+            "title": "Exclude simultaneous success",
+            "detail": "At least one admissible pair exceeds the threshold on every draw.",
+            "math": "\\Pr(E_b)=0<1-p",
+            "fallback": "A singleton feature family already suffices."
+          }
+        ],
+        "boundary": "This tests the finite-sample order statement with one uniform multiplier for the full parameter range. It leaves open constants that depend on additional restrictions."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Signed residual and the stage model",
+          "pages": "printed p. 197 / PDF p. 209",
+          "pdf_page": 209,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=209"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Union over features",
+          "pages": "printed p. 199 / PDF p. 211",
+          "pdf_page": 211,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=211"
+        }
+      ]
+    },
+    {
+      "slug": "rl-v-scale",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section A.6.2, V rate in Lemma A.20 for a rule using the common score",
+        "pages": "printed p. 198 / PDF p. 210",
+        "pdf_page": 210,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=210"
+      },
+      "notation": [
+        {
+          "term": "m",
+          "meaning": "Positive sample size."
+        },
+        {
+          "term": "K",
+          "meaning": "Any positive multiplier fixed before m grows."
+        },
+        {
+          "term": "rₘ",
+          "meaning": "V rate at these parameters."
+        },
+        {
+          "term": "Eᵦ",
+          "meaning": "Event that all weight pairs have deviation at most b."
+        }
+      ],
+      "algorithm": {
+        "title": "Substitute the parameters",
+        "kind": "V rate with score ties",
+        "steps": [
+          {
+            "title": "Keep the log terms",
+            "detail": "Write L for the numerator before dividing by m.",
+            "math": "\\begin{gathered}L=\\log(1+2m)\\\\{}+\\log(2em)+\\log 2\\end{gathered}",
+            "fallback": "The feature family has one element."
+          },
+          {
+            "title": "Include the prefactor",
+            "detail": "The action count and H are both two.",
+            "math": "r_m=4\\sqrt{L/m}",
+            "fallback": "The only varying quantity is m."
+          },
+          {
+            "title": "Compare with one",
+            "detail": "Choose m large enough after fixing K.",
+            "math": "Kr_m<1",
+            "fallback": "This holds eventually for all larger m."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.UniformLoss.union_scale_limit",
+        "BanditRLProof.RL.UniformLoss.scale_v"
+      ],
+      "source_theorems": [
+        {
+          "label": "The singleton V rate vanishes",
+          "pages": "printed 198 / PDF 210",
+          "pdf_page": 210,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=210",
+          "math": "\\lim_{m\\to\\infty}r_m=0",
+          "fallback": "The specialized V rate tends to zero.",
+          "plain": "The specialized V rate tends to zero.",
+          "relationship": "Use logarithmic growth of the numerator and continuity of the square root.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use one feature map, one coordinate, two actions, unit weight budget, H equal to two and failure probability one half. A preselected measurable rule can read the score shared by the two actions.",
+            "assumptions": "Two actions, H two, dimension and budget one, failure probability one half.",
+            "parameters": "Natural sample size m.",
+            "guarantee": "The specialized V rate tends to zero.",
+            "evaluation": "Compare every uniform multiple of the proposed V rate with the unit deviation on samples visiting distinct states."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Proof step",
+            "boundary": "The limit is along natural sample sizes."
+          }
+        },
+        {
+          "label": "Failure for every uniform V multiplier",
+          "pages": "printed 198 / PDF 210",
+          "pdf_page": 210,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=210",
+          "math": "\\begin{gathered}m\\ge m_0(K),\\quad n=4m^2\\\\ Kr_m<1,\\quad\\Pr(E_{Kr_m})\\le1/4\\end{gathered}",
+          "fallback": "Every fixed positive multiplier fails on some finite instance at each sufficiently large sample size.",
+          "plain": "Every fixed positive multiplier fails on some finite instance at each sufficiently large sample size.",
+          "relationship": "Apply the shared threshold lemma after the scaled rate falls below one.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use one feature map, one coordinate, two actions, unit weight budget, H equal to two and failure probability one half. A preselected measurable rule can read the score shared by the two actions.",
+            "assumptions": "Repeated-state transitions with fair actions and a preselected measurable choice based on the tied score.",
+            "parameters": "Positive K, sufficiently large m and n equal to four times m squared.",
+            "guarantee": "Every fixed positive multiplier fails on some finite instance at each sufficiently large sample size.",
+            "evaluation": "Compare every uniform multiple of the proposed V rate with the unit deviation on samples visiting distinct states."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "V multiplier",
+            "boundary": "The rule reads a tied score and is fixed before sampling."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Hold the multiplier fixed",
+        "intro": "Consider a candidate multiplier of one thousand.",
+        "steps": [
+          {
+            "title": "Choose the tolerance",
+            "detail": "Use the limit of the unscaled rate.",
+            "math": "r_m<1/1000",
+            "fallback": "Such sample sizes exist."
+          },
+          {
+            "title": "Increase the number of states",
+            "detail": "Use the repeated-state example with a fair action.",
+            "math": "n=4m^2",
+            "fallback": "The chance of a repeated state is at most one quarter."
+          },
+          {
+            "title": "Check the threshold",
+            "detail": "Every sample with distinct states has a violating weight pair.",
+            "math": "1000r_m<1",
+            "fallback": "The fitted pair has deviation one."
+          }
+        ],
+        "takeaway": "No fixed multiplier suffices for this family.",
+        "boundary": "The instance, including the rule, can depend on the sample size. The selected weight can depend on the realized sample."
+      },
+      "proof_bridge": {
+        "title": "Bound the numerator by two logarithms and a constant",
+        "summary": "For m at least one, replace 1+2m by 3m. The remaining logarithm of a product splits exactly.",
+        "steps": [
+          {
+            "title": "Combine terms",
+            "detail": "Collect the terms independent of m into c.",
+            "math": "L\\le c+2\\log m",
+            "fallback": "Here c equals log three plus one plus twice log two."
+          },
+          {
+            "title": "Divide by m",
+            "detail": "Both c/m and log m divided by m tend to zero.",
+            "math": "\\lim_{m\\to\\infty}r_m=0",
+            "fallback": "Use continuity of the square root."
+          },
+          {
+            "title": "Apply the threshold result",
+            "detail": "Use the fixed selector for the chosen instance.",
+            "math": "\\Pr(E_{Kr_m})\\le1/4",
+            "fallback": "The requested success probability is one half."
+          }
+        ],
+        "boundary": "The conclusion excludes a constant uniform across all such finite stage-local examples. The assertion of failure for one fixed instance at all sample sizes would be stronger."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The fixed tie convention",
+          "pages": "printed p. 96 / PDF p. 108",
+          "pdf_page": 108,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=108"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Weighted loss",
+          "pages": "printed p. 197 / PDF p. 209",
+          "pdf_page": 209,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=209"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Singleton feature union",
+          "pages": "printed p. 199 / PDF p. 211",
+          "pdf_page": 211,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=211"
+        }
+      ]
+    },
+    {
+      "slug": "rl-simultaneous-event",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section A.6.2, the finite union step in the proof of Lemma A.20",
+        "pages": "printed p. 199 / PDF p. 211",
+        "pdf_page": 211,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=211"
+      },
+      "notation": [
+        {
+          "term": "I",
+          "meaning": "Finite nonempty set of indices."
+        },
+        {
+          "term": "p",
+          "meaning": "Total failure budget."
+        },
+        {
+          "term": "Eᵢ",
+          "meaning": "Measurable event carrying guarantee i."
+        },
+        {
+          "term": "Gᵢ",
+          "meaning": "The property guaranteed on this event."
+        }
+      ],
+      "algorithm": {
+        "title": "Divide the budget, then intersect",
+        "kind": "Simultaneous events",
+        "steps": [
+          {
+            "title": "Set one failure level",
+            "detail": "Each index gets the same share.",
+            "math": "q=p/|I|",
+            "fallback": "Nonemptiness gives a positive denominator."
+          },
+          {
+            "title": "Select the witnesses",
+            "detail": "Use the per-index guarantee at the assigned level.",
+            "math": "\\Pr(E_i)\\ge1-q",
+            "fallback": "Every event is measurable."
+          },
+          {
+            "title": "Require every witness",
+            "detail": "An intersection keeps every guarantee.",
+            "math": "E=\\bigcap_i E_i",
+            "fallback": "The finite intersection is measurable."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.UniformLoss.simultaneous"
+      ],
+      "source_theorems": [
+        {
+          "label": "A common success event",
+          "pages": "printed 199 / PDF 211",
+          "pdf_page": 211,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=211",
+          "math": "\\begin{gathered}\\Pr(E)\\ge1-p\\\\\\omega\\in E\\Rightarrow\\forall i,\\ G_i(\\omega)\\end{gathered}",
+          "fallback": "One measurable event of probability at least 1−p carries every indexed guarantee.",
+          "plain": "One measurable event of probability at least 1−p carries every indexed guarantee.",
+          "relationship": "Sum the complement bounds of the measurable witnesses.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take a finite nonempty index set I and a probability space. Each index has a measurable event on which its guarantee holds.",
+            "assumptions": "Nonempty finite index family with measurable witnesses at failure level p divided by its size.",
+            "parameters": "Any probability law and p strictly between zero and one.",
+            "guarantee": "One measurable event of probability at least 1−p carries every indexed guarantee.",
+            "evaluation": "Construct a measurable event of probability at least 1−p on which every guarantee holds."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Finite union",
+            "boundary": "This extracts the probability step of the proof on p. 199."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two events on the same observations",
+        "intro": "Take two indices and total failure budget one half.",
+        "steps": [
+          {
+            "title": "Divide equally",
+            "detail": "Each event may miss a quarter of the probability mass.",
+            "math": "q=1/4",
+            "fallback": "Each has probability at least three quarters."
+          },
+          {
+            "title": "Cover all failures",
+            "detail": "The two exceptional events may overlap.",
+            "math": "\\Pr(E_1^c\\cup E_2^c)\\le1/2",
+            "fallback": "No independence is needed."
+          },
+          {
+            "title": "Take the complement",
+            "detail": "Both properties hold together on a set of mass at least one half.",
+            "math": "\\Pr(E_1\\cap E_2)\\ge1/2",
+            "fallback": "The lower bound can be attained."
+          }
+        ],
+        "takeaway": "Multiplying the success probabilities would require information about dependence. Adding failure probabilities works generally.",
+        "boundary": "The proof covers finite nonempty families, including a single index."
+      },
+      "proof_bridge": {
+        "title": "Use the complement form of the library intersection result",
+        "summary": "The finite intersection result takes a bound on the probability of each complement.",
+        "steps": [
+          {
+            "title": "Convert the probability bound",
+            "detail": "A measurable witness has a measurable complement.",
+            "math": "\\Pr(E_i^c)\\le q",
+            "fallback": "The law has total mass one."
+          },
+          {
+            "title": "Apply the union bound",
+            "detail": "The sum of the allocated shares is the total budget.",
+            "math": "|I|q=p",
+            "fallback": "This controls the complement of the joint event."
+          },
+          {
+            "title": "Read each guarantee",
+            "detail": "Every point of the joint event belongs to every witness.",
+            "math": "\\omega\\in E\\Rightarrow\\forall i,\\ G_i(\\omega)",
+            "fallback": "The predicates themselves need no measurability assumption."
+          }
+        ],
+        "boundary": "A measurable witness for each index suffices even if the predicate is expressed through a supremum over an uncountable parameter space."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Feature union statement",
+          "pages": "printed p. 198 / PDF p. 210",
+          "pdf_page": 210,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=210"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Finite class deviation bound",
+          "pages": "printed p. 197 / PDF p. 209",
+          "pdf_page": 209,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=209"
+        }
+      ]
+    },
+    {
+      "slug": "rl-feature-union",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section A.6.2, a finite feature union with the repaired Q radius in Lemma A.20",
+        "pages": "printed p. 198 / PDF p. 210",
+        "pdf_page": 210,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=210"
+      },
+      "notation": [
+        {
+          "term": "M",
+          "meaning": "Number of feature indices."
+        },
+        {
+          "term": "Cᵢ",
+          "meaning": "Admissible weights for feature map i."
+        },
+        {
+          "term": "Δᵢᵤᵥ",
+          "meaning": "Absolute empirical error of one residual."
+        },
+        {
+          "term": "p",
+          "meaning": "Total failure probability."
+        }
+      ],
+      "algorithm": {
+        "title": "Apply the Q bound once per map",
+        "kind": "Finite feature union",
+        "steps": [
+          {
+            "title": "Split the budget",
+            "detail": "Allocate the same amount to each index.",
+            "math": "q=p/M",
+            "fallback": "This is in the open unit interval."
+          },
+          {
+            "title": "Control a single map",
+            "detail": "Use the corrected radius for the two weights at that map.",
+            "math": "\\sup_{u,v\\in C_i}\\Delta_{iuv}\\le R(q)",
+            "fallback": "The per-map loss must be measurable."
+          },
+          {
+            "title": "Intersect the events",
+            "detail": "The simultaneous event spends at most p failure probability.",
+            "math": "\\sup_i\\sup_{u,v\\in C_i}\\Delta_{iuv}\\le R(q)",
+            "fallback": "The event is chosen before the index is selected from the data."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.UniformLoss.feature_union"
+      ],
+      "source_theorems": [
+        {
+          "label": "A simultaneous bound across features",
+          "pages": "printed 198 / PDF 210",
+          "pdf_page": 210,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=210",
+          "math": "\\begin{gathered}L=2d\\log(1+4Wm)\\\\{}+\\log(2M/p)\\\\\\sup_i\\sup_{u,v\\in C_i}\\Delta_{iuv}\\\\\\le3H\\sqrt{2L/m}+2/m\\end{gathered}",
+          "fallback": "On one measurable event of probability at least 1−p all feature indices and both of their admissible weights satisfy the corrected bound.",
+          "plain": "On one measurable event of probability at least 1−p all feature indices and both of their admissible weights satisfy the corrected bound.",
+          "relationship": "Combine the repaired per-map estimate with the finite intersection of its witnesses.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix one stage. Each index gives an admissible feature map into the same dimension. The current and next weights use the same map and obey its score cap. The sample consists of independent transitions from one law.",
+            "assumptions": "Unit feature bounds, rewards in the unit interval, nonempty actions and measurable residuals for every admissible pair.",
+            "parameters": "Positive sample size, nonempty finite family, H at least one, W nonnegative and p strictly between zero and one.",
+            "guarantee": "On one measurable event of probability at least 1−p all feature indices and both of their admissible weights satisfy the corrected bound.",
+            "evaluation": "Find one measurable event on which the supremum over indices and both weights is at most the repaired radius with a per-map failure probability."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Q union repair",
+            "boundary": "Both weights belong to the same feature class. The dimension and norm budget may be zero."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two candidate maps",
+        "intro": "Take p equal to one half and two feature indices.",
+        "steps": [
+          {
+            "title": "Allocate the same share",
+            "detail": "Each map receives one quarter.",
+            "math": "q=(1/2)/2=1/4",
+            "fallback": "The sample may be reused."
+          },
+          {
+            "title": "Compute the log cost",
+            "detail": "The two-sided term is the log of eight.",
+            "math": "\\log(2/q)=\\log 8",
+            "fallback": "The single-map term was the log of four."
+          },
+          {
+            "title": "Compare the difference",
+            "detail": "The extra term is the log of the index count.",
+            "math": "\\log8-\\log4=\\log2",
+            "fallback": "The approximation term stays 2/m."
+          }
+        ],
+        "takeaway": "Selecting a feature after seeing the sample is allowed because the bound holds simultaneously.",
+        "boundary": "Duplicated maps can be indexed separately. Counting duplicates may enlarge the bound."
+      },
+      "proof_bridge": {
+        "title": "Retain the corrected constants",
+        "summary": "At a fixed map the finite net already accounts for all current and next weights. Only the number of maps enters the outer union.",
+        "steps": [
+          {
+            "title": "Count the new indices",
+            "detail": "The per-map logarithm splits into two terms.",
+            "math": "\\log(2/q)=\\log(2/p)+\\log M",
+            "fallback": "Use q equal to p divided by M."
+          },
+          {
+            "title": "Set the log allowance",
+            "detail": "Add the ordered-pair entropy.",
+            "math": "\\begin{gathered}L=2d\\log(1+4Wm)\\\\{}+\\log(2M/p)\\end{gathered}",
+            "fallback": "Each map uses the same dimension and norm budget."
+          },
+          {
+            "title": "Read the final radius",
+            "detail": "Retain the signed envelope and both mean errors.",
+            "math": "R(q)=3H\\sqrt{2L/m}+2/m",
+            "fallback": "The same event carries all three suprema."
+          }
+        ],
+        "boundary": "The result uses the corrected fixed-stage Q estimate with explicit constants. It requires measurable residuals and a nonempty action set. When the maximum is attained it equals the book score."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Per-map allocation in the proof",
+          "pages": "printed p. 199 / PDF p. 211",
+          "pdf_page": 211,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=211"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Definitions of the legal weights and loss",
+          "pages": "printed p. 197 / PDF p. 209",
+          "pdf_page": 209,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=209"
+        }
+      ]
     }
   ]
 }

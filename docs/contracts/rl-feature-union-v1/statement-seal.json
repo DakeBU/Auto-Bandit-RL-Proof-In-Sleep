@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section A.6.2, a finite feature union with the repaired Q radius in Lemma A.20, printed p. 198 / PDF p. 210",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=210"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Fix one stage. Each index gives an admissible feature map into the same dimension. The current and next weights use the same map and obey its score cap. The sample consists of independent transitions from one law.",
+    "Unit feature bounds, rewards in the unit interval, nonempty actions and measurable residuals for every admissible pair."
+  ],
+  "representation": [
+    "The result uses the corrected fixed-stage Q estimate with explicit constants. It requires measurable residuals and a nonempty action set. When the maximum is attained it equals the book score.",
+    "Choose a nonempty finite indexed family. The current and next weights use one common map. Allow a supremum for nonempty actions. Admissible residuals are measurable."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.UniformLoss.feature_union": {
+      "header": "theorem feature_union :\n  ∀ {S A I : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A]\n    [Fintype I] [Nonempty I] {d : ℕ}\n    (φ : I → S → A → EuclideanSpace ℝ (Fin d)) (r : S → A → ℝ)\n    (ν : Measure (S × A × S)) [IsProbabilityMeasure ν] (W H p : ℝ) (m : ℕ),\n    0 ≤ W → 1 ≤ H → 0 < p → p < 1 → 0 < m →\n    (∀ i s a, ‖φ i s a‖ ≤ 1) → (∀ s a, r s a ∈ Icc 0 1) →\n    let C := fun i => weights (φ i) W H\n    (∀ i, ∀ u ∈ C i, ∀ v ∈ C i, Measurable (qLoss (φ i) r u v)) →\n    let μ := Measure.pi (fun _ : Fin m => ν)\n    ∃ E : Set (Fin m → S × A × S), MeasurableSet E ∧ ENNReal.ofReal (1-p) ≤ μ E ∧\n      ∀ D ∈ E, (⨆ i, ⨆ u : ↥(C i), ⨆ v : ↥(C i),\n        deviation ν (qLoss (φ i) r u.val v.val) D) ≤\n        qRadius d m W H (p / Fintype.card I)",
+      "sha256": "78353b8c32f6abe5263f92d64716ec845116f1f95c9e6815a13be211d301a607"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/FeatureUnion.lean": "6c5b6105fcabcff56f7e66149999f812bead9a682b0e3af704d89a04e8546076"
+  },
+  "blind_packet_sha256": "f7841502b88db0a1a753ade0445a12d1f269df74c2e63139a92a24c097294244",
+  "packet_digests": [
+    "f7841502b88db0a1a753ade0445a12d1f269df74c2e63139a92a24c097294244"
+  ],
+  "reviewed_statement": "def featureUnionTarget : Prop :=\n  ∀ {S A I : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A]\n    [Fintype I] [Nonempty I] {d : ℕ}\n    (φ : I → S → A → EuclideanSpace ℝ (Fin d)) (r : S → A → ℝ)\n    (ν : Measure (S × A × S)) [IsProbabilityMeasure ν] (W H p : ℝ) (m : ℕ),\n    0 ≤ W → 1 ≤ H → 0 < p → p < 1 → 0 < m →\n    (∀ i s a, ‖φ i s a‖ ≤ 1) → (∀ s a, r s a ∈ Icc 0 1) →\n    let C := fun i => weights (φ i) W H\n    (∀ i, ∀ u ∈ C i, ∀ v ∈ C i, Measurable (qLoss (φ i) r u v)) →\n    let μ := Measure.pi (fun _ : Fin m => ν)\n    ∃ E : Set (Fin m → S × A × S), MeasurableSet E ∧ ENNReal.ofReal (1-p) ≤ μ E ∧\n      ∀ D ∈ E, (⨆ i, ⨆ u : ↥(C i), ⨆ v : ↥(C i),\n        deviation ν (qLoss (φ i) r u.val v.val) D) ≤\n        qRadius d m W H (p / Fintype.card I)",
+  "correspondence": "Derived finite feature union estimate for Q using the corrected single-feature inequality."
+}

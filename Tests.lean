@@ -412,3 +412,7 @@ import Tests.TieSelection
 import Tests.StateCollision
 import Tests.TieOverfit
 import Tests.VFailure
+import Tests.QScale
+import Tests.VScale
+import Tests.SimultaneousEvent
+import Tests.FeatureUnion

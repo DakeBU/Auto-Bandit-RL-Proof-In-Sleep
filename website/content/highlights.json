@@ -31093,6 +31093,118 @@
         "BanditRLProof.RL.UniformLoss.v_small",
         "BanditRLProof.RL.UniformLoss.tie_threshold"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.UniformLoss.shrinking_radius",
+      "title": "Shrink the proposed rate",
+      "chapter": "rl-q-scale",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Every positive multiplier admits parameters making the threshold smaller than one half.",
+      "math": "\\begin{gathered}L=\\log(1+W)+\\log(1/p)\\\\\\forall K>0\\ \\exists W,p\\\\K\\sqrt L<1/2\\end{gathered}",
+      "intuition": "Choose the two logarithms equal and bound each by W.",
+      "why": "One zero feature and a fair reward give an absolute error of one half with one observation. For every proposed multiplier there are parameters making the rate smaller than this error.",
+      "position": "Shrink the proposed rate",
+      "proof_idea": "Choose the two logarithms equal and bound each by W.",
+      "lean_notes": "The parameters may depend on K.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.UniformLoss.scale_q",
+      "title": "No uniform Q multiplier on the full range",
+      "chapter": "rl-q-scale",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The probability of simultaneous success is zero for some admissible parameters at every candidate multiplier.",
+      "math": "\\begin{gathered}\\forall K>0\\ \\exists W,p\\\\ b<1/2,\\quad\\Pr(E_b)=0\\end{gathered}",
+      "intuition": "Use the zero-weight pair and the two-point reward law.",
+      "why": "One zero feature and a fair reward give an absolute error of one half with one observation. For every proposed multiplier there are parameters making the rate smaller than this error.",
+      "position": "No uniform Q multiplier on the full range",
+      "proof_idea": "Use the zero-weight pair and the two-point reward law.",
+      "lean_notes": "The test uses a single feature and a single observation.",
+      "dependencies": [
+        "BanditRLProof.RL.UniformLoss.shrinking_radius",
+        "BanditRLProof.RL.UniformLoss.q_failure",
+        "BanditRLProof.RL.UniformLoss.weights",
+        "BanditRLProof.RL.UniformLoss.deviation"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.UniformLoss.union_scale_limit",
+      "title": "The singleton V rate vanishes",
+      "chapter": "rl-v-scale",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The specialized V rate tends to zero.",
+      "math": "\\lim_{m\\to\\infty}r_m=0",
+      "intuition": "Use logarithmic growth of the numerator and continuity of the square root.",
+      "why": "In the tied-score example the proposed V rate tends to zero. For every fixed multiplier and every sufficiently large sample size there is a finite instance with simultaneous success probability at most one quarter.",
+      "position": "The singleton V rate vanishes",
+      "proof_idea": "Use logarithmic growth of the numerator and continuity of the square root.",
+      "lean_notes": "The limit is along natural sample sizes.",
+      "dependencies": [
+        "BanditRLProof.RL.UniformLoss.unionVScale"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.UniformLoss.scale_v",
+      "title": "Failure for every uniform V multiplier",
+      "chapter": "rl-v-scale",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Every fixed positive multiplier fails on some finite instance at each sufficiently large sample size.",
+      "math": "\\begin{gathered}m\\ge m_0(K),\\quad n=4m^2\\\\ Kr_m<1,\\quad\\Pr(E_{Kr_m})\\le1/4\\end{gathered}",
+      "intuition": "Apply the shared threshold lemma after the scaled rate falls below one.",
+      "why": "In the tied-score example the proposed V rate tends to zero. For every fixed multiplier and every sufficiently large sample size there is a finite instance with simultaneous success probability at most one quarter.",
+      "position": "Failure for every uniform V multiplier",
+      "proof_idea": "Apply the shared threshold lemma after the scaled rate falls below one.",
+      "lean_notes": "The rule reads a tied score and is fixed before sampling.",
+      "dependencies": [
+        "BanditRLProof.RL.UniformLoss.union_scale_limit",
+        "BanditRLProof.RL.UniformLoss.tie_threshold"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.UniformLoss.simultaneous",
+      "title": "A common success event",
+      "chapter": "rl-simultaneous-event",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "One measurable event of probability at least 1−p carries every indexed guarantee.",
+      "math": "\\begin{gathered}\\Pr(E)\\ge1-p\\\\\\omega\\in E\\Rightarrow\\forall i,\\ G_i(\\omega)\\end{gathered}",
+      "intuition": "Sum the complement bounds of the measurable witnesses.",
+      "why": "A high-probability event for each index gives a single event for all indices. Divide the failure budget by the size of the family. The events may depend on the same observations.",
+      "position": "A common success event",
+      "proof_idea": "Sum the complement bounds of the measurable witnesses.",
+      "lean_notes": "This extracts the probability step of the proof on p. 199.",
+      "dependencies": [
+        "BanditRLProof.RL.UniformNoise.finite_intersection"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.UniformLoss.feature_union",
+      "title": "A simultaneous bound across features",
+      "chapter": "rl-feature-union",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "On one measurable event of probability at least 1−p all feature indices and both of their admissible weights satisfy the corrected bound.",
+      "math": "\\begin{gathered}L=2d\\log(1+4Wm)\\\\{}+\\log(2M/p)\\\\\\sup_i\\sup_{u,v\\in C_i}\\Delta_{iuv}\\\\\\le3H\\sqrt{2L/m}+2/m\\end{gathered}",
+      "intuition": "Combine the repaired per-map estimate with the finite intersection of its witnesses.",
+      "why": "Use the repaired Q bound at each feature map. Requiring all maps to succeed on the same data changes the logarithm of the failure budget and leaves both approximation errors unchanged.",
+      "position": "A simultaneous bound across features",
+      "proof_idea": "Combine the repaired per-map estimate with the finite intersection of its witnesses.",
+      "lean_notes": "Both weights belong to the same feature class. The dimension and norm budget may be zero.",
+      "dependencies": [
+        "BanditRLProof.RL.UniformLoss.q_uniform",
+        "BanditRLProof.RL.UniformLoss.simultaneous",
+        "BanditRLProof.RL.UniformLoss.qRadius"
+      ]
     }
   ]
 }

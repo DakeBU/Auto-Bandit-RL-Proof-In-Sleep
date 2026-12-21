@@ -1025,3 +1025,7 @@ import BanditRLProof.RL.TieSelection
 import BanditRLProof.RL.StateCollision
 import BanditRLProof.RL.TieOverfit
 import BanditRLProof.RL.VFailure
+import BanditRLProof.RL.QScale
+import BanditRLProof.RL.VScale
+import BanditRLProof.RL.SimultaneousEvent
+import BanditRLProof.RL.FeatureUnion
