@@ -339,3 +339,5 @@ import Tests.LinUCBRegret
 import Tests.AdaptedDesign
 import Tests.PredictableCrossing
 import Tests.PredictableSelfNormalized
+import Tests.LinUCBRadius
+import Tests.LinUCBConfidence

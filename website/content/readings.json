@@ -44771,6 +44771,372 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=83"
         }
       ]
+    },
+    {
+      "slug": "rl-linucb-radius",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section 5.3.2, deterministic comparison in the proof of Proposition 5.7",
+        "pages": "printed p. 71 / PDF p. 83",
+        "pdf_page": 83,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=83"
+      },
+      "notation": [
+        {
+          "term": "A",
+          "meaning": "The design λI plus the sum of feature outer products over indices below n."
+        },
+        {
+          "term": "z",
+          "meaning": "Sum of the feature vectors multiplied by their noises over the same prefix."
+        },
+        {
+          "term": "b",
+          "meaning": "Twice the logarithm of the square-root determinant ratio divided by p."
+        },
+        {
+          "term": "βₙ",
+          "meaning": "The squared radius in the draft at time n. The regularization λ is s² divided by W²."
+        }
+      ],
+      "algorithm": {
+        "title": "Read the error through the design matrix",
+        "kind": "Ridge radius",
+        "steps": [
+          {
+            "title": "Set the regularizer",
+            "detail": "With positive scale s and coefficient bound W, this choice caps the regularization contribution by s.",
+            "math": "\\lambda=s^2/W^2",
+            "fallback": "The initial design is λ times the identity."
+          },
+          {
+            "title": "Bound the score",
+            "detail": "Measure the accumulated noise using the inverse design. At this stage the bound is a hypothesis.",
+            "math": "z^\\top A^{-1}z\\le s^2 b",
+            "fallback": "Here p is fixed strictly between zero and one."
+          },
+          {
+            "title": "Check membership",
+            "detail": "The squared error in the design metric is compared with the exact schedule in Equation (5.1).",
+            "math": "(\\widehat u-u)^\\top A(\\widehat u-u)\\le\\beta_n",
+            "fallback": "The difference order agrees with the printed set."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.LinUCB.radius_comparison",
+        "BanditRLProof.RL.LinUCB.local_coverage"
+      ],
+      "source_theorems": [
+        {
+          "label": "Compare the two radii",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "(s+s\\sqrt b)^2\\le\\beta_n",
+          "fallback": "The squared sum of the bias cap and noise bound fits the prescribed schedule.",
+          "plain": "The squared sum of the bias cap and noise bound fits the prescribed schedule.",
+          "relationship": "Apply the two-term square inequality and use nonnegativity of L and the log of the reciprocal failure parameter.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Work at one prefix of n observations with real features in positive dimension d. Write the reward as the inner product with the fixed coefficient u plus noise. Assume the length of u is at most W and each squared feature length is at most B².",
+            "assumptions": "Positive dimension d, positive s and W, and p strictly between zero and one.",
+            "parameters": "Any real B, natural prefix n and log factor b in the stated interval.",
+            "guarantee": "The squared sum of the bias cap and noise bound fits the prescribed schedule.",
+            "evaluation": "Starting from a bound on the noise score at this prefix, obtain both the intermediate design-norm estimate and membership in Equation (5.1)."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The quantity b must be nonnegative and at most L minus twice the log of p. The constants 2, 4 and 8 are preserved."
+          }
+        },
+        {
+          "label": "Transfer the score bound to the fitted parameter",
+          "pages": "printed 71 / PDF 83",
+          "pdf_page": 83,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=83",
+          "math": "\\|\\widehat u-u\\|_A^2\\le\\beta_n",
+          "fallback": "The ridge error satisfies the intermediate bound with the true coefficient length and the coefficient belongs to the scheduled confidence set.",
+          "plain": "The ridge error satisfies the intermediate bound with the true coefficient length and the coefficient belongs to the scheduled confidence set.",
+          "relationship": "Use the OFUL error decomposition, scalar regularization bound, determinant estimate and radius comparison.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Work at one prefix of n observations with real features in positive dimension d. Write the reward as the inner product with the fixed coefficient u plus noise. Assume the length of u is at most W and each squared feature length is at most B².",
+            "assumptions": "The linear reward identity, the coefficient and feature bounds and the assumed noise quadratic bound at this prefix.",
+            "parameters": "Positive d, s and W, real B, fixed p between zero and one and prefix n including zero.",
+            "guarantee": "The ridge error satisfies the intermediate bound with the true coefficient length and the coefficient belongs to the scheduled confidence set.",
+            "evaluation": "Starting from a bound on the noise score at this prefix, obtain both the intermediate design-norm estimate and membership in Equation (5.1)."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Proof step",
+            "boundary": "Only data with indices strictly below n are used. The final comparison is sufficient for membership. The reverse implication can fail."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Membership can survive a looser bound",
+        "intro": "Take one dimension with s, W and B all one, true coefficient zero, and p equal to 24/25. At the first three observations the feature and reward are both one.",
+        "steps": [
+          {
+            "title": "Fit the ridge estimate",
+            "detail": "The design is four and the response vector is three.",
+            "math": "A=4,\\qquad\\widehat u=3/4",
+            "fallback": "The squared design error is nine quarters."
+          },
+          {
+            "title": "Check the tighter estimate",
+            "detail": "The true coefficient is zero, so the bias term vanishes. The tighter squared threshold lies below the observed error.",
+            "math": "2\\log(25/12)<9/4",
+            "fallback": "This fixed path violates the intermediate estimate."
+          },
+          {
+            "title": "Check the printed radius",
+            "detail": "The larger scheduled set still contains the true coefficient.",
+            "math": "\\beta_3=2+4\\log4+8\\log(25/6)",
+            "fallback": "The Lean test verifies both strict slack and membership."
+          }
+        ],
+        "takeaway": "The intermediate estimate implies membership. The converse can fail because the determinant and constants were bounded from above.",
+        "boundary": "This path tests the logic of the final comparison on page 72. It makes no probability claim about observing three positive noises."
+      },
+      "proof_bridge": {
+        "title": "Combine a score bound with the ridge bias",
+        "summary": "The normal equation expresses the estimation error as the inverse design applied to the noise score minus the regularization term. Use the triangle inequality in the design norm.",
+        "steps": [
+          {
+            "title": "Keep the actual parameter length",
+            "detail": "The noise term has norm at most s times the square root of b. The design dominates λI, so the bias is bounded by the square root of λ times the length of u.",
+            "math": "\\|\\widehat u-u\\|_A\\le\\sqrt{\\lambda}\\|u\\|_2+s\\sqrt b",
+            "fallback": "Replacing the length by W makes the first term at most s."
+          },
+          {
+            "title": "Control the log ratio",
+            "detail": "Lemma 5.12 bounds the log determinant ratio by L. Dividing by the failure parameter contributes twice the log of its reciprocal.",
+            "math": "L=d\\log\\!\\left(1+\\frac{nB^2W^2}{ds^2}\\right)",
+            "fallback": "Thus b is at most L minus twice the log of p."
+          },
+          {
+            "title": "Square and compare",
+            "detail": "The squared sum of one and the square root of b is at most two plus twice b. The extra slack in the printed schedule preserves the inequality.",
+            "math": "\\beta_n=s^2(2+4L+8\\log(4/p))",
+            "fallback": "No minimum value of one is needed for this implication."
+          }
+        ],
+        "boundary": "The empty prefix is allowed. At s equal to one tenth, W and B equal to one and p equal to one half, the checked initial squared radius is below one even though the true coefficient is covered."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The confidence set and the squared radius",
+          "pages": "printed p. 68 / PDF p. 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The last comparison in the proof",
+          "pages": "printed p. 72 / PDF p. 84",
+          "pdf_page": 84,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=84"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The simultaneous self-normalized inequality",
+          "pages": "printed p. 191 / PDF p. 203",
+          "pdf_page": 203,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=203"
+        }
+      ]
+    },
+    {
+      "slug": "rl-linucb-confidence",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Proposition 5.7, simultaneous LinUCB confidence with predictable actions",
+        "pages": "printed p. 69 / PDF p. 81",
+        "pdf_page": 81,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=81"
+      },
+      "notation": [
+        {
+          "term": "Fᵢ",
+          "meaning": "Information available before noise i in zero-based indexing. It includes the selected action."
+        },
+        {
+          "term": "s",
+          "meaning": "Positive noise scale. Given the past, the conditional exponential moment at tilt v is at most exp(s²v²/2)."
+        },
+        {
+          "term": "Aₙ",
+          "meaning": "Design at the end of n observations, starting at λI with λ equal to s² divided by W²."
+        },
+        {
+          "term": "E",
+          "meaning": "The event that u belongs to the ridge confidence set at every natural prefix n."
+        }
+      ],
+      "algorithm": {
+        "title": "Respect the order of one observation",
+        "kind": "Simultaneous confidence",
+        "steps": [
+          {
+            "title": "Choose the action",
+            "detail": "The coordinates of the action are measurable at stage i. Any randomization used in the choice must be available before the noise.",
+            "math": "\\sigma(x_i)\\subseteq\\mathcal F_i",
+            "fallback": "Adaptation to the same stage as the noise would allow reading that noise."
+          },
+          {
+            "title": "Observe the reward",
+            "detail": "The noise is measurable at the next stage. The reward is measurable in the ambient sample space and follows the linear model almost surely.",
+            "math": "r_i=u^\\top x_i+e_i",
+            "fallback": "The model identity and the squared feature cap hold simultaneously for all i outside a null set."
+          },
+          {
+            "title": "Use only the observed prefix",
+            "detail": "Fit the estimate after n rewards and apply the squared radius from page 68 to that prefix.",
+            "math": "E=\\bigcap_{n\\ge0}\\{u\\in\\mathrm{BALL}_n\\}",
+            "fallback": "The event includes coverage before any data arrive."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.LinUCB.coverage_measurable",
+        "BanditRLProof.RL.LinUCB.all_coverage"
+      ],
+      "source_theorems": [
+        {
+          "label": "Check the intersection",
+          "pages": "printed 69 / PDF 81",
+          "pdf_page": 81,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=81",
+          "math": "E\\in\\mathcal F",
+          "fallback": "The set of paths covering the fixed parameter at all times is measurable in the ambient sample space.",
+          "plain": "The set of paths covering the fixed parameter at all times is measurable in the ambient sample space.",
+          "relationship": "Use coordinatewise measurability of the Gram matrix and estimator, then close under dot products and countable intersections.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a standard Borel probability space with a filtration, a positive dimension d and a fixed coefficient u with length at most W. At stage i the action is known before the new noise is revealed. The conditional exponential moment uses variance proxy s².",
+            "assumptions": "Measurable feature coordinates and rewards.",
+            "parameters": "A fixed parameter, scalar regularizer and deterministic squared-radius schedule.",
+            "guarantee": "The set of paths covering the fixed parameter at all times is measurable in the ambient sample space.",
+            "evaluation": "For fixed model parameters and a fixed process, prove that the intersection of all coverage events is measurable and has probability at least one minus p."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "Measurability works for an arbitrary deterministic real radius schedule. This step does not assign probability to the event."
+          }
+        },
+        {
+          "label": "Cover the true parameter at every prefix",
+          "pages": "printed 69 / PDF 81",
+          "pdf_page": 81,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=81",
+          "math": "\\Pr(\\forall n\\ge0,\\ u\\in\\mathrm{BALL}_n)\\ge1-p",
+          "fallback": "One measurable event of probability at least one minus p covers the true parameter for every prefix.",
+          "plain": "One measurable event of probability at least one minus p covers the true parameter for every prefix.",
+          "relationship": "Apply predictable self-normalization once and the deterministic ridge bound at each prefix. The model identities only need to hold almost surely.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a standard Borel probability space with a filtration, a positive dimension d and a fixed coefficient u with length at most W. At stage i the action is known before the new noise is revealed. The conditional exponential moment uses variance proxy s².",
+            "assumptions": "Standard Borel probability, predictable features, shifted adapted noise with conditional sub-Gaussian MGF, measurable rewards, linear model and feature cap almost surely for all rounds.",
+            "parameters": "Positive dimension, positive scale s and coefficient cap W, squared feature cap B² and p strictly between zero and one.",
+            "guarantee": "One measurable event of probability at least one minus p covers the true parameter for every prefix.",
+            "evaluation": "For fixed model parameters and a fixed process, prove that the intersection of all coverage events is measurable and has probability at least one minus p."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Predictable formulation",
+            "boundary": "The reward must be measurable in the ambient space. Predictability is the explicit timing correction to the draft of Lemma A.9. The unit floor of Proposition 5.8 is not needed here."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A two-sign adaptive experiment",
+        "intro": "Take independent fair signs in the first two rounds and zero noise afterward. Use unit coefficient, scale and norm bounds in one dimension. The first feature is one. Each next feature copies the previous noise.",
+        "steps": [
+          {
+            "title": "Start with a positive sign",
+            "detail": "The first reward adds the signal and the newly revealed sign.",
+            "math": "x_0=1,\\quad e_0=1,\\quad r_0=2",
+            "fallback": "The action does not use the first sign until the next round."
+          },
+          {
+            "title": "Observe a negative second sign",
+            "detail": "The second feature is one. The negative noise cancels its reward. It also determines the third feature.",
+            "math": "r_1=0,\\qquad x_2=-1",
+            "fallback": "Subsequent actions still have magnitude at most one."
+          },
+          {
+            "title": "Check every prefix",
+            "detail": "Use p equal to one tenth. The checked result covers the whole process including all future observations.",
+            "math": "\\Pr(E)\\ge 9/10",
+            "fallback": "The estimate is about the probability over all four sign pairs."
+          }
+        ],
+        "takeaway": "The past sign can determine the new feature. The new sign is revealed only afterward, so the same concentration argument works at every prefix.",
+        "boundary": "The sign sequence is a test of the information assumptions. Proposition 5.7 does not need the action to maximize a particular score."
+      },
+      "proof_bridge": {
+        "title": "First prove the event is measurable",
+        "summary": "The ridge estimate and design are finite sums and matrix operations on measurable coordinates. This gives a measurable quadratic error for every prefix.",
+        "steps": [
+          {
+            "title": "Intersect over time",
+            "detail": "Take a countable intersection of measurable inequalities for the same fixed parameter u.",
+            "math": "E=\\bigcap_{n\\ge0}\\{\\|\\widehat u_n-u\\|_{A_n}^2\\le\\beta_n\\}",
+            "fallback": "The event does not quantify over all possible true parameters."
+          },
+          {
+            "title": "Control the noise once",
+            "detail": "Apply the predictable version of Lemma A.9 with the regularization matrix as initial design. Write G for the single simultaneous score event.",
+            "math": "\\Pr(G)\\ge1-p",
+            "fallback": "The noise is allowed to depend on the past through its conditional law."
+          },
+          {
+            "title": "Transfer every prefix",
+            "detail": "On G outside the exceptional null set, the fixed-prefix result gives membership for every n. The same p works for the full intersection.",
+            "math": "\\Pr(E)\\ge\\Pr(G)\\ge1-p",
+            "fallback": "There is no union bound over times."
+          }
+        ],
+        "boundary": "The conditional MGF includes exponential integrability and an almost-everywhere bound for all real tilts. The result assumes positive s and W. It can apply even if a squared radius is below one, a case excluded from the separate Proposition 5.8 argument."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The squared radius and ridge confidence set",
+          "pages": "printed p. 68 / PDF p. 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Ridge confidence proof",
+          "pages": "printed p. 71 / PDF p. 83",
+          "pdf_page": 83,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=83"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Lemma A.9 and the timing condition",
+          "pages": "printed p. 191 / PDF p. 203",
+          "pdf_page": 203,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=203"
+        }
+      ]
     }
   ]
 }

@@ -27731,6 +27731,90 @@
         "BanditRLProof.OFUL.det_sq_smul_div_det_sq_smul",
         "BanditRLProof.OFUL.dotProduct_sq_smul_inv_mulVec"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.LinUCB.radius_comparison",
+      "title": "Compare the two radii",
+      "chapter": "rl-linucb-radius",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The squared sum of the bias cap and noise bound fits the prescribed schedule.",
+      "math": "(s+s\\sqrt b)^2\\le\\beta_n",
+      "intuition": "Apply the two-term square inequality and use nonnegativity of L and the log of the reciprocal failure parameter.",
+      "why": "A ridge estimate has two sources of error. Noise moves the fitted coefficient, and the penalty pulls it toward zero. After controlling these terms separately, a bound on the determinant gives a radius that depends only on the sample count and the model parameters.",
+      "position": "Compare the two radii",
+      "proof_idea": "Apply the two-term square inequality and use nonnegativity of L and the log of the reciprocal failure parameter.",
+      "lean_notes": "The quantity b must be nonnegative and at most L minus twice the log of p. The constants 2, 4 and 8 are preserved.",
+      "dependencies": [
+        "BanditRLProof.RL.LinUCB.radiusSq",
+        "BanditRLProof.RL.LinUCB.logCost"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.LinUCB.local_coverage",
+      "title": "Transfer the score bound to the fitted parameter",
+      "chapter": "rl-linucb-radius",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The ridge error satisfies the intermediate bound with the true coefficient length and the coefficient belongs to the scheduled confidence set.",
+      "math": "\\|\\widehat u-u\\|_A^2\\le\\beta_n",
+      "intuition": "Use the OFUL error decomposition, scalar regularization bound, determinant estimate and radius comparison.",
+      "why": "A ridge estimate has two sources of error. Noise moves the fitted coefficient, and the penalty pulls it toward zero. After controlling these terms separately, a bound on the determinant gives a radius that depends only on the sample count and the model parameters.",
+      "position": "Transfer the score bound to the fitted parameter",
+      "proof_idea": "Use the OFUL error decomposition, scalar regularization bound, determinant estimate and radius comparison.",
+      "lean_notes": "Only data with indices strictly below n are used. The final comparison is sufficient for membership. The reverse implication can fail.",
+      "dependencies": [
+        "BanditRLProof.RL.LinUCB.radius_comparison",
+        "BanditRLProof.RL.LinUCB.covered",
+        "BanditRLProof.RL.LinUCB.potential",
+        "BanditRLProof.OFUL.finiteHorizonRidgeEstimate_error_matrixNorm_le_score_add_bias",
+        "BanditRLProof.OFUL.matrixNorm_nonsingInv_mulVec_sq",
+        "BanditRLProof.OFUL.finiteHorizon_scalarRegularizationBias_le"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.LinUCB.coverage_measurable",
+      "title": "Check the intersection",
+      "chapter": "rl-linucb-confidence",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The set of paths covering the fixed parameter at all times is measurable in the ambient sample space.",
+      "math": "E\\in\\mathcal F",
+      "intuition": "Use coordinatewise measurability of the Gram matrix and estimator, then close under dot products and countable intersections.",
+      "why": "Proposition 5.7 asks for one event on which the true parameter stays in every ridge confidence set. Predictable actions let us use a single noise bound across all times. A deterministic comparison then converts that bound into coverage at each prefix.",
+      "position": "Check the intersection",
+      "proof_idea": "Use coordinatewise measurability of the Gram matrix and estimator, then close under dot products and countable intersections.",
+      "lean_notes": "Measurability works for an arbitrary deterministic real radius schedule. This step does not assign probability to the event.",
+      "dependencies": [
+        "BanditRLProof.RL.LinUCB.covered",
+        "BanditRLProof.OFUL.measurable_finiteHorizonFeatureGram_apply",
+        "BanditRLProof.OFUL.measurable_finiteHorizonRidgeEstimate_apply",
+        "BanditRLProof.OFUL.measurable_dotProduct_of_apply",
+        "BanditRLProof.OFUL.measurable_matrix_mulVec_apply_of_apply"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.LinUCB.all_coverage",
+      "title": "Cover the true parameter at every prefix",
+      "chapter": "rl-linucb-confidence",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "One measurable event of probability at least one minus p covers the true parameter for every prefix.",
+      "math": "\\Pr(\\forall n\\ge0,\\ u\\in\\mathrm{BALL}_n)\\ge1-p",
+      "intuition": "Apply predictable self-normalization once and the deterministic ridge bound at each prefix. The model identities only need to hold almost surely.",
+      "why": "Proposition 5.7 asks for one event on which the true parameter stays in every ridge confidence set. Predictable actions let us use a single noise bound across all times. A deterministic comparison then converts that bound into coverage at each prefix.",
+      "position": "Cover the true parameter at every prefix",
+      "proof_idea": "Apply predictable self-normalization once and the deterministic ridge bound at each prefix. The model identities only need to hold almost surely.",
+      "lean_notes": "The reward must be measurable in the ambient space. Predictability is the explicit timing correction to the draft of Lemma A.9. The unit floor of Proposition 5.8 is not needed here.",
+      "dependencies": [
+        "BanditRLProof.RL.LinUCB.coverage_measurable",
+        "BanditRLProof.RL.LinUCB.local_coverage",
+        "BanditRLProof.RL.SelfNormalized.uniform"
+      ]
     }
   ]
 }

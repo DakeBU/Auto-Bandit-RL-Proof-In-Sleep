@@ -4374,6 +4374,48 @@
         "The draft says adapted. The feature must be chosen before its own noise for this proof. A LinUCB application must also account for the ridge bias and justify the action and noise timing."
       ],
       "status": "compiled"
+    },
+    {
+      "slug": "rl-linucb-radius",
+      "title": "From the noise score to a confidence ellipsoid",
+      "short_title": "Ridge radius",
+      "summary": "A ridge estimate has two sources of error. Noise moves the fitted coefficient, and the penalty pulls it toward zero. After controlling these terms separately, a bound on the determinant gives a radius that depends only on the sample count and the model parameters.",
+      "audience": "Readers studying how the ridge penalty and the determinant enter the LinUCB radius.",
+      "completion_definition": "Derive the confidence implication on pp. 71–72, including the intermediate bound with the actual parameter length and the exact squared radius from Theorem 5.4.",
+      "learning_goals": [
+        "Separate the noise and the penalty in the ridge error.",
+        "Read β as a squared radius.",
+        "Check why the final comparison on page 72 goes in one direction."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/LinUCBRadius.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The noise bound is a premise for this deterministic step. The next page proves coverage at all times. The unit floor used for the regret calculation is a separate condition."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-linucb-confidence",
+      "title": "Why one confidence set can work at every round",
+      "short_title": "Simultaneous confidence",
+      "summary": "Proposition 5.7 asks for one event on which the true parameter stays in every ridge confidence set. Predictable actions let us use a single noise bound across all times. A deterministic comparison then converts that bound into coverage at each prefix.",
+      "audience": "Readers studying how a single failure probability controls an adaptive sequence of estimates.",
+      "completion_definition": "Prove Proposition 5.7 with explicit predictable actions, the conditional MGF assumption and the exact squared radius of Theorem 5.4, including the empty prefix.",
+      "learning_goals": [
+        "Specify what is known before the current noise.",
+        "Check measurability of the coverage event itself.",
+        "Pass from a single all-time noise bound to the scheduled ellipsoids."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/LinUCBConfidence.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "A concrete algorithm still has to choose its action measurably before the reward, including any random tie choice. Coverage alone does not prove the asserted regret rates in Theorem 5.4 or Corollary 5.6."
+      ],
+      "status": "compiled"
     }
   ]
 }

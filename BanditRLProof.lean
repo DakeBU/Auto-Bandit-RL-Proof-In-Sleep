@@ -952,3 +952,5 @@ import BanditRLProof.RL.LinUCBRegret
 import BanditRLProof.RL.AdaptedDesign
 import BanditRLProof.RL.PredictableCrossing
 import BanditRLProof.RL.PredictableSelfNormalized
+import BanditRLProof.RL.LinUCBRadius
+import BanditRLProof.RL.LinUCBConfidence
