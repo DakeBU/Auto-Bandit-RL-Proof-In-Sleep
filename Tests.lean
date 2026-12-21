@@ -272,3 +272,4 @@ import Tests.OnlineVariableLeader
 import Tests.OnlineProximalLeader
 import Tests.OnlineLinearizedLeader
 import Tests.OnlineLeaderPotential
+import Tests.OnlineBallLeader

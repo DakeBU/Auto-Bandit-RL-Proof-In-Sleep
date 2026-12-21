@@ -27562,6 +27562,277 @@
           "url": "https://arxiv.org/pdf/1912.13213v10#page=112"
         }
       ]
+    },
+    {
+      "slug": "online-ball-leader",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Example 7.12 on the closed unit ball",
+        "pages": "printed p. 106 / PDF p. 118",
+        "pdf_page": 118,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=118"
+      },
+      "notation": [
+        {
+          "term": "C",
+          "meaning": "Metric projection onto the unit ball."
+        },
+        {
+          "term": "θᵢ",
+          "meaning": "Negative sum of the feedback vectors strictly before decision i."
+        },
+        {
+          "term": "aᵢ",
+          "meaning": "Coefficient of the half squared norm at zero-based decision i."
+        },
+        {
+          "term": "gᵢ",
+          "meaning": "Vector of the linear loss observed after decision i."
+        }
+      ],
+      "algorithm": {
+        "title": "Two different inputs to the same projection",
+        "kind": "Leaders on the unit ball",
+        "steps": [
+          {
+            "title": "Start from zero",
+            "detail": "Both positive initial quadratic penalties have their unique minimum at zero.",
+            "math": "x_0=0",
+            "fallback": "The formulas use zero-based indices."
+          },
+          {
+            "title": "For descent, move the last decision",
+            "detail": "Subtract the scaled feedback vector from the last projected point, then clip.",
+            "math": "x_{i+1}=C(x_i-g_i/\\sqrt{i+1})",
+            "fallback": "Only the last decision is moved."
+          },
+          {
+            "title": "For a leader, scale the entire sum",
+            "detail": "Use the coefficient at the decision being computed.",
+            "math": "x_{i+1}=C(\\theta_{i+1}/a_{i+1})",
+            "fallback": "The coefficient scales the whole earlier sum before projection."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.Leader.ball_projection",
+        "BanditRL.OnlineLearning.Leader.ball_square",
+        "BanditRL.OnlineLearning.Leader.ball_choices",
+        "BanditRL.OnlineLearning.Leader.ball_osd",
+        "BanditRL.OnlineLearning.Leader.ball_calendar",
+        "BanditRL.OnlineLearning.Leader.ball_separation"
+      ],
+      "source_theorems": [
+        {
+          "label": "Project by clipping",
+          "pages": "printed 106 / PDF 118",
+          "pdf_page": 118,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=118",
+          "math": "C(z)=\\min(1,\\|z\\|^{-1})z",
+          "fallback": "The metric projection is radial clipping, with zero fixed.",
+          "plain": "The metric projection is radial clipping, with zero fixed.",
+          "relationship": "Compare with every feasible point using the reverse triangle inequality.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A finite-dimensional real inner product space, the closed unit ball and any sequence of linear losses. The coefficient must be positive at the queried decision.",
+            "assumptions": "Finite-dimensional real inner product space.",
+            "parameters": "Every input point.",
+            "guarantee": "The metric projection is radial clipping, with zero fixed.",
+            "evaluation": "The exact sequence of projected decisions."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This identifies the projection used in the shared descent algorithm."
+          }
+        },
+        {
+          "label": "Find the quadratic center",
+          "pages": "printed 106 / PDF 118",
+          "pdf_page": 118,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=118",
+          "math": "c_i=a_i^{-1}\\theta_i",
+          "fallback": "The objective is a positive multiple of squared distance to the center plus a constant.",
+          "plain": "The objective is a positive multiple of squared distance to the center plus a constant.",
+          "relationship": "Expand the square and use the negative sum of previous feedback.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite-dimensional real inner product space, the closed unit ball and any sequence of linear losses. The coefficient must be positive at the queried decision.",
+            "assumptions": "Positive current coefficient.",
+            "parameters": "Arbitrary date and point.",
+            "guarantee": "The objective is a positive multiple of squared distance to the center plus a constant.",
+            "evaluation": "The exact sequence of projected decisions."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "Only the coefficient at this date must be positive."
+          }
+        },
+        {
+          "label": "Find the entire minimizing set",
+          "pages": "printed 106 / PDF 118",
+          "pdf_page": 118,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=118",
+          "math": "A_i=\\{C(\\theta_i/a_i)\\}",
+          "fallback": "There is exactly one leader, obtained by clipping the center.",
+          "plain": "There is exactly one leader, obtained by clipping the center.",
+          "relationship": "The distance comparison characterizes the shared metric projection.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite-dimensional real inner product space, the closed unit ball and any sequence of linear losses. The coefficient must be positive at the queried decision.",
+            "assumptions": "A positive coefficient at this date.",
+            "parameters": "Every vector history.",
+            "guarantee": "There is exactly one leader, obtained by clipping the center.",
+            "evaluation": "The exact sequence of projected decisions."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "At coefficient zero the first minimizing set can be the entire ball."
+          }
+        },
+        {
+          "label": "Update the last decision",
+          "pages": "printed 106 / PDF 118",
+          "pdf_page": 118,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=118",
+          "math": "x_{i+1}=C(x_i-g_i/\\sqrt{i+1})",
+          "fallback": "Projected subgradient descent starts at zero and applies the clipped step at every date.",
+          "plain": "Projected subgradient descent starts at zero and applies the clipped step at every date.",
+          "relationship": "Identify the linear subgradient and then substitute the radial projection.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A finite-dimensional real inner product space, the closed unit ball and any sequence of linear losses. The coefficient must be positive at the queried decision.",
+            "assumptions": "Closed unit ball and inverse square-root rates.",
+            "parameters": "Any sequence of linear losses.",
+            "guarantee": "Projected subgradient descent starts at zero and applies the clipped step at every date.",
+            "evaluation": "The exact sequence of projected decisions."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The statement uses the linear loss stream directly."
+          }
+        },
+        {
+          "label": "Read the next penalty index",
+          "pages": "printed 106 / PDF 118",
+          "pdf_page": 118,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=118",
+          "math": "a_{i+1}=\\sqrt{i+2},\\quad b_{i+1}=\\sqrt{i+1}",
+          "fallback": "The stated coefficients give the first denominator. A shifted sequence gives the second. Both start at zero.",
+          "plain": "The stated coefficients give the first denominator. A shifted sequence gives the second. Both start at zero.",
+          "relationship": "Insert each schedule at the next decision date.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite-dimensional real inner product space, the closed unit ball and any sequence of linear losses. The coefficient must be positive at the queried decision.",
+            "assumptions": "Both explicit schedules.",
+            "parameters": "Every linear history and update date.",
+            "guarantee": "The stated coefficients give the first denominator. A shifted sequence gives the second. Both start at zero.",
+            "evaluation": "The exact sequence of projected decisions."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The shifted schedule uses coefficient one at initialization."
+          }
+        },
+        {
+          "label": "Separate the three decisions",
+          "pages": "printed 106 / PDF 118",
+          "pdf_page": 118,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=118",
+          "math": "x_1^{\\rm OSD}=x_2^{\\rm OSD}=-1",
+          "fallback": "The stated schedule excludes minus one at the first update. The shifted schedule chooses it then excludes it at the second update.",
+          "plain": "The stated schedule excludes minus one at the first update. The shifted schedule chooses it then excludes it at the second update.",
+          "relationship": "Use a unit first feedback and zero thereafter.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite-dimensional real inner product space, the closed unit ball and any sequence of linear losses. The coefficient must be positive at the queried decision.",
+            "assumptions": "One-dimensional unit ball.",
+            "parameters": "Unit impulse and zero tail.",
+            "guarantee": "The stated schedule excludes minus one at the first update. The shifted schedule chooses it then excludes it at the second update.",
+            "evaluation": "The exact sequence of projected decisions."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The two exclusions suffice to distinguish the updates."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "One impulse and one quiet round",
+        "intro": "On the real line use the interval from minus one to one. The first loss is the identity and all later losses vanish.",
+        "steps": [
+          {
+            "title": "Apply the stated penalty",
+            "detail": "At the first update the next coefficient is the square root of two.",
+            "math": "x_1=-1/\\sqrt{2}",
+            "fallback": "The point lies inside the interval."
+          },
+          {
+            "title": "Apply the displayed update",
+            "detail": "The alternative schedule uses one at that same update.",
+            "math": "x_1=-1",
+            "fallback": "This is also the projected descent point after the first loss."
+          },
+          {
+            "title": "Give zero feedback",
+            "detail": "The descent point stays put. The alternative leader divides the unchanged sum by the square root of two.",
+            "math": "x_2^{\\rm OSD}=-1,\\quad x_2^{\\rm FTRL}=-1/\\sqrt{2}",
+            "fallback": "A zero loss can still be followed by a change of leader."
+          }
+        ],
+        "takeaway": "The first update distinguishes two readings of the example. The next update distinguishes projected descent from the schedule that reproduces the displayed update.",
+        "boundary": "These are separations of decisions. They give no ranking by total regret."
+      },
+      "proof_bridge": {
+        "title": "Complete the square, then check the date",
+        "summary": "At a positive coefficient the objective differs from a scaled squared distance by a constant independent of the candidate.",
+        "steps": [
+          {
+            "title": "Find the center",
+            "detail": "Divide the negative sum of past vectors by the coefficient at this date.",
+            "math": "c_i=\\theta_i/a_i",
+            "fallback": "A constant shift leaves all minimizers unchanged."
+          },
+          {
+            "title": "Project the center",
+            "detail": "Clip its length to one while retaining the direction.",
+            "math": "C(z)=\\min(1,\\|z\\|^{-1})z",
+            "fallback": "The zero vector maps to zero."
+          },
+          {
+            "title": "Translate the printed dates",
+            "detail": "In source numbering the prediction after round t uses the penalty indexed by t plus one.",
+            "math": "a_{i+1}=\\sqrt{i+2}",
+            "fallback": "To reproduce the printed update use the shifted schedule after a positive initialization."
+          }
+        ],
+        "boundary": "The stated penalty and the displayed update do not agree under Equation (7.1). Initializing the shifted coefficient at one fixes a unique zero start."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Equation (7.1) on the next penalty",
+          "pages": "printed p. 104 / PDF p. 116",
+          "pdf_page": 116,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=116"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Algorithm 7.2 on linearized losses",
+          "pages": "printed p. 105 / PDF p. 117",
+          "pdf_page": 117,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=117"
+        }
+      ]
     }
   ]
 }

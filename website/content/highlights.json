@@ -17981,6 +17981,255 @@
       "dependencies": [
         "BanditRL.OnlineLearning.Leader.endpoint_change"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.ball_mem",
+      "title": "Recognize feasibility",
+      "chapter": "online-ball-leader",
+      "featured": false,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Membership in the unit ball is exactly the norm bound.",
+      "math": "z\\in V\\iff\\|z\\|\\le1",
+      "intuition": "The center is zero.",
+      "why": "A quadratic penalty turns the leader update into a projection. Reading the penalty at the next decision gives a different denominator from the one printed in the example. Two scalar updates separate the two schedules and projected descent.",
+      "position": "Recognize feasibility",
+      "proof_idea": "The center is zero.",
+      "lean_notes": "The boundary belongs to the ball.",
+      "dependencies": [
+        "BanditRL.OnlineKTRate.ball"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.nearest_iff",
+      "title": "Identify the unique projection",
+      "chapter": "online-ball-leader",
+      "featured": false,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "A feasible point no farther from the input than all other candidates is the metric projection, and conversely.",
+      "math": "p=\\operatorname{proj}_V(z)",
+      "intuition": "Use the least distance and the uniqueness of the nearest point.",
+      "why": "A quadratic penalty turns the leader update into a projection. Reading the penalty at the next decision gives a different denominator from the one printed in the example. Two scalar updates separate the two schedules and projected descent.",
+      "position": "Identify the unique projection",
+      "proof_idea": "Use the least distance and the uniqueness of the nearest point.",
+      "lean_notes": "The result holds for every closed convex domain in this setting.",
+      "dependencies": [
+        "BanditRL.OnlineGradientDescent.project_existsUnique",
+        "BanditRL.OnlineGradientDescent.project_spec"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.clip_inside",
+      "title": "Keep feasible points fixed",
+      "chapter": "online-ball-leader",
+      "featured": false,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Clipping a point of norm at most one leaves it unchanged.",
+      "math": "C(z)=z",
+      "intuition": "Treat zero directly before taking reciprocals.",
+      "why": "A quadratic penalty turns the leader update into a projection. Reading the penalty at the next decision gives a different denominator from the one printed in the example. Two scalar updates separate the two schedules and projected descent.",
+      "position": "Keep feasible points fixed",
+      "proof_idea": "Treat zero directly before taking reciprocals.",
+      "lean_notes": "No division by a nonzero norm is needed at the origin.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.radialClip"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.clip_outside",
+      "title": "Attain the distance lower bound",
+      "chapter": "online-ball-leader",
+      "featured": false,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "Clipping a point outside the ball lands on its boundary at the smallest possible distance.",
+      "math": "\\|z-C(z)\\|=\\|z\\|-1",
+      "intuition": "Factor the displacement along the original vector.",
+      "why": "A quadratic penalty turns the leader update into a projection. Reading the penalty at the next decision gives a different denominator from the one printed in the example. Two scalar updates separate the two schedules and projected descent.",
+      "position": "Attain the distance lower bound",
+      "proof_idea": "Factor the displacement along the original vector.",
+      "lean_notes": "This computation uses only the norm.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.radialClip"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.ball_projection",
+      "title": "Project by clipping",
+      "chapter": "online-ball-leader",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "closest-source",
+      "plain": "The metric projection is radial clipping, with zero fixed.",
+      "math": "C(z)=\\min(1,\\|z\\|^{-1})z",
+      "intuition": "Compare with every feasible point using the reverse triangle inequality.",
+      "why": "A quadratic penalty turns the leader update into a projection. Reading the penalty at the next decision gives a different denominator from the one printed in the example. Two scalar updates separate the two schedules and projected descent.",
+      "position": "Project by clipping",
+      "proof_idea": "Compare with every feasible point using the reverse triangle inequality.",
+      "lean_notes": "This identifies the projection used in the shared descent algorithm.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.nearest_iff",
+        "BanditRL.OnlineLearning.Leader.ball_mem",
+        "BanditRL.OnlineLearning.Leader.clip_inside",
+        "BanditRL.OnlineLearning.Leader.clip_outside"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.ball_square",
+      "title": "Find the quadratic center",
+      "chapter": "online-ball-leader",
+      "featured": true,
+      "teaching_order": 6,
+      "source_match": "consumer",
+      "plain": "The objective is a positive multiple of squared distance to the center plus a constant.",
+      "math": "c_i=a_i^{-1}\\theta_i",
+      "intuition": "Expand the square and use the negative sum of previous feedback.",
+      "why": "A quadratic penalty turns the leader update into a projection. Reading the penalty at the next decision gives a different denominator from the one printed in the example. Two scalar updates separate the two schedules and projected descent.",
+      "position": "Find the quadratic center",
+      "proof_idea": "Expand the square and use the negative sum of previous feedback.",
+      "lean_notes": "Only the coefficient at this date must be positive.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.ballPenalty",
+        "BanditRL.OnlineLearning.Leader.dualState"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.ball_order",
+      "title": "Compare candidate distances",
+      "chapter": "online-ball-leader",
+      "featured": false,
+      "teaching_order": 7,
+      "source_match": "consumer",
+      "plain": "Write d for the distance to the current center. Ordering candidates by the objective is equivalent to ordering them by d.",
+      "math": "F(z)\\le F(y)\\iff d(z)\\le d(y)",
+      "intuition": "Cancel the same constant and positive factor on both sides.",
+      "why": "A quadratic penalty turns the leader update into a projection. Reading the penalty at the next decision gives a different denominator from the one printed in the example. Two scalar updates separate the two schedules and projected descent.",
+      "position": "Compare candidate distances",
+      "proof_idea": "Cancel the same constant and positive factor on both sides.",
+      "lean_notes": "The comparison includes ties.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.linear_objective",
+        "BanditRL.OnlineLearning.Leader.ball_square"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.ball_choices",
+      "title": "Find the entire minimizing set",
+      "chapter": "online-ball-leader",
+      "featured": true,
+      "teaching_order": 8,
+      "source_match": "consumer",
+      "plain": "There is exactly one leader, obtained by clipping the center.",
+      "math": "A_i=\\{C(\\theta_i/a_i)\\}",
+      "intuition": "The distance comparison characterizes the shared metric projection.",
+      "why": "A quadratic penalty turns the leader update into a projection. Reading the penalty at the next decision gives a different denominator from the one printed in the example. Two scalar updates separate the two schedules and projected descent.",
+      "position": "Find the entire minimizing set",
+      "proof_idea": "The distance comparison characterizes the shared metric projection.",
+      "lean_notes": "At coefficient zero the first minimizing set can be the entire ball.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.ball_order",
+        "BanditRL.OnlineLearning.Leader.nearest_iff",
+        "BanditRL.OnlineLearning.Leader.ball_projection"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.linear_current",
+      "title": "Recover the linear feedback",
+      "chapter": "online-ball-leader",
+      "featured": false,
+      "teaching_order": 9,
+      "source_match": "consumer",
+      "plain": "The chosen subgradient of a linear loss equals its coefficient vector.",
+      "math": "\\partial\\ell_i(x)=\\{g_i\\}",
+      "intuition": "Apply the affine support formula with zero offset.",
+      "why": "A quadratic penalty turns the leader update into a projection. Reading the penalty at the next decision gives a different denominator from the one printed in the example. Two scalar updates separate the two schedules and projected descent.",
+      "position": "Recover the linear feedback",
+      "proof_idea": "Apply the affine support formula with zero offset.",
+      "lean_notes": "The function is globally linear.",
+      "dependencies": [
+        "BanditRL.OnlineUnboundedOSD.currentSubgradient_affine"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.ball_osd",
+      "title": "Update the last decision",
+      "chapter": "online-ball-leader",
+      "featured": true,
+      "teaching_order": 10,
+      "source_match": "closest-source",
+      "plain": "Projected subgradient descent starts at zero and applies the clipped step at every date.",
+      "math": "x_{i+1}=C(x_i-g_i/\\sqrt{i+1})",
+      "intuition": "Identify the linear subgradient and then substitute the radial projection.",
+      "why": "A quadratic penalty turns the leader update into a projection. Reading the penalty at the next decision gives a different denominator from the one printed in the example. Two scalar updates separate the two schedules and projected descent.",
+      "position": "Update the last decision",
+      "proof_idea": "Identify the linear subgradient and then substitute the radial projection.",
+      "lean_notes": "The statement uses the linear loss stream directly.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.linear_current",
+        "BanditRL.OnlineLearning.Leader.ball_projection",
+        "BanditRL.OnlineSubgradientDescent.iterate"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.ball_calendar",
+      "title": "Read the next penalty index",
+      "chapter": "online-ball-leader",
+      "featured": true,
+      "teaching_order": 11,
+      "source_match": "consumer",
+      "plain": "The stated coefficients give the first denominator. A shifted sequence gives the second. Both start at zero.",
+      "math": "a_{i+1}=\\sqrt{i+2},\\quad b_{i+1}=\\sqrt{i+1}",
+      "intuition": "Insert each schedule at the next decision date.",
+      "why": "A quadratic penalty turns the leader update into a projection. Reading the penalty at the next decision gives a different denominator from the one printed in the example. Two scalar updates separate the two schedules and projected descent.",
+      "position": "Read the next penalty index",
+      "proof_idea": "Insert each schedule at the next decision date.",
+      "lean_notes": "The shifted schedule uses coefficient one at initialization.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.ball_choices",
+        "BanditRL.OnlineLearning.Leader.dualState",
+        "BanditRL.OnlineLearning.Leader.radialClip"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.sqrt_two_clip",
+      "title": "Check the scalar boundary",
+      "chapter": "online-ball-leader",
+      "featured": false,
+      "teaching_order": 12,
+      "source_match": "consumer",
+      "plain": "Clipping minus the reciprocal square root of two leaves it fixed and distinct from minus one.",
+      "math": "-1<-1/\\sqrt{2}<0",
+      "intuition": "The reciprocal is positive and strictly smaller than one.",
+      "why": "A quadratic penalty turns the leader update into a projection. Reading the penalty at the next decision gives a different denominator from the one printed in the example. Two scalar updates separate the two schedules and projected descent.",
+      "position": "Check the scalar boundary",
+      "proof_idea": "The reciprocal is positive and strictly smaller than one.",
+      "lean_notes": "This checks that clipping cannot erase the difference.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.clip_inside"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.ball_separation",
+      "title": "Separate the three decisions",
+      "chapter": "online-ball-leader",
+      "featured": true,
+      "teaching_order": 13,
+      "source_match": "consumer",
+      "plain": "The stated schedule excludes minus one at the first update. The shifted schedule chooses it then excludes it at the second update.",
+      "math": "x_1^{\\rm OSD}=x_2^{\\rm OSD}=-1",
+      "intuition": "Use a unit first feedback and zero thereafter.",
+      "why": "A quadratic penalty turns the leader update into a projection. Reading the penalty at the next decision gives a different denominator from the one printed in the example. Two scalar updates separate the two schedules and projected descent.",
+      "position": "Separate the three decisions",
+      "proof_idea": "Use a unit first feedback and zero thereafter.",
+      "lean_notes": "The two exclusions suffice to distinguish the updates.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.ball_calendar",
+        "BanditRL.OnlineLearning.Leader.sqrt_two_clip",
+        "BanditRL.OnlineLearning.Leader.ball_osd",
+        "BanditRL.OnlineLearning.Leader.clip_inside"
+      ]
     }
   ]
 }

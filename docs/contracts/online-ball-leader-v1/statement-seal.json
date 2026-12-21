@@ -1,0 +1,83 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Example 7.12 on the closed unit ball, printed p. 106 / PDF p. 118",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=118"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Closed Euclidean unit ball in a finite-dimensional real inner product space. Arbitrary vectors generate linear losses.",
+    "The penalty is the squared norm times half the current coefficient. Only the current coefficient needs to be positive for the singleton formula.",
+    "The descent rule starts at zero and uses the reciprocal square root of the one-based round."
+  ],
+  "representation": [
+    "A zero input is fixed directly. This makes radial clipping total.",
+    "Date i in the library corresponds to decision i plus one in the book. A decision after feedback i uses coefficient i plus one in the library.",
+    "The shifted schedule reproducing the printed update is initialized separately at coefficient one."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.Leader.ball_mem": {
+      "header": "theorem ball_mem {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (z : E) :\n    z ∈ (ball E).carrier ↔ ‖z‖ ≤ 1",
+      "sha256": "dc4d2331c15bd7b3b56c93c814c5b5d0a8a63f582ee3d62b6dc766bd6c7a8505"
+    },
+    "BanditRL.OnlineLearning.Leader.nearest_iff": {
+      "header": "theorem nearest_iff {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : BanditRL.OnlineGradientDescent.Domain E) (z p : E) :\n    (p ∈ V.carrier ∧ ∀ w ∈ V.carrier, ‖z - p‖ ≤ ‖z - w‖) ↔ p = project V z",
+      "sha256": "32d16fac193150a6fdf23d0c6839166d8d604c2656e649aeb80f89a374a2ede3"
+    },
+    "BanditRL.OnlineLearning.Leader.clip_inside": {
+      "header": "theorem clip_inside {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (z : E) (hz : ‖z‖ ≤ 1) : radialClip z = z",
+      "sha256": "933418f5ee8c24df59816c93ad90d28baf2da1f73408e4bd95e23a6a1a8b743c"
+    },
+    "BanditRL.OnlineLearning.Leader.clip_outside": {
+      "header": "theorem clip_outside {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (z : E) (hz : 1 < ‖z‖) : ‖radialClip z‖ = 1 ∧ ‖z - radialClip z‖ = ‖z‖ - 1",
+      "sha256": "44cf5b975895148c7baf60ba2f4ed41fbc6d32c1df990366929dba4d8cab20a4"
+    },
+    "BanditRL.OnlineLearning.Leader.ball_projection": {
+      "header": "theorem ball_projection :\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] (z : E),\n    BanditRL.OnlineGradientDescent.project (ball E) z = radialClip z",
+      "sha256": "dda83ce608889d9d027f9231df735da006fdf212ceb9cf5df90cb1727a9eb4ee"
+    },
+    "BanditRL.OnlineLearning.Leader.ball_square": {
+      "header": "theorem ball_square {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (a : ℕ → ℝ) (g : ℕ → E) (i : ℕ) (ha : 0 < a i) (z : E) :\n    let c := (a i)⁻¹ • dualState g i\n    ballPenalty a i z + (∑ j ∈ range i, inner ℝ (g j) z) =\n      a i / 2 * (‖c-z‖^2 - ‖c‖^2)",
+      "sha256": "68ab975bd613348c89986162a25aa789e1a7b92e2fdb8b80ed57fc1ae8a43cff"
+    },
+    "BanditRL.OnlineLearning.Leader.ball_order": {
+      "header": "theorem ball_order {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (a : ℕ → ℝ) (g : ℕ → E) (i : ℕ) (ha : 0 < a i) (z y : E) :\n    let c := (a i)⁻¹ • dualState g i\n    let F := obj (ballPenalty a) (fun j x => (inner ℝ (g j) x : EReal)) i\n    F z ≤ F y ↔ ‖c-z‖ ≤ ‖c-y‖",
+      "sha256": "e3f55755506d7bbcfc4fa9f832ab93218a304d2de13a614b56c59140036fe845"
+    },
+    "BanditRL.OnlineLearning.Leader.ball_choices": {
+      "header": "theorem ball_choices :\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (a : ℕ → ℝ) (g : ℕ → E) (i : ℕ), 0 < a i →\n    choices (ball E).carrier (ballPenalty a) (fun j z => (inner ℝ (g j) z : EReal)) i =\n      {radialClip ((a i)⁻¹ • dualState g i)}",
+      "sha256": "580d41a114e621baeb771459491339b615dfd5afbb827003e2140eb9f3e6fac4"
+    },
+    "BanditRL.OnlineLearning.Leader.linear_current": {
+      "header": "theorem linear_current {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (g x : E) :\n    currentSubgradient (fun z => (inner ℝ g z : EReal)) x = g",
+      "sha256": "6df56e1f2ab1343506cb4d859ad12ea9eaa5408d6db5c9080d7d6c6cb98b9f2b"
+    },
+    "BanditRL.OnlineLearning.Leader.ball_osd": {
+      "header": "theorem ball_osd :\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (g : ℕ → E),\n    let η := fun i : ℕ => (Real.sqrt ((i:ℝ)+1))⁻¹\n    let x := iterate (ball E) η (fun i z => (inner ℝ (g i) z : EReal)) 0\n    x 0 = 0 ∧ ∀ i, x (i+1) = radialClip (x i - η i • g i)",
+      "sha256": "734c7c651f078928bfef0da8ea3e296fcf2d8843b663fd17c44db08c09b2d0d0"
+    },
+    "BanditRL.OnlineLearning.Leader.ball_calendar": {
+      "header": "theorem ball_calendar :\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (g : ℕ → E) (i : ℕ),\n    let L := fun j z => (inner ℝ (g j) z : EReal)\n    let a := fun j : ℕ => Real.sqrt ((j:ℝ)+1)\n    let b := fun j : ℕ => Real.sqrt (max 1 (j:ℝ))\n    choices (ball E).carrier (ballPenalty a) L (i+1) =\n      {radialClip ((Real.sqrt ((i:ℝ)+2))⁻¹ • dualState g (i+1))} ∧\n    choices (ball E).carrier (ballPenalty b) L (i+1) =\n      {radialClip ((Real.sqrt ((i:ℝ)+1))⁻¹ • dualState g (i+1))} ∧\n    choices (ball E).carrier (ballPenalty a) L 0 = {0} ∧\n    choices (ball E).carrier (ballPenalty b) L 0 = {0}",
+      "sha256": "90e20dfeeeb24f4459d457b09564e7ae1613302491dd035064c3f437e3aa8ff5"
+    },
+    "BanditRL.OnlineLearning.Leader.sqrt_two_clip": {
+      "header": "theorem sqrt_two_clip :\n    radialClip ((Real.sqrt 2)⁻¹ • (-1:ℝ)) = -(Real.sqrt 2)⁻¹ ∧ -(Real.sqrt 2)⁻¹ ≠ -1",
+      "sha256": "b4bf21640866704a50d7ad6716c49b22fc37d18ce52f47dc08db36961f3fae92"
+    },
+    "BanditRL.OnlineLearning.Leader.ball_separation": {
+      "header": "theorem ball_separation :\n  let g := fun i : ℕ => if i = 0 then (1:ℝ) else 0\n  let L := fun j z => (inner ℝ (g j) z : EReal)\n  let a := fun j : ℕ => Real.sqrt ((j:ℝ)+1)\n  let b := fun j : ℕ => Real.sqrt (max 1 (j:ℝ))\n  let η := fun i : ℕ => (Real.sqrt ((i:ℝ)+1))⁻¹\n  let x := iterate (ball ℝ) η L 0\n  (-1:ℝ) ∉ choices (ball ℝ).carrier (ballPenalty a) L 1 ∧\n    choices (ball ℝ).carrier (ballPenalty b) L 1 = {-1} ∧\n    x 1 = -1 ∧ x 2 = -1 ∧\n    (-1:ℝ) ∉ choices (ball ℝ).carrier (ballPenalty b) L 2",
+      "sha256": "0e6467158a73abea9f573f63dfde492f9229cd956dd1be068a86b0903021697c"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineBallLeader.lean": "390c603d695b7a4307e21080caed0fdce43afa4071b2643062749f9a39c809b6"
+  },
+  "blind_packet_sha256": "e8ec3a31b9fbc3b8dd4098ab785457fbb8e94122e85e43a9fd6a4eb1cf03802b",
+  "packet_digests": [
+    "e8ec3a31b9fbc3b8dd4098ab785457fbb8e94122e85e43a9fd6a4eb1cf03802b"
+  ],
+  "reviewed_statement": "def radialClip {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (z : E) : E :=\n  min 1 ‖z‖⁻¹ • z\n\ndef ballPenalty {E : Type*} [NormedAddCommGroup E] (a : ℕ → ℝ) (i : ℕ) (z : E) : ℝ :=\n  a i / 2 * ‖z‖^2\n\ndef radialTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] (z : E),\n    BanditRL.OnlineGradientDescent.project (ball E) z = radialClip z\n\ndef osdTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (g : ℕ → E),\n    let η := fun i : ℕ => (Real.sqrt ((i:ℝ)+1))⁻¹\n    let x := iterate (ball E) η (fun i z => (inner ℝ (g i) z : EReal)) 0\n    x 0 = 0 ∧ ∀ i, x (i+1) = radialClip (x i - η i • g i)\n\ndef ballTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (a : ℕ → ℝ) (g : ℕ → E) (i : ℕ), 0 < a i →\n    choices (ball E).carrier (ballPenalty a) (fun j z => (inner ℝ (g j) z : EReal)) i =\n      {radialClip ((a i)⁻¹ • dualState g i)}\n\ndef calendarTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (g : ℕ → E) (i : ℕ),\n    let L := fun j z => (inner ℝ (g j) z : EReal)\n    let a := fun j : ℕ => Real.sqrt ((j:ℝ)+1)\n    let b := fun j : ℕ => Real.sqrt (max 1 (j:ℝ))\n    choices (ball E).carrier (ballPenalty a) L (i+1) =\n      {radialClip ((Real.sqrt ((i:ℝ)+2))⁻¹ • dualState g (i+1))} ∧\n    choices (ball E).carrier (ballPenalty b) L (i+1) =\n      {radialClip ((Real.sqrt ((i:ℝ)+1))⁻¹ • dualState g (i+1))} ∧\n    choices (ball E).carrier (ballPenalty a) L 0 = {0} ∧\n    choices (ball E).carrier (ballPenalty b) L 0 = {0}\n\ndef firstTarget : Prop :=\n  let g := fun i : ℕ => if i = 0 then (1:ℝ) else 0\n  let L := fun j z => (inner ℝ (g j) z : EReal)\n  let a := fun j : ℕ => Real.sqrt ((j:ℝ)+1)\n  let b := fun j : ℕ => Real.sqrt (max 1 (j:ℝ))\n  let η := fun i : ℕ => (Real.sqrt ((i:ℝ)+1))⁻¹\n  let x := iterate (ball ℝ) η L 0\n  (-1:ℝ) ∉ choices (ball ℝ).carrier (ballPenalty a) L 1 ∧\n    choices (ball ℝ).carrier (ballPenalty b) L 1 = {-1} ∧\n    x 1 = -1 ∧ x 2 = -1 ∧\n    (-1:ℝ) ∉ choices (ball ℝ).carrier (ballPenalty b) L 2",
+  "correspondence": "The stated square-root penalty at source decision t plus one divides the earlier sum by the square root of t plus one. The printed update divides by the square root of t. A shifted schedule gives the latter update. The demonstration uses linear losses and supplies no general regret comparison or general conjugate-gradient theorem."
+}
