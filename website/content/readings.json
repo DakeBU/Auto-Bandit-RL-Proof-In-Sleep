@@ -27291,6 +27291,277 @@
           "url": "https://arxiv.org/pdf/1912.13213v10#page=28"
         }
       ]
+    },
+    {
+      "slug": "online-leader-potential",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Lemma 7.10, Equation (7.2) and Remark 7.11",
+        "pages": "printed p. 105 / PDF p. 117",
+        "pdf_page": 117,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=117"
+      },
+      "notation": [
+        {
+          "term": "θᵢ",
+          "meaning": "Negative sum of feedback vectors strictly before round i."
+        },
+        {
+          "term": "Pᵢ",
+          "meaning": "Conjugate of the constrained penalty at the current dual state."
+        },
+        {
+          "term": "Bᵢ(θ)",
+          "meaning": "Generalized divergence for the constrained penalty at the fixed comparator and dual vector θ."
+        },
+        {
+          "term": "Δψᵢ",
+          "meaning": "Change of the penalty at the comparator from i to i+1."
+        }
+      ],
+      "algorithm": {
+        "title": "Read one term of the dual identity",
+        "kind": "Dual leader identity",
+        "steps": [
+          {
+            "title": "Form the dual state",
+            "detail": "Negate the sum of earlier feedback vectors.",
+            "math": "\\theta_i=-\\sum_{j<i}g_j",
+            "fallback": "The initial state is zero."
+          },
+          {
+            "title": "Evaluate the potential",
+            "detail": "Constrain the penalty to the feasible set by adding its extended indicator.",
+            "math": "P_i=(\\psi_i+\\iota_V)^*(\\theta_i)",
+            "fallback": "A minimizer realizes the supremum."
+          },
+          {
+            "title": "Account for the current round",
+            "detail": "Add the loss at the decision to the change in potential.",
+            "math": "P_{i+1}-P_i+\\langle g_i,x_i\\rangle",
+            "fallback": "The final residual is nonpositive."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.Leader.dual_value",
+        "BanditRL.OnlineLearning.Leader.dual_identity",
+        "BanditRL.OnlineLearning.Leader.gap_nonneg",
+        "BanditRL.OnlineLearning.Leader.singleton_failure",
+        "BanditRL.OnlineLearning.Leader.gap_discrepancy",
+        "BanditRL.OnlineLearning.Leader.gap_repair"
+      ],
+      "source_theorems": [
+        {
+          "label": "Turn the minimum into a potential",
+          "pages": "printed 106 / PDF 118",
+          "pdf_page": 118,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=118",
+          "math": "P_i=-F_i(x_i)",
+          "fallback": "The constrained conjugate at the negative feedback sum equals the negative attained minimum.",
+          "plain": "The constrained conjugate at the negative feedback sum equals the negative attained minimum.",
+          "relationship": "Compare the supremum against every feasible point and evaluate it at the minimizer.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Linear losses in a real inner product space. The constrained objectives attain their minima through the auxiliary terminal date. The comparator is feasible.",
+            "assumptions": "An attained minimum at the chosen date.",
+            "parameters": "Any real penalty and any minimizer.",
+            "guarantee": "The constrained conjugate at the negative feedback sum equals the negative attained minimum.",
+            "evaluation": "Exact linear regret and comparator terms in the gap expression."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This equality proves finiteness without a compactness assumption."
+          }
+        },
+        {
+          "label": "Recover Equation (7.2)",
+          "pages": "printed 105 / PDF 117",
+          "pdf_page": 117,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=117",
+          "math": "R=\\psi_T(u)+P_0+\\sum_i c_i+D",
+          "fallback": "The initial potential, terminal comparator penalty, sum of charged potential increments and final residual give exact regret.",
+          "plain": "The initial potential, terminal comparator penalty, sum of charged potential increments and final residual give exact regret.",
+          "relationship": "Each increment adds the current linear loss. Internal potential terms cancel in the sum.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Linear losses in a real inner product space. The constrained objectives attain their minima through the auxiliary terminal date. The comparator is feasible.",
+            "assumptions": "Minimizers through the auxiliary endpoint.",
+            "parameters": "Every feasible comparator, including at zero horizon.",
+            "guarantee": "The initial potential, terminal comparator penalty, sum of charged potential increments and final residual give exact regret.",
+            "evaluation": "Exact linear regret and comparator terms in the gap expression."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Changing the auxiliary penalty preserves the set of legal actual prefixes. Ties can remain."
+          }
+        },
+        {
+          "label": "Allow infinite gaps",
+          "pages": "printed 106 / PDF 118",
+          "pdf_page": 118,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=118",
+          "math": "f(u)+f^*(\\theta)-\\langle\\theta,u\\rangle\\ge 0",
+          "fallback": "The generalized divergence is always nonnegative for a proper function.",
+          "plain": "The generalized divergence is always nonnegative for a proper function.",
+          "relationship": "Use the point itself in the conjugate supremum. A finite witness controls the infinite case.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Linear losses in a real inner product space. The constrained objectives attain their minima through the auxiliary terminal date. The comparator is feasible.",
+            "assumptions": "A proper extended-real function.",
+            "parameters": "Every point and dual vector.",
+            "guarantee": "The generalized divergence is always nonnegative for a proper function.",
+            "evaluation": "Exact linear regret and comparator terms in the gap expression."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The result can be positive infinity."
+          }
+        },
+        {
+          "label": "Test the printed display",
+          "pages": "printed 106 / PDF 118",
+          "pdf_page": 118,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=118",
+          "math": "R=0,\\quad\\mathrm{RHS}=1",
+          "fallback": "With the sole action one and the identity loss, the display on page 106 gives one while regret is zero.",
+          "plain": "With the sole action one and the identity loss, the display on page 106 gives one while regret is zero.",
+          "relationship": "Both endpoint infima are zero. All gap terms vanish, leaving the uncentered loss.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Linear losses in a real inner product space. The constrained objectives attain their minima through the auxiliary terminal date. The comparator is feasible.",
+            "assumptions": "Zero penalties on a singleton.",
+            "parameters": "One round with unit feedback.",
+            "guarantee": "With the sole action one and the identity loss, the display on page 106 gives one while regret is zero.",
+            "evaluation": "Exact linear regret and comparator terms in the gap expression."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "This refutes the displayed rewrite in Remark 7.11. The preceding dual identity remains valid."
+          }
+        },
+        {
+          "label": "Measure the error in the display",
+          "pages": "printed 106 / PDF 118",
+          "pdf_page": 118,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=118",
+          "math": "\\mathrm{RHS}-R=\\psi_T(u)-\\psi_0(u)-\\langle\\theta_T,u\\rangle",
+          "fallback": "The printed expression differs from regret by the change of comparator penalty and the cumulative linear loss at that comparator.",
+          "plain": "The printed expression differs from regret by the change of comparator penalty and the cumulative linear loss at that comparator.",
+          "relationship": "Sum the successive gaps, then compare the two endpoint values at zero.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Linear losses in a real inner product space. The constrained objectives attain their minima through the auxiliary terminal date. The comparator is feasible.",
+            "assumptions": "Equal finite endpoint infima.",
+            "parameters": "Any feasible comparator on a legal path.",
+            "guarantee": "The printed expression differs from regret by the change of comparator penalty and the cumulative linear loss at that comparator.",
+            "evaluation": "Exact linear regret and comparator terms in the gap expression."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "This difference is signed. It is not an error bound."
+          }
+        },
+        {
+          "label": "Correct the gap increments",
+          "pages": "printed 106 / PDF 118",
+          "pdf_page": 118,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=118",
+          "math": "\\Delta B_i-\\Delta\\psi_i+\\langle g_i,x_i-u\\rangle",
+          "fallback": "Subtracting the comparator penalty increment and centering the linear charge gives an exact gap identity for regret.",
+          "plain": "Subtracting the comparator penalty increment and centering the linear charge gives an exact gap identity for regret.",
+          "relationship": "The two changes telescope, and the endpoint identity cancels the remaining penalty difference.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Linear losses in a real inner product space. The constrained objectives attain their minima through the auxiliary terminal date. The comparator is feasible.",
+            "assumptions": "Equal finite endpoint infima and minimizers through the terminal date.",
+            "parameters": "Any feasible comparator and horizon.",
+            "guarantee": "Subtracting the comparator penalty increment and centering the linear charge gives an exact gap identity for regret.",
+            "evaluation": "Exact linear regret and comparator terms in the gap expression."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "This is a derived correction to the displayed equation in Remark 7.11."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "One feasible point and one round",
+        "intro": "Let the only possible decision and comparator both be one. Take zero penalties and the identity loss.",
+        "steps": [
+          {
+            "title": "Compute actual regret",
+            "detail": "The learner and comparator pay the same amount.",
+            "math": "R=1-1=0",
+            "fallback": "This holds regardless of the choice of penalty."
+          },
+          {
+            "title": "Evaluate the generalized divergences",
+            "detail": "The constrained conjugate at any scalar equals that scalar.",
+            "math": "B_i(\\theta)=0+\\theta-\\theta=0",
+            "fallback": "Every gap is finite and vanishes."
+          },
+          {
+            "title": "Read the display on page 106",
+            "detail": "All gaps disappear, leaving the uncentered loss.",
+            "math": "0+(0-0+1)-0=1",
+            "fallback": "The printed right side exceeds regret by one."
+          }
+        ],
+        "takeaway": "The displayed rewrite in Remark 7.11 fails even when both endpoint infima are zero. Equation (7.2) itself remains valid.",
+        "boundary": "With zero feedback and a change from the zero penalty to the squared distance from one, the comparator zero exposes the other missing term."
+      },
+      "proof_bridge": {
+        "title": "Track the comparator during the rewrite",
+        "summary": "With equal finite penalty infima at the endpoints, expand the gaps at the same comparator throughout.",
+        "steps": [
+          {
+            "title": "Expand the gap",
+            "detail": "The conjugate term is the potential at the current state.",
+            "math": "B_i(\\theta_i)=\\psi_i(u)+P_i-\\langle\\theta_i,u\\rangle",
+            "fallback": "Feasibility removes the indicator at the comparator."
+          },
+          {
+            "title": "Keep the penalty change",
+            "detail": "Write the change at this comparator separately.",
+            "math": "\\Delta\\psi_i=\\psi_{i+1}(u)-\\psi_i(u)",
+            "fallback": "Equal infima need not give equal values at a particular point."
+          },
+          {
+            "title": "Use the corrected increment",
+            "detail": "Subtract the penalty change and center the loss on the comparator. Here the gap difference follows the dual states.",
+            "math": "\\Delta B_i-\\Delta\\psi_i+\\langle g_i,x_i-u\\rangle",
+            "fallback": "The sum now gives the original identity with its endpoint gaps."
+          }
+        ],
+        "boundary": "This correction follows by expansion. The singleton refutes the uncorrected expression. The auxiliary minimizer is included and no tie-breaking convention is needed."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Remark 7.11 and its displayed rewrite",
+          "pages": "printed p. 106 / PDF p. 118",
+          "pdf_page": 118,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=118"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Lemma 7.1 on the leader identity",
+          "pages": "printed p. 100 / PDF p. 112",
+          "pdf_page": 112,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=112"
+        }
+      ]
     }
   ]
 }

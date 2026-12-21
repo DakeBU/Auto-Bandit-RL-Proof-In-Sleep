@@ -17657,6 +17657,330 @@
         "BanditRL.OnlineLearning.Leader.dual_chain",
         "BanditRL.OnlineLearning.Leader.linear_support"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.restricted_eq",
+      "title": "Remove a feasible indicator",
+      "chapter": "online-leader-potential",
+      "featured": false,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The restricted penalty agrees with the original at every feasible point.",
+      "math": "(\\psi+\\iota_V)(z)=\\psi(z)",
+      "intuition": "The extended indicator is zero on the carrier.",
+      "why": "A minimizing decision turns the constrained conjugate into a finite potential. Its increments give the exact regret identity. Writing those increments as differences of generalized divergences introduces two comparator terms.",
+      "position": "Remove a feasible indicator",
+      "proof_idea": "The extended indicator is zero on the carrier.",
+      "lean_notes": "The value is infinite off the carrier.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.restrictedPenalty",
+        "BanditRL.OnlineConvex.extendedIndicator"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.linear_objective",
+      "title": "Pass to the real objective",
+      "chapter": "online-leader-potential",
+      "featured": false,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The objective with finite linear losses is the real penalty plus the sum of earlier pairings.",
+      "math": "F_i(z)=\\psi_i(z)-\\langle\\theta_i,z\\rangle",
+      "intuition": "Commute the real coercion with finite addition.",
+      "why": "A minimizing decision turns the constrained conjugate into a finite potential. Its increments give the exact regret identity. Writing those increments as differences of generalized divergences introduces two comparator terms.",
+      "position": "Pass to the real objective",
+      "proof_idea": "Commute the real coercion with finite addition.",
+      "lean_notes": "No minimizing point is required.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.obj",
+        "BanditRL.OnlineLearning.Leader.sum_cast"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.dual_value",
+      "title": "Turn the minimum into a potential",
+      "chapter": "online-leader-potential",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "The constrained conjugate at the negative feedback sum equals the negative attained minimum.",
+      "math": "P_i=-F_i(x_i)",
+      "intuition": "Compare the supremum against every feasible point and evaluate it at the minimizer.",
+      "why": "A minimizing decision turns the constrained conjugate into a finite potential. Its increments give the exact regret identity. Writing those increments as differences of generalized divergences introduces two comparator terms.",
+      "position": "Turn the minimum into a potential",
+      "proof_idea": "Compare the supremum against every feasible point and evaluate it at the minimizer.",
+      "lean_notes": "This equality proves finiteness without a compactness assumption.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.dualValue",
+        "BanditRL.OnlineLearning.Leader.restricted_eq",
+        "BanditRL.OnlineLearning.Leader.linear_objective",
+        "BanditRL.OnlineConvex.fenchelConjugate"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.dual_real",
+      "title": "Recover every real value",
+      "chapter": "online-leader-potential",
+      "featured": false,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The potential at each date through the auxiliary endpoint is finite.",
+      "math": "P_i\\in\\mathbb R",
+      "intuition": "Apply the value formula to each legal decision.",
+      "why": "A minimizing decision turns the constrained conjugate into a finite potential. Its increments give the exact regret identity. Writing those increments as differences of generalized divergences introduces two comparator terms.",
+      "position": "Recover every real value",
+      "proof_idea": "Apply the value formula to each legal decision.",
+      "lean_notes": "Real conversion is justified only at the indicated states.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.dual_value"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.dual_residual",
+      "title": "Check the terminal sign",
+      "chapter": "online-leader-potential",
+      "featured": false,
+      "teaching_order": 5,
+      "source_match": "closest-source",
+      "plain": "The signed terminal residual cannot be positive.",
+      "math": "-P_T-\\psi_T(u)+\\langle\\theta_T,u\\rangle\\le 0",
+      "intuition": "The auxiliary minimizer is no worse than the comparator.",
+      "why": "A minimizing decision turns the constrained conjugate into a finite potential. Its increments give the exact regret identity. Writing those increments as differences of generalized divergences introduces two comparator terms.",
+      "position": "Check the terminal sign",
+      "proof_idea": "The auxiliary minimizer is no worse than the comparator.",
+      "lean_notes": "The comparator must be feasible.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.linear_objective",
+        "BanditRL.OnlineLearning.Leader.dual_real"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.dual_identity",
+      "title": "Recover Equation (7.2)",
+      "chapter": "online-leader-potential",
+      "featured": true,
+      "teaching_order": 6,
+      "source_match": "closest-source",
+      "plain": "The initial potential, terminal comparator penalty, sum of charged potential increments and final residual give exact regret.",
+      "math": "R=\\psi_T(u)+P_0+\\sum_i c_i+D",
+      "intuition": "Each increment adds the current linear loss. Internal potential terms cancel in the sum.",
+      "why": "A minimizing decision turns the constrained conjugate into a finite potential. Its increments give the exact regret identity. Writing those increments as differences of generalized divergences introduces two comparator terms.",
+      "position": "Recover Equation (7.2)",
+      "proof_idea": "Each increment adds the current linear loss. Internal potential terms cancel in the sum.",
+      "lean_notes": "Changing the auxiliary penalty preserves the set of legal actual prefixes. Ties can remain.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.dual_residual",
+        "BanditRL.OnlineLearning.Leader.decisions"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.gap_nonneg",
+      "title": "Allow infinite gaps",
+      "chapter": "online-leader-potential",
+      "featured": true,
+      "teaching_order": 7,
+      "source_match": "closest-source",
+      "plain": "The generalized divergence is always nonnegative for a proper function.",
+      "math": "f(u)+f^*(\\theta)-\\langle\\theta,u\\rangle\\ge 0",
+      "intuition": "Use the point itself in the conjugate supremum. A finite witness controls the infinite case.",
+      "why": "A minimizing decision turns the constrained conjugate into a finite potential. Its increments give the exact regret identity. Writing those increments as differences of generalized divergences introduces two comparator terms.",
+      "position": "Allow infinite gaps",
+      "proof_idea": "Use the point itself in the conjugate supremum. A finite witness controls the infinite case.",
+      "lean_notes": "The result can be positive infinity.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.generalGap",
+        "BanditRL.OnlineConvex.fenchelConjugate"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.smooth_gap",
+      "title": "Recover ordinary divergence",
+      "chapter": "online-leader-potential",
+      "featured": false,
+      "teaching_order": 8,
+      "source_match": "closest-source",
+      "plain": "For a globally convex real penalty differentiable at the base, the gap at the gradient is the ordinary Bregman divergence.",
+      "math": "G_\\psi(u,\\nabla\\psi(y))=B_\\psi(u;y)",
+      "intuition": "The tangent inequality bounds the supremum. Evaluation at the base attains it.",
+      "why": "A minimizing decision turns the constrained conjugate into a finite potential. Its increments give the exact regret identity. Writing those increments as differences of generalized divergences introduces two comparator terms.",
+      "position": "Recover ordinary divergence",
+      "proof_idea": "The tangent inequality bounds the supremum. Evaluation at the base attains it.",
+      "lean_notes": "Convexity supplies the global support property.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.generalGap",
+        "BanditRL.OnlineBregman.divergence_nonneg",
+        "BanditRL.OnlineBregman.divergence_eq_gradient"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.zero_value",
+      "title": "Compute the zero-state potential",
+      "chapter": "online-leader-potential",
+      "featured": false,
+      "teaching_order": 9,
+      "source_match": "consumer",
+      "plain": "A lower bound gives a finite conjugate at zero when the feasible set is nonempty.",
+      "math": "(\\psi+\\iota_V)^*(0)=-\\inf_V\\psi",
+      "intuition": "Bound the supremum from both sides by the infimum property.",
+      "why": "A minimizing decision turns the constrained conjugate into a finite potential. Its increments give the exact regret identity. Writing those increments as differences of generalized divergences introduces two comparator terms.",
+      "position": "Compute the zero-state potential",
+      "proof_idea": "Bound the supremum from both sides by the infimum property.",
+      "lean_notes": "Attainment of this infimum is unnecessary.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.restricted_eq",
+        "BanditRL.OnlineConvex.fenchelConjugate"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.zero_gap",
+      "title": "Evaluate the initial gap",
+      "chapter": "online-leader-potential",
+      "featured": false,
+      "teaching_order": 10,
+      "source_match": "consumer",
+      "plain": "The gap at zero equals the value above the infimum.",
+      "math": "B_i(0)=\\psi_i(u)-\\inf_V\\psi_i",
+      "intuition": "Combine the zero-state potential with feasibility.",
+      "why": "A minimizing decision turns the constrained conjugate into a finite potential. Its increments give the exact regret identity. Writing those increments as differences of generalized divergences introduces two comparator terms.",
+      "position": "Evaluate the initial gap",
+      "proof_idea": "Combine the zero-state potential with feasibility.",
+      "lean_notes": "The lower bound matters for a real infimum.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.zero_value",
+        "BanditRL.OnlineLearning.Leader.restricted_eq",
+        "BanditRL.OnlineLearning.Leader.generalGap"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.singleton_gap",
+      "title": "Compute every singleton gap",
+      "chapter": "online-leader-potential",
+      "featured": false,
+      "teaching_order": 11,
+      "source_match": "consumer",
+      "plain": "Restriction to a single point makes every gap at that point vanish.",
+      "math": "G_{\\psi+\\iota_{\\{u\\}}}(u,\\theta)=0",
+      "intuition": "The supremum has precisely one finite candidate.",
+      "why": "A minimizing decision turns the constrained conjugate into a finite potential. Its increments give the exact regret identity. Writing those increments as differences of generalized divergences introduces two comparator terms.",
+      "position": "Compute every singleton gap",
+      "proof_idea": "The supremum has precisely one finite candidate.",
+      "lean_notes": "The penalty may be arbitrary.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.restricted_eq",
+        "BanditRL.OnlineLearning.Leader.generalGap",
+        "BanditRL.OnlineConvex.fenchelConjugate"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.singleton_failure",
+      "title": "Test the printed display",
+      "chapter": "online-leader-potential",
+      "featured": true,
+      "teaching_order": 12,
+      "source_match": "consumer",
+      "plain": "With the sole action one and the identity loss, the display on page 106 gives one while regret is zero.",
+      "math": "R=0,\\quad\\mathrm{RHS}=1",
+      "intuition": "Both endpoint infima are zero. All gap terms vanish, leaving the uncentered loss.",
+      "why": "A minimizing decision turns the constrained conjugate into a finite potential. Its increments give the exact regret identity. Writing those increments as differences of generalized divergences introduces two comparator terms.",
+      "position": "Test the printed display",
+      "proof_idea": "Both endpoint infima are zero. All gap terms vanish, leaving the uncentered loss.",
+      "lean_notes": "This refutes the displayed rewrite in Remark 7.11. The preceding dual identity remains valid.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.singleton_gap"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.played_gap",
+      "title": "Expand the gap along a play",
+      "chapter": "online-leader-potential",
+      "featured": false,
+      "teaching_order": 13,
+      "source_match": "consumer",
+      "plain": "Each gap used along the path is a finite sum of real values.",
+      "math": "B_i(\\theta_i)=\\psi_i(u)+P_i-\\langle\\theta_i,u\\rangle",
+      "intuition": "Recover the finite conjugate and expand the negative feedback sum.",
+      "why": "A minimizing decision turns the constrained conjugate into a finite potential. Its increments give the exact regret identity. Writing those increments as differences of generalized divergences introduces two comparator terms.",
+      "position": "Expand the gap along a play",
+      "proof_idea": "Recover the finite conjugate and expand the negative feedback sum.",
+      "lean_notes": "The terminal state is included.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.generalGap",
+        "BanditRL.OnlineLearning.Leader.restricted_eq",
+        "BanditRL.OnlineLearning.Leader.dual_real"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.initial_minimum",
+      "title": "Bound the first penalty",
+      "chapter": "online-leader-potential",
+      "featured": false,
+      "teaching_order": 14,
+      "source_match": "consumer",
+      "plain": "The initial decision attains the minimum of the first penalty.",
+      "math": "\\psi_0(x_0)=\\min_V\\psi_0",
+      "intuition": "There is no earlier linear loss in the first objective.",
+      "why": "A minimizing decision turns the constrained conjugate into a finite potential. Its increments give the exact regret identity. Writing those increments as differences of generalized divergences introduces two comparator terms.",
+      "position": "Bound the first penalty",
+      "proof_idea": "There is no earlier linear loss in the first objective.",
+      "lean_notes": "No additional lower bound is needed at the initial date.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.linear_objective"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.endpoint_change",
+      "title": "Compare the two zero-state gaps",
+      "chapter": "online-leader-potential",
+      "featured": false,
+      "teaching_order": 15,
+      "source_match": "consumer",
+      "plain": "Equal finite endpoint infima leave the difference in comparator penalties.",
+      "math": "B_T(0)-B_0(0)=\\psi_T(u)-\\psi_0(u)",
+      "intuition": "Use the initial minimum and evaluate both gaps at zero.",
+      "why": "A minimizing decision turns the constrained conjugate into a finite potential. Its increments give the exact regret identity. Writing those increments as differences of generalized divergences introduces two comparator terms.",
+      "position": "Compare the two zero-state gaps",
+      "proof_idea": "Use the initial minimum and evaluate both gaps at zero.",
+      "lean_notes": "The two comparator values may differ.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.initial_minimum",
+        "BanditRL.OnlineLearning.Leader.zero_gap"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.gap_discrepancy",
+      "title": "Measure the error in the display",
+      "chapter": "online-leader-potential",
+      "featured": true,
+      "teaching_order": 16,
+      "source_match": "consumer",
+      "plain": "The printed expression differs from regret by the change of comparator penalty and the cumulative linear loss at that comparator.",
+      "math": "\\mathrm{RHS}-R=\\psi_T(u)-\\psi_0(u)-\\langle\\theta_T,u\\rangle",
+      "intuition": "Sum the successive gaps, then compare the two endpoint values at zero.",
+      "why": "A minimizing decision turns the constrained conjugate into a finite potential. Its increments give the exact regret identity. Writing those increments as differences of generalized divergences introduces two comparator terms.",
+      "position": "Measure the error in the display",
+      "proof_idea": "Sum the successive gaps, then compare the two endpoint values at zero.",
+      "lean_notes": "This difference is signed. It is not an error bound.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.endpoint_change"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.gap_repair",
+      "title": "Correct the gap increments",
+      "chapter": "online-leader-potential",
+      "featured": true,
+      "teaching_order": 17,
+      "source_match": "consumer",
+      "plain": "Subtracting the comparator penalty increment and centering the linear charge gives an exact gap identity for regret.",
+      "math": "\\Delta B_i-\\Delta\\psi_i+\\langle g_i,x_i-u\\rangle",
+      "intuition": "The two changes telescope, and the endpoint identity cancels the remaining penalty difference.",
+      "why": "A minimizing decision turns the constrained conjugate into a finite potential. Its increments give the exact regret identity. Writing those increments as differences of generalized divergences introduces two comparator terms.",
+      "position": "Correct the gap increments",
+      "proof_idea": "The two changes telescope, and the endpoint identity cancels the remaining penalty difference.",
+      "lean_notes": "This is a derived correction to the displayed equation in Remark 7.11.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.endpoint_change"
+      ]
     }
   ]
 }

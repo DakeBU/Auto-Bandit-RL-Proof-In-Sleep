@@ -271,3 +271,4 @@ import Tests.OnlineLeaderStep
 import Tests.OnlineVariableLeader
 import Tests.OnlineProximalLeader
 import Tests.OnlineLinearizedLeader
+import Tests.OnlineLeaderPotential
