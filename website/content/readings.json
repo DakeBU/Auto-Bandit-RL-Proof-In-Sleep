@@ -26255,6 +26255,229 @@
           "url": "https://arxiv.org/pdf/1912.13213v10#page=78"
         }
       ]
+    },
+    {
+      "slug": "online-support-growth",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Definition 4.1 and Lemma 4.2 on strong convexity",
+        "pages": "printed p. 34 / PDF p. 46",
+        "pdf_page": 46,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=46"
+      },
+      "notation": [
+        {
+          "term": "V",
+          "meaning": "Convex carrier contained in the effective domain."
+        },
+        {
+          "term": "λ",
+          "meaning": "Nonnegative curvature parameter in the given norm."
+        },
+        {
+          "term": "p",
+          "meaning": "Base point where the support is taken."
+        },
+        {
+          "term": "e",
+          "meaning": "Linear coordinates used to express the pairing."
+        }
+      ],
+      "algorithm": {
+        "title": "Read the chord condition",
+        "kind": "Supports and curvature",
+        "steps": [
+          {
+            "title": "Choose the endpoints",
+            "detail": "A strict mixture of two feasible points remains feasible.",
+            "math": "p=ax+(1-a)y,\\quad 0<a<1",
+            "fallback": "Convexity of the carrier supplies the mixture."
+          },
+          {
+            "title": "Compute the chord gap",
+            "detail": "Subtract the value at the mixture from the linearly interpolated values.",
+            "math": "G=af(x)+(1-a)f(y)-f(p)",
+            "fallback": "Properness and the domain assumption ensure finite values."
+          },
+          {
+            "title": "Require a quadratic gap",
+            "detail": "Definition 4.1 imposes this lower bound on every such gap.",
+            "math": "G\\ge \\lambda a(1-a)\\|x-y\\|^2/2",
+            "fallback": "Keep the sign, domain and properness assumptions alongside the curvature inequality."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.stronglyConvex_minimum_growth",
+        "BanditRL.OnlineConvex.stronglyConvex_support_growth",
+        "BanditRL.OnlineConvex.stronglyConvex_sourceSubgradient_growth",
+        "BanditRL.OnlineConvex.stronglyConvex_iff_sourceSubgradient_growth"
+      ],
+      "source_theorems": [
+        {
+          "label": "Start at a minimizer",
+          "pages": "printed 34 / PDF 46",
+          "pdf_page": 46,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=46",
+          "math": "f(q)\\ge f(p)+\\lambda\\|q-p\\|^2/2",
+          "fallback": "The function grows at least quadratically away from a feasible minimizer.",
+          "plain": "The function grows at least quadratically away from a feasible minimizer.",
+          "relationship": "Apply the chord inequality along a short step toward q and use minimality.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A proper extended-real objective on a real normed space. The feasible set is convex. Use a nonnegative parameter and finite objective values on that set. Coordinate subgradients support the objective globally.",
+            "assumptions": "Proper objective, convex carrier inside its domain, nonnegative parameter and chord condition.",
+            "parameters": "Any feasible minimizer and comparison point.",
+            "guarantee": "The function grows at least quadratically away from a feasible minimizer.",
+            "evaluation": "Pointwise lower bounds and chord inequalities."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "This assumes a minimizer and does not prove existence."
+          }
+        },
+        {
+          "label": "Use one relative support",
+          "pages": "printed 34 / PDF 46",
+          "pdf_page": 46,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=46",
+          "math": "f(q)-f(p)\\ge g(u)+\\lambda\\|u\\|^2/2",
+          "fallback": "For u equal to q minus p, the affine support gains a quadratic term.",
+          "plain": "For u equal to q minus p, the affine support gains a quadratic term.",
+          "relationship": "Subtract the linear functional and apply growth at a minimizer of the tilted objective.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A proper extended-real objective on a real normed space. The feasible set is convex. Use a nonnegative parameter and finite objective values on that set. Coordinate subgradients support the objective globally.",
+            "assumptions": "The guarded chord condition and one continuous linear support on V.",
+            "parameters": "A real normed space.",
+            "guarantee": "For u equal to q minus p, the affine support gains a quadratic term.",
+            "evaluation": "Pointwise lower bounds and chord inequalities."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The supporting inequality need only hold on V."
+          }
+        },
+        {
+          "label": "Write the slope in coordinates",
+          "pages": "printed 34 / PDF 46",
+          "pdf_page": 46,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=46",
+          "math": "g(u)=\\langle s,e(u)\\rangle",
+          "fallback": "A global coordinate subgradient supplies the linear term in the growth bound.",
+          "plain": "A global coordinate subgradient supplies the linear term in the growth bound.",
+          "relationship": "Compose the coordinate map with the inner product against the subgradient and restrict to V.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A proper extended-real objective on a real normed space. The feasible set is convex. Use a nonnegative parameter and finite objective values on that set. Coordinate subgradients support the objective globally.",
+            "assumptions": "The guarded chord condition and a global subgradient at p.",
+            "parameters": "A linear isomorphism into finite Euclidean coordinates.",
+            "guarantee": "A global coordinate subgradient supplies the linear term in the growth bound.",
+            "evaluation": "Pointwise lower bounds and chord inequalities."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The norm remains on the original space."
+          }
+        },
+        {
+          "label": "Recover the entire chord condition",
+          "pages": "printed 34 / PDF 46",
+          "pdf_page": 46,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=46",
+          "math": "G\\ge \\lambda a(1-a)\\|x-y\\|^2/2",
+          "fallback": "The chord inequality is equivalent to quadratic growth from every global subgradient at each feasible point.",
+          "plain": "The chord inequality is equivalent to quadratic growth from every global subgradient at each feasible point.",
+          "relationship": "Take a support at the mixture and add the weighted bounds toward both endpoints.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A proper extended-real objective on a real normed space. The feasible set is convex. Use a nonnegative parameter and finite objective values on that set. Coordinate subgradients support the objective globally.",
+            "assumptions": "Proper objective, convex V and a global coordinate subgradient at every point of V.",
+            "parameters": "Nonnegative parameter and any norm in finite dimension.",
+            "guarantee": "The chord inequality is equivalent to quadratic growth from every global subgradient at each feasible point.",
+            "evaluation": "Pointwise lower bounds and chord inequalities."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Properness and subgradient existence supply the domain condition."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A boundary support can be relative",
+        "intro": "Consider the square on the real line. Restrict comparisons to the nonnegative ray and take the base point to be zero.",
+        "steps": [
+          {
+            "title": "Try a negative slope",
+            "detail": "On the ray, slope minus one gives a valid lower support.",
+            "math": "z\\ge 0\\implies -z\\le z^2",
+            "fallback": "The support only needs to hold at feasible points."
+          },
+          {
+            "title": "Check an omitted point",
+            "detail": "At minus one half the affine prediction exceeds the objective.",
+            "math": "1/2>1/4",
+            "fallback": "This slope is absent from the global subdifferential."
+          },
+          {
+            "title": "Use the relative result",
+            "detail": "With curvature two the stronger bound still holds on the ray.",
+            "math": "z^2\\ge -z+z^2\\quad(z\\ge 0)",
+            "fallback": "The relative-support estimate applies directly."
+          }
+        ],
+        "takeaway": "The support required for the forward estimate can be local to the carrier. The full equivalence below uses global subgradients.",
+        "boundary": "A supporting plane at one endpoint alone does not justify the converse proof at every mixture."
+      },
+      "proof_bridge": {
+        "title": "Why ask for a support at every point?",
+        "summary": "For the converse apply the two lower bounds at a common mixture p. Weight them by the same coefficients used to form p.",
+        "steps": [
+          {
+            "title": "Cancel the support",
+            "detail": "The weighted displacements sum to zero. Linearity removes the slope.",
+            "math": "a(x-p)+(1-a)(y-p)=0",
+            "fallback": "Choose one subgradient at p for both inequalities."
+          },
+          {
+            "title": "Keep the quadratic terms",
+            "detail": "Both distances scale from the same chord by complementary factors.",
+            "math": "\\|x-p\\|=(1-a)\\|x-y\\|",
+            "fallback": "Interchanging x and y gives the second distance with factor a."
+          },
+          {
+            "title": "Combine the coefficients",
+            "detail": "The two weighted squared factors yield the chord coefficient.",
+            "math": "a(1-a)^2+(1-a)a^2=a(1-a)",
+            "fallback": "The calculation works in any norm."
+          }
+        ],
+        "boundary": "Linear coordinates describe the pairing. They need not preserve distances. For the equivalence, properness and global subgradients at every feasible point imply finite values there."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Proof by evaluating a support at the mixture",
+          "pages": "printed p. 35 / PDF p. 47",
+          "pdf_page": 47,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=47"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Application to existence and uniqueness",
+          "pages": "printed p. 66 / PDF p. 78",
+          "pdf_page": 78,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=78"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,49 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Definition 4.1 and Lemma 4.2 on strong convexity, printed p. 34 / PDF p. 46",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=46"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Proper objective, convex carrier inside its effective domain, nonnegative curvature parameter, arbitrary chosen norm.",
+    "For the equivalence every feasible point has a global subgradient in linear coordinates. This implies finiteness on the carrier.",
+    "The forward growth estimates use respectively minimality, one relative support, or one global coordinate subgradient."
+  ],
+  "representation": [
+    "The fixed-norm inequality of Definition 4.1 is inline with its hypotheses in the three growth results. The curvature predicate alone omits sign, properness and domain assumptions.",
+    "The coordinate pairing is global and the norm remains on the original space. A continuous linear functional supporting only on V suffices for the forward estimate."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.stronglyConvex_minimum_growth": {
+      "header": "theorem stronglyConvex_minimum_growth {E : Type*}\n    [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (f : E → EReal) (V : Set E) (lam : ℝ)\n    (hf : SourceProper f) (hV : Convex ℝ V)\n    (hdom : V ⊆ effectiveDomain f) (hlam : 0 ≤ lam)\n    (hstrong : ∀ x ∈ V, ∀ y ∈ V, ∀ a : ℝ, 0 < a → a < 1 →\n      f (a • x + (1 - a) • y) ≤\n        (a : EReal) * f x + ((1 - a : ℝ) : EReal) * f y -\n          (((lam / 2) * a * (1 - a) * ‖x - y‖ ^ 2 : ℝ) : EReal))\n    (p : E) (hp : p ∈ V) (hmin : IsMinOn f V p)\n    (q : E) (hq : q ∈ V) :\n    (f p).toReal + (lam / 2) * ‖q - p‖ ^ 2 ≤ (f q).toReal",
+      "sha256": "1ed6c17d10c4af422d583ac7ba653f454de6c90d76c70acfcc6e7760e45466ee"
+    },
+    "BanditRL.OnlineConvex.stronglyConvex_support_growth": {
+      "header": "theorem stronglyConvex_support_growth {E : Type*}\n    [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (f : E → EReal) (V : Set E) (lam : ℝ)\n    (hf : SourceProper f) (hV : Convex ℝ V)\n    (hdom : V ⊆ effectiveDomain f) (hlam : 0 ≤ lam)\n    (hstrong : ∀ x ∈ V, ∀ y ∈ V, ∀ a : ℝ, 0 < a → a < 1 →\n      f (a • x + (1 - a) • y) ≤\n        (a : EReal) * f x + ((1 - a : ℝ) : EReal) * f y -\n          (((lam / 2) * a * (1 - a) * ‖x - y‖ ^ 2 : ℝ) : EReal))\n    (p : E) (hp : p ∈ V) (g : E →L[ℝ] ℝ)\n    (hsupport : ∀ z ∈ V, f p + (g (z - p) : EReal) ≤ f z)\n    (q : E) (hq : q ∈ V) :\n    (f p).toReal + g (q - p) + (lam / 2) * ‖q - p‖ ^ 2 ≤ (f q).toReal",
+      "sha256": "928c32e32063da273d0ea7f2daf88d397166dc19f14b261f69f12e173fca6768"
+    },
+    "BanditRL.OnlineConvex.stronglyConvex_sourceSubgradient_growth": {
+      "header": "theorem stronglyConvex_sourceSubgradient_growth {E : Type*}\n    [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (d : ℕ) (e : E ≃ₗ[ℝ] EuclideanSpace ℝ (Fin d))\n    (f : E → EReal) (V : Set E) (lam : ℝ)\n    (hf : SourceProper f) (hV : Convex ℝ V)\n    (hdom : V ⊆ effectiveDomain f) (hlam : 0 ≤ lam)\n    (hstrong : ∀ x ∈ V, ∀ y ∈ V, ∀ a : ℝ, 0 < a → a < 1 →\n      f (a • x + (1 - a) • y) ≤\n        (a : EReal) * f x + ((1 - a : ℝ) : EReal) * f y -\n          (((lam / 2) * a * (1 - a) * ‖x - y‖ ^ 2 : ℝ) : EReal))\n    (p : E) (hp : p ∈ V) (g : EuclideanSpace ℝ (Fin d))\n    (hg : g ∈ SourceSubdifferential (fun u => f (e.symm u)) (e p))\n    (q : E) (hq : q ∈ V) :\n    (f p).toReal + inner ℝ g (e (q - p)) +\n      (lam / 2) * ‖q - p‖ ^ 2 ≤ (f q).toReal",
+      "sha256": "b14b9e6d5246be79a6070470c31159a0220f451c01e47cc92f9eff677a58c485"
+    },
+    "BanditRL.OnlineConvex.stronglyConvex_iff_sourceSubgradient_growth": {
+      "header": "theorem stronglyConvex_iff_sourceSubgradient_growth {E : Type*}\n    [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (d : ℕ) (e : E ≃ₗ[ℝ] EuclideanSpace ℝ (Fin d))\n    (f : E → EReal) (V : Set E) (lam : ℝ)\n    (hf : SourceProper f) (hV : Convex ℝ V) (hlam : 0 ≤ lam)\n    (hsub : ∀ p ∈ V,\n      (SourceSubdifferential (fun u => f (e.symm u)) (e p)).Nonempty) :\n    (∀ x ∈ V, ∀ y ∈ V, ∀ a : ℝ, 0 < a → a < 1 →\n      f (a • x + (1 - a) • y) ≤\n        (a : EReal) * f x + ((1 - a : ℝ) : EReal) * f y -\n          (((lam / 2) * a * (1 - a) * ‖x - y‖ ^ 2 : ℝ) : EReal)) ↔\n    (∀ p ∈ V, ∀ q ∈ V, ∀ g : EuclideanSpace ℝ (Fin d),\n      g ∈ SourceSubdifferential (fun u => f (e.symm u)) (e p) →\n        (f p).toReal + inner ℝ g (e (q - p)) +\n          (lam / 2) * ‖q - p‖ ^ 2 ≤ (f q).toReal)",
+      "sha256": "6814ed82cc6e4940305632f645e86655ea52bbe9bccf0c1a82fecf4115a4da00"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineStrongConvexMinimum.lean": "d88c6cf92186a2547561a41eb9fe19d450f8f6cbfbd8631c1637c5bbbfdb95ac",
+    "BanditRLProof/OnlineStrongConvexSupport.lean": "134fae868bbd5078a9e9047ed2d54c64d388168db6d3d4660b5b3b5fb8c155b7",
+    "BanditRLProof/OnlineStrongConvexSourceSubgradient.lean": "efa99f4bd6beeb98d5d9e7bde307a084f9df2d296b7071925fad40c45d585171",
+    "BanditRLProof/OnlineStrongConvexSubgradientIff.lean": "7b0f9f5e21a7d904ef817ac850fc1cd3dcd75b782b1df21798d4f6e81f1d66ae"
+  },
+  "blind_packet_sha256": "8335415edaddbed13fc76cbd61df164f93bc6d7c28475bc2cbe1fbc09138a78d",
+  "packet_digests": [
+    "8335415edaddbed13fc76cbd61df164f93bc6d7c28475bc2cbe1fbc09138a78d"
+  ],
+  "reviewed_statement": "import Mathlib\nopen Set\nnamespace Example\n\ndef effectiveDomain {E : Type*} (f : E → EReal) : Set E := {x | f x < ⊤}\n\ndef SourceClosed {E : Type*} [TopologicalSpace E] (f : E → EReal) : Prop :=\n  ∀ r : ℝ, IsClosed {x | f x ≤ (r : EReal)}\n\ndef SourceProper {E : Type*} (f : E → EReal) : Prop :=\n  (∀ x, f x ≠ ⊥) ∧ ∃ x, ∃ r : ℝ, f x = (r : EReal)\n\ndef SourceSubdifferential {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (f : E → EReal) (x : E) : Set E :=\n  {g | ∀ y, f x + (inner ℝ g (y - x) : EReal) ≤ f y}\n\ndef curvature {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (f : E → EReal) (V : Set E) (μ : ℝ) : Prop :=\n  Convex ℝ V ∧ ∀ x ∈ V, ∀ y ∈ V, ∀ a : ℝ, 0 < a → a < 1 →\n    f (a • x + (1-a) • y) ≤\n      (a : EReal) * f x + ((1-a : ℝ) : EReal) * f y -\n        (((μ/2)*a*(1-a)*‖x-y‖^2 : ℝ) : EReal)\n\ndef target0 : Prop :=\n  ∀ {E : Type*}\n    [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (f : E → EReal) (V : Set E) (lam : ℝ)\n    (hf : SourceProper f) (hV : Convex ℝ V)\n    (hdom : V ⊆ effectiveDomain f) (hlam : 0 ≤ lam)\n    (hstrong : ∀ x ∈ V, ∀ y ∈ V, ∀ a : ℝ, 0 < a → a < 1 →\n      f (a • x + (1 - a) • y) ≤\n        (a : EReal) * f x + ((1 - a : ℝ) : EReal) * f y -\n          (((lam / 2) * a * (1 - a) * ‖x - y‖ ^ 2 : ℝ) : EReal))\n    (p : E) (hp : p ∈ V) (hmin : IsMinOn f V p)\n    (q : E) (hq : q ∈ V),\n    (f p).toReal + (lam / 2) * ‖q - p‖ ^ 2 ≤ (f q).toReal\n\ndef target1 : Prop :=\n  ∀ {E : Type*}\n    [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (f : E → EReal) (V : Set E) (lam : ℝ)\n    (hf : SourceProper f) (hV : Convex ℝ V)\n    (hdom : V ⊆ effectiveDomain f) (hlam : 0 ≤ lam)\n    (hstrong : ∀ x ∈ V, ∀ y ∈ V, ∀ a : ℝ, 0 < a → a < 1 →\n      f (a • x + (1 - a) • y) ≤\n        (a : EReal) * f x + ((1 - a : ℝ) : EReal) * f y -\n          (((lam / 2) * a * (1 - a) * ‖x - y‖ ^ 2 : ℝ) : EReal))\n    (p : E) (hp : p ∈ V) (g : E →L[ℝ] ℝ)\n    (hsupport : ∀ z ∈ V, f p + (g (z - p) : EReal) ≤ f z)\n    (q : E) (hq : q ∈ V),\n    (f p).toReal + g (q - p) + (lam / 2) * ‖q - p‖ ^ 2 ≤ (f q).toReal\n\ndef target2 : Prop :=\n  ∀ {E : Type*}\n    [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (d : ℕ) (e : E ≃ₗ[ℝ] EuclideanSpace ℝ (Fin d))\n    (f : E → EReal) (V : Set E) (lam : ℝ)\n    (hf : SourceProper f) (hV : Convex ℝ V)\n    (hdom : V ⊆ effectiveDomain f) (hlam : 0 ≤ lam)\n    (hstrong : ∀ x ∈ V, ∀ y ∈ V, ∀ a : ℝ, 0 < a → a < 1 →\n      f (a • x + (1 - a) • y) ≤\n        (a : EReal) * f x + ((1 - a : ℝ) : EReal) * f y -\n          (((lam / 2) * a * (1 - a) * ‖x - y‖ ^ 2 : ℝ) : EReal))\n    (p : E) (hp : p ∈ V) (g : EuclideanSpace ℝ (Fin d))\n    (hg : g ∈ SourceSubdifferential (fun u => f (e.symm u)) (e p))\n    (q : E) (hq : q ∈ V),\n    (f p).toReal + inner ℝ g (e (q - p)) +\n      (lam / 2) * ‖q - p‖ ^ 2 ≤ (f q).toReal\n\ndef target3 : Prop :=\n  ∀ {E : Type*}\n    [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (d : ℕ) (e : E ≃ₗ[ℝ] EuclideanSpace ℝ (Fin d))\n    (f : E → EReal) (V : Set E) (lam : ℝ)\n    (hf : SourceProper f) (hV : Convex ℝ V) (hlam : 0 ≤ lam)\n    (hsub : ∀ p ∈ V,\n      (SourceSubdifferential (fun u => f (e.symm u)) (e p)).Nonempty),\n    (∀ x ∈ V, ∀ y ∈ V, ∀ a : ℝ, 0 < a → a < 1 →\n      f (a • x + (1 - a) • y) ≤\n        (a : EReal) * f x + ((1 - a : ℝ) : EReal) * f y -\n          (((lam / 2) * a * (1 - a) * ‖x - y‖ ^ 2 : ℝ) : EReal)) ↔\n    (∀ p ∈ V, ∀ q ∈ V, ∀ g : EuclideanSpace ℝ (Fin d),\n      g ∈ SourceSubdifferential (fun u => f (e.symm u)) (e p) →\n        (f p).toReal + inner ℝ g (e (q - p)) +\n          (lam / 2) * ‖q - p‖ ^ 2 ≤ (f q).toReal)\n\nend Example\n",
+  "correspondence": "Definition 4.1 at a specified norm and a nonnegative modulus, with properness and the domain guard. The existential convention over choices of norms is not separately encoded. Lemma 4.2 in both directions. Reuses four compiled results."
+}

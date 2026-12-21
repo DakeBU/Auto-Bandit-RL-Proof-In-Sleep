@@ -16745,6 +16745,81 @@
         "BanditRL.OnlineLearning.Leader.update_real",
         "BanditRL.OnlineLearning.Leader.dual_cost"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.stronglyConvex_minimum_growth",
+      "title": "Start at a minimizer",
+      "chapter": "online-support-growth",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The function grows at least quadratically away from a feasible minimizer.",
+      "math": "f(q)\\ge f(p)+\\lambda\\|q-p\\|^2/2",
+      "intuition": "Apply the chord inequality along a short step toward q and use minimality.",
+      "why": "A single support gives a lower bound from one point. To recover the chord inequality, take a support at the mixture of the two endpoints. This explains the all-points assumption in the equivalence.",
+      "position": "Start at a minimizer",
+      "proof_idea": "Apply the chord inequality along a short step toward q and use minimality.",
+      "lean_notes": "This assumes a minimizer and does not prove existence.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.SourceProper",
+        "BanditRL.OnlineConvex.effectiveDomain"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.stronglyConvex_support_growth",
+      "title": "Use one relative support",
+      "chapter": "online-support-growth",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "For u equal to q minus p, the affine support gains a quadratic term.",
+      "math": "f(q)-f(p)\\ge g(u)+\\lambda\\|u\\|^2/2",
+      "intuition": "Subtract the linear functional and apply growth at a minimizer of the tilted objective.",
+      "why": "A single support gives a lower bound from one point. To recover the chord inequality, take a support at the mixture of the two endpoints. This explains the all-points assumption in the equivalence.",
+      "position": "Use one relative support",
+      "proof_idea": "Subtract the linear functional and apply growth at a minimizer of the tilted objective.",
+      "lean_notes": "The supporting inequality need only hold on V.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.stronglyConvex_minimum_growth"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.stronglyConvex_sourceSubgradient_growth",
+      "title": "Write the slope in coordinates",
+      "chapter": "online-support-growth",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "A global coordinate subgradient supplies the linear term in the growth bound.",
+      "math": "g(u)=\\langle s,e(u)\\rangle",
+      "intuition": "Compose the coordinate map with the inner product against the subgradient and restrict to V.",
+      "why": "A single support gives a lower bound from one point. To recover the chord inequality, take a support at the mixture of the two endpoints. This explains the all-points assumption in the equivalence.",
+      "position": "Write the slope in coordinates",
+      "proof_idea": "Compose the coordinate map with the inner product against the subgradient and restrict to V.",
+      "lean_notes": "The norm remains on the original space.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.stronglyConvex_support_growth",
+        "BanditRL.OnlineConvex.SourceSubdifferential"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.stronglyConvex_iff_sourceSubgradient_growth",
+      "title": "Recover the entire chord condition",
+      "chapter": "online-support-growth",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "closest-source",
+      "plain": "The chord inequality is equivalent to quadratic growth from every global subgradient at each feasible point.",
+      "math": "G\\ge \\lambda a(1-a)\\|x-y\\|^2/2",
+      "intuition": "Take a support at the mixture and add the weighted bounds toward both endpoints.",
+      "why": "A single support gives a lower bound from one point. To recover the chord inequality, take a support at the mixture of the two endpoints. This explains the all-points assumption in the equivalence.",
+      "position": "Recover the entire chord condition",
+      "proof_idea": "Take a support at the mixture and add the weighted bounds toward both endpoints.",
+      "lean_notes": "Properness and subgradient existence supply the domain condition.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.stronglyConvex_sourceSubgradient_growth",
+        "BanditRL.OnlineConvex.subgradient_point_finite"
+      ]
     }
   ]
 }
