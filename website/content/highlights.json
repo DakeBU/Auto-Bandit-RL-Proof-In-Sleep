@@ -21099,6 +21099,219 @@
         "BanditRL.OnlineLearning.Leader.obj",
         "BanditRL.OnlineLearning.Leader.mirror_single"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.split_grad",
+      "title": "Differentiate the shifted penalty",
+      "chapter": "online-local-split",
+      "featured": false,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The gradient is affine.",
+      "math": "\\psi^\\prime(z)=z-1/2",
+      "intuition": "Differentiate both polynomial terms.",
+      "why": "Lemma 7.15 inherits a closed nonempty feasible set. Its proof applies a first-order condition that needs more. On two points the unique decisions give regret 2 while every pair of intermediate points gives an upper bound of only 1.5.",
+      "position": "Differentiate the shifted penalty",
+      "proof_idea": "Differentiate both polynomial terms.",
+      "lean_notes": "The domain is the entire line.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.splitPenalty"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.split_hessian",
+      "title": "Compute the Hessian",
+      "chapter": "online-local-split",
+      "featured": false,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The derivative of the gradient is the identity map.",
+      "math": "H(z)=1",
+      "intuition": "Differentiate the affine gradient.",
+      "why": "Lemma 7.15 inherits a closed nonempty feasible set. Its proof applies a first-order condition that needs more. On two points the unique decisions give regret 2 while every pair of intermediate points gives an upper bound of only 1.5.",
+      "position": "Compute the Hessian",
+      "proof_idea": "Differentiate the affine gradient.",
+      "lean_notes": "Inversion leaves this operator unchanged.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.split_grad"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.split_curved",
+      "title": "Check the curvature hypothesis",
+      "chapter": "online-local-split",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The potential is twice differentiable with symmetric positive definite Hessian everywhere.",
+      "math": "v\\ne0\\implies vH(z)v>0",
+      "intuition": "The quadratic form is a nonzero square for each nonzero direction.",
+      "why": "Lemma 7.15 inherits a closed nonempty feasible set. Its proof applies a first-order condition that needs more. On two points the unique decisions give regret 2 while every pair of intermediate points gives an upper bound of only 1.5.",
+      "position": "Check the curvature hypothesis",
+      "proof_idea": "The quadratic form is a nonzero square for each nonzero direction.",
+      "lean_notes": "The Hessian stays positive even across the gap in the feasible set.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.curved",
+        "BanditRL.OnlineLearning.Leader.split_grad",
+        "BanditRL.OnlineLearning.Leader.split_hessian"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.split_cost",
+      "title": "Evaluate the inverse Hessian cost",
+      "chapter": "online-local-split",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "Every point gives exactly one half.",
+      "math": "C(z)=1/2",
+      "intuition": "Invert the identity and evaluate the unit quadratic form.",
+      "why": "Lemma 7.15 inherits a closed nonempty feasible set. Its proof applies a first-order condition that needs more. On two points the unique decisions give regret 2 while every pair of intermediate points gives an upper bound of only 1.5.",
+      "position": "Evaluate the inverse Hessian cost",
+      "proof_idea": "Invert the identity and evaluate the unit quadratic form.",
+      "lean_notes": "No intermediate point improves the result.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.localCost",
+        "BanditRL.OnlineLearning.Leader.split_hessian"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.split_domain",
+      "title": "Check the feasible set",
+      "chapter": "online-local-split",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "The set is nonempty and closed but fails convexity.",
+      "math": "V=\\{-1,1\\}",
+      "intuition": "The midpoint zero is missing.",
+      "why": "Lemma 7.15 inherits a closed nonempty feasible set. Its proof applies a first-order condition that needs more. On two points the unique decisions give regret 2 while every pair of intermediate points gives an upper bound of only 1.5.",
+      "position": "Check the feasible set",
+      "proof_idea": "The midpoint zero is missing.",
+      "lean_notes": "Lemma 7.1 allows this domain.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.split_first",
+      "title": "Choose the first decision",
+      "chapter": "online-local-split",
+      "featured": false,
+      "teaching_order": 6,
+      "source_match": "consumer",
+      "plain": "One is the unique initial leader.",
+      "math": "A_0=\\{1\\}",
+      "intuition": "Compare the two penalty values.",
+      "why": "Lemma 7.15 inherits a closed nonempty feasible set. Its proof applies a first-order condition that needs more. On two points the unique decisions give regret 2 while every pair of intermediate points gives an upper bound of only 1.5.",
+      "position": "Choose the first decision",
+      "proof_idea": "Compare the two penalty values.",
+      "lean_notes": "There is no tie.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.choices",
+        "BanditRL.OnlineLearning.Leader.splitPenalty",
+        "BanditRL.OnlineLearning.Leader.linear_objective"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.split_last",
+      "title": "Choose the auxiliary decision",
+      "chapter": "online-local-split",
+      "featured": false,
+      "teaching_order": 7,
+      "source_match": "consumer",
+      "plain": "Minus one is the unique next leader.",
+      "math": "A_1=\\{-1\\}",
+      "intuition": "Add the identity loss at each point.",
+      "why": "Lemma 7.15 inherits a closed nonempty feasible set. Its proof applies a first-order condition that needs more. On two points the unique decisions give regret 2 while every pair of intermediate points gives an upper bound of only 1.5.",
+      "position": "Choose the auxiliary decision",
+      "proof_idea": "Add the identity loss at each point.",
+      "lean_notes": "The loss reverses the order.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.choices",
+        "BanditRL.OnlineLearning.Leader.splitPenalty",
+        "BanditRL.OnlineLearning.Leader.linear_objective"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.split_square",
+      "title": "Expand the mirror objective",
+      "chapter": "online-local-split",
+      "featured": false,
+      "teaching_order": 8,
+      "source_match": "consumer",
+      "plain": "The mirror objective is a constant plus a half square.",
+      "math": "y+D_\\psi(y,1)=(y^2+1)/2",
+      "intuition": "Substitute the initial gradient.",
+      "why": "Lemma 7.15 inherits a closed nonempty feasible set. Its proof applies a first-order condition that needs more. On two points the unique decisions give regret 2 while every pair of intermediate points gives an upper bound of only 1.5.",
+      "position": "Expand the mirror objective",
+      "proof_idea": "Substitute the initial gradient.",
+      "lean_notes": "This minimization uses the whole space.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.split_curved",
+        "BanditRL.OnlineLearning.Leader.split_grad",
+        "BanditRL.OnlineBregman.divergence_eq_gradient"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.split_mirror",
+      "title": "Locate the mirror point",
+      "chapter": "online-local-split",
+      "featured": true,
+      "teaching_order": 9,
+      "source_match": "consumer",
+      "plain": "The only mirror minimizer is zero.",
+      "math": "M(1)=\\{0\\}",
+      "intuition": "Use strict positivity of the square away from zero.",
+      "why": "Lemma 7.15 inherits a closed nonempty feasible set. Its proof applies a first-order condition that needs more. On two points the unique decisions give regret 2 while every pair of intermediate points gives an upper bound of only 1.5.",
+      "position": "Locate the mirror point",
+      "proof_idea": "Use strict positivity of the square away from zero.",
+      "lean_notes": "The mirror point is interior to the domain of the potential.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.mirrorChoices",
+        "BanditRL.OnlineLearning.Leader.split_square"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.split_play",
+      "title": "Verify a legal path",
+      "chapter": "online-local-split",
+      "featured": true,
+      "teaching_order": 10,
+      "source_match": "consumer",
+      "plain": "The two decisions satisfy the leader rule.",
+      "math": "(x_0,x_1)=(1,-1)",
+      "intuition": "Read the two singleton sets.",
+      "why": "Lemma 7.15 inherits a closed nonempty feasible set. Its proof applies a first-order condition that needs more. On two points the unique decisions give regret 2 while every pair of intermediate points gives an upper bound of only 1.5.",
+      "position": "Verify a legal path",
+      "proof_idea": "Read the two singleton sets.",
+      "lean_notes": "Only the first decision incurs a loss.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.play",
+        "BanditRL.OnlineLearning.Leader.split_first",
+        "BanditRL.OnlineLearning.Leader.split_last"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.split_failure",
+      "title": "Disprove the bound as stated",
+      "chapter": "online-local-split",
+      "featured": true,
+      "teaching_order": 11,
+      "source_match": "consumer",
+      "plain": "For comparator minus one every pair of intermediate points gives a right side strictly smaller than regret.",
+      "math": "3/2<2",
+      "intuition": "Combine the penalty gap, both constant costs and the legal path.",
+      "why": "Lemma 7.15 inherits a closed nonempty feasible set. Its proof applies a first-order condition that needs more. On two points the unique decisions give regret 2 while every pair of intermediate points gives an upper bound of only 1.5.",
+      "position": "Disprove the bound as stated",
+      "proof_idea": "Combine the penalty gap, both constant costs and the legal path.",
+      "lean_notes": "The counterexample is specific to the hypotheses inherited from Lemma 7.1.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.split_play",
+        "BanditRL.OnlineLearning.Leader.split_domain",
+        "BanditRL.OnlineLearning.Leader.split_curved",
+        "BanditRL.OnlineLearning.Leader.split_mirror",
+        "BanditRL.OnlineLearning.Leader.split_cost",
+        "BanditRL.OnlineLearning.Leader.initial_minimum"
+      ]
     }
   ]
 }

@@ -1,0 +1,75 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Lemma 7.15 under the hypotheses inherited from Lemma 7.1, printed p. 108 / PDF p. 120",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=120"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Lemma 7.1 gives a closed nonempty feasible set. Use the two real points minus one and one.",
+    "A fixed real quadratic has positive definite Hessian on the entire line. There is one linear loss with coefficient one.",
+    "The two leader minimizers and the unconstrained mirror minimizer exist and are unique."
+  ],
+  "representation": [
+    "The two leader dates are indexed zero and one. Only the first date incurs a loss.",
+    "At one round the drift sum is empty and the comparator is minus one. The same penalty is used at both dates.",
+    "The inverse Hessian cost is half the real inner product against the inverse derivative of the gradient."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.Leader.split_grad": {
+      "header": "theorem split_grad (z : ℝ) : HasGradientAt splitPenalty (z - 1/2) z",
+      "sha256": "5dcfb8e6dbd767f2b51ef68ccf098485bff5696e716364337412ef618553d08d"
+    },
+    "BanditRL.OnlineLearning.Leader.split_hessian": {
+      "header": "theorem split_hessian (z : ℝ) :\n    HasFDerivAt (gradient splitPenalty) (ContinuousLinearMap.id ℝ ℝ) z",
+      "sha256": "ea1b07d829a6b119aa9e5644c2b5f749e005950be1091e4befc9d51d2f253bd4"
+    },
+    "BanditRL.OnlineLearning.Leader.split_curved": {
+      "header": "theorem split_curved : curved splitPenalty",
+      "sha256": "2fa2116fa9d77f10cd4ba1c03be99728d824d0c6353903b8f1f7fe2f5fa034b0"
+    },
+    "BanditRL.OnlineLearning.Leader.split_cost": {
+      "header": "theorem split_cost (z : ℝ) : localCost splitPenalty 1 z = 1/2",
+      "sha256": "5d9849fff5266aad536d7a6d46d129e56541d67f51d5094783f7558fadd9f7f9"
+    },
+    "BanditRL.OnlineLearning.Leader.split_domain": {
+      "header": "theorem split_domain :\n    IsClosed ({-1,1} : Set ℝ) ∧ ({-1,1} : Set ℝ).Nonempty ∧ ¬ Convex ℝ ({-1,1} : Set ℝ)",
+      "sha256": "2f7bd33b240d2329eae9f27e006aa56fb348dee108346226cd4f2edb1a9be458"
+    },
+    "BanditRL.OnlineLearning.Leader.split_first": {
+      "header": "theorem split_first :\n    choices ({-1,1} : Set ℝ) (fun _ => splitPenalty)\n      (fun _ z => (inner ℝ (1:ℝ) z : EReal)) 0 = {1}",
+      "sha256": "95d89a40d4d527fd8567d7882f95059dff448b425ab79acf17f87400b07d1964"
+    },
+    "BanditRL.OnlineLearning.Leader.split_last": {
+      "header": "theorem split_last :\n    choices ({-1,1} : Set ℝ) (fun _ => splitPenalty)\n      (fun _ z => (inner ℝ (1:ℝ) z : EReal)) 1 = {-1}",
+      "sha256": "7fde6ad6eb12b61747efcd61a79f904604a2e4cac35fca80503d12fc800f9411"
+    },
+    "BanditRL.OnlineLearning.Leader.split_square": {
+      "header": "theorem split_square (u : ℝ) :\n    inner ℝ ((1:ℝ) • (1:ℝ)) u + divergence splitPenalty u 1 = (u^2+1)/2",
+      "sha256": "a54dfe835d78c22e02284bb51d581a4b8627897ac3869d724b34f51df99ddfa7"
+    },
+    "BanditRL.OnlineLearning.Leader.split_mirror": {
+      "header": "theorem split_mirror : mirrorChoices splitPenalty 1 1 1 = {0}",
+      "sha256": "1c6d8abf8080a878e7d7ffca254b1f42fc6eb2cad4d6e50e995edd3f7c463dd5"
+    },
+    "BanditRL.OnlineLearning.Leader.split_play": {
+      "header": "theorem split_play :\n    play ({-1,1} : Set ℝ) (fun _ => splitPenalty) (fun _ z => (inner ℝ (1:ℝ) z : EReal))\n      (fun i => if i = 0 then 1 else -1) 2",
+      "sha256": "a8a002ab499686ca6a5a26702548787a9362dc7d76ee4c7ea897a5fcfcecb4c3"
+    },
+    "BanditRL.OnlineLearning.Leader.split_failure": {
+      "header": "theorem split_failure :\n  let V : Set ℝ := {-1,1}\n  let ψ := splitPenalty\n  let x : ℕ → ℝ := fun i => if i = 0 then 1 else -1\n  IsClosed V ∧ V.Nonempty ∧ ¬ Convex ℝ V ∧ curved ψ ∧\n    play V (fun _ => ψ) (fun _ z => (inner ℝ (1:ℝ) z : EReal)) x 2 ∧\n    choices V (fun _ => ψ) (fun _ z => (inner ℝ (1:ℝ) z : EReal)) 0 = {1} ∧\n    choices V (fun _ => ψ) (fun _ z => (inner ℝ (1:ℝ) z : EReal)) 1 = {-1} ∧\n    mirrorChoices ψ 1 1 (x 0) = {0} ∧\n    IsLeast (ψ '' V) (ψ (x 0)) ∧ (-1 : ℝ) ∈ V ∧\n    inner ℝ (gradient ψ (x 0)) (x 1 - x 0) < 0 ∧\n    ∀ z ∈ segment ℝ (x 0) (x 1), ∀ w ∈ segment ℝ (x 0) 0,\n      ψ (-1) - ψ (x 0) + min (localCost ψ 1 z) (localCost ψ 1 w) <\n      inner ℝ (1:ℝ) (x 0 - (-1))",
+      "sha256": "daf501e1bb543630a0798669f253e5969aa611f6a09e7971bc814ab03a2e372d"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineLocalSplit.lean": "0a978b98b3a3335affd42e1a725098ca36abf80765c68def8465f5f7d7c30ab7"
+  },
+  "blind_packet_sha256": "59a00a02d418be2984683cac0fb74b94124da29aeb9665b89c75afa4e27f181e",
+  "packet_digests": [
+    "59a00a02d418be2984683cac0fb74b94124da29aeb9665b89c75afa4e27f181e"
+  ],
+  "reviewed_statement": "def curved (ψ : E → ℝ) : Prop :=\n  Differentiable ℝ ψ ∧ Differentiable ℝ (gradient ψ) ∧\n    ∀ z, let H := fderiv ℝ (gradient ψ) z\n         (∀ u v, inner ℝ (H u) v = inner ℝ u (H v)) ∧\n         ∀ u, u ≠ 0 → 0 < inner ℝ u (H u)\n\ndef localCost (ψ : E → ℝ) (g z : E) : ℝ :=\n  inner ℝ g ((fderiv ℝ (gradient ψ) z).inverse g) / 2\n\nend\n\ndef splitPenalty (z : ℝ) : ℝ := z^2 / 2 - z / 2\n\ndef splitTarget : Prop :=\n  let V : Set ℝ := {-1,1}\n  let ψ := splitPenalty\n  let x : ℕ → ℝ := fun i => if i = 0 then 1 else -1\n  IsClosed V ∧ V.Nonempty ∧ ¬ Convex ℝ V ∧ curved ψ ∧\n    play V (fun _ => ψ) (fun _ z => (inner ℝ (1:ℝ) z : EReal)) x 2 ∧\n    choices V (fun _ => ψ) (fun _ z => (inner ℝ (1:ℝ) z : EReal)) 0 = {1} ∧\n    choices V (fun _ => ψ) (fun _ z => (inner ℝ (1:ℝ) z : EReal)) 1 = {-1} ∧\n    mirrorChoices ψ 1 1 (x 0) = {0} ∧\n    IsLeast (ψ '' V) (ψ (x 0)) ∧ (-1 : ℝ) ∈ V ∧\n    inner ℝ (gradient ψ (x 0)) (x 1 - x 0) < 0 ∧\n    ∀ z ∈ segment ℝ (x 0) (x 1), ∀ w ∈ segment ℝ (x 0) 0,\n      ψ (-1) - ψ (x 0) + min (localCost ψ 1 z) (localCost ψ 1 w) <\n      inner ℝ (1:ℝ) (x 0 - (-1))",
+  "correspondence": "Lemma 7.15 as stated inherits no convexity of the feasible set from Lemma 7.1. With the two-point feasible set regret is two and the proposed bound is three halves. This does not refute a version restricted to convex feasible sets."
+}

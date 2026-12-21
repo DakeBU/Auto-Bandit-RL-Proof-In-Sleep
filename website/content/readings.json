@@ -30567,6 +30567,285 @@
           "url": "https://arxiv.org/pdf/1912.13213v10#page=118"
         }
       ]
+    },
+    {
+      "slug": "online-local-split",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Lemma 7.15 under the hypotheses inherited from Lemma 7.1",
+        "pages": "printed p. 108 / PDF p. 120",
+        "pdf_page": 120,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=120"
+      },
+      "notation": [
+        {
+          "term": "V",
+          "meaning": "The feasible set containing only minus one and one."
+        },
+        {
+          "term": "ψ",
+          "meaning": "The same regularizer at both dates."
+        },
+        {
+          "term": "y",
+          "meaning": "An unconstrained mirror candidate."
+        },
+        {
+          "term": "C(z)",
+          "meaning": "Half the squared inverse Hessian norm of the unit feedback at z."
+        }
+      ],
+      "algorithm": {
+        "title": "Compare two numbers at each date",
+        "kind": "A missing convexity condition",
+        "steps": [
+          {
+            "title": "Pick the first point",
+            "detail": "Before seeing a loss, minimize the regularizer on the two feasible points.",
+            "math": "\\psi(v)=v^2/2-v/2",
+            "fallback": "The values at minus one and one are one and zero."
+          },
+          {
+            "title": "Observe the identity loss",
+            "detail": "The played point incurs one and the comparator incurs minus one.",
+            "math": "\\ell(v)=v",
+            "fallback": "Choose minus one as comparator."
+          },
+          {
+            "title": "Compute the auxiliary leader",
+            "detail": "Add the loss to both regularizer values. The resulting values are zero and one.",
+            "math": "x_0=1,\\quad x_1=-1",
+            "fallback": "Both decisions are unique."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.Leader.split_curved",
+        "BanditRL.OnlineLearning.Leader.split_cost",
+        "BanditRL.OnlineLearning.Leader.split_domain",
+        "BanditRL.OnlineLearning.Leader.split_mirror",
+        "BanditRL.OnlineLearning.Leader.split_play",
+        "BanditRL.OnlineLearning.Leader.split_failure"
+      ],
+      "source_theorems": [
+        {
+          "label": "Check the curvature hypothesis",
+          "pages": "printed 108 / PDF 120",
+          "pdf_page": 120,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=120",
+          "math": "v\\ne0\\implies vH(z)v>0",
+          "fallback": "The potential is twice differentiable with symmetric positive definite Hessian everywhere.",
+          "plain": "The potential is twice differentiable with symmetric positive definite Hessian everywhere.",
+          "relationship": "The quadratic form is a nonzero square for each nonzero direction.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "One round on the real line with two feasible decisions, a fixed quadratic regularizer and a unit linear loss.",
+            "assumptions": "Real line.",
+            "parameters": "All points and nonzero directions.",
+            "guarantee": "The potential is twice differentiable with symmetric positive definite Hessian everywhere.",
+            "evaluation": "All pairs of intermediate points in one round."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The Hessian stays positive even across the gap in the feasible set."
+          }
+        },
+        {
+          "label": "Evaluate the inverse Hessian cost",
+          "pages": "printed 108 / PDF 120",
+          "pdf_page": 120,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=120",
+          "math": "C(z)=1/2",
+          "fallback": "Every point gives exactly one half.",
+          "plain": "Every point gives exactly one half.",
+          "relationship": "Invert the identity and evaluate the unit quadratic form.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "One round on the real line with two feasible decisions, a fixed quadratic regularizer and a unit linear loss.",
+            "assumptions": "Unit feedback.",
+            "parameters": "Any real point.",
+            "guarantee": "Every point gives exactly one half.",
+            "evaluation": "All pairs of intermediate points in one round."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "No intermediate point improves the result."
+          }
+        },
+        {
+          "label": "Check the feasible set",
+          "pages": "printed 108 / PDF 120",
+          "pdf_page": 120,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=120",
+          "math": "V=\\{-1,1\\}",
+          "fallback": "The set is nonempty and closed but fails convexity.",
+          "plain": "The set is nonempty and closed but fails convexity.",
+          "relationship": "The midpoint zero is missing.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "One round on the real line with two feasible decisions, a fixed quadratic regularizer and a unit linear loss.",
+            "assumptions": "Two distinct real points.",
+            "parameters": "One fixed set.",
+            "guarantee": "The set is nonempty and closed but fails convexity.",
+            "evaluation": "All pairs of intermediate points in one round."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "Lemma 7.1 allows this domain."
+          }
+        },
+        {
+          "label": "Locate the mirror point",
+          "pages": "printed 108 / PDF 120",
+          "pdf_page": 120,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=120",
+          "math": "M(1)=\\{0\\}",
+          "fallback": "The only mirror minimizer is zero.",
+          "plain": "The only mirror minimizer is zero.",
+          "relationship": "Use strict positivity of the square away from zero.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "One round on the real line with two feasible decisions, a fixed quadratic regularizer and a unit linear loss.",
+            "assumptions": "Unconstrained mirror step.",
+            "parameters": "Rate and feedback both one.",
+            "guarantee": "The only mirror minimizer is zero.",
+            "evaluation": "All pairs of intermediate points in one round."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The mirror point is interior to the domain of the potential."
+          }
+        },
+        {
+          "label": "Verify a legal path",
+          "pages": "printed 108 / PDF 120",
+          "pdf_page": 120,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=120",
+          "math": "(x_0,x_1)=(1,-1)",
+          "fallback": "The two decisions satisfy the leader rule.",
+          "plain": "The two decisions satisfy the leader rule.",
+          "relationship": "Read the two singleton sets.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "One round on the real line with two feasible decisions, a fixed quadratic regularizer and a unit linear loss.",
+            "assumptions": "Two leader decisions.",
+            "parameters": "One observed loss.",
+            "guarantee": "The two decisions satisfy the leader rule.",
+            "evaluation": "All pairs of intermediate points in one round."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "Only the first decision incurs a loss."
+          }
+        },
+        {
+          "label": "Disprove the bound as stated",
+          "pages": "printed 108 / PDF 120",
+          "pdf_page": 120,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=120",
+          "math": "3/2<2",
+          "fallback": "For comparator minus one every pair of intermediate points gives a right side strictly smaller than regret.",
+          "plain": "For comparator minus one every pair of intermediate points gives a right side strictly smaller than regret.",
+          "relationship": "Combine the penalty gap, both constant costs and the legal path.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "One round on the real line with two feasible decisions, a fixed quadratic regularizer and a unit linear loss.",
+            "assumptions": "Closed nonempty feasible set with two points.",
+            "parameters": "All points on both indicated segments.",
+            "guarantee": "For comparator minus one every pair of intermediate points gives a right side strictly smaller than regret.",
+            "evaluation": "All pairs of intermediate points in one round."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The counterexample is specific to the hypotheses inherited from Lemma 7.1."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Try to rescue the bound by moving the intermediate points",
+        "intro": "The regularizer stays fixed, so the drift sum is empty. The proof allows one point on each of two different segments.",
+        "steps": [
+          {
+            "title": "Solve the mirror problem",
+            "detail": "At the initial point the unconstrained mirror objective has a unique minimum at zero.",
+            "math": "y+D_\\psi(y,1)=(y^2+1)/2",
+            "fallback": "The mirror candidate need not belong to the feasible set."
+          },
+          {
+            "title": "Try both segments",
+            "detail": "The Hessian is one everywhere, so the two inverse Hessian costs are constant.",
+            "math": "C(z)=C(w)=1/2",
+            "fallback": "This holds even off the two segments."
+          },
+          {
+            "title": "Compare the numbers",
+            "detail": "The penalty gap contributes one and the smaller local cost contributes one half.",
+            "math": "1+1/2<1-(-1)",
+            "fallback": "The alleged upper bound is strictly below regret."
+          }
+        ],
+        "takeaway": "There is no choice of the two witnesses that makes the displayed inequality hold on this example.",
+        "boundary": "The example tests the stated assumptions. It leaves the convex feasible case open."
+      },
+      "proof_bridge": {
+        "title": "Find the first invalid step",
+        "summary": "Theorem 2.8 uses feasible directions in a convex set. The initial decision here minimizes the objective on the set, yet moving a little toward the other point decreases the objective.",
+        "steps": [
+          {
+            "title": "Find a missing point",
+            "detail": "The midpoint of the two feasible endpoints is unavailable.",
+            "math": "0\\notin V",
+            "fallback": "The two-point set is closed and nonempty."
+          },
+          {
+            "title": "Differentiate at the initial point",
+            "detail": "The first objective is the penalty itself.",
+            "math": "\\psi^\\prime(1)=1/2",
+            "fallback": "Its Hessian is positive everywhere."
+          },
+          {
+            "title": "Test the direction",
+            "detail": "The direction toward the next leader is minus two.",
+            "math": "(1/2)(-1-1)=-1",
+            "fallback": "The proof needs a nonnegative result here."
+          }
+        ],
+        "boundary": "The displayed local norm estimate can fail even with a smooth full-domain regularizer and unique decisions. Additional assumptions on feasible directions matter."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Theorem 2.8 and feasible directions",
+          "pages": "printed p. 11 / PDF p. 23",
+          "pdf_page": 23,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=23"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Lemma 7.1 on a closed nonempty set",
+          "pages": "printed p. 100 / PDF p. 112",
+          "pdf_page": 112,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=112"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The second segment in the proof of Lemma 7.15",
+          "pages": "printed p. 109 / PDF p. 121",
+          "pdf_page": 121,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=121"
+        }
+      ]
     }
   ]
 }
