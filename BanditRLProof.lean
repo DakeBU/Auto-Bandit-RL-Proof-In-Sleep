@@ -901,3 +901,4 @@ import BanditRLProof.OnlineLocalNorms
 import BanditRLProof.OnlineEntropyEdge
 import BanditRLProof.OnlineGibbs
 import BanditRLProof.OnlineEntropicLeader
+import BanditRLProof.OnlineWeightedLeader

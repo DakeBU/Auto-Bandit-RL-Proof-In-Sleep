@@ -22067,6 +22067,269 @@
         "BanditRL.OnlineEntropy.KLBoundary.prefix_cost",
         "BanditRL.OnlineEntropy.KLBoundary.entropy_range"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.atom_positive",
+      "title": "Check one coordinate",
+      "chapter": "online-weighted-leader",
+      "featured": false,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Different nonnegative and positive coordinates give a strictly positive contribution.",
+      "math": "u\\log(u/v)-u+v>0",
+      "intuition": "Handle zero separately and apply the strict logarithm inequality to the reverse ratio.",
+      "why": "For nonnegative feedback, the price of a coordinate depends on how much mass the learner assigned to it. Prove the inverse Hessian identity along the auxiliary update and use an exponential remainder to bound regret.",
+      "position": "Check one coordinate",
+      "proof_idea": "Handle zero separately and apply the strict logarithm inequality to the reverse ratio.",
+      "lean_notes": "The contribution at zero is v.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.orthant_gap",
+      "title": "Allow different total masses",
+      "chapter": "online-weighted-leader",
+      "featured": false,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The divergence vanishes exactly at equality.",
+      "math": "D(u,v)\\ge0",
+      "intuition": "Sum nonnegative contributions and test each coordinate in the equality case.",
+      "why": "For nonnegative feedback, the price of a coordinate depends on how much mass the learner assigned to it. Prove the inverse Hessian identity along the auxiliary update and use an exponential remainder to bound regret.",
+      "position": "Allow different total masses",
+      "proof_idea": "Sum nonnegative contributions and test each coordinate in the equality case.",
+      "lean_notes": "The linear correction cannot be discarded.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.atom_positive",
+        "BanditRL.OnlineEntropy.KLBoundary.generalized_identity"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.slope_formula",
+      "title": "Differentiate coordinate slopes",
+      "chapter": "online-weighted-leader",
+      "featured": false,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The differential of entropy pairs against the slope vector, whose derivative divides by z.",
+      "math": "d(1+\\log z_j)[v]=v_j/z_j",
+      "intuition": "Differentiate the positive logarithms coordinate by coordinate.",
+      "why": "For nonnegative feedback, the price of a coordinate depends on how much mass the learner assigned to it. Prove the inverse Hessian identity along the auxiliary update and use an exponential remainder to bound regret.",
+      "position": "Differentiate coordinate slopes",
+      "proof_idea": "Differentiate the positive logarithms coordinate by coordinate.",
+      "lean_notes": "These coordinates represent a differential using the dot product.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.entropySlope",
+        "BanditRL.OnlineEntropy.weightedEntropy_differential"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.slope_inverse",
+      "title": "Invert the diagonal map",
+      "chapter": "online-weighted-leader",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "closest-source",
+      "plain": "The derivative of the slope is invertible and its inverse multiplies coordinates by z.",
+      "math": "(H^{\\prime\\prime}(z)^{-1}v)_j=z_jv_j",
+      "intuition": "Cancel a positive coordinate in both compositions.",
+      "why": "For nonnegative feedback, the price of a coordinate depends on how much mass the learner assigned to it. Prove the inverse Hessian identity along the auxiliary update and use an exponential remainder to bound regret.",
+      "position": "Invert the diagonal map",
+      "proof_idea": "Cancel a positive coordinate in both compositions.",
+      "lean_notes": "There is no assertion of smoothness at zero.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.slope_formula"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.tilt_positive",
+      "title": "Preserve positivity",
+      "chapter": "online-weighted-leader",
+      "featured": false,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "The raw tilt has positive coordinates.",
+      "math": "y_j>0",
+      "intuition": "Use positivity of the exponential.",
+      "why": "For nonnegative feedback, the price of a coordinate depends on how much mass the learner assigned to it. Prove the inverse Hessian identity along the auxiliary update and use an exponential remainder to bound regret.",
+      "position": "Preserve positivity",
+      "proof_idea": "Use positivity of the exponential.",
+      "lean_notes": "This sign test uses no loss sign assumption.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.rawTilt"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.tilt_identity",
+      "title": "Move the reference point",
+      "chapter": "online-weighted-leader",
+      "featured": false,
+      "teaching_order": 6,
+      "source_match": "consumer",
+      "plain": "Changing the divergence reference to the tilt absorbs the linear term.",
+      "math": "F(u)-F(y)=aD(u,y)",
+      "intuition": "Expand each divergence and simplify logarithms on positive coordinates.",
+      "why": "For nonnegative feedback, the price of a coordinate depends on how much mass the learner assigned to it. Prove the inverse Hessian identity along the auxiliary update and use an exponential remainder to bound regret.",
+      "position": "Move the reference point",
+      "proof_idea": "Expand each divergence and simplify logarithms on positive coordinates.",
+      "lean_notes": "A zero candidate coordinate is handled separately.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.generalized_identity",
+        "BanditRL.OnlineEntropy.KLBoundary.tilt_positive",
+        "BanditRL.OnlineEntropy.KLBoundary.rawTilt"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.raw_minimum",
+      "title": "Optimize over the orthant",
+      "chapter": "online-weighted-leader",
+      "featured": true,
+      "teaching_order": 7,
+      "source_match": "closest-source",
+      "plain": "The unique minimizer of linear cost plus scaled divergence on the orthant is the raw tilt.",
+      "math": "y_j=x_j\\exp(-g_j/a)",
+      "intuition": "The only variable part left is the divergence from y.",
+      "why": "For nonnegative feedback, the price of a coordinate depends on how much mass the learner assigned to it. Prove the inverse Hessian identity along the auxiliary update and use an exponential remainder to bound regret.",
+      "position": "Optimize over the orthant",
+      "proof_idea": "The only variable part left is the divergence from y.",
+      "lean_notes": "There is no normalization constraint here.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.tilt_identity",
+        "BanditRL.OnlineEntropy.KLBoundary.orthant_gap",
+        "BanditRL.OnlineEntropy.KLBoundary.tilt_positive"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.tilt_segment",
+      "title": "Stay within coordinate bounds",
+      "chapter": "online-weighted-leader",
+      "featured": true,
+      "teaching_order": 8,
+      "source_match": "consumer",
+      "plain": "Every point on the segment is positive and bounded by the initial vector.",
+      "math": "0<z_j\\le x_j",
+      "intuition": "Express the point as a convex combination.",
+      "why": "For nonnegative feedback, the price of a coordinate depends on how much mass the learner assigned to it. Prove the inverse Hessian identity along the auxiliary update and use an exponential remainder to bound regret.",
+      "position": "Stay within coordinate bounds",
+      "proof_idea": "Express the point as a convex combination.",
+      "lean_notes": "A negative loss may reverse the upper bound.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.tilt_positive",
+        "BanditRL.OnlineEntropy.KLBoundary.rawTilt"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.weighted_square",
+      "title": "Compare the two charges",
+      "chapter": "online-weighted-leader",
+      "featured": false,
+      "teaching_order": 9,
+      "source_match": "closest-source",
+      "plain": "The weighted average of squared coordinates is at most their maximum.",
+      "math": "M\\le\\|g\\|_\\infty^2",
+      "intuition": "Bound every term before summing the probabilities.",
+      "why": "For nonnegative feedback, the price of a coordinate depends on how much mass the learner assigned to it. Prove the inverse Hessian identity along the auxiliary update and use an exponential remainder to bound regret.",
+      "position": "Compare the two charges",
+      "proof_idea": "Bound every term before summing the probabilities.",
+      "lean_notes": "This last comparison allows signed feedback.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.entropy_curvature",
+      "title": "Recover Equation (7.5)",
+      "chapter": "online-weighted-leader",
+      "featured": true,
+      "teaching_order": 10,
+      "source_match": "closest-source",
+      "plain": "The inverse quadratic form along the segment is at most the weighted second moment, hence at most the squared sup norm.",
+      "math": "g^\\top H^{\\prime\\prime}(z)^{-1}g=\\sum_jg_j^2z_j\\le M",
+      "intuition": "Combine diagonal inversion with coordinate control.",
+      "why": "For nonnegative feedback, the price of a coordinate depends on how much mass the learner assigned to it. Prove the inverse Hessian identity along the auxiliary update and use an exponential remainder to bound regret.",
+      "position": "Recover Equation (7.5)",
+      "proof_idea": "Combine diagonal inversion with coordinate control.",
+      "lean_notes": "The Hessian is for the unscaled entropy.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.slope_formula",
+        "BanditRL.OnlineEntropy.KLBoundary.slope_inverse",
+        "BanditRL.OnlineEntropy.KLBoundary.tilt_segment",
+        "BanditRL.OnlineEntropy.KLBoundary.weighted_square"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.exponential_remainder",
+      "title": "Bound the exponential",
+      "chapter": "online-weighted-leader",
+      "featured": false,
+      "teaching_order": 11,
+      "source_match": "consumer",
+      "plain": "The quadratic polynomial bounds the exponential on this half line.",
+      "math": "e^{-b}\\le1-b+b^2/2",
+      "intuition": "Use the line remainder with second derivative bounded by the square of b.",
+      "why": "For nonnegative feedback, the price of a coordinate depends on how much mass the learner assigned to it. Prove the inverse Hessian identity along the auxiliary update and use an exponential remainder to bound regret.",
+      "position": "Bound the exponential",
+      "proof_idea": "Use the line remainder with second derivative bounded by the square of b.",
+      "lean_notes": "This is a scalar argument.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.line_remainder"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.tilt_cost",
+      "title": "Price a coordinate",
+      "chapter": "online-weighted-leader",
+      "featured": false,
+      "teaching_order": 12,
+      "source_match": "consumer",
+      "plain": "The difference between the linear loss and the decrease in mass times the scale is bounded by a weighted square.",
+      "math": "gx-a(x-y)\\le g^2x/(2a)",
+      "intuition": "Apply the exponential bound at g divided by a.",
+      "why": "For nonnegative feedback, the price of a coordinate depends on how much mass the learner assigned to it. Prove the inverse Hessian identity along the auxiliary update and use an exponential remainder to bound regret.",
+      "position": "Price a coordinate",
+      "proof_idea": "Apply the exponential bound at g divided by a.",
+      "lean_notes": "A zero weight gives zero cost.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.exponential_remainder"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.weighted_cost",
+      "title": "Sum the charges",
+      "chapter": "online-weighted-leader",
+      "featured": true,
+      "teaching_order": 13,
+      "source_match": "consumer",
+      "plain": "The one-round excess after subtracting scaled KL is bounded by the weighted charge.",
+      "math": "g^\\top(x-u)-aD(u,x)\\le M/(2a)",
+      "intuition": "Use the tilt identity and sum the scalar bounds.",
+      "why": "For nonnegative feedback, the price of a coordinate depends on how much mass the learner assigned to it. Prove the inverse Hessian identity along the auxiliary update and use an exponential remainder to bound regret.",
+      "position": "Sum the charges",
+      "proof_idea": "Use the tilt identity and sum the scalar bounds.",
+      "lean_notes": "The comparator may assign zero mass to some coordinates.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.tilt_identity",
+        "BanditRL.OnlineEntropy.KLBoundary.orthant_gap",
+        "BanditRL.OnlineEntropy.KLBoundary.simplex_identity",
+        "BanditRL.OnlineEntropy.KLBoundary.tilt_cost"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.weighted_regret",
+      "title": "Accumulate the improvement",
+      "chapter": "online-weighted-leader",
+      "featured": true,
+      "teaching_order": 14,
+      "source_match": "consumer",
+      "plain": "The weighted charges control linear regret together with the final centered penalty.",
+      "math": "R_T\\le a_{T-1}B+\\sum_{i<T}M_i/(2a_i)",
+      "intuition": "Apply the existing entropic transfer theorem with the new charge.",
+      "why": "For nonnegative feedback, the price of a coordinate depends on how much mass the learner assigned to it. Prove the inverse Hessian identity along the auxiliary update and use an exponential remainder to bound regret.",
+      "position": "Accumulate the improvement",
+      "proof_idea": "Apply the existing entropic transfer theorem with the new charge.",
+      "lean_notes": "A separate argument is needed to transfer this to nonlinear losses.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.weighted_cost",
+        "BanditRL.OnlineEntropy.KLBoundary.entropy_transfer",
+        "BanditRL.OnlineEntropy.KLBoundary.eg_mass"
+      ]
     }
   ]
 }

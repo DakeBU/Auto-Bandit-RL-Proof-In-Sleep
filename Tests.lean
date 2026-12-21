@@ -288,3 +288,4 @@ import Tests.OnlineLocalNorms
 import Tests.OnlineEntropyEdge
 import Tests.OnlineGibbs
 import Tests.OnlineEntropicLeader
+import Tests.OnlineWeightedLeader

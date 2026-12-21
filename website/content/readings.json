@@ -31962,6 +31962,293 @@
           "url": "https://arxiv.org/pdf/1912.13213v10#page=111"
         }
       ]
+    },
+    {
+      "slug": "online-weighted-leader",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 7.5, the auxiliary exponential update and Equation (7.5)",
+        "pages": "printed p. 110 / PDF p. 122",
+        "pdf_page": 122,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=122"
+      },
+      "notation": [
+        {
+          "term": "x",
+          "meaning": "Current probability vector with strictly positive coordinates."
+        },
+        {
+          "term": "y",
+          "meaning": "Unnormalized auxiliary minimizer at the current scale a."
+        },
+        {
+          "term": "z",
+          "meaning": "Any point on the segment from x to y."
+        },
+        {
+          "term": "M",
+          "meaning": "Second moment of the feedback under x."
+        },
+        {
+          "term": "F(u)",
+          "meaning": "Linear cost at u plus a times the divergence from x."
+        },
+        {
+          "term": "B",
+          "meaning": "Negative entropy of comparator u plus log dimension."
+        }
+      ],
+      "algorithm": {
+        "title": "Compute the auxiliary charge",
+        "kind": "Weighted second moments",
+        "steps": [
+          {
+            "title": "Tilt each coordinate",
+            "detail": "Keep the current scale fixed.",
+            "math": "y_j=x_j\\exp(-g_j/a)",
+            "fallback": "Every coordinate stays positive."
+          },
+          {
+            "title": "Follow the segment",
+            "detail": "Nonnegative losses can only shrink coordinates.",
+            "math": "0<z_j\\le x_j",
+            "fallback": "The inverse Hessian acts by multiplying each coordinate by its value at z."
+          },
+          {
+            "title": "Weigh the squares",
+            "detail": "Use the prediction before the feedback.",
+            "math": "M=\\sum_j x_jg_j^2",
+            "fallback": "The charge for this round is M divided by twice the scale."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineEntropy.KLBoundary.slope_inverse",
+        "BanditRL.OnlineEntropy.KLBoundary.raw_minimum",
+        "BanditRL.OnlineEntropy.KLBoundary.tilt_segment",
+        "BanditRL.OnlineEntropy.KLBoundary.entropy_curvature",
+        "BanditRL.OnlineEntropy.KLBoundary.weighted_cost",
+        "BanditRL.OnlineEntropy.KLBoundary.weighted_regret"
+      ],
+      "source_theorems": [
+        {
+          "label": "Invert the diagonal map",
+          "pages": "printed 110 / PDF 122",
+          "pdf_page": 122,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=122",
+          "math": "(H^{\\prime\\prime}(z)^{-1}v)_j=z_jv_j",
+          "fallback": "The derivative of the slope is invertible and its inverse multiplies coordinates by z.",
+          "plain": "The derivative of the slope is invertible and its inverse multiplies coordinates by z.",
+          "relationship": "Cancel a positive coordinate in both compositions.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A finite coordinate space with a positive base and scale. The auxiliary update minimizes on the nonnegative orthant. For the weighted bound the prediction has mass one and every loss coordinate is nonnegative.",
+            "assumptions": "Positive coordinates.",
+            "parameters": "Every direction.",
+            "guarantee": "The derivative of the slope is invertible and its inverse multiplies coordinates by z.",
+            "evaluation": "Compute each weight before observing the current feedback."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "There is no assertion of smoothness at zero."
+          }
+        },
+        {
+          "label": "Optimize over the orthant",
+          "pages": "printed 110 / PDF 122",
+          "pdf_page": 122,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=122",
+          "math": "y_j=x_j\\exp(-g_j/a)",
+          "fallback": "The unique minimizer of linear cost plus scaled divergence on the orthant is the raw tilt.",
+          "plain": "The unique minimizer of linear cost plus scaled divergence on the orthant is the raw tilt.",
+          "relationship": "The only variable part left is the divergence from y.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A finite coordinate space with a positive base and scale. The auxiliary update minimizes on the nonnegative orthant. For the weighted bound the prediction has mass one and every loss coordinate is nonnegative.",
+            "assumptions": "Positive base and scale.",
+            "parameters": "Any real feedback and nonnegative candidate.",
+            "guarantee": "The unique minimizer of linear cost plus scaled divergence on the orthant is the raw tilt.",
+            "evaluation": "Compute each weight before observing the current feedback."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "There is no normalization constraint here."
+          }
+        },
+        {
+          "label": "Stay within coordinate bounds",
+          "pages": "printed 110 / PDF 122",
+          "pdf_page": 122,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=122",
+          "math": "0<z_j\\le x_j",
+          "fallback": "Every point on the segment is positive and bounded by the initial vector.",
+          "plain": "Every point on the segment is positive and bounded by the initial vector.",
+          "relationship": "Express the point as a convex combination.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite coordinate space with a positive base and scale. The auxiliary update minimizes on the nonnegative orthant. For the weighted bound the prediction has mass one and every loss coordinate is nonnegative.",
+            "assumptions": "Positive base and scale, nonnegative feedback.",
+            "parameters": "All segment points including both endpoints.",
+            "guarantee": "Every point on the segment is positive and bounded by the initial vector.",
+            "evaluation": "Compute each weight before observing the current feedback."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "A negative loss may reverse the upper bound."
+          }
+        },
+        {
+          "label": "Recover Equation (7.5)",
+          "pages": "printed 110 / PDF 122",
+          "pdf_page": 122,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=122",
+          "math": "g^\\top H^{\\prime\\prime}(z)^{-1}g=\\sum_jg_j^2z_j\\le M",
+          "fallback": "The inverse quadratic form along the segment is at most the weighted second moment, hence at most the squared sup norm.",
+          "plain": "The inverse quadratic form along the segment is at most the weighted second moment, hence at most the squared sup norm.",
+          "relationship": "Combine diagonal inversion with coordinate control.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A finite coordinate space with a positive base and scale. The auxiliary update minimizes on the nonnegative orthant. For the weighted bound the prediction has mass one and every loss coordinate is nonnegative.",
+            "assumptions": "Positive probability vector, nonnegative feedback and positive scale.",
+            "parameters": "Every point on the auxiliary segment.",
+            "guarantee": "The inverse quadratic form along the segment is at most the weighted second moment, hence at most the squared sup norm.",
+            "evaluation": "Compute each weight before observing the current feedback."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The Hessian is for the unscaled entropy."
+          }
+        },
+        {
+          "label": "Sum the charges",
+          "pages": "printed 110 / PDF 122",
+          "pdf_page": 122,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=122",
+          "math": "g^\\top(x-u)-aD(u,x)\\le M/(2a)",
+          "fallback": "The one-round excess after subtracting scaled KL is bounded by the weighted charge.",
+          "plain": "The one-round excess after subtracting scaled KL is bounded by the weighted charge.",
+          "relationship": "Use the tilt identity and sum the scalar bounds.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite coordinate space with a positive base and scale. The auxiliary update minimizes on the nonnegative orthant. For the weighted bound the prediction has mass one and every loss coordinate is nonnegative.",
+            "assumptions": "Positive probability base, nonnegative feedback and positive scale.",
+            "parameters": "Every probability comparator.",
+            "guarantee": "The one-round excess after subtracting scaled KL is bounded by the weighted charge.",
+            "evaluation": "Compute each weight before observing the current feedback."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The comparator may assign zero mass to some coordinates."
+          }
+        },
+        {
+          "label": "Accumulate the improvement",
+          "pages": "printed 110 / PDF 122",
+          "pdf_page": 122,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=122",
+          "math": "R_T\\le a_{T-1}B+\\sum_{i<T}M_i/(2a_i)",
+          "fallback": "The weighted charges control linear regret together with the final centered penalty.",
+          "plain": "The weighted charges control linear regret together with the final centered penalty.",
+          "relationship": "Apply the existing entropic transfer theorem with the new charge.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite coordinate space with a positive base and scale. The auxiliary update minimizes on the nonnegative orthant. For the weighted bound the prediction has mass one and every loss coordinate is nonnegative.",
+            "assumptions": "Positive horizon, nonnegative feedback and a nondecreasing scale positive on the prefix.",
+            "parameters": "All probability comparators and nonempty action sets.",
+            "guarantee": "The weighted charges control linear regret together with the final centered penalty.",
+            "evaluation": "Compute each weight before observing the current feedback."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "A separate argument is needed to transfer this to nonlinear losses."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A loss on just one action",
+        "intro": "Start with a uniform distribution on two actions. Charge the first action one and the second zero. Use unit scale.",
+        "steps": [
+          {
+            "title": "Compare the two statistics",
+            "detail": "The squared maximum is one.",
+            "math": "M=\\tfrac12\\cdot1^2+\\tfrac12\\cdot0^2=\\tfrac12",
+            "fallback": "The refined charge is one quarter instead of one half."
+          },
+          {
+            "title": "Inspect the auxiliary point",
+            "detail": "The second coordinate stays fixed.",
+            "math": "y=(1/(2e),1/2)",
+            "fallback": "Its total mass is less than one."
+          },
+          {
+            "title": "Change the sign",
+            "detail": "If the first loss is negative log two then its exponential multiplier is two.",
+            "math": "y_1=2x_1",
+            "fallback": "The segment can now exceed the original coordinate."
+          }
+        ],
+        "takeaway": "A large loss on a low-probability coordinate contributes little to the second moment. This comparison uses the distribution that made the prediction.",
+        "boundary": "The unnormalized point is an auxiliary optimizer. The next entropic leader uses the full history, a possibly changed scale and normalization."
+      },
+      "proof_bridge": {
+        "title": "Two uses of the same exponential tilt",
+        "summary": "One calculation gives the curvature formula. A second calculation bounds the gain directly, including boundary comparators.",
+        "steps": [
+          {
+            "title": "Write the objective as a divergence",
+            "detail": "The candidate enters only through a nonnegative divergence from the tilt.",
+            "math": "F(u)-F(y)=aD(u,y)",
+            "fallback": "The minimum is unique even with zero coordinates allowed for candidates."
+          },
+          {
+            "title": "Read the inverse Hessian",
+            "detail": "The derivative of each slope divides by its input coordinate.",
+            "math": "g^\\top H^{\\prime\\prime}(z)^{-1}g=\\sum_jg_j^2 z_j\\le M",
+            "fallback": "Every point on the segment satisfies this estimate."
+          },
+          {
+            "title": "Use a scalar bound",
+            "detail": "Apply the inequality at b equal to the loss divided by the scale.",
+            "math": "e^{-b}\\le1-b+b^2/2\\quad(b\\ge0)",
+            "fallback": "Sum over coordinates and reuse the entropic prefix argument."
+          }
+        ],
+        "boundary": "The final result covers linear regret. To use it for a nonlinear loss, verify a supporting inequality at each prediction. The curvature comparison alone does not select a point for an exact remainder."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Entropy and KL divergence",
+          "pages": "printed p. 80 / PDF p. 92",
+          "pdf_page": 92,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=92"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Local norms in leader analysis",
+          "pages": "printed p. 108 / PDF p. 120",
+          "pdf_page": 120,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=120"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The entropic prediction rule",
+          "pages": "printed p. 109 / PDF p. 121",
+          "pdf_page": 121,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=121"
+        }
+      ]
     }
   ]
 }
