@@ -23027,6 +23027,277 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=52"
         }
       ]
+    },
+    {
+      "slug": "rl-fitted-iteration",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Algorithm 1, least squares value iteration",
+        "pages": "printed p. 39 / PDF p. 51",
+        "pdf_page": 51,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=51"
+      },
+      "notation": [
+        {
+          "term": "h, H",
+          "meaning": "Current date and terminal date, starting at zero."
+        },
+        {
+          "term": "w, Q",
+          "meaning": "Coefficient vector and its linear action values."
+        },
+        {
+          "term": "X, y",
+          "meaning": "Feature rows and their regression targets at one date."
+        },
+        {
+          "term": "G",
+          "meaning": "Average of the row outer products."
+        }
+      ],
+      "algorithm": {
+        "title": "Fit one date at a time",
+        "kind": "Least squares value iteration",
+        "steps": [
+          {
+            "title": "Start at the horizon",
+            "detail": "There are no rewards after the last action.",
+            "math": "w_H=0",
+            "fallback": "All terminal predictions vanish."
+          },
+          {
+            "title": "Back up a successor",
+            "detail": "For each row, add the best next prediction to the observed reward.",
+            "math": "y_i=r_i+\\max_b Q_{h+1}(s_i^\\prime,b)",
+            "fallback": "The successor is the one in this row."
+          },
+          {
+            "title": "Fit the current batch",
+            "detail": "Use any coefficient vector attaining the smallest squared error. Then move one date earlier.",
+            "math": "w_h\\in\\arg\\min_v\\|Xv-y\\|^2",
+            "fallback": "After fitting, choose greedy actions at each date."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.FixedRegression.fit_exists",
+        "BanditRLProof.FixedRegression.least_squares",
+        "BanditRLProof.FixedRegression.follows_of_min",
+        "BanditRLProof.FixedRegression.inverse_run",
+        "BanditRLProof.FixedRegression.greedy_tables",
+        "BanditRLProof.FixedRegression.fitted"
+      ],
+      "source_theorems": [
+        {
+          "label": "Project the targets",
+          "pages": "printed 39 / PDF 51",
+          "pdf_page": 51,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=51",
+          "math": "\\exists w,\\ J(w)=\\min_v J(v)",
+          "fallback": "A least squares minimizer exists even for a singular design.",
+          "plain": "A least squares minimizer exists even for a singular design.",
+          "relationship": "Project onto the range of the prediction map and take a preimage.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite horizon with measurable features, a nonempty finite action set and a finite batch at each date. A batch records state-action pairs, rewards and successor states. Batch sizes can differ.",
+            "assumptions": "Real targets and feature rows.",
+            "parameters": "Any finite dimensions.",
+            "guarantee": "A least squares minimizer exists even for a singular design.",
+            "evaluation": "Existence of exact fits and greedy policies on fixed data."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "An empty batch also admits minimizers."
+          }
+        },
+        {
+          "label": "Solve one update",
+          "pages": "printed 39 / PDF 51",
+          "pdf_page": 51,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=51",
+          "math": "\\min_w\\|Xw-y\\|^2",
+          "fallback": "Every batch admits a fit. With positive count and invertible moment it equals the inverse update.",
+          "plain": "Every batch admits a fit. With positive count and invertible moment it equals the inverse update.",
+          "relationship": "Combine projection with the quadratic identity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite horizon with measurable features, a nonempty finite action set and a finite batch at each date. A batch records state-action pairs, rewards and successor states. Batch sizes can differ.",
+            "assumptions": "Finite real regression.",
+            "parameters": "Every design and response vector.",
+            "guarantee": "Every batch admits a fit. With positive count and invertible moment it equals the inverse update.",
+            "evaluation": "Existence of exact fits and greedy policies on fixed data."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "No regularization or minimum norm convention is imposed."
+          }
+        },
+        {
+          "label": "Assemble the regressions",
+          "pages": "printed 39 / PDF 51",
+          "pdf_page": 51,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=51",
+          "math": "w_h\\in\\arg\\min_v J_h(v)",
+          "fallback": "A family of minimizing updates constructs a valid run.",
+          "plain": "A family of minimizing updates constructs a valid run.",
+          "relationship": "Translate the reverse recursion into calendar dates.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite horizon with measurable features, a nonempty finite action set and a finite batch at each date. A batch records state-action pairs, rewards and successor states. Batch sizes can differ.",
+            "assumptions": "An update minimizing for every next coefficient.",
+            "parameters": "Any batch sizes.",
+            "guarantee": "A family of minimizing updates constructs a valid run.",
+            "evaluation": "Existence of exact fits and greedy policies on fixed data."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "Each target uses the fitted envelope at a sampled successor."
+          }
+        },
+        {
+          "label": "Recognize the inverse recursion",
+          "pages": "printed 39 / PDF 51",
+          "pdf_page": 51,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=51",
+          "math": "w_h=\\hat w(X_h,y_h)",
+          "fallback": "For full rank batches the inverse updates with terminal zero characterize valid runs.",
+          "plain": "For full rank batches the inverse updates with terminal zero characterize valid runs.",
+          "relationship": "Apply the single-stage characterization at each date.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite horizon with measurable features, a nonempty finite action set and a finite batch at each date. A batch records state-action pairs, rewards and successor states. Batch sizes can differ.",
+            "assumptions": "Positive count and invertibility at each decision date.",
+            "parameters": "All trajectories.",
+            "guarantee": "For full rank batches the inverse updates with terminal zero characterize valid runs.",
+            "evaluation": "Existence of exact fits and greedy policies on fixed data."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "Only decision dates need full rank."
+          }
+        },
+        {
+          "label": "Select a policy",
+          "pages": "printed 39 / PDF 51",
+          "pdf_page": 51,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=51",
+          "math": "Q_h(s,a)\\le Q_h(s,f_h(s))",
+          "fallback": "Every coefficient sequence admits measurable greedy decisions.",
+          "plain": "Every coefficient sequence admits measurable greedy decisions.",
+          "relationship": "Intersect finitely many measurable comparison sets and choose a maximizing action.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite horizon with measurable features, a nonempty finite action set and a finite batch at each date. A batch records state-action pairs, rewards and successor states. Batch sizes can differ.",
+            "assumptions": "Measurable features and finitely many actions, at least one.",
+            "parameters": "Every date.",
+            "guarantee": "Every coefficient sequence admits measurable greedy decisions.",
+            "evaluation": "Existence of exact fits and greedy policies on fixed data."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The selector is measurable in the state."
+          }
+        },
+        {
+          "label": "Run Algorithm 1",
+          "pages": "printed 39 / PDF 51",
+          "pdf_page": 51,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=51",
+          "math": "Q_H=0,\\quad f_h\\in\\mathrm{Greedy}(Q_h)",
+          "fallback": "A run exists and every valid run admits a measurable greedy policy.",
+          "plain": "A run exists and every valid run admits a measurable greedy policy.",
+          "relationship": "Choose minimizers backwards and then select maximizing actions.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Finite horizon with measurable features, a nonempty finite action set and a finite batch at each date. A batch records state-action pairs, rewards and successor states. Batch sizes can differ.",
+            "assumptions": "Measurable features, finite nonempty action set and observed batches.",
+            "parameters": "Any finite horizon.",
+            "guarantee": "A run exists and every valid run admits a measurable greedy policy.",
+            "evaluation": "Existence of exact fits and greedy policies on fixed data."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The terminal coefficient is zero. Both choices may be nonunique."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "One observation and two possible decisions",
+        "intro": "One state has two actions with features (1,0) and (0,1). The horizon is one. Only the first action is observed, with reward one.",
+        "steps": [
+          {
+            "title": "Compute the objective",
+            "detail": "The next prediction is zero. The observed feature sees only the first coefficient.",
+            "math": "J(w)=(w_1-1)^2",
+            "fallback": "The second coefficient is free."
+          },
+          {
+            "title": "Set the second coefficient to zero",
+            "detail": "The first action is strictly better under this fit.",
+            "math": "Q=(1,0)",
+            "fallback": "The training error is zero."
+          },
+          {
+            "title": "Set the second coefficient to two",
+            "detail": "Now the second action is strictly better.",
+            "math": "Q=(1,2)",
+            "fallback": "The training error is still zero."
+          }
+        ],
+        "takeaway": "Two minimizers give opposite strict preferences. Breaking ties between actions cannot resolve the ambiguity.",
+        "boundary": "The data give no reward information for the second action. The example compares predicted rankings."
+      },
+      "proof_bridge": {
+        "title": "How to construct a run",
+        "summary": "First solve a projection problem in prediction space. Then use the resulting minimizers in reverse order.",
+        "steps": [
+          {
+            "title": "Find attainable predictions",
+            "detail": "The range of the feature matrix is a closed linear subspace in finite dimensions. Project the target onto it.",
+            "math": "Xw=P_{\\mathrm{range}(X)}y",
+            "fallback": "Any preimage of the projection minimizes the loss."
+          },
+          {
+            "title": "Check when the coefficient is unique",
+            "detail": "For a positive row count and invertible moment, the normal equations fix the coefficient.",
+            "math": "Gw=X^\\top y/n",
+            "fallback": "The inverse update agrees with the statistical estimator."
+          },
+          {
+            "title": "Select actions",
+            "detail": "For each fitted table, compare the scores of the finitely many actions. The comparisons define measurable sets.",
+            "math": "f_h(s)\\in\\arg\\max_a Q_h(s,a)",
+            "fallback": "A measurable maximizing choice exists."
+          }
+        ],
+        "boundary": "Measurability is in the state for each fixed run. The construction here makes no assertion about the law of a random fit."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Theorem 3.2, sampling from a design",
+          "pages": "printed p. 39 / PDF p. 51",
+          "pdf_page": 51,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=51"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Lemma 3.3, residuals and policy loss",
+          "pages": "printed p. 40 / PDF p. 52",
+          "pdf_page": 52,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=52"
+        }
+      ]
     }
   ]
 }

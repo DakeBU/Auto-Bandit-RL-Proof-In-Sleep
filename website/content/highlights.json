@@ -14481,6 +14481,179 @@
         "BanditRLProof.FixedRegression.calibration",
         "BanditRLProof.FixedRegression.fixed_design"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.fit_exists",
+      "title": "Project the targets",
+      "chapter": "rl-fitted-iteration",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A least squares minimizer exists even for a singular design.",
+      "math": "\\exists w,\\ J(w)=\\min_v J(v)",
+      "intuition": "Project onto the range of the prediction map and take a preimage.",
+      "why": "At each date, fit the reward plus the best predicted value at the observed successor. A least squares solution always exists. The data may leave the action ranking undetermined.",
+      "position": "Project the targets",
+      "proof_idea": "Project onto the range of the prediction map and take a preimage.",
+      "lean_notes": "An empty batch also admits minimizers.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.objective"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.pythagoras",
+      "title": "Split the squared loss",
+      "chapter": "rl-fitted-iteration",
+      "featured": false,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The excess loss is a quadratic form in the coefficient error e relative to the inverse fit.",
+      "math": "J(w)-J(\\hat w)=n e^\\top Ge",
+      "intuition": "Expand the squares and cancel the cross term by the normal equations.",
+      "why": "At each date, fit the reward plus the best predicted value at the observed successor. A least squares solution always exists. The data may leave the action ranking undetermined.",
+      "position": "Split the squared loss",
+      "proof_idea": "Expand the squares and cancel the cross term by the normal equations.",
+      "lean_notes": "Lean states the identity after dividing by the row count.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.objective",
+        "BanditRLProof.FixedRegression.moment",
+        "BanditRLProof.FixedRegression.estimate"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.fit_iff",
+      "title": "Identify the unique fit",
+      "chapter": "rl-fitted-iteration",
+      "featured": false,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "With positive row count and invertible moment the minimizer is unique.",
+      "math": "w\\text{ minimizes }J\\iff w=\\hat w",
+      "intuition": "The quadratic form vanishes only at zero.",
+      "why": "At each date, fit the reward plus the best predicted value at the observed successor. A least squares solution always exists. The data may leave the action ranking undetermined.",
+      "position": "Identify the unique fit",
+      "proof_idea": "The quadratic form vanishes only at zero.",
+      "lean_notes": "The inverse requires full rank.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.pythagoras",
+        "BanditRLProof.FixedRegression.gram_pd"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.datedFit_step",
+      "title": "Use the next date",
+      "chapter": "rl-fitted-iteration",
+      "featured": false,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "Each backward update takes its input from the next calendar date.",
+      "math": "w_h=F_h(w_{h+1})",
+      "intuition": "Index the recursion by the number of completed updates.",
+      "why": "At each date, fit the reward plus the best predicted value at the observed successor. A least squares solution always exists. The data may leave the action ranking undetermined.",
+      "position": "Use the next date",
+      "proof_idea": "Index the recursion by the number of completed updates.",
+      "lean_notes": "The first update acts at the last decision date.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.reverseFit",
+        "BanditRLProof.FixedRegression.datedFit"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.follows_of_min",
+      "title": "Assemble the regressions",
+      "chapter": "rl-fitted-iteration",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "A family of minimizing updates constructs a valid run.",
+      "math": "w_h\\in\\arg\\min_v J_h(v)",
+      "intuition": "Translate the reverse recursion into calendar dates.",
+      "why": "At each date, fit the reward plus the best predicted value at the observed successor. A least squares solution always exists. The data may leave the action ranking undetermined.",
+      "position": "Assemble the regressions",
+      "proof_idea": "Translate the reverse recursion into calendar dates.",
+      "lean_notes": "Each target uses the fitted envelope at a sampled successor.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.follows",
+        "BanditRLProof.FixedRegression.targets",
+        "BanditRLProof.FixedRegression.datedFit_step"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.greedy_tables",
+      "title": "Select a policy",
+      "chapter": "rl-fitted-iteration",
+      "featured": true,
+      "teaching_order": 6,
+      "source_match": "consumer",
+      "plain": "Every coefficient sequence admits measurable greedy decisions.",
+      "math": "Q_h(s,a)\\le Q_h(s,f_h(s))",
+      "intuition": "Intersect finitely many measurable comparison sets and choose a maximizing action.",
+      "why": "At each date, fit the reward plus the best predicted value at the observed successor. A least squares solution always exists. The data may leave the action ranking undetermined.",
+      "position": "Select a policy",
+      "proof_idea": "Intersect finitely many measurable comparison sets and choose a maximizing action.",
+      "lean_notes": "The selector is measurable in the state.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.table",
+        "BanditRLProof.StageControl.measurable_choice"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.least_squares",
+      "title": "Solve one update",
+      "chapter": "rl-fitted-iteration",
+      "featured": true,
+      "teaching_order": 7,
+      "source_match": "consumer",
+      "plain": "Every batch admits a fit. With positive count and invertible moment it equals the inverse update.",
+      "math": "\\min_w\\|Xw-y\\|^2",
+      "intuition": "Combine projection with the quadratic identity.",
+      "why": "At each date, fit the reward plus the best predicted value at the observed successor. A least squares solution always exists. The data may leave the action ranking undetermined.",
+      "position": "Solve one update",
+      "proof_idea": "Combine projection with the quadratic identity.",
+      "lean_notes": "No regularization or minimum norm convention is imposed.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.fit_exists",
+        "BanditRLProof.FixedRegression.fit_iff"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.inverse_run",
+      "title": "Recognize the inverse recursion",
+      "chapter": "rl-fitted-iteration",
+      "featured": true,
+      "teaching_order": 8,
+      "source_match": "consumer",
+      "plain": "For full rank batches the inverse updates with terminal zero characterize valid runs.",
+      "math": "w_h=\\hat w(X_h,y_h)",
+      "intuition": "Apply the single-stage characterization at each date.",
+      "why": "At each date, fit the reward plus the best predicted value at the observed successor. A least squares solution always exists. The data may leave the action ranking undetermined.",
+      "position": "Recognize the inverse recursion",
+      "proof_idea": "Apply the single-stage characterization at each date.",
+      "lean_notes": "Only decision dates need full rank.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.follows",
+        "BanditRLProof.FixedRegression.fit_iff"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.fitted",
+      "title": "Run Algorithm 1",
+      "chapter": "rl-fitted-iteration",
+      "featured": true,
+      "teaching_order": 9,
+      "source_match": "closest-source",
+      "plain": "A run exists and every valid run admits a measurable greedy policy.",
+      "math": "Q_H=0,\\quad f_h\\in\\mathrm{Greedy}(Q_h)",
+      "intuition": "Choose minimizers backwards and then select maximizing actions.",
+      "why": "At each date, fit the reward plus the best predicted value at the observed successor. A least squares solution always exists. The data may leave the action ranking undetermined.",
+      "position": "Run Algorithm 1",
+      "proof_idea": "Choose minimizers backwards and then select maximizing actions.",
+      "lean_notes": "The terminal coefficient is zero. Both choices may be nonunique.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.fit_exists",
+        "BanditRLProof.FixedRegression.follows_of_min",
+        "BanditRLProof.FixedRegression.greedy_tables"
+      ]
     }
   ]
 }
