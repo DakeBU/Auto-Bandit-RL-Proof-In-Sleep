@@ -25426,6 +25426,285 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=60"
         }
       ]
+    },
+    {
+      "slug": "rl-offline-lower",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 3.13, with the policy fixed before selecting the hard model",
+        "pages": "printed p. 46 / PDF p. 58",
+        "pdf_page": 58,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=58"
+      },
+      "notation": [
+        {
+          "term": "u",
+          "meaning": "Array of ordinary input indices and actions."
+        },
+        {
+          "term": "ω",
+          "meaning": "Independent final reward signs."
+        },
+        {
+          "term": "A",
+          "meaning": "Randomized estimator receiving all logged rows."
+        },
+        {
+          "term": "T",
+          "meaning": "Estimator distribution conditional on the sign sequence."
+        }
+      ],
+      "algorithm": {
+        "title": "Form the observations",
+        "kind": "Offline evaluation lower bound",
+        "steps": [
+          {
+            "title": "Draw the whole input table",
+            "detail": "Each date and row has an independent uniform input pair.",
+            "math": "P(u)=(2m)^{-Hn}",
+            "fallback": "The aggregate is excluded as an input."
+          },
+          {
+            "title": "Fill the rows",
+            "detail": "Record the actual reward and the deterministic next state at each pair.",
+            "math": "D_{h,i}=(z_{h,i},r_{h,i},F(z_{h,i}))",
+            "fallback": "Only the final date needs random signs."
+          },
+          {
+            "title": "Average the estimator",
+            "detail": "Given the signs, average the output distribution over all input tables.",
+            "math": "T_\\omega=\\mathbb E_u[A(D(u,\\omega))]",
+            "fallback": "This rule does not depend on the unknown mean."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.FixedRegression.input_product",
+        "BanditRLProof.FixedRegression.common_output",
+        "BanditRLProof.FixedRegression.log_mean",
+        "BanditRLProof.FixedRegression.encode_rule",
+        "BanditRLProof.FixedRegression.policy_order",
+        "BanditRLProof.FixedRegression.fixed_lower"
+      ],
+      "source_theorems": [
+        {
+          "label": "Factor the uniform input law",
+          "pages": "printed 49 / PDF 61",
+          "pdf_page": 61,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=61",
+          "math": "1/|\\mathcal U|=(2m)^{-Hn}",
+          "fallback": "Uniformly choosing a table is equivalent to independent uniform row choices.",
+          "plain": "Uniformly choosing a table is equivalent to independent uniform row choices.",
+          "relationship": "Count functions between finite sets twice.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Each of H dates has n independent uniform ordinary pairs. The inputs and last reward signs are independent. Rewards on the support are zero until the final date, where they are plus or minus one. The initial aggregate value uses the mean model.",
+            "assumptions": "Finite indices.",
+            "parameters": "H dates and n rows.",
+            "guarantee": "Uniformly choosing a table is equivalent to independent uniform row choices.",
+            "evaluation": "Success probability under the full logged-data law."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "Positive m gives the probability interpretation."
+          }
+        },
+        {
+          "label": "Eliminate the auxiliary inputs",
+          "pages": "printed 50 / PDF 62",
+          "pdf_page": 62,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=62",
+          "math": "S_t(A)=S_t(T)",
+          "fallback": "One conditional law given the signs has the same success probabilities on the whole family.",
+          "plain": "One conditional law given the signs has the same success probabilities on the whole family.",
+          "relationship": "Average the output laws for every fixed sign sequence.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Each of H dates has n independent uniform ordinary pairs. The inputs and last reward signs are independent. Rewards on the support are zero until the final date, where they are plus or minus one. The initial aggregate value uses the mean model.",
+            "assumptions": "Positive number of ordinary states.",
+            "parameters": "All real targets and radii.",
+            "guarantee": "One conditional law given the signs has the same success probabilities on the whole family.",
+            "evaluation": "Success probability under the full logged-data law."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The equality is algebraic outside the probability range."
+          }
+        },
+        {
+          "label": "Connect rewards to the mean model",
+          "pages": "printed 47 / PDF 59",
+          "pdf_page": 59,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=59",
+          "math": "\\mathbb E[R_{h,i}\\mid z]=r_h(z)",
+          "fallback": "The sampled reward matches the expected reward used by the value recursion.",
+          "plain": "The sampled reward matches the expected reward used by the value recursion.",
+          "relationship": "Earlier ordinary rewards vanish. At the last date use the sign mean.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Each of H dates has n independent uniform ordinary pairs. The inputs and last reward signs are independent. Rewards on the support are zero until the final date, where they are plus or minus one. The initial aggregate value uses the mean model.",
+            "assumptions": "Ordinary inputs.",
+            "parameters": "All sampled dates.",
+            "guarantee": "The sampled reward matches the expected reward used by the value recursion.",
+            "evaluation": "Success probability under the full logged-data law."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The last reward is an observed sign."
+          }
+        },
+        {
+          "label": "Encode a number in the policy",
+          "pages": "printed 46 / PDF 58",
+          "pdf_page": 58,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=58",
+          "math": "P_\\pi(1\\mid g)=v",
+          "fallback": "A stochastic state policy can realize any jump probability from zero to one.",
+          "plain": "A stochastic state policy can realize any jump probability from zero to one.",
+          "relationship": "Mix two constant actions and lift their law to a policy.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Each of H dates has n independent uniform ordinary pairs. The inputs and last reward signs are independent. Rewards on the support are zero until the final date, where they are plus or minus one. The initial aggregate value uses the mean model.",
+            "assumptions": "A number in the unit interval.",
+            "parameters": "Two available actions.",
+            "guarantee": "A stochastic state policy can realize any jump probability from zero to one.",
+            "evaluation": "Success probability under the full logged-data law."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "This rule can be chosen separately for each model."
+          }
+        },
+        {
+          "label": "Reverse the order as a check",
+          "pages": "printed 46 / PDF 58",
+          "pdf_page": 58,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=58",
+          "math": "\\exists A\\ \\forall M\\ \\exists\\pi:\\ S_M=1",
+          "fallback": "One estimator has a perfectly estimated policy in every model of this family.",
+          "plain": "One estimator has a perfectly estimated policy in every model of this family.",
+          "relationship": "Read the jump probability of a policy that encodes the starting value.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Each of H dates has n independent uniform ordinary pairs. The inputs and last reward signs are independent. Rewards on the support are zero until the final date, where they are plus or minus one. The initial aggregate value uses the mean model.",
+            "assumptions": "Choose the policy after fixing the model.",
+            "parameters": "Every admissible mean in the family.",
+            "guarantee": "One estimator has a perfectly estimated policy in every model of this family.",
+            "evaluation": "Success probability under the full logged-data law."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "This example assumes access to the target policy law."
+          }
+        },
+        {
+          "label": "Choose a hard endpoint",
+          "pages": "printed 46 / PDF 58",
+          "pdf_page": 58,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=58",
+          "math": "2n\\le m^H\\Rightarrow \\min S_t<0.9",
+          "fallback": "For every fixed target policy and estimator, at least one endpoint fails the 90 percent guarantee.",
+          "plain": "For every fixed target policy and estimator, at least one endpoint fails the 90 percent guarantee.",
+          "relationship": "Apply the two-point theorem to the common conditional output and instantiate the mean model at a failing endpoint.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Each of H dates has n independent uniform ordinary pairs. The inputs and last reward signs are independent. Rewards on the support are zero until the final date, where they are plus or minus one. The initial aggregate value uses the mean model.",
+            "assumptions": "Independent uniform ordinary inputs and independent final signs.",
+            "parameters": "Positive m and horizon, n rows per date.",
+            "guarantee": "For every fixed target policy and estimator, at least one endpoint fails the 90 percent guarantee.",
+            "evaluation": "Success probability under the full logged-data law."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "This qualified statement fixes the policy first and uses a radius below one half."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Can one instance defeat all policy inputs?",
+        "intro": "Suppose an estimator reads the probability that the target policy jumps at the starting state. It ignores every row of the log.",
+        "steps": [
+          {
+            "title": "Fix the model first",
+            "detail": "The special starting value lies between zero and one.",
+            "math": "v=t(\\sqrt m)^H\\in[0,1]",
+            "fallback": "The value is independent of the policy."
+          },
+          {
+            "title": "Choose a policy for that model",
+            "detail": "A randomized Markov policy can assign exactly this probability to the jump action.",
+            "math": "\\pi_0(1\\mid g)=v",
+            "fallback": "This policy may depend on the model."
+          },
+          {
+            "title": "Read the probability",
+            "detail": "With access to this policy law the estimator always returns the correct value.",
+            "math": "P(\\hat v=v)=1",
+            "fallback": "The same estimator works for the selected policy in each model."
+          }
+        ],
+        "takeaway": "A policy chosen after the model can carry the answer. The fixed-policy lower bound chooses the hard endpoint after the policy and estimator are fixed.",
+        "boundary": "The example concerns this layered family. It leaves open whether a different construction proves the stronger quantifier order."
+      },
+      "proof_bridge": {
+        "title": "The full log gives the same test",
+        "summary": "After fixing the policy, the estimator can depend on it arbitrarily. The same output rule must work for both possible reward laws.",
+        "steps": [
+          {
+            "title": "Condition on signs",
+            "detail": "Inputs and successors have a common generation rule, so averaging produces the same conditional estimator.",
+            "math": "S_t(A)=S_t(T)",
+            "fallback": "No deterministic-estimator restriction is needed."
+          },
+          {
+            "title": "Compare two values",
+            "detail": "At the two endpoint means the starting values are zero and one.",
+            "math": "t\\in\\{0,m^{-H/2}\\}",
+            "fallback": "A closed radius strictly below one half separates the success intervals."
+          },
+          {
+            "title": "Choose a failing endpoint",
+            "detail": "If both endpoints attained success at least 90 percent, the necessary sample bound would be violated.",
+            "math": "2n\\le m^H\\Rightarrow \\min S_t<0.9",
+            "fallback": "The endpoint may depend on the fixed policy."
+          }
+        ],
+        "boundary": "The bound counts samples per date. At radius one half the constant midpoint succeeds even when no rows are observed."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Layered construction",
+          "pages": "printed p. 47 / PDF p. 59",
+          "pdf_page": 59,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=59"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Coverage and policy realization",
+          "pages": "printed p. 49 / PDF p. 61",
+          "pdf_page": 61,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=61"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Two-point argument",
+          "pages": "printed p. 50 / PDF p. 62",
+          "pdf_page": 62,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=62"
+        }
+      ]
     }
   ]
 }

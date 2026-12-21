@@ -1,0 +1,75 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 3.13, with the policy fixed before selecting the hard model, printed p. 46 / PDF p. 58",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=58"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Positive m and horizon H. A fixed target policy, arbitrary conditional probability distribution of outputs for each possible full log, closed radius from zero to strictly below one half and twice the per-date sample count at most m to the power H.",
+    "All ordinary inputs sampled independently and uniformly over the two action blocks within and across dates, independent of the n final signs. The last ordinary reward has mean t and takes values plus and minus one.",
+    "The policy order check permits reading the given policy law. The chosen policy in that check may depend on the model."
+  ],
+  "representation": [
+    "The full log consists of the input, reward and successor for every row. Its probability law is the image of the uniform input table and the independent biased sign tape.",
+    "Compute returns in the mean model using the verified conditional mean of each recorded reward. At the two endpoints the aggregate value is zero or one.",
+    "The failing endpoint may depend on the fixed target policy. For the reverse order a single estimator has a successful policy on each member of this family."
+  ],
+  "signatures": {
+    "BanditRLProof.FixedRegression.input_product": {
+      "header": "theorem input_product (m H n : ℕ) :\n    (Fintype.card (Inputs m H n) : ℝ)⁻¹ =\n      ∏ _h : Fin H, ∏ _i : Fin n, (2*(m:ℝ))⁻¹",
+      "sha256": "15ad68a12d3ea19a8a8b35dda5bd6373f92dd0b97151c5eb8c56156d724b441d"
+    },
+    "BanditRLProof.FixedRegression.reward_mean": {
+      "header": "theorem reward_mean (t : ℝ) :\n    ∑ b, signMass t b * rewardSign b = t",
+      "sha256": "32217dbbbb43636b7f88922ea6ef5cc7d465e426f298927cd69432d2cff03650"
+    },
+    "BanditRLProof.FixedRegression.mix_output": {
+      "header": "theorem mix_output {U : Type*} [Fintype U] [Nonempty U] (f : U → Measure ℝ)\n    (hf : ∀ u, IsProbabilityMeasure (f u)) :\n    ∃ μ : Measure ℝ, IsProbabilityMeasure μ ∧\n      ∀ E, μ.real E = (Fintype.card U : ℝ)⁻¹ * ∑ u, (f u).real E",
+      "sha256": "9f094bfe916a60c0c76886c0110208184014e57c4139803b5033d1b8d965e64f"
+    },
+    "BanditRLProof.FixedRegression.common_output": {
+      "header": "theorem common_output :\n  ∀ {m H n : ℕ} (A : LogData m H n → Measure ℝ), 0 < m →\n    (∀ x, IsProbabilityMeasure (A x)) →\n    ∃ T : (Fin n → Bool) → Measure ℝ, (∀ ω, IsProbabilityMeasure (T ω)) ∧\n      ∀ t v r, loggedSuccess t v r A = successAt t v r T",
+      "sha256": "9aa8cbd8707cf50b2cd9fa4b0bba2ad81eb1ad289c3516c104a353a653fceab3"
+    },
+    "BanditRLProof.FixedRegression.log_pair": {
+      "header": "theorem log_pair (u : Inputs m H n) (ω : Fin n → Bool) (h : Fin H) (i : Fin n) :\n    (layerLog u ω h i).1 = observedInput (u h i) ∧\n    (layerLog u ω h i).2.2 = layerStep (observedInput (u h i))",
+      "sha256": "a90b8355d0b1ec6c326c581f3f9217d51ccd4300322f7b11290128b510bd5001"
+    },
+    "BanditRLProof.FixedRegression.log_mean": {
+      "header": "theorem log_mean (u : Inputs m H n) (h : Fin H) (i : Fin n) (t : ℝ) :\n    ∑ b, signMass t b * (layerLog u (fun _ => b) h i).2.1 =\n      layerMean H t h.val (observedInput (u h i))",
+      "sha256": "a6f2da78f9d4a23bdb16245cc7b6d3f4b90e9823313848e02c3c71dd55038abc"
+    },
+    "BanditRLProof.FixedRegression.logged_bounds": {
+      "header": "theorem logged_bounds (t v r : ℝ) (ht : t ∈ Set.Icc (0:ℝ) 1)\n    (A : LogData m H n → Measure ℝ) (hA : ∀ x, IsProbabilityMeasure (A x)) :\n    loggedSuccess t v r A ∈ Set.Icc (0:ℝ) 1",
+      "sha256": "d64f587059fcd83a93cdfd5677b68cbf04be6b81d9b301beddc00ba80f301f41"
+    },
+    "BanditRLProof.FixedRegression.logged_constant": {
+      "header": "theorem logged_constant (m H n : ℕ) (hm : 0 < m) (t v : ℝ) :\n    loggedSuccess (m := m) (H := H) (n := n) t v 0 (fun _ => Measure.dirac v) = 1",
+      "sha256": "b895064265493b905ae92f1d5f3346a7496498e99b9368763c666e83fe037fa2"
+    },
+    "BanditRLProof.FixedRegression.encode_rule": {
+      "header": "theorem encode_rule (m H : ℕ) (v : ℝ) (hv : v ∈ Set.Icc (0:ℝ) 1) :\n    ∃ π : Rule (Layer m) Bool, stateOnly π ∧\n      (π.law (H-1) ((fun _ => Sum.inl ()),Sum.inl ())).real {true} = v",
+      "sha256": "1c1af7e50342c9ec3905168a4a44b4853785574cb0019d0b58dc92d53ff39590"
+    },
+    "BanditRLProof.FixedRegression.policy_order": {
+      "header": "theorem policy_order :\n  ∀ (m H n : ℕ), 0 < m → 0 < H →\n    ∃ A : Rule (Layer m) Bool → LogData m H n → Measure ℝ,\n      (∀ π x, IsProbabilityMeasure (A π x)) ∧\n      ∀ (t : ℝ) (M : Model (Layer m) Bool), t ∈ Set.Icc 0 ((Real.sqrt m)⁻¹ ^ H) →\n        layerSpec H t M → ∃ π, stateOnly π ∧\n          ∀ p, loggedSuccess t (runV (reverseData M H) π H p (Sum.inl ())) 0 (A π) = 1",
+      "sha256": "a510fa527b392f018b4a5fc7014781c7e457b7a9934437a95c0e014fa3fad814"
+    },
+    "BanditRLProof.FixedRegression.fixed_lower": {
+      "header": "theorem fixed_lower :\n  ∀ (m H n : ℕ) (r : ℝ) (π : Rule (Layer m) Bool)\n    (A : LogData m H n → Measure ℝ),\n    0 < m → 0 < H → 0 ≤ r → r < 1/2 → 2*n ≤ m^H →\n    (∀ x, IsProbabilityMeasure (A x)) →\n    ∃ (t : ℝ) (M : Model (Layer m) Bool), (t = 0 ∨ t = (Real.sqrt m)⁻¹ ^ H) ∧\n      layerSpec H t M ∧ policySpan M H layerFeature ∧\n      (∀ z : Layer m × Bool, layerFeature z ⬝ᵥ layerFeature z = 1) ∧\n      ((2*(m:ℝ))⁻¹ • ∑ i : Bool × Fin m,\n        vecMulVec (layerFeature (observedInput i)) (layerFeature (observedInput i))) =\n        (2*(m:ℝ))⁻¹ • (1 : Matrix (Bool × Fin m) (Bool × Fin m) ℝ) ∧\n      ∀ p, loggedSuccess t (runV (reverseData M H) π H p (Sum.inl ())) r A < 9/10",
+      "sha256": "5c7ca5337820c62116b962b7653166ff5c747d0db0f2742c5c75e2e41a7c184b"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/OfflineLower.lean": "2e99b13f930afba86904a02e0b14cdecee1df10f63323f9bce26b0094bab5016"
+  },
+  "blind_packet_sha256": "d5109d75d9ac8c2455d8c72e6a0bac1a85a5a7539e594c8645e97c8bca85da7d",
+  "packet_digests": [
+    "d5109d75d9ac8c2455d8c72e6a0bac1a85a5a7539e594c8645e97c8bca85da7d"
+  ],
+  "reviewed_statement": "abbrev Inputs (m H n : ℕ) := Fin H → Fin n → Bool × Fin m\nabbrev LogData (m H n : ℕ) := Fin H → Fin n → (Layer m × Bool) × ℝ × Layer m\n\ndef rewardSign (b : Bool) : ℝ := if b then 1 else -1\n\ndef layerLog (u : Inputs m H n) (ω : Fin n → Bool) : LogData m H n :=\n  fun h i =>\n    let z := observedInput (u h i)\n    (z,if h.val+1 = H then rewardSign (ω i) else 0,layerStep z)\n\nnoncomputable def loggedSuccess (t v r : ℝ) (A : LogData m H n → Measure ℝ) : ℝ :=\n  ∑ ω : Fin n → Bool, tapeMass t ω *\n    ((Fintype.card (Inputs m H n) : ℝ)⁻¹ *\n      ∑ u : Inputs m H n, (A (layerLog u ω)).real (Set.Icc (v-r) (v+r)))\n\ndef commonOutputTarget : Prop :=\n  ∀ {m H n : ℕ} (A : LogData m H n → Measure ℝ), 0 < m →\n    (∀ x, IsProbabilityMeasure (A x)) →\n    ∃ T : (Fin n → Bool) → Measure ℝ, (∀ ω, IsProbabilityMeasure (T ω)) ∧\n      ∀ t v r, loggedSuccess t v r A = successAt t v r T\n\ndef fixedLowerTarget : Prop :=\n  ∀ (m H n : ℕ) (r : ℝ) (π : Rule (Layer m) Bool)\n    (A : LogData m H n → Measure ℝ),\n    0 < m → 0 < H → 0 ≤ r → r < 1/2 → 2*n ≤ m^H →\n    (∀ x, IsProbabilityMeasure (A x)) →\n    ∃ (t : ℝ) (M : Model (Layer m) Bool), (t = 0 ∨ t = (Real.sqrt m)⁻¹ ^ H) ∧\n      layerSpec H t M ∧ policySpan M H layerFeature ∧\n      (∀ z : Layer m × Bool, layerFeature z ⬝ᵥ layerFeature z = 1) ∧\n      ((2*(m:ℝ))⁻¹ • ∑ i : Bool × Fin m,\n        vecMulVec (layerFeature (observedInput i)) (layerFeature (observedInput i))) =\n        (2*(m:ℝ))⁻¹ • (1 : Matrix (Bool × Fin m) (Bool × Fin m) ℝ) ∧\n      ∀ p, loggedSuccess t (runV (reverseData M H) π H p (Sum.inl ())) r A < 9/10\n\ndef policyOrderTarget : Prop :=\n  ∀ (m H n : ℕ), 0 < m → 0 < H →\n    ∃ A : Rule (Layer m) Bool → LogData m H n → Measure ℝ,\n      (∀ π x, IsProbabilityMeasure (A π x)) ∧\n      ∀ (t : ℝ) (M : Model (Layer m) Bool), t ∈ Set.Icc 0 ((Real.sqrt m)⁻¹ ^ H) →\n        layerSpec H t M → ∃ π, stateOnly π ∧\n          ∀ p, loggedSuccess t (runV (reverseData M H) π H p (Sum.inl ())) 0 (A π) = 1",
+  "correspondence": "Qualified Theorem 3.13. For every fixed policy and estimator, one endpoint gives success below nine tenths at closed accuracy radius strictly below one half when twice the number of rows per date is at most m to the power H. A single hard model for every policy is not established in general. This family does not supply that stronger order."
+}

@@ -16228,6 +16228,219 @@
         "BanditRLProof.FixedRegression.special_value",
         "BanditRLProof.FixedRegression.policySpan"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.input_product",
+      "title": "Factor the uniform input law",
+      "chapter": "rl-offline-lower",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Uniformly choosing a table is equivalent to independent uniform row choices.",
+      "math": "1/|\\mathcal U|=(2m)^{-Hn}",
+      "intuition": "Count functions between finite sets twice.",
+      "why": "All input pairs and successors can be averaged out in the layered family. Only the final reward signs distinguish the models. Which policy is fixed before choosing the model matters.",
+      "position": "Factor the uniform input law",
+      "proof_idea": "Count functions between finite sets twice.",
+      "lean_notes": "Positive m gives the probability interpretation.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.Inputs"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.reward_mean",
+      "title": "Compute the mean of a sign",
+      "chapter": "rl-offline-lower",
+      "featured": false,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The last ordinary observation has the prescribed expectation.",
+      "math": "\\mathbb E_t[R]=t",
+      "intuition": "Weight plus and minus one by their sign probabilities.",
+      "why": "All input pairs and successors can be averaged out in the layered family. Only the final reward signs distinguish the models. Which policy is fixed before choosing the model matters.",
+      "position": "Compute the mean of a sign",
+      "proof_idea": "Weight plus and minus one by their sign probabilities.",
+      "lean_notes": "The mean can be smaller than either observation in magnitude.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.signMass",
+        "BanditRLProof.FixedRegression.rewardSign"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.mix_output",
+      "title": "Average a family of laws",
+      "chapter": "rl-offline-lower",
+      "featured": false,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "A finite uniform mixture is a probability measure with the expected interval probabilities.",
+      "math": "\\mu=|U|^{-1}\\sum_u\\mu_u",
+      "intuition": "Scale the sum of measures by the inverse cardinality.",
+      "why": "All input pairs and successors can be averaged out in the layered family. Only the final reward signs distinguish the models. Which policy is fixed before choosing the model matters.",
+      "position": "Average a family of laws",
+      "proof_idea": "Scale the sum of measures by the inverse cardinality.",
+      "lean_notes": "The identity holds on every set of outputs.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.common_output",
+      "title": "Eliminate the auxiliary inputs",
+      "chapter": "rl-offline-lower",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "One conditional law given the signs has the same success probabilities on the whole family.",
+      "math": "S_t(A)=S_t(T)",
+      "intuition": "Average the output laws for every fixed sign sequence.",
+      "why": "All input pairs and successors can be averaged out in the layered family. Only the final reward signs distinguish the models. Which policy is fixed before choosing the model matters.",
+      "position": "Eliminate the auxiliary inputs",
+      "proof_idea": "Average the output laws for every fixed sign sequence.",
+      "lean_notes": "The equality is algebraic outside the probability range.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.mix_output",
+        "BanditRLProof.FixedRegression.loggedSuccess",
+        "BanditRLProof.FixedRegression.successAt"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.log_pair",
+      "title": "Read inputs and successors",
+      "chapter": "rl-offline-lower",
+      "featured": false,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "Every logged successor is determined by its input pair.",
+      "math": "z^\\prime=F(z)",
+      "intuition": "Project the fields of the record.",
+      "why": "All input pairs and successors can be averaged out in the layered family. Only the final reward signs distinguish the models. Which policy is fixed before choosing the model matters.",
+      "position": "Read inputs and successors",
+      "proof_idea": "Project the fields of the record.",
+      "lean_notes": "The recorded successor is a state.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.layerLog",
+        "BanditRLProof.FixedRegression.observedInput",
+        "BanditRLProof.FixedRegression.layerStep"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.log_mean",
+      "title": "Connect rewards to the mean model",
+      "chapter": "rl-offline-lower",
+      "featured": true,
+      "teaching_order": 6,
+      "source_match": "consumer",
+      "plain": "The sampled reward matches the expected reward used by the value recursion.",
+      "math": "\\mathbb E[R_{h,i}\\mid z]=r_h(z)",
+      "intuition": "Earlier ordinary rewards vanish. At the last date use the sign mean.",
+      "why": "All input pairs and successors can be averaged out in the layered family. Only the final reward signs distinguish the models. Which policy is fixed before choosing the model matters.",
+      "position": "Connect rewards to the mean model",
+      "proof_idea": "Earlier ordinary rewards vanish. At the last date use the sign mean.",
+      "lean_notes": "The last reward is an observed sign.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.layerLog",
+        "BanditRLProof.FixedRegression.layerMean",
+        "BanditRLProof.FixedRegression.reward_mean"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.logged_bounds",
+      "title": "Check the probability range",
+      "chapter": "rl-offline-lower",
+      "featured": false,
+      "teaching_order": 7,
+      "source_match": "consumer",
+      "plain": "The weighted success functional lies in the unit interval.",
+      "math": "0\\le S_t(A)\\le1",
+      "intuition": "Bound each conditional probability and normalize the sign law.",
+      "why": "All input pairs and successors can be averaged out in the layered family. Only the final reward signs distinguish the models. Which policy is fixed before choosing the model matters.",
+      "position": "Check the probability range",
+      "proof_idea": "Bound each conditional probability and normalize the sign law.",
+      "lean_notes": "Probability interpretation uses positive m.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.tape_total",
+        "BanditRLProof.FixedRegression.loggedSuccess"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.logged_constant",
+      "title": "Test a constant output",
+      "chapter": "rl-offline-lower",
+      "featured": false,
+      "teaching_order": 8,
+      "source_match": "consumer",
+      "plain": "An estimator that always returns the target is exactly correct.",
+      "math": "A(D)=v\\Rightarrow S_t(A)=1",
+      "intuition": "Each conditional law puts all mass on the target.",
+      "why": "All input pairs and successors can be averaged out in the layered family. Only the final reward signs distinguish the models. Which policy is fixed before choosing the model matters.",
+      "position": "Test a constant output",
+      "proof_idea": "Each conditional law puts all mass on the target.",
+      "lean_notes": "Here the tolerance is zero.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.loggedSuccess",
+        "BanditRLProof.FixedRegression.tape_total"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.encode_rule",
+      "title": "Encode a number in the policy",
+      "chapter": "rl-offline-lower",
+      "featured": true,
+      "teaching_order": 9,
+      "source_match": "consumer",
+      "plain": "A stochastic state policy can realize any jump probability from zero to one.",
+      "math": "P_\\pi(1\\mid g)=v",
+      "intuition": "Mix two constant actions and lift their law to a policy.",
+      "why": "All input pairs and successors can be averaged out in the layered family. Only the final reward signs distinguish the models. Which policy is fixed before choosing the model matters.",
+      "position": "Encode a number in the policy",
+      "proof_idea": "Mix two constant actions and lift their law to a policy.",
+      "lean_notes": "This rule can be chosen separately for each model.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.state_lift",
+        "BanditRLProof.FixedRegression.stateOnly"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.policy_order",
+      "title": "Reverse the order as a check",
+      "chapter": "rl-offline-lower",
+      "featured": true,
+      "teaching_order": 10,
+      "source_match": "consumer",
+      "plain": "One estimator has a perfectly estimated policy in every model of this family.",
+      "math": "\\exists A\\ \\forall M\\ \\exists\\pi:\\ S_M=1",
+      "intuition": "Read the jump probability of a policy that encodes the starting value.",
+      "why": "All input pairs and successors can be averaged out in the layered family. Only the final reward signs distinguish the models. Which policy is fixed before choosing the model matters.",
+      "position": "Reverse the order as a check",
+      "proof_idea": "Read the jump probability of a policy that encodes the starting value.",
+      "lean_notes": "This example assumes access to the target policy law.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.encode_rule",
+        "BanditRLProof.FixedRegression.logged_constant",
+        "BanditRLProof.FixedRegression.layer_span",
+        "BanditRLProof.FixedRegression.amplitude_bounds"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.fixed_lower",
+      "title": "Choose a hard endpoint",
+      "chapter": "rl-offline-lower",
+      "featured": true,
+      "teaching_order": 11,
+      "source_match": "consumer",
+      "plain": "For every fixed target policy and estimator, at least one endpoint fails the 90 percent guarantee.",
+      "math": "2n\\le m^H\\Rightarrow \\min S_t<0.9",
+      "intuition": "Apply the two-point theorem to the common conditional output and instantiate the mean model at a failing endpoint.",
+      "why": "All input pairs and successors can be averaged out in the layered family. Only the final reward signs distinguish the models. Which policy is fixed before choosing the model matters.",
+      "position": "Choose a hard endpoint",
+      "proof_idea": "Apply the two-point theorem to the common conditional output and instantiate the mean model at a failing endpoint.",
+      "lean_notes": "This qualified statement fixes the policy first and uses a radius below one half.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.common_output",
+        "BanditRLProof.FixedRegression.sign_scale",
+        "BanditRLProof.FixedRegression.layer_coverage",
+        "BanditRLProof.FixedRegression.layer_exists",
+        "BanditRLProof.FixedRegression.layer_span"
+      ]
     }
   ]
 }
