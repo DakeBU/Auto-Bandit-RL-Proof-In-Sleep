@@ -24275,6 +24275,236 @@
         "BanditRLProof.LinearTree.policy_budget",
         "BanditRLProof.LinearTree.budget_scale"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.skew_norm",
+      "title": "Check the outer norm",
+      "chapter": "online-grouped-norm",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The two-coordinate difference penalty plus the absolute sum is a norm.",
+      "math": "q(u,v)=2|u-v|+|u|+|v|",
+      "intuition": "Split each difference at addition and bound the three absolute values.",
+      "why": "Take the norm of each column and apply an outer norm to the resulting vector. This recipe can violate the triangle inequality. Absolute symmetry of the outer norm supplies a sufficient repair.",
+      "position": "Check the outer norm",
+      "proof_idea": "Split each difference at addition and bound the three absolute values.",
+      "lean_notes": "A sign flip can change the difference penalty.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.skewSize",
+        "BanditRL.OnlineLearning.GroupNorm.normLaw"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.skew_failure",
+      "title": "Exhibit the missing condition",
+      "chapter": "online-grouped-norm",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Two valid input norms can give a grouped size violating the triangle inequality.",
+      "math": "G(X+Y)=6>G(X)+G(Y)=4",
+      "intuition": "Take a constant row and its one-sign reversal.",
+      "why": "Take the norm of each column and apply an outer norm to the resulting vector. This recipe can violate the triangle inequality. Absolute symmetry of the outer norm supplies a sufficient repair.",
+      "position": "Exhibit the missing condition",
+      "proof_idea": "Take a constant row and its one-sign reversal.",
+      "lean_notes": "This refutes the unrestricted norm assertion.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.skew_norm",
+        "BanditRL.OnlineLearning.GroupNorm.grouped",
+        "BanditRL.OnlineLearning.GroupNorm.absoluteSymmetry"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.shrink_one",
+      "title": "Contract one entry",
+      "chapter": "online-grouped-norm",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Shrinking one entry in absolute value while fixing the others does not increase the outer norm.",
+      "math": "|x_i|\\le|y_i|\\Rightarrow q(x)\\le q(y)",
+      "intuition": "Mix the input with its one-coordinate reflection.",
+      "why": "Take the norm of each column and apply an outer norm to the resulting vector. This recipe can violate the triangle inequality. Absolute symmetry of the outer norm supplies a sufficient repair.",
+      "position": "Contract one entry",
+      "proof_idea": "Mix the input with its one-coordinate reflection.",
+      "lean_notes": "Handle a zero starting entry directly.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.normLaw",
+        "BanditRL.OnlineLearning.GroupNorm.absoluteSymmetry"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.coordinate_mono",
+      "title": "Compare all coordinates",
+      "chapter": "online-grouped-norm",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "An absolutely symmetric norm respects coordinatewise absolute domination.",
+      "math": "|x|\\le|y|\\Rightarrow q(x)\\le q(y)",
+      "intuition": "Induct over a finite set of replaced entries.",
+      "why": "Take the norm of each column and apply an outer norm to the resulting vector. This recipe can violate the triangle inequality. Absolute symmetry of the outer norm supplies a sufficient repair.",
+      "position": "Compare all coordinates",
+      "proof_idea": "Induct over a finite set of replaced entries.",
+      "lean_notes": "The comparison allows negative values.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.shrink_one"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.grouped_norm",
+      "title": "Repair the grouped norm law",
+      "chapter": "online-grouped-norm",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "The grouped size satisfies all four norm laws under the stated symmetry condition.",
+      "math": "G(X)=q((p(X_i))_i)",
+      "intuition": "Insert coordinate monotonicity between the inner and outer triangle inequalities.",
+      "why": "Take the norm of each column and apply an outer norm to the resulting vector. This recipe can violate the triangle inequality. Absolute symmetry of the outer norm supplies a sufficient repair.",
+      "position": "Repair the grouped norm law",
+      "proof_idea": "Insert coordinate monotonicity between the inner and outer triangle inequalities.",
+      "lean_notes": "The extra hypothesis is on the outer norm.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.grouped",
+        "BanditRL.OnlineLearning.GroupNorm.coordinate_mono",
+        "BanditRL.OnlineLearning.GroupNorm.normLaw"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.support_attained",
+      "title": "Attain the dual norm",
+      "chapter": "online-grouped-dual",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "The signed support over the closed unit ball is attained and bounds every evaluation after rescaling.",
+      "math": "f(x)\\le p(x)h_p(f)",
+      "intuition": "Use the supplied norm topology and compactness, then normalize a nonzero input.",
+      "why": "Maximize each linear functional on the column unit ball. Apply the outer dual norm to the resulting support values. This equals the dual of the grouped norm.",
+      "position": "Attain the dual norm",
+      "proof_idea": "Use the supplied norm topology and compactness, then normalize a nonzero input.",
+      "lean_notes": "At zero use linearity.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.normLaw",
+        "BanditRL.OnlineLearning.GroupNorm.supportValue"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.GroupNorm.grouped_dual",
+      "title": "Dualize each group",
+      "chapter": "online-grouped-dual",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The grouped dual is the outer dual applied to the vector of column dual norms.",
+      "math": "G^*(f)=q^*((p^*(f_i))_i)",
+      "intuition": "Use column sizes in one direction and scaled column optimizers in the other.",
+      "why": "Maximize each linear functional on the column unit ball. Apply the outer dual norm to the resulting support values. This equals the dual of the grouped norm.",
+      "position": "Dualize each group",
+      "proof_idea": "Use column sizes in one direction and scaled column optimizers in the other.",
+      "lean_notes": "The outer coefficients may have either sign.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.GroupNorm.grouped",
+        "BanditRL.OnlineLearning.GroupNorm.coordinate_mono",
+        "BanditRL.OnlineLearning.GroupNorm.support_attained"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.shared_bound",
+      "title": "Control the whole parameter interval",
+      "chapter": "online-ada-switch",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Every eligible parameter obeys the same signed linear regret estimate.",
+      "math": "R_T\\le2\\sqrt{(4+2\\log2)\\sum_{i<T}\\|g_i\\|_\\infty^2}",
+      "intuition": "Apply the entropy range and compare the endpoints of the squared parameter interval.",
+      "why": "Two AdaHedge parameters satisfy one common regret estimate. On a two-round sequence the larger parameter wins if the charged action repeats. The smaller parameter wins if the charge switches.",
+      "position": "Control the whole parameter interval",
+      "proof_idea": "Apply the entropy range and compare the endpoints of the squared parameter interval.",
+      "lean_notes": "This is a common upper envelope.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.ada_bounds",
+        "BanditRL.OnlineEntropy.KLBoundary.entropy_range"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.first_charge",
+      "title": "Evaluate the initial charge",
+      "chapter": "online-ada-switch",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The first charge equals one half for both sequences.",
+      "math": "\\delta_0=1/2",
+      "intuition": "At zero scale use the maximum score before and after the observation.",
+      "why": "Two AdaHedge parameters satisfy one common regret estimate. On a two-round sequence the larger parameter wins if the charged action repeats. The smaller parameter wins if the charge switches.",
+      "position": "Evaluate the initial charge",
+      "proof_idea": "At zero scale use the maximum score before and after the observation.",
+      "lean_notes": "The largest updated score remains zero.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.switchCost",
+        "BanditRL.OnlineEntropy.KLBoundary.mixCharge"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.switch_response",
+      "title": "Compute the second weight",
+      "chapter": "online-ada-switch",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The probability of the first action at the next decision is fixed by the shared first cost.",
+      "math": "p=(1+e^{2\\alpha^2})^{-1}",
+      "intuition": "Divide the first charge by the squared parameter and evaluate the softmax.",
+      "why": "Two AdaHedge parameters satisfy one common regret estimate. On a two-round sequence the larger parameter wins if the charged action repeats. The smaller parameter wins if the charge switches.",
+      "position": "Compute the second weight",
+      "proof_idea": "Divide the first charge by the squared parameter and evaluate the softmax.",
+      "lean_notes": "The next observation has no role in this decision.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.first_charge",
+        "BanditRL.OnlineEntropy.KLBoundary.adaPlay"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.two_cost_formula",
+      "title": "Accumulate mixed losses",
+      "chapter": "online-ada-switch",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "Repeating charges the first probability and switching charges its complement.",
+      "math": "L=1/2+p\\ \\text{or}\\ 3/2-p",
+      "intuition": "Use the probability vector mass identity.",
+      "why": "Two AdaHedge parameters satisfy one common regret estimate. On a two-round sequence the larger parameter wins if the charged action repeats. The smaller parameter wins if the charge switches.",
+      "position": "Accumulate mixed losses",
+      "proof_idea": "Use the probability vector mass identity.",
+      "lean_notes": "The two totals add to two.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.switch_response",
+        "BanditRL.OnlineEntropy.KLBoundary.twoCost",
+        "BanditRL.OnlineEntropy.KLBoundary.mix_mass"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.cost_reversal",
+      "title": "Reverse the ranking",
+      "chapter": "online-ada-switch",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "The larger parameter wins on repetition (0) and loses on switching (1).",
+      "math": "L_c(0)<L_a(0),\\quad L_a(1)<L_c(1)",
+      "intuition": "Evaluate the exponentials at log two and twice log two and compare exact fractions.",
+      "why": "Two AdaHedge parameters satisfy one common regret estimate. On a two-round sequence the larger parameter wins if the charged action repeats. The smaller parameter wins if the charge switches.",
+      "position": "Reverse the ranking",
+      "proof_idea": "Evaluate the exponentials at log two and twice log two and compare exact fractions.",
+      "lean_notes": "This is an illustration of the qualitative remark.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.two_cost_formula"
+      ]
     }
   ]
 }

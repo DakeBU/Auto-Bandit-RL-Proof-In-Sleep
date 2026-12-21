@@ -918,3 +918,6 @@ import BanditRLProof.RL.TreeQueryBound
 import BanditRLProof.RL.TreePolicyBudget
 import BanditRLProof.RL.SignPacking
 import BanditRLProof.RL.PackedTreeBound
+import BanditRLProof.OnlineGroupedNorm
+import BanditRLProof.OnlineGroupedDual
+import BanditRLProof.OnlineAdaSwitch

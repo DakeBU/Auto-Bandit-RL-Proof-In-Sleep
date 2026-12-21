@@ -12,6 +12,7 @@ from website.scripts.check_site import declaration_has_expected_badge, expected_
 
 
 ONLINE_LEARNING_ROUTES = {
+    "online-grouped-norm", "online-grouped-dual", "online-ada-switch",
     "online-affine-subgradient", "online-barycenter", "online-closed-proper", "online-combine",
     "online-convex", "online-convex-closures", "online-convex-nonsmooth",
     "online-entropy-gap", "online-entropy-geometry", "online-entropy-edge", "online-gibbs", "online-expectation",
@@ -1025,6 +1026,22 @@ class BookRegistryTests(unittest.TestCase):
                 self.assertIn(key, by_id[chapter])
                 self.assertEqual([chapter], nodes[key]["chapters"])
                 self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
+    def test_group_duality_and_switch_teaching_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ('online-grouped-norm', ('BanditRL.OnlineLearning.GroupNorm.skew_norm', 'BanditRL.OnlineLearning.GroupNorm.skew_failure', 'BanditRL.OnlineLearning.GroupNorm.shrink_one', 'BanditRL.OnlineLearning.GroupNorm.coordinate_mono', 'BanditRL.OnlineLearning.GroupNorm.grouped_norm', 'BanditRL.OnlineLearning.GroupNorm.normLaw', 'BanditRL.OnlineLearning.GroupNorm.grouped', 'BanditRL.OnlineLearning.GroupNorm.absoluteSymmetry', 'BanditRL.OnlineLearning.GroupNorm.skewSize')),
+            ('online-grouped-dual', ('BanditRL.OnlineLearning.GroupNorm.support_attained', 'BanditRL.OnlineLearning.GroupNorm.grouped_dual', 'BanditRL.OnlineLearning.GroupNorm.supportValue')),
+            ('online-ada-switch', ('BanditRL.OnlineEntropy.KLBoundary.shared_bound', 'BanditRL.OnlineEntropy.KLBoundary.first_charge', 'BanditRL.OnlineEntropy.KLBoundary.switch_response', 'BanditRL.OnlineEntropy.KLBoundary.two_cost_formula', 'BanditRL.OnlineEntropy.KLBoundary.cost_reversal', 'BanditRL.OnlineEntropy.KLBoundary.switchCost', 'BanditRL.OnlineEntropy.KLBoundary.twoCost')),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:" + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
 
     def test_sleeping_kt_and_policy_comparisons_have_distinct_owners(self):
         registry = self.registry(verified=True)

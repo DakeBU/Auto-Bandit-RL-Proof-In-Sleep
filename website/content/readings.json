@@ -36377,6 +36377,675 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=217"
         }
       ]
+    },
+    {
+      "slug": "online-grouped-norm",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Definitions 7.18 and 7.19, and a correction to the intervening assertion",
+        "pages": "printed p. 115 / PDF p. 127",
+        "pdf_page": 127,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=127"
+      },
+      "notation": [
+        {
+          "term": "p",
+          "meaning": "Norm applied to each column."
+        },
+        {
+          "term": "q",
+          "meaning": "Outer norm applied to the sizes."
+        },
+        {
+          "term": "G",
+          "meaning": "Result of the two operations."
+        },
+        {
+          "term": "s",
+          "meaning": "A vector with each entry equal to plus or minus one."
+        }
+      ],
+      "algorithm": {
+        "title": "Check the step between the two triangle inequalities",
+        "kind": "Test the outer norm",
+        "steps": [
+          {
+            "title": "Measure columns",
+            "detail": "Collect the sizes before applying the outer norm.",
+            "math": "G(X)=q((p(X_i))_i)",
+            "fallback": "The sizes are nonnegative."
+          },
+          {
+            "title": "Use the inner norm",
+            "detail": "Apply the triangle inequality separately to each column.",
+            "math": "p(X_i+Y_i)\\le p(X_i)+p(Y_i)",
+            "fallback": "This gives a coordinatewise comparison."
+          },
+          {
+            "title": "Check order preservation",
+            "detail": "For nonnegative coordinates the next step needs the outer function to respect order.",
+            "math": "0\\le u\\le v\\ \\Rightarrow\\ q(u)\\le q(v)",
+            "fallback": "The ordinary norm axioms alone do not ensure this property."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.GroupNorm.skew_norm",
+        "BanditRL.OnlineLearning.GroupNorm.skew_failure",
+        "BanditRL.OnlineLearning.GroupNorm.shrink_one",
+        "BanditRL.OnlineLearning.GroupNorm.coordinate_mono",
+        "BanditRL.OnlineLearning.GroupNorm.grouped_norm"
+      ],
+      "source_theorems": [
+        {
+          "label": "Check the outer norm",
+          "pages": "printed 115 / PDF 127",
+          "pdf_page": 127,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=127",
+          "math": "q(u,v)=2|u-v|+|u|+|v|",
+          "fallback": "The two-coordinate difference penalty plus the absolute sum is a norm.",
+          "plain": "The two-coordinate difference penalty plus the absolute sum is a norm.",
+          "relationship": "Split each difference at addition and bound the three absolute values.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite collection of columns in a real vector space. The outer norm acts on real vectors indexed by the columns.",
+            "assumptions": "Real coordinates indexed by two labels.",
+            "parameters": "Every vector and real scalar.",
+            "guarantee": "The two-coordinate difference penalty plus the absolute sum is a norm.",
+            "evaluation": "Check all four real norm axioms for the two inputs and the grouped output separately."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "A sign flip can change the difference penalty."
+          }
+        },
+        {
+          "label": "Exhibit the missing condition",
+          "pages": "printed 115 / PDF 127",
+          "pdf_page": 127,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=127",
+          "math": "G(X+Y)=6>G(X)+G(Y)=4",
+          "fallback": "Two valid input norms can give a grouped size violating the triangle inequality.",
+          "plain": "Two valid input norms can give a grouped size violating the triangle inequality.",
+          "relationship": "Take a constant row and its one-sign reversal.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite collection of columns in a real vector space. The outer norm acts on real vectors indexed by the columns.",
+            "assumptions": "Two scalar columns with the displayed outer norm.",
+            "parameters": "A concrete pair of inputs.",
+            "guarantee": "Two valid input norms can give a grouped size violating the triangle inequality.",
+            "evaluation": "Check all four real norm axioms for the two inputs and the grouped output separately."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Counterexample",
+            "boundary": "This refutes the unrestricted norm assertion."
+          }
+        },
+        {
+          "label": "Contract one entry",
+          "pages": "printed 115 / PDF 127",
+          "pdf_page": 127,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=127",
+          "math": "|x_i|\\le|y_i|\\Rightarrow q(x)\\le q(y)",
+          "fallback": "Shrinking one entry in absolute value while fixing the others does not increase the outer norm.",
+          "plain": "Shrinking one entry in absolute value while fixing the others does not increase the outer norm.",
+          "relationship": "Mix the input with its one-coordinate reflection.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite collection of columns in a real vector space. The outer norm acts on real vectors indexed by the columns.",
+            "assumptions": "Absolutely symmetric norm and agreement outside the chosen index.",
+            "parameters": "Any one coordinate.",
+            "guarantee": "Shrinking one entry in absolute value while fixing the others does not increase the outer norm.",
+            "evaluation": "Check all four real norm axioms for the two inputs and the grouped output separately."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "Handle a zero starting entry directly."
+          }
+        },
+        {
+          "label": "Compare all coordinates",
+          "pages": "printed 115 / PDF 127",
+          "pdf_page": 127,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=127",
+          "math": "|x|\\le|y|\\Rightarrow q(x)\\le q(y)",
+          "fallback": "An absolutely symmetric norm respects coordinatewise absolute domination.",
+          "plain": "An absolutely symmetric norm respects coordinatewise absolute domination.",
+          "relationship": "Induct over a finite set of replaced entries.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite collection of columns in a real vector space. The outer norm acts on real vectors indexed by the columns.",
+            "assumptions": "Absolutely symmetric outer norm.",
+            "parameters": "Every finite index type.",
+            "guarantee": "An absolutely symmetric norm respects coordinatewise absolute domination.",
+            "evaluation": "Check all four real norm axioms for the two inputs and the grouped output separately."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The comparison allows negative values."
+          }
+        },
+        {
+          "label": "Repair the grouped norm law",
+          "pages": "printed 115 / PDF 127",
+          "pdf_page": 127,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=127",
+          "math": "G(X)=q((p(X_i))_i)",
+          "fallback": "The grouped size satisfies all four norm laws under the stated symmetry condition.",
+          "plain": "The grouped size satisfies all four norm laws under the stated symmetry condition.",
+          "relationship": "Insert coordinate monotonicity between the inner and outer triangle inequalities.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite collection of columns in a real vector space. The outer norm acts on real vectors indexed by the columns.",
+            "assumptions": "Real vector space, column norm and absolutely symmetric outer norm.",
+            "parameters": "Any finite collection of columns.",
+            "guarantee": "The grouped size satisfies all four norm laws under the stated symmetry condition.",
+            "evaluation": "Check all four real norm axioms for the two inputs and the grouped output separately."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The extra hypothesis is on the outer norm."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A triangle that costs six instead of four",
+        "intro": "Use absolute value on scalar columns. The outer norm penalizes the difference of the two entries.",
+        "steps": [
+          {
+            "title": "Specify the outer norm",
+            "detail": "Add a difference penalty to the sum of absolute values.",
+            "math": "q(u,v)=2|u-v|+|u|+|v|",
+            "fallback": "The added term is subadditive and homogeneous. The other terms ensure definiteness."
+          },
+          {
+            "title": "Take two rows",
+            "detail": "Each input gives the same column sizes after taking absolute values.",
+            "math": "X=(1,1),\\quad Y=(1,-1)",
+            "fallback": "Both grouped sizes equal two."
+          },
+          {
+            "title": "Add before taking sizes",
+            "detail": "The second column cancels and the first doubles.",
+            "math": "G(X+Y)=q(2,0)=6>2+2",
+            "fallback": "Both input functions are genuine norms."
+          }
+        ],
+        "takeaway": "Making one coordinate smaller may increase the difference penalty.",
+        "boundary": "The failed claim is the sentence following Definition 7.18. The definition itself remains usable."
+      },
+      "proof_bridge": {
+        "title": "Shrink one coordinate without increasing the norm",
+        "summary": "For an absolutely symmetric outer norm the sign-flipped vector has the same size as the original.",
+        "steps": [
+          {
+            "title": "Choose a coordinate",
+            "detail": "Keep every other coordinate fixed and flip one sign.",
+            "math": "q(y)=q(y^{(i)})",
+            "fallback": "A zero coordinate already satisfies the desired comparison."
+          },
+          {
+            "title": "Interpolate",
+            "detail": "If the desired ratio is t, the two nonnegative coefficients sum to two.",
+            "math": "2x=(1+t)y+(1-t)y^{(i)}",
+            "fallback": "Homogeneity and subadditivity give the one-coordinate estimate."
+          },
+          {
+            "title": "Visit all coordinates",
+            "detail": "Repeat the estimate over a finite set.",
+            "math": "|x_i|\\le |y_i|\\ \\forall i\\Rightarrow q(x)\\le q(y)",
+            "fallback": "The grouped triangle inequality now follows by the outer norm law."
+          }
+        ],
+        "boundary": "The proof uses sign changes. Including permutations matches the book definition of absolute symmetry."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Norm axioms and dual norms",
+          "pages": "printed p. 41 / PDF p. 53",
+          "pdf_page": 53,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=53"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Regularization with grouped features",
+          "pages": "printed p. 116 / PDF p. 128",
+          "pdf_page": 128,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=128"
+        }
+      ]
+    },
+    {
+      "slug": "online-grouped-dual",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Definition 4.15, Remark 4.16 and Lemma 7.20, attributed to Kakade et al. (2009), Lemma 17",
+        "pages": "printed p. 115 / PDF p. 127",
+        "pdf_page": 127,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=127"
+      },
+      "notation": [
+        {
+          "term": "p",
+          "meaning": "Column norm."
+        },
+        {
+          "term": "q",
+          "meaning": "Absolutely symmetric outer norm."
+        },
+        {
+          "term": "f",
+          "meaning": "Family of column functionals."
+        },
+        {
+          "term": "h",
+          "meaning": "Signed support of a unit ball."
+        }
+      ],
+      "algorithm": {
+        "title": "Separate the two maximizations",
+        "kind": "Take the two dual norms",
+        "steps": [
+          {
+            "title": "Find each support",
+            "detail": "Take the maximum on a compact unit ball.",
+            "math": "h_i=\\max_{p(u)\\le1} f_i(u)",
+            "fallback": "A maximizer may be zero."
+          },
+          {
+            "title": "Collect column sizes",
+            "detail": "Scale the dual inequality by each column norm.",
+            "math": "\\sum_i f_i(X_i)\\le\\sum_i p(X_i)h_i",
+            "fallback": "The vector of sizes belongs to the outer ball when the matrix is feasible."
+          },
+          {
+            "title": "Optimize over the outer ball",
+            "detail": "The right side is no larger than its support value.",
+            "math": "G^*(f)\\le q^*(h)",
+            "fallback": "The reverse direction needs a feasible matrix for each outer vector."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.GroupNorm.support_attained",
+        "BanditRL.OnlineLearning.GroupNorm.grouped_dual"
+      ],
+      "source_theorems": [
+        {
+          "label": "Attain the dual norm",
+          "pages": "printed 41 / PDF 53",
+          "pdf_page": 53,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=53",
+          "math": "f(x)\\le p(x)h_p(f)",
+          "fallback": "The signed support over the closed unit ball is attained and bounds every evaluation after rescaling.",
+          "plain": "The signed support over the closed unit ball is attained and bounds every evaluation after rescaling.",
+          "relationship": "Use the supplied norm topology and compactness, then normalize a nonzero input.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Finite-dimensional real columns, linear functionals and an absolutely symmetric outer norm over finitely many groups.",
+            "assumptions": "Finite-dimensional real vector space with a norm.",
+            "parameters": "Every real linear functional and every input.",
+            "guarantee": "The signed support over the closed unit ball is attained and bounds every evaluation after rescaling.",
+            "evaluation": "Maximize signed linear evaluations over closed unit balls with the supplied norms."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "At zero use linearity."
+          }
+        },
+        {
+          "label": "Dualize each group",
+          "pages": "printed 115 / PDF 127",
+          "pdf_page": 127,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=127",
+          "math": "G^*(f)=q^*((p^*(f_i))_i)",
+          "fallback": "The grouped dual is the outer dual applied to the vector of column dual norms.",
+          "plain": "The grouped dual is the outer dual applied to the vector of column dual norms.",
+          "relationship": "Use column sizes in one direction and scaled column optimizers in the other.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Finite-dimensional real columns, linear functionals and an absolutely symmetric outer norm over finitely many groups.",
+            "assumptions": "Arbitrary norm on finite-dimensional real columns and absolutely symmetric outer norm.",
+            "parameters": "Every finite family of linear functionals.",
+            "guarantee": "The grouped dual is the outer dual applied to the vector of column dual norms.",
+            "evaluation": "Maximize signed linear evaluations over closed unit balls with the supplied norms."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The outer coefficients may have either sign."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Allow a negative allocation",
+        "intro": "Consider two scalar columns with absolute value inside and maximum absolute entry outside. Use functionals with coefficients two and minus three.",
+        "steps": [
+          {
+            "title": "Choose maximizers",
+            "detail": "For the negative coefficient choose a negative unit input.",
+            "math": "u=(1,-1),\\qquad h=(2,3)",
+            "fallback": "Each value is the signed maximum."
+          },
+          {
+            "title": "Scale by a signed vector",
+            "detail": "Use allocation minus one half and one.",
+            "math": "t=(-1/2,1),\\quad X=(-1/2,-1)",
+            "fallback": "The resulting column sizes lie in the outer unit ball."
+          },
+          {
+            "title": "Compare the evaluations",
+            "detail": "The two evaluations agree even with a negative first coefficient in the allocation.",
+            "math": "2(-1/2)-3(-1)=(-1/2)2+3=2",
+            "fallback": "Taking both allocations equal to one gives the maximum five."
+          }
+        ],
+        "takeaway": "Signed weights are allowed in the outer support problem.",
+        "boundary": "This arithmetic example illustrates the general formula and uses a specific outer norm."
+      },
+      "proof_bridge": {
+        "title": "Realize an outer vector exactly",
+        "summary": "Choose a maximizing point for every column functional and let t range over the whole outer ball.",
+        "steps": [
+          {
+            "title": "Scale the maximizers",
+            "detail": "Multiply each optimizer by its signed coefficient.",
+            "math": "X_i=t_i u_i",
+            "fallback": "This choice preserves linear evaluations."
+          },
+          {
+            "title": "Prove feasibility",
+            "detail": "Use absolute coordinate contraction.",
+            "math": "p(X_i)=|t_i|p(u_i)\\le |t_i|",
+            "fallback": "The grouped norm is at most the norm of the allocation."
+          },
+          {
+            "title": "Recover the objective",
+            "detail": "Use linearity to identify the sums.",
+            "math": "\\sum_i f_i(X_i)=\\sum_i t_i h_i",
+            "fallback": "Every outer candidate is represented by a feasible grouped candidate."
+          }
+        ],
+        "boundary": "The finite-dimensional argument uses compactness. It requires no strict convexity and no unique maximizer."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Definition 4.15 and Remark 4.16",
+          "pages": "printed p. 41 / PDF p. 53",
+          "pdf_page": 53,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=53"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Group regularizer",
+          "pages": "printed p. 116 / PDF p. 128",
+          "pdf_page": 128,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=128"
+        }
+      ]
+    },
+    {
+      "slug": "online-ada-switch",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Remark 7.17 illustrated with two parameter choices in Algorithm 7.3",
+        "pages": "printed p. 115 / PDF p. 127",
+        "pdf_page": 127,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=127"
+      },
+      "notation": [
+        {
+          "term": "a",
+          "meaning": "Square root of log two."
+        },
+        {
+          "term": "c",
+          "meaning": "Square root of twice log two."
+        },
+        {
+          "term": "p",
+          "meaning": "Probability of the first action at the second decision."
+        },
+        {
+          "term": "b",
+          "meaning": "False repeats the first cost vector and true switches it."
+        }
+      ],
+      "algorithm": {
+        "title": "Change one future observation",
+        "kind": "Repeat the loss or switch it",
+        "steps": [
+          {
+            "title": "Start uniformly",
+            "detail": "Charge the first action one and the other zero.",
+            "math": "g_0=(1,0),\\quad x_0=(1/2,1/2)",
+            "fallback": "Both choices pay one half."
+          },
+          {
+            "title": "Compute the next action",
+            "detail": "The score is minus one on the charged action and zero elsewhere.",
+            "math": "p=\\frac{1}{1+\\exp(2\\alpha^2)}",
+            "fallback": "This probability depends only on the shared first vector."
+          },
+          {
+            "title": "Choose the second cost",
+            "detail": "Charge the same action or the other action.",
+            "math": "L_{\\rm repeat}=1/2+p,\\quad L_{\\rm switch}=3/2-p",
+            "fallback": "The first two predictions agree across continuations for each fixed parameter."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineEntropy.KLBoundary.shared_bound",
+        "BanditRL.OnlineEntropy.KLBoundary.first_charge",
+        "BanditRL.OnlineEntropy.KLBoundary.switch_response",
+        "BanditRL.OnlineEntropy.KLBoundary.two_cost_formula",
+        "BanditRL.OnlineEntropy.KLBoundary.cost_reversal"
+      ],
+      "source_theorems": [
+        {
+          "label": "Control the whole parameter interval",
+          "pages": "printed 114 / PDF 126",
+          "pdf_page": 126,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=126",
+          "math": "R_T\\le2\\sqrt{(4+2\\log2)\\sum_{i<T}\\|g_i\\|_\\infty^2}",
+          "fallback": "Every eligible parameter obeys the same signed linear regret estimate.",
+          "plain": "Every eligible parameter obeys the same signed linear regret estimate.",
+          "relationship": "Apply the entropy range and compare the endpoints of the squared parameter interval.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Two actions, signed linear feedback and the zero-scale uniform initialization. The numerical comparison uses two deterministic binary cost sequences.",
+            "assumptions": "Two actions, positive parameter squared between log two and twice log two.",
+            "parameters": "Any real loss vectors, horizon and simplex comparator.",
+            "guarantee": "Every eligible parameter obeys the same signed linear regret estimate.",
+            "evaluation": "Compare the mixed loss paid before each update. The shared regret estimate subtracts the loss of a fixed probability comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "This is a common upper envelope."
+          }
+        },
+        {
+          "label": "Evaluate the initial charge",
+          "pages": "printed 113 / PDF 125",
+          "pdf_page": 125,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=125",
+          "math": "\\delta_0=1/2",
+          "fallback": "The first charge equals one half for both sequences.",
+          "plain": "The first charge equals one half for both sequences.",
+          "relationship": "At zero scale use the maximum score before and after the observation.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Two actions, signed linear feedback and the zero-scale uniform initialization. The numerical comparison uses two deterministic binary cost sequences.",
+            "assumptions": "Uniform first decision and first vector one then zero.",
+            "parameters": "Either continuation.",
+            "guarantee": "The first charge equals one half for both sequences.",
+            "evaluation": "Compare the mixed loss paid before each update. The shared regret estimate subtracts the loss of a fixed probability comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The largest updated score remains zero."
+          }
+        },
+        {
+          "label": "Compute the second weight",
+          "pages": "printed 113 / PDF 125",
+          "pdf_page": 125,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=125",
+          "math": "p=(1+e^{2\\alpha^2})^{-1}",
+          "fallback": "The probability of the first action at the next decision is fixed by the shared first cost.",
+          "plain": "The probability of the first action at the next decision is fixed by the shared first cost.",
+          "relationship": "Divide the first charge by the squared parameter and evaluate the softmax.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Two actions, signed linear feedback and the zero-scale uniform initialization. The numerical comparison uses two deterministic binary cost sequences.",
+            "assumptions": "Positive parameter and the specified two-action initialization.",
+            "parameters": "Either continuation.",
+            "guarantee": "The probability of the first action at the next decision is fixed by the shared first cost.",
+            "evaluation": "Compare the mixed loss paid before each update. The shared regret estimate subtracts the loss of a fixed probability comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The next observation has no role in this decision."
+          }
+        },
+        {
+          "label": "Accumulate mixed losses",
+          "pages": "printed 115 / PDF 127",
+          "pdf_page": 127,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=127",
+          "math": "L=1/2+p\\ \\text{or}\\ 3/2-p",
+          "fallback": "Repeating charges the first probability and switching charges its complement.",
+          "plain": "Repeating charges the first probability and switching charges its complement.",
+          "relationship": "Use the probability vector mass identity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Two actions, signed linear feedback and the zero-scale uniform initialization. The numerical comparison uses two deterministic binary cost sequences.",
+            "assumptions": "Positive parameter.",
+            "parameters": "Both two-round sequences.",
+            "guarantee": "Repeating charges the first probability and switching charges its complement.",
+            "evaluation": "Compare the mixed loss paid before each update. The shared regret estimate subtracts the loss of a fixed probability comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The two totals add to two."
+          }
+        },
+        {
+          "label": "Reverse the ranking",
+          "pages": "printed 115 / PDF 127",
+          "pdf_page": 127,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=127",
+          "math": "L_c(0)<L_a(0),\\quad L_a(1)<L_c(1)",
+          "fallback": "The larger parameter wins on repetition (0) and loses on switching (1).",
+          "plain": "The larger parameter wins on repetition (0) and loses on switching (1).",
+          "relationship": "Evaluate the exponentials at log two and twice log two and compare exact fractions.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Two actions, signed linear feedback and the zero-scale uniform initialization. The numerical comparison uses two deterministic binary cost sequences.",
+            "assumptions": "Squared parameters log two and twice log two.",
+            "parameters": "Two rounds with a shared first vector.",
+            "guarantee": "The larger parameter wins on repetition (0) and loses on switching (1).",
+            "evaluation": "Compare the mixed loss paid before each update. The shared regret estimate subtracts the loss of a fixed probability comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "This is an illustration of the qualitative remark."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Which setting pays less?",
+        "intro": "Use a and c at the two endpoints. The comparator loss cancels when comparing the two learners on one sequence.",
+        "steps": [
+          {
+            "title": "Evaluate the two weights",
+            "detail": "Exponentiation gives four and sixteen.",
+            "math": "p_a=1/5,\\quad p_c=1/17",
+            "fallback": "The larger parameter reacts more sharply to the first charge."
+          },
+          {
+            "title": "Repeat",
+            "detail": "The lower first-action weight helps c.",
+            "math": "L_a=7/10>19/34=L_c",
+            "fallback": "The difference is twelve over eighty-five."
+          },
+          {
+            "title": "Switch",
+            "detail": "The same lower weight now hurts c.",
+            "math": "L_a=13/10<49/34=L_c",
+            "fallback": "The difference reverses sign."
+          }
+        ],
+        "takeaway": "The common upper bound leaves both rankings possible.",
+        "boundary": "These are deterministic mixed losses. Sampling one action could produce other realized losses."
+      },
+      "proof_bridge": {
+        "title": "Verify the common bound independently",
+        "summary": "Use the general AdaHedge inequality for every positive parameter with squared value between log two and twice log two.",
+        "steps": [
+          {
+            "title": "Control the comparator term",
+            "detail": "The entropy of a probability vector is nonpositive under the sign convention used here.",
+            "math": "B=\\psi(u)+\\log2\\le\\log2",
+            "fallback": "This includes boundary points."
+          },
+          {
+            "title": "Bound the prefactor",
+            "detail": "Use the lower endpoint for the squared parameter.",
+            "math": "1+B/\\alpha^2\\le2",
+            "fallback": "The squared parameter is positive."
+          },
+          {
+            "title": "Bound the square root",
+            "detail": "Use the upper endpoint in the energy term.",
+            "math": "R_T\\le2\\sqrt{(4+2\\log2)\\sum_{i<T}\\|g_i\\|_\\infty^2}",
+            "fallback": "The resulting expression is independent of the chosen parameter."
+          }
+        ],
+        "boundary": "An upper bound shared by two learners does not imply their sharp worst-case regrets are equal."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "AdaHedge initialization and updates",
+          "pages": "printed p. 113 / PDF p. 125",
+          "pdf_page": 125,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=125"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Data-dependent and tuned regret guarantees",
+          "pages": "printed p. 114 / PDF p. 126",
+          "pdf_page": 126,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=126"
+        }
+      ]
     }
   ]
 }

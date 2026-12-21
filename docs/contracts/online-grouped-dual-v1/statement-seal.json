@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Definition 4.15, Remark 4.16 and Lemma 7.20, attributed to Kakade et al. (2009), Lemma 17, printed p. 115 / PDF p. 127",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=127"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Real finite-dimensional columns and linear functionals. Use an arbitrary column norm.",
+    "The finitely many column sizes are combined by an absolutely symmetric norm."
+  ],
+  "representation": [
+    "Take the supremum of signed evaluations over the closed unit ball. Prove the maximum is attained.",
+    "A family of linear functionals gives the column pairing. Scalar coefficients on the outer ball may be negative."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.GroupNorm.support_attained": {
+      "header": "theorem support_attained :\n  ∀ {E : Type*} [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E]\n    {p : E → ℝ}, normLaw p → ∀ f : E →ₗ[ℝ] ℝ,\n      (∃ x, p x ≤ 1 ∧ f x = supportValue p f) ∧\n      ∀ x, f x ≤ p x * supportValue p f",
+      "sha256": "3c827e4044186c9aa3b34215b9a7267fe87d8c4f60ee9941ecc0149930923df8"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.grouped_dual": {
+      "header": "theorem grouped_dual :\n  ∀ {I E : Type*} [Fintype I] [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E]\n    {p : E → ℝ} {q : (I → ℝ) → ℝ}, normLaw p → normLaw q → absoluteSymmetry q →\n    ∀ f : I → E →ₗ[ℝ] ℝ,\n      supportValue (grouped p q) (fun X => ∑ i, f i (X i)) =\n        supportValue q (fun t => ∑ i, t i * supportValue p (f i))",
+      "sha256": "1f3eec89cf3fcedb6a234c249593afd9f1d28237c73cfd62eaf3e40883bf7818"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineGroupedDual.lean": "5a60ad0c58013d8f70496e1826c1977491557fc1de446b64c67634b831f06b93"
+  },
+  "blind_packet_sha256": "83fa3a8c944b92a73c4f63d2432f193c35aad6de2a4042bc954be9ac2a077c91",
+  "packet_digests": [
+    "83fa3a8c944b92a73c4f63d2432f193c35aad6de2a4042bc954be9ac2a077c91"
+  ],
+  "reviewed_statement": "def supportValue {E : Type*} (p f : E → ℝ) : ℝ :=\n  sSup (f '' {x | p x ≤ 1})\n\ndef supportTarget : Prop :=\n  ∀ {E : Type*} [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E]\n    {p : E → ℝ}, normLaw p → ∀ f : E →ₗ[ℝ] ℝ,\n      (∃ x, p x ≤ 1 ∧ f x = supportValue p f) ∧\n      ∀ x, f x ≤ p x * supportValue p f\n\ndef dualTarget : Prop :=\n  ∀ {I E : Type*} [Fintype I] [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E]\n    {p : E → ℝ} {q : (I → ℝ) → ℝ}, normLaw p → normLaw q → absoluteSymmetry q →\n    ∀ f : I → E →ₗ[ℝ] ℝ,\n      supportValue (grouped p q) (fun X => ∑ i, f i (X i)) =\n        supportValue q (fun t => ∑ i, t i * supportValue p (f i))",
+  "correspondence": "Finite-dimensional version with general real columns. No uniqueness, smoothness or infinite-dimensional attainment is asserted."
+}

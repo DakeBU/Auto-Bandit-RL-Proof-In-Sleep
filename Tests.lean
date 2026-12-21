@@ -305,3 +305,6 @@ import Tests.TreeQueryBound
 import Tests.TreePolicyBudget
 import Tests.SignPacking
 import Tests.PackedTreeBound
+import Tests.OnlineGroupedNorm
+import Tests.OnlineGroupedDual
+import Tests.OnlineAdaSwitch
