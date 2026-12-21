@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section A.6.1, determinant and ridge comparisons in A.17, printed p. 196 / PDF p. 208",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=208"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Fix a path of length n at most K. Features have Euclidean length at most one and each response equals the dot product with u plus noise. The length of u is at most H√d. The initial design is λI.",
+    "Positive dimension and regularizer. Unit-ball features along the prefix.",
+    "Unit-ball features, exact additive noise representation, coefficient length at most H√d, and the score inequality of A.16 with size m and radius 1/√K."
+  ],
+  "representation": [
+    "The radius is finite-sample and keeps the full dependence on λ. The number m may be a real upper parameter at this step. The next result uses the minimum internal covering number.",
+    "Use a single path with an exact decomposition of responses into a linear prediction and noise. The scale of the score is 1/√K and the positive size parameter m can be real."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.StageConfidence.prefix_log": {
+      "header": "theorem prefix_log {Ω : Type*} {d : ℕ} (K n : ℕ) (l p m : ℝ)\n    (x : ℕ → Ω → Fin d → ℝ) (w : Ω) (hd : 0 < d) (hl : 0 < l) (hp : 0 < p)\n    (hm : 0 < m) (hn : n ≤ K) (hx : ∀ i < n, euclideanLength (x i w) ≤ 1) :\n    let V := Matrix.scalar (Fin d) l\n    let M := V + finiteHorizonFeatureGram x n w\n    2 * Real.log (Real.sqrt M.det / Real.sqrt V.det * m / p) ≤\n      d * Real.log (1 + (K : ℝ)/l) + 2 * Real.log (m/p)",
+      "sha256": "50600fa72209c419df7c5b1775c8eee75837fd912facb876ce5f7dc4d3b59a78"
+    },
+    "BanditRLProof.RL.StageConfidence.prefix_confidence": {
+      "header": "theorem prefix_confidence :\n  ∀ {Ω : Type*} {d : ℕ} (K : ℕ) (l H p m : ℝ) (u : Fin d → ℝ)\n    (x : ℕ → Ω → Fin d → ℝ) (z e : ℕ → Ω → ℝ) (n : ℕ) (w : Ω),\n    0 < d → 2 ≤ K → 1 ≤ l → 0 < H → 0 < p → p < 1 → 1 ≤ m → n ≤ K →\n    euclideanLength u ≤ H * Real.sqrt d →\n    (∀ i < n, euclideanLength (x i w) ≤ 1) →\n    (∀ i < n, z i w = u ⬝ᵥ x i w + e i w) →\n    let V := Matrix.scalar (Fin d) l\n    let M := V + finiteHorizonFeatureGram x n w\n    let Y := finiteHorizonNoiseScore x e n w\n    matrixNorm M⁻¹ Y ≤ H * Real.sqrt (2 * Real.log\n      (Real.sqrt M.det / Real.sqrt V.det * m / p)) +\n      2 * (1 / Real.sqrt K) * Real.sqrt n →\n    ∀ a : Fin d → ℝ,\n      |finiteHorizonRidgeEstimate V x z n w ⬝ᵥ a - u ⬝ᵥ a| ≤\n        radius d K l H p m * confidenceWidth M a",
+      "sha256": "7284da98ea8040df928f3abafe277375bbeb6c57d7a056acb69065732b6036ff"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/PrefixConfidence.lean": "e96b64466a6799884b7c2051b90282ef7228dfe84ba34b31efa8912741b1eb39"
+  },
+  "blind_packet_sha256": "b298502c8d80de7ce5c568f6e0cb872e91744e927a288b2fa854c8622130fd4c",
+  "packet_digests": [
+    "b298502c8d80de7ce5c568f6e0cb872e91744e927a288b2fa854c8622130fd4c"
+  ],
+  "reviewed_statement": "def radius (d K : ℕ) (l H p m : ℝ) : ℝ :=\n  H * Real.sqrt (d * Real.log (1 + (K : ℝ) / l) + 2 * Real.log (m / p)) +\n    2 + Real.sqrt l * H * Real.sqrt d\n\ndef prefixTarget : Prop :=\n  ∀ {Ω : Type*} {d : ℕ} (K : ℕ) (l H p m : ℝ) (u : Fin d → ℝ)\n    (x : ℕ → Ω → Fin d → ℝ) (z e : ℕ → Ω → ℝ) (n : ℕ) (w : Ω),\n    0 < d → 2 ≤ K → 1 ≤ l → 0 < H → 0 < p → p < 1 → 1 ≤ m → n ≤ K →\n    euclideanLength u ≤ H * Real.sqrt d →\n    (∀ i < n, euclideanLength (x i w) ≤ 1) →\n    (∀ i < n, z i w = u ⬝ᵥ x i w + e i w) →\n    let V := Matrix.scalar (Fin d) l\n    let M := V + finiteHorizonFeatureGram x n w\n    let Y := finiteHorizonNoiseScore x e n w\n    matrixNorm M⁻¹ Y ≤ H * Real.sqrt (2 * Real.log\n      (Real.sqrt M.det / Real.sqrt V.det * m / p)) +\n      2 * (1 / Real.sqrt K) * Real.sqrt n →\n    ∀ a : Fin d → ℝ,\n      |finiteHorizonRidgeEstimate V x z n w ⬝ᵥ a - u ⬝ᵥ a| ≤\n        radius d K l H p m * confidenceWidth M a",
+  "correspondence": "Exact finite-sample conversion of the uniform score to the prediction error on p. 196."
+}

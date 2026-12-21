@@ -396,3 +396,7 @@ import Tests.NoiseDiagonal
 import Tests.ScoreEnergy
 import Tests.ConditionalProxy
 import Tests.UniformNet
+import Tests.ClosedFamily
+import Tests.LinearResidual
+import Tests.PrefixConfidence
+import Tests.StageConfidence

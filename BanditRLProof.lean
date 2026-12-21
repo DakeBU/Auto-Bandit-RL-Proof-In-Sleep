@@ -1009,3 +1009,7 @@ import BanditRLProof.RL.NoiseDiagonal
 import BanditRLProof.RL.ScoreEnergy
 import BanditRLProof.RL.ConditionalProxy
 import BanditRLProof.RL.UniformNet
+import BanditRLProof.RL.ClosedFamily
+import BanditRLProof.RL.LinearResidual
+import BanditRLProof.RL.PrefixConfidence
+import BanditRLProof.RL.StageConfidence

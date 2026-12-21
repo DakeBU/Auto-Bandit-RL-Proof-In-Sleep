@@ -1675,6 +1675,32 @@ class BookRegistryTests(unittest.TestCase):
                 self.assertEqual([chapter], nodes[key]["chapters"])
                 self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
 
+    def test_closed_family_linear_residual_and_stage_confidence_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-closed-family", (
+                "closed_family",
+            )),
+            ("rl-linear-residual", (
+                "conditional_distance", "residual_control",
+            )),
+            ("rl-ridge-prefix", (
+                "prefix_log", "prefix_confidence", "radius",
+            )),
+            ("rl-stage-confidence", (
+                "minimum_net", "scale_bounds", "entropy_scale",
+                "stage_confidence", "scale",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.RL.StageConfidence." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
     def test_sleeping_kt_and_policy_comparisons_have_distinct_owners(self):
         registry = self.registry(verified=True)
         nodes = membership_index(registry)

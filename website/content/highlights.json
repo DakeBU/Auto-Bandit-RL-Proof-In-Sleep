@@ -30487,6 +30487,174 @@
         "BanditRLProof.RL.UniformNoise.path_extension",
         "BanditRLProof.RL.Covering.internal_cover"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.StageConfidence.closed_family",
+      "title": "Simultaneous closed constraints",
+      "chapter": "rl-closed-family",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "If each closed constraint holds almost everywhere, all of them hold on the same set of full measure.",
+      "math": "\\begin{gathered}\\forall i,\\ X\\in U_i\\ \\text{a.e.}\\\\\\Longrightarrow\\ \\text{a.e.},\\ \\forall i,\\ X\\in U_i\\end{gathered}",
+      "intuition": "Reduce the union of the open complements to a countable subfamily and combine their almost everywhere bounds.",
+      "why": "An exceptional set can depend on the constraint. When all constraints are closed in a space with a countable basis, it takes only countably many of their open complements to witness every possible failure.",
+      "position": "Simultaneous closed constraints",
+      "proof_idea": "Reduce the union of the open complements to a countable subfamily and combine their almost everywhere bounds.",
+      "lean_notes": "The index type is arbitrary. The measure need not be finite.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.StageConfidence.conditional_distance",
+      "title": "Conditional means preserve a gap bound",
+      "chapter": "rl-linear-residual",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Two integrable observations differing by at most r have conditional means differing by at most r almost surely.",
+      "math": "|\\mathbb E_i X-\\mathbb E_i Y|\\le r",
+      "intuition": "Condition the upper and lower constant bounds on their difference.",
+      "why": "For each function, subtract its linear conditional mean from the next observation. For each pair the difference of the means is bounded by the distance between the functions. This last inequality is closed in the observed feature, so it holds for all pairs on one event.",
+      "position": "Conditional means preserve a gap bound",
+      "proof_idea": "Condition the upper and lower constant bounds on their difference.",
+      "lean_notes": "The chosen conditioning information is a sub-sigma-algebra.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.StageConfidence.residual_control",
+      "title": "From (A.3) to a common residual comparison",
+      "chapter": "rl-linear-residual",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Each residual is centered and bounded almost surely. With probability one, all functions and times satisfy the pairwise factor-two comparison together.",
+      "math": "\\begin{gathered}\\mathbb E_i e_i(f)=0,\\quad |e_i(f)|\\le H\\\\\\text{a.s.}\\ \\forall f,g,i,\\\\|e_i(f)-e_i(g)|\\le 2d(f,g)\\end{gathered}",
+      "intuition": "Apply the closed family result to linear prediction differences in finite-dimensional feature space.",
+      "why": "For each function, subtract its linear conditional mean from the next observation. For each pair the difference of the means is bounded by the distance between the functions. This last inequality is closed in the observed feature, so it holds for all pairs on one event.",
+      "position": "From (A.3) to a common residual comparison",
+      "proof_idea": "Apply the closed family result to linear prediction differences in finite-dimensional feature space.",
+      "lean_notes": "The conditional identity in (A.3) is needed only for each fixed function and time. The coefficient map needs no norm bound at this step.",
+      "dependencies": [
+        "BanditRLProof.RL.StageConfidence.conditional_distance",
+        "BanditRLProof.RL.StageConfidence.closed_family"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.StageConfidence.prefix_log",
+      "title": "Control the determinant contribution",
+      "chapter": "rl-ridge-prefix",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Unit-ball observations imply the displayed logarithmic comparison whenever n is at most K.",
+      "math": "\\begin{gathered}2\\log(Dm/\\delta)\\\\{}\\le d\\log(1+K/\\lambda)+2\\log(m/\\delta)\\end{gathered}",
+      "intuition": "Apply the existing potential estimate, replace n/d by K and expand the log of the product.",
+      "why": "A bound on the inverse norm of a noise score controls the prediction error of a ridge estimate. The score contributes the concentration term and the net error. The regularizer contributes a separate bias controlled by the length of the true coefficient.",
+      "position": "Control the determinant contribution",
+      "proof_idea": "Apply the existing potential estimate, replace n/d by K and expand the log of the product.",
+      "lean_notes": "D uses square roots of both determinants. The result is deterministic.",
+      "dependencies": [
+        "BanditRLProof.RL.LinUCB.potential"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.StageConfidence.prefix_confidence",
+      "title": "A radius for every direction",
+      "chapter": "rl-ridge-prefix",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The uniform score bound at radius 1/√K implies the prediction bound for every direction at this prefix.",
+      "math": "\\begin{gathered}b=d\\log(1+K/\\lambda)+2\\log(m/\\delta)\\\\\\beta=H\\sqrt b+2+H\\sqrt{\\lambda d}\\\\|(\\widehat u-u)^\\top a|\\le\\beta\\|a\\|_{M^{-1}}\\end{gathered}",
+      "intuition": "Use the determinant and approximation bounds, then add the regularization bias before testing the query.",
+      "why": "A bound on the inverse norm of a noise score controls the prediction error of a ridge estimate. The score contributes the concentration term and the net error. The regularizer contributes a separate bias controlled by the length of the true coefficient.",
+      "position": "A radius for every direction",
+      "proof_idea": "Use the determinant and approximation bounds, then add the regularization bias before testing the query.",
+      "lean_notes": "This implication is pathwise and allows an arbitrary query and a real m at least one.",
+      "dependencies": [
+        "BanditRLProof.RL.StageConfidence.radius",
+        "BanditRLProof.RL.StageConfidence.prefix_log",
+        "BanditRLProof.OFUL.finiteHorizonRidgeEstimate_error_matrixNorm_le_score_add_bias",
+        "BanditRLProof.OFUL.matrixNorm_nonsingInv_mulVec_sq",
+        "BanditRLProof.OFUL.finiteHorizon_scalarRegularizationBias_le",
+        "BanditRLProof.OFUL.abs_dotProduct_le_matrixNorm_mul_confidenceWidth"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.StageConfidence.minimum_net",
+      "title": "Realize the minimum internally",
+      "chapter": "rl-stage-confidence",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A positive finite internal covering number is attained by a nonempty finite set of centers in C.",
+      "math": "T\\subseteq C,\\quad |T|=N(C,r)",
+      "intuition": "Use attainment of the extended natural covering number and convert the finite set into a finset.",
+      "why": "Fix one stage of the interaction. A single measurable event controls every ridge prediction through the episode budget, for every optimistic value function and every state and action. The number entering the radius is the minimum size of an internal cover.",
+      "position": "Realize the minimum internally",
+      "proof_idea": "Use attainment of the extended natural covering number and convert the finite set into a finset.",
+      "lean_notes": "The conversion to a natural number is justified by finiteness.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.StageConfidence.scale_bounds",
+      "title": "The budget gives an admissible scale",
+      "chapter": "rl-stage-confidence",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The chosen radius is positive and at most one.",
+      "math": "0<1/\\sqrt K\\le1",
+      "intuition": "Compare the square root of K with one.",
+      "why": "Fix one stage of the interaction. A single measurable event controls every ridge prediction through the episode budget, for every optimistic value function and every state and action. The number entering the radius is the minimum size of an internal cover.",
+      "position": "The budget gives an admissible scale",
+      "proof_idea": "Compare the square root of K with one.",
+      "lean_notes": "This is the range required by A.15 and A.16.",
+      "dependencies": [
+        "BanditRLProof.RL.StageConfidence.scale"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.StageConfidence.entropy_scale",
+      "title": "Substitute the scale into A.15",
+      "chapter": "rl-stage-confidence",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "At radius 1/√K the three log arguments in A.15 equal A, B₀ and D shown here.",
+      "math": "\\begin{gathered}A=1+6L\\sqrt K\\\\B_0=1+6B\\sqrt K/\\sqrt\\lambda\\\\D=1+18B^2\\sqrt d\\,K/\\lambda\\end{gathered}",
+      "intuition": "Substitute the reciprocal square root and simplify its square.",
+      "why": "Fix one stage of the interaction. A single measurable event controls every ridge prediction through the episode budget, for every optimistic value function and every state and action. The number entering the radius is the minimum size of an internal cover.",
+      "position": "Substitute the scale into A.15",
+      "proof_idea": "Substitute the reciprocal square root and simplify its square.",
+      "lean_notes": "This is an algebraic identity for the sum. The bound on the covering number comes from A.15.",
+      "dependencies": [
+        "BanditRLProof.RL.StageConfidence.scale"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.StageConfidence.stage_confidence",
+      "title": "Corollary A.17 for one fixed stage",
+      "chapter": "rl-stage-confidence",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "closest-source",
+      "plain": "The minimum covering number obeys the stated three-term log bound. With probability at least 1−δ the prediction error is bounded by β times the confidence width for every n up to K, function in C and query feature.",
+      "math": "\\begin{gathered}m=d(d+1)/2,\\quad 0<N<\\infty\\\\\\log N\\le d\\log A+\\log B_0+m\\log D\\\\|(\\widehat u_f-u_f)^\\top a|\\le\\beta\\|a\\|_{M_n^{-1}}\\end{gathered}",
+      "intuition": "Use A.15 to choose a smallest internal net. Derive a common comparison from (A.3), apply A.16 and convert the score into every ridge prediction.",
+      "why": "Fix one stage of the interaction. A single measurable event controls every ridge prediction through the episode budget, for every optimistic value function and every state and action. The number entering the radius is the minimum size of an internal cover.",
+      "position": "Corollary A.17 for one fixed stage",
+      "proof_idea": "Use A.15 to choose a smallest internal net. Derive a common comparison from (A.3), apply A.16 and convert the score into every ridge prediction.",
+      "lean_notes": "Positive dimension, standard Borel probability, discrete states and attained maxima are explicit. A fixed common offset and the empty prefix are included. The result concerns the finite-sample statements.",
+      "dependencies": [
+        "BanditRLProof.RL.StageConfidence.minimum_net",
+        "BanditRLProof.RL.StageConfidence.scale_bounds",
+        "BanditRLProof.RL.StageConfidence.entropy_scale",
+        "BanditRLProof.RL.StageConfidence.residual_control",
+        "BanditRLProof.RL.StageConfidence.prefix_confidence",
+        "BanditRLProof.RL.Covering.value_cover",
+        "BanditRLProof.RL.UniformNoise.simultaneous"
+      ]
     }
   ]
 }

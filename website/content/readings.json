@@ -55722,6 +55722,734 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=205"
         }
       ]
+    },
+    {
+      "slug": "rl-closed-family",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section A.6.1, a simultaneous comparison for the proof of A.17",
+        "pages": "printed p. 196 / PDF p. 208",
+        "pdf_page": 208,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=208"
+      },
+      "notation": [
+        {
+          "term": "X",
+          "meaning": "Map from outcomes to the target space."
+        },
+        {
+          "term": "Uᵢ",
+          "meaning": "Closed constraint at index i."
+        },
+        {
+          "term": "J",
+          "meaning": "Countable family covering all possible violations."
+        }
+      ],
+      "algorithm": {
+        "title": "Describe failures in the target space",
+        "kind": "Closed constraints",
+        "steps": [
+          {
+            "title": "Take complements",
+            "detail": "A violation at index i places the image in an open set.",
+            "math": "O_i=U_i^{\\,c}",
+            "fallback": "Each violation set is open in the target."
+          },
+          {
+            "title": "Reduce the union",
+            "detail": "Use a countable basis to extract a subfamily with the same union.",
+            "math": "\\bigcup_{i} O_i=\\bigcup_{j\\in J}O_j",
+            "fallback": "The chosen subfamily is countable."
+          },
+          {
+            "title": "Return to outcomes",
+            "detail": "Only countably many exceptional sets need to be excluded.",
+            "math": "X(\\omega)\\in\\bigcap_{j\\in J}U_j",
+            "fallback": "Membership in the selected sets forces membership in every set."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.StageConfidence.closed_family"
+      ],
+      "source_theorems": [
+        {
+          "label": "Simultaneous closed constraints",
+          "pages": "printed 196 / PDF 208",
+          "pdf_page": 208,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=208",
+          "math": "\\begin{gathered}\\forall i,\\ X\\in U_i\\ \\text{a.e.}\\\\\\Longrightarrow\\ \\text{a.e.},\\ \\forall i,\\ X\\in U_i\\end{gathered}",
+          "fallback": "If each closed constraint holds almost everywhere, all of them hold on the same set of full measure.",
+          "plain": "If each closed constraint holds almost everywhere, all of them hold on the same set of full measure.",
+          "relationship": "Reduce the union of the open complements to a countable subfamily and combine their almost everywhere bounds.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let X be a map from a measure space into a topological space with a countable basis. Each index specifies a closed subset of the target. For each fixed index the map lands in that subset almost everywhere.",
+            "assumptions": "A second countable target and closed constraints, each satisfied almost everywhere by the same map.",
+            "parameters": "Any map X and index type.",
+            "guarantee": "If each closed constraint holds almost everywhere, all of them hold on the same set of full measure.",
+            "evaluation": "Prove that outside one null set the map lands in every designated closed subset at once."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Proof step",
+            "boundary": "The index type is arbitrary. The measure need not be finite."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "All positive real thresholds",
+        "intro": "Suppose X is at most a almost surely for each fixed positive real number a.",
+        "steps": [
+          {
+            "title": "Choose closed sets",
+            "detail": "Every upper threshold is a closed ray.",
+            "math": "U_a=(-\\infty,a]",
+            "fallback": "There are uncountably many thresholds."
+          },
+          {
+            "title": "Approach zero",
+            "detail": "Positive reciprocal integers already detect every positive value.",
+            "math": "\\bigcap_{n\\ge1}U_{1/n}=(-\\infty,0]",
+            "fallback": "Only countably many bounds are required."
+          },
+          {
+            "title": "Conclude",
+            "detail": "On the common event the value cannot exceed zero.",
+            "math": "X\\le 0\\quad\\text{a.s.}",
+            "fallback": "Any positive value would violate some reciprocal threshold."
+          }
+        ],
+        "takeaway": "A countable list of failures can detect every violation even when there are uncountably many constraints.",
+        "boundary": "The result only uses the assumed almost everywhere statements. It needs neither measurability of X nor a probability normalization."
+      },
+      "proof_bridge": {
+        "title": "Where the linear model helps",
+        "summary": "The relevant target in A.17 is the finite-dimensional feature space. A fixed pair of functions gives a closed slab in that space.",
+        "steps": [
+          {
+            "title": "Fix a pair",
+            "detail": "Subtract their two coefficient vectors.",
+            "math": "b=u_f-u_g",
+            "fallback": "No continuity of the coefficient map is required."
+          },
+          {
+            "title": "Describe the constraint",
+            "detail": "Take the inverse image of a closed interval by a continuous linear form.",
+            "math": "U_{f,g}=\\{x:|b^\\top x|\\le d(f,g)\\}",
+            "fallback": "This is closed in the feature vector x."
+          },
+          {
+            "title": "Apply the reduction",
+            "detail": "Use the theorem at each time and intersect over natural times.",
+            "math": "x_i\\in U_{f,g}\\quad\\forall i,f,g",
+            "fallback": "The resulting probability-one condition is simultaneous."
+          }
+        ],
+        "boundary": "All constraints act on a shared target space. The extension in A.17 uses closed sets of feature vectors. Arbitrary noise processes may lack this structure."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Linear conditional expectations in (A.3)",
+          "pages": "printed p. 195 / PDF p. 207",
+          "pdf_page": 207,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=207"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Noise comparisons in (A.2)",
+          "pages": "printed p. 194 / PDF p. 206",
+          "pdf_page": 206,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=206"
+        }
+      ]
+    },
+    {
+      "slug": "rl-linear-residual",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section A.6.1, conditional means in (A.3) and the residual comparison in A.17",
+        "pages": "printed p. 195 / PDF p. 207",
+        "pdf_page": 207,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=207"
+      },
+      "notation": [
+        {
+          "term": "d(f,g)",
+          "meaning": "Uniform distance between functions."
+        },
+        {
+          "term": "u_f",
+          "meaning": "Coefficient for f shared across all times."
+        },
+        {
+          "term": "yᵢ",
+          "meaning": "Next observed state at index i."
+        },
+        {
+          "term": "eᵢ(f)",
+          "meaning": "Observed function value minus the linear prediction."
+        }
+      ],
+      "algorithm": {
+        "title": "Keep the linear representative on every path",
+        "kind": "Linear residuals",
+        "steps": [
+          {
+            "title": "Predict",
+            "detail": "The dot product uses only the current information.",
+            "math": "P_i f=u_f^\\top x_i",
+            "fallback": "Each coefficient is fixed."
+          },
+          {
+            "title": "Subtract",
+            "detail": "The observation is known by the next time.",
+            "math": "e_i(f)=f(y_i)-P_i f",
+            "fallback": "The conditional mean of the residual is zero."
+          },
+          {
+            "title": "Check the range",
+            "detail": "The prediction lies in the same interval almost surely by monotonicity.",
+            "math": "|e_i(f)|\\le H\\quad\\text{a.s.}",
+            "fallback": "Both terms lie between zero and H."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.StageConfidence.conditional_distance",
+        "BanditRLProof.RL.StageConfidence.residual_control"
+      ],
+      "source_theorems": [
+        {
+          "label": "Conditional means preserve a gap bound",
+          "pages": "printed 196 / PDF 208",
+          "pdf_page": 208,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=208",
+          "math": "|\\mathbb E_i X-\\mathbb E_i Y|\\le r",
+          "fallback": "Two integrable observations differing by at most r have conditional means differing by at most r almost surely.",
+          "plain": "Two integrable observations differing by at most r have conditional means differing by at most r almost surely.",
+          "relationship": "Condition the upper and lower constant bounds on their difference.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Work on a probability space with a filtration and finite real feature vectors. The feature xᵢ is known at time i. For each f in the class, f(yᵢ) is observed by i+1, takes values in [0,H] and has conditional mean given by a fixed coefficient u_f paired with xᵢ.",
+            "assumptions": "Integrable real variables on a probability space with a pointwise difference bound.",
+            "parameters": "Any real upper bound r on the absolute difference.",
+            "guarantee": "Two integrable observations differing by at most r have conditional means differing by at most r almost surely.",
+            "evaluation": "Show that each residual is centered, bounded and measurable at the next time. Prove that all pairwise differences satisfy the factor-two bound on a common probability-one event."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Proof step",
+            "boundary": "The chosen conditioning information is a sub-sigma-algebra."
+          }
+        },
+        {
+          "label": "From (A.3) to a common residual comparison",
+          "pages": "printed 196 / PDF 208",
+          "pdf_page": 208,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=208",
+          "math": "\\begin{gathered}\\mathbb E_i e_i(f)=0,\\quad |e_i(f)|\\le H\\\\\\text{a.s.}\\ \\forall f,g,i,\\\\|e_i(f)-e_i(g)|\\le 2d(f,g)\\end{gathered}",
+          "fallback": "Each residual is centered and bounded almost surely. With probability one, all functions and times satisfy the pairwise factor-two comparison together.",
+          "plain": "Each residual is centered and bounded almost surely. With probability one, all functions and times satisfy the pairwise factor-two comparison together.",
+          "relationship": "Apply the closed family result to linear prediction differences in finite-dimensional feature space.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Work on a probability space with a filtration and finite real feature vectors. The feature xᵢ is known at time i. For each f in the class, f(yᵢ) is observed by i+1, takes values in [0,H] and has conditional mean given by a fixed coefficient u_f paired with xᵢ.",
+            "assumptions": "Predictable real features, next-time measurable observations in [0,H] and a linear conditional mean for each fixed function.",
+            "parameters": "Nonnegative H and any finite dimension. The class carries the uniform distance.",
+            "guarantee": "Each residual is centered and bounded almost surely. With probability one, all functions and times satisfy the pairwise factor-two comparison together.",
+            "evaluation": "Show that each residual is centered, bounded and measurable at the next time. Prove that all pairwise differences satisfy the factor-two bound on a common probability-one event."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Proof step",
+            "boundary": "The conditional identity in (A.3) is needed only for each fixed function and time. The coefficient map needs no norm bound at this step."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A scalar feature with two possible outcomes",
+        "intro": "The current feature is one. The next state is a fair binary draw. Function f returns the state and g returns twice the state.",
+        "steps": [
+          {
+            "title": "Read the predictions",
+            "detail": "The two means are represented by scalar coefficients.",
+            "math": "P_i f=1/2,\\qquad P_i g=1",
+            "fallback": "The uniform distance is one."
+          },
+          {
+            "title": "Observe state one",
+            "detail": "Evaluate the centered values for this outcome.",
+            "math": "e_i(f)=1/2,\\qquad e_i(g)=1",
+            "fallback": "The gap is one half."
+          },
+          {
+            "title": "Observe state zero",
+            "detail": "The residuals change sign together.",
+            "math": "e_i(f)=-1/2,\\qquad e_i(g)=-1",
+            "fallback": "The gap is again one half."
+          }
+        ],
+        "takeaway": "The mean gap is at most the uniform distance. Adding the observation gap gives a general bound of twice that distance.",
+        "boundary": "The theorem includes H equal to zero and dimension zero. The later confidence estimate uses positive dimension and H at least one."
+      },
+      "proof_bridge": {
+        "title": "Why the pairwise bound extends here",
+        "summary": "For each fixed pair, condition both inequalities bounding the observation difference by its uniform distance. The two linear representatives then satisfy the same comparison almost surely.",
+        "steps": [
+          {
+            "title": "Condition the difference",
+            "detail": "Conditional expectation preserves both bounds.",
+            "math": "|P_i f-P_i g|\\le d(f,g)\\quad\\text{a.s.}",
+            "fallback": "The exceptional set may still depend on the pair."
+          },
+          {
+            "title": "Use closed constraints",
+            "detail": "At time i every failed comparison is an open condition on the same vector.",
+            "math": "|(u_f-u_g)^\\top x_i|> d(f,g)",
+            "fallback": "Use countably many such tests and then all times."
+          },
+          {
+            "title": "Add the observation error",
+            "detail": "The two observed values differ by at most their uniform distance on every path.",
+            "math": "|e_i(f)-e_i(g)|\\le 2d(f,g)",
+            "fallback": "All pairs and all times now share one event."
+          }
+        ],
+        "boundary": "The conclusion makes the residual comparisons simultaneous. Conditional centering and boundedness remain individual almost sure statements, as required for each net center."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The residual argument of A.17",
+          "pages": "printed p. 196 / PDF p. 208",
+          "pdf_page": 208,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=208"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The comparison in (A.2)",
+          "pages": "printed p. 194 / PDF p. 206",
+          "pdf_page": 206,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=206"
+        }
+      ]
+    },
+    {
+      "slug": "rl-ridge-prefix",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section A.6.1, determinant and ridge comparisons in A.17",
+        "pages": "printed p. 196 / PDF p. 208",
+        "pdf_page": 208,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=208"
+      },
+      "notation": [
+        {
+          "term": "M",
+          "meaning": "Regularized design at the chosen prefix."
+        },
+        {
+          "term": "Y",
+          "meaning": "Noise score at that prefix."
+        },
+        {
+          "term": "m",
+          "meaning": "Positive size parameter, at least one."
+        },
+        {
+          "term": "a",
+          "meaning": "Arbitrary prediction direction."
+        }
+      ],
+      "algorithm": {
+        "title": "Bound the radius at the largest prefix",
+        "kind": "Prefix confidence",
+        "steps": [
+          {
+            "title": "Use the determinant estimate",
+            "detail": "Let D be the ratio of square roots of the final and initial determinants at this prefix.",
+            "math": "2\\log D\\le d\\log(1+K/\\lambda)",
+            "fallback": "The trace estimate uses unit-ball features."
+          },
+          {
+            "title": "Absorb the discretization cost",
+            "detail": "The cover radius is the reciprocal square root of the budget.",
+            "math": "2\\sqrt n/\\sqrt K\\le 2",
+            "fallback": "This accounts for the additive two."
+          },
+          {
+            "title": "Add the bias",
+            "detail": "The true coefficient has length at most H times the square root of the dimension.",
+            "math": "\\sqrt\\lambda\\|u\\|_2\\le H\\sqrt{\\lambda d}",
+            "fallback": "The penalty contributes even if the noise vanishes."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.StageConfidence.prefix_log",
+        "BanditRLProof.RL.StageConfidence.prefix_confidence"
+      ],
+      "source_theorems": [
+        {
+          "label": "Control the determinant contribution",
+          "pages": "printed 196 / PDF 208",
+          "pdf_page": 208,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=208",
+          "math": "\\begin{gathered}2\\log(Dm/\\delta)\\\\{}\\le d\\log(1+K/\\lambda)+2\\log(m/\\delta)\\end{gathered}",
+          "fallback": "Unit-ball observations imply the displayed logarithmic comparison whenever n is at most K.",
+          "plain": "Unit-ball observations imply the displayed logarithmic comparison whenever n is at most K.",
+          "relationship": "Apply the existing potential estimate, replace n/d by K and expand the log of the product.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a path of length n at most K. Features have Euclidean length at most one and each response equals the dot product with u plus noise. The length of u is at most H√d. The initial design is λI.",
+            "assumptions": "Positive dimension and regularizer. Unit-ball features along the prefix.",
+            "parameters": "Positive m and δ, any n up to K.",
+            "guarantee": "Unit-ball observations imply the displayed logarithmic comparison whenever n is at most K.",
+            "evaluation": "Use the score bound at this prefix to control the prediction error in every direction, using a single radius depending on K."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Proof step",
+            "boundary": "D uses square roots of both determinants. The result is deterministic."
+          }
+        },
+        {
+          "label": "A radius for every direction",
+          "pages": "printed 196 / PDF 208",
+          "pdf_page": 208,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=208",
+          "math": "\\begin{gathered}b=d\\log(1+K/\\lambda)+2\\log(m/\\delta)\\\\\\beta=H\\sqrt b+2+H\\sqrt{\\lambda d}\\\\|(\\widehat u-u)^\\top a|\\le\\beta\\|a\\|_{M^{-1}}\\end{gathered}",
+          "fallback": "The uniform score bound at radius 1/√K implies the prediction bound for every direction at this prefix.",
+          "plain": "The uniform score bound at radius 1/√K implies the prediction bound for every direction at this prefix.",
+          "relationship": "Use the determinant and approximation bounds, then add the regularization bias before testing the query.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a path of length n at most K. Features have Euclidean length at most one and each response equals the dot product with u plus noise. The length of u is at most H√d. The initial design is λI.",
+            "assumptions": "Unit-ball features, exact additive noise representation, coefficient length at most H√d, and the score inequality of A.16 with size m and radius 1/√K.",
+            "parameters": "Positive d and H, λ ≥ 1, K ≥ 2, 0 ≤ n ≤ K, m ≥ 1 and 0 < δ < 1.",
+            "guarantee": "The uniform score bound at radius 1/√K implies the prediction bound for every direction at this prefix.",
+            "evaluation": "Use the score bound at this prefix to control the prediction error in every direction, using a single radius depending on K."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Proof step",
+            "boundary": "This implication is pathwise and allows an arbitrary query and a real m at least one."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two noiseless observations",
+        "intro": "Take a scalar feature and true coefficient both equal to one, with regularizer one and budget two.",
+        "steps": [
+          {
+            "title": "Build the design",
+            "detail": "The responses are both one.",
+            "math": "M=1+1+1=3",
+            "fallback": "The response sum is two."
+          },
+          {
+            "title": "Estimate the coefficient",
+            "detail": "Divide by the regularized design.",
+            "math": "\\widehat u=2/3",
+            "fallback": "The noise score is zero."
+          },
+          {
+            "title": "Query at one",
+            "detail": "The prediction error is entirely due to regularization.",
+            "math": "|2/3-1|=1/3\\le 1/\\sqrt3",
+            "fallback": "The bias allowance times the confidence width suffices."
+          }
+        ],
+        "takeaway": "Even perfect observations can leave a nonzero ridge error.",
+        "boundary": "At the empty prefix the estimate is zero and the regularizer supplies the entire design. A zero query always has zero prediction error."
+      },
+      "proof_bridge": {
+        "title": "Separate two terms in the normal equation",
+        "summary": "Subtract the true coefficient after multiplying the ridge estimate by the design. The resulting error has a noise part and a bias part.",
+        "steps": [
+          {
+            "title": "Subtract the linear signal",
+            "detail": "Use the decomposition of each response.",
+            "math": "M(\\widehat u-u)=Y-\\lambda u",
+            "fallback": "The regularizer is absent from the response sum."
+          },
+          {
+            "title": "Apply the inverse",
+            "detail": "Bound in the design norm using the triangle inequality.",
+            "math": "\\begin{gathered}\\|\\widehat u-u\\|_M\\\\{}\\le\\|Y\\|_{M^{-1}}+\\sqrt\\lambda\\|u\\|_2\\end{gathered}",
+            "fallback": "Use the inverse score identity and the scalar bias theorem."
+          },
+          {
+            "title": "Test a direction",
+            "detail": "Apply the weighted Cauchy–Schwarz inequality.",
+            "math": "|(\\widehat u-u)^\\top a|\\le\\beta\\|a\\|_{M^{-1}}",
+            "fallback": "The query need not be in the unit ball."
+          }
+        ],
+        "boundary": "The radius is finite-sample and keeps the full dependence on λ. The number m may be a real upper parameter at this step. The next result uses the minimum internal covering number."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Ridge estimator and coefficient bound",
+          "pages": "printed p. 195 / PDF p. 207",
+          "pdf_page": 207,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=207"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Predictable score in A.9",
+          "pages": "printed p. 191 / PDF p. 203",
+          "pdf_page": 203,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=203"
+        }
+      ]
+    },
+    {
+      "slug": "rl-stage-confidence",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section A.6.1, Corollary A.17 and its finite-sample entropy estimate",
+        "pages": "printed p. 195 / PDF p. 207",
+        "pdf_page": 207,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=207"
+      },
+      "notation": [
+        {
+          "term": "C",
+          "meaning": "Class of clipped optimistic maxima with the prescribed parameter bounds."
+        },
+        {
+          "term": "N",
+          "meaning": "Minimum size of an internal cover at radius 1/√K."
+        },
+        {
+          "term": "β",
+          "meaning": "Confidence radius for budget K, failure probability δ and size N."
+        },
+        {
+          "term": "Mₙ",
+          "meaning": "Regularized design after n episodes at the fixed stage."
+        }
+      ],
+      "algorithm": {
+        "title": "Choose one net for the entire stage",
+        "kind": "Stage confidence",
+        "steps": [
+          {
+            "title": "Fix the resolution",
+            "detail": "The budget is at least two.",
+            "math": "r=1/\\sqrt K",
+            "fallback": "The same resolution is used at every prefix."
+          },
+          {
+            "title": "Choose a smallest net",
+            "detail": "A.15 gives positivity and finiteness. Select N centers in the class.",
+            "math": "N=N(C,r,\\|\\cdot\\|_\\infty)",
+            "fallback": "All centers have the required conditional mean representation."
+          },
+          {
+            "title": "Construct the event",
+            "detail": "Apply the common-event A.16 and then the pathwise prediction estimate.",
+            "math": "\\Pr(E)\\ge 1-\\delta",
+            "fallback": "The same event works for every later choice of function in the class."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.StageConfidence.minimum_net",
+        "BanditRLProof.RL.StageConfidence.scale_bounds",
+        "BanditRLProof.RL.StageConfidence.entropy_scale",
+        "BanditRLProof.RL.StageConfidence.stage_confidence"
+      ],
+      "source_theorems": [
+        {
+          "label": "Realize the minimum internally",
+          "pages": "printed 195 / PDF 207",
+          "pdf_page": 207,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=207",
+          "math": "T\\subseteq C,\\quad |T|=N(C,r)",
+          "fallback": "A positive finite internal covering number is attained by a nonempty finite set of centers in C.",
+          "plain": "A positive finite internal covering number is attained by a nonempty finite set of centers in C.",
+          "relationship": "Use attainment of the extended natural covering number and convert the finite set into a finset.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a standard Borel probability space. Equip the state set with the discrete topology. The optimistic class uses one feasible weight, coefficient and matrix across all states, with a common offset and attained action maxima. Each function has a fixed linear conditional mean along the observed features.",
+            "assumptions": "A pseudometric space with positive finite internal covering number at the chosen radius.",
+            "parameters": "Any nonnegative radius.",
+            "guarantee": "A positive finite internal covering number is attained by a nonempty finite set of centers in C.",
+            "evaluation": "Give the exact finite-sample radius and the three logarithmic covering terms at the prescribed scale. Use one event for all functions, queries and prefixes of a fixed stage."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Proof step",
+            "boundary": "The conversion to a natural number is justified by finiteness."
+          }
+        },
+        {
+          "label": "The budget gives an admissible scale",
+          "pages": "printed 196 / PDF 208",
+          "pdf_page": 208,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=208",
+          "math": "0<1/\\sqrt K\\le1",
+          "fallback": "The chosen radius is positive and at most one.",
+          "plain": "The chosen radius is positive and at most one.",
+          "relationship": "Compare the square root of K with one.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a standard Borel probability space. Equip the state set with the discrete topology. The optimistic class uses one feasible weight, coefficient and matrix across all states, with a common offset and attained action maxima. Each function has a fixed linear conditional mean along the observed features.",
+            "assumptions": "A natural episode budget of at least two.",
+            "parameters": "K ≥ 2.",
+            "guarantee": "The chosen radius is positive and at most one.",
+            "evaluation": "Give the exact finite-sample radius and the three logarithmic covering terms at the prescribed scale. Use one event for all functions, queries and prefixes of a fixed stage."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Proof step",
+            "boundary": "This is the range required by A.15 and A.16."
+          }
+        },
+        {
+          "label": "Substitute the scale into A.15",
+          "pages": "printed 196 / PDF 208",
+          "pdf_page": 208,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=208",
+          "math": "\\begin{gathered}A=1+6L\\sqrt K\\\\B_0=1+6B\\sqrt K/\\sqrt\\lambda\\\\D=1+18B^2\\sqrt d\\,K/\\lambda\\end{gathered}",
+          "fallback": "At radius 1/√K the three log arguments in A.15 equal A, B₀ and D shown here.",
+          "plain": "At radius 1/√K the three log arguments in A.15 equal A, B₀ and D shown here.",
+          "relationship": "Substitute the reciprocal square root and simplify its square.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a standard Borel probability space. Equip the state set with the discrete topology. The optimistic class uses one feasible weight, coefficient and matrix across all states, with a common offset and attained action maxima. Each function has a fixed linear conditional mean along the observed features.",
+            "assumptions": "K ≥ 2 and λ ≥ 1.",
+            "parameters": "Any natural dimension and real L and B.",
+            "guarantee": "At radius 1/√K the three log arguments in A.15 equal A, B₀ and D shown here.",
+            "evaluation": "Give the exact finite-sample radius and the three logarithmic covering terms at the prescribed scale. Use one event for all functions, queries and prefixes of a fixed stage."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Proof step",
+            "boundary": "This is an algebraic identity for the sum. The bound on the covering number comes from A.15."
+          }
+        },
+        {
+          "label": "Corollary A.17 for one fixed stage",
+          "pages": "printed 196 / PDF 208",
+          "pdf_page": 208,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=208",
+          "math": "\\begin{gathered}m=d(d+1)/2,\\quad 0<N<\\infty\\\\\\log N\\le d\\log A+\\log B_0+m\\log D\\\\|(\\widehat u_f-u_f)^\\top a|\\le\\beta\\|a\\|_{M_n^{-1}}\\end{gathered}",
+          "fallback": "The minimum covering number obeys the stated three-term log bound. With probability at least 1−δ the prediction error is bounded by β times the confidence width for every n up to K, function in C and query feature.",
+          "plain": "The minimum covering number obeys the stated three-term log bound. With probability at least 1−δ the prediction error is bounded by β times the confidence width for every n up to K, function in C and query feature.",
+          "relationship": "Use A.15 to choose a smallest internal net. Derive a common comparison from (A.3), apply A.16 and convert the score into every ridge prediction.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Use a standard Borel probability space. Equip the state set with the discrete topology. The optimistic class uses one feasible weight, coefficient and matrix across all states, with a common offset and attained action maxima. Each function has a fixed linear conditional mean along the observed features.",
+            "assumptions": "Unit-ball features. Weights of length at most L, coefficients in [0,B], design matrices at least λI and attained action maxima. Each next value has linear conditional mean with coefficient of length at most H√d. Features are measurable at i and observations at i+1.",
+            "parameters": "d > 0, K ≥ 2, λ and H at least one, positive L and B, 0 < δ < 1. Use the scale 1/√K.",
+            "guarantee": "The minimum covering number obeys the stated three-term log bound. With probability at least 1−δ the prediction error is bounded by β times the confidence width for every n up to K, function in C and query feature.",
+            "evaluation": "Give the exact finite-sample radius and the three logarithmic covering terms at the prescribed scale. Use one event for all functions, queries and prefixes of a fixed stage."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Finite-sample result",
+            "boundary": "Positive dimension, standard Borel probability, discrete states and attained maxima are explicit. A fixed common offset and the empty prefix are included. The result concerns the finite-sample statements."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A four-episode budget",
+        "intro": "Take K equal to four. At each prefix compare the residual score with that of a center from the same net.",
+        "steps": [
+          {
+            "title": "Set the scale",
+            "detail": "Use the reciprocal square root of four.",
+            "math": "r=1/2",
+            "fallback": "No finer net is needed at later prefixes."
+          },
+          {
+            "title": "Check the first prefix",
+            "detail": "The approximation error in the norm is at most one.",
+            "math": "2r\\sqrt1=1",
+            "fallback": "This is smaller than the final allowance."
+          },
+          {
+            "title": "Check the full budget",
+            "detail": "The cost reaches its largest allowed value.",
+            "math": "2r\\sqrt4=2",
+            "fallback": "The formula for β uses two at every prefix."
+          }
+        ],
+        "takeaway": "The union bound pays for one set of centers. The all-prefix guarantee for each center already covers every episode up to K.",
+        "boundary": "The proof also permits n equal to zero. An offset of zero recovers the original value class. For a zero feature the prediction and its width are both zero."
+      },
+      "proof_bridge": {
+        "title": "Use the same event for data-dependent choices",
+        "summary": "Write a for the query feature, and u_f for the true coefficient of f. The event comes from the linear representation and a net of fixed minimum size.",
+        "steps": [
+          {
+            "title": "Obtain the residual bound",
+            "detail": "The separate identities in (A.3) imply the simultaneous comparison by closed constraints.",
+            "math": "|e_i(f)-e_i(g)|\\le 2d(f,g)",
+            "fallback": "The probability-one statement holds for all pairs at once."
+          },
+          {
+            "title": "Evaluate the radius",
+            "detail": "Use the determinant bound and the approximation budget.",
+            "math": "\\begin{gathered}b=d\\log(1+K/\\lambda)\\\\{}+2\\log(N/\\delta)\\\\\\beta=H\\sqrt b+2+H\\sqrt{\\lambda d}\\end{gathered}",
+            "fallback": "The last term controls regularization bias."
+          },
+          {
+            "title": "Take any query",
+            "detail": "Apply the deterministic prediction inequality on the event.",
+            "math": "|(\\widehat u_f-u_f)^\\top a|\\le\\beta\\|a\\|_{M_n^{-1}}",
+            "fallback": "No union over queries or over the whole function class is required."
+          }
+        ],
+        "boundary": "This is a fixed-stage statement. The filtration must make each observed feature available at i and the next evaluated value at i+1. The coefficient of f is shared across all observation times. A bound across several stages needs its own probability allocation."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Exact confidence radius and entropy",
+          "pages": "printed p. 196 / PDF p. 208",
+          "pdf_page": 208,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=208"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The optimistic value class in A.15",
+          "pages": "printed p. 193 / PDF p. 205",
+          "pdf_page": 205,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=205"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The net argument in A.16",
+          "pages": "printed p. 194 / PDF p. 206",
+          "pdf_page": 206,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=206"
+        }
+      ]
     }
   ]
 }
