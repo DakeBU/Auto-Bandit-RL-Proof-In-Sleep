@@ -26753,6 +26753,281 @@
           "url": "https://arxiv.org/pdf/1912.13213v10#page=112"
         }
       ]
+    },
+    {
+      "slug": "online-proximal-leader",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Remark 7.8 and Example 7.9 on proximal regularization",
+        "pages": "printed p. 103 / PDF p. 115",
+        "pdf_page": 115,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=115"
+      },
+      "notation": [
+        {
+          "term": "i",
+          "meaning": "Zero-based decision date and number of strictly earlier centers."
+        },
+        {
+          "term": "Cᵢ",
+          "meaning": "Half the sum of squared distances to those centers."
+        },
+        {
+          "term": "gᵢ",
+          "meaning": "Linear loss functional at date i."
+        },
+        {
+          "term": "D",
+          "meaning": "Half the sum of squared distances from the actual decisions to the comparator."
+        },
+        {
+          "term": "B",
+          "meaning": "Sum of squared dual norms divided by twice the number of centers after each round."
+        }
+      ],
+      "algorithm": {
+        "title": "Accumulate the centers",
+        "kind": "Proximal leaders",
+        "steps": [
+          {
+            "title": "Choose any feasible start",
+            "detail": "The empty sum makes every feasible point an initial minimizer.",
+            "math": "C_0(z)=0",
+            "fallback": "A starting point is part of the specification."
+          },
+          {
+            "title": "Add the latest center",
+            "detail": "The increment is nonnegative and vanishes at the decision just made.",
+            "math": "C_{i+1}(z)=C_i(z)+\\|x_i-z\\|^2/2",
+            "fallback": "This is the proximal property."
+          },
+          {
+            "title": "Minimize the updated objective",
+            "detail": "Combine the new penalty with all losses observed so far.",
+            "math": "F_{i+1}(z)=C_{i+1}(z)+\\sum_{j\\le i}g_j(z)",
+            "fallback": "Every date after initialization has positive curvature."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.Leader.fixed_bounds",
+        "BanditRL.OnlineLearning.Leader.centers_geometry",
+        "BanditRL.OnlineLearning.Leader.centers_initial",
+        "BanditRL.OnlineLearning.Leader.centers_path",
+        "BanditRL.OnlineLearning.Leader.centers_cost",
+        "BanditRL.OnlineLearning.Leader.centers_regret"
+      ],
+      "source_theorems": [
+        {
+          "label": "Cancel the fixed penalty",
+          "pages": "printed 103 / PDF 115",
+          "pdf_page": 115,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=115",
+          "math": "F_{i+1}=F_i+\\ell_i",
+          "fallback": "With the same penalty at all dates, both choices of correction point give the same stability inequalities.",
+          "plain": "With the same penalty at all dates, both choices of correction point give the same stability inequalities.",
+          "relationship": "The increment vanishes everywhere and the objective update adds only the loss.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A real inner product space and a convex feasible set. For the derived trajectory and regret results use a closed feasible set in finite dimension and continuous linear losses.",
+            "assumptions": "A time-independent real penalty.",
+            "parameters": "Arbitrary extended losses and comparison points.",
+            "guarantee": "With the same penalty at all dates, both choices of correction point give the same stability inequalities.",
+            "evaluation": "Linear regret and growth of the centered penalty."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This identity does not create minimizers or assert that the common bound holds."
+          }
+        },
+        {
+          "label": "Count curvature and check proximity",
+          "pages": "printed 103 / PDF 115",
+          "pdf_page": 115,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=115",
+          "math": "\\mu_i=i",
+          "fallback": "The certified modulus is the number of earlier decisions. The penalty increment is minimized at the current decision.",
+          "plain": "The certified modulus is the number of earlier decisions. The penalty increment is minimized at the current decision.",
+          "relationship": "Add the chord bounds and evaluate the newest square at its own center.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A real inner product space and a convex feasible set. For the derived trajectory and regret results use a closed feasible set in finite dimension and continuous linear losses.",
+            "assumptions": "A convex set in a real inner product space.",
+            "parameters": "Any sequence and date, including zero.",
+            "guarantee": "The certified modulus is the number of earlier decisions. The penalty increment is minimized at the current decision.",
+            "evaluation": "Linear regret and growth of the centered penalty."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "A legal play separately supplies feasibility of this center."
+          }
+        },
+        {
+          "label": "Keep all first choices",
+          "pages": "printed 103 / PDF 115",
+          "pdf_page": 115,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=115",
+          "math": "\\arg\\min_V F_0=V",
+          "fallback": "Every feasible point is an initial choice.",
+          "plain": "Every feasible point is an initial choice.",
+          "relationship": "The regularizer and the loss prefix both vanish.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A real inner product space and a convex feasible set. For the derived trajectory and regret results use a closed feasible set in finite dimension and continuous linear losses.",
+            "assumptions": "Empty history.",
+            "parameters": "Any feasible set.",
+            "guarantee": "Every feasible point is an initial choice.",
+            "evaluation": "Linear regret and growth of the centered penalty."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "There can be multiple initial minimizers."
+          }
+        },
+        {
+          "label": "Determine a finite trajectory",
+          "pages": "printed 103 / PDF 115",
+          "pdf_page": 115,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=115",
+          "math": "x_0=p",
+          "fallback": "Any feasible start determines a unique legal prefix through the requested terminal date.",
+          "plain": "Any feasible start determines a unique legal prefix through the requested terminal date.",
+          "relationship": "Extend the path one step at a time and apply the feedback comparison.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A real inner product space and a convex feasible set. For the derived trajectory and regret results use a closed feasible set in finite dimension and continuous linear losses.",
+            "assumptions": "Closed convex carrier in finite dimension.",
+            "parameters": "A feasible start, linear losses and a finite horizon.",
+            "guarantee": "Any feasible start determines a unique legal prefix through the requested terminal date.",
+            "evaluation": "Linear regret and growth of the centered penalty."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "There is no uniqueness claim about later, unused entries."
+          }
+        },
+        {
+          "label": "Pay the next curvature cost",
+          "pages": "printed 103 / PDF 115",
+          "pdf_page": 115,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=115",
+          "math": "c_i=\\|g_i\\|_*^2/(2(i+1))",
+          "fallback": "The one-step contribution cannot exceed the squared dual cost with the updated modulus.",
+          "plain": "The one-step contribution cannot exceed the squared dual cost with the updated modulus.",
+          "relationship": "Insert the new center, apply proximal stability and cancel its value at the current point.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A real inner product space and a convex feasible set. For the derived trajectory and regret results use a closed feasible set in finite dimension and continuous linear losses.",
+            "assumptions": "A legal current leader and a closed convex carrier.",
+            "parameters": "Linear feedback and a feasible comparison.",
+            "guarantee": "The one-step contribution cannot exceed the squared dual cost with the updated modulus.",
+            "evaluation": "Linear regret and growth of the centered penalty."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The comparison point need only be feasible."
+          }
+        },
+        {
+          "label": "Retain the distance term",
+          "pages": "printed 103 / PDF 115",
+          "pdf_page": 115,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=115",
+          "math": "R_T(u)\\le D+B",
+          "fallback": "Linear regret is at most half the comparator distance sum plus the dual costs.",
+          "plain": "Linear regret is at most half the comparator distance sum plus the dual costs.",
+          "relationship": "Extend once, apply the real balance identity and sum the proximal costs.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A real inner product space and a convex feasible set. For the derived trajectory and regret results use a closed feasible set in finite dimension and continuous linear losses.",
+            "assumptions": "Closed convex carrier in finite dimension.",
+            "parameters": "Any legal path, feasible comparator and horizon.",
+            "guarantee": "Linear regret is at most half the comparator distance sum plus the dual costs.",
+            "evaluation": "Linear regret and growth of the centered penalty."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The terminal choice is derived, including at zero horizon."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A sharp first round on the line",
+        "intro": "Choose zero initially and use the loss twice the input at every date. Take minus two as the comparator.",
+        "steps": [
+          {
+            "title": "Find the next leader",
+            "detail": "The first update minimizes a quadratic centered at zero plus the first loss.",
+            "math": "F_1(z)=z^2/2+2z",
+            "fallback": "The minimizer is minus two."
+          },
+          {
+            "title": "Add the second center",
+            "detail": "The earlier penalty still contributes, and the second loss has the same slope.",
+            "math": "F_2(z)=z^2/2+(z+2)^2/2+4z",
+            "fallback": "The minimizer moves to minus three."
+          },
+          {
+            "title": "Check the one-round bound",
+            "detail": "The comparator would have paid minus four while the learner paid zero. The distance cost and the dual cost each equal two.",
+            "math": "R_1=4=2+2",
+            "fallback": "Discarding the distance term would leave an invalid bound."
+          }
+        ],
+        "takeaway": "The example attains equality in the first round. The dual cost by itself cannot control regret for this comparator.",
+        "boundary": "These are unconstrained scalar decisions. The path theorem also treats a closed convex feasible set, where the same numbers need not be legal."
+      },
+      "proof_bridge": {
+        "title": "From a growing penalty to regret",
+        "summary": "Apply the proximal estimate using the curvature after inserting the latest center. Then sum the resulting bounds in the leader identity.",
+        "steps": [
+          {
+            "title": "Count the centers",
+            "detail": "Each translated half squared norm has curvature one.",
+            "math": "\\mu_{i+1}=i+1",
+            "fallback": "The first stability cost already has a positive denominator."
+          },
+          {
+            "title": "Evaluate at the current leader",
+            "detail": "Changing the regularizer contributes zero at the new center.",
+            "math": "C_{i+1}(x_i)-C_i(x_i)=0",
+            "fallback": "The stability cost is at most the squared dual norm divided by twice the next modulus."
+          },
+          {
+            "title": "Read the terminal penalty",
+            "detail": "The final regularizer at the comparator contains the distances to every actual decision.",
+            "math": "D=C_T(u)=\\sum_{i<T}\\|x_i-u\\|^2/2",
+            "fallback": "The derived regret estimate retains this term."
+          }
+        ],
+        "boundary": "The example specifies the centered regularizer and its comparator cost. The trajectory and complete regret estimates are consequences for linear losses. No bounded diameter is assumed."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Lemma 7.7 on proximal stability",
+          "pages": "printed p. 102 / PDF p. 114",
+          "pdf_page": 114,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=114"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Lemma 7.1 on the regret identity",
+          "pages": "printed p. 100 / PDF p. 112",
+          "pdf_page": 112,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=112"
+        }
+      ]
     }
   ]
 }

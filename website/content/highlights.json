@@ -17208,6 +17208,263 @@
         "BanditRL.OnlineLearning.Leader.rate_total",
         "BanditRL.OnlineLearning.Leader.lipschitz_cost"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.fixed_bounds",
+      "title": "Cancel the fixed penalty",
+      "chapter": "online-proximal-leader",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "With the same penalty at all dates, both choices of correction point give the same stability inequalities.",
+      "math": "F_{i+1}=F_i+\\ell_i",
+      "intuition": "The increment vanishes everywhere and the objective update adds only the loss.",
+      "why": "Each past decision contributes a squared distance. The new penalty vanishes at the latest decision, adds one unit of curvature and leaves a comparator cost that can matter even after a single round.",
+      "position": "Cancel the fixed penalty",
+      "proof_idea": "The increment vanishes everywhere and the objective update adds only the loss.",
+      "lean_notes": "This identity does not create minimizers or assert that the common bound holds.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.obj_update",
+        "BanditRL.OnlineLearning.Leader.stepBounds"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.centers_succ",
+      "title": "Append a center",
+      "chapter": "online-proximal-leader",
+      "featured": false,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The penalty increases by the latest half squared distance.",
+      "math": "C_{i+1}(z)-C_i(z)=\\|x_i-z\\|^2/2",
+      "intuition": "Split the last summand of the strict history.",
+      "why": "Each past decision contributes a squared distance. The new penalty vanishes at the latest decision, adds one unit of curvature and leaves a comparator cost that can matter even after a single round.",
+      "position": "Append a center",
+      "proof_idea": "Split the last summand of the strict history.",
+      "lean_notes": "This identity needs only a norm.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.centers"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.distance_curvature",
+      "title": "Measure a single contribution",
+      "chapter": "online-proximal-leader",
+      "featured": false,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "A translated half squared norm has curvature one.",
+      "math": "z\\mapsto\\|p-z\\|^2/2",
+      "intuition": "Subtract the unshifted half squared norm and obtain an affine function.",
+      "why": "Each past decision contributes a squared distance. The new penalty vanishes at the latest decision, adds one unit of curvature and leaves a comparator cost that can matter even after a single round.",
+      "position": "Measure a single contribution",
+      "proof_idea": "Subtract the unshifted half squared norm and obtain an affine function.",
+      "lean_notes": "The computation uses the inner product norm.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.centers_geometry",
+      "title": "Count curvature and check proximity",
+      "chapter": "online-proximal-leader",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "closest-source",
+      "plain": "The certified modulus is the number of earlier decisions. The penalty increment is minimized at the current decision.",
+      "math": "\\mu_i=i",
+      "intuition": "Add the chord bounds and evaluate the newest square at its own center.",
+      "why": "Each past decision contributes a squared distance. The new penalty vanishes at the latest decision, adds one unit of curvature and leaves a comparator cost that can matter even after a single round.",
+      "position": "Count curvature and check proximity",
+      "proof_idea": "Add the chord bounds and evaluate the newest square at its own center.",
+      "lean_notes": "A legal play separately supplies feasibility of this center.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.centers_succ",
+        "BanditRL.OnlineLearning.Leader.distance_curvature"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.linear_supported",
+      "title": "Supply a loss support",
+      "chapter": "online-proximal-leader",
+      "featured": false,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "The linear loss itself is a support at every feasible point.",
+      "math": "g_i(z)=g_i(x)+g_i(z-x)",
+      "intuition": "Use additivity and finiteness of the real linear functional.",
+      "why": "Each past decision contributes a squared distance. The new penalty vanishes at the latest decision, adds one unit of curvature and leaves a comparator cost that can matter even after a single round.",
+      "position": "Supply a loss support",
+      "proof_idea": "Use additivity and finiteness of the real linear functional.",
+      "lean_notes": "The comparison holds with equality.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.supportedLosses",
+        "BanditRL.OnlineKTRate.linear"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.centers_regular",
+      "title": "Check the next objective",
+      "chapter": "online-proximal-leader",
+      "featured": false,
+      "teaching_order": 6,
+      "source_match": "consumer",
+      "plain": "The next objective has positive curvature and a support at its minimum.",
+      "math": "\\mu_{i+1}=i+1>0",
+      "intuition": "Add the linear losses to the continuous penalty, attain a minimum and use the zero functional.",
+      "why": "Each past decision contributes a squared distance. The new penalty vanishes at the latest decision, adds one unit of curvature and leaves a comparator cost that can matter even after a single round.",
+      "position": "Check the next objective",
+      "proof_idea": "Add the linear losses to the continuous penalty, attain a minimum and use the zero functional.",
+      "lean_notes": "The argument starts with the first nonempty history.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.centers_geometry",
+        "BanditRL.OnlineLearning.Leader.linear_supported",
+        "BanditRL.OnlineLearning.Leader.prefix_law",
+        "BanditRL.OnlineLearning.Leader.closed_minimum",
+        "BanditRL.OnlineLearning.Leader.obj_on_set",
+        "BanditRL.OnlineLearning.Leader.regularOn"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.centers_initial",
+      "title": "Keep all first choices",
+      "chapter": "online-proximal-leader",
+      "featured": true,
+      "teaching_order": 7,
+      "source_match": "consumer",
+      "plain": "Every feasible point is an initial choice.",
+      "math": "\\arg\\min_V F_0=V",
+      "intuition": "The regularizer and the loss prefix both vanish.",
+      "why": "Each past decision contributes a squared distance. The new penalty vanishes at the latest decision, adds one unit of curvature and leaves a comparator cost that can matter even after a single round.",
+      "position": "Keep all first choices",
+      "proof_idea": "The regularizer and the loss prefix both vanish.",
+      "lean_notes": "There can be multiple initial minimizers.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.centers",
+        "BanditRL.OnlineLearning.Leader.choices"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.centers_history",
+      "title": "Ignore future data",
+      "chapter": "online-proximal-leader",
+      "featured": false,
+      "teaching_order": 8,
+      "source_match": "consumer",
+      "plain": "Equal strict prefixes of both decisions and losses yield identical choice sets.",
+      "math": "F_i^x=F_i^y",
+      "intuition": "Compare each finite sum one term at a time.",
+      "why": "Each past decision contributes a squared distance. The new penalty vanishes at the latest decision, adds one unit of curvature and leaves a comparator cost that can matter even after a single round.",
+      "position": "Ignore future data",
+      "proof_idea": "Compare each finite sum one term at a time.",
+      "lean_notes": "The loss at i is still unknown.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.obj",
+        "BanditRL.OnlineLearning.Leader.choices",
+        "BanditRL.OnlineLearning.Leader.centers"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.centers_extend",
+      "title": "Append a decision",
+      "chapter": "online-proximal-leader",
+      "featured": false,
+      "teaching_order": 9,
+      "source_match": "consumer",
+      "plain": "A legal prefix extends by one decision.",
+      "math": "x_{0:T}=y_{0:T}",
+      "intuition": "Choose a minimizer for the existing history and preserve each earlier choice by prefix equality.",
+      "why": "Each past decision contributes a squared distance. The new penalty vanishes at the latest decision, adds one unit of curvature and leaves a comparator cost that can matter even after a single round.",
+      "position": "Append a decision",
+      "proof_idea": "Choose a minimizer for the existing history and preserve each earlier choice by prefix equality.",
+      "lean_notes": "The displayed slices exclude index T.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.centers_initial",
+        "BanditRL.OnlineLearning.Leader.centers_history",
+        "BanditRL.OnlineLearning.Leader.centers_regular",
+        "BanditRL.OnlineLearning.Leader.unique_choice"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.centers_past",
+      "title": "Compare two feedback streams",
+      "chapter": "online-proximal-leader",
+      "featured": false,
+      "teaching_order": 10,
+      "source_match": "consumer",
+      "plain": "Equal initial decisions and feedback before the current date force equal current decisions.",
+      "math": "x_i=y_i",
+      "intuition": "Induct on the date and use uniqueness for positive curvature.",
+      "why": "Each past decision contributes a squared distance. The new penalty vanishes at the latest decision, adds one unit of curvature and leaves a comparator cost that can matter even after a single round.",
+      "position": "Compare two feedback streams",
+      "proof_idea": "Induct on the date and use uniqueness for positive curvature.",
+      "lean_notes": "The losses at the current date may differ.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.centers_history",
+        "BanditRL.OnlineLearning.Leader.centers_regular",
+        "BanditRL.OnlineLearning.Leader.unique_choice"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.centers_path",
+      "title": "Determine a finite trajectory",
+      "chapter": "online-proximal-leader",
+      "featured": true,
+      "teaching_order": 11,
+      "source_match": "consumer",
+      "plain": "Any feasible start determines a unique legal prefix through the requested terminal date.",
+      "math": "x_0=p",
+      "intuition": "Extend the path one step at a time and apply the feedback comparison.",
+      "why": "Each past decision contributes a squared distance. The new penalty vanishes at the latest decision, adds one unit of curvature and leaves a comparator cost that can matter even after a single round.",
+      "position": "Determine a finite trajectory",
+      "proof_idea": "Extend the path one step at a time and apply the feedback comparison.",
+      "lean_notes": "There is no uniqueness claim about later, unused entries.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.centers_initial",
+        "BanditRL.OnlineLearning.Leader.centers_extend",
+        "BanditRL.OnlineLearning.Leader.centers_past"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.centers_cost",
+      "title": "Pay the next curvature cost",
+      "chapter": "online-proximal-leader",
+      "featured": true,
+      "teaching_order": 12,
+      "source_match": "consumer",
+      "plain": "The one-step contribution cannot exceed the squared dual cost with the updated modulus.",
+      "math": "c_i=\\|g_i\\|_*^2/(2(i+1))",
+      "intuition": "Insert the new center, apply proximal stability and cancel its value at the current point.",
+      "why": "Each past decision contributes a squared distance. The new penalty vanishes at the latest decision, adds one unit of curvature and leaves a comparator cost that can matter even after a single round.",
+      "position": "Pay the next curvature cost",
+      "proof_idea": "Insert the new center, apply proximal stability and cancel its value at the current point.",
+      "lean_notes": "The comparison point need only be feasible.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.centers_regular",
+        "BanditRL.OnlineLearning.Leader.centers_geometry",
+        "BanditRL.OnlineLearning.Leader.centers_succ",
+        "BanditRL.OnlineLearning.Leader.proximal_step",
+        "BanditRL.OnlineLearning.Leader.sum_cast"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.centers_regret",
+      "title": "Retain the distance term",
+      "chapter": "online-proximal-leader",
+      "featured": true,
+      "teaching_order": 13,
+      "source_match": "consumer",
+      "plain": "Linear regret is at most half the comparator distance sum plus the dual costs.",
+      "math": "R_T(u)\\le D+B",
+      "intuition": "Extend once, apply the real balance identity and sum the proximal costs.",
+      "why": "Each past decision contributes a squared distance. The new penalty vanishes at the latest decision, adds one unit of curvature and leaves a comparator cost that can matter even after a single round.",
+      "position": "Retain the distance term",
+      "proof_idea": "Extend once, apply the real balance identity and sum the proximal costs.",
+      "lean_notes": "The terminal choice is derived, including at zero horizon.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.centers_extend",
+        "BanditRL.OnlineLearning.Leader.centers_cost",
+        "BanditRL.OnlineLearning.Leader.real_balance",
+        "BanditRL.OnlineLearning.Leader.sum_cast"
+      ]
     }
   ]
 }
