@@ -27042,6 +27042,292 @@
         "BanditRLProof.RL.Exploration.index_regret",
         "BanditRLProof.RL.Exploration.rate_compare"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.LinUCB.ridge_expand",
+      "title": "Expand the objective",
+      "chapter": "rl-linucb-rule",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The constant term is the sum of squared rewards. The penalty contributes λ times the identity to V.",
+      "math": "L(u)=c-2u^\\top z+u^\\top Vu",
+      "intuition": "Expand each residual and group its linear and quadratic terms.",
+      "why": "An action at time t depends on two sums from earlier rounds. One records the directions already tried. The other weights each direction by its reward. Together they identify a unique fitted coefficient, even when the next action has several maximizers.",
+      "position": "Expand the objective",
+      "proof_idea": "Expand each residual and group its linear and quadratic terms.",
+      "lean_notes": "The penalty explicitly sums coordinate squares. No averaging factor appears.",
+      "dependencies": [
+        "BanditRLProof.OFUL.regularizedPrefixFeatureGram_quadraticForm_eq_sum_sq",
+        "BanditRLProof.OFUL.finiteHorizonResponseVector"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.LinUCB.square_gap",
+      "title": "Complete the square",
+      "chapter": "rl-linucb-rule",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The quadratic gap equals the energy of the displacement from the fitted coefficient.",
+      "math": "L(u)-L(m)=(u-m)^\\top V(u-m)",
+      "intuition": "Use symmetry to combine the two mixed products, then substitute the normal equations.",
+      "why": "An action at time t depends on two sums from earlier rounds. One records the directions already tried. The other weights each direction by its reward. Together they identify a unique fitted coefficient, even when the next action has several maximizers.",
+      "position": "Complete the square",
+      "proof_idea": "Use symmetry to combine the two mixed products, then substitute the normal equations.",
+      "lean_notes": "This identity is for a positive definite matrix and an arbitrary response vector.",
+      "dependencies": [
+        "BanditRLProof.OFUL.posDef_mulVec_nonsingInv_mulVec"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.LinUCB.unique_ridge",
+      "title": "Identify the fitted coefficient",
+      "chapter": "rl-linucb-rule",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "The regularized Gram matrix is positive definite and the ridge objective has exactly one minimizer.",
+      "math": "\\arg\\min L=\\{V^{-1}z\\}",
+      "intuition": "Every nonzero displacement has strictly positive energy.",
+      "why": "An action at time t depends on two sums from earlier rounds. One records the directions already tried. The other weights each direction by its reward. Together they identify a unique fitted coefficient, even when the next action has several maximizers.",
+      "position": "Identify the fitted coefficient",
+      "proof_idea": "Every nonzero displacement has strictly positive energy.",
+      "lean_notes": "The empty prefix is included. The characterization is an equivalence for every candidate.",
+      "dependencies": [
+        "BanditRLProof.RL.LinUCB.ridge_expand",
+        "BanditRLProof.RL.LinUCB.square_gap",
+        "BanditRLProof.OFUL.regularizedPrefixFeatureGram_posDef"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.LinUCB.maximum_exists",
+      "title": "Attain the optimistic score",
+      "chapter": "rl-linucb-rule",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "Every nonempty compact action set contains a maximizer of the fixed-state score.",
+      "math": "\\exists a\\in D,\\ S(a)=\\max_D S",
+      "intuition": "Only the action varies. Matrix multiplication, the dot product and the real square root are continuous in it.",
+      "why": "An action at time t depends on two sums from earlier rounds. One records the directions already tried. The other weights each direction by its reward. Together they identify a unique fitted coefficient, even when the next action has several maximizers.",
+      "position": "Attain the optimistic score",
+      "proof_idea": "Only the action varies. Matrix multiplication, the dot product and the real square root are continuous in it.",
+      "lean_notes": "Lean defines inverse and square root on all inputs. The intended states have positive definite V and nonnegative squared radius.",
+      "dependencies": [
+        "BanditRLProof.OFUL.optimisticScore"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.LinUCB.causal_policy",
+      "title": "Realize Algorithm 5",
+      "chapter": "rl-linucb-rule",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "One policy follows the prefix score for every feedback map and takes identical actions after identical observed rewards.",
+      "math": "r_{<t}=r^\\prime_{<t}\\Rightarrow x_t=x^\\prime_t",
+      "intuition": "The recursive state agrees with the two prefix sums. Use the same maximizing rule on both histories.",
+      "why": "An action at time t depends on two sums from earlier rounds. One records the directions already tried. The other weights each direction by its reward. Together they identify a unique fitted coefficient, even when the next action has several maximizers.",
+      "position": "Realize Algorithm 5",
+      "proof_idea": "The recursive state agrees with the two prefix sums. Use the same maximizing rule on both histories.",
+      "lean_notes": "Equality compares rewards observed along each respective run. The rule need not be measurable or efficient.",
+      "dependencies": [
+        "BanditRLProof.RL.LinUCB.maximum_exists",
+        "BanditRLProof.OFUL.regularizedPrefixFeatureGram_succ"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.LinUCB.one_choice",
+      "title": "Force the worse action",
+      "chapter": "rl-linucb-scale",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The initial squared radius covers the truth. The only maximizing action is one, and it loses one.",
+      "math": "x_0=1,\\quad R_1=1",
+      "intuition": "Compare a zero score to a strictly positive bonus.",
+      "why": "LinUCB starts with no observations. On two actions the initial bonus can force it to try the worse one, even when the rewards are exact. This costs one unit of regret. A proposed upper bound that tends to zero with the noise scale cannot cover that decision uniformly.",
+      "position": "Force the worse action",
+      "proof_idea": "Compare a zero score to a strictly positive bonus.",
+      "lean_notes": "The statement also bounds each action and each mean by one in absolute value.",
+      "dependencies": [
+        "BanditRLProof.RL.LinUCB.value",
+        "BanditRLProof.RL.LinUCB.chosen"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.LinUCB.no_noise",
+      "title": "Check the reward law",
+      "chapter": "rl-linucb-scale",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The observation lies in the reward interval, has the specified mean and satisfies the centered exponential bound for any nonnegative proxy.",
+      "math": "\\mathbb E e^{u(r-\\mu)}=1\\le e^{u^2q/2}",
+      "intuition": "The centered observation is identically zero.",
+      "why": "LinUCB starts with no observations. On two actions the initial bonus can force it to try the worse one, even when the rewards are exact. This costs one unit of regret. A proposed upper bound that tends to zero with the noise scale cannot cover that decision uniformly.",
+      "position": "Check the reward law",
+      "proof_idea": "The centered observation is identically zero.",
+      "lean_notes": "This is an ordinary integral on a one-point space. Conditional moments are checked in the full trajectory argument.",
+      "dependencies": [
+        "BanditRLProof.RL.LinUCB.paid",
+        "BanditRLProof.RL.LinUCB.signal"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.LinUCB.small_scale",
+      "title": "Make the allowance small",
+      "chapter": "rl-linucb-scale",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Every fixed positive constant admits a scale at most one for which both the initial squared radius and the allowance are below one.",
+      "math": "\\forall C>0,\\ \\exists s>0,\\ A<1",
+      "intuition": "Choose the reciprocal square of ten plus sixteen times C. Bound the logarithms by a linear function of its denominator parameter.",
+      "why": "LinUCB starts with no observations. On two actions the initial bonus can force it to try the worse one, even when the rewards are exact. This costs one unit of regret. A proposed upper bound that tends to zero with the noise scale cannot cover that decision uniformly.",
+      "position": "Make the allowance small",
+      "proof_idea": "Choose the reciprocal square of ten plus sixteen times C. Bound the logarithms by a linear function of its denominator parameter.",
+      "lean_notes": "The scale may depend on C. No limit argument or rounding is needed.",
+      "dependencies": [
+        "BanditRLProof.RL.LinUCB.expense",
+        "BanditRLProof.RL.LinUCB.initial"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.LinUCB.first_obstruction",
+      "title": "Exceed the first allowance",
+      "chapter": "rl-linucb-scale",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "For each positive constant, one positive scale forces violation with probability one for every map selecting a maximizing first action.",
+      "math": "\\Pr(R_1>A)=1",
+      "intuition": "Combine the forced choice with the strict comparison and identify the failure event with the entire space.",
+      "why": "LinUCB starts with no observations. On two actions the initial bonus can force it to try the worse one, even when the rewards are exact. This costs one unit of regret. A proposed upper bound that tends to zero with the noise scale cannot cover that decision uniformly.",
+      "position": "Exceed the first allowance",
+      "proof_idea": "Combine the forced choice with the strict comparison and identify the failure event with the entire space.",
+      "lean_notes": "This statement concerns a scalar first decision. It requires the matrix and trajectory argument for the full schedules.",
+      "dependencies": [
+        "BanditRLProof.RL.LinUCB.one_choice",
+        "BanditRLProof.RL.LinUCB.small_scale"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.LinUCB.optimal_design",
+      "title": "Verify the design",
+      "chapter": "rl-linucb-failure",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The binary domain is compact and nonempty. Its maximum second moment is one, attained by the unit point mass. The associated coordinates are unchanged.",
+      "math": "\\max_\\rho \\mathbb E_\\rho x^2=1",
+      "intuition": "Every admissible law integrates a squared action bounded by one. The point mass attains equality.",
+      "why": "The two printed schedules differ after the first round. They have the same initial radius and therefore the same first mistake on a binary example. Its optimal design is already the identity, so the change of coordinates preserves the example exactly.",
+      "position": "Verify the design",
+      "proof_idea": "Every admissible law integrates a squared action bounded by one. The point mass attains equality.",
+      "lean_notes": "The comparison is with all scalar probability laws supported almost surely on the two actions.",
+      "dependencies": [
+        "BanditRLProof.RL.LinUCB.binary",
+        "BanditRLProof.RL.LinUCB.allowed"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.LinUCB.conditional_law",
+      "title": "Check conditional noise",
+      "chapter": "rl-linucb-failure",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Rewards stay in the required interval. Their conditional means are exact and their centered exponential moments satisfy every nonnegative proxy bound.",
+      "math": "\\mathbb E[e^{u\\eta}\\mid\\mathcal F]\\le e^{u^2q/2}",
+      "intuition": "On the singleton sample space every reward and centered exponential is constant.",
+      "why": "The two printed schedules differ after the first round. They have the same initial radius and therefore the same first mistake on a binary example. Its optimal design is already the identity, so the change of coordinates preserves the example exactly.",
+      "position": "Check conditional noise",
+      "proof_idea": "On the singleton sample space every reward and centered exponential is constant.",
+      "lean_notes": "The result permits every sub-sigma-field on this space and every admissible action map.",
+      "dependencies": [
+        "BanditRLProof.RL.LinUCB.no_noise"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.LinUCB.schedule_pos",
+      "title": "Check both radii",
+      "chapter": "rl-linucb-failure",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Both schedules are strictly positive at all dates.",
+      "math": "\\forall t,\\ \\beta_t>0",
+      "intuition": "The schedule logarithm has argument at least one. The common constant term is positive.",
+      "why": "The two printed schedules differ after the first round. They have the same initial radius and therefore the same first mistake on a binary example. Its optimal design is already the identity, so the change of coordinates preserves the example exactly.",
+      "position": "Check both radii",
+      "proof_idea": "The schedule logarithm has argument at least one. The common constant term is positive.",
+      "lean_notes": "Strict positivity alone does not supply the lower bound of one.",
+      "dependencies": [
+        "BanditRLProof.RL.LinUCB.schedule"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.LinUCB.initial_score",
+      "title": "Reduce the matrix score",
+      "chapter": "rl-linucb-failure",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "At the empty prefix the general matrix score agrees with the scalar score for every candidate.",
+      "math": "S_0(a)=\\sqrt{\\beta_0}\\sqrt{a^2/s^2}",
+      "intuition": "The response is zero. The scalar matrix has inverse given by the reciprocal of its positive diagonal.",
+      "why": "The two printed schedules differ after the first round. They have the same initial radius and therefore the same first mistake on a binary example. Its optimal design is already the identity, so the change of coordinates preserves the example exactly.",
+      "position": "Reduce the matrix score",
+      "proof_idea": "The response is zero. The scalar matrix has inverse given by the reciprocal of its positive diagonal.",
+      "lean_notes": "The proof works for any proposed history because the empty prefix contains no observations.",
+      "dependencies": [
+        "BanditRLProof.RL.LinUCB.schedule",
+        "BanditRLProof.RL.LinUCB.value",
+        "BanditRLProof.OFUL.optimisticScore"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.LinUCB.first_forced",
+      "title": "Control all ties",
+      "chapter": "rl-linucb-failure",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "Every compliant trajectory starts with action one.",
+      "math": "\\forall x\\text{ compliant},\\ x_0=1",
+      "intuition": "Apply the matrix identity to each competitor, then use the strict scalar comparison.",
+      "why": "The two printed schedules differ after the first round. They have the same initial radius and therefore the same first mistake on a binary example. Its optimal design is already the identity, so the change of coordinates preserves the example exactly.",
+      "position": "Control all ties",
+      "proof_idea": "Apply the matrix identity to each competitor, then use the strict scalar comparison.",
+      "lean_notes": "The argument allows arbitrary later choices among maximizers.",
+      "dependencies": [
+        "BanditRLProof.RL.LinUCB.initial_score",
+        "BanditRLProof.RL.LinUCB.one_choice"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.LinUCB.both_fail",
+      "title": "Disprove both uniform bounds",
+      "chapter": "rl-linucb-failure",
+      "featured": true,
+      "teaching_order": 6,
+      "source_match": "consumer",
+      "plain": "For each positive C there is a single positive scale defeating both schedules. Infinite runs exist. Every run loses one at horizon one and the allowance is strictly smaller.",
+      "math": "\\Pr(\\forall T\\ge1,\\ R_T\\le A_T)=0",
+      "intuition": "Construct runs with the causal policy, then rule out simultaneous success by evaluating at horizon one.",
+      "why": "The two printed schedules differ after the first round. They have the same initial radius and therefore the same first mistake on a binary example. Its optimal design is already the identity, so the change of coordinates preserves the example exactly.",
+      "position": "Disprove both uniform bounds",
+      "proof_idea": "Construct runs with the causal policy, then rule out simultaneous success by evaluating at horizon one.",
+      "lean_notes": "The noise and design facts are companion theorems. The event statement is for all compliant singleton paths and does not refute Proposition 5.8.",
+      "dependencies": [
+        "BanditRLProof.RL.LinUCB.optimal_design",
+        "BanditRLProof.RL.LinUCB.causal_policy",
+        "BanditRLProof.RL.LinUCB.first_obstruction",
+        "BanditRLProof.RL.LinUCB.first_forced",
+        "BanditRLProof.RL.LinUCB.schedule_pos"
+      ]
     }
   ]
 }

@@ -1,0 +1,52 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 5.2, Algorithm 5 and the regularized least-squares estimate, printed p. 67 / PDF p. 79",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "The action set is nonempty and compact in finite-dimensional real space.",
+    "The regularization coefficient is positive.",
+    "The prescribed squared radii are nonnegative."
+  ],
+  "representation": [
+    "The Euclidean penalty is written as a sum of squared coordinates. The loss uses the sum of squared residuals.",
+    "The horizon index counts earlier observations. The prefix matrices and response vectors are the existing OFUL definitions on a single path.",
+    "For the action existence lemma the score is totalized for any matrix and any real radius input. The algorithm itself has positive definite Gram matrices.",
+    "One fixed classical selector across deterministic feedback functions realizes the algorithm. The predicate allows all maximizing actions. No measurability or efficiency conclusion."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.LinUCB.ridge_expand": {
+      "header": "theorem ridge_expand {d : ℕ} (l : ℝ) (x : ℕ → Fin d → ℝ) (r : ℕ → ℝ)\n    (t : ℕ) (u : Fin d → ℝ) :\n    ridgeLoss l x r t u =\n      (∑ i ∈ Finset.range t, r i ^ 2) - 2 * (u ⬝ᵥ\n        finiteHorizonResponseVector (fun i (_ : Unit) => x i) (fun i (_ : Unit) => r i) t ()) +\n      u ⬝ᵥ (regularizedPrefixFeatureGram l x t *ᵥ u)",
+      "sha256": "cbec20f7329ada93ae2a1bd932d3a309a83b2e50aebf196667c3c5d0e851172d"
+    },
+    "BanditRLProof.RL.LinUCB.square_gap": {
+      "header": "theorem square_gap {d : ℕ} (V : Matrix (Fin d) (Fin d) ℝ) (hp : V.PosDef)\n    (z u : Fin d → ℝ) :\n    let m := V⁻¹ *ᵥ z\n    u ⬝ᵥ (V *ᵥ u) - 2 * (u ⬝ᵥ z) - (m ⬝ᵥ (V *ᵥ m) - 2 * (m ⬝ᵥ z)) =\n      (u-m) ⬝ᵥ (V *ᵥ (u-m))",
+      "sha256": "ada99a5ad8cc0884b4a3c46bf7ff3ac99ae5b91c66e39d452b1cb10fb61a9b54"
+    },
+    "BanditRLProof.RL.LinUCB.unique_ridge": {
+      "header": "theorem unique_ridge :\n  ∀ {d : ℕ} (l : ℝ) (x : ℕ → Fin d → ℝ) (r : ℕ → ℝ) (t : ℕ), 0 < l →\n    (regularizedPrefixFeatureGram l x t).PosDef ∧\n    ∀ u : Fin d → ℝ, (∀ v, ridgeLoss l x r t u ≤ ridgeLoss l x r t v) ↔\n      u = finiteHorizonRidgeEstimate (Matrix.scalar (Fin d) l)\n        (fun i (_ : Unit) => x i) (fun i (_ : Unit) => r i) t ()",
+      "sha256": "487465130315339911876b5e09ff5e60d12579e6de10539d4039116a987c0284"
+    },
+    "BanditRLProof.RL.LinUCB.maximum_exists": {
+      "header": "theorem maximum_exists :\n  ∀ {d : ℕ} (D : Set (Fin d → ℝ)), IsCompact D → D.Nonempty →\n    ∀ (V : Matrix (Fin d) (Fin d) ℝ) (z : Fin d → ℝ) (u : ℝ),\n      ∃ a ∈ D, IsMaxOn (optimisticScore (V⁻¹ *ᵥ z) V (Real.sqrt u)) D a",
+      "sha256": "e949cb1a0b0393c281155b6dc8a42294732802468bdd63fd2f9b2f641d8a8a0a"
+    },
+    "BanditRLProof.RL.LinUCB.causal_policy": {
+      "header": "theorem causal_policy :\n  ∀ {d : ℕ} (D : Set (Fin d → ℝ)), IsCompact D → D.Nonempty →\n    ∀ (l : ℝ) (b : ℕ → ℝ), 0 < l → (∀ t, 0 ≤ b t) →\n    ∃ play : (ℕ → (Fin d → ℝ) → ℝ) → ℕ → Fin d → ℝ,\n      (∀ f, follows D l b (play f) (fun t => f t (play f t))) ∧\n      ∀ f g t, (∀ i, i < t → f i (play f i) = g i (play g i)) → play f t = play g t",
+      "sha256": "2d73cc98eadd8d23c1a4958af629cd5e3cce57b34ba3d9b8584baf1fe1e46e00"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/LinUCBRule.lean": "7e9cbadd84700c89643f0652d20b264c95c79518a3ea6f6a7bbaca3e6fc79049"
+  },
+  "blind_packet_sha256": "e70e18417d13e4cda2ed933ebd7c476381e2cca57b5b72fe84e8db7fb8f0d962",
+  "packet_digests": [
+    "e70e18417d13e4cda2ed933ebd7c476381e2cca57b5b72fe84e8db7fb8f0d962"
+  ],
+  "reviewed_statement": "def follows {d : ℕ} (D : Set (Fin d → ℝ)) (l : ℝ) (b : ℕ → ℝ)\n    (x : ℕ → Fin d → ℝ) (r : ℕ → ℝ) : Prop :=\n  ∀ t : ℕ, x t ∈ D ∧\n    IsMaxOn (optimisticScore\n      (finiteHorizonRidgeEstimate (Matrix.scalar (Fin d) l)\n        (fun i (_ : Unit) => x i) (fun i (_ : Unit) => r i) t ())\n      (regularizedPrefixFeatureGram l x t) (Real.sqrt (b t))) D (x t)\n\ndef ridgeLoss {d : ℕ} (l : ℝ) (x : ℕ → Fin d → ℝ) (r : ℕ → ℝ)\n    (t : ℕ) (u : Fin d → ℝ) : ℝ :=\n  (∑ i ∈ Finset.range t, (r i - x i ⬝ᵥ u)^2) + l * ∑ j, (u j)^2\n\ndef ridgeTarget : Prop :=\n  ∀ {d : ℕ} (l : ℝ) (x : ℕ → Fin d → ℝ) (r : ℕ → ℝ) (t : ℕ), 0 < l →\n    (regularizedPrefixFeatureGram l x t).PosDef ∧\n    ∀ u : Fin d → ℝ, (∀ v, ridgeLoss l x r t u ≤ ridgeLoss l x r t v) ↔\n      u = finiteHorizonRidgeEstimate (Matrix.scalar (Fin d) l)\n        (fun i (_ : Unit) => x i) (fun i (_ : Unit) => r i) t ()\n\ndef selectsTarget : Prop :=\n  ∀ {d : ℕ} (D : Set (Fin d → ℝ)), IsCompact D → D.Nonempty →\n    ∀ (V : Matrix (Fin d) (Fin d) ℝ) (z : Fin d → ℝ) (u : ℝ),\n      ∃ a ∈ D, IsMaxOn (optimisticScore (V⁻¹ *ᵥ z) V (Real.sqrt u)) D a\n\ndef policyTarget : Prop :=\n  ∀ {d : ℕ} (D : Set (Fin d → ℝ)), IsCompact D → D.Nonempty →\n    ∀ (l : ℝ) (b : ℕ → ℝ), 0 < l → (∀ t, 0 ≤ b t) →\n    ∃ play : (ℕ → (Fin d → ℝ) → ℝ) → ℕ → Fin d → ℝ,\n      (∀ f, follows D l b (play f) (fun t => f t (play f t))) ∧\n      ∀ f g t, (∀ i, i < t → f i (play f i) = g i (play g i)) → play f t = play g t",
+  "correspondence": "The ridge minimizer is unique. A deterministic causal maximizing policy exists. The policy compares rewards realized on each respective run. There is no stochastic regret bound, uniqueness of the maximizing action or assertion of efficient optimization."
+}

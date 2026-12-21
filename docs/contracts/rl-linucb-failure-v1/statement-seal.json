@@ -1,0 +1,57 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Sections 5.2–5.3, Theorem 5.4 and Corollary 5.6, printed p. 69 / PDF p. 81",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=81"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use the two real actions zero and one, coefficient minus one, dimension and both norm bounds one. The set spans the line.",
+    "The failure parameter is one half. The scale is positive and at most one. Both regularizers equal the squared scale.",
+    "The reward equals the negative action on the singleton space. The noise is conditionally centered and sub-Gaussian for every nonnegative proxy.",
+    "Theorem 5.4 and Corollary 5.6 require one absolute constant valid simultaneously at all positive horizons for all allowed scales."
+  ],
+  "representation": [
+    "The scalar law at one has moment one and maximizes the moment among all supported laws. In dimension one this is the determinant, so both coordinate transformations are identities.",
+    "A Boolean selects the logarithm of one plus t divided by s squared (false) or the logarithm of one plus t (true). Both regret bounds retain the inverse squared scale inside the logarithm.",
+    "The action and trajectory are vectors indexed by Fin 1 and natural time. The regret sums the gap against zero. The success event is over every positive integer horizon.",
+    "The design and conditional-moment facts are companion statements. Any history on the singleton sample space admits the conditional bound. The same scale defeats both schedules."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.LinUCB.optimal_design": {
+      "header": "theorem optimal_design :\n  IsCompact binary ∧ binary.Nonempty ∧\n  (∫ x : ℝ, x^2 ∂Measure.dirac (1:ℝ)) = 1 ∧\n  (∀ μ : Measure ℝ, IsProbabilityMeasure μ → (∀ᵐ x ∂μ, allowed x) →\n    (∫ x, x^2 ∂μ) ≤ 1) ∧\n  (∀ a ∈ binary, (a 0)^2 ≤ 1 ∧ a 0 / Real.sqrt 1 = a 0) ∧\n  Real.sqrt 1 * (-1:ℝ) = -1",
+      "sha256": "5ac50a0e1512af2e796f0bbfef332a6059b955017bf71dbd704dd1f84ee083d0"
+    },
+    "BanditRLProof.RL.LinUCB.conditional_law": {
+      "header": "theorem conditional_law :\n  ∀ (a : Unit → Fin 1 → ℝ), (∀ w, a w ∈ binary) →\n    ∀ (m : MeasurableSpace Unit), m ≤ (inferInstance : MeasurableSpace Unit) →\n    let μ := Measure.dirac ()\n    (∀ w, paid (a w 0) w ∈ Set.Icc (-1:ℝ) 1) ∧\n    (∀ w, μ[fun w => paid (a w 0) w | m] w = signal (a w 0)) ∧\n    ∀ u q : ℝ, 0 ≤ q → ∀ w,\n      μ[fun w => Real.exp (u * (paid (a w 0) w - signal (a w 0))) | m] w ≤\n        Real.exp (u^2 * q / 2)",
+      "sha256": "517f86b3456425ec9b03ac95d8d29fae983e993318bc6d6d3b0003123c26e7cd"
+    },
+    "BanditRLProof.RL.LinUCB.schedule_pos": {
+      "header": "theorem schedule_pos (pre : Bool) (s : ℝ) (hs : 0 < s) (t : ℕ) :\n    0 < schedule pre s t",
+      "sha256": "8de823fbf6e2308ea87c1ef6c5e0cd6facf67e821102717a438e8fbdffbd897f"
+    },
+    "BanditRLProof.RL.LinUCB.initial_score": {
+      "header": "theorem initial_score (pre : Bool) (s : ℝ) (hs : 0 < s) (x : ℕ → Fin 1 → ℝ)\n    (a : Fin 1 → ℝ) :\n    optimisticScore (finiteHorizonRidgeEstimate (Matrix.scalar (Fin 1) (s^2))\n      (fun i (_ : Unit) => x i) (fun i (_ : Unit) => signal (x i 0)) 0 ())\n      (regularizedPrefixFeatureGram (s^2) x 0) (Real.sqrt (schedule pre s 0)) a =\n      value s (a 0)",
+      "sha256": "16553b88f68d7b5ab089aef22df70b96573c30033494b99694d1801b802ba4e9"
+    },
+    "BanditRLProof.RL.LinUCB.first_forced": {
+      "header": "theorem first_forced (pre : Bool) (s : ℝ) (hs : 0 < s) (x : ℕ → Fin 1 → ℝ)\n    (hx : plays pre s x) : x 0 0 = 1",
+      "sha256": "a10fc30adff3678631e7c1b81aad02fe27fdc8d1c863fa55de6ad40f1889ccf6"
+    },
+    "BanditRLProof.RL.LinUCB.both_fail": {
+      "header": "theorem both_fail :\n  ∀ C : ℝ, 0 < C → ∃ s : ℝ, 0 < s ∧ s ≤ 1 ∧ ∀ pre : Bool,\n    (∀ t, 0 < schedule pre s t) ∧ schedule pre s 0 < 1 ∧\n    (∃ x, plays pre s x) ∧\n    (∀ x, plays pre s x → x 0 0 = 1 ∧ cumulative x 1 = 1 ∧ allowance C s 1 < 1) ∧\n    ∀ X : Unit → ℕ → Fin 1 → ℝ, (∀ w, plays pre s (X w)) →\n      (Measure.dirac ()) {w | ∀ t : ℕ, 0 < t → cumulative (X w) t ≤ allowance C s t} = 0",
+      "sha256": "d5278c97fec956e694c4f5d7292a53f1a50d1c96b413927f9fd811a705d5dd8d"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/LinUCBFailure.lean": "5462c7fbd92c929e1e3868e2da9666af879c2c452a6f32658c773902e71cef35"
+  },
+  "blind_packet_sha256": "9b9bcdf66e358792185b1d8dbe283892005926249d964bb7bab18085f4e5710c",
+  "packet_digests": [
+    "9b9bcdf66e358792185b1d8dbe283892005926249d964bb7bab18085f4e5710c"
+  ],
+  "reviewed_statement": "def binary : Set (Fin 1 → ℝ) := {a | allowed (a 0)}\n\ndef schedule (pre : Bool) (s : ℝ) (t : ℕ) : ℝ :=\n  s^2 * (2 + 4 * Real.log (1 + (if pre then (t:ℝ) else (t:ℝ) / s^2)) + 8 * Real.log 8)\n\ndef plays (pre : Bool) (s : ℝ) (x : ℕ → Fin 1 → ℝ) : Prop :=\n  follows binary (s^2) (schedule pre s) x (fun i => signal (x i 0))\n\ndef cumulative (x : ℕ → Fin 1 → ℝ) (t : ℕ) : ℝ :=\n  ∑ i ∈ Finset.range t, (signal 0 - signal (x i 0))\n\ndef allowance (C s : ℝ) (t : ℕ) : ℝ :=\n  C * s * Real.sqrt t * (Real.log (1 + (t:ℝ) / s^2) + Real.log 8)\n\ndef designTarget : Prop :=\n  IsCompact binary ∧ binary.Nonempty ∧\n  (∫ x : ℝ, x^2 ∂Measure.dirac (1:ℝ)) = 1 ∧\n  (∀ μ : Measure ℝ, IsProbabilityMeasure μ → (∀ᵐ x ∂μ, allowed x) →\n    (∫ x, x^2 ∂μ) ≤ 1) ∧\n  (∀ a ∈ binary, (a 0)^2 ≤ 1 ∧ a 0 / Real.sqrt 1 = a 0) ∧\n  Real.sqrt 1 * (-1:ℝ) = -1\n\ndef noiseTarget : Prop :=\n  ∀ (a : Unit → Fin 1 → ℝ), (∀ w, a w ∈ binary) →\n    ∀ (m : MeasurableSpace Unit), m ≤ (inferInstance : MeasurableSpace Unit) →\n    let μ := Measure.dirac ()\n    (∀ w, paid (a w 0) w ∈ Set.Icc (-1:ℝ) 1) ∧\n    (∀ w, μ[fun w => paid (a w 0) w | m] w = signal (a w 0)) ∧\n    ∀ u q : ℝ, 0 ≤ q → ∀ w,\n      μ[fun w => Real.exp (u * (paid (a w 0) w - signal (a w 0))) | m] w ≤\n        Real.exp (u^2 * q / 2)\n\ndef fullTarget : Prop :=\n  ∀ C : ℝ, 0 < C → ∃ s : ℝ, 0 < s ∧ s ≤ 1 ∧ ∀ pre : Bool,\n    (∀ t, 0 < schedule pre s t) ∧ schedule pre s 0 < 1 ∧\n    (∃ x, plays pre s x) ∧\n    (∀ x, plays pre s x → x 0 0 = 1 ∧ cumulative x 1 = 1 ∧ allowance C s 1 < 1) ∧\n    ∀ X : Unit → ℕ → Fin 1 → ℝ, (∀ w, plays pre s (X w)) →\n      (Measure.dirac ()) {w | ∀ t : ℕ, 0 < t → cumulative (X w) t ≤ allowance C s t} = 0",
+  "correspondence": "Refutes the printed scale-uniform statements of Theorem 5.4 and Corollary 5.6 in the June 27 draft. The proof gives no replacement guarantee, no failure of Proposition 5.7 or 5.8 and no asymptotic contradiction at a fixed scale."
+}

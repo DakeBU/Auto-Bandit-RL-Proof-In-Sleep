@@ -1178,6 +1178,36 @@ class BookRegistryTests(unittest.TestCase):
                 self.assertEqual([chapter], nodes[key]["chapters"])
                 self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
 
+    def test_linucb_rule_and_small_noise_counterexample_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-linucb-rule", (
+                "ridge_expand", "square_gap", "unique_ridge",
+                "maximum_exists", "causal_policy", "follows",
+                "ridgeLoss",
+            )),
+            ("rl-linucb-scale", (
+                "one_choice", "no_noise", "small_scale",
+                "first_obstruction", "allowed", "signal",
+                "paid", "initial", "value",
+                "chosen", "expense",
+            )),
+            ("rl-linucb-failure", (
+                "optimal_design", "conditional_law", "schedule_pos",
+                "initial_score", "first_forced", "both_fail",
+                "binary", "schedule", "plays",
+                "cumulative", "allowance",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.RL.LinUCB." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
     def test_sleeping_kt_and_policy_comparisons_have_distinct_owners(self):
         registry = self.registry(verified=True)
         nodes = membership_index(registry)

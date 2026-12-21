@@ -330,3 +330,6 @@ import Tests.RLPriorCounts
 import Tests.RLIndexPolicy
 import Tests.RLIndexBounds
 import Tests.RLIndexRegret
+import Tests.LinUCBRule
+import Tests.LinUCBScale
+import Tests.LinUCBFailure

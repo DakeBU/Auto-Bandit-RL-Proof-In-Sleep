@@ -42740,6 +42740,763 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=78"
         }
       ]
+    },
+    {
+      "slug": "rl-linucb-rule",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section 5.2, Algorithm 5 and the regularized least-squares estimate",
+        "pages": "printed p. 67 / PDF p. 79",
+        "pdf_page": 79,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79"
+      },
+      "notation": [
+        {
+          "term": "Vₜ",
+          "meaning": "Regularized Gram matrix, written Σₜ in the book."
+        },
+        {
+          "term": "zₜ",
+          "meaning": "Sum of earlier rewards times their action vectors, written bₜ in the book."
+        },
+        {
+          "term": "mₜ",
+          "meaning": "Fitted coefficient after t observations."
+        },
+        {
+          "term": "βₜ",
+          "meaning": "Squared radius. The score uses its square root."
+        }
+      ],
+      "algorithm": {
+        "title": "Choose before updating",
+        "kind": "LinUCB from a history",
+        "steps": [
+          {
+            "title": "Fit",
+            "detail": "Start with λ times the identity and a zero response vector. Solve the normal equations at the current state.",
+            "math": "m_t=V_t^{-1}z_t",
+            "fallback": "A positive regularizer makes this solution unique."
+          },
+          {
+            "title": "Choose",
+            "detail": "Add a bonus for the uncertainty in direction x to the predicted reward. Pick a maximizer over the action set.",
+            "math": "m_t^\\top x+\\sqrt{\\beta_t x^\\top V_t^{-1}x}",
+            "fallback": "Both factors under the square root are nonnegative on the algorithm path."
+          },
+          {
+            "title": "Observe",
+            "detail": "After observing the reward, add the outer product to the Gram matrix and the reward-weighted action to the response.",
+            "math": "z_{t+1}=z_t+r_t x_t",
+            "fallback": "The Gram matrix gains the outer product of the chosen action with itself."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.LinUCB.ridge_expand",
+        "BanditRLProof.RL.LinUCB.square_gap",
+        "BanditRLProof.RL.LinUCB.unique_ridge",
+        "BanditRLProof.RL.LinUCB.maximum_exists",
+        "BanditRLProof.RL.LinUCB.causal_policy"
+      ],
+      "source_theorems": [
+        {
+          "label": "Expand the objective",
+          "pages": "printed 67 / PDF 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "math": "L(u)=c-2u^\\top z+u^\\top Vu",
+          "fallback": "The constant term is the sum of squared rewards. The penalty contributes λ times the identity to V.",
+          "plain": "The constant term is the sum of squared rewards. The penalty contributes λ times the identity to V.",
+          "relationship": "Expand each residual and group its linear and quadratic terms.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The action set is a nonempty compact subset of real d-space. The regularizer is positive. The sequence of squared radii is fixed and nonnegative.",
+            "assumptions": "A finite prefix of real action vectors and rewards.",
+            "parameters": "Any coefficient and any real penalty weight.",
+            "guarantee": "The constant term is the sum of squared rewards. The penalty contributes λ times the identity to V.",
+            "evaluation": "Fit the unaveraged penalized loss, maximize the optimistic score and compare choices under equal observed reward histories."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The penalty explicitly sums coordinate squares. No averaging factor appears."
+          }
+        },
+        {
+          "label": "Complete the square",
+          "pages": "printed 67 / PDF 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "math": "L(u)-L(m)=(u-m)^\\top V(u-m)",
+          "fallback": "The quadratic gap equals the energy of the displacement from the fitted coefficient.",
+          "plain": "The quadratic gap equals the energy of the displacement from the fitted coefficient.",
+          "relationship": "Use symmetry to combine the two mixed products, then substitute the normal equations.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The action set is a nonempty compact subset of real d-space. The regularizer is positive. The sequence of squared radii is fixed and nonnegative.",
+            "assumptions": "V is real and positive definite.",
+            "parameters": "The coefficient m is the inverse of V applied to z.",
+            "guarantee": "The quadratic gap equals the energy of the displacement from the fitted coefficient.",
+            "evaluation": "Fit the unaveraged penalized loss, maximize the optimistic score and compare choices under equal observed reward histories."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "This identity is for a positive definite matrix and an arbitrary response vector."
+          }
+        },
+        {
+          "label": "Identify the fitted coefficient",
+          "pages": "printed 67 / PDF 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "math": "\\arg\\min L=\\{V^{-1}z\\}",
+          "fallback": "The regularized Gram matrix is positive definite and the ridge objective has exactly one minimizer.",
+          "plain": "The regularized Gram matrix is positive definite and the ridge objective has exactly one minimizer.",
+          "relationship": "Every nonzero displacement has strictly positive energy.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "The action set is a nonempty compact subset of real d-space. The regularizer is positive. The sequence of squared radii is fixed and nonnegative.",
+            "assumptions": "The penalty weight is positive.",
+            "parameters": "Any finite dimension and any prefix length.",
+            "guarantee": "The regularized Gram matrix is positive definite and the ridge objective has exactly one minimizer.",
+            "evaluation": "Fit the unaveraged penalized loss, maximize the optimistic score and compare choices under equal observed reward histories."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The empty prefix is included. The characterization is an equivalence for every candidate."
+          }
+        },
+        {
+          "label": "Attain the optimistic score",
+          "pages": "printed 67 / PDF 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "math": "\\exists a\\in D,\\ S(a)=\\max_D S",
+          "fallback": "Every nonempty compact action set contains a maximizer of the fixed-state score.",
+          "plain": "Every nonempty compact action set contains a maximizer of the fixed-state score.",
+          "relationship": "Only the action varies. Matrix multiplication, the dot product and the real square root are continuous in it.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The action set is a nonempty compact subset of real d-space. The regularizer is positive. The sequence of squared radii is fixed and nonnegative.",
+            "assumptions": "A compact nonempty action set.",
+            "parameters": "A fixed matrix, response and squared radius.",
+            "guarantee": "Every nonempty compact action set contains a maximizer of the fixed-state score.",
+            "evaluation": "Fit the unaveraged penalized loss, maximize the optimistic score and compare choices under equal observed reward histories."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "Lean defines inverse and square root on all inputs. The intended states have positive definite V and nonnegative squared radius."
+          }
+        },
+        {
+          "label": "Realize Algorithm 5",
+          "pages": "printed 67 / PDF 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "math": "r_{<t}=r^\\prime_{<t}\\Rightarrow x_t=x^\\prime_t",
+          "fallback": "One policy follows the prefix score for every feedback map and takes identical actions after identical observed rewards.",
+          "plain": "One policy follows the prefix score for every feedback map and takes identical actions after identical observed rewards.",
+          "relationship": "The recursive state agrees with the two prefix sums. Use the same maximizing rule on both histories.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The action set is a nonempty compact subset of real d-space. The regularizer is positive. The sequence of squared radii is fixed and nonnegative.",
+            "assumptions": "A nonempty compact domain, positive regularizer and fixed nonnegative schedule.",
+            "parameters": "One policy for all deterministic time and action dependent rewards.",
+            "guarantee": "One policy follows the prefix score for every feedback map and takes identical actions after identical observed rewards.",
+            "evaluation": "Fit the unaveraged penalized loss, maximize the optimistic score and compare choices under equal observed reward histories."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "Equality compares rewards observed along each respective run. The rule need not be measurable or efficient."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "One reward shrinks the next bonus",
+        "intro": "Take the interval from zero to one, regularizer one and constant squared radius one. The first reward is minus one.",
+        "steps": [
+          {
+            "title": "Start",
+            "detail": "On this interval the first score equals x, so the largest action wins.",
+            "math": "V_0=1,\\quad z_0=0,\\quad x_0=1",
+            "fallback": "The fitted coefficient starts at zero."
+          },
+          {
+            "title": "Refit",
+            "detail": "The observation contributes one to the Gram matrix and minus one to the response.",
+            "math": "V_1=2,\\quad m_1=-1/2",
+            "fallback": "The penalty pulls the estimate toward zero."
+          },
+          {
+            "title": "Choose again",
+            "detail": "The positive bonus still outweighs the negative fit. The second choice is again one.",
+            "math": "S_1(x)=x(1/\\sqrt{2}-1/2)",
+            "fallback": "Changing the second reward cannot change this second choice."
+          }
+        ],
+        "takeaway": "A policy can favor exploration even after a negative observation. Its update uses the action it actually took.",
+        "boundary": "On a set with ties, different maximizers can produce different future data. The construction fixes one rule across all feedback functions."
+      },
+      "proof_bridge": {
+        "title": "From a quadratic to a causal policy",
+        "summary": "For a fixed history write V and z for the two sums. Expand the objective and subtract its value at the solution m of the normal equations.",
+        "steps": [
+          {
+            "title": "Complete the square",
+            "detail": "The response terms cancel because V times m equals z. The remaining quadratic is positive away from m.",
+            "math": "L(u)-L(m)=\\|u-m\\|_V^2",
+            "fallback": "This proves uniqueness for the sum of residual squares plus the Euclidean penalty."
+          },
+          {
+            "title": "Choose once per state",
+            "detail": "For fixed state the score varies continuously with the action. Compactness supplies a maximizer. Fix such a choice for every state.",
+            "math": "x_t=p(V_t,z_t,\\beta_t)",
+            "fallback": "A single selector handles every feedback map."
+          },
+          {
+            "title": "Compare histories",
+            "detail": "Induct on time. Equal states give the same action, and equal observed rewards give equal updates.",
+            "math": "r_{<t}=r^\\prime_{<t}\\Rightarrow x_t=x^\\prime_t",
+            "fallback": "Rewards assigned to unplayed actions may differ."
+          }
+        ],
+        "boundary": "The policy statement is deterministic. The existence proof allows ties and gives no computational cost bound."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Confidence sets and computational cost",
+          "pages": "printed p. 68 / PDF p. 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Analysis of the two sources of regret",
+          "pages": "printed p. 69 / PDF p. 81",
+          "pdf_page": 81,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=81"
+        }
+      ]
+    },
+    {
+      "slug": "rl-linucb-scale",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section 5.2, Theorem 5.4 at the first horizon",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+      },
+      "notation": [
+        {
+          "term": "s",
+          "meaning": "Positive noise scale, denoted σ in the draft."
+        },
+        {
+          "term": "β₀",
+          "meaning": "Initial squared radius, equal to s² multiplied by the sum of 2 and 8 log 8."
+        },
+        {
+          "term": "C",
+          "meaning": "Candidate absolute constant fixed before s."
+        },
+        {
+          "term": "A",
+          "meaning": "First-round allowance C times s times the sum of log(1 + 1/s²) and log 8."
+        }
+      ],
+      "algorithm": {
+        "title": "Evaluate the two scores before any reward",
+        "kind": "First-round regret",
+        "steps": [
+          {
+            "title": "Initialize",
+            "detail": "Use the prescribed regularizer and the zero estimate. The true coefficient has squared distance s² in the initial Gram metric.",
+            "math": "V_0=s^2,\\quad m_0=0",
+            "fallback": "The initial confidence region contains the truth."
+          },
+          {
+            "title": "Compare",
+            "detail": "The zero action scores zero. At one the factor s from the radius cancels the inverse scale from the Gram matrix.",
+            "math": "S_0(1)=\\sqrt{2+8\\log 8}",
+            "fallback": "The positive score forces action one for every positive scale."
+          },
+          {
+            "title": "Account for regret",
+            "detail": "Action zero would pay zero. The selected action pays minus one with certainty.",
+            "math": "R_1=0-(-1)=1",
+            "fallback": "Every permitted selection has the same first loss."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.LinUCB.one_choice",
+        "BanditRLProof.RL.LinUCB.no_noise",
+        "BanditRLProof.RL.LinUCB.small_scale",
+        "BanditRLProof.RL.LinUCB.first_obstruction"
+      ],
+      "source_theorems": [
+        {
+          "label": "Force the worse action",
+          "pages": "printed 67 / PDF 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "math": "x_0=1,\\quad R_1=1",
+          "fallback": "The initial squared radius covers the truth. The only maximizing action is one, and it loses one.",
+          "plain": "The initial squared radius covers the truth. The only maximizing action is one, and it loses one.",
+          "relationship": "Compare a zero score to a strictly positive bonus.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The actions are zero and one. The true coefficient is minus one. Each action pays exactly its negative. Dimension, action bound, parameter bound and horizon are one. The failure parameter is one half.",
+            "assumptions": "The scale s is positive.",
+            "parameters": "The two actions are zero and one and the true coefficient is minus one.",
+            "guarantee": "The initial squared radius covers the truth. The only maximizing action is one, and it loses one.",
+            "evaluation": "Compare the first pseudo-regret with the asserted bound for every proposed positive absolute constant C, choosing the positive noise scale s after C."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The statement also bounds each action and each mean by one in absolute value."
+          }
+        },
+        {
+          "label": "Check the reward law",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\mathbb E e^{u(r-\\mu)}=1\\le e^{u^2q/2}",
+          "fallback": "The observation lies in the reward interval, has the specified mean and satisfies the centered exponential bound for any nonnegative proxy.",
+          "plain": "The observation lies in the reward interval, has the specified mean and satisfies the centered exponential bound for any nonnegative proxy.",
+          "relationship": "The centered observation is identically zero.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The actions are zero and one. The true coefficient is minus one. Each action pays exactly its negative. Dimension, action bound, parameter bound and horizon are one. The failure parameter is one half.",
+            "assumptions": "The action belongs to the two-point set.",
+            "parameters": "Any real exponent u and nonnegative proxy q.",
+            "guarantee": "The observation lies in the reward interval, has the specified mean and satisfies the centered exponential bound for any nonnegative proxy.",
+            "evaluation": "Compare the first pseudo-regret with the asserted bound for every proposed positive absolute constant C, choosing the positive noise scale s after C."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "This is an ordinary integral on a one-point space. Conditional moments are checked in the full trajectory argument."
+          }
+        },
+        {
+          "label": "Make the allowance small",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\forall C>0,\\ \\exists s>0,\\ A<1",
+          "fallback": "Every fixed positive constant admits a scale at most one for which both the initial squared radius and the allowance are below one.",
+          "plain": "Every fixed positive constant admits a scale at most one for which both the initial squared radius and the allowance are below one.",
+          "relationship": "Choose the reciprocal square of ten plus sixteen times C. Bound the logarithms by a linear function of its denominator parameter.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The actions are zero and one. The true coefficient is minus one. Each action pays exactly its negative. Dimension, action bound, parameter bound and horizon are one. The failure parameter is one half.",
+            "assumptions": "A proposed positive constant.",
+            "parameters": "Unit bounds and failure parameter one half.",
+            "guarantee": "Every fixed positive constant admits a scale at most one for which both the initial squared radius and the allowance are below one.",
+            "evaluation": "Compare the first pseudo-regret with the asserted bound for every proposed positive absolute constant C, choosing the positive noise scale s after C."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The scale may depend on C. No limit argument or rounding is needed."
+          }
+        },
+        {
+          "label": "Exceed the first allowance",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\Pr(R_1>A)=1",
+          "fallback": "For each positive constant, one positive scale forces violation with probability one for every map selecting a maximizing first action.",
+          "plain": "For each positive constant, one positive scale forces violation with probability one for every map selecting a maximizing first action.",
+          "relationship": "Combine the forced choice with the strict comparison and identify the failure event with the entire space.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The actions are zero and one. The true coefficient is minus one. Each action pays exactly its negative. Dimension, action bound, parameter bound and horizon are one. The failure parameter is one half.",
+            "assumptions": "Exact rewards and the prescribed first score.",
+            "parameters": "Choose C, then s, then any maximizing action map.",
+            "guarantee": "For each positive constant, one positive scale forces violation with probability one for every map selecting a maximizing first action.",
+            "evaluation": "Compare the first pseudo-regret with the asserted bound for every proposed positive absolute constant C, choosing the positive noise scale s after C."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Counterexample",
+            "boundary": "This statement concerns a scalar first decision. It requires the matrix and trajectory argument for the full schedules."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Try a constant of one",
+        "intro": "Fix C equal to one. The proof chooses n equal to 26 and s equal to one over 676.",
+        "steps": [
+          {
+            "title": "Check coverage",
+            "detail": "The squared error at the start is s². The squared radius covers it while staying well below one.",
+            "math": "s^2<\\beta_0<1",
+            "fallback": "The initial error is covered even though the squared radius lacks the floor used later."
+          },
+          {
+            "title": "Compute the allowance",
+            "detail": "Substitute s into the bound at horizon one, using natural logarithms.",
+            "math": "A=\\frac{\\log(1+26^4)+\\log 8}{676}",
+            "fallback": "The result is approximately 0.0224."
+          },
+          {
+            "title": "Compare with the observation",
+            "detail": "There is a single possible outcome. Its regret exceeds the allowance.",
+            "math": "\\Pr(R_1>A)=1",
+            "fallback": "The requested success probability is at least one half."
+          }
+        ],
+        "takeaway": "The choice of C equal to one illustrates the calculation. The formal result handles all positive C.",
+        "boundary": "A small positive proxy is sufficient. The proof never sets s to zero or inverts a singular Gram matrix."
+      },
+      "proof_bridge": {
+        "title": "Choose the scale after the constant",
+        "summary": "Write s as one over n squared. The logarithm grows much more slowly than the denominator. A coarse linear estimate suffices.",
+        "steps": [
+          {
+            "title": "Pick a real number",
+            "detail": "For any positive C choose n larger than ten and larger than sixteen times C.",
+            "math": "n=10+16C,\\quad s=n^{-2}",
+            "fallback": "No integrality of n is required."
+          },
+          {
+            "title": "Bound both logarithms",
+            "detail": "Use one plus n to the fourth at most the fourth power of twice n. Apply log y at most y minus one to the remaining terms.",
+            "math": "\\log(1+n^4)+\\log 8\\le16n",
+            "fallback": "The allowance is at most sixteen times C divided by n."
+          },
+          {
+            "title": "Get strict failure",
+            "detail": "The choice of n gives a strict inequality. Every admissible first decision has regret one.",
+            "math": "A\\le16C/n<1=R_1",
+            "fallback": "This defeats each fixed candidate for the uniform constant."
+          }
+        ],
+        "boundary": "This result concerns uniformity over positive scales at horizon one. It leaves the large-horizon behavior for each fixed scale open."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Action selection in Algorithm 5",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The preconditioned schedule and Proposition 5.8",
+          "pages": "printed p. 69 / PDF p. 81",
+          "pdf_page": 81,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=81"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Use of the lower bound in Lemma 5.10",
+          "pages": "printed p. 70 / PDF p. 82",
+          "pdf_page": 82,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=82"
+        }
+      ]
+    },
+    {
+      "slug": "rl-linucb-failure",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Sections 5.2–5.3, Theorem 5.4 and Corollary 5.6",
+        "pages": "printed p. 69 / PDF p. 81",
+        "pdf_page": 81,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=81"
+      },
+      "notation": [
+        {
+          "term": "s",
+          "meaning": "Positive σ chosen after a candidate constant C."
+        },
+        {
+          "term": "M",
+          "meaning": "Scalar second moment of a design law on the two actions."
+        },
+        {
+          "term": "βₜ",
+          "meaning": "Squared radius s² times the sum of 2, four times a schedule logarithm and 8 log 8."
+        },
+        {
+          "term": "Aₜ",
+          "meaning": "Allowance in the two printed regret bounds after specializing the dimension and norm bounds to one."
+        }
+      ],
+      "algorithm": {
+        "title": "Keep the schedules distinct",
+        "kind": "Two LinUCB bounds",
+        "steps": [
+          {
+            "title": "Original coordinates",
+            "detail": "For Theorem 5.4 the logarithm in the squared radius includes the inverse squared noise scale.",
+            "math": "L_t=\\log(1+t/s^2)",
+            "fallback": "Use the regularizer s² and norm bounds one."
+          },
+          {
+            "title": "Preconditioned coordinates",
+            "detail": "Corollary 5.6 uses a different logarithm in the radius. The stated regret allowance still includes the inverse squared scale.",
+            "math": "L_t=\\log(1+t)",
+            "fallback": "The optimal design is the scalar one."
+          },
+          {
+            "title": "At the initial time",
+            "detail": "Both logarithms vanish. The first score is identical on the two paths.",
+            "math": "\\beta_0=s^2(2+8\\log 8)",
+            "fallback": "Equality of later decisions is unnecessary."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.LinUCB.optimal_design",
+        "BanditRLProof.RL.LinUCB.conditional_law",
+        "BanditRLProof.RL.LinUCB.schedule_pos",
+        "BanditRLProof.RL.LinUCB.initial_score",
+        "BanditRLProof.RL.LinUCB.first_forced",
+        "BanditRLProof.RL.LinUCB.both_fail"
+      ],
+      "source_theorems": [
+        {
+          "label": "Verify the design",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\max_\\rho \\mathbb E_\\rho x^2=1",
+          "fallback": "The binary domain is compact and nonempty. Its maximum second moment is one, attained by the unit point mass. The associated coordinates are unchanged.",
+          "plain": "The binary domain is compact and nonempty. Its maximum second moment is one, attained by the unit point mass. The associated coordinates are unchanged.",
+          "relationship": "Every admissible law integrates a squared action bounded by one. The point mass attains equality.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "In dimension one the actions are zero and one, the coefficient is minus one and every reward equals its mean. Set both norm bounds to one, the failure parameter to one half and the regularizer to the square of the positive scale s.",
+            "assumptions": "Any probability law supported on zero and one.",
+            "parameters": "Dimension one and coefficient minus one.",
+            "guarantee": "The binary domain is compact and nonempty. Its maximum second moment is one, attained by the unit point mass. The associated coordinates are unchanged.",
+            "evaluation": "The proposed allowance at T is C times s times the square root of T times the sum of log(1 + T/s²) and log 8. Test success at every positive horizon on the same run."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The comparison is with all scalar probability laws supported almost surely on the two actions."
+          }
+        },
+        {
+          "label": "Check conditional noise",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\mathbb E[e^{u\\eta}\\mid\\mathcal F]\\le e^{u^2q/2}",
+          "fallback": "Rewards stay in the required interval. Their conditional means are exact and their centered exponential moments satisfy every nonnegative proxy bound.",
+          "plain": "Rewards stay in the required interval. Their conditional means are exact and their centered exponential moments satisfy every nonnegative proxy bound.",
+          "relationship": "On the singleton sample space every reward and centered exponential is constant.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "In dimension one the actions are zero and one, the coefficient is minus one and every reward equals its mean. Set both norm bounds to one, the failure parameter to one half and the regularizer to the square of the positive scale s.",
+            "assumptions": "The action is in the binary set at each outcome.",
+            "parameters": "Any real u and any q at least zero, including s².",
+            "guarantee": "Rewards stay in the required interval. Their conditional means are exact and their centered exponential moments satisfy every nonnegative proxy bound.",
+            "evaluation": "The proposed allowance at T is C times s times the square root of T times the sum of log(1 + T/s²) and log 8. Test success at every positive horizon on the same run."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The result permits every sub-sigma-field on this space and every admissible action map."
+          }
+        },
+        {
+          "label": "Check both radii",
+          "pages": "printed 69 / PDF 81",
+          "pdf_page": 81,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=81",
+          "math": "\\forall t,\\ \\beta_t>0",
+          "fallback": "Both schedules are strictly positive at all dates.",
+          "plain": "Both schedules are strictly positive at all dates.",
+          "relationship": "The schedule logarithm has argument at least one. The common constant term is positive.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "In dimension one the actions are zero and one, the coefficient is minus one and every reward equals its mean. Set both norm bounds to one, the failure parameter to one half and the regularizer to the square of the positive scale s.",
+            "assumptions": "Positive s.",
+            "parameters": "Any natural time and either schedule.",
+            "guarantee": "Both schedules are strictly positive at all dates.",
+            "evaluation": "The proposed allowance at T is C times s times the square root of T times the sum of log(1 + T/s²) and log 8. Test success at every positive horizon on the same run."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "Strict positivity alone does not supply the lower bound of one."
+          }
+        },
+        {
+          "label": "Reduce the matrix score",
+          "pages": "printed 67 / PDF 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "math": "S_0(a)=\\sqrt{\\beta_0}\\sqrt{a^2/s^2}",
+          "fallback": "At the empty prefix the general matrix score agrees with the scalar score for every candidate.",
+          "plain": "At the empty prefix the general matrix score agrees with the scalar score for every candidate.",
+          "relationship": "The response is zero. The scalar matrix has inverse given by the reciprocal of its positive diagonal.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "In dimension one the actions are zero and one, the coefficient is minus one and every reward equals its mean. Set both norm bounds to one, the failure parameter to one half and the regularizer to the square of the positive scale s.",
+            "assumptions": "Positive s and either schedule.",
+            "parameters": "One-dimensional action vector and any history.",
+            "guarantee": "At the empty prefix the general matrix score agrees with the scalar score for every candidate.",
+            "evaluation": "The proposed allowance at T is C times s times the square root of T times the sum of log(1 + T/s²) and log 8. Test success at every positive horizon on the same run."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The proof works for any proposed history because the empty prefix contains no observations."
+          }
+        },
+        {
+          "label": "Control all ties",
+          "pages": "printed 67 / PDF 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "math": "\\forall x\\text{ compliant},\\ x_0=1",
+          "fallback": "Every compliant trajectory starts with action one.",
+          "plain": "Every compliant trajectory starts with action one.",
+          "relationship": "Apply the matrix identity to each competitor, then use the strict scalar comparison.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "In dimension one the actions are zero and one, the coefficient is minus one and every reward equals its mean. Set both norm bounds to one, the failure parameter to one half and the regularizer to the square of the positive scale s.",
+            "assumptions": "A trajectory obeys the score rule with exact feedback.",
+            "parameters": "Positive s and either schedule.",
+            "guarantee": "Every compliant trajectory starts with action one.",
+            "evaluation": "The proposed allowance at T is C times s times the square root of T times the sum of log(1 + T/s²) and log 8. Test success at every positive horizon on the same run."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The argument allows arbitrary later choices among maximizers."
+          }
+        },
+        {
+          "label": "Disprove both uniform bounds",
+          "pages": "printed 69 / PDF 81",
+          "pdf_page": 81,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=81",
+          "math": "\\Pr(\\forall T\\ge1,\\ R_T\\le A_T)=0",
+          "fallback": "For each positive C there is a single positive scale defeating both schedules. Infinite runs exist. Every run loses one at horizon one and the allowance is strictly smaller.",
+          "plain": "For each positive C there is a single positive scale defeating both schedules. Infinite runs exist. Every run loses one at horizon one and the allowance is strictly smaller.",
+          "relationship": "Construct runs with the causal policy, then rule out simultaneous success by evaluating at horizon one.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "In dimension one the actions are zero and one, the coefficient is minus one and every reward equals its mean. Set both norm bounds to one, the failure parameter to one half and the regularizer to the square of the positive scale s.",
+            "assumptions": "Binary actions with exact rewards and the two printed parameter schedules.",
+            "parameters": "Fix C before s. The same s works for both choices of schedule.",
+            "guarantee": "For each positive C there is a single positive scale defeating both schedules. Infinite runs exist. Every run loses one at horizon one and the allowance is strictly smaller.",
+            "evaluation": "The proposed allowance at T is C times s times the square root of T times the sum of log(1 + T/s²) and log 8. Test success at every positive horizon on the same run."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Counterexample",
+            "boundary": "The noise and design facts are companion theorems. The event statement is for all compliant singleton paths and does not refute Proposition 5.8."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A design law on just two actions",
+        "intro": "Let p be the probability assigned to action one. The remaining probability goes to action zero. In dimension one the determinant equals the second moment.",
+        "steps": [
+          {
+            "title": "Maximize the moment",
+            "detail": "The mass at zero contributes nothing. The design concentrating all mass at one attains the maximum.",
+            "math": "M=(1-p)0^2+p1^2=p\\le1",
+            "fallback": "The optimum is positive and has inverse one."
+          },
+          {
+            "title": "Transform both sides",
+            "detail": "Divide the actions by the square root of the optimal moment and multiply the coefficient by it.",
+            "math": "\\tilde x=x,\\quad\\tilde\\mu=-1",
+            "fallback": "The best action is still zero."
+          },
+          {
+            "title": "Run either rule",
+            "detail": "For the small scale from the first-round argument, every full trajectory starts at one and exceeds the allowance immediately.",
+            "math": "R_1=1>A_1",
+            "fallback": "No later reward can restore success at every horizon."
+          }
+        ],
+        "takeaway": "The claimed probability is at least one half. The event in this example is empty, and compliant infinite trajectories exist.",
+        "boundary": "The result rules out one absolute constant valid at every positive noise scale. Fixed-scale asymptotic statements are separate."
+      },
+      "proof_bridge": {
+        "title": "Where the sum-of-squares argument needs a floor",
+        "summary": "At the first step the squared estimation error is s², so confidence can hold even when the squared radius is below one.",
+        "steps": [
+          {
+            "title": "Read the premise",
+            "detail": "Proposition 5.8 asks for a nondecreasing sequence of squared radii bounded below by one. Lemma 5.10 uses this floor to cap the loss.",
+            "math": "\\beta_t\\ge1",
+            "fallback": "The proof of Theorem 5.4 invokes Proposition 5.8."
+          },
+          {
+            "title": "Test the given schedule",
+            "detail": "The small scale ensures strict failure of this premise at time zero. The true coefficient is still in the initial confidence region.",
+            "math": "s^2\\le\\beta_0<1",
+            "fallback": "An unavailable premise identifies a gap in this invocation."
+          },
+          {
+            "title": "Check the claim directly",
+            "detail": "The full trajectory argument rules out simultaneous success because the first regret already exceeds its allowance.",
+            "math": "\\Pr(\\forall T\\ge1,\\ R_T\\le A_T)=0",
+            "fallback": "The direct comparison establishes the counterexample independently of the proof gap."
+          }
+        ],
+        "boundary": "The argument uses a singleton probability space and exact rewards. It leaves the confidence and conditional potential results as separate tasks."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Algorithm 5",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Theorem 5.4 and the change of coordinates",
+          "pages": "printed p. 68 / PDF p. 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Lemma 5.10 and clipping",
+          "pages": "printed p. 70 / PDF p. 82",
+          "pdf_page": 82,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=82"
+        }
+      ]
     }
   ]
 }

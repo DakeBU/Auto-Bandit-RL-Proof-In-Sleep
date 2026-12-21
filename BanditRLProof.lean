@@ -943,3 +943,6 @@ import BanditRLProof.RL.RLPriorCounts
 import BanditRLProof.RL.RLIndexPolicy
 import BanditRLProof.RL.RLIndexBounds
 import BanditRLProof.RL.RLIndexRegret
+import BanditRLProof.RL.LinUCBRule
+import BanditRLProof.RL.LinUCBScale
+import BanditRLProof.RL.LinUCBFailure

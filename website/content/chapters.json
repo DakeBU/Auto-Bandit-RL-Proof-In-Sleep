@@ -4181,6 +4181,72 @@
         "Arbitrary choices among maximizing arms need not be measurable or depend only on the past. The general statement uses outer measure. A single event for all horizons and realized-reward regret remain outside the result."
       ],
       "status": "compiled"
+    },
+    {
+      "slug": "rl-linucb-rule",
+      "title": "What does LinUCB know before it acts?",
+      "short_title": "LinUCB from a history",
+      "summary": "An action at time t depends on two sums from earlier rounds. One records the directions already tried. The other weights each direction by its reward. Together they identify a unique fitted coefficient, even when the next action has several maximizers.",
+      "audience": "Readers studying linear bandits and least squares on a compact action set.",
+      "completion_definition": "Derive the unique ridge fit, prove existence of an optimistic action on compact sets and construct one causal implementation of Algorithm 5.",
+      "learning_goals": [
+        "Recover the estimate from the normal equations.",
+        "Separate a unique fitted coefficient from possible ties in the action.",
+        "See why a reward at time t can affect only later choices."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/LinUCBRule.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The choice of a maximizer is classical. Measurability for arbitrary reward processes and efficient optimization on general compact sets remain separate questions.",
+        "The ellipsoid support identity and the stochastic confidence theorem need their own proofs."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-linucb-scale",
+      "title": "Can a noise bound pay for the first mistake?",
+      "short_title": "First-round regret",
+      "summary": "LinUCB starts with no observations. On two actions the initial bonus can force it to try the worse one, even when the rewards are exact. This costs one unit of regret. A proposed upper bound that tends to zero with the noise scale cannot cover that decision uniformly.",
+      "audience": "Readers studying the role of a noise proxy in a finite-horizon regret bound.",
+      "completion_definition": "Prove a one-round obstruction with a strict maximizing action, bounded exact rewards and an explicit witness for every proposed positive constant.",
+      "learning_goals": [
+        "Check the initial confidence set and the two optimistic scores.",
+        "Explain why a deterministic reward admits every positive noise proxy.",
+        "Exhibit a positive scale that defeats any fixed constant."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/LinUCBScale.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "This calculation isolates the first decision. The companion lesson checks full trajectories and preconditioning.",
+        "A corrected regret guarantee would need a separate argument."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-linucb-failure",
+      "title": "Why preconditioning leaves this example unchanged",
+      "short_title": "Two LinUCB bounds",
+      "summary": "The two printed schedules differ after the first round. They have the same initial radius and therefore the same first mistake on a binary example. Its optimal design is already the identity, so the change of coordinates preserves the example exactly.",
+      "audience": "Readers studying the quantifiers in simultaneous regret guarantees.",
+      "completion_definition": "Exhibit full admissible runs and prove that each printed scale-uniform bound has simultaneous success probability zero on an appropriate binary instance.",
+      "learning_goals": [
+        "Maximize the design moment over all binary laws.",
+        "Relate the scalar decision to a full LinUCB trajectory for each schedule.",
+        "Locate the extra premise in the sum-of-squares argument."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/LinUCBFailure.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "Proposition 5.8 includes a lower bound on the squared radius. The example does not refute that conditional claim or Proposition 5.7.",
+        "No replacement rate is asserted here. A corrected scale dependence requires a separate proof."
+      ],
+      "status": "compiled"
     }
   ]
 }
