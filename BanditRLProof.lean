@@ -1033,3 +1033,7 @@ import BanditRLProof.RL.QOrder
 import BanditRLProof.RL.UnionRate
 import BanditRLProof.RL.SubsetCount
 import BanditRLProof.RL.SparseUnion
+import BanditRLProof.OnlineLambertIdentities
+import BanditRLProof.OnlineLambertLimit
+import BanditRLProof.OnlineLambertFamily
+import BanditRLProof.OnlineLambertBounds

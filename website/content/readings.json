@@ -59814,6 +59814,726 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112"
         }
       ]
+    },
+    {
+      "slug": "online-lambert-identities",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Appendix A.2.1, equations (A.2) and (A.3)",
+        "pages": "printed p. 292 / PDF p. 304",
+        "pdf_page": 304,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=304"
+      },
+      "notation": [
+        {
+          "term": "x",
+          "meaning": "Positive argument of the inverse."
+        },
+        {
+          "term": "w",
+          "meaning": "Nonnegative solution of the inverse equation."
+        },
+        {
+          "term": "a",
+          "meaning": "Positive tuning parameter."
+        },
+        {
+          "term": "e",
+          "meaning": "Base of the natural logarithm."
+        }
+      ],
+      "algorithm": {
+        "title": "Isolate the exponential",
+        "kind": "Lambert identities",
+        "steps": [
+          {
+            "title": "Check the sign",
+            "detail": "The exponential is always positive, so w has the sign of x.",
+            "math": "we^w=x>0",
+            "fallback": "In particular w is positive."
+          },
+          {
+            "title": "Take a square root",
+            "detail": "Divide by w and take the positive square root.",
+            "math": "e^{w/2}=\\sqrt{x/w}",
+            "fallback": "The exponential on the left is positive."
+          },
+          {
+            "title": "Take logarithms",
+            "detail": "The quotient and product forms give equivalent identities.",
+            "math": "\\begin{gathered}w=\\log(x/w)\\\\\\log x=w+\\log w\\end{gathered}",
+            "fallback": "Both inputs to the product are positive."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.lambert_identities",
+        "BanditRL.OnlineConvex.lambert_powers"
+      ],
+      "source_theorems": [
+        {
+          "label": "Positive inverse identities",
+          "pages": "printed 292 / PDF 304",
+          "pdf_page": 304,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=304",
+          "math": "\\begin{gathered}w>0,\\quad e^{w/2}=\\sqrt{x/w}\\\\w=\\log(x/w)\\\\\\log x=w+\\log w\\end{gathered}",
+          "fallback": "The inverse is positive and satisfies the three displayed identities.",
+          "plain": "The inverse is positive and satisfies the three displayed identities.",
+          "relationship": "Divide the inverse equation by its positive solution and take the positive root or the logarithm.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Take a positive real input x and write w for its nonnegative Lambert value. All logarithms are natural. The adjustable parameter a is positive.",
+            "assumptions": "Positive argument.",
+            "parameters": "Any positive x.",
+            "guarantee": "The inverse is positive and satisfies the three displayed identities.",
+            "evaluation": "Identify the positive square root and logarithm, then bound the inverse on both sides for each choice of a."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Equation (A.2) is the quotient identity. The log sum is an equivalent form."
+          }
+        },
+        {
+          "label": "A pair of adjustable estimates",
+          "pages": "printed 292 / PDF 304",
+          "pdf_page": 304,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=304",
+          "math": "\\begin{gathered}w\\le(ae)^{-1/(1+a)}x^{a/(1+a)}\\\\\\log(aex)/(1+a)\\le w\\end{gathered}",
+          "fallback": "For each positive parameter the real power expression bounds the inverse from above and the log expression bounds it from below.",
+          "plain": "For each positive parameter the real power expression bounds the inverse from above and the log expression bounds it from below.",
+          "relationship": "Apply the tangent to log at the product aw and rearrange in two ways.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Take a positive real input x and write w for its nonnegative Lambert value. All logarithms are natural. The adjustable parameter a is positive.",
+            "assumptions": "Positive input and positive parameter.",
+            "parameters": "Any x and a satisfying these conditions.",
+            "guarantee": "For each positive parameter the real power expression bounds the inverse from above and the log expression bounds it from below.",
+            "evaluation": "Identify the positive square root and logarithm, then bound the inverse on both sides for each choice of a."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The first bound is (A.3). The second is the companion estimate in the same proof."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A point where both bounds are exact",
+        "intro": "Set x equal to e and take the unit parameter.",
+        "steps": [
+          {
+            "title": "Solve the inverse equation",
+            "detail": "A unit value solves the equation, hence uniqueness fixes the inverse.",
+            "math": "1\\cdot e^1=e",
+            "fallback": "Here w is one."
+          },
+          {
+            "title": "Evaluate the upper estimate",
+            "detail": "At a equal to one the power is one half.",
+            "math": "\\sqrt{x/e}=1",
+            "fallback": "The power bound is exact."
+          },
+          {
+            "title": "Evaluate the lower estimate",
+            "detail": "The logarithm also gives one.",
+            "math": "\\tfrac12\\log(ex)=1",
+            "fallback": "Both bounds coincide with the inverse."
+          }
+        ],
+        "takeaway": "The tangent touches the logarithm when the product aw equals one.",
+        "boundary": "The example uses a positive input. At zero the quotient x divided by w is undefined in ordinary real arithmetic."
+      },
+      "proof_bridge": {
+        "title": "One tangent gives two inequalities",
+        "summary": "Use the decomposition of log x and the tangent inequality at one, evaluated at aw.",
+        "steps": [
+          {
+            "title": "Apply the tangent",
+            "detail": "Write the log of the product as a sum.",
+            "math": "\\log a+\\log w\\le aw-1",
+            "fallback": "Both factors are positive."
+          },
+          {
+            "title": "Isolate the input",
+            "detail": "Replace log w by log x minus w.",
+            "math": "\\log(aex)\\le(1+a)w",
+            "fallback": "Division gives the lower bound."
+          },
+          {
+            "title": "Isolate the inverse",
+            "detail": "Instead replace w on the right by log x minus log w.",
+            "math": "\\begin{gathered}(1+a)\\log w\\\\\\le a\\log x-\\log(ae)\\end{gathered}",
+            "fallback": "Divide and exponentiate to get the power bound."
+          }
+        ],
+        "boundary": "The lower estimate is used in the proof of Theorem A.6. The global lower estimate on the later page uses a different argument."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Equation (A.1) and the square root identity for the nonnegative branch",
+          "pages": "printed p. 291 / PDF p. 303",
+          "pdf_page": 303,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=303"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The logarithmic lower estimate used in the proof of A.6",
+          "pages": "printed p. 292 / PDF p. 304",
+          "pdf_page": 304,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=304"
+        }
+      ]
+    },
+    {
+      "slug": "online-lambert-limit",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem A.4 in Appendix A.2.1",
+        "pages": "printed p. 291 / PDF p. 303",
+        "pdf_page": 303,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=303"
+      },
+      "notation": [
+        {
+          "term": "x",
+          "meaning": "Argument tending to positive infinity."
+        },
+        {
+          "term": "w",
+          "meaning": "Nonnegative Lambert inverse of x."
+        },
+        {
+          "term": "b",
+          "meaning": "Fixed real threshold for w."
+        }
+      ],
+      "algorithm": {
+        "title": "Find the smaller term",
+        "kind": "Lambert asymptotics",
+        "steps": [
+          {
+            "title": "Force a large inverse",
+            "detail": "For any nonnegative threshold b, a small inverse would keep the input bounded.",
+            "math": "w\\le b\\Rightarrow x\\le be^b",
+            "fallback": "Any negative threshold is already exceeded."
+          },
+          {
+            "title": "Split the logarithm",
+            "detail": "For sufficiently large x both factors in the defining product are positive.",
+            "math": "\\log x=w+\\log w",
+            "fallback": "The input enters through the inverse."
+          },
+          {
+            "title": "Compare the terms",
+            "detail": "The logarithm of w grows more slowly than w.",
+            "math": "\\frac{\\log w}{w}\\longrightarrow 0",
+            "fallback": "This comparison applies as w tends to infinity."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.lambert_unbounded",
+        "BanditRL.OnlineConvex.lambert_limit"
+      ],
+      "source_theorems": [
+        {
+          "label": "The inverse tends to infinity",
+          "pages": "printed 291 / PDF 303",
+          "pdf_page": 303,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=303",
+          "math": "W(x)\\to+\\infty",
+          "fallback": "As the nonnegative input grows without bound, so does its Lambert inverse.",
+          "plain": "As the nonnegative input grows without bound, so does its Lambert inverse.",
+          "relationship": "Use the defining equation to rule out inverse values below each fixed threshold.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let the nonnegative real argument x tend to positive infinity. Write w for the nonnegative Lambert inverse of x.",
+            "assumptions": "Input tending to positive infinity.",
+            "parameters": "Nonnegative real x.",
+            "guarantee": "As the nonnegative input grows without bound, so does its Lambert inverse.",
+            "evaluation": "Show that w tends to infinity and that its ratio to the natural logarithm of x tends to one."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The limit is taken on the entire nonnegative domain."
+          }
+        },
+        {
+          "label": "Theorem A.4 as a ratio limit",
+          "pages": "printed 291 / PDF 303",
+          "pdf_page": 303,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=303",
+          "math": "\\lim_{x\\to\\infty}\\frac{W(x)}{\\log x}=1",
+          "fallback": "The ratio of the Lambert inverse to the natural logarithm tends to one.",
+          "plain": "The ratio of the Lambert inverse to the natural logarithm tends to one.",
+          "relationship": "Divide the exact logarithmic decomposition by w and take reciprocals.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Let the nonnegative real argument x tend to positive infinity. Write w for the nonnegative Lambert inverse of x.",
+            "assumptions": "Input tending to positive infinity.",
+            "parameters": "Nonnegative real x.",
+            "guarantee": "The ratio of the Lambert inverse to the natural logarithm tends to one.",
+            "evaluation": "Show that w tends to infinity and that its ratio to the natural logarithm of x tends to one."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Only eventual positivity is needed. Values near log x equal to zero cannot alter this limit."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Follow an explicit sequence",
+        "intro": "Choose positive integers n tending to infinity and construct inputs with a known inverse.",
+        "steps": [
+          {
+            "title": "Build the input",
+            "detail": "Apply the forward map to n.",
+            "math": "x_n=ne^n",
+            "fallback": "Uniqueness gives inverse n."
+          },
+          {
+            "title": "Read the ratio",
+            "detail": "Take the logarithm of the product.",
+            "math": "\\frac{n}{\\log x_n}=\\frac{n}{n+\\log n}",
+            "fallback": "The denominator exceeds n for n greater than one."
+          },
+          {
+            "title": "Normalize",
+            "detail": "Divide both terms by n.",
+            "math": "\\frac1{1+(\\log n)/n}\\to1",
+            "fallback": "The logarithmic correction tends to zero relative to n."
+          }
+        ],
+        "takeaway": "The relative error vanishes even though the additive difference grows along this sequence.",
+        "boundary": "A sequence alone would leave other inputs unchecked. The threshold argument handles every sufficiently large real input."
+      },
+      "proof_bridge": {
+        "title": "Transfer the limit along the inverse",
+        "summary": "The threshold argument lets us apply the standard logarithm limit to a changing argument w.",
+        "steps": [
+          {
+            "title": "Pass each threshold",
+            "detail": "Once the input exceeds the forward value, the inverse exceeds the threshold.",
+            "math": "x>be^b\\Rightarrow w>b",
+            "fallback": "This proves divergence to positive infinity."
+          },
+          {
+            "title": "Divide by the inverse",
+            "detail": "Use the positive-input identity.",
+            "math": "\\frac{\\log x}{w}=1+\\frac{\\log w}{w}",
+            "fallback": "The right side tends to one."
+          },
+          {
+            "title": "Take the reciprocal",
+            "detail": "The limiting value is nonzero.",
+            "math": "\\frac{w}{\\log x}\\longrightarrow1",
+            "fallback": "Continuity of the reciprocal near one gives A.4."
+          }
+        ],
+        "boundary": "This proof supplies the omitted argument on the nonnegative branch. No pointwise equality with log x at finite inputs is asserted."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Definition of the inverse",
+          "pages": "printed p. 291 / PDF p. 303",
+          "pdf_page": 303,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=303"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Logarithmic form in equation (A.2)",
+          "pages": "printed p. 292 / PDF p. 304",
+          "pdf_page": 304,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=304"
+        }
+      ]
+    },
+    {
+      "slug": "online-lambert-family",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem A.5, credited to Hoorfar and Hassani (2008), Theorem 2.3",
+        "pages": "printed p. 291 / PDF p. 303",
+        "pdf_page": 303,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=303"
+      },
+      "notation": [
+        {
+          "term": "x",
+          "meaning": "Nonnegative input."
+        },
+        {
+          "term": "w",
+          "meaning": "Nonnegative inverse of the exponential product."
+        },
+        {
+          "term": "C",
+          "meaning": "Real shift larger than the reciprocal of e."
+        },
+        {
+          "term": "t",
+          "meaning": "Point at which to evaluate the exponential inequality."
+        }
+      ],
+      "algorithm": {
+        "title": "Choose the supporting line",
+        "kind": "Shifted Lambert bound",
+        "steps": [
+          {
+            "title": "Check the denominator",
+            "detail": "Apply the increasing logarithm to the lower bound on C.",
+            "math": "1+\\log C>0",
+            "fallback": "The quotient is positive even at zero input."
+          },
+          {
+            "title": "Pick the argument",
+            "detail": "Align the exponential with the two parameters.",
+            "math": "t=\\log C-w",
+            "fallback": "Multiplication by the exponential of w will recover C."
+          },
+          {
+            "title": "Use convexity",
+            "detail": "The tangent at zero lies below the exponential.",
+            "math": "1+t\\le e^t",
+            "fallback": "After rescaling the right side becomes the shift."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.lambert_family"
+      ],
+      "source_theorems": [
+        {
+          "label": "Theorem A.5 for every admissible shift",
+          "pages": "printed 291 / PDF 303",
+          "pdf_page": 303,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=303",
+          "math": "W(x)\\le\\log\\frac{x+C}{1+\\log C}",
+          "fallback": "For every nonnegative input and shift strictly larger than the reciprocal of e, the log of the displayed quotient bounds the inverse from above.",
+          "plain": "For every nonnegative input and shift strictly larger than the reciprocal of e, the log of the displayed quotient bounds the inverse from above.",
+          "relationship": "Apply the exponential tangent at zero with argument log C minus w.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Take nonnegative x, write w for its nonnegative Lambert inverse and choose a real shift C strictly greater than the reciprocal of e.",
+            "assumptions": "Nonnegative input and strict shift bound C greater than 1/e.",
+            "parameters": "Any real C satisfying the bound and nonnegative real x.",
+            "guarantee": "For every nonnegative input and shift strictly larger than the reciprocal of e, the log of the displayed quotient bounds the inverse from above.",
+            "evaluation": "Bound w by the logarithm of a positive quotient depending on x and C."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The positivity check precedes both division and the logarithm."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Recover the unit-shift estimate",
+        "intro": "The shift C equal to one is admissible for every nonnegative argument.",
+        "steps": [
+          {
+            "title": "Evaluate the denominator",
+            "detail": "The logarithm of one vanishes.",
+            "math": "1+\\log 1=1",
+            "fallback": "The denominator disappears."
+          },
+          {
+            "title": "Simplify the quotient",
+            "detail": "Substitute this shift into the bound.",
+            "math": "W(x)\\le\\log(x+1)",
+            "fallback": "This recovers the upper estimate in A.6."
+          },
+          {
+            "title": "Check zero input",
+            "detail": "The right side vanishes and the inverse is nonnegative.",
+            "math": "0\\le W(0)\\le0",
+            "fallback": "Both sides agree at zero."
+          }
+        ],
+        "takeaway": "One shift recovers a uniform upper bound without evaluating the inverse.",
+        "boundary": "At C equal to the reciprocal of e the denominator is zero. Lean also checks this boundary separately."
+      },
+      "proof_bridge": {
+        "title": "Move the shift into the numerator",
+        "summary": "Scale the supporting inequality by the positive exponential of w.",
+        "steps": [
+          {
+            "title": "Rescale",
+            "detail": "Substitute t and cancel the exponentials on the right.",
+            "math": "e^w(1+\\log C-w)\\le C",
+            "fallback": "This uses positivity of the shift."
+          },
+          {
+            "title": "Substitute the forward equation",
+            "detail": "Move the term w times its exponential to the right.",
+            "math": "e^w(1+\\log C)\\le C+x",
+            "fallback": "The denominator is positive."
+          },
+          {
+            "title": "Take the logarithm",
+            "detail": "Divide before applying the logarithm.",
+            "math": "w\\le\\log\\frac{x+C}{1+\\log C}",
+            "fallback": "The entire quotient is inside the logarithm."
+          }
+        ],
+        "boundary": "The theorem is credited in the book to Hoorfar and Hassani (2008), Theorem 2.3. The proof here uses a single tangent inequality."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Equation (A.1) and the inverse on the nonnegative branch",
+          "pages": "printed p. 291 / PDF p. 303",
+          "pdf_page": 303,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=303"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Theorem A.6 with the unit shift",
+          "pages": "printed p. 292 / PDF p. 304",
+          "pdf_page": 304,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=304"
+        }
+      ]
+    },
+    {
+      "slug": "online-lambert-bounds",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem A.6, credited to Orabona and Pál (2016), Lemma 17",
+        "pages": "printed p. 292 / PDF p. 304",
+        "pdf_page": 304,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=304"
+      },
+      "notation": [
+        {
+          "term": "w",
+          "meaning": "Nonnegative inverse at x."
+        },
+        {
+          "term": "L",
+          "meaning": "Natural logarithm of one plus x."
+        },
+        {
+          "term": "b",
+          "meaning": "Positive value e minus one."
+        },
+        {
+          "term": "k",
+          "meaning": "Common coefficient at this crossing."
+        }
+      ],
+      "algorithm": {
+        "title": "Reduce the lower estimate to an exponential comparison",
+        "kind": "Lambert lower and upper bounds",
+        "steps": [
+          {
+            "title": "Control the negative exponent",
+            "detail": "Invert the tangent estimate for the positive exponential.",
+            "math": "e^{-w}\\le\\frac1{1+w}",
+            "fallback": "The denominator is positive."
+          },
+          {
+            "title": "Compare with a quadratic",
+            "detail": "Clear the positive denominator and complete the square.",
+            "math": "\\begin{gathered}w+\\frac1{1+w}\\\\\\le1+\\frac w2+\\frac{w^2}8\\end{gathered}",
+            "fallback": "After multiplying by eight times one plus w the gap is w times the sum of w squared, minus three w, plus four."
+          },
+          {
+            "title": "Bound the quadratic",
+            "detail": "The second-order exponential lower bound holds for nonnegative arguments.",
+            "math": "1+\\frac w2+\\frac{w^2}8\\le e^{w/2}",
+            "fallback": "Consequently w plus the negative exponential is at most the exponential of w over two."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.exponential_bridge",
+        "BanditRL.OnlineConvex.lambert_two_thirds",
+        "BanditRL.OnlineConvex.lambert_sandwich",
+        "BanditRL.OnlineConvex.exact_crossing"
+      ],
+      "source_theorems": [
+        {
+          "label": "A quadratic comparison",
+          "pages": "printed 292 / PDF 304",
+          "pdf_page": 304,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=304",
+          "math": "w+e^{-w}\\le e^{w/2}",
+          "fallback": "For any nonnegative real w the sum on the left is bounded by the exponential of half w.",
+          "plain": "For any nonnegative real w the sum on the left is bounded by the exponential of half w.",
+          "relationship": "Insert the reciprocal upper bound for the negative exponential and compare with a quadratic.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take any nonnegative real input x and put w equal to its nonnegative Lambert inverse. For the separate calculation write e for the base of natural logarithms and b for e minus one.",
+            "assumptions": "Nonnegative real argument.",
+            "parameters": "Any real w at least zero.",
+            "guarantee": "For any nonnegative real w the sum on the left is bounded by the exponential of half w.",
+            "evaluation": "Prove the two printed inequalities at every nonnegative input and verify the two coefficient formulas at the specified crossing."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No inverse equation is needed here."
+          }
+        },
+        {
+          "label": "A stronger lower coefficient",
+          "pages": "printed 292 / PDF 304",
+          "pdf_page": 304,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=304",
+          "math": "\\tfrac23\\log(1+x)\\le W(x)",
+          "fallback": "Two thirds times the natural log of one plus x is a lower bound for the inverse.",
+          "plain": "Two thirds times the natural log of one plus x is a lower bound for the inverse.",
+          "relationship": "Multiply the exponential comparison by the exponential of w, substitute x and take logarithms.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take any nonnegative real input x and put w equal to its nonnegative Lambert inverse. For the separate calculation write e for the base of natural logarithms and b for e minus one.",
+            "assumptions": "Nonnegative input.",
+            "parameters": "Any nonnegative real x.",
+            "guarantee": "Two thirds times the natural log of one plus x is a lower bound for the inverse.",
+            "evaluation": "Prove the two printed inequalities at every nonnegative input and verify the two coefficient formulas at the specified crossing."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This strengthening is proved independently of the numerical argument on p. 292."
+          }
+        },
+        {
+          "label": "Both inequalities of Theorem A.6",
+          "pages": "printed 292 / PDF 304",
+          "pdf_page": 304,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=304",
+          "math": "\\frac{6321}{10000}L\\le W(x)\\le L",
+          "fallback": "The inverse lies between 0.6321 times the log of one plus x and the full log of one plus x.",
+          "plain": "The inverse lies between 0.6321 times the log of one plus x and the full log of one plus x.",
+          "relationship": "Weaken the stronger lower bound and apply the existing upper estimate.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Take any nonnegative real input x and put w equal to its nonnegative Lambert inverse. For the separate calculation write e for the base of natural logarithms and b for e minus one.",
+            "assumptions": "Nonnegative input.",
+            "parameters": "Any nonnegative real x.",
+            "guarantee": "The inverse lies between 0.6321 times the log of one plus x and the full log of one plus x.",
+            "evaluation": "Prove the two printed inequalities at every nonnegative input and verify the two coefficient formulas at the specified crossing."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The decimal is represented by the exact rational value and zero is included."
+          }
+        },
+        {
+          "label": "An exact crossing at e minus one",
+          "pages": "printed 292 / PDF 304",
+          "pdf_page": 304,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=304",
+          "math": "\\begin{gathered}b=e-1>0\\\\\\frac{eb}{(e+1)b+1}=\\frac b{(1+b)\\log(1+b)}\\\\=1-1/e>0.6321\\end{gathered}",
+          "fallback": "At b equal to e minus one both expressions are exactly one minus the reciprocal of e, strictly above the printed coefficient.",
+          "plain": "At b equal to e minus one both expressions are exactly one minus the reciprocal of e, strictly above the printed coefficient.",
+          "relationship": "Use log e equal to one and a certified numerical lower estimate for e.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take any nonnegative real input x and put w equal to its nonnegative Lambert inverse. For the separate calculation write e for the base of natural logarithms and b for e minus one.",
+            "assumptions": "The base e is the exponential of one.",
+            "parameters": "No free parameters.",
+            "guarantee": "At b equal to e minus one both expressions are exactly one minus the reciprocal of e, strictly above the printed coefficient.",
+            "evaluation": "Prove the two printed inequalities at every nonnegative input and verify the two coefficient formulas at the specified crossing."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This corrects the approximate value for b and makes no uniqueness claim."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Check the crossing in the printed argument",
+        "intro": "The book gives the approximation 1.71825… for b. The exact value e minus one begins 1.718281828… and makes the two coefficients agree.",
+        "steps": [
+          {
+            "title": "Evaluate the logarithm",
+            "detail": "Substitute the positive value b equal to e minus one.",
+            "math": "\\log(1+b)=1",
+            "fallback": "The logarithmic expression simplifies."
+          },
+          {
+            "title": "Evaluate the first coefficient",
+            "detail": "The denominator simplifies to the square of e.",
+            "math": "\\frac{eb}{(e+1)b+1}=1-\\frac1e",
+            "fallback": "Call this value k."
+          },
+          {
+            "title": "Evaluate the second coefficient",
+            "detail": "Use the unit logarithm in the denominator.",
+            "math": "\\begin{gathered}\\frac b{(1+b)\\log(1+b)}=k\\\\k>0.6321\\end{gathered}",
+            "fallback": "The strict comparison follows from a certified lower bound on e."
+          }
+        ],
+        "takeaway": "An exact substitution recovers the coefficient needed in the book without relying on rounded digits.",
+        "boundary": "The crossing belongs to the original proof. The stronger two-thirds estimate below uses an independent argument."
+      },
+      "proof_bridge": {
+        "title": "Return to the logarithm of one plus x",
+        "summary": "Multiply the exponential comparison by the positive exponential of w and use the inverse equation.",
+        "steps": [
+          {
+            "title": "Reconstruct the input",
+            "detail": "The exponential product gives x and the two opposite exponentials give one.",
+            "math": "x+1\\le e^{3w/2}",
+            "fallback": "This step includes zero."
+          },
+          {
+            "title": "Take the logarithm",
+            "detail": "Monotonicity gives a lower bound on w.",
+            "math": "\\tfrac23 L\\le w",
+            "fallback": "The coefficient exceeds the printed decimal."
+          },
+          {
+            "title": "Use the upper estimate",
+            "detail": "The logarithm L is nonnegative, so the smaller coefficient remains valid.",
+            "math": "0.6321 L\\le w\\le L",
+            "fallback": "The existing upper estimate completes the proof."
+          }
+        ],
+        "boundary": "The source attributes Theorem A.6 to Orabona and Pál (2016), Lemma 17. The stronger estimate and the exact verification of a crossing are separate results in this library."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Equation (A.1) and the family in Theorem A.5",
+          "pages": "printed p. 291 / PDF p. 303",
+          "pdf_page": 303,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=303"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The two expressions for the coefficient in the proof of A.6",
+          "pages": "printed p. 292 / PDF p. 304",
+          "pdf_page": 304,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=304"
+        }
+      ]
     }
   ]
 }

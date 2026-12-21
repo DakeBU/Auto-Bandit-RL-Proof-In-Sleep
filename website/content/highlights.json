@@ -31316,6 +31316,167 @@
         "BanditRLProof.RL.UniformLoss.count_subsets",
         "BanditRLProof.RL.UniformLoss.sparseRadius"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.lambert_identities",
+      "title": "Positive inverse identities",
+      "chapter": "online-lambert-identities",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "The inverse is positive and satisfies the three displayed identities.",
+      "math": "\\begin{gathered}w>0,\\quad e^{w/2}=\\sqrt{x/w}\\\\w=\\log(x/w)\\\\\\log x=w+\\log w\\end{gathered}",
+      "intuition": "Divide the inverse equation by its positive solution and take the positive root or the logarithm.",
+      "why": "Writing x as w times its exponential gives an additive identity for log x. A single tangent to the logarithm then gives a power upper bound and a logarithmic lower bound for w.",
+      "position": "Positive inverse identities",
+      "proof_idea": "Divide the inverse equation by its positive solution and take the positive root or the logarithm.",
+      "lean_notes": "Equation (A.2) is the quotient identity. The log sum is an equivalent form.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.lambertW_spec"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.lambert_powers",
+      "title": "A pair of adjustable estimates",
+      "chapter": "online-lambert-identities",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "For each positive parameter the real power expression bounds the inverse from above and the log expression bounds it from below.",
+      "math": "\\begin{gathered}w\\le(ae)^{-1/(1+a)}x^{a/(1+a)}\\\\\\log(aex)/(1+a)\\le w\\end{gathered}",
+      "intuition": "Apply the tangent to log at the product aw and rearrange in two ways.",
+      "why": "Writing x as w times its exponential gives an additive identity for log x. A single tangent to the logarithm then gives a power upper bound and a logarithmic lower bound for w.",
+      "position": "A pair of adjustable estimates",
+      "proof_idea": "Apply the tangent to log at the product aw and rearrange in two ways.",
+      "lean_notes": "The first bound is (A.3). The second is the companion estimate in the same proof.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.lambert_identities"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.lambert_unbounded",
+      "title": "The inverse tends to infinity",
+      "chapter": "online-lambert-limit",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "As the nonnegative input grows without bound, so does its Lambert inverse.",
+      "math": "W(x)\\to+\\infty",
+      "intuition": "Use the defining equation to rule out inverse values below each fixed threshold.",
+      "why": "The logarithm of x equals its Lambert value plus the logarithm of that value. At large inputs the second term is small relative to the first. This proves the equivalence stated without proof in Theorem A.4.",
+      "position": "The inverse tends to infinity",
+      "proof_idea": "Use the defining equation to rule out inverse values below each fixed threshold.",
+      "lean_notes": "The limit is taken on the entire nonnegative domain.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.lambertW_spec"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.lambert_limit",
+      "title": "Theorem A.4 as a ratio limit",
+      "chapter": "online-lambert-limit",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The ratio of the Lambert inverse to the natural logarithm tends to one.",
+      "math": "\\lim_{x\\to\\infty}\\frac{W(x)}{\\log x}=1",
+      "intuition": "Divide the exact logarithmic decomposition by w and take reciprocals.",
+      "why": "The logarithm of x equals its Lambert value plus the logarithm of that value. At large inputs the second term is small relative to the first. This proves the equivalence stated without proof in Theorem A.4.",
+      "position": "Theorem A.4 as a ratio limit",
+      "proof_idea": "Divide the exact logarithmic decomposition by w and take reciprocals.",
+      "lean_notes": "Only eventual positivity is needed. Values near log x equal to zero cannot alter this limit.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.lambert_unbounded",
+        "BanditRL.OnlineConvex.lambert_identities"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.lambert_family",
+      "title": "Theorem A.5 for every admissible shift",
+      "chapter": "online-lambert-family",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "For every nonnegative input and shift strictly larger than the reciprocal of e, the log of the displayed quotient bounds the inverse from above.",
+      "math": "W(x)\\le\\log\\frac{x+C}{1+\\log C}",
+      "intuition": "Apply the exponential tangent at zero with argument log C minus w.",
+      "why": "A shift C larger than the reciprocal of e gives an upper bound on the inverse for every nonnegative input. The denominator belongs inside the logarithm. At C equal to one the estimate becomes the familiar log of one plus x.",
+      "position": "Theorem A.5 for every admissible shift",
+      "proof_idea": "Apply the exponential tangent at zero with argument log C minus w.",
+      "lean_notes": "The positivity check precedes both division and the logarithm.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.lambertW_spec"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.exponential_bridge",
+      "title": "A quadratic comparison",
+      "chapter": "online-lambert-bounds",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "For any nonnegative real w the sum on the left is bounded by the exponential of half w.",
+      "math": "w+e^{-w}\\le e^{w/2}",
+      "intuition": "Insert the reciprocal upper bound for the negative exponential and compare with a quadratic.",
+      "why": "A quadratic bound for the exponential gives a lower coefficient of two thirds. The printed coefficient 0.6321 follows immediately. A separate exact calculation also locates a crossing of the two coefficients used in the book.",
+      "position": "A quadratic comparison",
+      "proof_idea": "Insert the reciprocal upper bound for the negative exponential and compare with a quadratic.",
+      "lean_notes": "No inverse equation is needed here.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.lambert_two_thirds",
+      "title": "A stronger lower coefficient",
+      "chapter": "online-lambert-bounds",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Two thirds times the natural log of one plus x is a lower bound for the inverse.",
+      "math": "\\tfrac23\\log(1+x)\\le W(x)",
+      "intuition": "Multiply the exponential comparison by the exponential of w, substitute x and take logarithms.",
+      "why": "A quadratic bound for the exponential gives a lower coefficient of two thirds. The printed coefficient 0.6321 follows immediately. A separate exact calculation also locates a crossing of the two coefficients used in the book.",
+      "position": "A stronger lower coefficient",
+      "proof_idea": "Multiply the exponential comparison by the exponential of w, substitute x and take logarithms.",
+      "lean_notes": "This strengthening is proved independently of the numerical argument on p. 292.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.lambertW_spec",
+        "BanditRL.OnlineConvex.exponential_bridge"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.lambert_sandwich",
+      "title": "Both inequalities of Theorem A.6",
+      "chapter": "online-lambert-bounds",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "The inverse lies between 0.6321 times the log of one plus x and the full log of one plus x.",
+      "math": "\\frac{6321}{10000}L\\le W(x)\\le L",
+      "intuition": "Weaken the stronger lower bound and apply the existing upper estimate.",
+      "why": "A quadratic bound for the exponential gives a lower coefficient of two thirds. The printed coefficient 0.6321 follows immediately. A separate exact calculation also locates a crossing of the two coefficients used in the book.",
+      "position": "Both inequalities of Theorem A.6",
+      "proof_idea": "Weaken the stronger lower bound and apply the existing upper estimate.",
+      "lean_notes": "The decimal is represented by the exact rational value and zero is included.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.lambert_two_thirds",
+        "BanditRL.OnlineConvex.lambertW_le_log"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.exact_crossing",
+      "title": "An exact crossing at e minus one",
+      "chapter": "online-lambert-bounds",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "At b equal to e minus one both expressions are exactly one minus the reciprocal of e, strictly above the printed coefficient.",
+      "math": "\\begin{gathered}b=e-1>0\\\\\\frac{eb}{(e+1)b+1}=\\frac b{(1+b)\\log(1+b)}\\\\=1-1/e>0.6321\\end{gathered}",
+      "intuition": "Use log e equal to one and a certified numerical lower estimate for e.",
+      "why": "A quadratic bound for the exponential gives a lower coefficient of two thirds. The printed coefficient 0.6321 follows immediately. A separate exact calculation also locates a crossing of the two coefficients used in the book.",
+      "position": "An exact crossing at e minus one",
+      "proof_idea": "Use log e equal to one and a certified numerical lower estimate for e.",
+      "lean_notes": "This corrects the approximate value for b and makes no uniqueness claim.",
+      "dependencies": []
     }
   ]
 }

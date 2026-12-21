@@ -420,3 +420,7 @@ import Tests.QOrder
 import Tests.UnionRate
 import Tests.SubsetCount
 import Tests.SparseUnion
+import Tests.OnlineLambertIdentities
+import Tests.OnlineLambertLimit
+import Tests.OnlineLambertFamily
+import Tests.OnlineLambertBounds
