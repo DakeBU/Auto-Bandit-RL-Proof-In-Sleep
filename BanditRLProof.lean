@@ -890,3 +890,4 @@ import BanditRLProof.RL.OfflineFork
 import BanditRLProof.RL.HistoryCoverage
 import BanditRLProof.RL.FittedControl
 import BanditRLProof.RL.FiniteLS
+import BanditRLProof.RL.FittedGuarantee

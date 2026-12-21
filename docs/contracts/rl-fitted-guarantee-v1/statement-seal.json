@@ -1,0 +1,71 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Lemma 4.5, uniform regression bound for fitted Q-iteration, printed p. 56 / PDF p. 68",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=68"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Countable states, finite nonempty actions, measurable singletons, a transition kernel and deterministic rewards in the unit interval. Discount strictly between zero and one.",
+    "A fixed finite nonempty class bounded between zero and the maximum discounted return. A positive sample size, a probability law on pairs and a failure allowance strictly between zero and one.",
+    "All updates reuse the same independent rows. Each row samples a pair, records the reward and draws one conditional successor. All empirical minimizing ties are permitted."
+  ],
+  "representation": [
+    "The probability space records inputs and successors. Deterministic rewards are added by the logging map. The fixed-continuation regression identity holds on that space.",
+    "Only bounded class members are used in the guarantee. The marginal identity for arbitrary functions also holds with the totalized integral convention and does not imply finite risk for unbounded inputs.",
+    "A common event for the finite set of continuations covers every fitted path. A positive iteration count enlarges the logarithm to the displayed one in Lemma 4.5."
+  ],
+  "signatures": {
+    "BanditRLProof.DiscountedRL.FittedGuarantee.residual_orthogonal": {
+      "header": "theorem residual_orthogonal (hγ : 0 < γ) (hlt : γ < 1)\n    (hr : ∀ x, r x ∈ Set.Icc 0 1) (hg : ∀ x, g x ∈ Set.Icc 0 ((1-γ)⁻¹))\n    (h : S × A → ℝ) (hb : ∃ K, ∀ x, |h x| ≤ K) :\n    (∫ z, h z.1 * (label γ g (r z.1) z.2 - backup P r γ g z.1) ∂(ν ⊗ₘ P)) = 0",
+      "sha256": "d2f15dc9c1dedb51f5f701ac198d36bf4ebb6a467b4e069a7f22c8c25017dfe5"
+    },
+    "BanditRLProof.DiscountedRL.FittedGuarantee.regression_row": {
+      "header": "theorem regression_row :\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Countable S] [Fintype A] [Nonempty A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (r : S × A → ℝ) (γ : ℝ)\n    (ν : Measure (S × A)) [IsProbabilityMeasure ν] (g : S × A → ℝ),\n    0 < γ → γ < 1 → (∀ x, r x ∈ Set.Icc 0 1) →\n    (∀ x, g x ∈ Set.Icc 0 ((1-γ)⁻¹)) →\n    FiniteLS.regression (ν ⊗ₘ P) Prod.fst (fun z => label γ g (r z.1) z.2)\n      (backup P r γ g) ((1-γ)⁻¹) ∧\n    ∀ f : S × A → ℝ, FiniteLS.risk (ν ⊗ₘ P) Prod.fst (backup P r γ g) f =\n      error P r γ ν g f",
+      "sha256": "7c6af3cb5c2bdf6fe8d874d159d74aebee7d8bca5594deab86ed71f0ca7a5bd3"
+    },
+    "BanditRLProof.DiscountedRL.FittedGuarantee.common_event": {
+      "header": "theorem common_event {Ω ι : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (F : Finset ι) (hne : F.Nonempty) (δ : ℝ) (E : ι → Set Ω)\n    (h : ∀ g ∈ F, MeasurableSet (E g) ∧ 1-δ/(F.card : ℝ) ≤ μ.real (E g)) :\n    ∃ G : Set Ω, MeasurableSet G ∧ 1-δ ≤ μ.real G ∧ ∀ D ∈ G, ∀ g ∈ F, D ∈ E g",
+      "sha256": "84979b4d62b151568f8a2ac9dc349dc24d4f7da4750331b56038ac38af507fcd"
+    },
+    "BanditRLProof.DiscountedRL.FittedGuarantee.allocate": {
+      "header": "theorem allocate {N : ℕ} {δ : ℝ} (hn : 0 < N) (hp : 0 < δ) (hlt : δ < 1) :\n    0 < δ/(N:ℝ) ∧ δ/(N:ℝ) < 1 ∧\n      Real.log (2 * (N:ℝ) / (δ/(N:ℝ))) = Real.log (2 * (N:ℝ)^2 / δ)",
+      "sha256": "b2acc6dfe2db77eab30309ed42020721662aa994806b265f695b011fcadb1040"
+    },
+    "BanditRLProof.DiscountedRL.FittedGuarantee.score_eq": {
+      "header": "theorem score_eq {S A : Type*} (r : S × A → ℝ) (γ : ℝ) (g f : S × A → ℝ)\n    {n : ℕ} (D : Fin n → (S × A) × S) :\n    FiniteLS.sumLoss Prod.fst (fun z => label γ g (r z.1) z.2) D f =\n      empirical γ (logged r D) g f",
+      "sha256": "c37c75fa146363bd7aac571577429983c132ac44f405118adba0a9f4c2923eb7"
+    },
+    "BanditRLProof.DiscountedRL.FittedGuarantee.passes_measurable": {
+      "header": "theorem passes_measurable (γ : ℝ) (F : Finset (S × A → ℝ)) (g : S × A → ℝ)\n    (n : ℕ) (b : ℝ) : MeasurableSet (passes P r ν γ F g n b)",
+      "sha256": "8e4a2109afcbf669c0842b2ee753481c917e72dbc8dbe222d1e728973ccaf31e"
+    },
+    "BanditRLProof.DiscountedRL.FittedGuarantee.fixed_bound": {
+      "header": "theorem fixed_bound {n : ℕ} {δ : ℝ} (hγ : 0 < γ) (hlt : γ < 1)\n    (hr : ∀ x, r x ∈ Set.Icc 0 1) (hne : F.Nonempty)\n    (hf : ∀ f ∈ F, ∀ x, f x ∈ Set.Icc 0 ((1-γ)⁻¹)) (hg : g ∈ F)\n    (hn : 0 < n) (hp : 0 < δ) (hd : δ < 1) :\n    1-δ ≤ (dataset P ν n).real (passes P r ν γ F g n\n      (20 * ((1-γ)⁻¹)^2 * Real.log (2 * (F.card : ℝ) / δ) / n +\n        3 * inherent P r γ ν F))",
+      "sha256": "9723551c05d339162f96b60fd96584eeaee3c4df31dde753c47c76e3b69ac5a4"
+    },
+    "BanditRLProof.DiscountedRL.FittedGuarantee.uniform_bound": {
+      "header": "theorem uniform_bound :\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Countable S] [Fintype A] [Nonempty A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (r : S × A → ℝ) (γ : ℝ)\n    (ν : Measure (S × A)) [IsProbabilityMeasure ν] (F : Finset (S × A → ℝ))\n    (n : ℕ) (δ : ℝ), 0 < γ → γ < 1 → (∀ x, r x ∈ Set.Icc 0 1) → F.Nonempty →\n    (∀ f ∈ F, ∀ x, f x ∈ Set.Icc 0 ((1-γ)⁻¹)) → 0 < n → 0 < δ → δ < 1 →\n    ∃ G : Set (Fin n → (S × A) × S), MeasurableSet G ∧ 1-δ ≤ (dataset P ν n).real G ∧\n      ∀ D ∈ G, ∀ g ∈ F, ∀ f ∈ F,\n      (∀ u ∈ F, empirical γ (logged r D) g f ≤ empirical γ (logged r D) g u) →\n      error P r γ ν g f ≤\n        20 * ((1-γ)⁻¹)^2 * Real.log (2 * (F.card : ℝ)^2 / δ) / n +\n          3 * inherent P r γ ν F",
+      "sha256": "dc46c23d2929f81cf7ef11c74dbcff75e6ca2b86763a44d4734adb8b87173a5d"
+    },
+    "BanditRLProof.DiscountedRL.FittedGuarantee.horizon_log": {
+      "header": "theorem horizon_log {N K : ℕ} {δ : ℝ} (hn : 0 < N) (hk : 0 < K) (hp : 0 < δ) :\n    Real.log (2 * (N:ℝ)^2 / δ) ≤ Real.log (2 * (N:ℝ)^2 * K / δ)",
+      "sha256": "cc98357e027f4327a25c24647585b2eb2053d6ecd9d3b31ec7ccd0a53d0885b9"
+    },
+    "BanditRLProof.DiscountedRL.FittedGuarantee.fitted_bound": {
+      "header": "theorem fitted_bound :\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Countable S] [Fintype A] [Nonempty A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (r : S × A → ℝ) (γ : ℝ)\n    (ν : Measure (S × A)) [IsProbabilityMeasure ν] (F : Finset (S × A → ℝ))\n    (n : ℕ) (δ : ℝ), 0 < γ → γ < 1 → (∀ x, r x ∈ Set.Icc 0 1) → F.Nonempty →\n    (∀ f ∈ F, ∀ x, f x ∈ Set.Icc 0 ((1-γ)⁻¹)) → 0 < n → 0 < δ → δ < 1 →\n    ∃ G : Set (Fin n → (S × A) × S), MeasurableSet G ∧ 1-δ ≤ (dataset P ν n).real G ∧\n      ∀ D ∈ G, ∀ q, fits γ F (logged r D) q → ∀ K : ℕ, 0 < K → ∀ t < K,\n      error P r γ ν (q t) (q (t+1)) ≤\n        20 * ((1-γ)⁻¹)^2 * Real.log (2 * (F.card : ℝ)^2 * K / δ) / n +\n          3 * inherent P r γ ν F",
+      "sha256": "040a735bdac23d6faf20379dd27bf665ea160f7ea39ee67043d20e10930d73b3"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/FittedGuarantee.lean": "1895c3de715d6d2e69d28ddeaf24bcae6c8edfbbf52755af0dbffaafe97ee431"
+  },
+  "blind_packet_sha256": "d8511e2a393c6387edc397cc34d8049842cd0582582b45ebbc6e5fe17d8d7ef9",
+  "packet_digests": [
+    "d8511e2a393c6387edc397cc34d8049842cd0582582b45ebbc6e5fe17d8d7ef9"
+  ],
+  "reviewed_statement": "section\nvariable {S A : Type*} {n : ℕ}\n\ndef logged (r : S × A → ℝ) (D : Fin n → (S × A) × S) : Batch S A n :=\n  ⟨fun i => (D i).1,fun i => r (D i).1,fun i => (D i).2⟩\n\nvariable [MeasurableSpace S] [MeasurableSpace A] (P : Kernel (S × A) S)\n    [IsMarkovKernel P] (ν : Measure (S × A)) [IsProbabilityMeasure ν]\n\ndef dataset (n : ℕ) : Measure (Fin n → (S × A) × S) :=\n  FiniteLS.samples (ν ⊗ₘ P) n\n\nend\n\ndef regressionTarget : Prop :=\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Countable S] [Fintype A] [Nonempty A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (r : S × A → ℝ) (γ : ℝ)\n    (ν : Measure (S × A)) [IsProbabilityMeasure ν] (g : S × A → ℝ),\n    0 < γ → γ < 1 → (∀ x, r x ∈ Set.Icc 0 1) →\n    (∀ x, g x ∈ Set.Icc 0 ((1-γ)⁻¹)) →\n    FiniteLS.regression (ν ⊗ₘ P) Prod.fst (fun z => label γ g (r z.1) z.2)\n      (backup P r γ g) ((1-γ)⁻¹) ∧\n    ∀ f : S × A → ℝ, FiniteLS.risk (ν ⊗ₘ P) Prod.fst (backup P r γ g) f =\n      error P r γ ν g f\n\ndef classTarget : Prop :=\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Countable S] [Fintype A] [Nonempty A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (r : S × A → ℝ) (γ : ℝ)\n    (ν : Measure (S × A)) [IsProbabilityMeasure ν] (F : Finset (S × A → ℝ))\n    (n : ℕ) (δ : ℝ), 0 < γ → γ < 1 → (∀ x, r x ∈ Set.Icc 0 1) → F.Nonempty →\n    (∀ f ∈ F, ∀ x, f x ∈ Set.Icc 0 ((1-γ)⁻¹)) → 0 < n → 0 < δ → δ < 1 →\n    ∃ G : Set (Fin n → (S × A) × S), MeasurableSet G ∧ 1-δ ≤ (dataset P ν n).real G ∧\n      ∀ D ∈ G, ∀ g ∈ F, ∀ f ∈ F,\n      (∀ u ∈ F, empirical γ (logged r D) g f ≤ empirical γ (logged r D) g u) →\n      error P r γ ν g f ≤\n        20 * ((1-γ)⁻¹)^2 * Real.log (2 * (F.card : ℝ)^2 / δ) / n +\n          3 * inherent P r γ ν F\n\ndef sequenceTarget : Prop :=\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Countable S] [Fintype A] [Nonempty A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (r : S × A → ℝ) (γ : ℝ)\n    (ν : Measure (S × A)) [IsProbabilityMeasure ν] (F : Finset (S × A → ℝ))\n    (n : ℕ) (δ : ℝ), 0 < γ → γ < 1 → (∀ x, r x ∈ Set.Icc 0 1) → F.Nonempty →\n    (∀ f ∈ F, ∀ x, f x ∈ Set.Icc 0 ((1-γ)⁻¹)) → 0 < n → 0 < δ → δ < 1 →\n    ∃ G : Set (Fin n → (S × A) × S), MeasurableSet G ∧ 1-δ ≤ (dataset P ν n).real G ∧\n      ∀ D ∈ G, ∀ q, fits γ F (logged r D) q → ∀ K : ℕ, 0 < K → ∀ t < K,\n      error P r γ ν (q t) (q (t+1)) ≤\n        20 * ((1-γ)⁻¹)^2 * Real.log (2 * (F.card : ℝ)^2 * K / δ) / n +\n          3 * inherent P r γ ν F",
+  "correspondence": "Lemma 4.5 for a shared batch. The error is a mean square under the population logging law. The same event covers every minimizing tie, initialization and positive horizon. Policy performance remains a separate target."
+}

@@ -28933,6 +28933,285 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=68"
         }
       ]
+    },
+    {
+      "slug": "rl-fitted-guarantee",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Lemma 4.5, uniform regression bound for fitted Q-iteration",
+        "pages": "printed p. 56 / PDF p. 68",
+        "pdf_page": 68,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=68"
+      },
+      "notation": [
+        {
+          "term": "M",
+          "meaning": "Number of functions in the fixed class."
+        },
+        {
+          "term": "B",
+          "meaning": "Maximum discounted return, one over one minus the discount."
+        },
+        {
+          "term": "I",
+          "meaning": "Inherent Bellman error under the logging distribution."
+        },
+        {
+          "term": "E(g,f)",
+          "meaning": "Mean squared difference between f and the backup of g."
+        }
+      ],
+      "algorithm": {
+        "title": "Use a shared batch",
+        "kind": "Uniform fitted errors",
+        "steps": [
+          {
+            "title": "Draw the rows",
+            "detail": "Every observation starts with a sampled pair and has a conditional successor.",
+            "math": "(x_i,s_i^\\prime)\\sim\\nu\\otimes P",
+            "fallback": "The reward is determined by the observed pair."
+          },
+          {
+            "title": "Fix one continuation",
+            "detail": "Temporarily hold the input table fixed and form the regression response for each row.",
+            "math": "Y_g=r(x)+\\gamma\\max_a g(s^\\prime,a)",
+            "fallback": "Its conditional mean is the true backup."
+          },
+          {
+            "title": "Cover every update",
+            "detail": "Test all minimizing outputs for that input and repeat for each distinct input function.",
+            "math": "\\delta_g=\\delta/M",
+            "fallback": "The tests share their data and may be dependent."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.DiscountedRL.FittedGuarantee.regression_row",
+        "BanditRLProof.DiscountedRL.FittedGuarantee.common_event",
+        "BanditRLProof.DiscountedRL.FittedGuarantee.allocate",
+        "BanditRLProof.DiscountedRL.FittedGuarantee.fixed_bound",
+        "BanditRLProof.DiscountedRL.FittedGuarantee.uniform_bound",
+        "BanditRLProof.DiscountedRL.FittedGuarantee.fitted_bound"
+      ],
+      "source_theorems": [
+        {
+          "label": "Match the regression risk",
+          "pages": "printed 56 / PDF 68",
+          "pdf_page": 68,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=68",
+          "math": "R_g(f)=E(g,f)",
+          "fallback": "The transition example meets the regression assumptions and its risk uses the logging distribution.",
+          "plain": "The transition example meets the regression assumptions and its risk uses the logging distribution.",
+          "relationship": "Combine orthogonality with the first marginal of the joint law.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Sample each state-action pair from the logging distribution and draw its successor from the transition kernel. The reward is determined by the pair. Use one independent sample of n such rows throughout, with countable states, finite nonempty actions and a fixed finite nonempty class of bounded functions.",
+            "assumptions": "Deterministic unit-range rewards.",
+            "parameters": "Discount strictly between zero and one.",
+            "guarantee": "The transition example meets the regression assumptions and its risk uses the logging distribution.",
+            "evaluation": "Population squared Bellman residual under the logging distribution."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The class bounds ensure the squared errors used later are integrable."
+          }
+        },
+        {
+          "label": "Intersect the tests",
+          "pages": "printed 56 / PDF 68",
+          "pdf_page": 68,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=68",
+          "math": "P(\\bigcap_g G_g)\\ge1-\\delta",
+          "fallback": "Each input gets the same share of the failure allowance and the intersection works for all of them.",
+          "plain": "Each input gets the same share of the failure allowance and the intersection works for all of them.",
+          "relationship": "Apply a finite union bound to the complements.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Sample each state-action pair from the logging distribution and draw its successor from the transition kernel. The reward is determined by the pair. Use one independent sample of n such rows throughout, with countable states, finite nonempty actions and a fixed finite nonempty class of bounded functions.",
+            "assumptions": "Measurable individual events.",
+            "parameters": "Nonempty finite family.",
+            "guarantee": "Each input gets the same share of the failure allowance and the intersection works for all of them.",
+            "evaluation": "Population squared Bellman residual under the logging distribution."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "No independence between tests is assumed."
+          }
+        },
+        {
+          "label": "Compute the logarithm",
+          "pages": "printed 56 / PDF 68",
+          "pdf_page": 68,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=68",
+          "math": "2M/(\\delta/M)=2M^2/\\delta",
+          "fallback": "Splitting by class size keeps the individual allowance in the unit interval and gives the squared class size in the logarithm.",
+          "plain": "Splitting by class size keeps the individual allowance in the unit interval and gives the squared class size in the logarithm.",
+          "relationship": "Simplify the denominator of the regression bound.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Sample each state-action pair from the logging distribution and draw its successor from the transition kernel. The reward is determined by the pair. Use one independent sample of n such rows throughout, with countable states, finite nonempty actions and a fixed finite nonempty class of bounded functions.",
+            "assumptions": "Positive class size.",
+            "parameters": "Failure allowance strictly between zero and one.",
+            "guarantee": "Splitting by class size keeps the individual allowance in the unit interval and gives the squared class size in the logarithm.",
+            "evaluation": "Population squared Bellman residual under the logging distribution."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "M counts input functions."
+          }
+        },
+        {
+          "label": "Apply the regression theorem",
+          "pages": "printed 56 / PDF 68",
+          "pdf_page": 68,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=68",
+          "math": "L_g=\\log(2M/\\delta_g)",
+          "fallback": "For one fixed continuation all minimizers satisfy the regression bound with approximation term three times I.",
+          "plain": "For one fixed continuation all minimizers satisfy the regression bound with approximation term three times I.",
+          "relationship": "Use Lemma A.11 and enlarge the best approximation error to the worst over all continuations.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Sample each state-action pair from the logging distribution and draw its successor from the transition kernel. The reward is determined by the pair. Use one independent sample of n such rows throughout, with countable states, finite nonempty actions and a fixed finite nonempty class of bounded functions.",
+            "assumptions": "Bounded finite nonempty class.",
+            "parameters": "Positive sample size.",
+            "guarantee": "For one fixed continuation all minimizers satisfy the regression bound with approximation term three times I.",
+            "evaluation": "Population squared Bellman residual under the logging distribution."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The input is fixed during this step."
+          }
+        },
+        {
+          "label": "Remove the round count",
+          "pages": "printed 56 / PDF 68",
+          "pdf_page": 68,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=68",
+          "math": "E(g,f)\\le20B^2L/n+3I",
+          "fallback": "On one event all inputs and all their minimizing outputs satisfy the bound with L equal to log of twice the squared class size divided by delta.",
+          "plain": "On one event all inputs and all their minimizing outputs satisfy the bound with L equal to log of twice the squared class size divided by delta.",
+          "relationship": "Use the common event and allocate failure probability by function.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Sample each state-action pair from the logging distribution and draw its successor from the transition kernel. The reward is determined by the pair. Use one independent sample of n such rows throughout, with countable states, finite nonempty actions and a fixed finite nonempty class of bounded functions.",
+            "assumptions": "A fixed finite class and independent rows.",
+            "parameters": "All input and minimizing output pairs.",
+            "guarantee": "On one event all inputs and all their minimizing outputs satisfy the bound with L equal to log of twice the squared class size divided by delta.",
+            "evaluation": "Population squared Bellman residual under the logging distribution."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "This sharper bound requires the same log and class throughout."
+          }
+        },
+        {
+          "label": "Control the entire path",
+          "pages": "printed 56 / PDF 68",
+          "pdf_page": 68,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=68",
+          "math": "E_t\\le20B^2L_K/n+3I",
+          "fallback": "With probability at least one minus delta, every fitted path satisfies Lemma 4.5 for every positive horizon.",
+          "plain": "With probability at least one minus delta, every fitted path satisfies Lemma 4.5 for every positive horizon.",
+          "relationship": "Apply uniform control to each fitted step and use the enlarged logarithm.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Sample each state-action pair from the logging distribution and draw its successor from the transition kernel. The reward is determined by the pair. Use one independent sample of n such rows throughout, with countable states, finite nonempty actions and a fixed finite nonempty class of bounded functions.",
+            "assumptions": "A fixed class and one shared batch.",
+            "parameters": "Every step before K and every initial class member.",
+            "guarantee": "With probability at least one minus delta, every fitted path satisfies Lemma 4.5 for every positive horizon.",
+            "evaluation": "Population squared Bellman residual under the logging distribution."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Here L subscript K is log of twice the squared class size times K divided by delta."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two possible continuations, a thousand rounds",
+        "intro": "Suppose there are two candidate functions and the failure allowance is a quarter. Run a thousand updates with the same rows.",
+        "steps": [
+          {
+            "title": "Split the allowance",
+            "detail": "Each input function receives half of the total allowance.",
+            "math": "\\delta_g=1/8",
+            "fallback": "The regression lemma checks both possible outputs at once."
+          },
+          {
+            "title": "Count tests by function",
+            "detail": "The regression logarithm uses the two signs, two outputs and the per-input allowance.",
+            "math": "\\log(2M/\\delta_g)=\\log 32",
+            "fallback": "One event already controls all the updates."
+          },
+          {
+            "title": "Compare the printed estimate",
+            "detail": "Adding a separate charge for a thousand rounds gives a larger logarithm.",
+            "math": "\\log(32\\cdot1000)=\\log 32000",
+            "fallback": "The approximation term is unchanged."
+          }
+        ],
+        "takeaway": "For a fixed class and log, revisiting a continuation does not require another confidence test.",
+        "boundary": "Changing the sampled batch or learning the class from those rows would require a new probability argument."
+      },
+      "proof_bridge": {
+        "title": "From regression to every fitted path",
+        "summary": "Lemma A.11 gives a measurable event for each input function. It covers all empirical minimizers, so selection may depend on the observed rows.",
+        "steps": [
+          {
+            "title": "Match the risks",
+            "detail": "Integrate over the input marginal and bound the best candidate error by the inherent error.",
+            "math": "\\min_f E(g,f)\\le I",
+            "fallback": "The regression and fitted objectives coincide on the logged rows."
+          },
+          {
+            "title": "Take a common event",
+            "detail": "The total failure probability is at most the sum over the input functions.",
+            "math": "L=\\log(2M^2/\\delta)",
+            "fallback": "Only independence between observations is needed."
+          },
+          {
+            "title": "Read the next fitted step",
+            "detail": "Choose the current table as the input and the next fitted table as the minimizing output.",
+            "math": "E(q_t,q_{t+1})\\le20B^2L/n+3I",
+            "fallback": "Increasing the logarithm by log K gives the printed estimate."
+          }
+        ],
+        "boundary": "This result concerns prediction error on the logging law. Coverage is not required for this regression step."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Sampling model and approximation error",
+          "pages": "printed p. 54 / PDF p. 66",
+          "pdf_page": 66,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=66"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Fitted update",
+          "pages": "printed p. 55 / PDF p. 67",
+          "pdf_page": 67,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=67"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Finite-class regression",
+          "pages": "printed p. 191 / PDF p. 203",
+          "pdf_page": 203,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=203"
+        }
+      ]
     }
   ]
 }

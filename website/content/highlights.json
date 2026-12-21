@@ -19556,6 +19556,193 @@
       "dependencies": [
         "BanditRLProof.FiniteLS.risk"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.FittedGuarantee.residual_orthogonal",
+      "title": "Check the conditional mean",
+      "chapter": "rl-fitted-guarantee",
+      "featured": false,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Every bounded input test has zero average product with the residual.",
+      "math": "\\mathbb E[h(x)(Y_g-Tg)]=0",
+      "intuition": "Integrate the conditional successor first. The mean label equals the backup at that input.",
+      "why": "Apply finite-class regression to each possible input of the Bellman update. Once the event covers every input and every minimizing tie, it controls every round on the same log.",
+      "position": "Check the conditional mean",
+      "proof_idea": "Integrate the conditional successor first. The mean label equals the backup at that input.",
+      "lean_notes": "The test is measurable on the countable input space.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.FittedControl.label_mean"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.FittedGuarantee.regression_row",
+      "title": "Match the regression risk",
+      "chapter": "rl-fitted-guarantee",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The transition example meets the regression assumptions and its risk uses the logging distribution.",
+      "math": "R_g(f)=E(g,f)",
+      "intuition": "Combine orthogonality with the first marginal of the joint law.",
+      "why": "Apply finite-class regression to each possible input of the Bellman update. Once the event covers every input and every minimizing tie, it controls every round on the same log.",
+      "position": "Match the regression risk",
+      "proof_idea": "Combine orthogonality with the first marginal of the joint law.",
+      "lean_notes": "The class bounds ensure the squared errors used later are integrable.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.FittedGuarantee.residual_orthogonal",
+        "BanditRLProof.FiniteLS.marginal_risk",
+        "BanditRLProof.DiscountedRL.FittedControl.label_mean"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.FittedGuarantee.common_event",
+      "title": "Intersect the tests",
+      "chapter": "rl-fitted-guarantee",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Each input gets the same share of the failure allowance and the intersection works for all of them.",
+      "math": "P(\\bigcap_g G_g)\\ge1-\\delta",
+      "intuition": "Apply a finite union bound to the complements.",
+      "why": "Apply finite-class regression to each possible input of the Bellman update. Once the event covers every input and every minimizing tie, it controls every round on the same log.",
+      "position": "Intersect the tests",
+      "proof_idea": "Apply a finite union bound to the complements.",
+      "lean_notes": "No independence between tests is assumed.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.FittedGuarantee.allocate",
+      "title": "Compute the logarithm",
+      "chapter": "rl-fitted-guarantee",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "Splitting by class size keeps the individual allowance in the unit interval and gives the squared class size in the logarithm.",
+      "math": "2M/(\\delta/M)=2M^2/\\delta",
+      "intuition": "Simplify the denominator of the regression bound.",
+      "why": "Apply finite-class regression to each possible input of the Bellman update. Once the event covers every input and every minimizing tie, it controls every round on the same log.",
+      "position": "Compute the logarithm",
+      "proof_idea": "Simplify the denominator of the regression bound.",
+      "lean_notes": "M counts input functions.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.FittedGuarantee.score_eq",
+      "title": "Identify identical scores",
+      "chapter": "rl-fitted-guarantee",
+      "featured": false,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "The generic regression loss is exactly the fitted objective on the reconstructed batch.",
+      "math": "S_g(f)=L_g(f)",
+      "intuition": "Read the reward and successor of every sampled pair.",
+      "why": "Apply finite-class regression to each possible input of the Bellman update. Once the event covers every input and every minimizing tie, it controls every round on the same log.",
+      "position": "Identify identical scores",
+      "proof_idea": "Read the reward and successor of every sampled pair.",
+      "lean_notes": "Both objectives sum the same squared residuals.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.FittedGuarantee.logged",
+        "BanditRLProof.FiniteLS.sumLoss",
+        "BanditRLProof.DiscountedRL.FittedControl.empirical"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.FittedGuarantee.passes_measurable",
+      "title": "Include every tie",
+      "chapter": "rl-fitted-guarantee",
+      "featured": false,
+      "teaching_order": 6,
+      "source_match": "consumer",
+      "plain": "The event checking all minimizing outputs against a bound is measurable.",
+      "math": "G_g\\text{ is measurable}",
+      "intuition": "Use the finite-class success event with the fitted population error as the tested property.",
+      "why": "Apply finite-class regression to each possible input of the Bellman update. Once the event covers every input and every minimizing tie, it controls every round on the same log.",
+      "position": "Include every tie",
+      "proof_idea": "Use the finite-class success event with the fitted population error as the tested property.",
+      "lean_notes": "No random selector has to be chosen.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.FittedGuarantee.passes",
+        "BanditRLProof.FiniteLS.success_measurable"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.FittedGuarantee.fixed_bound",
+      "title": "Apply the regression theorem",
+      "chapter": "rl-fitted-guarantee",
+      "featured": true,
+      "teaching_order": 7,
+      "source_match": "consumer",
+      "plain": "For one fixed continuation all minimizers satisfy the regression bound with approximation term three times I.",
+      "math": "L_g=\\log(2M/\\delta_g)",
+      "intuition": "Use Lemma A.11 and enlarge the best approximation error to the worst over all continuations.",
+      "why": "Apply finite-class regression to each possible input of the Bellman update. Once the event covers every input and every minimizing tie, it controls every round on the same log.",
+      "position": "Apply the regression theorem",
+      "proof_idea": "Use Lemma A.11 and enlarge the best approximation error to the worst over all continuations.",
+      "lean_notes": "The input is fixed during this step.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.FittedGuarantee.regression_row",
+        "BanditRLProof.DiscountedRL.FittedGuarantee.passes",
+        "BanditRLProof.FiniteLS.erm_bound",
+        "BanditRLProof.DiscountedRL.FittedControl.inherent_bound"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.FittedGuarantee.uniform_bound",
+      "title": "Remove the round count",
+      "chapter": "rl-fitted-guarantee",
+      "featured": true,
+      "teaching_order": 8,
+      "source_match": "consumer",
+      "plain": "On one event all inputs and all their minimizing outputs satisfy the bound with L equal to log of twice the squared class size divided by delta.",
+      "math": "E(g,f)\\le20B^2L/n+3I",
+      "intuition": "Use the common event and allocate failure probability by function.",
+      "why": "Apply finite-class regression to each possible input of the Bellman update. Once the event covers every input and every minimizing tie, it controls every round on the same log.",
+      "position": "Remove the round count",
+      "proof_idea": "Use the common event and allocate failure probability by function.",
+      "lean_notes": "This sharper bound requires the same log and class throughout.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.FittedGuarantee.fixed_bound",
+        "BanditRLProof.DiscountedRL.FittedGuarantee.common_event",
+        "BanditRLProof.DiscountedRL.FittedGuarantee.allocate",
+        "BanditRLProof.DiscountedRL.FittedGuarantee.passes_measurable"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.FittedGuarantee.horizon_log",
+      "title": "Allow a larger logarithm",
+      "chapter": "rl-fitted-guarantee",
+      "featured": false,
+      "teaching_order": 9,
+      "source_match": "consumer",
+      "plain": "Multiplying the logarithm argument by a positive integer keeps or increases the bound.",
+      "math": "L\\le L+\\log K",
+      "intuition": "Apply monotonicity of the logarithm.",
+      "why": "Apply finite-class regression to each possible input of the Bellman update. Once the event covers every input and every minimizing tie, it controls every round on the same log.",
+      "position": "Allow a larger logarithm",
+      "proof_idea": "Apply monotonicity of the logarithm.",
+      "lean_notes": "The two bounds agree at one iteration.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.FittedGuarantee.fitted_bound",
+      "title": "Control the entire path",
+      "chapter": "rl-fitted-guarantee",
+      "featured": true,
+      "teaching_order": 10,
+      "source_match": "closest-source",
+      "plain": "With probability at least one minus delta, every fitted path satisfies Lemma 4.5 for every positive horizon.",
+      "math": "E_t\\le20B^2L_K/n+3I",
+      "intuition": "Apply uniform control to each fitted step and use the enlarged logarithm.",
+      "why": "Apply finite-class regression to each possible input of the Bellman update. Once the event covers every input and every minimizing tie, it controls every round on the same log.",
+      "position": "Control the entire path",
+      "proof_idea": "Apply uniform control to each fitted step and use the enlarged logarithm.",
+      "lean_notes": "Here L subscript K is log of twice the squared class size times K divided by delta.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.FittedGuarantee.uniform_bound",
+        "BanditRLProof.DiscountedRL.FittedGuarantee.horizon_log",
+        "BanditRLProof.DiscountedRL.FittedControl.uniform_to_sequence"
+      ]
     }
   ]
 }
