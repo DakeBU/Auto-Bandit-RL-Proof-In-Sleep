@@ -32449,6 +32449,182 @@
         "BanditRLProof.RL.ScalarConcentration.average_proxy",
         "BanditRLProof.RL.ScalarConcentration.radius_exponent"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.ScalarConcentration.exp_mem_two",
+      "title": "Square integrability at any parameter",
+      "chapter": "rl-tilt-product",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Every real exponential parameter gives a square-integrable function.",
+      "math": "e^{tX}\\in L^2",
+      "intuition": "Apply the integrability assumption at t and 2t.",
+      "why": "An exponential of a sum factors into two random variables. Doubling the parameter controls their second moments. This works even if the two summands are the same observation.",
+      "position": "Square integrability at any parameter",
+      "proof_idea": "Apply the integrability assumption at t and 2t.",
+      "lean_notes": "This step also works without normalizing the underlying measure.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.ScalarConcentration.tilt_product",
+      "title": "Exponential integrability of a sum",
+      "chapter": "rl-tilt-product",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The exponential of the sum is integrable for every real parameter.",
+      "math": "e^{t(X+Y)}\\in L^1",
+      "intuition": "Combine the two L² estimates with the product inequality.",
+      "why": "An exponential of a sum factors into two random variables. Doubling the parameter controls their second moments. This works even if the two summands are the same observation.",
+      "position": "Exponential integrability of a sum",
+      "proof_idea": "Combine the two L² estimates with the product inequality.",
+      "lean_notes": "The argument permits arbitrary dependence.",
+      "dependencies": [
+        "BanditRLProof.RL.ScalarConcentration.exp_mem_two"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.ScalarConcentration.tower_multiplier",
+      "title": "A nonnegative factor known in the past",
+      "chapter": "rl-conditional-tilt",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A nonnegative measurable factor can multiply an almost sure conditional upper bound before integration.",
+      "math": "\\begin{gathered}\\mathbb E[g\\mid\\mathcal G]\\le b\\\\\\Longrightarrow\\mathbb E[fg]\\le b\\mathbb E[f]\\end{gathered}",
+      "intuition": "Pull the factor through the conditional expectation and integrate.",
+      "why": "Condition on the information already observed. The exponential of the previous sum is then a known nonnegative multiplier, so the conditional bound for the new increment can be used inside the expectation.",
+      "position": "A nonnegative factor known in the past",
+      "proof_idea": "Pull the factor through the conditional expectation and integrate.",
+      "lean_notes": "Here b is the bound itself.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.ScalarConcentration.conditional_tilt",
+      "title": "Combine two moment estimates",
+      "chapter": "rl-conditional-tilt",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The sum obeys the stated moment bound and has integrable exponentials at every real parameter.",
+      "math": "\\mathbb E e^{t(X+Y)}\\le e^{a+b}",
+      "intuition": "Use exponentials for the two factors and the exponential of b for the conditional bound.",
+      "why": "Condition on the information already observed. The exponential of the previous sum is then a known nonnegative multiplier, so the conditional bound for the new increment can be used inside the expectation.",
+      "position": "Combine two moment estimates",
+      "proof_idea": "Use exponentials for the two factors and the exponential of b for the conditional bound.",
+      "lean_notes": "The tilt is fixed in both inequalities.",
+      "dependencies": [
+        "BanditRLProof.RL.ScalarConcentration.tilt_product",
+        "BanditRLProof.RL.ScalarConcentration.tower_multiplier"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.ScalarConcentration.prefix_measurable",
+      "title": "When the past sum is observable",
+      "chapter": "rl-filtered-tilts",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The finite sum is measurable at its last observation time.",
+      "math": "S_n\\text{ is }\\mathcal F_n\\text{-measurable}",
+      "intuition": "Lift each summand along the filtration and sum.",
+      "why": "Each increment becomes observable one step after the information used to bound it. When the next increment arrives, the entire previous sum is measurable in the conditioning information.",
+      "position": "When the past sum is observable",
+      "proof_idea": "Lift each summand along the filtration and sum.",
+      "lean_notes": "No probability measure is needed for this step.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.ScalarConcentration.filtered_tilts",
+      "title": "Moment bound for a finite sum",
+      "chapter": "rl-filtered-tilts",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Conditional log bounds add at a common tilt. The sum also retains all exponential moments.",
+      "math": "\\mathbb E e^{tS_n}\\le\\exp\\left(\\sum_{i<n}a_i\\right)",
+      "intuition": "Induct on the horizon using the measurable previous sum.",
+      "why": "Each increment becomes observable one step after the information used to bound it. When the next increment arrives, the entire previous sum is measurable in the conditioning information.",
+      "position": "Moment bound for a finite sum",
+      "proof_idea": "Induct on the horizon using the measurable previous sum.",
+      "lean_notes": "Each log bound may be any deterministic real number.",
+      "dependencies": [
+        "BanditRLProof.RL.ScalarConcentration.conditional_tilt",
+        "BanditRLProof.RL.ScalarConcentration.prefix_measurable"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.ScalarConcentration.square_budget",
+      "title": "Collect the quadratic terms",
+      "chapter": "rl-filtered-proxy",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The total quadratic exponent is half the squared parameter times the variance proxy.",
+      "math": "\\sum_{i<n}\\frac{t^2s_i^2}{2}=\\frac{vt^2}{2}",
+      "intuition": "Commute the finite sum with multiplication and division.",
+      "why": "The conditional bound at each step has the same quadratic dependence on the parameter. Once the exponent is summed, only the sum of the squared scales remains.",
+      "position": "Collect the quadratic terms",
+      "proof_idea": "Commute the finite sum with multiplication and division.",
+      "lean_notes": "The proxy in the library is nonnegative by construction.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.ScalarConcentration.filtered_proxy",
+      "title": "The unconditional moment estimate",
+      "chapter": "rl-filtered-proxy",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The sum has a sub-Gaussian moment bound with proxy v for every real t.",
+      "math": "\\mathbb E e^{tS_n}\\le e^{vt^2/2}",
+      "intuition": "Use the fixed-parameter result and the identity for the sum of the budgets.",
+      "why": "The conditional bound at each step has the same quadratic dependence on the parameter. Once the exponent is summed, only the sum of the squared scales remains.",
+      "position": "The unconditional moment estimate",
+      "proof_idea": "Use the fixed-parameter result and the identity for the sum of the budgets.",
+      "lean_notes": "No additional centering is applied to the sum.",
+      "dependencies": [
+        "BanditRLProof.RL.ScalarConcentration.filtered_tilts",
+        "BanditRLProof.RL.ScalarConcentration.square_budget"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.ScalarConcentration.proxy_closed",
+      "title": "Both signs including a vanishing proxy",
+      "chapter": "rl-azuma-deviation",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Each signed event has probability at most z, and the absolute event has probability at most twice z. At zero proxy all three probabilities vanish.",
+      "math": "\\begin{gathered}P(\\pm Y\\ge\\epsilon)\\le z\\\\P(|Y|\\ge\\epsilon)\\le2z\\end{gathered}",
+      "intuition": "Use containment of the signed events in the absolute event at proxy zero.",
+      "why": "A martingale difference can depend on the entire past. A deterministic bound on its conditional exponential moments lets us control the sum. The squared scales determine the decay of the tail probability.",
+      "position": "Both signs including a vanishing proxy",
+      "proof_idea": "Use containment of the signed events in the absolute event at proxy zero.",
+      "lean_notes": "The two signs stand for separate inequalities.",
+      "dependencies": [
+        "BanditRLProof.RL.ScalarConcentration.proxy_tails"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.ScalarConcentration.azuma_tails",
+      "title": "Theorem A.5 for a martingale sum",
+      "chapter": "rl-azuma-deviation",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The martingale sum obeys the one-sided and absolute tail estimates of A.5. The reflected tail has the same one-sided bound.",
+      "math": "\\begin{gathered}P(S_n\\ge\\epsilon)\\le z\\\\P(|S_n|\\ge\\epsilon)\\le2z\\end{gathered}",
+      "intuition": "Combine the computed proxy with the scalar tail estimate.",
+      "why": "A martingale difference can depend on the entire past. A deterministic bound on its conditional exponential moments lets us control the sum. The squared scales determine the decay of the tail probability.",
+      "position": "Theorem A.5 for a martingale sum",
+      "proof_idea": "Combine the computed proxy with the scalar tail estimate.",
+      "lean_notes": "Each conditional bound holds almost surely for its own parameter. At v equal to zero the bound is zero.",
+      "dependencies": [
+        "BanditRLProof.RL.ScalarConcentration.filtered_proxy",
+        "BanditRLProof.RL.ScalarConcentration.proxy_closed"
+      ]
     }
   ]
 }

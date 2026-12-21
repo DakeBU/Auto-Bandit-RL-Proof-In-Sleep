@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem A.5, the conditional expectation step, printed p. 190 / PDF p. 202",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=202"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Let G be a sub-sigma-algebra and X a G-measurable variable. At a fixed real t, assume an unconditional exponential bound for X and a conditional bound given G for Y. Both variables have all exponential moments.",
+    "The factor f is nonnegative and G-measurable. The functions f, g and fg are integrable.",
+    "Past-measurable X, all exponential moments, and the two fixed-parameter estimates."
+  ],
+  "representation": [
+    "The numerical moment estimate is at one fixed parameter. The integrability fields required by the library range over all real parameters.",
+    "Use the sub-sigma-algebra directly. A bound at one parameter is stored together with integrability for every real parameter."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.ScalarConcentration.tower_multiplier": {
+      "header": "theorem tower_multiplier {Ω : Type*} [mΩ : MeasurableSpace Ω] (P : Measure Ω)\n    [IsProbabilityMeasure P] {m : MeasurableSpace Ω} (hm : m ≤ mΩ)\n    (f g : Ω → ℝ) (b : ℝ) (hf : Measurable[m] f) (hp : ∀ w, 0 ≤ f w)\n    (hi : Integrable f P) (hj : Integrable g P) (hk : Integrable (f*g) P)\n    (hc : P[g | m] ≤ᵐ[P] (fun _ => b)) :\n    (∫ w, f w * g w ∂P) ≤ (∫ w, f w ∂P) * b",
+      "sha256": "2a556b66240dcd2031895af10f2abbc430cb13f5d13918086aaa10daf7b3835c"
+    },
+    "BanditRLProof.RL.ScalarConcentration.conditional_tilt": {
+      "header": "theorem conditional_tilt :\n  ∀ {Ω : Type*} [mΩ : MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n    (m : MeasurableSpace Ω), m ≤ mΩ →\n    ∀ (X Y : Ω → ℝ) (t a b : ℝ), Measurable[m] X →\n    HasMGFUpperBoundAt X t a P →\n    (∀ u : ℝ, Integrable (fun w => Real.exp (u * Y w)) P) →\n    P[fun w => Real.exp (t * Y w) | m] ≤ᵐ[P] (fun _ => Real.exp b) →\n    HasMGFUpperBoundAt (fun w => X w + Y w) t (a+b) P",
+      "sha256": "a663c73eb330218bf85255a075b4ad5810871e29d0d8daaedd7ae67e569d52c8"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ConditionalTilt.lean": "3bf6ebd15050b668c712833eba535deff0a4ff73752fc8d596becced9eeff60e"
+  },
+  "blind_packet_sha256": "71fc3486eb7abe52169242f8dba1fd112206f26766f44c627fc66b5ba9c65d24",
+  "packet_digests": [
+    "71fc3486eb7abe52169242f8dba1fd112206f26766f44c627fc66b5ba9c65d24"
+  ],
+  "reviewed_statement": "def singleTarget : Prop :=\n  ∀ {Ω : Type*} [mΩ : MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n    (m : MeasurableSpace Ω), m ≤ mΩ →\n    ∀ (X Y : Ω → ℝ) (t a b : ℝ), Measurable[m] X →\n    HasMGFUpperBoundAt X t a P →\n    (∀ u : ℝ, Integrable (fun w => Real.exp (u * Y w)) P) →\n    P[fun w => Real.exp (t * Y w) | m] ≤ᵐ[P] (fun _ => Real.exp b) →\n    HasMGFUpperBoundAt (fun w => X w + Y w) t (a+b) P",
+  "correspondence": "The conditional expectation inequality is sufficient, without a regular conditional distribution."
+}

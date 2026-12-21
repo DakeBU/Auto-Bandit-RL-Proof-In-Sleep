@@ -64611,6 +64611,849 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=201"
         }
       ]
+    },
+    {
+      "slug": "rl-tilt-product",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem A.5, integrability of the exponential of a sum",
+        "pages": "printed p. 190 / PDF p. 202",
+        "pdf_page": 202,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=202"
+      },
+      "notation": [
+        {
+          "term": "X,Y",
+          "meaning": "Real variables on one probability space."
+        },
+        {
+          "term": "t",
+          "meaning": "Real exponential parameter."
+        },
+        {
+          "term": "L^2",
+          "meaning": "Space of square-integrable functions."
+        },
+        {
+          "term": "L^1",
+          "meaning": "Space of integrable functions."
+        }
+      ],
+      "algorithm": {
+        "title": "Check the integrability of a product",
+        "kind": "Exponential products",
+        "steps": [
+          {
+            "title": "Factor",
+            "detail": "Exponentiation turns addition into multiplication.",
+            "math": "e^{t(X+Y)}=e^{tX}e^{tY}",
+            "fallback": "The two factors may depend on one another."
+          },
+          {
+            "title": "Square",
+            "detail": "Change the parameter in each factor.",
+            "math": "(e^{tX})^2=e^{2tX}",
+            "fallback": "The assumption includes the real number 2t."
+          },
+          {
+            "title": "Multiply",
+            "detail": "Two square-integrable factors have an integrable product.",
+            "math": "L^2\\cdot L^2\\subseteq L^1",
+            "fallback": "Apply the inequality on the common space."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.ScalarConcentration.exp_mem_two",
+        "BanditRLProof.RL.ScalarConcentration.tilt_product"
+      ],
+      "source_theorems": [
+        {
+          "label": "Square integrability at any parameter",
+          "pages": "printed 190 / PDF 202",
+          "pdf_page": 202,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=202",
+          "math": "e^{tX}\\in L^2",
+          "fallback": "Every real exponential parameter gives a square-integrable function.",
+          "plain": "Every real exponential parameter gives a square-integrable function.",
+          "relationship": "Apply the integrability assumption at t and 2t.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "On a probability space suppose the exponentials of each of two real random variables X and Y are integrable at every real parameter.",
+            "assumptions": "All exponential moments of X are integrable.",
+            "parameters": "Any measure and real parameter.",
+            "guarantee": "Every real exponential parameter gives a square-integrable function.",
+            "evaluation": "Check that the product of the two exponentials at a given parameter has finite expectation."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This step also works without normalizing the underlying measure."
+          }
+        },
+        {
+          "label": "Exponential integrability of a sum",
+          "pages": "printed 190 / PDF 202",
+          "pdf_page": 202,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=202",
+          "math": "e^{t(X+Y)}\\in L^1",
+          "fallback": "The exponential of the sum is integrable for every real parameter.",
+          "plain": "The exponential of the sum is integrable for every real parameter.",
+          "relationship": "Combine the two L² estimates with the product inequality.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "On a probability space suppose the exponentials of each of two real random variables X and Y are integrable at every real parameter.",
+            "assumptions": "Both variables have all exponential moments.",
+            "parameters": "Any probability space and real parameter.",
+            "guarantee": "The exponential of the sum is integrable for every real parameter.",
+            "evaluation": "Check that the product of the two exponentials at a given parameter has finite expectation."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The argument permits arbitrary dependence."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "The same variable twice",
+        "intro": "Take Y equal to X and choose a negative parameter.",
+        "steps": [
+          {
+            "title": "Repeat the observation",
+            "detail": "Use a single variable twice.",
+            "math": "Y=X,\\quad t=-1",
+            "fallback": "The summands agree exactly."
+          },
+          {
+            "title": "Evaluate the factors",
+            "detail": "The two negative exponential factors coincide.",
+            "math": "e^{-X}e^{-X}=e^{-2X}",
+            "fallback": "Both factors have finite second moment."
+          },
+          {
+            "title": "Use the doubled parameter",
+            "detail": "Finiteness follows at minus two.",
+            "math": "\\mathbb E e^{-2X}<\\infty",
+            "fallback": "No factorization of expectations is needed."
+          }
+        ],
+        "takeaway": "Dependence is compatible with an integrable product.",
+        "boundary": "Integrability of each factor at just one parameter would leave the squared factors unchecked."
+      },
+      "proof_bridge": {
+        "title": "A second moment is another exponential moment",
+        "summary": "The proof uses ordinary L² membership before applying the product inequality.",
+        "steps": [
+          {
+            "title": "Identify the square",
+            "detail": "The identity holds pointwise.",
+            "math": "|e^{tX}|^2=e^{(2t)X}",
+            "fallback": "Measurability follows from integrability at t."
+          },
+          {
+            "title": "Apply the assumption twice",
+            "detail": "The parameter 2t is valid for both variables.",
+            "math": "e^{tX},\\,e^{tY}\\in L^2",
+            "fallback": "Either sign of t is allowed."
+          },
+          {
+            "title": "Return to the sum",
+            "detail": "The integrable product has the required form.",
+            "math": "e^{t(X+Y)}\\in L^1",
+            "fallback": "Repeat this for each parameter."
+          }
+        ],
+        "boundary": "This is a supporting argument for A.5. The book states the concentration result without this intermediate lemma."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Exponential moments in Definition A.2",
+          "pages": "printed p. 189 / PDF p. 201",
+          "pdf_page": 201,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=201"
+        }
+      ]
+    },
+    {
+      "slug": "rl-conditional-tilt",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem A.5, the conditional expectation step",
+        "pages": "printed p. 190 / PDF p. 202",
+        "pdf_page": 202,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=202"
+      },
+      "notation": [
+        {
+          "term": "\\mathcal G",
+          "meaning": "Information already observed."
+        },
+        {
+          "term": "t",
+          "meaning": "Fixed parameter."
+        },
+        {
+          "term": "a,b",
+          "meaning": "Logarithms of the two numerical bounds."
+        },
+        {
+          "term": "f,g",
+          "meaning": "Past multiplier and new factor."
+        }
+      ],
+      "algorithm": {
+        "title": "Condition before estimating",
+        "kind": "One conditional step",
+        "steps": [
+          {
+            "title": "Factor the exponential",
+            "detail": "The first factor is measurable in the past.",
+            "math": "f=e^{tX},\\quad g=e^{tY}",
+            "fallback": "Both factors are positive."
+          },
+          {
+            "title": "Condition",
+            "detail": "Move the known factor outside.",
+            "math": "\\mathbb E[fg\\mid\\mathcal G]=f\\mathbb E[g\\mid\\mathcal G]",
+            "fallback": "The identity holds almost surely."
+          },
+          {
+            "title": "Integrate",
+            "detail": "Use the conditional bound and then the past estimate.",
+            "math": "\\mathbb E[fg]\\le e^b\\mathbb E[f]",
+            "fallback": "The exponent b is deterministic."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.ScalarConcentration.tower_multiplier",
+        "BanditRLProof.RL.ScalarConcentration.conditional_tilt"
+      ],
+      "source_theorems": [
+        {
+          "label": "A nonnegative factor known in the past",
+          "pages": "printed 190 / PDF 202",
+          "pdf_page": 202,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=202",
+          "math": "\\begin{gathered}\\mathbb E[g\\mid\\mathcal G]\\le b\\\\\\Longrightarrow\\mathbb E[fg]\\le b\\mathbb E[f]\\end{gathered}",
+          "fallback": "A nonnegative measurable factor can multiply an almost sure conditional upper bound before integration.",
+          "plain": "A nonnegative measurable factor can multiply an almost sure conditional upper bound before integration.",
+          "relationship": "Pull the factor through the conditional expectation and integrate.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let G be a sub-sigma-algebra and X a G-measurable variable. At a fixed real t, assume an unconditional exponential bound for X and a conditional bound given G for Y. Both variables have all exponential moments.",
+            "assumptions": "The factor f is nonnegative and G-measurable. The functions f, g and fg are integrable.",
+            "parameters": "Any real constant b.",
+            "guarantee": "A nonnegative measurable factor can multiply an almost sure conditional upper bound before integration.",
+            "evaluation": "Combine the two numerical bounds at the same parameter on an arbitrary probability space."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Here b is the bound itself."
+          }
+        },
+        {
+          "label": "Combine two moment estimates",
+          "pages": "printed 190 / PDF 202",
+          "pdf_page": 202,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=202",
+          "math": "\\mathbb E e^{t(X+Y)}\\le e^{a+b}",
+          "fallback": "The sum obeys the stated moment bound and has integrable exponentials at every real parameter.",
+          "plain": "The sum obeys the stated moment bound and has integrable exponentials at every real parameter.",
+          "relationship": "Use exponentials for the two factors and the exponential of b for the conditional bound.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let G be a sub-sigma-algebra and X a G-measurable variable. At a fixed real t, assume an unconditional exponential bound for X and a conditional bound given G for Y. Both variables have all exponential moments.",
+            "assumptions": "Past-measurable X, all exponential moments, and the two fixed-parameter estimates.",
+            "parameters": "Real t and real log bounds a and b.",
+            "guarantee": "The sum obeys the stated moment bound and has integrable exponentials at every real parameter.",
+            "evaluation": "Combine the two numerical bounds at the same parameter on an arbitrary probability space."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The tilt is fixed in both inequalities."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two budgets that cancel",
+        "intro": "A negative parameter is allowed, and the individual log bounds may have different signs.",
+        "steps": [
+          {
+            "title": "Choose a fixed parameter",
+            "detail": "Consider t equal to minus one.",
+            "math": "t=-1,\\quad a=2,\\quad b=-2",
+            "fallback": "Only the numerical bounds at minus one are needed."
+          },
+          {
+            "title": "Use the second bound",
+            "detail": "A negative log bound gives a factor below one.",
+            "math": "\\mathbb E[e^{-Y}\\mid\\mathcal G]\\le e^{-2}",
+            "fallback": "This is a hypothesis about the new variable."
+          },
+          {
+            "title": "Cancel the factors",
+            "detail": "The past moment is at most the exponential of two.",
+            "math": "\\mathbb E e^{-(X+Y)}\\le e^2e^{-2}=1",
+            "fallback": "The total log bound is zero."
+          }
+        ],
+        "takeaway": "The two bounds interact by multiplication even when the variables are dependent.",
+        "boundary": "The conditional estimate must hold given the same information that makes the past multiplier measurable."
+      },
+      "proof_bridge": {
+        "title": "Separate positivity and measurability",
+        "summary": "First integrate an inequality for arbitrary integrable factors with integrable product. Then specialize it to exponentials.",
+        "steps": [
+          {
+            "title": "Pull out the past",
+            "detail": "Use measurability of f and integrability of g and fg.",
+            "math": "\\mathbb E[fg\\mid\\mathcal G]=f\\mathbb E[g\\mid\\mathcal G]",
+            "fallback": "The new variable need not be measurable in the past."
+          },
+          {
+            "title": "Keep the direction",
+            "detail": "A nonnegative multiplier preserves the inequality.",
+            "math": "f\\mathbb E[g\\mid\\mathcal G]\\le f e^b",
+            "fallback": "The tower identity recovers the unconditional expectation."
+          },
+          {
+            "title": "Add the exponents",
+            "detail": "Apply the past moment bound.",
+            "math": "e^ae^b=e^{a+b}",
+            "fallback": "Exponential integrability of the sum was checked separately."
+          }
+        ],
+        "boundary": "The numerical moment estimate is at one fixed parameter. The integrability fields required by the library range over all real parameters."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Moment bounds in Definition A.2",
+          "pages": "printed p. 189 / PDF p. 201",
+          "pdf_page": 201,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=201"
+        }
+      ]
+    },
+    {
+      "slug": "rl-filtered-tilts",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem A.5, iteration over finitely many increments",
+        "pages": "printed p. 190 / PDF p. 202",
+        "pdf_page": 202,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=202"
+      },
+      "notation": [
+        {
+          "term": "\\mathcal F_i",
+          "meaning": "Information before increment i."
+        },
+        {
+          "term": "S_k",
+          "meaning": "Sum of the first k increments."
+        },
+        {
+          "term": "a_i",
+          "meaning": "Deterministic log bound for step i."
+        },
+        {
+          "term": "t",
+          "meaning": "Common real parameter."
+        }
+      ],
+      "algorithm": {
+        "title": "Advance one step",
+        "kind": "A fixed parameter along a filtration",
+        "steps": [
+          {
+            "title": "Take the past sum",
+            "detail": "It uses observations through time k.",
+            "math": "S_k=\\sum_{i<k}X_i",
+            "fallback": "The sum is measurable at k."
+          },
+          {
+            "title": "Read the conditional estimate",
+            "detail": "Condition on time k for the next increment.",
+            "math": "\\mathbb E[e^{tX_k}\\mid\\mathcal F_k]\\le e^{a_k}",
+            "fallback": "The bound uses the same tilt as the past sum."
+          },
+          {
+            "title": "Update the moment",
+            "detail": "Apply the conditional step.",
+            "math": "\\mathbb E e^{tS_{k+1}}\\le e^{a_k}\\mathbb E e^{tS_k}",
+            "fallback": "The numerical bound comes out of the expectation."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.ScalarConcentration.prefix_measurable",
+        "BanditRLProof.RL.ScalarConcentration.filtered_tilts"
+      ],
+      "source_theorems": [
+        {
+          "label": "When the past sum is observable",
+          "pages": "printed 190 / PDF 202",
+          "pdf_page": 202,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=202",
+          "math": "S_n\\text{ is }\\mathcal F_n\\text{-measurable}",
+          "fallback": "The finite sum is measurable at its last observation time.",
+          "plain": "The finite sum is measurable at its last observation time.",
+          "relationship": "Lift each summand along the filtration and sum.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a natural-number filtration and a deterministic horizon n. For i below n, the real increment Xᵢ is measurable at i+1 and has all exponential moments. At one common real parameter t, its conditional exponential moment given time i is at most exp(aᵢ) almost surely.",
+            "assumptions": "Every increment i below n is measurable at i+1.",
+            "parameters": "Natural horizon including zero.",
+            "guarantee": "The finite sum is measurable at its last observation time.",
+            "evaluation": "Prove the moment bound for a sum of n variables at the chosen parameter."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No probability measure is needed for this step."
+          }
+        },
+        {
+          "label": "Moment bound for a finite sum",
+          "pages": "printed 190 / PDF 202",
+          "pdf_page": 202,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=202",
+          "math": "\\mathbb E e^{tS_n}\\le\\exp\\left(\\sum_{i<n}a_i\\right)",
+          "fallback": "Conditional log bounds add at a common tilt. The sum also retains all exponential moments.",
+          "plain": "Conditional log bounds add at a common tilt. The sum also retains all exponential moments.",
+          "relationship": "Induct on the horizon using the measurable previous sum.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a natural-number filtration and a deterministic horizon n. For i below n, the real increment Xᵢ is measurable at i+1 and has all exponential moments. At one common real parameter t, its conditional exponential moment given time i is at most exp(aᵢ) almost surely.",
+            "assumptions": "Measurable increments with all exponential moments and conditional bounds at the same tilt.",
+            "parameters": "Any deterministic natural horizon and real tilt.",
+            "guarantee": "Conditional log bounds add at a common tilt. The sum also retains all exponential moments.",
+            "evaluation": "Prove the moment bound for a sum of n variables at the chosen parameter."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Each log bound may be any deterministic real number."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two increments with equal log bounds",
+        "intro": "Suppose both conditional moments at the chosen parameter are bounded by the exponential of one.",
+        "steps": [
+          {
+            "title": "Start empty",
+            "detail": "No observation has been made.",
+            "math": "S_0=0,\\quad e^{tS_0}=1",
+            "fallback": "The initial log bound is zero."
+          },
+          {
+            "title": "Use the initial information",
+            "detail": "X₀ is observed at time one.",
+            "math": "\\mathbb E e^{tX_0}\\le e",
+            "fallback": "The bound was given at time zero."
+          },
+          {
+            "title": "Use the first observation",
+            "detail": "X₁ may depend on X₀.",
+            "math": "\\mathbb E e^{t(X_0+X_1)}\\le e^2",
+            "fallback": "The second conditional bound is given at time one."
+          }
+        ],
+        "takeaway": "The second step can use the first observation even though its bound is deterministic.",
+        "boundary": "Only indices strictly below n enter the assumptions."
+      },
+      "proof_bridge": {
+        "title": "The measurable prefix makes induction possible",
+        "summary": "The induction carries an upper bound at t and integrability at every real tilt.",
+        "steps": [
+          {
+            "title": "Compare times",
+            "detail": "All past observation times precede the new increment.",
+            "math": "i<k\\ \\Rightarrow\\ i+1\\le k",
+            "fallback": "The filtration is increasing."
+          },
+          {
+            "title": "Sum measurable variables",
+            "detail": "Each summand is measurable at time k.",
+            "math": "S_k\\text{ is }\\mathcal F_k\\text{-measurable}",
+            "fallback": "A finite sum preserves measurability."
+          },
+          {
+            "title": "Extend the bound",
+            "detail": "The product of the moment bounds adds their exponents.",
+            "math": "\\sum_{i<k}a_i+a_k=\\sum_{i<k+1}a_i",
+            "fallback": "Induction gives a deterministic bound for n steps."
+          }
+        ],
+        "boundary": "This argument uses a deterministic horizon. It does not assert a uniform bound over time."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Independent sums in Lemma A.4",
+          "pages": "printed p. 189 / PDF p. 201",
+          "pdf_page": 201,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=201"
+        }
+      ]
+    },
+    {
+      "slug": "rl-filtered-proxy",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem A.5, combining the squared scales",
+        "pages": "printed p. 190 / PDF p. 202",
+        "pdf_page": 202,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=202"
+      },
+      "notation": [
+        {
+          "term": "s_i",
+          "meaning": "Nonnegative deterministic scale."
+        },
+        {
+          "term": "S_n",
+          "meaning": "Sum of the n increments."
+        },
+        {
+          "term": "t",
+          "meaning": "Real parameter."
+        },
+        {
+          "term": "v",
+          "meaning": "Sum of squared scales."
+        }
+      ],
+      "algorithm": {
+        "title": "Collect quadratic exponents",
+        "kind": "The variance proxy of the sum",
+        "steps": [
+          {
+            "title": "Choose t",
+            "detail": "Use one real value through the whole iteration.",
+            "math": "a_i=\\frac{t^2s_i^2}{2}",
+            "fallback": "The step bounds are deterministic."
+          },
+          {
+            "title": "Apply the finite sum estimate",
+            "detail": "The exponent is the sum of the log bounds.",
+            "math": "\\mathbb E e^{tS_n}\\le e^{\\sum_{i<n}a_i}",
+            "fallback": "All integrability requirements hold."
+          },
+          {
+            "title": "Factor out the common term",
+            "detail": "Each squared scale has the same multiplier.",
+            "math": "\\sum_{i<n}a_i=\\frac{t^2}{2}\\sum_{i<n}s_i^2",
+            "fallback": "The resulting proxy is independent of t."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.ScalarConcentration.square_budget",
+        "BanditRLProof.RL.ScalarConcentration.filtered_proxy"
+      ],
+      "source_theorems": [
+        {
+          "label": "Collect the quadratic terms",
+          "pages": "printed 190 / PDF 202",
+          "pdf_page": 202,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=202",
+          "math": "\\sum_{i<n}\\frac{t^2s_i^2}{2}=\\frac{vt^2}{2}",
+          "fallback": "The total quadratic exponent is half the squared parameter times the variance proxy.",
+          "plain": "The total quadratic exponent is half the squared parameter times the variance proxy.",
+          "relationship": "Commute the finite sum with multiplication and division.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a finite sequence of real increments observed at i+1. Their exponentials are integrable at every real t. The conditional moment at t given time i is bounded almost surely by the exponential of half the product of t squared and the deterministic scale squared.",
+            "assumptions": "Deterministic nonnegative scales.",
+            "parameters": "Every real tilt and natural horizon.",
+            "guarantee": "The total quadratic exponent is half the squared parameter times the variance proxy.",
+            "evaluation": "Obtain a moment bound for the uncentered sum with variance proxy equal to the sum of squared scales."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The proxy in the library is nonnegative by construction."
+          }
+        },
+        {
+          "label": "The unconditional moment estimate",
+          "pages": "printed 190 / PDF 202",
+          "pdf_page": 202,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=202",
+          "math": "\\mathbb E e^{tS_n}\\le e^{vt^2/2}",
+          "fallback": "The sum has a sub-Gaussian moment bound with proxy v for every real t.",
+          "plain": "The sum has a sub-Gaussian moment bound with proxy v for every real t.",
+          "relationship": "Use the fixed-parameter result and the identity for the sum of the budgets.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a finite sequence of real increments observed at i+1. Their exponentials are integrable at every real t. The conditional moment at t given time i is bounded almost surely by the exponential of half the product of t squared and the deterministic scale squared.",
+            "assumptions": "Measurable increments, all exponential moments and the conditional quadratic bounds.",
+            "parameters": "Finite horizon and deterministic scales.",
+            "guarantee": "The sum has a sub-Gaussian moment bound with proxy v for every real t.",
+            "evaluation": "Obtain a moment bound for the uncentered sum with variance proxy equal to the sum of squared scales."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No additional centering is applied to the sum."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two different scales",
+        "intro": "Take the scales three and four.",
+        "steps": [
+          {
+            "title": "Square",
+            "detail": "Each scale is squared before summation.",
+            "math": "s_0^2=9,\\quad s_1^2=16",
+            "fallback": "A negative tilt gives the same squared parameter."
+          },
+          {
+            "title": "Add",
+            "detail": "The total proxy is twenty-five.",
+            "math": "v=9+16=25",
+            "fallback": "The corresponding scale is five."
+          },
+          {
+            "title": "Check a negative parameter",
+            "detail": "At minus two the exponent is fifty.",
+            "math": "\\mathbb E e^{-2S_2}\\le e^{50}",
+            "fallback": "No sign change in the exponent is needed."
+          }
+        ],
+        "takeaway": "The scale of the sum is the square root of the combined proxy.",
+        "boundary": "The moment bound makes sense at zero proxy, including an empty sequence."
+      },
+      "proof_bridge": {
+        "title": "Integrate for each fixed parameter",
+        "summary": "Each almost sure hypothesis is used at one chosen parameter, and the resulting inequality is numerical.",
+        "steps": [
+          {
+            "title": "Fix the parameter",
+            "detail": "Use the hypothesis for the selected t at each step.",
+            "math": "\\mathbb E[e^{tX_i}\\mid\\mathcal F_i]\\le e^{a_i}",
+            "fallback": "A common event for all real parameters is unnecessary."
+          },
+          {
+            "title": "Sum the proxies",
+            "detail": "Move the nonnegative scales into the real-valued expression.",
+            "math": "v=\\sum_{i<n}s_i^2",
+            "fallback": "All additions are finite."
+          },
+          {
+            "title": "Let the parameter vary",
+            "detail": "The same argument is available for every t.",
+            "math": "\\forall t,\\quad\\mathbb E e^{tS_n}\\le e^{vt^2/2}",
+            "fallback": "The unconditional conclusion has no exceptional outcomes."
+          }
+        ],
+        "boundary": "The conditional moment hypotheses suffice for this intermediate result. The final source statement also records zero conditional means."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Sub-Gaussian tail estimates in Theorem A.3",
+          "pages": "printed p. 189 / PDF p. 201",
+          "pdf_page": 201,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=201"
+        }
+      ]
+    },
+    {
+      "slug": "rl-azuma-deviation",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem A.5, Hoeffding–Azuma inequality, conditional sub-Gaussian form",
+        "pages": "printed p. 190 / PDF p. 202",
+        "pdf_page": 202,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=202"
+      },
+      "notation": [
+        {
+          "term": "S_n",
+          "meaning": "Sum of the first n increments."
+        },
+        {
+          "term": "v",
+          "meaning": "Sum of squared deterministic scales."
+        },
+        {
+          "term": "\\epsilon",
+          "meaning": "Positive deviation threshold."
+        },
+        {
+          "term": "z",
+          "meaning": "Upper bound for one tail."
+        }
+      ],
+      "algorithm": {
+        "title": "Pass from the sum to deviations",
+        "kind": "Martingale deviations",
+        "steps": [
+          {
+            "title": "Compute the proxy",
+            "detail": "Add the squared scales.",
+            "math": "v=\\sum_{i<n}s_i^2",
+            "fallback": "Use the proxy for the sum itself."
+          },
+          {
+            "title": "Choose the positive-proxy bound",
+            "detail": "For v positive the tail is exponentially small.",
+            "math": "z=\\exp\\left(-\\frac{\\epsilon^2}{2v}\\right)",
+            "fallback": "At v equal to zero define z as zero."
+          },
+          {
+            "title": "Combine signs",
+            "detail": "Either signed deviation can cause an absolute deviation.",
+            "math": "P(|S_n|\\ge\\epsilon)\\le2z",
+            "fallback": "The two directions have the same upper bound."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.ScalarConcentration.proxy_closed",
+        "BanditRLProof.RL.ScalarConcentration.azuma_tails"
+      ],
+      "source_theorems": [
+        {
+          "label": "Both signs including a vanishing proxy",
+          "pages": "printed 190 / PDF 202",
+          "pdf_page": 202,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=202",
+          "math": "\\begin{gathered}P(\\pm Y\\ge\\epsilon)\\le z\\\\P(|Y|\\ge\\epsilon)\\le2z\\end{gathered}",
+          "fallback": "Each signed event has probability at most z, and the absolute event has probability at most twice z. At zero proxy all three probabilities vanish.",
+          "plain": "Each signed event has probability at most z, and the absolute event has probability at most twice z. At zero proxy all three probabilities vanish.",
+          "relationship": "Use containment of the signed events in the absolute event at proxy zero.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Each real increment Xᵢ is observed at time i+1 and has conditional mean zero given time i. For every real t its exponential is integrable and the conditional moment is at most exp(t²sᵢ²/2) almost surely. The nonnegative scales and horizon are deterministic.",
+            "assumptions": "A variable Y with sub-Gaussian proxy v and a positive threshold.",
+            "parameters": "Any nonnegative proxy.",
+            "guarantee": "Each signed event has probability at most z, and the absolute event has probability at most twice z. At zero proxy all three probabilities vanish.",
+            "evaluation": "Bound the upper and lower tails and the absolute deviation of the sum at a positive threshold."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The two signs stand for separate inequalities."
+          }
+        },
+        {
+          "label": "Theorem A.5 for a martingale sum",
+          "pages": "printed 190 / PDF 202",
+          "pdf_page": 202,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=202",
+          "math": "\\begin{gathered}P(S_n\\ge\\epsilon)\\le z\\\\P(|S_n|\\ge\\epsilon)\\le2z\\end{gathered}",
+          "fallback": "The martingale sum obeys the one-sided and absolute tail estimates of A.5. The reflected tail has the same one-sided bound.",
+          "plain": "The martingale sum obeys the one-sided and absolute tail estimates of A.5. The reflected tail has the same one-sided bound.",
+          "relationship": "Combine the computed proxy with the scalar tail estimate.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Each real increment Xᵢ is observed at time i+1 and has conditional mean zero given time i. For every real t its exponential is integrable and the conditional moment is at most exp(t²sᵢ²/2) almost surely. The nonnegative scales and horizon are deterministic.",
+            "assumptions": "Martingale differences with the stated conditional exponential bounds and integrability.",
+            "parameters": "Any finite horizon, deterministic nonnegative scales and positive threshold.",
+            "guarantee": "The martingale sum obeys the one-sided and absolute tail estimates of A.5. The reflected tail has the same one-sided bound.",
+            "evaluation": "Bound the upper and lower tails and the absolute deviation of the sum at a positive threshold."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Each conditional bound holds almost surely for its own parameter. At v equal to zero the bound is zero."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Three unit scales",
+        "intro": "Consider three increments with unit conditional scales and a threshold of three.",
+        "steps": [
+          {
+            "title": "Add the squares",
+            "detail": "The total proxy is three.",
+            "math": "v=1+1+1=3",
+            "fallback": "The increments may be dependent."
+          },
+          {
+            "title": "Use one sign",
+            "detail": "Substitute the threshold and proxy.",
+            "math": "P(S_3\\ge3)\\le e^{-3/2}",
+            "fallback": "A value equal to three is part of the event."
+          },
+          {
+            "title": "Include the opposite sign",
+            "detail": "Each direction has the same numerical bound.",
+            "math": "P(|S_3|\\ge3)\\le 2e^{-3/2}",
+            "fallback": "This is a bound for the sum."
+          }
+        ],
+        "takeaway": "The threshold is measured in units of the sum, with no normalization by n.",
+        "boundary": "If every scale is zero, the sum vanishes almost surely. All three probabilities at a strictly positive threshold are then zero."
+      },
+      "proof_bridge": {
+        "title": "Use the sub-Gaussian estimate for the full sum",
+        "summary": "The conditional argument is complete before the scalar tail estimate is used.",
+        "steps": [
+          {
+            "title": "Reindex the source",
+            "detail": "Increment i in the library corresponds to step i+1 in the book.",
+            "math": "\\mathbb E[X_i\\mid\\mathcal F_i]=0",
+            "fallback": "The increment is observed at the next time."
+          },
+          {
+            "title": "Apply the scalar estimate",
+            "detail": "The sum satisfies the moment bound for the total proxy.",
+            "math": "\\mathbb E e^{tS_n}\\le e^{vt^2/2}",
+            "fallback": "Apply it at both signs."
+          },
+          {
+            "title": "Check the zero case",
+            "detail": "The absolute event contains each signed event.",
+            "math": "v=0\\Rightarrow P(|S_n|\\ge\\epsilon)=0",
+            "fallback": "This also covers an empty sum."
+          }
+        ],
+        "boundary": "The book displays the positive and absolute tails. We include the reflected tail and give an explicit zero-probability conclusion when the displayed denominator would vanish."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Sub-Gaussian tail estimates in Theorem A.3",
+          "pages": "printed p. 189 / PDF p. 201",
+          "pdf_page": 201,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=201"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The predictable variation in Lemma A.7",
+          "pages": "printed p. 190 / PDF p. 202",
+          "pdf_page": 202,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=202"
+        }
+      ]
     }
   ]
 }

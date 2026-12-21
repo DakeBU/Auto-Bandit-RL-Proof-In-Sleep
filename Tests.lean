@@ -447,3 +447,8 @@ import Tests.ProxyStability
 import Tests.ProxyTails
 import Tests.BoundedAverage
 import Tests.HoeffdingRadius
+import Tests.TiltProduct
+import Tests.ConditionalTilt
+import Tests.FilteredTilts
+import Tests.FilteredProxy
+import Tests.AzumaDeviation

@@ -1060,3 +1060,8 @@ import BanditRLProof.RL.ProxyStability
 import BanditRLProof.RL.ProxyTails
 import BanditRLProof.RL.BoundedAverage
 import BanditRLProof.RL.HoeffdingRadius
+import BanditRLProof.RL.TiltProduct
+import BanditRLProof.RL.ConditionalTilt
+import BanditRLProof.RL.FilteredTilts
+import BanditRLProof.RL.FilteredProxy
+import BanditRLProof.RL.AzumaDeviation

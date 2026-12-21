@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem A.5, iteration over finitely many increments, printed p. 190 / PDF p. 202",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=202"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Fix a natural-number filtration and a deterministic horizon n. For i below n, the real increment Xᵢ is measurable at i+1 and has all exponential moments. At one common real parameter t, its conditional exponential moment given time i is at most exp(aᵢ) almost surely.",
+    "Every increment i below n is measurable at i+1.",
+    "Measurable increments with all exponential moments and conditional bounds at the same tilt."
+  ],
+  "representation": [
+    "This argument uses a deterministic horizon. It does not assert a uniform bound over time.",
+    "Use indices i below n with observation at time i+1 and conditioning at time i. At this stage the tilt is fixed and the log bounds are deterministic real numbers."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.ScalarConcentration.prefix_measurable": {
+      "header": "theorem prefix_measurable {Ω : Type*} [mΩ : MeasurableSpace Ω]\n    (F : Filtration ℕ mΩ) (n : ℕ) (X : ℕ → Ω → ℝ)\n    (hx : ∀ i < n, Measurable[F (i+1)] (X i)) :\n    Measurable[F n] (fun w => ∑ i ∈ Finset.range n, X i w)",
+      "sha256": "66c619609635988d2fdda7fae0bc7df7c453bc531d6956cce177bbd3fcba0b23"
+    },
+    "BanditRLProof.RL.ScalarConcentration.filtered_tilts": {
+      "header": "theorem filtered_tilts :\n  ∀ {Ω : Type*} [mΩ : MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n    (F : Filtration ℕ mΩ) (n : ℕ) (X : ℕ → Ω → ℝ) (t : ℝ) (a : ℕ → ℝ),\n    (∀ i < n, Measurable[F (i+1)] (X i)) →\n    (∀ i < n, ∀ u : ℝ, Integrable (fun w => Real.exp (u * X i w)) P) →\n    (∀ i < n, P[fun w => Real.exp (t * X i w) | F i] ≤ᵐ[P] (fun _ => Real.exp (a i))) →\n    HasMGFUpperBoundAt (fun w => ∑ i ∈ Finset.range n, X i w)\n      t (∑ i ∈ Finset.range n, a i) P",
+      "sha256": "54451d795cd777ee63c0d5401896d4ac1af8bccf8dd745dd79bfe6c7c504173e"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/FilteredTilts.lean": "4b354e3df6d90842596cce3acf6f23a677700fe73ae17df719a1141e7be3761d"
+  },
+  "blind_packet_sha256": "71fc3486eb7abe52169242f8dba1fd112206f26766f44c627fc66b5ba9c65d24",
+  "packet_digests": [
+    "71fc3486eb7abe52169242f8dba1fd112206f26766f44c627fc66b5ba9c65d24"
+  ],
+  "reviewed_statement": "def sumTarget : Prop :=\n  ∀ {Ω : Type*} [mΩ : MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n    (F : Filtration ℕ mΩ) (n : ℕ) (X : ℕ → Ω → ℝ) (t : ℝ) (a : ℕ → ℝ),\n    (∀ i < n, Measurable[F (i+1)] (X i)) →\n    (∀ i < n, ∀ u : ℝ, Integrable (fun w => Real.exp (u * X i w)) P) →\n    (∀ i < n, P[fun w => Real.exp (t * X i w) | F i] ≤ᵐ[P] (fun _ => Real.exp (a i))) →\n    HasMGFUpperBoundAt (fun w => ∑ i ∈ Finset.range n, X i w)\n      t (∑ i ∈ Finset.range n, a i) P",
+  "correspondence": "The result is a fixed-horizon estimate with deterministic budgets."
+}
