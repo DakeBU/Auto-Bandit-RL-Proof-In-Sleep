@@ -15225,6 +15225,266 @@
         "BanditRLProof.FixedRegression.fixed_design",
         "BanditRLProof.FixedRegression.accurate"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.repeated_design",
+      "title": "Recover the planned law",
+      "chapter": "rl-offline-planning",
+      "featured": false,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Repeating a fixed allocation recovers the earlier sampling law.",
+      "math": "a_h=a\\Rightarrow P_{\\rm off}=P_{\\rm plan}",
+      "intuition": "Compare the two recursive product constructions at every step.",
+      "why": "The input rows may change with the date. Coverage bounds their leverage. Independent successor samples let us fit each earlier date while holding the later estimates fixed.",
+      "position": "Recover the planned law",
+      "proof_idea": "Compare the two recursive product constructions at every step.",
+      "lean_notes": "The equality includes the padding outside the sampled dates.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.dataLaw",
+        "BanditRLProof.FixedRegression.batchLaw"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.offline_step",
+      "title": "Fit the current rows",
+      "chapter": "rl-offline-planning",
+      "featured": false,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The current rows determine the regression for this date.",
+      "math": "w_h=F_h(w_{h+1})",
+      "intuition": "Use the calendar identity for the backward recursion.",
+      "why": "The input rows may change with the date. Coverage bounds their leverage. Independent successor samples let us fit each earlier date while holding the later estimates fixed.",
+      "position": "Fit the current rows",
+      "proof_idea": "Use the calendar identity for the backward recursion.",
+      "lean_notes": "The continuation rule can also vary by date.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.offlineAt",
+        "BanditRLProof.FixedRegression.datedFit_step"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.offline_adapted",
+      "title": "Keep future fits fixed",
+      "chapter": "rl-offline-planning",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Coefficients are measurable and replacing an earlier batch leaves the later ones unchanged.",
+      "math": "h<i\\Rightarrow w_i^\\prime=w_i",
+      "intuition": "Follow the recursion backward from the terminal value.",
+      "why": "The input rows may change with the date. Coverage bounds their leverage. Independent successor samples let us fit each earlier date while holding the later estimates fixed.",
+      "position": "Keep future fits fixed",
+      "proof_idea": "Follow the recursion backward from the terminal value.",
+      "lean_notes": "Only the next rule needs joint measurability at each step.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.offline_step",
+        "BanditRLProof.FixedRegression.measurable_update",
+        "BanditRLProof.FixedRegression.compatible"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.measurable_reliable",
+      "title": "Measure joint success",
+      "chapter": "rl-offline-planning",
+      "featured": false,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The residual success event on the last k dates is measurable.",
+      "math": "E_k\\in\\mathcal F",
+      "intuition": "Compose the one-stage event with the fitted coefficient and the current data.",
+      "why": "The input rows may change with the date. Coverage bounds their leverage. Independent successor samples let us fit each earlier date while holding the later estimates fixed.",
+      "position": "Measure joint success",
+      "proof_idea": "Compose the one-stage event with the fitted coefficient and the current data.",
+      "lean_notes": "The feature image may be uncountable.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.offline_adapted",
+        "BanditRLProof.FixedRegression.measurable_accurate",
+        "BanditRLProof.FixedRegression.reliable"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.offline_radius",
+      "title": "Pay the coverage factor",
+      "chapter": "rl-offline-planning",
+      "featured": false,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "The covered regression radius fits the squared tolerance.",
+      "math": "b\\le(\\epsilon/(2H))^2",
+      "intuition": "Apply the budget bound at accuracy divided by the square root of κ.",
+      "why": "The input rows may change with the date. Coverage bounds their leverage. Independent successor samples let us fit each earlier date while holding the later estimates fixed.",
+      "position": "Pay the coverage factor",
+      "proof_idea": "Apply the budget bound at accuracy divided by the square root of κ.",
+      "lean_notes": "One decision has zero future noise.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.budget_positive",
+        "BanditRLProof.FixedRegression.budget_radius"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.offline_residual",
+      "title": "Read the local error",
+      "chapter": "rl-offline-planning",
+      "featured": false,
+      "teaching_order": 6,
+      "source_match": "consumer",
+      "plain": "Success implies the absolute residual bound.",
+      "math": "|\\hat Q_h-B_h|\\le\\eta",
+      "intuition": "Identify the current fitted prediction and take the square root.",
+      "why": "The input rows may change with the date. Coverage bounds their leverage. Independent successor samples let us fit each earlier date while holding the later estimates fixed.",
+      "position": "Read the local error",
+      "proof_idea": "Identify the current fitted prediction and take the square root.",
+      "lean_notes": "The tolerance is nonnegative.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.offline_step",
+        "BanditRLProof.FixedRegression.reliable"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.offline_range",
+      "title": "Bound fitted values",
+      "chapter": "rl-offline-planning",
+      "featured": true,
+      "teaching_order": 7,
+      "source_match": "consumer",
+      "plain": "With j decisions left the predicted action values stay in a known interval on success.",
+      "math": "-j\\eta\\le\\hat Q_h\\le j(1+\\eta)",
+      "intuition": "Use preservation of intervals containing zero, average the next values and add reward and residual.",
+      "why": "The input rows may change with the date. Coverage bounds their leverage. Independent successor samples let us fit each earlier date while holding the later estimates fixed.",
+      "position": "Bound fitted values",
+      "proof_idea": "Use preservation of intervals containing zero, average the next values and add reward and residual.",
+      "lean_notes": "A terminal rule returning zero meets this interval requirement.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.offline_residual",
+        "BanditRLProof.FixedRegression.compatible"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.extend_offline",
+      "title": "Condition on future data",
+      "chapter": "rl-offline-planning",
+      "featured": true,
+      "teaching_order": 8,
+      "source_match": "consumer",
+      "plain": "A good suffix extends with high probability over the new batch.",
+      "math": "P(G_h\\mid\\omega)\\ge1-\\delta/H",
+      "intuition": "Control the fitted range before invoking the one-stage regression bound.",
+      "why": "The input rows may change with the date. Coverage bounds their leverage. Independent successor samples let us fit each earlier date while holding the later estimates fixed.",
+      "position": "Condition on future data",
+      "proof_idea": "Control the fitted range before invoking the one-stage regression bound.",
+      "lean_notes": "Coverage is checked on the current rows.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.offline_range",
+        "BanditRLProof.FixedRegression.offline_adapted",
+        "BanditRLProof.FixedRegression.offline_radius",
+        "BanditRLProof.FixedRegression.offline_fit"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.offline_uniform",
+      "title": "Control all dates",
+      "chapter": "rl-offline-planning",
+      "featured": true,
+      "teaching_order": 9,
+      "source_match": "consumer",
+      "plain": "All dates and all inputs satisfy the residual bound on one measurable event.",
+      "math": "P(E_H)\\ge1-\\delta",
+      "intuition": "Integrate the extension probability over the successful suffix.",
+      "why": "The input rows may change with the date. Coverage bounds their leverage. Independent successor samples let us fit each earlier date while holding the later estimates fixed.",
+      "position": "Control all dates",
+      "proof_idea": "Integrate the extension probability over the successful suffix.",
+      "lean_notes": "The continuation rule must be measurable, preserve intervals containing zero and give linear backups.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.offline_radius",
+        "BanditRLProof.FixedRegression.coverage_cap",
+        "BanditRLProof.FixedRegression.measurable_reliable",
+        "BanditRLProof.FixedRegression.fresh_product",
+        "BanditRLProof.FixedRegression.extend_offline",
+        "BanditRLProof.FixedRegression.write_measurable"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.max_compatible",
+      "title": "Check the maximum rule",
+      "chapter": "rl-offline-planning",
+      "featured": false,
+      "teaching_order": 10,
+      "source_match": "consumer",
+      "plain": "The maximum rule meets the continuation requirements.",
+      "math": "V_h(w,s)=\\max_b w^\\top\\phi(s,b)",
+      "intuition": "Finite maxima preserve intervals, and linear Bellman completeness supplies the representative.",
+      "why": "The input rows may change with the date. Coverage bounds their leverage. Independent successor samples let us fit each earlier date while holding the later estimates fixed.",
+      "position": "Check the maximum rule",
+      "proof_idea": "Finite maxima preserve intervals, and linear Bellman completeness supplies the representative.",
+      "lean_notes": "A nonempty action set gives an attained maximum.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.joint_envelope",
+        "BanditRLProof.FixedRegression.closedBackups",
+        "BanditRLProof.FixedRegression.compatible"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.offline_unique",
+      "title": "Identify all fits",
+      "chapter": "rl-offline-planning",
+      "featured": false,
+      "teaching_order": 11,
+      "source_match": "consumer",
+      "plain": "All minimizing runs agree with the inverse recursion through the horizon.",
+      "math": "w_h=\\hat w_h",
+      "intuition": "Use uniqueness for the observed rows at every date.",
+      "why": "The input rows may change with the date. Coverage bounds their leverage. Independent successor samples let us fit each earlier date while holding the later estimates fixed.",
+      "position": "Identify all fits",
+      "proof_idea": "Use uniqueness for the observed rows at every date.",
+      "lean_notes": "Coverage will give the required full rank.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.inverse_run",
+        "BanditRLProof.FixedRegression.offline_step",
+        "BanditRLProof.FixedRegression.observations"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.offline_planning",
+      "title": "Use the linear comparison",
+      "chapter": "rl-offline-planning",
+      "featured": true,
+      "teaching_order": 12,
+      "source_match": "consumer",
+      "plain": "This sufficient count per date gives expected policy loss at most ε with probability at least one minus δ.",
+      "math": "n\\ge\\frac{32\\kappa H^4d^2}{\\epsilon^2}\\log(H/\\delta)",
+      "intuition": "Use joint success with the maximum rule and integrate the pointwise policy bound.",
+      "why": "The input rows may change with the date. Coverage bounds their leverage. Independent successor samples let us fit each earlier date while holding the later estimates fixed.",
+      "position": "Use the linear comparison",
+      "proof_idea": "Use joint success with the maximum rule and integrate the pointwise policy bound.",
+      "lean_notes": "This separate result has a fourth power of the horizon.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.max_compatible",
+        "BanditRLProof.FixedRegression.offline_uniform",
+        "BanditRLProof.FixedRegression.offline_unique",
+        "BanditRLProof.FixedRegression.offline_residual",
+        "BanditRLProof.FixedRegression.fitted",
+        "BanditRLProof.StageControl.residual_bound"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.FixedRegression.offline_source",
+      "title": "Recover Theorem 3.5",
+      "chapter": "rl-offline-planning",
+      "featured": true,
+      "teaching_order": 13,
+      "source_match": "closest-source",
+      "plain": "With probability at least one minus δ the greedy policy has expected initial loss at most ε.",
+      "math": "n\\ge\\frac{c\\kappa H^6d^2}{\\epsilon^2}\\log(H/\\delta)",
+      "intuition": "Apply the preceding guarantee since the horizon is a positive integer.",
+      "why": "The input rows may change with the date. Coverage bounds their leverage. Independent successor samples let us fit each earlier date while holding the later estimates fixed.",
+      "position": "Recover Theorem 3.5",
+      "proof_idea": "Apply the preceding guarantee since the horizon is a positive integer.",
+      "lean_notes": "Take c at least 32. Independence across dates is explicit.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.offline_planning"
+      ]
     }
   ]
 }

@@ -24055,6 +24055,285 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=203"
         }
       ]
+    },
+    {
+      "slug": "rl-offline-planning",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 3.5, offline least squares value iteration",
+        "pages": "printed p. 43 / PDF p. 55",
+        "pdf_page": 55,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=55"
+      },
+      "notation": [
+        {
+          "term": "n",
+          "meaning": "Number of input rows at each date."
+        },
+        {
+          "term": "κ",
+          "meaning": "Coverage factor against a reference with leverage at most d."
+        },
+        {
+          "term": "V",
+          "meaning": "Rule for converting the next coefficient into a continuation value."
+        },
+        {
+          "term": "η",
+          "meaning": "Absolute residual tolerance, ε divided by twice the horizon."
+        }
+      ],
+      "algorithm": {
+        "title": "Plan from a schedule of inputs",
+        "kind": "Offline planning",
+        "steps": [
+          {
+            "title": "Check each date",
+            "detail": "Compare every empirical second moment with the reference.",
+            "math": "G_h\\succeq D/\\kappa",
+            "fallback": "The input pairs may vary between dates."
+          },
+          {
+            "title": "Use the later fit",
+            "detail": "Build responses with the value of the best predicted action at each recorded successor.",
+            "math": "y_i=r_h(z_i)+\\hat V_{h+1}(s_i^\\prime)",
+            "fallback": "At the last decision the continuation is zero."
+          },
+          {
+            "title": "Recover a policy",
+            "detail": "Fit the least squares coefficient and select a maximizing action in the fitted table.",
+            "math": "f_h(s)\\in\\arg\\max_b\\hat Q_h(s,b)",
+            "fallback": "Full rank fixes the coefficient. Different actions can still tie."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.FixedRegression.offline_adapted",
+        "BanditRLProof.FixedRegression.offline_range",
+        "BanditRLProof.FixedRegression.extend_offline",
+        "BanditRLProof.FixedRegression.offline_uniform",
+        "BanditRLProof.FixedRegression.offline_planning",
+        "BanditRLProof.FixedRegression.offline_source"
+      ],
+      "source_theorems": [
+        {
+          "label": "Keep future fits fixed",
+          "pages": "printed 43 / PDF 55",
+          "pdf_page": 55,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=55",
+          "math": "h<i\\Rightarrow w_i^\\prime=w_i",
+          "fallback": "Coefficients are measurable and replacing an earlier batch leaves the later ones unchanged.",
+          "plain": "Coefficients are measurable and replacing an earlier batch leaves the later ones unchanged.",
+          "relationship": "Follow the recursion backward from the terminal value.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Positive dimension and horizon, finite nonempty actions, measurable features, bounded deterministic rewards in the unit interval and linear optimal backups. Each date has the same positive sample count, with fixed inputs satisfying covariance coverage and independent successor samples within and across dates.",
+            "assumptions": "Compatible continuation rules.",
+            "parameters": "All dates through the horizon.",
+            "guarantee": "Coefficients are measurable and replacing an earlier batch leaves the later ones unchanged.",
+            "evaluation": "Expected initial policy loss on covered offline data."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "Only the next rule needs joint measurability at each step."
+          }
+        },
+        {
+          "label": "Bound fitted values",
+          "pages": "printed 43 / PDF 55",
+          "pdf_page": 55,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=55",
+          "math": "-j\\eta\\le\\hat Q_h\\le j(1+\\eta)",
+          "fallback": "With j decisions left the predicted action values stay in a known interval on success.",
+          "plain": "With j decisions left the predicted action values stay in a known interval on success.",
+          "relationship": "Use preservation of intervals containing zero, average the next values and add reward and residual.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Positive dimension and horizon, finite nonempty actions, measurable features, bounded deterministic rewards in the unit interval and linear optimal backups. Each date has the same positive sample count, with fixed inputs satisfying covariance coverage and independent successor samples within and across dates.",
+            "assumptions": "Success on the suffix and compatible continuations.",
+            "parameters": "Every state and action.",
+            "guarantee": "With j decisions left the predicted action values stay in a known interval on success.",
+            "evaluation": "Expected initial policy loss on covered offline data."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "A terminal rule returning zero meets this interval requirement."
+          }
+        },
+        {
+          "label": "Condition on future data",
+          "pages": "printed 43 / PDF 55",
+          "pdf_page": 55,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=55",
+          "math": "P(G_h\\mid\\omega)\\ge1-\\delta/H",
+          "fallback": "A good suffix extends with high probability over the new batch.",
+          "plain": "A good suffix extends with high probability over the new batch.",
+          "relationship": "Control the fitted range before invoking the one-stage regression bound.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Positive dimension and horizon, finite nonempty actions, measurable features, bounded deterministic rewards in the unit interval and linear optimal backups. Each date has the same positive sample count, with fixed inputs satisfying covariance coverage and independent successor samples within and across dates.",
+            "assumptions": "A fixed successful suffix and fresh current successors.",
+            "parameters": "One more date.",
+            "guarantee": "A good suffix extends with high probability over the new batch.",
+            "evaluation": "Expected initial policy loss on covered offline data."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "Coverage is checked on the current rows."
+          }
+        },
+        {
+          "label": "Control all dates",
+          "pages": "printed 43 / PDF 55",
+          "pdf_page": 55,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=55",
+          "math": "P(E_H)\\ge1-\\delta",
+          "fallback": "All dates and all inputs satisfy the residual bound on one measurable event.",
+          "plain": "All dates and all inputs satisfy the residual bound on one measurable event.",
+          "relationship": "Integrate the extension probability over the successful suffix.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Positive dimension and horizon, finite nonempty actions, measurable features, bounded deterministic rewards in the unit interval and linear optimal backups. Each date has the same positive sample count, with fixed inputs satisfying covariance coverage and independent successor samples within and across dates.",
+            "assumptions": "A fixed covered schedule and compatible continuation family.",
+            "parameters": "Independent draws within and across dates.",
+            "guarantee": "All dates and all inputs satisfy the residual bound on one measurable event.",
+            "evaluation": "Expected initial policy loss on covered offline data."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "The continuation rule must be measurable, preserve intervals containing zero and give linear backups."
+          }
+        },
+        {
+          "label": "Use the linear comparison",
+          "pages": "printed 43 / PDF 55",
+          "pdf_page": 55,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=55",
+          "math": "n\\ge\\frac{32\\kappa H^4d^2}{\\epsilon^2}\\log(H/\\delta)",
+          "fallback": "This sufficient count per date gives expected policy loss at most ε with probability at least one minus δ.",
+          "plain": "This sufficient count per date gives expected policy loss at most ε with probability at least one minus δ.",
+          "relationship": "Use joint success with the maximum rule and integrate the pointwise policy bound.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Positive dimension and horizon, finite nonempty actions, measurable features, bounded deterministic rewards in the unit interval and linear optimal backups. Each date has the same positive sample count, with fixed inputs satisfying covariance coverage and independent successor samples within and across dates.",
+            "assumptions": "The stated product law and coverage.",
+            "parameters": "Every measurable greedy choice and initial law.",
+            "guarantee": "This sufficient count per date gives expected policy loss at most ε with probability at least one minus δ.",
+            "evaluation": "Expected initial policy loss on covered offline data."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived application",
+            "boundary": "This separate result has a fourth power of the horizon."
+          }
+        },
+        {
+          "label": "Recover Theorem 3.5",
+          "pages": "printed 43 / PDF 55",
+          "pdf_page": 55,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=55",
+          "math": "n\\ge\\frac{c\\kappa H^6d^2}{\\epsilon^2}\\log(H/\\delta)",
+          "fallback": "With probability at least one minus δ the greedy policy has expected initial loss at most ε.",
+          "plain": "With probability at least one minus δ the greedy policy has expected initial loss at most ε.",
+          "relationship": "Apply the preceding guarantee since the horizon is a positive integer.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Positive dimension and horizon, finite nonempty actions, measurable features, bounded deterministic rewards in the unit interval and linear optimal backups. Each date has the same positive sample count, with fixed inputs satisfying covariance coverage and independent successor samples within and across dates.",
+            "assumptions": "Covered fixed rows, independent successors, finite nonempty actions and linear backups.",
+            "parameters": "Accuracy and failure probability between zero and one.",
+            "guarantee": "With probability at least one minus δ the greedy policy has expected initial loss at most ε.",
+            "evaluation": "Expected initial policy loss on covered offline data."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Take c at least 32. Independence across dates is explicit."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two dates with identical batches",
+        "intro": "Draw a positive number of independent fair bits once. Use this very same array as the successors at both dates.",
+        "steps": [
+          {
+            "title": "Inspect one date",
+            "detail": "The rows within the batch are independent and each first bit is fair.",
+            "math": "P(B_0)=P(B_1)=1/2",
+            "fallback": "Here B denotes seeing a one in the first row."
+          },
+          {
+            "title": "Inspect both dates",
+            "detail": "The first bits agree because both arrays come from the same draw.",
+            "math": "P(B_0\\cap B_1)=1/2",
+            "fallback": "Conditioning on the later first bit reveals the earlier one."
+          },
+          {
+            "title": "Check the product prediction",
+            "detail": "Independent batches would instead give a product of marginal probabilities.",
+            "math": "P(B_0)P(B_1)=1/4",
+            "fallback": "This contradicts the observed joint probability."
+          }
+        ],
+        "takeaway": "Independence within each batch alone cannot justify treating the current batch as fresh after fixing the future.",
+        "boundary": "This checks the independence inference. It does not exhibit a policy violating the performance guarantee."
+      },
+      "proof_bridge": {
+        "title": "Where coverage enters",
+        "summary": "Compare the offline and planned analyses at a fixed date. Once the empirical matrix controls prediction error, the same backward argument applies.",
+        "steps": [
+          {
+            "title": "Use the observed matrix",
+            "detail": "Coverage bounds every feature evaluation in terms of the empirical prediction loss L.",
+            "math": "(e^\\top v)^2\\le\\kappa d L",
+            "fallback": "The extra factor is κ."
+          },
+          {
+            "title": "Adjust the accuracy",
+            "detail": "Use the earlier budget calculation with a smaller accuracy parameter.",
+            "math": "\\epsilon^\\prime=\\epsilon/\\sqrt{\\kappa}",
+            "fallback": "This multiplies the sample requirement by κ."
+          },
+          {
+            "title": "Average the policy gap",
+            "detail": "On joint success the two residual comparisons each cost at most H times the tolerance.",
+            "math": "2H\\eta=\\epsilon",
+            "fallback": "One event works for all initial distributions."
+          }
+        ],
+        "boundary": "The source gives a sixth power of H. The separate fourth-power sufficient condition uses the linear residual comparison and the same product law."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Assumption 3.4, coverage",
+          "pages": "printed p. 42 / PDF p. 54",
+          "pdf_page": 54,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=54"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Algorithm 1, least squares value iteration",
+          "pages": "printed p. 39 / PDF p. 51",
+          "pdf_page": 51,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=51"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Lemma 3.3, performance from residuals",
+          "pages": "printed p. 40 / PDF p. 52",
+          "pdf_page": 52,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=52"
+        }
+      ]
     }
   ]
 }
