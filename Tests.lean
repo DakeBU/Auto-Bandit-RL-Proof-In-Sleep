@@ -294,3 +294,6 @@ import Tests.OnlineMixCharge
 import Tests.OnlineAdaHedge
 import Tests.LinearTree
 import Tests.TreeBackup
+import Tests.CommonTree
+import Tests.AdjustedTree
+import Tests.TreeOptimalValue

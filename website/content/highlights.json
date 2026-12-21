@@ -23213,6 +23213,342 @@
         "BanditRLProof.LinearTree.treeMean",
         "BanditRLProof.LinearTree.treeBackup"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.LinearTree.live_iff",
+      "title": "Recognize a live state",
+      "chapter": "rl-common-tree",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A live state is a listed state with no prior occurrence of the hidden action.",
+      "math": "L_h(s)\\iff D_h(s)\\land k\\notin s",
+      "intuition": "Inspect the terminal and list cases.",
+      "why": "A simulator can receive a query about a history that its own trajectories never visit. Ending such histories immediately restores the Bellman equation. The successor then reveals a membership test for the hidden action.",
+      "position": "Recognize a live state",
+      "proof_idea": "Inspect the terminal and list cases.",
+      "lean_notes": "The terminal history is read as empty for this test.",
+      "dependencies": [
+        "BanditRLProof.LinearTree.listed",
+        "BanditRLProof.LinearTree.live"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.LinearTree.preserved_path",
+      "title": "Preserve the original path",
+      "chapter": "rl-common-tree",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "A live state has the original successor and mean, and its successor stays live.",
+      "math": "(T_1,r_1)=(T,r)",
+      "intuition": "Use the negative membership test and the original closure property.",
+      "why": "A simulator can receive a query about a history that its own trajectories never visit. Ending such histories immediately restores the Bellman equation. The successor then reveals a membership test for the hidden action.",
+      "position": "Preserve the original path",
+      "proof_idea": "Use the negative membership test and the original closure property.",
+      "lean_notes": "No vector separation is needed.",
+      "dependencies": [
+        "BanditRLProof.LinearTree.live_iff",
+        "BanditRLProof.LinearTree.live_next",
+        "BanditRLProof.LinearTree.completeNext",
+        "BanditRLProof.LinearTree.completeMean"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.LinearTree.terminal_max",
+      "title": "Evaluate an absorbed state",
+      "chapter": "rl-common-tree",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Every terminal score vanishes, so its supremum is zero.",
+      "math": "\\max_a q(\\bot,a)=0",
+      "intuition": "Use the zero feature.",
+      "why": "A simulator can receive a query about a history that its own trajectories never visit. Ending such histories immediately restores the Bellman equation. The successor then reveals a membership test for the hidden action.",
+      "position": "Evaluate an absorbed state",
+      "proof_idea": "Use the zero feature.",
+      "lean_notes": "The action type is inhabited.",
+      "dependencies": [
+        "BanditRLProof.LinearTree.treeScore",
+        "BanditRLProof.LinearTree.treeFeature",
+        "BanditRLProof.StageControl.envelope"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.LinearTree.complete_equation",
+      "title": "Check the new backup",
+      "chapter": "rl-common-tree",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "Every listed query has a listed successor and satisfies the candidate backup, with zero continuation at the horizon.",
+      "math": "q=r_1+V_1^\\prime",
+      "intuition": "Split according to the hidden action in the history.",
+      "why": "A simulator can receive a query about a history that its own trajectories never visit. Ending such histories immediately restores the Bellman equation. The successor then reveals a membership test for the hidden action.",
+      "position": "Check the new backup",
+      "proof_idea": "Split according to the hidden action in the history.",
+      "lean_notes": "This uses the first repaired transition.",
+      "dependencies": [
+        "BanditRLProof.LinearTree.preserved_path",
+        "BanditRLProof.LinearTree.terminal_max",
+        "BanditRLProof.LinearTree.live_backup",
+        "BanditRLProof.LinearTree.completeNext",
+        "BanditRLProof.LinearTree.completeMean"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.LinearTree.stopping_test",
+      "title": "Read the membership signal",
+      "chapter": "rl-common-tree",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "For a fresh action the successor is terminal exactly when the hidden action occurs among the queried actions.",
+      "math": "T_1=\\bot\\iff k\\in a::s",
+      "intuition": "Separate a prior hit from a current hit.",
+      "why": "A simulator can receive a query about a history that its own trajectories never visit. Ending such histories immediately restores the Bellman equation. The successor then reveals a membership test for the hidden action.",
+      "position": "Read the membership signal",
+      "proof_idea": "Separate a prior hit from a current hit.",
+      "lean_notes": "A repeat always stops and would invalidate the reverse implication.",
+      "dependencies": [
+        "BanditRLProof.LinearTree.completeNext",
+        "BanditRLProof.LinearTree.treeNext"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.LinearTree.quiet_query",
+      "title": "Compare a query avoiding k",
+      "chapter": "rl-common-tree",
+      "featured": true,
+      "teaching_order": 6,
+      "source_match": "consumer",
+      "plain": "If the history and action avoid k, the reference successor agrees and the mean difference vanishes except at the last decision, where it is at most half the last bias.",
+      "math": "|\\Delta r|\\le b_H/2",
+      "intuition": "Cancel identical nonfinal means and use the competitor estimate at the last date.",
+      "why": "A simulator can receive a query about a history that its own trajectories never visit. Ending such histories immediately restores the Bellman equation. The successor then reveals a membership test for the hidden action.",
+      "position": "Compare a query avoiding k",
+      "proof_idea": "Cancel identical nonfinal means and use the competitor estimate at the last date.",
+      "lean_notes": "The reference stops on repeats and has zero final mean.",
+      "dependencies": [
+        "BanditRLProof.LinearTree.competitor_abs",
+        "BanditRLProof.LinearTree.repeated_score",
+        "BanditRLProof.LinearTree.referenceMean",
+        "BanditRLProof.LinearTree.referenceNext",
+        "BanditRLProof.LinearTree.completeMean",
+        "BanditRLProof.LinearTree.completeNext"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.LinearTree.probe_means",
+      "title": "Compare two stopped queries",
+      "chapter": "rl-common-tree",
+      "featured": true,
+      "teaching_order": 7,
+      "source_match": "consumer",
+      "plain": "On the same legal one-entry history the two instances both stop and pay different means.",
+      "math": "(r_0,r_1)=(1/9,2/3)",
+      "intuition": "Evaluate the two inner products exactly.",
+      "why": "A simulator can receive a query about a history that its own trajectories never visit. Ending such histories immediately restores the Bellman equation. The successor then reveals a membership test for the hidden action.",
+      "position": "Compare two stopped queries",
+      "proof_idea": "Evaluate the two inner products exactly.",
+      "lean_notes": "The horizon is three and the action is one.",
+      "dependencies": [
+        "BanditRLProof.LinearTree.score_failure",
+        "BanditRLProof.LinearTree.completeMean",
+        "BanditRLProof.LinearTree.completeNext",
+        "BanditRLProof.LinearTree.testPair"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.LinearTree.listed_next",
+      "title": "Stay in the listed domain",
+      "chapter": "rl-adjusted-tree",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The original transition preserves the listed state domain.",
+      "math": "D_h(s)\\Rightarrow D_{h+1}(T(s,a))",
+      "intuition": "Only a fresh action can extend a list.",
+      "why": "The successor already determines the continuation score. Subtract it from the target score to obtain the only compatible mean. Exactly one class of queries changes, and its deviation shrinks geometrically with depth.",
+      "position": "Stay in the listed domain",
+      "proof_idea": "Only a fresh action can extend a list.",
+      "lean_notes": "This works even when the history contains the hidden action.",
+      "dependencies": [
+        "BanditRLProof.LinearTree.listed",
+        "BanditRLProof.LinearTree.treeNext"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.LinearTree.change_bounds",
+      "title": "Bound the positive correction",
+      "chapter": "rl-adjusted-tree",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The adjusted mean strictly exceeds the original mean by a controlled amount on every affected query.",
+      "math": "b_{h+1}/4\\le\\Delta\\le 3b_{h+1}/2",
+      "intuition": "Bound the current score and the next maximum separately.",
+      "why": "The successor already determines the continuation score. Subtract it from the target score to obtain the only compatible mean. Exactly one class of queries changes, and its deviation shrinks geometrically with depth.",
+      "position": "Bound the positive correction",
+      "proof_idea": "Bound the current score and the next maximum separately.",
+      "lean_notes": "The shift compares the two means at the same query.",
+      "dependencies": [
+        "BanditRLProof.LinearTree.off_path_upper",
+        "BanditRLProof.LinearTree.competitor_abs",
+        "BanditRLProof.LinearTree.repeated_score",
+        "BanditRLProof.LinearTree.adjustedMean",
+        "BanditRLProof.LinearTree.treeMean"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.LinearTree.adjusted_equation",
+      "title": "Locate exactly the altered answers",
+      "chapter": "rl-adjusted-tree",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The successor is listed and the backup holds. The mean is unchanged exactly at the last decision, when the history excludes k, or when the action repeats.",
+      "math": "q=r_2+C",
+      "intuition": "Use the strict shift on the remaining case.",
+      "why": "The successor already determines the continuation score. Subtract it from the target score to obtain the only compatible mean. Exactly one class of queries changes, and its deviation shrinks geometrically with depth.",
+      "position": "Locate exactly the altered answers",
+      "proof_idea": "Use the strict shift on the remaining case.",
+      "lean_notes": "Absorbed states retain zero mean.",
+      "dependencies": [
+        "BanditRLProof.LinearTree.listed_next",
+        "BanditRLProof.LinearTree.adjustedMean",
+        "BanditRLProof.LinearTree.change_bounds",
+        "BanditRLProof.LinearTree.live_iff",
+        "BanditRLProof.LinearTree.live_backup",
+        "BanditRLProof.LinearTree.terminal_max"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.LinearTree.reference_gap",
+      "title": "Compare to a fixed reference",
+      "chapter": "rl-adjusted-tree",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "For actions other than k the successors agree. At the last date the mean error is at most half the final bias. Earlier it vanishes unless the history contains k, when it is at most three halves of the next bias.",
+      "math": "|\\Delta r|\\le 3b_{h+1}/2",
+      "intuition": "Use the unchanged cases, then bound the correction.",
+      "why": "The successor already determines the continuation score. Subtract it from the target score to obtain the only compatible mean. Exactly one class of queries changes, and its deviation shrinks geometrically with depth.",
+      "position": "Compare to a fixed reference",
+      "proof_idea": "Use the unchanged cases, then bound the correction.",
+      "lean_notes": "The reference is independent of k.",
+      "dependencies": [
+        "BanditRLProof.LinearTree.adjusted_equation",
+        "BanditRLProof.LinearTree.quiet_query",
+        "BanditRLProof.LinearTree.change_bounds",
+        "BanditRLProof.LinearTree.competitor_abs",
+        "BanditRLProof.LinearTree.referenceNext",
+        "BanditRLProof.LinearTree.referenceMean"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.LinearTree.depth_bound",
+      "title": "Choose a cutoff",
+      "chapter": "rl-adjusted-tree",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "If the action differs from k and the history avoids k whenever its length plus one is below m, the mean error is at most three halves times two to the negative m.",
+      "math": "|\\Delta r|\\le (3/2)2^{-m}",
+      "intuition": "Use the bound on the geometric ratio and separate the last decision.",
+      "why": "The successor already determines the continuation score. Subtract it from the target score to obtain the only compatible mean. Exactly one class of queries changes, and its deviation shrinks geometrically with depth.",
+      "position": "Choose a cutoff",
+      "proof_idea": "Use the bound on the geometric ratio and separate the last decision.",
+      "lean_notes": "The shallow condition concerns the whole queried history.",
+      "dependencies": [
+        "BanditRLProof.LinearTree.reference_gap",
+        "BanditRLProof.LinearTree.decay"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.LinearTree.view_next",
+      "title": "Read the successor",
+      "chapter": "rl-tree-optimal-value",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The encoded successor decodes to the original transition on every listed input.",
+      "math": "\\mathrm{view}(s^\\prime)=T(s,a)",
+      "intuition": "The next list remains free of repeats.",
+      "why": "Backward induction turns the second repair into an identity for the actual optimal action values. It covers every legal history at its own date, including histories that a rollout cannot visit. Only the root needs a unique best action.",
+      "position": "Read the successor",
+      "proof_idea": "The next list remains free of repeats.",
+      "lean_notes": "The fallback for invalid encodings is never used here.",
+      "dependencies": [
+        "BanditRLProof.LinearTree.pathNext",
+        "BanditRLProof.LinearTree.view",
+        "BanditRLProof.LinearTree.encode",
+        "BanditRLProof.LinearTree.listed_next"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.LinearTree.path_backup",
+      "title": "Evaluate the transition integral",
+      "chapter": "rl-tree-optimal-value",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "For every continuation function the library Bellman action value is the adjusted mean at the listed date plus the continuation at the deterministic successor.",
+      "math": "B_f=r_2+f(s^\\prime)",
+      "intuition": "Integrate against a point mass.",
+      "why": "Backward induction turns the second repair into an identity for the actual optimal action values. It covers every legal history at its own date, including histories that a rollout cannot visit. Only the root needs a unique best action.",
+      "position": "Evaluate the transition integral",
+      "proof_idea": "Integrate against a point mass.",
+      "lean_notes": "Absorbed states have zero mean for every date.",
+      "dependencies": [
+        "BanditRLProof.LinearTree.adjustedMDP",
+        "BanditRLProof.LinearTree.pathNext",
+        "BanditRLProof.LinearTree.adjustedMean",
+        "BanditRLProof.FiniteHorizonRL.MDP.bellmanQ"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.LinearTree.optimal_scores",
+      "title": "Identify all matched optimal values",
+      "chapter": "rl-tree-optimal-value",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "At every listed nonfinal or final decision each optimal action value is the linear score and the optimal value is the maximum score.",
+      "math": "Q_h^*(s,a)=q(s,a)",
+      "intuition": "Induct on the number of remaining decisions and use closure at the next layer.",
+      "why": "Backward induction turns the second repair into an identity for the actual optimal action values. It covers every legal history at its own date, including histories that a rollout cannot visit. Only the root needs a unique best action.",
+      "position": "Identify all matched optimal values",
+      "proof_idea": "Induct on the number of remaining decisions and use closure at the next layer.",
+      "lean_notes": "The claim includes histories containing k and excludes dates inconsistent with list length.",
+      "dependencies": [
+        "BanditRLProof.LinearTree.path_backup",
+        "BanditRLProof.LinearTree.view_next",
+        "BanditRLProof.LinearTree.adjusted_equation",
+        "BanditRLProof.FiniteHorizonRL.MDP.optimalValueAt_bellman",
+        "BanditRLProof.FiniteHorizonRL.MDP.optimalValueAt_horizon"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.LinearTree.root_scores",
+      "title": "Read the root gap",
+      "chapter": "rl-tree-optimal-value",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The optimal root value and the value of choosing k are one. Every other action has absolute value at most the separation radius.",
+      "math": "V_0=Q_0(k)=1",
+      "intuition": "Specialize the identity to the empty history and evaluate the dot products.",
+      "why": "Backward induction turns the second repair into an identity for the actual optimal action values. It covers every legal history at its own date, including histories that a rollout cannot visit. Only the root needs a unique best action.",
+      "position": "Read the root gap",
+      "proof_idea": "Specialize the identity to the empty history and evaluate the dot products.",
+      "lean_notes": "Uniqueness at the root does not imply global greediness.",
+      "dependencies": [
+        "BanditRLProof.LinearTree.optimal_scores",
+        "BanditRLProof.LinearTree.live_value",
+        "BanditRLProof.LinearTree.treeFeature",
+        "BanditRLProof.LinearTree.separated"
+      ]
     }
   ]
 }

@@ -907,3 +907,6 @@ import BanditRLProof.OnlineMixCharge
 import BanditRLProof.OnlineAdaHedge
 import BanditRLProof.RL.LinearTree
 import BanditRLProof.RL.TreeBackup
+import BanditRLProof.RL.CommonTree
+import BanditRLProof.RL.AdjustedTree
+import BanditRLProof.RL.TreeOptimalValue

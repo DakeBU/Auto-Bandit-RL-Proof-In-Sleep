@@ -33620,6 +33620,771 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=217"
         }
       ]
+    },
+    {
+      "slug": "rl-common-tree",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Appendix B, alternative stopping rule after Lemma B.4",
+        "pages": "printed p. 204 / PDF p. 216",
+        "pdf_page": 216,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=216"
+      },
+      "notation": [
+        {
+          "term": "k",
+          "meaning": "Hidden action whose instance the oracle simulates."
+        },
+        {
+          "term": "s",
+          "meaning": "History with newest action first, or a terminal state."
+        },
+        {
+          "term": "q",
+          "meaning": "Linear score obtained by pairing the feature with the hidden direction."
+        },
+        {
+          "term": "b",
+          "meaning": "Bias at depth h, equal to the h-th power of three times the radius."
+        }
+      ],
+      "algorithm": {
+        "title": "Answer a legal query",
+        "kind": "Early stopping on the common tree",
+        "steps": [
+          {
+            "title": "Inspect the history",
+            "detail": "Test whether the hidden action has occurred already.",
+            "math": "k\\in s",
+            "fallback": "Absorption counts as a separate terminal state."
+          },
+          {
+            "title": "Stop early",
+            "detail": "On a positive test, pay the current score and stop.",
+            "math": "r=q(s,a)",
+            "fallback": "Zero future value makes the equation hold."
+          },
+          {
+            "title": "Keep live paths unchanged",
+            "detail": "On a negative test use the original dynamics.",
+            "math": "k\\notin s",
+            "fallback": "The next state remains live or terminal."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.LinearTree.live_iff",
+        "BanditRLProof.LinearTree.preserved_path",
+        "BanditRLProof.LinearTree.terminal_max",
+        "BanditRLProof.LinearTree.complete_equation",
+        "BanditRLProof.LinearTree.stopping_test",
+        "BanditRLProof.LinearTree.quiet_query",
+        "BanditRLProof.LinearTree.probe_means"
+      ],
+      "source_theorems": [
+        {
+          "label": "Recognize a live state",
+          "pages": "printed 202 / PDF 214",
+          "pdf_page": 214,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=214",
+          "math": "L_h(s)\\iff D_h(s)\\land k\\notin s",
+          "fallback": "A live state is a listed state with no prior occurrence of the hidden action.",
+          "plain": "A live state is a listed state with no prior occurrence of the hidden action.",
+          "relationship": "Inspect the terminal and list cases.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The printed family of separated unit directions and repetition-free lists. The first proposed repair sends every history already containing the hidden action to the terminal state and pays its current score.",
+            "assumptions": "Any action type.",
+            "parameters": "Every date and optional list.",
+            "guarantee": "A live state is a listed state with no prior occurrence of the hidden action.",
+            "evaluation": "Rewards are expectations. Every queried nonterminal history has the specified depth and no repeated actions."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The terminal history is read as empty for this test."
+          }
+        },
+        {
+          "label": "Preserve the original path",
+          "pages": "printed 202 / PDF 214",
+          "pdf_page": 214,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=214",
+          "math": "(T_1,r_1)=(T,r)",
+          "fallback": "A live state has the original successor and mean, and its successor stays live.",
+          "plain": "A live state has the original successor and mean, and its successor stays live.",
+          "relationship": "Use the negative membership test and the original closure property.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The printed family of separated unit directions and repetition-free lists. The first proposed repair sends every history already containing the hidden action to the terminal state and pays its current score.",
+            "assumptions": "Live input.",
+            "parameters": "Any action and horizon.",
+            "guarantee": "A live state has the original successor and mean, and its successor stays live.",
+            "evaluation": "Rewards are expectations. Every queried nonterminal history has the specified depth and no repeated actions."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "No vector separation is needed."
+          }
+        },
+        {
+          "label": "Evaluate an absorbed state",
+          "pages": "printed 204 / PDF 216",
+          "pdf_page": 216,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=216",
+          "math": "\\max_a q(\\bot,a)=0",
+          "fallback": "Every terminal score vanishes, so its supremum is zero.",
+          "plain": "Every terminal score vanishes, so its supremum is zero.",
+          "relationship": "Use the zero feature.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The printed family of separated unit directions and repetition-free lists. The first proposed repair sends every history already containing the hidden action to the terminal state and pays its current score.",
+            "assumptions": "Nonempty actions.",
+            "parameters": "Every vector family.",
+            "guarantee": "Every terminal score vanishes, so its supremum is zero.",
+            "evaluation": "Rewards are expectations. Every queried nonterminal history has the specified depth and no repeated actions."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The action type is inhabited."
+          }
+        },
+        {
+          "label": "Check the new backup",
+          "pages": "printed 204 / PDF 216",
+          "pdf_page": 216,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=216",
+          "math": "q=r_1+V_1^\\prime",
+          "fallback": "Every listed query has a listed successor and satisfies the candidate backup, with zero continuation at the horizon.",
+          "plain": "Every listed query has a listed successor and satisfies the candidate backup, with zero continuation at the horizon.",
+          "relationship": "Split according to the hidden action in the history.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The printed family of separated unit directions and repetition-free lists. The first proposed repair sends every history already containing the hidden action to the terminal state and pays its current score.",
+            "assumptions": "Finite actions and separated directions.",
+            "parameters": "Every listed state before the horizon.",
+            "guarantee": "Every listed query has a listed successor and satisfies the candidate backup, with zero continuation at the horizon.",
+            "evaluation": "Rewards are expectations. Every queried nonterminal history has the specified depth and no repeated actions."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Proposed repair",
+            "boundary": "This uses the first repaired transition."
+          }
+        },
+        {
+          "label": "Read the membership signal",
+          "pages": "printed 205 / PDF 217",
+          "pdf_page": 217,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=217",
+          "math": "T_1=\\bot\\iff k\\in a::s",
+          "fallback": "For a fresh action the successor is terminal exactly when the hidden action occurs among the queried actions.",
+          "plain": "For a fresh action the successor is terminal exactly when the hidden action occurs among the queried actions.",
+          "relationship": "Separate a prior hit from a current hit.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The printed family of separated unit directions and repetition-free lists. The first proposed repair sends every history already containing the hidden action to the terminal state and pays its current score.",
+            "assumptions": "The current action is fresh.",
+            "parameters": "Any list.",
+            "guarantee": "For a fresh action the successor is terminal exactly when the hidden action occurs among the queried actions.",
+            "evaluation": "Rewards are expectations. Every queried nonterminal history has the specified depth and no repeated actions."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "A repeat always stops and would invalidate the reverse implication."
+          }
+        },
+        {
+          "label": "Compare a query avoiding k",
+          "pages": "printed 205 / PDF 217",
+          "pdf_page": 217,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=217",
+          "math": "|\\Delta r|\\le b_H/2",
+          "fallback": "If the history and action avoid k, the reference successor agrees and the mean difference vanishes except at the last decision, where it is at most half the last bias.",
+          "plain": "If the history and action avoid k, the reference successor agrees and the mean difference vanishes except at the last decision, where it is at most half the last bias.",
+          "relationship": "Cancel identical nonfinal means and use the competitor estimate at the last date.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The printed family of separated unit directions and repetition-free lists. The first proposed repair sends every history already containing the hidden action to the terminal state and pays its current score.",
+            "assumptions": "Separated directions and no hit in the query.",
+            "parameters": "All listed dates before the horizon.",
+            "guarantee": "If the history and action avoid k, the reference successor agrees and the mean difference vanishes except at the last decision, where it is at most half the last bias.",
+            "evaluation": "Rewards are expectations. Every queried nonterminal history has the specified depth and no repeated actions."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The reference stops on repeats and has zero final mean."
+          }
+        },
+        {
+          "label": "Compare two stopped queries",
+          "pages": "printed 205 / PDF 217",
+          "pdf_page": 217,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=217",
+          "math": "(r_0,r_1)=(1/9,2/3)",
+          "fallback": "On the same legal one-entry history the two instances both stop and pay different means.",
+          "plain": "On the same legal one-entry history the two instances both stop and pay different means.",
+          "relationship": "Evaluate the two inner products exactly.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The printed family of separated unit directions and repetition-free lists. The first proposed repair sends every history already containing the hidden action to the terminal state and pays its current score.",
+            "assumptions": "Two fixed directions.",
+            "parameters": "History containing only zero.",
+            "guarantee": "On the same legal one-entry history the two instances both stop and pay different means.",
+            "evaluation": "Rewards are expectations. Every queried nonterminal history has the specified depth and no repeated actions."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The horizon is three and the action is one."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Ask whether the hidden action belongs to a set",
+        "intro": "Suppose the horizon is at least three. Pick three distinct actions x, y and z.",
+        "steps": [
+          {
+            "title": "Choose the query",
+            "detail": "Put two actions in the history and try the third.",
+            "math": "s=[y,x],\\quad a=z",
+            "fallback": "The history is legal no matter which action is hidden."
+          },
+          {
+            "title": "Read a stop",
+            "detail": "Either the history contains k or z is k.",
+            "math": "k\\in\\{x,y,z\\}",
+            "fallback": "A repeated action cannot explain the stop."
+          },
+          {
+            "title": "Read a continuation",
+            "detail": "All three actions have been excluded.",
+            "math": "s^\\prime=[z,y,x]",
+            "fallback": "The queried successor answers the membership question."
+          }
+        ],
+        "takeaway": "The regression test set_probe constructs the query for every nonempty set of size at most the horizon.",
+        "boundary": "This test requires access to the returned successor. At the last date a simulator exposing only rewards need not reveal that successor."
+      },
+      "proof_bridge": {
+        "title": "Why the same action can stop for different reasons",
+        "summary": "Use the history containing zero and query action one with the two unit directions from the preceding chapter.",
+        "steps": [
+          {
+            "title": "Hide action zero",
+            "detail": "Its prior occurrence triggers the new stopping rule.",
+            "math": "r_0=1/9",
+            "fallback": "The mean equals the current candidate."
+          },
+          {
+            "title": "Hide action one",
+            "detail": "The queried action itself triggers the original stop.",
+            "math": "r_1=2/3",
+            "fallback": "The projected old feature and the bias add."
+          },
+          {
+            "title": "Compare the means",
+            "detail": "The two successors agree but their expected rewards differ.",
+            "math": "r_1-r_0=5/9",
+            "fallback": "A noisy realization alone need not identify the instance."
+          }
+        ],
+        "boundary": "With a fresh test action the stop bit may distinguish whole sets even if the means are hard to tell apart."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "States, transitions and mean rewards",
+          "pages": "printed p. 202 / PDF p. 214",
+          "pdf_page": 214,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=214"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Query model and proof sketch",
+          "pages": "printed p. 205 / PDF p. 217",
+          "pdf_page": 217,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=217"
+        }
+      ]
+    },
+    {
+      "slug": "rl-adjusted-tree",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Appendix B, alternative mean reward after Lemma B.4",
+        "pages": "printed p. 204 / PDF p. 216",
+        "pdf_page": 216,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=216"
+      },
+      "notation": [
+        {
+          "term": "k",
+          "meaning": "Hidden action whose instance the oracle simulates."
+        },
+        {
+          "term": "s",
+          "meaning": "History with newest action first, or a terminal state."
+        },
+        {
+          "term": "q",
+          "meaning": "Linear score obtained by pairing the feature with the hidden direction."
+        },
+        {
+          "term": "b",
+          "meaning": "Bias at depth h, equal to the h-th power of three times the radius."
+        }
+      ],
+      "algorithm": {
+        "title": "Solve for the immediate mean",
+        "kind": "Change the mean and keep the transition",
+        "steps": [
+          {
+            "title": "Keep the successor",
+            "detail": "Repeats and the hidden action still stop the process.",
+            "math": "s^\\prime=T(s,a)",
+            "fallback": "The rule looks only at the chosen action for a hidden hit."
+          },
+          {
+            "title": "Read the continuation",
+            "detail": "Use the largest next score, or zero at the horizon.",
+            "math": "C=\\max_j q(s^\\prime,j)",
+            "fallback": "Terminal scores vanish."
+          },
+          {
+            "title": "Subtract",
+            "detail": "The new mean makes the current backup equal to the target.",
+            "math": "r_2=q(s,a)-C",
+            "fallback": "This choice is forced for the given continuation."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.LinearTree.listed_next",
+        "BanditRLProof.LinearTree.change_bounds",
+        "BanditRLProof.LinearTree.adjusted_equation",
+        "BanditRLProof.LinearTree.reference_gap",
+        "BanditRLProof.LinearTree.depth_bound"
+      ],
+      "source_theorems": [
+        {
+          "label": "Stay in the listed domain",
+          "pages": "printed 202 / PDF 214",
+          "pdf_page": 214,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=214",
+          "math": "D_h(s)\\Rightarrow D_{h+1}(T(s,a))",
+          "fallback": "The original transition preserves the listed state domain.",
+          "plain": "The original transition preserves the listed state domain.",
+          "relationship": "Only a fresh action can extend a list.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite actions with separated unit directions, the original deterministic transition and the second proposed mean reward. The reference stops only at a repeat or at a terminal input and pays zero at the last date.",
+            "assumptions": "Listed input.",
+            "parameters": "Every action and date.",
+            "guarantee": "The original transition preserves the listed state domain.",
+            "evaluation": "Rewards are expectations. Every queried nonterminal history has the specified depth and no repeated actions."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "This works even when the history contains the hidden action."
+          }
+        },
+        {
+          "label": "Bound the positive correction",
+          "pages": "printed 204 / PDF 216",
+          "pdf_page": 216,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=216",
+          "math": "b_{h+1}/4\\le\\Delta\\le 3b_{h+1}/2",
+          "fallback": "The adjusted mean strictly exceeds the original mean by a controlled amount on every affected query.",
+          "plain": "The adjusted mean strictly exceeds the original mean by a controlled amount on every affected query.",
+          "relationship": "Bound the current score and the next maximum separately.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite actions with separated unit directions, the original deterministic transition and the second proposed mean reward. The reference stops only at a repeat or at a terminal input and pays zero at the last date.",
+            "assumptions": "A new action after a legal list containing k and separated directions.",
+            "parameters": "Nonfinal decisions.",
+            "guarantee": "The adjusted mean strictly exceeds the original mean by a controlled amount on every affected query.",
+            "evaluation": "Rewards are expectations. Every queried nonterminal history has the specified depth and no repeated actions."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The shift compares the two means at the same query."
+          }
+        },
+        {
+          "label": "Locate exactly the altered answers",
+          "pages": "printed 204 / PDF 216",
+          "pdf_page": 216,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=216",
+          "math": "q=r_2+C",
+          "fallback": "The successor is listed and the backup holds. The mean is unchanged exactly at the last decision, when the history excludes k, or when the action repeats.",
+          "plain": "The successor is listed and the backup holds. The mean is unchanged exactly at the last decision, when the history excludes k, or when the action repeats.",
+          "relationship": "Use the strict shift on the remaining case.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite actions with separated unit directions, the original deterministic transition and the second proposed mean reward. The reference stops only at a repeat or at a terminal input and pays zero at the last date.",
+            "assumptions": "Finite actions and separated directions.",
+            "parameters": "Every listed query before the horizon.",
+            "guarantee": "The successor is listed and the backup holds. The mean is unchanged exactly at the last decision, when the history excludes k, or when the action repeats.",
+            "evaluation": "Rewards are expectations. Every queried nonterminal history has the specified depth and no repeated actions."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Proposed repair",
+            "boundary": "Absorbed states retain zero mean."
+          }
+        },
+        {
+          "label": "Compare to a fixed reference",
+          "pages": "printed 205 / PDF 217",
+          "pdf_page": 217,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=217",
+          "math": "|\\Delta r|\\le 3b_{h+1}/2",
+          "fallback": "For actions other than k the successors agree. At the last date the mean error is at most half the final bias. Earlier it vanishes unless the history contains k, when it is at most three halves of the next bias.",
+          "plain": "For actions other than k the successors agree. At the last date the mean error is at most half the final bias. Earlier it vanishes unless the history contains k, when it is at most three halves of the next bias.",
+          "relationship": "Use the unchanged cases, then bound the correction.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite actions with separated unit directions, the original deterministic transition and the second proposed mean reward. The reference stops only at a repeat or at a terminal input and pays zero at the last date.",
+            "assumptions": "Separated directions and current action different from k.",
+            "parameters": "All listed queries.",
+            "guarantee": "For actions other than k the successors agree. At the last date the mean error is at most half the final bias. Earlier it vanishes unless the history contains k, when it is at most three halves of the next bias.",
+            "evaluation": "Rewards are expectations. Every queried nonterminal history has the specified depth and no repeated actions."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The reference is independent of k."
+          }
+        },
+        {
+          "label": "Choose a cutoff",
+          "pages": "printed 205 / PDF 217",
+          "pdf_page": 217,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=217",
+          "math": "|\\Delta r|\\le (3/2)2^{-m}",
+          "fallback": "If the action differs from k and the history avoids k whenever its length plus one is below m, the mean error is at most three halves times two to the negative m.",
+          "plain": "If the action differs from k and the history avoids k whenever its length plus one is below m, the mean error is at most three halves times two to the negative m.",
+          "relationship": "Use the bound on the geometric ratio and separate the last decision.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite actions with separated unit directions, the original deterministic transition and the second proposed mean reward. The reference stops only at a repeat or at a terminal input and pays zero at the last date.",
+            "assumptions": "Finite separated family and the stated exclusions.",
+            "parameters": "Any cutoff m up to the horizon.",
+            "guarantee": "If the action differs from k and the history avoids k whenever its length plus one is below m, the mean error is at most three halves times two to the negative m.",
+            "evaluation": "Rewards are expectations. Every queried nonterminal history has the specified depth and no repeated actions."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The shallow condition concerns the whole queried history."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Correct the discrepancy at the one-entry history",
+        "intro": "Hide action zero, use the two test directions, and query action one at the history containing zero with three decisions in total.",
+        "steps": [
+          {
+            "title": "Retain the transition",
+            "detail": "The original successor is a two-entry list.",
+            "math": "s^\\prime=[1,0]",
+            "fallback": "Both available actions now repeat."
+          },
+          {
+            "title": "Pay the current score",
+            "detail": "Every score at the successor is zero.",
+            "math": "r_2=1/9",
+            "fallback": "The original mean was negative one quarter."
+          },
+          {
+            "title": "Test a premature cutoff",
+            "detail": "The shift exceeds the bound for a depth threshold of three.",
+            "math": "13/36>3/16",
+            "fallback": "The history already contains the hidden action at depth one."
+          }
+        ],
+        "takeaway": "The shallow-history condition in the depth bound is essential. The regression test shallow_deviation checks this failure.",
+        "boundary": "At horizon two the same query is already on the last decision. Its original mean is one ninth and needs no change."
+      },
+      "proof_bridge": {
+        "title": "What changes before the last decision?",
+        "summary": "Only a fresh action on a history already containing the hidden action needs a correction.",
+        "steps": [
+          {
+            "title": "Bound the current score",
+            "detail": "The action differs from the hidden one.",
+            "math": "|q(s,a)|\\le b_{h+1}/2",
+            "fallback": "Apply the absolute competitor bound."
+          },
+          {
+            "title": "Bound the continuation",
+            "detail": "The hidden action repeats at the successor.",
+            "math": "0\\le C\\le b_{h+1}/4",
+            "fallback": "Its zero score anchors the maximum from below."
+          },
+          {
+            "title": "Combine the bounds",
+            "detail": "Subtract the original negative bias.",
+            "math": "\\Delta=q-C+b_{h+1}",
+            "fallback": "The shift lies between a quarter and three halves of the next bias."
+          }
+        ],
+        "boundary": "A query choosing the hidden action can still reveal it in the successor. The reference comparison excludes that choice."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "States, transitions and mean rewards",
+          "pages": "printed p. 202 / PDF p. 214",
+          "pdf_page": 214,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=214"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Query model and proof sketch",
+          "pages": "printed p. 205 / PDF p. 217",
+          "pdf_page": 217,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=217"
+        }
+      ]
+    },
+    {
+      "slug": "rl-tree-optimal-value",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Appendix B, finite-horizon optimal values for the adjusted mean",
+        "pages": "printed p. 204 / PDF p. 216",
+        "pdf_page": 216,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=216"
+      },
+      "notation": [
+        {
+          "term": "k",
+          "meaning": "Hidden action whose instance the oracle simulates."
+        },
+        {
+          "term": "s",
+          "meaning": "History with newest action first, or a terminal state."
+        },
+        {
+          "term": "q",
+          "meaning": "Linear score obtained by pairing the feature with the hidden direction."
+        },
+        {
+          "term": "b",
+          "meaning": "Bias at depth h, equal to the h-th power of three times the radius."
+        }
+      ],
+      "algorithm": {
+        "title": "Work back one date at a time",
+        "kind": "Optimal Q on the layered tree",
+        "steps": [
+          {
+            "title": "Initialize at the horizon",
+            "detail": "There is no remaining reward.",
+            "math": "V_H=0",
+            "fallback": "This holds even on a list with an unused action."
+          },
+          {
+            "title": "Evaluate the next state",
+            "detail": "The transition kernel is a point mass.",
+            "math": "Q_h=r_2+V_{h+1}(s^\\prime)",
+            "fallback": "A valid successor belongs to the next layer."
+          },
+          {
+            "title": "Maximize over actions",
+            "detail": "The repair makes every action value equal to its score.",
+            "math": "V_h(s)=\\max_a q(s,a)",
+            "fallback": "At the next earlier date this supplies the continuation."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.LinearTree.view_next",
+        "BanditRLProof.LinearTree.path_backup",
+        "BanditRLProof.LinearTree.optimal_scores",
+        "BanditRLProof.LinearTree.root_scores"
+      ],
+      "source_theorems": [
+        {
+          "label": "Read the successor",
+          "pages": "printed 202 / PDF 214",
+          "pdf_page": 214,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=214",
+          "math": "\\mathrm{view}(s^\\prime)=T(s,a)",
+          "fallback": "The encoded successor decodes to the original transition on every listed input.",
+          "plain": "The encoded successor decodes to the original transition on every listed input.",
+          "relationship": "The next list remains free of repeats.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite nonempty discrete actions and finite discrete states consisting of duplicate-free lists and one absorbing state. Use the library finite-horizon MDP with a deterministic kernel, the adjusted signed mean and separated unit directions.",
+            "assumptions": "Listed history and decidable action equality.",
+            "parameters": "Any action and date.",
+            "guarantee": "The encoded successor decodes to the original transition on every listed input.",
+            "evaluation": "Rewards are expectations. Every queried nonterminal history has the specified depth and no repeated actions."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "The fallback for invalid encodings is never used here."
+          }
+        },
+        {
+          "label": "Evaluate the transition integral",
+          "pages": "printed 204 / PDF 216",
+          "pdf_page": 216,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=216",
+          "math": "B_f=r_2+f(s^\\prime)",
+          "fallback": "For every continuation function the library Bellman action value is the adjusted mean at the listed date plus the continuation at the deterministic successor.",
+          "plain": "For every continuation function the library Bellman action value is the adjusted mean at the listed date plus the continuation at the deterministic successor.",
+          "relationship": "Integrate against a point mass.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite nonempty discrete actions and finite discrete states consisting of duplicate-free lists and one absorbing state. Use the library finite-horizon MDP with a deterministic kernel, the adjusted signed mean and separated unit directions.",
+            "assumptions": "Finite discrete spaces with a listed state at the specified depth.",
+            "parameters": "Any continuation and action.",
+            "guarantee": "For every continuation function the library Bellman action value is the adjusted mean at the listed date plus the continuation at the deterministic successor.",
+            "evaluation": "Rewards are expectations. Every queried nonterminal history has the specified depth and no repeated actions."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "Absorbed states have zero mean for every date."
+          }
+        },
+        {
+          "label": "Identify all matched optimal values",
+          "pages": "printed 204 / PDF 216",
+          "pdf_page": 216,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=216",
+          "math": "Q_h^*(s,a)=q(s,a)",
+          "fallback": "At every listed nonfinal or final decision each optimal action value is the linear score and the optimal value is the maximum score.",
+          "plain": "At every listed nonfinal or final decision each optimal action value is the linear score and the optimal value is the maximum score.",
+          "relationship": "Induct on the number of remaining decisions and use closure at the next layer.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite nonempty discrete actions and finite discrete states consisting of duplicate-free lists and one absorbing state. Use the library finite-horizon MDP with a deterministic kernel, the adjusted signed mean and separated unit directions.",
+            "assumptions": "Finite nonempty discrete actions and separated directions.",
+            "parameters": "Every matched state and action at dates below H.",
+            "guarantee": "At every listed nonfinal or final decision each optimal action value is the linear score and the optimal value is the maximum score.",
+            "evaluation": "Rewards are expectations. Every queried nonterminal history has the specified depth and no repeated actions."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Proposed repair",
+            "boundary": "The claim includes histories containing k and excludes dates inconsistent with list length."
+          }
+        },
+        {
+          "label": "Read the root gap",
+          "pages": "printed 205 / PDF 217",
+          "pdf_page": 217,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=217",
+          "math": "V_0=Q_0(k)=1",
+          "fallback": "The optimal root value and the value of choosing k are one. Every other action has absolute value at most the separation radius.",
+          "plain": "The optimal root value and the value of choosing k are one. Every other action has absolute value at most the separation radius.",
+          "relationship": "Specialize the identity to the empty history and evaluate the dot products.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite nonempty discrete actions and finite discrete states consisting of duplicate-free lists and one absorbing state. Use the library finite-horizon MDP with a deterministic kernel, the adjusted signed mean and separated unit directions.",
+            "assumptions": "Finite nonempty discrete actions and separated directions.",
+            "parameters": "Any positive horizon.",
+            "guarantee": "The optimal root value and the value of choosing k are one. Every other action has absolute value at most the separation radius.",
+            "evaluation": "Rewards are expectations. Every queried nonterminal history has the specified depth and no repeated actions."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived result",
+            "boundary": "Uniqueness at the root does not imply global greediness."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Why the date matters",
+        "intro": "Use two decisions and the two test directions. Hide action zero. At the empty history query action one.",
+        "steps": [
+          {
+            "title": "At the correct date",
+            "detail": "The immediate mean is negative one half. The next value is two thirds.",
+            "math": "Q_0=-1/2+2/3=1/6",
+            "fallback": "The score agrees."
+          },
+          {
+            "title": "At the wrong date",
+            "detail": "The stored history still has length zero, even though one decision remains.",
+            "math": "Q_1=-1/2+0",
+            "fallback": "The library terminal value removes the continuation."
+          },
+          {
+            "title": "Compare the answers",
+            "detail": "The feature ignores the externally supplied date.",
+            "math": "-1/2\\ne1/6",
+            "fallback": "The wrong_date test checks these values directly."
+          }
+        ],
+        "takeaway": "A finite carrier is convenient for integration. Each date has its own subset of legal queries.",
+        "boundary": "An absorbing input has zero reward and continuation at every date. It needs no stored clock."
+      },
+      "proof_bridge": {
+        "title": "Identify the best action at the root",
+        "summary": "The previous feature vanishes and the starting bias is one, so the feature of a first action is its unit direction.",
+        "steps": [
+          {
+            "title": "Test the hidden action",
+            "detail": "Pair a unit vector with itself.",
+            "math": "Q_0(k)=1",
+            "fallback": "This also holds with one decision."
+          },
+          {
+            "title": "Test a competitor",
+            "detail": "Use the separation assumption.",
+            "math": "|Q_0(a)|\\le\\rho\\le 1/6",
+            "fallback": "Every other action is strictly worse."
+          },
+          {
+            "title": "Subtract",
+            "detail": "The gap is uniform over the horizon.",
+            "math": "V_0-Q_0(a)\\ge5/6",
+            "fallback": "The root_gap test proves this inequality."
+          }
+        ],
+        "boundary": "Away from the root a listed history may contain k. The induction uses a finite maximizing action without assuming that it equals k."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "States, transitions and mean rewards",
+          "pages": "printed p. 202 / PDF p. 214",
+          "pdf_page": 214,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=214"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Query model and proof sketch",
+          "pages": "printed p. 205 / PDF p. 217",
+          "pdf_page": 217,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=217"
+        }
+      ]
     }
   ]
 }

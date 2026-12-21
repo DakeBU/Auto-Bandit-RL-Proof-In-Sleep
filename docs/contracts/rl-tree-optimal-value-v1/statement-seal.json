@@ -1,0 +1,47 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Appendix B, finite-horizon optimal values for the adjusted mean, printed p. 204 / PDF p. 216",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=216"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Finite nonempty actions and separated unit directions as in the printed construction. Where an estimate only uses an action or a list, no unnecessary finiteness or separation assumption is imposed.",
+    "At a queried date the state is terminal or a duplicate-free history of exactly that length."
+  ],
+  "representation": [
+    "Store histories in reverse chronological order. An optional list represents the terminal or nonterminal input.",
+    "Rewards here are signed expectations. The unit-variance noise and the adaptive sampling law are separate from these identities.",
+    "Use finite discrete spaces of actions and nodup lists plus a terminal state. A deterministic kernel implements the original successor.",
+    "The reward reads the date from the list length. For an absorbing input that length is zero and the reward vanishes at every date."
+  ],
+  "signatures": {
+    "BanditRLProof.LinearTree.view_next": {
+      "header": "theorem view_next {A : Type*} [DecidableEq A] (k a : A) (h : ℕ)\n    (s : PathState A) (hs : listed h (view s)) :\n    view (pathNext k s a) = treeNext k (view s) a",
+      "sha256": "33e976cc711cb1db0caa5cc641d731742684df08c752d2f1db44f8a537e81fca"
+    },
+    "BanditRLProof.LinearTree.path_backup": {
+      "header": "theorem path_backup {A : Type*} [DecidableEq A] [Fintype A] [MeasurableSpace A]\n    [MeasurableSingletonClass A] [MeasurableSpace (PathState A)]\n    [MeasurableSingletonClass (PathState A)]\n    {d : ℕ} (ρ : ℝ) (v : A → Fin d → ℝ) (k : A) (H h : ℕ)\n    (s : PathState A) (hs : listed h (view s)) (a : A) (f : PathState A → ℝ) :\n    (adjustedMDP ρ v k H).bellmanQ f s a =\n      adjustedMean ρ v k H h (view s) a + f (pathNext k s a)",
+      "sha256": "075b8d8850c8e64bd5af346d7abdd7916d9f1b5415e9613f479512369107a063"
+    },
+    "BanditRLProof.LinearTree.optimal_scores": {
+      "header": "theorem optimal_scores :\n  ∀ {A : Type*} [DecidableEq A] [Fintype A] [MeasurableSpace A]\n    [MeasurableSingletonClass A] [MeasurableSpace (PathState A)]\n    [MeasurableSingletonClass (PathState A)] [Nonempty A]\n    {d : ℕ} (ρ : ℝ) (v : A → Fin d → ℝ), separated ρ v →\n    ∀ (k : A) (H h : ℕ) (hh : h < H) (s : PathState A), listed h (view s) →\n      let M := adjustedMDP ρ v k H\n      M.optimalValueAt h hh.le s = envelope (treeScore ρ v k) (view s) ∧\n      ∀ a, M.bellmanQ (M.optimalValueAt (h+1) hh) s a = treeScore ρ v k (view s,a)",
+      "sha256": "9ee3c5d3d6b623a0508ac89c8c3b8cf4e887ce6c6b660f30da2aa6cc9d8c1e39"
+    },
+    "BanditRLProof.LinearTree.root_scores": {
+      "header": "theorem root_scores :\n  ∀ {A : Type*} [DecidableEq A] [Fintype A] [MeasurableSpace A]\n    [MeasurableSingletonClass A] [MeasurableSpace (PathState A)]\n    [MeasurableSingletonClass (PathState A)] [Nonempty A]\n    {d : ℕ} (ρ : ℝ) (v : A → Fin d → ℝ), separated ρ v →\n    ∀ (k : A) (H : ℕ) (hh : 0 < H),\n      let M := adjustedMDP ρ v k H\n      let s : PathState A := some ⟨[],List.nodup_nil⟩\n      let q := M.bellmanQ (M.optimalValueAt 1 hh) s\n      M.optimalValueAt 0 hh.le s = 1 ∧ q k = 1 ∧ ∀ a, a ≠ k → |q a| ≤ ρ",
+      "sha256": "7660bafcb98d45700257405e0095a398aa0026422ea1233389e81653e19363f5"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/TreeOptimalValue.lean": "4e175e1d28a9e5a253ffa4fa023f5afd29eb3e03ec68d6597d9e464c5636d3b4"
+  },
+  "blind_packet_sha256": "4d33b56d2564de1256db7345601d5cae6ecde8e77c2f9006b5185012d701a01d",
+  "packet_digests": [
+    "4d33b56d2564de1256db7345601d5cae6ecde8e77c2f9006b5185012d701a01d"
+  ],
+  "reviewed_statement": "abbrev PathState (A : Type*) := Option {l : List A // l.Nodup}\n\ndef view {A : Type*} (s : PathState A) := s.map Subtype.val\n\ndef encode {A : Type*} [DecidableEq A] : Option (List A) → PathState A\n  | none => none\n  | some l => if h : l.Nodup then some ⟨l,h⟩ else none\n\ndef pathNext {A : Type*} [DecidableEq A] (k : A) (s : PathState A) (a : A) :=\n  encode (treeNext k (view s) a)\n\ndef adjustedMDP {A : Type*} [DecidableEq A] [Fintype A] [MeasurableSpace A]\n    [MeasurableSingletonClass A] [MeasurableSpace (PathState A)]\n    [MeasurableSingletonClass (PathState A)]\n    {d : ℕ} (ρ : ℝ) (v : A → Fin d → ℝ) (k : A) (H : ℕ) : MDP (PathState A) A where\n  horizon := H\n  transition := Kernel.deterministic (fun z : PathState A × A => pathNext k z.1 z.2)\n    (measurable_of_finite _)\n  transition_isMarkov := by infer_instance\n  reward s a := adjustedMean ρ v k H ((view s).getD []).length (view s) a\n  measurable_reward := measurable_of_finite _\n\ndef valueTarget : Prop :=\n  ∀ {A : Type*} [DecidableEq A] [Fintype A] [MeasurableSpace A]\n    [MeasurableSingletonClass A] [MeasurableSpace (PathState A)]\n    [MeasurableSingletonClass (PathState A)] [Nonempty A]\n    {d : ℕ} (ρ : ℝ) (v : A → Fin d → ℝ), separated ρ v →\n    ∀ (k : A) (H h : ℕ) (hh : h < H) (s : PathState A), listed h (view s) →\n      let M := adjustedMDP ρ v k H\n      M.optimalValueAt h hh.le s = envelope (treeScore ρ v k) (view s) ∧\n      ∀ a, M.bellmanQ (M.optimalValueAt (h+1) hh) s a = treeScore ρ v k (view s,a)\n\ndef rootTarget : Prop :=\n  ∀ {A : Type*} [DecidableEq A] [Fintype A] [MeasurableSpace A]\n    [MeasurableSingletonClass A] [MeasurableSpace (PathState A)]\n    [MeasurableSingletonClass (PathState A)] [Nonempty A]\n    {d : ℕ} (ρ : ℝ) (v : A → Fin d → ℝ), separated ρ v →\n    ∀ (k : A) (H : ℕ) (hh : 0 < H),\n      let M := adjustedMDP ρ v k H\n      let s : PathState A := some ⟨[],List.nodup_nil⟩\n      let q := M.bellmanQ (M.optimalValueAt 1 hh) s\n      M.optimalValueAt 0 hh.le s = 1 ∧ q k = 1 ∧ ∀ a, a ≠ k → |q a| ≤ ρ",
+  "correspondence": "This is the second repaired model. The library optimal action values equal the candidate on all listed layers. There is no claim of a globally greedy hidden action or an adaptive query lower bound."
+}

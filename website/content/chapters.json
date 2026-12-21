@@ -3423,6 +3423,70 @@
         "Restricting queries to histories omitting the hidden action changes the common state domain. A query lower bound requires a separate construction and information argument."
       ],
       "status": "compiled"
+    },
+    {
+      "slug": "rl-common-tree",
+      "title": "What does a repaired stopping rule reveal?",
+      "short_title": "Early stopping on the common tree",
+      "summary": "A simulator can receive a query about a history that its own trajectories never visit. Ending such histories immediately restores the Bellman equation. The successor then reveals a membership test for the hidden action.",
+      "audience": "Readers studying the difference between a rollout and a generative query.",
+      "completion_definition": "Prove preservation on live paths, establish the common-domain equation and exhibit the extra signal in the transition.",
+      "learning_goals": [
+        "Separate legal queries from live trajectories.",
+        "Repair the equation at an unreachable state.",
+        "Read a set membership test from one successor."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/CommonTree.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "This construction may expose many candidate actions in a single query. Its Bellman property gives no query lower bound."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-adjusted-tree",
+      "title": "Can the original successor be kept?",
+      "short_title": "Change the mean and keep the transition",
+      "summary": "The successor already determines the continuation score. Subtract it from the target score to obtain the only compatible mean. Exactly one class of queries changes, and its deviation shrinks geometrically with depth.",
+      "audience": "Readers studying the difference between a rollout and a generative query.",
+      "completion_definition": "Identify the necessary changes, prove the all-state backup and give a depth-dependent comparison to a fixed reference.",
+      "learning_goals": [
+        "Locate every changed reward.",
+        "Compute the change on a two-action example.",
+        "Bound the mean difference on a deep query."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/AdjustedTree.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "A pointwise bound on means leaves open how an adaptive algorithm uses many noisy samples."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-tree-optimal-value",
+      "title": "Does the linear score equal the optimal value?",
+      "short_title": "Optimal Q on the layered tree",
+      "summary": "Backward induction turns the second repair into an identity for the actual optimal action values. It covers every legal history at its own date, including histories that a rollout cannot visit. Only the root needs a unique best action.",
+      "audience": "Readers studying the difference between a rollout and a generative query.",
+      "completion_definition": "Connect the adjusted equation to the library optimal action value and obtain the exact root gap bound.",
+      "learning_goals": [
+        "Evaluate a deterministic transition integral.",
+        "Prove optimality on the legal layer at each date.",
+        "Measure the loss of choosing a different root action."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/TreeOptimalValue.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The identities apply to matched dates. A model with every history available at every date would require another argument.",
+        "No distribution over adaptive query transcripts is constructed here."
+      ],
+      "status": "compiled"
     }
   ]
 }

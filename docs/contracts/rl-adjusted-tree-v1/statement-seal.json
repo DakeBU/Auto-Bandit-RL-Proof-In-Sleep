@@ -1,0 +1,49 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Appendix B, alternative mean reward after Lemma B.4, printed p. 204 / PDF p. 216",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=216"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Finite nonempty actions and separated unit directions as in the printed construction. Where an estimate only uses an action or a list, no unnecessary finiteness or separation assumption is imposed.",
+    "At a queried date the state is terminal or a duplicate-free history of exactly that length."
+  ],
+  "representation": [
+    "Store histories in reverse chronological order. An optional list represents the terminal or nonterminal input.",
+    "Rewards here are signed expectations. The unit-variance noise and the adaptive sampling law are separate from these identities."
+  ],
+  "signatures": {
+    "BanditRLProof.LinearTree.listed_next": {
+      "header": "theorem listed_next {A : Type*} [DecidableEq A] (h : ℕ) (k a : A) (s : Option (List A))\n    (hs : listed h s) : listed (h+1) (treeNext k s a)",
+      "sha256": "71f4df671651dc48889f9502a64d262feb7a6abcc21ee61618e08269952e58bb"
+    },
+    "BanditRLProof.LinearTree.change_bounds": {
+      "header": "theorem change_bounds :\n  ∀ {A : Type*} [DecidableEq A] [Finite A] {d : ℕ} (ρ : ℝ) (v : A → Fin d → ℝ),\n    separated ρ v → ∀ (H : ℕ) (s : List A) (k a : A),\n      s.length+1 < H → s.Nodup → k ∈ s → a ∉ s →\n      let Δ := adjustedMean ρ v k H s.length (some s) a - treeMean ρ v k H s.length (some s) a\n      decay ρ (s.length+1) / 4 ≤ Δ ∧ Δ ≤ 3 * decay ρ (s.length+1) / 2",
+      "sha256": "374dcd0350b33e08641d0ff72a694f79f75060a14e6ccc98a3ee9f354fec3a82"
+    },
+    "BanditRLProof.LinearTree.adjusted_equation": {
+      "header": "theorem adjusted_equation :\n  ∀ {A : Type*} [DecidableEq A] [Finite A] {d : ℕ} (ρ : ℝ) (v : A → Fin d → ℝ),\n    separated ρ v → ∀ (H h : ℕ) (k : A) (s : Option (List A)) (a : A),\n      h < H → listed h s →\n      listed (h+1) (treeNext k s a) ∧\n      (treeScore ρ v k (s,a) = adjustedMean ρ v k H h s a +\n        if h+1 = H then 0 else envelope (treeScore ρ v k) (treeNext k s a)) ∧\n      (adjustedMean ρ v k H h s a = treeMean ρ v k H h s a ↔\n        h+1 = H ∨ k ∉ s.getD [] ∨ a ∈ s.getD [])",
+      "sha256": "496ae0bd1a4f2ff4b9b7daf01820fa6a77579c0ffadd49a9098013626e5f9553"
+    },
+    "BanditRLProof.LinearTree.reference_gap": {
+      "header": "theorem reference_gap :\n  ∀ {A : Type*} [DecidableEq A] [Finite A] {d : ℕ} (ρ : ℝ) (v : A → Fin d → ℝ),\n    separated ρ v → ∀ (H h : ℕ) (k : A) (s : Option (List A)) (a : A),\n      h < H → listed h s → a ≠ k →\n      treeNext k s a = referenceNext s a ∧\n        |adjustedMean ρ v k H h s a - referenceMean ρ H h s a| ≤\n          if h+1 = H then decay ρ H / 2\n          else if k ∈ s.getD [] then 3 * decay ρ (h+1) / 2 else 0",
+      "sha256": "b2172cb2c651c7c580a532e0427de1f0f34da378919fb4646783d61ac0d59155"
+    },
+    "BanditRLProof.LinearTree.depth_bound": {
+      "header": "theorem depth_bound :\n  ∀ {A : Type*} [DecidableEq A] [Finite A] {d : ℕ} (ρ : ℝ) (v : A → Fin d → ℝ),\n    separated ρ v → ∀ (H h m : ℕ) (k : A) (s : Option (List A)) (a : A),\n      m ≤ H → h < H → listed h s → a ≠ k →\n      (h+1 < m → k ∉ s.getD []) →\n      |adjustedMean ρ v k H h s a - referenceMean ρ H h s a| ≤\n        3/2 * (1/2:ℝ)^m",
+      "sha256": "29149db4de0f0ae21bc2e8a7e621ac52fd467ff3cb90b78fdb689d8205cd5203"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/AdjustedTree.lean": "52c647545a19274c8c382b42a912b9af0cb482fc52a4a9f5859dc6661d2feec0"
+  },
+  "blind_packet_sha256": "7fa1217b466858fc1792fe084df99acbac9c6b6e6343fd385b028578aed0de95",
+  "packet_digests": [
+    "7fa1217b466858fc1792fe084df99acbac9c6b6e6343fd385b028578aed0de95"
+  ],
+  "reviewed_statement": "def adjustedMean {A : Type*} [DecidableEq A] {d : ℕ} (ρ : ℝ) (v : A → Fin d → ℝ)\n    (k : A) (H h : ℕ) (s : Option (List A)) (a : A) : ℝ :=\n  treeScore ρ v k (s,a) -\n    if h+1 = H then 0 else envelope (treeScore ρ v k) (treeNext k s a)\n\ndef adjustTarget : Prop :=\n  ∀ {A : Type*} [DecidableEq A] [Finite A] {d : ℕ} (ρ : ℝ) (v : A → Fin d → ℝ),\n    separated ρ v → ∀ (H h : ℕ) (k : A) (s : Option (List A)) (a : A),\n      h < H → listed h s →\n      listed (h+1) (treeNext k s a) ∧\n      (treeScore ρ v k (s,a) = adjustedMean ρ v k H h s a +\n        if h+1 = H then 0 else envelope (treeScore ρ v k) (treeNext k s a)) ∧\n      (adjustedMean ρ v k H h s a = treeMean ρ v k H h s a ↔\n        h+1 = H ∨ k ∉ s.getD [] ∨ a ∈ s.getD [])\n\ndef changeTarget : Prop :=\n  ∀ {A : Type*} [DecidableEq A] [Finite A] {d : ℕ} (ρ : ℝ) (v : A → Fin d → ℝ),\n    separated ρ v → ∀ (H : ℕ) (s : List A) (k a : A),\n      s.length+1 < H → s.Nodup → k ∈ s → a ∉ s →\n      let Δ := adjustedMean ρ v k H s.length (some s) a - treeMean ρ v k H s.length (some s) a\n      decay ρ (s.length+1) / 4 ≤ Δ ∧ Δ ≤ 3 * decay ρ (s.length+1) / 2\n\ndef deviationTarget : Prop :=\n  ∀ {A : Type*} [DecidableEq A] [Finite A] {d : ℕ} (ρ : ℝ) (v : A → Fin d → ℝ),\n    separated ρ v → ∀ (H h : ℕ) (k : A) (s : Option (List A)) (a : A),\n      h < H → listed h s → a ≠ k →\n      treeNext k s a = referenceNext s a ∧\n        |adjustedMean ρ v k H h s a - referenceMean ρ H h s a| ≤\n          if h+1 = H then decay ρ H / 2\n          else if k ∈ s.getD [] then 3 * decay ρ (h+1) / 2 else 0\n\ndef deepTarget : Prop :=\n  ∀ {A : Type*} [DecidableEq A] [Finite A] {d : ℕ} (ρ : ℝ) (v : A → Fin d → ℝ),\n    separated ρ v → ∀ (H h m : ℕ) (k : A) (s : Option (List A)) (a : A),\n      m ≤ H → h < H → listed h s → a ≠ k →\n      (h+1 < m → k ∉ s.getD []) →\n      |adjustedMean ρ v k H h s a - referenceMean ρ H h s a| ≤\n        3/2 * (1/2:ℝ)^m",
+  "correspondence": "The original all-state equation fails. This distinct mean yields the equation on the full layered domain and controls the error for individual queries."
+}

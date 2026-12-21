@@ -963,6 +963,22 @@ class BookRegistryTests(unittest.TestCase):
                 self.assertEqual([chapter], nodes[key]["chapters"])
                 self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
 
+    def test_layered_tree_repair_teaching_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ('rl-common-tree', ('BanditRLProof.LinearTree.live_iff', 'BanditRLProof.LinearTree.preserved_path', 'BanditRLProof.LinearTree.terminal_max', 'BanditRLProof.LinearTree.complete_equation', 'BanditRLProof.LinearTree.stopping_test', 'BanditRLProof.LinearTree.quiet_query', 'BanditRLProof.LinearTree.probe_means', 'BanditRLProof.LinearTree.listed', 'BanditRLProof.LinearTree.completeNext', 'BanditRLProof.LinearTree.completeMean', 'BanditRLProof.LinearTree.referenceNext', 'BanditRLProof.LinearTree.referenceMean')),
+            ('rl-adjusted-tree', ('BanditRLProof.LinearTree.listed_next', 'BanditRLProof.LinearTree.change_bounds', 'BanditRLProof.LinearTree.adjusted_equation', 'BanditRLProof.LinearTree.reference_gap', 'BanditRLProof.LinearTree.depth_bound', 'BanditRLProof.LinearTree.adjustedMean')),
+            ('rl-tree-optimal-value', ('BanditRLProof.LinearTree.view_next', 'BanditRLProof.LinearTree.path_backup', 'BanditRLProof.LinearTree.optimal_scores', 'BanditRLProof.LinearTree.root_scores', 'BanditRLProof.LinearTree.PathState', 'BanditRLProof.LinearTree.view', 'BanditRLProof.LinearTree.encode', 'BanditRLProof.LinearTree.pathNext', 'BanditRLProof.LinearTree.adjustedMDP')),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:" + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
     def test_sleeping_kt_and_policy_comparisons_have_distinct_owners(self):
         registry = self.registry(verified=True)
         nodes = membership_index(registry)
