@@ -1,0 +1,209 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-FITTED-FLOOR-20261221",
+  "route": "reinforcement-learning/chapter-4/fitted-floor",
+  "frontier_cell": "rl-fitted-floor",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "A sufficient finite-space repair for Lemma 4.4 and Theorem 4.3, printed p. 55 / PDF p. 67",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=67"
+  },
+  "target": "Prove the repaired policy bound for every finite fitted prefix using one probability event for the full class.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/FittedFloor.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.DiscountedRL.FittedFloor.bridge",
+    "BanditRLProof.DiscountedRL.FittedFloor.atom_loss",
+    "BanditRLProof.DiscountedRL.FittedFloor.constant_cost",
+    "BanditRLProof.DiscountedRL.FittedFloor.norm_residual",
+    "BanditRLProof.DiscountedRL.FittedFloor.initial_gap",
+    "BanditRLProof.DiscountedRL.FittedFloor.noisy_sweep",
+    "BanditRLProof.DiscountedRL.FittedFloor.integrated_loss",
+    "BanditRLProof.DiscountedRL.FittedFloor.policy_bound",
+    "BanditRLProof.DiscountedRL.FittedFloor.split_cost",
+    "BanditRLProof.DiscountedRL.FittedFloor.learned"
+  ],
+  "source_assumptions": [
+    "Finite state and action spaces with a nonempty action set, measurable singletons, a Markov transition kernel, discount strictly between zero and one and deterministic rewards in the unit interval.",
+    "Replace the printed coverage condition by a fixed C at least one with logging mass at least its reciprocal at every pair. A bounded initial table suffices for the deterministic comparison.",
+    "Independent rows from one batch, finite nonempty bounded class fixed before sampling, and positive sample size for the statistical result."
+  ],
+  "representation": [
+    "A separate sufficient repair. The same numerical C from discounted occupancy need not work. The floor forces C to be at least the number of pairs.",
+    "Use the original history-policy optimum and initial distribution. The deterministic stationary evaluation is identified with history evaluation for every returned rule.",
+    "The same event covers every initial class member, every stopping index, and every finite sequence of empirical minimizing choices. There is no post-stop constraint."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Reuse history and stationary path returns, Bellman contraction, the greedy performance comparison and the shared fitted regression event."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.DiscountedRL.greedy_loss",
+      "BanditRLProof.DiscountedRL.backup_contraction",
+      "BanditRLProof.DiscountedRL.Candidate.fixed_backup",
+      "BanditRLProof.DiscountedRL.stationary_consistency",
+      "BanditRLProof.DiscountedRL.point_eq_potential",
+      "BanditRLProof.DiscountedRL.FittedGuarantee.uniform_bound"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.DiscountedRL.FittedFloor.bridge",
+      "BanditRLProof.DiscountedRL.FittedFloor.atom_loss",
+      "BanditRLProof.DiscountedRL.FittedFloor.constant_cost",
+      "BanditRLProof.DiscountedRL.FittedFloor.norm_residual",
+      "BanditRLProof.DiscountedRL.FittedFloor.initial_gap",
+      "BanditRLProof.DiscountedRL.FittedFloor.noisy_sweep",
+      "BanditRLProof.DiscountedRL.FittedFloor.integrated_loss",
+      "BanditRLProof.DiscountedRL.FittedFloor.policy_bound",
+      "BanditRLProof.DiscountedRL.FittedFloor.split_cost",
+      "BanditRLProof.DiscountedRL.FittedFloor.learned"
+    ],
+    "known_consumers": [
+      "BanditRLProof.DiscountedRL.FittedFloor.integrated_loss",
+      "BanditRLProof.DiscountedRL.FittedFloor.policy_bound",
+      "BanditRLProof.DiscountedRL.FittedFloor.learned",
+      "Tests.FittedFloorCanary.waiting_chain"
+    ],
+    "planned_consumers": [
+      "Compare the mass requirement to alternative conditions that control visits at individual dates."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Require explicit mass on each pair before passing to the largest residual. Do not reuse the discounted coverage constant."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-fitted-floor",
+    "blind_decoder": "Independent neutral_b recovered the policy equivalence, minimum logging mass, exact performance estimate and one common finite-prefix event. Packet SHA256 values ba2feb2fcc703fa05c4d0cad71691ec6f10a541dae6168b1c4c7f5e78ad3a9b9",
+    "source_reviewer": "Independent rl_source checked the pinned book and accepted these as new sufficient results, including the absence of a horizon charge in the logarithm.",
+    "remaining_semantic_delta": "A separate sufficient repair. The same numerical C from discounted occupancy need not work. The floor forces C to be at least the number of pairs. Use the original history-policy optimum and initial distribution. The deterministic stationary evaluation is identified with history evaluation for every returned rule. The same event covers every initial class member, every stopping index, and every finite sequence of empirical minimizing choices. There is no post-stop constraint."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "This is an application of greedy loss, contraction and the finite regression theorem under a new sufficient condition.",
+    "focus_targets": [
+      "BanditRLProof.DiscountedRL.FittedFloor.bridge",
+      "BanditRLProof.DiscountedRL.FittedFloor.atom_loss",
+      "BanditRLProof.DiscountedRL.FittedFloor.constant_cost",
+      "BanditRLProof.DiscountedRL.FittedFloor.norm_residual",
+      "BanditRLProof.DiscountedRL.FittedFloor.initial_gap",
+      "BanditRLProof.DiscountedRL.FittedFloor.noisy_sweep",
+      "BanditRLProof.DiscountedRL.FittedFloor.integrated_loss",
+      "BanditRLProof.DiscountedRL.FittedFloor.policy_bound",
+      "BanditRLProof.DiscountedRL.FittedFloor.split_cost",
+      "BanditRLProof.DiscountedRL.FittedFloor.learned"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: When does a small fitted error guarantee a good policy?",
+    "banditrlwiki": "no-change-with-reason: finite Bandit model unaffected.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "A stronger coverage assumption gives a valid finite-space repair. It leaves the printed bounds refuted under the original assumptions. The regression constants are unchanged.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.FittedFloor",
+      "python -B -m unittest tools.test_book_registry",
+      "The countdown model has normalized coverage 23.01 and needs a floor constant at least 2301. Its repaired residual term exceeds the full possible policy loss."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/FittedFloor.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-fitted-floor:ba2feb2fcc703fa05c4d0cad71691ec6f10a541dae6168b1c4c7f5e78ad3a9b9"
+      ],
+      "expected_information_gain": "Prove the repaired policy bound for every finite fitted prefix using one probability event for the full class.",
+      "shared_verified_context_digest": "ba2feb2fcc703fa05c4d0cad71691ec6f10a541dae6168b1c4c7f5e78ad3a9b9"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Identify stationary and history returns by the fixed-policy Bellman equations.",
+      "selection_reason": "Require explicit mass on each pair before passing to the largest residual. Do not reuse the discounted coverage constant."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 10,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Derived repair for Lemma 4.4",
+        "Derived repair for Theorem 4.3",
+        "Common event from Lemma 4.5"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.DiscountedRL.FittedFloor.bridge",
+        "BanditRLProof.DiscountedRL.FittedFloor.atom_loss",
+        "BanditRLProof.DiscountedRL.FittedFloor.constant_cost",
+        "BanditRLProof.DiscountedRL.FittedFloor.norm_residual",
+        "BanditRLProof.DiscountedRL.FittedFloor.initial_gap",
+        "BanditRLProof.DiscountedRL.FittedFloor.noisy_sweep",
+        "BanditRLProof.DiscountedRL.FittedFloor.integrated_loss",
+        "BanditRLProof.DiscountedRL.FittedFloor.policy_bound",
+        "BanditRLProof.DiscountedRL.FittedFloor.split_cost",
+        "BanditRLProof.DiscountedRL.FittedFloor.learned"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

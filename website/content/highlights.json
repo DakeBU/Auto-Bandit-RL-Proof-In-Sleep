@@ -20665,6 +20665,191 @@
         "BanditRLProof.DiscountedRL.Pulse.properties",
         "BanditRLProof.DiscountedRL.Countdown.coverage"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.FittedFloor.bridge",
+      "title": "Connect the two policy models",
+      "chapter": "rl-fitted-floor",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A deterministic stationary rule has the same return as a history policy that ignores its past.",
+      "math": "V^{f}_{\\rm hist}=V^{f}_{\\rm stat}",
+      "intuition": "Lift the stationary action value to the current pair in a history record.",
+      "why": "Give every pair a minimum logging probability. This controls the largest error in a fitted table, which lets Bellman contraction and greedy loss recover the performance comparison. A common regression event works for every stopping time on a single batch.",
+      "position": "Connect the two policy models",
+      "proof_idea": "Lift the stationary action value to the current pair in a history record.",
+      "lean_notes": "This concerns equality of values.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.point_eq_potential",
+        "BanditRLProof.DiscountedRL.deterministic_consistency",
+        "BanditRLProof.DiscountedRL.historyV_average"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.FittedFloor.atom_loss",
+      "title": "Read off a single error",
+      "chapter": "rl-fitted-floor",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Each input error is controlled by the root mean square times the square root of the constant.",
+      "math": "|u(x)|\\le\\sqrt{C E}",
+      "intuition": "Keep one nonnegative term of the integral.",
+      "why": "Give every pair a minimum logging probability. This controls the largest error in a fitted table, which lets Bellman contraction and greedy loss recover the performance comparison. A common regression event works for every stopping time on a single batch.",
+      "position": "Read off a single error",
+      "proof_idea": "Keep one nonnegative term of the integral.",
+      "lean_notes": "Here E is the mean square of u.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.FittedFloor.constant_cost",
+      "title": "Count the inputs",
+      "chapter": "rl-fitted-floor",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The minimum mass condition costs at least the number of inputs.",
+      "math": "C\\ge|X|",
+      "intuition": "Sum the lower bounds and use total mass one.",
+      "why": "Give every pair a minimum logging probability. This controls the largest error in a fitted table, which lets Bellman contraction and greedy loss recover the performance comparison. A common regression event works for every stopping time on a single batch.",
+      "position": "Count the inputs",
+      "proof_idea": "Sum the lower bounds and use total mass one.",
+      "lean_notes": "For control the inputs are pairs.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.FittedFloor.norm_residual",
+      "title": "Control the entire table",
+      "chapter": "rl-fitted-floor",
+      "featured": false,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The largest Bellman residual obeys the single-input estimate.",
+      "math": "\\|f-Tg\\|_\\infty\\le\\sqrt{CE}",
+      "intuition": "Apply the atom estimate at every coordinate.",
+      "why": "Give every pair a minimum logging probability. This controls the largest error in a fitted table, which lets Bellman contraction and greedy loss recover the performance comparison. A common regression event works for every stopping time on a single batch.",
+      "position": "Control the entire table",
+      "proof_idea": "Apply the atom estimate at every coordinate.",
+      "lean_notes": "The bound has no assumption on how the predictions were chosen.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.FittedFloor.atom_loss",
+        "BanditRLProof.DiscountedRL.FittedControl.error"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.FittedFloor.initial_gap",
+      "title": "Initialize the contraction",
+      "chapter": "rl-fitted-floor",
+      "featured": false,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "The distance from the starting table to the optimum is at most one full return.",
+      "math": "d_0\\le H",
+      "intuition": "Both tables lie in the same interval.",
+      "why": "Give every pair a minimum logging probability. This controls the largest error in a fitted table, which lets Bellman contraction and greedy loss recover the performance comparison. A common regression event works for every stopping time on a single batch.",
+      "position": "Initialize the contraction",
+      "proof_idea": "Both tables lie in the same interval.",
+      "lean_notes": "Subsequent tables do not need this range for the deterministic comparison.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.candidate_exists",
+        "BanditRLProof.DiscountedRL.actionValue_bounds"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.FittedFloor.noisy_sweep",
+      "title": "Accumulate the perturbations",
+      "chapter": "rl-fitted-floor",
+      "featured": true,
+      "teaching_order": 6,
+      "source_match": "consumer",
+      "plain": "A common uniform error allowance controls every approximate update.",
+      "math": "d_K\\le H(b+\\gamma^K)",
+      "intuition": "Use the fixed point and apply Bellman contraction at each step.",
+      "why": "Give every pair a minimum logging probability. This controls the largest error in a fitted table, which lets Bellman contraction and greedy loss recover the performance comparison. A common regression event works for every stopping time on a single batch.",
+      "position": "Accumulate the perturbations",
+      "proof_idea": "Use the fixed point and apply Bellman contraction at each step.",
+      "lean_notes": "The contribution of the starting error decays geometrically.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.FittedFloor.initial_gap",
+        "BanditRLProof.DiscountedRL.backup_contraction",
+        "BanditRLProof.DiscountedRL.Candidate.fixed_backup"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.FittedFloor.integrated_loss",
+      "title": "Average greedy loss",
+      "chapter": "rl-fitted-floor",
+      "featured": false,
+      "teaching_order": 7,
+      "source_match": "consumer",
+      "plain": "The expected loss is bounded for every initial distribution.",
+      "math": "L\\le2H d_K",
+      "intuition": "Use the identity between the stationary and history returns in the pointwise greedy bound.",
+      "why": "Give every pair a minimum logging probability. This controls the largest error in a fitted table, which lets Bellman contraction and greedy loss recover the performance comparison. A common regression event works for every stopping time on a single batch.",
+      "position": "Average greedy loss",
+      "proof_idea": "Use the identity between the stationary and history returns in the pointwise greedy bound.",
+      "lean_notes": "The optimizing policy may use the full past.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.FittedFloor.bridge",
+        "BanditRLProof.DiscountedRL.greedy_loss"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.FittedFloor.policy_bound",
+      "title": "Repair the residual comparison",
+      "chapter": "rl-fitted-floor",
+      "featured": true,
+      "teaching_order": 8,
+      "source_match": "consumer",
+      "plain": "The performance formula holds with the stronger minimum mass requirement.",
+      "math": "L\\le2H^2(\\sqrt C\\epsilon+\\gamma^K)",
+      "intuition": "Bound each uniform residual and apply the approximate update estimate.",
+      "why": "Give every pair a minimum logging probability. This controls the largest error in a fitted table, which lets Bellman contraction and greedy loss recover the performance comparison. A common regression event works for every stopping time on a single batch.",
+      "position": "Repair the residual comparison",
+      "proof_idea": "Bound each uniform residual and apply the approximate update estimate.",
+      "lean_notes": "The constant can differ from the normalized occupancy ratio.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.FittedFloor.integrated_loss",
+        "BanditRLProof.DiscountedRL.FittedFloor.norm_residual",
+        "BanditRLProof.DiscountedRL.FittedFloor.noisy_sweep"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.FittedFloor.split_cost",
+      "title": "Separate two errors",
+      "chapter": "rl-fitted-floor",
+      "featured": false,
+      "teaching_order": 9,
+      "source_match": "consumer",
+      "plain": "Two nonnegative costs may be priced separately.",
+      "math": "\\sqrt{a+b}\\le\\sqrt a+\\sqrt b",
+      "intuition": "Square the proposed bound and retain the nonnegative cross term.",
+      "why": "Give every pair a minimum logging probability. This controls the largest error in a fitted table, which lets Bellman contraction and greedy loss recover the performance comparison. A common regression event works for every stopping time on a single batch.",
+      "position": "Separate two errors",
+      "proof_idea": "Square the proposed bound and retain the nonnegative cross term.",
+      "lean_notes": "The formal statement also works with totalized square roots.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.DiscountedRL.FittedFloor.learned",
+      "title": "Guarantee every stopping choice",
+      "chapter": "rl-fitted-floor",
+      "featured": true,
+      "teaching_order": 10,
+      "source_match": "consumer",
+      "plain": "A shared event controls policy loss for all initial class members, finite horizons and minimizing choices.",
+      "math": "\\Pr(G)\\ge1-\\delta",
+      "intuition": "Use the regression bound, the repaired propagation inequality and the square root split.",
+      "why": "Give every pair a minimum logging probability. This controls the largest error in a fitted table, which lets Bellman contraction and greedy loss recover the performance comparison. A common regression event works for every stopping time on a single batch.",
+      "position": "Guarantee every stopping choice",
+      "proof_idea": "Use the regression bound, the repaired propagation inequality and the square root split.",
+      "lean_notes": "This uses the same independent log throughout and a fixed finite class.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.FittedFloor.policy_bound",
+        "BanditRLProof.DiscountedRL.FittedFloor.split_cost",
+        "BanditRLProof.DiscountedRL.FittedGuarantee.uniform_bound"
+      ]
     }
   ]
 }

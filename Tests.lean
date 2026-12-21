@@ -281,3 +281,4 @@ import Tests.FittedGuarantee
 import Tests.Countdown
 import Tests.Pulse
 import Tests.CountdownFailure
+import Tests.FittedFloor

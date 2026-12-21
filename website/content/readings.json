@@ -30025,6 +30025,277 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=68"
         }
       ]
+    },
+    {
+      "slug": "rl-fitted-floor",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "A sufficient finite-space repair for Lemma 4.4 and Theorem 4.3",
+        "pages": "printed p. 55 / PDF p. 67",
+        "pdf_page": 67,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=67"
+      },
+      "notation": [
+        {
+          "term": "C",
+          "meaning": "Reciprocal of a common lower bound on logging mass."
+        },
+        {
+          "term": "H",
+          "meaning": "Maximum discounted return, one over one minus the discount."
+        },
+        {
+          "term": "E",
+          "meaning": "Mean squared residual under the logging law."
+        },
+        {
+          "term": "I",
+          "meaning": "Worst best squared approximation error for the fixed finite class."
+        }
+      ],
+      "algorithm": {
+        "title": "Check the logger before using the bound",
+        "kind": "A stronger coverage condition",
+        "steps": [
+          {
+            "title": "Find the rarest pair",
+            "detail": "Even pairs that optimal policies seldom use must receive sufficient logging mass.",
+            "math": "C\\nu(x)\\ge1",
+            "fallback": "A missing pair rules out this repair."
+          },
+          {
+            "title": "Read off the worst error",
+            "detail": "The total mean square includes the contribution of each input.",
+            "math": "|e(x)|\\le\\sqrt{CE}",
+            "fallback": "The same constant works for every fitted step."
+          },
+          {
+            "title": "Use the final greedy policy",
+            "detail": "Control the final table by contraction and apply the greedy loss inequality from Chapter 1.",
+            "math": "L\\le2H\\|Q_K-Q^*\\|_\\infty",
+            "fallback": "Every maximizing choice is allowed."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.DiscountedRL.FittedFloor.bridge",
+        "BanditRLProof.DiscountedRL.FittedFloor.atom_loss",
+        "BanditRLProof.DiscountedRL.FittedFloor.constant_cost",
+        "BanditRLProof.DiscountedRL.FittedFloor.noisy_sweep",
+        "BanditRLProof.DiscountedRL.FittedFloor.policy_bound",
+        "BanditRLProof.DiscountedRL.FittedFloor.learned"
+      ],
+      "source_theorems": [
+        {
+          "label": "Connect the two policy models",
+          "pages": "printed 54 / PDF 66",
+          "pdf_page": 66,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=66",
+          "math": "V^{f}_{\\rm hist}=V^{f}_{\\rm stat}",
+          "fallback": "A deterministic stationary rule has the same return as a history policy that ignores its past.",
+          "plain": "A deterministic stationary rule has the same return as a history policy that ignores its past.",
+          "relationship": "Lift the stationary action value to the current pair in a history record.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite state and action spaces, a nonempty action set, a Markov transition kernel, rewards between zero and one, and discount strictly between zero and one. For a fixed constant at least one, every pair must have probability at least its reciprocal under the logger.",
+            "assumptions": "Bounded rewards.",
+            "parameters": "Every fixed rule.",
+            "guarantee": "A deterministic stationary rule has the same return as a history policy that ignores its past.",
+            "evaluation": "Initial performance under a uniform lower bound on logging mass."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived repair",
+            "boundary": "This concerns equality of values."
+          }
+        },
+        {
+          "label": "Read off a single error",
+          "pages": "printed 54 / PDF 66",
+          "pdf_page": 66,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=66",
+          "math": "|u(x)|\\le\\sqrt{C E}",
+          "fallback": "Each input error is controlled by the root mean square times the square root of the constant.",
+          "plain": "Each input error is controlled by the root mean square times the square root of the constant.",
+          "relationship": "Keep one nonnegative term of the integral.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite state and action spaces, a nonempty action set, a Markov transition kernel, rewards between zero and one, and discount strictly between zero and one. For a fixed constant at least one, every pair must have probability at least its reciprocal under the logger.",
+            "assumptions": "Every atom has the required minimum mass.",
+            "parameters": "Any finite input space.",
+            "guarantee": "Each input error is controlled by the root mean square times the square root of the constant.",
+            "evaluation": "Initial performance under a uniform lower bound on logging mass."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived repair",
+            "boundary": "Here E is the mean square of u."
+          }
+        },
+        {
+          "label": "Count the inputs",
+          "pages": "printed 54 / PDF 66",
+          "pdf_page": 66,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=66",
+          "math": "C\\ge|X|",
+          "fallback": "The minimum mass condition costs at least the number of inputs.",
+          "plain": "The minimum mass condition costs at least the number of inputs.",
+          "relationship": "Sum the lower bounds and use total mass one.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite state and action spaces, a nonempty action set, a Markov transition kernel, rewards between zero and one, and discount strictly between zero and one. For a fixed constant at least one, every pair must have probability at least its reciprocal under the logger.",
+            "assumptions": "Probability measure satisfying the floor.",
+            "parameters": "Finite input space.",
+            "guarantee": "The minimum mass condition costs at least the number of inputs.",
+            "evaluation": "Initial performance under a uniform lower bound on logging mass."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived repair",
+            "boundary": "For control the inputs are pairs."
+          }
+        },
+        {
+          "label": "Accumulate the perturbations",
+          "pages": "printed 55 / PDF 67",
+          "pdf_page": 67,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=67",
+          "math": "d_K\\le H(b+\\gamma^K)",
+          "fallback": "A common uniform error allowance controls every approximate update.",
+          "plain": "A common uniform error allowance controls every approximate update.",
+          "relationship": "Use the fixed point and apply Bellman contraction at each step.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite state and action spaces, a nonempty action set, a Markov transition kernel, rewards between zero and one, and discount strictly between zero and one. For a fixed constant at least one, every pair must have probability at least its reciprocal under the logger.",
+            "assumptions": "Supremum residual at most b.",
+            "parameters": "Any finite horizon.",
+            "guarantee": "A common uniform error allowance controls every approximate update.",
+            "evaluation": "Initial performance under a uniform lower bound on logging mass."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived repair",
+            "boundary": "The contribution of the starting error decays geometrically."
+          }
+        },
+        {
+          "label": "Repair the residual comparison",
+          "pages": "printed 55 / PDF 67",
+          "pdf_page": 67,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=67",
+          "math": "L\\le2H^2(\\sqrt C\\epsilon+\\gamma^K)",
+          "fallback": "The performance formula holds with the stronger minimum mass requirement.",
+          "plain": "The performance formula holds with the stronger minimum mass requirement.",
+          "relationship": "Bound each uniform residual and apply the approximate update estimate.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite state and action spaces, a nonempty action set, a Markov transition kernel, rewards between zero and one, and discount strictly between zero and one. For a fixed constant at least one, every pair must have probability at least its reciprocal under the logger.",
+            "assumptions": "Minimum mass and bounded initial table.",
+            "parameters": "Every finite prefix.",
+            "guarantee": "The performance formula holds with the stronger minimum mass requirement.",
+            "evaluation": "Initial performance under a uniform lower bound on logging mass."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived repair",
+            "boundary": "The constant can differ from the normalized occupancy ratio."
+          }
+        },
+        {
+          "label": "Guarantee every stopping choice",
+          "pages": "printed 55 / PDF 67",
+          "pdf_page": 67,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=67",
+          "math": "\\Pr(G)\\ge1-\\delta",
+          "fallback": "A shared event controls policy loss for all initial class members, finite horizons and minimizing choices.",
+          "plain": "A shared event controls policy loss for all initial class members, finite horizons and minimizing choices.",
+          "relationship": "Use the regression bound, the repaired propagation inequality and the square root split.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite state and action spaces, a nonempty action set, a Markov transition kernel, rewards between zero and one, and discount strictly between zero and one. For a fixed constant at least one, every pair must have probability at least its reciprocal under the logger.",
+            "assumptions": "Minimum mass, bounded nonempty finite class.",
+            "parameters": "Any positive sample size and failure allowance strictly between zero and one.",
+            "guarantee": "A shared event controls policy loss for all initial class members, finite horizons and minimizing choices.",
+            "evaluation": "Initial performance under a uniform lower bound on logging mass."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Derived repair",
+            "boundary": "This uses the same independent log throughout and a fixed finite class."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Return to the countdown logger",
+        "intro": "The logger assigns one of its 2301 tickets to a departure. The normalized discounted occupancy ratio was at most 23.01.",
+        "steps": [
+          {
+            "title": "Test the old constant",
+            "detail": "At an exit the product of 23.01 and the logging mass is only one hundredth.",
+            "math": "23.01/2301=0.01",
+            "fallback": "The required minimum product is one."
+          },
+          {
+            "title": "Pay for the rarest input",
+            "detail": "The smallest constant for this stronger condition is 2301.",
+            "math": "2301/23.01=100",
+            "fallback": "The multiplier on the norm error increases tenfold."
+          },
+          {
+            "title": "Compare the repaired bound",
+            "detail": "With the same certified residual ceiling, the residual term alone exceeds the entire possible loss.",
+            "math": "2H^2\\sqrt C\\,\\epsilon>100",
+            "fallback": "The repair is valid but gives no useful improvement for this example."
+          }
+        ],
+        "takeaway": "A guarantee can be correct and still be too large to decide whether to deploy a policy.",
+        "boundary": "These numbers belong to the countdown logger. A different logging distribution changes both its smallest mass and the measured regression error."
+      },
+      "proof_bridge": {
+        "title": "One confidence event, every finite prefix",
+        "summary": "The regression theorem tests every fixed continuation and all its empirical minimizers on the same event. It therefore covers every fitted prefix from any initial class member.",
+        "steps": [
+          {
+            "title": "Bound each step",
+            "detail": "On the shared event, the population error is at most the statistical term plus three times the inherent error.",
+            "math": "E\\le20H^2\\ell/n+3I",
+            "fallback": "The logarithm uses twice the squared class size divided by the failure allowance."
+          },
+          {
+            "title": "Propagate the errors",
+            "detail": "Each step discounts preceding errors. The starting error is at most the maximum return.",
+            "math": "d_K\\le H(b+\\gamma^K)",
+            "fallback": "Here b is a uniform bound on each worst case residual."
+          },
+          {
+            "title": "Return to policy loss",
+            "detail": "Use the greedy loss comparison and split the square root of the two error terms.",
+            "math": "\\sqrt{a+b}\\le\\sqrt a+\\sqrt b",
+            "fallback": "The proof imposes no conditions on updates after stopping."
+          }
+        ],
+        "boundary": "This derived repair strengthens coverage on a finite space. No extra factor counting the rounds is needed in the logarithm. New batches or data-dependent classes require a new event."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The coverage definition being strengthened",
+          "pages": "printed p. 54 / PDF p. 66",
+          "pdf_page": 66,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=66"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The separate uniform regression step",
+          "pages": "printed p. 56 / PDF p. 68",
+          "pdf_page": 68,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=68"
+        }
+      ]
     }
   ]
 }
