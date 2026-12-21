@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section A.6.2, net of weight pairs for Lemma A.19(1), printed p. 198 / PDF p. 210",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=210"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Take any nonempty subset C of a Euclidean ball of radius W in dimension d. A center must belong to C. One finite net will be used twice.",
+    "A nonempty subset of the Euclidean ball of nonnegative radius W."
+  ],
+  "representation": [
+    "The chosen resolution is 1/(2m). This choice keeps the base 1+4Wm after using the internal volume bound of A.13.",
+    "Apply the internal net estimate to any nonempty subset of a closed Euclidean ball, including a singleton. Count ordered pairs using the same net twice."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.UniformLoss.pair_net": {
+      "header": "theorem pair_net :\n  ∀ {d : ℕ} (C : Set (EuclideanSpace ℝ (Fin d))) (W p : ℝ) (m : ℕ),\n    C.Nonempty → 0 ≤ W → (∀ w ∈ C, ‖w‖ ≤ W) → 0 < m → 0 < p →\n    ∃ N : Finset (EuclideanSpace ℝ (Fin d)),\n      N.Nonempty ∧ (N : Set _) ⊆ C ∧\n      (∀ w ∈ C, ∃ u ∈ N, dist w u ≤ 1/(2*(m:ℝ))) ∧\n      (N.card : ℝ) ≤ (1 + 4 * W * m)^d ∧\n      Real.log (2 * (N.card : ℝ)^2 / p) ≤\n        2 * (d:ℝ) * Real.log (1 + 4 * W * m) + Real.log (2/p)",
+      "sha256": "5203518c09418068aabffa81f2a2b34661a46287a01b003b0bc3366da19988ed"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/WeightNet.lean": "4c3ae455dc338bb35c0fbedee369d9414ba545209def16a4f2baab0d0162069e"
+  },
+  "blind_packet_sha256": "7f896bd78f787c1f4c0c377cf75b27f17e879c3bbf408c02a4f61e1732a5f1cc",
+  "packet_digests": [
+    "7f896bd78f787c1f4c0c377cf75b27f17e879c3bbf408c02a4f61e1732a5f1cc"
+  ],
+  "reviewed_statement": "def pairTarget : Prop :=\n  ∀ {d : ℕ} (C : Set (EuclideanSpace ℝ (Fin d))) (W p : ℝ) (m : ℕ),\n    C.Nonempty → 0 ≤ W → (∀ w ∈ C, ‖w‖ ≤ W) → 0 < m → 0 < p →\n    ∃ N : Finset (EuclideanSpace ℝ (Fin d)),\n      N.Nonempty ∧ (N : Set _) ⊆ C ∧\n      (∀ w ∈ C, ∃ u ∈ N, dist w u ≤ 1/(2*(m:ℝ))) ∧\n      (N.card : ℝ) ≤ (1 + 4 * W * m)^d ∧\n      Real.log (2 * (N.card : ℝ)^2 / p) ≤\n        2 * (d:ℝ) * Real.log (1 + 4 * W * m) + Real.log (2/p)",
+  "correspondence": "An internal net and the log cost for two weights. This replaces the numerical covering step on p. 198."
+}

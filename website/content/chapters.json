@@ -5739,6 +5739,90 @@
         "This calculation refutes the numerical Q-loss formula. It does not address the importance-weighted V-loss or provide a replacement inequality."
       ],
       "status": "compiled"
+    },
+    {
+      "slug": "rl-q-stability",
+      "title": "How far can a Q residual move?",
+      "short_title": "Q residual stability",
+      "summary": "A change in the current weight moves one score. A change in the next weight moves a supremum. Unit feature norms control both changes, even when the maximizing action changes.",
+      "audience": "Readers studying why a net of weights can control residuals for arbitrary transitions.",
+      "completion_definition": "Obtain the envelope 3H and the sum of the two weight distances as a uniform continuity estimate.",
+      "learning_goals": [
+        "Distinguish the weight budget from the score cap.",
+        "Compare two suprema without choosing a common maximizer.",
+        "Cancel the reward in a loss difference."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/QStability.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "This estimate is for a Q residual. A policy indicator in the V loss can change when two actions exchange order."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-deviation-transfer",
+      "title": "Pay for the sample mean and the population mean",
+      "short_title": "Transfer of deviations",
+      "summary": "A net replaces a loss by a nearby loss. Both means in a deviation change. Keeping the two changes separate gives a deterministic transfer bound that works on every sample.",
+      "audience": "Readers studying the approximation error in a uniform convergence argument.",
+      "completion_definition": "Show that a uniform discrepancy b adds at most 2b to the deviation of the approximating loss.",
+      "learning_goals": [
+        "Bound the change in the empirical mean.",
+        "Bound the change in the integral.",
+        "Account for both errors before taking an absolute deviation."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/DeviationTransfer.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "A bound only almost everywhere can fail for a chosen sample that contains a point in the exceptional set."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-weight-net",
+      "title": "Choose net points inside the class",
+      "short_title": "Net of weight pairs",
+      "summary": "A small weight norm does not by itself enforce a smaller cap on every prediction. Cover the admissible set with centers in that same set. This keeps the loss bound valid at every net pair.",
+      "audience": "Readers studying how two parameter vectors affect a finite union bound.",
+      "completion_definition": "Construct a nonempty net of radius 1/(2m) with at most (1+4Wm) raised to d centers and bound the log factor.",
+      "learning_goals": [
+        "Use an internal net.",
+        "Match the radius to the sample size.",
+        "Count ordered pairs even when the two coordinates share one net."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/WeightNet.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The cardinality bound alone supplies no concentration inequality. The last step uses A.18 on the net pairs."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-q-uniform",
+      "title": "A uniform Q-loss bound with both errors included",
+      "short_title": "Q-loss repair",
+      "summary": "Use a single finite net of admissible weights to obtain a measurable high-probability event. On this event every pair has a nearby net pair. Moving back costs 2/m in the absolute deviation.",
+      "audience": "Readers studying the finite-sample replacement for the Q-loss bound after the small-budget counterexample.",
+      "completion_definition": "Derive the radius with the log factor L = 2d log(1+4Wm)+log(2/p), concentration term 3H√(2L/m) and additive term 2/m.",
+      "learning_goals": [
+        "Apply the signed finite class bound with the correct two-sided term.",
+        "Transfer to all pairs on the same event.",
+        "Keep the finite-sample approximation term."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/QUniform.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The V loss also contains a policy indicator. Its uniform bound needs separate arguments about the choice of a greedy action."
+      ],
+      "status": "compiled"
     }
   ]
 }

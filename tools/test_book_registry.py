@@ -1727,6 +1727,32 @@ class BookRegistryTests(unittest.TestCase):
                 self.assertEqual([chapter], nodes[key]["chapters"])
                 self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
 
+    def test_internal_weight_net_transfer_and_q_uniform_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-q-stability", (
+                "prediction_gap", "sup_gap", "loss_stability",
+                "weights",
+            )),
+            ("rl-deviation-transfer", (
+                "deviation_transfer",
+            )),
+            ("rl-weight-net", (
+                "pair_net",
+            )),
+            ("rl-q-uniform", (
+                "q_uniform", "qRadius",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.RL.UniformLoss." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
     def test_sleeping_kt_and_policy_comparisons_have_distinct_owners(self):
         registry = self.registry(verified=True)
         nodes = membership_index(registry)

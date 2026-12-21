@@ -404,3 +404,7 @@ import Tests.RadiusGrowth
 import Tests.GrowingRegularizer
 import Tests.FiniteLoss
 import Tests.QFailure
+import Tests.QStability
+import Tests.DeviationTransfer
+import Tests.WeightNet
+import Tests.QUniform

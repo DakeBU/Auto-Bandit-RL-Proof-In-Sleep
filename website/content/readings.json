@@ -57174,6 +57174,658 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=209"
         }
       ]
+    },
+    {
+      "slug": "rl-q-stability",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section A.6.2, Q-loss in Lemma A.19(1)",
+        "pages": "printed p. 197 / PDF p. 209",
+        "pdf_page": 209,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=209"
+      },
+      "notation": [
+        {
+          "term": "u, v",
+          "meaning": "Weights for the current and next scores."
+        },
+        {
+          "term": "φ",
+          "meaning": "Feature vector for a state and action."
+        },
+        {
+          "term": "C",
+          "meaning": "Weights satisfying the norm and all score constraints."
+        },
+        {
+          "term": "ℓ",
+          "meaning": "Signed Q residual on a transition."
+        }
+      ],
+      "algorithm": {
+        "title": "Separate the two predictions",
+        "kind": "Q residual stability",
+        "steps": [
+          {
+            "title": "Read the current score",
+            "detail": "Evaluate only the action in the transition.",
+            "math": "x=u^\\top\\phi(s,a)",
+            "fallback": "The current score has absolute value at most H."
+          },
+          {
+            "title": "Look at the next state",
+            "detail": "Take the supremum of the bounded scores over the nonempty action set.",
+            "math": "y=\\sup_b v^\\top\\phi(t,b)",
+            "fallback": "A finite nonempty set gives a maximum."
+          },
+          {
+            "title": "Subtract the reward and next value",
+            "detail": "The reward lies in the unit interval.",
+            "math": "\\ell=x-r-y",
+            "fallback": "The residual can be negative."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.UniformLoss.prediction_gap",
+        "BanditRLProof.RL.UniformLoss.sup_gap",
+        "BanditRLProof.RL.UniformLoss.loss_stability"
+      ],
+      "source_theorems": [
+        {
+          "label": "A single score",
+          "pages": "printed 198 / PDF 210",
+          "pdf_page": 210,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=210",
+          "math": "|(u-v)^\\top x|\\le\\|u-v\\|",
+          "fallback": "Two scores on a common feature differ by at most the distance between their weights.",
+          "plain": "Two scores on a common feature differ by at most the distance between their weights.",
+          "relationship": "Apply Cauchy–Schwarz to the difference vector.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For a transition from s through a to t, subtract the reward and the best next score from the current linear score. Each weight has norm at most W and every admissible score lies between −H and H.",
+            "assumptions": "Feature norm at most one.",
+            "parameters": "Two real Euclidean weights and one feature vector.",
+            "guarantee": "Two scores on a common feature differ by at most the distance between their weights.",
+            "evaluation": "Bound the absolute residual and compare two admissible pairs on the same transition."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Proof step",
+            "boundary": "The theorem holds in every finite dimension including zero."
+          }
+        },
+        {
+          "label": "Suprema of bounded scores",
+          "pages": "printed 198 / PDF 210",
+          "pdf_page": 210,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=210",
+          "math": "\\begin{gathered}|\\sup f|\\le H\\\\|\\sup f-\\sup g|\\le b\\end{gathered}",
+          "fallback": "Uniformly close bounded scores have close suprema.",
+          "plain": "Uniformly close bounded scores have close suprema.",
+          "relationship": "Use the upper bounds of the two nonempty ranges and apply the pointwise comparison in each direction.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For a transition from s through a to t, subtract the reward and the best next score from the current linear score. Each weight has norm at most W and every admissible score lies between −H and H.",
+            "assumptions": "Nonempty action type. Both functions have absolute bound H and differ by at most b pointwise.",
+            "parameters": "Real H and b and two score functions.",
+            "guarantee": "Uniformly close bounded scores have close suprema.",
+            "evaluation": "Bound the absolute residual and compare two admissible pairs on the same transition."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Proof step",
+            "boundary": "No maximizing action is required."
+          }
+        },
+        {
+          "label": "Signed residual and perturbation",
+          "pages": "printed 197 / PDF 209",
+          "pdf_page": 209,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=209",
+          "math": "\\begin{gathered}|\\ell|\\le3H\\\\|\\ell-\\ell^\\prime|\\le d_u+d_v\\end{gathered}",
+          "fallback": "Every admissible residual has magnitude at most 3H. Its change is bounded by the sum of the weight distances.",
+          "plain": "Every admissible residual has magnitude at most 3H. Its change is bounded by the sum of the weight distances.",
+          "relationship": "Bound the current and next scores separately and cancel the common reward.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For a transition from s through a to t, subtract the reward and the best next score from the current linear score. Each weight has norm at most W and every admissible score lies between −H and H.",
+            "assumptions": "Nonempty actions, unit feature bound, rewards in the unit interval and H at least one.",
+            "parameters": "Two pairs in the admissible set and a common transition.",
+            "guarantee": "Every admissible residual has magnitude at most 3H. Its change is bounded by the sum of the weight distances.",
+            "evaluation": "Bound the absolute residual and compare two admissible pairs on the same transition."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Loss bound",
+            "boundary": "The admissible set enforces both the weight budget and every score constraint."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Switch the maximizing action",
+        "intro": "Use one-dimensional features +1 and −1 for two next actions. Keep the current score and reward zero.",
+        "steps": [
+          {
+            "title": "Start with a positive weight",
+            "detail": "The first action gives the higher score.",
+            "math": "v=1,\\quad y=1",
+            "fallback": "The other action scores −1."
+          },
+          {
+            "title": "Reverse the sign",
+            "detail": "The second action now gives the higher score.",
+            "math": "v'=-1/2,\\quad y'=1/2",
+            "fallback": "The other action scores −1/2."
+          },
+          {
+            "title": "Compare the values",
+            "detail": "The change in the supremum stays within the distance.",
+            "math": "|y-y'|=1/2\\le3/2",
+            "fallback": "The residual changes by one half too."
+          }
+        ],
+        "takeaway": "The maximizing action can change while the optimal score remains stable.",
+        "boundary": "The example has W = H = 1. It establishes no continuity for a selected action."
+      },
+      "proof_bridge": {
+        "title": "Move the score comparison through a supremum",
+        "summary": "For each action, compare its two scores at the same feature vector. Use the resulting inequality in both directions.",
+        "steps": [
+          {
+            "title": "Use Cauchy–Schwarz",
+            "detail": "A unit feature bounds the score change by the weight distance.",
+            "math": "|\\langle u-u^\\prime,x\\rangle|\\le d(u,u^\\prime)",
+            "fallback": "The feature may have norm strictly below one."
+          },
+          {
+            "title": "Bound the next score",
+            "detail": "Each score on the left is at most the right supremum plus the error.",
+            "math": "\\sup f\\le\\sup g+b",
+            "fallback": "Exchange the functions for the reverse inequality."
+          },
+          {
+            "title": "Combine the errors",
+            "detail": "The same reward appears in both residuals.",
+            "math": "|\\ell-\\ell^\\prime|\\le d_u+d_v",
+            "fallback": "The symbols on the right denote the two weight distances."
+          }
+        ],
+        "boundary": "For a general action type the proof uses a real supremum. Whenever the maximum exists this gives exactly the action value in A.19."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Cover argument for the residual",
+          "pages": "printed p. 198 / PDF p. 210",
+          "pdf_page": 210,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=210"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Covering by admissible weights in A.13",
+          "pages": "printed p. 193 / PDF p. 205",
+          "pdf_page": 205,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=205"
+        }
+      ]
+    },
+    {
+      "slug": "rl-deviation-transfer",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section A.6.2, approximation step in the proof of Lemma A.19(1)",
+        "pages": "printed p. 198 / PDF p. 210",
+        "pdf_page": 210,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=210"
+      },
+      "notation": [
+        {
+          "term": "P",
+          "meaning": "Population expectation."
+        },
+        {
+          "term": "Pₘ",
+          "meaning": "Average on m sample points."
+        },
+        {
+          "term": "b",
+          "meaning": "Nonnegative uniform error between f and g."
+        },
+        {
+          "term": "Δ",
+          "meaning": "Absolute difference between the two means."
+        }
+      ],
+      "algorithm": {
+        "title": "Insert the two means of the nearby loss",
+        "kind": "Transfer of deviations",
+        "steps": [
+          {
+            "title": "Change the sample mean",
+            "detail": "Compare f and g at each observed point.",
+            "math": "|P_m f-P_m g|\\le b",
+            "fallback": "The empirical discrepancy is at most b."
+          },
+          {
+            "title": "Change the population mean",
+            "detail": "Integrate the pointwise bound under a probability measure.",
+            "math": "|P f-P g|\\le b",
+            "fallback": "The population discrepancy is at most b."
+          },
+          {
+            "title": "Keep the deviation of g",
+            "detail": "Bound the two outer differences separately.",
+            "math": "\\Delta_f\\le\\Delta_g+2b",
+            "fallback": "Independence plays no role here."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.UniformLoss.deviation_transfer"
+      ],
+      "source_theorems": [
+        {
+          "label": "Transfer an absolute deviation",
+          "pages": "printed 198 / PDF 210",
+          "pdf_page": 210,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=210",
+          "math": "\\begin{gathered}|f-g|\\le b\\\\\\Longrightarrow\\Delta_f\\le\\Delta_g+2b\\end{gathered}",
+          "fallback": "The deviation of f on a fixed sample is at most the deviation of g plus twice their uniform discrepancy.",
+          "plain": "The deviation of f on a fixed sample is at most the deviation of g plus twice their uniform discrepancy.",
+          "relationship": "Combine the sample and population errors with the reference deviation.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let f and g be integrable real losses under a probability law. On a nonempty sample D write Δ for the absolute difference between the sample mean and the population mean.",
+            "assumptions": "Integrable losses on a probability space with nonnegative pointwise error bound b.",
+            "parameters": "Any nonempty finite sample and any nonnegative b.",
+            "guarantee": "The deviation of f on a fixed sample is at most the deviation of g plus twice their uniform discrepancy.",
+            "evaluation": "Compare the two deviations on an arbitrary fixed sample."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Transfer",
+            "boundary": "The pointwise assumption includes all sample points."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Both error terms can matter",
+        "intro": "Use two points x and y. Put all population mass at y and choose the deterministic sample consisting of x.",
+        "steps": [
+          {
+            "title": "Choose the reference",
+            "detail": "Let g vanish everywhere.",
+            "math": "\\Delta_g=0",
+            "fallback": "Both its averages vanish."
+          },
+          {
+            "title": "Perturb in opposite directions",
+            "detail": "Take f equal to one at x and minus one at y.",
+            "math": "P_1 f=1,\\quad P f=-1",
+            "fallback": "The uniform discrepancy from g is one."
+          },
+          {
+            "title": "Compute the deviation",
+            "detail": "The two changes have opposite signs.",
+            "math": "\\Delta_f=2=2b",
+            "fallback": "The deterministic bound holds with equality."
+          }
+        ],
+        "takeaway": "A pointwise loss error controls each of the means separately.",
+        "boundary": "The sample in this deterministic example has probability zero under P. No high-probability lower bound follows."
+      },
+      "proof_bridge": {
+        "title": "A three-term triangle inequality",
+        "summary": "Integrability permits subtraction inside the population integral. Finite sums permit the same subtraction on the sample.",
+        "steps": [
+          {
+            "title": "Average a difference",
+            "detail": "Sum the absolute differences before dividing by the positive sample size.",
+            "math": "\\sum_i |f_i-g_i|\\le mb",
+            "fallback": "Dividing by m costs one b."
+          },
+          {
+            "title": "Use the integral norm bound",
+            "detail": "The total mass of the probability measure is one.",
+            "math": "|P(f-g)|\\le b P(1)=b",
+            "fallback": "This costs the other b."
+          },
+          {
+            "title": "Combine with the central term",
+            "detail": "The middle difference is the deviation of g.",
+            "math": "b+\\Delta_g+b=\\Delta_g+2b",
+            "fallback": "The argument holds for every sample."
+          }
+        ],
+        "boundary": "The comparison is deterministic and assumes a pointwise bound. The next application obtains a probability event from the finite net separately."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The uniform deviations in A.18 and A.19",
+          "pages": "printed p. 197 / PDF p. 209",
+          "pdf_page": 209,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=209"
+        }
+      ]
+    },
+    {
+      "slug": "rl-weight-net",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section A.6.2, net of weight pairs for Lemma A.19(1)",
+        "pages": "printed p. 198 / PDF p. 210",
+        "pdf_page": 210,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=210"
+      },
+      "notation": [
+        {
+          "term": "C",
+          "meaning": "Nonempty set of admissible weights."
+        },
+        {
+          "term": "N",
+          "meaning": "A finite subset of C used as centers."
+        },
+        {
+          "term": "m",
+          "meaning": "Positive sample size."
+        },
+        {
+          "term": "p",
+          "meaning": "Positive denominator in the logarithm."
+        }
+      ],
+      "algorithm": {
+        "title": "Use the volume bound once",
+        "kind": "Net of weight pairs",
+        "steps": [
+          {
+            "title": "Choose the resolution",
+            "detail": "Allow half the desired pointwise error for each weight.",
+            "math": "\\varepsilon=1/(2m)",
+            "fallback": "Two such errors sum to 1/m."
+          },
+          {
+            "title": "Keep the centers admissible",
+            "detail": "Cover the subset inside the ball by a net in the subset.",
+            "math": "N\\subseteq C",
+            "fallback": "The cover of a nonempty set has a center."
+          },
+          {
+            "title": "Form ordered pairs",
+            "detail": "Use the same net for the current and next weights.",
+            "math": "|N\\times N|=|N|^2",
+            "fallback": "The current and next weights can differ."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.UniformLoss.pair_net"
+      ],
+      "source_theorems": [
+        {
+          "label": "An internal net and its pair count",
+          "pages": "printed 198 / PDF 210",
+          "pdf_page": 210,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=210",
+          "math": "\\begin{gathered}|N|\\le(1+4Wm)^d\\\\\\log(2|N|^2/p)\\\\\\le2d\\log(1+4Wm)\\\\{}+\\log(2/p)\\end{gathered}",
+          "fallback": "There is a nonempty internal net of radius 1/(2m) with the indicated cardinality and logarithmic pair bound.",
+          "plain": "There is a nonempty internal net of radius 1/(2m) with the indicated cardinality and logarithmic pair bound.",
+          "relationship": "Apply the volume bound to C and expand the logarithm for ordered pairs.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take any nonempty subset C of a Euclidean ball of radius W in dimension d. A center must belong to C. One finite net will be used twice.",
+            "assumptions": "A nonempty subset of the Euclidean ball of nonnegative radius W.",
+            "parameters": "Finite dimension d, positive sample size m and positive p.",
+            "guarantee": "There is a nonempty internal net of radius 1/(2m) with the indicated cardinality and logarithmic pair bound.",
+            "evaluation": "Control both the distance to the nearest center and the logarithm required by a two-sided union over all ordered pairs."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Internal net",
+            "boundary": "The dimension and weight budget may be zero."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "One coordinate and two observations",
+        "intro": "Take dimension one, budget one and sample size two.",
+        "steps": [
+          {
+            "title": "Set the radius",
+            "detail": "Each weight is within a quarter of some center.",
+            "math": "\\varepsilon=1/4",
+            "fallback": "The distance is measured in the usual absolute value."
+          },
+          {
+            "title": "Count centers",
+            "detail": "The volume estimate uses twice the radius of the original ball.",
+            "math": "|N|\\le1+2/(1/4)=9",
+            "fallback": "A particular set may need fewer."
+          },
+          {
+            "title": "Count pairs",
+            "detail": "The same nine centers give at most eighty-one ordered pairs.",
+            "math": "|N\\times N|\\le81",
+            "fallback": "The bound includes the diagonal."
+          }
+        ],
+        "takeaway": "The extra factor of two in front of the log covering number comes from using two weights.",
+        "boundary": "The upper count in the example does not assert that a minimum cover uses nine centers."
+      },
+      "proof_bridge": {
+        "title": "From A.13 to the logarithm in A.18",
+        "summary": "Use the subset estimate with its factor of two. Then compute the cardinality term for the product explicitly.",
+        "steps": [
+          {
+            "title": "Apply the internal volume estimate",
+            "detail": "Its base is one plus twice W divided by the chosen resolution.",
+            "math": "|N|\\le(1+2W/\\varepsilon)^d",
+            "fallback": "The estimate applies to arbitrary nonempty subsets of the ball."
+          },
+          {
+            "title": "Substitute the radius",
+            "detail": "Simplify before taking logarithms.",
+            "math": "2W/\\varepsilon=4Wm",
+            "fallback": "The factor four follows from both the volume estimate and the resolution."
+          },
+          {
+            "title": "Split the logarithm",
+            "detail": "Nonemptiness guarantees that the logarithm of the cardinality is well defined.",
+            "math": "\\begin{gathered}\\log(2|N|^2/p)\\\\=2\\log|N|+\\log(2/p)\\end{gathered}",
+            "fallback": "The two-sided factor stays inside the logarithm."
+          }
+        ],
+        "boundary": "The chosen resolution is 1/(2m). This choice keeps the base 1+4Wm after using the internal volume bound of A.13."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The admissible weight class",
+          "pages": "printed p. 197 / PDF p. 209",
+          "pdf_page": 209,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=209"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Volumetric bound in A.13",
+          "pages": "printed p. 193 / PDF p. 205",
+          "pdf_page": 205,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=205"
+        }
+      ]
+    },
+    {
+      "slug": "rl-q-uniform",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section A.6.2, a replacement for the Q bound of Lemma A.19(1)",
+        "pages": "printed p. 197 / PDF p. 209",
+        "pdf_page": 209,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=209"
+      },
+      "notation": [
+        {
+          "term": "C",
+          "meaning": "Set of admissible weights."
+        },
+        {
+          "term": "Δᵤᵥ",
+          "meaning": "Absolute sample-to-population deviation of the Q residual for u and v."
+        },
+        {
+          "term": "L",
+          "meaning": "Upper bound on the two-sided logarithmic factor."
+        },
+        {
+          "term": "p",
+          "meaning": "Failure probability strictly between zero and one."
+        }
+      ],
+      "algorithm": {
+        "title": "Concentrate on a fixed set, then approximate",
+        "kind": "Q-loss repair",
+        "steps": [
+          {
+            "title": "Count the pairs",
+            "detail": "An internal net of radius 1/(2m) gives this upper bound on the logarithm.",
+            "math": "\\begin{gathered}L=2d\\log(1+4Wm)\\\\{}+\\log(2/p)\\end{gathered}",
+            "fallback": "The factor two inside the last log is for two tails."
+          },
+          {
+            "title": "Use the signed envelope",
+            "detail": "Apply A.18 to the net pairs with absolute loss bound 3H.",
+            "math": "\\sup_{a,b\\in N}\\Delta_{ab}\\le3H\\sqrt{2L/m}",
+            "fallback": "The net is chosen independently of the sample."
+          },
+          {
+            "title": "Extend the event",
+            "detail": "Approximate each weight and transfer the deviation.",
+            "math": "\\begin{gathered}\\sup_{u,v\\in C}\\Delta_{uv}\\\\\\le3H\\sqrt{2L/m}+2/m\\end{gathered}",
+            "fallback": "No additional probability is spent."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.UniformLoss.q_uniform"
+      ],
+      "source_theorems": [
+        {
+          "label": "A simultaneous corrected Q bound",
+          "pages": "printed 197 / PDF 209",
+          "pdf_page": 209,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=209",
+          "math": "\\begin{gathered}L=2d\\log(1+4Wm)\\\\{}+\\log(2/p)\\\\\\sup_{u,v\\in C}\\Delta_{uv}\\\\\\le3H\\sqrt{2L/m}+2/m\\end{gathered}",
+          "fallback": "With probability at least 1−p, every admissible pair has deviation at most the stated corrected radius.",
+          "plain": "With probability at least 1−p, every admissible pair has deviation at most the stated corrected radius.",
+          "relationship": "Use A.18 on the finite net and transfer the inequality using both means.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix one stage and draw m independent transitions from the same law. Use weights with norm at most W and every absolute score at most H, unit-bounded features, rewards in the unit interval and measurable residuals.",
+            "assumptions": "Nonempty actions, unit feature bound, rewards in the unit interval and measurable residuals for every admissible pair.",
+            "parameters": "Any W at least zero, H at least one, positive m and 0 < p < 1.",
+            "guarantee": "With probability at least 1−p, every admissible pair has deviation at most the stated corrected radius.",
+            "evaluation": "Produce one measurable event of probability at least 1−p on which the double supremum of absolute deviations is bounded."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Q-loss repair",
+            "boundary": "The class includes zero. A fixed measurable event suffices for the full double supremum."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Revisit one observation and a small weight budget",
+        "intro": "Use a single action, zero features and a fair binary reward. Set H and dimension equal to one.",
+        "steps": [
+          {
+            "title": "Use the earlier parameters",
+            "detail": "Let the failure probability be 99/100 and take one observation.",
+            "math": "W=1/1000,\\quad m=1",
+            "fallback": "The magnitude of the signed residual can reach one."
+          },
+          {
+            "title": "Evaluate every deviation",
+            "detail": "The mean reward is one half. Each observed reward is zero or one.",
+            "math": "\\Delta_{uv}=1/2",
+            "fallback": "The features vanish for every pair."
+          },
+          {
+            "title": "Check the new allowance",
+            "detail": "The approximation term alone covers the deviation.",
+            "math": "2/m=2\\ge1/2",
+            "fallback": "The concentration term is also nonnegative."
+          }
+        ],
+        "takeaway": "The repaired estimate passes the small-budget example that contradicts the printed radius.",
+        "boundary": "The estimate can be loose at small sample sizes. This example checks consistency and makes no optimality claim."
+      },
+      "proof_bridge": {
+        "title": "One measurable event for a possibly infinite class",
+        "summary": "The probability calculation is finite. Fix the resulting event before making any choices of approximating pairs for individual weights.",
+        "steps": [
+          {
+            "title": "Choose the event",
+            "detail": "Use the measurable event supplied by A.18 for the finite family.",
+            "math": "\\Pr(E)\\ge1-p",
+            "fallback": "Every net pair obeys its bound throughout E."
+          },
+          {
+            "title": "Choose nearby weights",
+            "detail": "For arbitrary admissible u and v the sum of distances is at most 1/m.",
+            "math": "|\\ell_{uv}-\\ell_{ab}|\\le1/m",
+            "fallback": "This inequality holds on every transition."
+          },
+          {
+            "title": "Apply the transfer result",
+            "detail": "Use the pointwise estimate twice and take both suprema.",
+            "math": "\\Delta_{uv}\\le\\Delta_{ab}+2/m",
+            "fallback": "The event E stays the same for all pairs."
+          }
+        ],
+        "boundary": "This is a sufficient replacement for A.19(1). It allows a supremum on any nonempty action set and recovers the book residual at attained maxima. The conclusion supplies a measurable event without assuming measurability of an uncountable supremum."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Proof using nets of weight pairs",
+          "pages": "printed p. 198 / PDF p. 210",
+          "pdf_page": 210,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=210"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Finite class bound in A.18",
+          "pages": "printed p. 197 / PDF p. 209",
+          "pdf_page": 209,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=209"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Internal net in A.13",
+          "pages": "printed p. 193 / PDF p. 205",
+          "pdf_page": 205,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=205"
+        }
+      ]
     }
   ]
 }

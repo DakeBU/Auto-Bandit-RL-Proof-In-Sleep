@@ -30821,6 +30821,120 @@
         "BanditRLProof.RL.UniformLoss.deviation",
         "BanditRLProof.RL.UniformLoss.small_radius"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.UniformLoss.prediction_gap",
+      "title": "A single score",
+      "chapter": "rl-q-stability",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Two scores on a common feature differ by at most the distance between their weights.",
+      "math": "|(u-v)^\\top x|\\le\\|u-v\\|",
+      "intuition": "Apply Cauchy–Schwarz to the difference vector.",
+      "why": "A change in the current weight moves one score. A change in the next weight moves a supremum. Unit feature norms control both changes, even when the maximizing action changes.",
+      "position": "A single score",
+      "proof_idea": "Apply Cauchy–Schwarz to the difference vector.",
+      "lean_notes": "The theorem holds in every finite dimension including zero.",
+      "dependencies": [
+        "BanditRLProof.RL.Covering.dot_bound"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.UniformLoss.sup_gap",
+      "title": "Suprema of bounded scores",
+      "chapter": "rl-q-stability",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Uniformly close bounded scores have close suprema.",
+      "math": "\\begin{gathered}|\\sup f|\\le H\\\\|\\sup f-\\sup g|\\le b\\end{gathered}",
+      "intuition": "Use the upper bounds of the two nonempty ranges and apply the pointwise comparison in each direction.",
+      "why": "A change in the current weight moves one score. A change in the next weight moves a supremum. Unit feature norms control both changes, even when the maximizing action changes.",
+      "position": "Suprema of bounded scores",
+      "proof_idea": "Use the upper bounds of the two nonempty ranges and apply the pointwise comparison in each direction.",
+      "lean_notes": "No maximizing action is required.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.UniformLoss.loss_stability",
+      "title": "Signed residual and perturbation",
+      "chapter": "rl-q-stability",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Every admissible residual has magnitude at most 3H. Its change is bounded by the sum of the weight distances.",
+      "math": "\\begin{gathered}|\\ell|\\le3H\\\\|\\ell-\\ell^\\prime|\\le d_u+d_v\\end{gathered}",
+      "intuition": "Bound the current and next scores separately and cancel the common reward.",
+      "why": "A change in the current weight moves one score. A change in the next weight moves a supremum. Unit feature norms control both changes, even when the maximizing action changes.",
+      "position": "Signed residual and perturbation",
+      "proof_idea": "Bound the current and next scores separately and cancel the common reward.",
+      "lean_notes": "The admissible set enforces both the weight budget and every score constraint.",
+      "dependencies": [
+        "BanditRLProof.RL.UniformLoss.prediction_gap",
+        "BanditRLProof.RL.UniformLoss.sup_gap",
+        "BanditRLProof.RL.UniformLoss.qLoss",
+        "BanditRLProof.RL.UniformLoss.weights"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.UniformLoss.deviation_transfer",
+      "title": "Transfer an absolute deviation",
+      "chapter": "rl-deviation-transfer",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The deviation of f on a fixed sample is at most the deviation of g plus twice their uniform discrepancy.",
+      "math": "\\begin{gathered}|f-g|\\le b\\\\\\Longrightarrow\\Delta_f\\le\\Delta_g+2b\\end{gathered}",
+      "intuition": "Combine the sample and population errors with the reference deviation.",
+      "why": "A net replaces a loss by a nearby loss. Both means in a deviation change. Keeping the two changes separate gives a deterministic transfer bound that works on every sample.",
+      "position": "Transfer an absolute deviation",
+      "proof_idea": "Combine the sample and population errors with the reference deviation.",
+      "lean_notes": "The pointwise assumption includes all sample points.",
+      "dependencies": [
+        "BanditRLProof.RL.UniformLoss.deviation"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.UniformLoss.pair_net",
+      "title": "An internal net and its pair count",
+      "chapter": "rl-weight-net",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "There is a nonempty internal net of radius 1/(2m) with the indicated cardinality and logarithmic pair bound.",
+      "math": "\\begin{gathered}|N|\\le(1+4Wm)^d\\\\\\log(2|N|^2/p)\\\\\\le2d\\log(1+4Wm)\\\\{}+\\log(2/p)\\end{gathered}",
+      "intuition": "Apply the volume bound to C and expand the logarithm for ordered pairs.",
+      "why": "A small weight norm does not by itself enforce a smaller cap on every prediction. Cover the admissible set with centers in that same set. This keeps the loss bound valid at every net pair.",
+      "position": "An internal net and its pair count",
+      "proof_idea": "Apply the volume bound to C and expand the logarithm for ordered pairs.",
+      "lean_notes": "The dimension and weight budget may be zero.",
+      "dependencies": [
+        "BanditRLProof.RL.Covering.volume_cover",
+        "BanditRLProof.RL.Covering.internal_cover"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.UniformLoss.q_uniform",
+      "title": "A simultaneous corrected Q bound",
+      "chapter": "rl-q-uniform",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "With probability at least 1−p, every admissible pair has deviation at most the stated corrected radius.",
+      "math": "\\begin{gathered}L=2d\\log(1+4Wm)\\\\{}+\\log(2/p)\\\\\\sup_{u,v\\in C}\\Delta_{uv}\\\\\\le3H\\sqrt{2L/m}+2/m\\end{gathered}",
+      "intuition": "Use A.18 on the finite net and transfer the inequality using both means.",
+      "why": "Use a single finite net of admissible weights to obtain a measurable high-probability event. On this event every pair has a nearby net pair. Moving back costs 2/m in the absolute deviation.",
+      "position": "A simultaneous corrected Q bound",
+      "proof_idea": "Use A.18 on the finite net and transfer the inequality using both means.",
+      "lean_notes": "The class includes zero. A fixed measurable event suffices for the full double supremum.",
+      "dependencies": [
+        "BanditRLProof.RL.UniformLoss.pair_net",
+        "BanditRLProof.RL.UniformLoss.loss_stability",
+        "BanditRLProof.RL.UniformLoss.finite_class",
+        "BanditRLProof.RL.UniformLoss.deviation_transfer",
+        "BanditRLProof.RL.UniformLoss.qRadius"
+      ]
     }
   ]
 }
