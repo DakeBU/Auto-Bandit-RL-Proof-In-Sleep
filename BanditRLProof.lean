@@ -1121,3 +1121,10 @@ import BanditRLProof.RL.PredictionMean
 import BanditRLProof.RL.SignedErrors
 import BanditRLProof.RL.SelfPerformance
 import BanditRLProof.RL.ReturnedPolicy
+import BanditRLProof.RL.HistoryMean
+import BanditRLProof.RL.FreshBatch
+import BanditRLProof.RL.BatchEvent
+import BanditRLProof.RL.HistoryAccuracy
+import BanditRLProof.RL.RoundUnion
+import BanditRLProof.RL.UniformBatches
+import BanditRLProof.RL.SamplingModes

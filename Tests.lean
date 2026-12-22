@@ -508,3 +508,10 @@ import Tests.PredictionMean
 import Tests.SignedErrors
 import Tests.SelfPerformance
 import Tests.ReturnedPolicy
+import Tests.HistoryMean
+import Tests.FreshBatch
+import Tests.BatchEvent
+import Tests.HistoryAccuracy
+import Tests.RoundUnion
+import Tests.UniformBatches
+import Tests.SamplingModes

@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Lemma 8.14 and the conditional identity for each empirical estimate, printed p. 105 / PDF p. 117",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=117"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Each round has a recorded past and a choice based on it. At every stage the conditional batch law is a product using the chosen policy. Assume a uniform rate and measurable joint tests.",
+    "Positive counts, failure level in the open unit interval, uniform rate, valid means, fresh batches and measurable joint tests."
+  ],
+  "representation": [
+    "Constructing an actual run that satisfies the sampling conditions is a separate task.",
+    "The supplied history at t determines the selected candidate. State a separate almost sure identity for each fixed comparison and one common event for the entire table. The latter is the existing deterministic accuracy predicate."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.uniform_batches": {
+      "header": "theorem uniform_batches :\n  ∀ {G Ω Y Z : Type*} [MeasurableSpace Ω] [MeasurableSpace Y] [MeasurableSpace Z]\n    (P : Measure Ω) [IsProbabilityMeasure P] (H T m : ℕ) (δ : ℝ)\n    (L : ℕ → G → Z → ℝ) (ν : ℕ → G → Measure Z) (E : ℕ → G → G → ℝ)\n    (ε : ℕ → ℝ → ℝ) (past : ℕ → Ω → Y) (pick : ℕ → Y → G)\n    (D : ℕ → ℕ → Ω → Fin m → Z),\n    0 < H → 0 < T → 0 < m → 0 < δ → δ < 1 →\n    uniformRate H L ε → populationMeans H L ν E →\n    (∀ t < T, ∀ h < H, freshBatch P (past t) (D t h) (fun y => ν h (pick t y))) →\n    let b := ε m (δ / (T * (H:ℝ)))\n    (∀ t < T, ∀ h < H, MeasurableSet (batchEvent m (L h) (fun y => E h (pick t y)) b)) →\n    let f := fun (ω : Ω) t => pick t (past t ω)\n    let e := fun (ω : Ω) t h g => batchMean (L h g) (D t h ω)\n    let U := {ω | accurate H T b (e ω) E (f ω)}\n    (∀ t < T, ∀ h < H, ∀ g, Integrable (fun ω => e ω t h g) P ∧\n      P[fun ω => e ω t h g | MeasurableSpace.comap (past t) ‹MeasurableSpace Y›] =ᵐ[P]\n        fun ω => E h (f ω t) g) ∧\n    MeasurableSet U ∧ ENNReal.ofReal (1-δ) ≤ P U",
+      "sha256": "239979e6c3b917cb2b5d3e2a14f32843f4fa2542931c583b99181181480260e0"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/UniformBatches.lean": "802a283eebbc49d8df5371b8673d69b086e8f9f5e16b39bfb25483bcb952e9b0"
+  },
+  "blind_packet_sha256": "5c9c215e53944c118cd831a9ca7c3b21c7fa37f52437aa5e4475a8ffc8b99863",
+  "packet_digests": [
+    "5c9c215e53944c118cd831a9ca7c3b21c7fa37f52437aa5e4475a8ffc8b99863"
+  ],
+  "reviewed_statement": "def populationMeans {G Z : Type*} [MeasurableSpace Z] (H : ℕ)\n    (L : ℕ → G → Z → ℝ) (ν : ℕ → G → Measure Z) (E : ℕ → G → G → ℝ) : Prop :=\n  ∀ h < H, (∀ g, Measurable (L h g)) ∧\n    ∀ i, IsProbabilityMeasure (ν h i) ∧\n      ∀ g, Integrable (L h g) (ν h i) → (∫ z, L h g z ∂ν h i) = E h i g\n\ndef uniformBatchesTarget : Prop :=\n  ∀ {G Ω Y Z : Type*} [MeasurableSpace Ω] [MeasurableSpace Y] [MeasurableSpace Z]\n    (P : Measure Ω) [IsProbabilityMeasure P] (H T m : ℕ) (δ : ℝ)\n    (L : ℕ → G → Z → ℝ) (ν : ℕ → G → Measure Z) (E : ℕ → G → G → ℝ)\n    (ε : ℕ → ℝ → ℝ) (past : ℕ → Ω → Y) (pick : ℕ → Y → G)\n    (D : ℕ → ℕ → Ω → Fin m → Z),\n    0 < H → 0 < T → 0 < m → 0 < δ → δ < 1 →\n    uniformRate H L ε → populationMeans H L ν E →\n    (∀ t < T, ∀ h < H, freshBatch P (past t) (D t h) (fun y => ν h (pick t y))) →\n    let b := ε m (δ / (T * (H:ℝ)))\n    (∀ t < T, ∀ h < H, MeasurableSet (batchEvent m (L h) (fun y => E h (pick t y)) b)) →\n    let f := fun (ω : Ω) t => pick t (past t ω)\n    let e := fun (ω : Ω) t h g => batchMean (L h g) (D t h ω)\n    let U := {ω | accurate H T b (e ω) E (f ω)}\n    (∀ t < T, ∀ h < H, ∀ g, Integrable (fun ω => e ω t h g) P ∧\n      P[fun ω => e ω t h g | MeasurableSpace.comap (past t) ‹MeasurableSpace Y›] =ᵐ[P]\n        fun ω => E h (f ω t) g) ∧\n    MeasurableSet U ∧ ENNReal.ofReal (1-δ) ≤ P U",
+  "correspondence": "Lemma 8.14 and the conditional equality on p. 104 with positive sizes, uniform rate and the stated regularity of the joint tests. No PAC result."
+}

@@ -2332,6 +2332,41 @@ class BookRegistryTests(unittest.TestCase):
                 self.assertEqual([chapter], nodes[key]["chapters"])
                 self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
 
+    def test_history_kernel_and_adaptive_batches_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-history-mean", (
+                "kernel_mean_integrable", "history_mean",
+            )),
+            ("rl-fresh-batch", (
+                "batch_measurable", "batch_integrable", "fresh_mean",
+                "freshBatch",
+            )),
+            ("rl-batch-event", (
+                "batch_event", "batchEvent",
+            )),
+            ("rl-history-accuracy", (
+                "history_accuracy",
+            )),
+            ("rl-round-union", (
+                "round_union",
+            )),
+            ("rl-uniform-batches", (
+                "uniform_batches", "populationMeans",
+            )),
+            ("rl-sampling-modes", (
+                "sampling_modes",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.RL.BellmanRank." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
     def test_sleeping_kt_and_policy_comparisons_have_distinct_owners(self):
         registry = self.registry(verified=True)
         nodes = membership_index(registry)

@@ -34649,6 +34649,206 @@
         "BanditRLProof.RL.BellmanRank.self_performance",
         "BanditRLProof.RL.BellmanRank.recommended_round"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.kernel_mean_integrable",
+      "title": "The conditional integral is integrable",
+      "chapter": "rl-history-mean",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "An integrable statistic on the joint law produces an integrable mean on the history law.",
+      "math": "\\int \\left\\lvert\\int L\\,dK(y)\\right\\rvert\\,d\\rho(y)<\\infty",
+      "intuition": "Dominate the absolute mean by the conditional integral of the absolute statistic.",
+      "why": "A joint law for the past and a new observation specifies how to average the observation given the past. This statement works for any integrable measurable statistic of the observation.",
+      "position": "The conditional integral is integrable",
+      "proof_idea": "Dominate the absolute mean by the conditional integral of the absolute statistic.",
+      "lean_notes": "The joint statistic uses the data coordinate.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.history_mean",
+      "title": "Conditional expectation from a joint kernel law",
+      "chapter": "rl-history-mean",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Averaging the statistic using the recorded history gives a version of its conditional expectation.",
+      "math": "\\mathbb E[L(D)\\mid\\sigma(Y)]=\\int L\\,dK(Y)\\quad\\text{a.s.}",
+      "intuition": "Prove the integral identity on every history event using the joint law on rectangles.",
+      "why": "A joint law for the past and a new observation specifies how to average the observation given the past. This statement works for any integrable measurable statistic of the observation.",
+      "position": "Conditional expectation from a joint kernel law",
+      "proof_idea": "Prove the integral identity on every history event using the joint law on rectangles.",
+      "lean_notes": "Equality is almost sure on the original probability space.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.kernel_mean_integrable"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.batch_measurable",
+      "title": "A measurable empirical mean",
+      "chapter": "rl-fresh-batch",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A measurable loss defines a measurable real batch average.",
+      "math": "D\\longmapsto m^{-1}\\sum_i L(D_i)",
+      "intuition": "Compose the loss with coordinate projections, add and divide by a constant.",
+      "why": "The distribution of an observation can change with the past. Once the past is fixed, the batch kernel draws independent observations from that particular distribution. Its empirical mean has the corresponding conditional expectation.",
+      "position": "A measurable empirical mean",
+      "proof_idea": "Compose the loss with coordinate projections, add and divide by a constant.",
+      "lean_notes": "Only the later expectation identity needs positive batch size.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.batchMean"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.batch_integrable",
+      "title": "Integrability on the original run",
+      "chapter": "rl-fresh-batch",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The average is integrable if the loss is integrable under every probability measure and the batch is measurable.",
+      "math": "\\mathbb E[\\lvert\\overline L(D)\\rvert]<\\infty",
+      "intuition": "Apply the loss assumption to each coordinate distribution and then sum.",
+      "why": "The distribution of an observation can change with the past. Once the past is fixed, the batch kernel draws independent observations from that particular distribution. Its empirical mean has the corresponding conditional expectation.",
+      "position": "Integrability on the original run",
+      "proof_idea": "Apply the loss assumption to each coordinate distribution and then sum.",
+      "lean_notes": "Coordinate independence is unnecessary for this step.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.batchMean"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.fresh_mean",
+      "title": "Conditional mean of a fresh batch",
+      "chapter": "rl-fresh-batch",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "A positive fresh batch has an integrable average and its mean conditional on the history equals the conditional single-observation mean.",
+      "math": "\\mathbb E[\\overline L(D)\\mid Y]=\\int L\\,d\\nu_Y\\quad\\text{a.s.}",
+      "intuition": "Apply the history law result and substitute the product distribution almost everywhere.",
+      "why": "The distribution of an observation can change with the past. Once the past is fixed, the batch kernel draws independent observations from that particular distribution. Its empirical mean has the corresponding conditional expectation.",
+      "position": "Conditional mean of a fresh batch",
+      "proof_idea": "Apply the history law result and substitute the product distribution almost everywhere.",
+      "lean_notes": "The loss is fixed before stating this almost sure equality.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.freshBatch",
+        "BanditRLProof.RL.BellmanRank.batch_measurable",
+        "BanditRLProof.RL.BellmanRank.batch_integrable",
+        "BanditRLProof.RL.BellmanRank.history_mean",
+        "BanditRLProof.RL.BellmanRank.batch_expectation"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.batch_event",
+      "title": "Joint measurability for countable candidates",
+      "chapter": "rl-batch-event",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The common test on histories and batches is measurable.",
+      "math": "\\begin{gathered}B=\\bigcap_g B_g\\\\B_g=\\{\\lvert\\overline L_g(D)-a_g(y)\\rvert\\le b\\}\\end{gathered}",
+      "intuition": "Build each test from measurable projections and apply closure under countable intersections.",
+      "why": "One batch is used to evaluate every candidate. For a countable class with measurable losses and target means, the set of history and batch pairs passing every test is measurable.",
+      "position": "Joint measurability for countable candidates",
+      "proof_idea": "Build each test from measurable projections and apply closure under countable intersections.",
+      "lean_notes": "The later probability argument can also take joint measurability as a direct assumption.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.batchEvent",
+        "BanditRLProof.RL.BellmanRank.batch_measurable"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.history_accuracy",
+      "title": "Uniform estimation after conditioning",
+      "chapter": "rl-history-accuracy",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "At a fixed round and stage the original experiment satisfies the candidate-uniform test with the stated probability.",
+      "math": "\\mathbb P((Y,D)\\in B)\\ge1-p",
+      "intuition": "Bound the section probabilities at almost every history and integrate against the history distribution.",
+      "why": "At each history the rate assumption supplies a good subset of batches. The section of the joint accuracy event contains that subset. Averaging its probability proves the bound on the actual run.",
+      "position": "Uniform estimation after conditioning",
+      "proof_idea": "Bound the section probabilities at almost every history and integrate against the history distribution.",
+      "lean_notes": "The auxiliary good subsets need no jointly measurable selection.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.batchEvent",
+        "BanditRLProof.RL.BellmanRank.freshBatch",
+        "BanditRLProof.RL.BellmanRank.uniformEvent"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.round_union",
+      "title": "All rounds and stages together",
+      "chapter": "rl-round-union",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The intersection of the success events is measurable and has the required probability.",
+      "math": "\\mathbb P\\!\\left(\\bigcap_{t<T,\\ h<H} U_{th}\\right)\\ge1-\\delta",
+      "intuition": "Apply a finite intersection bound with index type given by pairs of valid indices.",
+      "why": "Give every pair of a round and a stage the same share of the failure budget. A finite union bound controls all tests on a single probability space, even if some tests always fail together.",
+      "position": "All rounds and stages together",
+      "proof_idea": "Apply a finite intersection bound with index type given by pairs of valid indices.",
+      "lean_notes": "The events can have arbitrary dependence.",
+      "dependencies": [
+        "BanditRLProof.RL.UniformNoise.finite_intersection"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.uniform_batches",
+      "title": "The common estimation event",
+      "chapter": "rl-uniform-batches",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "Each statistic is integrable and conditionally unbiased. With probability at least one minus the failure level, all valid entries are within tolerance at once.",
+      "math": "\\begin{gathered}\\mathbb P(U)\\ge1-\\delta\\\\\\lvert e_{th}(g)-E_h(f_t,g)\\rvert\\le b\\quad\\text{on }U\\end{gathered}",
+      "intuition": "Apply the fixed-law rate to every possible observation distribution, transfer to the history law and combine all stages and rounds.",
+      "why": "At each comparison the estimate is conditionally unbiased. A single measurable event also controls its absolute deviation for all candidates, stages and rounds. These two claims use different quantifiers.",
+      "position": "The common estimation event",
+      "proof_idea": "Apply the fixed-law rate to every possible observation distribution, transfer to the history law and combine all stages and rounds.",
+      "lean_notes": "The conditional means are almost sure identities for each fixed triple of indices. The common accuracy event covers all candidates at once.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.populationMeans",
+        "BanditRLProof.RL.BellmanRank.uniformRate",
+        "BanditRLProof.RL.BellmanRank.allocated_radius",
+        "BanditRLProof.RL.BellmanRank.fresh_mean",
+        "BanditRLProof.RL.BellmanRank.history_accuracy",
+        "BanditRLProof.RL.BellmanRank.round_union",
+        "BanditRLProof.RL.BellmanRank.accurate"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.sampling_modes",
+      "title": "Population identities for Q and V estimates",
+      "chapter": "rl-sampling-modes",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The ordinary and importance-weighted losses have the required measurability, probability laws and population means under integrability.",
+      "math": "\\begin{gathered}\\mathbb E_{\\nu^Q_f} L_g=E_h^Q(f,g)\\\\\\mathbb E_{\\nu^V_f} W_g=E_h^V(f,g)\\end{gathered}",
+      "intuition": "Use the observation identity in Q mode. In V mode use the exploration measure and its change of density.",
+      "why": "The Q and V procedures can use the same conditional estimation theorem with different observation laws and losses. Both population identities hold for integrable losses, with the target determined by the action convention.",
+      "position": "Population identities for Q and V estimates",
+      "proof_idea": "Use the observation identity in Q mode. In V mode use the exploration measure and its change of density.",
+      "lean_notes": "The distributions are fixed at a point start and use the recorded action in the environment transition.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.populationMeans",
+        "BanditRLProof.RL.BellmanRank.scoreFamily",
+        "BanditRLProof.RL.BellmanRank.weightedFamily",
+        "BanditRLProof.RL.BellmanRank.modeError",
+        "BanditRLProof.RL.BellmanRank.residual_measurable",
+        "BanditRLProof.RL.BellmanRank.observation_probability",
+        "BanditRLProof.RL.BellmanRank.sample_errors",
+        "BanditRLProof.RL.BellmanRank.importance_formula",
+        "BanditRLProof.RL.BellmanRank.exploration_measure",
+        "BanditRLProof.RL.BellmanRank.value_mean"
+      ]
     }
   ]
 }

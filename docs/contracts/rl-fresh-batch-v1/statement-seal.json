@@ -1,0 +1,43 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Algorithm 8, a fresh batch at one stage, printed p. 104 / PDF p. 116",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=116"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A measured history, a positive batch size and a probability law for a single observation at every history. The supplied batch kernel agrees with the product of those laws almost everywhere.",
+    "A measurable loss.",
+    "A measurable batch on a probability space and integrability of the loss under all probability laws.",
+    "Positive size, measurable loss integrable under every probability law, conditional product sampling."
+  ],
+  "representation": [
+    "A simultaneous statement for all candidates requires controlling a common event in the batch space.",
+    "Require the conditional kernel to agree with the product measure almost everywhere for the history distribution. Use universal integrability against the actual coordinate laws."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.batch_measurable": {
+      "header": "theorem batch_measurable {Z : Type*} [MeasurableSpace Z] {L : Z → ℝ} (hm : Measurable L)\n    (m : ℕ) : Measurable (batchMean (m := m) L)",
+      "sha256": "0e01c0bfd3dd2fd9d77e79d4b42a5aff493314f3d2f23b5d05b7b4823b62d367"
+    },
+    "BanditRLProof.RL.BellmanRank.batch_integrable": {
+      "header": "theorem batch_integrable {Ω Z : Type*} [MeasurableSpace Ω] [MeasurableSpace Z]\n    {m : ℕ} {P : Measure Ω} [IsProbabilityMeasure P] {D : Ω → Fin m → Z} {L : Z → ℝ}\n    (hd : Measurable D) (hi : ∀ (ρ : Measure Z) [IsProbabilityMeasure ρ], Integrable L ρ) :\n    Integrable (batchMean L ∘ D) P",
+      "sha256": "a11cd6a82a7803f228b0874d0d287744658c952d84643ac3a82e0ab2b5efa3fa"
+    },
+    "BanditRLProof.RL.BellmanRank.fresh_mean": {
+      "header": "theorem fresh_mean :\n  ∀ {Ω Y Z : Type*} [MeasurableSpace Ω] [MeasurableSpace Y] [MeasurableSpace Z]\n    (m : ℕ) (P : Measure Ω) [IsProbabilityMeasure P] (past : Ω → Y)\n    (D : Ω → Fin m → Z) (ν : Y → Measure Z) (L : Z → ℝ), 0 < m →\n    (∀ y, IsProbabilityMeasure (ν y)) → freshBatch P past D ν →\n    Measurable L → (∀ (ρ : Measure Z) [IsProbabilityMeasure ρ], Integrable L ρ) →\n    Integrable (batchMean L ∘ D) P ∧\n    P[batchMean L ∘ D | MeasurableSpace.comap past ‹MeasurableSpace Y›] =ᵐ[P]\n      fun ω => ∫ z, L z ∂ν (past ω)",
+      "sha256": "8f94b69f5346c5a71c372af046f89c5592317e5496d4bc72ffb88cd460ccf39a"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/FreshBatch.lean": "b4503eeb877564b12b25b65502977c461028dabe3a4bbe8de597189197c96135"
+  },
+  "blind_packet_sha256": "5c9c215e53944c118cd831a9ca7c3b21c7fa37f52437aa5e4475a8ffc8b99863",
+  "packet_digests": [
+    "5c9c215e53944c118cd831a9ca7c3b21c7fa37f52437aa5e4475a8ffc8b99863"
+  ],
+  "reviewed_statement": "def freshBatch {Ω Y Z : Type*} [MeasurableSpace Ω] [MeasurableSpace Y] [MeasurableSpace Z]\n    {m : ℕ} (P : Measure Ω) (past : Ω → Y) (D : Ω → Fin m → Z)\n    (ν : Y → Measure Z) : Prop :=\n  ∃ K : Kernel Y (Fin m → Z), IsMarkovKernel K ∧\n    MeasurePreserving (fun ω => (past ω,D ω)) P ((P.map past) ⊗ₘ K) ∧\n    ∀ᵐ y ∂P.map past, K y = Measure.pi (fun _ : Fin m => ν y)\n\ndef freshMeanTarget : Prop :=\n  ∀ {Ω Y Z : Type*} [MeasurableSpace Ω] [MeasurableSpace Y] [MeasurableSpace Z]\n    (m : ℕ) (P : Measure Ω) [IsProbabilityMeasure P] (past : Ω → Y)\n    (D : Ω → Fin m → Z) (ν : Y → Measure Z) (L : Z → ℝ), 0 < m →\n    (∀ y, IsProbabilityMeasure (ν y)) → freshBatch P past D ν →\n    Measurable L → (∀ (ρ : Measure Z) [IsProbabilityMeasure ρ], Integrable L ρ) →\n    Integrable (batchMean L ∘ D) P ∧\n    P[batchMean L ∘ D | MeasurableSpace.comap past ‹MeasurableSpace Y›] =ᵐ[P]\n      fun ω => ∫ z, L z ∂ν (past ω)",
+  "correspondence": "The mean statement for individual losses uses integrability under every probability measure, which the uniform rate supplies. No independence of different batches."
+}
