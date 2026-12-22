@@ -1,0 +1,170 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-SIMULTANEOUS-WIDTHS-20261222",
+  "route": "reinforcement-learning/chapter-8/simultaneous-widths",
+  "frontier_cell": "rl-simultaneous-widths",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Equation (8.5), a simultaneous bound on squared widths, printed p. 106 / PDF p. 118",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=118"
+  },
+  "target": "Prove equation (8.5) and retain the stronger bound on the whole stage sum.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/SimultaneousWidths.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.BellmanRank.simultaneous_widths"
+  ],
+  "source_assumptions": [
+    "Each stage has its own sequence of bounded real vectors and its own regularized matrix built from previous rounds.",
+    "Positive dimension, round count and regularization, with a common row length bound."
+  ],
+  "representation": [
+    "The result requires positive dimension, regularization and round count. It does not require a probability model.",
+    "Return one existential witness with both a total bound and a universal stage bound."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Checked the OFUL matrix and determinant results, RL LinUCB potential, rank factors, the history test and the recommendation criterion. Combine the stage telescope with the common round and single summand bounds."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.RL.BellmanRank.stage_potential",
+      "BanditRLProof.RL.BellmanRank.common_round",
+      "BanditRLProof.RL.BellmanRank.logAverage",
+      "Finset.single_le_sum",
+      "Real.log_nonneg",
+      "Real.log_le_iff_le_exp"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.BellmanRank.simultaneous_widths",
+      "BanditRLProof.RL.BellmanRank.logAverage"
+    ],
+    "known_consumers": [
+      "Tests.SimultaneousWidthsCanary.no_stages",
+      "Tests.SimultaneousWidthsCanary.two_stages",
+      "BanditRLProof.RL.BellmanRank.comparator_error"
+    ],
+    "planned_consumers": [
+      "Use one policy to bound every actual diagonal error in the sum."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Keep the bound on the whole log sum so that the witness cannot change with the stage."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-simultaneous-widths",
+    "blind_decoder": "Independent neutral_o checked the BC46 digest and reconstructed the seven propositions using only the expanded packet. The same t below T satisfies the sum bound and the exponential bound at each h below H. Packet SHA256 values a322feacefeb3b761b530eb02ac88ba0b3b5a02063b81f2793eb459085333cda",
+    "source_reviewer": "Independent dual_source read printed pp. 106, 107, 99, 100 and 97 before comparing the reconstruction with the packet. Accepted. The exponent is H d over T times the log with d times the regularizer in the denominator.",
+    "remaining_semantic_delta": "The result requires positive dimension, regularization and round count. It does not require a probability model. Return one existential witness with both a total bound and a universal stage bound."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "Apply the project prefix Gram matrix to the factors of the true errors. A single round must work simultaneously at every stage to compare a policy with the empirical recommendation.",
+    "focus_targets": [
+      "BanditRLProof.RL.BellmanRank.simultaneous_widths"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Why does the same round work at every stage?",
+    "banditrlwiki": "no-change-with-reason: the existing Gram and width identities apply directly to each fixed sequence of factors without any transformation of the feedback model.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "Positive T, d and regularization. No lower bound on H.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.SimultaneousWidths",
+      "python -B -m unittest tools.test_book_registry",
+      "Empty set of stages and the exact exponent for two stages and two rounds."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/SimultaneousWidths.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-simultaneous-widths:a322feacefeb3b761b530eb02ac88ba0b3b5a02063b81f2793eb459085333cda"
+      ],
+      "expected_information_gain": "Prove equation (8.5) and retain the stronger bound on the whole stage sum.",
+      "shared_verified_context_digest": "a322feacefeb3b761b530eb02ac88ba0b3b5a02063b81f2793eb459085333cda"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Find a round with a small stage sum.",
+      "selection_reason": "Keep the bound on the whole log sum so that the witness cannot change with the stage."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 1,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Equation (8.5), a simultaneous bound on squared widths",
+        "Combination with the column estimate"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.BellmanRank.simultaneous_widths"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

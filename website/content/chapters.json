@@ -8077,6 +8077,153 @@
         "Measurability and the population identity alone do not supply a uniform rate."
       ],
       "status": "compiled"
+    },
+    {
+      "slug": "rl-factor-energy",
+      "title": "What has the matrix recorded?",
+      "short_title": "Energy in a prefix",
+      "summary": "A column can have a large Euclidean norm even if it predicts very little on the previous rows. The regularized matrix measures both effects.",
+      "audience": "Readers studying how a norm in a matrix records the sum of squared predictions.",
+      "completion_definition": "Evaluate the regularized norm from ordinary inner products.",
+      "learning_goals": [
+        "Identify the previous rows.",
+        "Separate the penalty.",
+        "Compute the effect of repetition."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/FactorEnergy.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "Choosing the penalty and controlling the observed sum require additional steps."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-survivor-energy",
+      "title": "How much energy can a survivor have?",
+      "short_title": "Survivor energy",
+      "summary": "The algorithm tests estimated errors. The matrix norm involves true errors. Uniform accuracy controls the difference before the current round.",
+      "audience": "Readers studying why feasibility controls a weighted column norm even when the candidate depends on previous estimates.",
+      "completion_definition": "Recover the term with coefficient four in equation (8.4).",
+      "learning_goals": [
+        "Read the radius in squared units.",
+        "Transfer to true errors.",
+        "Account for regularization."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/SurvivorEnergy.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "Feasibility alone does not control the width of a new row."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-stage-potential",
+      "title": "Why add logarithms of widths?",
+      "short_title": "Stage potential",
+      "summary": "Each new row multiplies a determinant by one plus its squared width. Logs turn successive multipliers into an additive cost that can be bounded using only row lengths.",
+      "audience": "Readers studying how the same matrix identity used in linear bandits controls a sequence of Bellman features.",
+      "completion_definition": "Get a per-stage budget that can be added across the horizon.",
+      "learning_goals": [
+        "Track determinant growth.",
+        "Telescope the logarithms.",
+        "Apply the trace bound."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/StagePotential.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The result says nothing about the choice of round across stages."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-common-round",
+      "title": "One round for the whole episode",
+      "short_title": "Common round",
+      "summary": "Picking a different round for each stage could mix several policies. Average the sum of stage costs to find a single round that controls the total.",
+      "audience": "Readers studying why the order of the quantifiers matters when searching over policies.",
+      "completion_definition": "Exhibit one round with small total cost, even with signed entries.",
+      "learning_goals": [
+        "Sum columns.",
+        "Exchange finite sums.",
+        "Locate one common round."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/CommonRound.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "Controlling each entry separately also needs a lower bound on the other entries."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-simultaneous-widths",
+      "title": "Why does the same round work at every stage?",
+      "short_title": "Simultaneous widths",
+      "summary": "A small sum of nonnegative logarithms bounds each of its terms. This yields a single index with a width bound for every stage.",
+      "audience": "Readers studying how a bound for the average total log cost becomes a bound on all the new rows at one time.",
+      "completion_definition": "Prove equation (8.5) and retain the stronger bound on the whole stage sum.",
+      "learning_goals": [
+        "Accumulate logarithms.",
+        "Choose one common index.",
+        "Undo the logarithm."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/SimultaneousWidths.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The selected index is an existence witness. The learner can use a different rule."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-weighted-residual",
+      "title": "Which vector goes into the inverse norm?",
+      "short_title": "Weighted residual",
+      "summary": "Factorization expresses a residual as an ordinary inner product. A positive definite matrix lets us measure its two factors in different norms with complementary weights.",
+      "audience": "Readers studying how the growing penalty on an old direction offsets its decreasing width.",
+      "completion_definition": "Control the absolute inner product by the product of two known radii.",
+      "learning_goals": [
+        "Place the column in the matrix norm.",
+        "Measure the current row in the inverse norm.",
+        "Take square roots."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/WeightedResidual.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The inequality alone supplies neither radius."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-comparator-error",
+      "title": "What must the comparison policy control?",
+      "short_title": "Absolute comparator error",
+      "summary": "The final selection rule uses estimated absolute errors. Keeping a bound on the corresponding true sum allows the rule to compare its choice with a policy that exists in the list.",
+      "audience": "Readers studying which intermediate quantity survives the change from a theoretical round to a policy chosen from data.",
+      "completion_definition": "Retain the quantity that can be compared with the selection criterion.",
+      "learning_goals": [
+        "Choose a common round.",
+        "Pair each row with its own column.",
+        "Sum the absolute residuals."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/ComparatorError.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The bound is on the recorded list and does not assert that such a run always exists."
+      ],
+      "status": "compiled"
     }
   ]
 }

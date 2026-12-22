@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Equation (8.5), a simultaneous bound on squared widths, printed p. 106 / PDF p. 118",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=118"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Each stage has its own sequence of bounded real vectors and its own regularized matrix built from previous rounds.",
+    "Positive dimension, round count and regularization, with a common row length bound."
+  ],
+  "representation": [
+    "The result requires positive dimension, regularization and round count. It does not require a probability model.",
+    "Return one existential witness with both a total bound and a universal stage bound."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.simultaneous_widths": {
+      "header": "theorem simultaneous_widths :\n  ∀ {d : ℕ} (H T : ℕ) (l B : ℝ) (x : ℕ → ℕ → EuclideanSpace ℝ (Fin d)),\n    0 < T → 0 < d → 0 < l → (∀ h < H, ∀ t < T, ‖x h t‖ ≤ B) →\n    let a := logAverage H d T l B\n    let w := fun t h => widthAt l (fun i => (x h i).ofLp) t\n    ∃ t < T, (∑ h ∈ Finset.range H, Real.log (1 + (w t h)^2)) ≤ a ∧\n      ∀ h < H, (w t h)^2 ≤ Real.exp a - 1",
+      "sha256": "cc8cb415b10cf84d83cf0222d490e74b2afe6380f5e985a34ee2c09008d91a34"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/SimultaneousWidths.lean": "400d094fe4b18d32b994951437e3e80870bb38db0709f94ead950349b5249000"
+  },
+  "blind_packet_sha256": "a322feacefeb3b761b530eb02ac88ba0b3b5a02063b81f2793eb459085333cda",
+  "packet_digests": [
+    "a322feacefeb3b761b530eb02ac88ba0b3b5a02063b81f2793eb459085333cda"
+  ],
+  "reviewed_statement": "def logAverage (H d T : ℕ) (l B : ℝ) : ℝ :=\n  H * logCost d T l B / T\n\ndef widthsTarget : Prop :=\n  ∀ {d : ℕ} (H T : ℕ) (l B : ℝ) (x : ℕ → ℕ → EuclideanSpace ℝ (Fin d)),\n    0 < T → 0 < d → 0 < l → (∀ h < H, ∀ t < T, ‖x h t‖ ≤ B) →\n    let a := logAverage H d T l B\n    let w := fun t h => widthAt l (fun i => (x h i).ofLp) t\n    ∃ t < T, (∑ h ∈ Finset.range H, Real.log (1 + (w t h)^2)) ≤ a ∧\n      ∀ h < H, (w t h)^2 ≤ Real.exp a - 1",
+  "correspondence": "Positive T, d and regularization. No lower bound on H."
+}

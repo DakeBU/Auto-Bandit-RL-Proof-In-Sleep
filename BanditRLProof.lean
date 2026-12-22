@@ -1128,3 +1128,10 @@ import BanditRLProof.RL.HistoryAccuracy
 import BanditRLProof.RL.RoundUnion
 import BanditRLProof.RL.UniformBatches
 import BanditRLProof.RL.SamplingModes
+import BanditRLProof.RL.FactorEnergy
+import BanditRLProof.RL.SurvivorEnergy
+import BanditRLProof.RL.StagePotential
+import BanditRLProof.RL.CommonRound
+import BanditRLProof.RL.SimultaneousWidths
+import BanditRLProof.RL.WeightedResidual
+import BanditRLProof.RL.ComparatorError

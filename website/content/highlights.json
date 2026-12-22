@@ -34849,6 +34849,148 @@
         "BanditRLProof.RL.BellmanRank.exploration_measure",
         "BanditRLProof.RL.BellmanRank.value_mean"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.factor_energy",
+      "title": "Expansion on the strict prefix",
+      "chapter": "rl-factor-energy",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The squared matrix norm is the penalty plus one squared prediction per earlier round.",
+      "math": "\\begin{gathered}V_t\\succ0\\\\\\lVert w\\rVert_{V_t}^2=\\lambda\\lVert w\\rVert^2+\\sum_{i<t}\\langle x_i,w\\rangle^2\\end{gathered}",
+      "intuition": "Use the positive definite prefix Gram matrix and its quadratic expansion. Identify each coordinate sum with the real inner product.",
+      "why": "A column can have a large Euclidean norm even if it predicts very little on the previous rows. The regularized matrix measures both effects.",
+      "position": "Expansion on the strict prefix",
+      "proof_idea": "Use the positive definite prefix Gram matrix and its quadratic expansion. Identify each coordinate sum with the real inner product.",
+      "lean_notes": "The current row is excluded even when it repeats an earlier observation.",
+      "dependencies": [
+        "BanditRLProof.OFUL.regularizedPrefixFeatureGram_posDef",
+        "BanditRLProof.OFUL.matrixNorm_sq",
+        "BanditRLProof.OFUL.dotProduct_mulVec_eq_quadraticForm",
+        "BanditRLProof.OFUL.regularizedPrefixFeatureGram_quadraticForm_eq_sum_sq"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.survivor_energy",
+      "title": "Weighted bound for every feasible candidate",
+      "chapter": "rl-survivor-energy",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "Every survivor obeys the same bound as the chosen iterate in (8.4).",
+      "math": "\\lVert W_h(g)\\rVert_{V_t}^2\\le\\lambda C^2+4T\\varepsilon^2",
+      "intuition": "Combine the exact expansion with the history bound for a survivor and use the column norm budget.",
+      "why": "The algorithm tests estimated errors. The matrix norm involves true errors. Uniform accuracy controls the difference before the current round.",
+      "position": "Weighted bound for every feasible candidate",
+      "proof_idea": "Combine the exact expansion with the history bound for a survivor and use the column norm budget.",
+      "lean_notes": "The generalization to all survivors needs no maximization assumption.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.factor_energy",
+        "BanditRLProof.RL.BellmanRank.history_squares",
+        "BanditRLProof.RL.BellmanRank.factors",
+        "BanditRLProof.RL.BellmanRank.survivors",
+        "BanditRLProof.RL.BellmanRank.accurate"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.stage_potential",
+      "title": "Exact determinant ratio and trace estimate",
+      "chapter": "rl-stage-potential",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The sum of log increments equals the log determinant ratio and is bounded by the dimension times a scalar logarithm.",
+      "math": "\\begin{gathered}\\sum_{t<T}\\log(1+w_t^2)=\\log\\frac{\\det V_T}{\\det V_0}\\\\\\le d\\log\\left(1+\\frac{TB^2}{d\\lambda}\\right)\\end{gathered}",
+      "intuition": "Apply the existing update telescope using the square of the LinUCB width and retain the trace estimate from the potential theorem.",
+      "why": "Each new row multiplies a determinant by one plus its squared width. Logs turn successive multipliers into an additive cost that can be bounded using only row lengths.",
+      "position": "Exact determinant ratio and trace estimate",
+      "proof_idea": "Apply the existing update telescope using the square of the LinUCB width and retain the trace estimate from the potential theorem.",
+      "lean_notes": "The time index can be zero. The formula divides by the dimension and regularizer.",
+      "dependencies": [
+        "BanditRLProof.RL.LinUCB.potential",
+        "BanditRLProof.RL.LinUCB.width_square",
+        "BanditRLProof.OFUL.regularizedPrefixFeatureGram_det_pos",
+        "BanditRLProof.OFUL.sum_range_log_regularizedPrefixFeatureGram_update_factor_eq_log_det_ratio"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.common_round",
+      "title": "One row below the average budget",
+      "chapter": "rl-common-round",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Every column budget is used once. The selected index is the same for the entire row.",
+      "math": "\\begin{gathered}\\forall h<H,\\ \\sum_{t<T}u_{th}\\le b\\\\\\Rightarrow\\exists t<T,\\ \\sum_{h<H}u_{th}\\le Hb/T\\end{gathered}",
+      "intuition": "Exchange the two sums and compare the row totals with a constant list of the same length.",
+      "why": "Picking a different round for each stage could mix several policies. Average the sum of stage costs to find a single round that controls the total.",
+      "position": "One row below the average budget",
+      "proof_idea": "Exchange the two sums and compare the row totals with a constant list of the same length.",
+      "lean_notes": "The lemma applies even when some entries are negative.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.simultaneous_widths",
+      "title": "One round with every squared width controlled",
+      "chapter": "rl-simultaneous-widths",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "The same witness controls both the log sum and each individual squared width.",
+      "math": "\\begin{gathered}a=\\frac{Hd}T\\log\\left(1+\\frac{TB^2}{d\\lambda}\\right)\\\\\\exists t<T,\\quad\\sum_{h<H}\\log(1+w_{th}^2)\\le a\\\\\\forall h<H,\\quad w_{th}^2\\le e^a-1\\end{gathered}",
+      "intuition": "Use the per-stage logarithmic budget in the averaging theorem. Nonnegativity isolates every term before exponentiation.",
+      "why": "A small sum of nonnegative logarithms bounds each of its terms. This yields a single index with a width bound for every stage.",
+      "position": "One round with every squared width controlled",
+      "proof_idea": "Use the per-stage logarithmic budget in the averaging theorem. Nonnegativity isolates every term before exponentiation.",
+      "lean_notes": "The individual bounds share the witness from the sum bound.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.stage_potential",
+        "BanditRLProof.RL.BellmanRank.common_round",
+        "BanditRLProof.RL.BellmanRank.logAverage"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.weighted_residual",
+      "title": "Dual matrix norms control the residual",
+      "chapter": "rl-weighted-residual",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The inner product obeys the exact norm bound and the bound from the two squared estimates.",
+      "math": "\\begin{gathered}\\lvert\\langle x_t,w\\rangle\\rvert\\le\\lVert w\\rVert_{V_t}\\lVert x_t\\rVert_{V_t^{-1}}\\\\\\lvert\\langle x_t,w\\rangle\\rvert\\le\\sqrt U\\sqrt D\\end{gathered}",
+      "intuition": "Use the existing weighted Cauchy–Schwarz inequality in coordinates. Bound the two nonnegative factors separately.",
+      "why": "Factorization expresses a residual as an ordinary inner product. A positive definite matrix lets us measure its two factors in different norms with complementary weights.",
+      "position": "Dual matrix norms control the residual",
+      "proof_idea": "Use the existing weighted Cauchy–Schwarz inequality in coordinates. Bound the two nonnegative factors separately.",
+      "lean_notes": "Both norms refer to the same strict prefix.",
+      "dependencies": [
+        "BanditRLProof.OFUL.regularizedPrefixFeatureGram_posDef",
+        "BanditRLProof.OFUL.abs_dotProduct_le_matrixNorm_mul_confidenceWidth"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.comparator_error",
+      "title": "Existence of a low-error candidate",
+      "chapter": "rl-comparator-error",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "One recorded candidate has a small sum of absolute population errors on its own policy.",
+      "math": "\\begin{gathered}U=\\lambda C^2+4T\\varepsilon^2\\\\a=\\frac{Hd}{T}\\log\\left(1+\\frac{TB^2}{d\\lambda}\\right)\\\\\\exists t<T,\\quad D(f_t)\\le H\\sqrt U\\sqrt{e^a-1}\\end{gathered}",
+      "intuition": "Fix the stage factors, select a common round, and combine feasibility and inverse widths by weighted Cauchy–Schwarz before summing.",
+      "why": "The final selection rule uses estimated absolute errors. Keeping a bound on the corresponding true sum allows the rule to compare its choice with a policy that exists in the list.",
+      "position": "Existence of a low-error candidate",
+      "proof_idea": "Fix the stage factors, select a common round, and combine feasibility and inverse widths by weighted Cauchy–Schwarz before summing.",
+      "lean_notes": "This result preserves an intermediate quantity needed by the empirical comparison. It contains no claim about the probability of the premises.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.survivor_energy",
+        "BanditRLProof.RL.BellmanRank.simultaneous_widths",
+        "BanditRLProof.RL.BellmanRank.weighted_residual",
+        "BanditRLProof.RL.BellmanRank.diagonalSum",
+        "BanditRLProof.RL.BellmanRank.factors",
+        "BanditRLProof.RL.BellmanRank.logAverage"
+      ]
     }
   ]
 }

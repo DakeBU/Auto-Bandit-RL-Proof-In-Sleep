@@ -515,3 +515,10 @@ import Tests.HistoryAccuracy
 import Tests.RoundUnion
 import Tests.UniformBatches
 import Tests.SamplingModes
+import Tests.FactorEnergy
+import Tests.SurvivorEnergy
+import Tests.StagePotential
+import Tests.CommonRound
+import Tests.SimultaneousWidths
+import Tests.WeightedResidual
+import Tests.ComparatorError

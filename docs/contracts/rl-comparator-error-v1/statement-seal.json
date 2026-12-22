@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Proof of Theorem 8.6, the absolute error of a comparison policy, printed p. 107 / PDF p. 119",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=119"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A path of feasible candidates, simultaneous accuracy and a rank factorization at each stage with common row and column budgets.",
+    "Positive regularizer, dimension and round count, simultaneous accuracy, common budgets and feasibility at each round."
+  ],
+  "representation": [
+    "Choosing the regularizer and controlling the estimation event are separate steps in the PAC theorem.",
+    "Choose one factorization per stage once for all rounds. Use the actual diagonal sum required for the empirical comparison."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.comparator_error": {
+      "header": "theorem comparator_error :\n  ∀ {G : Type*} (H T d : ℕ) (l ε B C : ℝ) (e : ℕ → ℕ → G → ℝ)\n    (E : ℕ → G → G → ℝ) (f : ℕ → G),\n    0 < T → 0 < d → 0 < l →\n    (∀ h < H, ∃ X W : G → EuclideanSpace ℝ (Fin d), factors (E h) X W B C) →\n    accurate H T ε e E f → (∀ t < T, f t ∈ survivors H (Real.sqrt T * ε) e t) →\n    ∃ t < T, diagonalSum H E (f t) ≤\n      H * Real.sqrt (l*C^2 + 4*T*ε^2) * Real.sqrt (Real.exp (logAverage H d T l B) - 1)",
+      "sha256": "045620d1a2717e9e027274d809c97ed146548e072dbebbb7388e1749dfa9d50a"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ComparatorError.lean": "17f39d7c201be66736c9a94b71a5c4782b38db310449b8fd8ade351fe0ca2a7c"
+  },
+  "blind_packet_sha256": "a322feacefeb3b761b530eb02ac88ba0b3b5a02063b81f2793eb459085333cda",
+  "packet_digests": [
+    "a322feacefeb3b761b530eb02ac88ba0b3b5a02063b81f2793eb459085333cda"
+  ],
+  "reviewed_statement": "def comparatorTarget : Prop :=\n  ∀ {G : Type*} (H T d : ℕ) (l ε B C : ℝ) (e : ℕ → ℕ → G → ℝ)\n    (E : ℕ → G → G → ℝ) (f : ℕ → G),\n    0 < T → 0 < d → 0 < l →\n    (∀ h < H, ∃ X W : G → EuclideanSpace ℝ (Fin d), factors (E h) X W B C) →\n    accurate H T ε e E f → (∀ t < T, f t ∈ survivors H (Real.sqrt T * ε) e t) →\n    ∃ t < T, diagonalSum H E (f t) ≤\n      H * Real.sqrt (l*C^2 + 4*T*ε^2) * Real.sqrt (Real.exp (logAverage H d T l B) - 1)",
+  "correspondence": "Deterministic proof on paths with simultaneous accuracy and feasible choices. No PAC assertion here."
+}

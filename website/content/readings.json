@@ -75903,6 +75903,1015 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111"
         }
       ]
+    },
+    {
+      "slug": "rl-factor-energy",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Proof of Theorem 8.6, expansion of the regularized norm",
+        "pages": "printed p. 106 / PDF p. 118",
+        "pdf_page": 118,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=118"
+      },
+      "notation": [
+        {
+          "term": "x_i",
+          "meaning": "Row recorded in round i."
+        },
+        {
+          "term": "w",
+          "meaning": "Column under evaluation."
+        },
+        {
+          "term": "V_t",
+          "meaning": "Regularized matrix before round t."
+        },
+        {
+          "term": "\\lambda",
+          "meaning": "Strictly positive regularizer."
+        }
+      ],
+      "algorithm": {
+        "title": "Build the matrix",
+        "kind": "Energy in a prefix",
+        "steps": [
+          {
+            "title": "Start with a diagonal",
+            "detail": "The diagonal assigns positive cost to every nonzero vector.",
+            "math": "V_0=\\lambda I",
+            "fallback": "This also handles an empty prefix."
+          },
+          {
+            "title": "Add a row",
+            "detail": "The update is the outer product of the new feature with itself.",
+            "math": "V_{i+1}=V_i+x_ix_i^\\top",
+            "fallback": "All updates are positive semidefinite."
+          },
+          {
+            "title": "Evaluate the column",
+            "detail": "Apply the accumulated quadratic form to the column.",
+            "math": "w^\\top V_t w",
+            "fallback": "The current row has yet to enter."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.factor_energy"
+      ],
+      "source_theorems": [
+        {
+          "label": "Expansion on the strict prefix",
+          "pages": "printed 106 / PDF 118",
+          "pdf_page": 118,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=118",
+          "math": "\\begin{gathered}V_t\\succ0\\\\\\lVert w\\rVert_{V_t}^2=\\lambda\\lVert w\\rVert^2+\\sum_{i<t}\\langle x_i,w\\rangle^2\\end{gathered}",
+          "fallback": "The squared matrix norm is the penalty plus one squared prediction per earlier round.",
+          "plain": "The squared matrix norm is the penalty plus one squared prediction per earlier round.",
+          "relationship": "Use the positive definite prefix Gram matrix and its quadratic expansion. Identify each coordinate sum with the real inner product.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A sequence of real vectors of common dimension and a positive scalar added to each diagonal entry.",
+            "assumptions": "Positive regularizer and real Euclidean vectors.",
+            "parameters": "Every natural dimension, prefix length and column.",
+            "guarantee": "The squared matrix norm is the penalty plus one squared prediction per earlier round.",
+            "evaluation": "Expand the norm using exactly the rows observed before the chosen round."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The current row is excluded even when it repeats an earlier observation."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two identical observations",
+        "intro": "Take the one-dimensional row and column both equal to two and set the penalty to one.",
+        "steps": [
+          {
+            "title": "Pay the penalty",
+            "detail": "The squared norm of the column is four.",
+            "math": "\\lambda\\lVert w\\rVert^2=4",
+            "fallback": "This cost is present at time zero."
+          },
+          {
+            "title": "See a row twice",
+            "detail": "Each prediction is four and its square is sixteen.",
+            "math": "2\\cdot4^2=32",
+            "fallback": "Repetition contributes twice."
+          },
+          {
+            "title": "Add",
+            "detail": "Combine observed energy and penalty.",
+            "math": "4+32=36",
+            "fallback": "The matrix is the scalar nine."
+          }
+        ],
+        "takeaway": "A single stored number in this example encodes both earlier observations.",
+        "boundary": "Zero dimension is permitted for the identity. A later trace average divides by dimension."
+      },
+      "proof_bridge": {
+        "title": "From a matrix norm to a sum",
+        "summary": "The positive diagonal makes the matrix positive definite.",
+        "steps": [
+          {
+            "title": "Square the norm",
+            "detail": "The nonnegative square root cancels.",
+            "math": "\\lVert w\\rVert_{V_t}^2=w^\\top V_t w",
+            "fallback": "Positivity justifies this equality."
+          },
+          {
+            "title": "Distribute",
+            "detail": "The diagonal contributes the ordinary squared length.",
+            "math": "\\lambda\\sum_j w_j^2",
+            "fallback": "The result uses Euclidean length."
+          },
+          {
+            "title": "Contract each update",
+            "detail": "A row and column form one scalar prediction.",
+            "math": "w^\\top x_ix_i^\\top w=\\langle x_i,w\\rangle^2",
+            "fallback": "Sum the result over earlier rows."
+          }
+        ],
+        "boundary": "This is an identity for an arbitrary sequence. It assumes no estimation event."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The two factors in Bellman rank",
+          "pages": "printed p. 97 / PDF p. 109",
+          "pdf_page": 109,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=109"
+        }
+      ]
+    },
+    {
+      "slug": "rl-survivor-energy",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Equation (8.4), energy of feasible columns",
+        "pages": "printed p. 106 / PDF p. 118",
+        "pdf_page": 118,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=118"
+      },
+      "notation": [
+        {
+          "term": "C",
+          "meaning": "Upper bound on column length."
+        },
+        {
+          "term": "\\varepsilon",
+          "meaning": "Uniform estimation tolerance."
+        },
+        {
+          "term": "T",
+          "meaning": "Number of planned rounds."
+        },
+        {
+          "term": "g",
+          "meaning": "A survivor under evaluation."
+        }
+      ],
+      "algorithm": {
+        "title": "Read the survival test",
+        "kind": "Survivor energy",
+        "steps": [
+          {
+            "title": "Fix a stage",
+            "detail": "Use the same stage for every term in the test.",
+            "math": "h<H",
+            "fallback": "The constraint is separate for each stage."
+          },
+          {
+            "title": "Look back",
+            "detail": "Only estimates from the strict prefix are used.",
+            "math": "\\sum_{i<t}\\widehat E_{ih}(g)^2",
+            "fallback": "The current estimate can be unknown."
+          },
+          {
+            "title": "Use the radius",
+            "detail": "Square the prescribed radius.",
+            "math": "R^2=T\\varepsilon^2",
+            "fallback": "This budget holds even at earlier rounds."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.survivor_energy"
+      ],
+      "source_theorems": [
+        {
+          "label": "Weighted bound for every feasible candidate",
+          "pages": "printed 106 / PDF 118",
+          "pdf_page": 118,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=118",
+          "math": "\\lVert W_h(g)\\rVert_{V_t}^2\\le\\lambda C^2+4T\\varepsilon^2",
+          "fallback": "Every survivor obeys the same bound as the chosen iterate in (8.4).",
+          "plain": "Every survivor obeys the same bound as the chosen iterate in (8.4).",
+          "relationship": "Combine the exact expansion with the history bound for a survivor and use the column norm budget.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "At each stage the true errors factor into row and column vectors. Every estimate is within the same tolerance of its target.",
+            "assumptions": "Positive regularization, simultaneous accuracy and a factorization at the chosen stage.",
+            "parameters": "Each prefix up to T, each survivor and every stage below H.",
+            "guarantee": "Every survivor obeys the same bound as the chosen iterate in (8.4).",
+            "evaluation": "Bound the squared matrix norm of any surviving column through time T."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The generalization to all survivors needs no maximization assumption."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A tight transfer of the error sum",
+        "intro": "Let T be two. At both previous rounds the estimate is one and the true error is two.",
+        "steps": [
+          {
+            "title": "Test feasibility",
+            "detail": "The estimate squares exhaust the budget.",
+            "math": "1^2+1^2=2",
+            "fallback": "The tolerance is one."
+          },
+          {
+            "title": "Check accuracy",
+            "detail": "Each estimate misses by exactly one.",
+            "math": "\\lvert1-2\\rvert=1",
+            "fallback": "Both observations satisfy the event."
+          },
+          {
+            "title": "Compare true squares",
+            "detail": "Two squared true errors sum to eight.",
+            "math": "2^2+2^2=4T\\varepsilon^2",
+            "fallback": "This part of the upper bound is attained."
+          }
+        ],
+        "takeaway": "The factor four can already arise in the conversion to true errors.",
+        "boundary": "The test applies at t equal to T even if the algorithm never chooses a new candidate there."
+      },
+      "proof_bridge": {
+        "title": "Add the cost of the column",
+        "summary": "Use the factor identity with the old row and the same candidate column throughout.",
+        "steps": [
+          {
+            "title": "Expand",
+            "detail": "The recorded scalar is the true error.",
+            "math": "E_h(f_i,g)=\\langle X_h(f_i),W_h(g)\\rangle",
+            "fallback": "Use the same factors in the matrix."
+          },
+          {
+            "title": "Transfer",
+            "detail": "The contribution of estimation error is paid once per earlier round.",
+            "math": "2T\\varepsilon^2+2t\\varepsilon^2\\le4T\\varepsilon^2",
+            "fallback": "Use t at most T."
+          },
+          {
+            "title": "Regularize",
+            "detail": "The column norm is bounded uniformly.",
+            "math": "\\lambda\\lVert W_h(g)\\rVert^2\\le\\lambda C^2",
+            "fallback": "The regularizer is positive."
+          }
+        ],
+        "boundary": "The bound is conditional on simultaneous accuracy across all candidates."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The feasibility test in Algorithm 8",
+          "pages": "printed p. 99 / PDF p. 111",
+          "pdf_page": 111,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111"
+        }
+      ]
+    },
+    {
+      "slug": "rl-stage-potential",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Proof of Theorem 8.6, the logarithmic estimate for one stage",
+        "pages": "printed p. 106 / PDF p. 118",
+        "pdf_page": 118,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=118"
+      },
+      "notation": [
+        {
+          "term": "V_t",
+          "meaning": "Matrix before adding row t."
+        },
+        {
+          "term": "w_t",
+          "meaning": "Inverse matrix norm of the new row."
+        },
+        {
+          "term": "B",
+          "meaning": "Row norm bound."
+        },
+        {
+          "term": "d",
+          "meaning": "Positive dimension."
+        }
+      ],
+      "algorithm": {
+        "title": "Measure an update",
+        "kind": "Stage potential",
+        "steps": [
+          {
+            "title": "Evaluate",
+            "detail": "Use the matrix containing the strict prefix.",
+            "math": "w_t^2=x_t^\\top V_t^{-1}x_t",
+            "fallback": "The inverse exists by positive definiteness."
+          },
+          {
+            "title": "Update",
+            "detail": "Add the current row once.",
+            "math": "V_{t+1}=V_t+x_tx_t^\\top",
+            "fallback": "The rank of the update is at most one."
+          },
+          {
+            "title": "Compare determinants",
+            "detail": "The multiplicative change is a scalar.",
+            "math": "\\det V_{t+1}=\\det V_t(1+w_t^2)",
+            "fallback": "The logarithm of the factor is nonnegative."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.stage_potential"
+      ],
+      "source_theorems": [
+        {
+          "label": "Exact determinant ratio and trace estimate",
+          "pages": "printed 106 / PDF 118",
+          "pdf_page": 118,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=118",
+          "math": "\\begin{gathered}\\sum_{t<T}\\log(1+w_t^2)=\\log\\frac{\\det V_T}{\\det V_0}\\\\\\le d\\log\\left(1+\\frac{TB^2}{d\\lambda}\\right)\\end{gathered}",
+          "fallback": "The sum of log increments equals the log determinant ratio and is bounded by the dimension times a scalar logarithm.",
+          "plain": "The sum of log increments equals the log determinant ratio and is bounded by the dimension times a scalar logarithm.",
+          "relationship": "Apply the existing update telescope using the square of the LinUCB width and retain the trace estimate from the potential theorem.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "One fixed stage with bounded Euclidean rows, positive dimension and positive regularization.",
+            "assumptions": "Positive dimension and regularization, bounded rows at the indices used.",
+            "parameters": "One stage, all prefix lengths and any real upper bound on row norms.",
+            "guarantee": "The sum of log increments equals the log determinant ratio and is bounded by the dimension times a scalar logarithm.",
+            "evaluation": "Bound the entire sum of logarithms without clipping individual widths."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The time index can be zero. The formula divides by the dimension and regularizer."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two unit observations",
+        "intro": "Take dimension one, unit regularization and two rows equal to one.",
+        "steps": [
+          {
+            "title": "Start",
+            "detail": "The first row has squared width one.",
+            "math": "V_0=1,\\quad V_1=2",
+            "fallback": "The ratio is two."
+          },
+          {
+            "title": "Repeat",
+            "detail": "The second row has squared width one half.",
+            "math": "V_2=3,\\quad V_2/V_1=3/2",
+            "fallback": "The second update has smaller effect."
+          },
+          {
+            "title": "Add costs",
+            "detail": "The intermediate determinant cancels.",
+            "math": "\\log 2+\\log(3/2)=\\log3",
+            "fallback": "The trace estimate is exact in dimension one."
+          }
+        ],
+        "takeaway": "Identical observations have different marginal costs because the matrix changes.",
+        "boundary": "An empty prefix has zero cost even for a nonzero sequence of future rows."
+      },
+      "proof_bridge": {
+        "title": "From the final matrix to a budget",
+        "summary": "Positive eigenvalues have geometric mean at most their arithmetic mean.",
+        "steps": [
+          {
+            "title": "Count energy",
+            "detail": "Each row contributes at most its squared norm bound.",
+            "math": "\\operatorname{tr} V_T\\le d\\lambda+TB^2",
+            "fallback": "The diagonal accounts for the first term."
+          },
+          {
+            "title": "Use the mean",
+            "detail": "Bound the determinant by the mean eigenvalue raised to dimension.",
+            "math": "\\det V_T\\le(\\operatorname{tr} V_T/d)^d",
+            "fallback": "The dimension must be positive."
+          },
+          {
+            "title": "Normalize",
+            "detail": "The initial determinant is the penalty raised to dimension.",
+            "math": "\\det V_0=\\lambda^d",
+            "fallback": "Taking the log gives the per-stage budget."
+          }
+        ],
+        "boundary": "A stage bound on a sum of logs does not imply the same bound on a sum of untruncated squared widths."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Determinant growth and the LinUCB potential",
+          "pages": "printed p. 71 / PDF p. 83",
+          "pdf_page": 83,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=83"
+        }
+      ]
+    },
+    {
+      "slug": "rl-common-round",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Proof of Theorem 8.6, averaging the total cost",
+        "pages": "printed p. 106 / PDF p. 118",
+        "pdf_page": 118,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=118"
+      },
+      "notation": [
+        {
+          "term": "u_{th}",
+          "meaning": "Cost of round t at stage h."
+        },
+        {
+          "term": "b",
+          "meaning": "Upper bound on a column sum."
+        },
+        {
+          "term": "H",
+          "meaning": "Number of stages."
+        },
+        {
+          "term": "T",
+          "meaning": "Number of rounds."
+        }
+      ],
+      "algorithm": {
+        "title": "Compute the average",
+        "kind": "Common round",
+        "steps": [
+          {
+            "title": "Read one column",
+            "detail": "Use the same upper bound for every stage.",
+            "math": "\\sum_{t<T}u_{th}\\le b",
+            "fallback": "Each bound accounts for T rounds."
+          },
+          {
+            "title": "Add the columns",
+            "detail": "The budget grows with the number of stages.",
+            "math": "\\sum_{h<H}\\sum_{t<T}u_{th}\\le Hb",
+            "fallback": "All these sums are finite."
+          },
+          {
+            "title": "Average over rows",
+            "detail": "Divide by the number of possible policies in the list.",
+            "math": "Hb/T",
+            "fallback": "Repeated policies count once for each occurrence."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.common_round"
+      ],
+      "source_theorems": [
+        {
+          "label": "One row below the average budget",
+          "pages": "printed 106 / PDF 118",
+          "pdf_page": 118,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=118",
+          "math": "\\begin{gathered}\\forall h<H,\\ \\sum_{t<T}u_{th}\\le b\\\\\\Rightarrow\\exists t<T,\\ \\sum_{h<H}u_{th}\\le Hb/T\\end{gathered}",
+          "fallback": "Every column budget is used once. The selected index is the same for the entire row.",
+          "plain": "Every column budget is used once. The selected index is the same for the entire row.",
+          "relationship": "Exchange the two sums and compare the row totals with a constant list of the same length.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A table of real costs with T positive rounds and H stages. Every column sums to at most b.",
+            "assumptions": "A positive number of rounds and the stated column budgets.",
+            "parameters": "Arbitrary real entries and an arbitrary number of stages.",
+            "guarantee": "Every column budget is used once. The selected index is the same for the entire row.",
+            "evaluation": "Find a row whose total is at most the average budget across rounds."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The lemma applies even when some entries are negative."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "The two minima disagree",
+        "intro": "Consider two stages with costs concentrated in opposite rounds.",
+        "steps": [
+          {
+            "title": "First round",
+            "detail": "Only the first stage has positive cost.",
+            "math": "(u_{00},u_{01})=(2,0)",
+            "fallback": "The second stage is at its minimum."
+          },
+          {
+            "title": "Second round",
+            "detail": "Only the second stage has positive cost.",
+            "math": "(u_{10},u_{11})=(0,2)",
+            "fallback": "The first stage is at its minimum."
+          },
+          {
+            "title": "Compare",
+            "detail": "Both rows have total two.",
+            "math": "Hb/T=2",
+            "fallback": "Neither row has both entries at most one."
+          }
+        ],
+        "takeaway": "Each stage attains its minimum somewhere. These minima need not occur together.",
+        "boundary": "The average guarantee concerns the total, which is all that can follow for general signed entries."
+      },
+      "proof_bridge": {
+        "title": "Compare with a constant table of totals",
+        "summary": "Use a list with one copy of the proposed bound per round.",
+        "steps": [
+          {
+            "title": "Exchange",
+            "detail": "Read by rows after summing by columns.",
+            "math": "\\sum_t\\sum_h u_{th}=\\sum_h\\sum_t u_{th}",
+            "fallback": "Only the order changes."
+          },
+          {
+            "title": "Match",
+            "detail": "The proposed total budget equals that of the constant list.",
+            "math": "T(Hb/T)=Hb",
+            "fallback": "Positive T permits cancellation."
+          },
+          {
+            "title": "Select",
+            "detail": "Some row is at most its matching constant.",
+            "math": "\\exists t<T,\\quad\\sum_h u_{th}\\le Hb/T",
+            "fallback": "Otherwise summing strict inequalities contradicts the bound."
+          }
+        ],
+        "boundary": "The case of no stages works because all row sums vanish. The case of no rounds has no witness."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The use of a single comparator policy",
+          "pages": "printed p. 107 / PDF p. 119",
+          "pdf_page": 119,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=119"
+        }
+      ]
+    },
+    {
+      "slug": "rl-simultaneous-widths",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Equation (8.5), a simultaneous bound on squared widths",
+        "pages": "printed p. 106 / PDF p. 118",
+        "pdf_page": 118,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=118"
+      },
+      "notation": [
+        {
+          "term": "w_{th}",
+          "meaning": "Inverse matrix norm of the new row."
+        },
+        {
+          "term": "a",
+          "meaning": "Average budget over rounds."
+        },
+        {
+          "term": "H",
+          "meaning": "Number of stages."
+        },
+        {
+          "term": "B",
+          "meaning": "Uniform row length bound."
+        }
+      ],
+      "algorithm": {
+        "title": "Combine the budgets",
+        "kind": "Simultaneous widths",
+        "steps": [
+          {
+            "title": "Measure a row",
+            "detail": "Each squared width is nonnegative.",
+            "math": "u_{th}=\\log(1+w_{th}^2)",
+            "fallback": "Its logarithmic cost is also nonnegative."
+          },
+          {
+            "title": "Bound a column",
+            "detail": "For a fixed stage, telescope over the rounds.",
+            "math": "b=d\\log(1+TB^2/(d\\lambda))",
+            "fallback": "The same upper bound works at each stage."
+          },
+          {
+            "title": "Form the average",
+            "detail": "Include every stage before dividing by rounds.",
+            "math": "a=Hb/T",
+            "fallback": "This budget applies to one total across stages."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.simultaneous_widths"
+      ],
+      "source_theorems": [
+        {
+          "label": "One round with every squared width controlled",
+          "pages": "printed 106 / PDF 118",
+          "pdf_page": 118,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=118",
+          "math": "\\begin{gathered}a=\\frac{Hd}T\\log\\left(1+\\frac{TB^2}{d\\lambda}\\right)\\\\\\exists t<T,\\quad\\sum_{h<H}\\log(1+w_{th}^2)\\le a\\\\\\forall h<H,\\quad w_{th}^2\\le e^a-1\\end{gathered}",
+          "fallback": "The same witness controls both the log sum and each individual squared width.",
+          "plain": "The same witness controls both the log sum and each individual squared width.",
+          "relationship": "Use the per-stage logarithmic budget in the averaging theorem. Nonnegativity isolates every term before exponentiation.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Each stage has its own sequence of bounded real vectors and its own regularized matrix built from previous rounds.",
+            "assumptions": "Positive dimension, round count and regularization, with a common row length bound.",
+            "parameters": "Any stage count and any table of feature rows.",
+            "guarantee": "The same witness controls both the log sum and each individual squared width.",
+            "evaluation": "Find a single round with a simultaneous squared-width bound."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The individual bounds share the witness from the sum bound."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two stages and two rounds",
+        "intro": "Use one-dimensional vectors with norm at most one and set the regularizer to one.",
+        "steps": [
+          {
+            "title": "Compute the budget",
+            "detail": "Each stage has at most two units of observed energy.",
+            "math": "b=\\log(1+2)=\\log 3",
+            "fallback": "The dimension is one."
+          },
+          {
+            "title": "Average",
+            "detail": "The stage count equals the round count.",
+            "math": "a=2b/2=\\log3",
+            "fallback": "One row total is at most this number."
+          },
+          {
+            "title": "Invert",
+            "detail": "Undo the log and subtract the constant.",
+            "math": "\\exp(a)-1=2",
+            "fallback": "Both squared widths at the chosen round are at most two."
+          }
+        ],
+        "takeaway": "The simultaneous bound need not be tight for a particular sequence.",
+        "boundary": "Using different matrices for different stages is allowed. Their round numbers are aligned."
+      },
+      "proof_bridge": {
+        "title": "Select before fixing a stage",
+        "summary": "Choose the witness once, then inspect any one of its summands.",
+        "steps": [
+          {
+            "title": "Choose",
+            "detail": "Find a round with a small stage sum.",
+            "math": "\\sum_{h<H}u_{th}\\le a",
+            "fallback": "Finite averaging gives the witness."
+          },
+          {
+            "title": "Isolate",
+            "detail": "All other summands are nonnegative.",
+            "math": "u_{th}\\le\\sum_{j<H}u_{tj}",
+            "fallback": "This works for every h in the same row."
+          },
+          {
+            "title": "Exponentiate",
+            "detail": "The logarithm has a positive argument.",
+            "math": "1+w_{th}^2\\le\\exp(a)",
+            "fallback": "Subtract one to get the stated estimate."
+          }
+        ],
+        "boundary": "The result requires positive dimension, regularization and round count. It does not require a probability model."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Combination with the column estimate",
+          "pages": "printed p. 107 / PDF p. 119",
+          "pdf_page": 119,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=119"
+        }
+      ]
+    },
+    {
+      "slug": "rl-weighted-residual",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Proof of Theorem 8.6, Cauchy–Schwarz with the two Gram norms",
+        "pages": "printed p. 107 / PDF p. 119",
+        "pdf_page": 119,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=119"
+      },
+      "notation": [
+        {
+          "term": "x_t",
+          "meaning": "Current row."
+        },
+        {
+          "term": "w",
+          "meaning": "Column at the candidate."
+        },
+        {
+          "term": "U",
+          "meaning": "Upper bound on squared column norm."
+        },
+        {
+          "term": "D",
+          "meaning": "Upper bound on squared width."
+        }
+      ],
+      "algorithm": {
+        "title": "Match the two estimates",
+        "kind": "Weighted residual",
+        "steps": [
+          {
+            "title": "Column",
+            "detail": "The survival test controls a quadratic form.",
+            "math": "w^\\top V_t w\\le U",
+            "fallback": "The weights increase with past observations."
+          },
+          {
+            "title": "Row",
+            "detail": "The determinant argument controls the inverse form.",
+            "math": "x_t^\\top V_t^{-1}x_t\\le D",
+            "fallback": "Both forms use the same matrix."
+          },
+          {
+            "title": "Multiply",
+            "detail": "The two radii bound the magnitude of the inner product.",
+            "math": "\\lvert\\langle x_t,w\\rangle\\rvert\\le\\sqrt U\\sqrt D",
+            "fallback": "A sign change has no effect."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.weighted_residual"
+      ],
+      "source_theorems": [
+        {
+          "label": "Dual matrix norms control the residual",
+          "pages": "printed 107 / PDF 119",
+          "pdf_page": 119,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=119",
+          "math": "\\begin{gathered}\\lvert\\langle x_t,w\\rangle\\rvert\\le\\lVert w\\rVert_{V_t}\\lVert x_t\\rVert_{V_t^{-1}}\\\\\\lvert\\langle x_t,w\\rangle\\rvert\\le\\sqrt U\\sqrt D\\end{gathered}",
+          "fallback": "The inner product obeys the exact norm bound and the bound from the two squared estimates.",
+          "plain": "The inner product obeys the exact norm bound and the bound from the two squared estimates.",
+          "relationship": "Use the existing weighted Cauchy–Schwarz inequality in coordinates. Bound the two nonnegative factors separately.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A positive regularizer, a sequence of real Euclidean rows and one column. Both squared norms have supplied upper bounds.",
+            "assumptions": "Positive regularizer and the stated upper bounds on the squared quantities.",
+            "parameters": "Every dimension, row sequence, column and prefix length.",
+            "guarantee": "The inner product obeys the exact norm bound and the bound from the two squared estimates.",
+            "evaluation": "Keep both the exact product bound and its upper estimate."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Both norms refer to the same strict prefix."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "One direction seen before",
+        "intro": "Take the scalar matrix four, a column of length three and the current row equal to minus two.",
+        "steps": [
+          {
+            "title": "Measure the column",
+            "detail": "The weight doubles the length.",
+            "math": "\\lVert3\\rVert_V=6",
+            "fallback": "Its square is thirty-six."
+          },
+          {
+            "title": "Measure the row",
+            "detail": "The inverse weight halves the length.",
+            "math": "\\lVert-2\\rVert_{V^{-1}}=1",
+            "fallback": "The squared width is one."
+          },
+          {
+            "title": "Check the product",
+            "detail": "In one dimension the bound is attained.",
+            "math": "\\lvert-2\\cdot3\\rvert=6\\cdot1",
+            "fallback": "The sign has disappeared."
+          }
+        ],
+        "takeaway": "The factor introduced into one norm is canceled by the other.",
+        "boundary": "A zero width forces the inner product to vanish."
+      },
+      "proof_bridge": {
+        "title": "Use the positive definite geometry",
+        "summary": "The regularized matrix defines a real inner product on coordinate functions.",
+        "steps": [
+          {
+            "title": "Insert the inverse",
+            "detail": "Pair the column with the solution of the matrix equation.",
+            "math": "V_t(V_t^{-1}x_t)=x_t",
+            "fallback": "The scalar pairing is unchanged."
+          },
+          {
+            "title": "Compare",
+            "detail": "Apply Cauchy–Schwarz in the matrix inner product.",
+            "math": "\\lvert w^\\top x_t\\rvert\\le\\lVert w\\rVert_{V_t}\\lVert x_t\\rVert_{V_t^{-1}}",
+            "fallback": "The second norm uses the inverse."
+          },
+          {
+            "title": "Substitute",
+            "detail": "Both norms are nonnegative.",
+            "math": "\\lVert w\\rVert_{V_t}\\le\\sqrt U",
+            "fallback": "Apply the same reasoning to the width."
+          }
+        ],
+        "boundary": "To sum this estimate for a policy, all stage estimates have to refer to one round."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Equations (8.4) and (8.5)",
+          "pages": "printed p. 106 / PDF p. 118",
+          "pdf_page": 118,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=118"
+        }
+      ]
+    },
+    {
+      "slug": "rl-comparator-error",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Proof of Theorem 8.6, the absolute error of a comparison policy",
+        "pages": "printed p. 107 / PDF p. 119",
+        "pdf_page": 119,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=119"
+      },
+      "notation": [
+        {
+          "term": "D(g)",
+          "meaning": "Sum of absolute diagonal errors."
+        },
+        {
+          "term": "C",
+          "meaning": "Common column length bound."
+        },
+        {
+          "term": "a",
+          "meaning": "Average logarithmic budget."
+        },
+        {
+          "term": "U",
+          "meaning": "Column energy bound."
+        }
+      ],
+      "algorithm": {
+        "title": "Find the comparator",
+        "kind": "Absolute comparator error",
+        "steps": [
+          {
+            "title": "Use the row factors",
+            "detail": "Choose one index by the log sum.",
+            "math": "\\forall h<H,\\quad w_{th}^2\\le e^a-1",
+            "fallback": "The witness depends on true features."
+          },
+          {
+            "title": "Use feasibility",
+            "detail": "Every selected candidate passed the tests on its past.",
+            "math": "U=\\lambda C^2+4T\\varepsilon^2",
+            "fallback": "This applies at the witness in particular."
+          },
+          {
+            "title": "Pair",
+            "detail": "Use the same candidate in both factor slots.",
+            "math": "\\lvert E_h(f_t,f_t)\\rvert\\le\\sqrt U\\sqrt{e^a-1}",
+            "fallback": "Each stage obeys the same bound."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.comparator_error"
+      ],
+      "source_theorems": [
+        {
+          "label": "Existence of a low-error candidate",
+          "pages": "printed 107 / PDF 119",
+          "pdf_page": 119,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=119",
+          "math": "\\begin{gathered}U=\\lambda C^2+4T\\varepsilon^2\\\\a=\\frac{Hd}{T}\\log\\left(1+\\frac{TB^2}{d\\lambda}\\right)\\\\\\exists t<T,\\quad D(f_t)\\le H\\sqrt U\\sqrt{e^a-1}\\end{gathered}",
+          "fallback": "One recorded candidate has a small sum of absolute population errors on its own policy.",
+          "plain": "One recorded candidate has a small sum of absolute population errors on its own policy.",
+          "relationship": "Fix the stage factors, select a common round, and combine feasibility and inverse widths by weighted Cauchy–Schwarz before summing.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A path of feasible candidates, simultaneous accuracy and a rank factorization at each stage with common row and column budgets.",
+            "assumptions": "Positive regularizer, dimension and round count, simultaneous accuracy, common budgets and feasibility at each round.",
+            "parameters": "Every path satisfying the premises, including an empty set of stages.",
+            "guarantee": "One recorded candidate has a small sum of absolute population errors on its own policy.",
+            "evaluation": "Show that one recorded candidate has a small sum of absolute diagonal errors."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This result preserves an intermediate quantity needed by the empirical comparison. It contains no claim about the probability of the premises."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Why absolute values are needed",
+        "intro": "Consider two diagonal residuals of opposite signs.",
+        "steps": [
+          {
+            "title": "Add with signs",
+            "detail": "The prediction errors cancel.",
+            "math": "1+(-1)=0",
+            "fallback": "The telescoping discrepancy can vanish."
+          },
+          {
+            "title": "Take magnitudes",
+            "detail": "Both stages contribute to the selection score.",
+            "math": "\\lvert1\\rvert+\\lvert-1\\rvert=2",
+            "fallback": "A small signed sum cannot control this number."
+          },
+          {
+            "title": "Compare estimates",
+            "detail": "If each estimate misses by at most one tenth, the total can shift by at most two tenths.",
+            "math": "2\\cdot0.1=0.2",
+            "fallback": "This comparison works on absolute errors."
+          }
+        ],
+        "takeaway": "The absolute sum carries enough information to compare candidate scores.",
+        "boundary": "The comparison index need not be computable from the observed estimates."
+      },
+      "proof_bridge": {
+        "title": "From per-stage geometry to a single sum",
+        "summary": "Fix a factorization for each stage before selecting a common round.",
+        "steps": [
+          {
+            "title": "Fix the geometry",
+            "detail": "The factors are fixed for all rounds at that stage.",
+            "math": "E_h(f,g)=\\langle X_h(f),W_h(g)\\rangle",
+            "fallback": "No centering is required here."
+          },
+          {
+            "title": "Apply both bounds",
+            "detail": "Use weighted Cauchy–Schwarz at the selected index.",
+            "math": "\\lvert\\langle X_h(f_t),W_h(f_t)\\rangle\\rvert\\le\\sqrt U\\sqrt{e^a-1}",
+            "fallback": "Each product uses its own stage matrix."
+          },
+          {
+            "title": "Sum",
+            "detail": "There are H terms with the same upper bound.",
+            "math": "D(f_t)\\le H\\sqrt U\\sqrt{e^a-1}",
+            "fallback": "The absolute sum is ready for comparison."
+          }
+        ],
+        "boundary": "Choosing the regularizer and controlling the estimation event are separate steps in the PAC theorem."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The two squared norm bounds",
+          "pages": "printed p. 106 / PDF p. 118",
+          "pdf_page": 118,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=118"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The returned iterate in Algorithm 8",
+          "pages": "printed p. 99 / PDF p. 111",
+          "pdf_page": 111,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111"
+        }
+      ]
     }
   ]
 }

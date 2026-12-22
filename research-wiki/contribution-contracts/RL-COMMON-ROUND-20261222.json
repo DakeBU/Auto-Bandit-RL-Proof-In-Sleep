@@ -1,0 +1,166 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-COMMON-ROUND-20261222",
+  "route": "reinforcement-learning/chapter-8/common-round",
+  "frontier_cell": "rl-common-round",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Proof of Theorem 8.6, averaging the total cost, printed p. 106 / PDF p. 118",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=118"
+  },
+  "target": "Exhibit one round with small total cost, even with signed entries.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/CommonRound.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.BellmanRank.common_round"
+  ],
+  "source_assumptions": [
+    "A table of real costs with T positive rounds and H stages. Every column sums to at most b.",
+    "A positive number of rounds and the stated column budgets."
+  ],
+  "representation": [
+    "The case of no stages works because all row sums vanish. The case of no rounds has no witness.",
+    "A real table has rounds in its first index and stages in its second."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Checked the OFUL matrix and determinant results, RL LinUCB potential, rank factors, the history test and the recommendation criterion. Use finite sum commutation and a comparison with the constant list."
+    ],
+    "reused_declarations": [
+      "Finset.sum_comm",
+      "Finset.sum_le_card_nsmul",
+      "Finset.exists_le_of_sum_le"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.BellmanRank.common_round"
+    ],
+    "known_consumers": [
+      "Tests.CommonRoundCanary.opposite_stages",
+      "Tests.CommonRoundCanary.signed_costs",
+      "BanditRLProof.RL.BellmanRank.simultaneous_widths"
+    ],
+    "planned_consumers": [
+      "Choose the same round for all stage widths."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "State the finite sum lemma independently of the rank model."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-common-round",
+    "blind_decoder": "Independent neutral_o checked the BC46 digest and reconstructed the seven propositions using only the expanded packet. With each column sum at most b, one row total is at most Hb/T, with arbitrary real entries. Packet SHA256 values a322feacefeb3b761b530eb02ac88ba0b3b5a02063b81f2793eb459085333cda",
+    "source_reviewer": "Independent dual_source read printed pp. 106, 107, 99, 100 and 97 before comparing the reconstruction with the packet. Accepted. Sign restrictions enter only after averaging.",
+    "remaining_semantic_delta": "The case of no stages works because all row sums vanish. The case of no rounds has no witness. A real table has rounds in its first index and stages in its second."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "Apply the project prefix Gram matrix to the factors of the true errors. A single round must work simultaneously at every stage to compare a policy with the empirical recommendation.",
+    "focus_targets": [
+      "BanditRLProof.RL.BellmanRank.common_round"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: One round for the whole episode",
+    "banditrlwiki": "no-change-with-reason: the existing Gram and width identities apply directly to each fixed sequence of factors without any transformation of the feedback model.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "Positive number of rounds. The statement includes the empty set of stages.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.CommonRound",
+      "python -B -m unittest tools.test_book_registry",
+      "Opposite-stage minima obstruct separate choices. A negative column budget verifies the signed version."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/CommonRound.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-common-round:a322feacefeb3b761b530eb02ac88ba0b3b5a02063b81f2793eb459085333cda"
+      ],
+      "expected_information_gain": "Exhibit one round with small total cost, even with signed entries.",
+      "shared_verified_context_digest": "a322feacefeb3b761b530eb02ac88ba0b3b5a02063b81f2793eb459085333cda"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Read by rows after summing by columns.",
+      "selection_reason": "State the finite sum lemma independently of the rank model."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 1,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Proof of Theorem 8.6, averaging the total cost",
+        "The use of a single comparator policy"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.BellmanRank.common_round"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}
