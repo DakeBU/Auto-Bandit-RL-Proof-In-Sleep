@@ -33273,6 +33273,258 @@
         "BanditRLProof.RL.BellmanRank.vError",
         "BanditRLProof.RL.BellmanRank.qError"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.observation_probability",
+      "title": "A probability law on sampled transitions",
+      "chapter": "rl-error-observations",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Following the roll-in to the chosen date, attaching a measurable action and applying the transition yields a probability measure.",
+      "math": "\\Pr((s,a,y)\\in S\\times A\\times S)=1",
+      "intuition": "Compose a measurable pushforward with the transition kernel.",
+      "why": "Choose a state from the roll-in distribution, attach an action and draw the successor. Integrating a sample loss against this joint law recovers the appropriate nested integral.",
+      "position": "A probability law on sampled transitions",
+      "proof_idea": "Compose a measurable pushforward with the transition kernel.",
+      "lean_notes": "The current selector only needs measurability at that date.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.observationLaw",
+        "BanditRLProof.RL.BellmanRank.occupancy_laws"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.sample_errors",
+      "title": "Joint expectations recover both averages",
+      "chapter": "rl-error-observations",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Both laws are probabilities. Each integrable residual has the specified mean under its own law.",
+      "math": "\\begin{gathered}\\mathbb E_\\nu L=\\mathcal E_h^V\\\\\\mathbb E_\\xi L=\\mathcal E_h^Q\\end{gathered}",
+      "intuition": "Apply the kernel integral identity and the state-action graph change of variables.",
+      "why": "Choose a state from the roll-in distribution, attach an action and draw the successor. Integrating a sample loss against this joint law recovers the appropriate nested integral.",
+      "position": "Joint expectations recover both averages",
+      "proof_idea": "Apply the kernel integral identity and the state-action graph change of variables.",
+      "lean_notes": "The two integrability premises are independent.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.observation_probability",
+        "BanditRLProof.RL.BellmanRank.occupancy_laws",
+        "BanditRLProof.RL.BellmanRank.mean_measurable",
+        "BanditRLProof.RL.BellmanRank.vError",
+        "BanditRLProof.RL.BellmanRank.qError"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.sup_norm_budget",
+      "title": "A finite supremum and pointwise bounds",
+      "chapter": "rl-euclidean-factors",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "For a nonempty index type a uniform pointwise bound is equivalent to boundedness of the norm range together with the indicated supremum inequality.",
+      "math": "\\sup_f\\|X(f)\\|\\le B",
+      "intuition": "Use the given budget as an upper bound in one direction and bound each member by the supremum in the other.",
+      "why": "At a fixed date each row has one vector and each column has one vector. A single inner product formula must reproduce all entries of the error matrix.",
+      "position": "A finite supremum and pointwise bounds",
+      "proof_idea": "Use the given budget as an upper bound in one direction and bound each member by the supremum in the other.",
+      "lean_notes": "Boundedness is explicit in the supremum formulation.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.normBudget"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.factor_budgets",
+      "title": "The two norm conventions agree",
+      "chapter": "rl-euclidean-factors",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "One can state the two norm conditions either pointwise or using bounded suprema, keeping the same inner products and lower bounds on the budgets.",
+      "math": "E(f,g)=\\langle X(f),W(g)\\rangle",
+      "intuition": "Apply the norm equivalence twice.",
+      "why": "At a fixed date each row has one vector and each column has one vector. A single inner product formula must reproduce all entries of the error matrix.",
+      "position": "The two norm conventions agree",
+      "proof_idea": "Apply the norm equivalence twice.",
+      "lean_notes": "The maps are fixed before the indices are chosen.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.factors",
+        "BanditRLProof.RL.BellmanRank.sup_norm_budget"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.error_size",
+      "title": "An entrywise consequence",
+      "chapter": "rl-euclidean-factors",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "All entries of a bounded factorization have magnitude at most the product of its budgets.",
+      "math": "|E(f,g)|\\le BC",
+      "intuition": "Use Cauchy-Schwarz and the norm bounds.",
+      "why": "At a fixed date each row has one vector and each column has one vector. A single inner product formula must reproduce all entries of the error matrix.",
+      "position": "An entrywise consequence",
+      "proof_idea": "Use Cauchy-Schwarz and the norm bounds.",
+      "lean_notes": "This estimate does not determine the dimension.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.factors"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.sample_factors",
+      "title": "Move between samples and matrix entries",
+      "chapter": "rl-euclidean-factors",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "If each integrable loss has the specified mean, integrability and factorization of all means are equivalent to a sampled representation with the same integrability condition.",
+      "math": "\\int L_g\\,d\\nu_{f,g}=\\langle X(f),W(g)\\rangle",
+      "intuition": "Substitute the expectation identity and convert both norm bounds.",
+      "why": "At a fixed date each row has one vector and each column has one vector. A single inner product formula must reproduce all entries of the error matrix.",
+      "position": "Move between samples and matrix entries",
+      "proof_idea": "Substitute the expectation identity and convert both norm bounds.",
+      "lean_notes": "The sampling law may depend on both indices.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.rankBound",
+        "BanditRLProof.RL.BellmanRank.factor_budgets"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.value_rank",
+      "title": "Sample characterization of V-Bellman rank",
+      "chapter": "rl-value-bellman-rank",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "The V rank bound is equivalent to a bounded Euclidean factorization of all integrable V expectations at each date, retaining probability initialization and consistency.",
+      "math": "\\mathbb E_{\\nu_{f,g}}\\ell_g=\\langle X_h(f),W_h(g)\\rangle",
+      "intuition": "Use the joint sample identity at the evaluated action and the common norm characterization.",
+      "why": "Each row supplies a distribution over states. The evaluated column supplies both its scores and the action used to measure their residual.",
+      "position": "Sample characterization of V-Bellman rank",
+      "proof_idea": "Use the joint sample identity at the evaluated action and the common norm characterization.",
+      "lean_notes": "The maps may vary with the stage and must serve all hypothesis pairs there.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.vRank",
+        "BanditRLProof.RL.BellmanRank.sample_errors",
+        "BanditRLProof.RL.BellmanRank.sample_factors"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.action_rank",
+      "title": "Sample characterization of Q-Bellman rank",
+      "chapter": "rl-action-bellman-rank",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "The Q rank bound is equivalent to a bounded Euclidean factorization of all integrable Q expectations at each stage, retaining probability initialization and consistency.",
+      "math": "\\mathbb E_{\\xi_f}\\ell_g=\\langle X_h(f),W_h(g)\\rangle",
+      "intuition": "Use the sample identity with the roll-in action and the guarded supremum bounds.",
+      "why": "The row policy determines the law of the whole observed transition. Changing the evaluated column changes the loss computed on that transition.",
+      "position": "Sample characterization of Q-Bellman rank",
+      "proof_idea": "Use the sample identity with the roll-in action and the guarded supremum bounds.",
+      "lean_notes": "Each row uses the same transition distribution for every column.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.qRank",
+        "BanditRLProof.RL.BellmanRank.sample_errors",
+        "BanditRLProof.RL.BellmanRank.sample_factors"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.factors_relax",
+      "title": "Enlarging the budgets",
+      "chapter": "rl-factor-centering",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The same maps witness the factorization with any larger budgets.",
+      "math": "B\\le B^\\prime,\\quad C\\le C^\\prime",
+      "intuition": "Use transitivity for both norm bounds and keep the inner products.",
+      "why": "An error column can vanish even when its weight vector is nonzero. Subtracting that weight from every column leaves every inner product unchanged.",
+      "position": "Enlarging the budgets",
+      "proof_idea": "Use transitivity for both norm bounds and keep the inner products.",
+      "lean_notes": "The maps and matrix remain fixed.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.factors"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.uniform_factors",
+      "title": "One pair of bounds over the horizon",
+      "chapter": "rl-factor-centering",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The factorization witnesses can be selected with one common pair of bounds over all preterminal dates.",
+      "math": "\\exists B,C\\ \\forall h<H:\\ B_h\\le B,\\ C_h\\le C",
+      "intuition": "Induct on the horizon, enlarging the old and new bounds by coordinatewise maxima.",
+      "why": "An error column can vanish even when its weight vector is nonzero. Subtracting that weight from every column leaves every inner product unchanged.",
+      "position": "One pair of bounds over the horizon",
+      "proof_idea": "Induct on the horizon, enlarging the old and new bounds by coordinatewise maxima.",
+      "lean_notes": "Unit bounds work at horizon zero.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.rankBound",
+        "BanditRLProof.RL.BellmanRank.factors_relax"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.shift_factors",
+      "title": "Translate a supplied representation",
+      "chapter": "rl-factor-centering",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "For the supplied factors the weight at the designated index becomes zero. Every entry and the first bound are preserved.",
+      "math": "\\|\\widetilde W(g)\\|\\le 2C",
+      "intuition": "Expand the translated inner product and apply the triangle inequality.",
+      "why": "An error column can vanish even when its weight vector is nonzero. Subtracting that weight from every column leaves every inner product unchanged.",
+      "position": "Translate a supplied representation",
+      "proof_idea": "Expand the translated inner product and apply the triangle inequality.",
+      "lean_notes": "The whole column must vanish.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.recenter",
+        "BanditRLProof.RL.BellmanRank.factors"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.center_rank",
+      "title": "Centering over all stages",
+      "chapter": "rl-factor-centering",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "A stagewise rank bound and a common zero column yield compatible original and centered factors at every date with uniform budgets.",
+      "math": "\\begin{gathered}\\widetilde W_h(z)=0\\\\E_h(f,g)=\\langle X_h(f),\\widetilde W_h(g)\\rangle\\end{gathered}",
+      "intuition": "First unify the stage bounds and then apply the translation at each date.",
+      "why": "An error column can vanish even when its weight vector is nonzero. Subtracting that weight from every column leaves every inner product unchanged.",
+      "position": "Centering over all stages",
+      "proof_idea": "First unify the stage bounds and then apply the translation at each date.",
+      "lean_notes": "The weight maps can depend on the date.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.centeredBound",
+        "BanditRLProof.RL.BellmanRank.uniform_factors",
+        "BanditRLProof.RL.BellmanRank.shift_factors"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.realized_rank",
+      "title": "Centering under either rank assumption",
+      "chapter": "rl-realized-rank",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "An exactly realized hypothesis permits a centered representation for V under its own rank condition and independently for Q under its rank condition. The row bound and dimension are preserved.",
+      "math": "\\begin{gathered}\\widetilde W_h(z)=0\\\\\\|\\widetilde W_h(g)\\|\\le 2C\\end{gathered}",
+      "intuition": "Use the appropriate zero column and translate the weights stage by stage.",
+      "why": "Exact action scores have zero mean residual at every pair. For either rank condition this gives a weight representation whose true hypothesis has weight zero.",
+      "position": "Centering under either rank assumption",
+      "proof_idea": "Use the appropriate zero column and translate the weights stage by stage.",
+      "lean_notes": "The two implications do not share factor maps or budgets.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.realized_errors",
+        "BanditRLProof.RL.BellmanRank.center_rank",
+        "BanditRLProof.RL.BellmanRank.vRank",
+        "BanditRLProof.RL.BellmanRank.qRank"
+      ]
     }
   ]
 }

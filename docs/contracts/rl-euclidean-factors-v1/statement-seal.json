@@ -1,0 +1,48 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Definitions 8.1 and 8.2, shared Euclidean factor conditions, printed p. 96 / PDF p. 108",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=108"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A nonempty hypothesis index set and real Euclidean vectors of fixed dimension d. Both norm budgets are real numbers at least one.",
+    "Nonempty indices and a map into Euclidean space.",
+    "Nonempty class and two maps into the same Euclidean space.",
+    "One valid factorization with budgets B and C.",
+    "Nonempty class and the mean identity whenever the loss is integrable."
+  ],
+  "representation": [
+    "The abstract lemmas apply to any matrices of real means. Their sample interpretation retains integrability and the expectation identity at every pair.",
+    "Use a general index type, finite-dimensional real Euclidean space and an explicit boundedness guard on real suprema. Pointwise factor conditions work even when used without a supremum."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.sup_norm_budget": {
+      "header": "theorem sup_norm_budget {F : Type*} [Nonempty F] {d : ℕ}\n    (X : F → EuclideanSpace ℝ (Fin d)) (B : ℝ) :\n    (∀ f, ‖X f‖ ≤ B) ↔ normBudget X B",
+      "sha256": "fbd3b042578dc38faad700a53dcdbce88c420ca2513f54047d9def98289dcb8c"
+    },
+    "BanditRLProof.RL.BellmanRank.factor_budgets": {
+      "header": "theorem factor_budgets :\n  ∀ {F : Type*} [Nonempty F] {d : ℕ} (E : F → F → ℝ)\n    (X W : F → EuclideanSpace ℝ (Fin d)) (B C : ℝ),\n    factors E X W B C ↔ 1 ≤ B ∧ 1 ≤ C ∧ normBudget X B ∧ normBudget W C ∧\n      ∀ f g, E f g = ⟪X f,W g⟫",
+      "sha256": "784c5f6e51f457041828bb3f191504bfdb88d44b1a753e241391475e570efac5"
+    },
+    "BanditRLProof.RL.BellmanRank.error_size": {
+      "header": "theorem error_size {F : Type*} {d : ℕ} {E : F → F → ℝ}\n    {X W : F → EuclideanSpace ℝ (Fin d)} {B C : ℝ}\n    (hf : factors E X W B C) (f g : F) : |E f g| ≤ B*C",
+      "sha256": "3b59be6e096c50ce48c41632faa0eee65bf7e0f321287fa97a3e9a433f574518"
+    },
+    "BanditRLProof.RL.BellmanRank.sample_factors": {
+      "header": "theorem sample_factors {F Z : Type*} [Nonempty F] [MeasurableSpace Z]\n    (H d : ℕ) (E : ℕ → F → F → ℝ) (ν : ℕ → F → F → Measure Z)\n    (L : ℕ → F → Z → ℝ)\n    (he : ∀ h < H, ∀ f g, Integrable (L h g) (ν h f g) →\n      (∫ z, L h g z ∂ν h f g) = E h f g) :\n    ((∀ h < H, ∀ f g, Integrable (L h g) (ν h f g)) ∧ rankBound H d E) ↔\n    ∀ h < H, ∃ (X W : F → EuclideanSpace ℝ (Fin d)) (B C : ℝ),\n      1 ≤ B ∧ 1 ≤ C ∧ normBudget X B ∧ normBudget W C ∧\n      ∀ f g, Integrable (L h g) (ν h f g) ∧\n        (∫ z, L h g z ∂ν h f g) = ⟪X f,W g⟫",
+      "sha256": "223ed710e0c73e90246509de32be36a4755b1fc5e6d80b6397cd18b8c78f20f9"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/EuclideanFactors.lean": "9b526042bb2a30c5c62da4f7f95943c31bf101c2fd960b2244b600ba01edf0b2"
+  },
+  "blind_packet_sha256": "057c78da76f28f32f4ef20632e7e76a70cea8994f767ce4173bf6a164f381738",
+  "packet_digests": [
+    "057c78da76f28f32f4ef20632e7e76a70cea8994f767ce4173bf6a164f381738"
+  ],
+  "reviewed_statement": "def normBudget {F : Type*} {d : ℕ} (X : F → EuclideanSpace ℝ (Fin d)) (B : ℝ) : Prop :=\n  BddAbove (Set.range (fun f => ‖X f‖)) ∧ (⨆ f, ‖X f‖) ≤ B\n\ndef factors {F : Type*} {d : ℕ} (E : F → F → ℝ)\n    (X W : F → EuclideanSpace ℝ (Fin d)) (B C : ℝ) : Prop :=\n  1 ≤ B ∧ 1 ≤ C ∧ (∀ f, ‖X f‖ ≤ B) ∧ (∀ g, ‖W g‖ ≤ C) ∧\n    ∀ f g, E f g = ⟪X f,W g⟫\n\ndef rankBound {F : Type*} (H d : ℕ) (E : ℕ → F → F → ℝ) : Prop :=\n  ∀ h < H, ∃ (X W : F → EuclideanSpace ℝ (Fin d)) (B C : ℝ), factors (E h) X W B C\n\ndef budgetTarget : Prop :=\n  ∀ {F : Type*} [Nonempty F] {d : ℕ} (E : F → F → ℝ)\n    (X W : F → EuclideanSpace ℝ (Fin d)) (B C : ℝ),\n    factors E X W B C ↔ 1 ≤ B ∧ 1 ≤ C ∧ normBudget X B ∧ normBudget W C ∧\n      ∀ f g, E f g = ⟪X f,W g⟫",
+  "correspondence": "Shared algebraic characterization. The budget guards prevent a totalized supremum from accepting an unbounded family."
+}

@@ -468,3 +468,9 @@ import Tests.GreedyScores
 import Tests.GreedyMismatch
 import Tests.AverageResidual
 import Tests.RealizedResidual
+import Tests.ErrorObservations
+import Tests.EuclideanFactors
+import Tests.ValueBellmanRank
+import Tests.ActionBellmanRank
+import Tests.FactorCentering
+import Tests.RealizedRank

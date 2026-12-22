@@ -2120,6 +2120,47 @@ class BookRegistryTests(unittest.TestCase):
                 self.assertEqual([chapter], nodes[key]["chapters"])
                 self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
 
+    def test_sampled_bellman_rank_and_weight_shift_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-error-observations", (
+                "observation_probability", "sample_errors", "observationLaw",
+            )),
+            ("rl-euclidean-factors", (
+                "sup_norm_budget", "factor_budgets", "error_size",
+                "sample_factors", "normBudget", "factors",
+                "rankBound",
+            )),
+            ("rl-value-bellman-rank", (
+                "value_rank", "vRank",
+            )),
+            ("rl-action-bellman-rank", (
+                "action_rank", "qRank",
+            )),
+            ("rl-factor-centering", (
+                "factors_relax", "uniform_factors", "shift_factors",
+                "center_rank", "recenter", "centeredBound",
+            )),
+            ("rl-realized-rank", (
+                "realized_rank",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.RL.BellmanRank." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+                if name in {"value_rank", "action_rank"}:
+                    # Both conclusions introduce a local law after the quantifier.
+                    path = site.ROOT / "docs/contracts" / (slug + "-v1") / "statement-seal.json"
+                    seal = json.loads(path.read_text(encoding="utf-8"))
+                    header = seal["signatures"][key.removeprefix("declaration:")]["header"]
+                    signature = " ".join(header.split()).encode()
+                    self.assertEqual(hashlib.sha256(signature).hexdigest(), nodes[key]["statement_sha256"])
+
     def test_sleeping_kt_and_policy_comparisons_have_distinct_owners(self):
         registry = self.registry(verified=True)
         nodes = membership_index(registry)

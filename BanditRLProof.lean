@@ -1081,3 +1081,9 @@ import BanditRLProof.RL.GreedyScores
 import BanditRLProof.RL.GreedyMismatch
 import BanditRLProof.RL.AverageResidual
 import BanditRLProof.RL.RealizedResidual
+import BanditRLProof.RL.ErrorObservations
+import BanditRLProof.RL.EuclideanFactors
+import BanditRLProof.RL.ValueBellmanRank
+import BanditRLProof.RL.ActionBellmanRank
+import BanditRLProof.RL.FactorCentering
+import BanditRLProof.RL.RealizedRank

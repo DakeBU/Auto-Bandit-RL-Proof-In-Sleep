@@ -317,7 +317,7 @@ def compact_statement(lines: list[str], start: int) -> str:
         if not stripped:
             continue
         compact = re.sub(r"\s+", " ", stripped)
-        is_result_let = stripped.startswith("let ")
+        pending_let = False
         assignment_index: int | None = None
         index = 0
         while index < len(raw):
@@ -350,9 +350,18 @@ def compact_statement(lines: list[str], start: int) -> str:
                 delimiter_depth += 1
             elif char in ")]}":
                 delimiter_depth = max(0, delimiter_depth - 1)
-            elif raw.startswith(":=", index) and delimiter_depth == 0 and not is_result_let:
-                assignment_index = index
-                break
+            elif delimiter_depth == 0 and raw.startswith("let", index) and raw[index + 3:index + 4].isspace():
+                # A quantified result can introduce a local binding on the same
+                # line as its binders. Only the binding's own := belongs to it.
+                prefix = raw[:index].rstrip()
+                if not prefix or prefix.endswith(","):
+                    pending_let = True
+            elif delimiter_depth == 0 and raw.startswith(":=", index):
+                if pending_let:
+                    pending_let = False
+                else:
+                    assignment_index = index
+                    break
             index += 1
         if assignment_index is not None:
             before = re.sub(r"\s+", " ", raw[:assignment_index].strip()).rstrip()

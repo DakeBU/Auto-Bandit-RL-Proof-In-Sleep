@@ -68194,6 +68194,1032 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=108"
         }
       ]
+    },
+    {
+      "slug": "rl-error-observations",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Equations (8.1) and (8.2), laws of observed transitions",
+        "pages": "printed p. 96 / PDF p. 108",
+        "pdf_page": 108,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=108"
+      },
+      "notation": [
+        {
+          "term": "\\pi",
+          "meaning": "Policy leading to the current state."
+        },
+        {
+          "term": "\\rho",
+          "meaning": "Selector greedy for the evaluated scores."
+        },
+        {
+          "term": "\\nu",
+          "meaning": "Joint law when switching to the evaluated action."
+        },
+        {
+          "term": "\\xi",
+          "meaning": "Joint law when keeping the roll-in action."
+        }
+      ],
+      "algorithm": {
+        "title": "Create the law of one transition",
+        "kind": "A law for observed triples",
+        "steps": [
+          {
+            "title": "Draw the state",
+            "detail": "Use the policy that generated the roll-in.",
+            "math": "s\\sim d_h^\\pi",
+            "fallback": "Both versions begin with the same state law."
+          },
+          {
+            "title": "Choose the action",
+            "detail": "The two selectors can disagree.",
+            "math": "a_V=\\rho_h(s),\\quad a_Q=\\pi_h(s)",
+            "fallback": "Either action rule produces a law on pairs."
+          },
+          {
+            "title": "Draw the successor",
+            "detail": "Use the actual kernel at this date.",
+            "math": "y\\sim P_h(\\cdot\\mid s,a)",
+            "fallback": "Now the full sample residual can be evaluated."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.observation_probability",
+        "BanditRLProof.RL.BellmanRank.sample_errors"
+      ],
+      "source_theorems": [
+        {
+          "label": "A probability law on sampled transitions",
+          "pages": "printed 96 / PDF 108",
+          "pdf_page": 108,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=108",
+          "math": "\\Pr((s,a,y)\\in S\\times A\\times S)=1",
+          "fallback": "Following the roll-in to the chosen date, attaching a measurable action and applying the transition yields a probability measure.",
+          "plain": "Following the roll-in to the chosen date, attaching a measurable action and applying the transition yields a probability measure.",
+          "relationship": "Compose a measurable pushforward with the transition kernel.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "An initial probability law, measurable roll-in policy and a consistent evaluated selector on nonempty actions. Use a preterminal date and the transition kernel of the current model.",
+            "assumptions": "Probability initialization and measurable roll-in.",
+            "parameters": "Any date and a current measurable selector.",
+            "guarantee": "Following the roll-in to the chosen date, attaching a measurable action and applying the transition yields a probability measure.",
+            "evaluation": "Show that both sample distributions have unit mass and recover the respective average when the sample loss is integrable."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The current selector only needs measurability at that date."
+          }
+        },
+        {
+          "label": "Joint expectations recover both averages",
+          "pages": "printed 97 / PDF 109",
+          "pdf_page": 109,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=109",
+          "math": "\\begin{gathered}\\mathbb E_\\nu L=\\mathcal E_h^V\\\\\\mathbb E_\\xi L=\\mathcal E_h^Q\\end{gathered}",
+          "fallback": "Both laws are probabilities. Each integrable residual has the specified mean under its own law.",
+          "plain": "Both laws are probabilities. Each integrable residual has the specified mean under its own law.",
+          "relationship": "Apply the kernel integral identity and the state-action graph change of variables.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "An initial probability law, measurable roll-in policy and a consistent evaluated selector on nonempty actions. Use a preterminal date and the transition kernel of the current model.",
+            "assumptions": "Consistent evaluated scores, measurable roll-in, nonempty actions and probability initialization.",
+            "parameters": "A preterminal stage and integrability under the relevant law.",
+            "guarantee": "Both laws are probabilities. Each integrable residual has the specified mean under its own law.",
+            "evaluation": "Show that both sample distributions have unit mass and recover the respective average when the sample loss is integrable."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The two integrability premises are independent."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Switching at the current state",
+        "intro": "At a fixed state suppose the roll-in chooses a and the evaluated selector chooses b.",
+        "steps": [
+          {
+            "title": "Describe the V pair",
+            "detail": "The action is forced to b.",
+            "math": "(s,a_V)=(s,b)",
+            "fallback": "The V law will use the transition at b."
+          },
+          {
+            "title": "Describe the Q pair",
+            "detail": "The action remains a.",
+            "math": "(s,a_Q)=(s,a)",
+            "fallback": "The Q law will use the transition at a."
+          },
+          {
+            "title": "Allow different successors",
+            "detail": "Take deterministic distinct successors u and v.",
+            "math": "\\nu=\\delta_{(s,b,v)},\\quad\\xi=\\delta_{(s,a,u)}",
+            "fallback": "Each law is normalized although the supports are disjoint."
+          }
+        ],
+        "takeaway": "An expectation must be taken under the law matching its current action.",
+        "boundary": "The proof of one expectation identity never needs to assume integrability under the other distribution."
+      },
+      "proof_bridge": {
+        "title": "Integrate against the kernel composition-product",
+        "summary": "A measurable graph map preserves the state probability. The Markov transition adds a successor without altering the total mass.",
+        "steps": [
+          {
+            "title": "Name the pair distribution",
+            "detail": "Use either action graph.",
+            "math": "\\eta(S\\times A)=1",
+            "fallback": "The first component still follows the roll-in law."
+          },
+          {
+            "title": "Average the next state",
+            "detail": "The joint expectation equals the iterated integral.",
+            "math": "\\begin{gathered}\\int L\\,d(\\eta\\otimes P_h)\\\\=\\int\\!\\left(\\int L(x,y)P_h(dy\\mid x)\\right)\\eta(dx)\\end{gathered}",
+            "fallback": "Integrability supplies the needed interchange."
+          },
+          {
+            "title": "Use the action convention",
+            "detail": "Push the graph integral back to the state for V.",
+            "math": "\\int L\\,d\\nu=\\mathcal E_h^V,\\quad\\int L\\,d\\xi=\\mathcal E_h^Q",
+            "fallback": "For Q the outer integral is already over the full pair law."
+          }
+        ],
+        "boundary": "The two measure identities underpin the rank characterizations. They do not assert concentration of an empirical average."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The Q sampling distribution in equation (8.2)",
+          "pages": "printed p. 97 / PDF p. 109",
+          "pdf_page": 109,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=109"
+        }
+      ]
+    },
+    {
+      "slug": "rl-euclidean-factors",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Definitions 8.1 and 8.2, shared Euclidean factor conditions",
+        "pages": "printed p. 96 / PDF p. 108",
+        "pdf_page": 108,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=108"
+      },
+      "notation": [
+        {
+          "term": "E",
+          "meaning": "Real error matrix at the chosen date."
+        },
+        {
+          "term": "X",
+          "meaning": "Vector assigned to each row."
+        },
+        {
+          "term": "W",
+          "meaning": "Vector assigned to each column."
+        },
+        {
+          "term": "B,C",
+          "meaning": "Norm budgets for rows and columns."
+        }
+      ],
+      "algorithm": {
+        "title": "Check a proposed factorization",
+        "kind": "Norm bounds for both factors",
+        "steps": [
+          {
+            "title": "Fix both maps",
+            "detail": "Use the same dimension for all hypotheses.",
+            "math": "X,W:\\mathcal H\\to\\mathbb R^d",
+            "fallback": "Changing the maps separately for each entry would lose the condition."
+          },
+          {
+            "title": "Test every pair",
+            "detail": "Take an ordinary real inner product.",
+            "math": "E(f,g)=\\langle X(f),W(g)\\rangle",
+            "fallback": "One row vector must work with every column."
+          },
+          {
+            "title": "Bound both families",
+            "detail": "Require each budget to be at least one.",
+            "math": "\\|X(f)\\|\\le B,\\quad\\|W(g)\\|\\le C",
+            "fallback": "The bounds are uniform in the hypotheses."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.sup_norm_budget",
+        "BanditRLProof.RL.BellmanRank.factor_budgets",
+        "BanditRLProof.RL.BellmanRank.error_size",
+        "BanditRLProof.RL.BellmanRank.sample_factors"
+      ],
+      "source_theorems": [
+        {
+          "label": "A finite supremum and pointwise bounds",
+          "pages": "printed 96 / PDF 108",
+          "pdf_page": 108,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=108",
+          "math": "\\sup_f\\|X(f)\\|\\le B",
+          "fallback": "For a nonempty index type a uniform pointwise bound is equivalent to boundedness of the norm range together with the indicated supremum inequality.",
+          "plain": "For a nonempty index type a uniform pointwise bound is equivalent to boundedness of the norm range together with the indicated supremum inequality.",
+          "relationship": "Use the given budget as an upper bound in one direction and bound each member by the supremum in the other.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nonempty hypothesis index set and real Euclidean vectors of fixed dimension d. Both norm budgets are real numbers at least one.",
+            "assumptions": "Nonempty indices and a map into Euclidean space.",
+            "parameters": "Any real bound.",
+            "guarantee": "For a nonempty index type a uniform pointwise bound is equivalent to boundedness of the norm range together with the indicated supremum inequality.",
+            "evaluation": "Translate the supremum norm bounds into pointwise inequalities and estimate every error entry."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Boundedness is explicit in the supremum formulation."
+          }
+        },
+        {
+          "label": "The two norm conventions agree",
+          "pages": "printed 96 / PDF 108",
+          "pdf_page": 108,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=108",
+          "math": "E(f,g)=\\langle X(f),W(g)\\rangle",
+          "fallback": "One can state the two norm conditions either pointwise or using bounded suprema, keeping the same inner products and lower bounds on the budgets.",
+          "plain": "One can state the two norm conditions either pointwise or using bounded suprema, keeping the same inner products and lower bounds on the budgets.",
+          "relationship": "Apply the norm equivalence twice.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nonempty hypothesis index set and real Euclidean vectors of fixed dimension d. Both norm budgets are real numbers at least one.",
+            "assumptions": "Nonempty class and two maps into the same Euclidean space.",
+            "parameters": "Each budget is required to be at least one on both sides.",
+            "guarantee": "One can state the two norm conditions either pointwise or using bounded suprema, keeping the same inner products and lower bounds on the budgets.",
+            "evaluation": "Translate the supremum norm bounds into pointwise inequalities and estimate every error entry."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The maps are fixed before the indices are chosen."
+          }
+        },
+        {
+          "label": "An entrywise consequence",
+          "pages": "printed 97 / PDF 109",
+          "pdf_page": 109,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=109",
+          "math": "|E(f,g)|\\le BC",
+          "fallback": "All entries of a bounded factorization have magnitude at most the product of its budgets.",
+          "plain": "All entries of a bounded factorization have magnitude at most the product of its budgets.",
+          "relationship": "Use Cauchy-Schwarz and the norm bounds.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nonempty hypothesis index set and real Euclidean vectors of fixed dimension d. Both norm budgets are real numbers at least one.",
+            "assumptions": "One valid factorization with budgets B and C.",
+            "parameters": "Any row and column.",
+            "guarantee": "All entries of a bounded factorization have magnitude at most the product of its budgets.",
+            "evaluation": "Translate the supremum norm bounds into pointwise inequalities and estimate every error entry."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This estimate does not determine the dimension."
+          }
+        },
+        {
+          "label": "Move between samples and matrix entries",
+          "pages": "printed 97 / PDF 109",
+          "pdf_page": 109,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=109",
+          "math": "\\int L_g\\,d\\nu_{f,g}=\\langle X(f),W(g)\\rangle",
+          "fallback": "If each integrable loss has the specified mean, integrability and factorization of all means are equivalent to a sampled representation with the same integrability condition.",
+          "plain": "If each integrable loss has the specified mean, integrability and factorization of all means are equivalent to a sampled representation with the same integrability condition.",
+          "relationship": "Substitute the expectation identity and convert both norm bounds.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nonempty hypothesis index set and real Euclidean vectors of fixed dimension d. Both norm budgets are real numbers at least one.",
+            "assumptions": "Nonempty class and the mean identity whenever the loss is integrable.",
+            "parameters": "Every preterminal stage, row and column.",
+            "guarantee": "If each integrable loss has the specified mean, integrability and factorization of all means are equivalent to a sampled representation with the same integrability condition.",
+            "evaluation": "Translate the supremum norm bounds into pointwise inequalities and estimate every error entry."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The sampling law may depend on both indices."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A matrix with a single feature",
+        "intro": "Take two row vectors and two column vectors in one real dimension.",
+        "steps": [
+          {
+            "title": "Choose row coordinates",
+            "detail": "Use a common bound one.",
+            "math": "X_1=1,\\quad X_2=1/2",
+            "fallback": "The second coordinate is half the first."
+          },
+          {
+            "title": "Choose column coordinates",
+            "detail": "Allow a negative entry.",
+            "math": "W_1=2,\\quad W_2=-1",
+            "fallback": "Both norms are at most two."
+          },
+          {
+            "title": "Multiply",
+            "detail": "Each row uses the same pair of columns.",
+            "math": "E=\\begin{pmatrix}2&-1\\\\1&-1/2\\end{pmatrix}",
+            "fallback": "Every entry is at most two in magnitude."
+          }
+        ],
+        "takeaway": "Controlling two vector families is enough to control every pairwise error.",
+        "boundary": "A real supremum is meaningful here because the range of norms is bounded above. The formal definition records this explicitly."
+      },
+      "proof_bridge": {
+        "title": "Use both directions of the supremum property",
+        "summary": "For a nonempty class the least upper bound converts a uniform entrywise estimate into a single supremum bound.",
+        "steps": [
+          {
+            "title": "Pass to the supremum",
+            "detail": "A common upper bound also bounds the supremum.",
+            "math": "\\begin{gathered}(\\forall f,\\ \\|X(f)\\|\\le B)\\\\\\implies\\sup_f\\|X(f)\\|\\le B\\end{gathered}",
+            "fallback": "The given B witnesses boundedness of the range."
+          },
+          {
+            "title": "Return to one entry",
+            "detail": "A member is at most the finite supremum.",
+            "math": "\\|X(f)\\|\\le\\sup_u\\|X(u)\\|",
+            "fallback": "Apply the same argument to the column map."
+          },
+          {
+            "title": "Use Cauchy-Schwarz",
+            "detail": "Combine the two budget inequalities.",
+            "math": "|E(f,g)|\\le\\|X(f)\\|\\|W(g)\\|\\le BC",
+            "fallback": "This estimate is independent of the number of hypotheses."
+          }
+        ],
+        "boundary": "The abstract lemmas apply to any matrices of real means. Their sample interpretation retains integrability and the expectation identity at every pair."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The same norm bounds in Definition 8.2",
+          "pages": "printed p. 97 / PDF p. 109",
+          "pdf_page": 109,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=109"
+        }
+      ]
+    },
+    {
+      "slug": "rl-value-bellman-rank",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Definition 8.1, V-Bellman rank",
+        "pages": "printed p. 96 / PDF p. 108",
+        "pdf_page": 108,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=108"
+      },
+      "notation": [
+        {
+          "term": "f",
+          "meaning": "Hypothesis choosing the distribution of visited states."
+        },
+        {
+          "term": "g",
+          "meaning": "Hypothesis supplying both scores and current action."
+        },
+        {
+          "term": "\\nu_{f,g}",
+          "meaning": "V distribution of a sampled transition."
+        },
+        {
+          "term": "d",
+          "meaning": "Common dimension of the row and column vectors."
+        }
+      ],
+      "algorithm": {
+        "title": "Read one entry of the V matrix",
+        "kind": "V-Bellman rank",
+        "steps": [
+          {
+            "title": "Roll in with f",
+            "detail": "The earlier actions come from the row policy.",
+            "math": "s\\sim d_h^f",
+            "fallback": "Only the state is carried forward to this comparison."
+          },
+          {
+            "title": "Switch to g",
+            "detail": "Apply the maximizing action for the evaluated scores.",
+            "math": "a=\\pi_{h,g}(s)",
+            "fallback": "The current score equals the predicted state value."
+          },
+          {
+            "title": "Apply the true transition",
+            "detail": "Average the residual over the resulting sample.",
+            "math": "\\mathcal E^V_h(f,g)=\\mathbb E_{\\nu_{f,g}}\\ell_g",
+            "fallback": "The rank condition is an exact identity for this number."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.value_rank"
+      ],
+      "source_theorems": [
+        {
+          "label": "Sample characterization of V-Bellman rank",
+          "pages": "printed 96 / PDF 108",
+          "pdf_page": 108,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=108",
+          "math": "\\mathbb E_{\\nu_{f,g}}\\ell_g=\\langle X_h(f),W_h(g)\\rangle",
+          "fallback": "The V rank bound is equivalent to a bounded Euclidean factorization of all integrable V expectations at each date, retaining probability initialization and consistency.",
+          "plain": "The V rank bound is equivalent to a bounded Euclidean factorization of all integrable V expectations at each date, retaining probability initialization and consistency.",
+          "relationship": "Use the joint sample identity at the evaluated action and the common norm characterization.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Nonempty actions and a nonempty class of hypotheses with measurable scores and fixed measurable greedy selectors. Use an initial probability law. Each sample residual must be integrable under its own V law.",
+            "assumptions": "Nonempty actions and hypotheses, measurable greedy choices, probability initialization and integrable residuals.",
+            "parameters": "Each preterminal date and all hypothesis pairs, with both norm budgets at least one.",
+            "guarantee": "The V rank bound is equivalent to a bounded Euclidean factorization of all integrable V expectations at each date, retaining probability initialization and consistency.",
+            "evaluation": "At every stage choose one pair of maps into dimension d and two budgets at least one. Their inner products must give all V expectations."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The maps may vary with the stage and must serve all hypothesis pairs there."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "One date with a fixed initial state",
+        "intro": "At the first date every roll-in starts from the same state. Consider two evaluated candidates whose mean residuals there are one and minus one.",
+        "steps": [
+          {
+            "title": "Set a common row feature",
+            "detail": "Use the scalar one for both rows.",
+            "math": "X(f)=1",
+            "fallback": "There has been no earlier action to distinguish the rows."
+          },
+          {
+            "title": "Assign column features",
+            "detail": "Use each mean at its own action.",
+            "math": "W(g_1)=1,\\quad W(g_2)=-1",
+            "fallback": "The two columns may use different actions."
+          },
+          {
+            "title": "Check the products",
+            "detail": "All rows share the same two entries.",
+            "math": "E(f,g_1)=1,\\quad E(f,g_2)=-1",
+            "fallback": "Both budgets can be one."
+          }
+        ],
+        "takeaway": "A V row encodes the contribution of the roll-in state distribution. The current action belongs to the evaluated candidate.",
+        "boundary": "This example covers a fixed start at the first date. Later dates may have many different state distributions."
+      },
+      "proof_bridge": {
+        "title": "Match Definition 8.1 to the expectation law",
+        "summary": "The rank predicate retains the probability, consistency and integrability requirements and uses the nested form of the V mean.",
+        "steps": [
+          {
+            "title": "Build the observation law",
+            "detail": "Pair the state with the action of g.",
+            "math": "\\nu_{f,g}=(s,\\pi_{h,g}(s))_\\#d_h^f\\otimes P_h",
+            "fallback": "The transition takes the resulting pair as input."
+          },
+          {
+            "title": "Use the sample identity",
+            "detail": "The integral is well-defined for each pair.",
+            "math": "\\int\\ell_g\\,d\\nu_{f,g}=\\mathcal E^V_h(f,g)",
+            "fallback": "Replace the nested integral by this expectation."
+          },
+          {
+            "title": "Apply the factor criterion",
+            "detail": "Use bounded suprema for both families.",
+            "math": "\\mathcal E^V_h(f,g)=\\langle X_h(f),W_h(g)\\rangle",
+            "fallback": "The same substitution in reverse proves sufficiency."
+          }
+        ],
+        "boundary": "Definition 8.1 is expressed on the domain of measurable selectors and finite expectations. The index type may be infinite. Exact realization is only needed in the later centering step."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The V error in equation (8.1)",
+          "pages": "printed p. 96 / PDF p. 108",
+          "pdf_page": 108,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=108"
+        }
+      ]
+    },
+    {
+      "slug": "rl-action-bellman-rank",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Definition 8.2, Q-Bellman rank",
+        "pages": "printed p. 97 / PDF p. 109",
+        "pdf_page": 109,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=109"
+      },
+      "notation": [
+        {
+          "term": "f",
+          "meaning": "Policy index choosing the complete pair distribution."
+        },
+        {
+          "term": "g",
+          "meaning": "Hypothesis evaluated on the observed pair."
+        },
+        {
+          "term": "\\xi_f",
+          "meaning": "Law of the state, action and successor under f."
+        },
+        {
+          "term": "d",
+          "meaning": "Dimension shared by all stages."
+        }
+      ],
+      "algorithm": {
+        "title": "Read one entry of the Q matrix",
+        "kind": "Q-Bellman rank",
+        "steps": [
+          {
+            "title": "Keep the pair",
+            "detail": "Both components come from the row policy.",
+            "math": "(s,a)\\sim d_h^{\\pi_f}",
+            "fallback": "The current action is fixed by the roll-in."
+          },
+          {
+            "title": "Evaluate the column",
+            "detail": "Use its score at the actual pair.",
+            "math": "\\ell_g=Q_{h,g}(s,a)-r_h(s,a)-V_{h+1,g}(y)",
+            "fallback": "The current score can be below its maximum."
+          },
+          {
+            "title": "Take the mean",
+            "detail": "Average over the sampled transition.",
+            "math": "\\mathcal E^Q_h(f,g)=\\mathbb E_{\\xi_f}\\ell_g",
+            "fallback": "For this row, the law is independent of the evaluated column."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.action_rank"
+      ],
+      "source_theorems": [
+        {
+          "label": "Sample characterization of Q-Bellman rank",
+          "pages": "printed 97 / PDF 109",
+          "pdf_page": 109,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=109",
+          "math": "\\mathbb E_{\\xi_f}\\ell_g=\\langle X_h(f),W_h(g)\\rangle",
+          "fallback": "The Q rank bound is equivalent to a bounded Euclidean factorization of all integrable Q expectations at each stage, retaining probability initialization and consistency.",
+          "plain": "The Q rank bound is equivalent to a bounded Euclidean factorization of all integrable Q expectations at each stage, retaining probability initialization and consistency.",
+          "relationship": "Use the sample identity with the roll-in action and the guarded supremum bounds.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Nonempty actions and a nonempty class of hypotheses. The initial measure is a probability. Each candidate has measurable scores and a supplied measurable greedy selector. Each loss is integrable under the appropriate roll-in observation law.",
+            "assumptions": "Nonempty actions and hypotheses, measurable greedy choices, probability initialization and integrable losses.",
+            "parameters": "Every preterminal stage and all hypothesis pairs, with both budgets at least one.",
+            "guarantee": "The Q rank bound is equivalent to a bounded Euclidean factorization of all integrable Q expectations at each stage, retaining probability initialization and consistency.",
+            "evaluation": "Represent the mean loss under the roll-in pair law and true transition by a bounded inner product for each pair of hypotheses."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Each row uses the same transition distribution for every column."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two candidates evaluated on the same action",
+        "intro": "Suppose the sole sample is a terminal transition with reward one half. The two candidates assign different scores to the observed action.",
+        "steps": [
+          {
+            "title": "Record the observation",
+            "detail": "The successor contributes zero terminal value.",
+            "math": "r=1/2,\\quad V_H=0",
+            "fallback": "Both evaluations use this observation."
+          },
+          {
+            "title": "Use the first score",
+            "detail": "Its prediction is one.",
+            "math": "\\ell_{g_1}=1-1/2=1/2",
+            "fallback": "The first candidate overestimates the observed return."
+          },
+          {
+            "title": "Use the second score",
+            "detail": "Its prediction is zero.",
+            "math": "\\ell_{g_2}=0-1/2=-1/2",
+            "fallback": "The second candidate underestimates it."
+          }
+        ],
+        "takeaway": "The Q law depends on the row only. Many candidate residuals can be computed on one observed transition.",
+        "boundary": "A single observed residual may differ from its expectation. The factorization concerns the expectation."
+      },
+      "proof_bridge": {
+        "title": "Integrate over the unswitched pair distribution",
+        "summary": "The sampled expectation uses the same selector for reaching the state and taking the current action.",
+        "steps": [
+          {
+            "title": "Form the joint law",
+            "detail": "Append a successor to the pair.",
+            "math": "\\xi_f=d_h^{\\pi_f}\\otimes P_h",
+            "fallback": "The current action is the one chosen by f."
+          },
+          {
+            "title": "Average the successor",
+            "detail": "Integrability permits the iterated form.",
+            "math": "\\int\\ell_g\\,d\\xi_f=\\mathcal E^Q_h(f,g)",
+            "fallback": "The integral over the pair is already in the desired convention."
+          },
+          {
+            "title": "Translate both directions",
+            "detail": "Use the same budget equivalence as for V.",
+            "math": "\\mathcal E^Q_h(f,g)=\\langle X_h(f),W_h(g)\\rangle",
+            "fallback": "The factors for the two matrices may differ."
+          }
+        ],
+        "boundary": "This represents Definition 8.2 with explicit measurability and integrability. It makes no assumption on the existence of a V factorization."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The V sampling rule in equation (8.1)",
+          "pages": "printed p. 96 / PDF p. 108",
+          "pdf_page": 108,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=108"
+        }
+      ]
+    },
+    {
+      "slug": "rl-factor-centering",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Translation of the weight map after Definition 8.2",
+        "pages": "printed p. 97 / PDF p. 109",
+        "pdf_page": 109,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=109"
+      },
+      "notation": [
+        {
+          "term": "z",
+          "meaning": "Index of the zero column."
+        },
+        {
+          "term": "W",
+          "meaning": "Original weight map at one date."
+        },
+        {
+          "term": "\\widetilde W",
+          "meaning": "Translated weight map."
+        },
+        {
+          "term": "B,C",
+          "meaning": "Uniform pre-translation norm budgets."
+        }
+      ],
+      "algorithm": {
+        "title": "Center one stage at a time",
+        "kind": "Centering the factors",
+        "steps": [
+          {
+            "title": "Take common budgets",
+            "detail": "Use maxima over the finite horizon.",
+            "math": "B\\ge B_h,\\quad C\\ge C_h",
+            "fallback": "One can start with both budgets equal to one."
+          },
+          {
+            "title": "Translate the weights",
+            "detail": "Subtract the vector at z.",
+            "math": "\\widetilde W(g)=W(g)-W(z)",
+            "fallback": "Keep the row map X unchanged."
+          },
+          {
+            "title": "Evaluate the special index",
+            "detail": "The designated weight vanishes.",
+            "math": "\\widetilde W(z)=0",
+            "fallback": "The ambient dimension does not change."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.factors_relax",
+        "BanditRLProof.RL.BellmanRank.uniform_factors",
+        "BanditRLProof.RL.BellmanRank.shift_factors",
+        "BanditRLProof.RL.BellmanRank.center_rank"
+      ],
+      "source_theorems": [
+        {
+          "label": "Enlarging the budgets",
+          "pages": "printed 97 / PDF 109",
+          "pdf_page": 109,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=109",
+          "math": "B\\le B^\\prime,\\quad C\\le C^\\prime",
+          "fallback": "The same maps witness the factorization with any larger budgets.",
+          "plain": "The same maps witness the factorization with any larger budgets.",
+          "relationship": "Use transitivity for both norm bounds and keep the inner products.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At each of finitely many dates the error matrix has a bounded Euclidean factorization in dimension d. A designated column z vanishes in every row at every date.",
+            "assumptions": "Bounded factorization at a stage.",
+            "parameters": "Any pair of larger budgets.",
+            "guarantee": "The same maps witness the factorization with any larger budgets.",
+            "evaluation": "Keep the same row vectors and dimension, make the weight at z zero and track the new uniform norm bound."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The maps and matrix remain fixed."
+          }
+        },
+        {
+          "label": "One pair of bounds over the horizon",
+          "pages": "printed 97 / PDF 109",
+          "pdf_page": 109,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=109",
+          "math": "\\exists B,C\\ \\forall h<H:\\ B_h\\le B,\\ C_h\\le C",
+          "fallback": "The factorization witnesses can be selected with one common pair of bounds over all preterminal dates.",
+          "plain": "The factorization witnesses can be selected with one common pair of bounds over all preterminal dates.",
+          "relationship": "Induct on the horizon, enlarging the old and new bounds by coordinatewise maxima.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At each of finitely many dates the error matrix has a bounded Euclidean factorization in dimension d. A designated column z vanishes in every row at every date.",
+            "assumptions": "Bounded factors exist separately at each date.",
+            "parameters": "Finite horizon and common dimension.",
+            "guarantee": "The factorization witnesses can be selected with one common pair of bounds over all preterminal dates.",
+            "evaluation": "Keep the same row vectors and dimension, make the weight at z zero and track the new uniform norm bound."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Unit bounds work at horizon zero."
+          }
+        },
+        {
+          "label": "Translate a supplied representation",
+          "pages": "printed 97 / PDF 109",
+          "pdf_page": 109,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=109",
+          "math": "\\|\\widetilde W(g)\\|\\le 2C",
+          "fallback": "For the supplied factors the weight at the designated index becomes zero. Every entry and the first bound are preserved.",
+          "plain": "For the supplied factors the weight at the designated index becomes zero. Every entry and the first bound are preserved.",
+          "relationship": "Expand the translated inner product and apply the triangle inequality.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At each of finitely many dates the error matrix has a bounded Euclidean factorization in dimension d. A designated column z vanishes in every row at every date.",
+            "assumptions": "A fixed bounded factorization with a zero column.",
+            "parameters": "Same dimension and row budget, doubled weight budget.",
+            "guarantee": "For the supplied factors the weight at the designated index becomes zero. Every entry and the first bound are preserved.",
+            "evaluation": "Keep the same row vectors and dimension, make the weight at z zero and track the new uniform norm bound."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The whole column must vanish."
+          }
+        },
+        {
+          "label": "Centering over all stages",
+          "pages": "printed 97 / PDF 109",
+          "pdf_page": 109,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=109",
+          "math": "\\begin{gathered}\\widetilde W_h(z)=0\\\\E_h(f,g)=\\langle X_h(f),\\widetilde W_h(g)\\rangle\\end{gathered}",
+          "fallback": "A stagewise rank bound and a common zero column yield compatible original and centered factors at every date with uniform budgets.",
+          "plain": "A stagewise rank bound and a common zero column yield compatible original and centered factors at every date with uniform budgets.",
+          "relationship": "First unify the stage bounds and then apply the translation at each date.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At each of finitely many dates the error matrix has a bounded Euclidean factorization in dimension d. A designated column z vanishes in every row at every date.",
+            "assumptions": "Stagewise rank at most d and a column vanishing at every stage.",
+            "parameters": "Any finite horizon including zero.",
+            "guarantee": "A stagewise rank bound and a common zero column yield compatible original and centered factors at every date with uniform budgets.",
+            "evaluation": "Keep the same row vectors and dimension, make the weight at z zero and track the new uniform norm bound."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The weight maps can depend on the date."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "When translation reaches twice the original bound",
+        "intro": "Use scalar weights and let every row vector equal zero. The whole error matrix then vanishes.",
+        "steps": [
+          {
+            "title": "Choose two columns",
+            "detail": "Both have norm one.",
+            "math": "W(z)=1,\\quad W(g)=-1",
+            "fallback": "The original weight budget is one."
+          },
+          {
+            "title": "Translate to z",
+            "detail": "The designated vector is now zero.",
+            "math": "\\widetilde W(z)=1-1=0",
+            "fallback": "All products still vanish."
+          },
+          {
+            "title": "Inspect the other weight",
+            "detail": "Its norm attains the bound two.",
+            "math": "\\widetilde W(g)=-1-1=-2",
+            "fallback": "The zero matrix also admits other representations."
+          }
+        ],
+        "takeaway": "The factor of two can occur for a given translation even when the dimension is one.",
+        "boundary": "A zero entry in just one row would be insufficient. The entire designated column must vanish."
+      },
+      "proof_bridge": {
+        "title": "A zero inner product in every row",
+        "summary": "At each date the assumption on z removes precisely the term introduced by subtracting its weight.",
+        "steps": [
+          {
+            "title": "Expand the inner product",
+            "detail": "Use linearity in the second slot.",
+            "math": "\\begin{gathered}\\langle X(f),\\widetilde W(g)\\rangle\\\\=E(f,g)-E(f,z)\\end{gathered}",
+            "fallback": "The subtracted term vanishes for every f."
+          },
+          {
+            "title": "Apply the triangle inequality",
+            "detail": "Both original weights have norm at most C.",
+            "math": "\\|\\widetilde W(g)\\|\\le C+C=2C",
+            "fallback": "The row budget remains B."
+          },
+          {
+            "title": "Handle the empty horizon",
+            "detail": "There are no stage conditions to verify.",
+            "math": "H=0:\\quad B=C=1",
+            "fallback": "The construction works for any finite horizon."
+          }
+        ],
+        "boundary": "This is a statement about an arbitrary family of error matrices with a common zero column. Exact realization supplies the required column in the two Bellman applications."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The shared factor conditions of Definition 8.1",
+          "pages": "printed p. 96 / PDF p. 108",
+          "pdf_page": 108,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=108"
+        }
+      ]
+    },
+    {
+      "slug": "rl-realized-rank",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Realizability and the shifted weight map after Definition 8.2",
+        "pages": "printed p. 97 / PDF p. 109",
+        "pdf_page": 109,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=109"
+      },
+      "notation": [
+        {
+          "term": "z",
+          "meaning": "Hypothesis that realizes the optimal action values."
+        },
+        {
+          "term": "f",
+          "meaning": "Any roll-in hypothesis."
+        },
+        {
+          "term": "d",
+          "meaning": "Dimension in the rank assumption."
+        },
+        {
+          "term": "\\widetilde W_h",
+          "meaning": "Translated column map for one error matrix."
+        }
+      ],
+      "algorithm": {
+        "title": "Choose the relevant error matrix",
+        "kind": "Realization and centered rank",
+        "steps": [
+          {
+            "title": "Start with the exact candidate",
+            "detail": "Realization identifies the whole action-value table.",
+            "math": "Q_{h,z}=Q_h^\\star\\quad(h<H)",
+            "fallback": "The scores are exact even off the greedy action."
+          },
+          {
+            "title": "Read the mean residual",
+            "detail": "The conditional mean vanishes at each pair.",
+            "math": "B_{h,z}(s,a)=0",
+            "fallback": "Either action convention can be used."
+          },
+          {
+            "title": "Apply the matching rank assumption",
+            "detail": "Center the weight in the matrix being factored.",
+            "math": "\\widetilde W_h(z)=0",
+            "fallback": "No second rank assumption is needed."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.realized_rank"
+      ],
+      "source_theorems": [
+        {
+          "label": "Centering under either rank assumption",
+          "pages": "printed 97 / PDF 109",
+          "pdf_page": 109,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=109",
+          "math": "\\begin{gathered}\\widetilde W_h(z)=0\\\\\\|\\widetilde W_h(g)\\|\\le 2C\\end{gathered}",
+          "fallback": "An exactly realized hypothesis permits a centered representation for V under its own rank condition and independently for Q under its rank condition. The row bound and dimension are preserved.",
+          "plain": "An exactly realized hypothesis permits a centered representation for V under its own rank condition and independently for Q under its rank condition. The row bound and dimension are preserved.",
+          "relationship": "Use the appropriate zero column and translate the weights stage by stage.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "The action space is nonempty. A designated hypothesis z has the true optimal action values at all preterminal dates. Apply either the V rank assumption or the Q rank assumption with its own sampling law and integrability conditions.",
+            "assumptions": "Exact preterminal action scores, nonempty actions and the relevant rank condition.",
+            "parameters": "All dates before the finite horizon at the given dimension.",
+            "guarantee": "An exactly realized hypothesis permits a centered representation for V under its own rank condition and independently for Q under its rank condition. The row bound and dimension are preserved.",
+            "evaluation": "Keep dimension d, obtain common bounds across dates and subtract the weight of z for the chosen version of the error."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The two implications do not share factor maps or budgets."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two actions with unequal final rewards",
+        "intro": "At the last date let a yield reward zero and b yield reward one. The exact candidate is greedy at b.",
+        "steps": [
+          {
+            "title": "Evaluate at b",
+            "detail": "The V action is b.",
+            "math": "Q_z(s,b)-r(s,b)=1-1=0",
+            "fallback": "The V column vanishes."
+          },
+          {
+            "title": "Allow a different roll-in",
+            "detail": "Let f take action a.",
+            "math": "Q_z(s,a)-r(s,a)=0-0=0",
+            "fallback": "The Q column also vanishes for this row."
+          },
+          {
+            "title": "Translate the relevant weights",
+            "detail": "For either representation use its own vector at z.",
+            "math": "W_h(z)-W_h(z)=0",
+            "fallback": "All products with the new designated weight vanish."
+          }
+        ],
+        "takeaway": "Exact scores at every action make centering possible for the Q law even when the roll-in takes a suboptimal action.",
+        "boundary": "Optimal policy behavior alone does not imply the equality of action scores used here."
+      },
+      "proof_bridge": {
+        "title": "Two implications with a shared algebraic step",
+        "summary": "The realizability proof already supplies the two equalities of average errors. Each implication uses only the appropriate one.",
+        "steps": [
+          {
+            "title": "For V use the evaluated action",
+            "detail": "Use the first zero mean conclusion.",
+            "math": "\\mathcal E^V_h(f,z)=0",
+            "fallback": "All rows of the V matrix qualify."
+          },
+          {
+            "title": "For Q use the roll-in pair",
+            "detail": "Use the second zero mean conclusion.",
+            "math": "\\mathcal E^Q_h(f,z)=0",
+            "fallback": "All rows of the Q matrix qualify."
+          },
+          {
+            "title": "Apply the zero-column lemma",
+            "detail": "Keep the dimension and first norm budget.",
+            "math": "(d,B,C)\\longmapsto(d,B,2C)",
+            "fallback": "Each rank assumption gives its own witnesses."
+          }
+        ],
+        "boundary": "This closes the translation argument for the two bounded rank definitions. It does not instantiate the linear examples or derive a sample bound."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The realization assumption and Definition 8.1",
+          "pages": "printed p. 96 / PDF p. 108",
+          "pdf_page": 108,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=108"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,48 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Translation of the weight map after Definition 8.2, printed p. 97 / PDF p. 109",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=109"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "At each of finitely many dates the error matrix has a bounded Euclidean factorization in dimension d. A designated column z vanishes in every row at every date.",
+    "Bounded factorization at a stage.",
+    "Bounded factors exist separately at each date.",
+    "A fixed bounded factorization with a zero column.",
+    "Stagewise rank at most d and a column vanishing at every stage."
+  ],
+  "representation": [
+    "This is a statement about an arbitrary family of error matrices with a common zero column. Exact realization supplies the required column in the two Bellman applications.",
+    "Treat any zero column and retain both original and translated maps. Use a finite maximum construction to obtain common bounds over the horizon."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.factors_relax": {
+      "header": "theorem factors_relax {F : Type*} {d : ℕ} {E : F → F → ℝ}\n    {X W : F → EuclideanSpace ℝ (Fin d)} {B C B' C' : ℝ}\n    (hf : factors E X W B C) (hb : B ≤ B') (hc : C ≤ C') :\n    factors E X W B' C'",
+      "sha256": "9a42ea6d80b24ae197d33cc1b547e164e3bc029f1c13579c9f5fbe8f7c261648"
+    },
+    "BanditRLProof.RL.BellmanRank.uniform_factors": {
+      "header": "theorem uniform_factors {F : Type*} {H d : ℕ} {E : ℕ → F → F → ℝ}\n    (hr : rankBound H d E) :\n    ∃ B C : ℝ, 1 ≤ B ∧ 1 ≤ C ∧ ∀ h < H, ∃ X W : F → EuclideanSpace ℝ (Fin d),\n      factors (E h) X W B C",
+      "sha256": "43184a43fc2932794dd8cc672144362a9d993a9839854451576764fa0ac1630d"
+    },
+    "BanditRLProof.RL.BellmanRank.shift_factors": {
+      "header": "theorem shift_factors {F : Type*} {d : ℕ} {E : F → F → ℝ}\n    {X W : F → EuclideanSpace ℝ (Fin d)} {B C : ℝ} (z : F)\n    (hf : factors E X W B C) (hz : ∀ f, E f z = 0) :\n    recenter W z z = 0 ∧ factors E X (recenter W z) B (2*C)",
+      "sha256": "6dbbf10fac6e2f0c608431b5e64ea34d4eec3887ce77f6ca64a78a4f4d4829d1"
+    },
+    "BanditRLProof.RL.BellmanRank.center_rank": {
+      "header": "theorem center_rank :\n  ∀ {F : Type*} (H d : ℕ) (E : ℕ → F → F → ℝ) (z : F),\n    rankBound H d E → (∀ h < H, ∀ f, E h f z = 0) → centeredBound H d E z",
+      "sha256": "3600cfd6d162851e51ecd350af33f733f242374fb9d53b9fd2978dae1186e525"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/FactorCentering.lean": "d234cfc80137584676172a2ae89397bc13e9d6b97eb0ea6349c887632677b6bf"
+  },
+  "blind_packet_sha256": "057c78da76f28f32f4ef20632e7e76a70cea8994f767ce4173bf6a164f381738",
+  "packet_digests": [
+    "057c78da76f28f32f4ef20632e7e76a70cea8994f767ce4173bf6a164f381738"
+  ],
+  "reviewed_statement": "def recenter {F : Type*} {d : ℕ} (W : F → EuclideanSpace ℝ (Fin d)) (z g : F) :=\n  W g - W z\n\ndef centeredBound {F : Type*} (H d : ℕ) (E : ℕ → F → F → ℝ) (z : F) : Prop :=\n  ∃ B C : ℝ, 1 ≤ B ∧ 1 ≤ C ∧ ∀ h < H, ∃ X W : F → EuclideanSpace ℝ (Fin d),\n    factors (E h) X W B C ∧ recenter W z z = 0 ∧\n      factors (E h) X (recenter W z) B (2*C)\n\ndef shiftTarget : Prop :=\n  ∀ {F : Type*} (H d : ℕ) (E : ℕ → F → F → ℝ) (z : F),\n    rankBound H d E → (∀ h < H, ∀ f, E h f z = 0) → centeredBound H d E z",
+  "correspondence": "The factor of two is explicit for this translation. There is no optimality assertion over all representations."
+}

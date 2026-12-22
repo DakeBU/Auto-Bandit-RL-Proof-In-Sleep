@@ -1,0 +1,169 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-VALUE-BELLMAN-RANK-20261222",
+  "route": "reinforcement-learning/chapter-8/value-bellman-rank",
+  "frontier_cell": "rl-value-bellman-rank",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Definition 8.1, V-Bellman rank, printed p. 96 / PDF p. 108",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=108"
+  },
+  "target": "Characterize the V rank bound by the original sampled expectation and supremum norm conditions.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/ValueBellmanRank.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.BellmanRank.value_rank"
+  ],
+  "source_assumptions": [
+    "Nonempty actions and a nonempty class of hypotheses with measurable scores and fixed measurable greedy selectors. Use an initial probability law. Each sample residual must be integrable under its own V law.",
+    "Nonempty actions and hypotheses, measurable greedy choices, probability initialization and integrable residuals."
+  ],
+  "representation": [
+    "Definition 8.1 is expressed on the domain of measurable selectors and finite expectations. The index type may be infinite. Exact realization is only needed in the later centering step.",
+    "Use an arbitrary nonempty index type, probability initialization and measurable greedy choices. The triple law includes the current action of the evaluated hypothesis. Require integrability under that law."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Checked the AU38 stage and average residual modules, finite and discounted occupancy, the stage confidence residual bound, kernel integral identities and Euclidean inner products. Instantiate the common expectation conversion with the V sampling identity."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.RL.BellmanRank.sample_errors",
+      "BanditRLProof.RL.BellmanRank.sample_factors",
+      "BanditRLProof.RL.BellmanRank.observationLaw",
+      "BanditRLProof.RL.BellmanRank.vError",
+      "BanditRLProof.RL.BellmanRank.rankBound"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.BellmanRank.value_rank",
+      "BanditRLProof.RL.BellmanRank.vRank"
+    ],
+    "known_consumers": [
+      "Tests.ValueBellmanRankCanary.mixed_integrable",
+      "Tests.ValueBellmanRankCanary.no_stages",
+      "BanditRLProof.RL.BellmanRank.realized_rank"
+    ],
+    "planned_consumers": [
+      "Center the V representation at a realized candidate and analyze sampling with a change of action distribution."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Keep V rank independent of both Q rank and exact realization."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-value-bellman-rank",
+    "blind_decoder": "Independent neutral_o interpreted AV39 with the imported definitions expanded. At every h below H a common pair of maps into real d-space and two finite norm bounds at least one give the expected residual of g on states reached by f and actions chosen by g. Packet SHA256 values 057c78da76f28f32f4ef20632e7e76a70cea8994f767ce4173bf6a164f381738",
+    "source_reviewer": "Independent dual_source read pp. 95 to 97 of the June 27, 2026 draft before comparing the reconstruction and the statements. Accepted for nonempty hypotheses and actions. The stagewise choice precedes all hypothesis pairs. The source product class is one possible index type.",
+    "remaining_semantic_delta": "Definition 8.1 is expressed on the domain of measurable selectors and finite expectations. The index type may be infinite. Exact realization is only needed in the later centering step. Use an arbitrary nonempty index type, probability initialization and measurable greedy choices. The triple law includes the current action of the evaluated hypothesis. Require integrability under that law."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The same measurable finite-horizon model supports both occupancy laws and both factor conditions. The factor calculation is Euclidean linear algebra within this model.",
+    "focus_targets": [
+      "BanditRLProof.RL.BellmanRank.value_rank"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: V-Bellman rank uses the evaluated action",
+    "banditrlwiki": "no-change-with-reason: the stage model and the two average Bellman errors refer to the same measurable control problem.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "Definition 8.1 on the domain of measurable selectors and finite expected residuals. No bound on the entire score class is imposed.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.ValueBellmanRank",
+      "python -B -m unittest tools.test_book_registry",
+      "Extract integrability for every pair of candidates and verify the zero-horizon case with measurable policy extensions."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/ValueBellmanRank.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-value-bellman-rank:057c78da76f28f32f4ef20632e7e76a70cea8994f767ce4173bf6a164f381738"
+      ],
+      "expected_information_gain": "Characterize the V rank bound by the original sampled expectation and supremum norm conditions.",
+      "shared_verified_context_digest": "057c78da76f28f32f4ef20632e7e76a70cea8994f767ce4173bf6a164f381738"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Pair the state with the action of g.",
+      "selection_reason": "Keep V rank independent of both Q rank and exact realization."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 1,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Definition 8.1, V-Bellman rank",
+        "The V error in equation (8.1)"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.BellmanRank.value_rank"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}
