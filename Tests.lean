@@ -522,3 +522,10 @@ import Tests.CommonRound
 import Tests.SimultaneousWidths
 import Tests.WeightedResidual
 import Tests.ComparatorError
+import Tests.RankScale
+import Tests.RankRounds
+import Tests.TunedLogarithm
+import Tests.WidthExponent
+import Tests.EnergyProduct
+import Tests.SelectionPenalty
+import Tests.ComparatorRate

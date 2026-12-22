@@ -76912,6 +76912,1031 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111"
         }
       ]
+    },
+    {
+      "slug": "rl-rank-scale",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Proof of Theorem 8.6, regularizer and logarithmic factor",
+        "pages": "printed p. 107 / PDF p. 119",
+        "pdf_page": 119,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=119"
+      },
+      "notation": [
+        {
+          "term": "B,C",
+          "meaning": "Upper bounds for row and column length."
+        },
+        {
+          "term": "\\varepsilon",
+          "meaning": "Given positive error tolerance."
+        },
+        {
+          "term": "A",
+          "meaning": "Ratio used in the logarithm."
+        },
+        {
+          "term": "L",
+          "meaning": "Logarithmic factor."
+        }
+      ],
+      "algorithm": {
+        "title": "Choose the scale",
+        "kind": "Rank scale",
+        "steps": [
+          {
+            "title": "Form the ratio",
+            "detail": "Compare the product of budgets with the tolerance.",
+            "math": "A=1+B^2C^2/\\varepsilon^2",
+            "fallback": "The ratio is at least one."
+          },
+          {
+            "title": "Set the penalty",
+            "detail": "Divide the squared row budget by the ratio.",
+            "math": "\\lambda=B^2/A",
+            "fallback": "The numerator and denominator are positive."
+          },
+          {
+            "title": "Record the logarithm",
+            "detail": "Scale by the horizon and the dimension.",
+            "math": "L=\\log(eHdA)",
+            "fallback": "The exponential of one makes this at least one."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.rank_scale"
+      ],
+      "source_theorems": [
+        {
+          "label": "Cost of the chosen regularizer",
+          "pages": "printed 107 / PDF 119",
+          "pdf_page": 119,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=119",
+          "math": "\\begin{gathered} A=1+B^2C^2/\\varepsilon^2\\ge1\\\\L=\\log(eHdA)\\ge1\\\\0<\\lambda=B^2/A,\\quad \\lambda C^2\\le\\varepsilon^2\\end{gathered}",
+          "fallback": "The log factor is at least one and regularization costs at most the squared tolerance.",
+          "plain": "The log factor is at least one and regularization costs at most the squared tolerance.",
+          "relationship": "Bound the argument of the logarithm from below and clear the positive denominator in the ridge inequality.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Positive horizon, dimension and supplied error tolerance. Each factor has a norm budget at least one.",
+            "assumptions": "Positive horizon, dimension and tolerance, with both budgets at least one.",
+            "parameters": "Real budgets and a common tolerance for the two estimates.",
+            "guarantee": "The log factor is at least one and regularization costs at most the squared tolerance.",
+            "evaluation": "Verify positivity and bound the cost of the regularizer on every allowed column."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This lemma evaluates the formulas at a given positive tolerance."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Budgets three and four",
+        "intro": "Take the error tolerance to be two.",
+        "steps": [
+          {
+            "title": "Compute the ratio",
+            "detail": "The squared product is 144.",
+            "math": "A=1+144/4=37",
+            "fallback": "The error enters through its square."
+          },
+          {
+            "title": "Choose the penalty",
+            "detail": "The row budget gives the numerator.",
+            "math": "\\lambda=9/37",
+            "fallback": "This is positive."
+          },
+          {
+            "title": "Check the column",
+            "detail": "Multiply by the squared column budget.",
+            "math": "\\lambda C^2=144/37<4",
+            "fallback": "The target is the squared tolerance."
+          }
+        ],
+        "takeaway": "A larger column budget raises the ratio and lowers the regularizer.",
+        "boundary": "The ratio here has no relation to the size of the action set."
+      },
+      "proof_bridge": {
+        "title": "Cancel a common factor",
+        "summary": "Because the denominator is positive one can compare numerators.",
+        "steps": [
+          {
+            "title": "Clear the denominator",
+            "detail": "Rewrite the desired inequality.",
+            "math": "B^2C^2\\le\\varepsilon^2 A",
+            "fallback": "The squared tolerance is positive."
+          },
+          {
+            "title": "Expand",
+            "detail": "Substitute the formula for the ratio.",
+            "math": "\\varepsilon^2 A=B^2C^2+\\varepsilon^2",
+            "fallback": "One nonnegative term remains."
+          },
+          {
+            "title": "Check the scale",
+            "detail": "All factors multiplying e are at least one.",
+            "math": "L\\ge\\log e=1",
+            "fallback": "This lower bound also controls rounding later."
+          }
+        ],
+        "boundary": "The formula for a positive tolerance supplies no convention for a zero denominator in the source."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Parameters in the PAC statement",
+          "pages": "printed p. 100 / PDF p. 112",
+          "pdf_page": 112,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112"
+        }
+      ]
+    },
+    {
+      "slug": "rl-rank-rounds",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 8.6, choosing a whole number of rounds",
+        "pages": "printed p. 100 / PDF p. 112",
+        "pdf_page": 112,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112"
+      },
+      "notation": [
+        {
+          "term": "T",
+          "meaning": "Integer number of rounds."
+        },
+        {
+          "term": "L",
+          "meaning": "Logarithmic factor from the budgets and the tolerance."
+        },
+        {
+          "term": "K",
+          "meaning": "Product of the horizon, dimension and log factor."
+        }
+      ],
+      "algorithm": {
+        "title": "Round only once",
+        "kind": "Number of rounds",
+        "steps": [
+          {
+            "title": "Form the scale",
+            "detail": "Keep the log in real arithmetic.",
+            "math": "K=HdL",
+            "fallback": "This quantity is at least one."
+          },
+          {
+            "title": "Choose the count",
+            "detail": "Round the entire expression up.",
+            "math": "T=\\lceil8K\\rceil",
+            "fallback": "A natural ceiling gives the exact count."
+          },
+          {
+            "title": "Bound the extra cost",
+            "detail": "The change is strictly less than one.",
+            "math": "0\\le T-8K<1",
+            "fallback": "In particular there is at least one round."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.rank_rounds"
+      ],
+      "source_theorems": [
+        {
+          "label": "A two-sided bound on the iteration count",
+          "pages": "printed 100 / PDF 112",
+          "pdf_page": 112,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112",
+          "math": "\\begin{gathered}T=\\lceil 8HdL\\rceil>0\\\\8HdL\\le T\\le9HdL\\end{gathered}",
+          "fallback": "The ceiling preserves positivity and the lower estimate. Its increase is absorbed by one copy of HdL.",
+          "plain": "The ceiling preserves positivity and the lower estimate. Its increase is absorbed by one copy of HdL.",
+          "relationship": "Use the lower bound of one on the logarithm and then both properties of the natural ceiling.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Positive horizon, dimension and supplied tolerance. Both norm budgets are at least one. Use eight as the universal round coefficient.",
+            "assumptions": "Positive horizon, dimension and tolerance, with both budgets at least one.",
+            "parameters": "The formula uses the same tolerance that appears in the logarithm.",
+            "guarantee": "The ceiling preserves positivity and the lower estimate. Its increase is absorbed by one copy of HdL.",
+            "evaluation": "Trap the exact integer count between two multiples of the same real quantity."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The constant eight is an explicit choice for this proof."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "What happens at an integer?",
+        "intro": "Compare two possible inputs to the ceiling.",
+        "steps": [
+          {
+            "title": "Start below",
+            "detail": "Suppose the real argument is eight and a half.",
+            "math": "\\lceil17/2\\rceil=9",
+            "fallback": "The rounding increment is one half."
+          },
+          {
+            "title": "Start exactly",
+            "detail": "Now the argument is exactly nine.",
+            "math": "\\lceil9\\rceil=9",
+            "fallback": "There is no increment."
+          },
+          {
+            "title": "Compare",
+            "detail": "Both values give the same integer count.",
+            "math": "8.5\\le9<8.5+1",
+            "fallback": "A strict upper bound is available in either case."
+          }
+        ],
+        "takeaway": "A ceiling need not add a whole extra round.",
+        "boundary": "The interval is a bound used for analysis. The formula itself uses the exact ceiling."
+      },
+      "proof_bridge": {
+        "title": "Charge the increment to the scale",
+        "summary": "Use the previous lower bound on the logarithm.",
+        "steps": [
+          {
+            "title": "Bound the product",
+            "detail": "The other two factors are positive integers.",
+            "math": "K=HdL\\ge1",
+            "fallback": "All three terms are at least one."
+          },
+          {
+            "title": "Insert the ceiling inequality",
+            "detail": "Apply it to the positive real argument.",
+            "math": "8K\\le T<8K+1",
+            "fallback": "The left side is also positive."
+          },
+          {
+            "title": "Absorb one",
+            "detail": "The scale already exceeds or equals the increment.",
+            "math": "8K+1\\le9K",
+            "fallback": "The estimate is uniform over all inputs."
+          }
+        ],
+        "boundary": "This calculation by itself cannot solve an implicit equation in the error and round count."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The ceiling in the proof of the guarantee",
+          "pages": "printed p. 107 / PDF p. 119",
+          "pdf_page": 119,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=119"
+        }
+      ]
+    },
+    {
+      "slug": "rl-tuned-logarithm",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Proof of Theorem 8.6, the scalar logarithm after tuning",
+        "pages": "printed p. 107 / PDF p. 119",
+        "pdf_page": 119,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=119"
+      },
+      "notation": [
+        {
+          "term": "A",
+          "meaning": "One plus the squared budget ratio."
+        },
+        {
+          "term": "L",
+          "meaning": "Natural logarithm of e times HdA."
+        },
+        {
+          "term": "y",
+          "meaning": "Logarithm in the determinant bound."
+        },
+        {
+          "term": "T",
+          "meaning": "Ceiling of eight times HdL."
+        }
+      ],
+      "algorithm": {
+        "title": "Substitute the regularizer",
+        "kind": "Tuned logarithm",
+        "steps": [
+          {
+            "title": "Start from the determinant estimate",
+            "detail": "Keep the regularizer in the denominator.",
+            "math": "y=\\log(1+TB^2/(d\\lambda))",
+            "fallback": "Both dimension and regularizer are positive."
+          },
+          {
+            "title": "Cancel",
+            "detail": "Expand the ridge as a quotient.",
+            "math": "B^2/\\lambda=A",
+            "fallback": "The row budget is positive."
+          },
+          {
+            "title": "Insert the count",
+            "detail": "The integer upper estimate cancels the dimension.",
+            "math": "TA/d\\le9HLA",
+            "fallback": "No extra power of d appears."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.log_ten_bound",
+        "BanditRLProof.RL.BellmanRank.tuned_logarithm"
+      ],
+      "source_theorems": [
+        {
+          "label": "A numerical estimate",
+          "pages": "printed 107 / PDF 119",
+          "pdf_page": 119,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=119",
+          "math": "\\log10\\le4",
+          "fallback": "The natural log of ten is at most four.",
+          "plain": "The natural log of ten is at most four.",
+          "relationship": "Use the lower tangent of the exponential at zero to get a bound at one. Raise to the fourth power and compare with ten.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the fixed positive error, both norm budgets at least one and the exact count with coefficient eight.",
+            "assumptions": "No additional assumptions.",
+            "parameters": "Real logarithm of a fixed positive number.",
+            "guarantee": "The natural log of ten is at most four.",
+            "evaluation": "Obtain the printed intermediate inequality and a separate upper bound by four times L."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This estimate leaves slack in the constant."
+          }
+        },
+        {
+          "label": "The two logarithm estimates",
+          "pages": "printed 107 / PDF 119",
+          "pdf_page": 119,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=119",
+          "math": "\\begin{gathered}y=\\log(1+TA/d)\\\\y\\le L+\\log(24L),\\qquad y\\le4L\\end{gathered}",
+          "fallback": "The substituted logarithm obeys the printed estimate for coefficient eight and a bound by four times the chosen log factor.",
+          "plain": "The substituted logarithm obeys the printed estimate for coefficient eight and a bound by four times the chosen log factor.",
+          "relationship": "Use the upper ceiling estimate, expand the logarithm of ten times HdAL and apply the tangent bound separately.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the fixed positive error, both norm budgets at least one and the exact count with coefficient eight.",
+            "assumptions": "Positive horizon, dimension and supplied tolerance, with both budgets at least one.",
+            "parameters": "The exact ceiling and regularizer for these inputs.",
+            "guarantee": "The substituted logarithm obeys the printed estimate for coefficient eight and a bound by four times the chosen log factor.",
+            "evaluation": "Obtain the printed intermediate inequality and a separate upper bound by four times L."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Both conclusions use the same intermediate inequality."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "When L is close to one",
+        "intro": "The following numerical comparison explains why the proof keeps a tighter intermediate estimate.",
+        "steps": [
+          {
+            "title": "Compare at the boundary",
+            "detail": "At one, the printed comparison expression becomes one plus the log of twenty-four.",
+            "math": "1+\\log24\\approx4.18",
+            "fallback": "This is larger than four."
+          },
+          {
+            "title": "Keep the earlier estimate",
+            "detail": "The alternative expression at one is the log of ten.",
+            "math": "\\log10\\approx2.30",
+            "fallback": "This is below four."
+          },
+          {
+            "title": "Read the role of the example",
+            "detail": "These are comparisons of upper bounds at the limit.",
+            "math": "L\\downarrow1",
+            "fallback": "No finite positive input needs to attain that limit."
+          }
+        ],
+        "takeaway": "The tighter estimate can prove the factor four even when the other estimate cannot.",
+        "boundary": "The logarithmic estimate still grows with both the size of the factors and the requested accuracy."
+      },
+      "proof_bridge": {
+        "title": "Two consequences of one argument bound",
+        "summary": "The product HdAL is at least one and d is a positive integer.",
+        "steps": [
+          {
+            "title": "Bound the argument",
+            "detail": "Use the round upper bound and absorb the initial one.",
+            "math": "1+TA/d\\le10HdAL",
+            "fallback": "The choice of ten includes the initial term."
+          },
+          {
+            "title": "Expand",
+            "detail": "Split the logarithm over positive factors.",
+            "math": "y\\le L-1+\\log10+\\log L",
+            "fallback": "Increasing ten to twenty-four gives the printed estimate."
+          },
+          {
+            "title": "Bound separately",
+            "detail": "Use the tangent bound for log and the numerical bound on log ten.",
+            "math": "y\\le2L+2\\le4L",
+            "fallback": "Only the lower bound on L is needed here."
+          }
+        ],
+        "boundary": "All estimates are evaluated at a supplied positive tolerance."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The logarithm in the average width bound",
+          "pages": "printed p. 106 / PDF p. 118",
+          "pdf_page": 118,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=118"
+        }
+      ]
+    },
+    {
+      "slug": "rl-width-exponent",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Proof of Theorem 8.6, estimating the exponential",
+        "pages": "printed p. 107 / PDF p. 119",
+        "pdf_page": 119,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=119"
+      },
+      "notation": [
+        {
+          "term": "a",
+          "meaning": "Average logarithmic budget."
+        },
+        {
+          "term": "y",
+          "meaning": "Logarithm of the scalar determinant bound."
+        },
+        {
+          "term": "D",
+          "meaning": "Upper bound on squared width."
+        },
+        {
+          "term": "L",
+          "meaning": "Log factor used in the round count."
+        }
+      ],
+      "algorithm": {
+        "title": "Keep track of the denominator",
+        "kind": "Width exponent",
+        "steps": [
+          {
+            "title": "Identify the average",
+            "detail": "The scalar log is nonnegative.",
+            "math": "a=Hdy/T",
+            "fallback": "The number of rounds is positive."
+          },
+          {
+            "title": "Multiply first",
+            "detail": "The denominator cancels.",
+            "math": "Ta=Hdy\\le4HdL",
+            "fallback": "Use the tuned logarithm estimate."
+          },
+          {
+            "title": "Compare with the count",
+            "detail": "The count is at least eight times the same scale.",
+            "math": "Ta\\le T/2",
+            "fallback": "The unit interval therefore suffices."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.width_exponent"
+      ],
+      "source_theorems": [
+        {
+          "label": "An upper bound ready to multiply by energy",
+          "pages": "printed 107 / PDF 119",
+          "pdf_page": 119,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=119",
+          "math": "\\begin{gathered}0\\le a\\le1,\\quad e^a-1\\le2a\\\\T(e^a-1)\\le8HdL\\end{gathered}",
+          "fallback": "The chosen average is small enough to replace the exponential increment by twice the average.",
+          "plain": "The chosen average is small enough to replace the exponential increment by twice the average.",
+          "relationship": "Apply the tuned scalar bound and the lower ceiling estimate. Use the exponential remainder on the resulting interval.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A fixed positive tolerance, positive horizon and dimension and norm budgets at least one. The round coefficient is eight.",
+            "assumptions": "Positive horizon, dimension and tolerance, and both norm budgets at least one.",
+            "parameters": "The regularizer and number of rounds for this tolerance.",
+            "guarantee": "The chosen average is small enough to replace the exponential increment by twice the average.",
+            "evaluation": "Bound the exponent on the unit interval and control the width bound multiplied by T."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The estimate for the product includes the entire integer count."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "An exponent of one half",
+        "intro": "Check the sizes of the exact increment and its two bounds.",
+        "steps": [
+          {
+            "title": "Evaluate",
+            "detail": "The exponential gives an increment below one.",
+            "math": "\\exp(1/2)-1\\approx0.649",
+            "fallback": "The value is positive."
+          },
+          {
+            "title": "Add the quadratic term",
+            "detail": "The remainder bound gives three quarters.",
+            "math": "1/2+(1/2)^2=3/4",
+            "fallback": "This intermediate estimate is also valid."
+          },
+          {
+            "title": "Use the linear bound",
+            "detail": "Twice the exponent is one.",
+            "math": "2\\cdot(1/2)=1",
+            "fallback": "The proof only needs this last bound."
+          }
+        ],
+        "takeaway": "On the chosen interval the exponential increment is controlled by a linear function.",
+        "boundary": "The same linear upper bound does not hold for arbitrary positive exponents."
+      },
+      "proof_bridge": {
+        "title": "Use the shared concentration estimate",
+        "summary": "The exponential remainder bound used elsewhere for concentration is a scalar fact.",
+        "steps": [
+          {
+            "title": "Bound the remainder",
+            "detail": "Use the quadratic estimate for absolute argument at most one.",
+            "math": "e^a\\le1+a+a^2",
+            "fallback": "The exponent is nonnegative."
+          },
+          {
+            "title": "Reduce the square",
+            "detail": "On the unit interval the square is at most the argument.",
+            "math": "D=e^a-1\\le2a",
+            "fallback": "This preserves a factor of a."
+          },
+          {
+            "title": "Restore T",
+            "detail": "Multiply by the positive count.",
+            "math": "TD\\le2Ta\\le8HdL",
+            "fallback": "The result has no uncanceled T on the right."
+          }
+        ],
+        "boundary": "The product with column energy still needs to be estimated."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The exponential in equation (8.5)",
+          "pages": "printed p. 106 / PDF p. 118",
+          "pdf_page": 118,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=118"
+        }
+      ]
+    },
+    {
+      "slug": "rl-energy-product",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Proof of Theorem 8.6, product of the two squared estimates",
+        "pages": "printed p. 107 / PDF p. 119",
+        "pdf_page": 119,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=119"
+      },
+      "notation": [
+        {
+          "term": "U",
+          "meaning": "Squared column norm allowance."
+        },
+        {
+          "term": "D",
+          "meaning": "Squared width allowance."
+        },
+        {
+          "term": "C",
+          "meaning": "Column length budget."
+        },
+        {
+          "term": "L",
+          "meaning": "Log factor in the supplied width estimate."
+        }
+      ],
+      "algorithm": {
+        "title": "Combine the allowances",
+        "kind": "Energy and width",
+        "steps": [
+          {
+            "title": "Start with energy",
+            "detail": "Use the history-square estimate and the penalty.",
+            "math": "U=\\lambda C^2+4T\\varepsilon^2",
+            "fallback": "The regularization part is at most one squared tolerance."
+          },
+          {
+            "title": "Absorb",
+            "detail": "One squared tolerance fits in T of them.",
+            "math": "U\\le5T\\varepsilon^2",
+            "fallback": "This uses a positive round count."
+          },
+          {
+            "title": "Group",
+            "detail": "Use the supplied inequality on the width.",
+            "math": "UD\\le5\\varepsilon^2(TD)",
+            "fallback": "The grouped quantity has an explicit bound."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.energy_product"
+      ],
+      "source_theorems": [
+        {
+          "label": "Cancellation in the squared estimate",
+          "pages": "printed 107 / PDF 119",
+          "pdf_page": 119,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=119",
+          "math": "\\begin{gathered}U\\le5T\\varepsilon^2\\\\{}(H\\sqrt U\\sqrt D)^2\\le40\\varepsilon^2dH^3L\\end{gathered}",
+          "fallback": "The two inequalities follow directly from the supplied energy and width conditions.",
+          "plain": "The two inequalities follow directly from the supplied energy and width conditions.",
+          "relationship": "Use the positive round count to absorb the regularizer, then group the round count with the squared width.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A positive number of rounds, positive tolerance and nonnegative ridge. Its column cost is at most the squared tolerance. The width allowance is nonnegative with the stated product bound.",
+            "assumptions": "Positive T and tolerance, nonnegative regularizer and D, with the stated bounds on the penalty and TD.",
+            "parameters": "The scalar estimate permits arbitrary real C and L subject to those bounds.",
+            "guarantee": "The two inequalities follow directly from the supplied energy and width conditions.",
+            "evaluation": "Estimate the square of the sum bound using the energy and width estimates together."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Here H and d can be zero because no division by either occurs."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A scalar equality case",
+        "intro": "Take T, H, d, the tolerance, log factor, regularizer and column budget all equal to one. Use the largest width allowance permitted by the scalar premise.",
+        "steps": [
+          {
+            "title": "Compute the energy",
+            "detail": "The regularizer adds one to four.",
+            "math": "U=1+4=5",
+            "fallback": "The first scalar inequality is tight."
+          },
+          {
+            "title": "Choose the width",
+            "detail": "The product condition permits eight.",
+            "math": "D=8",
+            "fallback": "This is an input to the scalar inequality."
+          },
+          {
+            "title": "Multiply",
+            "detail": "The two squared terms give forty.",
+            "math": "(\\sqrt5\\sqrt8)^2=40",
+            "fallback": "The bound on the product is attained."
+          }
+        ],
+        "takeaway": "This example explains the constant when only the stated scalar information is used.",
+        "boundary": "The example does not require the determinant bound to attain eight."
+      },
+      "proof_bridge": {
+        "title": "Square before estimating",
+        "summary": "Both squared allowances are nonnegative, so squaring the radii gives the original allowances.",
+        "steps": [
+          {
+            "title": "Square the sum bound",
+            "detail": "The leading H is squared too.",
+            "math": "(H\\sqrt U\\sqrt D)^2=H^2UD",
+            "fallback": "There is one factor for each norm."
+          },
+          {
+            "title": "Substitute",
+            "detail": "The energy estimate gives the only new factor of T.",
+            "math": "H^2UD\\le5H^2\\varepsilon^2(TD)",
+            "fallback": "The width can now be used directly."
+          },
+          {
+            "title": "Finish",
+            "detail": "The width estimate contributes a third power of H.",
+            "math": "5H^2\\varepsilon^2(8HdL)=40\\varepsilon^2dH^3L",
+            "fallback": "The explicit number of rounds cancels."
+          }
+        ],
+        "boundary": "The next step compares a square root of this expression with the cost of choosing a policy from data."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The column and inverse row bounds",
+          "pages": "printed p. 106 / PDF p. 118",
+          "pdf_page": 118,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=118"
+        }
+      ]
+    },
+    {
+      "slug": "rl-selection-penalty",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Proof of Theorem 8.6, adding the cost of the recommendation",
+        "pages": "printed p. 107 / PDF p. 119",
+        "pdf_page": 119,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=119"
+      },
+      "notation": [
+        {
+          "term": "y",
+          "meaning": "A quantity controlled through its square."
+        },
+        {
+          "term": "r",
+          "meaning": "Tolerance times the square root of d times the cubed horizon and L."
+        },
+        {
+          "term": "L",
+          "meaning": "Logarithmic factor at least one."
+        }
+      ],
+      "algorithm": {
+        "title": "Recover the main scale",
+        "kind": "Selection penalty",
+        "steps": [
+          {
+            "title": "Define",
+            "detail": "Group all the common parameters.",
+            "math": "r=\\varepsilon\\sqrt{dH^3L}",
+            "fallback": "The scale is positive."
+          },
+          {
+            "title": "Square",
+            "detail": "The given inequality becomes a comparison of squares.",
+            "math": "y^2\\le40r^2",
+            "fallback": "No positivity of y is required."
+          },
+          {
+            "title": "Compare",
+            "detail": "Seven has square greater than forty.",
+            "math": "y\\le7r",
+            "fallback": "Use the nonnegative upper bound."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.selection_penalty"
+      ],
+      "source_theorems": [
+        {
+          "label": "Absorption of two estimation errors",
+          "pages": "printed 107 / PDF 119",
+          "pdf_page": 119,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=119",
+          "math": "\\begin{gathered}r=\\varepsilon\\sqrt{dH^3L},\\quad y^2\\le40r^2\\\\y\\le7r,\\quad y+2H\\varepsilon\\le9r\\end{gathered}",
+          "fallback": "A bound on the square suffices to control the value itself and the value with the recommendation cost.",
+          "plain": "A bound on the square suffices to control the value itself and the value with the recommendation cost.",
+          "relationship": "Use the square of seven and compare the horizon to the square root in r.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Positive horizon, dimension and tolerance. The log factor is at least one. A real number has square at most forty times the squared scale.",
+            "assumptions": "Positive horizon, dimension and tolerance, a log factor of at least one and the stated squared bound.",
+            "parameters": "Every real value satisfying the squared inequality.",
+            "guarantee": "A bound on the square suffices to control the value itself and the value with the recommendation cost.",
+            "evaluation": "Give explicit constants before and after adding the selection cost."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The value may be signed. Only its upper bound is used."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Unit scale",
+        "intro": "Suppose the horizon, dimension, tolerance and log factor are all one.",
+        "steps": [
+          {
+            "title": "Estimate",
+            "detail": "The largest allowed positive value is the square root of forty.",
+            "math": "\\sqrt{40}\\approx6.325",
+            "fallback": "The factor seven suffices."
+          },
+          {
+            "title": "Add the cost",
+            "detail": "The additional allowance is two.",
+            "math": "2H\\varepsilon=2",
+            "fallback": "Both empirical comparisons are included."
+          },
+          {
+            "title": "Check the bound",
+            "detail": "The result is still below nine.",
+            "math": "\\sqrt{40}+2<9",
+            "fallback": "The constants leave slack."
+          }
+        ],
+        "takeaway": "The coefficient nine is a convenient universal bound.",
+        "boundary": "Optimal numerical constants are not claimed."
+      },
+      "proof_bridge": {
+        "title": "Absorb the additive term",
+        "summary": "The horizon is a positive integer, so the factor inside the square root is at least its square.",
+        "steps": [
+          {
+            "title": "Compare powers",
+            "detail": "The extra product is at least one.",
+            "math": "H^2\\le H^2(dHL)",
+            "fallback": "This uses all three lower bounds."
+          },
+          {
+            "title": "Take roots",
+            "detail": "Multiply by the positive tolerance.",
+            "math": "H\\varepsilon\\le r",
+            "fallback": "This covers one comparison."
+          },
+          {
+            "title": "Combine",
+            "detail": "Pay for the two comparisons.",
+            "math": "y+2H\\varepsilon\\le7r+2r=9r",
+            "fallback": "The rate has the same dependence on the model."
+          }
+        ],
+        "boundary": "This scalar result does not determine which policy the learner recommends."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The empirical recommendation rule",
+          "pages": "printed p. 99 / PDF p. 111",
+          "pdf_page": 111,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111"
+        }
+      ]
+    },
+    {
+      "slug": "rl-comparator-rate",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Proof of Theorem 8.6, a common witness at the stated scale",
+        "pages": "printed p. 107 / PDF p. 119",
+        "pdf_page": 119,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=119"
+      },
+      "notation": [
+        {
+          "term": "D_t",
+          "meaning": "Sum of absolute diagonal errors at round t."
+        },
+        {
+          "term": "r",
+          "meaning": "Target accuracy scale."
+        },
+        {
+          "term": "T",
+          "meaning": "Rounded iteration count."
+        },
+        {
+          "term": "L",
+          "meaning": "Logarithmic factor in the target."
+        }
+      ],
+      "algorithm": {
+        "title": "Set all parameters",
+        "kind": "Comparator rate",
+        "steps": [
+          {
+            "title": "Logarithm",
+            "detail": "The same budgets enter the log and the penalty.",
+            "math": "L=\\log(eHd(1+B^2C^2/\\varepsilon^2))",
+            "fallback": "This factor is at least one."
+          },
+          {
+            "title": "Rounds",
+            "detail": "Use the specified ceiling.",
+            "math": "T=\\lceil8HdL\\rceil",
+            "fallback": "All choices must survive the tests on earlier batches."
+          },
+          {
+            "title": "Scale",
+            "detail": "Keep the scale common to both bounds.",
+            "math": "r=\\varepsilon\\sqrt{dH^3L}",
+            "fallback": "This is the rate from the theorem."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.comparator_rate"
+      ],
+      "source_theorems": [
+        {
+          "label": "Two bounds at the same round",
+          "pages": "printed 107 / PDF 119",
+          "pdf_page": 119,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=119",
+          "math": "\\begin{gathered}r=\\varepsilon\\sqrt{dH^3L}\\\\\\exists t<T,\\quad D_t\\le7r\\\\D_t+2H\\varepsilon\\le9r\\end{gathered}",
+          "fallback": "One common round has a small absolute diagonal sum even after allowing for the recommendation cost.",
+          "plain": "One common round has a small absolute diagonal sum even after allowing for the recommendation cost.",
+          "relationship": "Use the regularizer and integer count to bound the squared product, then apply the numerical estimate to the absolute sum at that round.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "An error factorization at every stage with common budgets, positive dimension and horizon, a supplied positive error and a sequence of feasible choices on the accuracy event.",
+            "assumptions": "Positive dimension, horizon and supplied tolerance, norm budgets at least one, simultaneous accuracy and prefix feasibility.",
+            "parameters": "Every candidate family satisfying the factorization with these budgets.",
+            "guarantee": "One common round has a small absolute diagonal sum even after allowing for the recommendation cost.",
+            "evaluation": "Find one round meeting both numerical inequalities."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The comparison round need not be observable to the learner."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A single exact candidate",
+        "intro": "Suppose there is only one candidate and the true errors and estimates are all zero. Take a positive tolerance of one.",
+        "steps": [
+          {
+            "title": "Check the tests",
+            "detail": "All earlier sums of squares are zero.",
+            "math": "\\sum_{i<t}\\widehat E_{ih}^2=0",
+            "fallback": "The candidate survives at every round."
+          },
+          {
+            "title": "Compare",
+            "detail": "The absolute error sum is zero.",
+            "math": "D_t=0",
+            "fallback": "Any round gives the same value."
+          },
+          {
+            "title": "Include selection",
+            "detail": "The bound allows two estimation errors even when both happen to vanish.",
+            "math": "D_t+2H\\le9\\sqrt{dH^3L}",
+            "fallback": "The guarantee is an upper bound."
+          }
+        ],
+        "takeaway": "The theoretical cost of selection can exceed its actual cost.",
+        "boundary": "A zero realized error here is compatible with using a strictly positive tolerance."
+      },
+      "proof_bridge": {
+        "title": "Use one witness throughout",
+        "summary": "Fix the witness obtained from the common-round inequality before substituting numerical bounds.",
+        "steps": [
+          {
+            "title": "Choose",
+            "detail": "Use the penalty and the width budget to control the sum.",
+            "math": "D_t\\le H\\sqrt U\\sqrt D",
+            "fallback": "D here denotes the squared-width allowance."
+          },
+          {
+            "title": "Control the square",
+            "detail": "The sum of absolute errors is nonnegative.",
+            "math": "D_t^2\\le40r^2",
+            "fallback": "The energy and width product gives this bound."
+          },
+          {
+            "title": "Apply both estimates",
+            "detail": "Use the scalar penalty lemma for this same value.",
+            "math": "D_t\\le7r,\\quad D_t+2H\\varepsilon\\le9r",
+            "fallback": "No new index is chosen."
+          }
+        ],
+        "boundary": "The event probability and the comparison with the policy returned by the algorithm are separate results."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The target rate",
+          "pages": "printed p. 100 / PDF p. 112",
+          "pdf_page": 112,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The common-round argument",
+          "pages": "printed p. 106 / PDF p. 118",
+          "pdf_page": 118,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=118"
+        }
+      ]
     }
   ]
 }

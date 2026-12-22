@@ -1,0 +1,168 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-WIDTH-EXPONENT-20261222",
+  "route": "reinforcement-learning/chapter-8/width-exponent",
+  "frontier_cell": "rl-width-exponent",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Proof of Theorem 8.6, estimating the exponential, printed p. 107 / PDF p. 119",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=119"
+  },
+  "target": "Control the product of T with the squared-width upper bound by eight times HdL.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/WidthExponent.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.BellmanRank.width_exponent"
+  ],
+  "source_assumptions": [
+    "A fixed positive tolerance, positive horizon and dimension and norm budgets at least one. The round coefficient is eight.",
+    "Positive horizon, dimension and tolerance, and both norm budgets at least one."
+  ],
+  "representation": [
+    "The product with column energy still needs to be estimated.",
+    "Express the exponent by the same logAverage used in the common-round statement. Keep T on the left of the last inequality."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Checked the common-round proof, the scalar exponential remainder used for concentration and the logarithm, ceiling and square-root APIs. Use the earlier exponential remainder theorem from the bounded-tilt concentration proof."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.RL.BellmanRank.rank_scale",
+      "BanditRLProof.RL.BellmanRank.rank_rounds",
+      "BanditRLProof.RL.BellmanRank.tuned_logarithm",
+      "BanditRLProof.RL.BellmanRank.logAverage",
+      "BanditRLProof.Concentration.exp_le_one_add_self_add_sq_of_abs_le_one"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.BellmanRank.width_exponent"
+    ],
+    "known_consumers": [
+      "Tests.WidthExponentCanary.width_in_one_dimension",
+      "Tests.WidthExponentCanary.nonnegative_width",
+      "BanditRLProof.RL.BellmanRank.comparator_rate"
+    ],
+    "planned_consumers": [
+      "Multiply by the column energy estimate."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Obtain the needed linear bound on the exponential increment from the shared quadratic estimate."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-width-exponent",
+    "blind_decoder": "Independent neutral_o verified the digest and reconstructed the seven propositions from BD47 alone. The exponent lies between zero and one, its exponential increment is at most twice the argument, and the product with T is at most eight HdL. Packet SHA256 values a17007b0fe22b228b5add4b86477ce4436d29a74582b5e8ef04e2f259e6c7703",
+    "source_reviewer": "Independent dual_source read printed pp. 107, 106, 100 and 99 first, then checked the packet and reconstruction. Accepted. The product keeps the dependence needed for the final power of the horizon.",
+    "remaining_semantic_delta": "The product with column energy still needs to be estimated. Express the exponent by the same logAverage used in the common-round statement. Keep T on the left of the last inequality."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "Use the regularization and ceiling in the source with a concrete constant. Track each positive divisor and retain the absolute sum needed to compare recommendations.",
+    "focus_targets": [
+      "BanditRLProof.RL.BellmanRank.width_exponent"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Why keep the number of rounds beside the width?",
+    "banditrlwiki": "no-change-with-reason: the same determinant and exponential inequalities are used numerically within a single model.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "Uses the selected coefficient and exact regularizer without any distributional assumptions.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.WidthExponent",
+      "python -B -m unittest tools.test_book_registry",
+      "Unit instance of the upper estimate and nonnegativity of the increment at arbitrary positive horizon and dimension."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/WidthExponent.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-width-exponent:a17007b0fe22b228b5add4b86477ce4436d29a74582b5e8ef04e2f259e6c7703"
+      ],
+      "expected_information_gain": "Control the product of T with the squared-width upper bound by eight times HdL.",
+      "shared_verified_context_digest": "a17007b0fe22b228b5add4b86477ce4436d29a74582b5e8ef04e2f259e6c7703"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Use the quadratic estimate for absolute argument at most one.",
+      "selection_reason": "Obtain the needed linear bound on the exponential increment from the shared quadratic estimate."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 1,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Proof of Theorem 8.6, estimating the exponential",
+        "The exponential in equation (8.5)"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.BellmanRank.width_exponent"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

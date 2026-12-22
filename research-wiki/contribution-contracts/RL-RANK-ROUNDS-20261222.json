@@ -1,0 +1,172 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-RANK-ROUNDS-20261222",
+  "route": "reinforcement-learning/chapter-8/rank-rounds",
+  "frontier_cell": "rl-rank-rounds",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 8.6, choosing a whole number of rounds, printed p. 100 / PDF p. 112",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112"
+  },
+  "target": "Obtain a positive integer between eight and nine times the horizon, dimension and log product.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/RankRounds.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.BellmanRank.rank_rounds"
+  ],
+  "source_assumptions": [
+    "Positive horizon, dimension and supplied tolerance. Both norm budgets are at least one. Use eight as the universal round coefficient.",
+    "Positive horizon, dimension and tolerance, with both budgets at least one."
+  ],
+  "representation": [
+    "This calculation by itself cannot solve an implicit equation in the error and round count.",
+    "Use a natural ceiling with the explicit coefficient eight. Retain both inequalities after casting the count to a real number."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Checked the common-round proof, the scalar exponential remainder used for concentration and the logarithm, ceiling and square-root APIs. Use the project log lower bound with the natural ceiling inequalities."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.RL.BellmanRank.rank_scale",
+      "BanditRLProof.RL.BellmanRank.rankLog",
+      "BanditRLProof.RL.BellmanRank.rankRounds",
+      "Nat.le_ceil",
+      "Nat.ceil_pos",
+      "Nat.ceil_lt_add_one"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.BellmanRank.rank_rounds",
+      "BanditRLProof.RL.BellmanRank.rankRounds"
+    ],
+    "known_consumers": [
+      "Tests.RankRoundsCanary.positive_rounds",
+      "Tests.RankRoundsCanary.strict_rounding",
+      "BanditRLProof.RL.BellmanRank.tuned_logarithm",
+      "BanditRLProof.RL.BellmanRank.width_exponent",
+      "BanditRLProof.RL.BellmanRank.comparator_rate"
+    ],
+    "planned_consumers": [
+      "Control the size of the logarithm and the reciprocal in the exponent."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Account for the upper rounding error using HdL at least one."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-rank-rounds",
+    "blind_decoder": "Independent neutral_o verified the digest and reconstructed the seven propositions from BD47 alone. At a supplied tolerance the integer count is positive and between eight and nine times HdL. Packet SHA256 values a17007b0fe22b228b5add4b86477ce4436d29a74582b5e8ef04e2f259e6c7703",
+    "source_reviewer": "Independent dual_source read printed pp. 107, 106, 100 and 99 first, then checked the packet and reconstruction. Accepted. The constant is a particular universal choice in the proof.",
+    "remaining_semantic_delta": "This calculation by itself cannot solve an implicit equation in the error and round count. Use a natural ceiling with the explicit coefficient eight. Retain both inequalities after casting the count to a real number."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "Use the regularization and ceiling in the source with a concrete constant. Track each positive divisor and retain the absolute sum needed to compare recommendations.",
+    "focus_targets": [
+      "BanditRLProof.RL.BellmanRank.rank_rounds"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: What does the ceiling add?",
+    "banditrlwiki": "no-change-with-reason: the same determinant and exponential inequalities are used numerically within a single model.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The source also feeds T into the statistical rate. That separate equation is not solved by this ceiling.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.RankRounds",
+      "python -B -m unittest tools.test_book_registry",
+      "At least eight rounds in the unit setting and exact ceilings at eight and a half and at nine."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/RankRounds.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-rank-rounds:a17007b0fe22b228b5add4b86477ce4436d29a74582b5e8ef04e2f259e6c7703"
+      ],
+      "expected_information_gain": "Obtain a positive integer between eight and nine times the horizon, dimension and log product.",
+      "shared_verified_context_digest": "a17007b0fe22b228b5add4b86477ce4436d29a74582b5e8ef04e2f259e6c7703"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "The other two factors are positive integers.",
+      "selection_reason": "Account for the upper rounding error using HdL at least one."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 1,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Theorem 8.6, choosing a whole number of rounds",
+        "The ceiling in the proof of the guarantee"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.BellmanRank.rank_rounds"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

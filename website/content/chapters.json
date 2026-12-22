@@ -8224,6 +8224,153 @@
         "The bound is on the recorded list and does not assert that such a run always exists."
       ],
       "status": "compiled"
+    },
+    {
+      "slug": "rl-rank-scale",
+      "title": "How much can regularization cost?",
+      "short_title": "Rank scale",
+      "summary": "The regularizer should keep every matrix invertible without exhausting the error budget. A single ratio sets its size and the logarithm in the final guarantee.",
+      "audience": "Readers studying how the sizes of the two rank factors enter the choice of a regularizer.",
+      "completion_definition": "Obtain a positive ridge with column cost at most the squared tolerance.",
+      "learning_goals": [
+        "Form a dimensionless ratio.",
+        "Check the log is at least one.",
+        "Compare the regularization cost with the squared tolerance."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/RankScale.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "This step takes a supplied positive error. The choice of the error from data size and confidence is separate."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-rank-rounds",
+      "title": "What does the ceiling add?",
+      "short_title": "Number of rounds",
+      "summary": "The proof needs both a lower and an upper estimate on the number of rounds. A ceiling preserves the lower estimate and increases the coefficient by at most one.",
+      "audience": "Readers studying how to keep track of an integer iteration count in a real-valued error estimate.",
+      "completion_definition": "Obtain a positive integer between eight and nine times the horizon, dimension and log product.",
+      "learning_goals": [
+        "Read the lower bound.",
+        "Quantify the rounding error.",
+        "Use the lower bound on the logarithm."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/RankRounds.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "This count is computed from a supplied tolerance. An error function evaluated at a confidence level depending on T poses a separate existence question."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-tuned-logarithm",
+      "title": "How large is the logarithm after substitution?",
+      "short_title": "Tuned logarithm",
+      "summary": "Substitution cancels the squared row budget. Bounding the remaining argument directly gives a constant multiple of the logarithm used to choose the number of rounds.",
+      "audience": "Readers studying why a second logarithm need not change the final rate.",
+      "completion_definition": "Control the exponent without introducing a new log factor.",
+      "learning_goals": [
+        "Cancel the ridge denominator.",
+        "Use the ceiling estimate.",
+        "Apply two comparisons to a common expression."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/TunedLogarithm.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The printed intermediate estimate alone can be too large to prove this numerical constant when L is near one."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-width-exponent",
+      "title": "Why keep the number of rounds beside the width?",
+      "short_title": "Width exponent",
+      "summary": "The exponential term will multiply an energy that grows with the number of rounds. Carrying T through the estimate makes the later cancellation explicit.",
+      "audience": "Readers studying how the log budget controls an exponential increment uniformly over stages.",
+      "completion_definition": "Control the product of T with the squared-width upper bound by eight times HdL.",
+      "learning_goals": [
+        "Bound the exponent.",
+        "Use the exponential remainder.",
+        "Recover the factor of T."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/WidthExponent.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The bound applies to the common comparison round. It need not hold at every round."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-energy-product",
+      "title": "Where does T cancel?",
+      "short_title": "Energy and width",
+      "summary": "The energy allowance increases with T. The squared width is bounded after multiplication by T. Grouping these two occurrences gives a bound independent of the explicit round count.",
+      "audience": "Readers studying how to square a product of nonnegative radii before simplifying the rate.",
+      "completion_definition": "Recover a coefficient of forty in the squared estimate.",
+      "learning_goals": [
+        "Absorb regularization.",
+        "Group the two factors containing T.",
+        "Count the powers of H."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/EnergyProduct.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "This is a scalar implication and provides no event or candidate on its own."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-selection-penalty",
+      "title": "How much does recommendation add?",
+      "short_title": "Selection penalty",
+      "summary": "Two comparisons between estimated and true errors cost at most twice the horizon times the tolerance. The main scale is large enough to absorb both.",
+      "audience": "Readers studying how to pass from a bound on a squared sum to a bound that includes the cost of a data-based choice.",
+      "completion_definition": "Get factors seven and nine for one common scale.",
+      "learning_goals": [
+        "Recover a linear bound.",
+        "Compare the horizon with the square root.",
+        "Add the two comparisons."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/SelectionPenalty.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The score comparison itself comes from the choice rule in Algorithm 8."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-comparator-rate",
+      "title": "What rate holds for the comparison round?",
+      "short_title": "Comparator rate",
+      "summary": "The proof now has a choice of penalty, a number of rounds and a bound at one of those rounds. The same candidate must support both the initial comparison and the estimate after adding the selection cost.",
+      "audience": "Readers studying how deterministic estimates combine on an accurate sequence of batches.",
+      "completion_definition": "Control the actual sum of absolute errors and that sum plus twice the horizon times the tolerance.",
+      "learning_goals": [
+        "Choose the regularizer.",
+        "Use the common-round estimate.",
+        "Apply the two numerical constants to the same sum."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/ComparatorRate.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "Existence of a consistent error and round count under a prescribed statistical rate still requires attention."
+      ],
+      "status": "compiled"
     }
   ]
 }

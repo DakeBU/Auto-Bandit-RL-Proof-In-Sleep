@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Proof of Theorem 8.6, a common witness at the stated scale, printed p. 107 / PDF p. 119",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=119"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "An error factorization at every stage with common budgets, positive dimension and horizon, a supplied positive error and a sequence of feasible choices on the accuracy event.",
+    "Positive dimension, horizon and supplied tolerance, norm budgets at least one, simultaneous accuracy and prefix feasibility."
+  ],
+  "representation": [
+    "The event probability and the comparison with the policy returned by the algorithm are separate results.",
+    "Use the exact diagonal sum from the common-round theorem and one witness for the two scalar estimates."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.comparator_rate": {
+      "header": "theorem comparator_rate :\n  ∀ {G : Type*} (H d : ℕ) (B C ε : ℝ) (e : ℕ → ℕ → G → ℝ)\n    (E : ℕ → G → G → ℝ) (f : ℕ → G),\n    0 < H → 0 < d → 1 ≤ B → 1 ≤ C → 0 < ε →\n    let T := rankRounds H d B C ε\n    let L := rankLog H d B C ε\n    let r := ε * Real.sqrt ((d:ℝ) * (H:ℝ)^3 * L)\n    (∀ h < H, ∃ X W : G → EuclideanSpace ℝ (Fin d), factors (E h) X W B C) →\n    accurate H T ε e E f → (∀ t < T, f t ∈ survivors H (Real.sqrt T * ε) e t) →\n    ∃ t < T, diagonalSum H E (f t) ≤ 7*r ∧ diagonalSum H E (f t) + 2*H*ε ≤ 9*r",
+      "sha256": "0c621121595ab2da976317b63e10a85877688a8b7c029d7f8b649d753354eb4b"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ComparatorRate.lean": "325e0caa9708e36b8d46c41a00cd58f4ca6a49760b92efd0b5296f0ec2021472"
+  },
+  "blind_packet_sha256": "a17007b0fe22b228b5add4b86477ce4436d29a74582b5e8ef04e2f259e6c7703",
+  "packet_digests": [
+    "a17007b0fe22b228b5add4b86477ce4436d29a74582b5e8ef04e2f259e6c7703"
+  ],
+  "reviewed_statement": "def comparatorRateTarget : Prop :=\n  ∀ {G : Type*} (H d : ℕ) (B C ε : ℝ) (e : ℕ → ℕ → G → ℝ)\n    (E : ℕ → G → G → ℝ) (f : ℕ → G),\n    0 < H → 0 < d → 1 ≤ B → 1 ≤ C → 0 < ε →\n    let T := rankRounds H d B C ε\n    let L := rankLog H d B C ε\n    let r := ε * Real.sqrt ((d:ℝ) * (H:ℝ)^3 * L)\n    (∀ h < H, ∃ X W : G → EuclideanSpace ℝ (Fin d), factors (E h) X W B C) →\n    accurate H T ε e E f → (∀ t < T, f t ∈ survivors H (Real.sqrt T * ε) e t) →\n    ∃ t < T, diagonalSum H E (f t) ≤ 7*r ∧ diagonalSum H E (f t) + 2*H*ε ≤ 9*r",
+  "correspondence": "The stated outcome is conditional. The existence of a consistent tolerance, a probabilistic run and the policy comparison are additional steps."
+}

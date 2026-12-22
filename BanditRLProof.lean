@@ -1135,3 +1135,10 @@ import BanditRLProof.RL.CommonRound
 import BanditRLProof.RL.SimultaneousWidths
 import BanditRLProof.RL.WeightedResidual
 import BanditRLProof.RL.ComparatorError
+import BanditRLProof.RL.RankScale
+import BanditRLProof.RL.RankRounds
+import BanditRLProof.RL.TunedLogarithm
+import BanditRLProof.RL.WidthExponent
+import BanditRLProof.RL.EnergyProduct
+import BanditRLProof.RL.SelectionPenalty
+import BanditRLProof.RL.ComparatorRate
