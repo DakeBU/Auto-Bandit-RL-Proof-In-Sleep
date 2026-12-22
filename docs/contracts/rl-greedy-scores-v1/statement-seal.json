@@ -1,0 +1,43 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 8.1, consistency and the forward implication of realizability, printed p. 96 / PDF p. 108",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=108"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A finite horizon with a nonempty action space. Each score before the horizon is measurable. A fixed measurable selector attains its maximum at each state. The terminal predicted value is zero.",
+    "Nonempty actions and a consistent selector.",
+    "Measurable scores and a consistent selector on nonempty actions.",
+    "Positive horizon, nonempty actions, consistency and exact scores."
+  ],
+  "representation": [
+    "This proves the forward implication for a supplied measurable greedy selector. It applies to one hypothesis at a time.",
+    "Use a fixed supplied measurable selector and a score function of date and pair. There is no condition on the terminal score. Represent true values through the existing countdown model with calendar data in reverse order."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.predicted_greedy": {
+      "header": "theorem predicted_greedy {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Nonempty A] {H : ℕ} {q : ℕ → S × A → ℝ} {π : ℕ → S → A}\n    (hc : consistent H q π) (h : ℕ) (hh : h < H) (s : S) :\n    predicted H q h s = q h (s,π h s)",
+      "sha256": "f5027cc795a415e8cef218f0b81e4e207f491b3f9a3f9cf28a54065c27be94e9"
+    },
+    "BanditRLProof.RL.BellmanRank.predicted_measurable": {
+      "header": "theorem predicted_measurable {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Nonempty A] {H : ℕ} {q : ℕ → S × A → ℝ} {π : ℕ → S → A}\n    (hc : consistent H q π) (h : ℕ) : Measurable (predicted H q h)",
+      "sha256": "5c957bc81482b3d9a05ebd77d4490c7822362078346e73af5b344c17d6c45d01"
+    },
+    "BanditRLProof.RL.BellmanRank.realized_greedy": {
+      "header": "theorem realized_greedy :\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A]\n    (M : Model S A) (H : ℕ), 0 < H →\n    ∀ (q : ℕ → S × A → ℝ) (π : ℕ → S → A) (hc : consistent H q π),\n    realizes M H q →\n    (∀ h ≤ H, predicted H q h = envelope (atStage M H h)) ∧\n    achieves M H π hc.1",
+      "sha256": "ebf2abf19b151ea8225bb6f16dfef964b1f1276c0eb5cd05579ce436dfbda876"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/GreedyScores.lean": "e0aaf153acfd407d6c6f5683f391bd0fa0fafc1d09f1ce1e827e1b0c11d12f8b"
+  },
+  "blind_packet_sha256": "445e69496b8600e9a1eca64e29a13bfe391463f5d7a07700c4088225dd8fe615",
+  "packet_digests": [
+    "445e69496b8600e9a1eca64e29a13bfe391463f5d7a07700c4088225dd8fe615"
+  ],
+  "reviewed_statement": "def consistent {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    (H : ℕ) (q : ℕ → S × A → ℝ) (π : ℕ → S → A) : Prop :=\n  (∀ h, Measurable (π h)) ∧\n  ∀ h < H, Measurable (q h) ∧ ∀ s a, q h (s,a) ≤ q h (s,π h s)\n\ndef predicted {S A : Type*} (H : ℕ) (q : ℕ → S × A → ℝ) (h : ℕ) : S → ℝ :=\n  if h < H then envelope (q h) else fun _ => 0\n\ndef realizes {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    (M : Model S A) (H : ℕ) (q : ℕ → S × A → ℝ) : Prop :=\n  ∀ h < H, q h = atStage M H h\n\ndef greedyTarget : Prop :=\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A]\n    (M : Model S A) (H : ℕ), 0 < H →\n    ∀ (q : ℕ → S × A → ℝ) (π : ℕ → S → A) (hc : consistent H q π),\n    realizes M H q →\n    (∀ h ≤ H, predicted H q h = envelope (atStage M H h)) ∧\n    achieves M H π hc.1",
+  "correspondence": "Forward implication of the realization statement only. No universal existence claim for a measurable selector."
+}

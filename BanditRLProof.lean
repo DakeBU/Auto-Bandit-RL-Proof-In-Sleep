@@ -1076,3 +1076,8 @@ import BanditRLProof.RL.ConditionalBernstein
 import BanditRLProof.RL.VarianceAdjustment
 import BanditRLProof.RL.CompensatedSum
 import BanditRLProof.RL.FreedmanBound
+import BanditRLProof.RL.RollInLaw
+import BanditRLProof.RL.GreedyScores
+import BanditRLProof.RL.GreedyMismatch
+import BanditRLProof.RL.AverageResidual
+import BanditRLProof.RL.RealizedResidual

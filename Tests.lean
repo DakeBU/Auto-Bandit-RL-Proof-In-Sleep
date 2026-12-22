@@ -463,3 +463,8 @@ import Tests.ConditionalBernstein
 import Tests.VarianceAdjustment
 import Tests.CompensatedSum
 import Tests.FreedmanBound
+import Tests.RollInLaw
+import Tests.GreedyScores
+import Tests.GreedyMismatch
+import Tests.AverageResidual
+import Tests.RealizedResidual

@@ -67359,6 +67359,841 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=202"
         }
       ]
+    },
+    {
+      "slug": "rl-roll-in-law",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section 8.1, state and action distributions",
+        "pages": "printed p. 95 / PDF p. 107",
+        "pdf_page": 107,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=107"
+      },
+      "notation": [
+        {
+          "term": "d_h",
+          "meaning": "Law of the state at stage h."
+        },
+        {
+          "term": "\\xi_h",
+          "meaning": "Joint law of state and chosen action."
+        },
+        {
+          "term": "\\pi_h",
+          "meaning": "Fixed measurable selector at this date."
+        },
+        {
+          "term": "P_h",
+          "meaning": "Transition from a state and action to a successor."
+        }
+      ],
+      "algorithm": {
+        "title": "One step of the distribution recursion",
+        "kind": "State and action distributions",
+        "steps": [
+          {
+            "title": "Start at time zero",
+            "detail": "Use the prescribed initial distribution.",
+            "math": "d_0=\\mu",
+            "fallback": "A point mass gives the fixed start in the text."
+          },
+          {
+            "title": "Attach an action",
+            "detail": "Map the state to its pair.",
+            "math": "\\xi_h=(s\\mapsto(s,\\pi_h(s)))_\\# d_h",
+            "fallback": "The subscript denotes a pushforward."
+          },
+          {
+            "title": "Advance one date",
+            "detail": "Integrate the transition kernel against the pair law.",
+            "math": "d_{h+1}(B)=\\int P_h(B\\mid x)\\,\\xi_h(dx)",
+            "fallback": "The next state can be random even under a deterministic policy."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.pair_marginal",
+        "BanditRLProof.RL.BellmanRank.occupancy_laws"
+      ],
+      "source_theorems": [
+        {
+          "label": "State marginal of a graph law",
+          "pages": "printed 95 / PDF 107",
+          "pdf_page": 107,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=107",
+          "math": "\\mathrm{fst}_\\#\\xi_h=d_h",
+          "fallback": "The first marginal of the pair law returns the state law.",
+          "plain": "The first marginal of the pair law returns the state law.",
+          "relationship": "Compose the projection with the graph map.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A measurable state space and action space, time-dependent Markov kernels and a deterministic measurable policy. The initial distribution is a probability measure.",
+            "assumptions": "A deterministic policy with a measurable selector at stage h.",
+            "parameters": "Any initial measure and natural stage.",
+            "guarantee": "The first marginal of the pair law returns the state law.",
+            "evaluation": "Track the state law and its state-action extension at the same chronological stage."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Only the selector at the given date needs to be measurable."
+          }
+        },
+        {
+          "label": "Probability laws at every date",
+          "pages": "printed 95 / PDF 107",
+          "pdf_page": 107,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=107",
+          "math": "d_h(S)=\\xi_h(S\\times A)=1",
+          "fallback": "Both distributions are probability measures and their state marginals agree.",
+          "plain": "Both distributions are probability measures and their state marginals agree.",
+          "relationship": "Use induction, pushforward and composition with a Markov kernel.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A measurable state space and action space, time-dependent Markov kernels and a deterministic measurable policy. The initial distribution is a probability measure.",
+            "assumptions": "Probability initialization and a deterministic measurable policy.",
+            "parameters": "All natural stages.",
+            "guarantee": "Both distributions are probability measures and their state marginals agree.",
+            "evaluation": "Track the state law and its state-action extension at the same chronological stage."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "A fixed start is obtained with a point mass."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A fixed start with two successors",
+        "intro": "Start at a single state and choose the action specified by the policy.",
+        "steps": [
+          {
+            "title": "Start from a point",
+            "detail": "All the mass is at one state.",
+            "math": "d_0=\\delta_{s_0}",
+            "fallback": "This is the setting of the main text."
+          },
+          {
+            "title": "Record the chosen action",
+            "detail": "Every trajectory has the same initial pair.",
+            "math": "\\xi_0=\\delta_{(s_0,\\pi_0(s_0))}",
+            "fallback": "The first projection still gives the start."
+          },
+          {
+            "title": "Draw a successor",
+            "detail": "Suppose the transition has two equally likely successors.",
+            "math": "d_1=(\\delta_u+\\delta_v)/2",
+            "fallback": "The successor law has mass one."
+          }
+        ],
+        "takeaway": "Once the roll-in policy is fixed, the state law is ready to use with several choices of the current action.",
+        "boundary": "The proof uses a recursive distribution and its projections. It does not construct a separate law on full trajectories."
+      },
+      "proof_bridge": {
+        "title": "Pushforward, projection and composition",
+        "summary": "Measurability makes the distribution of the graph of the policy well-defined. Its first projection is especially simple.",
+        "steps": [
+          {
+            "title": "Compose the two maps",
+            "detail": "The state is unchanged.",
+            "math": "\\mathrm{fst}(s,\\pi_h(s))=s",
+            "fallback": "The first marginal is the original distribution."
+          },
+          {
+            "title": "Preserve total mass",
+            "detail": "A measurable pushforward preserves probability.",
+            "math": "d_h(S)=1\\implies\\xi_h(S\\times A)=1",
+            "fallback": "This does not use any reward function."
+          },
+          {
+            "title": "Apply the transition",
+            "detail": "The kernel has mass one at every pair.",
+            "math": "d_{h+1}(S)=\\int 1\\,d\\xi_h=1",
+            "fallback": "Induction closes the argument."
+          }
+        ],
+        "boundary": "These results apply on arbitrary measurable spaces. The first projection identity alone also holds without normalizing the initial measure."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Greedy roll-in in equation (8.1)",
+          "pages": "printed p. 96 / PDF p. 108",
+          "pdf_page": 108,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=108"
+        }
+      ]
+    },
+    {
+      "slug": "rl-greedy-scores",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section 8.1, consistency and the forward implication of realizability",
+        "pages": "printed p. 96 / PDF p. 108",
+        "pdf_page": 108,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=108"
+      },
+      "notation": [
+        {
+          "term": "q_h",
+          "meaning": "Action scores for one hypothesis."
+        },
+        {
+          "term": "\\pi_h",
+          "meaning": "One chosen maximizing action at each state."
+        },
+        {
+          "term": "\\widehat V_h",
+          "meaning": "Predicted state value with zero terminal value."
+        },
+        {
+          "term": "Q_h^\\star",
+          "meaning": "Optimal action values at date h."
+        }
+      ],
+      "algorithm": {
+        "title": "Connect a prediction to a return",
+        "kind": "Greedy scores and realization",
+        "steps": [
+          {
+            "title": "Pick an action",
+            "detail": "A fixed selector resolves ties.",
+            "math": "q_h(s,a)\\le q_h(s,\\pi_h(s))",
+            "fallback": "This inequality holds for every action."
+          },
+          {
+            "title": "Compute the prediction",
+            "detail": "Evaluate at the selected action.",
+            "math": "\\widehat V_h(s)=q_h(s,\\pi_h(s))",
+            "fallback": "This equality concerns a preterminal date."
+          },
+          {
+            "title": "Require realization",
+            "detail": "Match every action score at every preterminal date.",
+            "math": "q_h=Q_h^\\star\\quad(h<H)",
+            "fallback": "The same selector now maximizes the true scores."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.predicted_greedy",
+        "BanditRLProof.RL.BellmanRank.predicted_measurable",
+        "BanditRLProof.RL.BellmanRank.realized_greedy"
+      ],
+      "source_theorems": [
+        {
+          "label": "The chosen action attains the prediction",
+          "pages": "printed 96 / PDF 108",
+          "pdf_page": 108,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=108",
+          "math": "\\widehat V_h(s)=q_h(s,\\pi_h(s))",
+          "fallback": "Before the horizon the predicted value equals the chosen action score.",
+          "plain": "Before the horizon the predicted value equals the chosen action score.",
+          "relationship": "Use the chosen score both as an upper bound and as an attained value.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A finite horizon with a nonempty action space. Each score before the horizon is measurable. A fixed measurable selector attains its maximum at each state. The terminal predicted value is zero.",
+            "assumptions": "Nonempty actions and a consistent selector.",
+            "parameters": "Any state before the horizon.",
+            "guarantee": "Before the horizon the predicted value equals the chosen action score.",
+            "evaluation": "Compare the greedy policy to arbitrary randomized rules that may depend on the full history."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Ties are allowed."
+          }
+        },
+        {
+          "label": "Measurability through selection",
+          "pages": "printed 96 / PDF 108",
+          "pdf_page": 108,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=108",
+          "math": "\\widehat V_h\\text{ is measurable}",
+          "fallback": "Every predicted value function is measurable.",
+          "plain": "Every predicted value function is measurable.",
+          "relationship": "Compose the measurable score and the chosen state-action pair. Use zero at later dates.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite horizon with a nonempty action space. Each score before the horizon is measurable. A fixed measurable selector attains its maximum at each state. The terminal predicted value is zero.",
+            "assumptions": "Measurable scores and a consistent selector on nonempty actions.",
+            "parameters": "All dates.",
+            "guarantee": "Every predicted value function is measurable.",
+            "evaluation": "Compare the greedy policy to arbitrary randomized rules that may depend on the full history."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The selector is part of the input."
+          }
+        },
+        {
+          "label": "Exact scores imply optimality",
+          "pages": "printed 96 / PDF 108",
+          "pdf_page": 108,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=108",
+          "math": "q=Q^\\star\\implies V^\\pi=V^\\star",
+          "fallback": "Exact preterminal scores imply the optimal predictions and attainment of both optimal returns at all dates and histories.",
+          "plain": "Exact preterminal scores imply the optimal predictions and attainment of both optimal returns at all dates and histories.",
+          "relationship": "Identify the envelopes using realization and invoke dated optimality.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A finite horizon with a nonempty action space. Each score before the horizon is measurable. A fixed measurable selector attains its maximum at each state. The terminal predicted value is zero.",
+            "assumptions": "Positive horizon, nonempty actions, consistency and exact scores.",
+            "parameters": "Every stage up to the horizon and every fixed prefix.",
+            "guarantee": "Exact preterminal scores imply the optimal predictions and attainment of both optimal returns at all dates and histories.",
+            "evaluation": "Compare the greedy policy to arbitrary randomized rules that may depend on the full history."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This is the forward implication in the text."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two tied actions on the final date",
+        "intro": "Suppose two actions have the same true final reward and both scores are exact.",
+        "steps": [
+          {
+            "title": "Read the terminal convention",
+            "detail": "There is no return beyond the horizon.",
+            "math": "\\widehat V_H=0",
+            "fallback": "No terminal action score needs to be specified."
+          },
+          {
+            "title": "Compare two scores",
+            "detail": "Both actions maximize the actual reward.",
+            "math": "q_{H-1}(s,a)=q_{H-1}(s,b)=1/2",
+            "fallback": "Either selector gives the same value."
+          },
+          {
+            "title": "Take the action",
+            "detail": "The predicted maximum is the actual reward.",
+            "math": "\\widehat V_{H-1}(s)=1/2",
+            "fallback": "Changing the tie choice leaves the prediction unchanged."
+          }
+        ],
+        "takeaway": "Realization transfers the maximizing property to the true scores, including at ties.",
+        "boundary": "The optimality conclusion uses a positive horizon. The prediction rule and the measurability argument allow a zero horizon."
+      },
+      "proof_bridge": {
+        "title": "Reuse the dated Bellman recursion",
+        "summary": "The finite-horizon control library indexes a subproblem by the number of remaining stages. Convert the calendar date before using its optimality theorem.",
+        "steps": [
+          {
+            "title": "Represent the maximum",
+            "detail": "The chosen action attains the supremum.",
+            "math": "\\sup_a q_h(s,a)=q_h(s,\\pi_h(s))",
+            "fallback": "The right side is measurable by composition."
+          },
+          {
+            "title": "Match dates",
+            "detail": "Use the remaining horizon and the reversed data.",
+            "math": "n=H-h",
+            "fallback": "The transition at the next recursive call has source index h."
+          },
+          {
+            "title": "Apply exact greedy optimality",
+            "detail": "All optimal envelopes are measurable, including the terminal one.",
+            "math": "V^\\pi_h=V^\\star_h,\\quad Q^\\pi_h=Q^\\star_h",
+            "fallback": "The equality holds for every fixed history."
+          }
+        ],
+        "boundary": "This proves the forward implication for a supplied measurable greedy selector. It applies to one hypothesis at a time."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Finite-horizon dynamic programming in equation (1.8)",
+          "pages": "printed p. 15 / PDF p. 27",
+          "pdf_page": 27,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=27"
+        }
+      ]
+    },
+    {
+      "slug": "rl-greedy-mismatch",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section 8.1, the converse in the realizability parenthesis",
+        "pages": "printed p. 96 / PDF p. 108",
+        "pdf_page": 108,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=108"
+      },
+      "notation": [
+        {
+          "term": "s",
+          "meaning": "The only state."
+        },
+        {
+          "term": "a",
+          "meaning": "The only available action."
+        },
+        {
+          "term": "q_0",
+          "meaning": "The candidate score."
+        },
+        {
+          "term": "Q_0^\\star",
+          "meaning": "The true optimal action value."
+        }
+      ],
+      "algorithm": {
+        "title": "Force the decision and vary the score",
+        "kind": "An optimal policy with inaccurate scores",
+        "steps": [
+          {
+            "title": "Fix the reward",
+            "detail": "Use one date and one action.",
+            "math": "H=1,\\quad r_0(s,a)=0",
+            "fallback": "The terminal value vanishes."
+          },
+          {
+            "title": "Give the action a positive score",
+            "detail": "The only action is a maximizer.",
+            "math": "q_0(s,a)=1",
+            "fallback": "The score is measurable and within the unit interval."
+          },
+          {
+            "title": "Check the policy",
+            "detail": "Every possible policy chooses this same action.",
+            "math": "V_0^\\pi(s)=V_0^\\star(s)=0",
+            "fallback": "This establishes optimality regardless of the score."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.greedy_mismatch"
+      ],
+      "source_theorems": [
+        {
+          "label": "Optimality does not force exact scores",
+          "pages": "printed 96 / PDF 108",
+          "pdf_page": 108,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=108",
+          "math": "\\begin{gathered}V^\\pi_0=V^\\star_0=0\\\\q_0=1\\ne0=Q^\\star_0\\end{gathered}",
+          "fallback": "There is a consistent greedy policy which attains both optimal returns while its score fails realization.",
+          "plain": "There is a consistent greedy policy which attains both optimal returns while its score fails realization.",
+          "relationship": "Use a deterministic transition on a singleton and a zero reward.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "One stage, one state and one available action. The reward is zero. The candidate assigns the action a score of one.",
+            "assumptions": "One state, one action, horizon one.",
+            "parameters": "Existence of a model and an inaccurate score.",
+            "guarantee": "There is a consistent greedy policy which attains both optimal returns while its score fails realization.",
+            "evaluation": "Check both policy optimality and the disagreement between the proposed and the true score."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The same optimality predicate is used for both directions."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A class with just one hypothesis",
+        "intro": "Use this one inaccurate candidate as the entire hypothesis class.",
+        "steps": [
+          {
+            "title": "Form a singleton class",
+            "detail": "There is only one candidate.",
+            "math": "\\mathcal H=\\{g\\}",
+            "fallback": "Every proposed policy is optimal in this model."
+          },
+          {
+            "title": "Evaluate its score",
+            "detail": "The discrepancy is exactly one.",
+            "math": "q_{0,g}(s,a)-Q_0^\\star(s,a)=1",
+            "fallback": "The only candidate fails to realize the true value."
+          },
+          {
+            "title": "Check existence",
+            "detail": "No other hypothesis can correct the error.",
+            "math": "\\nexists f\\in\\mathcal H:\\ q_{0,f}=Q^\\star_0",
+            "fallback": "The existential converse fails as well."
+          }
+        ],
+        "takeaway": "Maximizing a score can select the correct action while giving the wrong value to that action.",
+        "boundary": "The singleton class is an additional test. The production theorem directly exhibits one model, one score and one selector."
+      },
+      "proof_bridge": {
+        "title": "Verify the two properties independently",
+        "summary": "The horizon-one Bellman equation identifies the true score. A separate comparison establishes optimality of the unique policy.",
+        "steps": [
+          {
+            "title": "Verify consistency",
+            "detail": "There is only one entry to maximize.",
+            "math": "\\max_{a\\in\\{a_0\\}}q_0(s,a)=1",
+            "fallback": "The selector is constant."
+          },
+          {
+            "title": "Apply the policy criterion",
+            "detail": "The true scores also have a unique available action.",
+            "math": "Q_0^\\pi(s,a)=Q_0^\\star(s,a)",
+            "fallback": "The dated optimality test includes the initial state and the terminal stage."
+          },
+          {
+            "title": "Compare against the reward",
+            "detail": "Use the last-date Bellman equation.",
+            "math": "Q_0^\\star(s,a)=0\\ne1=q_0(s,a)",
+            "fallback": "The candidate fails the realization condition."
+          }
+        ],
+        "boundary": "This is a counterexample to the reverse implication suggested by the parenthesis on p. 96. The rank arguments retain exact realization as a separate hypothesis."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Hypothesis consistency on the same page",
+          "pages": "printed p. 96 / PDF p. 108",
+          "pdf_page": 108,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=108"
+        }
+      ]
+    },
+    {
+      "slug": "rl-average-residual",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Equations (8.1) and (8.2), average Bellman errors",
+        "pages": "printed p. 96 / PDF p. 108",
+        "pdf_page": 108,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=108"
+      },
+      "notation": [
+        {
+          "term": "f",
+          "meaning": "Hypothesis that supplies the roll-in policy."
+        },
+        {
+          "term": "g",
+          "meaning": "Hypothesis whose residual is measured."
+        },
+        {
+          "term": "B_g",
+          "meaning": "Residual averaged over the next state at this stage."
+        },
+        {
+          "term": "d_f",
+          "meaning": "State law induced by the roll-in."
+        }
+      ],
+      "algorithm": {
+        "title": "Use the same state law twice",
+        "kind": "Two ways to average a residual",
+        "steps": [
+          {
+            "title": "Fix a pair and draw a successor",
+            "detail": "The evaluation uses g throughout.",
+            "math": "\\ell_g=q_{h,g}(s,a)-r_h(s,a)-V_{h+1,g}(y)",
+            "fallback": "Write B for the conditional average over y."
+          },
+          {
+            "title": "Evaluate the V error",
+            "detail": "Choose the current action using g.",
+            "math": "\\mathcal E^V_h=\\int B_g(s,\\pi_{h,g}(s))\\,d_f(ds)",
+            "fallback": "The chosen score is exactly the predicted value."
+          },
+          {
+            "title": "Evaluate the Q error",
+            "detail": "Keep the action from f.",
+            "math": "\\mathcal E^Q_h=\\int B_g(s,\\pi_{h,f}(s))\\,d_f(ds)",
+            "fallback": "The general score at that action may be below the maximum."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.mean_measurable",
+        "BanditRLProof.RL.BellmanRank.error_actions"
+      ],
+      "source_theorems": [
+        {
+          "label": "Measurable residual mean",
+          "pages": "printed 96 / PDF 108",
+          "pdf_page": 108,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=108",
+          "math": "x\\mapsto\\int\\ell_g(x,y)P_h(dy\\mid x)",
+          "fallback": "The inner average is a measurable function of the current pair.",
+          "plain": "The inner average is a measurable function of the current pair.",
+          "relationship": "Compose the current scores, reward and next prediction with the projections, then integrate the measurable residual.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The policy of f determines the state law. A second policy is a fixed measurable maximizer of the measurable scores of g. Use the reward and transition at the same date and the predicted value at the next date.",
+            "assumptions": "Consistent measurable scores and a nonempty action space.",
+            "parameters": "Any preterminal date.",
+            "guarantee": "The inner average is a measurable function of the current pair.",
+            "evaluation": "Compare the V and Q integrals at the same stage, including the case where the policies agree."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The kernel may vary with both state and action."
+          }
+        },
+        {
+          "label": "Action identities and diagonal equality",
+          "pages": "printed 97 / PDF 109",
+          "pdf_page": 109,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=109",
+          "math": "\\mathcal E_h^V(g,g)=\\mathcal E_h^Q(g,g)",
+          "fallback": "The V formula uses the maximum at the evaluated action. The Q integral uses the roll-in action. These formulas agree on the diagonal.",
+          "plain": "The V formula uses the maximum at the evaluated action. The Q integral uses the roll-in action. These formulas agree on the diagonal.",
+          "relationship": "Use greedy consistency and change variables under the pair law.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The policy of f determines the state law. A second policy is a fixed measurable maximizer of the measurable scores of g. Use the reward and transition at the same date and the predicted value at the next date.",
+            "assumptions": "A measurable roll-in policy, a consistent evaluated selector and nonempty actions.",
+            "parameters": "Any initial measure at a date before the horizon.",
+            "guarantee": "The V formula uses the maximum at the evaluated action. The Q integral uses the roll-in action. These formulas agree on the diagonal.",
+            "evaluation": "Compare the V and Q integrals at the same stage, including the case where the policies agree."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No off-diagonal identity is claimed."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two actions and one state",
+        "intro": "There is one stage and both rewards are zero. The roll-in selects action a. The evaluated policy selects b.",
+        "steps": [
+          {
+            "title": "Set the candidate scores",
+            "detail": "Terminal values vanish.",
+            "math": "q_g(s,a)=0,\\quad q_g(s,b)=1",
+            "fallback": "The evaluated policy maximizes its score at b."
+          },
+          {
+            "title": "Switch the action",
+            "detail": "Using b gives a positive residual.",
+            "math": "\\mathcal E^V_0(f,g)=1",
+            "fallback": "Every sample starts at the single state."
+          },
+          {
+            "title": "Keep the roll-in action",
+            "detail": "The score of a equals its reward.",
+            "math": "\\mathcal E^Q_0(f,g)=0",
+            "fallback": "The two averages disagree off the diagonal."
+          }
+        ],
+        "takeaway": "The same dataset can serve different evaluation goals only if its current action distribution is taken into account.",
+        "boundary": "The test uses the same state, reward and successor in both cases. Only the current action changes."
+      },
+      "proof_bridge": {
+        "title": "Substitution for V and pushforward for Q",
+        "summary": "Each fixed-date residual is jointly measurable. Integration against the transition kernel leaves a measurable function of the current pair.",
+        "steps": [
+          {
+            "title": "Integrate the next observation",
+            "detail": "Keep the current pair fixed.",
+            "math": "B_g(x)=\\int\\ell_g(x,y)P_h(dy\\mid x)",
+            "fallback": "Both definitions share this function."
+          },
+          {
+            "title": "Remove the pair variable",
+            "detail": "Use the graph law of the roll-in action.",
+            "math": "\\int B_g\\,d\\xi_f=\\int B_g(s,\\pi_{h,f}(s))\\,d_f(ds)",
+            "fallback": "The V integral already has a state variable."
+          },
+          {
+            "title": "Evaluate on the diagonal",
+            "detail": "Use the same selector in both formulas.",
+            "math": "\\mathcal E^V_h(g,g)=\\mathcal E^Q_h(g,g)",
+            "fallback": "No assumption of realization is required."
+          }
+        ],
+        "boundary": "The identities use totalized real integrals for arbitrary initial measures. The probability interpretation uses probability initialization, measurable roll-in and well-defined expectations."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Equation (8.2) for the full pair distribution",
+          "pages": "printed p. 97 / PDF p. 109",
+          "pdf_page": 109,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=109"
+        }
+      ]
+    },
+    {
+      "slug": "rl-realized-residual",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section 8.2.2, vanishing errors under realization",
+        "pages": "printed p. 97 / PDF p. 109",
+        "pdf_page": 109,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=109"
+      },
+      "notation": [
+        {
+          "term": "f^\\star",
+          "meaning": "A hypothesis with exact action values."
+        },
+        {
+          "term": "x",
+          "meaning": "A state and action at the current date."
+        },
+        {
+          "term": "y",
+          "meaning": "A successor state."
+        },
+        {
+          "term": "B",
+          "meaning": "Mean residual at the current pair."
+        }
+      ],
+      "algorithm": {
+        "title": "Use exact scores before averaging",
+        "kind": "A perfect column",
+        "steps": [
+          {
+            "title": "Evaluate the continuation",
+            "detail": "The predicted value agrees with the optimal return.",
+            "math": "V_{h+1,f^\\star}=V_{h+1}^\\star",
+            "fallback": "It is integrable against the transition from any pair."
+          },
+          {
+            "title": "Average at the pair",
+            "detail": "Write the Bellman equation as a zero difference.",
+            "math": "B(x)=Q_h^\\star(x)-r_h(x)-P_h V^\\star_{h+1}(x)=0",
+            "fallback": "The equation holds for every pair."
+          },
+          {
+            "title": "Integrate over the roll-in",
+            "detail": "The integrand vanishes under either action convention.",
+            "math": "\\mathcal E_h^V(f,f^\\star)=\\mathcal E_h^Q(f,f^\\star)=0",
+            "fallback": "The first argument is unrestricted."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.exact_value_integrable",
+        "BanditRLProof.RL.BellmanRank.realized_errors"
+      ],
+      "source_theorems": [
+        {
+          "label": "The exact prediction is integrable",
+          "pages": "printed 97 / PDF 109",
+          "pdf_page": 109,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=109",
+          "math": "V_{h,f^\\star}\\in L^1(\\nu)",
+          "fallback": "Each prediction of the exact candidate is integrable against any probability law on states.",
+          "plain": "Each prediction of the exact candidate is integrable against any probability law on states.",
+          "relationship": "Represent it by the return of the greedy rule at a fixed history.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A consistent measurable selector on nonempty actions with scores equal to the optimal scores before the horizon. Evaluate at a preterminal date using the actual transition kernel.",
+            "assumptions": "Positive horizon, consistent selector, nonempty actions and realization.",
+            "parameters": "Any stage up to the horizon and any probability law on states.",
+            "guarantee": "Each prediction of the exact candidate is integrable against any probability law on states.",
+            "evaluation": "Verify integrability for each transition and compute the two averages for all roll-in policies."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The terminal case is included."
+          }
+        },
+        {
+          "label": "The exact column vanishes in both averages",
+          "pages": "printed 97 / PDF 109",
+          "pdf_page": 109,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=109",
+          "math": "\\begin{gathered}B_{h,f^\\star}(x)=0\\\\\\mathcal E^V_h(f,f^\\star)=\\mathcal E^Q_h(f,f^\\star)=0\\end{gathered}",
+          "fallback": "The residual is integrable with zero mean for each transition. Both averages vanish for every roll-in.",
+          "plain": "The residual is integrable with zero mean for each transition. Both averages vanish for every roll-in.",
+          "relationship": "Substitute the Bellman equation inside each conditional integral and integrate zero.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A consistent measurable selector on nonempty actions with scores equal to the optimal scores before the horizon. Evaluate at a preterminal date using the actual transition kernel.",
+            "assumptions": "Consistent selector and realized scores on nonempty actions.",
+            "parameters": "Every pair and roll-in at each preterminal stage.",
+            "guarantee": "The residual is integrable with zero mean for each transition. Both averages vanish for every roll-in.",
+            "evaluation": "Verify integrability for each transition and compute the two averages for all roll-in policies."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The sampled residual need not vanish."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Random successors can still produce a zero mean",
+        "intro": "Consider a pair with zero reward. Its two successors have optimal continuation values zero and one with equal probabilities.",
+        "steps": [
+          {
+            "title": "Compute the exact score",
+            "detail": "Average the two next values.",
+            "math": "Q_h^\\star(x)=1/2",
+            "fallback": "No current reward is added."
+          },
+          {
+            "title": "Evaluate a single observation",
+            "detail": "The residual depends on the successor.",
+            "math": "\\ell(x,y)\\in\\{-1/2,1/2\\}",
+            "fallback": "Both outcomes have nonzero residual."
+          },
+          {
+            "title": "Take the mean",
+            "detail": "The two signs cancel.",
+            "math": "B(x)=\\tfrac12(-1/2+1/2)=0",
+            "fallback": "This is the quantity integrated over current pairs."
+          }
+        ],
+        "takeaway": "Realization forces the mean residual to vanish at each pair. Individual observations can fluctuate.",
+        "boundary": "The argument needs the correct action scores. A policy that merely acts optimally can still assign incorrect scores."
+      },
+      "proof_bridge": {
+        "title": "Make the subtraction inside the integral legal",
+        "summary": "Exact greedy optimality provides a measurable policy whose finite-horizon return equals the predicted value. Bounded rewards ensure this return is integrable.",
+        "steps": [
+          {
+            "title": "Reuse a bounded policy return",
+            "detail": "Fix any history and probability law for the next state.",
+            "math": "V_{h+1,f^\\star}\\in L^1(P_h(\\cdot\\mid x))",
+            "fallback": "The equality holds even after an unreachable prefix."
+          },
+          {
+            "title": "Split the integral",
+            "detail": "The current score and reward are constant in the next state.",
+            "math": "\\begin{gathered}\\int(c-V(y))P_h(dy\\mid x)\\\\=c-\\int V(y)P_h(dy\\mid x)\\end{gathered}",
+            "fallback": "Use the exact Bellman identity to get zero."
+          },
+          {
+            "title": "Close both outer integrals",
+            "detail": "Every pair has an inner mean of zero.",
+            "math": "\\int 0\\,d\\nu=0",
+            "fallback": "No assumption on the outer support is needed."
+          }
+        ],
+        "boundary": "Pointwise cancellation makes the outer identities valid for arbitrary measures. For roll-in probabilities use a measurable policy and an initial probability law."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Consistency and realization in Section 8.1",
+          "pages": "printed p. 96 / PDF p. 108",
+          "pdf_page": 108,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=108"
+        }
+      ]
     }
   ]
 }

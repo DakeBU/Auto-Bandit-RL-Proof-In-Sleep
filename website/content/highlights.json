@@ -33073,6 +33073,206 @@
         "BanditRLProof.RL.ScalarConcentration.compensated_moment",
         "BanditRLProof.RL.ScalarConcentration.joint_exponential"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.pair_marginal",
+      "title": "State marginal of a graph law",
+      "chapter": "rl-roll-in-law",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The first marginal of the pair law returns the state law.",
+      "math": "\\mathrm{fst}_\\#\\xi_h=d_h",
+      "intuition": "Compose the projection with the graph map.",
+      "why": "A deterministic policy adds an action to each state. The environment then draws a successor according to the transition at that pair. Repeating these two steps gives the state law at each date.",
+      "position": "State marginal of a graph law",
+      "proof_idea": "Compose the projection with the graph map.",
+      "lean_notes": "Only the selector at the given date needs to be measurable.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.stateLaw",
+        "BanditRLProof.RL.BellmanRank.pairLaw"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.occupancy_laws",
+      "title": "Probability laws at every date",
+      "chapter": "rl-roll-in-law",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Both distributions are probability measures and their state marginals agree.",
+      "math": "d_h(S)=\\xi_h(S\\times A)=1",
+      "intuition": "Use induction, pushforward and composition with a Markov kernel.",
+      "why": "A deterministic policy adds an action to each state. The environment then draws a successor according to the transition at that pair. Repeating these two steps gives the state law at each date.",
+      "position": "Probability laws at every date",
+      "proof_idea": "Use induction, pushforward and composition with a Markov kernel.",
+      "lean_notes": "A fixed start is obtained with a point mass.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.stateLaw",
+        "BanditRLProof.RL.BellmanRank.pairLaw",
+        "BanditRLProof.RL.BellmanRank.pair_marginal"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.predicted_greedy",
+      "title": "The chosen action attains the prediction",
+      "chapter": "rl-greedy-scores",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "Before the horizon the predicted value equals the chosen action score.",
+      "math": "\\widehat V_h(s)=q_h(s,\\pi_h(s))",
+      "intuition": "Use the chosen score both as an upper bound and as an attained value.",
+      "why": "A supplied measurable action that maximizes each score also gives a measurable predicted value. When the scores agree with the true optimal action values, this greedy policy is optimal.",
+      "position": "The chosen action attains the prediction",
+      "proof_idea": "Use the chosen score both as an upper bound and as an attained value.",
+      "lean_notes": "Ties are allowed.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.consistent",
+        "BanditRLProof.RL.BellmanRank.predicted"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.predicted_measurable",
+      "title": "Measurability through selection",
+      "chapter": "rl-greedy-scores",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Every predicted value function is measurable.",
+      "math": "\\widehat V_h\\text{ is measurable}",
+      "intuition": "Compose the measurable score and the chosen state-action pair. Use zero at later dates.",
+      "why": "A supplied measurable action that maximizes each score also gives a measurable predicted value. When the scores agree with the true optimal action values, this greedy policy is optimal.",
+      "position": "Measurability through selection",
+      "proof_idea": "Compose the measurable score and the chosen state-action pair. Use zero at later dates.",
+      "lean_notes": "The selector is part of the input.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.predicted_greedy"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.realized_greedy",
+      "title": "Exact scores imply optimality",
+      "chapter": "rl-greedy-scores",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "Exact preterminal scores imply the optimal predictions and attainment of both optimal returns at all dates and histories.",
+      "math": "q=Q^\\star\\implies V^\\pi=V^\\star",
+      "intuition": "Identify the envelopes using realization and invoke dated optimality.",
+      "why": "A supplied measurable action that maximizes each score also gives a measurable predicted value. When the scores agree with the true optimal action values, this greedy policy is optimal.",
+      "position": "Exact scores imply optimality",
+      "proof_idea": "Identify the envelopes using realization and invoke dated optimality.",
+      "lean_notes": "This is the forward implication in the text.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.realizes",
+        "BanditRLProof.RL.BellmanRank.predicted_measurable",
+        "BanditRLProof.StageControl.greedy_dates"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.greedy_mismatch",
+      "title": "Optimality does not force exact scores",
+      "chapter": "rl-greedy-mismatch",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "There is a consistent greedy policy which attains both optimal returns while its score fails realization.",
+      "math": "\\begin{gathered}V^\\pi_0=V^\\star_0=0\\\\q_0=1\\ne0=Q^\\star_0\\end{gathered}",
+      "intuition": "Use a deterministic transition on a singleton and a zero reward.",
+      "why": "A single possible action already separates policy optimality from exact action values. The policy has no choice, while the predicted reward can still be wrong.",
+      "position": "Optimality does not force exact scores",
+      "proof_idea": "Use a deterministic transition on a singleton and a zero reward.",
+      "lean_notes": "The same optimality predicate is used for both directions.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.consistent",
+        "BanditRLProof.RL.BellmanRank.realizes",
+        "BanditRLProof.StageControl.greedy_dates",
+        "BanditRLProof.StageControl.switch_seed"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.mean_measurable",
+      "title": "Measurable residual mean",
+      "chapter": "rl-average-residual",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The inner average is a measurable function of the current pair.",
+      "math": "x\\mapsto\\int\\ell_g(x,y)P_h(dy\\mid x)",
+      "intuition": "Compose the current scores, reward and next prediction with the projections, then integrate the measurable residual.",
+      "why": "The roll-in policy determines which states appear at time h. The V average then switches to the evaluated policy for the action, while the Q average keeps the roll-in action.",
+      "position": "Measurable residual mean",
+      "proof_idea": "Compose the current scores, reward and next prediction with the projections, then integrate the measurable residual.",
+      "lean_notes": "The kernel may vary with both state and action.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.predicted_measurable",
+        "BanditRLProof.RL.BellmanRank.residual",
+        "BanditRLProof.RL.BellmanRank.stepMean"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.error_actions",
+      "title": "Action identities and diagonal equality",
+      "chapter": "rl-average-residual",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The V formula uses the maximum at the evaluated action. The Q integral uses the roll-in action. These formulas agree on the diagonal.",
+      "math": "\\mathcal E_h^V(g,g)=\\mathcal E_h^Q(g,g)",
+      "intuition": "Use greedy consistency and change variables under the pair law.",
+      "why": "The roll-in policy determines which states appear at time h. The V average then switches to the evaluated policy for the action, while the Q average keeps the roll-in action.",
+      "position": "Action identities and diagonal equality",
+      "proof_idea": "Use greedy consistency and change variables under the pair law.",
+      "lean_notes": "No off-diagonal identity is claimed.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.mean_measurable",
+        "BanditRLProof.RL.BellmanRank.predicted_greedy",
+        "BanditRLProof.RL.BellmanRank.pairLaw",
+        "BanditRLProof.RL.BellmanRank.vError",
+        "BanditRLProof.RL.BellmanRank.qError"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.exact_value_integrable",
+      "title": "The exact prediction is integrable",
+      "chapter": "rl-realized-residual",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Each prediction of the exact candidate is integrable against any probability law on states.",
+      "math": "V_{h,f^\\star}\\in L^1(\\nu)",
+      "intuition": "Represent it by the return of the greedy rule at a fixed history.",
+      "why": "The optimal Bellman equation holds at every state and action. Integrating the true residual over the successor therefore gives zero even at a pair never reached by the optimal policy.",
+      "position": "The exact prediction is integrable",
+      "proof_idea": "Represent it by the return of the greedy rule at a fixed history.",
+      "lean_notes": "The terminal case is included.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.realized_greedy",
+        "BanditRLProof.StageControl.runV_int"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.realized_errors",
+      "title": "The exact column vanishes in both averages",
+      "chapter": "rl-realized-residual",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The residual is integrable with zero mean for each transition. Both averages vanish for every roll-in.",
+      "math": "\\begin{gathered}B_{h,f^\\star}(x)=0\\\\\\mathcal E^V_h(f,f^\\star)=\\mathcal E^Q_h(f,f^\\star)=0\\end{gathered}",
+      "intuition": "Substitute the Bellman equation inside each conditional integral and integrate zero.",
+      "why": "The optimal Bellman equation holds at every state and action. Integrating the true residual over the successor therefore gives zero even at a pair never reached by the optimal policy.",
+      "position": "The exact column vanishes in both averages",
+      "proof_idea": "Substitute the Bellman equation inside each conditional integral and integrate zero.",
+      "lean_notes": "The sampled residual need not vanish.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.exact_value_integrable",
+        "BanditRLProof.RL.BellmanRank.realized_greedy",
+        "BanditRLProof.StageControl.switch_seed",
+        "BanditRLProof.RL.BellmanRank.vError",
+        "BanditRLProof.RL.BellmanRank.qError"
+      ]
     }
   ]
 }
