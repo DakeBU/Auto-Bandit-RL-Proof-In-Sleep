@@ -7503,6 +7503,132 @@
         "Simultaneous control over candidates, adaptive sampling and the final performance guarantee require separate arguments."
       ],
       "status": "compiled"
+    },
+    {
+      "slug": "rl-uniform-approximation",
+      "title": "What must hold for every candidate on the same batch?",
+      "short_title": "A uniform event",
+      "summary": "The event is chosen once for the whole class at a fixed stage and observation law. On that event every candidate has a small absolute difference between its sample average and its population average.",
+      "audience": "Readers studying the order of the probability and the quantifiers over candidates.",
+      "completion_definition": "Give an equivalent supremum statement with upper boundedness explicit.",
+      "learning_goals": [
+        "Choose a single success event.",
+        "Bound all candidate deviations.",
+        "Pass between pointwise bounds and a real supremum."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/UniformApproximation.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The definition tests a proposed rate. A particular function must still be justified for each class."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-finite-approximation",
+      "title": "How the size of a finite class enters a confidence radius",
+      "short_title": "A finite class",
+      "summary": "Every loss is bounded in magnitude by the same number B. The sample mean of each loss has two tails. Allocating a failure budget to each candidate makes the resulting event useful for the entire finite class.",
+      "audience": "Readers studying the dependence on the number of candidates in a two-sided bound.",
+      "completion_definition": "Use Lemma A.18 to establish the finite-class rate with the exact factor of two inside the logarithm.",
+      "learning_goals": [
+        "Check integrability from boundedness.",
+        "Allocate the error probability across candidates.",
+        "Recover the common event of Assumption 8.5."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/FiniteApproximation.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "A separate envelope calculation is needed for each Bellman loss."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-score-approximation",
+      "title": "Why a Q loss fits inside three times the horizon",
+      "short_title": "A bounded Q loss",
+      "summary": "A signed Bellman residual subtracts a bounded reward and a next prediction from the current score. The three magnitudes fit inside a common envelope, which works for any distribution of triples.",
+      "audience": "Readers studying how the score cap yields the Q estimate.",
+      "completion_definition": "Obtain the Q rate with prefactor three times the horizon and no action count.",
+      "learning_goals": [
+        "Bound the next prediction.",
+        "Use the triangle inequality.",
+        "Insert the resulting envelope into the finite rate."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/ScoreApproximation.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "A score bound alone does not imply that one candidate equals the optimal action-value function."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-weighted-approximation",
+      "title": "Where the action count enters the V estimate",
+      "short_title": "The weighted envelope",
+      "summary": "The uniform action has probability one over the action count. On a match its inverse multiplies the residual. This raises the pointwise loss envelope by exactly the factor used in the V confidence radius.",
+      "audience": "Readers studying the difference between controlling a mean and controlling each possible value of a weighted observation.",
+      "completion_definition": "Establish a V rate with prefactor three times the action count times the horizon.",
+      "learning_goals": [
+        "Separate a match from a miss.",
+        "Multiply the score bound on the matching branch.",
+        "Apply the finite-class theorem."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/WeightedApproximation.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "A smaller variance-based estimate would require information beyond the absolute loss envelope."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-allocated-error",
+      "title": "How the number of rounds enters the logarithm",
+      "short_title": "One batch budget",
+      "summary": "A table of T rounds and H stages contains TH positions. Give one position a failure probability of the total tolerance divided by TH. This determines the radius to use for that batch.",
+      "audience": "Readers studying the arithmetic of the per-batch failure budget.",
+      "completion_definition": "Obtain the uniform event for a chosen batch with the exact logarithm in the book.",
+      "learning_goals": [
+        "Count round and stage pairs.",
+        "Divide the total tolerance.",
+        "Substitute in the finite radius."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/AllocatedError.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "A per-batch event leaves the conditional sampling and simultaneous guarantees for all adaptive rounds to be proved."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-finite-bellman-bounds",
+      "title": "The two finite-class radii side by side",
+      "short_title": "Two finite-class estimates",
+      "summary": "The two modes use the same batch size, class size and failure budget. Their different loss bounds determine the two prefactors in the confidence radii.",
+      "audience": "Readers studying the finite-class part of the optimistic elimination analysis.",
+      "completion_definition": "Obtain the two estimates for fixed positive round count and batch size.",
+      "learning_goals": [
+        "Identify the common square root.",
+        "Use the Q envelope.",
+        "Account for the action factor in V."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/FiniteBellmanBounds.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "Substitution into the full policy guarantee of Theorem 8.6 is still required for the PAC conclusion."
+      ],
+      "status": "compiled"
     }
   ]
 }

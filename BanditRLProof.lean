@@ -1101,3 +1101,9 @@ import BanditRLProof.RL.ValueUnbiased
 import BanditRLProof.RL.BatchExpectation
 import BanditRLProof.RL.PolicyBatch
 import BanditRLProof.RL.ErrorEstimates
+import BanditRLProof.RL.UniformApproximation
+import BanditRLProof.RL.FiniteApproximation
+import BanditRLProof.RL.ScoreApproximation
+import BanditRLProof.RL.WeightedApproximation
+import BanditRLProof.RL.AllocatedError
+import BanditRLProof.RL.FiniteBellmanBounds

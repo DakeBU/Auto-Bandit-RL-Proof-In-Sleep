@@ -488,3 +488,9 @@ import Tests.ValueUnbiased
 import Tests.BatchExpectation
 import Tests.PolicyBatch
 import Tests.ErrorEstimates
+import Tests.UniformApproximation
+import Tests.FiniteApproximation
+import Tests.ScoreApproximation
+import Tests.WeightedApproximation
+import Tests.AllocatedError
+import Tests.FiniteBellmanBounds

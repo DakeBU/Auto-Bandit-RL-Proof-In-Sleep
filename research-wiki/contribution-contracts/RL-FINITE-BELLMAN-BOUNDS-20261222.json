@@ -1,0 +1,166 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-FINITE-BELLMAN-BOUNDS-20261222",
+  "route": "reinforcement-learning/chapter-8/finite-bellman-bounds",
+  "frontier_cell": "rl-finite-bellman-bounds",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Corollary 8.7, the two finite-class estimation radii, printed p. 100 / PDF p. 112",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112"
+  },
+  "target": "Obtain the two estimates for fixed positive round count and batch size.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/FiniteBellmanBounds.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.BellmanRank.finite_bellman_bounds"
+  ],
+  "source_assumptions": [
+    "A finite nonempty class of consistent candidates with all active scores bounded by H in magnitude, finite nonempty actions with measurable singletons, and a probability law on triples.",
+    "Nonempty finite classes and finite actions with measurable singletons. Consistent selectors, preterminal score cap H and valid failure tolerance."
+  ],
+  "representation": [
+    "The result supplies two one-batch estimates. Combining adaptive rounds to prove a policy guarantee is a separate step.",
+    "Use a finite nonempty index for all candidate hypotheses, a positive horizon and sample count and a triple law chosen before the event."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Checked the finite loss, feature union and linear cover estimates, distribution of a sample batch, conditional residual bound, and the weighted loss identity. Apply the allocated rate first to the Q family and then to the V family without intersecting the events."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.RL.BellmanRank.score_approximation",
+      "BanditRLProof.RL.BellmanRank.weighted_approximation",
+      "BanditRLProof.RL.BellmanRank.allocated_error"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.BellmanRank.finite_bellman_bounds"
+    ],
+    "known_consumers": [
+      "Tests.FiniteBellmanBoundsCanary.separate_events",
+      "Tests.FiniteBellmanBoundsCanary.one_action"
+    ],
+    "planned_consumers": [
+      "Use the fixed-batch rates as inputs to the adaptive elimination argument when its separate conditions are verified."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Preserve separate events for the two alternatives. Do not infer a joint probability claim from the pair."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-finite-bellman-bounds",
+    "blind_decoder": "Independent neutral_o decoded the six signatures and all common-event quantifiers from the expanded AY42 packet. Every stage and every probability law admits the stated Q and V events with their respective prefactors at the allocated tolerance. Packet SHA256 values 8230b6c4753d6e66e5a3991743ee444ce3fb9ffa05bffd54028a0c38e1ab4448",
+    "source_reviewer": "Independent dual_source read printed pp. 99, 100 and 197 before comparing the packet to the reconstruction. Accepted for the estimation part. Probability across adaptive rounds, policy performance and Theorem 8.6 are separate.",
+    "remaining_semantic_delta": "The result supplies two one-batch estimates. Combining adaptive rounds to prove a policy guarantee is a separate step. Use a finite nonempty index for all candidate hypotheses, a positive horizon and sample count and a triple law chosen before the event."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "Use the same family of signed Bellman residuals for both estimates. The loss envelope and allocation change while the underlying finite-class probability bound stays fixed.",
+    "focus_targets": [
+      "BanditRLProof.RL.BellmanRank.finite_bellman_bounds"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: The two finite-class radii side by side",
+    "banditrlwiki": "no-change-with-reason: the stage model and the two average Bellman errors refer to the same measurable control problem.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The two explicit formulas of Corollary 8.7, with downstream policy substitution still open.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.FiniteBellmanBounds",
+      "python -B -m unittest tools.test_book_registry",
+      "Verify both prefactors at horizon two with two actions, four candidates, three rounds, nine observations and total tolerance one half. Check the two losses coincide for one action."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/FiniteBellmanBounds.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-finite-bellman-bounds:8230b6c4753d6e66e5a3991743ee444ce3fb9ffa05bffd54028a0c38e1ab4448"
+      ],
+      "expected_information_gain": "Obtain the two estimates for fixed positive round count and batch size.",
+      "shared_verified_context_digest": "8230b6c4753d6e66e5a3991743ee444ce3fb9ffa05bffd54028a0c38e1ab4448"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Use independent observations within the batch.",
+      "selection_reason": "Preserve separate events for the two alternatives. Do not infer a joint probability claim from the pair."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 1,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Corollary 8.7, the two finite-class estimation radii",
+        "Assumption 8.5",
+        "Lemma A.18"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.BellmanRank.finite_bellman_bounds"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

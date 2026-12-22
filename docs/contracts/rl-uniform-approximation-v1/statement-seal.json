@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Assumption 8.5, uniform convergence of the estimates, printed p. 99 / PDF p. 111",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A fixed family of integrable real losses indexed by a nonempty class and a stage. Observations come from a probability law on a measurable space.",
+    "Nonempty class, positive size, failure probability strictly between zero and one and an arbitrary probability distribution."
+  ],
+  "representation": [
+    "This equivalence does not give a vanishing rate for arbitrary classes. The proof also covers infinite constant families.",
+    "Fix the proposed rate for a loss family. Use a measurable success subset in a product sample, integrability of all losses and an explicit upper bound on the range of deviations on that set."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.uniform_approximation": {
+      "header": "theorem uniform_approximation :\n  ∀ {G Z : Type*} [MeasurableSpace Z] [Nonempty G] (H : ℕ)\n    (L : ℕ → G → Z → ℝ) (ε : ℕ → ℝ → ℝ),\n    uniformRate H L ε ↔\n    ∀ (m : ℕ) (p : ℝ), 0 < m → 0 < p → p < 1 → ∀ h < H,\n    ∀ (ν : Measure Z) [IsProbabilityMeasure ν],\n    (∀ g, Integrable (L h g) ν) ∧\n    ∃ E : Set (Fin m → Z), MeasurableSet E ∧\n      ENNReal.ofReal (1-p) ≤ Measure.pi (fun _ : Fin m => ν) E ∧\n      ∀ D ∈ E, BddAbove (Set.range fun g => UniformLoss.deviation ν (L h g) D) ∧\n        (⨆ g, UniformLoss.deviation ν (L h g) D) ≤ ε m p",
+      "sha256": "3a1fac5b36a9ebc6ccc9fb44ad43e011643451b6a9a7c678fc8b9f4f9e3fb4f4"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/UniformApproximation.lean": "75a95aae291db87ed86854c390dcac9d5ef9536aa3d8a33b0c79bff929cea00c"
+  },
+  "blind_packet_sha256": "8230b6c4753d6e66e5a3991743ee444ce3fb9ffa05bffd54028a0c38e1ab4448",
+  "packet_digests": [
+    "8230b6c4753d6e66e5a3991743ee444ce3fb9ffa05bffd54028a0c38e1ab4448"
+  ],
+  "reviewed_statement": "def uniformEvent {G Z : Type*} [MeasurableSpace Z] (ν : Measure Z)\n    (L : G → Z → ℝ) (m : ℕ) (p b : ℝ) : Prop :=\n  (∀ g, Integrable (L g) ν) ∧\n  ∃ E : Set (Fin m → Z), MeasurableSet E ∧\n    ENNReal.ofReal (1-p) ≤ Measure.pi (fun _ : Fin m => ν) E ∧\n    ∀ D ∈ E, ∀ g, |batchMean (L g) D - ∫ z, L g z ∂ν| ≤ b\n\ndef uniformRate {G Z : Type*} [MeasurableSpace Z] (H : ℕ)\n    (L : ℕ → G → Z → ℝ) (ε : ℕ → ℝ → ℝ) : Prop :=\n  ∀ (m : ℕ) (p : ℝ), 0 < m → 0 < p → p < 1 → ∀ h < H,\n    ∀ (ν : Measure Z) [IsProbabilityMeasure ν], uniformEvent ν (L h) m p (ε m p)\n\ndef approximationTarget : Prop :=\n  ∀ {G Z : Type*} [MeasurableSpace Z] [Nonempty G] (H : ℕ)\n    (L : ℕ → G → Z → ℝ) (ε : ℕ → ℝ → ℝ),\n    uniformRate H L ε ↔\n    ∀ (m : ℕ) (p : ℝ), 0 < m → 0 < p → p < 1 → ∀ h < H,\n    ∀ (ν : Measure Z) [IsProbabilityMeasure ν],\n    (∀ g, Integrable (L h g) ν) ∧\n    ∃ E : Set (Fin m → Z), MeasurableSet E ∧\n      ENNReal.ofReal (1-p) ≤ Measure.pi (fun _ : Fin m => ν) E ∧\n      ∀ D ∈ E, BddAbove (Set.range fun g => UniformLoss.deviation ν (L h g) D) ∧\n        (⨆ g, UniformLoss.deviation ν (L h g) D) ≤ ε m p",
+  "correspondence": "Assumption 8.5 as a rate predicate and equivalent upper-bounded supremum form. No claim for arbitrary classes without a rate."
+}

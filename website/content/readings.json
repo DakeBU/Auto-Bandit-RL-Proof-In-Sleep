@@ -71494,6 +71494,964 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=109"
         }
       ]
+    },
+    {
+      "slug": "rl-uniform-approximation",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Assumption 8.5, uniform convergence of the estimates",
+        "pages": "printed p. 99 / PDF p. 111",
+        "pdf_page": 111,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111"
+      },
+      "notation": [
+        {
+          "term": "m",
+          "meaning": "Positive number of observations."
+        },
+        {
+          "term": "p",
+          "meaning": "Allowed failure probability strictly between zero and one."
+        },
+        {
+          "term": "\\Delta_g",
+          "meaning": "Absolute difference of the two means for candidate g."
+        },
+        {
+          "term": "E",
+          "meaning": "One measurable good set of whole batches."
+        }
+      ],
+      "algorithm": {
+        "title": "Read the quantifiers in order",
+        "kind": "A uniform event",
+        "steps": [
+          {
+            "title": "Fix the problem",
+            "detail": "Choose a stage, sampling law, batch size and tolerance.",
+            "math": "h<H,\\quad D\\sim\\nu^m",
+            "fallback": "The same rate function must work for every such choice."
+          },
+          {
+            "title": "Choose one event",
+            "detail": "Find a measurable collection of good batches.",
+            "math": "\\nu^m(E)\\ge1-p",
+            "fallback": "The event may depend on these choices."
+          },
+          {
+            "title": "Check all candidates",
+            "detail": "Inspect any batch belonging to that collection.",
+            "math": "\\forall g,\\ \\Delta_g(D)\\le b",
+            "fallback": "A candidate selected after viewing that batch also passes."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.uniform_approximation"
+      ],
+      "source_theorems": [
+        {
+          "label": "Common event and bounded supremum",
+          "pages": "printed 99 / PDF 111",
+          "pdf_page": 111,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111",
+          "math": "\\begin{gathered}\\nu^m(E)\\ge1-p\\\\\\forall D\\in E,\\quad\\sup_g\\Delta_g(D)\\le b\\end{gathered}",
+          "fallback": "A rate holds exactly when all losses are integrable and a sufficiently probable measurable subset has a bounded deviation range with supremum within that rate.",
+          "plain": "A rate holds exactly when all losses are integrable and a sufficiently probable measurable subset has a bounded deviation range with supremum within that rate.",
+          "relationship": "Use the same event in both directions and compare the individual deviations with their least upper bound.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A fixed family of integrable real losses indexed by a nonempty class and a stage. Observations come from a probability law on a measurable space.",
+            "assumptions": "Nonempty class, positive size, failure probability strictly between zero and one and an arbitrary probability distribution.",
+            "parameters": "All active dates and proposed rate functions.",
+            "guarantee": "A rate holds exactly when all losses are integrable and a sufficiently probable measurable subset has a bounded deviation range with supremum within that rate.",
+            "evaluation": "Characterize a rate that works at every active date and for every observation distribution."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The condition on the range prevents interpreting an unbounded real supremum as a useful bound."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two different failures on one draw",
+        "intro": "Take ten equally likely outcomes. One candidate has loss one only on the first outcome. The other has loss one only on the second. Use one observation and tolerance one half.",
+        "steps": [
+          {
+            "title": "Compute the expectations",
+            "detail": "Each population mean is a tenth.",
+            "math": "\\mathbb E L_g=1/10",
+            "fallback": "Both candidates have the same mean."
+          },
+          {
+            "title": "Test each separately",
+            "detail": "A candidate fails only on its own exceptional outcome.",
+            "math": "\\Pr(\\Delta_g\\le1/2)=9/10",
+            "fallback": "This probability holds for either fixed candidate."
+          },
+          {
+            "title": "Test them together",
+            "detail": "Both exceptional outcomes now count as failures.",
+            "math": "\\Pr(\\forall g,\\Delta_g\\le1/2)=8/10",
+            "fallback": "The two individual claims cannot supply a common mass of nine tenths."
+          }
+        ],
+        "takeaway": "A uniform event pays for every way that some candidate could fail.",
+        "boundary": "The index set may be infinite. A measurable subset on which every bound holds avoids requiring measurability of an arbitrary supremum."
+      },
+      "proof_bridge": {
+        "title": "Keep track of the upper bound",
+        "summary": "Real suprema in Lean use a conditionally complete order. The range needs an upper bound to compare each value with its supremum.",
+        "steps": [
+          {
+            "title": "Bound the range",
+            "detail": "On a good batch the same number bounds each deviation.",
+            "math": "\\Delta_g(D)\\le b",
+            "fallback": "This gives a bounded-above range."
+          },
+          {
+            "title": "Take the supremum",
+            "detail": "The class is nonempty.",
+            "math": "\\sup_g\\Delta_g(D)\\le b",
+            "fallback": "The chosen common upper bound controls the least upper bound."
+          },
+          {
+            "title": "Recover each test",
+            "detail": "Use upper boundedness of the range.",
+            "math": "\\Delta_g(D)\\le\\sup_j\\Delta_j(D)",
+            "fallback": "A bound on this supremum implies all the coordinate bounds."
+          }
+        ],
+        "boundary": "This equivalence does not give a vanishing rate for arbitrary classes. The proof also covers infinite constant families."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Empirical mean for a recorded batch",
+          "pages": "printed p. 98 / PDF p. 110",
+          "pdf_page": 110,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=110"
+        }
+      ]
+    },
+    {
+      "slug": "rl-finite-approximation",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Lemma A.18 applied to Assumption 8.5",
+        "pages": "printed p. 197 / PDF p. 209",
+        "pdf_page": 209,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=209"
+      },
+      "notation": [
+        {
+          "term": "N",
+          "meaning": "The positive number of indexed candidates."
+        },
+        {
+          "term": "B",
+          "meaning": "Common nonnegative bound on absolute loss."
+        },
+        {
+          "term": "m",
+          "meaning": "Positive batch size."
+        },
+        {
+          "term": "p",
+          "meaning": "Failure probability for the class."
+        }
+      ],
+      "algorithm": {
+        "title": "Allocate a probability budget",
+        "kind": "A finite class",
+        "steps": [
+          {
+            "title": "Choose the stage and law",
+            "detail": "The loss family is already fixed.",
+            "math": "D\\sim\\nu^m",
+            "fallback": "The formula for the rate ignores which distribution was chosen."
+          },
+          {
+            "title": "Split the tolerance",
+            "detail": "Assign equal failure probabilities to the N candidates.",
+            "math": "p_g=p/N",
+            "fallback": "The probabilities add up to p."
+          },
+          {
+            "title": "Use both tails",
+            "detail": "The two-sided estimate contributes a factor of two.",
+            "math": "\\log(2/p_g)=\\log(2N/p)",
+            "fallback": "Class size appears only inside the logarithm."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.bounded_class"
+      ],
+      "source_theorems": [
+        {
+          "label": "A finite class admits a uniform rate",
+          "pages": "printed 197 / PDF 209",
+          "pdf_page": 209,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=209",
+          "math": "b=B\\sqrt{\\frac{2\\log(2N/p)}m}",
+          "fallback": "The finite-class radius works across all stages and sampling laws for a common bounded measurable loss family.",
+          "plain": "The finite-class radius works across all stages and sampling laws for a common bounded measurable loss family.",
+          "relationship": "Use the finite-class bound at each law and the bounded-supremum criterion.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nonempty finite index set, measurable losses of absolute value at most B at every active stage and a positive iid batch from any probability law.",
+            "assumptions": "A nonempty finite class with a common nonnegative envelope and measurable losses.",
+            "parameters": "Every positive sample size and tolerance in the open unit interval.",
+            "guarantee": "The finite-class radius works across all stages and sampling laws for a common bounded measurable loss family.",
+            "evaluation": "Give one rate with the same constants for every active stage and every sampling law."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Every fixed batch has finitely many deviations. Their range is bounded above."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Four candidates at five percent risk",
+        "intro": "Use four candidates, one hundred observations and a loss envelope of one.",
+        "steps": [
+          {
+            "title": "Set the tolerance",
+            "detail": "Allocate five percent to the class.",
+            "math": "p=1/20",
+            "fallback": "This controls any failure in the class."
+          },
+          {
+            "title": "Compute the individual share",
+            "detail": "Each candidate receives one eightieth.",
+            "math": "p_g=1/80",
+            "fallback": "The two tails produce a logarithm of 160."
+          },
+          {
+            "title": "Compute the radius",
+            "detail": "Use the bound for a loss in the interval from minus one to one.",
+            "math": "\\sqrt{2\\log(160)/100}\\approx0.319",
+            "fallback": "All four estimates lie within this radius on the chosen good event."
+          }
+        ],
+        "takeaway": "The candidate index can represent entire hypotheses even when two of their losses happen to coincide.",
+        "boundary": "If B is zero all losses vanish, so the radius is zero."
+      },
+      "proof_bridge": {
+        "title": "Reuse the bounded-loss theorem",
+        "summary": "The finite-class lemma already supplies one measurable event. The additional work is to check the assumptions of the uniform rate.",
+        "steps": [
+          {
+            "title": "Check the absolute integral",
+            "detail": "The distribution has total mass one.",
+            "math": "\\int \\lvert L_g\\rvert\\,d\\nu\\le B",
+            "fallback": "Boundedness gives integrability."
+          },
+          {
+            "title": "Invoke the lemma",
+            "detail": "Use the class of losses at the chosen stage.",
+            "math": "b=B\\sqrt{2\\log(2N/p)/m}",
+            "fallback": "All candidates share the event."
+          },
+          {
+            "title": "Check upper boundedness",
+            "detail": "For any fixed batch only finitely many deviations occur.",
+            "math": "\\#\\{\\Delta_g(D)\\}\\le N",
+            "fallback": "The supremum characterization now applies at each date."
+          }
+        ],
+        "boundary": "Independence concerns observations within the batch. The losses for different candidates are evaluated on that same batch."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Uniform approximation at every stage",
+          "pages": "printed p. 99 / PDF p. 111",
+          "pdf_page": 111,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Finite-class estimation in Corollary 8.7",
+          "pages": "printed p. 100 / PDF p. 112",
+          "pdf_page": 112,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112"
+        }
+      ]
+    },
+    {
+      "slug": "rl-score-approximation",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Corollary 8.7, the Q estimator",
+        "pages": "printed p. 100 / PDF p. 112",
+        "pdf_page": 112,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112"
+      },
+      "notation": [
+        {
+          "term": "H",
+          "meaning": "Horizon and common score cap."
+        },
+        {
+          "term": "V_{h+1}",
+          "meaning": "Next greedy prediction with terminal value zero."
+        },
+        {
+          "term": "N",
+          "meaning": "Number of candidates in the finite family."
+        }
+      ],
+      "algorithm": {
+        "title": "Bound the residual on a single observation",
+        "kind": "A bounded Q loss",
+        "steps": [
+          {
+            "title": "Read the current score",
+            "detail": "The score at the recorded action is bounded.",
+            "math": "\\lvert q_h(s,a)\\rvert\\le H",
+            "fallback": "This bound applies to every candidate."
+          },
+          {
+            "title": "Bound the continuation",
+            "detail": "Use the attained maximum or terminal zero.",
+            "math": "\\lvert V_{h+1}(y)\\rvert\\le H",
+            "fallback": "The score cap works in both cases."
+          },
+          {
+            "title": "Combine",
+            "detail": "The reward contributes at most one.",
+            "math": "\\lvert L\\rvert\\le 2H+1\\le3H",
+            "fallback": "An active date forces a positive horizon."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.score_bound",
+        "BanditRLProof.RL.BellmanRank.score_approximation"
+      ],
+      "source_theorems": [
+        {
+          "label": "Absolute Q loss bound",
+          "pages": "printed 100 / PDF 112",
+          "pdf_page": 112,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112",
+          "math": "\\lvert L\\rvert\\le3H",
+          "fallback": "Every signed residual has magnitude at most three times the horizon.",
+          "plain": "Every signed residual has magnitude at most three times the horizon.",
+          "relationship": "Use the existing residual estimate and the positive horizon at an active date.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Scores have absolute value at most H at every active date, the chosen measurable actions attain their maxima, and rewards belong to the unit interval.",
+            "assumptions": "All active scores bounded in magnitude by H with consistent measurable selectors.",
+            "parameters": "Any recorded triple and active date.",
+            "guarantee": "Every signed residual has magnitude at most three times the horizon.",
+            "evaluation": "Bound the unweighted loss on every triple and apply the finite-class estimate."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This pointwise estimate allows arbitrary candidate index sets."
+          }
+        },
+        {
+          "label": "Q rate over all observation laws",
+          "pages": "printed 100 / PDF 112",
+          "pdf_page": 112,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112",
+          "math": "3H\\sqrt{2\\log(2N/p)/m}",
+          "fallback": "The displayed radius is a uniform rate for a finite class of signed Q losses.",
+          "plain": "The displayed radius is a uniform rate for a finite class of signed Q losses.",
+          "relationship": "Use residual measurability and apply the common bounded-family result.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Scores have absolute value at most H at every active date, the chosen measurable actions attain their maxima, and rewards belong to the unit interval.",
+            "assumptions": "Finite nonempty class of consistent score functions with magnitude at most H on active dates.",
+            "parameters": "Any stage, batch size and tolerance in the rate definition.",
+            "guarantee": "The displayed radius is a uniform rate for a finite class of signed Q losses.",
+            "evaluation": "Bound the unweighted loss on every triple and apply the finite-class estimate."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The sampling law can be arbitrary."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two stages with opposite predictions",
+        "intro": "Set H to two. At the first stage use a constant score of minus two, reward one, and next-stage constant score two.",
+        "steps": [
+          {
+            "title": "Check the cap",
+            "detail": "Both scores satisfy the same magnitude restriction.",
+            "math": "\\lvert-2\\rvert=\\lvert2\\rvert=2",
+            "fallback": "No nonnegativity condition is imposed on scores."
+          },
+          {
+            "title": "Evaluate the residual",
+            "detail": "Subtract the reward and then the continuation.",
+            "math": "L=-2-1-2=-5",
+            "fallback": "The absolute residual is five."
+          },
+          {
+            "title": "Compare the bounds",
+            "detail": "The first estimate is tight in this example.",
+            "math": "2H+1=5\\le6=3H",
+            "fallback": "The simpler factor of six is sufficient."
+          }
+        ],
+        "takeaway": "Even when rewards are nonnegative, a signed score can produce a large negative residual.",
+        "boundary": "A final-stage observation has zero continuation, leaving only the current score and reward."
+      },
+      "proof_bridge": {
+        "title": "Apply the finite estimate",
+        "summary": "The residual is measurable by the score and policy assumptions. Its pointwise envelope applies to every probability measure.",
+        "steps": [
+          {
+            "title": "Fix an active date",
+            "detail": "The date provides the lower bound used on the horizon.",
+            "math": "1\\le H",
+            "fallback": "The horizon zero has no active date."
+          },
+          {
+            "title": "Choose the common envelope",
+            "detail": "Use the same number for all candidate losses.",
+            "math": "B=3H",
+            "fallback": "No probability-dependent bound is used."
+          },
+          {
+            "title": "Read the radius",
+            "detail": "Invoke the finite-class lemma.",
+            "math": "3H\\sqrt{2\\log(2N/p)/m}",
+            "fallback": "This is the Q branch at failure probability p."
+          }
+        ],
+        "boundary": "This branch accepts any nonempty measurable action space with the supplied maximizers."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The signed residual",
+          "pages": "printed p. 96 / PDF p. 108",
+          "pdf_page": 108,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=108"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Lemma A.18",
+          "pages": "printed p. 197 / PDF p. 209",
+          "pdf_page": 209,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=209"
+        }
+      ]
+    },
+    {
+      "slug": "rl-weighted-approximation",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Corollary 8.7, the V estimator",
+        "pages": "printed p. 100 / PDF p. 112",
+        "pdf_page": 112,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112"
+      },
+      "notation": [
+        {
+          "term": "k",
+          "meaning": "Number of available actions."
+        },
+        {
+          "term": "L",
+          "meaning": "Raw signed residual."
+        },
+        {
+          "term": "W",
+          "meaning": "Weighted signed residual."
+        },
+        {
+          "term": "N",
+          "meaning": "Number of indexed hypotheses."
+        }
+      ],
+      "algorithm": {
+        "title": "Find a uniform loss bound",
+        "kind": "The weighted envelope",
+        "steps": [
+          {
+            "title": "Check the weight",
+            "detail": "A sample either matches its candidate or misses it.",
+            "math": "\\omega\\in\\{0,k\\}",
+            "fallback": "The maximum factor is k."
+          },
+          {
+            "title": "Use the score cap",
+            "detail": "The raw loss has a common magnitude bound.",
+            "math": "\\lvert L\\rvert\\le3H",
+            "fallback": "The same estimate used in Q mode still applies."
+          },
+          {
+            "title": "Combine",
+            "detail": "The multiplier is nonnegative.",
+            "math": "\\lvert W\\rvert\\le3kH",
+            "fallback": "This is a bound on every triple."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.weighted_bound",
+        "BanditRLProof.RL.BellmanRank.weighted_approximation"
+      ],
+      "source_theorems": [
+        {
+          "label": "Magnitude of the weighted loss",
+          "pages": "printed 100 / PDF 112",
+          "pdf_page": 112,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112",
+          "math": "\\lvert W\\rvert\\le3kH",
+          "fallback": "The absolute value of every weighted observation is at most three times the action count times the horizon.",
+          "plain": "The absolute value of every weighted observation is at most three times the action count times the horizon.",
+          "relationship": "Apply the inverse-probability formula separately on matches and misses.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A fixed measurable greedy policy per candidate, preterminal scores bounded by H and a finite nonempty action type with measurable singletons.",
+            "assumptions": "Finite nonempty actions with measurable singletons, consistent selectors and preterminal score cap H.",
+            "parameters": "All triples, candidates and active dates.",
+            "guarantee": "The absolute value of every weighted observation is at most three times the action count times the horizon.",
+            "evaluation": "Bound the weighted loss on every triple, then use that envelope under any triple law."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The bound is independent of the triple distribution."
+          }
+        },
+        {
+          "label": "V rate over all observation laws",
+          "pages": "printed 100 / PDF 112",
+          "pdf_page": 112,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112",
+          "math": "3kH\\sqrt{2\\log(2N/p)/m}",
+          "fallback": "The weighted family on a finite nonempty index has a common rate with one multiplicative action count.",
+          "plain": "The weighted family on a finite nonempty index has a common rate with one multiplicative action count.",
+          "relationship": "Use the weighted bound and measurability in the finite-class theorem.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A fixed measurable greedy policy per candidate, preterminal scores bounded by H and a finite nonempty action type with measurable singletons.",
+            "assumptions": "Finite nonempty class and finite nonempty actions with measurable singletons. Consistent scores have absolute value at most H.",
+            "parameters": "All stages and valid batch parameters.",
+            "guarantee": "The weighted family on a finite nonempty index has a common rate with one multiplicative action count.",
+            "evaluation": "Bound the weighted loss on every triple, then use that envelope under any triple law."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The definition of the rate quantifies over arbitrary probability laws."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "The negative residual with two actions",
+        "intro": "Take two stages, two actions and reward one. Let the current scores both equal minus two and the next scores both equal two. Fix the selector to use the second action.",
+        "steps": [
+          {
+            "title": "Compute the raw value",
+            "detail": "Both actions have the same current score.",
+            "math": "L=-2-1-2=-5",
+            "fallback": "The selector can break the tie in a fixed way."
+          },
+          {
+            "title": "Check the two weights",
+            "detail": "Only the second action matches.",
+            "math": "\\omega(0)=0,\\quad\\omega(1)=2",
+            "fallback": "The matching loss has twice the magnitude."
+          },
+          {
+            "title": "Read the range",
+            "detail": "At the chosen date the loss is zero or minus ten.",
+            "math": "10\\le3\\cdot2\\cdot2=12",
+            "fallback": "The common envelope covers both possibilities."
+          }
+        ],
+        "takeaway": "A correct expectation under uniform exploration does not stop the largest individual loss from growing with k.",
+        "boundary": "If there is just one action the weighted and unweighted losses agree on every triple."
+      },
+      "proof_bridge": {
+        "title": "Apply the same concentration statement",
+        "summary": "The weighted loss is measurable under the supplied selectors. The pointwise bound holds whether or not a particular data law samples the action uniformly.",
+        "steps": [
+          {
+            "title": "Take the matching branch",
+            "detail": "Multiply by the reciprocal action mass.",
+            "math": "\\lvert kL\\rvert=k\\lvert L\\rvert",
+            "fallback": "The action count is positive."
+          },
+          {
+            "title": "Take the other branch",
+            "detail": "A miss gives a zero loss.",
+            "math": "0\\le3kH",
+            "fallback": "Both branches share one bound."
+          },
+          {
+            "title": "Apply the finite radius",
+            "detail": "Use the envelope for the whole class.",
+            "math": "3kH\\sqrt{2\\log(2N/p)/m}",
+            "fallback": "The logarithm still counts candidates."
+          }
+        ],
+        "boundary": "The concentration statement compares a loss to its own population mean for any triple law. Interpreting that mean as the V error uses the exploration law separately."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Equation (8.3) for a uniform action",
+          "pages": "printed p. 99 / PDF p. 111",
+          "pdf_page": 111,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Lemma A.18 for a finite family",
+          "pages": "printed p. 197 / PDF p. 209",
+          "pdf_page": 209,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=209"
+        }
+      ]
+    },
+    {
+      "slug": "rl-allocated-error",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Corollary 8.7, substitution of the failure probability",
+        "pages": "printed p. 100 / PDF p. 112",
+        "pdf_page": 112,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112"
+      },
+      "notation": [
+        {
+          "term": "T",
+          "meaning": "Number of rounds."
+        },
+        {
+          "term": "H",
+          "meaning": "Number of stages."
+        },
+        {
+          "term": "\\delta",
+          "meaning": "Total failure budget."
+        },
+        {
+          "term": "N",
+          "meaning": "Candidate count."
+        }
+      ],
+      "algorithm": {
+        "title": "Allocate a tolerance to each position",
+        "kind": "One batch budget",
+        "steps": [
+          {
+            "title": "Count",
+            "detail": "There is one position per round and stage.",
+            "math": "K=TH",
+            "fallback": "The product is at least one."
+          },
+          {
+            "title": "Divide",
+            "detail": "Use the same amount at every position.",
+            "math": "p=\\delta/K",
+            "fallback": "This number is strictly between zero and one."
+          },
+          {
+            "title": "Substitute",
+            "detail": "Invert the division in the logarithm.",
+            "math": "\\frac{2N}{p}=\\frac{2NTH}{\\delta}",
+            "fallback": "No extra factor for the two loss modes appears."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.allocated_radius",
+        "BanditRLProof.RL.BellmanRank.allocated_error"
+      ],
+      "source_theorems": [
+        {
+          "label": "Admissible tolerance and logarithm",
+          "pages": "printed 100 / PDF 112",
+          "pdf_page": 112,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112",
+          "math": "\\begin{gathered}0<\\delta/(TH)<1\\\\2N/(\\delta/(TH))=2NTH/\\delta\\end{gathered}",
+          "fallback": "The allocated tolerance lies in the open unit interval, and the finite radius at that tolerance takes the stated form.",
+          "plain": "The allocated tolerance lies in the open unit interval, and the finite radius at that tolerance takes the stated form.",
+          "relationship": "Use the positive integer product and simplify the quotient.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A given finite-class rate, positive numbers of rounds, stages and observations, and a total failure probability strictly between zero and one.",
+            "assumptions": "Positive horizon, positive round count and total tolerance in the open unit interval.",
+            "parameters": "Any class size, batch size and real prefactor.",
+            "guarantee": "The allocated tolerance lies in the open unit interval, and the finite radius at that tolerance takes the stated form.",
+            "evaluation": "Check that the smaller failure probability is admissible and rewrite the logarithm exactly."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Only the two counts and the tolerance require bounds in the scalar identity."
+          }
+        },
+        {
+          "label": "One batch at the allocated tolerance",
+          "pages": "printed 100 / PDF 112",
+          "pdf_page": 112,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112",
+          "math": "B\\sqrt{2\\log(2NTH/\\delta)/m}",
+          "fallback": "A given finite-class rate supplies a uniform event with this radius at the allocated failure probability.",
+          "plain": "A given finite-class rate supplies a uniform event with this radius at the allocated failure probability.",
+          "relationship": "Apply the supplied rate and rewrite its value using the scalar identity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A given finite-class rate, positive numbers of rounds, stages and observations, and a total failure probability strictly between zero and one.",
+            "assumptions": "Given rate at all positive batch sizes and admissible probability levels.",
+            "parameters": "Positive counts and any active date with any observation law.",
+            "guarantee": "A given finite-class rate supplies a uniform event with this radius at the allocated failure probability.",
+            "evaluation": "Check that the smaller failure probability is admissible and rewrite the logarithm exactly."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The conclusion is about one batch at the indicated stage and law."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Six positions",
+        "intro": "Consider three rounds, two stages, four candidates and a total tolerance of one half.",
+        "steps": [
+          {
+            "title": "Count the positions",
+            "detail": "Three rounds each have two stages.",
+            "math": "K=3\\cdot2=6",
+            "fallback": "The count refers to positions, independent of batch size."
+          },
+          {
+            "title": "Set the local budget",
+            "detail": "Divide one half into six equal parts.",
+            "math": "p=1/12",
+            "fallback": "The six shares sum to one half."
+          },
+          {
+            "title": "Check the logarithm",
+            "detail": "There are four candidates and two tails.",
+            "math": "2N/p=8\\cdot12=96",
+            "fallback": "With nine observations the square root is the square root of twice log 96 over nine."
+          }
+        ],
+        "takeaway": "The factor TH enters the logarithm through the choice of the confidence parameter.",
+        "boundary": "If both T and H equal one, the original tolerance is unchanged."
+      },
+      "proof_bridge": {
+        "title": "Apply an already available rate",
+        "summary": "Separate the scalar identity from the statistical assertion. The rate is a premise and supplies the event at any admissible probability level.",
+        "steps": [
+          {
+            "title": "Verify the inequalities",
+            "detail": "Use positivity of both integer factors.",
+            "math": "0<p\\le\\delta<1",
+            "fallback": "The denominator cannot vanish."
+          },
+          {
+            "title": "Rewrite the radius",
+            "detail": "Substitute the scalar identity inside the logarithm.",
+            "math": "B\\sqrt{2\\log(2NTH/\\delta)/m}",
+            "fallback": "This operation preserves the prefactor B."
+          },
+          {
+            "title": "Select the event",
+            "detail": "Ask the rate for the chosen date and law.",
+            "math": "\\nu^m(E)\\ge1-\\delta/(TH)",
+            "fallback": "The event controls all candidates in this batch."
+          }
+        ],
+        "boundary": "The allocation lemma alone is conditional on having a rate. Its two applications use nonnegative envelopes and nonempty candidate classes."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The rate at a chosen tolerance",
+          "pages": "printed p. 99 / PDF p. 111",
+          "pdf_page": 111,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111"
+        }
+      ]
+    },
+    {
+      "slug": "rl-finite-bellman-bounds",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Corollary 8.7, the two finite-class estimation radii",
+        "pages": "printed p. 100 / PDF p. 112",
+        "pdf_page": 112,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112"
+      },
+      "notation": [
+        {
+          "term": "N",
+          "meaning": "Cardinality of the hypothesis class."
+        },
+        {
+          "term": "k",
+          "meaning": "Number of actions."
+        },
+        {
+          "term": "p",
+          "meaning": "Failure tolerance for a single position."
+        },
+        {
+          "term": "c",
+          "meaning": "Common square root in both estimates."
+        }
+      ],
+      "algorithm": {
+        "title": "Read the two formulas",
+        "kind": "Two finite-class estimates",
+        "steps": [
+          {
+            "title": "Compute the shared term",
+            "detail": "Use the number of hypotheses and the allocated tolerance.",
+            "math": "c=\\sqrt{2\\log(2NTH/\\delta)/m}",
+            "fallback": "The action count does not occur in this term."
+          },
+          {
+            "title": "Choose Q",
+            "detail": "Use the signed residual as recorded.",
+            "math": "b_Q=3Hc",
+            "fallback": "Every loss has magnitude at most three times the horizon."
+          },
+          {
+            "title": "Choose V",
+            "detail": "Use an agreement weight on the recorded residual.",
+            "math": "b_V=3kHc",
+            "fallback": "The maximum multiplier is the number of actions."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.finite_bellman_bounds"
+      ],
+      "source_theorems": [
+        {
+          "label": "The two bounds of Corollary 8.7",
+          "pages": "printed 100 / PDF 112",
+          "pdf_page": 112,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112",
+          "math": "\\begin{gathered}c=\\sqrt{2\\log(2NTH/\\delta)/m}\\\\ b_Q=3Hc,\\quad b_V=3kHc\\end{gathered}",
+          "fallback": "For each active date and each triple law, the Q and V families separately admit uniform events at the allocated tolerance with these radii.",
+          "plain": "For each active date and each triple law, the Q and V families separately admit uniform events at the allocated tolerance with these radii.",
+          "relationship": "Instantiate the allocation theorem with the unweighted and weighted finite-class rates.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A finite nonempty class of consistent candidates with all active scores bounded by H in magnitude, finite nonempty actions with measurable singletons, and a probability law on triples.",
+            "assumptions": "Nonempty finite classes and finite actions with measurable singletons. Consistent selectors, preterminal score cap H and valid failure tolerance.",
+            "parameters": "Positive horizon, number of rounds and batch size.",
+            "guarantee": "For each active date and each triple law, the Q and V families separately admit uniform events at the allocated tolerance with these radii.",
+            "evaluation": "At one date and law, recover the two empirical error formulas at the same allocated tolerance."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Only the estimates of the corollary are established here. The two measurable events may differ."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Four candidates in a two-stage model",
+        "intro": "Take two actions and three rounds. Use nine observations per batch and total failure probability one half.",
+        "steps": [
+          {
+            "title": "Form the common term",
+            "detail": "There are six positions and four candidates.",
+            "math": "c=\\sqrt{2\\log(96)/9}",
+            "fallback": "Each position gets failure probability one twelfth."
+          },
+          {
+            "title": "Use the two envelopes",
+            "detail": "The action count is two.",
+            "math": "b_Q=6c,\\quad b_V=12c",
+            "fallback": "The V radius is twice the Q radius here."
+          },
+          {
+            "title": "Read the probability correctly",
+            "detail": "Each mode separately has a good set.",
+            "math": "\\Pr(E_Q),\\Pr(E_V)\\ge11/12",
+            "fallback": "These need not be the same set."
+          }
+        ],
+        "takeaway": "The two formulas correspond to two choices of mode. They do not promise a common event of that mass for both choices.",
+        "boundary": "These radii can be large for small batches. No claim of tightness or a small policy error is needed for the calculation."
+      },
+      "proof_bridge": {
+        "title": "Specialize the rate once per mode",
+        "summary": "Each application starts from one family, fixes one observation law and requests confidence at the same local tolerance.",
+        "steps": [
+          {
+            "title": "Fix the sampling law",
+            "detail": "Use independent observations within the batch.",
+            "math": "D\\sim\\nu^m",
+            "fallback": "Only the loss changes in the abstract rate calculation."
+          },
+          {
+            "title": "Control the Q family",
+            "detail": "Apply the allocated estimate with the first envelope.",
+            "math": "\\forall g,\\quad\\Delta_g^Q\\le3Hc",
+            "fallback": "This inequality holds on the Q success event."
+          },
+          {
+            "title": "Control the V family",
+            "detail": "Apply the allocated estimate with the second envelope.",
+            "math": "\\forall g,\\quad\\Delta_g^V\\le3kHc",
+            "fallback": "This inequality holds on the V success event."
+          }
+        ],
+        "boundary": "The result supplies two one-batch estimates. Combining adaptive rounds to prove a policy guarantee is a separate step."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Assumption 8.5",
+          "pages": "printed p. 99 / PDF p. 111",
+          "pdf_page": 111,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Lemma A.18",
+          "pages": "printed p. 197 / PDF p. 209",
+          "pdf_page": 209,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=209"
+        }
+      ]
     }
   ]
 }

@@ -33987,6 +33987,179 @@
         "BanditRLProof.RL.BellmanRank.value_mean",
         "BanditRLProof.RL.BellmanRank.batch_expectation"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.uniform_approximation",
+      "title": "Common event and bounded supremum",
+      "chapter": "rl-uniform-approximation",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "A rate holds exactly when all losses are integrable and a sufficiently probable measurable subset has a bounded deviation range with supremum within that rate.",
+      "math": "\\begin{gathered}\\nu^m(E)\\ge1-p\\\\\\forall D\\in E,\\quad\\sup_g\\Delta_g(D)\\le b\\end{gathered}",
+      "intuition": "Use the same event in both directions and compare the individual deviations with their least upper bound.",
+      "why": "The event is chosen once for the whole class at a fixed stage and observation law. On that event every candidate has a small absolute difference between its sample average and its population average.",
+      "position": "Common event and bounded supremum",
+      "proof_idea": "Use the same event in both directions and compare the individual deviations with their least upper bound.",
+      "lean_notes": "The condition on the range prevents interpreting an unbounded real supremum as a useful bound.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.uniformRate",
+        "BanditRLProof.RL.BellmanRank.uniformEvent",
+        "BanditRLProof.RL.UniformLoss.deviation"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.bounded_class",
+      "title": "A finite class admits a uniform rate",
+      "chapter": "rl-finite-approximation",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The finite-class radius works across all stages and sampling laws for a common bounded measurable loss family.",
+      "math": "b=B\\sqrt{\\frac{2\\log(2N/p)}m}",
+      "intuition": "Use the finite-class bound at each law and the bounded-supremum criterion.",
+      "why": "Every loss is bounded in magnitude by the same number B. The sample mean of each loss has two tails. Allocating a failure budget to each candidate makes the resulting event useful for the entire finite class.",
+      "position": "A finite class admits a uniform rate",
+      "proof_idea": "Use the finite-class bound at each law and the bounded-supremum criterion.",
+      "lean_notes": "Every fixed batch has finitely many deviations. Their range is bounded above.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.uniform_approximation",
+        "BanditRLProof.RL.UniformLoss.finite_class"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.score_bound",
+      "title": "Absolute Q loss bound",
+      "chapter": "rl-score-approximation",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Every signed residual has magnitude at most three times the horizon.",
+      "math": "\\lvert L\\rvert\\le3H",
+      "intuition": "Use the existing residual estimate and the positive horizon at an active date.",
+      "why": "A signed Bellman residual subtracts a bounded reward and a next prediction from the current score. The three magnitudes fit inside a common envelope, which works for any distribution of triples.",
+      "position": "Absolute Q loss bound",
+      "proof_idea": "Use the existing residual estimate and the positive horizon at an active date.",
+      "lean_notes": "This pointwise estimate allows arbitrary candidate index sets.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.loss_integrable"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.score_approximation",
+      "title": "Q rate over all observation laws",
+      "chapter": "rl-score-approximation",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The displayed radius is a uniform rate for a finite class of signed Q losses.",
+      "math": "3H\\sqrt{2\\log(2N/p)/m}",
+      "intuition": "Use residual measurability and apply the common bounded-family result.",
+      "why": "A signed Bellman residual subtracts a bounded reward and a next prediction from the current score. The three magnitudes fit inside a common envelope, which works for any distribution of triples.",
+      "position": "Q rate over all observation laws",
+      "proof_idea": "Use residual measurability and apply the common bounded-family result.",
+      "lean_notes": "The sampling law can be arbitrary.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.score_bound",
+        "BanditRLProof.RL.BellmanRank.residual_measurable",
+        "BanditRLProof.RL.BellmanRank.bounded_class"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.weighted_bound",
+      "title": "Magnitude of the weighted loss",
+      "chapter": "rl-weighted-approximation",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The absolute value of every weighted observation is at most three times the action count times the horizon.",
+      "math": "\\lvert W\\rvert\\le3kH",
+      "intuition": "Apply the inverse-probability formula separately on matches and misses.",
+      "why": "The uniform action has probability one over the action count. On a match its inverse multiplies the residual. This raises the pointwise loss envelope by exactly the factor used in the V confidence radius.",
+      "position": "Magnitude of the weighted loss",
+      "proof_idea": "Apply the inverse-probability formula separately on matches and misses.",
+      "lean_notes": "The bound is independent of the triple distribution.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.importance_formula",
+        "BanditRLProof.RL.BellmanRank.score_bound"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.weighted_approximation",
+      "title": "V rate over all observation laws",
+      "chapter": "rl-weighted-approximation",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The weighted family on a finite nonempty index has a common rate with one multiplicative action count.",
+      "math": "3kH\\sqrt{2\\log(2N/p)/m}",
+      "intuition": "Use the weighted bound and measurability in the finite-class theorem.",
+      "why": "The uniform action has probability one over the action count. On a match its inverse multiplies the residual. This raises the pointwise loss envelope by exactly the factor used in the V confidence radius.",
+      "position": "V rate over all observation laws",
+      "proof_idea": "Use the weighted bound and measurability in the finite-class theorem.",
+      "lean_notes": "The definition of the rate quantifies over arbitrary probability laws.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.weighted_bound",
+        "BanditRLProof.RL.BellmanRank.importance_formula",
+        "BanditRLProof.RL.BellmanRank.bounded_class"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.allocated_radius",
+      "title": "Admissible tolerance and logarithm",
+      "chapter": "rl-allocated-error",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The allocated tolerance lies in the open unit interval, and the finite radius at that tolerance takes the stated form.",
+      "math": "\\begin{gathered}0<\\delta/(TH)<1\\\\2N/(\\delta/(TH))=2NTH/\\delta\\end{gathered}",
+      "intuition": "Use the positive integer product and simplify the quotient.",
+      "why": "A table of T rounds and H stages contains TH positions. Give one position a failure probability of the total tolerance divided by TH. This determines the radius to use for that batch.",
+      "position": "Admissible tolerance and logarithm",
+      "proof_idea": "Use the positive integer product and simplify the quotient.",
+      "lean_notes": "Only the two counts and the tolerance require bounds in the scalar identity.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.finiteRadius"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.allocated_error",
+      "title": "One batch at the allocated tolerance",
+      "chapter": "rl-allocated-error",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "A given finite-class rate supplies a uniform event with this radius at the allocated failure probability.",
+      "math": "B\\sqrt{2\\log(2NTH/\\delta)/m}",
+      "intuition": "Apply the supplied rate and rewrite its value using the scalar identity.",
+      "why": "A table of T rounds and H stages contains TH positions. Give one position a failure probability of the total tolerance divided by TH. This determines the radius to use for that batch.",
+      "position": "One batch at the allocated tolerance",
+      "proof_idea": "Apply the supplied rate and rewrite its value using the scalar identity.",
+      "lean_notes": "The conclusion is about one batch at the indicated stage and law.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.allocated_radius",
+        "BanditRLProof.RL.BellmanRank.uniformRate"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.finite_bellman_bounds",
+      "title": "The two bounds of Corollary 8.7",
+      "chapter": "rl-finite-bellman-bounds",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "For each active date and each triple law, the Q and V families separately admit uniform events at the allocated tolerance with these radii.",
+      "math": "\\begin{gathered}c=\\sqrt{2\\log(2NTH/\\delta)/m}\\\\ b_Q=3Hc,\\quad b_V=3kHc\\end{gathered}",
+      "intuition": "Instantiate the allocation theorem with the unweighted and weighted finite-class rates.",
+      "why": "The two modes use the same batch size, class size and failure budget. Their different loss bounds determine the two prefactors in the confidence radii.",
+      "position": "The two bounds of Corollary 8.7",
+      "proof_idea": "Instantiate the allocation theorem with the unweighted and weighted finite-class rates.",
+      "lean_notes": "Only the estimates of the corollary are established here. The two measurable events may differ.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.score_approximation",
+        "BanditRLProof.RL.BellmanRank.weighted_approximation",
+        "BanditRLProof.RL.BellmanRank.allocated_error"
+      ]
     }
   ]
 }
