@@ -69220,6 +69220,1159 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=108"
         }
       ]
+    },
+    {
+      "slug": "rl-feature-means",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Propositions 8.3 and 8.4, the row vector",
+        "pages": "printed p. 97 / PDF p. 109",
+        "pdf_page": 109,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=109"
+      },
+      "notation": [
+        {
+          "term": "x",
+          "meaning": "A state and action together."
+        },
+        {
+          "term": "\\phi(x)",
+          "meaning": "Feature vector of the pair."
+        },
+        {
+          "term": "u",
+          "meaning": "Fixed score parameter."
+        },
+        {
+          "term": "\\nu",
+          "meaning": "Probability law on the pairs."
+        }
+      ],
+      "algorithm": {
+        "title": "Average the feature once",
+        "kind": "Averaging features",
+        "steps": [
+          {
+            "title": "Read the table",
+            "detail": "Use the ordinary coordinate formula.",
+            "math": "q_u(x)=\\sum_{j=1}^d u_j\\phi_j(x)",
+            "fallback": "This is the same linear table used for regression."
+          },
+          {
+            "title": "Compute the row vector",
+            "detail": "Use the pair distribution.",
+            "math": "X=\\int\\phi(x)\\,\\nu(dx)",
+            "fallback": "The result is one vector in the original dimension."
+          },
+          {
+            "title": "Reuse the vector",
+            "detail": "Only the parameter changes with the column.",
+            "math": "\\int q_u\\,d\\nu=\\langle X,u\\rangle",
+            "fallback": "One expectation works for every fixed u."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.table_inner",
+        "BanditRLProof.RL.BellmanRank.feature_means",
+        "BanditRLProof.RL.BellmanRank.table_size"
+      ],
+      "source_theorems": [
+        {
+          "label": "Coordinate table and inner product",
+          "pages": "printed 97 / PDF 109",
+          "pdf_page": 109,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=109",
+          "math": "q_u(x)=\\langle u,\\phi(x)\\rangle",
+          "fallback": "The existing linear regression table evaluates to the Euclidean inner product of the parameter and feature.",
+          "plain": "The existing linear regression table evaluates to the Euclidean inner product of the parameter and feature.",
+          "relationship": "Expand the real dot product and use symmetry.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A probability distribution on state-action pairs and a measurable feature map into real Euclidean space. Every feature has norm at most one.",
+            "assumptions": "Real feature and weight vectors.",
+            "parameters": "Any dimension and pair.",
+            "guarantee": "The existing linear regression table evaluates to the Euclidean inner product of the parameter and feature.",
+            "evaluation": "Identify the coordinate score with the inner product, bound the feature mean and evaluate the average score for every weight."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Coordinates are extracted from the Euclidean vectors."
+          }
+        },
+        {
+          "label": "Norm and expectation of the mean feature",
+          "pages": "printed 97 / PDF 109",
+          "pdf_page": 109,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=109",
+          "math": "\\begin{gathered}\\|X\\|\\le1\\\\\\int q_u\\,d\\nu=\\langle X,u\\rangle\\end{gathered}",
+          "fallback": "The feature is integrable, its mean has norm at most one and every average linear score is the corresponding inner product with that mean.",
+          "plain": "The feature is integrable, its mean has norm at most one and every average linear score is the corresponding inner product with that mean.",
+          "relationship": "Use boundedness for integrability, then exchange the integral with a fixed linear functional.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A probability distribution on state-action pairs and a measurable feature map into real Euclidean space. Every feature has norm at most one.",
+            "assumptions": "Measurable features of norm at most one and a probability measure on pairs.",
+            "parameters": "All real Euclidean parameters.",
+            "guarantee": "The feature is integrable, its mean has norm at most one and every average linear score is the corresponding inner product with that mean.",
+            "evaluation": "Identify the coordinate score with the inner product, bound the feature mean and evaluate the average score for every weight."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The weight is fixed while taking the expectation."
+          }
+        },
+        {
+          "label": "Magnitude of a linear score",
+          "pages": "printed 98 / PDF 110",
+          "pdf_page": 110,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=110",
+          "math": "|q_u(x)|\\le\\|u\\|",
+          "fallback": "A unit feature bound controls the absolute score by the norm of the weight.",
+          "plain": "A unit feature bound controls the absolute score by the norm of the weight.",
+          "relationship": "Use Cauchy-Schwarz.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A probability distribution on state-action pairs and a measurable feature map into real Euclidean space. Every feature has norm at most one.",
+            "assumptions": "Every feature norm is at most one.",
+            "parameters": "All weights and pairs.",
+            "guarantee": "A unit feature bound controls the absolute score by the norm of the weight.",
+            "evaluation": "Identify the coordinate score with the inner product, bound the feature mean and evaluate the average score for every weight."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This is a pointwise comparison."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "An equal mixture of two coordinate vectors",
+        "intro": "Take two pairs with equal mass and use the two unit coordinate vectors as features.",
+        "steps": [
+          {
+            "title": "List the features",
+            "detail": "Both lie on the unit circle.",
+            "math": "\\phi_1=(1,0),\\quad\\phi_2=(0,1)",
+            "fallback": "No feature has norm above one."
+          },
+          {
+            "title": "Average the vectors",
+            "detail": "The two coordinates have equal means.",
+            "math": "X=(1/2,1/2)",
+            "fallback": "The mean lies inside the unit ball."
+          },
+          {
+            "title": "Use a signed weight",
+            "detail": "Take the parameter with entries two and minus one.",
+            "math": "\\langle X,(2,-1)\\rangle=1/2",
+            "fallback": "The direct average of two and minus one agrees."
+          }
+        ],
+        "takeaway": "All dependence on the pair distribution can be placed in one vector once the conditional mean is linear in features.",
+        "boundary": "The unit feature bound is pointwise and the measure has mass one. These two facts set the row norm budget."
+      },
+      "proof_bridge": {
+        "title": "Bound the integral and use linearity",
+        "summary": "The coordinate table and the Euclidean inner product agree over the reals. Measurability and a uniform norm bound imply integrability.",
+        "steps": [
+          {
+            "title": "Use the feature bound",
+            "detail": "Every sampled vector has small norm.",
+            "math": "\\|\\phi(x)\\|\\le1",
+            "fallback": "The constant one is integrable."
+          },
+          {
+            "title": "Take the norm after the integral",
+            "detail": "The mean is still in the ball.",
+            "math": "\\|X\\|\\le\\int 1\\,d\\nu=1",
+            "fallback": "The conclusion also holds in zero dimension."
+          },
+          {
+            "title": "Exchange the pairing and the integral",
+            "detail": "Use the real symmetry of the inner product.",
+            "math": "\\langle u,X\\rangle=\\langle X,u\\rangle",
+            "fallback": "The mean feature appears in the row position."
+          }
+        ],
+        "boundary": "The calculation works for any probability law on pairs. The Q rank applications select the distributions reached by the roll-in policies."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Mean features at an arbitrary stage in Proposition 8.4",
+          "pages": "printed p. 98 / PDF p. 110",
+          "pdf_page": 110,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=110"
+        }
+      ]
+    },
+    {
+      "slug": "rl-bounded-residuals",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Proposition 8.4, integrability from the score cap",
+        "pages": "printed p. 98 / PDF p. 110",
+        "pdf_page": 110,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=110"
+      },
+      "notation": [
+        {
+          "term": "B",
+          "meaning": "Bound on the absolute scores."
+        },
+        {
+          "term": "x",
+          "meaning": "Current state-action pair."
+        },
+        {
+          "term": "y",
+          "meaning": "Observed successor."
+        },
+        {
+          "term": "\\ell_h",
+          "meaning": "One-step residual at this observation."
+        }
+      ],
+      "algorithm": {
+        "title": "Control the three terms",
+        "kind": "Bounded residuals",
+        "steps": [
+          {
+            "title": "Bound the current score",
+            "detail": "The pair need not be greedy.",
+            "math": "|q_h(x)|\\le B",
+            "fallback": "The upper bound holds at every action."
+          },
+          {
+            "title": "Bound the prediction",
+            "detail": "Before the horizon the chosen action attains the maximum.",
+            "math": "|V_{h+1}(y)|\\le B",
+            "fallback": "At the terminal stage the prediction is zero."
+          },
+          {
+            "title": "Add the reward contribution",
+            "detail": "Use the triangle inequality.",
+            "math": "|\\ell_h(x,y)|\\le2B+1",
+            "fallback": "The bound is independent of the observation law."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.prediction_size",
+        "BanditRLProof.RL.BellmanRank.loss_integrable"
+      ],
+      "source_theorems": [
+        {
+          "label": "Bound the predicted state value",
+          "pages": "printed 98 / PDF 110",
+          "pdf_page": 110,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=110",
+          "math": "|V_i(s)|\\le B",
+          "fallback": "A consistent bounded score has a prediction bounded by the same nonnegative B at every date.",
+          "plain": "A consistent bounded score has a prediction bounded by the same nonnegative B at every date.",
+          "relationship": "Evaluate at a maximizing action before the horizon and use terminal zero afterwards.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A consistent score with a measurable maximizing policy on nonempty actions. Every preterminal score is at most B in absolute value. The reward lies between zero and one.",
+            "assumptions": "Consistent score with a nonnegative magnitude bound.",
+            "parameters": "All dates, including the terminal date.",
+            "guarantee": "A consistent bounded score has a prediction bounded by the same nonnegative B at every date.",
+            "evaluation": "Give one pointwise bound and prove integrability under every probability measure on observed triples."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No policy return identity is needed."
+          }
+        },
+        {
+          "label": "Bounded samples under any probability law",
+          "pages": "printed 98 / PDF 110",
+          "pdf_page": 110,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=110",
+          "math": "\\begin{gathered}|\\ell_h|\\le2B+1\\\\\\ell_h\\in L^1(\\nu)\\end{gathered}",
+          "fallback": "At every preterminal date the sample loss obeys the magnitude bound and is integrable under every probability law on triples.",
+          "plain": "At every preterminal date the sample loss obeys the magnitude bound and is integrable under every probability law on triples.",
+          "relationship": "Control the two scores and the reward, then use measurable boundedness.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A consistent score with a measurable maximizing policy on nonempty actions. Every preterminal score is at most B in absolute value. The reward lies between zero and one.",
+            "assumptions": "Consistent measurable scores bounded in absolute value by B.",
+            "parameters": "A preterminal date and any probability law on triples.",
+            "guarantee": "At every preterminal date the sample loss obeys the magnitude bound and is integrable under every probability law on triples.",
+            "evaluation": "Give one pointwise bound and prove integrability under every probability measure on observed triples."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The bound applies to individual observations."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "The two-stage score cap",
+        "intro": "Take an example with horizon two and use its score cap of two.",
+        "steps": [
+          {
+            "title": "Choose a current score",
+            "detail": "The lower endpoint is allowed.",
+            "math": "q_h(x)=-2",
+            "fallback": "Signed scores matter in the bound."
+          },
+          {
+            "title": "Choose the remaining terms",
+            "detail": "Use reward one and a predicted next value of two.",
+            "math": "r_h(x)=1,\\quad V_{h+1}(y)=2",
+            "fallback": "Both terms enter with a minus sign."
+          },
+          {
+            "title": "Evaluate the loss",
+            "detail": "The negative endpoint reaches the magnitude bound.",
+            "math": "\\ell_h=-2-1-2=-5",
+            "fallback": "The absolute value equals twice two plus one."
+          }
+        ],
+        "takeaway": "Even if each reward is nonnegative, a candidate can have a large negative residual.",
+        "boundary": "This is an example of the pointwise magnitude calculation. It imposes no Bellman completeness property."
+      },
+      "proof_bridge": {
+        "title": "Measurability and domination",
+        "summary": "The fixed selector makes the next value measurable. The residual is a difference of measurable functions of the two components of the observation.",
+        "steps": [
+          {
+            "title": "Use projections",
+            "detail": "The pair and successor are measurable components.",
+            "math": "(x,y)\\mapsto q_h(x)-r_h(x)-V_{h+1}(y)",
+            "fallback": "The full loss is measurable on the product."
+          },
+          {
+            "title": "Use a constant majorant",
+            "detail": "Every triple satisfies the same inequality.",
+            "math": "\\|\\ell_h\\|\\le 2B+1",
+            "fallback": "A probability law integrates a finite constant."
+          },
+          {
+            "title": "Conclude integrability",
+            "detail": "There is no required independence of components.",
+            "math": "\\ell_h\\in L^1(\\nu)",
+            "fallback": "This applies to either observation convention."
+          }
+        ],
+        "boundary": "The score bound is uniform across the dates of one candidate. A common bound on a family yields the result for every member."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Bounded parameters in Proposition 8.3",
+          "pages": "printed p. 97 / PDF p. 109",
+          "pdf_page": 109,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=109"
+        }
+      ]
+    },
+    {
+      "slug": "rl-linear-columns",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Shared factorization in Propositions 8.3 and 8.4",
+        "pages": "printed p. 98 / PDF p. 110",
+        "pdf_page": 110,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=110"
+      },
+      "notation": [
+        {
+          "term": "B_g(x)",
+          "meaning": "Residual of g averaged over the successor at x."
+        },
+        {
+          "term": "U_h(g)",
+          "meaning": "Weight for the conditional residual mean."
+        },
+        {
+          "term": "\\xi_h^f",
+          "meaning": "State-action distribution of the roll-in policy."
+        },
+        {
+          "term": "X_h(f)",
+          "meaning": "Mean feature under that distribution."
+        }
+      ],
+      "algorithm": {
+        "title": "Build the pair of maps",
+        "kind": "Linear conditional residuals",
+        "steps": [
+          {
+            "title": "Represent the inner mean",
+            "detail": "Fix the date and the evaluated candidate.",
+            "math": "B_g(x)=\\langle U_h(g),\\phi(x)\\rangle",
+            "fallback": "The coefficient is the same at every pair."
+          },
+          {
+            "title": "Choose the row factor",
+            "detail": "Average using the roll-in law.",
+            "math": "X_h(f)=\\int\\phi(x)\\,\\xi_h^f(dx)",
+            "fallback": "The evaluated candidate does not enter this average."
+          },
+          {
+            "title": "Take the inner product",
+            "detail": "Use symmetry after integrating.",
+            "math": "\\mathcal E^Q_h(f,g)=\\langle X_h(f),U_h(g)\\rangle",
+            "fallback": "One factor pair now covers all entries."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.linear_columns"
+      ],
+      "source_theorems": [
+        {
+          "label": "A feature factorization for the full pair law",
+          "pages": "printed 98 / PDF 110",
+          "pdf_page": 110,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=110",
+          "math": "\\begin{gathered}X_h(f)=\\mathbb E_{\\xi_h^f}\\phi\\\\\\mathcal E_h^Q(f,g)=\\langle X_h(f),U_h(g)\\rangle\\end{gathered}",
+          "fallback": "For bounded consistent scores and bounded linear mean coefficients, the Q rank is at most d. The displayed maps have budgets one and the maximum of one and C.",
+          "plain": "For bounded consistent scores and bounded linear mean coefficients, the Q rank is at most d. The displayed maps have budgets one and the maximum of one and C.",
+          "relationship": "Establish sample integrability and integrate each linear mean over the roll-in pair law.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "An initial probability distribution and a family of consistent measurable scores with a common absolute bound. The features are measurable and have norm at most one. Every conditional residual mean is linear with coefficient norm at most C.",
+            "assumptions": "Probability initialization, measurable unit-bounded features, bounded consistent scores and the linear mean identity at every pair.",
+            "parameters": "Every preterminal date and every pair of hypotheses.",
+            "guarantee": "For bounded consistent scores and bounded linear mean coefficients, the Q rank is at most d. The displayed maps have budgets one and the maximum of one and C.",
+            "evaluation": "Construct explicit factors for every stage and verify their two budgets and the required sample integrability."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The common score bound and the bound on the conditional residual weights play different roles."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A scalar feature can change sign",
+        "intro": "Let two pairs have features one and minus one. The roll-in visits the first with probability three quarters.",
+        "steps": [
+          {
+            "title": "Average the feature",
+            "detail": "The row is a scalar.",
+            "math": "X=3/4-1/4=1/2",
+            "fallback": "The distribution is completely represented here by its mean feature."
+          },
+          {
+            "title": "Choose a coefficient",
+            "detail": "Suppose the mean residual is twice the feature.",
+            "math": "U=2",
+            "fallback": "Its values on the pairs are two and minus two."
+          },
+          {
+            "title": "Check both calculations",
+            "detail": "Direct averaging and factorization agree.",
+            "math": "2(3/4)-2(1/4)=(1/2)2=1",
+            "fallback": "The column weight is independent of the roll-in."
+          }
+        ],
+        "takeaway": "Linearity of the conditional mean is sufficient. A realized loss can still depend on the random successor.",
+        "boundary": "The uniform score bound controls integrability, while C bounds the norm of the column coefficient."
+      },
+      "proof_bridge": {
+        "title": "Verify the rank predicate",
+        "summary": "The definition needs finite sample means and a bounded factorization for every date.",
+        "steps": [
+          {
+            "title": "Check finite means",
+            "detail": "Use the uniform score bound B.",
+            "math": "|\\ell_{h,g}|\\le2B+1",
+            "fallback": "The Q observation law is a probability law."
+          },
+          {
+            "title": "Control the row family",
+            "detail": "Use the unit feature bound.",
+            "math": "\\|X_h(f)\\|\\le1",
+            "fallback": "This uses normalization of the roll-in pair law."
+          },
+          {
+            "title": "Control the column family",
+            "detail": "Keep the lower floor required by the definition.",
+            "math": "\\|U_h(g)\\|\\le\\max(1,C)",
+            "fallback": "The two bounds witness the desired rank."
+          }
+        ],
+        "boundary": "This shared sufficient condition concerns Q averages. It does not establish a V rank bound."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "One-stage feature average in Proposition 8.3",
+          "pages": "printed p. 97 / PDF p. 109",
+          "pdf_page": 109,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=109"
+        }
+      ]
+    },
+    {
+      "slug": "rl-contextual-rank",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Proposition 8.3, contextual linear bandits",
+        "pages": "printed p. 97 / PDF p. 109",
+        "pdf_page": 109,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=109"
+      },
+      "notation": [
+        {
+          "term": "u",
+          "meaning": "True parameter of the conditional mean reward."
+        },
+        {
+          "term": "\\theta_g",
+          "meaning": "Candidate parameter for g."
+        },
+        {
+          "term": "\\mu",
+          "meaning": "Context distribution."
+        },
+        {
+          "term": "K_x",
+          "meaning": "Optional reward distribution at the selected pair."
+        }
+      ],
+      "algorithm": {
+        "title": "Subtract the true mean score",
+        "kind": "Contextual linear Q rank",
+        "steps": [
+          {
+            "title": "Set the terminal value",
+            "detail": "Only one action remains.",
+            "math": "H=1,\\quad V_{1,g}=0",
+            "fallback": "The successor does not contribute."
+          },
+          {
+            "title": "Subtract the reward mean",
+            "detail": "Use the same features in both linear scores.",
+            "math": "B_g(x)=\\langle\\theta_g-u,\\phi(x)\\rangle",
+            "fallback": "This identifies the column vector."
+          },
+          {
+            "title": "Average over contexts",
+            "detail": "Use the action chosen by the row hypothesis.",
+            "math": "X_0(f)=\\mathbb E_\\mu[\\phi(s,\\pi_{0,f}(s))]",
+            "fallback": "At the initial date the state law is exactly the context distribution."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.reward_kernel",
+        "BanditRLProof.RL.BellmanRank.contextual_rank"
+      ],
+      "source_theorems": [
+        {
+          "label": "Recover the random reward formula",
+          "pages": "printed 97 / PDF 109",
+          "pdf_page": 109,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=109",
+          "math": "\\begin{gathered}x=(s,\\pi_0(s))\\\\\\mathcal E_0^Q=\\mathbb E_s\\mathbb E_{K_x}[q_0(x)-r]\\end{gathered}",
+          "fallback": "At one stage, integrating the measured reward at each selected pair first gives the same error as subtracting the model reward.",
+          "plain": "At one stage, integrating the measured reward at each selected pair first gives the same error as subtracting the model reward.",
+          "relationship": "Use the roll-in action identity and linearity of each conditional integral.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A context drawn from a probability distribution, one decision, measurable features of norm at most one, a linear mean reward and candidate vectors of norm at most R. Each candidate supplies a consistent measurable greedy policy.",
+            "assumptions": "Consistent one-stage scores and a real reward kernel with integrable rewards and the specified mean.",
+            "parameters": "A measurable roll-in and the initial measure.",
+            "guarantee": "At one stage, integrating the measured reward at each selected pair first gives the same error as subtracting the model reward.",
+            "evaluation": "Use the mean feature of the roll-in action and the difference between the candidate and reward parameters as the two factors."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The inner integral has its own integrability requirement at every pair."
+          }
+        },
+        {
+          "label": "Q rank in a contextual linear bandit",
+          "pages": "printed 97 / PDF 109",
+          "pdf_page": 109,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=109",
+          "math": "\\begin{gathered}X_0(f)=\\mathbb E_\\mu[\\phi(s,\\pi_{0,f}(s))]\\\\W_0(g)=\\theta_g-u\\end{gathered}",
+          "fallback": "The Q rank is at most d with the given factors. Their norm bounds are one and the larger of one and R plus the norm of u. The iterated random reward formula also holds.",
+          "plain": "The Q rank is at most d with the given factors. Their norm bounds are one and the larger of one and R plus the norm of u. The iterated random reward formula also holds.",
+          "relationship": "Use the terminal prediction, linear mean reward and the mean feature criterion.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A context drawn from a probability distribution, one decision, measurable features of norm at most one, a linear mean reward and candidate vectors of norm at most R. Each candidate supplies a consistent measurable greedy policy.",
+            "assumptions": "One stage, measurable unit-bounded features, probability context law, linear mean reward, bounded candidate parameters and consistent selectors.",
+            "parameters": "Any candidate family of the stated type, including the full ball.",
+            "guarantee": "The Q rank is at most d with the given factors. Their norm bounds are one and the larger of one and R plus the norm of u. The iterated random reward formula also holds.",
+            "evaluation": "Use the mean feature of the roll-in action and the difference between the candidate and reward parameters as the two factors."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The factorization uses the mean parameter without an extra radius condition on it."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A random reward at a single pair",
+        "intro": "Let the sole feature be one, the mean parameter one half and the candidate parameter three quarters. Give rewards zero and one equal probabilities.",
+        "steps": [
+          {
+            "title": "Compute the two sample residuals",
+            "detail": "The candidate score is three quarters.",
+            "math": "\\ell\\in\\{3/4,-1/4\\}",
+            "fallback": "Each outcome is equally likely."
+          },
+          {
+            "title": "Take the conditional mean",
+            "detail": "Average the two signs.",
+            "math": "\\mathbb E\\ell=1/4",
+            "fallback": "The stochastic reward has mean one half."
+          },
+          {
+            "title": "Check the factor product",
+            "detail": "The mean feature is one.",
+            "math": "1(3/4-1/2)=1/4",
+            "fallback": "The parameter difference gives the same answer."
+          }
+        ],
+        "takeaway": "The factorization depends on the conditional mean reward. Its derivation also works for a random reward with that mean.",
+        "boundary": "The nested reward integral assumes a finite conditional mean at each pair. Joint absolute integrability under an arbitrary context mixture would require its own check."
+      },
+      "proof_bridge": {
+        "title": "Bound both maps",
+        "summary": "The feature average has norm at most one. The candidate norm budget bounds its scores and, with the true parameter norm, controls the residual weights.",
+        "steps": [
+          {
+            "title": "Bound all candidate scores",
+            "detail": "Use the unit feature norm.",
+            "math": "|Q_g(x)|\\le\\|\\theta_g\\|\\le R",
+            "fallback": "This gives integrable model residuals."
+          },
+          {
+            "title": "Use the triangle inequality",
+            "detail": "Subtract the true parameter.",
+            "math": "\\|\\theta_g-u\\|\\le R+\\|u\\|",
+            "fallback": "The true parameter need not be in the candidate ball for this rank bound."
+          },
+          {
+            "title": "Apply the shared criterion",
+            "detail": "Use the actual context law.",
+            "math": "\\mathcal E^Q_0(f,g)=\\langle X_0(f),\\theta_g-u\\rangle",
+            "fallback": "The column budget has a lower floor of one."
+          }
+        ],
+        "boundary": "The general index type includes the full parameter ball with supplied measurable actions. A separate test uses this exact subtype."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The Q rank definition at the top of the same page",
+          "pages": "printed p. 97 / PDF p. 109",
+          "pdf_page": 109,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=109"
+        }
+      ]
+    },
+    {
+      "slug": "rl-complete-operator",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Proposition 8.4, assumptions on the Bellman operator",
+        "pages": "printed p. 98 / PDF p. 110",
+        "pdf_page": 110,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=110"
+      },
+      "notation": [
+        {
+          "term": "w",
+          "meaning": "A weight in the entire Euclidean parameter space."
+        },
+        {
+          "term": "T_h",
+          "meaning": "Map representing the stage backup on weights."
+        },
+        {
+          "term": "R",
+          "meaning": "Radius of the invariant ball."
+        },
+        {
+          "term": "\\bar q_w",
+          "meaning": "Maximum of the weighted score over actions."
+        }
+      ],
+      "algorithm": {
+        "title": "Check an operator on linear scores",
+        "kind": "Closure and the radius condition",
+        "steps": [
+          {
+            "title": "Take the maximum",
+            "detail": "Fix any weight.",
+            "math": "\\bar q_w(s)=\\max_a\\langle w,\\phi(s,a)\\rangle",
+            "fallback": "The envelope is measurable by assumption."
+          },
+          {
+            "title": "Match the backup",
+            "detail": "Use the same representative at every pair.",
+            "math": "\\langle T_h(w),\\phi(x)\\rangle=r_h(x)+P_h\\bar q_w(x)",
+            "fallback": "The identity holds for every weight."
+          },
+          {
+            "title": "Use the radius condition",
+            "detail": "Restrict this check to the parameter ball.",
+            "math": "\\|w\\|\\le R\\implies\\|T_h(w)\\|\\le R",
+            "fallback": "This condition will bound the next residual coefficient."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.zero_table",
+        "BanditRLProof.RL.BellmanRank.complete_operator"
+      ],
+      "source_theorems": [
+        {
+          "label": "The zero weight gives zero value",
+          "pages": "printed 98 / PDF 110",
+          "pdf_page": 110,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=110",
+          "math": "\\bar q_0(s)=0",
+          "fallback": "The maximum action score at weight zero vanishes at every state.",
+          "plain": "The maximum action score at weight zero vanishes at every state.",
+          "relationship": "The coordinate dot product is zero at every action.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Nonempty actions and unit-bounded features. Every linear score has a measurable action envelope attained at each state. At each date an operator represents the backup for every weight and maps the prescribed radius ball into itself.",
+            "assumptions": "Nonempty actions.",
+            "parameters": "Any feature map and dimension.",
+            "guarantee": "The maximum action score at weight zero vanishes at every state.",
+            "evaluation": "Derive the existing linear closure property, integrability of all envelopes and a linear representation of rewards."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This equality requires no measurable choice."
+          }
+        },
+        {
+          "label": "Linear closure and the reward at zero",
+          "pages": "printed 98 / PDF 110",
+          "pdf_page": 110,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=110",
+          "math": "\\langle T_h(0),\\phi(x)\\rangle=r_h(x)",
+          "fallback": "The operator provides a witness for every linear backup. Every action envelope is integrable under any state probability and the output at zero represents the reward.",
+          "plain": "The operator provides a witness for every linear backup. Every action envelope is integrable under any state probability and the output at zero represents the reward.",
+          "relationship": "Use the coordinate identity and bound the envelope by the norm of its weight. Then evaluate the backup at zero.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Nonempty actions and unit-bounded features. Every linear score has a measurable action envelope attained at each state. At each date an operator represents the backup for every weight and maps the prescribed radius ball into itself.",
+            "assumptions": "Unit feature bound, measurable attained envelopes and the stated operator conditions.",
+            "parameters": "Each preterminal date and all weights.",
+            "guarantee": "The operator provides a witness for every linear backup. Every action envelope is integrable under any state probability and the output at zero represents the reward.",
+            "evaluation": "Derive the existing linear closure property, integrability of all envelopes and a linear representation of rewards."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The identities concern all weights, with the radius condition restricted to the ball."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A zero input can give a nonzero output",
+        "intro": "Consider a final decision and use zero continuation weight. Suppose the feature at the selected pair equals one and the reward is one half.",
+        "steps": [
+          {
+            "title": "Set the input",
+            "detail": "Every continuation score is zero.",
+            "math": "\\bar q_0=0",
+            "fallback": "The next maximum contributes nothing."
+          },
+          {
+            "title": "Compute the backup",
+            "detail": "Only the reward remains.",
+            "math": "r_h(x)+P_h\\bar q_0(x)=1/2",
+            "fallback": "The value is nonzero."
+          },
+          {
+            "title": "Read the output",
+            "detail": "The linear representative must fit the reward at this pair.",
+            "math": "\\langle T_h(0),1\\rangle=1/2",
+            "fallback": "The operator on weights need not be linear."
+          }
+        ],
+        "takeaway": "Linearity refers to the representation of each backed-up function in features. The operator that produces its weights need not be linear.",
+        "boundary": "This calculation tests the identity at zero. It does not by itself verify radius invariance for the example."
+      },
+      "proof_bridge": {
+        "title": "Supply a witness to the chapter 3 condition",
+        "summary": "The reference to Definition 3.1 on p. 98 points to the closure property in paragraph D, displayed as equation (3.1) on p. 37 of this draft.",
+        "steps": [
+          {
+            "title": "Bound an attained maximum",
+            "detail": "Evaluate at its maximizing action.",
+            "math": "|\\bar q_w(s)|\\le\\|w\\|",
+            "fallback": "A measurable bounded envelope is integrable under any probability law."
+          },
+          {
+            "title": "Choose the representing coefficient",
+            "detail": "For a given w use the output of the operator.",
+            "math": "u=T_h(w)",
+            "fallback": "This supplies the existential witness required for closure."
+          },
+          {
+            "title": "Plug in zero",
+            "detail": "Use the zero-action table at every state.",
+            "math": "\\langle T_h(0),\\phi(x)\\rangle=r_h(x)",
+            "fallback": "This gives one common reward parameter for the stage."
+          }
+        ],
+        "boundary": "The passage is from the operator assumptions on p. 98 to the earlier closure property. No converse is proved."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Chapter 3, paragraph D and equation (3.1)",
+          "pages": "printed p. 37 / PDF p. 49",
+          "pdf_page": 49,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=49"
+        }
+      ]
+    },
+    {
+      "slug": "rl-backup-weights",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Proposition 8.4, the coefficient of the mean residual",
+        "pages": "printed p. 98 / PDF p. 110",
+        "pdf_page": 110,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=110"
+      },
+      "notation": [
+        {
+          "term": "w_h",
+          "meaning": "Weight of the candidate score at h."
+        },
+        {
+          "term": "w_H",
+          "meaning": "Zero terminal weight."
+        },
+        {
+          "term": "T_h",
+          "meaning": "Stage h operator representing the Bellman backup."
+        },
+        {
+          "term": "U_h",
+          "meaning": "Coefficient representing the residual mean."
+        }
+      ],
+      "algorithm": {
+        "title": "Find the residual coefficient",
+        "kind": "The residual weight",
+        "steps": [
+          {
+            "title": "Identify the continuation",
+            "detail": "Include the last transition.",
+            "math": "V_{h+1}=\\bar q_{w_{h+1}}",
+            "fallback": "At the terminal date both sides vanish."
+          },
+          {
+            "title": "Apply the operator",
+            "detail": "Back up the next score at the current stage.",
+            "math": "r_h+P_hV_{h+1}=q_{T_h(w_{h+1})}",
+            "fallback": "The transition and operator carry the same date h."
+          },
+          {
+            "title": "Subtract the scores",
+            "detail": "Take the current coefficient minus the backed-up one.",
+            "math": "U_h=w_h-T_h(w_{h+1})",
+            "fallback": "Each state-action pair uses the same vector."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.terminal_envelope",
+        "BanditRLProof.RL.BellmanRank.backup_weights"
+      ],
+      "source_theorems": [
+        {
+          "label": "Represent the terminal prediction",
+          "pages": "printed 98 / PDF 110",
+          "pdf_page": 110,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=110",
+          "math": "V_i=\\bar q_{w_i}\\quad(i\\le H)",
+          "fallback": "The prediction agrees with the linear-score envelope even at the terminal date.",
+          "plain": "The prediction agrees with the linear-score envelope even at the terminal date.",
+          "relationship": "Use the zero-weight identity at H and the prediction rule earlier.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Nonempty actions, features of norm at most one and the all-weight operator identity with measurable attained action maxima. The operator preserves the ball of nonnegative radius R. All earlier weights lie in the ball and the terminal weight is zero.",
+            "assumptions": "Nonempty actions and a zero terminal weight.",
+            "parameters": "Every date through H.",
+            "guarantee": "The prediction agrees with the linear-score envelope even at the terminal date.",
+            "evaluation": "Give a pointwise identity for the successor-averaged residual at every pair and bound its coefficient."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The terminal coefficient is the zero vector."
+          }
+        },
+        {
+          "label": "Mean residual at a single pair",
+          "pages": "printed 98 / PDF 110",
+          "pdf_page": 110,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=110",
+          "math": "\\begin{gathered}U_h=w_h-T_h(w_{h+1})\\\\B_h(x)=\\langle U_h,\\phi(x)\\rangle\\end{gathered}",
+          "fallback": "The mean residual has the given coefficient at every pair and its norm is at most twice the parameter radius.",
+          "plain": "The mean residual has the given coefficient at every pair and its norm is at most twice the parameter radius.",
+          "relationship": "Use the operator identity on the next weight, boundedness of its image and the terminal convention.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Nonempty actions, features of norm at most one and the all-weight operator identity with measurable attained action maxima. The operator preserves the ball of nonnegative radius R. All earlier weights lie in the ball and the terminal weight is zero.",
+            "assumptions": "Nonnegative radius, unit-bounded features, bounded backup condition, preterminal weights in the ball and zero terminal weight.",
+            "parameters": "Every preterminal date and every pair.",
+            "guarantee": "The mean residual has the given coefficient at every pair and its norm is at most twice the parameter radius.",
+            "evaluation": "Give a pointwise identity for the successor-averaged residual at every pair and bound its coefficient."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No linearity of the operator itself is required."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "The last date still contains a reward",
+        "intro": "At the final date take a scalar feature equal to one, a candidate score of three quarters and a reward of one quarter.",
+        "steps": [
+          {
+            "title": "End the weight sequence",
+            "detail": "There is no subsequent reward.",
+            "math": "w_H=0",
+            "fallback": "The continuation maximum is zero."
+          },
+          {
+            "title": "Apply the final operator",
+            "detail": "Its value at zero represents the immediate reward.",
+            "math": "T_{H-1}(0)=1/4",
+            "fallback": "Removing the whole backup term would discard this reward."
+          },
+          {
+            "title": "Compute the residual",
+            "detail": "The mean equals the score minus the reward.",
+            "math": "3/4-1/4=1/2",
+            "fallback": "This is exactly the one-step expression."
+          }
+        ],
+        "takeaway": "A zero continuation weight does not make the immediate reward disappear.",
+        "boundary": "The example evaluates the final-date formula at one pair. The proof assumes an operator identity for all weights and pairs."
+      },
+      "proof_bridge": {
+        "title": "Control the two coefficients before subtraction",
+        "summary": "The terminal weight is in the ball even at radius zero. The next weight at an earlier date is covered by the candidate norm bound.",
+        "steps": [
+          {
+            "title": "Pass through the operator",
+            "detail": "Use the invariant ball.",
+            "math": "\\|T_h(w_{h+1})\\|\\le R",
+            "fallback": "The argument includes the last date."
+          },
+          {
+            "title": "Control the difference",
+            "detail": "Use the triangle inequality.",
+            "math": "\\|U_h\\|\\le R+R=2R",
+            "fallback": "This bound is uniform across the dates."
+          },
+          {
+            "title": "Split the expectation",
+            "detail": "The next maximum is integrable.",
+            "math": "B_h(x)=\\langle U_h,\\phi(x)\\rangle",
+            "fallback": "Linearity of the inner product gives the desired subtraction."
+          }
+        ],
+        "boundary": "This identity needs no initial law or roll-in policy. It holds pointwise before averaging over pairs."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Closure under the optimality backup in equation (3.1)",
+          "pages": "printed p. 37 / PDF p. 49",
+          "pdf_page": 49,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=49"
+        }
+      ]
+    },
+    {
+      "slug": "rl-complete-rank",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Proposition 8.4, linear Bellman completeness and Q-Bellman rank",
+        "pages": "printed p. 98 / PDF p. 110",
+        "pdf_page": 110,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=110"
+      },
+      "notation": [
+        {
+          "term": "w_{h,g}",
+          "meaning": "Weight of candidate g at date h."
+        },
+        {
+          "term": "X_h(f)",
+          "meaning": "Mean feature under the roll-in pair law."
+        },
+        {
+          "term": "W_h(g)",
+          "meaning": "Weight of the mean residual."
+        },
+        {
+          "term": "d",
+          "meaning": "Original feature dimension."
+        }
+      ],
+      "algorithm": {
+        "title": "Combine the two directions of dependence",
+        "kind": "Rank under Bellman completeness",
+        "steps": [
+          {
+            "title": "Compute the row using f",
+            "detail": "Use the state and action at the same date.",
+            "math": "X_h(f)=\\mathbb E_{d_h^f}[\\phi(s,a)]",
+            "fallback": "The row feature is independent of the evaluated candidate."
+          },
+          {
+            "title": "Compute the column using g",
+            "detail": "Use consecutive weights of one candidate.",
+            "math": "W_h(g)=w_{h,g}-T_h(w_{h+1,g})",
+            "fallback": "The column is independent of the roll-in."
+          },
+          {
+            "title": "Pair the two vectors",
+            "detail": "All pairs use the same maps at this date.",
+            "math": "\\mathcal E^Q_h(f,g)=\\langle X_h(f),W_h(g)\\rangle",
+            "fallback": "No extra coordinate is needed for the reward."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.complete_rank"
+      ],
+      "source_theorems": [
+        {
+          "label": "Linear Bellman completeness gives Q rank at most d",
+          "pages": "printed 98 / PDF 110",
+          "pdf_page": 110,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=110",
+          "math": "\\begin{gathered}\\mathcal E^Q_h(f,g)=\\langle X_h(f),W_h(g)\\rangle\\\\B_X=1,\\quad B_W=\\max(1,2R)\\end{gathered}",
+          "fallback": "The Q rank is at most the feature dimension. The mean feature and the current weight minus the backup of the next weight factor each stage matrix with the indicated bounds.",
+          "plain": "The Q rank is at most the feature dimension. The mean feature and the current weight minus the backup of the next weight factor each stage matrix with the indicated bounds.",
+          "relationship": "Use the pointwise residual formula and integrate it under the roll-in pair law.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "An initial probability law, measurable features of norm at most one and consistent measurable greedy policies. The weights lie in a ball of nonnegative radius R, the scores have magnitude at most H and the terminal weight is zero. The stage operators satisfy the all-weight identity and preserve the ball.",
+            "assumptions": "Probability initialization, nonempty actions, measurable unit features, all-weight bounded backup condition and consistent bounded score sequences with zero terminal weight.",
+            "parameters": "Any finite horizon, all preterminal stages and all ordered pairs of hypotheses.",
+            "guarantee": "The Q rank is at most the feature dimension. The mean feature and the current weight minus the backup of the next weight factor each stage matrix with the indicated bounds.",
+            "evaluation": "Verify the Q rank predicate and exactly the row and column maps displayed in the proposition."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The score cap H and the invariant radius condition are both retained."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A one-dimensional zero reward model",
+        "intro": "Take a single state and action, constant feature one, zero reward and a deterministic self-transition. At two stages the candidate weights are one and one quarter.",
+        "steps": [
+          {
+            "title": "Identify the operator",
+            "detail": "The maximum of a constant score is that score.",
+            "math": "T_h(w)=w",
+            "fallback": "This operator preserves the unit ball."
+          },
+          {
+            "title": "Compute the coefficients",
+            "detail": "Append terminal zero.",
+            "math": "W_0=3/4,\\quad W_1=1/4",
+            "fallback": "These are the differences of successive weights."
+          },
+          {
+            "title": "Use the mean feature",
+            "detail": "The roll-in pair always has feature one.",
+            "math": "X_0=X_1=1",
+            "fallback": "The products recover the two stage errors."
+          }
+        ],
+        "takeaway": "The two maps depend on different hypotheses. Their inner product combines the visited pairs with the residual function being tested.",
+        "boundary": "The product-class test ranges over sequences of radius-constrained parameters with the prescribed score cap. It still takes a measurable greedy selector for each sequence as input."
+      },
+      "proof_bridge": {
+        "title": "Verify the bounds in Definition 8.2",
+        "summary": "Use the score cap for sample integrability. Use the operator and parameter radius for the size of the second factor.",
+        "steps": [
+          {
+            "title": "Control the realized loss",
+            "detail": "Every preterminal score has magnitude at most H.",
+            "math": "|\\ell_{h,g}|\\le2H+1",
+            "fallback": "The sample expectation is finite."
+          },
+          {
+            "title": "Use the pointwise mean identity",
+            "detail": "Before averaging, the residual coefficient is already known.",
+            "math": "B_{h,g}(x)=\\langle W_h(g),\\phi(x)\\rangle",
+            "fallback": "Its norm is at most twice the radius."
+          },
+          {
+            "title": "Apply the linear factor theorem",
+            "detail": "The row and column bounds meet the floor of one.",
+            "math": "B_X=1,\\quad B_W=\\max(1,2R)",
+            "fallback": "The common Euclidean dimension is d."
+          }
+        ],
+        "boundary": "This proves an upper bound on Q-Bellman rank under the conditions on p. 98. It does not establish a minimum dimension or a PAC guarantee."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Q-Bellman rank in Definition 8.2",
+          "pages": "printed p. 97 / PDF p. 109",
+          "pdf_page": 109,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=109"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The closure property in chapter 3",
+          "pages": "printed p. 37 / PDF p. 49",
+          "pdf_page": 49,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=49"
+        }
+      ]
     }
   ]
 }

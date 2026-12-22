@@ -1087,3 +1087,10 @@ import BanditRLProof.RL.ValueBellmanRank
 import BanditRLProof.RL.ActionBellmanRank
 import BanditRLProof.RL.FactorCentering
 import BanditRLProof.RL.RealizedRank
+import BanditRLProof.RL.FeatureMeans
+import BanditRLProof.RL.BoundedResiduals
+import BanditRLProof.RL.LinearColumns
+import BanditRLProof.RL.ContextualRank
+import BanditRLProof.RL.CompleteOperator
+import BanditRLProof.RL.BackupWeights
+import BanditRLProof.RL.CompleteRank

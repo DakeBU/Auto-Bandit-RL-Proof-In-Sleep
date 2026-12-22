@@ -7209,6 +7209,153 @@
         "No claim is made that a rank bound in one version implies the same rank in the other."
       ],
       "status": "compiled"
+    },
+    {
+      "slug": "rl-feature-means",
+      "title": "Why the row of a linear factorization is a mean feature",
+      "short_title": "Averaging features",
+      "summary": "Each state-action pair has a feature vector. Averaging a fixed linear score over pairs gives the score of the mean vector, whose norm is still at most one.",
+      "audience": "Readers studying where the row factor in the two linear examples comes from.",
+      "completion_definition": "Obtain the feature mean as a row vector with norm at most one.",
+      "learning_goals": [
+        "Read the same linear function in two coordinate conventions.",
+        "Check integrability of the features.",
+        "Pass a fixed inner product through the integral."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/FeatureMeans.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The weight that represents the average residual must still be identified separately in each model."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-bounded-residuals",
+      "title": "When is a sampled Bellman residual integrable?",
+      "short_title": "Bounded residuals",
+      "summary": "A uniform bound on the action scores controls both the current score and the predicted continuation. The current reward adds at most one to their combined magnitude.",
+      "audience": "Readers studying why the sample expectations in the linear examples exist.",
+      "completion_definition": "Derive integrability from the explicit sample magnitude bound.",
+      "learning_goals": [
+        "Apply the score bound to a maximizing action.",
+        "Separate the terminal case.",
+        "Bound the realized residual before taking expectations."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/BoundedResiduals.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "This estimate alone supplies no low-dimensional factorization or concentration inequality."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-linear-columns",
+      "title": "A linear conditional mean gives a Q rank bound",
+      "short_title": "Linear conditional residuals",
+      "summary": "After averaging the next state, suppose the residual is linear in a fixed feature map. Its coefficient supplies the column vector. The roll-in pair distribution supplies the row vector.",
+      "audience": "Readers studying which step is shared by contextual bandits and Bellman complete models.",
+      "completion_definition": "Exhibit Q-Bellman rank at most the feature dimension with both factors identified.",
+      "learning_goals": [
+        "First identify a column vector independent of the row.",
+        "Take the mean feature under the roll-in pair law.",
+        "Check all clauses of the Q rank predicate."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/LinearColumns.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The two applications separately verify that the conditional means are linear in the stated features."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-contextual-rank",
+      "title": "One decision gives a difference of two parameters",
+      "short_title": "Contextual linear Q rank",
+      "summary": "For a one-stage contextual problem the continuation value vanishes. The residual mean compares a candidate linear score with a linear mean reward at the action selected by the roll-in policy.",
+      "audience": "Readers studying why contextual linear bandits have Q-Bellman rank at most the feature dimension.",
+      "completion_definition": "Establish the Q rank bound and recover the iterated expectation formula for real reward kernels with the given conditional means.",
+      "learning_goals": [
+        "Average over the reward at a fixed pair.",
+        "Identify the residual coefficient.",
+        "Compute the first-stage feature mean under the context law."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/ContextualRank.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The statement gives a structural rank bound. It does not analyze a data collection algorithm."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-complete-operator",
+      "title": "What the bounded Bellman operator guarantees",
+      "short_title": "Closure and the radius condition",
+      "summary": "The operator on weights represents the Bellman backup at every pair. Its action at the zero vector recovers the reward function. A separate radius condition controls how large the backed-up weights can be.",
+      "audience": "Readers studying the exact relationship between the chapter 3 closure property and the assumptions of Proposition 8.4.",
+      "completion_definition": "Connect the operator hypothesis of chapter 8 to the chapter 3 interface and identify the reward parameter.",
+      "learning_goals": [
+        "Identify the all-weight backup equation.",
+        "Justify the expectation of each action maximum.",
+        "Evaluate the equation at weight zero."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/CompleteOperator.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The ordinary closure property alone does not supply the extra radius bound assumed on p. 98."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-backup-weights",
+      "title": "Subtract the backed-up weight at the next date",
+      "short_title": "The residual weight",
+      "summary": "The current score is linear in the feature vector. The mean of the reward plus continuation is another linear score in the same features. Subtraction gives the coefficient needed for the Q matrix.",
+      "audience": "Readers studying why the index of the weight inside the backup matters.",
+      "completion_definition": "Obtain the coefficient of the conditional residual mean and its bound of twice the radius.",
+      "learning_goals": [
+        "Match the value convention to a sequence of weights.",
+        "Use the next weight inside the current operator.",
+        "Bound the norm of the weight difference."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/BackupWeights.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "This calculation is local to a stage. The occupancy average and full rank statement are made separately."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-complete-rank",
+      "title": "A Q representation in the original feature dimension",
+      "short_title": "Rank under Bellman completeness",
+      "summary": "With a bounded backup operator, each candidate supplies a residual weight at every date. Pairing it with the mean feature of the roll-in policy represents every Q error.",
+      "audience": "Readers studying how a model assumption becomes a dimension bound on the full error matrix.",
+      "completion_definition": "Give the factorization of Q-Bellman errors and both uniform norm budgets.",
+      "learning_goals": [
+        "Use a different parameter sequence for each candidate.",
+        "Check all integrability and norm conditions.",
+        "Produce a common dimension for the factors at every stage."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/CompleteRank.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "A small Q rank alone gives no guarantee about the number of observations required for uniform estimation."
+      ],
+      "status": "compiled"
     }
   ]
 }

@@ -33525,6 +33525,265 @@
         "BanditRLProof.RL.BellmanRank.vRank",
         "BanditRLProof.RL.BellmanRank.qRank"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.table_inner",
+      "title": "Coordinate table and inner product",
+      "chapter": "rl-feature-means",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The existing linear regression table evaluates to the Euclidean inner product of the parameter and feature.",
+      "math": "q_u(x)=\\langle u,\\phi(x)\\rangle",
+      "intuition": "Expand the real dot product and use symmetry.",
+      "why": "Each state-action pair has a feature vector. Averaging a fixed linear score over pairs gives the score of the mean vector, whose norm is still at most one.",
+      "position": "Coordinate table and inner product",
+      "proof_idea": "Expand the real dot product and use symmetry.",
+      "lean_notes": "Coordinates are extracted from the Euclidean vectors.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.table"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.feature_means",
+      "title": "Norm and expectation of the mean feature",
+      "chapter": "rl-feature-means",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The feature is integrable, its mean has norm at most one and every average linear score is the corresponding inner product with that mean.",
+      "math": "\\begin{gathered}\\|X\\|\\le1\\\\\\int q_u\\,d\\nu=\\langle X,u\\rangle\\end{gathered}",
+      "intuition": "Use boundedness for integrability, then exchange the integral with a fixed linear functional.",
+      "why": "Each state-action pair has a feature vector. Averaging a fixed linear score over pairs gives the score of the mean vector, whose norm is still at most one.",
+      "position": "Norm and expectation of the mean feature",
+      "proof_idea": "Use boundedness for integrability, then exchange the integral with a fixed linear functional.",
+      "lean_notes": "The weight is fixed while taking the expectation.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.table_inner"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.table_size",
+      "title": "Magnitude of a linear score",
+      "chapter": "rl-feature-means",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "A unit feature bound controls the absolute score by the norm of the weight.",
+      "math": "|q_u(x)|\\le\\|u\\|",
+      "intuition": "Use Cauchy-Schwarz.",
+      "why": "Each state-action pair has a feature vector. Averaging a fixed linear score over pairs gives the score of the mean vector, whose norm is still at most one.",
+      "position": "Magnitude of a linear score",
+      "proof_idea": "Use Cauchy-Schwarz.",
+      "lean_notes": "This is a pointwise comparison.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.table_inner"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.prediction_size",
+      "title": "Bound the predicted state value",
+      "chapter": "rl-bounded-residuals",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A consistent bounded score has a prediction bounded by the same nonnegative B at every date.",
+      "math": "|V_i(s)|\\le B",
+      "intuition": "Evaluate at a maximizing action before the horizon and use terminal zero afterwards.",
+      "why": "A uniform bound on the action scores controls both the current score and the predicted continuation. The current reward adds at most one to their combined magnitude.",
+      "position": "Bound the predicted state value",
+      "proof_idea": "Evaluate at a maximizing action before the horizon and use terminal zero afterwards.",
+      "lean_notes": "No policy return identity is needed.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.predicted_greedy",
+        "BanditRLProof.RL.BellmanRank.predicted"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.loss_integrable",
+      "title": "Bounded samples under any probability law",
+      "chapter": "rl-bounded-residuals",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "At every preterminal date the sample loss obeys the magnitude bound and is integrable under every probability law on triples.",
+      "math": "\\begin{gathered}|\\ell_h|\\le2B+1\\\\\\ell_h\\in L^1(\\nu)\\end{gathered}",
+      "intuition": "Control the two scores and the reward, then use measurable boundedness.",
+      "why": "A uniform bound on the action scores controls both the current score and the predicted continuation. The current reward adds at most one to their combined magnitude.",
+      "position": "Bounded samples under any probability law",
+      "proof_idea": "Control the two scores and the reward, then use measurable boundedness.",
+      "lean_notes": "The bound applies to individual observations.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.prediction_size",
+        "BanditRLProof.RL.BellmanRank.predicted_measurable",
+        "BanditRLProof.RL.BellmanRank.residual"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.linear_columns",
+      "title": "A feature factorization for the full pair law",
+      "chapter": "rl-linear-columns",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "For bounded consistent scores and bounded linear mean coefficients, the Q rank is at most d. The displayed maps have budgets one and the maximum of one and C.",
+      "math": "\\begin{gathered}X_h(f)=\\mathbb E_{\\xi_h^f}\\phi\\\\\\mathcal E_h^Q(f,g)=\\langle X_h(f),U_h(g)\\rangle\\end{gathered}",
+      "intuition": "Establish sample integrability and integrate each linear mean over the roll-in pair law.",
+      "why": "After averaging the next state, suppose the residual is linear in a fixed feature map. Its coefficient supplies the column vector. The roll-in pair distribution supplies the row vector.",
+      "position": "A feature factorization for the full pair law",
+      "proof_idea": "Establish sample integrability and integrate each linear mean over the roll-in pair law.",
+      "lean_notes": "The common score bound and the bound on the conditional residual weights play different roles.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.feature_means",
+        "BanditRLProof.RL.BellmanRank.table_inner",
+        "BanditRLProof.RL.BellmanRank.loss_integrable",
+        "BanditRLProof.RL.BellmanRank.occupancy_laws",
+        "BanditRLProof.RL.BellmanRank.observation_probability",
+        "BanditRLProof.RL.BellmanRank.qRank"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.reward_kernel",
+      "title": "Recover the random reward formula",
+      "chapter": "rl-contextual-rank",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "At one stage, integrating the measured reward at each selected pair first gives the same error as subtracting the model reward.",
+      "math": "\\begin{gathered}x=(s,\\pi_0(s))\\\\\\mathcal E_0^Q=\\mathbb E_s\\mathbb E_{K_x}[q_0(x)-r]\\end{gathered}",
+      "intuition": "Use the roll-in action identity and linearity of each conditional integral.",
+      "why": "For a one-stage contextual problem the continuation value vanishes. The residual mean compares a candidate linear score with a linear mean reward at the action selected by the roll-in policy.",
+      "position": "Recover the random reward formula",
+      "proof_idea": "Use the roll-in action identity and linearity of each conditional integral.",
+      "lean_notes": "The inner integral has its own integrability requirement at every pair.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.error_actions",
+        "BanditRLProof.RL.BellmanRank.stepMean",
+        "BanditRLProof.RL.BellmanRank.stateLaw"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.contextual_rank",
+      "title": "Q rank in a contextual linear bandit",
+      "chapter": "rl-contextual-rank",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The Q rank is at most d with the given factors. Their norm bounds are one and the larger of one and R plus the norm of u. The iterated random reward formula also holds.",
+      "math": "\\begin{gathered}X_0(f)=\\mathbb E_\\mu[\\phi(s,\\pi_{0,f}(s))]\\\\W_0(g)=\\theta_g-u\\end{gathered}",
+      "intuition": "Use the terminal prediction, linear mean reward and the mean feature criterion.",
+      "why": "For a one-stage contextual problem the continuation value vanishes. The residual mean compares a candidate linear score with a linear mean reward at the action selected by the roll-in policy.",
+      "position": "Q rank in a contextual linear bandit",
+      "proof_idea": "Use the terminal prediction, linear mean reward and the mean feature criterion.",
+      "lean_notes": "The factorization uses the mean parameter without an extra radius condition on it.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.table_size",
+        "BanditRLProof.RL.BellmanRank.table_inner",
+        "BanditRLProof.RL.BellmanRank.linear_columns",
+        "BanditRLProof.RL.BellmanRank.reward_kernel"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.zero_table",
+      "title": "The zero weight gives zero value",
+      "chapter": "rl-complete-operator",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The maximum action score at weight zero vanishes at every state.",
+      "math": "\\bar q_0(s)=0",
+      "intuition": "The coordinate dot product is zero at every action.",
+      "why": "The operator on weights represents the Bellman backup at every pair. Its action at the zero vector recovers the reward function. A separate radius condition controls how large the backed-up weights can be.",
+      "position": "The zero weight gives zero value",
+      "proof_idea": "The coordinate dot product is zero at every action.",
+      "lean_notes": "This equality requires no measurable choice.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.table",
+        "BanditRLProof.StageControl.envelope"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.complete_operator",
+      "title": "Linear closure and the reward at zero",
+      "chapter": "rl-complete-operator",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The operator provides a witness for every linear backup. Every action envelope is integrable under any state probability and the output at zero represents the reward.",
+      "math": "\\langle T_h(0),\\phi(x)\\rangle=r_h(x)",
+      "intuition": "Use the coordinate identity and bound the envelope by the norm of its weight. Then evaluate the backup at zero.",
+      "why": "The operator on weights represents the Bellman backup at every pair. Its action at the zero vector recovers the reward function. A separate radius condition controls how large the backed-up weights can be.",
+      "position": "Linear closure and the reward at zero",
+      "proof_idea": "Use the coordinate identity and bound the envelope by the norm of its weight. Then evaluate the backup at zero.",
+      "lean_notes": "The identities concern all weights, with the radius condition restricted to the ball.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.boundedBackups",
+        "BanditRLProof.RL.BellmanRank.zero_table",
+        "BanditRLProof.RL.BellmanRank.table_inner",
+        "BanditRLProof.RL.BellmanRank.table_size",
+        "BanditRLProof.FixedRegression.closedBackups"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.terminal_envelope",
+      "title": "Represent the terminal prediction",
+      "chapter": "rl-backup-weights",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The prediction agrees with the linear-score envelope even at the terminal date.",
+      "math": "V_i=\\bar q_{w_i}\\quad(i\\le H)",
+      "intuition": "Use the zero-weight identity at H and the prediction rule earlier.",
+      "why": "The current score is linear in the feature vector. The mean of the reward plus continuation is another linear score in the same features. Subtraction gives the coefficient needed for the Q matrix.",
+      "position": "Represent the terminal prediction",
+      "proof_idea": "Use the zero-weight identity at H and the prediction rule earlier.",
+      "lean_notes": "The terminal coefficient is the zero vector.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.zero_table",
+        "BanditRLProof.RL.BellmanRank.predicted"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.backup_weights",
+      "title": "Mean residual at a single pair",
+      "chapter": "rl-backup-weights",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The mean residual has the given coefficient at every pair and its norm is at most twice the parameter radius.",
+      "math": "\\begin{gathered}U_h=w_h-T_h(w_{h+1})\\\\B_h(x)=\\langle U_h,\\phi(x)\\rangle\\end{gathered}",
+      "intuition": "Use the operator identity on the next weight, boundedness of its image and the terminal convention.",
+      "why": "The current score is linear in the feature vector. The mean of the reward plus continuation is another linear score in the same features. Subtraction gives the coefficient needed for the Q matrix.",
+      "position": "Mean residual at a single pair",
+      "proof_idea": "Use the operator identity on the next weight, boundedness of its image and the terminal convention.",
+      "lean_notes": "No linearity of the operator itself is required.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.terminal_envelope",
+        "BanditRLProof.RL.BellmanRank.complete_operator",
+        "BanditRLProof.RL.BellmanRank.table_inner",
+        "BanditRLProof.RL.BellmanRank.stepMean"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.complete_rank",
+      "title": "Linear Bellman completeness gives Q rank at most d",
+      "chapter": "rl-complete-rank",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "The Q rank is at most the feature dimension. The mean feature and the current weight minus the backup of the next weight factor each stage matrix with the indicated bounds.",
+      "math": "\\begin{gathered}\\mathcal E^Q_h(f,g)=\\langle X_h(f),W_h(g)\\rangle\\\\B_X=1,\\quad B_W=\\max(1,2R)\\end{gathered}",
+      "intuition": "Use the pointwise residual formula and integrate it under the roll-in pair law.",
+      "why": "With a bounded backup operator, each candidate supplies a residual weight at every date. Pairing it with the mean feature of the roll-in policy represents every Q error.",
+      "position": "Linear Bellman completeness gives Q rank at most d",
+      "proof_idea": "Use the pointwise residual formula and integrate it under the roll-in pair law.",
+      "lean_notes": "The score cap H and the invariant radius condition are both retained.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.linear_columns",
+        "BanditRLProof.RL.BellmanRank.backup_weights",
+        "BanditRLProof.RL.BellmanRank.boundedBackups",
+        "BanditRLProof.RL.BellmanRank.qRank"
+      ]
     }
   ]
 }

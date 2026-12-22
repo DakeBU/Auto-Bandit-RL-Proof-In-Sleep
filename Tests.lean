@@ -474,3 +474,10 @@ import Tests.ValueBellmanRank
 import Tests.ActionBellmanRank
 import Tests.FactorCentering
 import Tests.RealizedRank
+import Tests.FeatureMeans
+import Tests.BoundedResiduals
+import Tests.LinearColumns
+import Tests.ContextualRank
+import Tests.CompleteOperator
+import Tests.BackupWeights
+import Tests.CompleteRank

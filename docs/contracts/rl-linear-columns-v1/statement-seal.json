@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Shared factorization in Propositions 8.3 and 8.4, printed p. 98 / PDF p. 110",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=110"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "An initial probability distribution and a family of consistent measurable scores with a common absolute bound. The features are measurable and have norm at most one. Every conditional residual mean is linear with coefficient norm at most C.",
+    "Probability initialization, measurable unit-bounded features, bounded consistent scores and the linear mean identity at every pair."
+  ],
+  "representation": [
+    "This shared sufficient condition concerns Q averages. It does not establish a V rank bound.",
+    "Use separate constants for a common absolute score cap and a bound on the norm of each residual coefficient. Keep the feature distribution in the row and the conditional residual coefficient in the column."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.linear_columns": {
+      "header": "theorem linear_columns :\n  ∀ {S A F : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A]\n    (M : Model S A) (μ : Measure S) [IsProbabilityMeasure μ] (H d : ℕ)\n    (φ : S × A → EuclideanSpace ℝ (Fin d)) (Q : F → ℕ → S × A → ℝ)\n    (π : F → ℕ → S → A) (U : ℕ → F → EuclideanSpace ℝ (Fin d)) (B C : ℝ),\n    Measurable φ → (∀ x, ‖φ x‖ ≤ 1) →\n    (∀ g, consistent H (Q g) (π g)) → (∀ g h, h < H → ∀ x, |Q g h x| ≤ B) →\n    (∀ h < H, ∀ g, ‖U h g‖ ≤ C) →\n    (∀ h < H, ∀ g x, stepMean M H h (Q g) x = ⟪U h g,φ x⟫) →\n    qRank M μ H d Q π ∧\n    ∀ h < H, factors (fun f g => qError M μ H h (π f) (Q g))\n      (fun f => ∫ x, φ x ∂pairLaw M μ (π f) h) (U h) 1 (max 1 C)",
+      "sha256": "1e122c6b7c5ad516c6651f96058f9ea3d10b7cbebdde39ca43a8a39385e3801f"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/LinearColumns.lean": "7e317a8b08f64a0395819d3b5749ef67644e7cc2fce1d1244325fef54cb03556"
+  },
+  "blind_packet_sha256": "72d26e5b9a759e9af498bfdf0a267aa05e66f063eaf978871773736a33f66b0a",
+  "packet_digests": [
+    "72d26e5b9a759e9af498bfdf0a267aa05e66f063eaf978871773736a33f66b0a"
+  ],
+  "reviewed_statement": "def linearTarget : Prop :=\n  ∀ {S A F : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A]\n    (M : Model S A) (μ : Measure S) [IsProbabilityMeasure μ] (H d : ℕ)\n    (φ : S × A → EuclideanSpace ℝ (Fin d)) (Q : F → ℕ → S × A → ℝ)\n    (π : F → ℕ → S → A) (U : ℕ → F → EuclideanSpace ℝ (Fin d)) (B C : ℝ),\n    Measurable φ → (∀ x, ‖φ x‖ ≤ 1) →\n    (∀ g, consistent H (Q g) (π g)) → (∀ g h, h < H → ∀ x, |Q g h x| ≤ B) →\n    (∀ h < H, ∀ g, ‖U h g‖ ≤ C) →\n    (∀ h < H, ∀ g x, stepMean M H h (Q g) x = ⟪U h g,φ x⟫) →\n    qRank M μ H d Q π ∧\n    ∀ h < H, factors (fun f g => qError M μ H h (π f) (Q g))\n      (fun f => ∫ x, φ x ∂pairLaw M μ (π f) h) (U h) 1 (max 1 C)",
+  "correspondence": "A shared sufficient condition for Q rank at most the feature dimension."
+}

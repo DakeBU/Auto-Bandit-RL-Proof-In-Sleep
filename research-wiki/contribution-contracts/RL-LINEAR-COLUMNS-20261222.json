@@ -1,0 +1,170 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-LINEAR-COLUMNS-20261222",
+  "route": "reinforcement-learning/chapter-8/linear-columns",
+  "frontier_cell": "rl-linear-columns",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Shared factorization in Propositions 8.3 and 8.4, printed p. 98 / PDF p. 110",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=110"
+  },
+  "target": "Exhibit Q-Bellman rank at most the feature dimension with both factors identified.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/LinearColumns.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.BellmanRank.linear_columns"
+  ],
+  "source_assumptions": [
+    "An initial probability distribution and a family of consistent measurable scores with a common absolute bound. The features are measurable and have norm at most one. Every conditional residual mean is linear with coefficient norm at most C.",
+    "Probability initialization, measurable unit-bounded features, bounded consistent scores and the linear mean identity at every pair."
+  ],
+  "representation": [
+    "This shared sufficient condition concerns Q averages. It does not establish a V rank bound.",
+    "Use separate constants for a common absolute score cap and a bound on the norm of each residual coefficient. Keep the feature distribution in the row and the conditional residual coefficient in the column."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Checked FittedIteration, FreshRegression, GenerativeLSVI, OfflinePlanning, stagewise control, feature norms, the Q rank definition and Mathlib integration of fixed inner products. Use the shared observation law, integrability under arbitrary triple distributions and exchange of an inner product with a mean."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.RL.BellmanRank.feature_means",
+      "BanditRLProof.RL.BellmanRank.table_inner",
+      "BanditRLProof.RL.BellmanRank.loss_integrable",
+      "BanditRLProof.RL.BellmanRank.observation_probability",
+      "BanditRLProof.RL.BellmanRank.occupancy_laws",
+      "BanditRLProof.RL.BellmanRank.qRank"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.BellmanRank.linear_columns"
+    ],
+    "known_consumers": [
+      "Tests.LinearColumnsCanary.null_columns",
+      "Tests.LinearColumnsCanary.first_mean",
+      "BanditRLProof.RL.BellmanRank.contextual_rank",
+      "BanditRLProof.RL.BellmanRank.complete_rank"
+    ],
+    "planned_consumers": [
+      "Share the exact Q factor construction and its norm estimates between both linear examples."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Prove the witness formula along with the rank predicate. The sample integrability clause follows from B and the column bound from C."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-linear-columns",
+    "blind_decoder": "Independent neutral_o reconstructed all seven AW40 targets, including the score bound B and residual coefficient bound C of the common criterion. For consistent scores bounded by B and linear conditional mean coefficients bounded by C, the row factor is the mean feature and the second bound is the larger of one and C. Packet SHA256 values 72d26e5b9a759e9af498bfdf0a267aa05e66f063eaf978871773736a33f66b0a",
+    "source_reviewer": "Independent dual_source read pp. 37, 97 and 98 of the June 27, 2026 draft before comparing the packet to the reconstruction. Accepted with explicit retention of the uniform score bound in addition to the coefficient bound. It was present in the full blind reading and the signature.",
+    "remaining_semantic_delta": "This shared sufficient condition concerns Q averages. It does not establish a V rank bound. Use separate constants for a common absolute score cap and a bound on the norm of each residual coefficient. Keep the feature distribution in the row and the conditional residual coefficient in the column."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "Use the original finite-horizon control problem. A coordinate conversion connects the existing chapter 3 table to the Euclidean factors without changing the reward or pair distribution.",
+    "focus_targets": [
+      "BanditRLProof.RL.BellmanRank.linear_columns"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: A linear conditional mean gives a Q rank bound",
+    "banditrlwiki": "no-change-with-reason: the stage model and the two average Bellman errors refer to the same measurable control problem.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "A shared sufficient condition for Q rank at most the feature dimension.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.LinearColumns",
+      "python -B -m unittest tools.test_book_registry",
+      "Check the null-column case at dimension zero and the first-date mean feature bound."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/LinearColumns.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-linear-columns:72d26e5b9a759e9af498bfdf0a267aa05e66f063eaf978871773736a33f66b0a"
+      ],
+      "expected_information_gain": "Exhibit Q-Bellman rank at most the feature dimension with both factors identified.",
+      "shared_verified_context_digest": "72d26e5b9a759e9af498bfdf0a267aa05e66f063eaf978871773736a33f66b0a"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Use the uniform score bound B.",
+      "selection_reason": "Prove the witness formula along with the rank predicate. The sample integrability clause follows from B and the column bound from C."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 1,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Shared factorization in Propositions 8.3 and 8.4",
+        "One-stage feature average in Proposition 8.3"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.BellmanRank.linear_columns"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

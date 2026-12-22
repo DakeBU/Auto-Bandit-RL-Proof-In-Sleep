@@ -2161,6 +2161,40 @@ class BookRegistryTests(unittest.TestCase):
                     signature = " ".join(header.split()).encode()
                     self.assertEqual(hashlib.sha256(signature).hexdigest(), nodes[key]["statement_sha256"])
 
+    def test_linear_columns_and_contextual_and_complete_rank_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-feature-means", (
+                "table_inner", "feature_means", "table_size",
+            )),
+            ("rl-bounded-residuals", (
+                "prediction_size", "loss_integrable",
+            )),
+            ("rl-linear-columns", (
+                "linear_columns",
+            )),
+            ("rl-contextual-rank", (
+                "reward_kernel", "contextual_rank",
+            )),
+            ("rl-complete-operator", (
+                "zero_table", "complete_operator", "boundedBackups",
+            )),
+            ("rl-backup-weights", (
+                "terminal_envelope", "backup_weights",
+            )),
+            ("rl-complete-rank", (
+                "complete_rank",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.RL.BellmanRank." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
     def test_sleeping_kt_and_policy_comparisons_have_distinct_owners(self):
         registry = self.registry(verified=True)
         nodes = membership_index(registry)
