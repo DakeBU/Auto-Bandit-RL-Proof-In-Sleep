@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "The mean identity after equation (8.3), printed p. 99 / PDF p. 111",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "An active date, a probability start, measurable roll-in, a consistent candidate with measurable greedy actions and a nonempty finite action set with measurable singletons.",
+    "Probability initial law, measurable roll-in, consistent candidate, finite nonempty actions with measurable singletons. The expectation identity requires integrability."
+  ],
+  "representation": [
+    "Every identity concerns one fixed candidate at one stage. A claim about selecting a candidate from the data requires additional analysis.",
+    "Keep separate laws for the target and the exploration samples. Use the transferred integrability premise to evaluate the signed integral."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.value_mean": {
+      "header": "theorem value_mean :\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass A]\n    [Fintype A] [Nonempty A] (M : Model S A) (μ : Measure S) [IsProbabilityMeasure μ]\n    (H h : ℕ), h < H →\n    ∀ (π ρ : ℕ → S → A) (q : ℕ → S × A → ℝ),\n    (∀ i, Measurable (π i)) → consistent H q ρ →\n    let W := importanceLoss M H h ρ q\n    let ν := explorationLaw M μ h π\n    (Integrable W ν ↔\n      Integrable (Function.uncurry (residual M H h q)) (observationLaw M μ h π ρ)) ∧\n    (Integrable W ν → (∫ z, W z ∂ν) = vError M μ H h π ρ q)",
+      "sha256": "625adc1eaee64f41c37347dc655a10166239636af6a5c226b500bb0617c641af"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ValueUnbiased.lean": "b541715fde79affe2b0a74f84aa4e4ee9dd2f86b80ee603a95cc2aa88846e432"
+  },
+  "blind_packet_sha256": "98ab9f651cfe47e379ef601751abc4ddad3aa0be0de2701181651cb88e8ac706",
+  "packet_digests": [
+    "98ab9f651cfe47e379ef601751abc4ddad3aa0be0de2701181651cb88e8ac706"
+  ],
+  "reviewed_statement": "def valueMeanTarget : Prop :=\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass A]\n    [Fintype A] [Nonempty A] (M : Model S A) (μ : Measure S) [IsProbabilityMeasure μ]\n    (H h : ℕ), h < H →\n    ∀ (π ρ : ℕ → S → A) (q : ℕ → S × A → ℝ),\n    (∀ i, Measurable (π i)) → consistent H q ρ →\n    let W := importanceLoss M H h ρ q\n    let ν := explorationLaw M μ h π\n    (Integrable W ν ↔\n      Integrable (Function.uncurry (residual M H h q)) (observationLaw M μ h π ρ)) ∧\n    (Integrable W ν → (∫ z, W z ∂ν) = vError M μ H h π ρ q)",
+  "correspondence": "Unnumbered expectation after (8.3) with the measure-theoretic conditions displayed."
+}

@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 8.3.1, empirical average, printed p. 98 / PDF p. 110",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=110"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A positive batch size, an integrable real loss, and a common distribution for every coordinate of the recorded batch.",
+    "An integrable loss and measure-preserving projections from the batch law to the observation law.",
+    "Any probability law and integrable real loss."
+  ],
+  "representation": [
+    "The averaging operator is defined at all natural sizes in Lean. The mean identities explicitly require a nonempty batch.",
+    "Use Fin m as the coordinate index and a positive sample size. The general identity needs only measure-preserving coordinate projections."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.marginal_mean": {
+      "header": "theorem marginal_mean {Z : Type*} [MeasurableSpace Z] {m : ℕ}\n    (ν : Measure Z) (D : Measure (Fin m → Z)) (L : Z → ℝ) (hm : 0 < m)\n    (hd : ∀ i, MeasurePreserving (Function.eval i) D ν) (hi : Integrable L ν) :\n    Integrable (batchMean L) D ∧\n      (∫ d, batchMean L d ∂D) = ∫ z, L z ∂ν",
+      "sha256": "b005004d325821179af3b479ebba2332050cb6ff8863bf9793afcbcc160f48ef"
+    },
+    "BanditRLProof.RL.BellmanRank.batch_expectation": {
+      "header": "theorem batch_expectation :\n  ∀ {Z : Type*} [MeasurableSpace Z] (ν : Measure Z) [IsProbabilityMeasure ν]\n    (L : Z → ℝ) (m : ℕ), 0 < m → Integrable L ν →\n    let D := Measure.pi (fun _ : Fin m => ν)\n    Integrable (batchMean L) D ∧\n    (∫ d, batchMean L d ∂D) = ∫ z, L z ∂ν",
+      "sha256": "16b335cf572cbd52fc28daa6744d233fa586a2ffc43fe4bf9f55c751af5d94eb"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/BatchExpectation.lean": "208635ead1f387bcfd6aa5456e2f577349a1df80accf214542ae4f099b8562df"
+  },
+  "blind_packet_sha256": "98ab9f651cfe47e379ef601751abc4ddad3aa0be0de2701181651cb88e8ac706",
+  "packet_digests": [
+    "98ab9f651cfe47e379ef601751abc4ddad3aa0be0de2701181651cb88e8ac706"
+  ],
+  "reviewed_statement": "def batchMean {Z : Type*} {m : ℕ} (L : Z → ℝ) (D : Fin m → Z) : ℝ :=\n  (∑ i, L (D i)) / (m : ℝ)\n\ndef batchTarget : Prop :=\n  ∀ {Z : Type*} [MeasurableSpace Z] (ν : Measure Z) [IsProbabilityMeasure ν]\n    (L : Z → ℝ) (m : ℕ), 0 < m → Integrable L ν →\n    let D := Measure.pi (fun _ : Fin m => ν)\n    Integrable (batchMean L) D ∧\n    (∫ d, batchMean L d ∂D) = ∫ z, L z ∂ν",
+  "correspondence": "The empirical mean definition on p. 98 and its expectation, without a concentration conclusion."
+}

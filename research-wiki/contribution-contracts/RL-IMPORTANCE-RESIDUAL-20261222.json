@@ -1,0 +1,173 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-IMPORTANCE-RESIDUAL-20261222",
+  "route": "reinforcement-learning/chapter-8/importance-residual",
+  "frontier_cell": "rl-importance-residual",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Equation (8.3), the importance-weighted loss, printed p. 99 / PDF p. 111",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111"
+  },
+  "target": "Identify the pointwise formula and verify that the weighted loss is measurable.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/ImportanceResidual.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.BellmanRank.residual_measurable",
+    "BanditRLProof.RL.BellmanRank.importance_formula"
+  ],
+  "source_assumptions": [
+    "A finite horizon with a measurable score and a measurable maximizing action at each active date. The nonempty finite action set has measurable singletons.",
+    "A consistent score on a nonempty action space, at an active date.",
+    "Consistent score and measurable greedy policy with nonempty finite actions and measurable singletons."
+  ],
+  "representation": [
+    "A fixed measurable greedy choice is supplied. No tie-breaking procedure is constructed.",
+    "Use real multiplication of the signed residual by the real value of the finite density. Require consistency and a measurable maximizing policy."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Checked the existing occupancy laws, error observations, FiniteLS sample product, FiniteLoss deviation, other empirical means in the library and Mathlib uniform actions and integration. Represent each active envelope by its attained value and compose the residual with the pair and state projections."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.RL.BellmanRank.weight_measurable",
+      "BanditRLProof.RL.BellmanRank.predicted_measurable",
+      "BanditRLProof.RL.BellmanRank.residual"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.BellmanRank.residual_measurable",
+      "BanditRLProof.RL.BellmanRank.importance_formula",
+      "BanditRLProof.RL.BellmanRank.importanceLoss"
+    ],
+    "known_consumers": [
+      "Tests.ImportanceResidualCanary.matched",
+      "Tests.ImportanceResidualCanary.misses",
+      "BanditRLProof.RL.BellmanRank.value_mean",
+      "BanditRLProof.RL.BellmanRank.error_estimates"
+    ],
+    "planned_consumers": [
+      "Use one loss for each candidate on the same exploration data."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Keep the inverse propensity formula pointwise for both signs of the residual."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-importance-residual",
+    "blind_decoder": "Independent neutral_o reconstructed six targets in AX41 and the additional Q law with general marginals in AX41b. The weighted loss is measurable with value the indicator divided by the uniform atom mass times the residual. Packet SHA256 values 98ab9f651cfe47e379ef601751abc4ddad3aa0be0de2701181651cb88e8ac706",
+    "source_reviewer": "Independent dual_source compared the statements with pp. 98–99 of the June 27, 2026 draft and confirmed the enlarged Q domain on a second reading. Accepted. No absolute value or square changes the signed target.",
+    "remaining_semantic_delta": "A fixed measurable greedy choice is supplied. No tie-breaking procedure is constructed. Use real multiplication of the signed residual by the real value of the finite density. Require consistency and a measurable maximizing policy."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "Retain the original transition kernel in the exploration law. A density depending only on the recorded state and action selects the evaluated policy, so the signed argument follows from equality of measures and integrability.",
+    "focus_targets": [
+      "BanditRLProof.RL.BellmanRank.residual_measurable",
+      "BanditRLProof.RL.BellmanRank.importance_formula"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: How large is one weighted Bellman residual?",
+    "banditrlwiki": "no-change-with-reason: the stage model and the two average Bellman errors refer to the same measurable control problem.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "Equation (8.3) with an explicit finite measurable action interface.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.ImportanceResidual",
+      "python -B -m unittest tools.test_book_registry",
+      "Check the final date on two actions with a hit and a miss."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/ImportanceResidual.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-importance-residual:98ab9f651cfe47e379ef601751abc4ddad3aa0be0de2701181651cb88e8ac706"
+      ],
+      "expected_information_gain": "Identify the pointwise formula and verify that the weighted loss is measurable.",
+      "shared_verified_context_digest": "98ab9f651cfe47e379ef601751abc4ddad3aa0be0de2701181651cb88e8ac706"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "At an active next date the maximizer attains the envelope.",
+      "selection_reason": "Keep the inverse propensity formula pointwise for both signs of the residual."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 2,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Equation (8.3), the importance-weighted loss",
+        "Bellman residual before reweighting"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.BellmanRank.residual_measurable",
+        "BanditRLProof.RL.BellmanRank.importance_formula"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

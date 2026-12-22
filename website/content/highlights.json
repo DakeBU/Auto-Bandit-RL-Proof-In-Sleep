@@ -33784,6 +33784,209 @@
         "BanditRLProof.RL.BellmanRank.boundedBackups",
         "BanditRLProof.RL.BellmanRank.qRank"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.match_finite",
+      "title": "Finiteness of every action weight",
+      "chapter": "rl-uniform-match",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The inverse mass on a match is finite, as is the weight zero elsewhere.",
+      "math": "\\omega(a)<\\infty",
+      "intuition": "Split on agreement with the selected action.",
+      "why": "A single match among k equally likely actions gets weight k. Every other action gets zero. Averaging this weighted observation recovers exactly the selected value.",
+      "position": "Finiteness of every action weight",
+      "proof_idea": "Split on agreement with the selected action.",
+      "lean_notes": "This is a statement about the weight alone.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.uniform_match",
+      "title": "Recover a selected test value",
+      "chapter": "rl-uniform-match",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The uniform law is a probability measure of mass one over k on each action. Integrating any weighted nonnegative test gives its selected value.",
+      "math": "\\int\\omega F\\,dU=F(b)",
+      "intuition": "Evaluate the finite sum at the one matching action.",
+      "why": "A single match among k equally likely actions gets weight k. Every other action gets zero. Averaging this weighted observation recovers exactly the selected value.",
+      "position": "Recover a selected test value",
+      "proof_idea": "Evaluate the finite sum at the one matching action.",
+      "lean_notes": "The argument uses nonnegative extended arithmetic.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.weight_measurable",
+      "title": "A measurable weight on triples",
+      "chapter": "rl-exploration-measure",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The agreement weight is a measurable function of the triple.",
+      "math": "\\omega(z)=k\\mathbf1_{a=\\rho_h(s)}",
+      "intuition": "Map into the finite pair of chosen and recorded actions before evaluating the weight.",
+      "why": "Weight a recorded triple by whether its action matches the evaluated selector. This changes the distribution of the action while preserving the roll-in state and the transition conditional on the pair.",
+      "position": "A measurable weight on triples",
+      "proof_idea": "Map into the finite pair of chosen and recorded actions before evaluating the weight.",
+      "lean_notes": "No successor coordinate enters the comparison.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.propensityWeight",
+        "BanditRLProof.RL.BellmanRank.matchMass"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.exploration_measure",
+      "title": "Exact target law after weighting",
+      "chapter": "rl-exploration-measure",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The exploration law is a probability measure. Its finite measurable weight gives exactly the triple law using the selected action.",
+      "math": "d\\xi_\\rho=\\omega\\,d\\nu",
+      "intuition": "Integrate over the next state, use the uniform match identity and then average over the roll-in states.",
+      "why": "Weight a recorded triple by whether its action matches the evaluated selector. This changes the distribution of the action while preserving the roll-in state and the transition conditional on the pair.",
+      "position": "Exact target law after weighting",
+      "proof_idea": "Integrate over the next state, use the uniform match identity and then average over the roll-in states.",
+      "lean_notes": "The roll-in and the conditional transition stay fixed.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.weight_measurable",
+        "BanditRLProof.RL.BellmanRank.uniform_match",
+        "BanditRLProof.RL.BellmanRank.match_finite",
+        "BanditRLProof.RL.BellmanRank.occupancy_laws"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.residual_measurable",
+      "title": "A measurable signed residual",
+      "chapter": "rl-importance-residual",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The residual is measurable on the full space of recorded triples.",
+      "math": "L=q_h-r_h-V_{h+1}",
+      "intuition": "Compose the pair score and reward with the first projection and the predicted continuation with the second.",
+      "why": "A matching action multiplies the signed residual by the number of actions. A different action gives zero. The rule preserves the sign of a match, including a negative one.",
+      "position": "A measurable signed residual",
+      "proof_idea": "Compose the pair score and reward with the first projection and the predicted continuation with the second.",
+      "lean_notes": "A measurable supplied selector represents the attained next value.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.predicted_measurable"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.importance_formula",
+      "title": "Signed residual divided by the action propensity",
+      "chapter": "rl-importance-residual",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The weighted loss is measurable and satisfies the inverse uniform probability formula pointwise.",
+      "math": "W=\\frac{\\mathbf1_{a=\\rho_h(s)}}{1/k}L",
+      "intuition": "Multiply measurable functions and distinguish agreement from disagreement.",
+      "why": "A matching action multiplies the signed residual by the number of actions. A different action gives zero. The rule preserves the sign of a match, including a negative one.",
+      "position": "Signed residual divided by the action propensity",
+      "proof_idea": "Multiply measurable functions and distinguish agreement from disagreement.",
+      "lean_notes": "The selected action belongs to the evaluated candidate.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.residual_measurable",
+        "BanditRLProof.RL.BellmanRank.weight_measurable"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.value_mean",
+      "title": "Target integrability and V unbiasedness",
+      "chapter": "rl-value-unbiased",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "The weighted loss is integrable exactly when the target residual is integrable. Under this condition the weighted mean equals the V error.",
+      "math": "\\begin{gathered}W\\in L^1(\\nu)\\iff L\\in L^1(\\xi_\\rho)\\\\\\mathbb E_\\nu W=\\mathcal E_h^V\\end{gathered}",
+      "intuition": "Use equality of measures and the signed integral formula for a finite density.",
+      "why": "Integrability under the target action law is enough to take the mean of the weighted loss under uniform exploration. Very large losses on actions that never match have no effect on this requirement.",
+      "position": "Target integrability and V unbiasedness",
+      "proof_idea": "Use equality of measures and the signed integral formula for a finite density.",
+      "lean_notes": "The equivalence extends the printed expectation identity.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.exploration_measure",
+        "BanditRLProof.RL.BellmanRank.importance_formula",
+        "BanditRLProof.RL.BellmanRank.sample_errors"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.marginal_mean",
+      "title": "A common marginal suffices",
+      "chapter": "rl-batch-expectation",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A finite positive batch with the prescribed coordinate marginals has an integrable empirical average with the stated integral.",
+      "math": "\\int\\bar J\\,dD=\\int J\\,d\\lambda",
+      "intuition": "Pull back one integral per coordinate and add them.",
+      "why": "Linearity of expectation only needs each recorded observation to have the intended marginal law. Dependence between observations can still change the variability of the mean.",
+      "position": "A common marginal suffices",
+      "proof_idea": "Pull back one integral per coordinate and add them.",
+      "lean_notes": "The joint law need not factor.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.batch_expectation",
+      "title": "Mean of a product sample",
+      "chapter": "rl-batch-expectation",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Under a product probability law the sample mean is integrable and unbiased.",
+      "math": "\\mathbb E_{\\lambda^m}\\bar J=\\mathbb E_\\lambda J",
+      "intuition": "Coordinate projections of a product sample have the required marginal.",
+      "why": "Linearity of expectation only needs each recorded observation to have the intended marginal law. Dependence between observations can still change the variability of the mean.",
+      "position": "Mean of a product sample",
+      "proof_idea": "Coordinate projections of a product sample have the required marginal.",
+      "lean_notes": "The population loss is fixed throughout the batch.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.marginal_mean"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.policy_batch",
+      "title": "On-policy Q batch identity",
+      "chapter": "rl-policy-batch",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "With correct on-policy triple marginals and an integrable residual, the empirical mean is integrable and has the Q expectation.",
+      "math": "\\mathbb E_D\\bar L=\\mathcal E_h^Q",
+      "intuition": "Use the mean formula for a common marginal and the Q observation identity.",
+      "why": "To estimate the Q error, follow the roll-in policy through the recorded action. The candidate supplies the score and next prediction. The two policies may disagree.",
+      "position": "On-policy Q batch identity",
+      "proof_idea": "Use the mean formula for a common marginal and the Q observation identity.",
+      "lean_notes": "The batch can be dependent. Only the roll-in policy supplies the current action.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.marginal_mean",
+        "BanditRLProof.RL.BellmanRank.sample_errors"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.error_estimates",
+      "title": "Product-batch expectations in both modes",
+      "chapter": "rl-error-estimates",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Each estimator is integrable and unbiased for its own error when the corresponding target residual is integrable.",
+      "math": "\\begin{gathered}\\mathbb E_D\\bar L=\\mathcal E_h^Q\\\\\\mathbb E_E\\bar W=\\mathcal E_h^V\\end{gathered}",
+      "intuition": "Apply the on-policy formula to the Q product law and the weighted formula followed by sample averaging to the V product law.",
+      "why": "An on-policy batch and a uniform-action batch answer different questions. The first estimates the Q error directly. The second uses action weights to estimate the V error for a chosen candidate.",
+      "position": "Product-batch expectations in both modes",
+      "proof_idea": "Apply the on-policy formula to the Q product law and the weighted formula followed by sample averaging to the V product law.",
+      "lean_notes": "There is a separate implication for each integrability premise. No joint distribution between modes is needed.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.policy_batch",
+        "BanditRLProof.RL.BellmanRank.exploration_measure",
+        "BanditRLProof.RL.BellmanRank.value_mean",
+        "BanditRLProof.RL.BellmanRank.batch_expectation"
+      ]
     }
   ]
 }

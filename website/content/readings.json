@@ -70373,6 +70373,1127 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=49"
         }
       ]
+    },
+    {
+      "slug": "rl-uniform-match",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Equation (8.3), the uniform action",
+        "pages": "printed p. 99 / PDF p. 111",
+        "pdf_page": 111,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111"
+      },
+      "notation": [
+        {
+          "term": "k",
+          "meaning": "The number of possible actions."
+        },
+        {
+          "term": "U",
+          "meaning": "The uniform action distribution."
+        },
+        {
+          "term": "b",
+          "meaning": "The action whose value we seek."
+        },
+        {
+          "term": "F",
+          "meaning": "An extended nonnegative test on actions."
+        }
+      ],
+      "algorithm": {
+        "title": "Recover an action value",
+        "kind": "A uniform action",
+        "steps": [
+          {
+            "title": "Draw once",
+            "detail": "Draw the action without consulting b.",
+            "math": "U\\{a\\}=1/k",
+            "fallback": "Each draw is equally likely."
+          },
+          {
+            "title": "Keep a match",
+            "detail": "Use the inverse of this probability.",
+            "math": "\\omega(a)=k\\mathbf1_{a=b}",
+            "fallback": "Only a matching action can contribute."
+          },
+          {
+            "title": "Average",
+            "detail": "Multiply the test by the weight before averaging.",
+            "math": "\\mathbb E_U[\\omega F]=F(b)",
+            "fallback": "The factor k cancels its own sampling cost in expectation."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.match_finite",
+        "BanditRLProof.RL.BellmanRank.uniform_match"
+      ],
+      "source_theorems": [
+        {
+          "label": "Finiteness of every action weight",
+          "pages": "printed 99 / PDF 111",
+          "pdf_page": 111,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111",
+          "math": "\\omega(a)<\\infty",
+          "fallback": "The inverse mass on a match is finite, as is the weight zero elsewhere.",
+          "plain": "The inverse mass on a match is finite, as is the weight zero elsewhere.",
+          "relationship": "Split on agreement with the selected action.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nonempty finite action set with measurable singletons, one selected action b and a uniform draw.",
+            "assumptions": "Finite action type.",
+            "parameters": "Every selected and sampled action.",
+            "guarantee": "The inverse mass on a match is finite, as is the weight zero elsewhere.",
+            "evaluation": "Compute the point masses and integrate the weighted test exactly."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This is a statement about the weight alone."
+          }
+        },
+        {
+          "label": "Recover a selected test value",
+          "pages": "printed 99 / PDF 111",
+          "pdf_page": 111,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111",
+          "math": "\\int\\omega F\\,dU=F(b)",
+          "fallback": "The uniform law is a probability measure of mass one over k on each action. Integrating any weighted nonnegative test gives its selected value.",
+          "plain": "The uniform law is a probability measure of mass one over k on each action. Integrating any weighted nonnegative test gives its selected value.",
+          "relationship": "Evaluate the finite sum at the one matching action.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nonempty finite action set with measurable singletons, one selected action b and a uniform draw.",
+            "assumptions": "Nonempty finite actions with measurable singletons.",
+            "parameters": "Every selected action and nonnegative test.",
+            "guarantee": "The uniform law is a probability measure of mass one over k on each action. Integrating any weighted nonnegative test gives its selected value.",
+            "evaluation": "Compute the point masses and integrate the weighted test exactly."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The argument uses nonnegative extended arithmetic."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "One green action out of three",
+        "intro": "Take a test with values two, seven and five. Select the middle action.",
+        "steps": [
+          {
+            "title": "Draw uniformly",
+            "detail": "The middle action appears one third of the time.",
+            "math": "U\\{b\\}=1/3",
+            "fallback": "Two other actions share the remaining mass."
+          },
+          {
+            "title": "Weight the observations",
+            "detail": "Matching multiplies the value seven by three.",
+            "math": "(0,21,0)",
+            "fallback": "A single draw can be quite large."
+          },
+          {
+            "title": "Average the three values",
+            "detail": "Each weighted observation has probability one third.",
+            "math": "21/3=7",
+            "fallback": "The middle value returns exactly."
+          }
+        ],
+        "takeaway": "The weighted observation can exceed every original test value even though its mean is correct.",
+        "boundary": "A single available action has mass one and always matches."
+      },
+      "proof_bridge": {
+        "title": "Reduce the integral to one atom",
+        "summary": "With measurable singletons the integral is a finite sum over atoms. This makes the treatment of zero contributions explicit.",
+        "steps": [
+          {
+            "title": "Expand",
+            "detail": "Multiply each contribution by its probability.",
+            "math": "\\sum_a\\omega(a)F(a)U\\{a\\}",
+            "fallback": "All terms are nonnegative."
+          },
+          {
+            "title": "Remove nonmatches",
+            "detail": "Their multiplier is zero.",
+            "math": "a\\ne b\\Rightarrow\\omega(a)=0",
+            "fallback": "Zero times infinity is zero for the extended nonnegative integral."
+          },
+          {
+            "title": "Cancel a finite factor",
+            "detail": "There is at least one action.",
+            "math": "\\frac{1}{k}k=1",
+            "fallback": "This rearrangement also works if the selected test is infinite."
+          }
+        ],
+        "boundary": "Signed losses require a separate integrability argument. The identity here is for nonnegative tests."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Empirical evaluation of a recorded triple",
+          "pages": "printed p. 98 / PDF p. 110",
+          "pdf_page": 110,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=110"
+        }
+      ]
+    },
+    {
+      "slug": "rl-exploration-measure",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Equation (8.3), the law of the observations",
+        "pages": "printed p. 99 / PDF p. 111",
+        "pdf_page": 111,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111"
+      },
+      "notation": [
+        {
+          "term": "d",
+          "meaning": "State distribution after the roll-in."
+        },
+        {
+          "term": "U",
+          "meaning": "Uniform action law."
+        },
+        {
+          "term": "\\rho",
+          "meaning": "Current action selector."
+        },
+        {
+          "term": "\\nu",
+          "meaning": "Exploration law on triples."
+        }
+      ],
+      "algorithm": {
+        "title": "Sample independently of the evaluated selector",
+        "kind": "Changing the action law",
+        "steps": [
+          {
+            "title": "Reach a state",
+            "detail": "Use the roll-in policy up to this date.",
+            "math": "s\\sim d",
+            "fallback": "The state may have an arbitrary distribution."
+          },
+          {
+            "title": "Explore",
+            "detail": "Use an independent action draw at the selected state.",
+            "math": "a\\sim U",
+            "fallback": "The evaluated selector plays no part in this draw."
+          },
+          {
+            "title": "Advance",
+            "detail": "Draw the successor given the action actually taken.",
+            "math": "y\\sim P_h(\\cdot\\mid s,a)",
+            "fallback": "The action changes the distribution of the successor."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.weight_measurable",
+        "BanditRLProof.RL.BellmanRank.exploration_measure"
+      ],
+      "source_theorems": [
+        {
+          "label": "A measurable weight on triples",
+          "pages": "printed 99 / PDF 111",
+          "pdf_page": 111,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111",
+          "math": "\\omega(z)=k\\mathbf1_{a=\\rho_h(s)}",
+          "fallback": "The agreement weight is a measurable function of the triple.",
+          "plain": "The agreement weight is a measurable function of the triple.",
+          "relationship": "Map into the finite pair of chosen and recorded actions before evaluating the weight.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A measurable roll-in policy, a probability initial law, a measurable selector at the current stage, a nonempty finite action set with measurable singletons and Markov transitions.",
+            "assumptions": "Finite actions with measurable singletons and a measurable selector at this date.",
+            "parameters": "Every date and triple.",
+            "guarantee": "The agreement weight is a measurable function of the triple.",
+            "evaluation": "Identify the entire weighted measure on triples of state, action and successor."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No successor coordinate enters the comparison."
+          }
+        },
+        {
+          "label": "Exact target law after weighting",
+          "pages": "printed 99 / PDF 111",
+          "pdf_page": 111,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111",
+          "math": "d\\xi_\\rho=\\omega\\,d\\nu",
+          "fallback": "The exploration law is a probability measure. Its finite measurable weight gives exactly the triple law using the selected action.",
+          "plain": "The exploration law is a probability measure. Its finite measurable weight gives exactly the triple law using the selected action.",
+          "relationship": "Integrate over the next state, use the uniform match identity and then average over the roll-in states.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A measurable roll-in policy, a probability initial law, a measurable selector at the current stage, a nonempty finite action set with measurable singletons and Markov transitions.",
+            "assumptions": "Probability start, measurable roll-in, measurable selector at this date and finite nonempty actions with measurable singletons.",
+            "parameters": "Any stage and both policies.",
+            "guarantee": "The exploration law is a probability measure. Its finite measurable weight gives exactly the triple law using the selected action.",
+            "evaluation": "Identify the entire weighted measure on triples of state, action and successor."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The roll-in and the conditional transition stay fixed."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A transition that records the action",
+        "intro": "At the current state consider two equally likely actions, left and right. Each determines a different successor.",
+        "steps": [
+          {
+            "title": "Record the outcomes",
+            "detail": "Left leads to zero and right to one.",
+            "math": "\\Pr(y=1)=1/2",
+            "fallback": "Action and successor are dependent."
+          },
+          {
+            "title": "Evaluate right",
+            "detail": "Double the mass of the right branch and remove the left branch.",
+            "math": "\\omega(L)=0,\\quad\\omega(R)=2",
+            "fallback": "The joint pairs keep their own successors."
+          },
+          {
+            "title": "Check the successor",
+            "detail": "The weighted law assigns all mass to one.",
+            "math": "2\\Pr(a=R,y=1)=1",
+            "fallback": "Under the right selector the transition is deterministic."
+          }
+        ],
+        "takeaway": "Keeping only the original successor marginal would produce the wrong probability.",
+        "boundary": "The weight depends on the state and action. Two different successors after the same pair have the same weight."
+      },
+      "proof_bridge": {
+        "title": "Test equality on nonnegative observations",
+        "summary": "Integrate a measurable test under the weighted law. Condition on the state-action pair before using the uniform match calculation.",
+        "steps": [
+          {
+            "title": "Condition first",
+            "detail": "Average over the genuine conditional transition.",
+            "math": "G(s,a)=\\int F(s,a,y)\\,dP_h",
+            "fallback": "The weight factors outside this inner integral."
+          },
+          {
+            "title": "Select the action",
+            "detail": "Apply the uniform identity at each state.",
+            "math": "\\int\\omega G\\,dU=G(s,\\rho_h(s))",
+            "fallback": "At this point the next state still depends on the matched action."
+          },
+          {
+            "title": "Integrate the states",
+            "detail": "Use the distribution reached before exploration.",
+            "math": "\\int G(s,\\rho_h(s))\\,d_h^\\pi(ds)",
+            "fallback": "This is exactly the test under the target triple law."
+          }
+        ],
+        "boundary": "The law change needs the current selector to be measurable. No optimality property or candidate score enters this step."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Stage occupancies",
+          "pages": "printed p. 95 / PDF p. 107",
+          "pdf_page": 107,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=107"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The unweighted observation",
+          "pages": "printed p. 98 / PDF p. 110",
+          "pdf_page": 110,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=110"
+        }
+      ]
+    },
+    {
+      "slug": "rl-importance-residual",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Equation (8.3), the importance-weighted loss",
+        "pages": "printed p. 99 / PDF p. 111",
+        "pdf_page": 111,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111"
+      },
+      "notation": [
+        {
+          "term": "z",
+          "meaning": "A triple consisting of a state, action and successor."
+        },
+        {
+          "term": "L",
+          "meaning": "Unweighted signed residual."
+        },
+        {
+          "term": "\\rho_h",
+          "meaning": "Selected greedy action at the stage."
+        },
+        {
+          "term": "W",
+          "meaning": "Weighted loss on the triple."
+        }
+      ],
+      "algorithm": {
+        "title": "Evaluate a candidate on one triple",
+        "kind": "Inverse action probability",
+        "steps": [
+          {
+            "title": "Subtract the reward",
+            "detail": "Evaluate the current score at the recorded action.",
+            "math": "u=q_h(s,a)-r_h(s,a)",
+            "fallback": "The recorded reward belongs to this pair."
+          },
+          {
+            "title": "Subtract the next prediction",
+            "detail": "At the terminal date the continuation is zero.",
+            "math": "L=u-V_{h+1}(y)",
+            "fallback": "The residual can have either sign."
+          },
+          {
+            "title": "Apply the inverse probability",
+            "detail": "Use the evaluated action to decide whether to keep the residual.",
+            "math": "W=\\frac{\\mathbf1_{a=\\rho_h(s)}}{1/k}L",
+            "fallback": "There is no squaring or absolute value."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.residual_measurable",
+        "BanditRLProof.RL.BellmanRank.importance_formula"
+      ],
+      "source_theorems": [
+        {
+          "label": "A measurable signed residual",
+          "pages": "printed 99 / PDF 111",
+          "pdf_page": 111,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111",
+          "math": "L=q_h-r_h-V_{h+1}",
+          "fallback": "The residual is measurable on the full space of recorded triples.",
+          "plain": "The residual is measurable on the full space of recorded triples.",
+          "relationship": "Compose the pair score and reward with the first projection and the predicted continuation with the second.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite horizon with a measurable score and a measurable maximizing action at each active date. The nonempty finite action set has measurable singletons.",
+            "assumptions": "A consistent score on a nonempty action space, at an active date.",
+            "parameters": "All recorded triples.",
+            "guarantee": "The residual is measurable on the full space of recorded triples.",
+            "evaluation": "Express the measurable weighted loss in the inverse-probability form of the book."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "A measurable supplied selector represents the attained next value."
+          }
+        },
+        {
+          "label": "Signed residual divided by the action propensity",
+          "pages": "printed 99 / PDF 111",
+          "pdf_page": 111,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111",
+          "math": "W=\\frac{\\mathbf1_{a=\\rho_h(s)}}{1/k}L",
+          "fallback": "The weighted loss is measurable and satisfies the inverse uniform probability formula pointwise.",
+          "plain": "The weighted loss is measurable and satisfies the inverse uniform probability formula pointwise.",
+          "relationship": "Multiply measurable functions and distinguish agreement from disagreement.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A finite horizon with a measurable score and a measurable maximizing action at each active date. The nonempty finite action set has measurable singletons.",
+            "assumptions": "Consistent score and measurable greedy policy with nonempty finite actions and measurable singletons.",
+            "parameters": "Every triple and active date.",
+            "guarantee": "The weighted loss is measurable and satisfies the inverse uniform probability formula pointwise.",
+            "evaluation": "Express the measurable weighted loss in the inverse-probability form of the book."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The selected action belongs to the evaluated candidate."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A negative final-stage residual",
+        "intro": "There are two possible actions. At the selected action let the score be one quarter and the reward three quarters.",
+        "steps": [
+          {
+            "title": "Use zero continuation",
+            "detail": "The successor is terminal.",
+            "math": "L=1/4-3/4=-1/2",
+            "fallback": "The selected score underestimates the reward."
+          },
+          {
+            "title": "Match",
+            "detail": "The uniform mass is one half.",
+            "math": "W=(-1/2)/(1/2)=-1",
+            "fallback": "The discrepancy doubles and stays negative."
+          },
+          {
+            "title": "Miss",
+            "detail": "Now take the other action.",
+            "math": "W=0",
+            "fallback": "The other residual is removed regardless of its sign."
+          }
+        ],
+        "takeaway": "Each match represents k equally likely possibilities and the sign is part of the estimate.",
+        "boundary": "The rule assumes a uniform draw. Unequal action propensities would require another denominator."
+      },
+      "proof_bridge": {
+        "title": "Check the real formula and its measurability",
+        "summary": "A supplied maximizer represents the next prediction by a measurable score. The finite agreement weight can be converted from a nonnegative quantity to a real number.",
+        "steps": [
+          {
+            "title": "Read the future value",
+            "detail": "At an active next date the maximizer attains the envelope.",
+            "math": "V_j(y)=q_j(y,\\rho_j(y))",
+            "fallback": "Terminal continuation is the measurable zero function."
+          },
+          {
+            "title": "Take a product",
+            "detail": "Multiply measurable functions on the same triple.",
+            "math": "W=\\omega L",
+            "fallback": "The weight is finite everywhere."
+          },
+          {
+            "title": "Split on agreement",
+            "detail": "On a match invert the action probability.",
+            "math": "1/(1/k)=k",
+            "fallback": "Off the match both formulas are zero."
+          }
+        ],
+        "boundary": "A fixed measurable greedy choice is supplied. No tie-breaking procedure is constructed."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Bellman residual before reweighting",
+          "pages": "printed p. 96 / PDF p. 108",
+          "pdf_page": 108,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=108"
+        }
+      ]
+    },
+    {
+      "slug": "rl-value-unbiased",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "The mean identity after equation (8.3)",
+        "pages": "printed p. 99 / PDF p. 111",
+        "pdf_page": 111,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111"
+      },
+      "notation": [
+        {
+          "term": "\\nu",
+          "meaning": "Joint law under uniform exploration."
+        },
+        {
+          "term": "\\xi_\\rho",
+          "meaning": "Law using the evaluated action."
+        },
+        {
+          "term": "L",
+          "meaning": "Signed residual on a triple."
+        },
+        {
+          "term": "W",
+          "meaning": "Product of the agreement weight and L."
+        }
+      ],
+      "algorithm": {
+        "title": "Transfer a mean between distributions",
+        "kind": "The V expectation",
+        "steps": [
+          {
+            "title": "Compute the target residual",
+            "detail": "Check the absolute mean under the selected action.",
+            "math": "\\int \\lvert L\\rvert\\,d\\xi_\\rho<\\infty",
+            "fallback": "Only that action is sampled under the target law."
+          },
+          {
+            "title": "Use the same weight on magnitudes",
+            "detail": "Its nonnegativity lets it pass through absolute value.",
+            "math": "\\lvert W\\rvert=\\omega\\lvert L\\rvert",
+            "fallback": "The magnitude is evaluated on the exploration data."
+          },
+          {
+            "title": "Take the signed mean",
+            "detail": "The change of measure applies to L itself.",
+            "math": "\\int W\\,d\\nu=\\mathcal E_h^V",
+            "fallback": "The sign of each residual is retained."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.value_mean"
+      ],
+      "source_theorems": [
+        {
+          "label": "Target integrability and V unbiasedness",
+          "pages": "printed 99 / PDF 111",
+          "pdf_page": 111,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111",
+          "math": "\\begin{gathered}W\\in L^1(\\nu)\\iff L\\in L^1(\\xi_\\rho)\\\\\\mathbb E_\\nu W=\\mathcal E_h^V\\end{gathered}",
+          "fallback": "The weighted loss is integrable exactly when the target residual is integrable. Under this condition the weighted mean equals the V error.",
+          "plain": "The weighted loss is integrable exactly when the target residual is integrable. Under this condition the weighted mean equals the V error.",
+          "relationship": "Use equality of measures and the signed integral formula for a finite density.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "An active date, a probability start, measurable roll-in, a consistent candidate with measurable greedy actions and a nonempty finite action set with measurable singletons.",
+            "assumptions": "Probability initial law, measurable roll-in, consistent candidate, finite nonempty actions with measurable singletons. The expectation identity requires integrability.",
+            "parameters": "A fixed active date and candidate.",
+            "guarantee": "The weighted loss is integrable exactly when the target residual is integrable. Under this condition the weighted mean equals the V error.",
+            "evaluation": "Compare absolute integrability in the two distributions and identify the weighted V expectation."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The equivalence extends the printed expectation identity."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A loss with no off-action absolute mean",
+        "intro": "Draw a positive integer n with mass two to the power minus n. Choose uniformly between two actions. The target uses the first, where the loss is one. On the second let the loss be minus two to the power n.",
+        "steps": [
+          {
+            "title": "Inspect the raw loss",
+            "detail": "The second branch contributes one half at every n to the absolute integral.",
+            "math": "\\sum_{n\\ge1}2^{-n}2^n/2=\\infty",
+            "fallback": "The raw exploration loss is not integrable."
+          },
+          {
+            "title": "Reweight",
+            "detail": "Only the first action survives.",
+            "math": "W\\in\\{0,2\\}",
+            "fallback": "The large negative values disappear."
+          },
+          {
+            "title": "Take the mean",
+            "detail": "The first action occurs half the time.",
+            "math": "\\mathbb E_\\nu W=2/2=1",
+            "fallback": "The target mean exists and is recovered."
+          }
+        ],
+        "takeaway": "The correct integrability test uses the evaluated action law.",
+        "boundary": "This example is possible with unbounded scores. Uniformly bounded scores already give integrability on every probability law."
+      },
+      "proof_bridge": {
+        "title": "Use the density twice",
+        "summary": "The exploration law weighted by agreement is the target law on triples. Use this measure equality with the absolute loss first and the signed loss second.",
+        "steps": [
+          {
+            "title": "Transfer absolute integrability",
+            "detail": "Use a finite measurable density.",
+            "math": "\\int\\lvert L\\rvert\\,d\\xi_\\rho=\\int\\lvert W\\rvert\\,d\\nu",
+            "fallback": "Finiteness on either side suffices."
+          },
+          {
+            "title": "Return to real values",
+            "detail": "Integrate with respect to the weighted law.",
+            "math": "\\int L\\,d\\xi_\\rho=\\int W\\,d\\nu",
+            "fallback": "The real multiplier is the finite action count on matches."
+          },
+          {
+            "title": "Identify the result",
+            "detail": "The selected triple law already represents the V error.",
+            "math": "\\int L\\,d\\xi_\\rho=\\mathcal E_h^V",
+            "fallback": "This uses the roll-in states and the evaluated action."
+          }
+        ],
+        "boundary": "Every identity concerns one fixed candidate at one stage. A claim about selecting a candidate from the data requires additional analysis."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Average V error",
+          "pages": "printed p. 96 / PDF p. 108",
+          "pdf_page": 108,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=108"
+        }
+      ]
+    },
+    {
+      "slug": "rl-batch-expectation",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section 8.3.1, empirical average",
+        "pages": "printed p. 98 / PDF p. 110",
+        "pdf_page": 110,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=110"
+      },
+      "notation": [
+        {
+          "term": "m",
+          "meaning": "Positive number of observations."
+        },
+        {
+          "term": "D_i",
+          "meaning": "One coordinate of the batch."
+        },
+        {
+          "term": "J",
+          "meaning": "A real loss with finite absolute mean."
+        },
+        {
+          "term": "\\lambda",
+          "meaning": "The common coordinate law."
+        }
+      ],
+      "algorithm": {
+        "title": "Average a batch",
+        "kind": "A batch average",
+        "steps": [
+          {
+            "title": "Evaluate",
+            "detail": "Apply one fixed function to each recorded observation.",
+            "math": "Y_i=J(D_i)",
+            "fallback": "The observations need not agree."
+          },
+          {
+            "title": "Sum",
+            "detail": "Add the m contributions once each.",
+            "math": "S=\\sum_{i=1}^m Y_i",
+            "fallback": "Every coefficient is one."
+          },
+          {
+            "title": "Normalize",
+            "detail": "Divide by the number of observations.",
+            "math": "\\bar J=S/m",
+            "fallback": "A one-element batch returns its sole value."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.marginal_mean",
+        "BanditRLProof.RL.BellmanRank.batch_expectation"
+      ],
+      "source_theorems": [
+        {
+          "label": "A common marginal suffices",
+          "pages": "printed 98 / PDF 110",
+          "pdf_page": 110,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=110",
+          "math": "\\int\\bar J\\,dD=\\int J\\,d\\lambda",
+          "fallback": "A finite positive batch with the prescribed coordinate marginals has an integrable empirical average with the stated integral.",
+          "plain": "A finite positive batch with the prescribed coordinate marginals has an integrable empirical average with the stated integral.",
+          "relationship": "Pull back one integral per coordinate and add them.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A positive batch size, an integrable real loss, and a common distribution for every coordinate of the recorded batch.",
+            "assumptions": "An integrable loss and measure-preserving projections from the batch law to the observation law.",
+            "parameters": "Any positive natural batch size.",
+            "guarantee": "A finite positive batch with the prescribed coordinate marginals has an integrable empirical average with the stated integral.",
+            "evaluation": "Compute the integral of the empirical average and specialize the result to independent samples."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The joint law need not factor."
+          }
+        },
+        {
+          "label": "Mean of a product sample",
+          "pages": "printed 98 / PDF 110",
+          "pdf_page": 110,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=110",
+          "math": "\\mathbb E_{\\lambda^m}\\bar J=\\mathbb E_\\lambda J",
+          "fallback": "Under a product probability law the sample mean is integrable and unbiased.",
+          "plain": "Under a product probability law the sample mean is integrable and unbiased.",
+          "relationship": "Coordinate projections of a product sample have the required marginal.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A positive batch size, an integrable real loss, and a common distribution for every coordinate of the recorded batch.",
+            "assumptions": "Any probability law and integrable real loss.",
+            "parameters": "Positive batch size.",
+            "guarantee": "Under a product probability law the sample mean is integrable and unbiased.",
+            "evaluation": "Compute the integral of the empirical average and specialize the result to independent samples."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The population loss is fixed throughout the batch."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two copies of one coin flip",
+        "intro": "Toss one fair coin. Write the same outcome twice. Give heads the value three and tails the value minus one.",
+        "steps": [
+          {
+            "title": "List possible averages",
+            "detail": "Only two batches occur.",
+            "math": "(3,3),\\quad(-1,-1)",
+            "fallback": "A batch with one of each is impossible."
+          },
+          {
+            "title": "Average within each batch",
+            "detail": "Both coordinates have the same value.",
+            "math": "\\bar J\\in\\{3,-1\\}",
+            "fallback": "There is no reduction in variability."
+          },
+          {
+            "title": "Average over batches",
+            "detail": "Each possible batch has mass one half.",
+            "math": "(3-1)/2=1",
+            "fallback": "One coin flip has the same mean."
+          }
+        ],
+        "takeaway": "Perfect dependence preserves this expectation even though it removes any benefit from a second sample.",
+        "boundary": "This example cannot be used to infer an independent-sample concentration bound."
+      },
+      "proof_bridge": {
+        "title": "Move the expectation through the finite sum",
+        "summary": "Each coordinate mapping has the same pushforward measure. Pull the integrability and mean of the loss back along each coordinate.",
+        "steps": [
+          {
+            "title": "Evaluate one coordinate",
+            "detail": "Use the marginal law.",
+            "math": "\\mathbb E[J(D_i)]=\\int J\\,d\\lambda",
+            "fallback": "The absolute integral transfers as well."
+          },
+          {
+            "title": "Add finitely many means",
+            "detail": "Linearity requires no joint factorization.",
+            "math": "\\mathbb E S=m\\int J\\,d\\lambda",
+            "fallback": "The sum remains integrable."
+          },
+          {
+            "title": "Divide by a positive size",
+            "detail": "Cancel the common factor.",
+            "math": "\\mathbb E\\bar J=\\int J\\,d\\lambda",
+            "fallback": "Product samples satisfy the same coordinate condition."
+          }
+        ],
+        "boundary": "The averaging operator is defined at all natural sizes in Lean. The mean identities explicitly require a nonempty batch."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Product batches in Assumption 8.5",
+          "pages": "printed p. 99 / PDF p. 111",
+          "pdf_page": 111,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111"
+        }
+      ]
+    },
+    {
+      "slug": "rl-policy-batch",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Estimating the average Q error",
+        "pages": "printed p. 98 / PDF p. 110",
+        "pdf_page": 110,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=110"
+      },
+      "notation": [
+        {
+          "term": "\\pi",
+          "meaning": "Roll-in policy, including the action recorded at this date."
+        },
+        {
+          "term": "\\rho",
+          "meaning": "Candidate policy attaining the score maxima."
+        },
+        {
+          "term": "\\xi_\\pi",
+          "meaning": "Law of one on-policy triple."
+        },
+        {
+          "term": "L",
+          "meaning": "Signed candidate residual."
+        }
+      ],
+      "algorithm": {
+        "title": "Record the action actually taken",
+        "kind": "On-policy Q samples",
+        "steps": [
+          {
+            "title": "Reach a state",
+            "detail": "Run the roll-in policy up to date h.",
+            "math": "s\\sim d_h^\\pi",
+            "fallback": "The candidate is fixed for evaluation."
+          },
+          {
+            "title": "Use the same policy again",
+            "detail": "Take the action prescribed by the roll-in policy.",
+            "math": "a=\\pi_h(s)",
+            "fallback": "The candidate policy can prefer a different action."
+          },
+          {
+            "title": "Evaluate the observed transition",
+            "detail": "Use the recorded action and its true successor.",
+            "math": "L=q_h(s,a)-r_h(s,a)-V_{h+1}(y)",
+            "fallback": "The candidate supplies the prediction at the next date."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.policy_batch"
+      ],
+      "source_theorems": [
+        {
+          "label": "On-policy Q batch identity",
+          "pages": "printed 98 / PDF 110",
+          "pdf_page": 110,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=110",
+          "math": "\\mathbb E_D\\bar L=\\mathcal E_h^Q",
+          "fallback": "With correct on-policy triple marginals and an integrable residual, the empirical mean is integrable and has the Q expectation.",
+          "plain": "With correct on-policy triple marginals and an integrable residual, the empirical mean is integrable and has the Q expectation.",
+          "relationship": "Use the mean formula for a common marginal and the Q observation identity.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A measurable state space and nonempty measurable action space, an initial probability law, a measurable roll-in policy and a consistent candidate at an active date.",
+            "assumptions": "Measurable roll-in and consistent score, an initial probability law and integrability on the on-policy triple law.",
+            "parameters": "Any active date and positive batch size.",
+            "guarantee": "With correct on-policy triple marginals and an integrable residual, the empirical mean is integrable and has the Q expectation.",
+            "evaluation": "Evaluate the unweighted empirical mean under any joint law with the correct on-policy triple marginals."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The batch can be dependent. Only the roll-in policy supplies the current action."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "An infinite action space",
+        "intro": "Use the natural numbers as actions, one state, a final date and zero reward. The roll-in policy always chooses one. The candidate assigns value two to zero and zero to all other actions.",
+        "steps": [
+          {
+            "title": "Identify the greedy action",
+            "detail": "Only action zero has positive score.",
+            "math": "\\rho_h(s)=0",
+            "fallback": "The evaluated selector exists despite infinitely many actions."
+          },
+          {
+            "title": "Inspect the recorded action",
+            "detail": "The roll-in selects one.",
+            "math": "\\pi_h(s)=1",
+            "fallback": "Every triple has this action."
+          },
+          {
+            "title": "Average",
+            "detail": "No term has a nonzero score or continuation.",
+            "math": "L=0,\\quad\\bar L=0",
+            "fallback": "The Q error vanishes even though the greedy action scores two."
+          }
+        ],
+        "takeaway": "Sampling from the roll-in policy does not require a uniform action distribution.",
+        "boundary": "A uniform distribution with equal positive mass on every natural number cannot be used in the weighted construction."
+      },
+      "proof_bridge": {
+        "title": "Combine the marginal formula with the average Q identity",
+        "summary": "The law used by the Q definition draws the state and the action from the roll-in occupancy and then uses the true transition.",
+        "steps": [
+          {
+            "title": "Read one coordinate",
+            "detail": "The marginal is the on-policy observation law.",
+            "math": "D_i\\sim\\xi_\\pi",
+            "fallback": "Every coordinate has the same required law."
+          },
+          {
+            "title": "Average the loss",
+            "detail": "Use the integrability premise under this law.",
+            "math": "\\mathbb E_D\\bar L=\\int L\\,d\\xi_\\pi",
+            "fallback": "Only linearity of expectation is needed."
+          },
+          {
+            "title": "Use the Q definition",
+            "detail": "Reintegrate over the state-action occupancy.",
+            "math": "\\int L\\,d\\xi_\\pi=\\mathcal E_h^Q",
+            "fallback": "The evaluated candidate does not choose the recorded action."
+          }
+        ],
+        "boundary": "Any nonempty measurable action space is allowed here. The evaluated candidate supplies a measurable greedy selector."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Equation (8.2), the Q convention",
+          "pages": "printed p. 97 / PDF p. 109",
+          "pdf_page": 109,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=109"
+        }
+      ]
+    },
+    {
+      "slug": "rl-error-estimates",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Equation (8.3) and the two estimators used in Algorithm 8",
+        "pages": "printed p. 99 / PDF p. 111",
+        "pdf_page": 111,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111"
+      },
+      "notation": [
+        {
+          "term": "L",
+          "meaning": "Signed residual evaluated on the recorded triple."
+        },
+        {
+          "term": "W",
+          "meaning": "Residual multiplied by the agreement weight."
+        },
+        {
+          "term": "\\xi_\\pi",
+          "meaning": "On-policy triple law."
+        },
+        {
+          "term": "\\nu",
+          "meaning": "Uniform-action triple law after the same roll-in."
+        }
+      ],
+      "algorithm": {
+        "title": "Choose a sampling mode",
+        "kind": "Q and V estimates",
+        "steps": [
+          {
+            "title": "Fix the candidate",
+            "detail": "Its greedy policy also supplies its next value prediction.",
+            "math": "V_j(s)=q_j(s,\\rho_j(s))",
+            "fallback": "This formula applies at active dates."
+          },
+          {
+            "title": "Collect the Q batch",
+            "detail": "Use the roll-in action throughout.",
+            "math": "D\\sim\\xi_\\pi^m",
+            "fallback": "Average the unweighted residuals."
+          },
+          {
+            "title": "Collect the V batch",
+            "detail": "Draw actions uniformly once the stage is reached.",
+            "math": "E\\sim\\nu^m",
+            "fallback": "Average the weighted residuals."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.error_estimates"
+      ],
+      "source_theorems": [
+        {
+          "label": "Product-batch expectations in both modes",
+          "pages": "printed 99 / PDF 111",
+          "pdf_page": 111,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111",
+          "math": "\\begin{gathered}\\mathbb E_D\\bar L=\\mathcal E_h^Q\\\\\\mathbb E_E\\bar W=\\mathcal E_h^V\\end{gathered}",
+          "fallback": "Each estimator is integrable and unbiased for its own error when the corresponding target residual is integrable.",
+          "plain": "Each estimator is integrable and unbiased for its own error when the corresponding target residual is integrable.",
+          "relationship": "Apply the on-policy formula to the Q product law and the weighted formula followed by sample averaging to the V product law.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A fixed stage of a finite horizon, a nonempty finite action set with measurable singletons, an initial probability law, a measurable roll-in and a consistent candidate.",
+            "assumptions": "Probability start, finite nonempty measurable actions with measurable singletons, measurable roll-in, consistent candidate and the relevant target integrability.",
+            "parameters": "One active date, fixed candidate and positive sample size.",
+            "guarantee": "Each estimator is integrable and unbiased for its own error when the corresponding target residual is integrable.",
+            "evaluation": "Check each product-law expectation under its own integrability condition."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "There is a separate implication for each integrability premise. No joint distribution between modes is needed."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "One state, two distinct answers",
+        "intro": "Use one stage, zero reward and two actions indexed by zero and one. The roll-in chooses zero. The score of each action equals its index and the evaluated candidate chooses one.",
+        "steps": [
+          {
+            "title": "Compute the Q mean",
+            "detail": "Every recorded action is zero.",
+            "math": "\\mathbb E_D\\bar L=0",
+            "fallback": "The candidate score at zero vanishes."
+          },
+          {
+            "title": "Compute a weighted observation",
+            "detail": "The draw is uniform.",
+            "math": "W(0)=0,\\quad W(1)=2",
+            "fallback": "One action is kept and doubled."
+          },
+          {
+            "title": "Average the V batch",
+            "detail": "Any positive size gives this expectation.",
+            "math": "\\mathbb E_E\\bar W=(0+2)/2=1",
+            "fallback": "The two target errors can differ."
+          }
+        ],
+        "takeaway": "The difference between zero and one comes from the target action, even when the state and transition are fixed.",
+        "boundary": "An individual exploration batch with no matches still gives zero. Unbiasedness describes repeated sampling."
+      },
+      "proof_bridge": {
+        "title": "Apply one mean calculation in each mode",
+        "summary": "No coupling of the two samples is needed. Each calculation starts from the marginal appropriate to that mode.",
+        "steps": [
+          {
+            "title": "Use the Q branch",
+            "detail": "The product sample has the right on-policy marginals.",
+            "math": "\\mathbb E_D\\bar L=\\mathcal E_h^Q",
+            "fallback": "Require integrability under the roll-in triple distribution."
+          },
+          {
+            "title": "Transfer the V branch",
+            "detail": "Use the target-selector law to check integrability.",
+            "math": "L\\in L^1(\\xi_\\rho)\\iff W\\in L^1(\\nu)",
+            "fallback": "The exploration distribution is shared across evaluated candidates."
+          },
+          {
+            "title": "Average weighted observations",
+            "detail": "Apply the product-sample calculation to W.",
+            "math": "\\mathbb E_E\\bar W=\\mathcal E_h^V",
+            "fallback": "The conclusion holds separately for each fixed candidate."
+          }
+        ],
+        "boundary": "The combined statement uses finite actions and independent observations within each batch. The standalone Q result permits arbitrary actions and dependence across samples."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Empirical average and the Q estimator",
+          "pages": "printed p. 98 / PDF p. 110",
+          "pdf_page": 110,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=110"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Equation (8.1) for V",
+          "pages": "printed p. 96 / PDF p. 108",
+          "pdf_page": 108,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=108"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Equation (8.2) for Q",
+          "pages": "printed p. 97 / PDF p. 109",
+          "pdf_page": 109,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=109"
+        }
+      ]
     }
   ]
 }

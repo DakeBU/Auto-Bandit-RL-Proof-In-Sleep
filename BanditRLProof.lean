@@ -1094,3 +1094,10 @@ import BanditRLProof.RL.ContextualRank
 import BanditRLProof.RL.CompleteOperator
 import BanditRLProof.RL.BackupWeights
 import BanditRLProof.RL.CompleteRank
+import BanditRLProof.RL.UniformMatch
+import BanditRLProof.RL.ExplorationMeasure
+import BanditRLProof.RL.ImportanceResidual
+import BanditRLProof.RL.ValueUnbiased
+import BanditRLProof.RL.BatchExpectation
+import BanditRLProof.RL.PolicyBatch
+import BanditRLProof.RL.ErrorEstimates

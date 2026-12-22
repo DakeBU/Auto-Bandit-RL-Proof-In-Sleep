@@ -7356,6 +7356,153 @@
         "A small Q rank alone gives no guarantee about the number of observations required for uniform estimation."
       ],
       "status": "compiled"
+    },
+    {
+      "slug": "rl-uniform-match",
+      "title": "How one action recovers its full contribution",
+      "short_title": "A uniform action",
+      "summary": "A single match among k equally likely actions gets weight k. Every other action gets zero. Averaging this weighted observation recovers exactly the selected value.",
+      "audience": "Readers studying how the action count disappears in expectation.",
+      "completion_definition": "Recover the selected value for every nonnegative test, including a test taking infinity.",
+      "learning_goals": [
+        "Identify the chance of a match.",
+        "Take a weighted average over actions.",
+        "Understand why one action also works."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/UniformMatch.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "A random state and its successor must still enter the calculation."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-exploration-measure",
+      "title": "Which distribution does a weighted triple follow?",
+      "short_title": "Changing the action law",
+      "summary": "Weight a recorded triple by whether its action matches the evaluated selector. This changes the distribution of the action while preserving the roll-in state and the transition conditional on the pair.",
+      "audience": "Readers studying the exact probability identity behind reuse of exploration data.",
+      "completion_definition": "Prove equality of measures for every date at which the selector is measurable.",
+      "learning_goals": [
+        "Keep the state distribution fixed.",
+        "Select the desired action inside a joint law.",
+        "Track the next state under that action."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/ExplorationMeasure.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The resulting identity must still be applied to signed losses."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-importance-residual",
+      "title": "How large is one weighted Bellman residual?",
+      "short_title": "Inverse action probability",
+      "summary": "A matching action multiplies the signed residual by the number of actions. A different action gives zero. The rule preserves the sign of a match, including a negative one.",
+      "audience": "Readers studying how a sampled transition is turned into a loss for an evaluated candidate.",
+      "completion_definition": "Identify the pointwise formula and verify that the weighted loss is measurable.",
+      "learning_goals": [
+        "Compute the signed residual.",
+        "Test action agreement.",
+        "Divide by the uniform action probability."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/ImportanceResidual.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "Being measurable alone does not give an integrable mean for unbounded scores."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-value-unbiased",
+      "title": "When does the weighted V estimate have a mean?",
+      "short_title": "The V expectation",
+      "summary": "Integrability under the target action law is enough to take the mean of the weighted loss under uniform exploration. Very large losses on actions that never match have no effect on this requirement.",
+      "audience": "Readers studying what makes a signed importance-weighted expectation legitimate.",
+      "completion_definition": "Show equivalence of the two integrability conditions and prove the mean identity when they hold.",
+      "learning_goals": [
+        "State each expectation under its own law.",
+        "Transport integrability through the weight.",
+        "Evaluate the average V error."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/ValueUnbiased.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "Unbiasedness alone gives no confidence interval for a finite batch."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-batch-expectation",
+      "title": "Why a sample mean can be unbiased with dependent data",
+      "short_title": "A batch average",
+      "summary": "Linearity of expectation only needs each recorded observation to have the intended marginal law. Dependence between observations can still change the variability of the mean.",
+      "audience": "Readers studying what is needed for the mean identity before concentration enters.",
+      "completion_definition": "Get an integrable average with the population mean, including under the product distribution.",
+      "learning_goals": [
+        "Normalize a finite sum.",
+        "Identify its coordinate expectations.",
+        "Test perfectly dependent observations."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/BatchExpectation.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "Concentration of this average is a separate question."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-policy-batch",
+      "title": "Which policy chooses the action in the Q estimate?",
+      "short_title": "On-policy Q samples",
+      "summary": "To estimate the Q error, follow the roll-in policy through the recorded action. The candidate supplies the score and next prediction. The two policies may disagree.",
+      "audience": "Readers studying which action belongs in a Q-error sample.",
+      "completion_definition": "Establish integrability of the average and unbiasedness for the Q error.",
+      "learning_goals": [
+        "Read the on-policy triple law.",
+        "Use one candidate across the batch.",
+        "Recover the Q expectation from the coordinate laws."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/PolicyBatch.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "This expectation result alone cannot control the worst candidate chosen after observing the data."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-error-estimates",
+      "title": "Two batches for two Bellman errors",
+      "short_title": "Q and V estimates",
+      "summary": "An on-policy batch and a uniform-action batch answer different questions. The first estimates the Q error directly. The second uses action weights to estimate the V error for a chosen candidate.",
+      "audience": "Readers studying where the two sampling modes first differ.",
+      "completion_definition": "Recover the two expected errors with the correct assigned actions.",
+      "learning_goals": [
+        "Distinguish the two data laws.",
+        "Apply a different loss to each batch.",
+        "Check a case in which the two means differ."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/ErrorEstimates.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "Simultaneous control over candidates, adaptive sampling and the final performance guarantee require separate arguments."
+      ],
+      "status": "compiled"
     }
   ]
 }

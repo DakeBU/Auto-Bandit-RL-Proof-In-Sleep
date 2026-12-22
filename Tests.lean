@@ -481,3 +481,10 @@ import Tests.ContextualRank
 import Tests.CompleteOperator
 import Tests.BackupWeights
 import Tests.CompleteRank
+import Tests.UniformMatch
+import Tests.ExplorationMeasure
+import Tests.ImportanceResidual
+import Tests.ValueUnbiased
+import Tests.BatchExpectation
+import Tests.PolicyBatch
+import Tests.ErrorEstimates

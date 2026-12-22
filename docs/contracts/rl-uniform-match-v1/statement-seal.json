@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Equation (8.3), the uniform action, printed p. 99 / PDF p. 111",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A nonempty finite action set with measurable singletons, one selected action b and a uniform draw.",
+    "Finite action type.",
+    "Nonempty finite actions with measurable singletons."
+  ],
+  "representation": [
+    "Signed losses require a separate integrability argument. The identity here is for nonnegative tests.",
+    "Use a uniform probability mass function on the nonempty finite action type with measurable singletons. Work with extended nonnegative tests before handling the signed loss."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.match_finite": {
+      "header": "theorem match_finite {A : Type*} [Fintype A] (b a : A) : matchMass b a < ∞",
+      "sha256": "c499fea44fc80dfce277201b038cf3cc759cfa8457ef72a451b65d6439afed39"
+    },
+    "BanditRLProof.RL.BellmanRank.uniform_match": {
+      "header": "theorem uniform_match :\n  ∀ {A : Type*} [MeasurableSpace A] [MeasurableSingletonClass A]\n    [Fintype A] [Nonempty A] (b : A),\n    IsProbabilityMeasure (uniformActions A) ∧\n    uniformActions A {b} = 1 / (Fintype.card A : ℝ≥0∞) ∧\n    ∀ F : A → ℝ≥0∞, (∫⁻ a, matchMass b a * F a ∂uniformActions A) = F b",
+      "sha256": "1607e2b315b97df985f4bf5fbe02dde97a35afa6d131dad25d370a177c6d8999"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/UniformMatch.lean": "3436f37b357a72c31171c13cfd65f59993cacb33b62a82f3adced50f8b7d5fcd"
+  },
+  "blind_packet_sha256": "98ab9f651cfe47e379ef601751abc4ddad3aa0be0de2701181651cb88e8ac706",
+  "packet_digests": [
+    "98ab9f651cfe47e379ef601751abc4ddad3aa0be0de2701181651cb88e8ac706"
+  ],
+  "reviewed_statement": "def uniformActions (A : Type*) [MeasurableSpace A] [Fintype A] [Nonempty A] :\n    Measure A := (PMF.uniformOfFintype A).toMeasure\n\ndef matchMass {A : Type*} [Fintype A] (b a : A) : ℝ≥0∞ :=\n  Set.indicator {b} (fun _ => (Fintype.card A : ℝ≥0∞)) a\n\ndef uniformTarget : Prop :=\n  ∀ {A : Type*} [MeasurableSpace A] [MeasurableSingletonClass A]\n    [Fintype A] [Nonempty A] (b : A),\n    IsProbabilityMeasure (uniformActions A) ∧\n    uniformActions A {b} = 1 / (Fintype.card A : ℝ≥0∞) ∧\n    ∀ F : A → ℝ≥0∞, (∫⁻ a, matchMass b a * F a ∂uniformActions A) = F b",
+  "correspondence": "Elementary integration supporting the uniform denominator in equation (8.3)."
+}
