@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Squared population errors before equation (8.4), printed p. 106 / PDF p. 118",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=118"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Fix one stage and one currently feasible candidate. Read down its column of earlier estimates and population errors.",
+    "Absolute discrepancy at most the tolerance.",
+    "Simultaneous accuracy and survival at the prescribed radius."
+  ],
+  "representation": [
+    "The next step in the book rewrites population errors as inner products.",
+    "Keep the currently tested candidate fixed while the earlier roll-in candidates vary. Work directly with real table entries."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.square_transfer": {
+      "header": "theorem square_transfer (a b ε : ℝ) (he : |a-b| ≤ ε) :\n    b^2 ≤ 2*a^2 + 2*ε^2",
+      "sha256": "466c64d8fbb19ba69c154680d5aace8de9a8f5fe8e9fd10569d235726cda8708"
+    },
+    "BanditRLProof.RL.BellmanRank.history_squares": {
+      "header": "theorem history_squares :\n  ∀ {G : Type*} (H T : ℕ) (ε : ℝ) (e : ℕ → ℕ → G → ℝ)\n    (E : ℕ → G → G → ℝ) (f : ℕ → G),\n    accurate H T ε e E f →\n    ∀ t ≤ T, ∀ g ∈ survivors H (Real.sqrt T * ε) e t, ∀ h < H,\n      ∑ i ∈ Finset.range t, (E h (f i) g)^2 ≤ 4*T*ε^2",
+      "sha256": "58c2bf0a21c540b09c762f71dc1fa7a462dbc3d6059f22d0ed4b0e5933035f0d"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/HistorySquares.lean": "963fbed6e712284a64558339725dd6cbf08c968c39602e10d2c20e4689aca73b"
+  },
+  "blind_packet_sha256": "f972428f133b86f7032ba1e504d24fea41aac8ac36f143ebe75c185dff9031d3",
+  "packet_digests": [
+    "f972428f133b86f7032ba1e504d24fea41aac8ac36f143ebe75c185dff9031d3"
+  ],
+  "reviewed_statement": "def squaresTarget : Prop :=\n  ∀ {G : Type*} (H T : ℕ) (ε : ℝ) (e : ℕ → ℕ → G → ℝ)\n    (E : ℕ → G → G → ℝ) (f : ℕ → G),\n    accurate H T ε e E f →\n    ∀ t ≤ T, ∀ g ∈ survivors H (Real.sqrt T * ε) e t, ∀ h < H,\n      ∑ i ∈ Finset.range t, (E h (f i) g)^2 ≤ 4*T*ε^2",
+  "correspondence": "The estimate before (8.4), conditional on accuracy and the stagewise empirical test. No matrix conclusion yet."
+}

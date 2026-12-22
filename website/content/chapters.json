@@ -7629,6 +7629,156 @@
         "Substitution into the full policy guarantee of Theorem 8.6 is still required for the PAC conclusion."
       ],
       "status": "compiled"
+    },
+    {
+      "slug": "rl-elimination-set",
+      "title": "Which estimates can eliminate a candidate?",
+      "short_title": "Past tests",
+      "summary": "Each stage has a separate budget for squared estimates. A candidate survives at the start of a round if all its stage budgets hold using only previously collected batches.",
+      "audience": "Readers studying what information is available before each optimistic choice.",
+      "completion_definition": "Show that a later table entry cannot change an earlier decision set.",
+      "learning_goals": [
+        "Fix a stage.",
+        "Sum squared estimates from earlier rounds.",
+        "Intersect the stage constraints."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/EliminationSet.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "Survival alone says nothing about how a candidate is chosen from the set."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-optimistic-selection",
+      "title": "Can one choice rule work for every history?",
+      "short_title": "Optimistic selection",
+      "summary": "A finite nonempty class admits a fixed way to choose the best predicted value from each nonempty feasible set. Two histories with the same earlier estimates lead to exactly the same choice.",
+      "audience": "Readers studying why the optimistic rule can respect the timing of the data.",
+      "completion_definition": "Obtain a single function that maximizes on every nonempty feasible set.",
+      "learning_goals": [
+        "Choose once for every possible feasible set.",
+        "Use a fallback on the empty set.",
+        "Transfer strict-history dependence to the selected candidate."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/OptimisticSelection.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The construction gives existence. A measurable sampling implementation requires additional work."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-open-scores",
+      "title": "When a realizable class lacks a best prediction",
+      "short_title": "An unattained maximum",
+      "summary": "One stage and one available action suffice to expose the issue. Every candidate passes the first history test, but the possible predicted starting values can approach a limit that no candidate attains.",
+      "audience": "Readers studying the existence of the maximizing candidate required in the first line of selection.",
+      "completion_definition": "Exhibit the obstruction for every possible radius and empirical table at round zero.",
+      "learning_goals": [
+        "Separate action choice from hypothesis choice.",
+        "Check that the true value belongs to the class.",
+        "Show why the initial maximum fails."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/OpenScores.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "Any result conditional on an attained maximizer still needs its own proof."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-realized-feasibility",
+      "title": "How much slack keeps the truth feasible?",
+      "short_title": "Realized feasibility",
+      "summary": "A candidate with zero population error at every stage against every earlier policy survives all the empirical tests. The square of the required radius grows linearly with the number of rounds.",
+      "audience": "Readers studying why the confidence radius has a square root in it.",
+      "completion_definition": "Show that the exact candidate belongs to every feasible set through the last update.",
+      "learning_goals": [
+        "Fix one date.",
+        "Bound the squared estimate for each earlier experiment.",
+        "Compare the prefix sum to the squared radius."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/RealizedFeasibility.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "A probability estimate for the accuracy event requires a sampling argument."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-optimistic-value",
+      "title": "Why is the selected prediction optimistic?",
+      "short_title": "Optimism",
+      "summary": "A realizable hypothesis predicts the optimal value and has zero population error against every roll-in. Uniformly accurate estimates preserve it, so an optimistic choice must predict at least as much.",
+      "audience": "Readers studying where exact realization enters the choice of a policy.",
+      "completion_definition": "Prove optimism in every chosen round under the same simultaneous event.",
+      "learning_goals": [
+        "Choose either error convention.",
+        "Keep the realized candidate feasible.",
+        "Compare predicted values at the start."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/OptimisticValue.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "A large prediction for a policy can coexist with a small actual return.",
+        "A maximum must be attained to use this selection rule."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-history-squares",
+      "title": "What does survival say about true errors?",
+      "short_title": "Past errors",
+      "summary": "If a candidate is feasible now, its squared population errors against previous policies have a bounded sum at each stage. The bound uses the number of rounds and the uniform estimation tolerance.",
+      "audience": "Readers studying the inequality used before constructing the regularized matrix.",
+      "completion_definition": "Obtain the same bound for any surviving candidate, including one chosen using all the earlier data.",
+      "learning_goals": [
+        "Control one true error.",
+        "Sum over the earlier experiments.",
+        "Use the confidence budget."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/HistorySquares.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "This test only sees policies from the strict prefix.",
+        "Controlling the current diagonal term requires another argument."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-recommended-round",
+      "title": "Which round should the algorithm return?",
+      "short_title": "Recommendation",
+      "summary": "Compare each policy to itself using its own round of estimates. Choosing the smallest sum of absolute empirical errors costs at most two stagewise accuracy allowances relative to any recorded round.",
+      "audience": "Readers studying how the last selection step uses the uniform event a second time.",
+      "completion_definition": "Prove the same guarantee for every minimizing index, even if there are ties.",
+      "learning_goals": [
+        "Evaluate every round on its own candidate.",
+        "Minimize the empirical sum.",
+        "Compare the true sums."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/RecommendedRound.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The comparison needs a good round somewhere in the recorded list to give a small error.",
+        "A policy gap bound uses a separate value identity."
+      ],
+      "status": "compiled"
     }
   ]
 }

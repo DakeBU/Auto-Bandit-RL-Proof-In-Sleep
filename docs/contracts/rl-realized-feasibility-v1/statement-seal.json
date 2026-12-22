@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Lemma 8.15, feasibility on the accuracy event, printed p. 105 / PDF p. 117",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=117"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A sequence of T chosen candidates, H stages and uniformly accurate estimates. One column of the population table vanishes.",
+    "Natural round count and real tolerance.",
+    "Simultaneous accuracy for the realized sequence and a zero column against every candidate."
+  ],
+  "representation": [
+    "To use this for Bellman errors, identify an actual zero column for the chosen sampling rule.",
+    "Use a zero population column and a pointwise event over every round, date and candidate. The prefix after the last round is allowed."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.radius_sq": {
+      "header": "theorem radius_sq (T : ℕ) (ε : ℝ) : (Real.sqrt T * ε)^2 = T * ε^2",
+      "sha256": "26cd55217f50da706226a67256e56b0aa069a42324df2c59b10da71fad5bca4b"
+    },
+    "BanditRLProof.RL.BellmanRank.realized_feasible": {
+      "header": "theorem realized_feasible :\n  ∀ {G : Type*} (H T : ℕ) (ε : ℝ) (e : ℕ → ℕ → G → ℝ)\n    (E : ℕ → G → G → ℝ) (f : ℕ → G) (z : G),\n    accurate H T ε e E f → (∀ h < H, ∀ g, E h g z = 0) →\n    ∀ t ≤ T, z ∈ survivors H (Real.sqrt T * ε) e t",
+      "sha256": "f61619e82717e6d2995fc15b3816b3e1c311bd454a45cc58dbfd9a6fcd90b2d2"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/RealizedFeasibility.lean": "a726ac313b7575e1f01afe7da143e93709c31471fd27839751989c7038e1776d"
+  },
+  "blind_packet_sha256": "f972428f133b86f7032ba1e504d24fea41aac8ac36f143ebe75c185dff9031d3",
+  "packet_digests": [
+    "f972428f133b86f7032ba1e504d24fea41aac8ac36f143ebe75c185dff9031d3"
+  ],
+  "reviewed_statement": "def accurate {G : Type*} (H T : ℕ) (ε : ℝ) (e : ℕ → ℕ → G → ℝ)\n    (E : ℕ → G → G → ℝ) (f : ℕ → G) : Prop :=\n  ∀ t < T, ∀ h < H, ∀ g, |e t h g - E h (f t) g| ≤ ε\n\ndef feasibilityTarget : Prop :=\n  ∀ {G : Type*} (H T : ℕ) (ε : ℝ) (e : ℕ → ℕ → G → ℝ)\n    (E : ℕ → G → G → ℝ) (f : ℕ → G) (z : G),\n    accurate H T ε e E f → (∀ h < H, ∀ g, E h g z = 0) →\n    ∀ t ≤ T, z ∈ survivors H (Real.sqrt T * ε) e t",
+  "correspondence": "The deterministic feasibility argument of Lemma 8.15, generalized to arbitrary real tables."
+}

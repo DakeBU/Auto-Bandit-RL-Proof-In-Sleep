@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Comparison for the round returned by Algorithm 8, printed p. 107 / PDF p. 119",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=119"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A nonempty finite list of rounds, each with its own chosen candidate and a table of estimates at H stages.",
+    "Simultaneous accuracy at every valid round and date.",
+    "A positive number of rounds. The population comparison requires simultaneous accuracy."
+  ],
+  "representation": [
+    "This selection result is deterministic and conditional on table accuracy.",
+    "The round count is positive. The empirical minimum only concerns recorded rounds. Compare the true sums of any minimizer and any recorded candidate under simultaneous accuracy."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.diagonal_comparison": {
+      "header": "theorem diagonal_comparison {G : Type*} {H T : ℕ} {ε : ℝ} {e : ℕ → ℕ → G → ℝ}\n    {E : ℕ → G → G → ℝ} {f : ℕ → G} (ha : accurate H T ε e E f) (t : ℕ) (ht : t < T) :\n    |selfEstimate H e f t - diagonalSum H E (f t)| ≤ H*ε",
+      "sha256": "73017d1f4cbbbba93088b081ebf9a7c9b84117175520d45b3a98418e829efea1"
+    },
+    "BanditRLProof.RL.BellmanRank.recommended_round": {
+      "header": "theorem recommended_round :\n  ∀ {G : Type*} (H T : ℕ) (ε : ℝ) (e : ℕ → ℕ → G → ℝ)\n    (E : ℕ → G → G → ℝ) (f : ℕ → G), 0 < T →\n    let best := fun t => t < T ∧ ∀ j < T, selfEstimate H e f t ≤ selfEstimate H e f j\n    (∃ t, best t) ∧ (accurate H T ε e E f →\n    ∀ t, best t → ∀ j < T, diagonalSum H E (f t) ≤ diagonalSum H E (f j) + 2*H*ε)",
+      "sha256": "141267101245cf8248b8ce02c199efe34a919b561c10dd1866505d9a660615c2"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/RecommendedRound.lean": "36f19d8accffad637ca5148523fddc1e794ab0ea44cff6fe32497a9ccfe407a3"
+  },
+  "blind_packet_sha256": "f972428f133b86f7032ba1e504d24fea41aac8ac36f143ebe75c185dff9031d3",
+  "packet_digests": [
+    "f972428f133b86f7032ba1e504d24fea41aac8ac36f143ebe75c185dff9031d3"
+  ],
+  "reviewed_statement": "def selfEstimate {G : Type*} (H : ℕ) (e : ℕ → ℕ → G → ℝ)\n    (f : ℕ → G) (t : ℕ) : ℝ :=\n  ∑ h ∈ Finset.range H, |e t h (f t)|\n\ndef diagonalSum {G : Type*} (H : ℕ) (E : ℕ → G → G → ℝ) (g : G) : ℝ :=\n  ∑ h ∈ Finset.range H, |E h g g|\n\ndef recommendationTarget : Prop :=\n  ∀ {G : Type*} (H T : ℕ) (ε : ℝ) (e : ℕ → ℕ → G → ℝ)\n    (E : ℕ → G → G → ℝ) (f : ℕ → G), 0 < T →\n    let best := fun t => t < T ∧ ∀ j < T, selfEstimate H e f t ≤ selfEstimate H e f j\n    (∃ t, best t) ∧ (accurate H T ε e E f →\n    ∀ t, best t → ∀ j < T, diagonalSum H E (f t) ≤ diagonalSum H E (f j) + 2*H*ε)",
+  "correspondence": "The deterministic output selection and final comparison. No claim about the probability of the event or the performance guarantee of Theorem 8.6."
+}

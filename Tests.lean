@@ -494,3 +494,10 @@ import Tests.ScoreApproximation
 import Tests.WeightedApproximation
 import Tests.AllocatedError
 import Tests.FiniteBellmanBounds
+import Tests.EliminationSet
+import Tests.OptimisticSelection
+import Tests.OpenScores
+import Tests.RealizedFeasibility
+import Tests.OptimisticValue
+import Tests.HistorySquares
+import Tests.RecommendedRound

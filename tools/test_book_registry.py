@@ -2262,6 +2262,41 @@ class BookRegistryTests(unittest.TestCase):
                 self.assertEqual([chapter], nodes[key]["chapters"])
                 self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
 
+    def test_elimination_and_optimism_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-elimination-set", (
+                "prefix_sets", "survivors",
+            )),
+            ("rl-optimistic-selection", (
+                "optimistic_selection", "optimistic",
+            )),
+            ("rl-open-scores", (
+                "open_scores",
+            )),
+            ("rl-realized-feasibility", (
+                "radius_sq", "realized_feasible", "accurate",
+            )),
+            ("rl-optimistic-value", (
+                "mode_zero", "optimistic_value", "modeError",
+            )),
+            ("rl-history-squares", (
+                "square_transfer", "history_squares",
+            )),
+            ("rl-recommended-round", (
+                "diagonal_comparison", "recommended_round", "selfEstimate",
+                "diagonalSum",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.RL.BellmanRank." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
     def test_sleeping_kt_and_policy_comparisons_have_distinct_owners(self):
         registry = self.registry(verified=True)
         nodes = membership_index(registry)

@@ -1107,3 +1107,10 @@ import BanditRLProof.RL.ScoreApproximation
 import BanditRLProof.RL.WeightedApproximation
 import BanditRLProof.RL.AllocatedError
 import BanditRLProof.RL.FiniteBellmanBounds
+import BanditRLProof.RL.EliminationSet
+import BanditRLProof.RL.OptimisticSelection
+import BanditRLProof.RL.OpenScores
+import BanditRLProof.RL.RealizedFeasibility
+import BanditRLProof.RL.OptimisticValue
+import BanditRLProof.RL.HistorySquares
+import BanditRLProof.RL.RecommendedRound

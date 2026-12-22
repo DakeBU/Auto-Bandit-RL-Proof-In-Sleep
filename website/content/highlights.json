@@ -34160,6 +34160,215 @@
         "BanditRLProof.RL.BellmanRank.weighted_approximation",
         "BanditRLProof.RL.BellmanRank.allocated_error"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.prefix_sets",
+      "title": "Monotonicity and strict-history dependence",
+      "chapter": "rl-elimination-set",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The feasible set starts full, shrinks with additional observations and depends only on the earlier active estimates.",
+      "math": "\\begin{gathered}S_0=G\\\\i\\le j\\Rightarrow S_j\\subseteq S_i\\end{gathered}",
+      "intuition": "Use nonnegativity for inclusion and equality of each prior summand for prefix invariance.",
+      "why": "Each stage has a separate budget for squared estimates. A candidate survives at the start of a round if all its stage budgets hold using only previously collected batches.",
+      "position": "Monotonicity and strict-history dependence",
+      "proof_idea": "Use nonnegativity for inclusion and equality of each prior summand for prefix invariance.",
+      "lean_notes": "The constraints are imposed separately for each stage.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.survivors"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.optimistic_selection",
+      "title": "A finite-class selector respecting the strict prefix",
+      "chapter": "rl-optimistic-selection",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "One selector for all histories attains the maximum whenever the feasible set is nonempty and respects the strict history on every input.",
+      "math": "f_t\\in\\arg\\max_{g\\in S_t}u(g)",
+      "intuition": "First make a fixed selection on each subset, then apply it to the current feasible set.",
+      "why": "A finite nonempty class admits a fixed way to choose the best predicted value from each nonempty feasible set. Two histories with the same earlier estimates lead to exactly the same choice.",
+      "position": "A finite-class selector respecting the strict prefix",
+      "proof_idea": "First make a fixed selection on each subset, then apply it to the current feasible set.",
+      "lean_notes": "Even the arbitrary fallback depends only on the feasible set.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.prefix_sets",
+        "BanditRLProof.RL.BellmanRank.optimistic"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.open_scores",
+      "title": "A realizable bounded class with no best initial candidate",
+      "chapter": "rl-open-scores",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "There is a bounded, consistent and realizable one-step family with no initial maximizing candidate for any radius or history table.",
+      "math": "\\begin{gathered}S_0=[0,1)\\\\\\arg\\max_{g\\in S_0}u(g)=\\varnothing\\end{gathered}",
+      "intuition": "Make the score equal to the index in the half-open interval and improve any proposed maximizer.",
+      "why": "One stage and one available action suffice to expose the issue. Every candidate passes the first history test, but the possible predicted starting values can approach a limit that no candidate attains.",
+      "position": "A realizable bounded class with no best initial candidate",
+      "proof_idea": "Make the score equal to the index in the half-open interval and improve any proposed maximizer.",
+      "lean_notes": "This supplies an obstruction to starting the rule. No policy error bound is refuted.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.prefix_sets",
+        "BanditRLProof.RL.BellmanRank.predicted_greedy",
+        "BanditRLProof.RL.BellmanRank.optimistic",
+        "BanditRLProof.StageControl.switch_seed"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.radius_sq",
+      "title": "The squared radius",
+      "chapter": "rl-realized-feasibility",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The squared budget is linear in the number of rounds.",
+      "math": "(\\sqrt T\\,\\varepsilon)^2=T\\varepsilon^2",
+      "intuition": "Use nonnegativity of the real cast of the round count.",
+      "why": "A candidate with zero population error at every stage against every earlier policy survives all the empirical tests. The square of the required radius grows linearly with the number of rounds.",
+      "position": "The squared radius",
+      "proof_idea": "Use nonnegativity of the real cast of the round count.",
+      "lean_notes": "This identity includes zero rounds.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.realized_feasible",
+      "title": "A zero column survives",
+      "chapter": "rl-realized-feasibility",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "Every tested prefix keeps the candidate with zero population errors.",
+      "math": "\\forall t\\le T,\\quad z\\in S_t",
+      "intuition": "Square each estimate bound, sum over the strict prefix and compare to the full budget.",
+      "why": "A candidate with zero population error at every stage against every earlier policy survives all the empirical tests. The square of the required radius grows linearly with the number of rounds.",
+      "position": "A zero column survives",
+      "proof_idea": "Square each estimate bound, sum over the strict prefix and compare to the full budget.",
+      "lean_notes": "This is the feasibility step of the lemma. It is conditional on uniform accuracy.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.radius_sq",
+        "BanditRLProof.RL.BellmanRank.accurate",
+        "BanditRLProof.RL.BellmanRank.survivors"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.mode_zero",
+      "title": "A common zero column",
+      "chapter": "rl-optimistic-value",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The realized column vanishes under either choice of the action used for evaluation.",
+      "math": "E_h^V(f,z)=E_h^Q(f,z)=0",
+      "intuition": "Specialize the two realized errors to a point mass and distinguish the two modes.",
+      "why": "A realizable hypothesis predicts the optimal value and has zero population error against every roll-in. Uniformly accurate estimates preserve it, so an optimistic choice must predict at least as much.",
+      "position": "A common zero column",
+      "proof_idea": "Specialize the two realized errors to a point mass and distinguish the two modes.",
+      "lean_notes": "The mode is fixed before evaluating a whole table.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.realized_errors",
+        "BanditRLProof.RL.BellmanRank.modeError"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.optimistic_value",
+      "title": "Optimism of the prediction",
+      "chapter": "rl-optimistic-value",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The realized member survives every prefix. Maximizers over the surviving set are optimistic at the start.",
+      "math": "\\begin{gathered}\\forall t\\le T,\\ z\\in S_t\\\\\\forall t<T,\\ u(f_t)\\ge V^\\star_0(s)\\end{gathered}",
+      "intuition": "Combine zero errors and feasibility with equality of the realized initial prediction to the optimal value.",
+      "why": "A realizable hypothesis predicts the optimal value and has zero population error against every roll-in. Uniformly accurate estimates preserve it, so an optimistic choice must predict at least as much.",
+      "position": "Optimism of the prediction",
+      "proof_idea": "Combine zero errors and feasibility with equality of the realized initial prediction to the optimal value.",
+      "lean_notes": "Feasibility is proved even before assuming a maximizing sequence.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.mode_zero",
+        "BanditRLProof.RL.BellmanRank.realized_feasible",
+        "BanditRLProof.RL.BellmanRank.realized_greedy",
+        "BanditRLProof.RL.BellmanRank.optimistic"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.square_transfer",
+      "title": "One squared error",
+      "chapter": "rl-history-squares",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "One true squared error is bounded by twice the estimated square plus twice the squared tolerance.",
+      "math": "b^2\\le 2a^2+2\\varepsilon^2",
+      "intuition": "Use the squared discrepancy and expand a nonnegative square.",
+      "why": "If a candidate is feasible now, its squared population errors against previous policies have a bounded sum at each stage. The bound uses the number of rounds and the uniform estimation tolerance.",
+      "position": "One squared error",
+      "proof_idea": "Use the squared discrepancy and expand a nonnegative square.",
+      "lean_notes": "No sign restriction on the estimate or the true error.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.history_squares",
+      "title": "Population errors of a feasible candidate",
+      "chapter": "rl-history-squares",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The past squared errors against any currently feasible candidate obey a uniform budget at each stage.",
+      "math": "\\sum_{i<t} E_h(f_i,g)^2\\le4T\\varepsilon^2",
+      "intuition": "Sum the scalar inequalities. Use survival to control one sum and count terms in the other.",
+      "why": "If a candidate is feasible now, its squared population errors against previous policies have a bounded sum at each stage. The bound uses the number of rounds and the uniform estimation tolerance.",
+      "position": "Population errors of a feasible candidate",
+      "proof_idea": "Sum the scalar inequalities. Use survival to control one sum and count terms in the other.",
+      "lean_notes": "The bound applies to the strict prefix, including the empty prefix.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.square_transfer",
+        "BanditRLProof.RL.BellmanRank.radius_sq",
+        "BanditRLProof.RL.BellmanRank.survivors",
+        "BanditRLProof.RL.BellmanRank.accurate"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.diagonal_comparison",
+      "title": "Accuracy of a round score",
+      "chapter": "rl-recommended-round",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "At each round the sum of absolute errors differs from its population counterpart by at most one tolerance per date.",
+      "math": "\\lvert\\widehat D_t-D_t\\rvert\\le H\\varepsilon",
+      "intuition": "Apply the reverse triangle inequality and sum the individual discrepancies.",
+      "why": "Compare each policy to itself using its own round of estimates. Choosing the smallest sum of absolute empirical errors costs at most two stagewise accuracy allowances relative to any recorded round.",
+      "position": "Accuracy of a round score",
+      "proof_idea": "Apply the reverse triangle inequality and sum the individual discrepancies.",
+      "lean_notes": "The two sums use the same candidate at every stage.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.selfEstimate",
+        "BanditRLProof.RL.BellmanRank.diagonalSum",
+        "BanditRLProof.RL.BellmanRank.accurate"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.recommended_round",
+      "title": "True error of an empirical minimizer",
+      "chapter": "rl-recommended-round",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "An empirical minimum exists and each minimizing round has population error within twice the total tolerance of every recorded alternative.",
+      "math": "\\forall j<T,\\quad D_k\\le D_j+2H\\varepsilon",
+      "intuition": "Use finiteness for existence. Compare the chosen and reference rounds through their empirical sums.",
+      "why": "Compare each policy to itself using its own round of estimates. Choosing the smallest sum of absolute empirical errors costs at most two stagewise accuracy allowances relative to any recorded round.",
+      "position": "True error of an empirical minimizer",
+      "proof_idea": "Use finiteness for existence. Compare the chosen and reference rounds through their empirical sums.",
+      "lean_notes": "The bound covers ties. It leaves the task of finding a good comparator open.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.diagonal_comparison"
+      ]
     }
   ]
 }

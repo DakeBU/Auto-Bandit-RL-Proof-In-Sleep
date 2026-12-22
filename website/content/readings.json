@@ -72452,6 +72452,1135 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=209"
         }
       ]
+    },
+    {
+      "slug": "rl-elimination-set",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Algorithm 8, constraints at the start of each round",
+        "pages": "printed p. 99 / PDF p. 111",
+        "pdf_page": 111,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111"
+      },
+      "notation": [
+        {
+          "term": "t",
+          "meaning": "Current round, starting from zero."
+        },
+        {
+          "term": "h",
+          "meaning": "Stage within one trajectory."
+        },
+        {
+          "term": "e_{ih}(g)",
+          "meaning": "Estimate for candidate g in a previous batch."
+        },
+        {
+          "term": "S_t",
+          "meaning": "Set of candidates still feasible at round t."
+        }
+      ],
+      "algorithm": {
+        "title": "Form the feasible set",
+        "kind": "Past tests",
+        "steps": [
+          {
+            "title": "Choose a stage",
+            "detail": "Keep a separate running sum for each date.",
+            "math": "C_h(g)=\\sum_{i<t}e_{ih}(g)^2",
+            "fallback": "The current round is excluded."
+          },
+          {
+            "title": "Compare with the budget",
+            "detail": "The test is inclusive.",
+            "math": "C_h(g)\\le R^2",
+            "fallback": "Equality leaves a candidate in the set."
+          },
+          {
+            "title": "Require every stage",
+            "detail": "A single failed constraint removes the candidate.",
+            "math": "g\\in S_t\\iff\\forall h<H,\\ C_h(g)\\le R^2",
+            "fallback": "The stage sums are never pooled."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.prefix_sets"
+      ],
+      "source_theorems": [
+        {
+          "label": "Monotonicity and strict-history dependence",
+          "pages": "printed 99 / PDF 111",
+          "pdf_page": 111,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111",
+          "math": "\\begin{gathered}S_0=G\\\\i\\le j\\Rightarrow S_j\\subseteq S_i\\end{gathered}",
+          "fallback": "The feasible set starts full, shrinks with additional observations and depends only on the earlier active estimates.",
+          "plain": "The feasible set starts full, shrinks with additional observations and depends only on the earlier active estimates.",
+          "relationship": "Use nonnegativity for inclusion and equality of each prior summand for prefix invariance.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A real table of estimates indexed by round, stage and candidate. There are H stages and the same radius R is used at each stage.",
+            "assumptions": "A real estimate table with a fixed radius and H active stages.",
+            "parameters": "All rounds, candidates and pairs of matching histories.",
+            "guarantee": "The feasible set starts full, shrinks with additional observations and depends only on the earlier active estimates.",
+            "evaluation": "Identify the initial set, its monotonicity over rounds and its dependence on the strict history."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The constraints are imposed separately for each stage."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two stages with one unit each",
+        "intro": "Set the radius to one. The first batch gives the estimate one at both stages.",
+        "steps": [
+          {
+            "title": "Start",
+            "detail": "There are no earlier batches.",
+            "math": "S_0=G",
+            "fallback": "Every candidate passes immediately."
+          },
+          {
+            "title": "Use the first batch",
+            "detail": "Both sums now equal one.",
+            "math": "C_0=C_1=1",
+            "fallback": "The candidate remains feasible, even though the two sums together exceed one."
+          },
+          {
+            "title": "Repeat the same estimates",
+            "detail": "Each budget is exceeded at the next check.",
+            "math": "C_0=C_1=2",
+            "fallback": "The candidate is removed from the second round onward."
+          }
+        ],
+        "takeaway": "A single shared sum across stages would remove this candidate one round too soon.",
+        "boundary": "Estimates from stage H onward and from round t onward do not affect the decision at t."
+      },
+      "proof_bridge": {
+        "title": "Compare histories coordinate by coordinate",
+        "summary": "Each term is a square. A longer history can only add nonnegative amounts to the test at a given stage.",
+        "steps": [
+          {
+            "title": "Check the empty range",
+            "detail": "An empty sum is zero.",
+            "math": "0\\le R^2",
+            "fallback": "The radius may itself be zero."
+          },
+          {
+            "title": "Extend the range",
+            "detail": "Previously collected estimates remain in place.",
+            "math": "i\\le j\\Rightarrow S_j\\subseteq S_i",
+            "fallback": "Membership at the later time implies membership at the earlier time."
+          },
+          {
+            "title": "Keep the prefix fixed",
+            "detail": "Equal summands give identical sums for each active date.",
+            "math": "S_t(e)=S_t(e')",
+            "fallback": "This is a deterministic information constraint."
+          }
+        ],
+        "boundary": "The result uses no probability assumption and does not require a finite class."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Feasibility of the realized candidate",
+          "pages": "printed p. 105 / PDF p. 117",
+          "pdf_page": 117,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=117"
+        }
+      ]
+    },
+    {
+      "slug": "rl-optimistic-selection",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Algorithm 8, optimistic selection on a finite class",
+        "pages": "printed p. 99 / PDF p. 111",
+        "pdf_page": 111,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111"
+      },
+      "notation": [
+        {
+          "term": "G",
+          "meaning": "Finite nonempty class."
+        },
+        {
+          "term": "u(g)",
+          "meaning": "Initial predicted value."
+        },
+        {
+          "term": "S_t",
+          "meaning": "Current feasible set."
+        },
+        {
+          "term": "a(C)",
+          "meaning": "A fixed selection for the subset C."
+        }
+      ],
+      "algorithm": {
+        "title": "Choose after computing the feasible set",
+        "kind": "Optimistic selection",
+        "steps": [
+          {
+            "title": "Prepare a selector",
+            "detail": "For each nonempty subset retain an actual maximizer.",
+            "math": "a(C)\\in\\arg\\max_{g\\in C}u(g)",
+            "fallback": "Resolve each tie the same way on every visit to C."
+          },
+          {
+            "title": "Cover an empty subset",
+            "detail": "Fix one arbitrary class member as fallback.",
+            "math": "a(\\varnothing)=g_0",
+            "fallback": "This does not make an empty feasible set admissible."
+          },
+          {
+            "title": "Use the observed history",
+            "detail": "Apply the same selection function to the current set.",
+            "math": "f_t=a(S_t)",
+            "fallback": "Only earlier observations are needed."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.optimistic_selection"
+      ],
+      "source_theorems": [
+        {
+          "label": "A finite-class selector respecting the strict prefix",
+          "pages": "printed 99 / PDF 111",
+          "pdf_page": 111,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111",
+          "math": "f_t\\in\\arg\\max_{g\\in S_t}u(g)",
+          "fallback": "One selector for all histories attains the maximum whenever the feasible set is nonempty and respects the strict history on every input.",
+          "plain": "One selector for all histories attains the maximum whenever the feasible set is nonempty and respects the strict history on every input.",
+          "relationship": "First make a fixed selection on each subset, then apply it to the current feasible set.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite nonempty set of candidates, a fixed real initial score for each candidate and the earlier squared-error tests.",
+            "assumptions": "Finite nonempty class with a fixed real objective.",
+            "parameters": "All tables, radii and rounds.",
+            "guarantee": "One selector for all histories attains the maximum whenever the feasible set is nonempty and respects the strict history on every input.",
+            "evaluation": "Construct a deterministic selector for all tables and times, including tied scores."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Even the arbitrary fallback depends only on the feasible set."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A tied score and an unseen future",
+        "intro": "Two candidates have equal predicted starting value and both pass the tests so far.",
+        "steps": [
+          {
+            "title": "Fix one maximizer",
+            "detail": "Use the first candidate whenever both survive.",
+            "math": "a(\\{g_0,g_1\\})=g_0",
+            "fallback": "Either candidate would maximize the value."
+          },
+          {
+            "title": "Change a future estimate",
+            "detail": "Overwrite a number at the current round or later.",
+            "math": "e'_{th}(g_0)=27",
+            "fallback": "This may change the next set."
+          },
+          {
+            "title": "Compare the current choices",
+            "detail": "The current feasible subset remains the same.",
+            "math": "a(S_t(e))=a(S_t(e'))",
+            "fallback": "A tie does not allow a look into the future."
+          }
+        ],
+        "takeaway": "Choosing a maximizer only after examining the rest of the table could break the intended timing.",
+        "boundary": "An empty feasible set has no maximizing member. The fallback keeps the mathematical function defined there."
+      },
+      "proof_bridge": {
+        "title": "Choose on sets before composing with histories",
+        "summary": "Each nonempty subset of a finite class has a maximum of any real-valued objective. The choice can therefore be made before specifying the data.",
+        "steps": [
+          {
+            "title": "Use finiteness",
+            "detail": "Compare one maximizer with every subset member.",
+            "math": "\\forall j\\in C,\\quad u(j)\\le u(a(C))",
+            "fallback": "This comparison is required only for nonempty C."
+          },
+          {
+            "title": "Fix all choices",
+            "detail": "Select one witness per subset.",
+            "math": "a:\\mathcal P(G)\\to G",
+            "fallback": "The function takes a subset as its only input."
+          },
+          {
+            "title": "Use prefix invariance",
+            "detail": "Matching earlier estimates give the same subset.",
+            "math": "S_t(e)=S_t(e')",
+            "fallback": "A function applied to equal inputs gives equal outputs."
+          }
+        ],
+        "boundary": "The choice is deterministic in its dependence on the history. This argument does not establish measurable selection for the stochastic process."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Why a feasible candidate exists under uniform accuracy",
+          "pages": "printed p. 105 / PDF p. 117",
+          "pdf_page": 117,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=117"
+        }
+      ]
+    },
+    {
+      "slug": "rl-open-scores",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Algorithm 8, attainment of the first maximization",
+        "pages": "printed p. 99 / PDF p. 111",
+        "pdf_page": 111,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111"
+      },
+      "notation": [
+        {
+          "term": "g",
+          "meaning": "Candidate index in the half-open unit interval."
+        },
+        {
+          "term": "q_g",
+          "meaning": "Its action score, chosen equal to g in this example."
+        },
+        {
+          "term": "u(g)",
+          "meaning": "Predicted initial value."
+        },
+        {
+          "term": "S_0",
+          "meaning": "Initial feasible set."
+        }
+      ],
+      "algorithm": {
+        "title": "Build a one-step model",
+        "kind": "An unattained maximum",
+        "steps": [
+          {
+            "title": "Fix the action",
+            "detail": "Only one action can be chosen.",
+            "math": "r_0=0",
+            "fallback": "The next state is also unique."
+          },
+          {
+            "title": "Assign a score",
+            "detail": "Use the index itself for the constant score.",
+            "math": "q_g=g,\\quad 0\\le g<1",
+            "fallback": "Every candidate has a measurable greedy policy."
+          },
+          {
+            "title": "Locate the true score",
+            "detail": "There is no continuation after the first action.",
+            "math": "Q_0^\\star=0=q_0",
+            "fallback": "The class satisfies exact realization."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.open_scores"
+      ],
+      "source_theorems": [
+        {
+          "label": "A realizable bounded class with no best initial candidate",
+          "pages": "printed 99 / PDF 111",
+          "pdf_page": 111,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111",
+          "math": "\\begin{gathered}S_0=[0,1)\\\\\\arg\\max_{g\\in S_0}u(g)=\\varnothing\\end{gathered}",
+          "fallback": "There is a bounded, consistent and realizable one-step family with no initial maximizing candidate for any radius or history table.",
+          "plain": "There is a bounded, consistent and realizable one-step family with no initial maximizing candidate for any radius or history table.",
+          "relationship": "Make the score equal to the index in the half-open interval and improve any proposed maximizer.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "One state, one action, zero reward and one date. Index a family of constant action scores by real numbers in the half-open unit interval.",
+            "assumptions": "A single state and action, one stage and a family indexed by the half-open unit interval.",
+            "parameters": "Existence of a model and family, with every radius and estimate table.",
+            "guarantee": "There is a bounded, consistent and realizable one-step family with no initial maximizing candidate for any radius or history table.",
+            "evaluation": "Build a realizable bounded class in which no candidate maximizes the initial prediction."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This supplies an obstruction to starting the rule. No policy error bound is refuted."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Improve any proposed starting value",
+        "intro": "Try to select one candidate while all of them are still feasible.",
+        "steps": [
+          {
+            "title": "Try a high score",
+            "detail": "Take three quarters.",
+            "math": "g=3/4",
+            "fallback": "This index is in the class."
+          },
+          {
+            "title": "Find a higher one",
+            "detail": "Use the midpoint between it and one.",
+            "math": "j=(g+1)/2=7/8",
+            "fallback": "The new index is still strictly below one."
+          },
+          {
+            "title": "Repeat",
+            "detail": "The midpoint construction works at every index.",
+            "math": "g<(g+1)/2<1",
+            "fallback": "There is no last improvement."
+          }
+        ],
+        "takeaway": "A maximum over the actions of each hypothesis does not imply a maximum over the hypotheses.",
+        "boundary": "The example addresses existence of a first iterate. It makes no assertion about the return of a successfully executed procedure."
+      },
+      "proof_bridge": {
+        "title": "Compare any proposed choice to a better candidate",
+        "summary": "The formal result quantifies existentially over a score family. Its witness uses the index itself, which gives the strict order needed for a contradiction.",
+        "steps": [
+          {
+            "title": "Use the empty history",
+            "detail": "Every constraint has zero left side.",
+            "math": "S_0=[0,1)",
+            "fallback": "The data and radius are irrelevant here."
+          },
+          {
+            "title": "Read the value",
+            "detail": "The only action is greedy.",
+            "math": "u(g)=g",
+            "fallback": "The order of predictions is the order of the indices."
+          },
+          {
+            "title": "Refute maximality",
+            "detail": "Choose an index strictly between g and one.",
+            "math": "u(g)<u(j)",
+            "fallback": "Both indices are feasible, contradicting maximality."
+          }
+        ],
+        "boundary": "A finite nonempty feasible set does attain a maximum. Infinite classes may have other sufficient conditions for attainment."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Realizability of an exact score",
+          "pages": "printed p. 96 / PDF p. 108",
+          "pdf_page": 108,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=108"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Comparison conditional on a maximizing choice",
+          "pages": "printed p. 105 / PDF p. 117",
+          "pdf_page": 117,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=117"
+        }
+      ]
+    },
+    {
+      "slug": "rl-realized-feasibility",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Lemma 8.15, feasibility on the accuracy event",
+        "pages": "printed p. 105 / PDF p. 117",
+        "pdf_page": 117,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=117"
+      },
+      "notation": [
+        {
+          "term": "T",
+          "meaning": "Number of experiments."
+        },
+        {
+          "term": "t",
+          "meaning": "Length of the observed prefix."
+        },
+        {
+          "term": "z",
+          "meaning": "Candidate with zero population errors."
+        },
+        {
+          "term": "\\varepsilon",
+          "meaning": "Common absolute error tolerance."
+        }
+      ],
+      "algorithm": {
+        "title": "Keep the zero column",
+        "kind": "Realized feasibility",
+        "steps": [
+          {
+            "title": "Use accuracy",
+            "detail": "For candidate z the discrepancy is just the estimate itself.",
+            "math": "\\lvert e_{ih}(z)\\rvert\\le\\varepsilon",
+            "fallback": "The bound holds for each earlier i."
+          },
+          {
+            "title": "Pay once per round",
+            "detail": "Add the squared contributions at one date.",
+            "math": "\\sum_{i<t}e_{ih}(z)^2\\le t\\varepsilon^2",
+            "fallback": "No sum over dates is needed."
+          },
+          {
+            "title": "Reserve the full budget",
+            "detail": "The fixed budget accommodates even the longest prefix.",
+            "math": "t\\varepsilon^2\\le T\\varepsilon^2",
+            "fallback": "Repeat for every date."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.radius_sq",
+        "BanditRLProof.RL.BellmanRank.realized_feasible"
+      ],
+      "source_theorems": [
+        {
+          "label": "The squared radius",
+          "pages": "printed 105 / PDF 117",
+          "pdf_page": 117,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=117",
+          "math": "(\\sqrt T\\,\\varepsilon)^2=T\\varepsilon^2",
+          "fallback": "The squared budget is linear in the number of rounds.",
+          "plain": "The squared budget is linear in the number of rounds.",
+          "relationship": "Use nonnegativity of the real cast of the round count.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A sequence of T chosen candidates, H stages and uniformly accurate estimates. One column of the population table vanishes.",
+            "assumptions": "Natural round count and real tolerance.",
+            "parameters": "Every T and tolerance.",
+            "guarantee": "The squared budget is linear in the number of rounds.",
+            "evaluation": "Prove feasibility on every prefix, including the full table after the final round."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This identity includes zero rounds."
+          }
+        },
+        {
+          "label": "A zero column survives",
+          "pages": "printed 105 / PDF 117",
+          "pdf_page": 117,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=117",
+          "math": "\\forall t\\le T,\\quad z\\in S_t",
+          "fallback": "Every tested prefix keeps the candidate with zero population errors.",
+          "plain": "Every tested prefix keeps the candidate with zero population errors.",
+          "relationship": "Square each estimate bound, sum over the strict prefix and compare to the full budget.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A sequence of T chosen candidates, H stages and uniformly accurate estimates. One column of the population table vanishes.",
+            "assumptions": "Simultaneous accuracy for the realized sequence and a zero column against every candidate.",
+            "parameters": "Every prefix of length at most T and every stage.",
+            "guarantee": "Every tested prefix keeps the candidate with zero population errors.",
+            "evaluation": "Prove feasibility on every prefix, including the full table after the final round."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This is the feasibility step of the lemma. It is conditional on uniform accuracy."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A column exactly on the boundary",
+        "intro": "Consider a single stage with three estimates equal to two, all for a candidate with zero true error.",
+        "steps": [
+          {
+            "title": "First test",
+            "detail": "The square of one estimate is four.",
+            "math": "2^2=4",
+            "fallback": "The tolerance is two."
+          },
+          {
+            "title": "Third update",
+            "detail": "Every estimate uses the full allowance.",
+            "math": "4+4+4=12",
+            "fallback": "The estimates can have identical signs."
+          },
+          {
+            "title": "Compare",
+            "detail": "The squared budget is exactly twelve.",
+            "math": "(2\\sqrt{3})^2=12",
+            "fallback": "The candidate is retained."
+          }
+        ],
+        "takeaway": "A strict test would discard this candidate after the last batch.",
+        "boundary": "With zero rounds the only prefix is empty and the squared radius is zero."
+      },
+      "proof_bridge": {
+        "title": "What is fixed when the proof starts?",
+        "summary": "The candidate sequence may come from previous observations. The argument applies to any realized sequence on which all estimates are accurate.",
+        "steps": [
+          {
+            "title": "Take a prefix",
+            "detail": "The earlier indices lie in the range where accuracy is known.",
+            "math": "i<t\\le T",
+            "fallback": "The last available batch can be used."
+          },
+          {
+            "title": "Remove the true error",
+            "detail": "Every earlier choice has zero error against the same column.",
+            "math": "E_h(f_i,z)=0",
+            "fallback": "There is no assumption on the other columns."
+          },
+          {
+            "title": "Square the radius",
+            "detail": "The round count is nonnegative.",
+            "math": "(\\sqrt T\\,\\varepsilon)^2=T\\varepsilon^2",
+            "fallback": "Only the squared tolerance enters the budget."
+          }
+        ],
+        "boundary": "To use this for Bellman errors, identify an actual zero column for the chosen sampling rule."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The elimination rule in Algorithm 8",
+          "pages": "printed p. 99 / PDF p. 111",
+          "pdf_page": 111,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111"
+        }
+      ]
+    },
+    {
+      "slug": "rl-optimistic-value",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Lemma 8.15, optimism at a fixed initial state",
+        "pages": "printed p. 105 / PDF p. 117",
+        "pdf_page": 117,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=117"
+      },
+      "notation": [
+        {
+          "term": "s",
+          "meaning": "Fixed initial state."
+        },
+        {
+          "term": "z",
+          "meaning": "Index realizing optimal action values."
+        },
+        {
+          "term": "u(g)",
+          "meaning": "Prediction at the initial state."
+        },
+        {
+          "term": "f_t",
+          "meaning": "Optimistic choice at round t."
+        }
+      ],
+      "algorithm": {
+        "title": "Carry one witness across all rounds",
+        "kind": "Optimism",
+        "steps": [
+          {
+            "title": "Start at a point",
+            "detail": "Use the initial law concentrated on the chosen state.",
+            "math": "\\mu=\\delta_s",
+            "fallback": "The same state is used for the objective."
+          },
+          {
+            "title": "Inspect the column",
+            "detail": "Every earlier policy gives zero error against the realized scores.",
+            "math": "E_h(f,z)=0",
+            "fallback": "This holds for both conventions."
+          },
+          {
+            "title": "Apply the constraint",
+            "detail": "The confidence radius retains this witness throughout the run.",
+            "math": "\\forall t\\le T,\\quad z\\in S_t",
+            "fallback": "The last update is included."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.mode_zero",
+        "BanditRLProof.RL.BellmanRank.optimistic_value"
+      ],
+      "source_theorems": [
+        {
+          "label": "A common zero column",
+          "pages": "printed 105 / PDF 117",
+          "pdf_page": 117,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=117",
+          "math": "E_h^V(f,z)=E_h^Q(f,z)=0",
+          "fallback": "The realized column vanishes under either choice of the action used for evaluation.",
+          "plain": "The realized column vanishes under either choice of the action used for evaluation.",
+          "relationship": "Specialize the two realized errors to a point mass and distinguish the two modes.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A positive finite horizon, a fixed start and a class of measurable scores with attained greedy actions. One member equals the optimal action values.",
+            "assumptions": "Consistent and realized candidate, valid stage and a nonempty action space.",
+            "parameters": "Any start, roll-in candidate and mode.",
+            "guarantee": "The realized column vanishes under either choice of the action used for evaluation.",
+            "evaluation": "Compare the prediction chosen at each round to the actual optimal return at the start."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The mode is fixed before evaluating a whole table."
+          }
+        },
+        {
+          "label": "Optimism of the prediction",
+          "pages": "printed 105 / PDF 117",
+          "pdf_page": 117,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=117",
+          "math": "\\begin{gathered}\\forall t\\le T,\\ z\\in S_t\\\\\\forall t<T,\\ u(f_t)\\ge V^\\star_0(s)\\end{gathered}",
+          "fallback": "The realized member survives every prefix. Maximizers over the surviving set are optimistic at the start.",
+          "plain": "The realized member survives every prefix. Maximizers over the surviving set are optimistic at the start.",
+          "relationship": "Combine zero errors and feasibility with equality of the realized initial prediction to the optimal value.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A positive finite horizon, a fixed start and a class of measurable scores with attained greedy actions. One member equals the optimal action values.",
+            "assumptions": "Positive horizon, consistent class, exact realization and simultaneous accuracy. The comparison assumes attained choices.",
+            "parameters": "Both modes and every round at the chosen start.",
+            "guarantee": "The realized member survives every prefix. Maximizers over the surviving set are optimistic at the start.",
+            "evaluation": "Compare the prediction chosen at each round to the actual optimal return at the start."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Feasibility is proved even before assuming a maximizing sequence."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "What if there is only one candidate?",
+        "intro": "Take a one-stage problem with one action and a singleton class whose only member realizes the optimal scores.",
+        "steps": [
+          {
+            "title": "No approximation",
+            "detail": "Use exact zero estimates for the realized column.",
+            "math": "\\varepsilon=0",
+            "fallback": "Both sampling rules give zero error."
+          },
+          {
+            "title": "Choose the sole member",
+            "detail": "At the first round there is only one feasible choice.",
+            "math": "f_0=z",
+            "fallback": "It attains the maximum."
+          },
+          {
+            "title": "Evaluate it",
+            "detail": "Realization identifies the predicted optimum.",
+            "math": "u(f_0)=V^\\star_0(s)",
+            "fallback": "The lower bound holds with equality."
+          }
+        ],
+        "takeaway": "The ranking step uses only one known feasible comparator.",
+        "boundary": "Realization concerns the scores. An optimal greedy policy alone does not fix the numerical predictions."
+      },
+      "proof_bridge": {
+        "title": "Two consequences of realization",
+        "summary": "The proof uses the same index in a statement about errors and a statement about predicted values.",
+        "steps": [
+          {
+            "title": "Control errors",
+            "detail": "Apply the realized error result and pick the relevant component.",
+            "math": "E_h^V(f,z)=E_h^Q(f,z)=0",
+            "fallback": "Only the selected convention needs accurate estimates."
+          },
+          {
+            "title": "Identify the value",
+            "detail": "The maximum over true action values is optimal.",
+            "math": "u(z)=V_0^\\star(s)",
+            "fallback": "The horizon is positive."
+          },
+          {
+            "title": "Use maximization",
+            "detail": "The chosen value dominates the feasible comparator.",
+            "math": "u(f_t)\\ge u(z)",
+            "fallback": "This last inequality uses attainment."
+          }
+        ],
+        "boundary": "A separate telescoping argument is needed to control the gap to the return of the policy actually played."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Two different actions for the Bellman error",
+          "pages": "printed p. 96 / PDF p. 108",
+          "pdf_page": 108,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=108"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Algorithm 8 and the maximization step",
+          "pages": "printed p. 99 / PDF p. 111",
+          "pdf_page": 111,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111"
+        }
+      ]
+    },
+    {
+      "slug": "rl-history-squares",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Squared population errors before equation (8.4)",
+        "pages": "printed p. 106 / PDF p. 118",
+        "pdf_page": 118,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=118"
+      },
+      "notation": [
+        {
+          "term": "a_i",
+          "meaning": "Earlier estimate for the fixed candidate."
+        },
+        {
+          "term": "b_i",
+          "meaning": "Corresponding population error."
+        },
+        {
+          "term": "\\varepsilon",
+          "meaning": "Simultaneous accuracy tolerance."
+        },
+        {
+          "term": "t",
+          "meaning": "Current prefix length."
+        }
+      ],
+      "algorithm": {
+        "title": "Transfer a sum of squares",
+        "kind": "Past errors",
+        "steps": [
+          {
+            "title": "Identify a discrepancy",
+            "detail": "Uniform accuracy supplies a bound for each earlier row.",
+            "math": "\\lvert a_i-b_i\\rvert\\le\\varepsilon",
+            "fallback": "The signs may differ."
+          },
+          {
+            "title": "Split the true error",
+            "detail": "Use the estimate and its discrepancy to bound a square.",
+            "math": "b_i^2\\le 2a_i^2+2\\varepsilon^2",
+            "fallback": "The factors of two come from a quadratic inequality."
+          },
+          {
+            "title": "Apply feasibility",
+            "detail": "The sum of empirical squares is at most the squared radius.",
+            "math": "\\sum_{i<t}a_i^2\\le T\\varepsilon^2",
+            "fallback": "There is a separate budget for each stage."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.square_transfer",
+        "BanditRLProof.RL.BellmanRank.history_squares"
+      ],
+      "source_theorems": [
+        {
+          "label": "One squared error",
+          "pages": "printed 106 / PDF 118",
+          "pdf_page": 118,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=118",
+          "math": "b^2\\le 2a^2+2\\varepsilon^2",
+          "fallback": "One true squared error is bounded by twice the estimated square plus twice the squared tolerance.",
+          "plain": "One true squared error is bounded by twice the estimated square plus twice the squared tolerance.",
+          "relationship": "Use the squared discrepancy and expand a nonnegative square.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix one stage and one currently feasible candidate. Read down its column of earlier estimates and population errors.",
+            "assumptions": "Absolute discrepancy at most the tolerance.",
+            "parameters": "All real a, b and tolerances satisfying the hypothesis.",
+            "guarantee": "One true squared error is bounded by twice the estimated square plus twice the squared tolerance.",
+            "evaluation": "Bound the sum of squared population errors by four times the squared confidence radius."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No sign restriction on the estimate or the true error."
+          }
+        },
+        {
+          "label": "Population errors of a feasible candidate",
+          "pages": "printed 106 / PDF 118",
+          "pdf_page": 118,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=118",
+          "math": "\\sum_{i<t} E_h(f_i,g)^2\\le4T\\varepsilon^2",
+          "fallback": "The past squared errors against any currently feasible candidate obey a uniform budget at each stage.",
+          "plain": "The past squared errors against any currently feasible candidate obey a uniform budget at each stage.",
+          "relationship": "Sum the scalar inequalities. Use survival to control one sum and count terms in the other.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Fix one stage and one currently feasible candidate. Read down its column of earlier estimates and population errors.",
+            "assumptions": "Simultaneous accuracy and survival at the prescribed radius.",
+            "parameters": "Any prefix through T, every survivor and every valid stage.",
+            "guarantee": "The past squared errors against any currently feasible candidate obey a uniform budget at each stage.",
+            "evaluation": "Bound the sum of squared population errors by four times the squared confidence radius."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The bound applies to the strict prefix, including the empty prefix."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "An example attaining the factor four",
+        "intro": "With one stage and two rounds, let both estimates be one and both true errors be two.",
+        "steps": [
+          {
+            "title": "Accuracy",
+            "detail": "Each discrepancy has magnitude one.",
+            "math": "\\lvert 1-2\\rvert=1",
+            "fallback": "Use tolerance one."
+          },
+          {
+            "title": "Survival",
+            "detail": "The two estimates exhaust the budget at the full prefix.",
+            "math": "1^2+1^2=2",
+            "fallback": "The candidate remains feasible."
+          },
+          {
+            "title": "True squares",
+            "detail": "Both errors are twice their estimates.",
+            "math": "2^2+2^2=8=4\\cdot2\\cdot1^2",
+            "fallback": "The upper bound is attained."
+          }
+        ],
+        "takeaway": "Uniform accuracy and survival alone allow equality in the final comparison.",
+        "boundary": "This example is a table of numbers. Extra model restrictions could exclude it."
+      },
+      "proof_bridge": {
+        "title": "The two places where the budget enters",
+        "summary": "A candidate need only pass the current test. Earlier choices need not coincide with this candidate.",
+        "steps": [
+          {
+            "title": "Prove the scalar step",
+            "detail": "Expand a nonnegative square and use the squared discrepancy.",
+            "math": "0\\le(2a_i-b_i)^2",
+            "fallback": "This proves the transfer inequality."
+          },
+          {
+            "title": "Add up",
+            "detail": "Pay for the empirical squares once and the discrepancies once.",
+            "math": "\\sum_{i<t} b_i^2\\le 2\\sum_{i<t} a_i^2+2t\\varepsilon^2",
+            "fallback": "The latter term counts previous rows."
+          },
+          {
+            "title": "Close the estimate",
+            "detail": "The prefix has at most T rows.",
+            "math": "2T\\varepsilon^2+2t\\varepsilon^2\\le4T\\varepsilon^2",
+            "fallback": "The bound holds through the full prefix."
+          }
+        ],
+        "boundary": "The next step in the book rewrites population errors as inner products."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The separate stage constraints",
+          "pages": "printed p. 99 / PDF p. 111",
+          "pdf_page": 111,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Accuracy for every earlier estimate",
+          "pages": "printed p. 105 / PDF p. 117",
+          "pdf_page": 117,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=117"
+        }
+      ]
+    },
+    {
+      "slug": "rl-recommended-round",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Comparison for the round returned by Algorithm 8",
+        "pages": "printed p. 107 / PDF p. 119",
+        "pdf_page": 119,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=119"
+      },
+      "notation": [
+        {
+          "term": "D_t",
+          "meaning": "Sum of absolute population errors on the diagonal."
+        },
+        {
+          "term": "\\widehat D_t",
+          "meaning": "Sum of absolute empirical errors at the chosen candidate."
+        },
+        {
+          "term": "k",
+          "meaning": "An empirical minimizing round."
+        },
+        {
+          "term": "j",
+          "meaning": "Any other recorded round."
+        }
+      ],
+      "algorithm": {
+        "title": "Compare only the recorded rounds",
+        "kind": "Recommendation",
+        "steps": [
+          {
+            "title": "Measure each round",
+            "detail": "Use its own estimate and chosen candidate in every summand.",
+            "math": "\\widehat D_t=\\sum_{h<H}\\lvert e_{th}(f_t)\\rvert",
+            "fallback": "Signs cannot cancel between stages."
+          },
+          {
+            "title": "Select",
+            "detail": "Choose a minimizing index among the recorded rounds.",
+            "math": "k\\in\\arg\\min_{t<T}\\widehat D_t",
+            "fallback": "A finite nonempty set has a minimum."
+          },
+          {
+            "title": "Move to true errors",
+            "detail": "Allow one estimation discrepancy on each side.",
+            "math": "D_k\\le D_j+2H\\varepsilon",
+            "fallback": "The same simultaneous event covers both rounds."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.diagonal_comparison",
+        "BanditRLProof.RL.BellmanRank.recommended_round"
+      ],
+      "source_theorems": [
+        {
+          "label": "Accuracy of a round score",
+          "pages": "printed 107 / PDF 119",
+          "pdf_page": 119,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=119",
+          "math": "\\lvert\\widehat D_t-D_t\\rvert\\le H\\varepsilon",
+          "fallback": "At each round the sum of absolute errors differs from its population counterpart by at most one tolerance per date.",
+          "plain": "At each round the sum of absolute errors differs from its population counterpart by at most one tolerance per date.",
+          "relationship": "Apply the reverse triangle inequality and sum the individual discrepancies.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nonempty finite list of rounds, each with its own chosen candidate and a table of estimates at H stages.",
+            "assumptions": "Simultaneous accuracy at every valid round and date.",
+            "parameters": "Any recorded round.",
+            "guarantee": "At each round the sum of absolute errors differs from its population counterpart by at most one tolerance per date.",
+            "evaluation": "Show that a minimizing round exists. Bound its population sum by that of any comparator round plus twice the total error allowance."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The two sums use the same candidate at every stage."
+          }
+        },
+        {
+          "label": "True error of an empirical minimizer",
+          "pages": "printed 107 / PDF 119",
+          "pdf_page": 119,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=119",
+          "math": "\\forall j<T,\\quad D_k\\le D_j+2H\\varepsilon",
+          "fallback": "An empirical minimum exists and each minimizing round has population error within twice the total tolerance of every recorded alternative.",
+          "plain": "An empirical minimum exists and each minimizing round has population error within twice the total tolerance of every recorded alternative.",
+          "relationship": "Use finiteness for existence. Compare the chosen and reference rounds through their empirical sums.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A nonempty finite list of rounds, each with its own chosen candidate and a table of estimates at H stages.",
+            "assumptions": "A positive number of rounds. The population comparison requires simultaneous accuracy.",
+            "parameters": "Any minimizing index k and any recorded comparator j.",
+            "guarantee": "An empirical minimum exists and each minimizing round has population error within twice the total tolerance of every recorded alternative.",
+            "evaluation": "Show that a minimizing round exists. Bound its population sum by that of any comparator round plus twice the total error allowance."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The bound covers ties. It leaves the task of finding a good comparator open."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two identical estimates, two different true errors",
+        "intro": "Take two rounds and one stage. In each round both candidates have estimate one. Their population errors are two and zero.",
+        "steps": [
+          {
+            "title": "Evaluate",
+            "detail": "Play the high-error candidate first and the other second.",
+            "math": "\\widehat D_0=\\widehat D_1=1",
+            "fallback": "The tolerance is one."
+          },
+          {
+            "title": "Break the tie",
+            "detail": "Returning the first round is legal.",
+            "math": "k=0",
+            "fallback": "The bound must include this choice."
+          },
+          {
+            "title": "Compare",
+            "detail": "The true sum is two higher than the alternative.",
+            "math": "D_0-D_1=2",
+            "fallback": "This uses the entire allowance."
+          }
+        ],
+        "takeaway": "Even at a tie, each side of the comparison can incur the full estimation error.",
+        "boundary": "When T is zero there is no recorded round to recommend."
+      },
+      "proof_bridge": {
+        "title": "Control a data-dependent choice",
+        "summary": "Simultaneous accuracy holds for every round before we identify the minimizer.",
+        "steps": [
+          {
+            "title": "Remove absolute values",
+            "detail": "The reverse triangle inequality controls a single difference.",
+            "math": "\\big\\lvert\\lvert a\\rvert-\\lvert b\\rvert\\big\\rvert\\le\\lvert a-b\\rvert",
+            "fallback": "Use the diagonal candidate."
+          },
+          {
+            "title": "Sum discrepancies",
+            "detail": "Apply the triangle inequality across the H dates.",
+            "math": "\\lvert\\widehat D_t-D_t\\rvert\\le H\\varepsilon",
+            "fallback": "The same estimate works for any round."
+          },
+          {
+            "title": "Insert the minimizing inequality",
+            "detail": "Move to empirical errors and back.",
+            "math": "D_k\\le\\widehat D_j+H\\varepsilon\\le D_j+2H\\varepsilon",
+            "fallback": "Only two comparisons use accuracy."
+          }
+        ],
+        "boundary": "This selection result is deterministic and conditional on table accuracy."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The output criterion in Algorithm 8",
+          "pages": "printed p. 99 / PDF p. 111",
+          "pdf_page": 111,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Diagonal Bellman errors and policy value",
+          "pages": "printed p. 105 / PDF p. 117",
+          "pdf_page": 117,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=117"
+        }
+      ]
     }
   ]
 }
