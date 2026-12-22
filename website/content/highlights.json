@@ -35151,6 +35151,156 @@
         "BanditRLProof.RL.BellmanRank.rankLog",
         "BanditRLProof.RL.BellmanRank.rankRounds"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.budgeted_rank",
+      "title": "Integrability and rank for the selected mode",
+      "chapter": "rl-budgeted-rank",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Common factors and a uniform rate for the corresponding sampled loss imply the appropriate rank condition, including integrability.",
+      "math": "\\begin{gathered}E_h(i,g)=\\langle X_h(i),W_h(g)\\rangle\\\\\\lVert X_h(i)\\rVert\\le B,\\quad\\lVert W_h(g)\\rVert\\le C\\\\\\mathbb E_{\\rm target}\\lvert\\ell_g\\rvert<\\infty\\end{gathered}",
+      "intuition": "Use one admissible sample size and confidence argument. In V mode transfer weighted integrability to the target action law.",
+      "why": "A factorization describes population errors. To use the rank definitions we also need the underlying residuals to be integrable. The uniform estimation assumption supplies the missing integrability.",
+      "position": "Integrability and rank for the selected mode",
+      "proof_idea": "Use one admissible sample size and confidence argument. In V mode transfer weighted integrability to the target action law.",
+      "lean_notes": "The expectation for V has the action prescribed by the candidate being evaluated.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.sampling_modes",
+        "BanditRLProof.RL.BellmanRank.value_mean",
+        "BanditRLProof.RL.BellmanRank.budgeted",
+        "BanditRLProof.RL.BellmanRank.qRank",
+        "BanditRLProof.RL.BellmanRank.vRank"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.feasible_choices",
+      "title": "Feasible maximization along an accurate path",
+      "chapter": "rl-feasible-choices",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Every recorded choice is feasible and attains the optimistic objective on a path satisfying the statistical bound.",
+      "math": "\\begin{gathered}b\\le\\varepsilon,\\quad z\\in S_t\\\\\\forall t<T,\\quad f_t\\in\\arg\\max_{g\\in S_t}u(g)\\end{gathered}",
+      "intuition": "Enlarge the accuracy tolerance and use the realizing member to exhibit a survivor for each strict prefix.",
+      "why": "One can specify what the rule must do whenever a candidate passes. On the simultaneous accuracy event a realizing candidate always passes, so this conditional rule is sufficient.",
+      "position": "Feasible maximization along an accurate path",
+      "proof_idea": "Enlarge the accuracy tolerance and use the realizing member to exhibit a survivor for each strict prefix.",
+      "lean_notes": "The rule is required to maximize whenever the feasible set is nonempty.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.optimistic_value",
+        "BanditRLProof.RL.BellmanRank.followsChoices",
+        "BanditRLProof.RL.BellmanRank.accurate",
+        "BanditRLProof.RL.BellmanRank.survivors",
+        "BanditRLProof.RL.BellmanRank.optimistic"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.policy_rate",
+      "title": "Return bound on an accurate path",
+      "chapter": "rl-policy-rate",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A minimizing index exists and every minimizing policy has the given return guarantee.",
+      "math": "\\begin{gathered}\\mathcal I=\\arg\\min_{t<T} S_t\\ne\\varnothing\\\\\\forall k\\in\\mathcal I,\\quad V_0^\\star(s)-J_k(s)\\le9r\\end{gathered}",
+      "intuition": "Use the conditional choices result, the actual policy comparison and the tuned bound on the absolute sum.",
+      "why": "The round found by averaging can be hidden from the learner. Comparing observable scores passes the bound to every minimizing policy in the recorded list.",
+      "position": "Return bound on an accurate path",
+      "proof_idea": "Use the conditional choices result, the actual policy comparison and the tuned bound on the absolute sum.",
+      "lean_notes": "The result includes all ties at a single fixed start.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.feasible_choices",
+        "BanditRLProof.RL.BellmanRank.rank_rounds",
+        "BanditRLProof.RL.BellmanRank.returned_policy",
+        "BanditRLProof.RL.BellmanRank.comparator_rate",
+        "BanditRLProof.RL.BellmanRank.recommendedValue",
+        "BanditRLProof.RL.BellmanRank.budgeted"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.measured_selection",
+      "title": "A measurable subset of the same measure",
+      "chapter": "rl-measured-selection",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "There is a measurable subset of the same measure where the almost sure condition holds at every point.",
+      "math": "\\begin{gathered} V\\subseteq U,\\quad P(V)=P(U)\\\\\\forall\\omega\\in V,\\quad F(\\omega)\\end{gathered}",
+      "intuition": "Take a measurable null superset of the failure set and intersect its complement with the original event.",
+      "why": "An almost sure condition may have a failure set with no supplied measurability proof. Enclose that set in a measurable null set before removing it from the success event.",
+      "position": "A measurable subset of the same measure",
+      "proof_idea": "Take a measurable null superset of the failure set and intersect its complement with the original event.",
+      "lean_notes": "No measurability premise on F is needed.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.elimination_run",
+      "title": "Performance on one measurable event",
+      "chapter": "rl-elimination-run",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Some measurable success event guarantees existence of a minimizing index and the value bound for every minimizing index.",
+      "math": "\\begin{gathered}P(V)\\ge1-\\delta\\\\\\omega\\in V,\\quad k\\in\\arg\\min_t S_t(\\omega)\\\\\\Longrightarrow V_0^\\star(s)-J_k(s)\\le9\\varepsilon\\sqrt{dH^3L}\\end{gathered}",
+      "intuition": "Use uniform batch accuracy, retain its probability while enforcing choices, and apply the pathwise estimate.",
+      "why": "The sampling argument supplies simultaneous accuracy. The choice rule and deterministic comparison then control the returned policy on the same measurable event.",
+      "position": "Performance on one measurable event",
+      "proof_idea": "Use uniform batch accuracy, retain its probability while enforcing choices, and apply the pathwise estimate.",
+      "lean_notes": "The underlying observation law and loss must give the target population errors. Each mode supplies these data separately.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.rank_rounds",
+        "BanditRLProof.RL.BellmanRank.uniform_batches",
+        "BanditRLProof.RL.BellmanRank.measured_selection",
+        "BanditRLProof.RL.BellmanRank.policy_rate",
+        "BanditRLProof.RL.BellmanRank.sampledRun",
+        "BanditRLProof.RL.BellmanRank.recommendedValue"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.action_guarantee",
+      "title": "Return guarantee under Q observations",
+      "chapter": "rl-action-guarantee",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "On the Q success event all minimizing policies satisfy the stated gap at the starting state.",
+      "math": "\\begin{gathered}P(V_Q)\\ge1-\\delta,\\quad \\omega\\in V_Q\\\\k\\in\\arg\\min_t S_t(\\omega)\\\\\\Longrightarrow V_0^\\star(s)-J_k(s)\\le9\\varepsilon\\sqrt{dH^3L}\\end{gathered}",
+      "intuition": "Derive the integrable Q-rank predicate from the supplied estimation rate, then apply the general run theorem with the actual on-policy means.",
+      "why": "The roll-in policy supplies both the state and current action. Every candidate can be tested on these same observations before the learner recommends a recorded policy.",
+      "position": "Return guarantee under Q observations",
+      "proof_idea": "Derive the integrable Q-rank predicate from the supplied estimation rate, then apply the general run theorem with the actual on-policy means.",
+      "lean_notes": "The Q observation takes its current action from the roll-in policy. No finite action count is required.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.budgeted_rank",
+        "BanditRLProof.RL.BellmanRank.elimination_run",
+        "BanditRLProof.RL.BellmanRank.sampling_modes",
+        "BanditRLProof.RL.BellmanRank.scoreFamily",
+        "BanditRLProof.RL.BellmanRank.observationLaw"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.value_guarantee",
+      "title": "Return guarantee under V observations",
+      "chapter": "rl-value-guarantee",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "On the V success event every policy minimizing the empirical score has the stated return bound.",
+      "math": "\\begin{gathered}P(V_V)\\ge1-\\delta,\\quad \\omega\\in V_V\\\\k\\in\\arg\\min_t S_t(\\omega)\\\\\\Longrightarrow V_0^\\star(s)-J_k(s)\\le9\\varepsilon\\sqrt{dH^3L}\\end{gathered}",
+      "intuition": "Use the weighted uniform rate to recover integrability. Apply the general run theorem with the importance-weighted mean identity.",
+      "why": "A uniform action lets the learner evaluate the action prescribed by any candidate. The matching event is rarer when more actions are available, and the matching weight corrects its expectation.",
+      "position": "Return guarantee under V observations",
+      "proof_idea": "Use the weighted uniform rate to recover integrability. Apply the general run theorem with the importance-weighted mean identity.",
+      "lean_notes": "The weighted sampling law handles the candidate action in the population error, even though the current action is uniform in the data.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.budgeted_rank",
+        "BanditRLProof.RL.BellmanRank.elimination_run",
+        "BanditRLProof.RL.BellmanRank.sampling_modes",
+        "BanditRLProof.RL.BellmanRank.weightedFamily",
+        "BanditRLProof.RL.BellmanRank.explorationLaw"
+      ]
     }
   ]
 }

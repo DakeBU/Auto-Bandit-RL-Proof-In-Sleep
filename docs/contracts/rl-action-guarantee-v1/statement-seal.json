@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 8.6 in Q mode, printed p. 100 / PDF p. 112",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A fixed start, realizability, consistent scores, Q factors with common bounds and a supplied on-policy run satisfying the uniform estimation and selection conditions.",
+    "Realization, measurable greedy policies, common Q factors and a supplied run with uniform rate, conditional product law, measurable tests and attained choices when feasible almost surely."
+  ],
+  "representation": [
+    "The original positive equality is a specialization of the compatibility inequality. Using a larger tolerance also changes the radius and final bound.",
+    "Apply the run theorem to actual on-policy observations. Derive the rank predicate and population means from the mode conditions."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.action_guarantee": {
+      "header": "theorem action_guarantee :\n  ∀ {G S A Ω Y : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A]\n    [MeasurableSpace Ω] [MeasurableSpace Y]\n    (M : Model S A) (s : S) (H d m : ℕ) (B C δ ε : ℝ)\n    (q : G → ℕ → S × A → ℝ) (π : G → ℕ → S → A) (z : G)\n    (hc : ∀ g, consistent H (q g) (π g)) (P : Measure Ω) [IsProbabilityMeasure P]\n    (rate : ℕ → ℝ → ℝ) (past : ℕ → Ω → Y) (pick : ℕ → Y → G)\n    (D : ℕ → ℕ → Ω → Fin m → (S × A) × S),\n    0 < H → 0 < d → 0 < m → 0 < δ → δ < 1 → 0 < ε → realizes M H (q z) →\n    let T := rankRounds H d B C ε\n    let E := modeError false M s H q π\n    budgeted H d B C E →\n    let L := scoreFamily M H q\n    let ν := fun h i => observationLaw M (Measure.dirac s) h (π i) (π i)\n    sampledRun P H T m δ ε rate L ν E (fun g => predicted H (q g) 0 s) past pick D →\n    let f := fun (ω : Ω) t => pick t (past t ω)\n    let e := fun (ω : Ω) t h g => batchMean (L h g) (D t h ω)\n    ∃ U : Set Ω, MeasurableSet U ∧ ENNReal.ofReal (1-δ) ≤ P U ∧\n      ∀ ω ∈ U, recommendedValue M s H T q π hc (e ω) (f ω)\n        (9 * (ε * Real.sqrt ((d:ℝ) * (H:ℝ)^3 * rankLog H d B C ε)))",
+      "sha256": "a089d1e33aa6efc81667fd617870377459b82d84d8cab3630444d118cdd94555"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ActionGuarantee.lean": "dbfa2ebca226f51b21427a703d04cd73ab380e37f6759a66bca6558daf034d63"
+  },
+  "blind_packet_sha256": "c969b23e6a7eae9304f85f527607b7dcfef2316dffac4877e613dc755938d31f",
+  "packet_digests": [
+    "c969b23e6a7eae9304f85f527607b7dcfef2316dffac4877e613dc755938d31f"
+  ],
+  "reviewed_statement": "def actionGuaranteeTarget : Prop :=\n  ∀ {G S A Ω Y : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A]\n    [MeasurableSpace Ω] [MeasurableSpace Y]\n    (M : Model S A) (s : S) (H d m : ℕ) (B C δ ε : ℝ)\n    (q : G → ℕ → S × A → ℝ) (π : G → ℕ → S → A) (z : G)\n    (hc : ∀ g, consistent H (q g) (π g)) (P : Measure Ω) [IsProbabilityMeasure P]\n    (rate : ℕ → ℝ → ℝ) (past : ℕ → Ω → Y) (pick : ℕ → Y → G)\n    (D : ℕ → ℕ → Ω → Fin m → (S × A) × S),\n    0 < H → 0 < d → 0 < m → 0 < δ → δ < 1 → 0 < ε → realizes M H (q z) →\n    let T := rankRounds H d B C ε\n    let E := modeError false M s H q π\n    budgeted H d B C E →\n    let L := scoreFamily M H q\n    let ν := fun h i => observationLaw M (Measure.dirac s) h (π i) (π i)\n    sampledRun P H T m δ ε rate L ν E (fun g => predicted H (q g) 0 s) past pick D →\n    let f := fun (ω : Ω) t => pick t (past t ω)\n    let e := fun (ω : Ω) t h g => batchMean (L h g) (D t h ω)\n    ∃ U : Set Ω, MeasurableSet U ∧ ENNReal.ofReal (1-δ) ≤ P U ∧\n      ∀ ω ∈ U, recommendedValue M s H T q π hc (e ω) (f ω)\n        (9 * (ε * Real.sqrt ((d:ℝ) * (H:ℝ)^3 * rankLog H d B C ε)))",
+  "correspondence": "Exact positive equality recovers the printed tuning if defined. The larger supplied tolerance is a sufficient extension. No existence of a compatible run or tie rule is proved."
+}

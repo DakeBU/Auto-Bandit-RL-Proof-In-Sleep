@@ -77937,6 +77937,1079 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=118"
         }
       ]
+    },
+    {
+      "slug": "rl-budgeted-rank",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 8.6, common rank bounds under the actual sampling laws",
+        "pages": "printed p. 100 / PDF p. 112",
+        "pdf_page": 112,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112"
+      },
+      "notation": [
+        {
+          "term": "i",
+          "meaning": "Candidate generating the state distribution."
+        },
+        {
+          "term": "g",
+          "meaning": "Candidate evaluated on that state."
+        },
+        {
+          "term": "B,C",
+          "meaning": "Common budgets of the two factors."
+        },
+        {
+          "term": "d",
+          "meaning": "Factor dimension."
+        }
+      ],
+      "algorithm": {
+        "title": "Match a loss with a law",
+        "kind": "Rank under the sampling law",
+        "steps": [
+          {
+            "title": "Roll in",
+            "detail": "The starting state and the policy of i determine the current state law.",
+            "math": "s_h\\sim d_h^{\\pi_i}",
+            "fallback": "The same prefix works in both modes."
+          },
+          {
+            "title": "Evaluate Q",
+            "detail": "The current action belongs to the policy generating the observation.",
+            "math": "a_h=\\pi_{i,h}(s_h)",
+            "fallback": "The residual still evaluates g."
+          },
+          {
+            "title": "Evaluate V",
+            "detail": "Use uniform exploration and the action match for g.",
+            "math": "w=\\lvert\\mathcal A\\rvert\\mathbf1_{\\{a_h=\\pi_{g,h}(s_h)\\}}",
+            "fallback": "The next state follows the true transition."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.budgeted_rank"
+      ],
+      "source_theorems": [
+        {
+          "label": "Integrability and rank for the selected mode",
+          "pages": "printed 100 / PDF 112",
+          "pdf_page": 112,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112",
+          "math": "\\begin{gathered}E_h(i,g)=\\langle X_h(i),W_h(g)\\rangle\\\\\\lVert X_h(i)\\rVert\\le B,\\quad\\lVert W_h(g)\\rVert\\le C\\\\\\mathbb E_{\\rm target}\\lvert\\ell_g\\rvert<\\infty\\end{gathered}",
+          "fallback": "Common factors and a uniform rate for the corresponding sampled loss imply the appropriate rank condition, including integrability.",
+          "plain": "Common factors and a uniform rate for the corresponding sampled loss imply the appropriate rank condition, including integrability.",
+          "relationship": "Use one admissible sample size and confidence argument. In V mode transfer weighted integrability to the target action law.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The score functions have measurable greedy policies. Each stage admits a factorization with the same two norm budgets. The selected loss family has a uniform rate.",
+            "assumptions": "Measurable greedy policies, common norm bounds at least one and a distribution-free rate. V also needs a finite action set with measurable singletons.",
+            "parameters": "Each mode separately at the fixed initial state.",
+            "guarantee": "Common factors and a uniform rate for the corresponding sampled loss imply the appropriate rank condition, including integrability.",
+            "evaluation": "Recover the corresponding Q or V rank predicate with integrable residuals."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The expectation for V has the action prescribed by the candidate being evaluated."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two candidates in one dimension",
+        "intro": "Consider real row and column factors bounded in magnitude by one.",
+        "steps": [
+          {
+            "title": "Set rows",
+            "detail": "The two candidates give opposite rows.",
+            "math": "X(0)=1,\\quad X(1)=-1",
+            "fallback": "Both are admissible."
+          },
+          {
+            "title": "Set columns",
+            "detail": "Use the same column for both tests.",
+            "math": "W(0)=W(1)=1",
+            "fallback": "Every entry has magnitude one."
+          },
+          {
+            "title": "Check the budget",
+            "detail": "An entry of magnitude two would contradict this choice of budgets.",
+            "math": "\\lvert E(i,g)\\rvert\\le BC=1",
+            "fallback": "The bound is uniform over all entries."
+          }
+        ],
+        "takeaway": "Common budgets constrain every stage and pair, even though the factors may vary by stage.",
+        "boundary": "This numerical example tests only the factorization condition."
+      },
+      "proof_bridge": {
+        "title": "Extract integrability without estimating another rate",
+        "summary": "The uniform estimate includes integrability at every probability law.",
+        "steps": [
+          {
+            "title": "Use a legal input",
+            "detail": "Take one observation and a confidence budget of one half.",
+            "math": "m=1,\\quad p=1/2",
+            "fallback": "Only the integrability clause is needed."
+          },
+          {
+            "title": "Apply the actual laws",
+            "detail": "For Q this gives integrability directly.",
+            "math": "\\mathbb E_{\\nu_{hi}}\\lvert\\ell_g\\rvert<\\infty",
+            "fallback": "Each law is a probability measure."
+          },
+          {
+            "title": "Change the action law",
+            "detail": "For V transfer the weighted integral to the matching action.",
+            "math": "w\\,d\\nu_{\\rm unif}=d\\nu_{\\pi_g}",
+            "fallback": "Combine with the original factorization."
+          }
+        ],
+        "boundary": "The V statement uses finite nonempty actions and measurable singletons. Q can use general nonempty measurable action spaces."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Definition 8.1 and the V error",
+          "pages": "printed p. 96 / PDF p. 108",
+          "pdf_page": 108,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=108"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Definition 8.2 and the Q error",
+          "pages": "printed p. 97 / PDF p. 109",
+          "pdf_page": 109,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=109"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The distribution-free rate",
+          "pages": "printed p. 99 / PDF p. 111",
+          "pdf_page": 111,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111"
+        }
+      ]
+    },
+    {
+      "slug": "rl-feasible-choices",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Algorithm 8, how a nonempty-set rule supplies the required choices",
+        "pages": "printed p. 99 / PDF p. 111",
+        "pdf_page": 111,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111"
+      },
+      "notation": [
+        {
+          "term": "b",
+          "meaning": "Error bound supplied by estimation."
+        },
+        {
+          "term": "\\varepsilon",
+          "meaning": "Tolerance used by the algorithm."
+        },
+        {
+          "term": "S_t",
+          "meaning": "Candidates surviving before round t."
+        },
+        {
+          "term": "z",
+          "meaning": "Candidate with the true optimal scores."
+        }
+      ],
+      "algorithm": {
+        "title": "Inspect a round",
+        "kind": "Choices on nonempty sets",
+        "steps": [
+          {
+            "title": "Check the estimates",
+            "detail": "Every earlier discrepancy is at most the statistical tolerance.",
+            "math": "\\lvert\\widehat E-E\\rvert\\le b",
+            "fallback": "One event covers all candidates."
+          },
+          {
+            "title": "Use the larger tolerance",
+            "detail": "The stated radius is built from the algorithm tolerance.",
+            "math": "b\\le\\varepsilon",
+            "fallback": "The same estimates satisfy the larger budget."
+          },
+          {
+            "title": "Find a survivor",
+            "detail": "The realized column of population errors vanishes.",
+            "math": "z\\in S_t",
+            "fallback": "This makes the conditional choice rule applicable."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.feasible_choices"
+      ],
+      "source_theorems": [
+        {
+          "label": "Feasible maximization along an accurate path",
+          "pages": "printed 105 / PDF 117",
+          "pdf_page": 117,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=117",
+          "math": "\\begin{gathered}b\\le\\varepsilon,\\quad z\\in S_t\\\\\\forall t<T,\\quad f_t\\in\\arg\\max_{g\\in S_t}u(g)\\end{gathered}",
+          "fallback": "Every recorded choice is feasible and attains the optimistic objective on a path satisfying the statistical bound.",
+          "plain": "Every recorded choice is feasible and attains the optimistic objective on a path satisfying the statistical bound.",
+          "relationship": "Enlarge the accuracy tolerance and use the realizing member to exhibit a survivor for each strict prefix.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A supplied sequence of choices attains the maximum whenever the tested set is nonempty. A realizing member is present, and the statistical tolerance is no larger than the chosen one.",
+            "assumptions": "Positive horizon, consistent policies, realization, simultaneous error at most b and the stated choice rule.",
+            "parameters": "Either sampling mode, any number of rounds, and b at most the chosen tolerance.",
+            "guarantee": "Every recorded choice is feasible and attains the optimistic objective on a path satisfying the statistical bound.",
+            "evaluation": "Show that every round on the accurate path has an attained optimistic choice."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The rule is required to maximize whenever the feasible set is nonempty."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A first round with two candidates",
+        "intro": "Suppose the two initial predictions are zero and one.",
+        "steps": [
+          {
+            "title": "Inspect the prefix",
+            "detail": "There are no earlier estimates.",
+            "math": "\\sum_{i<0}\\widehat E_i^2=0",
+            "fallback": "Both candidates pass."
+          },
+          {
+            "title": "Compare",
+            "detail": "The two scores differ strictly.",
+            "math": "u(0)=0,\\quad u(1)=1",
+            "fallback": "There is a unique maximizing choice."
+          },
+          {
+            "title": "Choose",
+            "detail": "The rule forces the larger prediction.",
+            "math": "f_0=1",
+            "fallback": "This does not depend on future observations."
+          }
+        ],
+        "takeaway": "The first choice is already constrained before any data are collected.",
+        "boundary": "If the supremum is unattained, a rule with the required property need not exist."
+      },
+      "proof_bridge": {
+        "title": "Apply the accuracy event uniformly",
+        "summary": "Keep the population errors at the same sampling mode as the original path.",
+        "steps": [
+          {
+            "title": "Enlarge",
+            "detail": "Use transitivity with the supplied bound.",
+            "math": "\\lvert\\widehat E_{th}(g)-E_h(f_t,g)\\rvert\\le\\varepsilon",
+            "fallback": "The larger bound is simultaneous too."
+          },
+          {
+            "title": "Use realization",
+            "detail": "Apply feasibility for the optimal score function.",
+            "math": "\\sum_{i<t}\\widehat E_{ih}(z)^2\\le T\\varepsilon^2",
+            "fallback": "Every stage test passes."
+          },
+          {
+            "title": "Use the rule",
+            "detail": "A witness of feasibility activates the maximization condition.",
+            "math": "f_t\\in\\arg\\max_{g\\in S_t}u(g)",
+            "fallback": "The conclusion holds at every recorded round."
+          }
+        ],
+        "boundary": "The proof does not describe choices on paths where accurate estimation fails."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The realization in Lemma 8.15",
+          "pages": "printed p. 105 / PDF p. 117",
+          "pdf_page": 117,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=117"
+        }
+      ]
+    },
+    {
+      "slug": "rl-policy-rate",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 8.6, transferring the rate to the returned policy",
+        "pages": "printed p. 107 / PDF p. 119",
+        "pdf_page": 119,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=119"
+      },
+      "notation": [
+        {
+          "term": "S_t",
+          "meaning": "Observed absolute self-error sum."
+        },
+        {
+          "term": "D_t",
+          "meaning": "Population absolute self-error sum."
+        },
+        {
+          "term": "J_t",
+          "meaning": "True value of the policy from round t."
+        },
+        {
+          "term": "r",
+          "meaning": "Tolerance times the square root of the dimension, cubed horizon and log product."
+        }
+      ],
+      "algorithm": {
+        "title": "Use two rounds",
+        "kind": "Policy rate on an accurate path",
+        "steps": [
+          {
+            "title": "Identify the comparison",
+            "detail": "One round has a small population sum.",
+            "math": "D_j+2H\\varepsilon\\le9r",
+            "fallback": "This index need not be observed."
+          },
+          {
+            "title": "Choose empirically",
+            "detail": "Pick any minimizer on the finite list.",
+            "math": "S_k\\le S_j",
+            "fallback": "Existence follows from the positive list length."
+          },
+          {
+            "title": "Evaluate",
+            "detail": "Use the empirical comparison and performance lemma.",
+            "math": "V_0^\\star(s)-J_k(s)\\le D_j+2H\\varepsilon",
+            "fallback": "The right side is bounded uniformly over ties."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.policy_rate"
+      ],
+      "source_theorems": [
+        {
+          "label": "Return bound on an accurate path",
+          "pages": "printed 107 / PDF 119",
+          "pdf_page": 119,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=119",
+          "math": "\\begin{gathered}\\mathcal I=\\arg\\min_{t<T} S_t\\ne\\varnothing\\\\\\forall k\\in\\mathcal I,\\quad V_0^\\star(s)-J_k(s)\\le9r\\end{gathered}",
+          "fallback": "A minimizing index exists and every minimizing policy has the given return guarantee.",
+          "plain": "A minimizing index exists and every minimizing policy has the given return guarantee.",
+          "relationship": "Use the conditional choices result, the actual policy comparison and the tuned bound on the absolute sum.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A positive horizon, dimension and prescribed tolerance, common rank bounds and realization. Use the exact iteration count and assume accuracy and attained choices on nonempty sets.",
+            "assumptions": "Consistent policies, realization, rank with common factor bounds, simultaneous accuracy, and maximizing choices when feasible.",
+            "parameters": "Positive horizon, dimension and tolerance and a statistical bound no larger than that tolerance.",
+            "guarantee": "A minimizing index exists and every minimizing policy has the given return guarantee.",
+            "evaluation": "Control the actual value gap for all minimizing rounds."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The result includes all ties at a single fixed start."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two different policies with equal scores",
+        "intro": "Suppose all estimated errors vanish for two rounds.",
+        "steps": [
+          {
+            "title": "First candidate",
+            "detail": "Its score is zero.",
+            "math": "S_0=0",
+            "fallback": "This is minimal."
+          },
+          {
+            "title": "Second candidate",
+            "detail": "Its score is also zero.",
+            "math": "S_1=0",
+            "fallback": "The selected policy could be different."
+          },
+          {
+            "title": "Apply the statement",
+            "detail": "Both policies satisfy the same inequality.",
+            "math": "V_0^\\star(s)-J_k(s)\\le9r,\\quad k=0,1",
+            "fallback": "The argument does not inspect the tie rule."
+          }
+        ],
+        "takeaway": "The guarantee covers every minimizing index, even when the policies differ.",
+        "boundary": "An empty list has no empirical minimum. The iteration formula gives a positive count."
+      },
+      "proof_bridge": {
+        "title": "Keep the quantifiers in order",
+        "summary": "The path and its observations are fixed during this comparison.",
+        "steps": [
+          {
+            "title": "Use feasibility",
+            "detail": "The realization survives and each actual choice is optimistic.",
+            "math": "f_t\\in S_t^{\\rm feasible}",
+            "fallback": "This is the input to the performance comparison."
+          },
+          {
+            "title": "Fix a witness",
+            "detail": "Use one index from the absolute error estimate.",
+            "math": "\\exists j<T,\\quad D_j+2H\\varepsilon\\le9r",
+            "fallback": "Select it before considering the empirical minimizers."
+          },
+          {
+            "title": "Apply the bound",
+            "detail": "The chosen comparison works for each minimizer.",
+            "math": "V_0^\\star(s)-J_k(s)\\le9r",
+            "fallback": "Here J is evaluated under the true dynamics."
+          }
+        ],
+        "boundary": "This is a pathwise statement. A measurable success set is still required."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The choice made after the last batch",
+          "pages": "printed p. 99 / PDF p. 111",
+          "pdf_page": 111,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Lemma 8.16 and the value gap",
+          "pages": "printed p. 105 / PDF p. 117",
+          "pdf_page": 117,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=117"
+        }
+      ]
+    },
+    {
+      "slug": "rl-measured-selection",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 8.6, obtaining a measurable success event",
+        "pages": "printed p. 100 / PDF p. 112",
+        "pdf_page": 112,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112"
+      },
+      "notation": [
+        {
+          "term": "U",
+          "meaning": "Given measurable event."
+        },
+        {
+          "term": "F",
+          "meaning": "Almost sure requirement."
+        },
+        {
+          "term": "N",
+          "meaning": "Measurable exceptional set of measure zero."
+        },
+        {
+          "term": "V",
+          "meaning": "Retained subset."
+        }
+      ],
+      "algorithm": {
+        "title": "Remove only the exception",
+        "kind": "Removing exceptional paths",
+        "steps": [
+          {
+            "title": "Identify failure",
+            "detail": "The complement of the predicate has outer measure zero.",
+            "math": "P(\\{\\omega:\\neg F(\\omega)\\})=0",
+            "fallback": "An almost sure assertion gives this equality."
+          },
+          {
+            "title": "Enlarge",
+            "detail": "Use a measurable superset of the failure set.",
+            "math": "P(N)=0",
+            "fallback": "The enlargement remains null."
+          },
+          {
+            "title": "Intersect",
+            "detail": "Keep the part of U outside this superset.",
+            "math": "V=U\\cap N^c",
+            "fallback": "Every retained point satisfies the condition."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.measured_selection"
+      ],
+      "source_theorems": [
+        {
+          "label": "A measurable subset of the same measure",
+          "pages": "printed 100 / PDF 112",
+          "pdf_page": 112,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112",
+          "math": "\\begin{gathered} V\\subseteq U,\\quad P(V)=P(U)\\\\\\forall\\omega\\in V,\\quad F(\\omega)\\end{gathered}",
+          "fallback": "There is a measurable subset of the same measure where the almost sure condition holds at every point.",
+          "plain": "There is a measurable subset of the same measure where the almost sure condition holds at every point.",
+          "relationship": "Take a measurable null superset of the failure set and intersect its complement with the original event.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "An arbitrary measure, a measurable event and a predicate valid almost everywhere.",
+            "assumptions": "Measurable U and an almost everywhere condition.",
+            "parameters": "All measures and predicates on a measurable space.",
+            "guarantee": "There is a measurable subset of the same measure where the almost sure condition holds at every point.",
+            "evaluation": "Keep the original probability while imposing the predicate at every retained outcome."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No measurability premise on F is needed."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A point of measure zero",
+        "intro": "Suppose a rule is unspecified only at one outcome x with zero measure.",
+        "steps": [
+          {
+            "title": "Record the exception",
+            "detail": "No mass is assigned to the exceptional point.",
+            "math": "P(\\{x\\})=0",
+            "fallback": "A singleton measurability proof is unnecessary."
+          },
+          {
+            "title": "Choose the event",
+            "detail": "Start with the entire sample space.",
+            "math": "U=\\Omega",
+            "fallback": "Every outcome is initially eligible."
+          },
+          {
+            "title": "Remove",
+            "detail": "Take a measurable subset excluding x.",
+            "math": "x\\notin V,\\quad P(V)=P(\\Omega)",
+            "fallback": "The event retains the full measure."
+          }
+        ],
+        "takeaway": "A statement valid at every point of V is enough for the probability guarantee.",
+        "boundary": "The set V can be smaller than the full set where the property holds."
+      },
+      "proof_bridge": {
+        "title": "Why no mass is lost",
+        "summary": "The complement of a measurable null set has full measure.",
+        "steps": [
+          {
+            "title": "Check measurability",
+            "detail": "Both sets in the intersection are measurable.",
+            "math": "V\\in\\mathcal F",
+            "fallback": "This preserves an ordinary measurable event."
+          },
+          {
+            "title": "Count the mass",
+            "detail": "Intersect with a set whose complement has measure zero.",
+            "math": "P(V)=P(U)",
+            "fallback": "This equality also holds for an infinite measure."
+          },
+          {
+            "title": "Recover the predicate",
+            "detail": "A failure would lie in the removed set.",
+            "math": "V\\subseteq\\{\\omega:F(\\omega)\\}",
+            "fallback": "The implication holds pointwise."
+          }
+        ],
+        "boundary": "Applied to the policy theorem this step only removes exceptional paths from a given event."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Pointwise comparison for the selected policy",
+          "pages": "printed p. 107 / PDF p. 119",
+          "pdf_page": 119,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=119"
+        }
+      ]
+    },
+    {
+      "slug": "rl-elimination-run",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 8.6, composition on a supplied run",
+        "pages": "printed p. 100 / PDF p. 112",
+        "pdf_page": 112,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112"
+      },
+      "notation": [
+        {
+          "term": "Y_t",
+          "meaning": "Supplied history before the batch."
+        },
+        {
+          "term": "m",
+          "meaning": "Positive batch size."
+        },
+        {
+          "term": "b",
+          "meaning": "Statistical error at the allocated confidence level."
+        },
+        {
+          "term": "\\varepsilon",
+          "meaning": "Positive tolerance in the choice rule and guarantee."
+        }
+      ],
+      "algorithm": {
+        "title": "Check a run",
+        "kind": "An elimination run",
+        "steps": [
+          {
+            "title": "Determine the choice",
+            "detail": "The recorded history fixes a candidate.",
+            "math": "f_t=\\operatorname{pick}_t(Y_t)",
+            "fallback": "The almost sure choice condition refers to the actual estimates."
+          },
+          {
+            "title": "Sample",
+            "detail": "Given the history, each stage batch has the stated product law.",
+            "math": "D_{th}\\sim\\nu_{h,f_t}^{\\otimes m}",
+            "fallback": "This is conditional sampling within a batch."
+          },
+          {
+            "title": "Test",
+            "detail": "Use the actual number of rounds to compute the rate.",
+            "math": "b=\\operatorname{rate}(m,\\delta/(TH))\\le\\varepsilon",
+            "fallback": "The radius is based on the positive tolerance."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.elimination_run"
+      ],
+      "source_theorems": [
+        {
+          "label": "Performance on one measurable event",
+          "pages": "printed 100 / PDF 112",
+          "pdf_page": 112,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112",
+          "math": "\\begin{gathered}P(V)\\ge1-\\delta\\\\\\omega\\in V,\\quad k\\in\\arg\\min_t S_t(\\omega)\\\\\\Longrightarrow V_0^\\star(s)-J_k(s)\\le9\\varepsilon\\sqrt{dH^3L}\\end{gathered}",
+          "fallback": "Some measurable success event guarantees existence of a minimizing index and the value bound for every minimizing index.",
+          "plain": "Some measurable success event guarantees existence of a minimizing index and the value bound for every minimizing index.",
+          "relationship": "Use uniform batch accuracy, retain its probability while enforcing choices, and apply the pathwise estimate.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A supplied run with population means equal to the mode errors, conditional product batches, a distribution-free rate, measurable joint tests and almost sure attainment on nonempty sets.",
+            "assumptions": "Realization, rank bounds, suitable population means, fresh batches, measurable joint tests, compatible tolerance and maximizing choices almost surely when feasible.",
+            "parameters": "One mode and start, positive counts and tolerance, and a failure budget strictly between zero and one.",
+            "guarantee": "Some measurable success event guarantees existence of a minimizing index and the value bound for every minimizing index.",
+            "evaluation": "With L equal to the natural logarithm of e times Hd times the ratio 1 + B²C²/ε², use the ceiling of 8HdL and radius √T ε. Obtain a measurable event on which every empirical minimizer has the prescribed return bound."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The underlying observation law and loss must give the target population errors. Each mode supplies these data separately."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Six batches with unequal tolerances",
+        "intro": "Take three rounds and two stages just to examine how the confidence allocation works.",
+        "steps": [
+          {
+            "title": "Allocate",
+            "detail": "For a total failure probability of six percent, use one percent per batch.",
+            "math": "0.06/(3\\cdot2)=0.01",
+            "fallback": "Each test covers its full class."
+          },
+          {
+            "title": "Check compatibility",
+            "detail": "Suppose the rate gives a bound of one tenth.",
+            "math": "b=0.10\\le\\varepsilon=0.12",
+            "fallback": "Using the larger tolerance is valid."
+          },
+          {
+            "title": "Reject a smaller tolerance",
+            "detail": "If the proposed tolerance is only eight hundredths, this test fails.",
+            "math": "0.10>0.08",
+            "fallback": "The rate would need a separate improvement."
+          }
+        ],
+        "takeaway": "These numbers illustrate the rate check. The full theorem also fixes T by the ceiling formula.",
+        "boundary": "No independence assumption between the six batches enters the union bound."
+      },
+      "proof_bridge": {
+        "title": "From estimates to an actual policy",
+        "summary": "The population means, accuracy tests and maximizing choices must all concern the same observations.",
+        "steps": [
+          {
+            "title": "Control estimates",
+            "detail": "Use the batch theorem once at the statistical rate.",
+            "math": "P(U)\\ge1-\\delta",
+            "fallback": "Every tested candidate is covered at each stage."
+          },
+          {
+            "title": "Restrict to valid choices",
+            "detail": "Remove a measurable null set from U.",
+            "math": "V\\subseteq U,\\quad P(V)=P(U)",
+            "fallback": "Every remaining path has valid optimizing choices."
+          },
+          {
+            "title": "Compare",
+            "detail": "Apply the deterministic guarantee at each point of V.",
+            "math": "V_0^\\star(s)-J_k(s)\\le9\\varepsilon\\sqrt{dH^3L}",
+            "fallback": "This covers every minimizing round on that path."
+          }
+        ],
+        "boundary": "Each supplied history must represent the intended earlier information for an application to the algorithm. The theorem does not require an explicit filtration."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Assumption 8.5 and Algorithm 8",
+          "pages": "printed p. 99 / PDF p. 111",
+          "pdf_page": 111,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Simultaneous estimation",
+          "pages": "printed p. 105 / PDF p. 117",
+          "pdf_page": 117,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=117"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Recommendation comparison",
+          "pages": "printed p. 107 / PDF p. 119",
+          "pdf_page": 119,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=119"
+        }
+      ]
+    },
+    {
+      "slug": "rl-action-guarantee",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 8.6 in Q mode",
+        "pages": "printed p. 100 / PDF p. 112",
+        "pdf_page": 112,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112"
+      },
+      "notation": [
+        {
+          "term": "i",
+          "meaning": "Candidate used to obtain the current state and action."
+        },
+        {
+          "term": "g",
+          "meaning": "Candidate whose score is tested."
+        },
+        {
+          "term": "S_t",
+          "meaning": "Sum of absolute empirical self-errors."
+        },
+        {
+          "term": "\\varepsilon",
+          "meaning": "Positive tuning tolerance covering the statistical rate."
+        }
+      ],
+      "algorithm": {
+        "title": "Gather a Q observation",
+        "kind": "Q-mode policy guarantee",
+        "steps": [
+          {
+            "title": "Roll in",
+            "detail": "Follow the current candidate up to the stage.",
+            "math": "s_h\\sim d_h^{\\pi_i}",
+            "fallback": "The initial state is fixed."
+          },
+          {
+            "title": "Act",
+            "detail": "Use the same policy to choose the action.",
+            "math": "a_h=\\pi_{i,h}(s_h)",
+            "fallback": "The transition is sampled under this action."
+          },
+          {
+            "title": "Test",
+            "detail": "Evaluate the residual of any candidate on this triple.",
+            "math": "\\ell_h(g)=q_{g,h}-r_h-V_{g,h+1}",
+            "fallback": "No action-matching weight enters."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.action_guarantee"
+      ],
+      "source_theorems": [
+        {
+          "label": "Return guarantee under Q observations",
+          "pages": "printed 100 / PDF 112",
+          "pdf_page": 112,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112",
+          "math": "\\begin{gathered}P(V_Q)\\ge1-\\delta,\\quad \\omega\\in V_Q\\\\k\\in\\arg\\min_t S_t(\\omega)\\\\\\Longrightarrow V_0^\\star(s)-J_k(s)\\le9\\varepsilon\\sqrt{dH^3L}\\end{gathered}",
+          "fallback": "On the Q success event all minimizing policies satisfy the stated gap at the starting state.",
+          "plain": "On the Q success event all minimizing policies satisfy the stated gap at the starting state.",
+          "relationship": "Derive the integrable Q-rank predicate from the supplied estimation rate, then apply the general run theorem with the actual on-policy means.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A fixed start, realizability, consistent scores, Q factors with common bounds and a supplied on-policy run satisfying the uniform estimation and selection conditions.",
+            "assumptions": "Realization, measurable greedy policies, common Q factors and a supplied run with uniform rate, conditional product law, measurable tests and attained choices when feasible almost surely.",
+            "parameters": "Nonempty actions, positive H, d, m and compatible tolerance. The confidence parameter lies strictly between zero and one.",
+            "guarantee": "On the Q success event all minimizing policies satisfy the stated gap at the starting state.",
+            "evaluation": "With L equal to the natural logarithm of e times Hd times the ratio 1 + B²C²/ε², use the ceiling of 8HdL and radius √T ε. Control the true start-state return gap for all empirically minimizing rounds."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The Q observation takes its current action from the roll-in policy. No finite action count is required."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A tie between opposite signed estimates",
+        "intro": "Consider a one-stage list of two empirical self-errors.",
+        "steps": [
+          {
+            "title": "Read the first",
+            "detail": "Suppose the first estimate is positive.",
+            "math": "\\widehat E_0=0.3",
+            "fallback": "Its magnitude is three tenths."
+          },
+          {
+            "title": "Read the second",
+            "detail": "Suppose the second estimate has the opposite sign.",
+            "math": "\\widehat E_1=-0.3",
+            "fallback": "Its magnitude is also three tenths."
+          },
+          {
+            "title": "Compare",
+            "detail": "The empirical objective ties.",
+            "math": "S_0=S_1=0.3",
+            "fallback": "Either policy can be returned."
+          }
+        ],
+        "takeaway": "Every tied index on the success event satisfies the same value bound.",
+        "boundary": "The example only illustrates the empirical comparison."
+      },
+      "proof_bridge": {
+        "title": "Use the actual observation law",
+        "summary": "The supplied uniform rate is for the family of unweighted residuals.",
+        "steps": [
+          {
+            "title": "Recover rank",
+            "detail": "The rate gives integrability under every probability law.",
+            "math": "\\mathbb E_{\\nu_{hi}}\\lvert\\ell_h(g)\\rvert<\\infty",
+            "fallback": "Include the common Q factorization."
+          },
+          {
+            "title": "Identify the mean",
+            "detail": "The roll-in policy supplies the current action too.",
+            "math": "\\mathbb E_{\\nu_{hi}}\\ell_h(g)=E_h^Q(i,g)",
+            "fallback": "These are the errors used in the rank factorization."
+          },
+          {
+            "title": "Apply the run theorem",
+            "detail": "Use the Q branch with this law and loss.",
+            "math": "P(V_Q)\\ge1-\\delta",
+            "fallback": "The policy comparison holds throughout this set."
+          }
+        ],
+        "boundary": "The original positive equality is a specialization of the compatibility inequality. Using a larger tolerance also changes the radius and final bound."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Definition 8.2 and the Q error",
+          "pages": "printed p. 97 / PDF p. 109",
+          "pdf_page": 109,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=109"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The on-policy action in Algorithm 8",
+          "pages": "printed p. 99 / PDF p. 111",
+          "pdf_page": 111,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Comparison with the returned policy",
+          "pages": "printed p. 107 / PDF p. 119",
+          "pdf_page": 119,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=119"
+        }
+      ]
+    },
+    {
+      "slug": "rl-value-guarantee",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 8.6 in V mode",
+        "pages": "printed p. 100 / PDF p. 112",
+        "pdf_page": 112,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112"
+      },
+      "notation": [
+        {
+          "term": "K",
+          "meaning": "Positive number of actions."
+        },
+        {
+          "term": "g",
+          "meaning": "Evaluated candidate."
+        },
+        {
+          "term": "w_g",
+          "meaning": "Matching weight."
+        },
+        {
+          "term": "S_t",
+          "meaning": "Sum of absolute weighted empirical self-errors."
+        }
+      ],
+      "algorithm": {
+        "title": "Form the V observation",
+        "kind": "V-mode policy guarantee",
+        "steps": [
+          {
+            "title": "Roll in",
+            "detail": "The recorded candidate controls the earlier actions.",
+            "math": "s_h\\sim d_h^{\\pi_i}",
+            "fallback": "The state comes from the prescribed starting state."
+          },
+          {
+            "title": "Explore",
+            "detail": "Sample uniformly at the current stage.",
+            "math": "P(a_h=a\\mid s_h)=1/K",
+            "fallback": "Use the true transition for the sampled action."
+          },
+          {
+            "title": "Weight",
+            "detail": "Multiply only on the evaluated action match.",
+            "math": "w_g=K\\mathbf1_{\\{a_h=\\pi_{g,h}(s_h)\\}}",
+            "fallback": "The residual can have either sign."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.value_guarantee"
+      ],
+      "source_theorems": [
+        {
+          "label": "Return guarantee under V observations",
+          "pages": "printed 100 / PDF 112",
+          "pdf_page": 112,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112",
+          "math": "\\begin{gathered}P(V_V)\\ge1-\\delta,\\quad \\omega\\in V_V\\\\k\\in\\arg\\min_t S_t(\\omega)\\\\\\Longrightarrow V_0^\\star(s)-J_k(s)\\le9\\varepsilon\\sqrt{dH^3L}\\end{gathered}",
+          "fallback": "On the V success event every policy minimizing the empirical score has the stated return bound.",
+          "plain": "On the V success event every policy minimizing the empirical score has the stated return bound.",
+          "relationship": "Use the weighted uniform rate to recover integrability. Apply the general run theorem with the importance-weighted mean identity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A fixed start, finite nonempty actions with measurable singletons, consistent scores, realization, V factors with common bounds and a supplied run using weighted observations.",
+            "assumptions": "Realization, measurable greedy policies, common V factors, the weighted rate, conditional product batches, measurable joint tests and almost sure maximization when feasible.",
+            "parameters": "Finite nonempty actions with measurable singletons, positive H, d, m and compatible tolerance, and a confidence argument between zero and one.",
+            "guarantee": "On the V success event every policy minimizing the empirical score has the stated return bound.",
+            "evaluation": "With L equal to the natural logarithm of e times Hd times the ratio 1 + B²C²/ε², use the ceiling of 8HdL and radius √T ε. Give the value guarantee for all empirically minimizing policies on a measurable success event."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The weighted sampling law handles the candidate action in the population error, even though the current action is uniform in the data."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "What happens with a single action?",
+        "intro": "The two sampling conventions coincide when there is exactly one action.",
+        "steps": [
+          {
+            "title": "Match",
+            "detail": "Every current action agrees with the evaluated policy.",
+            "math": "P(a_h=\\pi_{g,h}(s_h))=1",
+            "fallback": "No observation is discarded."
+          },
+          {
+            "title": "Scale",
+            "detail": "The number of actions equals one.",
+            "math": "w_g=1",
+            "fallback": "The sample weight is constant."
+          },
+          {
+            "title": "Compare",
+            "detail": "The observed losses agree pointwise.",
+            "math": "w_g\\ell_h(g)=\\ell_h(g)",
+            "fallback": "This holds before taking any expectation."
+          }
+        ],
+        "takeaway": "More actions change the sampling law and introduce the matching factor.",
+        "boundary": "A common value inequality does not imply identical statistical rates in the two modes."
+      },
+      "proof_bridge": {
+        "title": "Apply the result for the actual law",
+        "summary": "Carry the weight through both integrability and expectation.",
+        "steps": [
+          {
+            "title": "Transfer",
+            "detail": "The weighted absolute integral equals the target absolute integral.",
+            "math": "\\mathbb E_{\\rm unif}\\lvert w_g\\ell_h(g)\\rvert=\\mathbb E_{\\pi_g}\\lvert\\ell_h(g)\\rvert",
+            "fallback": "The initial state distribution at this stage is unchanged."
+          },
+          {
+            "title": "Identify",
+            "detail": "The signed mean is the required V error.",
+            "math": "\\mathbb E_{\\rm unif}w_g\\ell_h(g)=E_h^V(i,g)",
+            "fallback": "The original factorization now applies."
+          },
+          {
+            "title": "Use the common argument",
+            "detail": "Apply the elimination theorem with these sampled losses.",
+            "math": "P(V_V)\\ge1-\\delta",
+            "fallback": "All tied empirical minimizers on this event have the guarantee."
+          }
+        ],
+        "boundary": "The bound uses the same positive tolerance in the ceiling, radius and conclusion. The action count enters through the weighted statistical rate."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The current action in the V error",
+          "pages": "printed p. 96 / PDF p. 108",
+          "pdf_page": 108,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=108"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Action matching in equation (8.3)",
+          "pages": "printed p. 99 / PDF p. 111",
+          "pdf_page": 111,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The policy actually returned",
+          "pages": "printed p. 107 / PDF p. 119",
+          "pdf_page": 119,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=119"
+        }
+      ]
     }
   ]
 }

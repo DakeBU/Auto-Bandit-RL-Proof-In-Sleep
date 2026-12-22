@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 8.6 in V mode, printed p. 100 / PDF p. 112",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A fixed start, finite nonempty actions with measurable singletons, consistent scores, realization, V factors with common bounds and a supplied run using weighted observations.",
+    "Realization, measurable greedy policies, common V factors, the weighted rate, conditional product batches, measurable joint tests and almost sure maximization when feasible."
+  ],
+  "representation": [
+    "The bound uses the same positive tolerance in the ceiling, radius and conclusion. The action count enters through the weighted statistical rate.",
+    "Use the uniform exploration law and the matching importance weight with finite nonempty actions and measurable singletons."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.value_guarantee": {
+      "header": "theorem value_guarantee :\n  ∀ {G S A Ω Y : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A]\n    [MeasurableSingletonClass A] [Fintype A] [MeasurableSpace Ω] [MeasurableSpace Y]\n    (M : Model S A) (s : S) (H d m : ℕ) (B C δ ε : ℝ)\n    (q : G → ℕ → S × A → ℝ) (π : G → ℕ → S → A) (z : G)\n    (hc : ∀ g, consistent H (q g) (π g)) (P : Measure Ω) [IsProbabilityMeasure P]\n    (rate : ℕ → ℝ → ℝ) (past : ℕ → Ω → Y) (pick : ℕ → Y → G)\n    (D : ℕ → ℕ → Ω → Fin m → (S × A) × S),\n    0 < H → 0 < d → 0 < m → 0 < δ → δ < 1 → 0 < ε → realizes M H (q z) →\n    let T := rankRounds H d B C ε\n    let E := modeError true M s H q π\n    budgeted H d B C E →\n    let L := weightedFamily M H q π\n    let ν := fun h i => explorationLaw M (Measure.dirac s) h (π i)\n    sampledRun P H T m δ ε rate L ν E (fun g => predicted H (q g) 0 s) past pick D →\n    let f := fun (ω : Ω) t => pick t (past t ω)\n    let e := fun (ω : Ω) t h g => batchMean (L h g) (D t h ω)\n    ∃ U : Set Ω, MeasurableSet U ∧ ENNReal.ofReal (1-δ) ≤ P U ∧\n      ∀ ω ∈ U, recommendedValue M s H T q π hc (e ω) (f ω)\n        (9 * (ε * Real.sqrt ((d:ℝ) * (H:ℝ)^3 * rankLog H d B C ε)))",
+      "sha256": "60f9ddd197cf72802cb545738639ab288d993b5080fac5effdf39ee192b9a412"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ValueGuarantee.lean": "33c02735f39f416b0c54f9b9fd4c617314058b4416d929aa0e56181e7dde758a"
+  },
+  "blind_packet_sha256": "c969b23e6a7eae9304f85f527607b7dcfef2316dffac4877e613dc755938d31f",
+  "packet_digests": [
+    "c969b23e6a7eae9304f85f527607b7dcfef2316dffac4877e613dc755938d31f"
+  ],
+  "reviewed_statement": "def valueGuaranteeTarget : Prop :=\n  ∀ {G S A Ω Y : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A]\n    [MeasurableSingletonClass A] [Fintype A] [MeasurableSpace Ω] [MeasurableSpace Y]\n    (M : Model S A) (s : S) (H d m : ℕ) (B C δ ε : ℝ)\n    (q : G → ℕ → S × A → ℝ) (π : G → ℕ → S → A) (z : G)\n    (hc : ∀ g, consistent H (q g) (π g)) (P : Measure Ω) [IsProbabilityMeasure P]\n    (rate : ℕ → ℝ → ℝ) (past : ℕ → Ω → Y) (pick : ℕ → Y → G)\n    (D : ℕ → ℕ → Ω → Fin m → (S × A) × S),\n    0 < H → 0 < d → 0 < m → 0 < δ → δ < 1 → 0 < ε → realizes M H (q z) →\n    let T := rankRounds H d B C ε\n    let E := modeError true M s H q π\n    budgeted H d B C E →\n    let L := weightedFamily M H q π\n    let ν := fun h i => explorationLaw M (Measure.dirac s) h (π i)\n    sampledRun P H T m δ ε rate L ν E (fun g => predicted H (q g) 0 s) past pick D →\n    let f := fun (ω : Ω) t => pick t (past t ω)\n    let e := fun (ω : Ω) t h g => batchMean (L h g) (D t h ω)\n    ∃ U : Set Ω, MeasurableSet U ∧ ENNReal.ofReal (1-δ) ≤ P U ∧\n      ∀ ω ∈ U, recommendedValue M s H T q π hc (e ω) (f ω)\n        (9 * (ε * Real.sqrt ((d:ℝ) * (H:ℝ)^3 * rankLog H d B C ε)))",
+  "correspondence": "The result is conditional on the weighted estimation assumptions, supplied histories, measurable tests and attained choices. It makes no implicit-equation existence claim."
+}

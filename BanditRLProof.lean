@@ -1142,3 +1142,10 @@ import BanditRLProof.RL.WidthExponent
 import BanditRLProof.RL.EnergyProduct
 import BanditRLProof.RL.SelectionPenalty
 import BanditRLProof.RL.ComparatorRate
+import BanditRLProof.RL.BudgetedRank
+import BanditRLProof.RL.FeasibleChoices
+import BanditRLProof.RL.PolicyRate
+import BanditRLProof.RL.MeasuredSelection
+import BanditRLProof.RL.EliminationRun
+import BanditRLProof.RL.ActionGuarantee
+import BanditRLProof.RL.ValueGuarantee

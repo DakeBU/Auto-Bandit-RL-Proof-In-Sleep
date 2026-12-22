@@ -529,3 +529,10 @@ import Tests.WidthExponent
 import Tests.EnergyProduct
 import Tests.SelectionPenalty
 import Tests.ComparatorRate
+import Tests.BudgetedRank
+import Tests.FeasibleChoices
+import Tests.PolicyRate
+import Tests.MeasuredSelection
+import Tests.EliminationRun
+import Tests.ActionGuarantee
+import Tests.ValueGuarantee
