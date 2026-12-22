@@ -73581,6 +73581,1207 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=117"
         }
       ]
+    },
+    {
+      "slug": "rl-dated-return",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Lemma 8.16, the dated policy evaluated on the actual model",
+        "pages": "printed p. 105 / PDF p. 117",
+        "pdf_page": 117,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=117"
+      },
+      "notation": [
+        {
+          "term": "H",
+          "meaning": "Horizon."
+        },
+        {
+          "term": "h",
+          "meaning": "Date in chronological order."
+        },
+        {
+          "term": "J_h",
+          "meaning": "Expected reward from this date onward."
+        },
+        {
+          "term": "\\pi_h",
+          "meaning": "Action chosen from the state at this date."
+        }
+      ],
+      "algorithm": {
+        "title": "Evaluate one remaining step",
+        "kind": "Dated return",
+        "steps": [
+          {
+            "title": "Match the clock",
+            "detail": "Subtract the date from the horizon.",
+            "math": "n=H-h",
+            "fallback": "The number includes the current step."
+          },
+          {
+            "title": "Take the chosen action",
+            "detail": "The policy puts all its mass at one action.",
+            "math": "a=\\pi_h(s)",
+            "fallback": "The evaluator still records the pair."
+          },
+          {
+            "title": "Continue",
+            "detail": "The next evaluator has one fewer step.",
+            "math": "n-1=H-(h+1)",
+            "fallback": "The next state uses the true transition at h."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.dated_step",
+        "BanditRLProof.RL.BellmanRank.dated_return"
+      ],
+      "source_theorems": [
+        {
+          "label": "One step with an explicit past",
+          "pages": "printed 105 / PDF 117",
+          "pdf_page": 117,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=117",
+          "math": "J_h(p,s)=r_h(s,a)+\\mathbb E[J_{h+1}(p',s')]",
+          "fallback": "The evaluator uses the current reward and the continuation with the updated history.",
+          "plain": "The evaluator uses the current reward and the continuation with the updated history.",
+          "relationship": "Reduce the deterministic action integral, then align the remaining-step index with the current date.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite horizon, dated deterministic measurable state policies, Markov transitions and measurable rewards between zero and one.",
+            "assumptions": "Measurable deterministic action rule and a date before the horizon.",
+            "parameters": "Every previous history and current state.",
+            "guarantee": "The evaluator uses the current reward and the continuation with the updated history.",
+            "evaluation": "Recover the forward recursion at each date from the evaluator indexed by remaining steps."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The action is the current policy choice and the new history records the current pair."
+          }
+        },
+        {
+          "label": "History independence and the forward recursion",
+          "pages": "printed 105 / PDF 117",
+          "pdf_page": 117,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=117",
+          "math": "\\begin{gathered}J_H(s)=0\\\\J_h(s)=r_h(s,a)+\\mathbb E[J_{h+1}(s')]\\end{gathered}",
+          "fallback": "The value agrees with evaluation from an empty history and satisfies the chronological recursion.",
+          "plain": "The value agrees with evaluation from an empty history and satisfies the chronological recursion.",
+          "relationship": "Induct backwards, comparing the returns after the two different histories are extended by the same pair.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite horizon, dated deterministic measurable state policies, Markov transitions and measurable rewards between zero and one.",
+            "assumptions": "Measurable choices at all dates in the given model.",
+            "parameters": "Every history through the terminal date, with the recursion before the terminal date.",
+            "guarantee": "The value agrees with evaluation from an empty history and satisfies the chronological recursion.",
+            "evaluation": "Recover the forward recursion at each date from the evaluator indexed by remaining steps."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The definition uses the existing policy evaluator."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A one-stage episode",
+        "intro": "Only the immediate reward matters when the episode ends after this action.",
+        "steps": [
+          {
+            "title": "Choose",
+            "detail": "At date zero the policy is applied to the initial state.",
+            "math": "a=\\pi_0(s)",
+            "fallback": "The horizon is one."
+          },
+          {
+            "title": "End",
+            "detail": "There are no rewards after the transition.",
+            "math": "J_1(y)=0",
+            "fallback": "The next state can be arbitrary."
+          },
+          {
+            "title": "Evaluate",
+            "detail": "The continuation has zero mean.",
+            "math": "J_0(s)=r_0(s,a)",
+            "fallback": "No initial history enters the answer."
+          }
+        ],
+        "takeaway": "The boundary value at H is zero for every initial history.",
+        "boundary": "This result permits randomized transitions while fixing the action at its greedy choice."
+      },
+      "proof_bridge": {
+        "title": "Backward comparison of histories",
+        "summary": "Compare two evaluations that differ only in the past given to the same policy.",
+        "steps": [
+          {
+            "title": "Base case",
+            "detail": "With no remaining actions both returns are zero.",
+            "math": "J_H(s)=0",
+            "fallback": "All states satisfy this."
+          },
+          {
+            "title": "Induction step",
+            "detail": "The state and date determine the same reward.",
+            "math": "r_h(s,\\pi_h(s))",
+            "fallback": "Both runs also have the same law for the next state."
+          },
+          {
+            "title": "Use the hypothesis",
+            "detail": "The two augmented histories give the same next return.",
+            "math": "J_h(s)=r_h(s,a)+\\mathbb E[J_{h+1}(s')]",
+            "fallback": "The integral is therefore identical."
+          }
+        ],
+        "boundary": "Relating the state law at adjacent dates requires a separate marginal calculation."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Policy induced by a score function",
+          "pages": "printed p. 96 / PDF p. 108",
+          "pdf_page": 108,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=108"
+        }
+      ]
+    },
+    {
+      "slug": "rl-diagonal-law",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Lemma 8.16, observation marginals under one policy",
+        "pages": "printed p. 105 / PDF p. 117",
+        "pdf_page": 117,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=117"
+      },
+      "notation": [
+        {
+          "term": "d_h",
+          "meaning": "Distribution of the current state."
+        },
+        {
+          "term": "\\xi_h",
+          "meaning": "Distribution of the current pair."
+        },
+        {
+          "term": "\\nu_h",
+          "meaning": "Distribution of the observation."
+        },
+        {
+          "term": "P_h",
+          "meaning": "Transition conditional on the pair."
+        }
+      ],
+      "algorithm": {
+        "title": "Take the projections",
+        "kind": "Diagonal law",
+        "steps": [
+          {
+            "title": "Start with the pair",
+            "detail": "The deterministic action is evaluated on the current state.",
+            "math": "x=(s,\\pi_h(s))",
+            "fallback": "Its law is the pair law."
+          },
+          {
+            "title": "Draw a successor",
+            "detail": "Sample the next state given this pair.",
+            "math": "y\\sim P_h(\\cdot\\mid x)",
+            "fallback": "This yields the joint law."
+          },
+          {
+            "title": "Project again",
+            "detail": "Dropping the first pair leaves the next state.",
+            "math": "y\\sim d_{h+1}",
+            "fallback": "This is exactly the roll-in recursion."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.diagonal_law"
+      ],
+      "source_theorems": [
+        {
+          "label": "Three marginals of an observation",
+          "pages": "printed 105 / PDF 117",
+          "pdf_page": 117,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=117",
+          "math": "\\begin{gathered}(s,a)\\sim\\xi_h,\\quad s\\sim d_h\\\\s'\\sim d_{h+1}\\end{gathered}",
+          "fallback": "The pair, successor and current state projections have their respective roll-in distributions.",
+          "plain": "The pair, successor and current state projections have their respective roll-in distributions.",
+          "relationship": "Apply both projections of a measure-kernel product, then use the state marginal of the pair.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the same deterministic policy before and at the current date. Start from any probability law and sample the successor using the dated transition.",
+            "assumptions": "A probability start and measurable policy at every date.",
+            "parameters": "Every natural date, including the first.",
+            "guarantee": "The pair, successor and current state projections have their respective roll-in distributions.",
+            "evaluation": "Identify the three projections needed to compare returns and predictions."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "A single policy supplies both the past and the current action."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "What is observed at date zero?",
+        "intro": "Start from a fixed state and let the transition itself be random.",
+        "steps": [
+          {
+            "title": "Current state",
+            "detail": "Project onto the first state.",
+            "math": "d_0=\\delta_s",
+            "fallback": "The start is known."
+          },
+          {
+            "title": "Current action",
+            "detail": "The first pair is determined by that state.",
+            "math": "\\xi_0=\\delta_{(s,\\pi_0(s))}",
+            "fallback": "The transition has not been sampled yet."
+          },
+          {
+            "title": "Successor",
+            "detail": "Projecting onto the final coordinate gives the transition itself.",
+            "math": "d_1=P_0(\\cdot\\mid s,\\pi_0(s))",
+            "fallback": "The next state need not be deterministic."
+          }
+        ],
+        "takeaway": "A point start is a special case of the probability initialization.",
+        "boundary": "The proof uses measurable maps and works without assigning probabilities to individual states."
+      },
+      "proof_bridge": {
+        "title": "Use the joint law twice",
+        "summary": "The pair is sampled before the successor, so the marginal identities are consequences of the joint construction.",
+        "steps": [
+          {
+            "title": "First projection",
+            "detail": "A Markov kernel assigns total mass one to the successor space.",
+            "math": "(\\mathrm{pr}_1)_\\#\\nu_h=\\xi_h",
+            "fallback": "Integrating it out recovers the pair."
+          },
+          {
+            "title": "Second projection",
+            "detail": "Composing the kernel with the pair distribution advances the date.",
+            "math": "(\\mathrm{pr}_2)_\\#\\nu_h=d_{h+1}",
+            "fallback": "The pair disappears."
+          },
+          {
+            "title": "First state",
+            "detail": "Apply the first projection a second time.",
+            "math": "(\\mathrm{pr}_1)_\\#\\xi_h=d_h",
+            "fallback": "The deterministic graph retains its input state."
+          }
+        ],
+        "boundary": "These distributional identities supply the measures for the two one-step means."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Roll-in and evaluation actions",
+          "pages": "printed p. 96 / PDF p. 108",
+          "pdf_page": 108,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=108"
+        }
+      ]
+    },
+    {
+      "slug": "rl-policy-mean",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Lemma 8.16, the mean return of the policy",
+        "pages": "printed p. 105 / PDF p. 117",
+        "pdf_page": 117,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=117"
+      },
+      "notation": [
+        {
+          "term": "J_h",
+          "meaning": "Actual return from date h."
+        },
+        {
+          "term": "\\overline J_h",
+          "meaning": "Mean of that return under the state law."
+        },
+        {
+          "term": "\\overline r_h",
+          "meaning": "Mean reward under the pair law."
+        },
+        {
+          "term": "P_h",
+          "meaning": "Conditional law of the successor."
+        }
+      ],
+      "algorithm": {
+        "title": "Average one step",
+        "kind": "Policy mean",
+        "steps": [
+          {
+            "title": "Condition on the current state",
+            "detail": "Evaluate the action chosen by the policy.",
+            "math": "a=\\pi_h(s)",
+            "fallback": "The return includes this action."
+          },
+          {
+            "title": "Integrate the reward",
+            "detail": "The distribution of the current pair supplies the reward mean.",
+            "math": "\\overline r_h=\\int r_h\\,d\\xi_h",
+            "fallback": "This is the reward seen by this policy."
+          },
+          {
+            "title": "Average the continuation",
+            "detail": "The next state has its own occupancy law.",
+            "math": "\\overline J_{h+1}=\\int J_{h+1}\\,d d_{h+1}",
+            "fallback": "The next return depends on the next state."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.return_measurable",
+        "BanditRLProof.RL.BellmanRank.next_mean",
+        "BanditRLProof.RL.BellmanRank.policy_mean"
+      ],
+      "source_theorems": [
+        {
+          "label": "Measurable policy value",
+          "pages": "printed 105 / PDF 117",
+          "pdf_page": 117,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=117",
+          "math": "J_h:S\\to\\mathbb R\\quad\\text{is measurable}",
+          "fallback": "The return as a function of the initial state is measurable at the chosen date.",
+          "plain": "The return as a function of the initial state is measurable at the chosen date.",
+          "relationship": "Fix a history in the measurable evaluator.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The same dated policy induces a state law at each date and a pair law when the current action is added.",
+            "assumptions": "Measurable deterministic actions.",
+            "parameters": "Every date and horizon.",
+            "guarantee": "The return as a function of the initial state is measurable at the chosen date.",
+            "evaluation": "Write one step of the policy recursion in terms of the two state laws and the current pair law."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The return uses the deterministic dated policy."
+          }
+        },
+        {
+          "label": "Averaging the next state",
+          "pages": "printed 105 / PDF 117",
+          "pdf_page": 117,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=117",
+          "math": "\\int v\\,d d_{h+1}=\\int P_h v\\,d\\xi_h",
+          "fallback": "An integrable successor observable has the same expectation under the successor law and the iterated kernel integral.",
+          "plain": "An integrable successor observable has the same expectation under the successor law and the iterated kernel integral.",
+          "relationship": "Project the observation law onto its second coordinate and use the iterated integral formula.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The same dated policy induces a state law at each date and a pair law when the current action is added.",
+            "assumptions": "A probability start, measurable policy and integrable successor observable.",
+            "parameters": "Every date and such observable.",
+            "guarantee": "An integrable successor observable has the same expectation under the successor law and the iterated kernel integral.",
+            "evaluation": "Write one step of the policy recursion in terms of the two state laws and the current pair law."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The successor observable can be any integrable real function."
+          }
+        },
+        {
+          "label": "One step of the mean policy return",
+          "pages": "printed 105 / PDF 117",
+          "pdf_page": 117,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=117",
+          "math": "\\overline J_h=\\overline r_h+\\overline J_{h+1}",
+          "fallback": "The mean of the actual return splits into current mean reward and next mean return.",
+          "plain": "The mean of the actual return splits into current mean reward and next mean return.",
+          "relationship": "Pull the reward and transition back along the state-action map and integrate the chronological recursion.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The same dated policy induces a state law at each date and a pair law when the current action is added.",
+            "assumptions": "A probability start and measurable actions.",
+            "parameters": "Every date before the horizon.",
+            "guarantee": "The mean of the actual return splits into current mean reward and next mean return.",
+            "evaluation": "Write one step of the policy recursion in terms of the two state laws and the current pair law."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The finite-horizon bounds justify splitting the integral."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two rewards and no continuation",
+        "intro": "Consider a two-stage episode with any starting distribution.",
+        "steps": [
+          {
+            "title": "Second date",
+            "detail": "The remaining return has no continuation after the current reward.",
+            "math": "\\overline J_1=\\overline r_1",
+            "fallback": "The successor has value zero."
+          },
+          {
+            "title": "First date",
+            "detail": "Take the first reward and continue once.",
+            "math": "\\overline J_0=\\overline r_0+\\overline J_1",
+            "fallback": "The next state is drawn from the actual law."
+          },
+          {
+            "title": "Combine",
+            "detail": "Substitute the second equation into the first.",
+            "math": "\\overline J_0=\\overline r_0+\\overline r_1",
+            "fallback": "Each mean uses the law at its own date."
+          }
+        ],
+        "takeaway": "The second reward is averaged under the state distribution produced by the first step.",
+        "boundary": "A continuation constantly equal to one retains mean one under a probability transition."
+      },
+      "proof_bridge": {
+        "title": "Why the integrals exist",
+        "summary": "Bounded rewards and a finite horizon give a bounded measurable return without assumptions on the candidate scores.",
+        "steps": [
+          {
+            "title": "Return bound",
+            "detail": "Each remaining reward lies between zero and one.",
+            "math": "0\\le J_{h+1}(s)\\le H-h-1",
+            "fallback": "This ensures integrability."
+          },
+          {
+            "title": "Marginal identity",
+            "detail": "Averaging first over the kernel gives the same result as averaging over the successor law.",
+            "math": "\\mathbb E_{\\xi_h}[P_h J_{h+1}]=\\overline J_{h+1}",
+            "fallback": "Use the next-state projection."
+          },
+          {
+            "title": "Integrate the sum",
+            "detail": "Combine the two terms using their integrability.",
+            "math": "\\overline J_h=\\overline r_h+\\overline J_{h+1}",
+            "fallback": "The same reward term will appear for predictions."
+          }
+        ],
+        "boundary": "Score integrability requires a different argument because the score class need not share this bound."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The state and pair distributions",
+          "pages": "printed p. 96 / PDF p. 108",
+          "pdf_page": 108,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=108"
+        }
+      ]
+    },
+    {
+      "slug": "rl-prediction-mean",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Lemma 8.16, integrability and the prediction equation",
+        "pages": "printed p. 105 / PDF p. 117",
+        "pdf_page": 117,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=117"
+      },
+      "notation": [
+        {
+          "term": "U_h",
+          "meaning": "Current highest score."
+        },
+        {
+          "term": "L_h",
+          "meaning": "Residual evaluated on one observation."
+        },
+        {
+          "term": "\\overline U_h",
+          "meaning": "Mean prediction under the current state distribution."
+        },
+        {
+          "term": "E_h",
+          "meaning": "Signed mean residual of the chosen policy."
+        }
+      ],
+      "algorithm": {
+        "title": "Recover the prediction",
+        "kind": "Prediction mean",
+        "steps": [
+          {
+            "title": "Start from the residual",
+            "detail": "Rearrange the defining subtraction.",
+            "math": "q_h(s,a)=L_h+r_h(s,a)+U_{h+1}(y)",
+            "fallback": "The equality holds for each triple."
+          },
+          {
+            "title": "Project",
+            "detail": "The score does not use the successor.",
+            "math": "(s,a)\\sim\\xi_h",
+            "fallback": "Its mean can be computed on pairs."
+          },
+          {
+            "title": "Apply greediness",
+            "detail": "The action was chosen by the same candidate.",
+            "math": "q_h(s,\\pi_h(s))=U_h(s)",
+            "fallback": "This identifies the mean under the current state law."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.diagonal_scores",
+        "BanditRLProof.RL.BellmanRank.prediction_mean"
+      ],
+      "source_theorems": [
+        {
+          "label": "From action scores to predicted values",
+          "pages": "printed 105 / PDF 117",
+          "pdf_page": 117,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=117",
+          "math": "\\int U_h\\,d d_h=\\int q_h\\,d\\xi_h",
+          "fallback": "Integrable current action scores along the policy give integrable state predictions with the same mean.",
+          "plain": "Integrable current action scores along the policy give integrable state predictions with the same mean.",
+          "relationship": "Use the graph of the deterministic greedy action to pull back the pair integral.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A consistent greedy policy samples both the current action and the earlier trajectory. Its diagonal residual and the next state prediction are integrable under their respective laws.",
+            "assumptions": "Consistent candidate, valid date and integrability of the action score on the pair law.",
+            "parameters": "Any initial measure.",
+            "guarantee": "Integrable current action scores along the policy give integrable state predictions with the same mean.",
+            "evaluation": "Prove integrability of the current prediction and split its mean into three terms."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Only the chosen actions need to attain the statewise maximum."
+          }
+        },
+        {
+          "label": "Mean prediction at one date",
+          "pages": "printed 105 / PDF 117",
+          "pdf_page": 117,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=117",
+          "math": "\\overline U_h=E_h+\\overline r_h+\\overline U_{h+1}",
+          "fallback": "The current prediction is integrable and its mean is the sum of the signed self error, mean reward and next mean prediction.",
+          "plain": "The current prediction is integrable and its mean is the sum of the signed self error, mean reward and next mean prediction.",
+          "relationship": "Recover the action score under the observation law, transfer its integrability, then integrate the equality.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A consistent greedy policy samples both the current action and the earlier trajectory. Its diagonal residual and the next state prediction are integrable under their respective laws.",
+            "assumptions": "Probability start, consistency, a valid date, an integrable residual and an integrable successor prediction.",
+            "parameters": "Every such stage and candidate.",
+            "guarantee": "The current prediction is integrable and its mean is the sum of the signed self error, mean reward and next mean prediction.",
+            "evaluation": "Prove integrability of the current prediction and split its mean into three terms."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The proof uses only the diagonal residual and successor prediction as additional integrable terms."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A single date and a single state",
+        "intro": "In a one-stage problem the only successor prediction is zero.",
+        "steps": [
+          {
+            "title": "At the terminal date",
+            "detail": "There is no decision left.",
+            "math": "U_1=0",
+            "fallback": "The continuation is integrable."
+          },
+          {
+            "title": "At the current date",
+            "detail": "The residual is the score minus the observed reward.",
+            "math": "L_0=q_0-r_0",
+            "fallback": "The one-state example uses a single action."
+          },
+          {
+            "title": "Take the mean",
+            "detail": "The initial pair law is a point mass.",
+            "math": "U_0=E_0+r_0",
+            "fallback": "The score need not equal the reward."
+          }
+        ],
+        "takeaway": "This is the base step for proving integrability backwards.",
+        "boundary": "The population error may have either sign, even if rewards are nonnegative."
+      },
+      "proof_bridge": {
+        "title": "Move the three integrals to their own laws",
+        "summary": "The diagonal observation provides a common measure on which ordinary integral addition applies.",
+        "steps": [
+          {
+            "title": "Check each term",
+            "detail": "The reward is bounded. The other two terms are integrable by hypothesis.",
+            "math": "L_h,\\ r_h,\\ U_{h+1}\\in L^1(\\nu_h)",
+            "fallback": "The pair and successor projections preserve these integrals."
+          },
+          {
+            "title": "Recognize the error",
+            "detail": "The residual mean is the Q error on this policy.",
+            "math": "E_h=\\int L_h\\,d\\nu_h",
+            "fallback": "The sample identity requires integrability."
+          },
+          {
+            "title": "Combine",
+            "detail": "Replace each term by its marginal mean.",
+            "math": "\\overline U_h=E_h+\\overline r_h+\\overline U_{h+1}",
+            "fallback": "This is the prediction counterpart of the policy equation."
+          }
+        ],
+        "boundary": "Iterating this step needs only the terminal zero and integrability of the diagonal residuals."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "A one-step residual",
+          "pages": "printed p. 96 / PDF p. 108",
+          "pdf_page": 108,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=108"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The Q error as an average over pairs",
+          "pages": "printed p. 97 / PDF p. 109",
+          "pdf_page": 109,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=109"
+        }
+      ]
+    },
+    {
+      "slug": "rl-signed-errors",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Lemma 8.16, equality with the signed diagonal sum",
+        "pages": "printed p. 105 / PDF p. 117",
+        "pdf_page": 117,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=117"
+      },
+      "notation": [
+        {
+          "term": "U_h",
+          "meaning": "Predicted value at date h."
+        },
+        {
+          "term": "J_h",
+          "meaning": "Actual remaining return."
+        },
+        {
+          "term": "D_h",
+          "meaning": "Mean prediction minus mean return at date h."
+        },
+        {
+          "term": "E_h",
+          "meaning": "Diagonal mean error at that date."
+        }
+      ],
+      "algorithm": {
+        "title": "Subtract two equations",
+        "kind": "Signed sum",
+        "steps": [
+          {
+            "title": "Align the two laws",
+            "detail": "Both means use states generated by the same policy.",
+            "math": "D_h=\\overline U_h-\\overline J_h",
+            "fallback": "No change of distribution is needed."
+          },
+          {
+            "title": "Remove the reward",
+            "detail": "The expected reward enters both equations with the same sign.",
+            "math": "D_h-D_{h+1}=E_h",
+            "fallback": "The residual is the remaining term."
+          },
+          {
+            "title": "Sum over dates",
+            "detail": "Neighboring terms occur with opposite signs.",
+            "math": "\\sum_{h<H}E_h=D_0-D_H",
+            "fallback": "Only the endpoints remain."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.prediction_integrable",
+        "BanditRLProof.RL.BellmanRank.signed_errors"
+      ],
+      "source_theorems": [
+        {
+          "label": "Integrability on the entire horizon",
+          "pages": "printed 105 / PDF 117",
+          "pdf_page": 117,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=117",
+          "math": "U_h\\in L^1(d_h),\\quad h\\le H",
+          "fallback": "If every diagonal residual is integrable, every state prediction through the terminal date is integrable.",
+          "plain": "If every diagonal residual is integrable, every state prediction through the terminal date is integrable.",
+          "relationship": "Propagate the one-step integrability result backwards from zero.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a fixed start and a consistent score function. Under the associated policy each dated observation has an integrable residual.",
+            "assumptions": "Probability start, consistency and integrable diagonal losses at all preterminal dates.",
+            "parameters": "Every date through H.",
+            "guarantee": "If every diagonal residual is integrable, every state prediction through the terminal date is integrable.",
+            "evaluation": "Identify the prediction discrepancy exactly before taking absolute values."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This step uses no uniform score bound."
+          }
+        },
+        {
+          "label": "Exact signed performance identity",
+          "pages": "printed 105 / PDF 117",
+          "pdf_page": 117,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=117",
+          "math": "\\begin{gathered}U_0(s)-J_0(s)=\\sum_{h<H} E_h^Q\\\\{}=\\sum_{h<H} E_h^V\\end{gathered}",
+          "fallback": "The initial prediction minus the actual policy return equals both signed diagonal sums.",
+          "plain": "The initial prediction minus the actual policy return equals both signed diagonal sums.",
+          "relationship": "Telescope the difference of the two mean equations, evaluate the endpoints and apply diagonal agreement.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Use a fixed start and a consistent score function. Under the associated policy each dated observation has an integrable residual.",
+            "assumptions": "A fixed start, consistent candidate and integrable diagonal residuals.",
+            "parameters": "Any finite horizon including zero.",
+            "guarantee": "The initial prediction minus the actual policy return equals both signed diagonal sums.",
+            "evaluation": "Identify the prediction discrepancy exactly before taking absolute values."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This identity does not need rank, realization or optimism."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Opposite errors in two stages",
+        "intro": "Consider a single state, a single action and zero rewards. Predict zero at the first date and one at the second.",
+        "steps": [
+          {
+            "title": "First date",
+            "detail": "The next prediction is one.",
+            "math": "E_0=0-0-1=-1",
+            "fallback": "The signed error is negative."
+          },
+          {
+            "title": "Second date",
+            "detail": "The terminal prediction is zero.",
+            "math": "E_1=1-0-0=1",
+            "fallback": "The signed error is positive."
+          },
+          {
+            "title": "Add",
+            "detail": "The initial prediction matches the actual return.",
+            "math": "E_0+E_1=0",
+            "fallback": "The two absolute errors still add to two."
+          }
+        ],
+        "takeaway": "This example attains equality of the initial values despite a nonzero residual at each stage.",
+        "boundary": "At horizon zero the sum is empty and both initial values vanish."
+      },
+      "proof_bridge": {
+        "title": "Reconstruct the endpoints",
+        "summary": "The argument must justify the finite means before subtracting them.",
+        "steps": [
+          {
+            "title": "Start at the terminal date",
+            "detail": "The zero prediction is integrable and the policy has finished.",
+            "math": "D_H=0",
+            "fallback": "No assumption on a terminal score is needed."
+          },
+          {
+            "title": "Go backwards",
+            "detail": "Current predictions inherit integrability from the next one and the residual.",
+            "math": "U_{h+1}\\in L^1\\ \\Longrightarrow\\ U_h\\in L^1",
+            "fallback": "The integrals use consecutive state laws."
+          },
+          {
+            "title": "Evaluate the point start",
+            "detail": "The initial law is concentrated at the given state.",
+            "math": "D_0=U_0(s)-J_0(s)",
+            "fallback": "The diagonal action agrees for both error modes."
+          }
+        ],
+        "boundary": "The optimal policy value enters later through optimism of the chosen prediction."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Diagonal agreement between Q and V errors",
+          "pages": "printed p. 97 / PDF p. 109",
+          "pdf_page": 109,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=109"
+        }
+      ]
+    },
+    {
+      "slug": "rl-self-performance",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Lemma 8.16, policy performance via the self Bellman error",
+        "pages": "printed p. 105 / PDF p. 117",
+        "pdf_page": 117,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=117"
+      },
+      "notation": [
+        {
+          "term": "f_t",
+          "meaning": "Candidate selected in round t."
+        },
+        {
+          "term": "J_0",
+          "meaning": "Return from playing its policy."
+        },
+        {
+          "term": "D(f_t)",
+          "meaning": "Sum of absolute diagonal errors."
+        },
+        {
+          "term": "X_h,W_h",
+          "meaning": "Row and column factors for the population error."
+        }
+      ],
+      "algorithm": {
+        "title": "Compare the start values",
+        "kind": "Self error",
+        "steps": [
+          {
+            "title": "Use the optimistic choice",
+            "detail": "The realized member provides a feasible comparator.",
+            "math": "V_0^\\star(s)\\le U_{0,f_t}(s)",
+            "fallback": "This uses the joint accuracy event."
+          },
+          {
+            "title": "Subtract the played return",
+            "detail": "The same return is subtracted from both sides.",
+            "math": "V_0^\\star-J_0\\le U_{0,f_t}-J_0",
+            "fallback": "Both values refer to the fixed start."
+          },
+          {
+            "title": "Bound the signed sum",
+            "detail": "Every signed residual is bounded above by its magnitude.",
+            "math": "V_0^\\star-J_0\\le D(f_t)",
+            "fallback": "This upper bound discards cancellation."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.mode_centered",
+        "BanditRLProof.RL.BellmanRank.mode_signed",
+        "BanditRLProof.RL.BellmanRank.self_performance"
+      ],
+      "source_theorems": [
+        {
+          "label": "A centered representation in the chosen mode",
+          "pages": "printed 105 / PDF 117",
+          "pdf_page": 117,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=117",
+          "math": "W'_h(z)=0,\\quad\\lVert W'_h(g)\\rVert\\le2C",
+          "fallback": "The selected rank hypothesis admits common budgets and a centered representation with zero realized weight.",
+          "plain": "The selected rank hypothesis admits common budgets and a centered representation with zero realized weight.",
+          "relationship": "Choose the relevant component of the realized rank result.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A fixed start, a positive horizon, consistent candidates, a realized member and the rank condition for one of the two action conventions.",
+            "assumptions": "Exact realization and the corresponding Bellman rank bound at a fixed start.",
+            "parameters": "Either action convention and every valid stage.",
+            "guarantee": "The selected rank hypothesis admits common budgets and a centered representation with zero realized weight.",
+            "evaluation": "Bound every played policy on the simultaneous accuracy event, assuming that the constrained maximizations are attained."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The first budget and the factor dimension are unchanged."
+          }
+        },
+        {
+          "label": "Signed equality from the chosen rank",
+          "pages": "printed 105 / PDF 117",
+          "pdf_page": 117,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=117",
+          "math": "U_{0,g}(s)-J_0^{\\pi_g}(s)=\\sum_{h<H} E_h(g,g)",
+          "fallback": "The signed diagonal sum equals the prediction discrepancy for the candidate being played.",
+          "plain": "The signed diagonal sum equals the prediction discrepancy for the candidate being played.",
+          "relationship": "Extract diagonal loss integrability from the rank condition and apply the corresponding signed identity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A fixed start, a positive horizon, consistent candidates, a realized member and the rank condition for one of the two action conventions.",
+            "assumptions": "Consistency and the selected rank assumption.",
+            "parameters": "Any candidate, either action convention.",
+            "guarantee": "The signed diagonal sum equals the prediction discrepancy for the candidate being played.",
+            "evaluation": "Bound every played policy on the simultaneous accuracy event, assuming that the constrained maximizations are attained."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No optimism hypothesis is needed for this equality."
+          }
+        },
+        {
+          "label": "Performance bound by self Bellman errors",
+          "pages": "printed 105 / PDF 117",
+          "pdf_page": 117,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=117",
+          "math": "\\begin{gathered}V_0^\\star(s)-J_0^{\\pi_{f_t}}(s)\\le D(f_t)\\\\D(f_t)=\\sum_{h<H}\\lvert\\langle X_h(f_t),W_h(f_t)\\rangle\\rvert\\end{gathered}",
+          "fallback": "Each played policy loses at most the sum of absolute self errors, which can be evaluated in any exact factorization.",
+          "plain": "Each played policy loses at most the sum of absolute self errors, which can be evaluated in any exact factorization.",
+          "relationship": "Use optimism to replace the optimal value by the selected prediction, then sum the individual absolute error bounds.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A fixed start, a positive horizon, consistent candidates, a realized member and the rank condition for one of the two action conventions.",
+            "assumptions": "Positive horizon, consistency, realization, mode-specific rank, simultaneous accuracy and attained optimistic choices.",
+            "parameters": "Every played round and every exact factorization.",
+            "guarantee": "Each played policy loses at most the sum of absolute self errors, which can be evaluated in any exact factorization.",
+            "evaluation": "Bound every played policy on the simultaneous accuracy event, assuming that the constrained maximizations are attained."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The centered representation exists under the same hypotheses."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Why the absolute sum can be bigger",
+        "intro": "Consider diagonal errors minus one and one at two successive dates.",
+        "steps": [
+          {
+            "title": "Actual discrepancy",
+            "detail": "The signed contributions cancel.",
+            "math": "-1+1=0",
+            "fallback": "The prediction equals the policy return."
+          },
+          {
+            "title": "Upper bound",
+            "detail": "Each contribution to the absolute sum is one.",
+            "math": "\\lvert-1\\rvert+\\lvert 1\\rvert=2",
+            "fallback": "The upper bound can be loose."
+          },
+          {
+            "title": "Exact realization",
+            "detail": "For the realized scores each diagonal error vanishes.",
+            "math": "D(z)=0",
+            "fallback": "There is then no cancellation to lose."
+          }
+        ],
+        "takeaway": "Two small signed sums need not have comparable absolute sums.",
+        "boundary": "When both arguments use the same policy, V and Q actions agree even though their full matrices can differ."
+      },
+      "proof_bridge": {
+        "title": "Where rank enters",
+        "summary": "The error mode determines the assumed rank and thus which sampled losses must be integrable.",
+        "steps": [
+          {
+            "title": "Extract the diagonal",
+            "detail": "In either case use the evaluated member in both positions.",
+            "math": "E_h(g,g)",
+            "fallback": "The selected rank hypothesis supplies integrability."
+          },
+          {
+            "title": "Take a factorization",
+            "detail": "Every exact factorization has this same diagonal.",
+            "math": "E_h(g,g)=\\langle X_h(g),W_h(g)\\rangle",
+            "fallback": "The actual coordinates may differ."
+          },
+          {
+            "title": "Center if useful",
+            "detail": "Use the zero column of the realized candidate.",
+            "math": "W'_h(g)=W_h(g)-W_h(z)",
+            "fallback": "The second budget can double and the dimension stays fixed."
+          }
+        ],
+        "boundary": "A separate argument must find a round with a small sum of absolute inner products."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Choice of the evaluated action",
+          "pages": "printed p. 96 / PDF p. 108",
+          "pdf_page": 108,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=108"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Rank and centering of the realized column",
+          "pages": "printed p. 97 / PDF p. 109",
+          "pdf_page": 109,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=109"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Optimistic choice in Algorithm 8",
+          "pages": "printed p. 99 / PDF p. 111",
+          "pdf_page": 111,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111"
+        }
+      ]
+    },
+    {
+      "slug": "rl-returned-policy",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Algorithm 8, performance of the recommended policy",
+        "pages": "printed p. 107 / PDF p. 119",
+        "pdf_page": 119,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=119"
+      },
+      "notation": [
+        {
+          "term": "k",
+          "meaning": "Selected output index."
+        },
+        {
+          "term": "j",
+          "meaning": "Comparison round."
+        },
+        {
+          "term": "D_j",
+          "meaning": "True sum of absolute self errors."
+        },
+        {
+          "term": "\\widehat D_j",
+          "meaning": "Empirical sum used by the algorithm."
+        }
+      ],
+      "algorithm": {
+        "title": "Choose a policy to return",
+        "kind": "Returned policy",
+        "steps": [
+          {
+            "title": "Make a finite comparison",
+            "detail": "The set of recorded scores is nonempty.",
+            "math": "k\\in\\arg\\min_{t<T}\\widehat D_t",
+            "fallback": "T must be positive."
+          },
+          {
+            "title": "Apply the per-round guarantee",
+            "detail": "The chosen policy is among the policies already played.",
+            "math": "V_0^\\star-J_0^{\\pi_{f_k}}\\le D_k",
+            "fallback": "No fresh episode is needed for this step."
+          },
+          {
+            "title": "Use uniform accuracy",
+            "detail": "Compare the true absolute sums through the empirical minimum.",
+            "math": "D_k\\le D_j+2H\\varepsilon",
+            "fallback": "This works for every comparison round j."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.returned_policy"
+      ],
+      "source_theorems": [
+        {
+          "label": "A bound for every recommended policy",
+          "pages": "printed 107 / PDF 119",
+          "pdf_page": 119,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=119",
+          "math": "\\begin{gathered}\\forall j<T,\\\\V_0^\\star(s)-J_0^{\\pi_{f_k}}(s)\\le D_j+2H\\varepsilon\\end{gathered}",
+          "fallback": "A minimizing index exists and every minimizing policy has gap at most the true absolute error sum of any comparison round plus twice the total tolerance.",
+          "plain": "A minimizing index exists and every minimizing policy has gap at most the true absolute error sum of any comparison round plus twice the total tolerance.",
+          "relationship": "Compose the self error bound with the empirical recommendation comparison.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nonempty finite run at a fixed start. Every round satisfies the conditions of the self Bellman error bound and the same accuracy event.",
+            "assumptions": "Positive horizon and round count, consistency, realization, selected rank, simultaneous accuracy and optimistic choices.",
+            "parameters": "Every empirical minimizer k and every recorded round j.",
+            "guarantee": "A minimizing index exists and every minimizing policy has gap at most the true absolute error sum of any comparison round plus twice the total tolerance.",
+            "evaluation": "Give a policy gap bound for every empirical minimizer, allowing comparison to any recorded round."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The guarantee is conditional on the estimation event and attained optimistic choices."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "When a recorded round realizes the truth",
+        "intro": "Suppose two policies were played at a one-step horizon. The second candidate realizes the optimal action scores and the estimates are exact.",
+        "steps": [
+          {
+            "title": "Compare with round one",
+            "detail": "Number the two rounds zero and one.",
+            "math": "D_1=0",
+            "fallback": "The realized candidate has zero diagonal error."
+          },
+          {
+            "title": "Allow a tie",
+            "detail": "The first round can minimize as well.",
+            "math": "\\widehat D_0=\\widehat D_1",
+            "fallback": "Either index is permitted."
+          },
+          {
+            "title": "Evaluate the first policy",
+            "detail": "The additive penalty vanishes.",
+            "math": "V_0^\\star(s)\\le J_0^{\\pi_{f_0}}(s)",
+            "fallback": "The guarantee covers this choice too."
+          }
+        ],
+        "takeaway": "Exact estimates and a recorded realized candidate suffice in this example.",
+        "boundary": "The general guarantee does not assume that the realized candidate was ever played."
+      },
+      "proof_bridge": {
+        "title": "Keep the comparator on the correct side",
+        "summary": "The selection compares empirical errors, while performance depends on population errors.",
+        "steps": [
+          {
+            "title": "First comparison",
+            "detail": "Increase the chosen empirical sum by the accuracy allowance.",
+            "math": "D_k\\le\\widehat D_k+H\\varepsilon",
+            "fallback": "This is the first use of accuracy."
+          },
+          {
+            "title": "Middle step",
+            "detail": "Use only the minimizing property.",
+            "math": "\\widehat D_k\\le\\widehat D_j",
+            "fallback": "A tie is allowed."
+          },
+          {
+            "title": "Second comparison",
+            "detail": "Move from the reference estimate back to its true absolute sum.",
+            "math": "\\widehat D_j\\le D_j+H\\varepsilon",
+            "fallback": "This is the second use of accuracy."
+          }
+        ],
+        "boundary": "The argument still needs an upper bound on a recorded absolute error sum and a probability bound for the event."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The empirical choice of an output",
+          "pages": "printed p. 99 / PDF p. 111",
+          "pdf_page": 111,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Lemma 8.16 and the self error bound",
+          "pages": "printed p. 105 / PDF p. 117",
+          "pdf_page": 117,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=117"
+        }
+      ]
     }
   ]
 }

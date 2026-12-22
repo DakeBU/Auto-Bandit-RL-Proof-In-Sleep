@@ -34369,6 +34369,286 @@
       "dependencies": [
         "BanditRLProof.RL.BellmanRank.diagonal_comparison"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.dated_step",
+      "title": "One step with an explicit past",
+      "chapter": "rl-dated-return",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The evaluator uses the current reward and the continuation with the updated history.",
+      "math": "J_h(p,s)=r_h(s,a)+\\mathbb E[J_{h+1}(p',s')]",
+      "intuition": "Reduce the deterministic action integral, then align the remaining-step index with the current date.",
+      "why": "The library can evaluate a policy that depends on its past. When the action uses only the current date and state, choosing the earlier history has no effect on the remaining return.",
+      "position": "One step with an explicit past",
+      "proof_idea": "Reduce the deterministic action integral, then align the remaining-step index with the current date.",
+      "lean_notes": "The action is the current policy choice and the new history records the current pair.",
+      "dependencies": [
+        "BanditRLProof.StageControl.dated_value",
+        "BanditRLProof.StageControl.runQ_step"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.dated_return",
+      "title": "History independence and the forward recursion",
+      "chapter": "rl-dated-return",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The value agrees with evaluation from an empty history and satisfies the chronological recursion.",
+      "math": "\\begin{gathered}J_H(s)=0\\\\J_h(s)=r_h(s,a)+\\mathbb E[J_{h+1}(s')]\\end{gathered}",
+      "intuition": "Induct backwards, comparing the returns after the two different histories are extended by the same pair.",
+      "why": "The library can evaluate a policy that depends on its past. When the action uses only the current date and state, choosing the earlier history has no effect on the remaining return.",
+      "position": "History independence and the forward recursion",
+      "proof_idea": "Induct backwards, comparing the returns after the two different histories are extended by the same pair.",
+      "lean_notes": "The definition uses the existing policy evaluator.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.dated_step",
+        "BanditRLProof.RL.BellmanRank.returnAt"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.diagonal_law",
+      "title": "Three marginals of an observation",
+      "chapter": "rl-diagonal-law",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The pair, successor and current state projections have their respective roll-in distributions.",
+      "math": "\\begin{gathered}(s,a)\\sim\\xi_h,\\quad s\\sim d_h\\\\s'\\sim d_{h+1}\\end{gathered}",
+      "intuition": "Apply both projections of a measure-kernel product, then use the state marginal of the pair.",
+      "why": "An observation consists of a state, its chosen action and the successor. Under one policy the current state and the successor have exactly the two consecutive state distributions used in the proof.",
+      "position": "Three marginals of an observation",
+      "proof_idea": "Apply both projections of a measure-kernel product, then use the state marginal of the pair.",
+      "lean_notes": "A single policy supplies both the past and the current action.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.observationLaw",
+        "BanditRLProof.RL.BellmanRank.occupancy_laws",
+        "BanditRLProof.RL.BellmanRank.pair_marginal"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.return_measurable",
+      "title": "Measurable policy value",
+      "chapter": "rl-policy-mean",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The return as a function of the initial state is measurable at the chosen date.",
+      "math": "J_h:S\\to\\mathbb R\\quad\\text{is measurable}",
+      "intuition": "Fix a history in the measurable evaluator.",
+      "why": "The mean actual return at one date is the expected current reward plus the mean return at the following date. This relation uses the distribution induced by playing the policy itself.",
+      "position": "Measurable policy value",
+      "proof_idea": "Fix a history in the measurable evaluator.",
+      "lean_notes": "The return uses the deterministic dated policy.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.returnAt",
+        "BanditRLProof.StageControl.policy_bounds"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.next_mean",
+      "title": "Averaging the next state",
+      "chapter": "rl-policy-mean",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "An integrable successor observable has the same expectation under the successor law and the iterated kernel integral.",
+      "math": "\\int v\\,d d_{h+1}=\\int P_h v\\,d\\xi_h",
+      "intuition": "Project the observation law onto its second coordinate and use the iterated integral formula.",
+      "why": "The mean actual return at one date is the expected current reward plus the mean return at the following date. This relation uses the distribution induced by playing the policy itself.",
+      "position": "Averaging the next state",
+      "proof_idea": "Project the observation law onto its second coordinate and use the iterated integral formula.",
+      "lean_notes": "The successor observable can be any integrable real function.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.diagonal_law"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.policy_mean",
+      "title": "One step of the mean policy return",
+      "chapter": "rl-policy-mean",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The mean of the actual return splits into current mean reward and next mean return.",
+      "math": "\\overline J_h=\\overline r_h+\\overline J_{h+1}",
+      "intuition": "Pull the reward and transition back along the state-action map and integrate the chronological recursion.",
+      "why": "The mean actual return at one date is the expected current reward plus the mean return at the following date. This relation uses the distribution induced by playing the policy itself.",
+      "position": "One step of the mean policy return",
+      "proof_idea": "Pull the reward and transition back along the state-action map and integrate the chronological recursion.",
+      "lean_notes": "The finite-horizon bounds justify splitting the integral.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.dated_return",
+        "BanditRLProof.RL.BellmanRank.return_measurable",
+        "BanditRLProof.RL.BellmanRank.next_mean",
+        "BanditRLProof.StageControl.finite_mean",
+        "BanditRLProof.StageControl.runV_int"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.diagonal_scores",
+      "title": "From action scores to predicted values",
+      "chapter": "rl-prediction-mean",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Integrable current action scores along the policy give integrable state predictions with the same mean.",
+      "math": "\\int U_h\\,d d_h=\\int q_h\\,d\\xi_h",
+      "intuition": "Use the graph of the deterministic greedy action to pull back the pair integral.",
+      "why": "The sampled residual, the reward and the successor prediction add up to the current action score. Their integrability gives a meaningful mean prediction even without a uniform bound on scores.",
+      "position": "From action scores to predicted values",
+      "proof_idea": "Use the graph of the deterministic greedy action to pull back the pair integral.",
+      "lean_notes": "Only the chosen actions need to attain the statewise maximum.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.predicted_greedy",
+        "BanditRLProof.RL.BellmanRank.pairLaw"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.prediction_mean",
+      "title": "Mean prediction at one date",
+      "chapter": "rl-prediction-mean",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The current prediction is integrable and its mean is the sum of the signed self error, mean reward and next mean prediction.",
+      "math": "\\overline U_h=E_h+\\overline r_h+\\overline U_{h+1}",
+      "intuition": "Recover the action score under the observation law, transfer its integrability, then integrate the equality.",
+      "why": "The sampled residual, the reward and the successor prediction add up to the current action score. Their integrability gives a meaningful mean prediction even without a uniform bound on scores.",
+      "position": "Mean prediction at one date",
+      "proof_idea": "Recover the action score under the observation law, transfer its integrability, then integrate the equality.",
+      "lean_notes": "The proof uses only the diagonal residual and successor prediction as additional integrable terms.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.diagonal_law",
+        "BanditRLProof.RL.BellmanRank.diagonal_scores",
+        "BanditRLProof.RL.BellmanRank.sample_errors",
+        "BanditRLProof.StageControl.finite_mean"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.prediction_integrable",
+      "title": "Integrability on the entire horizon",
+      "chapter": "rl-signed-errors",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "If every diagonal residual is integrable, every state prediction through the terminal date is integrable.",
+      "math": "U_h\\in L^1(d_h),\\quad h\\le H",
+      "intuition": "Propagate the one-step integrability result backwards from zero.",
+      "why": "Subtract the actual return from the prediction at the initial state. The difference equals the sum of expected diagonal residuals, with their signs retained. Both error conventions give the same answer.",
+      "position": "Integrability on the entire horizon",
+      "proof_idea": "Propagate the one-step integrability result backwards from zero.",
+      "lean_notes": "This step uses no uniform score bound.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.prediction_mean",
+        "BanditRLProof.RL.BellmanRank.predicted"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.signed_errors",
+      "title": "Exact signed performance identity",
+      "chapter": "rl-signed-errors",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The initial prediction minus the actual policy return equals both signed diagonal sums.",
+      "math": "\\begin{gathered}U_0(s)-J_0(s)=\\sum_{h<H} E_h^Q\\\\{}=\\sum_{h<H} E_h^V\\end{gathered}",
+      "intuition": "Telescope the difference of the two mean equations, evaluate the endpoints and apply diagonal agreement.",
+      "why": "Subtract the actual return from the prediction at the initial state. The difference equals the sum of expected diagonal residuals, with their signs retained. Both error conventions give the same answer.",
+      "position": "Exact signed performance identity",
+      "proof_idea": "Telescope the difference of the two mean equations, evaluate the endpoints and apply diagonal agreement.",
+      "lean_notes": "This identity does not need rank, realization or optimism.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.prediction_integrable",
+        "BanditRLProof.RL.BellmanRank.policy_mean",
+        "BanditRLProof.RL.BellmanRank.prediction_mean",
+        "BanditRLProof.RL.BellmanRank.dated_return",
+        "BanditRLProof.RL.BellmanRank.error_actions",
+        "BanditRLProof.RL.BellmanRank.predicted_measurable",
+        "BanditRLProof.RL.BellmanRank.return_measurable"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.mode_centered",
+      "title": "A centered representation in the chosen mode",
+      "chapter": "rl-self-performance",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The selected rank hypothesis admits common budgets and a centered representation with zero realized weight.",
+      "math": "W'_h(z)=0,\\quad\\lVert W'_h(g)\\rVert\\le2C",
+      "intuition": "Choose the relevant component of the realized rank result.",
+      "why": "An optimistic prediction lies above the optimal value. The policy selected with that prediction loses at most the sum of its absolute diagonal errors. Each term is an inner product in the selected rank representation.",
+      "position": "A centered representation in the chosen mode",
+      "proof_idea": "Choose the relevant component of the realized rank result.",
+      "lean_notes": "The first budget and the factor dimension are unchanged.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.modeRank",
+        "BanditRLProof.RL.BellmanRank.realized_rank",
+        "BanditRLProof.RL.BellmanRank.modeError"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.mode_signed",
+      "title": "Signed equality from the chosen rank",
+      "chapter": "rl-self-performance",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The signed diagonal sum equals the prediction discrepancy for the candidate being played.",
+      "math": "U_{0,g}(s)-J_0^{\\pi_g}(s)=\\sum_{h<H} E_h(g,g)",
+      "intuition": "Extract diagonal loss integrability from the rank condition and apply the corresponding signed identity.",
+      "why": "An optimistic prediction lies above the optimal value. The policy selected with that prediction loses at most the sum of its absolute diagonal errors. Each term is an inner product in the selected rank representation.",
+      "position": "Signed equality from the chosen rank",
+      "proof_idea": "Extract diagonal loss integrability from the rank condition and apply the corresponding signed identity.",
+      "lean_notes": "No optimism hypothesis is needed for this equality.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.signed_errors",
+        "BanditRLProof.RL.BellmanRank.modeRank",
+        "BanditRLProof.RL.BellmanRank.modeError"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.self_performance",
+      "title": "Performance bound by self Bellman errors",
+      "chapter": "rl-self-performance",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "Each played policy loses at most the sum of absolute self errors, which can be evaluated in any exact factorization.",
+      "math": "\\begin{gathered}V_0^\\star(s)-J_0^{\\pi_{f_t}}(s)\\le D(f_t)\\\\D(f_t)=\\sum_{h<H}\\lvert\\langle X_h(f_t),W_h(f_t)\\rangle\\rvert\\end{gathered}",
+      "intuition": "Use optimism to replace the optimal value by the selected prediction, then sum the individual absolute error bounds.",
+      "why": "An optimistic prediction lies above the optimal value. The policy selected with that prediction loses at most the sum of its absolute diagonal errors. Each term is an inner product in the selected rank representation.",
+      "position": "Performance bound by self Bellman errors",
+      "proof_idea": "Use optimism to replace the optimal value by the selected prediction, then sum the individual absolute error bounds.",
+      "lean_notes": "The centered representation exists under the same hypotheses.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.optimistic_value",
+        "BanditRLProof.RL.BellmanRank.mode_signed",
+        "BanditRLProof.RL.BellmanRank.mode_centered",
+        "BanditRLProof.RL.BellmanRank.diagonalSum"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.returned_policy",
+      "title": "A bound for every recommended policy",
+      "chapter": "rl-returned-policy",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A minimizing index exists and every minimizing policy has gap at most the true absolute error sum of any comparison round plus twice the total tolerance.",
+      "math": "\\begin{gathered}\\forall j<T,\\\\V_0^\\star(s)-J_0^{\\pi_{f_k}}(s)\\le D_j+2H\\varepsilon\\end{gathered}",
+      "intuition": "Compose the self error bound with the empirical recommendation comparison.",
+      "why": "Pick the round with the smallest empirical sum of absolute self errors. Its actual policy gap is bounded by the true absolute sum of any recorded round plus a penalty for the two estimation steps.",
+      "position": "A bound for every recommended policy",
+      "proof_idea": "Compose the self error bound with the empirical recommendation comparison.",
+      "lean_notes": "The guarantee is conditional on the estimation event and attained optimistic choices.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.self_performance",
+        "BanditRLProof.RL.BellmanRank.recommended_round"
+      ]
     }
   ]
 }

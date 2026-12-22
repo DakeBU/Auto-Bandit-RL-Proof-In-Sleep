@@ -1114,3 +1114,10 @@ import BanditRLProof.RL.RealizedFeasibility
 import BanditRLProof.RL.OptimisticValue
 import BanditRLProof.RL.HistorySquares
 import BanditRLProof.RL.RecommendedRound
+import BanditRLProof.RL.DatedReturn
+import BanditRLProof.RL.DiagonalLaw
+import BanditRLProof.RL.PolicyMean
+import BanditRLProof.RL.PredictionMean
+import BanditRLProof.RL.SignedErrors
+import BanditRLProof.RL.SelfPerformance
+import BanditRLProof.RL.ReturnedPolicy

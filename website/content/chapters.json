@@ -7779,6 +7779,154 @@
         "A policy gap bound uses a separate value identity."
       ],
       "status": "compiled"
+    },
+    {
+      "slug": "rl-dated-return",
+      "title": "Does the policy need the earlier history?",
+      "short_title": "Dated return",
+      "summary": "The library can evaluate a policy that depends on its past. When the action uses only the current date and state, choosing the earlier history has no effect on the remaining return.",
+      "audience": "Readers studying how the policy in a performance bound connects to the underlying return evaluator.",
+      "completion_definition": "Derive the usual one-step recursion and its terminal condition for every starting state.",
+      "learning_goals": [
+        "Match dates to remaining steps.",
+        "Compare two earlier histories.",
+        "Compute the last return."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/DatedReturn.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "History-dependent action rules can behave differently on the same state."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-diagonal-law",
+      "title": "Which distributions does one observation contain?",
+      "short_title": "Diagonal law",
+      "summary": "An observation consists of a state, its chosen action and the successor. Under one policy the current state and the successor have exactly the two consecutive state distributions used in the proof.",
+      "audience": "Readers studying how the next observation connects to the current one.",
+      "completion_definition": "Verify the projections without constructing an entire space of trajectories.",
+      "learning_goals": [
+        "Recover the pair.",
+        "Keep only the next state.",
+        "Project the pair onto its state."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/DiagonalLaw.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "Changing the current action can change the law of the successor."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-policy-mean",
+      "title": "How is a policy return averaged over states?",
+      "short_title": "Policy mean",
+      "summary": "The mean actual return at one date is the expected current reward plus the mean return at the following date. This relation uses the distribution induced by playing the policy itself.",
+      "audience": "Readers studying why adjacent dates use different integration measures.",
+      "completion_definition": "Show how the actual rewards will cancel from the prediction comparison.",
+      "learning_goals": [
+        "Use the pointwise policy equation.",
+        "Average over the current state.",
+        "Move the continuation to the next state law."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/PolicyMean.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The policy equation alone places no restriction on the predictions."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-prediction-mean",
+      "title": "Can the prediction be integrated?",
+      "short_title": "Prediction mean",
+      "summary": "The sampled residual, the reward and the successor prediction add up to the current action score. Their integrability gives a meaningful mean prediction even without a uniform bound on scores.",
+      "audience": "Readers studying which expectations can be separated in the proof.",
+      "completion_definition": "Account for the current reward, the next prediction and the diagonal error in one equation.",
+      "learning_goals": [
+        "Reassemble the current score.",
+        "Pull it back to the state space.",
+        "Identify the remaining signed term."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/PredictionMean.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "A total integral written in Lean need not certify that the integrand has a finite absolute first moment."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-signed-errors",
+      "title": "Why do the signed errors add up?",
+      "short_title": "Signed sum",
+      "summary": "Subtract the actual return from the prediction at the initial state. The difference equals the sum of expected diagonal residuals, with their signs retained. Both error conventions give the same answer.",
+      "audience": "Readers studying where cancellation takes place in the policy comparison.",
+      "completion_definition": "Recover the same signed sum under either action convention.",
+      "learning_goals": [
+        "Establish integrability backwards.",
+        "Subtract the two mean recursions.",
+        "Use the initial and terminal values."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/SignedErrors.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "A small signed sum does not control the sum of absolute errors."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-self-performance",
+      "title": "How far is the selected policy from optimal?",
+      "short_title": "Self error",
+      "summary": "An optimistic prediction lies above the optimal value. The policy selected with that prediction loses at most the sum of its absolute diagonal errors. Each term is an inner product in the selected rank representation.",
+      "audience": "Readers studying the passage from estimating candidates to controlling their actual policy returns.",
+      "completion_definition": "Express the policy gap through absolute self errors at all stages.",
+      "learning_goals": [
+        "Use the surviving realized candidate.",
+        "Apply the signed prediction identity.",
+        "Insert the selected factorization."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/SelfPerformance.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "Rank alone does not force these inner products to be small.",
+        "The probability of the accuracy event is a separate question."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-returned-policy",
+      "title": "What guarantee follows for the returned policy?",
+      "short_title": "Returned policy",
+      "summary": "Pick the round with the smallest empirical sum of absolute self errors. Its actual policy gap is bounded by the true absolute sum of any recorded round plus a penalty for the two estimation steps.",
+      "audience": "Readers studying how a single good recorded round can suffice for the final guarantee.",
+      "completion_definition": "Preserve the penalty of twice the horizon times the estimation tolerance.",
+      "learning_goals": [
+        "Pick a recorded output.",
+        "Bound the gap by its true self error.",
+        "Compare that error with a reference round."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/ReturnedPolicy.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "A bound on the comparator's policy gap alone cannot replace the needed upper bound on its absolute error sum."
+      ],
+      "status": "compiled"
     }
   ]
 }

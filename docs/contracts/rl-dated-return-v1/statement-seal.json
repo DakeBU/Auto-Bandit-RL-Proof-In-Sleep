@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Lemma 8.16, the dated policy evaluated on the actual model, printed p. 105 / PDF p. 117",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=117"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A finite horizon, dated deterministic measurable state policies, Markov transitions and measurable rewards between zero and one.",
+    "Measurable deterministic action rule and a date before the horizon.",
+    "Measurable choices at all dates in the given model."
+  ],
+  "representation": [
+    "Relating the state law at adjacent dates requires a separate marginal calculation.",
+    "Use the shared evaluator on reversed data and the corresponding dated action rule with the canonical empty history. Prove independence from past histories before using the recursion."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.dated_step": {
+      "header": "theorem dated_step {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    (M : Model S A) (H : ℕ) (π : ℕ → S → A) (hp : ∀ i, Measurable (π i))\n    (h : ℕ) (hh : h < H) (p : Past S A) (s : S) :\n    runV (reverseData M H) (dated H π hp) (H-h) p s =\n    M.r h (s,π h s) +\n      ∫ y, runV (reverseData M H) (dated H π hp) (H-(h+1)) (push p (s,π h s)) y\n        ∂M.P h (s,π h s)",
+      "sha256": "e6b415f4936af64e1de883cde73fbb42627142e6fae979afccb534db9c9452c9"
+    },
+    "BanditRLProof.RL.BellmanRank.dated_return": {
+      "header": "theorem dated_return :\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    (M : Model S A) (H : ℕ) (π : ℕ → S → A) (hp : ∀ i, Measurable (π i)),\n    (∀ h ≤ H, ∀ p, runV (reverseData M H) (dated H π hp) (H-h) p =\n      returnAt M H π hp h) ∧\n    (∀ s, returnAt M H π hp H s = 0) ∧\n    ∀ h < H, ∀ s, returnAt M H π hp h s =\n      M.r h (s,π h s) + ∫ y, returnAt M H π hp (h+1) y ∂M.P h (s,π h s)",
+      "sha256": "cf8092843882ca4ad1eeea03c800fc589cb2e48e481686e089b028ce410e4f29"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/DatedReturn.lean": "5eb32c704bb6f99a3959cd7f118f6831832cbe9511e83b90de726dd7ba1ed4aa"
+  },
+  "blind_packet_sha256": "f1c980aa9abb88c78e12e9a2775c1c72caba951ab3cdbcca15dd9f0c9475782c",
+  "packet_digests": [
+    "f1c980aa9abb88c78e12e9a2775c1c72caba951ab3cdbcca15dd9f0c9475782c"
+  ],
+  "reviewed_statement": "def returnAt {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    (M : Model S A) (H : ℕ) (π : ℕ → S → A) (hp : ∀ i, Measurable (π i))\n    (h : ℕ) : S → ℝ :=\n  runV (reverseData M H) (dated H π hp) (H-h) (fun _ => Sum.inl ())\n\ndef chronologyTarget : Prop :=\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    (M : Model S A) (H : ℕ) (π : ℕ → S → A) (hp : ∀ i, Measurable (π i)),\n    (∀ h ≤ H, ∀ p, runV (reverseData M H) (dated H π hp) (H-h) p =\n      returnAt M H π hp h) ∧\n    (∀ s, returnAt M H π hp H s = 0) ∧\n    ∀ h < H, ∀ s, returnAt M H π hp h s =\n      M.r h (s,π h s) + ∫ y, returnAt M H π hp (h+1) y ∂M.P h (s,π h s)",
+  "correspondence": "Chronological recursion for a deterministic state policy. No claim of history independence for the entire class of rules."
+}

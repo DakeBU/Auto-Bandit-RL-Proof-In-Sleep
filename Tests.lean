@@ -501,3 +501,10 @@ import Tests.RealizedFeasibility
 import Tests.OptimisticValue
 import Tests.HistorySquares
 import Tests.RecommendedRound
+import Tests.DatedReturn
+import Tests.DiagonalLaw
+import Tests.PolicyMean
+import Tests.PredictionMean
+import Tests.SignedErrors
+import Tests.SelfPerformance
+import Tests.ReturnedPolicy
