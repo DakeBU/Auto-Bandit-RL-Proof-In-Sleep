@@ -96210,6 +96210,523 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=125"
         }
       ]
+    },
+    {
+      "slug": "rl-observable-weight",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Chapter 9, the tower property in Lemma 9.5",
+        "pages": "printed p. 114 / PDF p. 126",
+        "pdf_page": 126,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126"
+      },
+      "notation": [
+        {
+          "term": "X_t",
+          "meaning": "Current state and action."
+        },
+        {
+          "term": "G_t",
+          "meaning": "Discounted return beginning now."
+        },
+        {
+          "term": "Q",
+          "meaning": "Value from a forced pair under the policy."
+        },
+        {
+          "term": "w",
+          "meaning": "Vector chosen from a pair."
+        }
+      ],
+      "algorithm": {
+        "title": "Condition on the chosen pair",
+        "kind": "Observable weights",
+        "steps": [
+          {
+            "title": "Observe the action",
+            "detail": "Fix the time and record the current state and action.",
+            "math": "X_t=(S_t,A_t)",
+            "fallback": "Both entries are known."
+          },
+          {
+            "title": "Read the weight",
+            "detail": "Look up a vector in the table using those two entries.",
+            "math": "W_t=w(X_t)",
+            "fallback": "This lookup needs no later observations."
+          },
+          {
+            "title": "Average the future",
+            "detail": "Average over what happens after the current pair.",
+            "math": "\\mathbb E[G_t\\mid X_t]=Q(X_t)",
+            "fallback": "The current reward stays in the return."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.observed_weight",
+        "BanditRLProof.PolicyGradient.weighted_return"
+      ],
+      "source_theorems": [
+        {
+          "label": "A multiplier known under conditioning",
+          "pages": "printed 114 / PDF 126",
+          "pdf_page": 126,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126",
+          "math": "\\mathbb E[Ys]=\\mathbb E[Zs]",
+          "fallback": "Replacing a real variable by its conditional mean Z preserves the expected weighted vector.",
+          "plain": "Replacing a real variable by its conditional mean Z preserves the expected weighted vector.",
+          "relationship": "Pull the known vector out of the conditional expectation of the product and integrate.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Start from a state distribution and sample actions from a stationary policy. States are countable and actions finite, with measurable singletons. Rewards lie in the unit interval and the discount is nonnegative and below one.",
+            "assumptions": "A probability law, a smaller sigma algebra, a strongly measurable vector there, integrable variable and integrable product.",
+            "parameters": "Any real Banach space and any almost sure version of the conditional mean.",
+            "guarantee": "Replacing a real variable by its conditional mean Z preserves the expected weighted vector.",
+            "evaluation": "Check a constant multiplier, two signed coordinates, an alternating reward sequence and the failure when the multiplier reads a hidden fair bit."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The new product is also integrable."
+          }
+        },
+        {
+          "label": "The weighted return at one time",
+          "pages": "printed 114 / PDF 126",
+          "pdf_page": 126,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126",
+          "math": "\\mathbb E[G_tW_t]=\\mathbb E[Q(X_t)W_t]",
+          "fallback": "The two weighted terms are integrable with equal means.",
+          "plain": "The two weighted terms are integrable with equal means.",
+          "relationship": "Bound the sampled product and use the conditional action value given the pair.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Start from a state distribution and sample actions from a stationary policy. States are countable and actions finite, with measurable singletons. Rewards lie in the unit interval and the discount is nonnegative and below one.",
+            "assumptions": "The stationary trajectory described above and a bounded vector function of each pair.",
+            "parameters": "Any initial state probability and natural time.",
+            "guarantee": "The two weighted terms are integrable with equal means.",
+            "evaluation": "Check a constant multiplier, two signed coordinates, an alternating reward sequence and the failure when the multiplier reads a hidden fair bit."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The pair includes the action whose weight is used."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A weight that sees the answer",
+        "intro": "Hide a fair bit Y taking values zero and one. Before seeing it, its mean is one half.",
+        "steps": [
+          {
+            "title": "Read the hidden bit",
+            "detail": "Choose a positive sign for one and a negative sign for zero.",
+            "math": "s=2Y-1",
+            "fallback": "The sign now reveals the bit."
+          },
+          {
+            "title": "Multiply first",
+            "detail": "Only the outcome one contributes to the product.",
+            "math": "\\mathbb E[Ys]=1/2",
+            "fallback": "The mean of the product is positive."
+          },
+          {
+            "title": "Replace first",
+            "detail": "If the bit is replaced by its mean, the two signs cancel.",
+            "math": "\\mathbb E[(1/2)s]=0",
+            "fallback": "The original product mean is lost."
+          }
+        ],
+        "takeaway": "Condition on enough information to know the multiplier before replacing the return.",
+        "boundary": "The state alone may fail to determine an action-dependent weight."
+      },
+      "proof_bridge": {
+        "title": "Why the product is integrable",
+        "summary": "Start with a real random variable Y and a vector s known under the conditioning information.",
+        "steps": [
+          {
+            "title": "Pull the vector out",
+            "detail": "The abstract proof assumes Y and the product are integrable.",
+            "math": "\\mathbb E[Ys\\mid m]=\\mathbb E[Y\\mid m]s",
+            "fallback": "The right side inherits integrability."
+          },
+          {
+            "title": "Remove the conditioning",
+            "detail": "Both sides have the same integral as the original product.",
+            "math": "\\mathbb E[Ys]=\\mathbb E[Zs]",
+            "fallback": "Here Z is a version of the conditional mean."
+          },
+          {
+            "title": "Use the return bound",
+            "detail": "For a vector of norm at most M, the sampled product has a constant upper bound.",
+            "math": "\\|G_tw(X_t)\\|\\le M/(1-\\gamma)",
+            "fallback": "A constant bound suffices on a probability space."
+          }
+        ],
+        "boundary": "The abstract identity uses strong measurability in the conditioning information. The trajectory application obtains this from a function of the observed pair."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Action values in Theorem 9.4",
+          "pages": "printed p. 112 / PDF p. 124",
+          "pdf_page": 124,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The Markov step",
+          "pages": "printed p. 113 / PDF p. 125",
+          "pdf_page": 125,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=125"
+        }
+      ]
+    },
+    {
+      "slug": "rl-outer-remainder",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Chapter 9, exchanging summation and expectation in Lemma 9.5",
+        "pages": "printed p. 114 / PDF p. 126",
+        "pdf_page": 126,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126"
+      },
+      "notation": [
+        {
+          "term": "v_n",
+          "meaning": "Vector at index n."
+        },
+        {
+          "term": "B",
+          "meaning": "Uniform upper bound on its norm."
+        },
+        {
+          "term": "T",
+          "meaning": "Number of terms retained."
+        },
+        {
+          "term": "γ",
+          "meaning": "Discount per index."
+        }
+      ],
+      "algorithm": {
+        "title": "Count from the first omitted term",
+        "kind": "Discounted tails",
+        "steps": [
+          {
+            "title": "Stop before T",
+            "detail": "A length T prefix contains the indices below T.",
+            "math": "S_T=\\sum_{n<T}\\gamma^n v_n",
+            "fallback": "An empty prefix has sum zero."
+          },
+          {
+            "title": "Shift the tail",
+            "detail": "Write every missing index as T plus a delay.",
+            "math": "\\gamma^{T+i}=\\gamma^T\\gamma^i",
+            "fallback": "The first missing weight is the common factor."
+          },
+          {
+            "title": "Use the bound",
+            "detail": "Replace each vector norm by the same upper bound.",
+            "math": "\\|S-S_T\\|\\le\\frac{\\gamma^T B}{1-\\gamma}",
+            "fallback": "Sum the remaining geometric series."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.outer_remainder",
+        "BanditRLProof.PolicyGradient.discounted_mean"
+      ],
+      "source_theorems": [
+        {
+          "label": "The remaining geometric weight",
+          "pages": "printed 114 / PDF 126",
+          "pdf_page": 126,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126",
+          "math": "\\|S-S_T\\|\\le\\frac{\\gamma^T B}{1-\\gamma}",
+          "fallback": "The discounted norms are summable and the tail obeys this bound at every cutoff.",
+          "plain": "The discounted norms are summable and the tail obeys this bound at every cutoff.",
+          "relationship": "Separate a finite prefix and estimate the remaining norm by the sum of norms.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take a sequence of vectors in a real Banach space with a common nonnegative norm bound. The discount ranges from zero inclusive to one exclusive.",
+            "assumptions": "A uniformly bounded sequence in a real Banach space with a nonnegative bound.",
+            "parameters": "All nonnegative discounts below one and all natural cutoffs.",
+            "guarantee": "The discounted norms are summable and the tail obeys this bound at every cutoff.",
+            "evaluation": "Check a tight geometric tail, the empty prefix, a zero discount, two coordinates with a random sign and divergence at discount one."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The first omitted term is indexed by T."
+          }
+        },
+        {
+          "label": "Expected sum and its approximation",
+          "pages": "printed 114 / PDF 126",
+          "pdf_page": 126,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126",
+          "math": "\\|\\mathbb E S-\\mathbb E S_T\\|\\le\\frac{\\gamma^T B}{1-\\gamma}",
+          "fallback": "The discounted means sum to the mean of the integrable full series, with the same tail bound.",
+          "plain": "The discounted means sum to the mean of the integrable full series, with the same tail bound.",
+          "relationship": "Use summability of the integrals of norms and integrate the pointwise remainder.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take a sequence of vectors in a real Banach space with a common nonnegative norm bound. The discount ranges from zero inclusive to one exclusive.",
+            "assumptions": "Random vectors integrable at each time under a probability, uniformly bounded everywhere.",
+            "parameters": "All natural cutoffs and nonnegative discounts below one.",
+            "guarantee": "The discounted means sum to the mean of the integrable full series, with the same tail bound.",
+            "evaluation": "Check a tight geometric tail, the empty prefix, a zero discount, two coordinates with a random sign and divergence at discount one."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The finite sum is taken inside the expectation."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A sharp bound",
+        "intro": "Take a constant scalar stream of ones at discount one half.",
+        "steps": [
+          {
+            "title": "Find the limit",
+            "detail": "The infinite sum has ratio one half.",
+            "math": "S=(1-1/2)^{-1}=2",
+            "fallback": "The limit is two."
+          },
+          {
+            "title": "Keep two terms",
+            "detail": "The terms at indices zero and one remain.",
+            "math": "S_2=1+1/2=3/2",
+            "fallback": "The next weight is one quarter."
+          },
+          {
+            "title": "Check equality",
+            "detail": "Compute the sum of all omitted weights.",
+            "math": "2-3/2=\\frac{(1/2)^2}{1-1/2}",
+            "fallback": "The error equals one half."
+          }
+        ],
+        "takeaway": "A uniform improvement is impossible without more assumptions on the vectors.",
+        "boundary": "At discount zero the empty prefix can have positive error, but retaining one term gives the whole sum."
+      },
+      "proof_bridge": {
+        "title": "Integrate the series",
+        "summary": "Suppose the vectors are random, integrable at each time and bounded at every outcome by the same B.",
+        "steps": [
+          {
+            "title": "Take limits",
+            "detail": "Finite sums are measurable up to null sets. Their limits have a uniform norm bound.",
+            "math": "\\|S\\|\\le B/(1-\\gamma)",
+            "fallback": "This proves integrability on a probability space."
+          },
+          {
+            "title": "Sum the norm integrals",
+            "detail": "The geometric bound also applies after integration.",
+            "math": "\\mathbb E\\|\\gamma^n v_n\\|\\le\\gamma^n B",
+            "fallback": "Their sum is finite."
+          },
+          {
+            "title": "Exchange the operations",
+            "detail": "Absolute integrability allows termwise expectation.",
+            "math": "\\mathbb E S=\\sum_n\\gamma^n\\mathbb E v_n",
+            "fallback": "Integrate the difference to bound the mean error."
+          }
+        ],
+        "boundary": "The bound is pointwise across outcomes and times. The result covers dependence between vectors."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Infinite discounted expressions",
+          "pages": "printed p. 112 / PDF p. 124",
+          "pdf_page": 124,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124"
+        }
+      ]
+    },
+    {
+      "slug": "rl-monte-carlo-return",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Chapter 9, Monte Carlo returns in Lemma 9.5",
+        "pages": "printed p. 114 / PDF p. 126",
+        "pdf_page": 126,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126"
+      },
+      "notation": [
+        {
+          "term": "W_t",
+          "meaning": "Vector from the current state and action."
+        },
+        {
+          "term": "G_t",
+          "meaning": "Full return from time t."
+        },
+        {
+          "term": "Q_t",
+          "meaning": "Action value of the observed pair."
+        },
+        {
+          "term": "M",
+          "meaning": "Bound on the norm of each weight."
+        }
+      ],
+      "algorithm": {
+        "title": "Form two discounted sums",
+        "kind": "Monte Carlo returns",
+        "steps": [
+          {
+            "title": "Use the observation",
+            "detail": "Multiply the return from now by the vector chosen now.",
+            "math": "U=\\sum_{t\\ge0}\\gamma^t G_t W_t",
+            "fallback": "The outer discount starts at time zero."
+          },
+          {
+            "title": "Use its conditional mean",
+            "detail": "At the same time and pair, replace the return by its action value.",
+            "math": "V=\\sum_{t\\ge0}\\gamma^t Q_t W_t",
+            "fallback": "The weight is unchanged."
+          },
+          {
+            "title": "Compare estimates",
+            "detail": "Take expectations of the two sums.",
+            "math": "\\mathbb E U=\\mathbb E V",
+            "fallback": "Individual sampled trajectories can give different sums."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.monte_carlo_mean",
+        "BanditRLProof.PolicyGradient.finite_weight_mean"
+      ],
+      "source_theorems": [
+        {
+          "label": "Infinite mean comparison",
+          "pages": "printed 114 / PDF 126",
+          "pdf_page": 126,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126",
+          "math": "\\mathbb E U=\\mathbb E V",
+          "fallback": "Both series are integrable. The outer prefix mean has error at most the stated geometric bound.",
+          "plain": "Both series are integrable. The outer prefix mean has error at most the stated geometric bound.",
+          "relationship": "Integrate the two series term by term and use equality at each time.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Under a stationary policy, start from any state probability. States are countable and actions finite with measurable singletons. Rewards are between zero and one. Use a nonnegative discount below one and a bounded vector weight on pairs.",
+            "assumptions": "The stationary model above, a real Banach space and a nonnegative uniform bound on the weight.",
+            "parameters": "All initial laws and all natural outer cutoffs.",
+            "guarantee": "Both series are integrable. The outer prefix mean has error at most the stated geometric bound.",
+            "evaluation": "Compare signed vector means, compute the three-term bound, verify convergence for a finite table and check a log derivative at zero. Test a simultaneous trajectory cutoff separately."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No derivative identity is assumed."
+          }
+        },
+        {
+          "label": "All finite weight tables",
+          "pages": "printed 114 / PDF 126",
+          "pdf_page": 126,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126",
+          "math": "\\mathbb E U_T\\to\\mathbb E V",
+          "fallback": "On a finite space every table qualifies and the outer prefix means converge to the common expectation.",
+          "plain": "On a finite space every table qualifies and the outer prefix means converge to the common expectation.",
+          "relationship": "Bound one entry by the sum of all entry norms and let the geometric error tend to zero.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Under a stationary policy, start from any state probability. States are countable and actions finite with measurable singletons. Rewards are between zero and one. Use a nonnegative discount below one and a bounded vector weight on pairs.",
+            "assumptions": "Finite states and actions with measurable singletons under the stated policy and reward assumptions.",
+            "parameters": "Any vector table, initial probability and nonnegative discount below one.",
+            "guarantee": "On a finite space every table qualifies and the outer prefix means converge to the common expectation.",
+            "evaluation": "Compare signed vector means, compute the three-term bound, verify convergence for a finite table and check a log derivative at zero. Test a simultaneous trajectory cutoff separately."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No input bound needs to be chosen by the caller."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two stopping rules",
+        "intro": "Let reward and weight be one at every step. Set the discount to one half and keep three outer terms.",
+        "steps": [
+          {
+            "title": "Compute the full answer",
+            "detail": "The future return is two at every date.",
+            "math": "U=2(1+1/2+\\cdots)=4",
+            "fallback": "Both infinite expressions give four."
+          },
+          {
+            "title": "Use complete futures",
+            "detail": "All three outer terms still see the whole future.",
+            "math": "2+1+1/2=7/2",
+            "fallback": "The error is one half."
+          },
+          {
+            "title": "Stop all rewards at three",
+            "detail": "Now each inner sum ends after the reward at time two.",
+            "math": "7/4+3/4+1/4=11/4",
+            "fallback": "The error rises to five quarters."
+          }
+        ],
+        "takeaway": "Truncating each future adds an error even for a constant reward.",
+        "boundary": "The estimate for the outer tail alone fails for the simultaneous cutoff in this example."
+      },
+      "proof_bridge": {
+        "title": "Account for both discounts",
+        "summary": "One geometric sum bounds each future return. The other sums the weighted terms over observation times.",
+        "steps": [
+          {
+            "title": "Bound each product",
+            "detail": "The return and the action value use the same upper bound.",
+            "math": "B=M/(1-\\gamma)",
+            "fallback": "This bounds the two vector streams."
+          },
+          {
+            "title": "Identify the infinite means",
+            "detail": "Each pair of weighted terms has the same mean. The two series of means therefore have the same sum.",
+            "math": "\\mathbb E[G_tW_t]=\\mathbb E[Q_tW_t]",
+            "fallback": "Absolute integrability justifies the exchanges."
+          },
+          {
+            "title": "Cut the outer sum",
+            "detail": "Let U with subscript T keep the first T complete returns.",
+            "math": "\\|\\mathbb E V-\\mathbb E U_T\\|\\le\\frac{\\gamma^TM}{(1-\\gamma)^2}",
+            "fallback": "The second denominator comes from the outer tail."
+          }
+        ],
+        "boundary": "A finite table automatically supplies a common norm bound. Substituting a score requires that it is well defined, and identifying a derivative requires a separate argument."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The action-value formula in Theorem 9.4",
+          "pages": "printed p. 112 / PDF p. 124",
+          "pdf_page": 124,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Conditional value in its proof",
+          "pages": "printed p. 113 / PDF p. 125",
+          "pdf_page": 125,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=125"
+        }
+      ]
     }
   ]
 }

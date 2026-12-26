@@ -38508,6 +38508,115 @@
       "dependencies": [
         "BanditRLProof.PolicyGradient.conditional_pay"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.observed_weight",
+      "title": "A multiplier known under conditioning",
+      "chapter": "rl-observable-weight",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Replacing a real variable by its conditional mean Z preserves the expected weighted vector.",
+      "math": "\\mathbb E[Ys]=\\mathbb E[Zs]",
+      "intuition": "Pull the known vector out of the conditional expectation of the product and integrate.",
+      "why": "A bounded vector chosen from the current state and action can multiply either the future return or its conditional value. The two products have the same expectation.",
+      "position": "A multiplier known under conditioning",
+      "proof_idea": "Pull the known vector out of the conditional expectation of the product and integrate.",
+      "lean_notes": "The new product is also integrable.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.weighted_return",
+      "title": "The weighted return at one time",
+      "chapter": "rl-observable-weight",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The two weighted terms are integrable with equal means.",
+      "math": "\\mathbb E[G_tW_t]=\\mathbb E[Q(X_t)W_t]",
+      "intuition": "Bound the sampled product and use the conditional action value given the pair.",
+      "why": "A bounded vector chosen from the current state and action can multiply either the future return or its conditional value. The two products have the same expectation.",
+      "position": "The weighted return at one time",
+      "proof_idea": "Bound the sampled product and use the conditional action value given the pair.",
+      "lean_notes": "The pair includes the action whose weight is used.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.observed_weight",
+        "BanditRLProof.PolicyGradient.future_control",
+        "BanditRLProof.PolicyGradient.conditional_action_value"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.outer_remainder",
+      "title": "The remaining geometric weight",
+      "chapter": "rl-outer-remainder",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The discounted norms are summable and the tail obeys this bound at every cutoff.",
+      "math": "\\|S-S_T\\|\\le\\frac{\\gamma^T B}{1-\\gamma}",
+      "intuition": "Separate a finite prefix and estimate the remaining norm by the sum of norms.",
+      "why": "Each omitted term costs at most its geometric weight times the common bound. The same total error controls the difference of expectations when the vectors are random.",
+      "position": "The remaining geometric weight",
+      "proof_idea": "Separate a finite prefix and estimate the remaining norm by the sum of norms.",
+      "lean_notes": "The first omitted term is indexed by T.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.discounted_mean",
+      "title": "Expected sum and its approximation",
+      "chapter": "rl-outer-remainder",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The discounted means sum to the mean of the integrable full series, with the same tail bound.",
+      "math": "\\|\\mathbb E S-\\mathbb E S_T\\|\\le\\frac{\\gamma^T B}{1-\\gamma}",
+      "intuition": "Use summability of the integrals of norms and integrate the pointwise remainder.",
+      "why": "Each omitted term costs at most its geometric weight times the common bound. The same total error controls the difference of expectations when the vectors are random.",
+      "position": "Expected sum and its approximation",
+      "proof_idea": "Use summability of the integrals of norms and integrate the pointwise remainder.",
+      "lean_notes": "The finite sum is taken inside the expectation.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.outer_remainder"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.monte_carlo_mean",
+      "title": "Infinite mean comparison",
+      "chapter": "rl-monte-carlo-return",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Both series are integrable. The outer prefix mean has error at most the stated geometric bound.",
+      "math": "\\mathbb E U=\\mathbb E V",
+      "intuition": "Integrate the two series term by term and use equality at each time.",
+      "why": "A discounted sum using sampled future returns has the same mean as its version using action values. Cutting only the outer sum leaves a geometric error. Linking that mean to the gradient still requires Theorem 9.4.",
+      "position": "Infinite mean comparison",
+      "proof_idea": "Integrate the two series term by term and use equality at each time.",
+      "lean_notes": "No derivative identity is assumed.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.weighted_return",
+        "BanditRLProof.PolicyGradient.discounted_mean",
+        "BanditRLProof.PolicyGradient.future_control",
+        "BanditRLProof.DiscountedRL.actionValue_bounds"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.finite_weight_mean",
+      "title": "All finite weight tables",
+      "chapter": "rl-monte-carlo-return",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "On a finite space every table qualifies and the outer prefix means converge to the common expectation.",
+      "math": "\\mathbb E U_T\\to\\mathbb E V",
+      "intuition": "Bound one entry by the sum of all entry norms and let the geometric error tend to zero.",
+      "why": "A discounted sum using sampled future returns has the same mean as its version using action values. Cutting only the outer sum leaves a geometric error. Linking that mean to the gradient still requires Theorem 9.4.",
+      "position": "All finite weight tables",
+      "proof_idea": "Bound one entry by the sum of all entry norms and let the geometric error tend to zero.",
+      "lean_notes": "No input bound needs to be chosen by the caller.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.monte_carlo_mean"
+      ]
     }
   ]
 }

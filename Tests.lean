@@ -640,3 +640,6 @@ import Tests.BoundedBaseline
 import Tests.FutureReturn
 import Tests.DiscountedResidualEvent
 import Tests.ConditionalReturn
+import Tests.ObservableWeight
+import Tests.OuterRemainder
+import Tests.MonteCarloReturn

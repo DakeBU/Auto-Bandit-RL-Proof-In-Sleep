@@ -1253,3 +1253,6 @@ import BanditRLProof.RL.BoundedBaseline
 import BanditRLProof.RL.FutureReturn
 import BanditRLProof.RL.DiscountedResidualEvent
 import BanditRLProof.RL.ConditionalReturn
+import BanditRLProof.RL.ObservableWeight
+import BanditRLProof.RL.OuterRemainder
+import BanditRLProof.RL.MonteCarloReturn
