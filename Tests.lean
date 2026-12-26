@@ -643,3 +643,6 @@ import Tests.ConditionalReturn
 import Tests.ObservableWeight
 import Tests.OuterRemainder
 import Tests.MonteCarloReturn
+import Tests.OnlineEmpiricalRisk
+import Tests.OnlineValidationTails
+import Tests.OnlineValidation

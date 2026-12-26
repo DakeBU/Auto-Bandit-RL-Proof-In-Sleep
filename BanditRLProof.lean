@@ -1256,3 +1256,6 @@ import BanditRLProof.RL.ConditionalReturn
 import BanditRLProof.RL.ObservableWeight
 import BanditRLProof.RL.OuterRemainder
 import BanditRLProof.RL.MonteCarloReturn
+import BanditRLProof.OnlineEmpiricalRisk
+import BanditRLProof.OnlineValidationTails
+import BanditRLProof.OnlineValidation

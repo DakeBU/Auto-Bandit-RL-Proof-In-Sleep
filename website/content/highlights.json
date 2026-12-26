@@ -38617,6 +38617,130 @@
       "dependencies": [
         "BanditRLProof.PolicyGradient.monte_carlo_mean"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineRisk.risk_under_data",
+      "title": "Risk under the empirical law",
+      "chapter": "online-empirical-risk",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The empirical law gives exactly the arithmetic mean over positions.",
+      "math": "\\mathbb E_I f(x,z_I)=a(x)",
+      "intuition": "Push the uniform index distribution through the sample and integrate the loss.",
+      "why": "A repeated observation counts once at each position. If every candidate’s sample average is close to its true risk, every minimizer of that average is close to the best true risk in the list.",
+      "position": "Risk under the empirical law",
+      "proof_idea": "Push the uniform index distribution through the sample and integrate the loss.",
+      "lean_notes": "The sample size is positive.",
+      "dependencies": [
+        "BanditRL.OnlineSampling.data_integral"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineRisk.sample_measurable",
+      "title": "A measurable average",
+      "chapter": "online-empirical-risk",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "At a fixed candidate the empirical risk is a measurable random variable.",
+      "math": "\\omega\\mapsto a_\\omega(x)",
+      "intuition": "Compose every loss section with its observation and take a finite sum.",
+      "why": "A repeated observation counts once at each position. If every candidate’s sample average is close to its true risk, every minimizer of that average is close to the best true risk in the list.",
+      "position": "A measurable average",
+      "proof_idea": "Compose every loss section with its observation and take a finite sum.",
+      "lean_notes": "No measurable structure on the candidate type is needed.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineRisk.minimizer_transfer",
+      "title": "Transfer of minimizers",
+      "chapter": "online-empirical-risk",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "An empirical minimizer exists, and every such choice has risk within twice the uniform error of the best candidate.",
+      "math": "r(y)\\le\\min_{x\\in S}r(x)+2q",
+      "intuition": "Compare the empirical risks of the selected decision and a true minimizer.",
+      "why": "A repeated observation counts once at each position. If every candidate’s sample average is close to its true risk, every minimizer of that average is close to the best true risk in the list.",
+      "position": "Transfer of minimizers",
+      "proof_idea": "Compare the empirical risks of the selected decision and a true minimizer.",
+      "lean_notes": "Only the given list enters the minimum.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineRisk.fixed_tail",
+      "title": "A fixed candidate",
+      "chapter": "online-validation-tails",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The probability of a gap strictly greater than half the tolerance is bounded by two martingale tails.",
+      "math": "\\Pr(B_x)\\le 2e^{-\\epsilon^2T/8}",
+      "intuition": "Apply the bounded-difference theorem to the constant choice and use the identity between cumulative and mean errors.",
+      "why": "A winner chosen from the validation sample can depend on every observation. Control both errors at each fixed candidate and then bound the chance that any candidate fails.",
+      "position": "A fixed candidate",
+      "proof_idea": "Apply the bounded-difference theorem to the constant choice and use the identity between cumulative and mean errors.",
+      "lean_notes": "The candidate is fixed before validation.",
+      "dependencies": [
+        "BanditRL.OnlineRisk.deviation_law",
+        "BanditRL.OnlineDeviation.theorem_3_9"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineRisk.uniform_tail",
+      "title": "All candidates at once",
+      "chapter": "online-validation-tails",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The event of a violation somewhere in the list is measurable and satisfies the finite union bound.",
+      "math": "\\Pr(B)\\le 2|S|e^{-\\epsilon^2T/8}",
+      "intuition": "Use the fixed-candidate estimate for each section and sum the bounds.",
+      "why": "A winner chosen from the validation sample can depend on every observation. Control both errors at each fixed candidate and then bound the chance that any candidate fails.",
+      "position": "All candidates at once",
+      "proof_idea": "Use the fixed-candidate estimate for each section and sum the bounds.",
+      "lean_notes": "This is the deviation estimate inside the proof.",
+      "dependencies": [
+        "BanditRL.OnlineRisk.fixed_tail",
+        "BanditRL.OnlineRisk.sample_measurable"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineRisk.validation_radius",
+      "title": "Choose the tolerance",
+      "chapter": "online-validation-choice",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The displayed nonnegative tolerance makes the exponential union bound equal to the target probability.",
+      "math": "2ne^{-\\epsilon^2T/8}=\\delta",
+      "intuition": "Use positivity of the logarithm to square the root, then cancel the exponential and logarithm.",
+      "why": "The guarantee covers every empirical minimizer, including ties. Its comparison is with the best population risk among the listed candidates.",
+      "position": "Choose the tolerance",
+      "proof_idea": "Use positivity of the logarithm to square the root, then cancel the exponential and logarithm.",
+      "lean_notes": "Both the list and the sample must be nonempty.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineRisk.theorem_3_17",
+      "title": "Theorem 3.17",
+      "chapter": "online-validation-choice",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "On a measurable event E of probability at least one minus delta every empirical minimizer satisfies the validation guarantee.",
+      "math": "\\begin{gathered}L(y)\\le L_*+2\\sqrt{\\frac{2\\ln(2n/\\delta)}{T}}\\\\ \\Pr(E)\\ge1-\\delta\\end{gathered}",
+      "intuition": "Calibrate the uniform estimate and apply the deterministic comparison on the complement of its bad event.",
+      "why": "The guarantee covers every empirical minimizer, including ties. Its comparison is with the best population risk among the listed candidates.",
+      "position": "Theorem 3.17",
+      "proof_idea": "Calibrate the uniform estimate and apply the deterministic comparison on the complement of its bad event.",
+      "lean_notes": "The type of candidates can in particular be the Euclidean subset of the theorem.",
+      "dependencies": [
+        "BanditRL.OnlineRisk.validation_radius",
+        "BanditRL.OnlineRisk.uniform_tail",
+        "BanditRL.OnlineRisk.minimizer_transfer"
+      ]
     }
   ]
 }

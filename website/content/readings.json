@@ -96727,6 +96727,555 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=125"
         }
       ]
+    },
+    {
+      "slug": "online-empirical-risk",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 3.2, empirical risk and the proof of Theorem 3.17",
+        "pages": "printed p. 31 / PDF p. 43",
+        "pdf_page": 43,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=43"
+      },
+      "notation": [
+        {
+          "term": "T",
+          "meaning": "Number of observations."
+        },
+        {
+          "term": "a(x)",
+          "meaning": "Sample risk at candidate x."
+        },
+        {
+          "term": "r(x)",
+          "meaning": "Risk used for comparison."
+        },
+        {
+          "term": "q",
+          "meaning": "Largest allowed absolute error."
+        }
+      ],
+      "algorithm": {
+        "title": "Average over positions",
+        "kind": "Empirical risk",
+        "steps": [
+          {
+            "title": "Fix the candidate",
+            "detail": "Evaluate the same candidate at every observation.",
+            "math": "\\ell_i=f(x,z_i)",
+            "fallback": "A repeated datum contributes again."
+          },
+          {
+            "title": "Give equal weight to each index",
+            "detail": "Every position in a nonempty sample has the same probability.",
+            "math": "\\Pr(I=i)=1/T",
+            "fallback": "Two matching observations still occupy two positions."
+          },
+          {
+            "title": "Read the resulting risk",
+            "detail": "The expected loss of the indexed datum is the empirical average.",
+            "math": "a(x)=\\frac1T\\sum_{i=1}^T\\ell_i",
+            "fallback": "The empirical distribution counts multiplicity."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineRisk.risk_under_data",
+        "BanditRL.OnlineRisk.sample_measurable",
+        "BanditRL.OnlineRisk.minimizer_transfer"
+      ],
+      "source_theorems": [
+        {
+          "label": "Risk under the empirical law",
+          "pages": "printed 31 / PDF 43",
+          "pdf_page": 43,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=43",
+          "math": "\\mathbb E_I f(x,z_I)=a(x)",
+          "fallback": "The empirical law gives exactly the arithmetic mean over positions.",
+          "plain": "The empirical law gives exactly the arithmetic mean over positions.",
+          "relationship": "Push the uniform index distribution through the sample and integrate the loss.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A candidate assigns a measurable real loss to each observation. Its empirical risk is the average over the sample positions. The deterministic comparison uses a finite nonempty candidate set.",
+            "assumptions": "Every fixed loss section is measurable.",
+            "parameters": "Any nonempty finite sample and any fixed candidate.",
+            "guarantee": "The empirical law gives exactly the arithmetic mean over positions.",
+            "evaluation": "Check repeated labels, two tied classifiers with different true risks, sharpness of the factor two and exact recovery when the error vanishes."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The sample size is positive."
+          }
+        },
+        {
+          "label": "A measurable average",
+          "pages": "printed 31 / PDF 43",
+          "pdf_page": 43,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=43",
+          "math": "\\omega\\mapsto a_\\omega(x)",
+          "fallback": "At a fixed candidate the empirical risk is a measurable random variable.",
+          "plain": "At a fixed candidate the empirical risk is a measurable random variable.",
+          "relationship": "Compose every loss section with its observation and take a finite sum.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A candidate assigns a measurable real loss to each observation. Its empirical risk is the average over the sample positions. The deterministic comparison uses a finite nonempty candidate set.",
+            "assumptions": "Each loss section and each observation in the sample is measurable.",
+            "parameters": "A fixed candidate and finite number of observations.",
+            "guarantee": "At a fixed candidate the empirical risk is a measurable random variable.",
+            "evaluation": "Check repeated labels, two tied classifiers with different true risks, sharpness of the factor two and exact recovery when the error vanishes."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No measurable structure on the candidate type is needed."
+          }
+        },
+        {
+          "label": "Transfer of minimizers",
+          "pages": "printed 32 / PDF 44",
+          "pdf_page": 44,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=44",
+          "math": "r(y)\\le\\min_{x\\in S}r(x)+2q",
+          "fallback": "An empirical minimizer exists, and every such choice has risk within twice the uniform error of the best candidate.",
+          "plain": "An empirical minimizer exists, and every such choice has risk within twice the uniform error of the best candidate.",
+          "relationship": "Compare the empirical risks of the selected decision and a true minimizer.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A candidate assigns a measurable real loss to each observation. Its empirical risk is the average over the sample positions. The deterministic comparison uses a finite nonempty candidate set.",
+            "assumptions": "A finite nonempty set and an absolute error bound at every member.",
+            "parameters": "Any two real-valued objectives and a common error bound.",
+            "guarantee": "An empirical minimizer exists, and every such choice has risk within twice the uniform error of the best candidate.",
+            "evaluation": "Check repeated labels, two tied classifiers with different true risks, sharpness of the factor two and exact recovery when the error vanishes."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Only the given list enters the minimum."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two constant predictions",
+        "intro": "Consider binary labels. The two candidates always predict true and always predict false.",
+        "steps": [
+          {
+            "title": "Use a repeated label",
+            "detail": "Take the sample true, true, false. Always predicting true makes one mistake.",
+            "math": "a(\\mathrm{true})=1/3",
+            "fallback": "Treating the labels as a set would lose the repetition."
+          },
+          {
+            "title": "Create a tie",
+            "detail": "Now take one of each label. Each candidate makes one mistake.",
+            "math": "a(\\mathrm{true})=a(\\mathrm{false})=1/2",
+            "fallback": "Both minimize empirical risk."
+          },
+          {
+            "title": "Compare the population",
+            "detail": "Suppose the label is true with probability three quarters.",
+            "math": "3/4-1/4=1/2",
+            "fallback": "Resolving the tie in favor of false costs half a unit."
+          }
+        ],
+        "takeaway": "A quarter unit of error at each of two candidates can cost half a unit in true risk.",
+        "boundary": "A tie need not identify a unique best prediction for the population."
+      },
+      "proof_bridge": {
+        "title": "One comparison at each end",
+        "summary": "Assume every candidate has absolute error at most q. Let y minimize the sample risk and let x minimize the true risk on the list.",
+        "steps": [
+          {
+            "title": "Move to the sample",
+            "detail": "The sample can underestimate the selected candidate’s risk.",
+            "math": "r(y)\\le a(y)+q",
+            "fallback": "Pay at most q."
+          },
+          {
+            "title": "Use minimization",
+            "detail": "Both candidates are in the same list.",
+            "math": "a(y)\\le a(x)",
+            "fallback": "Every sample minimizer satisfies this step."
+          },
+          {
+            "title": "Move back",
+            "detail": "The sample can overestimate the comparison candidate’s risk.",
+            "math": "a(x)+q\\le r(x)+2q",
+            "fallback": "Pay at most q again."
+          }
+        ],
+        "boundary": "Finiteness and nonemptiness give both minima. The comparison uses no probability model."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Population risk",
+          "pages": "printed p. 29 / PDF p. 41",
+          "pdf_page": 41,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=41"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Comparison of minimizers",
+          "pages": "printed p. 32 / PDF p. 44",
+          "pdf_page": 44,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=44"
+        }
+      ]
+    },
+    {
+      "slug": "online-validation-tails",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 3.2, the deviation bound in Theorem 3.17",
+        "pages": "printed p. 32 / PDF p. 44",
+        "pdf_page": 44,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=44"
+      },
+      "notation": [
+        {
+          "term": "L",
+          "meaning": "True expected loss."
+        },
+        {
+          "term": "a",
+          "meaning": "Validation average."
+        },
+        {
+          "term": "T",
+          "meaning": "Validation sample size."
+        },
+        {
+          "term": "ε",
+          "meaning": "Twice the deviation threshold."
+        }
+      ],
+      "algorithm": {
+        "title": "Protect the entire list",
+        "kind": "Validation tails",
+        "steps": [
+          {
+            "title": "Freeze the list",
+            "detail": "Choose the candidates before looking at validation observations.",
+            "math": "S=\\{x_1,\\ldots,x_n\\}",
+            "fallback": "The same data may be used to evaluate each candidate."
+          },
+          {
+            "title": "Flag a large gap",
+            "detail": "Count either an overestimate or an underestimate.",
+            "math": "B_x=\\{|L(x)-a(x)|>\\epsilon/2\\}",
+            "fallback": "The threshold is strict."
+          },
+          {
+            "title": "Combine failures",
+            "detail": "If any candidate is far from its risk, the uniform guarantee fails.",
+            "math": "B=\\bigcup_{x\\in S}B_x",
+            "fallback": "A union bound requires no independence across candidates."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineRisk.fixed_tail",
+        "BanditRL.OnlineRisk.uniform_tail"
+      ],
+      "source_theorems": [
+        {
+          "label": "A fixed candidate",
+          "pages": "printed 32 / PDF 44",
+          "pdf_page": 44,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=44",
+          "math": "\\Pr(B_x)\\le 2e^{-\\epsilon^2T/8}",
+          "fallback": "The probability of a gap strictly greater than half the tolerance is bounded by two martingale tails.",
+          "plain": "The probability of a gap strictly greater than half the tolerance is bounded by two martingale tails.",
+          "relationship": "Apply the bounded-difference theorem to the constant choice and use the identity between cumulative and mean errors.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The first T observations are independent draws from one law. The sample size is positive. At every fixed decision the loss is measurable and lies between zero and one. The finite candidate set is fixed before validation.",
+            "assumptions": "Independent observations of a common law and a measurable unit-interval loss section at each candidate.",
+            "parameters": "Positive validation size and nonnegative tolerance.",
+            "guarantee": "The probability of a gap strictly greater than half the tolerance is bounded by two martingale tails.",
+            "evaluation": "Use a product distribution on binary data. Check the probability estimate for one classifier at eight draws and for two classifiers at sixteen. Include an empty candidate set in the deviation step."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The candidate is fixed before validation."
+          }
+        },
+        {
+          "label": "All candidates at once",
+          "pages": "printed 32 / PDF 44",
+          "pdf_page": 44,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=44",
+          "math": "\\Pr(B)\\le 2|S|e^{-\\epsilon^2T/8}",
+          "fallback": "The event of a violation somewhere in the list is measurable and satisfies the finite union bound.",
+          "plain": "The event of a violation somewhere in the list is measurable and satisfies the finite union bound.",
+          "relationship": "Use the fixed-candidate estimate for each section and sum the bounds.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "The first T observations are independent draws from one law. The sample size is positive. At every fixed decision the loss is measurable and lies between zero and one. The finite candidate set is fixed before validation.",
+            "assumptions": "The same sample and a fixed finite set of candidates.",
+            "parameters": "Positive sample size and nonnegative tolerance.",
+            "guarantee": "The event of a violation somewhere in the list is measurable and satisfies the finite union bound.",
+            "evaluation": "Use a product distribution on binary data. Check the probability estimate for one classifier at eight draws and for two classifiers at sixteen. Include an empty candidate set in the deviation step."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This is the deviation estimate inside the proof."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two candidates share a sample",
+        "intro": "Compare two constant binary predictions on sixteen independent observations, with a tolerance of one.",
+        "steps": [
+          {
+            "title": "Scale the mean gap",
+            "detail": "A mean error greater than half corresponds to a cumulative error greater than eight.",
+            "math": "T\\epsilon/2=8",
+            "fallback": "The martingale bound concerns the cumulative error."
+          },
+          {
+            "title": "Bound one tail",
+            "detail": "Each difference has magnitude at most one.",
+            "math": "e^{-8^2/(2\\cdot16)}=e^{-2}",
+            "fallback": "There is a second tail of the same size."
+          },
+          {
+            "title": "Count both candidates",
+            "detail": "Two signs and two candidates contribute four terms.",
+            "math": "\\Pr(B)\\le4e^{-2}",
+            "fallback": "Dependence between the two scores is harmless."
+          }
+        ],
+        "takeaway": "The list size enters as a multiplicative factor in the probability estimate.",
+        "boundary": "An empty list cannot produce a violating candidate. It also cannot supply a minimizer."
+      },
+      "proof_bridge": {
+        "title": "How the denominator eight appears",
+        "summary": "For a fixed candidate use the existing deviation martingale with a constant decision on a one-point space.",
+        "steps": [
+          {
+            "title": "Fix one section",
+            "detail": "Each observation has the specified law and is independent of preceding data.",
+            "math": "M_T=T(L(x)-a(x))",
+            "fallback": "The initial deviation is zero."
+          },
+          {
+            "title": "Use both tails",
+            "detail": "At threshold T times half the tolerance, each exponent simplifies.",
+            "math": "\\frac{(T\\epsilon/2)^2}{2T}=\\frac{T\\epsilon^2}{8}",
+            "fallback": "The threshold is nonnegative."
+          },
+          {
+            "title": "Sum the bounds",
+            "detail": "Each violation is measurable at its fixed decision.",
+            "math": "\\Pr(B)\\le 2|S|e^{-\\epsilon^2T/8}",
+            "fallback": "A finite union gives the displayed estimate."
+          }
+        ],
+        "boundary": "There is no need to treat the selected candidate as independent of its validation data."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Two martingale tails in Theorem 3.9",
+          "pages": "printed p. 27 / PDF p. 39",
+          "pdf_page": 39,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=39"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The fixed candidate set",
+          "pages": "printed p. 31 / PDF p. 43",
+          "pdf_page": 43,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=43"
+        }
+      ]
+    },
+    {
+      "slug": "online-validation-choice",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 3.2, Theorem 3.17",
+        "pages": "printed p. 31 / PDF p. 43",
+        "pdf_page": 43,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=43"
+      },
+      "notation": [
+        {
+          "term": "n",
+          "meaning": "Number of candidates."
+        },
+        {
+          "term": "δ",
+          "meaning": "Allowed failure probability."
+        },
+        {
+          "term": "y",
+          "meaning": "Any empirical minimizer."
+        },
+        {
+          "term": "L_*",
+          "meaning": "Smallest true risk in the list."
+        }
+      ],
+      "algorithm": {
+        "title": "Select on the validation sample",
+        "kind": "Validation selection",
+        "steps": [
+          {
+            "title": "Evaluate the list",
+            "detail": "Compute the validation average of every candidate.",
+            "math": "a(x)=T^{-1}\\sum_{i=1}^T f(x,Z_i)",
+            "fallback": "Use the same sample for all averages."
+          },
+          {
+            "title": "Choose a winner",
+            "detail": "Select any candidate attaining the lowest average.",
+            "math": "y\\in\\arg\\min_{x\\in S}a(x)",
+            "fallback": "A finite nonempty list has at least one winner."
+          },
+          {
+            "title": "Read the guarantee",
+            "detail": "Compare its population risk to the smallest population risk on this list.",
+            "math": "L(y)\\le L_*+\\epsilon",
+            "fallback": "This holds on an event of probability at least one minus delta."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineRisk.validation_radius",
+        "BanditRL.OnlineRisk.theorem_3_17"
+      ],
+      "source_theorems": [
+        {
+          "label": "Choose the tolerance",
+          "pages": "printed 32 / PDF 44",
+          "pdf_page": 44,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=44",
+          "math": "2ne^{-\\epsilon^2T/8}=\\delta",
+          "fallback": "The displayed nonnegative tolerance makes the exponential union bound equal to the target probability.",
+          "plain": "The displayed nonnegative tolerance makes the exponential union bound equal to the target probability.",
+          "relationship": "Use positivity of the logarithm to square the root, then cancel the exponential and logarithm.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a finite nonempty list fixed before T independent validation observations, with T positive. All losses lie in the unit interval and are measurable at each fixed decision. The confidence parameter lies strictly between zero and one.",
+            "assumptions": "Positive natural sample size and candidate count.",
+            "parameters": "Failure probability strictly between zero and one.",
+            "guarantee": "The displayed nonnegative tolerance makes the exponential union bound equal to the target probability.",
+            "evaluation": "Check the radius at two candidates and failure probability one quarter. Apply the result to a binary product sample with one hundred observations and check a loss outside the allowed range."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Both the list and the sample must be nonempty."
+          }
+        },
+        {
+          "label": "Theorem 3.17",
+          "pages": "printed 32 / PDF 44",
+          "pdf_page": 44,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=44",
+          "math": "\\begin{gathered}L(y)\\le L_*+2\\sqrt{\\frac{2\\ln(2n/\\delta)}{T}}\\\\ \\Pr(E)\\ge1-\\delta\\end{gathered}",
+          "fallback": "On a measurable event E of probability at least one minus delta every empirical minimizer satisfies the validation guarantee.",
+          "plain": "On a measurable event E of probability at least one minus delta every empirical minimizer satisfies the validation guarantee.",
+          "relationship": "Calibrate the uniform estimate and apply the deterministic comparison on the complement of its bad event.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Use a finite nonempty list fixed before T independent validation observations, with T positive. All losses lie in the unit interval and are measurable at each fixed decision. The confidence parameter lies strictly between zero and one.",
+            "assumptions": "A fixed finite nonempty list, independent validation observations of one law and measurable unit-interval loss sections.",
+            "parameters": "Positive sample size and failure probability strictly between zero and one.",
+            "guarantee": "On a measurable event E of probability at least one minus delta every empirical minimizer satisfies the validation guarantee.",
+            "evaluation": "Check the radius at two candidates and failure probability one quarter. Apply the result to a binary product sample with one hundred observations and check a loss outside the allowed range."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The type of candidates can in particular be the Euclidean subset of the theorem."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two candidates and one error budget",
+        "intro": "Allow failure probability one quarter and use thirty-two observations.",
+        "steps": [
+          {
+            "title": "Count both tails",
+            "detail": "Two candidates produce four terms in the union estimate.",
+            "math": "2n/\\delta=16",
+            "fallback": "This is the argument of the logarithm."
+          },
+          {
+            "title": "Compute the tolerance",
+            "detail": "The sample size appears under the square root.",
+            "math": "\\epsilon=2\\sqrt{2\\ln(16)/32}",
+            "fallback": "Each individual gap is controlled at half this tolerance."
+          },
+          {
+            "title": "Check the budget",
+            "detail": "Insert the tolerance back into the failure estimate.",
+            "math": "4e^{-32\\epsilon^2/8}=1/4",
+            "fallback": "The full failure budget is used."
+          }
+        ],
+        "takeaway": "The number of candidates enters the radius only through a logarithm.",
+        "boundary": "When the radius exceeds one the bound is true but may add nothing beyond the loss range."
+      },
+      "proof_bridge": {
+        "title": "An event before a choice",
+        "summary": "Take the complement of the event that some candidate’s empirical gap is strictly greater than half the tolerance.",
+        "steps": [
+          {
+            "title": "Calibrate the tolerance",
+            "detail": "Set the exponential upper bound on failure equal to the desired probability.",
+            "math": "\\epsilon=2\\sqrt{\\frac{2\\ln(2n/\\delta)}{T}}",
+            "fallback": "The logarithm is positive for the given parameters."
+          },
+          {
+            "title": "Use a common event",
+            "detail": "All candidates are accurate on its complement.",
+            "math": "\\Pr(E)\\ge1-\\delta",
+            "fallback": "The empirical minimizer may depend on the entire sample."
+          },
+          {
+            "title": "Apply the comparison",
+            "detail": "Pay half the tolerance on either side of empirical minimization.",
+            "math": "L(y)-L_*\\le2(\\epsilon/2)",
+            "fallback": "This is valid for every tie on the same event."
+          }
+        ],
+        "boundary": "The proof constructs a measurable event of simultaneous validity. A particular measurable algorithm for breaking ties is a separate construction."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Population risk",
+          "pages": "printed p. 29 / PDF p. 41",
+          "pdf_page": 41,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=41"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The validation comparison and proof",
+          "pages": "printed p. 32 / PDF p. 44",
+          "pdf_page": 44,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=44"
+        }
+      ]
     }
   ]
 }
