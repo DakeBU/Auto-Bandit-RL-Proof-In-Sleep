@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Chapter 9, differentiating the objective of Theorem 9.4 on pages 112–113, printed p. 112 / PDF p. 124",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use finite states and actions with measurable singletons, stationary policies and fixed transition probabilities. Fix an initial state probability, rewards in the unit interval and a nonnegative discount below one. Each action probability has a Fréchet derivative at a chosen point in a real normed parameter space.",
+    "The parameter space is real and normed. Entry derivatives are ambient Fréchet derivatives. Positive entries are unnecessary."
+  ],
+  "representation": [
+    "The derivative is a continuous linear functional. The proof uses a finite sum and avoids interchanging differentiation and an infinite trajectory series.",
+    "Differentiate the same fixed-start objective pointwise equal to the moving path expectation."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.policy_derivative": {
+      "header": "theorem policy_derivative {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    {Θ : Type*} [NormedAddCommGroup Θ] [NormedSpace ℝ Θ]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (μ : Measure S) [IsProbabilityMeasure μ]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (π : Θ → Kernel S A) [∀ u, IsMarkovKernel (π u)] (θ : Θ)\n    (D : S × A → Θ →L[ℝ] ℝ)\n    (hd : ∀ x, HasFDerivAt (fun u => (π u x.1).real {x.2}) (D x) θ) :\n    HasFDerivAt (fun u => primalCost μ (stateValue P (π u) r γ))\n      ((1-γ)⁻¹ • ∑ x : S × A,\n        (visits (planMass P γ μ (π θ)) x.1 * actionValue P (π θ) r γ x) • D x) θ",
+      "sha256": "8c92954241ccba382542834ab3759ab4fe5bbefa8fbc2fb61a1426a4b0dfc812"
+    },
+    "BanditRLProof.PolicyGradient.trajectory_derivative": {
+      "header": "theorem trajectory_derivative {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    {Θ : Type*} [NormedAddCommGroup Θ] [NormedSpace ℝ Θ]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (μ : Measure S) [IsProbabilityMeasure μ]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (π : Θ → Kernel S A) [∀ u, IsMarkovKernel (π u)] (θ : Θ)\n    (D : S × A → Θ →L[ℝ] ℝ)\n    (hd : ∀ x, HasFDerivAt (fun u => (π u x.1).real {x.2}) (D x) θ) :\n    HasFDerivAt (fun u => expected (transition P (π u)) (choose (π u) ∘ₘ μ) r γ)\n      ((1-γ)⁻¹ • ∑ x : S × A,\n        (visits (planMass P γ μ (π θ)) x.1 * actionValue P (π θ) r γ x) • D x) θ",
+      "sha256": "7510757a26a1e6e88adf287716132f6e17be2e2f2d1bacf6761ccaa3653254c7"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/PolicyDerivative.lean": "203e6e1468f8a0fe1c32ab0adf334c7d447a1742b6ce7422f208af39f8937fbc"
+  },
+  "blind_packet_sha256": "ffb5411c2648de227cce2898a6357d438731c683aeae11aca905b19bb251599c",
+  "packet_digests": [
+    "ffb5411c2648de227cce2898a6357d438731c683aeae11aca905b19bb251599c"
+  ],
+  "reviewed_statement": "theorem policy_derivative {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    {Θ : Type*} [NormedAddCommGroup Θ] [NormedSpace ℝ Θ]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (μ : Measure S) [IsProbabilityMeasure μ]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (π : Θ → Kernel S A) [∀ u, IsMarkovKernel (π u)] (θ : Θ)\n    (D : S × A → Θ →L[ℝ] ℝ)\n    (hd : ∀ x, HasFDerivAt (fun u => (π u x.1).real {x.2}) (D x) θ) :\n    HasFDerivAt (fun u => primalCost μ (stateValue P (π u) r γ))\n      ((1-γ)⁻¹ • ∑ x : S × A,\n        (visits (planMass P γ μ (π θ)) x.1 * actionValue P (π θ) r γ x) • D x) θ\n\ntheorem trajectory_derivative {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    {Θ : Type*} [NormedAddCommGroup Θ] [NormedSpace ℝ Θ]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (μ : Measure S) [IsProbabilityMeasure μ]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (π : Θ → Kernel S A) [∀ u, IsMarkovKernel (π u)] (θ : Θ)\n    (D : S × A → Θ →L[ℝ] ℝ)\n    (hd : ∀ x, HasFDerivAt (fun u => (π u x.1).real {x.2}) (D x) θ) :\n    HasFDerivAt (fun u => expected (transition P (π u)) (choose (π u) ∘ₘ μ) r γ)\n      ((1-γ)⁻¹ • ∑ x : S × A,\n        (visits (planMass P γ μ (π θ)) x.1 * actionValue P (π θ) r γ x) • D x) θ",
+  "correspondence": "This derived identity includes zero probabilities. It makes no convergence claim about an undiscounted infinite sum of scores."
+}

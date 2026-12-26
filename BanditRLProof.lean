@@ -1267,3 +1267,7 @@ import BanditRLProof.OnlineAgnosticPAC
 import BanditRLProof.OnlineEmpiricalWinner
 import BanditRLProof.OnlineSampleBudget
 import BanditRLProof.OnlineFinitePAC
+import BanditRLProof.RL.PolicyIncrement
+import BanditRLProof.RL.OccupationContinuity
+import BanditRLProof.RL.VanishingIncrement
+import BanditRLProof.RL.PolicyDerivative

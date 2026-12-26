@@ -654,3 +654,7 @@ import Tests.OnlineAgnosticPAC
 import Tests.OnlineEmpiricalWinner
 import Tests.OnlineSampleBudget
 import Tests.OnlineFinitePAC
+import Tests.PolicyIncrement
+import Tests.OccupationContinuity
+import Tests.VanishingIncrement
+import Tests.PolicyDerivative

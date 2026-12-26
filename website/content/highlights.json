@@ -39097,6 +39097,193 @@
         "BanditRL.OnlineRisk.risk_well_defined",
         "BanditRL.OnlineRisk.winner_accuracy"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.visit_interval",
+      "title": "State weights lie in the unit interval",
+      "chapter": "rl-policy-increment",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Each normalized state weight lies between zero and one.",
+      "math": "0\\le d^\\pi_s\\le 1",
+      "intuition": "Sum the nonnegative pair masses by state and use total mass one.",
+      "why": "When a policy changes, its state visitation changes too. Keep the old action values and evaluate the gain at states visited by the new policy.",
+      "position": "State weights lie in the unit interval",
+      "proof_idea": "Sum the nonnegative pair masses by state and use total mass one.",
+      "lean_notes": "The upper bound holds for every stationary policy.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.average_flow"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.row_difference",
+      "title": "Advantage as a row change",
+      "chapter": "rl-policy-increment",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The new average advantage is the signed change in probabilities applied to the fixed action values.",
+      "math": "\\sum_a\\sigma_{sa}A^\\pi_{sa}=\\sum_a\\Delta_{sa}Q^\\pi_{sa}",
+      "intuition": "Use the row sum of the new policy and the reference Bellman equation.",
+      "why": "When a policy changes, its state visitation changes too. Keep the old action values and evaluate the gain at states visited by the new policy.",
+      "position": "Advantage as a row change",
+      "proof_idea": "Use the row sum of the new policy and the reference Bellman equation.",
+      "lean_notes": "Both rows have mass one, even at a state that is never reached.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.stationary_consistency",
+        "BanditRLProof.DiscountedRL.table_integrable"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.policy_increment",
+      "title": "Exact performance increment",
+      "chapter": "rl-policy-increment",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Weigh each row gain by the new state probability and remove the normalization.",
+      "math": "\\Delta J=\\frac{\\sum_s d^\\sigma_s G_s}{1-\\gamma}",
+      "intuition": "Factor the new pair mass in the performance difference and insert the row change.",
+      "why": "When a policy changes, its state visitation changes too. Keep the old action values and evaluate the gain at states visited by the new policy.",
+      "position": "Exact performance increment",
+      "proof_idea": "Factor the new pair mass in the performance difference and insert the row change.",
+      "lean_notes": "The action values still come from the reference policy.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.stationary_difference",
+        "BanditRLProof.PolicyGradient.discounted_factor",
+        "BanditRLProof.PolicyGradient.row_difference"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.objective_continuous",
+      "title": "Continuity of expected performance",
+      "chapter": "rl-occupation-continuity",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The initial average of policy values is continuous at the reference point.",
+      "math": "J_r(u)\\to J_r(\\theta)",
+      "intuition": "Apply the increment formula with a bounded new state weight and a vanishing row change.",
+      "why": "First prove that the return is continuous using only a bound on the changing state weights. A counting reward then gives continuity of the visitation table itself.",
+      "position": "Continuity of expected performance",
+      "proof_idea": "Apply the increment formula with a bounded new state weight and a vanishing row change.",
+      "lean_notes": "This step uses no continuity assumption on the weights themselves.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.visit_interval",
+        "BanditRLProof.PolicyGradient.policy_increment"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.masses_continuous",
+      "title": "Continuity of the pair table",
+      "chapter": "rl-occupation-continuity",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Each normalized pair mass varies continuously.",
+      "math": "D_u(x)\\to D_\\theta(x)",
+      "intuition": "Choose the singleton indicator as the reward and multiply the objective by one minus the discount.",
+      "why": "First prove that the return is continuous using only a bound on the changing state weights. A counting reward then gives continuity of the visitation table itself.",
+      "position": "Continuity of the pair table",
+      "proof_idea": "Choose the singleton indicator as the reward and multiply the objective by one minus the discount.",
+      "lean_notes": "The indicator is admissible in the same performance formula.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.objective_continuous",
+        "BanditRLProof.DiscountedRL.eventPay_bounds"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.visits_continuous",
+      "title": "Continuity of state visits",
+      "chapter": "rl-occupation-continuity",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Each normalized state weight varies continuously.",
+      "math": "d_u(s)\\to d_\\theta(s)",
+      "intuition": "Take the finite sum of the continuous pair masses.",
+      "why": "First prove that the return is continuous using only a bound on the changing state weights. A counting reward then gives continuity of the visitation table itself.",
+      "position": "Continuity of state visits",
+      "proof_idea": "Take the finite sum of the continuous pair masses.",
+      "lean_notes": "A state may have zero weight at the reference parameter.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.masses_continuous"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.vanishing_product",
+      "title": "Product estimate at a zero",
+      "chapter": "rl-vanishing-increment",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A continuous multiplier times a differentiable increment that vanishes has this derivative.",
+      "math": "D(fg)_\\theta=f(\\theta)L",
+      "intuition": "Bound the product of the multiplier change and the increment by a term of smaller order than the displacement.",
+      "why": "The action probability change vanishes at the reference parameter. Its product with the change in state mass has zero first derivative, even when only continuity of the mass is available.",
+      "position": "Product estimate at a zero",
+      "proof_idea": "Bound the product of the multiplier change and the increment by a term of smaller order than the displacement.",
+      "lean_notes": "The multiplier may fail to have a derivative.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.weighted_increment",
+      "title": "A weighted policy increment",
+      "chapter": "rl-vanishing-increment",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The derivative of one weighted increment uses the reference state mass and action value.",
+      "math": "D(fg)_\\theta=d_\\theta(s)Q^\\theta_{sa}D\\pi_{sa}",
+      "intuition": "Use entry derivatives to get continuity of the visits, then apply the product estimate with a fixed action value.",
+      "why": "The action probability change vanishes at the reference parameter. Its product with the change in state mass has zero first derivative, even when only continuity of the mass is available.",
+      "position": "A weighted policy increment",
+      "proof_idea": "Use entry derivatives to get continuity of the visits, then apply the product estimate with a fixed action value.",
+      "lean_notes": "The policy difference is zero at the reference parameter.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.visits_continuous",
+        "BanditRLProof.PolicyGradient.vanishing_product",
+        "BanditRLProof.DiscountedRL.stationary_consistency"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.policy_derivative",
+      "title": "Derivative of the initial value objective",
+      "chapter": "rl-policy-derivative",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The policy value averaged over the starting states has the stated derivative.",
+      "math": "DJ=\\frac{\\sum_x d(s)Q(x)D\\pi_x}{1-\\gamma}",
+      "intuition": "Differentiate the finite increment formula with the reference objective added back.",
+      "why": "Differentiate the exact performance increment one entry at a time. The same derivative applies to the trajectory expectation because its first action is sampled from the moving policy.",
+      "position": "Derivative of the initial value objective",
+      "proof_idea": "Differentiate the finite increment formula with the reference objective added back.",
+      "lean_notes": "The normalized state weight contributes a reciprocal discount factor.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.weighted_increment",
+        "BanditRLProof.PolicyGradient.policy_increment"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.trajectory_derivative",
+      "title": "Derivative under the actual path law",
+      "chapter": "rl-policy-derivative",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The expected discounted trajectory return has exactly the same derivative.",
+      "math": "D\\,\\mathbb E_u[G_0]=DJ",
+      "intuition": "Rewrite the expectation as the initial value objective for every policy parameter.",
+      "why": "Differentiate the exact performance increment one entry at a time. The same derivative applies to the trajectory expectation because its first action is sampled from the moving policy.",
+      "position": "Derivative under the actual path law",
+      "proof_idea": "Rewrite the expectation as the initial value objective for every policy parameter.",
+      "lean_notes": "The first action follows the current policy even at zero discount.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.initial_objective",
+        "BanditRLProof.PolicyGradient.policy_derivative"
+      ]
     }
   ]
 }

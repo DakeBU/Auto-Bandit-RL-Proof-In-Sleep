@@ -98740,6 +98740,754 @@
           "url": "https://arxiv.org/pdf/1912.13213v10#page=44"
         }
       ]
+    },
+    {
+      "slug": "rl-policy-increment",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Chapter 9, Theorem 9.4 and the performance comparison from Chapter 1",
+        "pages": "printed p. 112 / PDF p. 124",
+        "pdf_page": 124,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124"
+      },
+      "notation": [
+        {
+          "term": "π",
+          "meaning": "Reference policy."
+        },
+        {
+          "term": "σ",
+          "meaning": "New policy."
+        },
+        {
+          "term": "dσ",
+          "meaning": "Normalized state visitation under the new policy."
+        },
+        {
+          "term": "Qπ",
+          "meaning": "Value of acting once and continuing under the reference policy."
+        }
+      ],
+      "algorithm": {
+        "title": "Change one row at a time in the expression",
+        "kind": "The exact policy increment",
+        "steps": [
+          {
+            "title": "Keep the reference values",
+            "detail": "Average the action values under the reference row.",
+            "math": "V^\\pi_s=\\sum_a\\pi_{sa}Q^\\pi_{sa}",
+            "fallback": "The average is the reference state value."
+          },
+          {
+            "title": "Try the new row",
+            "detail": "Subtract the same state value from the value of each possible action.",
+            "math": "A^\\pi_{sa}=Q^\\pi_{sa}-V^\\pi_s",
+            "fallback": "The new row also sums to one."
+          },
+          {
+            "title": "Take the difference",
+            "detail": "Subtract the reference average from the new average.",
+            "math": "\\Delta_{sa}=\\sigma_{sa}-\\pi_{sa}",
+            "fallback": "Positive entries move mass toward that action."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.visit_interval",
+        "BanditRLProof.PolicyGradient.row_difference",
+        "BanditRLProof.PolicyGradient.policy_increment"
+      ],
+      "source_theorems": [
+        {
+          "label": "State weights lie in the unit interval",
+          "pages": "printed 112 / PDF 124",
+          "pdf_page": 124,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124",
+          "math": "0\\le d^\\pi_s\\le 1",
+          "fallback": "Each normalized state weight lies between zero and one.",
+          "plain": "Each normalized state weight lies between zero and one.",
+          "relationship": "Sum the nonnegative pair masses by state and use total mass one.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use finite states and actions with measurable singletons, stationary policies and fixed transition probabilities. Fix an initial state probability, rewards in the unit interval and a nonnegative discount below one.",
+            "assumptions": "The finite stationary model.",
+            "parameters": "Any starting distribution and state.",
+            "guarantee": "Each normalized state weight lies between zero and one.",
+            "evaluation": "Track the previous action in the next state. Changing from always false to always true changes the normalized mass of true from zero to one half at discount one half."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The upper bound holds for every stationary policy."
+          }
+        },
+        {
+          "label": "Advantage as a row change",
+          "pages": "printed 112 / PDF 124",
+          "pdf_page": 124,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124",
+          "math": "\\sum_a\\sigma_{sa}A^\\pi_{sa}=\\sum_a\\Delta_{sa}Q^\\pi_{sa}",
+          "fallback": "The new average advantage is the signed change in probabilities applied to the fixed action values.",
+          "plain": "The new average advantage is the signed change in probabilities applied to the fixed action values.",
+          "relationship": "Use the row sum of the new policy and the reference Bellman equation.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use finite states and actions with measurable singletons, stationary policies and fixed transition probabilities. Fix an initial state probability, rewards in the unit interval and a nonnegative discount below one.",
+            "assumptions": "Two stationary policies and a common reward.",
+            "parameters": "Any state.",
+            "guarantee": "The new average advantage is the signed change in probabilities applied to the fixed action values.",
+            "evaluation": "Track the previous action in the next state. Changing from always false to always true changes the normalized mass of true from zero to one half at discount one half."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Both rows have mass one, even at a state that is never reached."
+          }
+        },
+        {
+          "label": "Exact performance increment",
+          "pages": "printed 112 / PDF 124",
+          "pdf_page": 124,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124",
+          "math": "\\Delta J=\\frac{\\sum_s d^\\sigma_s G_s}{1-\\gamma}",
+          "fallback": "Weigh each row gain by the new state probability and remove the normalization.",
+          "plain": "Weigh each row gain by the new state probability and remove the normalization.",
+          "relationship": "Factor the new pair mass in the performance difference and insert the row change.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use finite states and actions with measurable singletons, stationary policies and fixed transition probabilities. Fix an initial state probability, rewards in the unit interval and a nonnegative discount below one.",
+            "assumptions": "Two policies in the same finite system.",
+            "parameters": "New minus reference, for any starting distribution.",
+            "guarantee": "Weigh each row gain by the new state probability and remove the normalization.",
+            "evaluation": "Track the previous action in the next state. Changing from always false to always true changes the normalized mass of true from zero to one half at discount one half."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The action values still come from the reference policy."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A state that remembers the last action",
+        "intro": "Start at false. Let the next state equal the chosen action. Reward true states and discount by one half.",
+        "steps": [
+          {
+            "title": "Always choose false",
+            "detail": "The true state is never reached.",
+            "math": "d^\\pi(1)=0",
+            "fallback": "The initial reward and all later rewards vanish."
+          },
+          {
+            "title": "Always choose true",
+            "detail": "Only the initial state is false.",
+            "math": "d^\\sigma(1)=\\tfrac12",
+            "fallback": "The initial time receives half of the normalized weight."
+          },
+          {
+            "title": "Sum the new rewards",
+            "detail": "Every time after the first gives one.",
+            "math": "J(\\sigma)=\\sum_{t\\ge1}2^{-t}=1",
+            "fallback": "The new state mass includes a previously unvisited state."
+          }
+        ],
+        "takeaway": "The exact identity uses visits generated after the policy change.",
+        "boundary": "Keeping the same policy makes the signed increment zero in every row."
+      },
+      "proof_bridge": {
+        "title": "Remove the reference baseline",
+        "summary": "Use the performance difference formula under the new policy. Write the average advantage as a row gain.",
+        "steps": [
+          {
+            "title": "Control the weight",
+            "detail": "The joint planning table is a probability.",
+            "math": "0\\le d^\\sigma_s\\le 1",
+            "fallback": "Each row is a sum of nonnegative entries."
+          },
+          {
+            "title": "Expand the gain",
+            "detail": "Use the reference average to remove the baseline.",
+            "math": "G_s=\\sum_a\\Delta_{sa} Q^\\pi_{sa}",
+            "fallback": "This equals the new average of the reference advantage."
+          },
+          {
+            "title": "Combine the states",
+            "detail": "Undo the visitation normalization.",
+            "math": "(1-\\gamma)\\Delta J=\\sum_s d^\\sigma_s G_s",
+            "fallback": "The new return minus the reference return has this sign."
+          }
+        ],
+        "boundary": "Dynamics and the starting state law are shared by the two policies."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The policy gradient proof",
+          "pages": "printed p. 113 / PDF p. 125",
+          "pdf_page": 125,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=125"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Sampling returns",
+          "pages": "printed p. 114 / PDF p. 126",
+          "pdf_page": 126,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126"
+        }
+      ]
+    },
+    {
+      "slug": "rl-occupation-continuity",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Chapter 9, varying the policy in the objective on page 112",
+        "pages": "printed p. 112 / PDF p. 124",
+        "pdf_page": 124,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124"
+      },
+      "notation": [
+        {
+          "term": "θ",
+          "meaning": "Reference parameter."
+        },
+        {
+          "term": "u",
+          "meaning": "Nearby parameter."
+        },
+        {
+          "term": "Dᵤ",
+          "meaning": "Normalized state and action mass."
+        },
+        {
+          "term": "dᵤ",
+          "meaning": "State marginal."
+        }
+      ],
+      "algorithm": {
+        "title": "Prove continuity in order",
+        "kind": "Continuity of visitation",
+        "steps": [
+          {
+            "title": "Fix the old value",
+            "detail": "Evaluate the reference action value only once.",
+            "math": "q_x=Q^{\\pi_\\theta}(x)",
+            "fallback": "Each number stays fixed as the policy moves."
+          },
+          {
+            "title": "Shrink the change",
+            "detail": "Compare the two probabilities of each action.",
+            "math": "\\pi_u(a\\mid s)-\\pi_\\theta(a\\mid s)\\to 0",
+            "fallback": "Multiply by the fixed value."
+          },
+          {
+            "title": "Use a uniform bound",
+            "detail": "The moving state weight lies between zero and one.",
+            "math": "|d_u(s)z|\\le |z|",
+            "fallback": "The weighted change must also vanish."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.objective_continuous",
+        "BanditRLProof.PolicyGradient.masses_continuous",
+        "BanditRLProof.PolicyGradient.visits_continuous"
+      ],
+      "source_theorems": [
+        {
+          "label": "Continuity of expected performance",
+          "pages": "printed 112 / PDF 124",
+          "pdf_page": 124,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124",
+          "math": "J_r(u)\\to J_r(\\theta)",
+          "fallback": "The initial average of policy values is continuous at the reference point.",
+          "plain": "The initial average of policy values is continuous at the reference point.",
+          "relationship": "Apply the increment formula with a bounded new state weight and a vanishing row change.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use finite states and actions with measurable singletons, stationary policies and fixed transition probabilities. Fix an initial state probability, rewards in the unit interval and a nonnegative discount below one. The parameter belongs to a topological space and each action probability is continuous at the reference point.",
+            "assumptions": "The finite model and entrywise continuity at the point.",
+            "parameters": "Any fixed reward in the unit interval.",
+            "guarantee": "The initial average of policy values is continuous at the reference point.",
+            "evaluation": "Check probability entries, the delayed reward, state visits at discount one half and pair visits at zero discount in a binary model."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This step uses no continuity assumption on the weights themselves."
+          }
+        },
+        {
+          "label": "Continuity of the pair table",
+          "pages": "printed 112 / PDF 124",
+          "pdf_page": 124,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124",
+          "math": "D_u(x)\\to D_\\theta(x)",
+          "fallback": "Each normalized pair mass varies continuously.",
+          "plain": "Each normalized pair mass varies continuously.",
+          "relationship": "Choose the singleton indicator as the reward and multiply the objective by one minus the discount.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use finite states and actions with measurable singletons, stationary policies and fixed transition probabilities. Fix an initial state probability, rewards in the unit interval and a nonnegative discount below one. The parameter belongs to a topological space and each action probability is continuous at the reference point.",
+            "assumptions": "The finite model and entrywise continuity at the point.",
+            "parameters": "Any state and action pair.",
+            "guarantee": "Each normalized pair mass varies continuously.",
+            "evaluation": "Check probability entries, the delayed reward, state visits at discount one half and pair visits at zero discount in a binary model."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The indicator is admissible in the same performance formula."
+          }
+        },
+        {
+          "label": "Continuity of state visits",
+          "pages": "printed 112 / PDF 124",
+          "pdf_page": 124,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124",
+          "math": "d_u(s)\\to d_\\theta(s)",
+          "fallback": "Each normalized state weight varies continuously.",
+          "plain": "Each normalized state weight varies continuously.",
+          "relationship": "Take the finite sum of the continuous pair masses.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use finite states and actions with measurable singletons, stationary policies and fixed transition probabilities. Fix an initial state probability, rewards in the unit interval and a nonnegative discount below one. The parameter belongs to a topological space and each action probability is continuous at the reference point.",
+            "assumptions": "The finite model and entrywise continuity at the point.",
+            "parameters": "Any state.",
+            "guarantee": "Each normalized state weight varies continuously.",
+            "evaluation": "Check probability entries, the delayed reward, state visits at discount one half and pair visits at zero discount in a binary model."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "A state may have zero weight at the reference parameter."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A smooth binary choice",
+        "intro": "Let the next state remember the action. Both states use the same probability of choosing true.",
+        "steps": [
+          {
+            "title": "Choose the row",
+            "detail": "At zero the row is fair.",
+            "math": "p(u)=\\frac12(1+\\frac{u}{1+u^2})",
+            "fallback": "The denominator stays positive."
+          },
+          {
+            "title": "Observe the first pair",
+            "detail": "At zero discount, begin with a fair state.",
+            "math": "D_u(1,1)=\\tfrac12 p(u)",
+            "fallback": "This particular pair has mass one quarter at zero."
+          },
+          {
+            "title": "Observe later states",
+            "detail": "At discount one half, the later times have total normalized weight one half.",
+            "math": "d_u(1)=\\tfrac14+\\tfrac12 p(u)",
+            "fallback": "The first state contributes one quarter. Later states record the preceding action."
+          }
+        ],
+        "takeaway": "The example exposes both contributions to a state marginal. The general proof uses no special transition rule.",
+        "boundary": "At zero discount the initial state distribution is fixed, while the initial action distribution can still change."
+      },
+      "proof_bridge": {
+        "title": "Turn a visit into a reward",
+        "summary": "Each entry of the planning table has its own indicator reward.",
+        "steps": [
+          {
+            "title": "Control the objective",
+            "detail": "Sum the finitely many vanishing terms and divide by a fixed positive number.",
+            "math": "J_r(u)\\to J_r(\\theta)",
+            "fallback": "This argument works for every allowed reward."
+          },
+          {
+            "title": "Pick a pair",
+            "detail": "The indicator of this pair is an allowed reward.",
+            "math": "D_u(x)=(1-\\gamma)J_{\\mathbf1_x}(u)",
+            "fallback": "Its objective is continuous by the previous step."
+          },
+          {
+            "title": "Take the marginal",
+            "detail": "Sum over the finite action set.",
+            "math": "d_u(s)=\\sum_a D_u(s,a)",
+            "fallback": "The state mass inherits continuity."
+          }
+        ],
+        "boundary": "The proof needs continuity only at the chosen parameter. No norm on the parameter space is needed in this step."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The policy gradient proof",
+          "pages": "printed p. 113 / PDF p. 125",
+          "pdf_page": 125,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=125"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Sampling returns",
+          "pages": "printed p. 114 / PDF p. 126",
+          "pdf_page": 126,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126"
+        }
+      ]
+    },
+    {
+      "slug": "rl-vanishing-increment",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Chapter 9, local calculation for the derivative in Theorem 9.4",
+        "pages": "printed p. 112 / PDF p. 124",
+        "pdf_page": 124,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124"
+      },
+      "notation": [
+        {
+          "term": "f",
+          "meaning": "Continuous multiplier."
+        },
+        {
+          "term": "g",
+          "meaning": "Differentiable increment, zero at the reference point."
+        },
+        {
+          "term": "L",
+          "meaning": "Derivative of the increment."
+        },
+        {
+          "term": "h",
+          "meaning": "Parameter displacement."
+        }
+      ],
+      "algorithm": {
+        "title": "Isolate the linear part",
+        "kind": "A product with a vanishing factor",
+        "steps": [
+          {
+            "title": "Freeze the multiplier",
+            "detail": "Split the continuous factor into its value and its change.",
+            "math": "f(\\theta+h)=f(\\theta)+o(1)",
+            "fallback": "No rate of continuity is needed."
+          },
+          {
+            "title": "Expand the increment",
+            "detail": "The constant term vanishes.",
+            "math": "g(\\theta+h)=Lh+o(\\|h\\|)",
+            "fallback": "The whole increment is bounded by a constant times the displacement near zero."
+          },
+          {
+            "title": "Multiply the errors",
+            "detail": "The change of multiplier times the increment is negligible.",
+            "math": "o(1)O(\\|h\\|)=o(\\|h\\|)",
+            "fallback": "Only the fixed multiplier contributes a linear term."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.vanishing_product",
+        "BanditRLProof.PolicyGradient.weighted_increment"
+      ],
+      "source_theorems": [
+        {
+          "label": "Product estimate at a zero",
+          "pages": "printed 112 / PDF 124",
+          "pdf_page": 124,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124",
+          "math": "D(fg)_\\theta=f(\\theta)L",
+          "fallback": "A continuous multiplier times a differentiable increment that vanishes has this derivative.",
+          "plain": "A continuous multiplier times a differentiable increment that vanishes has this derivative.",
+          "relationship": "Bound the product of the multiplier change and the increment by a term of smaller order than the displacement.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For the product rule, take real functions on a real normed parameter space. For its policy application use finite states and actions with measurable singletons, a fixed transition kernel and initial state law, unit-interval rewards and a nonnegative discount below one.",
+            "assumptions": "A real normed domain, continuity of the first factor, differentiability and a zero of the second.",
+            "parameters": "Any point and supplied continuous linear derivative.",
+            "guarantee": "A continuous multiplier times a differentiable increment that vanishes has this derivative.",
+            "evaluation": "Differentiate the product of absolute value and the identity at zero. Check the two opposing probability slopes for a smooth binary row."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The multiplier may fail to have a derivative."
+          }
+        },
+        {
+          "label": "A weighted policy increment",
+          "pages": "printed 112 / PDF 124",
+          "pdf_page": 124,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124",
+          "math": "D(fg)_\\theta=d_\\theta(s)Q^\\theta_{sa}D\\pi_{sa}",
+          "fallback": "The derivative of one weighted increment uses the reference state mass and action value.",
+          "plain": "The derivative of one weighted increment uses the reference state mass and action value.",
+          "relationship": "Use entry derivatives to get continuity of the visits, then apply the product estimate with a fixed action value.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For the product rule, take real functions on a real normed parameter space. For its policy application use finite states and actions with measurable singletons, a fixed transition kernel and initial state law, unit-interval rewards and a nonnegative discount below one.",
+            "assumptions": "The finite model with differentiable probability entries.",
+            "parameters": "Any state and action at the reference parameter.",
+            "guarantee": "The derivative of one weighted increment uses the reference state mass and action value.",
+            "evaluation": "Differentiate the product of absolute value and the identity at zero. Check the two opposing probability slopes for a smooth binary row."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The policy difference is zero at the reference parameter."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A corner in the multiplier",
+        "intro": "At zero the absolute value has a corner. Multiply it by a differentiable factor that is zero there.",
+        "steps": [
+          {
+            "title": "Choose the factors",
+            "detail": "The multiplier is continuous and the second factor has slope one.",
+            "math": "f(t)=|t|,\\quad g(t)=t",
+            "fallback": "Their values at zero both vanish."
+          },
+          {
+            "title": "Divide by the change",
+            "detail": "Take any nonzero displacement.",
+            "math": "\\frac{|h|h}{h}=|h|",
+            "fallback": "The quotient is nonnegative from either side."
+          },
+          {
+            "title": "Take the limit",
+            "detail": "Both sides tend to zero.",
+            "math": "(fg)'(0)=0",
+            "fallback": "This equals the reference multiplier times the slope."
+          }
+        ],
+        "takeaway": "The corner in the multiplier does not prevent differentiability of this product.",
+        "boundary": "Replacing the second factor by the constant one leaves absolute value, which has no derivative at zero."
+      },
+      "proof_bridge": {
+        "title": "Apply the product estimate to the policy",
+        "summary": "Fix a state and action. Form the difference between the moving and reference probabilities.",
+        "steps": [
+          {
+            "title": "Find the zero",
+            "detail": "At the reference parameter the probabilities coincide.",
+            "math": "g(u)=\\pi_u(a\\mid s)-\\pi_\\theta(a\\mid s)",
+            "fallback": "Its derivative is the derivative of the moving probability."
+          },
+          {
+            "title": "Form the multiplier",
+            "detail": "Combine the moving state weight with a fixed reference value.",
+            "math": "f(u)=d_u(s)Q^\\theta(s,a)",
+            "fallback": "Continuity of the state weight suffices."
+          },
+          {
+            "title": "Read off the derivative",
+            "detail": "Evaluate the weight and the value at the reference point.",
+            "math": "D(fg)_\\theta=f(\\theta)Dg_\\theta",
+            "fallback": "This is one continuous linear functional on parameter changes."
+          }
+        ],
+        "boundary": "The argument concerns a single summand. The reciprocal discount factor enters after summation."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The policy gradient proof",
+          "pages": "printed p. 113 / PDF p. 125",
+          "pdf_page": 125,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=125"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Sampling returns",
+          "pages": "printed p. 114 / PDF p. 126",
+          "pdf_page": 126,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126"
+        }
+      ]
+    },
+    {
+      "slug": "rl-policy-derivative",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Chapter 9, differentiating the objective of Theorem 9.4 on pages 112–113",
+        "pages": "printed p. 112 / PDF p. 124",
+        "pdf_page": 124,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124"
+      },
+      "notation": [
+        {
+          "term": "Dπₓ",
+          "meaning": "Derivative of the probability of action a at state s, for x equal to the pair (s,a)."
+        },
+        {
+          "term": "d",
+          "meaning": "Normalized state visitation at the reference parameter."
+        },
+        {
+          "term": "Q",
+          "meaning": "Reference action value."
+        },
+        {
+          "term": "DJ",
+          "meaning": "Linear functional on parameter displacements."
+        }
+      ],
+      "algorithm": {
+        "title": "Differentiate the finite difference",
+        "kind": "The derivative of the policy objective",
+        "steps": [
+          {
+            "title": "Hold the reference fixed",
+            "detail": "At a nearby policy use its own state weights in the return change.",
+            "math": "\\Delta\\pi_x=\\pi_u(a\\mid s)-\\pi_\\theta(a\\mid s)",
+            "fallback": "Each probability increment is zero at the reference point."
+          },
+          {
+            "title": "Keep the linear terms",
+            "detail": "Use the continuity of the state weights.",
+            "math": "L_x=d(s)Q(x)D\\pi_x",
+            "fallback": "The other product terms vanish to first order."
+          },
+          {
+            "title": "Sum and rescale",
+            "detail": "Add the finitely many continuous linear maps.",
+            "math": "DJ=\\frac{1}{1-\\gamma}\\sum_x L_x",
+            "fallback": "Dividing by one minus the discount restores the return scale."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.policy_derivative",
+        "BanditRLProof.PolicyGradient.trajectory_derivative"
+      ],
+      "source_theorems": [
+        {
+          "label": "Derivative of the initial value objective",
+          "pages": "printed 112 / PDF 124",
+          "pdf_page": 124,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124",
+          "math": "DJ=\\frac{\\sum_x d(s)Q(x)D\\pi_x}{1-\\gamma}",
+          "fallback": "The policy value averaged over the starting states has the stated derivative.",
+          "plain": "The policy value averaged over the starting states has the stated derivative.",
+          "relationship": "Differentiate the finite increment formula with the reference objective added back.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use finite states and actions with measurable singletons, stationary policies and fixed transition probabilities. Fix an initial state probability, rewards in the unit interval and a nonnegative discount below one. Each action probability has a Fréchet derivative at a chosen point in a real normed parameter space.",
+            "assumptions": "Finite stationary policies with all probability entries differentiable at the chosen point.",
+            "parameters": "Fixed starting state law, rewards, transitions and discount.",
+            "guarantee": "The policy value averaged over the starting states has the stated derivative.",
+            "evaluation": "Check an immediate reward and a delayed reward at zero discount. Compute the sensitivity for a resetting process at every allowed discount."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The normalized state weight contributes a reciprocal discount factor."
+          }
+        },
+        {
+          "label": "Derivative under the actual path law",
+          "pages": "printed 112 / PDF 124",
+          "pdf_page": 124,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124",
+          "math": "D\\,\\mathbb E_u[G_0]=DJ",
+          "fallback": "The expected discounted trajectory return has exactly the same derivative.",
+          "plain": "The expected discounted trajectory return has exactly the same derivative.",
+          "relationship": "Rewrite the expectation as the initial value objective for every policy parameter.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use finite states and actions with measurable singletons, stationary policies and fixed transition probabilities. Fix an initial state probability, rewards in the unit interval and a nonnegative discount below one. Each action probability has a Fréchet derivative at a chosen point in a real normed parameter space.",
+            "assumptions": "The same finite stationary model with entry derivatives.",
+            "parameters": "The starting state distribution can be any fixed probability.",
+            "guarantee": "The expected discounted trajectory return has exactly the same derivative.",
+            "evaluation": "Check an immediate reward and a delayed reward at zero discount. Compute the sensitivity for a resetting process at every allowed discount."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The first action follows the current policy even at zero discount."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A direct check at every discount",
+        "intro": "Reset the state to false after each action. Reward the true action. Both states use the same smooth binary row.",
+        "steps": [
+          {
+            "title": "Move the row",
+            "detail": "The two actions have opposite slopes at zero.",
+            "math": "p(z)=\\frac{1+z/(1+z^2)}{2}",
+            "fallback": "The slope of the true probability is one half."
+          },
+          {
+            "title": "Compare actions",
+            "detail": "Both actions have exactly the same continuation law.",
+            "math": "Q(s,1)-Q(s,0)=1",
+            "fallback": "Their immediate rewards differ by one."
+          },
+          {
+            "title": "Average over states",
+            "detail": "The weights sum to one under any initial state distribution.",
+            "math": "J'(0)=\\frac{1}{2(1-\\gamma)}",
+            "fallback": "Every future decision contributes the same expected slope."
+          }
+        ],
+        "takeaway": "At zero discount the derivative still equals one half. Dropping the initial action would lose that contribution.",
+        "boundary": "A reward depending only on the fixed starting state has derivative zero at zero discount."
+      },
+      "proof_bridge": {
+        "title": "Transfer the derivative to the trajectory",
+        "summary": "The planning objective and the trajectory expectation are equal for each parameter value.",
+        "steps": [
+          {
+            "title": "Recover the objective",
+            "detail": "Add the constant reference value to the finite change.",
+            "math": "J(u)=J(\\theta)+\\Delta J",
+            "fallback": "The reference value has zero derivative."
+          },
+          {
+            "title": "Differentiate the sum",
+            "detail": "Apply the weighted increment lemma to every pair.",
+            "math": "(1-\\gamma)DJ=\\sum_x d(s)Q(x)D\\pi_x",
+            "fallback": "Here the mass and value are both evaluated at the reference point."
+          },
+          {
+            "title": "Identify the path law",
+            "detail": "Start with the fixed state law and the current policy.",
+            "math": "X_0\\sim\\mu(s)\\pi_u(a\\mid s)",
+            "fallback": "The initial pair and the later transitions both vary with the policy."
+          }
+        ],
+        "boundary": "The derivative is a continuous linear functional. The proof uses a finite sum and avoids interchanging differentiation and an infinite trajectory series."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The policy gradient proof",
+          "pages": "printed p. 113 / PDF p. 125",
+          "pdf_page": 125,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=125"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Sampling returns",
+          "pages": "printed p. 114 / PDF p. 126",
+          "pdf_page": 126,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126"
+        }
+      ]
     }
   ]
 }
