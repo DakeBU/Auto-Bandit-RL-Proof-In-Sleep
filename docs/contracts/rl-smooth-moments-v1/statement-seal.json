@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Lemma 9.9 and the moments at a random point, printed p. 116 / PDF p. 128",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=128"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A square integrable random point in a finite-dimensional real inner product space. The objective is differentiable with a globally Lipschitz gradient.",
+    "Use a probability measure, finite second moment of the point and a positive Lipschitz bound for the gradient."
+  ],
+  "representation": [
+    "Global smoothness is used on the whole segment from zero. A local bound would need additional information about the points.",
+    "Use the current point to generate information and the full space to measure second moments."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.gradient_second": {
+      "header": "theorem gradient_second {Ω E : Type*} [MeasurableSpace Ω]\n    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [CompleteSpace E]\n    [MeasurableSpace E] [BorelSpace E]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] {J : E → ℝ} {β : ℝ}\n    (hb : 0 < β) (hs : gradientSmooth J β)\n    (X : Ω → E) (hx : Measurable X) (hm : MemLp X 2 μ) :\n    StronglyMeasurable[MeasurableSpace.comap X inferInstance] (fun w => gradient J (X w)) ∧\n      MemLp (fun w => gradient J (X w)) 2 μ",
+      "sha256": "940ce4bae6304c89a611b77ea264e12658ed77113dd6d073c495af57b664535d"
+    },
+    "BanditRLProof.PolicyGradient.smooth_integrable": {
+      "header": "theorem smooth_integrable {Ω E : Type*} [MeasurableSpace Ω]\n    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [CompleteSpace E]\n    [MeasurableSpace E] [BorelSpace E]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] {J : E → ℝ} {β : ℝ}\n    (hb : 0 < β) (hs : gradientSmooth J β)\n    (X : Ω → E) (hx : Measurable X) (hm : MemLp X 2 μ) :\n    Integrable (fun w => J (X w)) μ",
+      "sha256": "2e9b3345a59d88e3f7a651f460c0a8c3089aebb005b7a6e876637efe34aa4634"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/SmoothMoments.lean": "7c4d27d282467c4bbdcf6811509256eae12b48f2738ce0aa7469b0458cf0e4fd"
+  },
+  "blind_packet_sha256": "c7fe9afc75def4b1e52038841cea41146a30e3af8f213b602838fea9cf29d86f",
+  "packet_digests": [
+    "c7fe9afc75def4b1e52038841cea41146a30e3af8f213b602838fea9cf29d86f"
+  ],
+  "reviewed_statement": "theorem gradient_second {Ω E : Type*} [MeasurableSpace Ω]\n    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [CompleteSpace E]\n    [MeasurableSpace E] [BorelSpace E]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] {J : E → ℝ} {β : ℝ}\n    (hb : 0 < β) (hs : gradientSmooth J β)\n    (X : Ω → E) (hx : Measurable X) (hm : MemLp X 2 μ) :\n    StronglyMeasurable[MeasurableSpace.comap X inferInstance] (fun w => gradient J (X w)) ∧\n      MemLp (fun w => gradient J (X w)) 2 μ\n\ntheorem smooth_integrable {Ω E : Type*} [MeasurableSpace Ω]\n    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [CompleteSpace E]\n    [MeasurableSpace E] [BorelSpace E]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] {J : E → ℝ} {β : ℝ}\n    (hb : 0 < β) (hs : gradientSmooth J β)\n    (X : Ω → E) (hx : Measurable X) (hm : MemLp X 2 μ) :\n    Integrable (fun w => J (X w)) μ",
+  "correspondence": "The next iterate needs a separate bound on the stochastic direction."
+}

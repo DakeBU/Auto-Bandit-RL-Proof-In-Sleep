@@ -1312,3 +1312,7 @@ import BanditRLProof.OnlineLogisticConvergence
 import BanditRLProof.RL.NoiseSquare
 import BanditRLProof.RL.ConditionalAlignment
 import BanditRLProof.RL.OracleEnergy
+import BanditRLProof.RL.SmoothMoments
+import BanditRLProof.RL.StochasticGain
+import BanditRLProof.RL.StochasticBudget
+import BanditRLProof.RL.StochasticAscent

@@ -3470,6 +3470,31 @@ class BookRegistryTests(unittest.TestCase):
                 self.assertEqual([chapter], nodes[key]["chapters"])
                 self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
 
+    def test_stochastic_ascent_and_prefix_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-smooth-moments", (
+                "gradient_second", "smooth_integrable",
+            )),
+            ("rl-stochastic-gain", (
+                "stochastic_gain", "expected_ascent",
+            )),
+            ("rl-stochastic-budget", (
+                "stochastic_budget", "stochasticPrefix",
+            )),
+            ("rl-stochastic-ascent", (
+                "lemma_9_9", "least_expected_gradient",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.PolicyGradient." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
     def test_sleeping_kt_and_policy_comparisons_have_distinct_owners(self):
         registry = self.registry(verified=True)
         nodes = membership_index(registry)

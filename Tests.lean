@@ -699,3 +699,7 @@ import Tests.OnlineLogisticConvergence
 import Tests.NoiseSquare
 import Tests.ConditionalAlignment
 import Tests.OracleEnergy
+import Tests.SmoothMoments
+import Tests.StochasticGain
+import Tests.StochasticBudget
+import Tests.StochasticAscent

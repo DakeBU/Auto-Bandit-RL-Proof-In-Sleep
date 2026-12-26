@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Lemma 9.9 and the finite stochastic run, printed p. 117 / PDF p. 129",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=129"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A finite prefix of stochastic ascent in a finite-dimensional real inner product space. Start at a fixed point almost surely. Each step uses the same step size and the same conditional noise allowance.",
+    "Require the updates and conditional assumptions at indices strictly below T, and measurable points up to and including T."
+  ],
+  "representation": [
+    "The recursion is required only on the specified prefix. No infinite-time limit is taken.",
+    "Use an almost sure recursion with one fixed start on a common probability space."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.stochastic_budget": {
+      "header": "theorem stochastic_budget {Ω E : Type*} [MeasurableSpace Ω]\n    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [CompleteSpace E]\n    [MeasurableSpace E] [BorelSpace E]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] {J : E → ℝ} {β : ℝ}\n    (hb : 0 < β) (hs : gradientSmooth J β)\n    {η σ : ℝ} (he : 0 < η) (hl : η ≤ 1 / β)\n    (x₀ : E) (θ G : ℕ → Ω → E) (T : ℕ)\n    (hp : stochasticPrefix μ J x₀ θ G η σ T) :\n    MemLp (θ T) 2 μ ∧\n      η / 2 * (∑ t ∈ range T, ∫ w, ‖gradient J (θ t w)‖^2 ∂μ) ≤\n        (∫ w, J (θ T w) ∂μ) - J x₀ + β * η^2 * T / 2 * σ^2",
+      "sha256": "fa1a3f1fa37dadbff69efbc4c9a994a09d57b828234d54599ed44ed27acb6b75"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/StochasticBudget.lean": "6ecf83c3917b7c3cab2f25b17baa058212198fad3b92458442aebb939acdc1fb"
+  },
+  "blind_packet_sha256": "c7fe9afc75def4b1e52038841cea41146a30e3af8f213b602838fea9cf29d86f",
+  "packet_digests": [
+    "c7fe9afc75def4b1e52038841cea41146a30e3af8f213b602838fea9cf29d86f"
+  ],
+  "reviewed_statement": "theorem stochastic_budget {Ω E : Type*} [MeasurableSpace Ω]\n    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [CompleteSpace E]\n    [MeasurableSpace E] [BorelSpace E]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] {J : E → ℝ} {β : ℝ}\n    (hb : 0 < β) (hs : gradientSmooth J β)\n    {η σ : ℝ} (he : 0 < η) (hl : η ≤ 1 / β)\n    (x₀ : E) (θ G : ℕ → Ω → E) (T : ℕ)\n    (hp : stochasticPrefix μ J x₀ θ G η σ T) :\n    MemLp (θ T) 2 μ ∧\n      η / 2 * (∑ t ∈ range T, ∫ w, ‖gradient J (θ t w)‖^2 ∂μ) ≤\n        (∫ w, J (θ T w) ∂μ) - J x₀ + β * η^2 * T / 2 * σ^2",
+  "correspondence": "No independence assumption is used across the updates."
+}
