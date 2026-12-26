@@ -93966,6 +93966,595 @@
           "url": "https://arxiv.org/pdf/1912.13213v10#page=16"
         }
       ]
+    },
+    {
+      "slug": "rl-tabular-softmax",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Chapter 9, Example 9.1 and equation (9.1)",
+        "pages": "printed p. 111 / PDF p. 123",
+        "pdf_page": 123,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=123"
+      },
+      "notation": [
+        {
+          "term": "u",
+          "meaning": "Desired deterministic action at every state."
+        },
+        {
+          "term": "m",
+          "meaning": "Number of available actions."
+        },
+        {
+          "term": "n",
+          "meaning": "Natural index of the score table."
+        },
+        {
+          "term": "p",
+          "meaning": "A row of action probabilities."
+        }
+      ],
+      "algorithm": {
+        "title": "Give one action a growing weight",
+        "kind": "Tabular softmax",
+        "steps": [
+          {
+            "title": "Choose the target",
+            "detail": "At each state mark the action selected by the target policy.",
+            "math": "u:S\\to A",
+            "fallback": "The target selects one action per state."
+          },
+          {
+            "title": "Choose the logits",
+            "detail": "The selected action has weight n plus one after exponentiation.",
+            "math": "z_n(s,a)=\\log(1+n\\mathbf1_{a=u(s)})",
+            "fallback": "Other actions receive logit zero."
+          },
+          {
+            "title": "Normalize",
+            "detail": "The full row has total weight n plus the number of actions.",
+            "math": "p_n(a\\mid s)=\\frac{1+n\\mathbf1_{a=u(s)}}{n+m}",
+            "fallback": "The same n works in every state."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.action_law",
+        "BanditRLProof.PolicyGradient.favor_limit",
+        "BanditRLProof.PolicyGradient.deterministic_in_closure"
+      ],
+      "source_theorems": [
+        {
+          "label": "One normalized row",
+          "pages": "printed 111 / PDF 123",
+          "pdf_page": 123,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=123",
+          "math": "\\begin{gathered}p_a=\\frac{e^{z_a}}{\\sum_b e^{z_b}},\\\\p_a>0,\\quad\\sum_a p_a=1\\end{gathered}",
+          "fallback": "The normalized exponential gives a strictly positive probability row.",
+          "plain": "The normalized exponential gives a strictly positive probability row.",
+          "relationship": "Use the shared bandit normalizer and probability identities.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Use a table of real scores with one row per state and a finite nonempty action set. Normalize the exponentials in each row.",
+            "assumptions": "There are finitely many actions and at least one.",
+            "parameters": "One real score per action.",
+            "guarantee": "The normalized exponential gives a strictly positive probability row.",
+            "evaluation": "Assign weight n plus one to the desired action and one to each other action. Check both a singleton and a two-action table."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "A single row is equation (9.1) at a fixed state."
+          }
+        },
+        {
+          "label": "Convergence to a deterministic row",
+          "pages": "printed 111 / PDF 123",
+          "pdf_page": 123,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=123",
+          "math": "p_n(a\\mid s)\\to\\mathbf1_{a=u(s)}",
+          "fallback": "The probability table converges to the desired indicator table.",
+          "plain": "The probability table converges to the desired indicator table.",
+          "relationship": "Divide the chosen weight and every other weight by their common sum.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a table of real scores with one row per state and a finite nonempty action set. Normalize the exponentials in each row.",
+            "assumptions": "A finite action set with decidable equality and a selected action at each state.",
+            "parameters": "The deterministic selector and the sequence of scores.",
+            "guarantee": "The probability table converges to the desired indicator table.",
+            "evaluation": "Assign weight n plus one to the desired action and one to each other action. Check both a singleton and a two-action table."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Pointwise convergence suffices, even for an infinite set of states."
+          }
+        },
+        {
+          "label": "Closure in Example 9.1",
+          "pages": "printed 111 / PDF 123",
+          "pdf_page": 123,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=123",
+          "math": "\\pi_u\\in\\overline{\\{\\pi_\\theta:\\theta\\in\\mathbb R^{S\\times A}\\}}",
+          "fallback": "Every stationary deterministic policy lies in the closure of the unrestricted tabular family.",
+          "plain": "Every stationary deterministic policy lies in the closure of the unrestricted tabular family.",
+          "relationship": "Exhibit the sequence of logits whose action probabilities converge coordinatewise.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Use a table of real scores with one row per state and a finite nonempty action set. Normalize the exponentials in each row.",
+            "assumptions": "Finite actions and unrestricted logits.",
+            "parameters": "Any target action map.",
+            "guarantee": "Every stationary deterministic policy lies in the closure of the unrestricted tabular family.",
+            "evaluation": "Assign weight n plus one to the desired action and one to each other action. Check both a singleton and a two-action table."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The closure uses the product topology on real tables."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two states with opposite choices",
+        "intro": "At state zero prefer action one. At state one prefer action zero.",
+        "steps": [
+          {
+            "title": "Begin with tied logits",
+            "detail": "At index zero all weights are one.",
+            "math": "p_0=(1/2,1/2)",
+            "fallback": "Each row starts with a tie."
+          },
+          {
+            "title": "Increase the weight",
+            "detail": "At index eight the selected action has weight nine.",
+            "math": "p_8(u(s)\\mid s)=9/10",
+            "fallback": "The other action still has positive probability."
+          },
+          {
+            "title": "Let the index grow",
+            "detail": "Only the chosen action retains mass in the limit.",
+            "math": "1/(n+2)\\to0",
+            "fallback": "The other probability vanishes."
+          }
+        ],
+        "takeaway": "With two actions, the deterministic policy is in the closure but no finite table realizes it exactly.",
+        "boundary": "A single available action already has probability one for every score."
+      },
+      "proof_bridge": {
+        "title": "Pass from a row to the entire table",
+        "summary": "Use pointwise convergence in the product of real entries. For finite tables this is the usual Euclidean topology.",
+        "steps": [
+          {
+            "title": "Check the denominator",
+            "detail": "All exponential weights are positive.",
+            "math": "Z_n=n+m>0",
+            "fallback": "Division is valid in every nonempty row."
+          },
+          {
+            "title": "Read each coordinate",
+            "detail": "The excess denominator over the selected weight is constant.",
+            "math": "1-p_n(u(s)\\mid s)=\\frac{m-1}{n+m}",
+            "fallback": "Each error tends to zero."
+          },
+          {
+            "title": "Take the limit",
+            "detail": "Each finite table lies in the image of softmax.",
+            "math": "p_n\\to\\mathbf1_{a=u(s)}",
+            "fallback": "A limit of image points belongs to its closure."
+          }
+        ],
+        "boundary": "The limit proof also works for an arbitrary set of states with the product topology. It makes no claim about a restricted parameterization."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Parametric policy classes",
+          "pages": "printed p. 111 / PDF p. 123",
+          "pdf_page": 123,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=123"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Policy gradients",
+          "pages": "printed p. 112 / PDF p. 124",
+          "pdf_page": 124,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124"
+        }
+      ]
+    },
+    {
+      "slug": "rl-differentiable-policy",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Chapter 9, Examples 9.1 through 9.3",
+        "pages": "printed p. 111 / PDF p. 123",
+        "pdf_page": 123,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=123"
+      },
+      "notation": [
+        {
+          "term": "θ",
+          "meaning": "Trainable real parameter table or vector."
+        },
+        {
+          "term": "z",
+          "meaning": "Scalar score of one state and action."
+        },
+        {
+          "term": "φ",
+          "meaning": "Feature vector of a state-action pair."
+        },
+        {
+          "term": "Z",
+          "meaning": "Sum of exponential weights in a row."
+        }
+      ],
+      "algorithm": {
+        "title": "Choose a score family",
+        "kind": "Differentiable policies",
+        "steps": [
+          {
+            "title": "Read a free table",
+            "detail": "A state and an action select one coordinate.",
+            "math": "z_\\theta(s,a)=\\theta_{s,a}",
+            "fallback": "Every entry can move independently."
+          },
+          {
+            "title": "Share a vector",
+            "detail": "Use fixed features for each pair.",
+            "math": "z_\\theta(s,a)=\\sum_j\\theta_j\\phi_{s,a,j}",
+            "fallback": "The score is a dot product."
+          },
+          {
+            "title": "Allow a nonlinear model",
+            "detail": "Require a differentiable scalar output at each pair.",
+            "math": "z_\\theta(s,a)=f_\\theta(s,a)",
+            "fallback": "The same normalization applies."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.smooth_entry",
+        "BanditRLProof.PolicyGradient.tabular_policy",
+        "BanditRLProof.PolicyGradient.log_linear_policy",
+        "BanditRLProof.PolicyGradient.neural_policy"
+      ],
+      "source_theorems": [
+        {
+          "label": "One differentiable probability",
+          "pages": "printed 111 / PDF 123",
+          "pdf_page": 123,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=123",
+          "math": "p_a(\\theta)=e^{z_a(\\theta)}/Z(\\theta)",
+          "fallback": "Differentiability of the scores implies differentiability of the normalized action probability.",
+          "plain": "Differentiability of the scores implies differentiability of the normalized action probability.",
+          "relationship": "The sum stays positive throughout the parameter space.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For finite states and nonempty finite actions the parameter determines a table of scores. Normalize the exponentials in each row.",
+            "assumptions": "Finite nonempty actions and differentiable coordinate scores.",
+            "parameters": "One chosen action.",
+            "guarantee": "Differentiability of the scores implies differentiability of the normalized action probability.",
+            "evaluation": "Check linear features of opposite signs, empty features and a nonlinear score."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The parameter space can be any real normed vector space."
+          }
+        },
+        {
+          "label": "Free coordinates in Example 9.1",
+          "pages": "printed 111 / PDF 123",
+          "pdf_page": 123,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=123",
+          "math": "\\theta\\mapsto(p_{\\theta_s}(a))_{s,a}",
+          "fallback": "The entire probability table is differentiable in the table of logits.",
+          "plain": "The entire probability table is differentiable in the table of logits.",
+          "relationship": "Each input score is a coordinate projection.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For finite states and nonempty finite actions the parameter determines a table of scores. Normalize the exponentials in each row.",
+            "assumptions": "Finite states and nonempty finite actions.",
+            "parameters": "One free score per pair.",
+            "guarantee": "The entire probability table is differentiable in the table of logits.",
+            "evaluation": "Check linear features of opposite signs, empty features and a nonlinear score."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Use finite products for the input and output tables."
+          }
+        },
+        {
+          "label": "Feature scores in Example 9.2",
+          "pages": "printed 111 / PDF 123",
+          "pdf_page": 123,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=123",
+          "math": "p_\\theta(a\\mid s)=\\frac{e^{\\theta\\cdot\\phi_{s,a}}}{\\sum_b e^{\\theta\\cdot\\phi_{s,b}}}",
+          "fallback": "A shared parameter vector has the displayed action probabilities and a differentiable policy table.",
+          "plain": "A shared parameter vector has the displayed action probabilities and a differentiable policy table.",
+          "relationship": "A dot product with a fixed vector is differentiable.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "For finite states and nonempty finite actions the parameter determines a table of scores. Normalize the exponentials in each row.",
+            "assumptions": "Finite states and nonempty finite actions, with fixed features.",
+            "parameters": "Any natural feature dimension.",
+            "guarantee": "A shared parameter vector has the displayed action probabilities and a differentiable policy table.",
+            "evaluation": "Check linear features of opposite signs, empty features and a nonlinear score."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Features are real coordinate functions on a finite index type."
+          }
+        },
+        {
+          "label": "Scalar outputs in Example 9.3",
+          "pages": "printed 111 / PDF 123",
+          "pdf_page": 123,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=123",
+          "math": "p_\\theta(a\\mid s)=\\frac{e^{f_\\theta(s,a)}}{\\sum_b e^{f_\\theta(s,b)}}",
+          "fallback": "A differentiable scalar model gives the displayed probability formula and a differentiable policy table.",
+          "plain": "A differentiable scalar model gives the displayed probability formula and a differentiable policy table.",
+          "relationship": "Use the score derivative assumption at each pair.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "For finite states and nonempty finite actions the parameter determines a table of scores. Normalize the exponentials in each row.",
+            "assumptions": "Finite states and nonempty finite actions with differentiable scalar outputs.",
+            "parameters": "Any finite-dimensional parameter.",
+            "guarantee": "A differentiable scalar model gives the displayed probability formula and a differentiable policy table.",
+            "evaluation": "Check linear features of opposite signs, empty features and a nonlinear score."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The proof covers any model satisfying the stated regularity."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "One parameter, two actions",
+        "intro": "Give the actions features one and minus one. Then compare a nonlinear choice of scores.",
+        "steps": [
+          {
+            "title": "Change the linear scores",
+            "detail": "With one shared parameter the scores move in opposite directions.",
+            "math": "z=(x,-x)",
+            "fallback": "The parameter adjusts both entries."
+          },
+          {
+            "title": "Find the tie",
+            "detail": "The two weights agree at zero.",
+            "math": "p_0=(1/2,1/2)",
+            "fallback": "Both actions have equal probability."
+          },
+          {
+            "title": "Try a quadratic score",
+            "detail": "Choose a score of zero for the second action.",
+            "math": "z=(x^2,0)",
+            "fallback": "The model remains differentiable."
+          }
+        ],
+        "takeaway": "Parameter sharing changes which tables are reachable. Differentiating the normalization uses the same argument for all three models.",
+        "boundary": "With no features the dot product is zero. This gives a uniform row for every parameter."
+      },
+      "proof_bridge": {
+        "title": "Differentiate the normalized exponential",
+        "summary": "For a fixed state, each input score is differentiable in the parameter.",
+        "steps": [
+          {
+            "title": "Form the weights",
+            "detail": "Compose each score with the exponential.",
+            "math": "w_a=e^{z_a}",
+            "fallback": "Weights remain differentiable."
+          },
+          {
+            "title": "Check the divisor",
+            "detail": "A finite nonempty sum of positive weights is positive.",
+            "math": "Z=\\sum_a w_a>0",
+            "fallback": "Inversion is differentiable here."
+          },
+          {
+            "title": "Assemble coordinates",
+            "detail": "Multiply each weight by the inverse normalizer.",
+            "math": "p_a=w_a Z^{-1}",
+            "fallback": "Coordinatewise differentiability gives the finite table result."
+          }
+        ],
+        "boundary": "Example 9.3 assumes a differentiable scalar function. A network with a nondifferentiable activation needs its own check at every parameter of interest."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The policy gradient identities",
+          "pages": "printed p. 112 / PDF p. 124",
+          "pdf_page": 124,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124"
+        }
+      ]
+    },
+    {
+      "slug": "rl-policy-score",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section 9.1, fixed-state score calculation in the proof of Theorem 9.4",
+        "pages": "printed p. 113 / PDF p. 125",
+        "pdf_page": 125,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=125"
+      },
+      "notation": [
+        {
+          "term": "z",
+          "meaning": "Logit of an action along a real curve."
+        },
+        {
+          "term": "v",
+          "meaning": "Derivative of that logit at the chosen point."
+        },
+        {
+          "term": "p",
+          "meaning": "Action probability at the fixed state."
+        },
+        {
+          "term": "g",
+          "meaning": "Derivative of the log probability."
+        }
+      ],
+      "algorithm": {
+        "title": "Compute one score",
+        "kind": "The policy score",
+        "steps": [
+          {
+            "title": "Differentiate the logits",
+            "detail": "Evaluate each slope at the chosen parameter.",
+            "math": "v_a=z_a^\\prime(x)",
+            "fallback": "There is one derivative per action."
+          },
+          {
+            "title": "Average the slopes",
+            "detail": "Use the current action probabilities.",
+            "math": "c=\\sum_b p_b v_b",
+            "fallback": "The same scalar is used for all actions."
+          },
+          {
+            "title": "Subtract the average",
+            "detail": "The score is centered at the current state.",
+            "math": "g_a=v_a-c",
+            "fallback": "A common shift cancels."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.log_derivative",
+        "BanditRLProof.PolicyGradient.centered_derivative"
+      ],
+      "source_theorems": [
+        {
+          "label": "Log probability on a curve",
+          "pages": "printed 113 / PDF 125",
+          "pdf_page": 125,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=125",
+          "math": "g_a=v_a-\\sum_b p_b v_b",
+          "fallback": "At the specified point the log probability derivative equals the centered logit derivative.",
+          "plain": "At the specified point the log probability derivative equals the centered logit derivative.",
+          "relationship": "The derivative of the log normalizer is shared by all actions.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a state and vary its logits along a real parameter. The action set is finite and nonempty. The score is the derivative of the log probability.",
+            "assumptions": "The action set is finite and nonempty. Each logit has the supplied derivative at the point.",
+            "parameters": "A real parameter, derivatives and a chosen action.",
+            "guarantee": "At the specified point the log probability derivative equals the centered logit derivative.",
+            "evaluation": "Check a common offset and a binary pair with opposite slopes."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This is a single real direction."
+          }
+        },
+        {
+          "label": "Mean score at a fixed state",
+          "pages": "printed 113 / PDF 125",
+          "pdf_page": 125,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=125",
+          "math": "\\sum_a p_a\\,\\partial_x\\log p_a=0",
+          "fallback": "The probability-weighted log derivatives sum to zero.",
+          "plain": "The probability-weighted log derivatives sum to zero.",
+          "relationship": "Average the centered expression and use normalization.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a state and vary its logits along a real parameter. The action set is finite and nonempty. The score is the derivative of the log probability.",
+            "assumptions": "Differentiability at the specified point for every action logit.",
+            "parameters": "A scalar curve of logits.",
+            "guarantee": "The probability-weighted log derivatives sum to zero.",
+            "evaluation": "Check a common offset and a binary pair with opposite slopes."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The statement concerns a finite sum at a fixed state."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Equal probabilities and opposite scores",
+        "intro": "Use two actions with logits x and minus x. Evaluate the derivatives at zero.",
+        "steps": [
+          {
+            "title": "Normalize the weights",
+            "detail": "Both weights equal one.",
+            "math": "p=(1/2,1/2)",
+            "fallback": "The distribution is uniform."
+          },
+          {
+            "title": "Differentiate the inputs",
+            "detail": "The two slopes have opposite signs.",
+            "math": "v=(1,-1)",
+            "fallback": "The average slope is zero."
+          },
+          {
+            "title": "Check each action",
+            "detail": "Every realized score has magnitude one.",
+            "math": "g=(1,-1),\\quad\\sum_a p_a g_a=0",
+            "fallback": "The two contributions cancel in the mean."
+          }
+        ],
+        "takeaway": "A zero mean is compatible with a nonzero score at every action.",
+        "boundary": "An infinite series of these scores cannot converge when every term has magnitude one. The undiscounted expression needs a separate convergence argument."
+      },
+      "proof_bridge": {
+        "title": "Differentiate the log normalizer",
+        "summary": "Positivity permits the logarithm and turns the quotient into a difference.",
+        "steps": [
+          {
+            "title": "Take logarithms",
+            "detail": "One term is the original logit.",
+            "math": "\\log p_a=z_a-\\log Z",
+            "fallback": "Z is the sum of exponential weights."
+          },
+          {
+            "title": "Differentiate the sum",
+            "detail": "The normalizer contributes its own weighted mean.",
+            "math": "Z^\\prime/Z=\\sum_b p_b v_b",
+            "fallback": "There are only finitely many terms."
+          },
+          {
+            "title": "Average over actions",
+            "detail": "The action probabilities add to one.",
+            "math": "\\sum_a p_a(v_a-c)=c-c=0",
+            "fallback": "This is the fixed-row cancellation."
+          }
+        ],
+        "boundary": "These are scalar derivatives of one probability row. The calculation supplies a step for a future conditional-expectation proof."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Policy parameterizations",
+          "pages": "printed p. 111 / PDF p. 123",
+          "pdf_page": 123,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=123"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Gradient expressions and interchange assumption",
+          "pages": "printed p. 112 / PDF p. 124",
+          "pdf_page": 124,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124"
+        }
+      ]
     }
   ]
 }

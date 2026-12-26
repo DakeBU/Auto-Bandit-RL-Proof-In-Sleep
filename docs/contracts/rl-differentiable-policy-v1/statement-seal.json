@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Chapter 9, Examples 9.1 through 9.3, printed p. 111 / PDF p. 123",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=123"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "For finite states and nonempty finite actions the parameter determines a table of scores. Normalize the exponentials in each row.",
+    "The log-linear scores use fixed real features. General scores are everywhere differentiable functions of the vector parameter at every state and action."
+  ],
+  "representation": [
+    "Example 9.3 assumes a differentiable scalar function. A network with a nondifferentiable activation needs its own check at every parameter of interest.",
+    "Feature dimension zero is allowed. Differentiability of a single entry uses an arbitrary real normed parameter space."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.smooth_entry": {
+      "header": "theorem smooth_entry {E A : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    [Fintype A] [Nonempty A] (z : E → A → ℝ)\n    (hz : ∀ b, Differentiable ℝ (fun θ => z θ b)) (a : A) :\n    Differentiable ℝ (fun θ => softmaxProbability (z θ) a)",
+      "sha256": "da12b8c7f21ce9a1cd35111df62a76eb6080d77f5c9344dcb5c185b8dc1b3490"
+    },
+    "BanditRLProof.PolicyGradient.tabular_policy": {
+      "header": "theorem tabular_policy {S A : Type*} [Fintype S] [Fintype A] [Nonempty A] :\n    Differentiable ℝ (fun θ : S → A → ℝ => fun s a => softmaxProbability (θ s) a)",
+      "sha256": "f28153d0ad3045ed7ee82b1ad5d8cb74df5172309fd063fb029188b34bf9921a"
+    },
+    "BanditRLProof.PolicyGradient.log_linear_policy": {
+      "header": "theorem log_linear_policy {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    {d : ℕ} (φ : S → A → Fin d → ℝ) :\n    let p := fun (θ : Fin d → ℝ) s => softmaxProbability (fun b => ∑ j, θ j * φ s b j)\n    Differentiable ℝ p ∧ ∀ θ s a,\n      p θ s a = Real.exp (∑ j, θ j * φ s a j) /\n        (∑ b, Real.exp (∑ j, θ j * φ s b j))",
+      "sha256": "b382ce51174fa13e9fb9e7711f5e67f3993bb5dfc498873cb19599e9ef35c580"
+    },
+    "BanditRLProof.PolicyGradient.neural_policy": {
+      "header": "theorem neural_policy {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    {d : ℕ} (f : (Fin d → ℝ) → S → A → ℝ)\n    (hf : ∀ s a, Differentiable ℝ (fun θ => f θ s a)) :\n    let p := fun θ s => softmaxProbability (f θ s)\n    Differentiable ℝ p ∧ ∀ θ s a,\n      p θ s a = Real.exp (f θ s a) / (∑ b, Real.exp (f θ s b))",
+      "sha256": "8cd3d0d68d23efc29d9c234e51e376c7baa8cd2bf4d7795ec127e81539c8af8d"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/DifferentiablePolicy.lean": "ec7bba73be7c877a4fe35e42c535226cdc53b45c23c89cb21c83459032a13e66"
+  },
+  "blind_packet_sha256": "5f2d2a7d34370a70ec4324755c52ee8938d5859427831567de873201726c047e",
+  "packet_digests": [
+    "5f2d2a7d34370a70ec4324755c52ee8938d5859427831567de873201726c047e"
+  ],
+  "reviewed_statement": "theorem smooth_entry {E A : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    [Fintype A] [Nonempty A] (z : E → A → ℝ)\n    (hz : ∀ b, Differentiable ℝ (fun θ => z θ b)) (a : A) :\n    Differentiable ℝ (fun θ => softmaxProbability (z θ) a)\n\ntheorem tabular_policy {S A : Type*} [Fintype S] [Fintype A] [Nonempty A] :\n    Differentiable ℝ (fun θ : S → A → ℝ => fun s a => softmaxProbability (θ s) a)\n\ntheorem log_linear_policy {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    {d : ℕ} (φ : S → A → Fin d → ℝ) :\n    let p := fun (θ : Fin d → ℝ) s => softmaxProbability (fun b => ∑ j, θ j * φ s b j)\n    Differentiable ℝ p ∧ ∀ θ s a,\n      p θ s a = Real.exp (∑ j, θ j * φ s a j) /\n        (∑ b, Real.exp (∑ j, θ j * φ s b j))\n\ntheorem neural_policy {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    {d : ℕ} (f : (Fin d → ℝ) → S → A → ℝ)\n    (hf : ∀ s a, Differentiable ℝ (fun θ => f θ s a)) :\n    let p := fun θ s => softmaxProbability (f θ s)\n    Differentiable ℝ p ∧ ∀ θ s a,\n      p θ s a = Real.exp (f θ s a) / (∑ b, Real.exp (f θ s b))",
+  "correspondence": "The three finite differentiable policy classes of Examples 9.1 through 9.3. General scalar outputs must satisfy the stated differentiability assumption."
+}

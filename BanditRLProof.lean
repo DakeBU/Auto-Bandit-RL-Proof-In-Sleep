@@ -1241,3 +1241,6 @@ import BanditRLProof.OnlineSingleDecision
 import BanditRLProof.OnlineEmpiricalLaw
 import BanditRLProof.OnlineIndependentShuffle
 import BanditRLProof.OnlineOnePassExample
+import BanditRLProof.RL.TabularSoftmax
+import BanditRLProof.RL.DifferentiablePolicy
+import BanditRLProof.RL.PolicyScore

@@ -37923,6 +37923,175 @@
         "BanditRL.OnlineLearning.empiricalMean_minimizes",
         "BanditRL.OnlineLearning.theorem_1_3"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.action_law",
+      "title": "One normalized row",
+      "chapter": "rl-tabular-softmax",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "The normalized exponential gives a strictly positive probability row.",
+      "math": "\\begin{gathered}p_a=\\frac{e^{z_a}}{\\sum_b e^{z_b}},\\\\p_a>0,\\quad\\sum_a p_a=1\\end{gathered}",
+      "intuition": "Use the shared bandit normalizer and probability identities.",
+      "why": "Every action receives positive probability at finite scores. A sequence of score tables can still approach any deterministic stationary policy.",
+      "position": "One normalized row",
+      "proof_idea": "Use the shared bandit normalizer and probability identities.",
+      "lean_notes": "A single row is equation (9.1) at a fixed state.",
+      "dependencies": [
+        "BanditRLProof.StochasticGradientBandit.softmaxProbability",
+        "BanditRLProof.StochasticGradientBandit.softmaxProbability_pos",
+        "BanditRLProof.StochasticGradientBandit.softmaxProbability_sum"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.favor_limit",
+      "title": "Convergence to a deterministic row",
+      "chapter": "rl-tabular-softmax",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The probability table converges to the desired indicator table.",
+      "math": "p_n(a\\mid s)\\to\\mathbf1_{a=u(s)}",
+      "intuition": "Divide the chosen weight and every other weight by their common sum.",
+      "why": "Every action receives positive probability at finite scores. A sequence of score tables can still approach any deterministic stationary policy.",
+      "position": "Convergence to a deterministic row",
+      "proof_idea": "Divide the chosen weight and every other weight by their common sum.",
+      "lean_notes": "Pointwise convergence suffices, even for an infinite set of states.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.favor",
+        "BanditRLProof.StochasticGradientBandit.softmaxProbability"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.deterministic_in_closure",
+      "title": "Closure in Example 9.1",
+      "chapter": "rl-tabular-softmax",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "Every stationary deterministic policy lies in the closure of the unrestricted tabular family.",
+      "math": "\\pi_u\\in\\overline{\\{\\pi_\\theta:\\theta\\in\\mathbb R^{S\\times A}\\}}",
+      "intuition": "Exhibit the sequence of logits whose action probabilities converge coordinatewise.",
+      "why": "Every action receives positive probability at finite scores. A sequence of score tables can still approach any deterministic stationary policy.",
+      "position": "Closure in Example 9.1",
+      "proof_idea": "Exhibit the sequence of logits whose action probabilities converge coordinatewise.",
+      "lean_notes": "The closure uses the product topology on real tables.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.favor_limit",
+        "BanditRLProof.PolicyGradient.favor"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.smooth_entry",
+      "title": "One differentiable probability",
+      "chapter": "rl-differentiable-policy",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Differentiability of the scores implies differentiability of the normalized action probability.",
+      "math": "p_a(\\theta)=e^{z_a(\\theta)}/Z(\\theta)",
+      "intuition": "The sum stays positive throughout the parameter space.",
+      "why": "Direct table entries, linear features and differentiable scalar models all lead to differentiable probability tables. The essential step is that each normalizing sum is positive.",
+      "position": "One differentiable probability",
+      "proof_idea": "The sum stays positive throughout the parameter space.",
+      "lean_notes": "The parameter space can be any real normed vector space.",
+      "dependencies": [
+        "BanditRLProof.StochasticGradientBandit.softmaxDenominator_pos",
+        "BanditRLProof.StochasticGradientBandit.softmaxProbability"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.tabular_policy",
+      "title": "Free coordinates in Example 9.1",
+      "chapter": "rl-differentiable-policy",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The entire probability table is differentiable in the table of logits.",
+      "math": "\\theta\\mapsto(p_{\\theta_s}(a))_{s,a}",
+      "intuition": "Each input score is a coordinate projection.",
+      "why": "Direct table entries, linear features and differentiable scalar models all lead to differentiable probability tables. The essential step is that each normalizing sum is positive.",
+      "position": "Free coordinates in Example 9.1",
+      "proof_idea": "Each input score is a coordinate projection.",
+      "lean_notes": "Use finite products for the input and output tables.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.smooth_entry"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.log_linear_policy",
+      "title": "Feature scores in Example 9.2",
+      "chapter": "rl-differentiable-policy",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "A shared parameter vector has the displayed action probabilities and a differentiable policy table.",
+      "math": "p_\\theta(a\\mid s)=\\frac{e^{\\theta\\cdot\\phi_{s,a}}}{\\sum_b e^{\\theta\\cdot\\phi_{s,b}}}",
+      "intuition": "A dot product with a fixed vector is differentiable.",
+      "why": "Direct table entries, linear features and differentiable scalar models all lead to differentiable probability tables. The essential step is that each normalizing sum is positive.",
+      "position": "Feature scores in Example 9.2",
+      "proof_idea": "A dot product with a fixed vector is differentiable.",
+      "lean_notes": "Features are real coordinate functions on a finite index type.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.smooth_entry"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.neural_policy",
+      "title": "Scalar outputs in Example 9.3",
+      "chapter": "rl-differentiable-policy",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "closest-source",
+      "plain": "A differentiable scalar model gives the displayed probability formula and a differentiable policy table.",
+      "math": "p_\\theta(a\\mid s)=\\frac{e^{f_\\theta(s,a)}}{\\sum_b e^{f_\\theta(s,b)}}",
+      "intuition": "Use the score derivative assumption at each pair.",
+      "why": "Direct table entries, linear features and differentiable scalar models all lead to differentiable probability tables. The essential step is that each normalizing sum is positive.",
+      "position": "Scalar outputs in Example 9.3",
+      "proof_idea": "Use the score derivative assumption at each pair.",
+      "lean_notes": "The proof covers any model satisfying the stated regularity.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.smooth_entry"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.log_derivative",
+      "title": "Log probability on a curve",
+      "chapter": "rl-policy-score",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "At the specified point the log probability derivative equals the centered logit derivative.",
+      "math": "g_a=v_a-\\sum_b p_b v_b",
+      "intuition": "The derivative of the log normalizer is shared by all actions.",
+      "why": "The log probability derivative equals the logit derivative minus its probability-weighted mean. This makes the average score zero at a fixed state.",
+      "position": "Log probability on a curve",
+      "proof_idea": "The derivative of the log normalizer is shared by all actions.",
+      "lean_notes": "This is a single real direction.",
+      "dependencies": [
+        "BanditRLProof.StochasticGradientBandit.softmaxDenominator_pos",
+        "BanditRLProof.StochasticGradientBandit.softmaxProbability"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.centered_derivative",
+      "title": "Mean score at a fixed state",
+      "chapter": "rl-policy-score",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The probability-weighted log derivatives sum to zero.",
+      "math": "\\sum_a p_a\\,\\partial_x\\log p_a=0",
+      "intuition": "Average the centered expression and use normalization.",
+      "why": "The log probability derivative equals the logit derivative minus its probability-weighted mean. This makes the average score zero at a fixed state.",
+      "position": "Mean score at a fixed state",
+      "proof_idea": "Average the centered expression and use normalization.",
+      "lean_notes": "The statement concerns a finite sum at a fixed state.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.log_derivative",
+        "BanditRLProof.StochasticGradientBandit.softmaxProbability_sum"
+      ]
     }
   ]
 }

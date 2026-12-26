@@ -628,3 +628,6 @@ import Tests.OnlineSingleDecision
 import Tests.OnlineEmpiricalLaw
 import Tests.OnlineIndependentShuffle
 import Tests.OnlineOnePassExample
+import Tests.TabularSoftmax
+import Tests.DifferentiablePolicy
+import Tests.PolicyScore
