@@ -8665,6 +8665,153 @@
         "This construction alone cannot guarantee a small policy error."
       ],
       "status": "compiled"
+    },
+    {
+      "slug": "rl-tolerance-log",
+      "title": "Can we evaluate the logarithm before choosing the tolerance?",
+      "short_title": "A logarithm comparison",
+      "summary": "Evaluate the logarithm at a simple reference scale and use it to define a positive tolerance. A second evaluation at that tolerance is bounded by three times the first.",
+      "audience": "Readers studying the link between a desired policy gap and the estimation problem.",
+      "completion_definition": "The comparison allows a square root choice with no numerical iteration.",
+      "learning_goals": [
+        "Fix a reference scale.",
+        "Compare the two logarithm arguments.",
+        "Split the product inside the logarithm."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/ToleranceLog.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The reference scale is capped at one to justify the key comparison."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-target-tolerance",
+      "title": "How small should the estimation error be?",
+      "short_title": "A target tolerance",
+      "summary": "An explicit tolerance turns the policy upper bound into an inequality with any positive requested accuracy on its right-hand side.",
+      "audience": "Readers studying how the statistical error affects the returned policy.",
+      "completion_definition": "The derived policy bound is at most the requested gap for this choice.",
+      "learning_goals": [
+        "Square the desired accuracy.",
+        "Cap the resulting scale at one.",
+        "Check the final square root."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/TargetTolerance.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The chosen tolerance still has to be achieved by a sampling scheme."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-sufficient-batch",
+      "title": "How many observations belong in one batch?",
+      "short_title": "A sufficient batch size",
+      "summary": "Round up the sample requirement that makes the finite-class confidence radius at most the chosen estimation tolerance. Include a floor of one for the zero-loss case.",
+      "audience": "Readers studying why the action count enters the sample size quadratically in V mode.",
+      "completion_definition": "The batch is positive and its statistical radius is small enough at the allocated budget.",
+      "learning_goals": [
+        "Allocate the total failure probability.",
+        "Invert the square root.",
+        "Round to an admissible integer."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/SufficientBatch.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The result controls one radius. Later steps combine all rounds and stages."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-finite-draws",
+      "title": "Why is the joint accuracy test measurable?",
+      "short_title": "Measurable finite choices",
+      "summary": "A choice from a finite class is determined by its fibers over the possible candidates. Measurability of these fibers lets us compare a batch average to the mean selected by the recorded history.",
+      "audience": "Readers studying which measurability assumptions a finite-class run needs.",
+      "completion_definition": "The finite choice condition supplies the missing joint measurability statement.",
+      "learning_goals": [
+        "Inspect the choice fibers.",
+        "Compose the selected index with each mean function.",
+        "Check the simultaneous test."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/FiniteDraws.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "Rate validity, population identities and the numerical tolerance comparison are separate premises of this reduction."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-finite-schedule",
+      "title": "In what order should the parameters be chosen?",
+      "short_title": "A finite-class schedule",
+      "summary": "Compute the tolerance from the policy goal, the round count from that tolerance and the batch threshold from both. Every term in the confidence budget is known before sampling begins.",
+      "audience": "Readers studying the dependence of the sampling parameters on one another.",
+      "completion_definition": "The resulting parameters meet the numerical requirements of the policy bound.",
+      "learning_goals": [
+        "Set the tolerance.",
+        "Fix the round count.",
+        "Choose the batch and verify both comparisons."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/FiniteSchedule.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "A valid rate for the observed losses is still needed."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-finite-action-guarantee",
+      "title": "What does the Q batch size guarantee?",
+      "short_title": "Finite-class Q accuracy",
+      "summary": "The on-policy loss bound depends on the horizon. Combining its finite-class estimate with the explicit schedule yields the requested accuracy for every empirical minimizer.",
+      "audience": "Readers studying the finite-class policy guarantee for Q sampling.",
+      "completion_definition": "The resulting event also ensures existence of a minimizing round.",
+      "learning_goals": [
+        "Choose the threshold for unweighted losses.",
+        "Check the supplied on-policy run.",
+        "Transfer the numerical target to actual return."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/FiniteActionGuarantee.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The theorem assumes common Q factor budgets and a supplied sampling and selection process."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-finite-value-guarantee",
+      "title": "What changes under uniform action sampling?",
+      "short_title": "Finite-class V accuracy",
+      "summary": "Uniform exploration changes the loss bound through an importance weight. The resulting batch size yields the requested accuracy for every minimizing V recommendation.",
+      "audience": "Readers studying how the number of actions affects the finite-class estimate.",
+      "completion_definition": "A single measurable event covers all minimizing recommendations in this mode.",
+      "learning_goals": [
+        "Sample a uniform action.",
+        "Bound the importance-weighted loss.",
+        "Apply the numerical schedule at that bound."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/FiniteValueGuarantee.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The sampling law and common factor bounds must correspond to the V errors."
+      ],
+      "status": "compiled"
     }
   ]
 }

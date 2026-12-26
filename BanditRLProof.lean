@@ -1156,3 +1156,10 @@ import BanditRLProof.RL.ImplicitCount
 import BanditRLProof.RL.RoundObstruction
 import BanditRLProof.RL.TwoCeilings
 import BanditRLProof.RL.CompatibleTolerance
+import BanditRLProof.RL.ToleranceLog
+import BanditRLProof.RL.TargetTolerance
+import BanditRLProof.RL.SufficientBatch
+import BanditRLProof.RL.FiniteDraws
+import BanditRLProof.RL.FiniteSchedule
+import BanditRLProof.RL.FiniteActionGuarantee
+import BanditRLProof.RL.FiniteValueGuarantee

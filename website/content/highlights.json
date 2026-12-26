@@ -35502,6 +35502,177 @@
         "BanditRLProof.RL.BellmanRank.rank_rounds",
         "BanditRLProof.RL.BellmanRank.allocated_radius"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.tolerance_log",
+      "title": "Control the new logarithm",
+      "chapter": "rl-tolerance-log",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The logarithm at the selected tolerance is bounded by three times the logarithm at the reference scale.",
+      "math": "\\begin{gathered}\\eta=\\sqrt{x/(3L(x))}>0\\\\L(\\eta)\\le3L(x)\\end{gathered}",
+      "intuition": "Compare the positive arguments, split the logarithm of the product and use two tangent bounds.",
+      "why": "Evaluate the logarithm at a simple reference scale and use it to define a positive tolerance. A second evaluation at that tolerance is bounded by three times the first.",
+      "position": "Control the new logarithm",
+      "proof_idea": "Compare the positive arguments, split the logarithm of the product and use two tangent bounds.",
+      "lean_notes": "The scale may equal one.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.rank_scale",
+        "BanditRLProof.RL.BellmanRank.rankRatio",
+        "BanditRLProof.RL.BellmanRank.rankLog"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.target_tolerance",
+      "title": "Numerical accuracy at the chosen tolerance",
+      "chapter": "rl-target-tolerance",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The tolerance computed from the desired gap is positive and makes the policy upper bound at most that gap.",
+      "math": "\\begin{gathered}\\eta>0\\\\9\\eta\\sqrt{dH^3L(\\eta)}\\le\\alpha\\end{gathered}",
+      "intuition": "Use the capped square scale, the logarithm comparison and cancellation under the square root.",
+      "why": "An explicit tolerance turns the policy upper bound into an inequality with any positive requested accuracy on its right-hand side.",
+      "position": "Numerical accuracy at the chosen tolerance",
+      "proof_idea": "Use the capped square scale, the logarithm comparison and cancellation under the square root.",
+      "lean_notes": "This is a numerical estimate prior to the sampling argument.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.tolerance_log",
+        "BanditRLProof.RL.BellmanRank.targetScale",
+        "BanditRLProof.RL.BellmanRank.targetTolerance",
+        "BanditRLProof.RL.BellmanRank.rank_scale",
+        "BanditRLProof.RL.BellmanRank.rankLog"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.sufficient_batch",
+      "title": "The integer batch threshold suffices",
+      "chapter": "rl-sufficient-batch",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The radius at the local budget is at most the specified tolerance for every qualifying batch size.",
+      "math": "\\begin{gathered}m\\ge M\\implies m>0\\\\K\\sqrt{2\\log(2nTH/\\delta)/m}\\le\\eta\\end{gathered}",
+      "intuition": "Use the lower bounds on the count and compare the squared radius after expanding the allocated logarithm.",
+      "why": "Round up the sample requirement that makes the finite-class confidence radius at most the chosen estimation tolerance. Include a floor of one for the zero-loss case.",
+      "position": "The integer batch threshold suffices",
+      "proof_idea": "Use the lower bounds on the count and compare the squared radius after expanding the allocated logarithm.",
+      "lean_notes": "The floor of one makes the statement valid at zero loss bound.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.sufficientBatch",
+        "BanditRLProof.RL.BellmanRank.allocated_radius",
+        "BanditRLProof.RL.BellmanRank.finiteRadius"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.measurable_by_fibers",
+      "title": "A measurable real function of the choice",
+      "chapter": "rl-finite-draws",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "For a countable candidate type, any real function of a selection with measurable fibers is measurable.",
+      "math": "\\begin{gathered}f^{-1}(\\{i\\})\\text{ measurable for each }i\\\\\\Longrightarrow a\\circ f\\text{ measurable}\\end{gathered}",
+      "intuition": "Expand each preimage into a union of fibers over indices whose assigned value is in the given set.",
+      "why": "A choice from a finite class is determined by its fibers over the possible candidates. Measurability of these fibers lets us compare a batch average to the mean selected by the recorded history.",
+      "position": "A measurable real function of the choice",
+      "proof_idea": "Expand each preimage into a union of fibers over indices whose assigned value is in the given set.",
+      "lean_notes": "This lemma also applies to a countably infinite index type.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.finite_draws",
+      "title": "Complete the run conditions",
+      "chapter": "rl-finite-draws",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Given the statistical rate, its dominance by the tolerance and the population identities, finite draws imply the full sampled-run predicate.",
+      "math": "\\begin{gathered}\\text{finite draws},\\quad b\\le\\eta\\\\\\Longrightarrow\\text{joint tests measurable}\\end{gathered}",
+      "intuition": "Apply the fiber lemma to each selected population error and use joint measurability of the batch tests.",
+      "why": "A choice from a finite class is determined by its fibers over the possible candidates. Measurability of these fibers lets us compare a batch average to the mean selected by the recorded history.",
+      "position": "Complete the run conditions",
+      "proof_idea": "Apply the fiber lemma to each selected population error and use joint measurability of the batch tests.",
+      "lean_notes": "The actual sampling and optimization conditions are preserved.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.finiteDraws",
+        "BanditRLProof.RL.BellmanRank.measurable_by_fibers",
+        "BanditRLProof.RL.BellmanRank.batch_event",
+        "BanditRLProof.RL.BellmanRank.sampledRun",
+        "BanditRLProof.RL.BellmanRank.populationMeans",
+        "BanditRLProof.RL.BellmanRank.uniformRate"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.finite_schedule",
+      "title": "Both bounds at the chosen count",
+      "chapter": "rl-finite-schedule",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The explicit count and every qualifying batch give positive parameters, a dominated rate and the desired policy estimate.",
+      "math": "\\begin{gathered}\\eta,T,m>0,\\quad R(m,\\delta/(TH))\\le\\eta\\\\9\\eta\\sqrt{dH^3L(\\eta)}\\le\\alpha\\end{gathered}",
+      "intuition": "Compose the positive tolerance, positive round count and integer batch threshold estimates.",
+      "why": "Compute the tolerance from the policy goal, the round count from that tolerance and the batch threshold from both. Every term in the confidence budget is known before sampling begins.",
+      "position": "Both bounds at the chosen count",
+      "proof_idea": "Compose the positive tolerance, positive round count and integer batch threshold estimates.",
+      "lean_notes": "The statistical comparison is an upper bound at the resulting count.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.target_tolerance",
+        "BanditRLProof.RL.BellmanRank.rank_rounds",
+        "BanditRLProof.RL.BellmanRank.sufficient_batch",
+        "BanditRLProof.RL.BellmanRank.rankRounds",
+        "BanditRLProof.RL.BellmanRank.targetTolerance",
+        "BanditRLProof.RL.BellmanRank.sufficientBatch",
+        "BanditRLProof.RL.BellmanRank.finiteRadius"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.finite_action_guarantee",
+      "title": "Every Q recommendation meets the goal",
+      "chapter": "rl-finite-action-guarantee",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "On one measurable event of sufficient probability the empirical minimizer set is nonempty and every chosen Q policy from that set has actual gap at most the desired accuracy.",
+      "math": "\\begin{gathered}\\Pr(U)\\ge1-\\delta,\\quad\\omega\\in U\\\\\\forall t\\in\\mathcal M,\\quad V_0^\\star(s)-J^{\\pi_{f_t}}_0(s)\\le\\alpha\\end{gathered}",
+      "intuition": "Derive the rate with loss bound three times the horizon, validate the finite run and weaken the policy comparison to the requested accuracy.",
+      "why": "The on-policy loss bound depends on the horizon. Combining its finite-class estimate with the explicit schedule yields the requested accuracy for every empirical minimizer.",
+      "position": "Every Q recommendation meets the goal",
+      "proof_idea": "Derive the rate with loss bound three times the horizon, validate the finite run and weaken the policy comparison to the requested accuracy.",
+      "lean_notes": "The minimizer set depends on the sampled history. The start is fixed.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.finite_schedule",
+        "BanditRLProof.RL.BellmanRank.finite_draws",
+        "BanditRLProof.RL.BellmanRank.score_approximation",
+        "BanditRLProof.RL.BellmanRank.sampling_modes",
+        "BanditRLProof.RL.BellmanRank.action_guarantee",
+        "BanditRLProof.RL.BellmanRank.recommendedValue"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.finite_value_guarantee",
+      "title": "Every V recommendation meets the goal",
+      "chapter": "rl-finite-value-guarantee",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A measurable event of probability at least one minus delta ensures existence and the desired gap for every empirical V minimizer.",
+      "math": "\\begin{gathered}\\Pr(U)\\ge1-\\delta,\\quad\\omega\\in U\\\\\\forall t\\in\\mathcal M,\\quad V_0^\\star(s)-J^{\\pi_{f_t}}_0(s)\\le\\alpha\\end{gathered}",
+      "intuition": "Use the weighted finite-class rate, the finite run reduction and the V policy estimate at the derived tolerance.",
+      "why": "Uniform exploration changes the loss bound through an importance weight. The resulting batch size yields the requested accuracy for every minimizing V recommendation.",
+      "position": "Every V recommendation meets the goal",
+      "proof_idea": "Use the weighted finite-class rate, the finite run reduction and the V policy estimate at the derived tolerance.",
+      "lean_notes": "The minimizing set depends on the observations at the fixed start.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.finite_schedule",
+        "BanditRLProof.RL.BellmanRank.finite_draws",
+        "BanditRLProof.RL.BellmanRank.weighted_approximation",
+        "BanditRLProof.RL.BellmanRank.sampling_modes",
+        "BanditRLProof.RL.BellmanRank.value_guarantee",
+        "BanditRLProof.RL.BellmanRank.recommendedValue"
+      ]
     }
   ]
 }

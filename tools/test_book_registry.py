@@ -2504,6 +2504,40 @@ class BookRegistryTests(unittest.TestCase):
                 self.assertEqual([chapter], nodes[key]["chapters"])
                 self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
 
+    def test_finite_class_accuracy_at_requested_gap(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-tolerance-log", (
+                "tolerance_log",
+            )),
+            ("rl-target-tolerance", (
+                "target_tolerance", "targetScale", "targetTolerance",
+            )),
+            ("rl-sufficient-batch", (
+                "sufficient_batch", "sufficientBatch",
+            )),
+            ("rl-finite-draws", (
+                "measurable_by_fibers", "finite_draws", "finiteDraws",
+            )),
+            ("rl-finite-schedule", (
+                "finite_schedule",
+            )),
+            ("rl-finite-action-guarantee", (
+                "finite_action_guarantee",
+            )),
+            ("rl-finite-value-guarantee", (
+                "finite_value_guarantee",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.RL.BellmanRank." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
     def test_sleeping_kt_and_policy_comparisons_have_distinct_owners(self):
         registry = self.registry(verified=True)
         nodes = membership_index(registry)

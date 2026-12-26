@@ -80107,6 +80107,1071 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111"
         }
       ]
+    },
+    {
+      "slug": "rl-tolerance-log",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Corollary 8.7, explicit accuracy choices",
+        "pages": "printed p. 100 / PDF p. 112",
+        "pdf_page": 112,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112"
+      },
+      "notation": [
+        {
+          "term": "x",
+          "meaning": "Reference scale in the unit interval, excluding zero."
+        },
+        {
+          "term": "L",
+          "meaning": "Natural log of e times Hd times the budget ratio."
+        },
+        {
+          "term": "D",
+          "meaning": "Product of the squared norm budgets."
+        },
+        {
+          "term": "η",
+          "meaning": "Chosen statistical tolerance."
+        }
+      ],
+      "algorithm": {
+        "title": "Move between scales",
+        "kind": "A logarithm comparison",
+        "steps": [
+          {
+            "title": "Fix the reference",
+            "detail": "Form a logarithm from the horizon, dimension and budgets.",
+            "math": "L(x)=\\log(eHd(1+D/x^2))",
+            "fallback": "The value is at least one."
+          },
+          {
+            "title": "Choose a tolerance",
+            "detail": "Use the square root of a positive quotient.",
+            "math": "\\eta=\\sqrt{x/(3L(x))}",
+            "fallback": "This uses only the reference value."
+          },
+          {
+            "title": "Evaluate once more",
+            "detail": "The new squared inverse has a simple expression.",
+            "math": "\\eta^{-2}=3L(x)/x",
+            "fallback": "This identity avoids a second implicit choice."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.tolerance_log"
+      ],
+      "source_theorems": [
+        {
+          "label": "Control the new logarithm",
+          "pages": "printed 100 / PDF 112",
+          "pdf_page": 112,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112",
+          "math": "\\begin{gathered}\\eta=\\sqrt{x/(3L(x))}>0\\\\L(\\eta)\\le3L(x)\\end{gathered}",
+          "fallback": "The logarithm at the selected tolerance is bounded by three times the logarithm at the reference scale.",
+          "plain": "The logarithm at the selected tolerance is bounded by three times the logarithm at the reference scale.",
+          "relationship": "Compare the positive arguments, split the logarithm of the product and use two tangent bounds.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use positive horizon and rank dimension, common norm budgets at least one and a positive reference scale at most one.",
+            "assumptions": "Positive horizon and rank dimension, budgets at least one and reference scale in (0,1].",
+            "parameters": "Natural logarithms and positive square roots.",
+            "guarantee": "The logarithm at the selected tolerance is bounded by three times the logarithm at the reference scale.",
+            "evaluation": "Control the logarithm at the chosen tolerance using only the reference value."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The scale may equal one."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "At the endpoint",
+        "intro": "Choose unit horizon, dimension and budgets with reference scale one.",
+        "steps": [
+          {
+            "title": "Compute the first logarithm",
+            "detail": "The argument contains a factor two.",
+            "math": "L(1)=1+\\log2",
+            "fallback": "The lower bound by one holds."
+          },
+          {
+            "title": "Compute the tolerance",
+            "detail": "The denominator is approximately five.",
+            "math": "\\eta\\approx0.444",
+            "fallback": "This number is positive."
+          },
+          {
+            "title": "Compare",
+            "detail": "The new logarithm is well below the proved upper bound.",
+            "math": "L(\\eta)\\approx2.81<3L(1)",
+            "fallback": "The comparison leaves slack."
+          }
+        ],
+        "takeaway": "A conservative logarithm estimate is enough to invert the policy guarantee.",
+        "boundary": "There is no need for the new tolerance to be smaller than the reference scale."
+      },
+      "proof_bridge": {
+        "title": "Bound the argument before taking logarithms",
+        "summary": "Write l for the reference logarithm.",
+        "steps": [
+          {
+            "title": "Order the inverse factors",
+            "detail": "Use the unit cap on x.",
+            "math": "D/x\\le D/x^2",
+            "fallback": "The product D is nonnegative."
+          },
+          {
+            "title": "Absorb the additive term",
+            "detail": "The multiplier three times l is at least one.",
+            "math": "1+3lD/x\\le3l(1+D/x^2)",
+            "fallback": "The remaining prefactor is unchanged."
+          },
+          {
+            "title": "Split and compare",
+            "detail": "Use log three at most two and log l at most l minus one.",
+            "math": "L(\\eta)\\le l+\\log3+\\log l\\le3l",
+            "fallback": "The final comparison uses l at least one."
+          }
+        ],
+        "boundary": "This numerical choice is a sufficient derivation for the corollary."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The logarithmic factor in the policy estimate",
+          "pages": "printed p. 107 / PDF p. 119",
+          "pdf_page": 119,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=119"
+        }
+      ]
+    },
+    {
+      "slug": "rl-target-tolerance",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Corollary 8.7, from the desired gap to the tolerance",
+        "pages": "printed p. 100 / PDF p. 112",
+        "pdf_page": 112,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112"
+      },
+      "notation": [
+        {
+          "term": "α",
+          "meaning": "Requested policy error."
+        },
+        {
+          "term": "x",
+          "meaning": "Capped reference scale."
+        },
+        {
+          "term": "η",
+          "meaning": "Statistical tolerance."
+        },
+        {
+          "term": "L",
+          "meaning": "Logarithmic factor used for the round count."
+        }
+      ],
+      "algorithm": {
+        "title": "Work backward from accuracy",
+        "kind": "A target tolerance",
+        "steps": [
+          {
+            "title": "Square the goal",
+            "detail": "A factor nine in the original estimate becomes eighty-one.",
+            "math": "9^2=81",
+            "fallback": "Both sides of the desired comparison are nonnegative."
+          },
+          {
+            "title": "Cap the scale",
+            "detail": "Account for dimension and horizon.",
+            "math": "x=\\min(1,\\alpha^2/(81dH^3))",
+            "fallback": "The reference scale lies in the required interval."
+          },
+          {
+            "title": "Calculate the tolerance",
+            "detail": "Use the previous logarithm comparison.",
+            "math": "\\eta^2=x/(3L(x))",
+            "fallback": "The logarithm is positive."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.target_tolerance"
+      ],
+      "source_theorems": [
+        {
+          "label": "Numerical accuracy at the chosen tolerance",
+          "pages": "printed 100 / PDF 112",
+          "pdf_page": 112,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112",
+          "math": "\\begin{gathered}\\eta>0\\\\9\\eta\\sqrt{dH^3L(\\eta)}\\le\\alpha\\end{gathered}",
+          "fallback": "The tolerance computed from the desired gap is positive and makes the policy upper bound at most that gap.",
+          "plain": "The tolerance computed from the desired gap is positive and makes the policy upper bound at most that gap.",
+          "relationship": "Use the capped square scale, the logarithm comparison and cancellation under the square root.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix the horizon and dimension, common norm budgets and a positive requested policy gap.",
+            "assumptions": "Positive horizon, dimension and requested accuracy with both budgets at least one.",
+            "parameters": "The tolerance uses the square root of the scaled target.",
+            "guarantee": "The tolerance computed from the desired gap is positive and makes the policy upper bound at most that gap.",
+            "evaluation": "Select a strictly positive tolerance before choosing any batch size."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This is a numerical estimate prior to the sampling argument."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Three goals on a unit problem",
+        "intro": "The scale grows quadratically until it reaches the cap.",
+        "steps": [
+          {
+            "title": "Use a goal of three",
+            "detail": "The squared ratio is one ninth.",
+            "math": "x(3)=1/9",
+            "fallback": "The cap is inactive."
+          },
+          {
+            "title": "Reach the boundary",
+            "detail": "At a goal of nine the two arguments coincide.",
+            "math": "x(9)=1",
+            "fallback": "Both choices give one."
+          },
+          {
+            "title": "Pass the boundary",
+            "detail": "At a goal of ten the cap is active.",
+            "math": "x(10)=1",
+            "fallback": "The chosen tolerance stops increasing."
+          }
+        ],
+        "takeaway": "The cap avoids imposing an upper limit on the input goal.",
+        "boundary": "For a one-stage task these large goals illustrate the cap algebraically. They are weaker than the trivial return bound."
+      },
+      "proof_bridge": {
+        "title": "Compare the squares",
+        "summary": "The same logarithm is used to calculate the tolerance and to justify its accuracy.",
+        "steps": [
+          {
+            "title": "Substitute the upper estimate",
+            "detail": "Apply the comparison to the new logarithm.",
+            "math": "\\eta^2L(\\eta)\\le\\eta^2\\,3L(x)",
+            "fallback": "The squared tolerance is positive."
+          },
+          {
+            "title": "Cancel",
+            "detail": "Use its defining equality.",
+            "math": "\\eta^2\\,3L(x)=x",
+            "fallback": "Only the reference scale remains."
+          },
+          {
+            "title": "Use the cap",
+            "detail": "The uncapped ratio bounds the minimum from above.",
+            "math": "81dH^3x\\le\\alpha^2",
+            "fallback": "Take nonnegative square roots."
+          }
+        ],
+        "boundary": "The numerical coefficient nine here includes the cost of recommending the policy from empirical scores."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Policy error after selecting a round",
+          "pages": "printed p. 107 / PDF p. 119",
+          "pdf_page": 119,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=119"
+        }
+      ]
+    },
+    {
+      "slug": "rl-sufficient-batch",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Corollary 8.7, inversion of a finite-class radius",
+        "pages": "printed p. 100 / PDF p. 112",
+        "pdf_page": 112,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112"
+      },
+      "notation": [
+        {
+          "term": "K",
+          "meaning": "Loss bound for the chosen observation rule."
+        },
+        {
+          "term": "n",
+          "meaning": "Number of candidates."
+        },
+        {
+          "term": "m",
+          "meaning": "Observations in a single batch."
+        },
+        {
+          "term": "u",
+          "meaning": "Natural logarithm of twice nTH divided by the total failure probability."
+        }
+      ],
+      "algorithm": {
+        "title": "Invert the rate",
+        "kind": "A sufficient batch size",
+        "steps": [
+          {
+            "title": "Use the local budget",
+            "detail": "A union bound will cover all stages and rounds.",
+            "math": "p=\\delta/(TH)",
+            "fallback": "The logarithm becomes u."
+          },
+          {
+            "title": "Square the radius",
+            "detail": "The dependence on K becomes quadratic.",
+            "math": "r^2=2K^2u/m",
+            "fallback": "The radius uses the finite-class estimate."
+          },
+          {
+            "title": "Round up",
+            "detail": "Also exclude a zero denominator.",
+            "math": "M=\\max(1,\\lceil2K^2u/\\eta^2\\rceil)",
+            "fallback": "Choose m at least M."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.sufficient_batch"
+      ],
+      "source_theorems": [
+        {
+          "label": "The integer batch threshold suffices",
+          "pages": "printed 100 / PDF 112",
+          "pdf_page": 112,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112",
+          "math": "\\begin{gathered}m\\ge M\\implies m>0\\\\K\\sqrt{2\\log(2nTH/\\delta)/m}\\le\\eta\\end{gathered}",
+          "fallback": "The radius at the local budget is at most the specified tolerance for every qualifying batch size.",
+          "plain": "The radius at the local budget is at most the specified tolerance for every qualifying batch size.",
+          "relationship": "Use the lower bounds on the count and compare the squared radius after expanding the allocated logarithm.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a positive number of candidates, stages and rounds. Take a nonnegative uniform loss bound and a failure probability strictly between zero and one.",
+            "assumptions": "Nonnegative loss bound, positive counts, positive tolerance and interior total failure probability.",
+            "parameters": "Any batch size at least the stated threshold.",
+            "guarantee": "The radius at the local budget is at most the specified tolerance for every qualifying batch size.",
+            "evaluation": "Check the radius at every batch size at or above a concrete threshold."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The floor of one makes the statement valid at zero loss bound."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "One stage and one candidate",
+        "intro": "Use one round, unit tolerance and failure probability one half.",
+        "steps": [
+          {
+            "title": "Simplify the logarithm",
+            "detail": "The ratio inside it is four.",
+            "math": "u=\\log4",
+            "fallback": "This is positive."
+          },
+          {
+            "title": "Use loss bound one",
+            "detail": "The threshold before rounding is about 2.77.",
+            "math": "M=\\lceil2\\log4\\rceil=3",
+            "fallback": "Three observations suffice."
+          },
+          {
+            "title": "Use loss bound zero",
+            "detail": "The unrounded expression vanishes.",
+            "math": "M=\\max(1,0)=1",
+            "fallback": "This explains the extra floor."
+          }
+        ],
+        "takeaway": "The formula applies without a strictly positive loss bound.",
+        "boundary": "This is a sufficient size obtained by inverting an upper bound. Actual observations can concentrate more tightly."
+      },
+      "proof_bridge": {
+        "title": "Turn the integer condition into a real inequality",
+        "summary": "Every batch above the threshold satisfies two useful inequalities.",
+        "steps": [
+          {
+            "title": "Keep the floor",
+            "detail": "The maximum includes one.",
+            "math": "m\\ge1",
+            "fallback": "Division by m is legitimate."
+          },
+          {
+            "title": "Remove the ceiling",
+            "detail": "Use the real lower bound and multiply by the squared tolerance.",
+            "math": "2K^2u\\le m\\eta^2",
+            "fallback": "No division by the loss bound is needed."
+          },
+          {
+            "title": "Recover the radius",
+            "detail": "Divide by m and compare nonnegative square roots.",
+            "math": "K\\sqrt{2u/m}\\le\\eta",
+            "fallback": "The logarithm is nonnegative."
+          }
+        ],
+        "boundary": "The horizon and round count in the logarithm must be the same as in the failure allocation."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Allocated local budget",
+          "pages": "printed p. 99 / PDF p. 111",
+          "pdf_page": 111,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111"
+        }
+      ]
+    },
+    {
+      "slug": "rl-finite-draws",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Algorithm 8, measurable choice from a finite class",
+        "pages": "printed p. 99 / PDF p. 111",
+        "pdf_page": 111,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111"
+      },
+      "notation": [
+        {
+          "term": "Y",
+          "meaning": "History space for a round."
+        },
+        {
+          "term": "i",
+          "meaning": "Candidate chosen from a history."
+        },
+        {
+          "term": "g",
+          "meaning": "Candidate whose loss is being tested."
+        },
+        {
+          "term": "b",
+          "meaning": "Statistical radius for one batch."
+        }
+      ],
+      "algorithm": {
+        "title": "Form the accuracy event",
+        "kind": "Measurable finite choices",
+        "steps": [
+          {
+            "title": "Condition on history",
+            "detail": "The current choice is a function of the recorded history.",
+            "math": "i=f(y)",
+            "fallback": "Each fiber is measurable."
+          },
+          {
+            "title": "Select a population error",
+            "detail": "Hold the tested candidate fixed and vary the chosen candidate.",
+            "math": "a_g(y)=E_h(f(y),g)",
+            "fallback": "This is a measurable function of y."
+          },
+          {
+            "title": "Test all candidates",
+            "detail": "Intersect the absolute-error tests over the class.",
+            "math": "\\forall g,\\quad \\lvert\\bar L_g-a_g(y)\\rvert\\le b",
+            "fallback": "Each test is jointly measurable."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.measurable_by_fibers",
+        "BanditRLProof.RL.BellmanRank.finite_draws"
+      ],
+      "source_theorems": [
+        {
+          "label": "A measurable real function of the choice",
+          "pages": "printed 99 / PDF 111",
+          "pdf_page": 111,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111",
+          "math": "\\begin{gathered}f^{-1}(\\{i\\})\\text{ measurable for each }i\\\\\\Longrightarrow a\\circ f\\text{ measurable}\\end{gathered}",
+          "fallback": "For a countable candidate type, any real function of a selection with measurable fibers is measurable.",
+          "plain": "For a countable candidate type, any real function of a selection with measurable fibers is measurable.",
+          "relationship": "Expand each preimage into a union of fibers over indices whose assigned value is in the given set.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a finite candidate set, a measurable history space, an observation space and a supplied law for the recorded run.",
+            "assumptions": "A countable candidate type and measurable choice fibers.",
+            "parameters": "Any real-valued function on the candidate type.",
+            "guarantee": "For a countable candidate type, any real function of a selection with measurable fibers is measurable.",
+            "evaluation": "Pass from the sampling and selection conditions to the run predicate used in the policy estimate."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This lemma also applies to a countably infinite index type."
+          }
+        },
+        {
+          "label": "Complete the run conditions",
+          "pages": "printed 99 / PDF 111",
+          "pdf_page": 111,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111",
+          "math": "\\begin{gathered}\\text{finite draws},\\quad b\\le\\eta\\\\\\Longrightarrow\\text{joint tests measurable}\\end{gathered}",
+          "fallback": "Given the statistical rate, its dominance by the tolerance and the population identities, finite draws imply the full sampled-run predicate.",
+          "plain": "Given the statistical rate, its dominance by the tolerance and the population identities, finite draws imply the full sampled-run predicate.",
+          "relationship": "Apply the fiber lemma to each selected population error and use joint measurability of the batch tests.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a finite candidate set, a measurable history space, an observation space and a supplied law for the recorded run.",
+            "assumptions": "Finite class, supplied draws, valid rate, population identities and a rate bounded by the tolerance at the chosen budget.",
+            "parameters": "Arbitrary measurable history and observation spaces.",
+            "guarantee": "Given the statistical rate, its dominance by the tolerance and the population identities, finite draws imply the full sampled-run predicate.",
+            "evaluation": "Pass from the sampling and selection conditions to the run predicate used in the policy estimate."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The actual sampling and optimization conditions are preserved."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A binary decision",
+        "intro": "A real history selects one of two candidate means.",
+        "steps": [
+          {
+            "title": "Split the histories",
+            "detail": "Write A for the histories selecting the first candidate.",
+            "math": "A=\\{y:f(y)=1\\}",
+            "fallback": "A is measurable."
+          },
+          {
+            "title": "Assign two constants",
+            "detail": "Give the two choices different population values.",
+            "math": "a(1)=2,\\quad a(0)=-1",
+            "fallback": "No continuity is required."
+          },
+          {
+            "title": "Take a preimage",
+            "detail": "A positive selected value occurs exactly on A.",
+            "math": "\\{y:a(f(y))>0\\}=A",
+            "fallback": "This gives a measurable test."
+          }
+        ],
+        "takeaway": "The fibers carry all the information needed for a real function of the selection.",
+        "boundary": "The required measurability is with respect to the recorded history, which need not contain every previous observation."
+      },
+      "proof_bridge": {
+        "title": "Use countable unions and intersections",
+        "summary": "Begin with any measurable set of real numbers.",
+        "steps": [
+          {
+            "title": "Expand a preimage",
+            "detail": "Group histories by the chosen candidate.",
+            "math": "(a\\circ f)^{-1}(S)=\\bigcup_{a(i)\\in S}f^{-1}(\\{i\\})",
+            "fallback": "Countably many candidates suffice here."
+          },
+          {
+            "title": "Apply to each mean",
+            "detail": "Use the population loss at a fixed date and candidate.",
+            "math": "a(i)=E_h(i,g)",
+            "fallback": "The first part applies to arbitrary values."
+          },
+          {
+            "title": "Reuse the joint test",
+            "detail": "Combine with measurable losses and the given batch laws.",
+            "math": "\\Pr(\\text{test})\\text{ is defined}",
+            "fallback": "The choice condition passes through unchanged."
+          }
+        ],
+        "boundary": "The finite run predicate describes supplied observations and choices. Constructing such a process is a separate task."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Finite hypothesis classes",
+          "pages": "printed p. 100 / PDF p. 112",
+          "pdf_page": 112,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The conditional deviation argument",
+          "pages": "printed p. 105 / PDF p. 117",
+          "pdf_page": 117,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=117"
+        }
+      ]
+    },
+    {
+      "slug": "rl-finite-schedule",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Corollary 8.7, compatible numerical inputs",
+        "pages": "printed p. 100 / PDF p. 112",
+        "pdf_page": 112,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112"
+      },
+      "notation": [
+        {
+          "term": "α",
+          "meaning": "Requested policy accuracy."
+        },
+        {
+          "term": "η",
+          "meaning": "Positive statistical tolerance."
+        },
+        {
+          "term": "T",
+          "meaning": "Number of rounds."
+        },
+        {
+          "term": "M",
+          "meaning": "Sufficient observations per stage and round."
+        }
+      ],
+      "algorithm": {
+        "title": "Compute the inputs",
+        "kind": "A finite-class schedule",
+        "steps": [
+          {
+            "title": "Choose the tolerance",
+            "detail": "Use the capped reference scale.",
+            "math": "\\eta=\\sqrt{x/(3L(x))}",
+            "fallback": "It is positive at any positive goal."
+          },
+          {
+            "title": "Fix the count",
+            "detail": "Use coefficient eight in the logarithmic rule.",
+            "math": "T=\\lceil 8HdL(\\eta)\\rceil",
+            "fallback": "This count is independent of m."
+          },
+          {
+            "title": "Choose the batch",
+            "detail": "Use the finite-class threshold with this count.",
+            "math": "m\\ge M(K,n,H,T,\\delta,\\eta)",
+            "fallback": "The batch size can exceed the threshold."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.finite_schedule"
+      ],
+      "source_theorems": [
+        {
+          "label": "Both bounds at the chosen count",
+          "pages": "printed 100 / PDF 112",
+          "pdf_page": 112,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112",
+          "math": "\\begin{gathered}\\eta,T,m>0,\\quad R(m,\\delta/(TH))\\le\\eta\\\\9\\eta\\sqrt{dH^3L(\\eta)}\\le\\alpha\\end{gathered}",
+          "fallback": "The explicit count and every qualifying batch give positive parameters, a dominated rate and the desired policy estimate.",
+          "plain": "The explicit count and every qualifying batch give positive parameters, a dominated rate and the desired policy estimate.",
+          "relationship": "Compose the positive tolerance, positive round count and integer batch threshold estimates.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use positive horizon, rank dimension and class size, norm budgets at least one, nonnegative loss bound and a positive accuracy goal.",
+            "assumptions": "Positive horizon, dimension, class size and policy goal, admissible budgets and interior failure probability.",
+            "parameters": "A nonnegative loss bound and any batch at or above its threshold.",
+            "guarantee": "The explicit count and every qualifying batch give positive parameters, a dominated rate and the desired policy estimate.",
+            "evaluation": "Prove positivity and the statistical and policy comparisons with the same count."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The statistical comparison is an upper bound at the resulting count."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A small model with a conservative bound",
+        "intro": "Use unit structural parameters, two candidates, goal one half and failure probability one twentieth.",
+        "steps": [
+          {
+            "title": "Calculate the reference",
+            "detail": "The target scale is one over three hundred twenty-four.",
+            "math": "x=1/324",
+            "fallback": "Use natural logarithms."
+          },
+          {
+            "title": "Compute the tolerance and count",
+            "detail": "Round the count upward.",
+            "math": "\\eta\\approx0.00905,\\quad T=84",
+            "fallback": "All eighty-four rounds use the same tolerance."
+          },
+          {
+            "title": "Check the policy bound",
+            "detail": "Evaluate at the computed tolerance.",
+            "math": "9\\eta\\sqrt{L(\\eta)}\\approx0.2628",
+            "fallback": "This is below the requested half."
+          }
+        ],
+        "takeaway": "Only the batch threshold changes when the loss bound changes.",
+        "boundary": "The decimal values illustrate the exact real inequalities. The input tolerances in the proof are unrounded."
+      },
+      "proof_bridge": {
+        "title": "Separate the two numerical comparisons",
+        "summary": "Both comparisons use one and the same tolerance.",
+        "steps": [
+          {
+            "title": "Control the policy factor",
+            "detail": "The reference scale ensures the desired accuracy.",
+            "math": "9\\eta\\sqrt{dH^3L(\\eta)}\\le\\alpha",
+            "fallback": "No sampling information enters this step."
+          },
+          {
+            "title": "Allocate failure",
+            "detail": "The positive count makes the allocation valid.",
+            "math": "0<\\delta/(TH)<1",
+            "fallback": "This uses the actual count."
+          },
+          {
+            "title": "Control the rate",
+            "detail": "Use the lower bound on batch size.",
+            "math": "R(m,\\delta/(TH))\\le\\eta",
+            "fallback": "The inequality may be strict."
+          }
+        ],
+        "boundary": "These choices are sufficient. They do not assert exact equality between the tolerance and the statistical rate."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Constants in the policy estimate",
+          "pages": "printed p. 107 / PDF p. 119",
+          "pdf_page": 119,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=119"
+        }
+      ]
+    },
+    {
+      "slug": "rl-finite-action-guarantee",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Corollary 8.7, Q-mode accuracy at a fixed start",
+        "pages": "printed p. 100 / PDF p. 112",
+        "pdf_page": 112,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112"
+      },
+      "notation": [
+        {
+          "term": "K",
+          "meaning": "Loss bound of three times the horizon."
+        },
+        {
+          "term": "n",
+          "meaning": "Number of candidate indices."
+        },
+        {
+          "term": "J",
+          "meaning": "Actual expected return from the initial state."
+        },
+        {
+          "term": "α",
+          "meaning": "Requested gap to the optimal value."
+        }
+      ],
+      "algorithm": {
+        "title": "Collect Q observations",
+        "kind": "Finite-class Q accuracy",
+        "steps": [
+          {
+            "title": "Roll in",
+            "detail": "Use the selected candidate up to the tested date.",
+            "math": "s_h\\sim d_h^{\\pi_i}",
+            "fallback": "The start is fixed."
+          },
+          {
+            "title": "Act on policy",
+            "detail": "The chosen candidate supplies the tested action.",
+            "math": "a_h=\\pi_{i,h}(s_h)",
+            "fallback": "No uniform action draw is needed."
+          },
+          {
+            "title": "Test all candidates",
+            "detail": "Average each unweighted residual on the batch.",
+            "math": "K=3H",
+            "fallback": "The action count is absent from the threshold."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.finite_action_guarantee"
+      ],
+      "source_theorems": [
+        {
+          "label": "Every Q recommendation meets the goal",
+          "pages": "printed 100 / PDF 112",
+          "pdf_page": 112,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112",
+          "math": "\\begin{gathered}\\Pr(U)\\ge1-\\delta,\\quad\\omega\\in U\\\\\\forall t\\in\\mathcal M,\\quad V_0^\\star(s)-J^{\\pi_{f_t}}_0(s)\\le\\alpha\\end{gathered}",
+          "fallback": "On one measurable event of sufficient probability the empirical minimizer set is nonempty and every chosen Q policy from that set has actual gap at most the desired accuracy.",
+          "plain": "On one measurable event of sufficient probability the empirical minimizer set is nonempty and every chosen Q policy from that set has actual gap at most the desired accuracy.",
+          "relationship": "Derive the rate with loss bound three times the horizon, validate the finite run and weaken the policy comparison to the requested accuracy.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a finite class with a realizing candidate, consistent greedy policies, bounded preterminal Q scores and a fixed starting state.",
+            "assumptions": "Positive dimension and horizon, positive goal, interior failure probability, realization, consistency, bounded scores and factors, and a supplied Q run.",
+            "parameters": "Any batch above or at the threshold for three times the horizon.",
+            "guarantee": "On one measurable event of sufficient probability the empirical minimizer set is nonempty and every chosen Q policy from that set has actual gap at most the desired accuracy.",
+            "evaluation": "Obtain an event of probability at least one minus delta on which all minimizing rounds meet the target policy gap."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The minimizer set depends on the sampled history. The start is fixed."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "One numerical threshold",
+        "intro": "Take the unit problem with two candidates, accuracy one half and failure probability one twentieth.",
+        "steps": [
+          {
+            "title": "Choose the schedule",
+            "detail": "The horizon is one so the loss bound is three.",
+            "math": "K=3,\\quad T=84",
+            "fallback": "The tolerance is about 0.00905."
+          },
+          {
+            "title": "Evaluate the threshold",
+            "detail": "Use the unrounded tolerance and the local failure budget.",
+            "math": "M=1{,}936{,}851",
+            "fallback": "This is the batch size per round."
+          },
+          {
+            "title": "Compare the policy error",
+            "detail": "The sufficient upper bound is below the target.",
+            "math": "0.2628<0.5",
+            "fallback": "The displayed policy bound is rounded for illustration."
+          }
+        ],
+        "takeaway": "The calculation can be conservative even with only two hypotheses.",
+        "boundary": "This compares analytical bounds. It does not report the performance of an observed run."
+      },
+      "proof_bridge": {
+        "title": "Apply the conditional guarantee",
+        "summary": "The run conditions describe sampling and choice without assuming that the empirical estimates are accurate.",
+        "steps": [
+          {
+            "title": "Obtain the rate",
+            "detail": "Apply the unweighted finite-class estimate.",
+            "math": "R_Q(m,p)=3H\\sqrt{2\\log(2n/p)/m}",
+            "fallback": "Candidate scores are bounded by the horizon."
+          },
+          {
+            "title": "Build the event",
+            "detail": "Use measurable choice fibers, fresh batches and the computed threshold.",
+            "math": "R_Q(m,\\delta/(TH))\\le\\eta",
+            "fallback": "The supplied run meets the conditional theorem."
+          },
+          {
+            "title": "Compare all winners",
+            "detail": "Apply the numerical accuracy comparison for every minimizing round.",
+            "math": "V_0^\\star(s)-J^{\\pi_{f_t}}_0(s)\\le\\alpha",
+            "fallback": "Ties share the same event."
+          }
+        ],
+        "boundary": "General nonempty measurable actions are permitted provided the stated greedy policies and other hypotheses hold."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "On-policy action sampling",
+          "pages": "printed p. 97 / PDF p. 109",
+          "pdf_page": 109,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=109"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Algorithm 8",
+          "pages": "printed p. 99 / PDF p. 111",
+          "pdf_page": 111,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Fresh-batch accuracy",
+          "pages": "printed p. 105 / PDF p. 117",
+          "pdf_page": 117,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=117"
+        }
+      ]
+    },
+    {
+      "slug": "rl-finite-value-guarantee",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Corollary 8.7, V-mode accuracy at a fixed start",
+        "pages": "printed p. 100 / PDF p. 112",
+        "pdf_page": 112,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112"
+      },
+      "notation": [
+        {
+          "term": "A",
+          "meaning": "Number of actions."
+        },
+        {
+          "term": "K",
+          "meaning": "Bound for the weighted loss."
+        },
+        {
+          "term": "n",
+          "meaning": "Number of candidate indices."
+        },
+        {
+          "term": "η",
+          "meaning": "Tolerance used to compute the count and the historical radius."
+        }
+      ],
+      "algorithm": {
+        "title": "Collect V observations",
+        "kind": "Finite-class V accuracy",
+        "steps": [
+          {
+            "title": "Roll in",
+            "detail": "Use the selected candidate only up to the tested date.",
+            "math": "s_h\\sim d_h^{\\pi_i}",
+            "fallback": "Its past actions determine the state law."
+          },
+          {
+            "title": "Explore",
+            "detail": "Draw an action uniformly and sample the actual next state.",
+            "math": "\\Pr(a_h=a\\mid s_h)=1/A",
+            "fallback": "The exploration law uses a finite action space."
+          },
+          {
+            "title": "Weight the residual",
+            "detail": "Keep a contribution for each matching candidate.",
+            "math": "w_g=A\\,\\mathbf1\\{a_h=\\pi_{g,h}(s_h)\\}",
+            "fallback": "The resulting loss is bounded by three times AH."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.finite_value_guarantee"
+      ],
+      "source_theorems": [
+        {
+          "label": "Every V recommendation meets the goal",
+          "pages": "printed 100 / PDF 112",
+          "pdf_page": 112,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112",
+          "math": "\\begin{gathered}\\Pr(U)\\ge1-\\delta,\\quad\\omega\\in U\\\\\\forall t\\in\\mathcal M,\\quad V_0^\\star(s)-J^{\\pi_{f_t}}_0(s)\\le\\alpha\\end{gathered}",
+          "fallback": "A measurable event of probability at least one minus delta ensures existence and the desired gap for every empirical V minimizer.",
+          "plain": "A measurable event of probability at least one minus delta ensures existence and the desired gap for every empirical V minimizer.",
+          "relationship": "Use the weighted finite-class rate, the finite run reduction and the V policy estimate at the derived tolerance.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use finite nonempty actions with measurable singletons, a finite realizable candidate class with bounded preterminal Q scores and a supplied V run.",
+            "assumptions": "Positive dimension, horizon and goal, interior failure probability, finite measurable actions with measurable singletons, realization, consistency, bounded scores and factors, and supplied V draws.",
+            "parameters": "Any batch at or above the threshold for three times the action count times the horizon.",
+            "guarantee": "A measurable event of probability at least one minus delta ensures existence and the desired gap for every empirical V minimizer.",
+            "evaluation": "Give an actual return guarantee at the fixed starting state with the V-specific batch threshold."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The minimizing set depends on the observations at the fixed start."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two actions at the same target",
+        "intro": "Use unit structural parameters and two candidates, with target one half and total failure probability one twentieth.",
+        "steps": [
+          {
+            "title": "Double the bound",
+            "detail": "Uniform exploration over two actions doubles the largest weight.",
+            "math": "K=6",
+            "fallback": "The count remains eighty-four."
+          },
+          {
+            "title": "Square the bound",
+            "detail": "The real threshold depends on the square of K.",
+            "math": "6^2/3^2=4",
+            "fallback": "The logarithm and tolerance stay fixed."
+          },
+          {
+            "title": "Round separately",
+            "detail": "Apply the integer formula for this mode.",
+            "math": "M=7{,}747{,}404",
+            "fallback": "The integer threshold is four times the Q threshold in this example."
+          }
+        ],
+        "takeaway": "The quadratic factor arises from squaring the loss bound.",
+        "boundary": "Rounding can affect the exact ratio for other parameters."
+      },
+      "proof_bridge": {
+        "title": "Transfer the weighted estimate",
+        "summary": "The uniform event controls every candidate evaluated on each observed batch.",
+        "steps": [
+          {
+            "title": "Estimate the weighted mean",
+            "detail": "Use the finite-class inequality for weighted losses.",
+            "math": "R_V(m,p)=3AH\\sqrt{2\\log(2n/p)/m}",
+            "fallback": "The population error has the tested action rule."
+          },
+          {
+            "title": "Use the schedule",
+            "detail": "The computed size handles the local failure budget.",
+            "math": "R_V(m,\\delta/(TH))\\le\\eta",
+            "fallback": "This validates the statistical input to the run."
+          },
+          {
+            "title": "Read off the gap",
+            "detail": "Apply the V guarantee and the target comparison.",
+            "math": "V_0^\\star(s)-J^{\\pi_{f_t}}_0(s)\\le\\alpha",
+            "fallback": "Every empirical minimizer is covered."
+          }
+        ],
+        "boundary": "The event is for a supplied run in V mode. No simultaneous statement for both modes is required."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "V errors use the tested candidate at the current date",
+          "pages": "printed p. 97 / PDF p. 109",
+          "pdf_page": 109,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=109"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Uniform action sampling",
+          "pages": "printed p. 99 / PDF p. 111",
+          "pdf_page": 111,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The uniform event",
+          "pages": "printed p. 105 / PDF p. 117",
+          "pdf_page": 117,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=117"
+        }
+      ]
     }
   ]
 }

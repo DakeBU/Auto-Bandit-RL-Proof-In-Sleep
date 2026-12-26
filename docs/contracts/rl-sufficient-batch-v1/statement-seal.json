@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Corollary 8.7, inversion of a finite-class radius, printed p. 100 / PDF p. 112",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Fix a positive number of candidates, stages and rounds. Take a nonnegative uniform loss bound and a failure probability strictly between zero and one.",
+    "Nonnegative loss bound, positive counts, positive tolerance and interior total failure probability."
+  ],
+  "representation": [
+    "The horizon and round count in the logarithm must be the same as in the failure allocation.",
+    "Use an integer ceiling with a lower bound of one. The argument requires a nonnegative loss bound and strictly positive tolerance."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.sufficient_batch": {
+      "header": "theorem sufficient_batch :\n  ∀ (K : ℝ) (n H T m : ℕ) (δ ε : ℝ), 0 ≤ K → 0 < n → 0 < H → 0 < T →\n    0 < δ → δ < 1 → 0 < ε → sufficientBatch K n H T δ ε ≤ m →\n      0 < m ∧ finiteRadius K n m (δ / (T * (H:ℝ))) ≤ ε",
+      "sha256": "4ec2645356a9a320cdca20a7ae9389ecca6c3b757d47400e7784126886b1e059"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/SufficientBatch.lean": "23cfdeb1d557572b2c0ab4a7edd3e1d349fa76f54084059ec454dabc9d7656a8"
+  },
+  "blind_packet_sha256": "cf15bcb8c3c4ccaebe1acaceffa3b3d29247d2345e5e3ebf05ac67f286d0cb03",
+  "packet_digests": [
+    "cf15bcb8c3c4ccaebe1acaceffa3b3d29247d2345e5e3ebf05ac67f286d0cb03"
+  ],
+  "reviewed_statement": "def sufficientBatch (K : ℝ) (n H T : ℕ) (δ ε : ℝ) : ℕ :=\n  max 1 ⌈2 * K^2 * Real.log (2 * n * T * (H:ℝ) / δ) / ε^2⌉₊\n\ndef sufficientBatchTarget : Prop :=\n  ∀ (K : ℝ) (n H T m : ℕ) (δ ε : ℝ), 0 ≤ K → 0 < n → 0 < H → 0 < T →\n    0 < δ → δ < 1 → 0 < ε → sufficientBatch K n H T δ ε ≤ m →\n      0 < m ∧ finiteRadius K n m (δ / (T * (H:ℝ))) ≤ ε",
+  "correspondence": "An inversion of the stated upper rate. Actual minimal sample complexity is outside the claim."
+}
