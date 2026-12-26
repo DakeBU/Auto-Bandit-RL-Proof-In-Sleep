@@ -84451,6 +84451,1079 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=108"
         }
       ]
+    },
+    {
+      "slug": "rl-covered-rate",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Corollary 8.13, combining uniform rates",
+        "pages": "printed p. 104 / PDF p. 116",
+        "pdf_page": 116,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=116"
+      },
+      "notation": [
+        {
+          "term": "I",
+          "meaning": "Finite nonempty set of group indices."
+        },
+        {
+          "term": "U",
+          "meaning": "Family of groups covering the class."
+        },
+        {
+          "term": "r",
+          "meaning": "Shared numerical rate."
+        },
+        {
+          "term": "p",
+          "meaning": "Target failure probability."
+        }
+      ],
+      "algorithm": {
+        "title": "Work at one date and one data law",
+        "kind": "A uniform rate for a finite cover",
+        "steps": [
+          {
+            "title": "Fix the inputs",
+            "detail": "Use the same sample size and distribution for each group.",
+            "math": "n=\\# I",
+            "fallback": "The number n is positive."
+          },
+          {
+            "title": "Allocate failure",
+            "detail": "Give each group the same confidence parameter.",
+            "math": "p_i=p/n",
+            "fallback": "This is a valid probability in the open unit interval."
+          },
+          {
+            "title": "Form the intersection",
+            "detail": "Require success for every group.",
+            "math": "E=\\bigcap_{i\\in I}E_i",
+            "fallback": "A finite intersection is measurable."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.covered_rate"
+      ],
+      "source_theorems": [
+        {
+          "label": "A finite cover costs a confidence division",
+          "pages": "printed 199 / PDF 211",
+          "pdf_page": 211,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=211",
+          "math": "\\begin{gathered}G=\\bigcup_{i\\in I}U_i\\\\r_{\\rm cover}(m,p)=r(m,p/\\# I)\\end{gathered}",
+          "fallback": "Uniform rates with a shared radius on a finite nonempty cover imply the corresponding uniform rate with the divided confidence argument on the entire class.",
+          "plain": "Uniform rates with a shared radius on a finite nonempty cover imply the corresponding uniform rate with the divided confidence argument on the entire class.",
+          "relationship": "Apply the finite event intersection theorem and use the cover separately for integrability and pointwise deviations.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Use any nonempty finite index set and an arbitrary family of candidate groups covering the class. Assume a common uniform rate on each group.",
+            "assumptions": "A finite nonempty family covering all candidates, with the same uniform rate on each component.",
+            "parameters": "Any horizon, measurable observation space and candidate type.",
+            "guarantee": "Uniform rates with a shared radius on a finite nonempty cover imply the corresponding uniform rate with the divided confidence argument on the entire class.",
+            "evaluation": "Lift the rate to the entire class for every date and data law."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "An empty individual group is allowed. The index set must be nonempty."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two overlapping groups",
+        "intro": "Consider a class with three named candidates and two groups.",
+        "steps": [
+          {
+            "title": "Cover the class",
+            "detail": "The middle candidate belongs to both groups.",
+            "math": "U_1=\\{a,b\\},\\quad U_2=\\{b,c\\}",
+            "fallback": "The union contains all three candidates."
+          },
+          {
+            "title": "Allocate five percent",
+            "detail": "Use half of the total failure allowance for each group.",
+            "math": "p_1=p_2=0.025",
+            "fallback": "The same data may be used for both groups."
+          },
+          {
+            "title": "Read the guarantee",
+            "detail": "Every candidate belongs to a successful group on the intersection.",
+            "math": "\\Pr(E_1\\cap E_2)\\ge0.95",
+            "fallback": "The overlap causes no extra factor."
+          }
+        ],
+        "takeaway": "The count is over the groups in the supplied cover.",
+        "boundary": "Independence of the success events is unnecessary."
+      },
+      "proof_bridge": {
+        "title": "Check the full uniform-rate contract",
+        "summary": "A measurable witness must control every candidate on the same data.",
+        "steps": [
+          {
+            "title": "Get integrability",
+            "detail": "For any candidate use a group containing it.",
+            "math": "g\\in U_i",
+            "fallback": "The local rate supplies integrability."
+          },
+          {
+            "title": "Bound failure",
+            "detail": "Use the finite union inequality for the complements.",
+            "math": "\\Pr(E^c)\\le\\sum_i p/n=p",
+            "fallback": "The full event has sufficient probability."
+          },
+          {
+            "title": "Transfer a deviation",
+            "detail": "Use one covering group for the given candidate.",
+            "math": "\\lvert\\widehat L_g-L_g\\rvert\\le r(m,p/n)",
+            "fallback": "The event is common to all choices."
+          }
+        ],
+        "boundary": "This step concerns one data law at a time. The adaptive use passes through a separate conditional sampling theorem."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Assumption 8.5",
+          "pages": "printed p. 99 / PDF p. 111",
+          "pdf_page": 111,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Lemma A.20",
+          "pages": "printed p. 198 / PDF p. 210",
+          "pdf_page": 210,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=210"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Proof of the union step",
+          "pages": "printed p. 199 / PDF p. 211",
+          "pdf_page": 211,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=211"
+        }
+      ]
+    },
+    {
+      "slug": "rl-log-batch",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Corollary 8.13, choosing an explicit batch size",
+        "pages": "printed p. 104 / PDF p. 116",
+        "pdf_page": 116,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=116"
+      },
+      "notation": [
+        {
+          "term": "K",
+          "meaning": "Real prefactor."
+        },
+        {
+          "term": "a",
+          "meaning": "Nonnegative coefficient of the logarithm."
+        },
+        {
+          "term": "b",
+          "meaning": "Argument multiplier at least one."
+        },
+        {
+          "term": "R",
+          "meaning": "Nonnegative confidence cost."
+        }
+      ],
+      "algorithm": {
+        "title": "Define the threshold",
+        "kind": "An integer size for a logarithmic inequality",
+        "steps": [
+          {
+            "title": "Choose the scale",
+            "detail": "Ensure it is at least one and large enough for the sample-dependent term.",
+            "math": "u=\\max(1,2K^2a/\\varepsilon^2)",
+            "fallback": "This scale uses only prescribed inputs."
+          },
+          {
+            "title": "Account for the logarithm",
+            "detail": "Evaluate the logarithm at this fixed scale.",
+            "math": "M_1=u(1+\\log(bu))",
+            "fallback": "This term is at least one."
+          },
+          {
+            "title": "Handle confidence",
+            "detail": "Add the remaining cost and round up.",
+            "math": "M=\\lceil M_1+2K^2R/\\varepsilon^2\\rceil",
+            "fallback": "Any larger integer is permitted."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.log_batch"
+      ],
+      "source_theorems": [
+        {
+          "label": "A sufficient inverse of the log-dependent bound",
+          "pages": "printed 104 / PDF 116",
+          "pdf_page": 116,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=116",
+          "math": "\\begin{gathered}m\\ge M\\Longrightarrow m>0\\\\K^2(a\\log(bm)+R)\\le\\varepsilon^2m\\end{gathered}",
+          "fallback": "Every integer at least the explicit threshold satisfies the squared inequality and is positive.",
+          "plain": "Every integer at least the explicit threshold satisfies the squared inequality and is positive.",
+          "relationship": "Split the logarithm at u, apply the tangent bound to the ratio and use both lower bounds on u.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Given a positive tolerance, consider a squared radius involving a logarithm of the sample size and a separate confidence cost.",
+            "assumptions": "Nonnegative coefficient and confidence cost, argument multiplier at least one, positive tolerance.",
+            "parameters": "Any real prefactor and natural batch size reaching the threshold.",
+            "guarantee": "Every integer at least the explicit threshold satisfies the squared inequality and is positive.",
+            "evaluation": "Choose a sufficient positive integer threshold independent of the unknown size."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Only the square of the prefactor occurs in this lemma."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A case with scale one",
+        "intro": "Take prefactor one, coefficient one half, argument multiplier one, tolerance one and confidence cost one.",
+        "steps": [
+          {
+            "title": "Compute the scale",
+            "detail": "The second expression in the maximum equals one.",
+            "math": "u=1",
+            "fallback": "The fixed logarithm vanishes."
+          },
+          {
+            "title": "Round the total",
+            "detail": "Add one for the scale and two for confidence.",
+            "math": "M=\\lceil1+2\\rceil=3",
+            "fallback": "The threshold is positive."
+          },
+          {
+            "title": "Check the inequality",
+            "detail": "At the threshold the left side is smaller than the right.",
+            "math": "\\tfrac12\\log 3+1\\le3",
+            "fallback": "This example has slack."
+          }
+        ],
+        "takeaway": "The general statement covers every larger batch size too.",
+        "boundary": "Even when the prefactor is zero the prescription selects a positive integer."
+      },
+      "proof_bridge": {
+        "title": "Bound the moving logarithm",
+        "summary": "The ratio of the batch size and the fixed scale is positive.",
+        "steps": [
+          {
+            "title": "Split the argument",
+            "detail": "Factor out the fixed scale.",
+            "math": "\\log(bm)=\\log(bu)+\\log(m/u)",
+            "fallback": "Only the final term still depends on m."
+          },
+          {
+            "title": "Use the tangent line",
+            "detail": "Apply the logarithm inequality to the ratio.",
+            "math": "\\log(m/u)\\le m/u-1",
+            "fallback": "The linear term can consume at most half the available squared budget."
+          },
+          {
+            "title": "Combine",
+            "detail": "The threshold covers the fixed terms.",
+            "math": "K^2(a\\log(bm)+R)\\le\\varepsilon^2 m",
+            "fallback": "The ceiling guarantees that the real threshold is met."
+          }
+        ],
+        "boundary": "This is a scalar inequality. It does not establish concentration for any particular function class."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Logarithmic terms in the radius",
+          "pages": "printed p. 198 / PDF p. 210",
+          "pdf_page": 210,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=210"
+        }
+      ]
+    },
+    {
+      "slug": "rl-support-radius",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Corollary 8.13, a sufficient batch for the weighted radius",
+        "pages": "printed p. 104 / PDF p. 116",
+        "pdf_page": 116,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=116"
+      },
+      "notation": [
+        {
+          "term": "A",
+          "meaning": "Number of available actions."
+        },
+        {
+          "term": "s",
+          "meaning": "Number of active coordinates."
+        },
+        {
+          "term": "W",
+          "meaning": "Weight radius."
+        },
+        {
+          "term": "K",
+          "meaning": "Entire prefactor of the assumed rate."
+        }
+      ],
+      "algorithm": {
+        "title": "Bound the two complexity terms",
+        "kind": "A sample size for the V radius",
+        "steps": [
+          {
+            "title": "Choose a multiplier",
+            "detail": "Combine the weight and action contributions.",
+            "math": "b=(1+AW)eA",
+            "fallback": "This number is at least one."
+          },
+          {
+            "title": "Compare the arguments",
+            "detail": "Every positive integer m is at least one.",
+            "math": "1+AWm\\le bm,\\quad emA\\le bm",
+            "fallback": "Apply monotonicity of the logarithm."
+          },
+          {
+            "title": "Collect the coefficients",
+            "detail": "The two terms have the same coefficient s.",
+            "math": "a=2s",
+            "fallback": "Use the threshold for a single logarithm."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.support_radius"
+      ],
+      "source_theorems": [
+        {
+          "label": "Control the weighted numerical radius",
+          "pages": "printed 104 / PDF 116",
+          "pdf_page": 116,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=116",
+          "math": "\\begin{gathered}b=(1+AW)eA,\\quad a=2s\\\\R\\ge\\log(1/p),\\quad m\\ge M\\\\\\Longrightarrow\\quad r(m,p)\\le\\varepsilon\\end{gathered}",
+          "fallback": "The explicit batch computed with the two common logarithm bounds is positive and suffices for the specified numerical radius.",
+          "plain": "The explicit batch computed with the two common logarithm bounds is positive and suffices for the specified numerical radius.",
+          "relationship": "Use monotonicity, the scalar threshold and nonnegativity of the expression under the square root.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a positive action count and support size. Include all scale factors from the assumed rate in the prefactor K.",
+            "assumptions": "Nonnegative prefactor and weight bound, positive numbers of actions and selected coordinates and positive tolerance.",
+            "parameters": "A failure probability strictly between zero and one and a supplied upper bound on its logarithmic cost.",
+            "guarantee": "The explicit batch computed with the two common logarithm bounds is positive and suffices for the specified numerical radius.",
+            "evaluation": "Give a sufficient integer size for the radius with one weight term and one action term."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This is an implication for the numerical function. The uniform event is a separate premise."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two actions and one active coordinate",
+        "intro": "Take a weight radius of one.",
+        "steps": [
+          {
+            "title": "Compute b",
+            "detail": "Multiply the two contributions.",
+            "math": "b=(1+2)e\\cdot2=6e",
+            "fallback": "The prefactor K is still separate."
+          },
+          {
+            "title": "Check the first term",
+            "detail": "Use the lower bound one on the batch size.",
+            "math": "1+2m\\le3m\\le6em",
+            "fallback": "The weight logarithm fits."
+          },
+          {
+            "title": "Check the second term",
+            "detail": "The action logarithm has the smaller argument.",
+            "math": "2em\\le6em",
+            "fallback": "Both are bounded by the common logarithm."
+          }
+        ],
+        "takeaway": "Combining the terms makes the sufficient batch larger but avoids a search over candidate sizes.",
+        "boundary": "The two original logarithms remain in the radius evaluated on the sample."
+      },
+      "proof_bridge": {
+        "title": "Check the squared inequality",
+        "summary": "Denote the sum of the weighted logarithms by Q.",
+        "steps": [
+          {
+            "title": "Insert confidence",
+            "detail": "Use an upper bound R on the log of the inverse probability.",
+            "math": "\\log(1/p)\\le R",
+            "fallback": "The argument of the square root is nonnegative."
+          },
+          {
+            "title": "Apply the scalar result",
+            "detail": "The threshold supplies the bound at all larger sample sizes.",
+            "math": "K^2(Q+\\log(1/p))\\le\\varepsilon^2m",
+            "fallback": "The batch size is positive."
+          },
+          {
+            "title": "Take the root",
+            "detail": "Divide by the sample size and compare squares.",
+            "math": "r(m,p)\\le\\varepsilon",
+            "fallback": "The specified prefactor is nonnegative."
+          }
+        ],
+        "boundary": "The prefactor can include the action count and horizon. Its dependence must be fixed before comparing different support families."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The weighted loss",
+          "pages": "printed p. 197 / PDF p. 209",
+          "pdf_page": 209,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=209"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The two logarithms",
+          "pages": "printed p. 198 / PDF p. 210",
+          "pdf_page": 210,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=210"
+        }
+      ]
+    },
+    {
+      "slug": "rl-support-cost",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Corollary 8.13, counting the allowed supports",
+        "pages": "printed p. 104 / PDF p. 116",
+        "pdf_page": 116,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=116"
+      },
+      "notation": [
+        {
+          "term": "D",
+          "meaning": "Total number of coordinates."
+        },
+        {
+          "term": "s",
+          "meaning": "Common support size."
+        },
+        {
+          "term": "Φ",
+          "meaning": "Nonempty finite support family."
+        },
+        {
+          "term": "n",
+          "meaning": "Number of supports in that family."
+        }
+      ],
+      "algorithm": {
+        "title": "Count the candidates",
+        "kind": "Cost of a support family",
+        "steps": [
+          {
+            "title": "Check membership",
+            "detail": "Every allowed support has exactly s coordinates.",
+            "math": "\\# K=s",
+            "fallback": "The elements come from the same coordinate set."
+          },
+          {
+            "title": "Compare with all supports",
+            "detail": "The full collection contains every member of the family.",
+            "math": "n\\le\\binom Ds",
+            "fallback": "This can be a strict inequality."
+          },
+          {
+            "title": "Take the logarithm",
+            "detail": "Use the all-subsets estimate.",
+            "math": "\\log n\\le s\\log(eD/s)",
+            "fallback": "The count is positive."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.support_cost"
+      ],
+      "source_theorems": [
+        {
+          "label": "Log count of any equal-size support family",
+          "pages": "printed 104 / PDF 116",
+          "pdf_page": 116,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=116",
+          "math": "\\log\\#\\Phi\\le s\\log(eD/s)",
+          "fallback": "Any nonempty family of distinct s-element supports among D coordinates satisfies the same upper bound as the full family.",
+          "plain": "Any nonempty family of distinct s-element supports among D coordinates satisfies the same upper bound as the full family.",
+          "relationship": "Prove inclusion in the full family, compare positive cardinalities and use the existing binomial estimate.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Select s coordinates from D and keep any nonempty collection of such supports.",
+            "assumptions": "Nonempty finite family of subsets of the D coordinates, each of size s.",
+            "parameters": "Positive support size at most the ambient dimension.",
+            "guarantee": "Any nonempty family of distinct s-element supports among D coordinates satisfies the same upper bound as the full family.",
+            "evaluation": "Bound the logarithm of the number actually kept using the ambient dimension and the support size."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Use the actual count in the failure allocation even if a larger bound is chosen for the batch."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two coordinates out of four",
+        "intro": "The full family consists of the six possible unordered pairs.",
+        "steps": [
+          {
+            "title": "Keep a subfamily",
+            "detail": "Choose just the two disjoint pairs.",
+            "math": "\\Phi=\\{\\{1,2\\},\\{3,4\\}\\}",
+            "fallback": "The smaller family has two supports."
+          },
+          {
+            "title": "Compare counts",
+            "detail": "The exact cost uses the smaller count.",
+            "math": "\\log 2\\le\\log 6",
+            "fallback": "The all-pairs count is also a valid upper bound."
+          },
+          {
+            "title": "Use the dimension formula",
+            "detail": "There are four coordinates and the support size is two.",
+            "math": "\\log 6\\le2\\log(2e)",
+            "fallback": "This estimate works in both cases."
+          }
+        ],
+        "takeaway": "When the exact number of supports is known it can offer a smaller sufficient batch.",
+        "boundary": "A family containing just one support has logarithmic cost zero."
+      },
+      "proof_bridge": {
+        "title": "Pass from membership to a real bound",
+        "summary": "The existing counting theorem already handles the full family.",
+        "steps": [
+          {
+            "title": "Form the inclusion",
+            "detail": "Use the size condition to establish membership.",
+            "math": "\\Phi\\subseteq\\{K\\subseteq[D]:\\#K=s\\}",
+            "fallback": "Duplicate subsets are absent."
+          },
+          {
+            "title": "Compare log counts",
+            "detail": "The logarithm is increasing on positive arguments.",
+            "math": "\\log\\#\\Phi\\le\\log\\binom Ds",
+            "fallback": "Nonemptiness supplies positivity."
+          },
+          {
+            "title": "Apply the known estimate",
+            "detail": "Use the logarithmic binomial bound.",
+            "math": "\\log\\binom Ds\\le s\\log(eD/s)",
+            "fallback": "The dimension enters only here."
+          }
+        ],
+        "boundary": "This comparison controls a statistical confidence cost. It says nothing about how fast the supports can be searched."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The family of all supports",
+          "pages": "printed p. 199 / PDF p. 211",
+          "pdf_page": 211,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=211"
+        }
+      ]
+    },
+    {
+      "slug": "rl-support-schedule",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Corollary 8.13, a choice of rounds and batch size",
+        "pages": "printed p. 104 / PDF p. 116",
+        "pdf_page": 116,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=116"
+      },
+      "notation": [
+        {
+          "term": "α",
+          "meaning": "Target policy error."
+        },
+        {
+          "term": "ε",
+          "meaning": "Chosen tolerance."
+        },
+        {
+          "term": "T",
+          "meaning": "Number of rounds."
+        },
+        {
+          "term": "J",
+          "meaning": "Upper bound on the logarithm of the group count."
+        }
+      ],
+      "algorithm": {
+        "title": "Choose the parameters in order",
+        "kind": "From accuracy to the selection budget",
+        "steps": [
+          {
+            "title": "Select a tolerance",
+            "detail": "Use the earlier tolerance calculation with support size s as dimension.",
+            "math": "9\\varepsilon\\sqrt{sH^3 L(\\varepsilon)}\\le\\alpha",
+            "fallback": "The logarithm L depends on the rank budgets."
+          },
+          {
+            "title": "Select the rounds",
+            "detail": "Take the established integer prescription.",
+            "math": "T=\\lceil8HsL(\\varepsilon)\\rceil",
+            "fallback": "The round count is positive."
+          },
+          {
+            "title": "Compute the batch size",
+            "detail": "Use the common multiplier and the combined confidence cost.",
+            "math": "R=J+\\log(TH/\\delta)",
+            "fallback": "The threshold now uses only known inputs."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.support_schedule"
+      ],
+      "source_theorems": [
+        {
+          "label": "A sufficient schedule for a finite cover",
+          "pages": "printed 104 / PDF 116",
+          "pdf_page": 116,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=116",
+          "math": "\\begin{gathered}R=J+\\log(TH/\\delta)\\\\r(m,\\delta/(THn))\\le\\varepsilon\\\\9\\varepsilon\\sqrt{sH^3L(\\varepsilon)}\\le\\alpha\\end{gathered}",
+          "fallback": "At the tolerance and rounds prescribed by the target accuracy, every batch meeting the threshold has radius at most the tolerance. The policy bound is at most the requested error.",
+          "plain": "At the tolerance and rounds prescribed by the target accuracy, every batch meeting the threshold has radius at most the tolerance. The policy bound is at most the requested error.",
+          "relationship": "Split the log confidence cost into the actual group count and the round-stage allocation. Then combine the radius and tolerance lemmas.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a positive horizon and support size, factor budgets at least one, a target accuracy and a failure probability. Use any upper bound J on the log group count.",
+            "assumptions": "Positive horizon, active dimension, group and action counts, budgets at least one, nonnegative prefactor and weight bound.",
+            "parameters": "Positive accuracy, failure probability between zero and one, log count bounded by J and sufficient batch size.",
+            "guarantee": "At the tolerance and rounds prescribed by the target accuracy, every batch meeting the threshold has radius at most the tolerance. The policy bound is at most the requested error.",
+            "evaluation": "Control both the allocated radius and the policy expression with a single schedule."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The inequalities avoid any assumption that the tolerance must be the exact statistical radius."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A concrete confidence allocation",
+        "intro": "Take one stage, 192 rounds and 45 supports with failure probability one twentieth.",
+        "steps": [
+          {
+            "title": "Count tests",
+            "detail": "Each date and round tests all groups.",
+            "math": "THn=8640",
+            "fallback": "A test here refers to a whole group."
+          },
+          {
+            "title": "Compute the local probability",
+            "detail": "Share the total failure allowance evenly.",
+            "math": "p_0=1/172800",
+            "fallback": "This remains strictly positive."
+          },
+          {
+            "title": "Compare logarithms",
+            "detail": "The exact log count is sufficient.",
+            "math": "\\log(1/p_0)=\\log45+\\log3840",
+            "fallback": "The two terms separate support search from the earlier schedule."
+          }
+        ],
+        "takeaway": "Using a conservative J increases the batch threshold but need not change the actual probability allocated to each group.",
+        "boundary": "The number of groups can also be one. The schedule still accounts for all rounds and dates."
+      },
+      "proof_bridge": {
+        "title": "Verify the two inequalities",
+        "summary": "The chosen tolerance links the deterministic and statistical calculations.",
+        "steps": [
+          {
+            "title": "Check the probability",
+            "detail": "The denominator contains three positive integers.",
+            "math": "0<\\delta/(THn)<1",
+            "fallback": "The input to the rate is valid."
+          },
+          {
+            "title": "Apply the batch result",
+            "detail": "Use the upper bound on the logarithm of the inverse probability.",
+            "math": "r(m,\\delta/(THn))\\le\\varepsilon",
+            "fallback": "This guarantees only the numerical comparison."
+          },
+          {
+            "title": "Apply the tolerance result",
+            "detail": "Return to the desired accuracy.",
+            "math": "9\\varepsilon\\sqrt{sH^3L(\\varepsilon)}\\le\\alpha",
+            "fallback": "The next statement supplies the probability event."
+          }
+        ],
+        "boundary": "The rate and rank assumptions needed for a policy theorem must still be verified for the model and candidate class."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The accuracy bound",
+          "pages": "printed p. 100 / PDF p. 112",
+          "pdf_page": 112,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The weighted radius",
+          "pages": "printed p. 198 / PDF p. 210",
+          "pdf_page": 210,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=210"
+        }
+      ]
+    },
+    {
+      "slug": "rl-support-guarantee",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Corollary 8.13, a conditional policy theorem for a cover",
+        "pages": "printed p. 104 / PDF p. 116",
+        "pdf_page": 116,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=116"
+      },
+      "notation": [
+        {
+          "term": "L",
+          "meaning": "Importance-weighted residual."
+        },
+        {
+          "term": "n",
+          "meaning": "Number of groups covering the class."
+        },
+        {
+          "term": "f",
+          "meaning": "Candidate used to generate a round."
+        },
+        {
+          "term": "α",
+          "meaning": "Requested accuracy at the starting state."
+        }
+      ],
+      "algorithm": {
+        "title": "Use the actual data",
+        "kind": "A conditional guarantee for V elimination",
+        "steps": [
+          {
+            "title": "Estimate the loss",
+            "detail": "A uniform action contributes only when it agrees with the tested greedy action.",
+            "math": "L_g=A\\,\\mathbf{1}_{a=\\pi_g(s)}D_g",
+            "fallback": "This uses the action count A."
+          },
+          {
+            "title": "Allocate confidence",
+            "detail": "Use the common component rate after division among the groups.",
+            "math": "p_0=\\delta/(THn)",
+            "fallback": "A group can include infinitely many scores."
+          },
+          {
+            "title": "Check the run",
+            "detail": "Use the chosen tolerance for each cumulative squared-error constraint.",
+            "math": "\\sum_{i<t}\\widehat E_{i,h}(g)^2\\le T\\varepsilon^2",
+            "fallback": "Optimism is required whenever the feasible set is nonempty."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.support_guarantee"
+      ],
+      "source_theorems": [
+        {
+          "label": "A common high-probability event for all minimizing rounds",
+          "pages": "printed 104 / PDF 116",
+          "pdf_page": 116,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=116",
+          "math": "\\begin{gathered}\\Pr(V)\\ge1-\\delta\\\\\\omega\\in V,\\quad t\\in\\mathcal T_{\\min}(\\omega)\\\\\\Longrightarrow\\quad\\Delta_t(\\omega)\\le\\alpha\\end{gathered}",
+          "fallback": "The prescribed batch and round counts ensure that all minimizing recommendations have policy gap at most the target on one measurable event of sufficient mass.",
+          "plain": "The prescribed batch and round counts ensure that all minimizing recommendations have policy gap at most the target on one measurable event of sufficient mass.",
+          "relationship": "Use the divided-confidence uniform rate to supply the rate premise of the V guarantee, then invoke the numerical schedule.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Assume a realizing candidate, consistent greedy policies, common V factor bounds and the single-group uniform rate for the importance-weighted losses. Use a supplied run with conditionally fresh batches.",
+            "assumptions": "A finite nonempty cover, a common weighted uniform rate per group, consistency, realization, V budgets and supplied conditional draws and almost-sure feasible maximizers.",
+            "parameters": "Fixed start, nonempty finite actions with measurable singletons, common log count bound J, positive accuracy and admissible failure probability.",
+            "guarantee": "The prescribed batch and round counts ensure that all minimizing recommendations have policy gap at most the target on one measurable event of sufficient mass.",
+            "evaluation": "Bound the policy gap at the fixed start with the prescribed accuracy and total failure probability."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The loss in the local premise is the actual weighted loss. The joint event measurability and conditional draws remain explicit."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A tie in the final comparison",
+        "intro": "Suppose three recorded rounds have these empirical self-error sums.",
+        "steps": [
+          {
+            "title": "List the scores",
+            "detail": "Each sum uses the policy actually sampled in that round.",
+            "math": "(0.3,0.1,0.1)",
+            "fallback": "There are two equal smallest scores."
+          },
+          {
+            "title": "Identify all minimizers",
+            "detail": "Number the rounds from zero.",
+            "math": "\\mathcal T_{\\min}=\\{1,2\\}",
+            "fallback": "Either recommendation is permitted."
+          },
+          {
+            "title": "Read the event",
+            "detail": "The bound holds for every minimizing choice on the same event.",
+            "math": "\\forall t\\in\\mathcal T_{\\min},\\quad\\Delta_t\\le\\alpha",
+            "fallback": "This conclusion uses all the model and sampling assumptions."
+          }
+        ],
+        "takeaway": "The final tie does not require another confidence division.",
+        "boundary": "The proof does not select a measurable implementation of an optimizer."
+      },
+      "proof_bridge": {
+        "title": "Pass from rates to recommendations",
+        "summary": "The history and batch law are part of the theorem.",
+        "steps": [
+          {
+            "title": "Lift the rate",
+            "detail": "Intersect the local good events at any fixed stage and probability law.",
+            "math": "r_{\\rm cover}(m,p)=r(m,p/n)",
+            "fallback": "This supplies the full uniform-rate premise."
+          },
+          {
+            "title": "Verify the history-dependent conditions",
+            "detail": "The conditional batch law and joint test measurability are supplied.",
+            "math": "r_{\\rm cover}(m,\\delta/(TH))\\le\\varepsilon",
+            "fallback": "The schedule proves the remaining numerical premise."
+          },
+          {
+            "title": "Apply the V guarantee",
+            "detail": "Transfer the policy comparison to the requested error.",
+            "math": "\\Pr(\\text{good event})\\ge1-\\delta",
+            "fallback": "Every minimizing round is covered."
+          }
+        ],
+        "boundary": "This is a conditional theorem for an existing run. The assumptions do not follow from the size of the cover alone."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Importance weighting and Algorithm 8",
+          "pages": "printed p. 99 / PDF p. 111",
+          "pdf_page": 111,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Theorem 8.6",
+          "pages": "printed p. 100 / PDF p. 112",
+          "pdf_page": 112,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Component rates",
+          "pages": "printed p. 198 / PDF p. 210",
+          "pdf_page": 210,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=210"
+        }
+      ]
+    },
+    {
+      "slug": "rl-sparse-guarantee",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Corollary 8.13, the sparse support specialization",
+        "pages": "printed p. 104 / PDF p. 116",
+        "pdf_page": 116,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=116"
+      },
+      "notation": [
+        {
+          "term": "N",
+          "meaning": "Ambient dimension."
+        },
+        {
+          "term": "d",
+          "meaning": "Common support size and V rank bound."
+        },
+        {
+          "term": "Φ",
+          "meaning": "Actual support family."
+        },
+        {
+          "term": "J",
+          "meaning": "Permitted upper bound on the logarithmic count."
+        }
+      ],
+      "algorithm": {
+        "title": "Specialize the cover",
+        "kind": "A conditional sparse guarantee",
+        "steps": [
+          {
+            "title": "Choose the indices",
+            "detail": "Use the supplied family as the group index type.",
+            "math": "n=\\#\\Phi",
+            "fallback": "The family need not contain all subsets."
+          },
+          {
+            "title": "Bound the selection term",
+            "detail": "Use the number of all supports to choose the size threshold.",
+            "math": "J=d\\log(eN/d)",
+            "fallback": "This covers the actual log count."
+          },
+          {
+            "title": "Keep the true probability",
+            "detail": "Use the supplied family size in the deviation test.",
+            "math": "p_0=\\delta/(THn)",
+            "fallback": "The conservative count does not replace n here."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.sparse_guarantee"
+      ],
+      "source_theorems": [
+        {
+          "label": "An explicit conditional guarantee for sparse supports",
+          "pages": "printed 104 / PDF 116",
+          "pdf_page": 116,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=116",
+          "math": "\\begin{gathered}J=d\\log(eN/d)\\\\p_0=\\delta/(TH\\#\\Phi)\\\\\\Pr(V)\\ge1-\\delta\\end{gathered}",
+          "fallback": "Use the dimension-based batch threshold and actual count-based confidence. Every minimizing policy on the common event achieves the target accuracy.",
+          "plain": "Use the dimension-based batch threshold and actual count-based confidence. Every minimizing policy on the common event achieves the target accuracy.",
+          "relationship": "Apply the support count and use it as the cost input to the finite cover policy theorem.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a nonempty collection of distinct supports of size d in N coordinates. The associated candidate groups cover the class and each comes with the same weighted uniform rate.",
+            "assumptions": "Equal-size support family covering the class, per-support V rates, consistency, realization, common rank budgets and a supplied run satisfying the sampling, measurability and choice conditions.",
+            "parameters": "Positive support size at most the ambient dimension, finite nonempty measurable actions with measurable singletons and the stated sufficient batch.",
+            "guarantee": "Use the dimension-based batch threshold and actual count-based confidence. Every minimizing policy on the common event achieves the target accuracy.",
+            "evaluation": "Give a sufficient sample count for the V guarantee using the dimension bound on the log count."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The groups are indexed by supports. The theorem does not assert the linear-class concentration premise from this indexing."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two active coordinates in ten",
+        "intro": "Use all two-element subsets of a ten-coordinate system.",
+        "steps": [
+          {
+            "title": "Count the supports",
+            "detail": "Order inside each pair is irrelevant.",
+            "math": "n=\\binom{10}{2}=45",
+            "fallback": "There are forty-five candidate groups."
+          },
+          {
+            "title": "Compute the extra term",
+            "detail": "The dimension formula can be used to size the batch.",
+            "math": "\\log45\\le2\\log(5e)",
+            "fallback": "The exact count can also be used in the general result."
+          },
+          {
+            "title": "Allocate within a round",
+            "detail": "At a fixed round and date, divide the failure allowance over the groups.",
+            "math": "p_0=\\delta/(45TH)",
+            "fallback": "The theorem tests each weighted class at that confidence."
+          }
+        ],
+        "takeaway": "The ambient dimension enters this part of the batch calculation through a logarithm.",
+        "boundary": "The number of possible supports can still be large enough to make a direct computational search costly."
+      },
+      "proof_bridge": {
+        "title": "Preserve the statistical hypotheses",
+        "summary": "The specialized proof reuses the entire policy theorem.",
+        "steps": [
+          {
+            "title": "Check nonemptiness",
+            "detail": "Use one support to supply the required nonempty index type.",
+            "math": "\\#\\Phi>0",
+            "fallback": "This makes the division valid."
+          },
+          {
+            "title": "Apply the count",
+            "detail": "Use the logarithmic upper bound for the prescribed threshold.",
+            "math": "\\log\\#\\Phi\\le J",
+            "fallback": "The rank parameter remains d."
+          },
+          {
+            "title": "Read the policy event",
+            "detail": "Use the same data, test events and recorded choices.",
+            "math": "\\forall t\\in\\mathcal T_{\\min},\\quad\\Delta_t\\le\\alpha",
+            "fallback": "This holds on a measurable event of probability at least one minus delta."
+          }
+        ],
+        "boundary": "The infinite linear class rate for a fixed action priority remains a separate task. This conditional result does not establish or disprove that rate."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Algorithm 8 in V mode",
+          "pages": "printed p. 99 / PDF p. 111",
+          "pdf_page": 111,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The policy bound",
+          "pages": "printed p. 100 / PDF p. 112",
+          "pdf_page": 112,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The separate statistical premise",
+          "pages": "printed p. 198 / PDF p. 210",
+          "pdf_page": 210,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=210"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Sparse feature selection",
+          "pages": "printed p. 199 / PDF p. 211",
+          "pdf_page": 211,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=211"
+        }
+      ]
     }
   ]
 }

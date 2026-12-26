@@ -36193,6 +36193,146 @@
         "BanditRLProof.RL.BellmanRank.error_size",
         "BanditRLProof.StageControl.switch_seed"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.covered_rate",
+      "title": "A finite cover costs a confidence division",
+      "chapter": "rl-covered-rate",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "Uniform rates with a shared radius on a finite nonempty cover imply the corresponding uniform rate with the divided confidence argument on the entire class.",
+      "math": "\\begin{gathered}G=\\bigcup_{i\\in I}U_i\\\\r_{\\rm cover}(m,p)=r(m,p/\\# I)\\end{gathered}",
+      "intuition": "Apply the finite event intersection theorem and use the cover separately for integrability and pointwise deviations.",
+      "why": "Give each group a share of the failure probability. The intersection of their good events controls every candidate covered by at least one group.",
+      "position": "A finite cover costs a confidence division",
+      "proof_idea": "Apply the finite event intersection theorem and use the cover separately for integrability and pointwise deviations.",
+      "lean_notes": "An empty individual group is allowed. The index set must be nonempty.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.uniformRate",
+        "BanditRLProof.RL.BellmanRank.uniformEvent",
+        "BanditRLProof.RL.UniformLoss.simultaneous"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.log_batch",
+      "title": "A sufficient inverse of the log-dependent bound",
+      "chapter": "rl-log-batch",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Every integer at least the explicit threshold satisfies the squared inequality and is positive.",
+      "math": "\\begin{gathered}m\\ge M\\Longrightarrow m>0\\\\K^2(a\\log(bm)+R)\\le\\varepsilon^2m\\end{gathered}",
+      "intuition": "Split the logarithm at u, apply the tangent bound to the ratio and use both lower bounds on u.",
+      "why": "Scale the unknown batch size by a fixed number. The logarithm of the ratio is bounded by a linear expression, leaving a threshold that can be computed before sampling.",
+      "position": "A sufficient inverse of the log-dependent bound",
+      "proof_idea": "Split the logarithm at u, apply the tangent bound to the ratio and use both lower bounds on u.",
+      "lean_notes": "Only the square of the prefactor occurs in this lemma.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.logBatch"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.support_radius",
+      "title": "Control the weighted numerical radius",
+      "chapter": "rl-support-radius",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The explicit batch computed with the two common logarithm bounds is positive and suffices for the specified numerical radius.",
+      "math": "\\begin{gathered}b=(1+AW)eA,\\quad a=2s\\\\R\\ge\\log(1/p),\\quad m\\ge M\\\\\\Longrightarrow\\quad r(m,p)\\le\\varepsilon\\end{gathered}",
+      "intuition": "Use monotonicity, the scalar threshold and nonnegativity of the expression under the square root.",
+      "why": "Bound each logarithm by a common expression. A single scalar threshold then controls the numerical radius whenever the supplied confidence cost covers the log of the inverse failure probability.",
+      "position": "Control the weighted numerical radius",
+      "proof_idea": "Use monotonicity, the scalar threshold and nonnegativity of the expression under the square root.",
+      "lean_notes": "This is an implication for the numerical function. The uniform event is a separate premise.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.supportRadius",
+        "BanditRLProof.RL.BellmanRank.supportBatch",
+        "BanditRLProof.RL.BellmanRank.log_batch"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.support_cost",
+      "title": "Log count of any equal-size support family",
+      "chapter": "rl-support-cost",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "Any nonempty family of distinct s-element supports among D coordinates satisfies the same upper bound as the full family.",
+      "math": "\\log\\#\\Phi\\le s\\log(eD/s)",
+      "intuition": "Prove inclusion in the full family, compare positive cardinalities and use the existing binomial estimate.",
+      "why": "A family of distinct supports of the same size is a subset of the full family. The logarithmic upper bound for the full family therefore applies even when the actual candidate list is much shorter.",
+      "position": "Log count of any equal-size support family",
+      "proof_idea": "Prove inclusion in the full family, compare positive cardinalities and use the existing binomial estimate.",
+      "lean_notes": "Use the actual count in the failure allocation even if a larger bound is chosen for the batch.",
+      "dependencies": [
+        "BanditRLProof.RL.UniformLoss.count_subsets",
+        "BanditRLProof.RL.UniformLoss.choices"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.support_schedule",
+      "title": "A sufficient schedule for a finite cover",
+      "chapter": "rl-support-schedule",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "At the tolerance and rounds prescribed by the target accuracy, every batch meeting the threshold has radius at most the tolerance. The policy bound is at most the requested error.",
+      "math": "\\begin{gathered}R=J+\\log(TH/\\delta)\\\\r(m,\\delta/(THn))\\le\\varepsilon\\\\9\\varepsilon\\sqrt{sH^3L(\\varepsilon)}\\le\\alpha\\end{gathered}",
+      "intuition": "Split the log confidence cost into the actual group count and the round-stage allocation. Then combine the radius and tolerance lemmas.",
+      "why": "Choose a tolerance from the desired policy error. This fixes the rounds. A separate explicit batch threshold then makes the statistical radius fit that tolerance.",
+      "position": "A sufficient schedule for a finite cover",
+      "proof_idea": "Split the log confidence cost into the actual group count and the round-stage allocation. Then combine the radius and tolerance lemmas.",
+      "lean_notes": "The inequalities avoid any assumption that the tolerance must be the exact statistical radius.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.target_tolerance",
+        "BanditRLProof.RL.BellmanRank.rank_rounds",
+        "BanditRLProof.RL.BellmanRank.support_radius",
+        "BanditRLProof.RL.BellmanRank.supportBatch"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.support_guarantee",
+      "title": "A common high-probability event for all minimizing rounds",
+      "chapter": "rl-support-guarantee",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The prescribed batch and round counts ensure that all minimizing recommendations have policy gap at most the target on one measurable event of sufficient mass.",
+      "math": "\\begin{gathered}\\Pr(V)\\ge1-\\delta\\\\\\omega\\in V,\\quad t\\in\\mathcal T_{\\min}(\\omega)\\\\\\Longrightarrow\\quad\\Delta_t(\\omega)\\le\\alpha\\end{gathered}",
+      "intuition": "Use the divided-confidence uniform rate to supply the rate premise of the V guarantee, then invoke the numerical schedule.",
+      "why": "The finite union argument and the explicit schedule now apply to the losses actually observed by the algorithm. The guarantee covers every minimizing recommendation on one event.",
+      "position": "A common high-probability event for all minimizing rounds",
+      "proof_idea": "Use the divided-confidence uniform rate to supply the rate premise of the V guarantee, then invoke the numerical schedule.",
+      "lean_notes": "The loss in the local premise is the actual weighted loss. The joint event measurability and conditional draws remain explicit.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.covered_rate",
+        "BanditRLProof.RL.BellmanRank.support_schedule",
+        "BanditRLProof.RL.BellmanRank.value_guarantee",
+        "BanditRLProof.RL.BellmanRank.weightedFamily",
+        "BanditRLProof.RL.BellmanRank.sampledRun"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.sparse_guarantee",
+      "title": "An explicit conditional guarantee for sparse supports",
+      "chapter": "rl-sparse-guarantee",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Use the dimension-based batch threshold and actual count-based confidence. Every minimizing policy on the common event achieves the target accuracy.",
+      "math": "\\begin{gathered}J=d\\log(eN/d)\\\\p_0=\\delta/(TH\\#\\Phi)\\\\\\Pr(V)\\ge1-\\delta\\end{gathered}",
+      "intuition": "Apply the support count and use it as the cost input to the finite cover policy theorem.",
+      "why": "Combine the logarithmic count for supports with the policy theorem for a finite cover. The sufficient batch uses an upper bound on the log count while the confidence division uses the actual family size.",
+      "position": "An explicit conditional guarantee for sparse supports",
+      "proof_idea": "Apply the support count and use it as the cost input to the finite cover policy theorem.",
+      "lean_notes": "The groups are indexed by supports. The theorem does not assert the linear-class concentration premise from this indexing.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.support_guarantee",
+        "BanditRLProof.RL.BellmanRank.support_cost",
+        "BanditRLProof.RL.BellmanRank.supportBatch"
+      ]
     }
   ]
 }

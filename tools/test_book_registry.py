@@ -2640,6 +2640,40 @@ class BookRegistryTests(unittest.TestCase):
                 self.assertEqual([chapter], nodes[key]["chapters"])
                 self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
 
+    def test_support_cost_and_conditional_sparse_guarantee(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-covered-rate", (
+                "covered_rate",
+            )),
+            ("rl-log-batch", (
+                "log_batch", "logBatch",
+            )),
+            ("rl-support-radius", (
+                "support_radius", "supportRadius", "supportBatch",
+            )),
+            ("rl-support-cost", (
+                "support_cost",
+            )),
+            ("rl-support-schedule", (
+                "support_schedule",
+            )),
+            ("rl-support-guarantee", (
+                "support_guarantee",
+            )),
+            ("rl-sparse-guarantee", (
+                "sparse_guarantee",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.RL.BellmanRank." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
     def test_sleeping_kt_and_policy_comparisons_have_distinct_owners(self):
         registry = self.registry(verified=True)
         nodes = membership_index(registry)
@@ -2819,6 +2853,7 @@ class BookRegistryTests(unittest.TestCase):
         for name, next_name in (
             ("BanditRL.OnlineGradientDescent.iterate", "regret"),
             ("BanditRL.OnlineGradientDescent.iterateVariable", "regretVariable"),
+            ("BanditRL.OnlineSubgradientDescent.iterate", "regret"),
             ("BanditRL.OnlineLearning.prefixCoefficient", "linearFTLPredict"),
         ):
             with self.subTest(name=name):

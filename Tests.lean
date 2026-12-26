@@ -571,3 +571,10 @@ import Tests.SuccessorValueFactors
 import Tests.NormalizedValueRank
 import Tests.TransitionBudgets
 import Tests.UnitBudgetFailure
+import Tests.CoveredRate
+import Tests.LogBatch
+import Tests.SupportRadius
+import Tests.SupportCost
+import Tests.SupportSchedule
+import Tests.SupportGuarantee
+import Tests.SparseGuarantee

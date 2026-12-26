@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Corollary 8.13, a choice of rounds and batch size, printed p. 104 / PDF p. 116",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=116"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Fix a positive horizon and support size, factor budgets at least one, a target accuracy and a failure probability. Use any upper bound J on the log group count.",
+    "Positive horizon, active dimension, group and action counts, budgets at least one, nonnegative prefactor and weight bound."
+  ],
+  "representation": [
+    "The rate and rank assumptions needed for a policy theorem must still be verified for the model and candidate class.",
+    "Choose the earlier explicit tolerance and rounds. Add the upper bound on log group count to the round-stage confidence cost only in the batch threshold."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.support_schedule": {
+      "header": "theorem support_schedule :\n  ∀ (H s n m A : ℕ) (B C K W δ α J : ℝ),\n    0 < H → 0 < s → 0 < n → 0 < A → 1 ≤ B → 1 ≤ C →\n    0 ≤ K → 0 ≤ W → 0 < δ → δ < 1 → 0 < α → Real.log (n:ℝ) ≤ J →\n    let ε := targetTolerance H s B C α\n    let T := rankRounds H s B C ε\n    supportBatch K W A s ε (J + Real.log (T*(H:ℝ)/δ)) ≤ m →\n      0 < ε ∧ 0 < T ∧ 0 < m ∧\n      supportRadius K W A s m (δ / (T * (H:ℝ)) / n) ≤ ε ∧\n      9 * (ε * Real.sqrt ((s:ℝ) * (H:ℝ)^3 * rankLog H s B C ε)) ≤ α",
+      "sha256": "4797382516e897cbcaa079fd8661536984b03f75ab793b52dbbecbf059dd68fa"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/SupportSchedule.lean": "40a87ba8751ab2752f76c49555254f190fd7c4e63bb3447138f562e775dfc247"
+  },
+  "blind_packet_sha256": "3c8fb13d4d3929a0fa677dc19cb8c311fef1508d8fc8ce0795021c548f06b40d",
+  "packet_digests": [
+    "3c8fb13d4d3929a0fa677dc19cb8c311fef1508d8fc8ce0795021c548f06b40d"
+  ],
+  "reviewed_statement": "def supportScheduleTarget : Prop :=\n  ∀ (H s n m A : ℕ) (B C K W δ α J : ℝ),\n    0 < H → 0 < s → 0 < n → 0 < A → 1 ≤ B → 1 ≤ C →\n    0 ≤ K → 0 ≤ W → 0 < δ → δ < 1 → 0 < α → Real.log (n:ℝ) ≤ J →\n    let ε := targetTolerance H s B C α\n    let T := rankRounds H s B C ε\n    supportBatch K W A s ε (J + Real.log (T*(H:ℝ)/δ)) ≤ m →\n      0 < ε ∧ 0 < T ∧ 0 < m ∧\n      supportRadius K W A s m (δ / (T * (H:ℝ)) / n) ≤ ε ∧\n      9 * (ε * Real.sqrt ((s:ℝ) * (H:ℝ)^3 * rankLog H s B C ε)) ≤ α",
+  "correspondence": "No group growth assumption is needed in this scalar lemma."
+}

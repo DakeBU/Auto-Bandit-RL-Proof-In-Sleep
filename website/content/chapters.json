@@ -9253,6 +9253,153 @@
         "The obstruction fixes the normalization constant in the hypotheses. A larger one is also a valid normalization for the same transition."
       ],
       "status": "compiled"
+    },
+    {
+      "slug": "rl-covered-rate",
+      "title": "What if several classes cover the same candidate?",
+      "short_title": "A uniform rate for a finite cover",
+      "summary": "Give each group a share of the failure probability. The intersection of their good events controls every candidate covered by at least one group.",
+      "audience": "Readers studying the statistical cost of searching several representations.",
+      "completion_definition": "At failure probability p the full class may use the component radius evaluated at p divided by the group count.",
+      "learning_goals": [
+        "Divide the confidence budget.",
+        "Intersect the events.",
+        "Use the cover to select a witness."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/CoveredRate.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "A uniform rate on each individual group is a premise. The groups can overlap and may contain infinitely many candidates."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-log-batch",
+      "title": "How can we choose m when the bound contains log m?",
+      "short_title": "An integer size for a logarithmic inequality",
+      "summary": "Scale the unknown batch size by a fixed number. The logarithm of the ratio is bounded by a linear expression, leaving a threshold that can be computed before sampling.",
+      "audience": "Readers studying a reusable scalar step in sample complexity calculations.",
+      "completion_definition": "Every integer at least the stated threshold satisfies the squared inequality.",
+      "learning_goals": [
+        "Fix the scale.",
+        "Separate the logarithm.",
+        "Check the ceiling."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/LogBatch.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The formula is sufficient and can overshoot the smallest valid sample size."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-support-radius",
+      "title": "Can the two logarithms use one threshold?",
+      "short_title": "A sample size for the V radius",
+      "summary": "Bound each logarithm by a common expression. A single scalar threshold then controls the numerical radius whenever the supplied confidence cost covers the log of the inverse failure probability.",
+      "audience": "Readers studying the calculation needed after a single-support concentration result is available.",
+      "completion_definition": "The numerical radius at any batch above the threshold is at most the target tolerance.",
+      "learning_goals": [
+        "Choose a common multiplier.",
+        "Add the two estimates.",
+        "Take the square root."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/SupportRadius.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "This calculation does not prove that the chosen radius is valid for a particular tie rule."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-support-cost",
+      "title": "What if only some of the supports are searched?",
+      "short_title": "Cost of a support family",
+      "summary": "A family of distinct supports of the same size is a subset of the full family. The logarithmic upper bound for the full family therefore applies even when the actual candidate list is much shorter.",
+      "audience": "Readers studying how the ambient dimension enters the confidence cost.",
+      "completion_definition": "The confidence cost can use the actual log count or the upper bound from all supports.",
+      "learning_goals": [
+        "Embed the subfamily.",
+        "Compare the cardinalities.",
+        "Apply the all-subsets bound."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/SupportCost.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "A collection with repeated indices must account for the indices in the actual union bound. The theorem uses a set of distinct supports."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-support-schedule",
+      "title": "How can accuracy determine the schedule in advance?",
+      "short_title": "From accuracy to the selection budget",
+      "summary": "Choose a tolerance from the desired policy error. This fixes the rounds. A separate explicit batch threshold then makes the statistical radius fit that tolerance.",
+      "audience": "Readers studying how the confidence for rounds, dates and supports enters the size of a batch.",
+      "completion_definition": "The tolerance, round count and sample size are positive. Both numerical comparisons hold.",
+      "learning_goals": [
+        "Select the tolerance.",
+        "Compute the rounds.",
+        "Insert the logarithmic confidence cost."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/SupportSchedule.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The algorithm is run with the chosen tolerance. The allocated radius may be smaller than that tolerance."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-support-guarantee",
+      "title": "When does a cover give a policy guarantee?",
+      "short_title": "A conditional guarantee for V elimination",
+      "summary": "The finite union argument and the explicit schedule now apply to the losses actually observed by the algorithm. The guarantee covers every minimizing recommendation on one event.",
+      "audience": "Readers studying how the statistical assumption enters an adaptive policy comparison.",
+      "completion_definition": "The good event has probability at least one minus the failure allowance. Every round minimizing the empirical self-error sum gives the requested policy accuracy on that event.",
+      "learning_goals": [
+        "Lift the component rate.",
+        "Verify the numerical tolerance.",
+        "Apply the V policy theorem."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/SupportGuarantee.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The rate is imposed on each group for every data law. This step does not derive it from a linear parameterization."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-sparse-guarantee",
+      "title": "What extra cost comes from unknown coordinates?",
+      "short_title": "A conditional sparse guarantee",
+      "summary": "Combine the logarithmic count for supports with the policy theorem for a finite cover. The sufficient batch uses an upper bound on the log count while the confidence division uses the actual family size.",
+      "audience": "Readers studying the dependence on ambient dimension when the other parameters are fixed.",
+      "completion_definition": "With fixed prefactor, weight and rank budgets and the supplied run assumptions, the additional term in the batch threshold grows at most logarithmically with the ambient dimension for fixed support size.",
+      "learning_goals": [
+        "Count possible supports.",
+        "Choose the batch.",
+        "Apply the cover theorem."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/SparseGuarantee.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "A support here labels a group. The group rate and the rank of the full class are still separate hypotheses."
+      ],
+      "status": "compiled"
     }
   ]
 }

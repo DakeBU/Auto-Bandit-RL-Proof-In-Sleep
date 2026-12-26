@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Corollary 8.13, choosing an explicit batch size, printed p. 104 / PDF p. 116",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=116"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Given a positive tolerance, consider a squared radius involving a logarithm of the sample size and a separate confidence cost.",
+    "Nonnegative coefficient and confidence cost, argument multiplier at least one, positive tolerance."
+  ],
+  "representation": [
+    "This is a scalar inequality. It does not establish concentration for any particular function class.",
+    "Use a real scale at least one and a natural ceiling. The squared inequality allows a signed prefactor and a vanishing slope."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.log_batch": {
+      "header": "theorem log_batch :\n  ∀ (K a b ε R : ℝ) (m : ℕ), 0 ≤ a → 1 ≤ b → 0 < ε → 0 ≤ R →\n    logBatch K a b ε R ≤ m →\n    0 < m ∧ K^2*(a*Real.log (b*m) + R) ≤ ε^2*m",
+      "sha256": "be28389683262008956bba073b19b84313a789d1bf919049ff8c986802cedbc8"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/LogBatch.lean": "5eb7a9f44429bdb41cc8279e8d10d7e6f0db956ca720a36ab629139a56b08a01"
+  },
+  "blind_packet_sha256": "3c8fb13d4d3929a0fa677dc19cb8c311fef1508d8fc8ce0795021c548f06b40d",
+  "packet_digests": [
+    "3c8fb13d4d3929a0fa677dc19cb8c311fef1508d8fc8ce0795021c548f06b40d"
+  ],
+  "reviewed_statement": "def logBatch (K a b ε R : ℝ) : ℕ :=\n  let u := max 1 (2*K^2*a/ε^2)\n  ⌈u*(1 + Real.log (b*u)) + 2*K^2*R/ε^2⌉₊\n\ndef logBatchTarget : Prop :=\n  ∀ (K a b ε R : ℝ) (m : ℕ), 0 ≤ a → 1 ≤ b → 0 < ε → 0 ≤ R →\n    logBatch K a b ε R ≤ m →\n    0 < m ∧ K^2*(a*Real.log (b*m) + R) ≤ ε^2*m",
+  "correspondence": "This numerical step does not establish a statistical premise by itself."
+}

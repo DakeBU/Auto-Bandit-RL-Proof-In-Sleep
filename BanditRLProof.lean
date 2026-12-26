@@ -1184,3 +1184,10 @@ import BanditRLProof.RL.SuccessorValueFactors
 import BanditRLProof.RL.NormalizedValueRank
 import BanditRLProof.RL.TransitionBudgets
 import BanditRLProof.RL.UnitBudgetFailure
+import BanditRLProof.RL.CoveredRate
+import BanditRLProof.RL.LogBatch
+import BanditRLProof.RL.SupportRadius
+import BanditRLProof.RL.SupportCost
+import BanditRLProof.RL.SupportSchedule
+import BanditRLProof.RL.SupportGuarantee
+import BanditRLProof.RL.SparseGuarantee
