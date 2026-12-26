@@ -3210,6 +3210,32 @@ class BookRegistryTests(unittest.TestCase):
                 self.assertEqual([chapter], nodes[key]["chapters"])
                 self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
 
+    def test_real_hilbert_gradients_and_sample_mean_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-gradient-score", (
+                "log_gradient", "score_vector_absent", "vector_center",
+                "scoreVector",
+            )),
+            ("rl-gradient-occupation", (
+                "finite_riesz", "theorem_9_4_occupation", "theorem_9_4_advantage",
+            )),
+            ("rl-gradient-path", (
+                "gradient_means", "theorem_9_4_path",
+            )),
+            ("rl-sample-gradient", (
+                "lemma_9_5", "gradient_outer_limit",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.PolicyGradient." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
     def test_sleeping_kt_and_policy_comparisons_have_distinct_owners(self):
         registry = self.registry(verified=True)
         nodes = membership_index(registry)

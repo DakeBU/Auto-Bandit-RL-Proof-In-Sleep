@@ -39467,6 +39467,188 @@
         "BanditRLProof.PolicyGradient.supported_center",
         "BanditRLProof.PolicyGradient.score_path_derivative"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.log_gradient",
+      "title": "Gradient of a positive entry",
+      "chapter": "rl-gradient-score",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The vector score is the actual log gradient at a positive differentiable entry.",
+      "math": "\\nabla\\log p_x=H_x",
+      "intuition": "Use the log derivative and identify its inverse Riesz vector.",
+      "why": "A log derivative takes a parameter change and returns a number. A real Hilbert space supplies the unique vector whose inner products give those numbers. This also turns the centered score into a centered vector.",
+      "position": "Gradient of a positive entry",
+      "proof_idea": "Use the log derivative and identify its inverse Riesz vector.",
+      "lean_notes": "The differentiability assumption is local at the chosen parameter.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.score_on_support"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.score_vector_absent",
+      "title": "The missing action",
+      "chapter": "rl-gradient-score",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The vector extension vanishes at zero mass.",
+      "math": "p_x=0\\ \\Rightarrow\\ H_x=0",
+      "intuition": "Map the zero functional back to the zero vector.",
+      "why": "A log derivative takes a parameter change and returns a number. A real Hilbert space supplies the unique vector whose inner products give those numbers. This also turns the centered score into a centered vector.",
+      "position": "The missing action",
+      "proof_idea": "Map the zero functional back to the zero vector.",
+      "lean_notes": "This is a convention at zero, independent of differentiability.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.vector_center",
+      "title": "Centered score vectors",
+      "chapter": "rl-gradient-score",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The probability average in any action row is the zero vector.",
+      "math": "\\sum_a p_a H_a=0",
+      "intuition": "Apply injectivity of the Riesz map and use the zero row mean of the functionals.",
+      "why": "A log derivative takes a parameter change and returns a number. A real Hilbert space supplies the unique vector whose inner products give those numbers. This also turns the centered score into a centered vector.",
+      "position": "Centered score vectors",
+      "proof_idea": "Apply injectivity of the Riesz map and use the zero row mean of the functionals.",
+      "lean_notes": "There is no requirement of a positive visitation weight for that state.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.supported_center"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.finite_riesz",
+      "title": "Real Riesz map and finite weights",
+      "chapter": "rl-gradient-occupation",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The Riesz map respects both scalar weights on each vector and the outside factor.",
+      "math": "R\\Big(c\\sum_x d_x B_x\\Big)=c\\sum_x d_x R(B_x)",
+      "intuition": "Use the finite sum law for the real Riesz map.",
+      "why": "The normalized pair average of an action value times its score gives the return gradient after rescaling. Subtracting the state value has no effect because the score vectors average to zero in every row.",
+      "position": "Real Riesz map and finite weights",
+      "proof_idea": "Use the finite sum law for the real Riesz map.",
+      "lean_notes": "The index set can be any finite type.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.theorem_9_4_occupation",
+      "title": "The occupation gradient with Q",
+      "chapter": "rl-gradient-occupation",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The normalized average of the weighted score represents the true objective gradient after rescaling.",
+      "math": "\\nabla J=\\frac{\\sum_x d(x)Q(x)H_x}{1-\\gamma}",
+      "intuition": "Use Riesz linearity and the continuous-dual formula.",
+      "why": "The normalized pair average of an action value times its score gives the return gradient after rescaling. Subtracting the state value has no effect because the score vectors average to zero in every row.",
+      "position": "The occupation gradient with Q",
+      "proof_idea": "Use Riesz linearity and the continuous-dual formula.",
+      "lean_notes": "The action score is extended by zero at absent moves.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.score_occupation_derivative",
+        "BanditRLProof.PolicyGradient.finite_riesz"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.theorem_9_4_advantage",
+      "title": "The occupation gradient with advantage",
+      "chapter": "rl-gradient-occupation",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "The same gradient can use the advantage in place of Q.",
+      "math": "\\nabla J=\\frac{\\sum_x d(x)A(x)H_x}{1-\\gamma}",
+      "intuition": "Apply the centered vector row identity to the state baseline.",
+      "why": "The normalized pair average of an action value times its score gives the return gradient after rescaling. Subtracting the state value has no effect because the score vectors average to zero in every row.",
+      "position": "The occupation gradient with advantage",
+      "proof_idea": "Apply the centered vector row identity to the state baseline.",
+      "lean_notes": "The reciprocal factor is unchanged.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.theorem_9_4_occupation",
+        "BanditRLProof.PolicyGradient.advantage_shift",
+        "BanditRLProof.PolicyGradient.vector_center"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.gradient_means",
+      "title": "Two integrable means",
+      "chapter": "rl-gradient-path",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Both discounted path expressions are integrable and have the same vector expectation.",
+      "math": "\\mathbb E U=\\mathbb E W",
+      "intuition": "Apply the finite-table comparison to the score vector at the chosen parameter.",
+      "why": "A finite table of action values times score vectors can be averaged over the normalized pair law or summed along a discounted trajectory. The second expression uses the discount at each time and includes the first action.",
+      "position": "Two integrable means",
+      "proof_idea": "Apply the finite-table comparison to the score vector at the chosen parameter.",
+      "lean_notes": "This step alone gives no gradient interpretation.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.finite_weight_mean"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.theorem_9_4_path",
+      "title": "The discounted trajectory gradient",
+      "chapter": "rl-gradient-path",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The objective has the expected discounted action-value path as its gradient.",
+      "math": "\\nabla J=\\mathbb E\\sum_{t\\ge0}\\gamma^t Q_t H_t",
+      "intuition": "Use vector occupation and the normalized action-value gradient.",
+      "why": "A finite table of action values times score vectors can be averaged over the normalized pair law or summed along a discounted trajectory. The second expression uses the discount at each time and includes the first action.",
+      "position": "The discounted trajectory gradient",
+      "proof_idea": "Use vector occupation and the normalized action-value gradient.",
+      "lean_notes": "The outside reciprocal from the pair formula is absorbed by the path sum.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.vector_occupation",
+        "BanditRLProof.PolicyGradient.theorem_9_4_occupation"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.lemma_9_5",
+      "title": "Lemma 9.5, unbiasedness",
+      "chapter": "rl-sample-gradient",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "The sampled vector is integrable and its expected value equals the objective gradient.",
+      "math": "\\mathbb E\\sum_{t\\ge0}\\gamma^t G_t H_t=\\nabla J(\\theta)",
+      "intuition": "Use equality of the two integrable expectations and identify the action-value path gradient.",
+      "why": "Multiply the sampled future return by the current score vector and discount from time zero. The resulting random vector is integrable and its mean is the gradient of the actual trajectory objective.",
+      "position": "Lemma 9.5, unbiasedness",
+      "proof_idea": "Use equality of the two integrable expectations and identify the action-value path gradient.",
+      "lean_notes": "The parameter also controls the first sampled action.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.gradient_means",
+        "BanditRLProof.PolicyGradient.theorem_9_4_path"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.gradient_outer_limit",
+      "title": "Convergence of partial outer means",
+      "chapter": "rl-sample-gradient",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The expected sum of the first T contributions tends to the same gradient.",
+      "math": "\\mathbb E\\sum_{t<T}\\gamma^t G_t H_t\\to\\nabla J(\\theta)",
+      "intuition": "Use the existing convergence of outer means and substitute the checked path gradient.",
+      "why": "Multiply the sampled future return by the current score vector and discount from time zero. The resulting random vector is integrable and its mean is the gradient of the actual trajectory objective.",
+      "position": "Convergence of partial outer means",
+      "proof_idea": "Use the existing convergence of outer means and substitute the checked path gradient.",
+      "lean_notes": "Only the number of score terms is limited here.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.finite_weight_mean",
+        "BanditRLProof.PolicyGradient.theorem_9_4_path"
+      ]
     }
   ]
 }

@@ -1275,3 +1275,7 @@ import BanditRLProof.RL.SupportedScore
 import BanditRLProof.RL.ScoreCentering
 import BanditRLProof.RL.ScoreOccupation
 import BanditRLProof.RL.ScoreReturn
+import BanditRLProof.RL.GradientScore
+import BanditRLProof.RL.GradientOccupation
+import BanditRLProof.RL.GradientPath
+import BanditRLProof.RL.SampleGradient

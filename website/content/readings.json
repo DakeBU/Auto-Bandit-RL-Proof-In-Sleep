@@ -100232,6 +100232,754 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=125"
         }
       ]
+    },
+    {
+      "slug": "rl-gradient-score",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Chapter 9, the log gradient in Theorem 9.4",
+        "pages": "printed p. 112 / PDF p. 124",
+        "pdf_page": 124,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124"
+      },
+      "notation": [
+        {
+          "term": "pₓ",
+          "meaning": "Probability of the action in pair x."
+        },
+        {
+          "term": "Lₓ",
+          "meaning": "Supported log derivative, a continuous linear functional."
+        },
+        {
+          "term": "Hₓ",
+          "meaning": "The vector representing that functional."
+        },
+        {
+          "term": "R",
+          "meaning": "Riesz map sending a vector to its inner-product functional."
+        }
+      ],
+      "algorithm": {
+        "title": "Recover the gradient vector",
+        "kind": "The action score as a vector",
+        "steps": [
+          {
+            "title": "Choose a direction",
+            "detail": "A derivative gives a scalar for each displacement.",
+            "math": "h\\mapsto L_x(h)",
+            "fallback": "The scalar depends linearly and continuously on the displacement."
+          },
+          {
+            "title": "Represent the functional",
+            "detail": "Find the unique vector giving every such scalar.",
+            "math": "L_x(h)=\\langle H_x,h\\rangle",
+            "fallback": "Completeness gives the inverse Riesz map."
+          },
+          {
+            "title": "Inspect the action",
+            "detail": "Use the log gradient when the probability is positive.",
+            "math": "p_x>0\\ \\Rightarrow\\ H_x=\\nabla\\log p_x",
+            "fallback": "At an absent action the extended score vector is zero."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.log_gradient",
+        "BanditRLProof.PolicyGradient.score_vector_absent",
+        "BanditRLProof.PolicyGradient.vector_center"
+      ],
+      "source_theorems": [
+        {
+          "label": "Gradient of a positive entry",
+          "pages": "printed 112 / PDF 124",
+          "pdf_page": 124,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124",
+          "math": "\\nabla\\log p_x=H_x",
+          "fallback": "The vector score is the actual log gradient at a positive differentiable entry.",
+          "plain": "The vector score is the actual log gradient at a positive differentiable entry.",
+          "relationship": "Use the log derivative and identify its inverse Riesz vector.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Work with Markov policy rows on a real Hilbert parameter space. The positive entry result needs one differentiable probability. The centering step uses finite actions, measurable action singletons and derivatives of every entry.",
+            "assumptions": "One differentiable positive singleton mass in a real Hilbert parameter space.",
+            "parameters": "Any chosen state and action.",
+            "guarantee": "The vector score is the actual log gradient at a positive differentiable entry.",
+            "evaluation": "Compose a binary softmax with an inner product, recover opposite score vectors at zero and verify the zero extension for a deterministic row."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The differentiability assumption is local at the chosen parameter."
+          }
+        },
+        {
+          "label": "The missing action",
+          "pages": "printed 112 / PDF 124",
+          "pdf_page": 124,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124",
+          "math": "p_x=0\\ \\Rightarrow\\ H_x=0",
+          "fallback": "The vector extension vanishes at zero mass.",
+          "plain": "The vector extension vanishes at zero mass.",
+          "relationship": "Map the zero functional back to the zero vector.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Work with Markov policy rows on a real Hilbert parameter space. The positive entry result needs one differentiable probability. The centering step uses finite actions, measurable action singletons and derivatives of every entry.",
+            "assumptions": "The stated policy family.",
+            "parameters": "A singleton of zero mass.",
+            "guarantee": "The vector extension vanishes at zero mass.",
+            "evaluation": "Compose a binary softmax with an inner product, recover opposite score vectors at zero and verify the zero extension for a deterministic row."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This is a convention at zero, independent of differentiability."
+          }
+        },
+        {
+          "label": "Centered score vectors",
+          "pages": "printed 113 / PDF 125",
+          "pdf_page": 125,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=125",
+          "math": "\\sum_a p_a H_a=0",
+          "fallback": "The probability average in any action row is the zero vector.",
+          "plain": "The probability average in any action row is the zero vector.",
+          "relationship": "Apply injectivity of the Riesz map and use the zero row mean of the functionals.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Work with Markov policy rows on a real Hilbert parameter space. The positive entry result needs one differentiable probability. The centering step uses finite actions, measurable action singletons and derivatives of every entry.",
+            "assumptions": "Finite actions with measurable singletons and differentiable probability entries.",
+            "parameters": "Every state.",
+            "guarantee": "The probability average in any action row is the zero vector.",
+            "evaluation": "Compose a binary softmax with an inner product, recover opposite score vectors at zero and verify the zero extension for a deterministic row."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "There is no requirement of a positive visitation weight for that state."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A binary policy controlled by a vector",
+        "intro": "Choose the two logits as the positive and negative inner product of a fixed vector v with the parameter u.",
+        "steps": [
+          {
+            "title": "Evaluate the logits",
+            "detail": "Both logits vanish at the origin.",
+            "math": "z_\\pm(u)=\\pm\\langle v,u\\rangle",
+            "fallback": "The actions have equal probability there."
+          },
+          {
+            "title": "Take the two log gradients",
+            "detail": "The average logit gradient is zero at the origin.",
+            "math": "H_+=v,\\quad H_-=-v",
+            "fallback": "The two signs give opposite responses."
+          },
+          {
+            "title": "Average the vectors",
+            "detail": "Weight each action by its probability.",
+            "math": "\\tfrac12 v+\\tfrac12(-v)=0",
+            "fallback": "The cancellation is a vector identity."
+          }
+        ],
+        "takeaway": "A vector score records every possible direction at once.",
+        "boundary": "A deterministic policy has absent actions. Their assigned vector is zero by the support convention."
+      },
+      "proof_bridge": {
+        "title": "Turn row cancellation into vector cancellation",
+        "summary": "The supported functionals have zero mean in each finite row.",
+        "steps": [
+          {
+            "title": "Apply the Riesz map",
+            "detail": "Map each vector back to its continuous linear functional.",
+            "math": "R(H_x)=L_x",
+            "fallback": "This recovers the original derivative table."
+          },
+          {
+            "title": "Move through the sum",
+            "detail": "The scalars are real probabilities.",
+            "math": "R\\Big(\\sum_a p_aH_a\\Big)=\\sum_a p_aL_a",
+            "fallback": "The right side vanishes by row centering."
+          },
+          {
+            "title": "Use uniqueness",
+            "detail": "Only one vector represents the zero functional.",
+            "math": "\\sum_a p_a H_a=0",
+            "fallback": "That vector is zero."
+          }
+        ],
+        "boundary": "For arbitrary measurable spaces the first two auxiliary results concern singleton outer mass. The action-average statement uses measurable action singletons."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Action centering in the proof",
+          "pages": "printed p. 113 / PDF p. 125",
+          "pdf_page": 125,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=125"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The Monte Carlo estimator",
+          "pages": "printed p. 114 / PDF p. 126",
+          "pdf_page": 126,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126"
+        }
+      ]
+    },
+    {
+      "slug": "rl-gradient-occupation",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Chapter 9, Theorem 9.4, the two normalized occupation formulas",
+        "pages": "printed p. 112 / PDF p. 124",
+        "pdf_page": 124,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124"
+      },
+      "notation": [
+        {
+          "term": "d",
+          "meaning": "Normalized discounted distribution of state and action pairs."
+        },
+        {
+          "term": "H",
+          "meaning": "Supported action score vector."
+        },
+        {
+          "term": "Q",
+          "meaning": "Action value."
+        },
+        {
+          "term": "A",
+          "meaning": "Action value minus the state value."
+        }
+      ],
+      "algorithm": {
+        "title": "Compute the normalized pair average",
+        "kind": "Two occupation gradients",
+        "steps": [
+          {
+            "title": "List the factors",
+            "detail": "Use the reference policy for the pair law and its action values.",
+            "math": "B_x=Q(x)H_x",
+            "fallback": "The table is vector valued."
+          },
+          {
+            "title": "Weight the table",
+            "detail": "Multiply each entry by the normalized mass of the same pair.",
+            "math": "b=\\sum_x d(x)B_x",
+            "fallback": "The weights sum to one."
+          },
+          {
+            "title": "Restore the return scale",
+            "detail": "Undo the normalization of discounted visits.",
+            "math": "\\nabla J=(1-\\gamma)^{-1}b",
+            "fallback": "The derivative measures the change in total discounted return."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.finite_riesz",
+        "BanditRLProof.PolicyGradient.theorem_9_4_occupation",
+        "BanditRLProof.PolicyGradient.theorem_9_4_advantage"
+      ],
+      "source_theorems": [
+        {
+          "label": "Real Riesz map and finite weights",
+          "pages": "printed 112 / PDF 124",
+          "pdf_page": 124,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124",
+          "math": "R\\Big(c\\sum_x d_x B_x\\Big)=c\\sum_x d_x R(B_x)",
+          "fallback": "The Riesz map respects both scalar weights on each vector and the outside factor.",
+          "plain": "The Riesz map respects both scalar weights on each vector and the outside factor.",
+          "relationship": "Use the finite sum law for the real Riesz map.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a stationary policy family on a real Hilbert parameter space. Fix the parameter and take ambient derivatives of all action probabilities there. In the finite trajectory model use measurable singletons, a fixed initial state law and dynamics, rewards in the unit interval and a nonnegative discount below one.",
+            "assumptions": "A real Hilbert space and a finite vector table.",
+            "parameters": "Real coefficients and any common real scale.",
+            "guarantee": "The Riesz map respects both scalar weights on each vector and the outside factor.",
+            "evaluation": "Check a one-state process with opposite logits. Compute the normalized pair masses, the difference in action values and the gradient for every allowed discount."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The index set can be any finite type."
+          }
+        },
+        {
+          "label": "The occupation gradient with Q",
+          "pages": "printed 112 / PDF 124",
+          "pdf_page": 124,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124",
+          "math": "\\nabla J=\\frac{\\sum_x d(x)Q(x)H_x}{1-\\gamma}",
+          "fallback": "The normalized average of the weighted score represents the true objective gradient after rescaling.",
+          "plain": "The normalized average of the weighted score represents the true objective gradient after rescaling.",
+          "relationship": "Use Riesz linearity and the continuous-dual formula.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Use a stationary policy family on a real Hilbert parameter space. Fix the parameter and take ambient derivatives of all action probabilities there. In the finite trajectory model use measurable singletons, a fixed initial state law and dynamics, rewards in the unit interval and a nonnegative discount below one.",
+            "assumptions": "The stated finite stationary model with differentiable policy probabilities.",
+            "parameters": "Every fixed start probability and admissible discount.",
+            "guarantee": "The normalized average of the weighted score represents the true objective gradient after rescaling.",
+            "evaluation": "Check a one-state process with opposite logits. Compute the normalized pair masses, the difference in action values and the gradient for every allowed discount."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The action score is extended by zero at absent moves."
+          }
+        },
+        {
+          "label": "The occupation gradient with advantage",
+          "pages": "printed 112 / PDF 124",
+          "pdf_page": 124,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124",
+          "math": "\\nabla J=\\frac{\\sum_x d(x)A(x)H_x}{1-\\gamma}",
+          "fallback": "The same gradient can use the advantage in place of Q.",
+          "plain": "The same gradient can use the advantage in place of Q.",
+          "relationship": "Apply the centered vector row identity to the state baseline.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Use a stationary policy family on a real Hilbert parameter space. Fix the parameter and take ambient derivatives of all action probabilities there. In the finite trajectory model use measurable singletons, a fixed initial state law and dynamics, rewards in the unit interval and a nonnegative discount below one.",
+            "assumptions": "The stated finite stationary model with differentiable policy probabilities.",
+            "parameters": "Every fixed start probability and admissible discount.",
+            "guarantee": "The same gradient can use the advantage in place of Q.",
+            "evaluation": "Check a one-state process with opposite logits. Compute the normalized pair masses, the difference in action values and the gradient for every allowed discount."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The reciprocal factor is unchanged."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A unit gap with vector scores",
+        "intro": "At a single state take a fair policy with opposite score vectors. Pay one for the positive action and zero for the negative one.",
+        "steps": [
+          {
+            "title": "Use the pair masses",
+            "detail": "Each action has half of the normalized mass.",
+            "math": "d_+=d_-=\\tfrac12",
+            "fallback": "There is just one state."
+          },
+          {
+            "title": "Subtract the two values",
+            "detail": "The continuation is identical after both actions.",
+            "math": "Q_+-Q_-=1",
+            "fallback": "The immediate rewards account for the whole difference."
+          },
+          {
+            "title": "Collect the two signs",
+            "detail": "Apply the opposite vectors to the two values.",
+            "math": "\\nabla J=\\frac{v}{2(1-\\gamma)}",
+            "fallback": "The result is parallel to the vector controlling the logits."
+          }
+        ],
+        "takeaway": "The state value can shift both action values by the same amount without changing the difference.",
+        "boundary": "At discount zero the supported score of the first action still contributes."
+      },
+      "proof_bridge": {
+        "title": "Transfer the derivative through a finite sum",
+        "summary": "The continuous derivative of the return already has a finite normalized occupation representation.",
+        "steps": [
+          {
+            "title": "Map the proposed gradient",
+            "detail": "The real Riesz map respects finite sums and scalar multiplication.",
+            "math": "R\\Big(\\sum_x d_x B_x\\Big)=\\sum_x d_x R(B_x)",
+            "fallback": "Each mapped score is its known continuous derivative."
+          },
+          {
+            "title": "Match the derivative",
+            "detail": "The mapped weighted sum agrees with the previously proved derivative.",
+            "math": "R(\\nabla J)=DJ",
+            "fallback": "The gradient statement now follows from the definition."
+          },
+          {
+            "title": "Remove the baseline",
+            "detail": "The state term multiplies a zero vector in each action row.",
+            "math": "\\sum_a p_a V(s) H_{sa}=0",
+            "fallback": "This replaces Q by the advantage."
+          }
+        ],
+        "boundary": "The equality concerns a fixed state start law, while the action at that state still varies with the parameter."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Action centering in the proof",
+          "pages": "printed p. 113 / PDF p. 125",
+          "pdf_page": 125,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=125"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The Monte Carlo estimator",
+          "pages": "printed p. 114 / PDF p. 126",
+          "pdf_page": 126,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126"
+        }
+      ]
+    },
+    {
+      "slug": "rl-gradient-path",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Chapter 9, the discounted trajectory formula in Theorem 9.4",
+        "pages": "printed p. 112 / PDF p. 124",
+        "pdf_page": 124,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124"
+      },
+      "notation": [
+        {
+          "term": "Xₜ",
+          "meaning": "State and action at time t."
+        },
+        {
+          "term": "Hₜ",
+          "meaning": "Supported score vector of that pair."
+        },
+        {
+          "term": "Gₜ",
+          "meaning": "Discounted future return beginning at t."
+        },
+        {
+          "term": "Qₜ",
+          "meaning": "Expected return starting from that pair."
+        }
+      ],
+      "algorithm": {
+        "title": "Use one entry at each time",
+        "kind": "Discounted path gradient",
+        "steps": [
+          {
+            "title": "Start with a pair",
+            "detail": "Draw the state under the initial law, then draw its action.",
+            "math": "X_0\\sim\\mu(s)\\pi_\\theta(a\\mid s)",
+            "fallback": "The first action depends on the parameter."
+          },
+          {
+            "title": "Read the table",
+            "detail": "Multiply the observed action value by its score.",
+            "math": "B_t=Q_t H_t",
+            "fallback": "Each entry has a fixed vector value at this parameter."
+          },
+          {
+            "title": "Sum the discounted vectors",
+            "detail": "Weight the first observation by one.",
+            "math": "W=\\sum_{t\\ge0}\\gamma^t B_t",
+            "fallback": "Take the mean over full paths."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.gradient_means",
+        "BanditRLProof.PolicyGradient.theorem_9_4_path"
+      ],
+      "source_theorems": [
+        {
+          "label": "Two integrable means",
+          "pages": "printed 114 / PDF 126",
+          "pdf_page": 126,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126",
+          "math": "\\mathbb E U=\\mathbb E W",
+          "fallback": "Both discounted path expressions are integrable and have the same vector expectation.",
+          "plain": "Both discounted path expressions are integrable and have the same vector expectation.",
+          "relationship": "Apply the finite-table comparison to the score vector at the chosen parameter.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a stationary policy family on a real Hilbert parameter space. Fix the parameter and take ambient derivatives of all action probabilities there. In the finite trajectory model use measurable singletons, a fixed initial state law and dynamics, rewards in the unit interval and a nonnegative discount below one.",
+            "assumptions": "Finite stationary model with a fixed score table. No derivative premise for this comparison.",
+            "parameters": "Any discount in the stated range.",
+            "guarantee": "Both discounted path expressions are integrable and have the same vector expectation.",
+            "evaluation": "Check integrability in the one-state binary model. Compare the path mean and the advantage formula with a closed vector expression. Evaluate the zero-discount endpoint."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This step alone gives no gradient interpretation."
+          }
+        },
+        {
+          "label": "The discounted trajectory gradient",
+          "pages": "printed 112 / PDF 124",
+          "pdf_page": 124,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124",
+          "math": "\\nabla J=\\mathbb E\\sum_{t\\ge0}\\gamma^t Q_t H_t",
+          "fallback": "The objective has the expected discounted action-value path as its gradient.",
+          "plain": "The objective has the expected discounted action-value path as its gradient.",
+          "relationship": "Use vector occupation and the normalized action-value gradient.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Use a stationary policy family on a real Hilbert parameter space. Fix the parameter and take ambient derivatives of all action probabilities there. In the finite trajectory model use measurable singletons, a fixed initial state law and dynamics, rewards in the unit interval and a nonnegative discount below one.",
+            "assumptions": "The finite stationary model with differentiable policy probabilities.",
+            "parameters": "Fixed state start law and the current policy for the initial action.",
+            "guarantee": "The objective has the expected discounted action-value path as its gradient.",
+            "evaluation": "Check integrability in the one-state binary model. Compare the path mean and the advantage formula with a closed vector expression. Evaluate the zero-discount endpoint."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The outside reciprocal from the pair formula is absorbed by the path sum."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "The first action at zero discount",
+        "intro": "Use the one-state process and logits given by opposite inner products at the origin.",
+        "steps": [
+          {
+            "title": "Drop the future",
+            "detail": "Only the initial entry has positive weight.",
+            "math": "W=Q_0H_0",
+            "fallback": "The two actions give rewards one and zero."
+          },
+          {
+            "title": "Average the first action",
+            "detail": "Each action has probability one half.",
+            "math": "\\mathbb E W=\\tfrac12 v",
+            "fallback": "The zero reward contributes the zero vector."
+          },
+          {
+            "title": "Compare with the derivative",
+            "detail": "The derivative of the initial probability alone gives the same gradient.",
+            "math": "\\nabla J(0)=\\tfrac12 v",
+            "fallback": "In this example there is no later reward term."
+          }
+        ],
+        "takeaway": "The first action can carry the entire gradient.",
+        "boundary": "An unweighted sum of raw score vectors need not converge even when the discounted action-value path is integrable."
+      },
+      "proof_bridge": {
+        "title": "Keep integrability and differentiation separate",
+        "summary": "A fixed finite table has bounded entries at the reference parameter.",
+        "steps": [
+          {
+            "title": "Compare two paths",
+            "detail": "Use Q on one path expression and the sampled future on the other.",
+            "math": "U=\\sum_{t\\ge0}\\gamma^t G_t H_t",
+            "fallback": "The weighted-return comparison proves both expressions integrable with equal expectations."
+          },
+          {
+            "title": "Convert the path mean",
+            "detail": "Apply the vector occupation identity to Q times the score.",
+            "math": "(1-\\gamma)\\mathbb E W=\\sum_x d_x Q_x H_x",
+            "fallback": "The normalization is already present in the pair masses."
+          },
+          {
+            "title": "Identify the vector",
+            "detail": "Use the occupation gradient theorem.",
+            "math": "\\nabla J=\\mathbb E W",
+            "fallback": "This last step requires the entry derivatives."
+          }
+        ],
+        "boundary": "The mean comparison requires only a fixed vector table. Its interpretation as a derivative also uses differentiability."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Action centering in the proof",
+          "pages": "printed p. 113 / PDF p. 125",
+          "pdf_page": 125,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=125"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The Monte Carlo estimator",
+          "pages": "printed p. 114 / PDF p. 126",
+          "pdf_page": 126,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126"
+        }
+      ]
+    },
+    {
+      "slug": "rl-sample-gradient",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Chapter 9, Lemma 9.5, Monte Carlo gradient estimation",
+        "pages": "printed p. 114 / PDF p. 126",
+        "pdf_page": 126,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126"
+      },
+      "notation": [
+        {
+          "term": "Hₜ",
+          "meaning": "Supported score vector at the current pair."
+        },
+        {
+          "term": "Gₜ",
+          "meaning": "Discounted rewards starting at the current time."
+        },
+        {
+          "term": "U",
+          "meaning": "Sampled gradient vector on one full trajectory."
+        },
+        {
+          "term": "Yₜ",
+          "meaning": "One discounted score contribution."
+        }
+      ],
+      "algorithm": {
+        "title": "Build the estimator on one path",
+        "kind": "An unbiased sampled gradient",
+        "steps": [
+          {
+            "title": "Start at time t",
+            "detail": "Give the current reward weight one.",
+            "math": "G_t=\\sum_{j\\ge0}\\gamma^j r_{t+j}",
+            "fallback": "The future includes the action just selected."
+          },
+          {
+            "title": "Multiply by the action score",
+            "detail": "Apply the discount measured from time zero.",
+            "math": "Y_t=\\gamma^t G_t H_t",
+            "fallback": "This discount serves a different purpose from the one inside the return."
+          },
+          {
+            "title": "Add all contributions",
+            "detail": "Use a complete trajectory in the formula.",
+            "math": "U=\\sum_{t\\ge0}Y_t",
+            "fallback": "The equality with the gradient is an equality of means."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.lemma_9_5",
+        "BanditRLProof.PolicyGradient.gradient_outer_limit"
+      ],
+      "source_theorems": [
+        {
+          "label": "Lemma 9.5, unbiasedness",
+          "pages": "printed 114 / PDF 126",
+          "pdf_page": 126,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126",
+          "math": "\\mathbb E\\sum_{t\\ge0}\\gamma^t G_t H_t=\\nabla J(\\theta)",
+          "fallback": "The sampled vector is integrable and its expected value equals the objective gradient.",
+          "plain": "The sampled vector is integrable and its expected value equals the objective gradient.",
+          "relationship": "Use equality of the two integrable expectations and identify the action-value path gradient.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Use a stationary policy family on a real Hilbert parameter space. Fix the parameter and take ambient derivatives of all action probabilities there. In the finite trajectory model use measurable singletons, a fixed initial state law and dynamics, rewards in the unit interval and a nonnegative discount below one.",
+            "assumptions": "The finite stationary model with differentiable entries and the stated support extension.",
+            "parameters": "Any fixed initial state probability and admissible discount.",
+            "guarantee": "The sampled vector is integrable and its expected value equals the objective gradient.",
+            "evaluation": "Use opposite inner-product logits in a one-state system. Verify the mean for any allowed discount, then test two coordinates and a directional change at discount one half."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The parameter also controls the first sampled action."
+          }
+        },
+        {
+          "label": "Convergence of partial outer means",
+          "pages": "printed 114 / PDF 126",
+          "pdf_page": 126,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126",
+          "math": "\\mathbb E\\sum_{t<T}\\gamma^t G_t H_t\\to\\nabla J(\\theta)",
+          "fallback": "The expected sum of the first T contributions tends to the same gradient.",
+          "plain": "The expected sum of the first T contributions tends to the same gradient.",
+          "relationship": "Use the existing convergence of outer means and substitute the checked path gradient.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a stationary policy family on a real Hilbert parameter space. Fix the parameter and take ambient derivatives of all action probabilities there. In the finite trajectory model use measurable singletons, a fixed initial state law and dynamics, rewards in the unit interval and a nonnegative discount below one.",
+            "assumptions": "The same finite model and complete sampled future at every retained index.",
+            "parameters": "As the outer cutoff tends to infinity.",
+            "guarantee": "The expected sum of the first T contributions tends to the same gradient.",
+            "evaluation": "Use opposite inner-product logits in a one-state system. Verify the mean for any allowed discount, then test two coordinates and a directional change at discount one half."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Only the number of score terms is limited here."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A two-coordinate check",
+        "intro": "Use one state and two actions. Give the first action reward one and the second zero. At the origin their logits have opposite gradients v and minus v.",
+        "steps": [
+          {
+            "title": "Choose the vector",
+            "detail": "Set the discount to one half.",
+            "math": "v=(3,-1),\\quad \\gamma=\\tfrac12",
+            "fallback": "The actions are equally probable at the origin."
+          },
+          {
+            "title": "Recover the mean",
+            "detail": "The expected vector is half the logit vector divided by one minus the discount.",
+            "math": "\\mathbb E U=(3,-1)",
+            "fallback": "At this discount the two factors cancel."
+          },
+          {
+            "title": "Read off a directional change",
+            "detail": "Test the change given by one in the first coordinate and two in the second.",
+            "math": "\\langle (3,-1),(1,2)\\rangle=1",
+            "fallback": "The derivative along that direction is one."
+          }
+        ],
+        "takeaway": "The vector determines the first-order change in each direction. A single trajectory still produces a random estimate.",
+        "boundary": "If the outer sum stops before time T, every included term here still uses rewards at times T and beyond."
+      },
+      "proof_bridge": {
+        "title": "Use the equality of the two means",
+        "summary": "Let W be the discounted path that uses the action value in place of the sampled future.",
+        "steps": [
+          {
+            "title": "Control the sample",
+            "detail": "Both random vectors are integrable with equal means.",
+            "math": "\\mathbb E U=\\mathbb E W",
+            "fallback": "The conditional future result applies with the current pair as the observed information."
+          },
+          {
+            "title": "Identify the derivative",
+            "detail": "The action-value path was proved to give the gradient.",
+            "math": "\\mathbb E U=\\nabla J(\\theta)",
+            "fallback": "Uniqueness identifies the gradient as a vector."
+          },
+          {
+            "title": "Truncate the outside sum",
+            "detail": "Let the number of included score terms grow.",
+            "math": "\\mathbb E\\sum_{t<T}Y_t\\to\\nabla J(\\theta)",
+            "fallback": "The finite-table mean limit has the same target."
+          }
+        ],
+        "boundary": "The theorem uses the stationary discounted path starting with a fresh policy action. The limit retains full future returns."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The gradient identities",
+          "pages": "printed p. 112 / PDF p. 124",
+          "pdf_page": 124,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The conditional future return",
+          "pages": "printed p. 113 / PDF p. 125",
+          "pdf_page": 125,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=125"
+        }
+      ]
     }
   ]
 }

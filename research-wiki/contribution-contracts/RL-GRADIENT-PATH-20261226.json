@@ -1,0 +1,172 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-GRADIENT-PATH-20261226",
+  "route": "reinforcement-learning/chapter-9/gradient-path",
+  "frontier_cell": "rl-gradient-path",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Chapter 9, the discounted trajectory formula in Theorem 9.4, printed p. 112 / PDF p. 124",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124"
+  },
+  "target": "Identify the expected discounted action-value path with the objective gradient.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/GradientPath.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.PolicyGradient.gradient_means",
+    "BanditRLProof.PolicyGradient.theorem_9_4_path"
+  ],
+  "source_assumptions": [
+    "Use a stationary policy family on a real Hilbert parameter space. Fix the parameter and take ambient derivatives of all action probabilities there. In the finite trajectory model use measurable singletons, a fixed initial state law and dynamics, rewards in the unit interval and a nonnegative discount below one.",
+    "The integrable mean comparison does not require derivatives. The gradient statement does."
+  ],
+  "representation": [
+    "The mean comparison requires only a fixed vector table. Its interpretation as a derivative also uses differentiability.",
+    "Expectation is a vector integral with respect to the pair trajectory law."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Consulted the common gradient work, scalar softmax example, direct derivative, vector occupation and weighted sample comparison. Reuse these results with the real Hilbert duality map."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.PolicyGradient.finite_weight_mean",
+      "BanditRLProof.PolicyGradient.theorem_9_4_occupation",
+      "BanditRLProof.PolicyGradient.vector_occupation"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.PolicyGradient.gradient_means",
+      "BanditRLProof.PolicyGradient.theorem_9_4_path"
+    ],
+    "known_consumers": [
+      "Tests.GradientPathCanary.sample_integrable",
+      "Tests.GradientPathCanary.action_vector",
+      "Tests.GradientPathCanary.centered_vector",
+      "Tests.GradientPathCanary.no_future"
+    ],
+    "planned_consumers": [
+      "Identify the sampled path mean with the actual gradient."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Separate integrability from the derivative claim to display the regularity needed in each step."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-gradient-path",
+    "blind_decoder": "Independent neutral_o recovered the vector score, three discounted identities, integrability of the sample and the outer limit. The partial sum leaves every included future intact. Packet SHA256 values e175e06b8fae7250164bf89016ce8b41a96d09afa709b513b3181d9332a37da5",
+    "source_reviewer": "Independent repair_source checked the original formulas, all frozen signatures and the staged derivative inputs. The raw infinite series stays separate. The log gradient is genuine on support and extended by zero at an absent action.",
+    "remaining_semantic_delta": "The mean comparison requires only a fixed vector table. Its interpretation as a derivative also uses differentiability. Expectation is a vector integral with respect to the pair trajectory law."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The book asks for a vector gradient and a trajectory estimator. The derivative already proved acts on parameter displacements. Riesz representation gives the required vector and allows a direct check on an actual path.",
+    "focus_targets": [
+      "BanditRLProof.PolicyGradient.gradient_means",
+      "BanditRLProof.PolicyGradient.theorem_9_4_path"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: How can we read the gradient along a trajectory?",
+    "banditrlwiki": "no-change-with-reason: Discounted policy gradient formulas use a supported action score and the actual path law. The raw infinite score is a separate convergence question.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "Only the discounted weighted paths are asserted integrable here.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.GradientPath",
+      "python -B -m unittest tools.test_book_registry",
+      "Check integrability in the one-state binary model. Compare the path mean and the advantage formula with a closed vector expression. Evaluate the zero-discount endpoint."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/GradientPath.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-gradient-path:e175e06b8fae7250164bf89016ce8b41a96d09afa709b513b3181d9332a37da5"
+      ],
+      "expected_information_gain": "Identify the expected discounted action-value path with the objective gradient.",
+      "shared_verified_context_digest": "e175e06b8fae7250164bf89016ce8b41a96d09afa709b513b3181d9332a37da5"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Use Q on one path expression and the sampled future on the other.",
+      "selection_reason": "Separate integrability from the derivative claim to display the regularity needed in each step."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 2,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Chapter 9, the discounted trajectory formula in Theorem 9.4",
+        "Action centering in the proof",
+        "The Monte Carlo estimator"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.PolicyGradient.gradient_means",
+        "BanditRLProof.PolicyGradient.theorem_9_4_path"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

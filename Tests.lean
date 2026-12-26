@@ -662,3 +662,7 @@ import Tests.SupportedScore
 import Tests.ScoreCentering
 import Tests.ScoreOccupation
 import Tests.ScoreReturn
+import Tests.GradientScore
+import Tests.GradientOccupation
+import Tests.GradientPath
+import Tests.SampleGradient

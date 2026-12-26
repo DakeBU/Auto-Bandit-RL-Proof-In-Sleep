@@ -11168,6 +11168,90 @@
         "The estimator uses complete future returns. A common episode cutoff needs a separate error analysis."
       ],
       "status": "compiled"
+    },
+    {
+      "slug": "rl-gradient-score",
+      "title": "Which vector represents an action score?",
+      "short_title": "The action score as a vector",
+      "summary": "A log derivative takes a parameter change and returns a number. A real Hilbert space supplies the unique vector whose inner products give those numbers. This also turns the centered score into a centered vector.",
+      "audience": "Readers studying the vector notation in the policy gradient formulas.",
+      "completion_definition": "Obtain the actual log gradient on the support and a centered vector row, with an explicit convention for zero probabilities.",
+      "learning_goals": [
+        "Relate a derivative to a vector using an inner product.",
+        "Separate positive and absent actions.",
+        "Transfer a zero row mean from functionals to vectors."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/GradientScore.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "A one-sided derivative on the boundary of a constrained domain is outside the ambient differentiability hypothesis."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-gradient-occupation",
+      "title": "Why does the same gradient use either Q or advantage?",
+      "short_title": "Two occupation gradients",
+      "summary": "The normalized pair average of an action value times its score gives the return gradient after rescaling. Subtracting the state value has no effect because the score vectors average to zero in every row.",
+      "audience": "Readers studying the last two formulas of Theorem 9.4.",
+      "completion_definition": "Prove both vector formulas for the objective including the initial action distribution.",
+      "learning_goals": [
+        "Move the Riesz map through a weighted sum.",
+        "Keep the normalization of the occupation table.",
+        "Cancel the state value row by row."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/GradientOccupation.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "These formulas leave the separate raw infinite sum of log gradients unresolved."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-gradient-path",
+      "title": "How can we read the gradient along a trajectory?",
+      "short_title": "Discounted path gradient",
+      "summary": "A finite table of action values times score vectors can be averaged over the normalized pair law or summed along a discounted trajectory. The second expression uses the discount at each time and includes the first action.",
+      "audience": "Readers studying the second formula of Theorem 9.4 and its use in Monte Carlo estimation.",
+      "completion_definition": "Identify the expected discounted action-value path with the objective gradient.",
+      "learning_goals": [
+        "Distinguish the trajectory distribution from the pair distribution.",
+        "Verify integrability of the two weighted paths.",
+        "Recover a gradient from a path expectation."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/GradientPath.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "This path uses the action value at each time. Replacing it by a sample requires the equality of integrable means."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-sample-gradient",
+      "title": "What does the sampled gradient estimate on average?",
+      "short_title": "An unbiased sampled gradient",
+      "summary": "Multiply the sampled future return by the current score vector and discount from time zero. The resulting random vector is integrable and its mean is the gradient of the actual trajectory objective.",
+      "audience": "Readers studying the unbiasedness statement in Lemma 9.5.",
+      "completion_definition": "Establish unbiasedness for the estimator with complete sampled futures and identify the limit of its outer partial means.",
+      "learning_goals": [
+        "Track both discount exponents.",
+        "Identify an integrable estimator with the correct vector mean.",
+        "Distinguish an outer partial sum from a finite episode."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/SampleGradient.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "A finite episode cuts the future return inside each retained term. The outer limit alone gives no error estimate for that procedure."
+      ],
+      "status": "compiled"
     }
   ]
 }
