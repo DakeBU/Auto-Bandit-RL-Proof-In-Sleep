@@ -625,3 +625,6 @@ import Tests.OnlineRiskConversion
 import Tests.OnlineDecisionAverage
 import Tests.OnlineRiskEvent
 import Tests.OnlineSingleDecision
+import Tests.OnlineEmpiricalLaw
+import Tests.OnlineIndependentShuffle
+import Tests.OnlineOnePassExample

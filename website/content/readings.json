@@ -93417,6 +93417,555 @@
           "url": "https://arxiv.org/pdf/1912.13213v10#page=40"
         }
       ]
+    },
+    {
+      "slug": "online-empirical-law",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 3.1.2, Remark 3.11 (partial)",
+        "pages": "printed p. 29 / PDF p. 41",
+        "pdf_page": 41,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=41"
+      },
+      "notation": [
+        {
+          "term": "S",
+          "meaning": "An indexed list, with repetitions allowed."
+        },
+        {
+          "term": "N",
+          "meaning": "Number of positions."
+        },
+        {
+          "term": "q",
+          "meaning": "Distribution of the entry at a uniform index."
+        },
+        {
+          "term": "T",
+          "meaning": "Number of draws."
+        }
+      ],
+      "algorithm": {
+        "title": "Sample positions with replacement",
+        "kind": "Empirical sampling",
+        "steps": [
+          {
+            "title": "Fix the list",
+            "detail": "Keep every occurrence of a repeated observation.",
+            "math": "S=(S_1,\\ldots,S_N)",
+            "fallback": "There are N positions."
+          },
+          {
+            "title": "Draw anew",
+            "detail": "The index on each round is independent of the previous draws.",
+            "math": "I_t\\sim U\\{1,\\ldots,N\\}",
+            "fallback": "Every position has probability one over N."
+          },
+          {
+            "title": "Return the observation",
+            "detail": "Equal values can come from different positions.",
+            "math": "Z_t=S_{I_t}",
+            "fallback": "The learner observes the entry."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineSampling.data_integral",
+        "BanditRL.OnlineSampling.replacement_product",
+        "BanditRL.OnlineSampling.fixed_order"
+      ],
+      "source_theorems": [
+        {
+          "label": "The empirical integral",
+          "pages": "printed 29 / PDF 41",
+          "pdf_page": 41,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=41",
+          "math": "\\int g\\,dq=\\frac1N\\sum_i g(S_i)",
+          "fallback": "A measurable real function is integrable under the empirical law and its integral is the list average.",
+          "plain": "A measurable real function is integrable under the empirical law and its integral is the list average.",
+          "relationship": "Integrate over the uniform index.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nonempty fixed list of N observations in a measurable space. Indices record positions, including duplicates.",
+            "assumptions": "The list is nonempty and the function is measurable.",
+            "parameters": "A fixed list and a real test function.",
+            "guarantee": "A measurable real function is integrable under the empirical law and its integral is the list average.",
+            "evaluation": "Count repeated entries and compare the chance of seeing two ones in two draws."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The proof uses finite integrability from the shared trajectory library."
+          }
+        },
+        {
+          "label": "Independent draws from the list",
+          "pages": "printed 29 / PDF 41",
+          "pdf_page": 41,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=41",
+          "math": "(S_{I_1},\\ldots,S_{I_T})\\sim q^{\\otimes T}",
+          "fallback": "The sequence of observations has the empirical product law.",
+          "plain": "The sequence of observations has the empirical product law.",
+          "relationship": "Each coordinate reads only its own index.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A nonempty fixed list of N observations in a measurable space. Indices record positions, including duplicates.",
+            "assumptions": "Fresh independent uniform positions.",
+            "parameters": "The list and any finite draw count.",
+            "guarantee": "The sequence of observations has the empirical product law.",
+            "evaluation": "Count repeated entries and compare the chance of seeing two ones in two draws."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The input probability space is the product of uniform index measures."
+          }
+        },
+        {
+          "label": "Reindexing a fixed sum",
+          "pages": "printed 29 / PDF 41",
+          "pdf_page": 41,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=41",
+          "math": "\\sum_i g(S_{\\sigma(i)})=\\sum_i g(S_i)",
+          "fallback": "Every permutation preserves the sum of the same test function over the list.",
+          "plain": "Every permutation preserves the sum of the same test function over the list.",
+          "relationship": "Reindex by the bijection.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nonempty fixed list of N observations in a measurable space. Indices record positions, including duplicates.",
+            "assumptions": "The order is a permutation.",
+            "parameters": "A fixed real test function.",
+            "guarantee": "Every permutation preserves the sum of the same test function over the list.",
+            "evaluation": "Count repeated entries and compare the chance of seeing two ones in two draws."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No probability or measurability assumption is required here."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A list with two zeros",
+        "intro": "Draw one position uniformly from three entries.",
+        "steps": [
+          {
+            "title": "List the entries",
+            "detail": "Zero appears twice.",
+            "math": "S=(0,0,1)",
+            "fallback": "Two positions store the same value."
+          },
+          {
+            "title": "Compute the mean",
+            "detail": "Only the third position contributes.",
+            "math": "\\mathbb E_q Z=1/3",
+            "fallback": "The mean is one third."
+          },
+          {
+            "title": "Change the loss",
+            "detail": "Squared distance to one weights the two zeros.",
+            "math": "\\mathbb E_q(Z-1)^2=2/3",
+            "fallback": "Each zero contributes one third."
+          }
+        ],
+        "takeaway": "Uniform draws over distinct values would give a different risk.",
+        "boundary": "On the list (0,1), two draws with replacement both yield one with probability one quarter. One shuffle cannot do that."
+      },
+      "proof_bridge": {
+        "title": "From positions to a product distribution",
+        "summary": "Use one map per coordinate to send index sequences to observation sequences.",
+        "steps": [
+          {
+            "title": "Integrate on positions",
+            "detail": "Pull the integral back along the list map.",
+            "math": "\\int g\\,dq=N^{-1}\\sum_i g(S_i)",
+            "fallback": "Finite integration counts each term."
+          },
+          {
+            "title": "Apply the map coordinatewise",
+            "detail": "The inputs have a product law.",
+            "math": "(S^T)_*(U^T)=q^T",
+            "fallback": "The image law is a product."
+          },
+          {
+            "title": "Check a permutation separately",
+            "detail": "A bijection merely reindexes the sum.",
+            "math": "\\sum_i g(S_{\\sigma(i)})=\\sum_i g(S_i)",
+            "fallback": "The full sum is invariant."
+          }
+        ],
+        "boundary": "The sum identity holds for one fixed function g. It does not equate the losses incurred by two adaptive trajectories."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Theorem 3.1 and Example 3.2",
+          "pages": "printed p. 25 / PDF p. 37",
+          "pdf_page": 37,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=37"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Theorem 1.3",
+          "pages": "printed p. 4 / PDF p. 16",
+          "pdf_page": 16,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=16"
+        }
+      ]
+    },
+    {
+      "slug": "online-independent-shuffle",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 3.1.2, Remark 3.11 (partial)",
+        "pages": "printed p. 29 / PDF p. 41",
+        "pdf_page": 41,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=41"
+      },
+      "notation": [
+        {
+          "term": "ρ",
+          "meaning": "Population law of a single entry."
+        },
+        {
+          "term": "μ",
+          "meaning": "Joint product law of the sample."
+        },
+        {
+          "term": "K",
+          "meaning": "Independent random seed."
+        },
+        {
+          "term": "σ",
+          "meaning": "Permutation selected by the seed."
+        }
+      ],
+      "algorithm": {
+        "title": "Shuffle an independent sample",
+        "kind": "Independent shuffles",
+        "steps": [
+          {
+            "title": "Draw the list",
+            "detail": "Use a common distribution for all entries.",
+            "math": "S\\sim \\rho^{\\otimes T}",
+            "fallback": "Sample T independent values."
+          },
+          {
+            "title": "Select an order",
+            "detail": "The seed is independent of the sample.",
+            "math": "(K,S)\\sim \\nu\\otimes\\mu",
+            "fallback": "Any measurable choice of permutation is allowed."
+          },
+          {
+            "title": "Read the entries once",
+            "detail": "Every original position appears exactly once.",
+            "math": "Z_i=S_{\\sigma(K)(i)}",
+            "fallback": "The output law is still the product law."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineSampling.iid_reordering",
+        "BanditRL.OnlineSampling.independent_reordering",
+        "BanditRL.OnlineSampling.uniform_reordering"
+      ],
+      "source_theorems": [
+        {
+          "label": "Fixed permutation of i.i.d. entries",
+          "pages": "printed 29 / PDF 41",
+          "pdf_page": 41,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=41",
+          "math": "(S_{\\sigma(i)})_i\\sim\\rho^{\\otimes T}",
+          "fallback": "A fixed permutation preserves the joint law.",
+          "plain": "A fixed permutation preserves the joint law.",
+          "relationship": "Every coordinate has the same marginal and the starting measure is a product.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The original sample consists of independent draws from one population. A fixed order or a fresh independent seed selects a permutation.",
+            "assumptions": "An i.i.d. sample.",
+            "parameters": "Any fixed permutation.",
+            "guarantee": "A fixed permutation preserves the joint law.",
+            "evaluation": "Count all possible input pairs and orders, then compare with resampling from the random list."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The reindexing equivalence uses the inverse permutation to implement this direction."
+          }
+        },
+        {
+          "label": "Permutation from an independent seed",
+          "pages": "printed 29 / PDF 41",
+          "pdf_page": 41,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=41",
+          "math": "(S_{\\sigma(K)(i)})_i\\sim\\rho^{\\otimes T}",
+          "fallback": "Any independent measurable choice of order preserves the product distribution.",
+          "plain": "Any independent measurable choice of order preserves the product distribution.",
+          "relationship": "For each seed the event probability is the same. Integrate this constant.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "The original sample consists of independent draws from one population. A fixed order or a fresh independent seed selects a permutation.",
+            "assumptions": "The seed and sample have a product law.",
+            "parameters": "A family of permutations indexed by the seed.",
+            "guarantee": "Any independent measurable choice of order preserves the product distribution.",
+            "evaluation": "Count all possible input pairs and orders, then compare with resampling from the random list."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Each chosen index must be measurable."
+          }
+        },
+        {
+          "label": "Uniform shuffle",
+          "pages": "printed 29 / PDF 41",
+          "pdf_page": 41,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=41",
+          "math": "P(Z\\in B)=\\rho^{\\otimes T}(B)",
+          "fallback": "A uniformly random independent permutation preserves the sample law.",
+          "plain": "A uniformly random independent permutation preserves the sample law.",
+          "relationship": "Use a uniform seed enumerating the permutations exactly once.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The original sample consists of independent draws from one population. A fixed order or a fresh independent seed selects a permutation.",
+            "assumptions": "Use a fresh uniform finite seed.",
+            "parameters": "An enumeration of the permutation group.",
+            "guarantee": "A uniformly random independent permutation preserves the sample law.",
+            "evaluation": "Count all possible input pairs and orders, then compare with resampling from the random list."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The finite enumeration is supplied as a bijection."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two fair bits before conditioning",
+        "intro": "Give the four input pairs equal probability and choose the order independently.",
+        "steps": [
+          {
+            "title": "Focus on two ones",
+            "detail": "Only one original pair has two ones.",
+            "math": "P(S=11)=1/4",
+            "fallback": "That pair has probability one quarter."
+          },
+          {
+            "title": "Count both orders",
+            "detail": "Both orders of that pair succeed.",
+            "math": "P(Z=11)=2/8",
+            "fallback": "Two of eight outcomes have two ones."
+          },
+          {
+            "title": "Try replacement instead",
+            "detail": "Each mixed pair now has a one in four chance of producing two ones.",
+            "math": "\\begin{aligned}P(11)&=\\frac{0+1/4+1/4+1}{4}\\\\&=3/8\\end{aligned}",
+            "fallback": "Six of sixteen outcomes have two ones."
+          }
+        ],
+        "takeaway": "An independent shuffle preserves the original product distribution. Resampling twice from a random list reuses the same random empirical law.",
+        "boundary": "Sorting the values can remove the outcome (1,0) entirely. The independent permutation proof does not cover sorting."
+      },
+      "proof_bridge": {
+        "title": "Condition on the seed",
+        "summary": "Fix a measurable event B of entire sequences. Every seed gives the same probability for B.",
+        "steps": [
+          {
+            "title": "Freeze the permutation",
+            "detail": "The coordinate measures agree.",
+            "math": "P_\\sigma(B)=\\mu(B)",
+            "fallback": "Permuting the axes preserves the product."
+          },
+          {
+            "title": "Read a selected coordinate",
+            "detail": "Each coordinate selector is measurable and has finite range.",
+            "math": "(k,S)\\mapsto S_{\\sigma(k)(i)}",
+            "fallback": "The event has measurable sections."
+          },
+          {
+            "title": "Average over the seed",
+            "detail": "The integrand is constant.",
+            "math": "\\int \\mu(B)\\,d\\nu=\\mu(B)",
+            "fallback": "Independence supplied the product measure."
+          }
+        ],
+        "boundary": "The conclusion integrates over the original sample. A fixed list with distinct entries typically gives dependent observations under shuffling."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Theorem 3.1 and Example 3.2",
+          "pages": "printed p. 25 / PDF p. 37",
+          "pdf_page": 37,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=37"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Theorem 1.3",
+          "pages": "printed p. 4 / PDF p. 16",
+          "pdf_page": 16,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=16"
+        }
+      ]
+    },
+    {
+      "slug": "online-one-pass-example",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 3.1.2, Remark 3.11 (partial)",
+        "pages": "printed p. 29 / PDF p. 41",
+        "pdf_page": 41,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=41"
+      },
+      "notation": [
+        {
+          "term": "y",
+          "meaning": "Ordered labels."
+        },
+        {
+          "term": "A",
+          "meaning": "Average of the two predictions."
+        },
+        {
+          "term": "F",
+          "meaning": "Mean squared loss on the original pair."
+        },
+        {
+          "term": "R",
+          "meaning": "Cumulative regret against the best fixed decision."
+        }
+      ],
+      "algorithm": {
+        "title": "Run the Chapter 1 predictor for two rounds",
+        "kind": "A two-round example",
+        "steps": [
+          {
+            "title": "Start at the midpoint",
+            "detail": "No label has been observed.",
+            "math": "x_1=1/2",
+            "fallback": "Predict one half."
+          },
+          {
+            "title": "Use the first label",
+            "detail": "The past contains just one observation.",
+            "math": "x_2=y_1",
+            "fallback": "The second prediction equals that observation."
+          },
+          {
+            "title": "Return the mean",
+            "detail": "The last observation cannot affect this decision.",
+            "math": "A=(1/2+y_1)/2",
+            "fallback": "The result is one quarter or three quarters."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineSampling.empirical_gap"
+      ],
+      "source_theorems": [
+        {
+          "label": "Two rounds of the mean predictor",
+          "pages": "printed 29 / PDF 41",
+          "pdf_page": 41,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=41",
+          "math": "\\begin{gathered}F(A)-F(1/2)=1/16,\\\\R\\le 4+4\\ln 2\\end{gathered}",
+          "fallback": "In both orders the average is feasible and exceeds the empirical minimum by one sixteenth, while the regret bound holds.",
+          "plain": "In both orders the average is feasible and exceeds the empirical minimum by one sixteenth, while the regret bound holds.",
+          "relationship": "Combine the two possible label orders with the best constant and the Chapter 1 regret inequality.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Squared loss on the labels zero and one. The first prediction is one half. The second is the first observed label, as in Theorem 1.3.",
+            "assumptions": "The labels are zero and one in some order.",
+            "parameters": "A permutation of two positions.",
+            "guarantee": "In both orders the average is feasible and exceeds the empirical minimum by one sixteenth, while the regret bound holds.",
+            "evaluation": "Compute both orders and check what changes when the second observation is drawn with replacement."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The two-round construction is a derived example. Both orders are considered pathwise."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Zero first, then one",
+        "intro": "Compare the online loss to the risk of the single decision returned at the end.",
+        "steps": [
+          {
+            "title": "Accumulate online losses",
+            "detail": "The predictions are one half and zero.",
+            "math": "L=(1/2-0)^2+(0-1)^2=5/4",
+            "fallback": "The two losses sum to five quarters."
+          },
+          {
+            "title": "Minimize the fixed loss",
+            "detail": "The constant one half attains the minimum.",
+            "math": "R=5/4-1/2=3/4",
+            "fallback": "Regret uses total losses."
+          },
+          {
+            "title": "Test the averaged decision",
+            "detail": "Evaluate one quarter on both original labels.",
+            "math": "\\begin{gathered}F(1/4)-F(1/2)\\\\=5/16-1/4=1/16\\end{gathered}",
+            "fallback": "The empirical objective uses mean losses."
+          }
+        ],
+        "takeaway": "Reversing the traversal changes the returned average to three quarters and leaves its excess unchanged.",
+        "boundary": "With replacement, the first label is still zero or one. The average has exactly the same excess on the original list."
+      },
+      "proof_bridge": {
+        "title": "Separate an exact calculation from an asymptotic claim",
+        "summary": "The first two predictions are determined by the first bit. Only its two possible values are needed.",
+        "steps": [
+          {
+            "title": "Find the optimum",
+            "detail": "Use the empirical mean identity for squared loss.",
+            "math": "F(u)=1/4+(u-1/2)^2",
+            "fallback": "The minimum is one quarter."
+          },
+          {
+            "title": "Compare distances",
+            "detail": "Both possible averages are equally far from the optimum.",
+            "math": "|A-1/2|=1/4",
+            "fallback": "Squaring the displacement gives the excess."
+          },
+          {
+            "title": "Apply Theorem 1.3",
+            "detail": "The Chapter 1 bound concerns cumulative regret.",
+            "math": "R\\le 4+4\\ln 2",
+            "fallback": "The direct computation also gives the exact regret."
+          }
+        ],
+        "boundary": "This is an additional finite illustration. It proves neither a persistent excess nor a separation between sampling schemes."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Theorem 3.1 and Example 3.2",
+          "pages": "printed p. 25 / PDF p. 37",
+          "pdf_page": 37,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=37"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Theorem 1.3",
+          "pages": "printed p. 4 / PDF p. 16",
+          "pdf_page": 16,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=16"
+        }
+      ]
     }
   ]
 }

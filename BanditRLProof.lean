@@ -1238,3 +1238,6 @@ import BanditRLProof.OnlineRiskConversion
 import BanditRLProof.OnlineDecisionAverage
 import BanditRLProof.OnlineRiskEvent
 import BanditRLProof.OnlineSingleDecision
+import BanditRLProof.OnlineEmpiricalLaw
+import BanditRLProof.OnlineIndependentShuffle
+import BanditRLProof.OnlineOnePassExample

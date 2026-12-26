@@ -37796,6 +37796,133 @@
       "proof_idea": "The function one minus the square is zero at the endpoints and one at the origin.",
       "lean_notes": "This is a witness for the failure of Jensen without risk convexity.",
       "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineSampling.data_integral",
+      "title": "The empirical integral",
+      "chapter": "online-empirical-law",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A measurable real function is integrable under the empirical law and its integral is the list average.",
+      "math": "\\int g\\,dq=\\frac1N\\sum_i g(S_i)",
+      "intuition": "Integrate over the uniform index.",
+      "why": "A fresh uniform index gives each position equal weight. Repeating the draw independently produces the empirical product law. A single pass through a shuffled list preserves the sum of a fixed loss.",
+      "position": "The empirical integral",
+      "proof_idea": "Integrate over the uniform index.",
+      "lean_notes": "The proof uses finite integrability from the shared trajectory library.",
+      "dependencies": [
+        "BanditRL.OnlineSampling.dataLaw",
+        "BanditRLProof.FiniteHorizonRL.integrable_of_fintype",
+        "BanditRL.OnlineTraining.uniform_mean"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSampling.replacement_product",
+      "title": "Independent draws from the list",
+      "chapter": "online-empirical-law",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The sequence of observations has the empirical product law.",
+      "math": "(S_{I_1},\\ldots,S_{I_T})\\sim q^{\\otimes T}",
+      "intuition": "Each coordinate reads only its own index.",
+      "why": "A fresh uniform index gives each position equal weight. Repeating the draw independently produces the empirical product law. A single pass through a shuffled list preserves the sum of a fixed loss.",
+      "position": "Independent draws from the list",
+      "proof_idea": "Each coordinate reads only its own index.",
+      "lean_notes": "The input probability space is the product of uniform index measures.",
+      "dependencies": [
+        "BanditRL.OnlineSampling.dataLaw"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSampling.fixed_order",
+      "title": "Reindexing a fixed sum",
+      "chapter": "online-empirical-law",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Every permutation preserves the sum of the same test function over the list.",
+      "math": "\\sum_i g(S_{\\sigma(i)})=\\sum_i g(S_i)",
+      "intuition": "Reindex by the bijection.",
+      "why": "A fresh uniform index gives each position equal weight. Repeating the draw independently produces the empirical product law. A single pass through a shuffled list preserves the sum of a fixed loss.",
+      "position": "Reindexing a fixed sum",
+      "proof_idea": "Reindex by the bijection.",
+      "lean_notes": "No probability or measurability assumption is required here.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineSampling.iid_reordering",
+      "title": "Fixed permutation of i.i.d. entries",
+      "chapter": "online-independent-shuffle",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A fixed permutation preserves the joint law.",
+      "math": "(S_{\\sigma(i)})_i\\sim\\rho^{\\otimes T}",
+      "intuition": "Every coordinate has the same marginal and the starting measure is a product.",
+      "why": "A permutation chosen independently of an i.i.d. sample leaves its joint distribution unchanged. Conditioning on the observed list changes the question.",
+      "position": "Fixed permutation of i.i.d. entries",
+      "proof_idea": "Every coordinate has the same marginal and the starting measure is a product.",
+      "lean_notes": "The reindexing equivalence uses the inverse permutation to implement this direction.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineSampling.independent_reordering",
+      "title": "Permutation from an independent seed",
+      "chapter": "online-independent-shuffle",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "Any independent measurable choice of order preserves the product distribution.",
+      "math": "(S_{\\sigma(K)(i)})_i\\sim\\rho^{\\otimes T}",
+      "intuition": "For each seed the event probability is the same. Integrate this constant.",
+      "why": "A permutation chosen independently of an i.i.d. sample leaves its joint distribution unchanged. Conditioning on the observed list changes the question.",
+      "position": "Permutation from an independent seed",
+      "proof_idea": "For each seed the event probability is the same. Integrate this constant.",
+      "lean_notes": "Each chosen index must be measurable.",
+      "dependencies": [
+        "BanditRL.OnlineSampling.iid_reordering"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSampling.uniform_reordering",
+      "title": "Uniform shuffle",
+      "chapter": "online-independent-shuffle",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "A uniformly random independent permutation preserves the sample law.",
+      "math": "P(Z\\in B)=\\rho^{\\otimes T}(B)",
+      "intuition": "Use a uniform seed enumerating the permutations exactly once.",
+      "why": "A permutation chosen independently of an i.i.d. sample leaves its joint distribution unchanged. Conditioning on the observed list changes the question.",
+      "position": "Uniform shuffle",
+      "proof_idea": "Use a uniform seed enumerating the permutations exactly once.",
+      "lean_notes": "The finite enumeration is supplied as a bijection.",
+      "dependencies": [
+        "BanditRL.OnlineSampling.independent_reordering"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSampling.empirical_gap",
+      "title": "Two rounds of the mean predictor",
+      "chapter": "online-one-pass-example",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "In both orders the average is feasible and exceeds the empirical minimum by one sixteenth, while the regret bound holds.",
+      "math": "\\begin{gathered}F(A)-F(1/2)=1/16,\\\\R\\le 4+4\\ln 2\\end{gathered}",
+      "intuition": "Combine the two possible label orders with the best constant and the Chapter 1 regret inequality.",
+      "why": "In either traversal the mean prediction misses the empirical optimum by one quarter in position. Its squared-loss excess is one sixteenth. This short calculation alone cannot compare convergence rates.",
+      "position": "Two rounds of the mean predictor",
+      "proof_idea": "Combine the two possible label orders with the best constant and the Chapter 1 regret inequality.",
+      "lean_notes": "The two-round construction is a derived example. Both orders are considered pathwise.",
+      "dependencies": [
+        "BanditRL.OnlineSampling.binaryOrder",
+        "BanditRL.OnlineLearning.meanPredict",
+        "BanditRL.OnlineLearning.empiricalMean_minimizes",
+        "BanditRL.OnlineLearning.theorem_1_3"
+      ]
     }
   ]
 }
