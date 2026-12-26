@@ -1334,3 +1334,7 @@ import BanditRLProof.OnlineCurvedDomain
 import BanditRLProof.OnlineSquareFeedback
 import BanditRLProof.OnlineGuessingPath
 import BanditRLProof.OnlineGuessingLogarithm
+import BanditRLProof.OnlineRootSchedule
+import BanditRLProof.OnlineEstimateOrder
+import BanditRLProof.OnlineGuessingEstimates
+import BanditRLProof.OnlineRegretOrdering

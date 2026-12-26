@@ -721,3 +721,7 @@ import Tests.OnlineCurvedDomain
 import Tests.OnlineSquareFeedback
 import Tests.OnlineGuessingPath
 import Tests.OnlineGuessingLogarithm
+import Tests.OnlineRootSchedule
+import Tests.OnlineEstimateOrder
+import Tests.OnlineGuessingEstimates
+import Tests.OnlineRegretOrdering

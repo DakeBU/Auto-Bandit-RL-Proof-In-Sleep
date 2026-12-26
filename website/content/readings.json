@@ -111569,6 +111569,802 @@
           "sections": "The earlier guarantee"
         }
       ]
+    },
+    {
+      "slug": "online-root-schedule",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 38 / PDF p. 50",
+        "pdf_page": 50,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "A concrete square-root schedule for Remark 4.10"
+      },
+      "notation": [
+        {
+          "term": "D",
+          "meaning": "Bound on the distance between feasible points."
+        },
+        {
+          "term": "L",
+          "meaning": "Positive bound on selected norms."
+        },
+        {
+          "term": "B",
+          "meaning": "Upper bound using the reciprocal square-root schedule."
+        },
+        {
+          "term": "C",
+          "meaning": "Logarithmic upper bound for the curvature schedule."
+        }
+      ],
+      "algorithm": {
+        "title": "Specialize the variable-step result",
+        "kind": "A reciprocal square-root schedule",
+        "steps": [
+          {
+            "title": "Choose a rate",
+            "detail": "Number rounds from one in these formulas.",
+            "math": "\\eta_t=1/(L\\sqrt t)",
+            "fallback": "The denominator increases with time."
+          },
+          {
+            "title": "Insert the last rate",
+            "detail": "Use the given diameter bound.",
+            "math": "D^2/(2\\eta_T)",
+            "fallback": "This term grows with the square root of the horizon."
+          },
+          {
+            "title": "Charge each support",
+            "detail": "Use the norm bound before summing.",
+            "math": "\\sum_{t=1}^T\\eta_t L^2/2",
+            "fallback": "The sum and the first term define B."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineSubgradientPolicy.root_positive",
+        "BanditRL.OnlineSubgradientPolicy.root_antitone",
+        "BanditRL.OnlineSubgradientPolicy.root_regret"
+      ],
+      "source_theorems": [
+        {
+          "label": "Positive rates",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "\\eta_t>0",
+          "fallback": "The reciprocal square-root rate is positive.",
+          "plain": "The reciprocal square-root rate is positive.",
+          "relationship": "The offset makes the first denominator positive.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite-dimensional real Euclidean space with a nonempty closed convex feasible set. Use any upper bound D on feasible distances and a positive common bound L on selected support norms.",
+            "assumptions": "Positive L.",
+            "parameters": "All round indices.",
+            "guarantee": "The reciprocal square-root rate is positive.",
+            "evaluation": "Check the first and fourth rates, the order of two steps, the failure of positivity at zero and an actual projected square-loss example."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Lean uses the zero-based offset."
+          }
+        },
+        {
+          "label": "Nonincreasing rates",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "s\\le t\\Rightarrow\\eta_t\\le\\eta_s",
+          "fallback": "Increasing the round number cannot increase the rate.",
+          "plain": "Increasing the round number cannot increase the rate.",
+          "relationship": "Apply monotonicity of the square root and reciprocal order.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite-dimensional real Euclidean space with a nonempty closed convex feasible set. Use any upper bound D on feasible distances and a positive common bound L on selected support norms.",
+            "assumptions": "Positive L.",
+            "parameters": "Every pair of natural indices.",
+            "guarantee": "Increasing the round number cannot increase the rate.",
+            "evaluation": "Check the first and fourth rates, the order of two steps, the failure of positivity at zero and an actual projected square-loss example."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Equality is allowed."
+          }
+        },
+        {
+          "label": "An explicit rate-dependent estimate",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "R_T(u)\\le D^2/(2\\eta_T)+\\sum_t\\eta_t L^2/2",
+          "fallback": "A norm cap on the actual feedback gives a finite bound.",
+          "plain": "A norm cap on the actual feedback gives a finite bound.",
+          "relationship": "Apply the variable-step result and bound each summand.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite-dimensional real Euclidean space with a nonempty closed convex feasible set. Use any upper bound D on feasible distances and a positive common bound L on selected support norms.",
+            "assumptions": "Positive L and horizon, legal selected supports and bounded feasible distances.",
+            "parameters": "All feasible starts and fixed comparators.",
+            "guarantee": "A norm cap on the actual feedback gives a finite bound.",
+            "evaluation": "Check the first and fourth rates, the order of two steps, the failure of positivity at zero and an actual projected square-loss example."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The trajectory uses the reciprocal square-root schedule."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A step that halves",
+        "intro": "Take L equal to three.",
+        "steps": [
+          {
+            "title": "At the beginning",
+            "detail": "Use the square root of one.",
+            "math": "\\eta_1=1/3",
+            "fallback": "A slope of magnitude two moves the point by two thirds before projection."
+          },
+          {
+            "title": "Fourth round",
+            "detail": "The denominator has doubled.",
+            "math": "\\eta_4=1/6",
+            "fallback": "The unprojected movement is half as large for the same slope."
+          },
+          {
+            "title": "Zero parameter",
+            "detail": "Lean uses totalized division.",
+            "math": "1/(0\\cdot\\sqrt t)=0",
+            "fallback": "The positive-rate theorem explicitly excludes this case."
+          }
+        ],
+        "takeaway": "The number B is a guarantee derived from the selected-norm bound. It still depends on the chosen proportionality constant.",
+        "boundary": "A diameter upper bound may be loose. Using a larger one changes B even for the same trajectory."
+      },
+      "proof_bridge": {
+        "title": "Preserve the trajectory in the comparison",
+        "summary": "Every step is positive and the schedule is nonincreasing. This is exactly what the variable-step inequality needs.",
+        "steps": [
+          {
+            "title": "Compare denominators",
+            "detail": "The square root preserves order.",
+            "math": "s\\le t\\Rightarrow\\eta_t\\le\\eta_s",
+            "fallback": "Use positivity to invert the comparison."
+          },
+          {
+            "title": "Apply the earlier theorem",
+            "detail": "The last squared distance has a nonpositive coefficient.",
+            "math": "-\\|x_{T+1}-u\\|^2/(2\\eta_T)\\le0",
+            "fallback": "Dropping it leaves a valid upper bound."
+          },
+          {
+            "title": "Bound the charges",
+            "detail": "Each support norm is at most L.",
+            "math": "R_T(u)\\le B",
+            "fallback": "All inequalities use the same run."
+          }
+        ],
+        "boundary": "The upper bound is derived here from the variable-step result. The printed remark gives a qualitative comparison."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 13 / PDF p. 25",
+          "pdf_page": 25,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=25",
+          "sections": "Variable steps"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 20 / PDF p. 32",
+          "pdf_page": 32,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=32",
+          "sections": "Subgradient update"
+        }
+      ]
+    },
+    {
+      "slug": "online-estimate-order",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 38 / PDF p. 50",
+        "pdf_page": 50,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "The first caution in Remark 4.10"
+      },
+      "notation": [
+        {
+          "term": "B",
+          "meaning": "Bound obtained from variable steps."
+        },
+        {
+          "term": "C",
+          "meaning": "Bound from positive curvature."
+        },
+        {
+          "term": "μ",
+          "meaning": "Fixed positive curvature modulus."
+        },
+        {
+          "term": "T",
+          "meaning": "Positive number of rounds."
+        }
+      ],
+      "algorithm": {
+        "title": "Compare growth",
+        "kind": "An eventual comparison",
+        "steps": [
+          {
+            "title": "Write the logarithmic expression",
+            "detail": "Keep the coefficient visible.",
+            "math": "C=L^2(1+\\ln T)/(2\\mu)",
+            "fallback": "L and μ are fixed here."
+          },
+          {
+            "title": "Keep a lower bound on B",
+            "detail": "All terms after the first are nonnegative.",
+            "math": "B\\ge D^2L\\sqrt T/2",
+            "fallback": "A lower bound on this estimate suffices for comparison."
+          },
+          {
+            "title": "Divide by the square root",
+            "detail": "The scaled logarithm tends to zero.",
+            "math": "C/\\sqrt T\\longrightarrow0",
+            "fallback": "The scaled first term of B stays positive."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineSubgradientPolicy.large_prefix",
+        "BanditRL.OnlineSubgradientPolicy.early_reversal",
+        "BanditRL.OnlineSubgradientPolicy.pair_order"
+      ],
+      "source_theorems": [
+        {
+          "label": "Eventual numerical order",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "C<B\\quad\\text{eventually}",
+          "fallback": "The logarithmic guarantee eventually beats the specific square-root guarantee.",
+          "plain": "The logarithmic guarantee eventually beats the specific square-root guarantee.",
+          "relationship": "Compare with the first term after dividing by the square root.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Compare two numerical guarantees at fixed positive diameter, Lipschitz and curvature parameters. The positive integer horizon may vary.",
+            "assumptions": "Positive μ, L and D.",
+            "parameters": "All sufficiently large natural horizons.",
+            "guarantee": "The logarithmic guarantee eventually beats the specific square-root guarantee.",
+            "evaluation": "Check the asymptotic result for fixed parameters and both exact one-round estimates. Compare the estimates at a second concrete parameter choice."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "All positive parameters remain fixed."
+          }
+        },
+        {
+          "label": "One-round reversal",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "B(1,8,1)<C(2,8,1)",
+          "fallback": "These choices give eight and sixteen respectively.",
+          "plain": "These choices give eight and sixteen respectively.",
+          "relationship": "Evaluate the two estimates at one.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Compare two numerical guarantees at fixed positive diameter, Lipschitz and curvature parameters. The positive integer horizon may vary.",
+            "assumptions": "D equals one, L equals eight and μ equals two.",
+            "parameters": "One round.",
+            "guarantee": "These choices give eight and sixteen respectively.",
+            "evaluation": "Check the asymptotic result for fixed parameters and both exact one-round estimates. Compare the estimates at a second concrete parameter choice."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The choices are illustrative."
+          }
+        },
+        {
+          "label": "Two-round order",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "C(2,3,2)<B(1,3,2)",
+          "fallback": "The order is the other way for the second choice of parameters.",
+          "plain": "The order is the other way for the second choice of parameters.",
+          "relationship": "Use a logarithm upper bound and a strict square-root comparison.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Compare two numerical guarantees at fixed positive diameter, Lipschitz and curvature parameters. The positive integer horizon may vary.",
+            "assumptions": "D equals one, L equals three and μ equals two.",
+            "parameters": "Two rounds.",
+            "guarantee": "The order is the other way for the second choice of parameters.",
+            "evaluation": "Check the asymptotic result for fixed parameters and both exact one-round estimates. Compare the estimates at a second concrete parameter choice."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This choice will be used for both actual runs."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "One round with a large norm bound",
+        "intro": "Set D equal to one, μ to two and L to eight. Keep this parameter choice fixed while comparing horizons.",
+        "steps": [
+          {
+            "title": "Compute B at one round",
+            "detail": "The rate is one eighth.",
+            "math": "B=4+4=8",
+            "fallback": "The two terms are equal."
+          },
+          {
+            "title": "Compute C at one round",
+            "detail": "The logarithm of one is zero.",
+            "math": "C=64/4=16",
+            "fallback": "The logarithmic estimate starts higher."
+          },
+          {
+            "title": "Increase the horizon",
+            "detail": "Use the comparison with the leading term of B.",
+            "math": "C<B\\quad\\text{eventually}",
+            "fallback": "This order follows for the same fixed parameters."
+          }
+        ],
+        "takeaway": "Slower growth guarantees a comparison for sufficiently large horizons under fixed positive coefficients.",
+        "boundary": "With D equal to one, μ to two and L to three, the logarithmic estimate is already smaller at two rounds."
+      },
+      "proof_bridge": {
+        "title": "Separate the limit from the finite computations",
+        "summary": "The comparison only concerns estimates. It uses no actual predictions.",
+        "steps": [
+          {
+            "title": "Apply a limit",
+            "detail": "A logarithm grows more slowly than a positive power.",
+            "math": "(1+\\ln T)/\\sqrt T\\to0",
+            "fallback": "Pass to natural horizons."
+          },
+          {
+            "title": "Compare with a positive threshold",
+            "detail": "Use the leading square-root coefficient.",
+            "math": "C/\\sqrt T<D^2L/2",
+            "fallback": "Multiply through by the positive square root."
+          },
+          {
+            "title": "Inspect the two-round choice",
+            "detail": "Bound the logarithm and simplify the root expression.",
+            "math": "\\ln 2\\le1,\\quad\\sqrt2>4/3",
+            "fallback": "The strict inequality suffices to establish the second order."
+          }
+        ],
+        "boundary": "Even an exact inequality between the two estimates leaves the realized regrets unknown."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 13 / PDF p. 25",
+          "pdf_page": 25,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=25",
+          "sections": "The variable-step result"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 37 / PDF p. 49",
+          "pdf_page": 49,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=49",
+          "sections": "Positive curvature"
+        }
+      ]
+    },
+    {
+      "slug": "online-guessing-estimates",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 38 / PDF p. 50",
+        "pdf_page": 50,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "A common problem for both estimates in Remark 4.10"
+      },
+      "notation": [
+        {
+          "term": "y",
+          "meaning": "Current outcome in the closed unit interval."
+        },
+        {
+          "term": "U",
+          "meaning": "Open interval from minus one half to three halves."
+        },
+        {
+          "term": "L",
+          "meaning": "A common Lipschitz upper bound."
+        },
+        {
+          "term": "R",
+          "meaning": "Cumulative loss minus the hindsight minimum."
+        }
+      ],
+      "algorithm": {
+        "title": "Check shared hypotheses",
+        "kind": "Two valid guarantees",
+        "steps": [
+          {
+            "title": "Factor the difference",
+            "detail": "Use two points in the open interval.",
+            "math": "(x-y)^2-(z-y)^2=(x-z)(x+z-2y)",
+            "fallback": "The first factor is the displacement."
+          },
+          {
+            "title": "Control the remaining factor",
+            "detail": "Both distances from y are at most three halves.",
+            "math": "|x+z-2y|\\le3",
+            "fallback": "This constant works for every feasible outcome."
+          },
+          {
+            "title": "Reuse the benchmark",
+            "detail": "Take the mean of the full outcome prefix.",
+            "math": "u=m_T",
+            "fallback": "Both runs subtract its total squared loss."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineSubgradientPolicy.square_open_three",
+        "BanditRL.OnlineSubgradientPolicy.two_guarantees"
+      ],
+      "source_theorems": [
+        {
+          "label": "A shared neighborhood",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "|f(x)-f(z)|\\le3|x-z|",
+          "fallback": "Each squared loss has a finite Lipschitz constant on the larger open interval.",
+          "plain": "Each squared loss has a finite Lipschitz constant on the larger open interval.",
+          "relationship": "Factor the difference of squares and bound the remaining factor.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Squared loss on the unit interval with unit-interval outcomes. Use the same observations and feasible initial prediction for both projected schedules.",
+            "assumptions": "The observation lies in the unit interval.",
+            "parameters": "All pairs in the open interval.",
+            "guarantee": "Each squared loss has a finite Lipschitz constant on the larger open interval.",
+            "evaluation": "Check the Lipschitz inequality for outcomes zero and one, and check the one-round guarantees at the larger valid constant eight."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The outcome stays in the closed interval."
+          }
+        },
+        {
+          "label": "Valid estimates for both runs",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "R_h\\le C,\\quad R_k\\le B",
+          "fallback": "Both bounds apply to regret against the attained minimum.",
+          "plain": "Both bounds apply to regret against the attained minimum.",
+          "relationship": "Check the hypotheses of each result on the same square stream.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Squared loss on the unit interval with unit-interval outcomes. Use the same observations and feasible initial prediction for both projected schedules.",
+            "assumptions": "L at least three, positive horizon and feasible initialization and outcomes.",
+            "parameters": "All bounded observation prefixes.",
+            "guarantee": "Both bounds apply to regret against the attained minimum.",
+            "evaluation": "Check the Lipschitz inequality for outcomes zero and one, and check the one-round guarantees at the larger valid constant eight."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The predictions are generated separately for the two schedules."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "One observation and two valid estimates",
+        "intro": "Use outcome one, initial guess zero and the allowed upper bound L equal to eight.",
+        "steps": [
+          {
+            "title": "Initial prediction",
+            "detail": "Both methods incur one before applying any update.",
+            "math": "(0-1)^2=1",
+            "fallback": "This round is the entire horizon."
+          },
+          {
+            "title": "Best fixed guess",
+            "detail": "The observation itself is feasible.",
+            "math": "(1-1)^2=0",
+            "fallback": "Both regrets are exactly one."
+          },
+          {
+            "title": "Compare the numbers",
+            "detail": "Insert the common constants into the guarantees.",
+            "math": "1\\le8<16",
+            "fallback": "A smaller upper bound here gives no strict comparison of actual regrets."
+          }
+        ],
+        "takeaway": "The two guarantees can differ even when the two realized regrets are equal.",
+        "boundary": "The constant two bounds the slopes on the closed interval. At endpoint outcomes a larger neighborhood requires a larger constant."
+      },
+      "proof_bridge": {
+        "title": "Use one benchmark twice",
+        "summary": "The actual trajectory depends on the step. The fixed optimum depends only on the outcomes.",
+        "steps": [
+          {
+            "title": "Check curvature",
+            "detail": "Every square has the same chord correction.",
+            "math": "\\mu=2",
+            "fallback": "This gives the reciprocal-curvature step."
+          },
+          {
+            "title": "Check the diameter",
+            "detail": "The distance between any two feasible guesses is at most one.",
+            "math": "D=1",
+            "fallback": "This supplies the other estimate."
+          },
+          {
+            "title": "Invoke the bounds",
+            "detail": "Apply each theorem to its own path at the same comparator.",
+            "math": "R_h\\le C,\\quad R_k\\le B",
+            "fallback": "A common L at least three satisfies the required inequalities."
+          }
+        ],
+        "boundary": "The result certifies the two upper bounds. It does not couple the predictions after feedback."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 1 / PDF p. 13",
+          "pdf_page": 13,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=13",
+          "sections": "The guessing game"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 19 / PDF p. 31",
+          "pdf_page": 31,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=31",
+          "sections": "Lipschitz supports"
+        }
+      ]
+    },
+    {
+      "slug": "online-regret-ordering",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 38 / PDF p. 50",
+        "pdf_page": 50,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "A two-round illustration of Remark 4.10"
+      },
+      "notation": [
+        {
+          "term": "h",
+          "meaning": "Step equal to one over twice the round number."
+        },
+        {
+          "term": "k",
+          "meaning": "One over three times the square root of the round number."
+        },
+        {
+          "term": "B",
+          "meaning": "Guarantee for k."
+        },
+        {
+          "term": "C",
+          "meaning": "Guarantee for h."
+        }
+      ],
+      "algorithm": {
+        "title": "Play the two rounds",
+        "kind": "A reversal on two rounds",
+        "steps": [
+          {
+            "title": "Miss the first outcome",
+            "detail": "The common prediction is zero when the outcome is one.",
+            "math": "g_1=2(0-1)=-2",
+            "fallback": "Both learners pay one."
+          },
+          {
+            "title": "Update separately",
+            "detail": "Apply the two first steps to the same gradient.",
+            "math": "x_2^h=1,\\quad x_2^k=2/3",
+            "fallback": "The projected points are already feasible."
+          },
+          {
+            "title": "Observe zero",
+            "detail": "The new predictions determine the second costs.",
+            "math": "1^2=1,\\quad(2/3)^2=4/9",
+            "fallback": "The next update occurs after the comparison horizon."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineSubgradientPolicy.pair_feasible",
+        "BanditRL.OnlineSubgradientPolicy.pair_log",
+        "BanditRL.OnlineSubgradientPolicy.pair_root",
+        "BanditRL.OnlineSubgradientPolicy.remark_4_10"
+      ],
+      "source_theorems": [
+        {
+          "label": "Feasible switching sequence",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "y_1=1,\\quad y_t=0\\ (t>1)",
+          "fallback": "Every outcome is in the interval.",
+          "plain": "Every outcome is in the interval.",
+          "relationship": "Split the first index from later indices.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Two rounds of the squared-loss game. Start at zero and observe one followed by zero. Use modulus two, diameter one and a shared Lipschitz constant three.",
+            "assumptions": "Binary outcomes.",
+            "parameters": "Every natural index.",
+            "guarantee": "Every outcome is in the interval.",
+            "evaluation": "Check the observations, best constant, two different first-step denominators, exact regrets and their difference. Verify the strict reverse order."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Lean uses index zero for the first observation."
+          }
+        },
+        {
+          "label": "Regret at the curvature step",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "R_h=3/2",
+          "fallback": "The first two predictions are zero and one.",
+          "plain": "The first two predictions are zero and one.",
+          "relationship": "Evaluate the projected recurrence and subtract one half.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Two rounds of the squared-loss game. Start at zero and observe one followed by zero. Use modulus two, diameter one and a shared Lipschitz constant three.",
+            "assumptions": "Start at zero, use the curvature schedule.",
+            "parameters": "The displayed two-round instance.",
+            "guarantee": "The first two predictions are zero and one.",
+            "evaluation": "Check the observations, best constant, two different first-step denominators, exact regrets and their difference. Verify the strict reverse order."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The second update adds no loss within the horizon."
+          }
+        },
+        {
+          "label": "Regret at the square-root step",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "R_k=17/18",
+          "fallback": "The first two predictions are zero and two thirds.",
+          "plain": "The first two predictions are zero and two thirds.",
+          "relationship": "Apply the first rate one third to the gradient minus two.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Two rounds of the squared-loss game. Start at zero and observe one followed by zero. Use modulus two, diameter one and a shared Lipschitz constant three.",
+            "assumptions": "Start at zero and take L equal to three.",
+            "parameters": "The same two-round instance.",
+            "guarantee": "The first two predictions are zero and two thirds.",
+            "evaluation": "Check the observations, best constant, two different first-step denominators, exact regrets and their difference. Verify the strict reverse order."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Total loss is thirteen ninths."
+          }
+        },
+        {
+          "label": "Reversal with valid upper bounds",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "C<B,\\quad R_k<R_h",
+          "fallback": "The smaller guarantee accompanies larger realized regret.",
+          "plain": "The smaller guarantee accompanies larger realized regret.",
+          "relationship": "Combine both exact regrets with their certified guarantees.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Two rounds of the squared-loss game. Start at zero and observe one followed by zero. Use modulus two, diameter one and a shared Lipschitz constant three.",
+            "assumptions": "Common observations, starting point, gradient selector and benchmark.",
+            "parameters": "One explicit example.",
+            "guarantee": "The smaller guarantee accompanies larger realized regret.",
+            "evaluation": "Check the observations, best constant, two different first-step denominators, exact regrets and their difference. Verify the strict reverse order."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "All four inequalities are simultaneous."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Subtract a common benchmark",
+        "intro": "The best constant is one half, and it pays one half in total.",
+        "steps": [
+          {
+            "title": "Reciprocal curvature",
+            "detail": "The two losses add to two.",
+            "math": "R_h=2-1/2=3/2",
+            "fallback": "Its guarantee is about 3.810."
+          },
+          {
+            "title": "Reciprocal square root",
+            "detail": "Add one and four ninths before subtracting the benchmark.",
+            "math": "R_k=13/9-1/2=17/18",
+            "fallback": "Its guarantee is about 4.682."
+          },
+          {
+            "title": "Compare",
+            "detail": "Both runs satisfy their guarantees.",
+            "math": "C<B,\\quad R_k<R_h",
+            "fallback": "The actual gap is five ninths in favor of k."
+          }
+        ],
+        "takeaway": "A tighter upper bound leaves room for the realized loss to be larger.",
+        "boundary": "Changing the first denominator from three to four would give a next prediction of one half. The example fixes it at three throughout."
+      },
+      "proof_bridge": {
+        "title": "Verify four inequalities at once",
+        "summary": "Evaluate the two paths from the projected recurrence and use the attained minimum identity.",
+        "steps": [
+          {
+            "title": "Check the prefix",
+            "detail": "Both observations are feasible.",
+            "math": "y_1=1,\\quad y_2=0",
+            "fallback": "Use the same initialization and feedback rule."
+          },
+          {
+            "title": "Compute the two regrets",
+            "detail": "Subtract the best constant's loss.",
+            "math": "R_h-R_k=5/9",
+            "fallback": "This difference is strictly positive."
+          },
+          {
+            "title": "Check the estimates",
+            "detail": "The two previously proved guarantees apply.",
+            "math": "R_h\\le C,\\quad R_k\\le B",
+            "fallback": "Combine them with the opposite strict inequalities."
+          }
+        ],
+        "boundary": "The numbers and example are a derived illustration of the printed qualitative remark."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 3 / PDF p. 15",
+          "pdf_page": 15,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=15",
+          "sections": "The best fixed guess"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 20 / PDF p. 32",
+          "pdf_page": 32,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=32",
+          "sections": "The actual projected step"
+        }
+      ]
     }
   ]
 }
