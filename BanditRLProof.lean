@@ -1149,3 +1149,10 @@ import BanditRLProof.RL.MeasuredSelection
 import BanditRLProof.RL.EliminationRun
 import BanditRLProof.RL.ActionGuarantee
 import BanditRLProof.RL.ValueGuarantee
+import BanditRLProof.RL.ZeroStageModel
+import BanditRLProof.RL.ExactUniformRate
+import BanditRLProof.RL.RateJump
+import BanditRLProof.RL.ImplicitCount
+import BanditRLProof.RL.RoundObstruction
+import BanditRLProof.RL.TwoCeilings
+import BanditRLProof.RL.CompatibleTolerance

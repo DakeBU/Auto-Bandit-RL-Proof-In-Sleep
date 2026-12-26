@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 8.6, a model for testing the round equation, printed p. 100 / PDF p. 112",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use one date, one state and one action with zero reward and a deterministic transition back to the unique state.",
+    "No additional assumptions."
+  ],
+  "representation": [
+    "This supplies data for checking the round equation. It does not construct an adaptive sample process.",
+    "Use the unit type for candidates, states and actions, the deterministic unit kernel for the only transition and zero for every score."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.zero_stage_model": {
+      "header": "theorem zero_stage_model :\n  let q := fun (_ : Unit) (_ : ℕ) (_ : Unit × Unit) => (0:ℝ)\n  let π := fun (_ : Unit) (_ : ℕ) (_ : Unit) => ()\n  (∀ g, consistent 1 (q g) (π g)) ∧ realizes zeroStage 1 (q ()) ∧\n    (∀ v, budgeted 1 1 1 1 (modeError v zeroStage () 1 q π)) ∧\n    (∀ h < 1, ∀ g z, scoreFamily zeroStage 1 q h g z = 0 ∧\n      weightedFamily zeroStage 1 q π h g z = 0) ∧\n    ∀ T ε e, followsChoices 1 T ε (fun g => predicted 1 (q g) 0 ()) e (fun _ => ())",
+      "sha256": "b86811b3cea653aa07f88765ba111cb8b5d09b6d0caf417460834f44aa49dc71"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ZeroStageModel.lean": "87754c50cb5370fbb6d24c748ef452a6f96d6b392ff709ffb08319dd82c7b024"
+  },
+  "blind_packet_sha256": "6ac7d3d7d47df951075f001f27644e26004de6000e15ffbf17873d2a683ca465",
+  "packet_digests": [
+    "6ac7d3d7d47df951075f001f27644e26004de6000e15ffbf17873d2a683ca465"
+  ],
+  "reviewed_statement": "def zeroStage : Model Unit Unit :=\n  { P := fun _ => Kernel.deterministic (fun _ => ()) measurable_const\n    prob := fun _ => inferInstance\n    r := fun _ _ => 0\n    meas := fun _ => measurable_const\n    bounds := fun _ _ => ⟨le_rfl,zero_le_one⟩ }\n\ndef zeroStageTarget : Prop :=\n  let q := fun (_ : Unit) (_ : ℕ) (_ : Unit × Unit) => (0:ℝ)\n  let π := fun (_ : Unit) (_ : ℕ) (_ : Unit) => ()\n  (∀ g, consistent 1 (q g) (π g)) ∧ realizes zeroStage 1 (q ()) ∧\n    (∀ v, budgeted 1 1 1 1 (modeError v zeroStage () 1 q π)) ∧\n    (∀ h < 1, ∀ g z, scoreFamily zeroStage 1 q h g z = 0 ∧\n      weightedFamily zeroStage 1 q π h g z = 0) ∧\n    ∀ T ε e, followsChoices 1 T ε (fun g => predicted 1 (q g) 0 ()) e (fun _ => ())",
+  "correspondence": "Dimension one is an upper bound. There is no claim of positive minimal rank."
+}

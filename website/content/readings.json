@@ -79010,6 +79010,1103 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=119"
         }
       ]
+    },
+    {
+      "slug": "rl-zero-stage-model",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 8.6, a model for testing the round equation",
+        "pages": "printed p. 100 / PDF p. 112",
+        "pdf_page": 112,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112"
+      },
+      "notation": [
+        {
+          "term": "s,a",
+          "meaning": "Unique state and action."
+        },
+        {
+          "term": "q",
+          "meaning": "The only score, identically zero."
+        },
+        {
+          "term": "g",
+          "meaning": "The only candidate."
+        },
+        {
+          "term": "d",
+          "meaning": "Dimension of an available factorization."
+        }
+      ],
+      "algorithm": {
+        "title": "Inspect one transition",
+        "kind": "A one-stage model",
+        "steps": [
+          {
+            "title": "Take the action",
+            "detail": "There is only one choice and its reward is zero.",
+            "math": "r_0(s,a)=0",
+            "fallback": "The initial distribution is a point mass."
+          },
+          {
+            "title": "Evaluate the successor",
+            "detail": "The horizon has ended, so the successor contributes zero.",
+            "math": "V_1(s)=0",
+            "fallback": "There is no continuation reward."
+          },
+          {
+            "title": "Subtract the prediction",
+            "detail": "Both the prediction and the realized target vanish.",
+            "math": "0-0-0=0",
+            "fallback": "The sign convention does not affect this example."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.zero_stage_model"
+      ],
+      "source_theorems": [
+        {
+          "label": "One candidate suffices",
+          "pages": "printed 100 / PDF 112",
+          "pdf_page": 112,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112",
+          "math": "\\begin{gathered}H=d=B=C=1\\\\Q^\\star_0=\\ell^Q=\\ell^V=0\\end{gathered}",
+          "fallback": "The singleton model has consistent greedy policies, realizes the optimum and admits both bounded factorizations. Its two losses vanish, and the unique candidate satisfies the conditional choice rule.",
+          "plain": "The singleton model has consistent greedy policies, realizes the optimum and admits both bounded factorizations. Its two losses vanish, and the unique candidate satisfies the conditional choice rule.",
+          "relationship": "Use the terminal identity, zero column and constant policy. Evaluate the two residuals directly.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use one date, one state and one action with zero reward and a deterministic transition back to the unique state.",
+            "assumptions": "No additional assumptions.",
+            "parameters": "Any history and any proposed tolerance for the singleton instance.",
+            "guarantee": "The singleton model has consistent greedy policies, realizes the optimum and admits both bounded factorizations. Its two losses vanish, and the unique candidate satisfies the conditional choice rule.",
+            "evaluation": "Test the two losses and the choice rule for every proposed estimate history."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Dimension one is an available upper bound on the rank."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two observation rules on the same data",
+        "intro": "Even an off-policy observation has to use the sole action.",
+        "steps": [
+          {
+            "title": "Sample the roll-in action",
+            "detail": "The Q loss is the raw residual.",
+            "math": "\\ell^Q=0",
+            "fallback": "Every possible observation gives zero."
+          },
+          {
+            "title": "Sample uniformly",
+            "detail": "The action count and the agreement indicator both equal one.",
+            "math": "\\ell^V=1\\cdot1\\cdot0=0",
+            "fallback": "Importance weighting preserves zero."
+          },
+          {
+            "title": "Evaluate the error matrix",
+            "detail": "There is only one entry to factor.",
+            "math": "[0]=[0][0]^\\top",
+            "fallback": "Use dimension and norm budgets one."
+          }
+        ],
+        "takeaway": "The hypotheses permit the choice of a loose statistical bound even in this exact setting.",
+        "boundary": "A feasible choice is only required at histories admitting a feasible candidate."
+      },
+      "proof_bridge": {
+        "title": "Verify the singleton instance",
+        "summary": "The proof treats the score and the action rule as constant measurable functions.",
+        "steps": [
+          {
+            "title": "Realize the optimum",
+            "detail": "Evaluate the unique optimal last-stage action value.",
+            "math": "Q^\\star_0=0",
+            "fallback": "The all-zero score is admissible."
+          },
+          {
+            "title": "Factor both errors",
+            "detail": "Apply the zero-column property to the sole candidate.",
+            "math": "\\lVert u\\rVert=\\lVert v\\rVert=0",
+            "fallback": "The factors satisfy unit budgets."
+          },
+          {
+            "title": "Select optimistically",
+            "detail": "Given feasibility, every available value equals zero.",
+            "math": "\\max_g q_g=0",
+            "fallback": "There is no attainment issue on a singleton."
+          }
+        ],
+        "boundary": "This supplies data for checking the round equation. It does not construct an adaptive sample process."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Rank and observation modes",
+          "pages": "printed p. 97 / PDF p. 109",
+          "pdf_page": 109,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=109"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The two losses",
+          "pages": "printed p. 99 / PDF p. 111",
+          "pdf_page": 111,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111"
+        }
+      ]
+    },
+    {
+      "slug": "rl-exact-uniform-rate",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Assumption 8.5 for vanishing losses",
+        "pages": "printed p. 99 / PDF p. 111",
+        "pdf_page": 111,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111"
+      },
+      "notation": [
+        {
+          "term": "L",
+          "meaning": "Loss function at a fixed date."
+        },
+        {
+          "term": "m",
+          "meaning": "Positive sample count."
+        },
+        {
+          "term": "p",
+          "meaning": "Allowed failure probability in the open unit interval."
+        },
+        {
+          "term": "R",
+          "meaning": "An upper rate."
+        }
+      ],
+      "algorithm": {
+        "title": "Build a full-probability event",
+        "kind": "Valid upper rates",
+        "steps": [
+          {
+            "title": "Integrate the loss",
+            "detail": "Fix any observation law and any candidate.",
+            "math": "E[L]=0",
+            "fallback": "The zero function is integrable."
+          },
+          {
+            "title": "Average the data",
+            "detail": "Every summand is zero on every batch.",
+            "math": "\\overline L_m=0",
+            "fallback": "The sample count is positive."
+          },
+          {
+            "title": "Choose an event",
+            "detail": "All batches satisfy the bound simultaneously.",
+            "math": "\\Pr(\\Omega)=1\\ge1-p",
+            "fallback": "The event is measurable for every class."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.exact_uniform_rate"
+      ],
+      "source_theorems": [
+        {
+          "label": "All nonnegative upper bounds work",
+          "pages": "printed 99 / PDF 111",
+          "pdf_page": 111,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111",
+          "math": "\\begin{gathered}L_{h,g}=0,\\quad R(m,p)\\ge0\\\\\\Longrightarrow\\Pr(\\forall g,\\ 0\\le R(m,p))=1\\end{gathered}",
+          "fallback": "The uniform approximation predicate holds for the given rate and every probability law.",
+          "plain": "The uniform approximation predicate holds for the given rate and every probability law.",
+          "relationship": "Rewrite all losses as the zero function and use the whole batch space for the common event.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take any class, observation space and stage count. Assume all active losses are identically zero.",
+            "assumptions": "All active losses vanish pointwise and the rate is nonnegative on the required domain.",
+            "parameters": "Arbitrary horizon, index type and observation space.",
+            "guarantee": "The uniform approximation predicate holds for the given rate and every probability law.",
+            "evaluation": "Check the simultaneous event under an arbitrary product sampling law."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Only valid sample sizes and failure probabilities constrain the rate."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two rates for identical data",
+        "intro": "Changing the upper bound leaves the empirical process unchanged.",
+        "steps": [
+          {
+            "title": "Use a sharp bound",
+            "detail": "The approximation error vanishes.",
+            "math": "R(m,p)=0",
+            "fallback": "The hypothesis permits zero."
+          },
+          {
+            "title": "Allow slack",
+            "detail": "The same event still works.",
+            "math": "R(m,p)=m+p",
+            "fallback": "Even a rate that grows with batch size is admissible here."
+          },
+          {
+            "title": "Compare the inputs",
+            "detail": "A later division may depend on this choice.",
+            "math": "R(1,1/2)\\in\\{0,3/2\\}",
+            "fallback": "These are the two displayed choices."
+          }
+        ],
+        "takeaway": "An existence assumption about a rate does not select a particular numerical value.",
+        "boundary": "Any later substitution requiring a positive denominator must check positivity separately."
+      },
+      "proof_bridge": {
+        "title": "Discharge the uniform quantifier",
+        "summary": "Choose the event before considering any batch or candidate.",
+        "steps": [
+          {
+            "title": "Identify the functions",
+            "detail": "Pointwise vanishing implies functional equality.",
+            "math": "L_{h,g}=0",
+            "fallback": "Only dates below the horizon matter."
+          },
+          {
+            "title": "Use probability mass",
+            "detail": "The product law is a probability measure.",
+            "math": "\\mu^m(\\Omega)=1",
+            "fallback": "No finite-class argument is needed."
+          },
+          {
+            "title": "Reduce the inequality",
+            "detail": "After simplification only the assumed sign remains.",
+            "math": "0\\le R(m,p)",
+            "fallback": "The rate may depend on both arguments."
+          }
+        ],
+        "boundary": "This argument uses pointwise vanishing. A separate almost sure statement for each candidate would require additional care."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Input to the round equation",
+          "pages": "printed p. 100 / PDF p. 112",
+          "pdf_page": 112,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112"
+        }
+      ]
+    },
+    {
+      "slug": "rl-rate-jump",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "A confidence discontinuity in the round prescription",
+        "pages": "printed p. 100 / PDF p. 112",
+        "pdf_page": 112,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112"
+      },
+      "notation": [
+        {
+          "term": "c",
+          "meaning": "Positive multiplier in the count."
+        },
+        {
+          "term": "N",
+          "meaning": "Integer threshold in rounds."
+        },
+        {
+          "term": "p",
+          "meaning": "Local failure probability."
+        },
+        {
+          "term": "m",
+          "meaning": "Batch size."
+        }
+      ],
+      "algorithm": {
+        "title": "Define the rate",
+        "kind": "A rate with a threshold",
+        "steps": [
+          {
+            "title": "Use a small branch",
+            "detail": "At the threshold and above it use the reciprocal exponential.",
+            "math": "pN\\ge1/2\\implies a=e^{-N/c}",
+            "fallback": "The numerator is strictly positive."
+          },
+          {
+            "title": "Use a large branch",
+            "detail": "For a smaller failure budget allow more error.",
+            "math": "pN<1/2\\implies a=1",
+            "fallback": "The jump has a fixed size for fixed c."
+          },
+          {
+            "title": "Scale by sample size",
+            "detail": "Cap the denominator below by one.",
+            "math": "J_c(m,p)=a/\\max(m,1)",
+            "fallback": "The function is defined even at zero."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.rate_jump"
+      ],
+      "source_theorems": [
+        {
+          "label": "A positive decreasing upper rate",
+          "pages": "printed 100 / PDF 112",
+          "pdf_page": 112,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112",
+          "math": "\\begin{gathered}J_c(m,p)>0,\\quad J_c\\downarrow_m,\\ J_c\\downarrow_p\\\\\\lim_{m\\to\\infty}J_c(m,p)=0\\end{gathered}",
+          "fallback": "The rate is nonincreasing separately in each coordinate, positive everywhere and convergent to zero with batch size.",
+          "plain": "The rate is nonincreasing separately in each coordinate, positive everywhere and convergent to zero with batch size.",
+          "relationship": "Order the two numerators, compare the positive denominators and use the eventual formula for positive sample sizes.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a positive real multiplier and let N be the ceiling of twice that multiplier.",
+            "assumptions": "Positive real multiplier.",
+            "parameters": "All natural batch sizes and real inputs for the second coordinate.",
+            "guarantee": "The rate is nonincreasing separately in each coordinate, positive everywhere and convergent to zero with batch size.",
+            "evaluation": "Verify both monotonicities, positivity and pointwise convergence to zero."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The arrows indicate weak monotonicity."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A jump for coefficient one",
+        "intro": "In this case N is two and the switch occurs at one quarter.",
+        "steps": [
+          {
+            "title": "Check equality",
+            "detail": "Use the small branch at equality.",
+            "math": "J_1(1,1/4)=e^{-2}",
+            "fallback": "The weak inequality matters."
+          },
+          {
+            "title": "Tighten the failure budget",
+            "detail": "Just below one quarter the numerator becomes one.",
+            "math": "J_1(1,1/5)=1",
+            "fallback": "The allowed error increases."
+          },
+          {
+            "title": "Double the sample count",
+            "detail": "Hold the budget fixed.",
+            "math": "J_1(2,1/5)=1/2",
+            "fallback": "Both branches decay with sample size."
+          }
+        ],
+        "takeaway": "Monotonicity does not imply continuity across the threshold.",
+        "boundary": "Convergence in batch size alone does not address the choice of a round count at a fixed batch size."
+      },
+      "proof_bridge": {
+        "title": "Compare one coordinate at a time",
+        "summary": "The two factors depend on different variables.",
+        "steps": [
+          {
+            "title": "Bound the numerator",
+            "detail": "The exponential of a nonpositive number is at most one.",
+            "math": "0<e^{-N/c}\\le1",
+            "fallback": "Increasing p can only lower the numerator."
+          },
+          {
+            "title": "Order the denominators",
+            "detail": "A larger sample count increases the positive denominator.",
+            "math": "m\\le n\\implies J_c(n,p)\\le J_c(m,p)",
+            "fallback": "This includes the extension to zero."
+          },
+          {
+            "title": "Take the limit",
+            "detail": "Eventually the denominator is the sample count itself.",
+            "math": "\\lim_{m\\to\\infty}J_c(m,p)=0",
+            "fallback": "Apply the fixed numerator limit."
+          }
+        ],
+        "boundary": "The rate depends on the proposed multiplier. This construction allows the rate to change when the multiplier changes."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Scope of Assumption 8.5",
+          "pages": "printed p. 99 / PDF p. 111",
+          "pdf_page": 111,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111"
+        }
+      ]
+    },
+    {
+      "slug": "rl-implicit-count",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "The implicit integer equation in Theorem 8.6",
+        "pages": "printed p. 100 / PDF p. 112",
+        "pdf_page": 112,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112"
+      },
+      "notation": [
+        {
+          "term": "N",
+          "meaning": "Ceiling of twice the multiplier."
+        },
+        {
+          "term": "T",
+          "meaning": "Proposed positive count."
+        },
+        {
+          "term": "F",
+          "meaning": "Count after rate substitution."
+        },
+        {
+          "term": "c",
+          "meaning": "Positive real multiplier."
+        }
+      ],
+      "algorithm": {
+        "title": "Substitute once",
+        "kind": "An implicit integer equation",
+        "steps": [
+          {
+            "title": "Allocate the budget",
+            "detail": "Only the round index has to be paid for.",
+            "math": "p_T=1/(2T)",
+            "fallback": "There is one stage."
+          },
+          {
+            "title": "Choose the branch",
+            "detail": "Multiply by the positive proposed count.",
+            "math": "p_T N\\ge1/2\\iff T\\le N",
+            "fallback": "Equality belongs to the small rate."
+          },
+          {
+            "title": "Evaluate the count",
+            "detail": "Write x for the selected rate.",
+            "math": "F(T)=\\lceil c(1+\\log(1+x^{-2}))\\rceil",
+            "fallback": "This step uses the unit budgets."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.jump_branches",
+        "BanditRLProof.RL.BellmanRank.implicit_count"
+      ],
+      "source_theorems": [
+        {
+          "label": "The budget selects the branch",
+          "pages": "printed 100 / PDF 112",
+          "pdf_page": 112,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112",
+          "math": "J_c(1,p_T)=\\begin{cases}e^{-N/c}&T\\le N\\\\1&T>N\\end{cases}",
+          "fallback": "The local budget selects the smaller branch exactly up to the integer threshold.",
+          "plain": "The local budget selects the smaller branch exactly up to the integer threshold.",
+          "relationship": "Clear the positive denominator and cast the comparison back to natural numbers.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Set the horizon, dimension, both factor budgets and the sample count to one. Use total failure probability one half.",
+            "assumptions": "A positive proposed count.",
+            "parameters": "Unit batch size and total failure probability one half.",
+            "guarantee": "The local budget selects the smaller branch exactly up to the integer threshold.",
+            "evaluation": "Show that the integer equation has no positive solution for the rate chosen for each positive multiplier."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The equality case belongs to the first branch."
+          }
+        },
+        {
+          "label": "No positive solution",
+          "pages": "printed 100 / PDF 112",
+          "pdf_page": 112,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112",
+          "math": "\\nexists T\\in\\mathbb N_{>0},\\quad T=F(T)",
+          "fallback": "Each positive multiplier has a rate for which no positive integer satisfies the prescription.",
+          "plain": "Each positive multiplier has a rate for which no positive integer satisfies the prescription.",
+          "relationship": "Compare the two regions and bound the ceilings in opposite directions.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Set the horizon, dimension, both factor budgets and the sample count to one. Use total failure probability one half.",
+            "assumptions": "Positive real multiplier.",
+            "parameters": "Unit budgets, horizon, dimension and batch size.",
+            "guarantee": "Each positive multiplier has a rate for which no positive integer satisfies the prescription.",
+            "evaluation": "Show that the integer equation has no positive solution for the rate chosen for each positive multiplier."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The obstruction concerns the supplied rate."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Take the coefficient one",
+        "intro": "The threshold is two. It suffices to compare with that threshold.",
+        "steps": [
+          {
+            "title": "Propose two",
+            "detail": "At the threshold the rate is very small.",
+            "math": "x=e^{-2}",
+            "fallback": "The unrounded count exceeds five."
+          },
+          {
+            "title": "Propose three",
+            "detail": "Above the threshold the rate is one.",
+            "math": "1+\\log2\\le2",
+            "fallback": "The ceiling is at most two."
+          },
+          {
+            "title": "Cover all other counts",
+            "detail": "The rate is constant on each side.",
+            "math": "T\\le2\\ \\lor\\ 2<T",
+            "fallback": "One of the same two comparisons applies."
+          }
+        ],
+        "takeaway": "The obstruction persists even when the proposed universal multiplier is changed and the rate is chosen accordingly.",
+        "boundary": "The gap is in existence of the integer input. A bound for compatible inputs can still hold."
+      },
+      "proof_bridge": {
+        "title": "Order the outputs by region",
+        "summary": "On the first branch use a strict logarithmic comparison. On the second use a tangent bound.",
+        "steps": [
+          {
+            "title": "Bound the logarithm below",
+            "detail": "The extra one inside the logarithm gives strictness.",
+            "math": "\\log(1+e^{2N/c})>2N/c",
+            "fallback": "The multiplier is positive."
+          },
+          {
+            "title": "Exclude small proposals",
+            "detail": "Even before rounding the required count exceeds the region.",
+            "math": "F(T)\\ge c+2N>N",
+            "fallback": "This holds for every T at most N."
+          },
+          {
+            "title": "Exclude large proposals",
+            "detail": "Use log two at most one and round up to an integer bound.",
+            "math": "F(T)\\le\\lceil2c\\rceil=N",
+            "fallback": "This holds for every T above N."
+          }
+        ],
+        "boundary": "For each coefficient the argument constructs a particular rate. Other valid rates can admit solutions."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The rate receives a local failure probability",
+          "pages": "printed p. 99 / PDF p. 111",
+          "pdf_page": 111,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111"
+        }
+      ]
+    },
+    {
+      "slug": "rl-round-obstruction",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 8.6, existence of the proposed parameters",
+        "pages": "printed p. 100 / PDF p. 112",
+        "pdf_page": 112,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112"
+      },
+      "notation": [
+        {
+          "term": "c",
+          "meaning": "Proposed universal multiplier."
+        },
+        {
+          "term": "J",
+          "meaning": "Rate chosen after fixing the multiplier."
+        },
+        {
+          "term": "T",
+          "meaning": "Candidate integer count."
+        },
+        {
+          "term": "F",
+          "meaning": "Count obtained by substitution."
+        }
+      ],
+      "algorithm": {
+        "title": "Combine the witnesses",
+        "kind": "An admissible obstruction",
+        "steps": [
+          {
+            "title": "Fix the data",
+            "detail": "All rewards and scores vanish.",
+            "math": "H=d=B=C=m=1",
+            "fallback": "Both modes admit the same budgets."
+          },
+          {
+            "title": "Fix the failure probability",
+            "detail": "Each proposed count gives a local budget.",
+            "math": "\\delta=1/2,\\quad p_T=1/(2T)",
+            "fallback": "All positive counts give valid budgets."
+          },
+          {
+            "title": "Supply the rate",
+            "detail": "Use the discontinuous upper bound from the scalar calculation.",
+            "math": "R=J_c",
+            "fallback": "The common zero losses certify the bound."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.round_obstruction"
+      ],
+      "source_theorems": [
+        {
+          "label": "Both modes admit the obstructing rate",
+          "pages": "printed 100 / PDF 112",
+          "pdf_page": 112,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112",
+          "math": "\\begin{gathered}\\forall c>0,\\quad R=J_c\\text{ is valid}\\\\\\nexists T\\in\\mathbb N_{>0},\\quad T=F(T)\\end{gathered}",
+          "fallback": "For each positive coefficient the singleton instance satisfies realization, both rank and approximation conditions, common bounds and the conditional choice rule. Its rate gives no positive integer solution.",
+          "plain": "For each positive coefficient the singleton instance satisfies realization, both rank and approximation conditions, common bounds and the conditional choice rule. Its rate gives no positive integer solution.",
+          "relationship": "Apply the zero-loss rate lemma to both losses, recover the two ranks from bounded factors and apply the scalar obstruction.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a positive coefficient. Give the singleton problem the upper rate constructed with that coefficient.",
+            "assumptions": "Positive multiplier fixed before choosing the rate.",
+            "parameters": "Unit problem, batch size one and total failure probability one half.",
+            "guarantee": "For each positive coefficient the singleton instance satisfies realization, both rank and approximation conditions, common bounds and the conditional choice rule. Its rate gives no positive integer solution.",
+            "evaluation": "Check the learning hypotheses and the failure of the proposed equation in one instance."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The witness tests existence for a supplied rate. It leaves the conditional performance inequality intact."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "What can a learner do in this problem?",
+        "intro": "The learning task itself is trivial.",
+        "steps": [
+          {
+            "title": "Play the only policy",
+            "detail": "The initial state has zero optimal return.",
+            "math": "V^\\star_0=0",
+            "fallback": "There is one available action."
+          },
+          {
+            "title": "Measure the gap",
+            "detail": "The chosen action also earns zero.",
+            "math": "V^\\star_0-V^\\pi_0=0",
+            "fallback": "Every realized trajectory has this reward."
+          },
+          {
+            "title": "Attempt the prescribed setup",
+            "detail": "The integer equation still fails.",
+            "math": "\\forall T>0,\\ F(T)\\ne T",
+            "fallback": "The failure precedes data collection."
+          }
+        ],
+        "takeaway": "The example isolates a problem with the parameter choice.",
+        "boundary": "It supplies no example of a positive performance gap in a compatible run."
+      },
+      "proof_bridge": {
+        "title": "Use one model for both modes",
+        "summary": "Statistical validity and the integer obstruction are logically separate.",
+        "steps": [
+          {
+            "title": "Check the approximation premise",
+            "detail": "All candidate losses vanish on every observation.",
+            "math": "\\Pr(\\text{simultaneous accuracy})=1",
+            "fallback": "Positivity of the supplied rate suffices."
+          },
+          {
+            "title": "Check the structural premises",
+            "detail": "Use the zero factors and the integrability supplied by the rate.",
+            "math": "E^Q=E^V=0",
+            "fallback": "The unique feasible candidate is optimistic."
+          },
+          {
+            "title": "Apply the scalar result",
+            "detail": "Keep the same multiplier and rate throughout.",
+            "math": "\\nexists T>0,\\ T=F(T)",
+            "fallback": "No extra probability estimate enters this step."
+          }
+        ],
+        "boundary": "The quantifiers allow a different rate for each coefficient. A single rate defeating all coefficients has not been proved."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "V rank",
+          "pages": "printed p. 96 / PDF p. 108",
+          "pdf_page": 108,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=108"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Q rank",
+          "pages": "printed p. 97 / PDF p. 109",
+          "pdf_page": 109,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=109"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Uniform approximation",
+          "pages": "printed p. 99 / PDF p. 111",
+          "pdf_page": 111,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111"
+        }
+      ]
+    },
+    {
+      "slug": "rl-two-ceilings",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "A concrete test of the round formula with multiplier eight",
+        "pages": "printed p. 100 / PDF p. 112",
+        "pdf_page": 112,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112"
+      },
+      "notation": [
+        {
+          "term": "T",
+          "meaning": "Positive proposed count."
+        },
+        {
+          "term": "p",
+          "meaning": "Local failure probability."
+        },
+        {
+          "term": "R",
+          "meaning": "Upper rate equal to one above the threshold and two otherwise."
+        },
+        {
+          "term": "F",
+          "meaning": "New count with coefficient eight."
+        }
+      ],
+      "algorithm": {
+        "title": "Test a proposed count",
+        "kind": "Two exact ceilings",
+        "steps": [
+          {
+            "title": "Allocate confidence",
+            "detail": "Divide the total budget across rounds.",
+            "math": "p=1/(2T)",
+            "fallback": "There is one stage."
+          },
+          {
+            "title": "Look up the rate",
+            "detail": "Above one twenty-fourth use the smaller rate.",
+            "math": "p>1/24\\iff T<12",
+            "fallback": "At equality use two."
+          },
+          {
+            "title": "Return the new count",
+            "detail": "Substitute the chosen rate.",
+            "math": "F(T)=\\lceil 8(1+\\log(1+R^{-2}))\\rceil",
+            "fallback": "The two rates give two possible answers."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.explicit_counts",
+        "BanditRLProof.RL.BellmanRank.two_ceilings"
+      ],
+      "source_theorems": [
+        {
+          "label": "Exact counts for the two rates",
+          "pages": "printed 100 / PDF 112",
+          "pdf_page": 112,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112",
+          "math": "\\begin{gathered}\\lceil8(1+\\log2)\\rceil=14\\\\\\lceil8(1+\\log(5/4))\\rceil=10\\end{gathered}",
+          "fallback": "At unit budgets and coefficient eight, tolerances one and two yield counts fourteen and ten respectively.",
+          "plain": "At unit budgets and coefficient eight, tolerances one and two yield counts fourteen and ten respectively.",
+          "relationship": "Bound each logarithm between two rationals and use the integer ceiling criterion.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the one-stage model with unit parameters, batch size one and failure probability one half.",
+            "assumptions": "No additional assumptions.",
+            "parameters": "Two fixed positive tolerances with unit structural parameters.",
+            "guarantee": "At unit budgets and coefficient eight, tolerances one and two yield counts fourteen and ten respectively.",
+            "evaluation": "Determine both ceilings exactly and test the boundary at twelve."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The second upper bound can include equality."
+          }
+        },
+        {
+          "label": "An admissible two-cycle",
+          "pages": "printed 100 / PDF 112",
+          "pdf_page": 112,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112",
+          "math": "F(T)=\\begin{cases}14&T<12\\\\10&T\\ge12\\end{cases}",
+          "fallback": "Both losses admit the chosen rate, and the displayed map has no positive integer fixed point.",
+          "plain": "Both losses admit the chosen rate, and the displayed map has no positive integer fixed point.",
+          "relationship": "Verify the rates using the zero losses. Identify the threshold in T and apply the two ceiling evaluations.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the one-stage model with unit parameters, batch size one and failure probability one half.",
+            "assumptions": "The rate is one above one twenty-fourth and two otherwise.",
+            "parameters": "All positive proposed counts at the fixed parameters.",
+            "guarantee": "Both losses admit the chosen rate, and the displayed map has no positive integer fixed point.",
+            "evaluation": "Determine both ceilings exactly and test the boundary at twelve."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The probability threshold is strict on the branch returning fourteen."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Try the boundary and iterate",
+        "intro": "Successive substitutions produce a two-cycle.",
+        "steps": [
+          {
+            "title": "Start at twelve",
+            "detail": "The budget is exactly the threshold.",
+            "math": "F(12)=10",
+            "fallback": "The second branch applies."
+          },
+          {
+            "title": "Try ten",
+            "detail": "The budget is now larger than the threshold.",
+            "math": "F(10)=14",
+            "fallback": "The first branch applies."
+          },
+          {
+            "title": "Try fourteen",
+            "detail": "The budget is smaller again.",
+            "math": "F(14)=10",
+            "fallback": "The cycle repeats."
+          }
+        ],
+        "takeaway": "The complete argument also covers every starting integer outside this cycle.",
+        "boundary": "The rate used here does not have to decay with sample size. The separate multiplier-dependent example has that stronger property."
+      },
+      "proof_bridge": {
+        "title": "Bound the real expressions before rounding",
+        "summary": "A ceiling of k requires a strict lower bound by k minus one and an upper bound by k.",
+        "steps": [
+          {
+            "title": "Use bounds on log two",
+            "detail": "Insert rational enclosures for the natural logarithm.",
+            "math": "13<8(1+\\log2)\\le14",
+            "fallback": "The ceiling is fourteen."
+          },
+          {
+            "title": "Use the tangent inequality twice",
+            "detail": "Evaluate it at five quarters and its reciprocal.",
+            "math": "1/5\\le\\log(5/4)\\le1/4",
+            "fallback": "The ceiling of the second expression is ten."
+          },
+          {
+            "title": "Check both regions",
+            "detail": "The two possible outputs violate their input conditions.",
+            "math": "10<12\\le14",
+            "fallback": "Neither output is fixed."
+          }
+        ],
+        "boundary": "A constant rate of one on these same zero losses would allow the consistent choice fourteen."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Admissible error functions",
+          "pages": "printed p. 99 / PDF p. 111",
+          "pdf_page": 111,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111"
+        }
+      ]
+    },
+    {
+      "slug": "rl-compatible-tolerance",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "A sufficient replacement for exact round compatibility",
+        "pages": "printed p. 100 / PDF p. 112",
+        "pdf_page": 112,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112"
+      },
+      "notation": [
+        {
+          "term": "T(x)",
+          "meaning": "Count at positive tolerance x with multiplier eight."
+        },
+        {
+          "term": "n",
+          "meaning": "Count at tolerance one."
+        },
+        {
+          "term": "p_t",
+          "meaning": "Failure probability allocated to a single date and round."
+        },
+        {
+          "term": "R",
+          "meaning": "Supplied rate function."
+        }
+      ],
+      "algorithm": {
+        "title": "Choose a tolerance in finite steps",
+        "kind": "A finite maximum",
+        "steps": [
+          {
+            "title": "Start at one",
+            "detail": "Compute the initial positive integer.",
+            "math": "n=T(1)",
+            "fallback": "The horizon and dimension are positive."
+          },
+          {
+            "title": "Evaluate the rate",
+            "detail": "Use the local budget for each possible smaller count.",
+            "math": "p_t=\\delta/(tH),\\quad 1\\le t\\le n",
+            "fallback": "This is a finite list."
+          },
+          {
+            "title": "Take a maximum",
+            "detail": "Include one as an extra lower bound.",
+            "math": "\\varepsilon=\\max(1,\\max_{1\\le t\\le n}R(m,p_t))",
+            "fallback": "The chosen tolerance is positive."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.rounds_antitone",
+        "BanditRLProof.RL.BellmanRank.compatible_tolerance"
+      ],
+      "source_theorems": [
+        {
+          "label": "A larger tolerance permits fewer rounds",
+          "pages": "printed 100 / PDF 112",
+          "pdf_page": 112,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112",
+          "math": "0<x\\le y\\implies T(y)\\le T(x)",
+          "fallback": "The count is nonincreasing on positive tolerances.",
+          "plain": "The count is nonincreasing on positive tolerances.",
+          "relationship": "Compare the squared denominators, take logarithms of positive arguments and round up.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix positive horizon, dimension and sample count, unit or larger norm budgets, an interior failure probability and any real-valued rate.",
+            "assumptions": "Positive horizon and dimension, with ordered positive tolerances.",
+            "parameters": "Any real norm parameters in the numerical expression.",
+            "guarantee": "The count is nonincreasing on positive tolerances.",
+            "evaluation": "Find a positive tolerance that bounds the rate evaluated at its own count."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This comparison needs no regularity of the rate."
+          }
+        },
+        {
+          "label": "A positive dominating tolerance exists",
+          "pages": "printed 100 / PDF 112",
+          "pdf_page": 112,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112",
+          "math": "\\begin{gathered}\\exists\\varepsilon>0,\\quad 1\\le T(\\varepsilon)\\le T(1)\\\\0<p_{T(\\varepsilon)}<1,\\quad R(m,p_{T(\\varepsilon)})\\le\\varepsilon\\end{gathered}",
+          "fallback": "A positive tolerance can dominate the supplied rate at its own count with a valid allocated budget.",
+          "plain": "A positive tolerance can dominate the supplied rate at its own count with a valid allocated budget.",
+          "relationship": "Take a finite maximum including one, then use monotonicity and the positive count estimate.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix positive horizon, dimension and sample count, unit or larger norm budgets, an interior failure probability and any real-valued rate.",
+            "assumptions": "Positive horizon, dimension and batch size, norm budgets at least one and failure probability strictly between zero and one.",
+            "parameters": "Arbitrary real-valued rate.",
+            "guarantee": "A positive tolerance can dominate the supplied rate at its own count with a valid allocated budget.",
+            "evaluation": "Find a positive tolerance that bounds the rate evaluated at its own count."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "An upper bound on this tolerance would need more information."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Return to the two-cycle",
+        "intro": "The two-valued example has fourteen possible counts to check at the first step.",
+        "steps": [
+          {
+            "title": "Compute the initial count",
+            "detail": "Tolerance one gives fourteen.",
+            "math": "n=14",
+            "fallback": "All counts from one through fourteen are tested."
+          },
+          {
+            "title": "Find the largest rate",
+            "detail": "Counts twelve through fourteen use the value two.",
+            "math": "\\varepsilon=2",
+            "fallback": "The resulting count is ten."
+          },
+          {
+            "title": "Evaluate again",
+            "detail": "At count ten the local budget selects the smaller rate.",
+            "math": "R(1,1/20)=1\\le2",
+            "fallback": "Compatibility holds with slack."
+          }
+        ],
+        "takeaway": "An inequality can be satisfied even when equality is impossible.",
+        "boundary": "The tolerance may exceed the error a learner is willing to accept."
+      },
+      "proof_bridge": {
+        "title": "Locate the final count",
+        "summary": "The statistical rate may vary arbitrarily. The proof uses monotonicity of the count itself.",
+        "steps": [
+          {
+            "title": "Increase the tolerance",
+            "detail": "Its squared reciprocal decreases and the logarithm preserves order.",
+            "math": "0<x\\le y\\implies T(y)\\le T(x)",
+            "fallback": "The ceiling is monotone."
+          },
+          {
+            "title": "Bound the count",
+            "detail": "Apply the comparison with one.",
+            "math": "1\\le T(\\varepsilon)\\le n",
+            "fallback": "The final count occurs in the list."
+          },
+          {
+            "title": "Use the maximum",
+            "detail": "Read off the entry indexed by the final count.",
+            "math": "R(m,p_{T(\\varepsilon)})\\le\\varepsilon",
+            "fallback": "The local budget is valid at a positive count."
+          }
+        ],
+        "boundary": "This gives compatible numerical parameters. Applying a policy theorem still requires a valid statistical rate and an appropriate run."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Statistical upper rate",
+          "pages": "printed p. 99 / PDF p. 111",
+          "pdf_page": 111,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111"
+        }
+      ]
     }
   ]
 }

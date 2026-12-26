@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "The implicit integer equation in Theorem 8.6, printed p. 100 / PDF p. 112",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Set the horizon, dimension, both factor budgets and the sample count to one. Use total failure probability one half.",
+    "A positive proposed count.",
+    "Positive real multiplier."
+  ],
+  "representation": [
+    "For each coefficient the argument constructs a particular rate. Other valid rates can admit solutions.",
+    "Use the source logarithm with unit structural inputs and multiply by an arbitrary positive real coefficient before taking the natural ceiling."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.jump_branches": {
+      "header": "theorem jump_branches (c : ℝ) (t : ℕ) (ht : 0 < t) :\n    let N := ⌈2*c⌉₊\n    jumpRate c 1 ((1/2)/t) = if t ≤ N then (Real.exp (N/c))⁻¹ else 1",
+      "sha256": "dd3c654ebf434c0b4515dc9f34c2dced4bf4e7cc3ecbddc70cd0514237254f51"
+    },
+    "BanditRLProof.RL.BellmanRank.implicit_count": {
+      "header": "theorem implicit_count :\n  ∀ c : ℝ, 0 < c →\n    ¬ ∃ T : ℕ, 0 < T ∧\n      T = ⌈c * rankLog 1 1 1 1 (jumpRate c 1 ((1/2)/T))⌉₊",
+      "sha256": "ee0531f7131dc7fef16d50ec68a43ff9bd8edcb934aca6743ed1332ffadd7a7d"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ImplicitCount.lean": "1bfc995c048c919283e01ade56cc93328d6069554a4bbe352c8fbf601cff2003"
+  },
+  "blind_packet_sha256": "6ac7d3d7d47df951075f001f27644e26004de6000e15ffbf17873d2a683ca465",
+  "packet_digests": [
+    "6ac7d3d7d47df951075f001f27644e26004de6000e15ffbf17873d2a683ca465"
+  ],
+  "reviewed_statement": "def implicitCountTarget : Prop :=\n  ∀ c : ℝ, 0 < c →\n    ¬ ∃ T : ℕ, 0 < T ∧\n      T = ⌈c * rankLog 1 1 1 1 (jumpRate c 1 ((1/2)/T))⌉₊",
+  "correspondence": "This is a failure of universal solvability for the supplied rate. The claim is independent of any assertion about policy performance."
+}

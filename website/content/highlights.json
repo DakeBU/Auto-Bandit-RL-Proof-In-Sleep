@@ -35301,6 +35301,207 @@
         "BanditRLProof.RL.BellmanRank.weightedFamily",
         "BanditRLProof.RL.BellmanRank.explorationLaw"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.zero_stage_model",
+      "title": "One candidate suffices",
+      "chapter": "rl-zero-stage-model",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The singleton model has consistent greedy policies, realizes the optimum and admits both bounded factorizations. Its two losses vanish, and the unique candidate satisfies the conditional choice rule.",
+      "math": "\\begin{gathered}H=d=B=C=1\\\\Q^\\star_0=\\ell^Q=\\ell^V=0\\end{gathered}",
+      "intuition": "Use the terminal identity, zero column and constant policy. Evaluate the two residuals directly.",
+      "why": "The simplest possible control problem separates the statistical hypothesis from the choice of the number of rounds. A single candidate realizes the optimum in both observation modes.",
+      "position": "One candidate suffices",
+      "proof_idea": "Use the terminal identity, zero column and constant policy. Evaluate the two residuals directly.",
+      "lean_notes": "Dimension one is an available upper bound on the rank.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.zeroStage",
+        "BanditRLProof.StageControl.switch_seed",
+        "BanditRLProof.RL.BellmanRank.mode_zero",
+        "BanditRLProof.RL.BellmanRank.scoreFamily",
+        "BanditRLProof.RL.BellmanRank.weightedFamily",
+        "BanditRLProof.RL.BellmanRank.followsChoices"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.exact_uniform_rate",
+      "title": "All nonnegative upper bounds work",
+      "chapter": "rl-exact-uniform-rate",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The uniform approximation predicate holds for the given rate and every probability law.",
+      "math": "\\begin{gathered}L_{h,g}=0,\\quad R(m,p)\\ge0\\\\\\Longrightarrow\\Pr(\\forall g,\\ 0\\le R(m,p))=1\\end{gathered}",
+      "intuition": "Rewrite all losses as the zero function and use the whole batch space for the common event.",
+      "why": "When the losses vanish everywhere, all population and empirical means agree. The assumption allows every bound that is nonnegative on its stated domain.",
+      "position": "All nonnegative upper bounds work",
+      "proof_idea": "Rewrite all losses as the zero function and use the whole batch space for the common event.",
+      "lean_notes": "Only valid sample sizes and failure probabilities constrain the rate.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.uniformRate",
+        "BanditRLProof.RL.BellmanRank.batchMean"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.rate_jump",
+      "title": "A positive decreasing upper rate",
+      "chapter": "rl-rate-jump",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The rate is nonincreasing separately in each coordinate, positive everywhere and convergent to zero with batch size.",
+      "math": "\\begin{gathered}J_c(m,p)>0,\\quad J_c\\downarrow_m,\\ J_c\\downarrow_p\\\\\\lim_{m\\to\\infty}J_c(m,p)=0\\end{gathered}",
+      "intuition": "Order the two numerators, compare the positive denominators and use the eventual formula for positive sample sizes.",
+      "why": "A statistical upper rate can be positive, decrease with the batch size and tend to zero while having a discontinuity in the failure probability. That discontinuity will matter when choosing the number of rounds.",
+      "position": "A positive decreasing upper rate",
+      "proof_idea": "Order the two numerators, compare the positive denominators and use the eventual formula for positive sample sizes.",
+      "lean_notes": "The arrows indicate weak monotonicity.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.jumpRate"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.jump_branches",
+      "title": "The budget selects the branch",
+      "chapter": "rl-implicit-count",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The local budget selects the smaller branch exactly up to the integer threshold.",
+      "math": "J_c(1,p_T)=\\begin{cases}e^{-N/c}&T\\le N\\\\1&T>N\\end{cases}",
+      "intuition": "Clear the positive denominator and cast the comparison back to natural numbers.",
+      "why": "Substitute the local failure budget into the rate with a jump. Small proposed counts produce large counts, and large proposed counts produce small ones.",
+      "position": "The budget selects the branch",
+      "proof_idea": "Clear the positive denominator and cast the comparison back to natural numbers.",
+      "lean_notes": "The equality case belongs to the first branch.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.jumpRate"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.implicit_count",
+      "title": "No positive solution",
+      "chapter": "rl-implicit-count",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Each positive multiplier has a rate for which no positive integer satisfies the prescription.",
+      "math": "\\nexists T\\in\\mathbb N_{>0},\\quad T=F(T)",
+      "intuition": "Compare the two regions and bound the ceilings in opposite directions.",
+      "why": "Substitute the local failure budget into the rate with a jump. Small proposed counts produce large counts, and large proposed counts produce small ones.",
+      "position": "No positive solution",
+      "proof_idea": "Compare the two regions and bound the ceilings in opposite directions.",
+      "lean_notes": "The obstruction concerns the supplied rate.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.jump_branches",
+        "BanditRLProof.RL.BellmanRank.rankLog",
+        "BanditRLProof.RL.BellmanRank.rankRatio",
+        "BanditRLProof.RL.BellmanRank.jumpRate"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.round_obstruction",
+      "title": "Both modes admit the obstructing rate",
+      "chapter": "rl-round-obstruction",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "For each positive coefficient the singleton instance satisfies realization, both rank and approximation conditions, common bounds and the conditional choice rule. Its rate gives no positive integer solution.",
+      "math": "\\begin{gathered}\\forall c>0,\\quad R=J_c\\text{ is valid}\\\\\\nexists T\\in\\mathbb N_{>0},\\quad T=F(T)\\end{gathered}",
+      "intuition": "Apply the zero-loss rate lemma to both losses, recover the two ranks from bounded factors and apply the scalar obstruction.",
+      "why": "The one-stage model admits the rate with a jump under both observation laws. All the data needed for testing the integer equation are present, yet the proposed count has no solution.",
+      "position": "Both modes admit the obstructing rate",
+      "proof_idea": "Apply the zero-loss rate lemma to both losses, recover the two ranks from bounded factors and apply the scalar obstruction.",
+      "lean_notes": "The witness tests existence for a supplied rate. It leaves the conditional performance inequality intact.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.zero_stage_model",
+        "BanditRLProof.RL.BellmanRank.rate_jump",
+        "BanditRLProof.RL.BellmanRank.exact_uniform_rate",
+        "BanditRLProof.RL.BellmanRank.budgeted_rank",
+        "BanditRLProof.RL.BellmanRank.implicit_count"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.explicit_counts",
+      "title": "Exact counts for the two rates",
+      "chapter": "rl-two-ceilings",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "At unit budgets and coefficient eight, tolerances one and two yield counts fourteen and ten respectively.",
+      "math": "\\begin{gathered}\\lceil8(1+\\log2)\\rceil=14\\\\\\lceil8(1+\\log(5/4))\\rceil=10\\end{gathered}",
+      "intuition": "Bound each logarithm between two rationals and use the integer ceiling criterion.",
+      "why": "With multiplier eight a simple rate taking values one and two produces a count of fourteen below the threshold and ten at or above it. Each output lies on the other side.",
+      "position": "Exact counts for the two rates",
+      "proof_idea": "Bound each logarithm between two rationals and use the integer ceiling criterion.",
+      "lean_notes": "The second upper bound can include equality.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.rankRounds",
+        "BanditRLProof.RL.BellmanRank.rankLog",
+        "BanditRLProof.RL.BellmanRank.rankRatio"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.two_ceilings",
+      "title": "An admissible two-cycle",
+      "chapter": "rl-two-ceilings",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Both losses admit the chosen rate, and the displayed map has no positive integer fixed point.",
+      "math": "F(T)=\\begin{cases}14&T<12\\\\10&T\\ge12\\end{cases}",
+      "intuition": "Verify the rates using the zero losses. Identify the threshold in T and apply the two ceiling evaluations.",
+      "why": "With multiplier eight a simple rate taking values one and two produces a count of fourteen below the threshold and ten at or above it. Each output lies on the other side.",
+      "position": "An admissible two-cycle",
+      "proof_idea": "Verify the rates using the zero losses. Identify the threshold in T and apply the two ceiling evaluations.",
+      "lean_notes": "The probability threshold is strict on the branch returning fourteen.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.zero_stage_model",
+        "BanditRLProof.RL.BellmanRank.exact_uniform_rate",
+        "BanditRLProof.RL.BellmanRank.explicit_counts"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.rounds_antitone",
+      "title": "A larger tolerance permits fewer rounds",
+      "chapter": "rl-compatible-tolerance",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The count is nonincreasing on positive tolerances.",
+      "math": "0<x\\le y\\implies T(y)\\le T(x)",
+      "intuition": "Compare the squared denominators, take logarithms of positive arguments and round up.",
+      "why": "Replace equality with an upper bound on the statistical error. Compute an initial count at tolerance one, then dominate the finitely many relevant rate values.",
+      "position": "A larger tolerance permits fewer rounds",
+      "proof_idea": "Compare the squared denominators, take logarithms of positive arguments and round up.",
+      "lean_notes": "This comparison needs no regularity of the rate.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.rankRounds",
+        "BanditRLProof.RL.BellmanRank.rankLog",
+        "BanditRLProof.RL.BellmanRank.rankRatio"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.compatible_tolerance",
+      "title": "A positive dominating tolerance exists",
+      "chapter": "rl-compatible-tolerance",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "A positive tolerance can dominate the supplied rate at its own count with a valid allocated budget.",
+      "math": "\\begin{gathered}\\exists\\varepsilon>0,\\quad 1\\le T(\\varepsilon)\\le T(1)\\\\0<p_{T(\\varepsilon)}<1,\\quad R(m,p_{T(\\varepsilon)})\\le\\varepsilon\\end{gathered}",
+      "intuition": "Take a finite maximum including one, then use monotonicity and the positive count estimate.",
+      "why": "Replace equality with an upper bound on the statistical error. Compute an initial count at tolerance one, then dominate the finitely many relevant rate values.",
+      "position": "A positive dominating tolerance exists",
+      "proof_idea": "Take a finite maximum including one, then use monotonicity and the positive count estimate.",
+      "lean_notes": "An upper bound on this tolerance would need more information.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.rounds_antitone",
+        "BanditRLProof.RL.BellmanRank.rank_rounds",
+        "BanditRLProof.RL.BellmanRank.allocated_radius"
+      ]
     }
   ]
 }

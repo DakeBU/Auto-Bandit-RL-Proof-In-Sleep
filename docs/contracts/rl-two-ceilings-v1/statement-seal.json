@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "A concrete test of the round formula with multiplier eight, printed p. 100 / PDF p. 112",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use the one-stage model with unit parameters, batch size one and failure probability one half.",
+    "No additional assumptions.",
+    "The rate is one above one twenty-fourth and two otherwise."
+  ],
+  "representation": [
+    "A constant rate of one on these same zero losses would allow the consistent choice fourteen.",
+    "Use the strict comparison against one twenty-fourth and natural ceilings. The two integer outputs are established exactly."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.explicit_counts": {
+      "header": "theorem explicit_counts :\n    rankRounds 1 1 1 1 1 = 14 ∧ rankRounds 1 1 1 1 2 = 10",
+      "sha256": "cefd753f0e61d4e2aa6f5315e6b94f9c95e3fc9eff99d5beea77def2043240e1"
+    },
+    "BanditRLProof.RL.BellmanRank.two_ceilings": {
+      "header": "theorem two_ceilings :\n  let rate := fun (_ : ℕ) (p : ℝ) => if 1/24 < p then (1:ℝ) else 2\n  let q := fun (_ : Unit) (_ : ℕ) (_ : Unit × Unit) => (0:ℝ)\n  let π := fun (_ : Unit) (_ : ℕ) (_ : Unit) => ()\n  uniformRate 1 (scoreFamily zeroStage 1 q) rate ∧\n    uniformRate 1 (weightedFamily zeroStage 1 q π) rate ∧\n    (∀ T : ℕ, 0 < T →\n      rankRounds 1 1 1 1 (rate 1 ((1/2)/T)) = if T < 12 then 14 else 10) ∧\n    ¬ ∃ T : ℕ, 0 < T ∧ T = rankRounds 1 1 1 1 (rate 1 ((1/2)/T))",
+      "sha256": "4b65973cf383c62258e28273fcb567d16fb3222e621007fa7dfe9736cfd79067"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/TwoCeilings.lean": "d33175cb4c6b16260b04c2ba201fe9cb792e0d9d75267a1cf5395df181dc7a71"
+  },
+  "blind_packet_sha256": "6ac7d3d7d47df951075f001f27644e26004de6000e15ffbf17873d2a683ca465",
+  "packet_digests": [
+    "6ac7d3d7d47df951075f001f27644e26004de6000e15ffbf17873d2a683ca465"
+  ],
+  "reviewed_statement": "def twoCeilingsTarget : Prop :=\n  let rate := fun (_ : ℕ) (p : ℝ) => if 1/24 < p then (1:ℝ) else 2\n  let q := fun (_ : Unit) (_ : ℕ) (_ : Unit × Unit) => (0:ℝ)\n  let π := fun (_ : Unit) (_ : ℕ) (_ : Unit) => ()\n  uniformRate 1 (scoreFamily zeroStage 1 q) rate ∧\n    uniformRate 1 (weightedFamily zeroStage 1 q π) rate ∧\n    (∀ T : ℕ, 0 < T →\n      rankRounds 1 1 1 1 (rate 1 ((1/2)/T)) = if T < 12 then 14 else 10) ∧\n    ¬ ∃ T : ℕ, 0 < T ∧ T = rankRounds 1 1 1 1 (rate 1 ((1/2)/T))",
+  "correspondence": "This second rate is independent of sample size. The separate rate with a jump provides the stronger decay example."
+}

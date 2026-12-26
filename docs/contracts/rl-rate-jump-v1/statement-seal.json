@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "A confidence discontinuity in the round prescription, printed p. 100 / PDF p. 112",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Fix a positive real multiplier and let N be the ceiling of twice that multiplier.",
+    "Positive real multiplier."
+  ],
+  "representation": [
+    "The rate depends on the proposed multiplier. This construction allows the rate to change when the multiplier changes.",
+    "Define the jump numerator relative to the ceiling of twice the chosen coefficient and use a denominator bounded below by one."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.rate_jump": {
+      "header": "theorem rate_jump :\n  ∀ c : ℝ, 0 < c →\n    (∀ m p, 0 < jumpRate c m p) ∧ (∀ m, Antitone (jumpRate c m)) ∧\n      ∀ p, Antitone (fun m => jumpRate c m p) ∧\n        Tendsto (fun m => jumpRate c m p) atTop (𝓝 0)",
+      "sha256": "5dc37473597fa83e85f476e379a677b4d908aea07616204c23f6436fcaa876a9"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/RateJump.lean": "8dd9a74ebe94e4c9de89253619c39451d8823147d122b7f8f4e9db7d6b90503a"
+  },
+  "blind_packet_sha256": "6ac7d3d7d47df951075f001f27644e26004de6000e15ffbf17873d2a683ca465",
+  "packet_digests": [
+    "6ac7d3d7d47df951075f001f27644e26004de6000e15ffbf17873d2a683ca465"
+  ],
+  "reviewed_statement": "def jumpRate (c : ℝ) (m : ℕ) (p : ℝ) : ℝ :=\n  let N := ⌈2*c⌉₊\n  (if 1/2 ≤ p*N then (Real.exp (N/c))⁻¹ else 1) / (max m 1 : ℕ)\n\ndef jumpTarget : Prop :=\n  ∀ c : ℝ, 0 < c →\n    (∀ m p, 0 < jumpRate c m p) ∧ (∀ m, Antitone (jumpRate c m)) ∧\n      ∀ p, Antitone (fun m => jumpRate c m p) ∧\n        Tendsto (fun m => jumpRate c m p) atTop (𝓝 0)",
+  "correspondence": "The coefficient is fixed before defining the rate. No continuity is asserted."
+}

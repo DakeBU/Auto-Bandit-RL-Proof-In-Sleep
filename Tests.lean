@@ -536,3 +536,10 @@ import Tests.MeasuredSelection
 import Tests.EliminationRun
 import Tests.ActionGuarantee
 import Tests.ValueGuarantee
+import Tests.ZeroStageModel
+import Tests.ExactUniformRate
+import Tests.RateJump
+import Tests.ImplicitCount
+import Tests.RoundObstruction
+import Tests.TwoCeilings
+import Tests.CompatibleTolerance
