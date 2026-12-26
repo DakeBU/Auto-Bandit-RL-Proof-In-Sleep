@@ -104864,6 +104864,579 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=125"
         }
       ]
+    },
+    {
+      "slug": "rl-gradient-smooth",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Equation (9.3) and the definition of smoothness",
+        "pages": "printed p. 116 / PDF p. 128",
+        "pdf_page": 128,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=128"
+      },
+      "notation": [
+        {
+          "term": "J",
+          "meaning": "Objective on the whole parameter space."
+        },
+        {
+          "term": "gₓ",
+          "meaning": "Gradient at x."
+        },
+        {
+          "term": "Dₓ",
+          "meaning": "Derivative at x as a linear functional."
+        },
+        {
+          "term": "H",
+          "meaning": "Supremum of a signed response over the unit ball."
+        }
+      ],
+      "algorithm": {
+        "title": "Test a change in slope",
+        "kind": "Gradient distance and dual support",
+        "steps": [
+          {
+            "title": "Choose two points",
+            "detail": "Look at the slope vector at each end of the displacement.",
+            "math": "v=g_x-g_y",
+            "fallback": "The smoothness inequality caps its length."
+          },
+          {
+            "title": "Probe a direction",
+            "detail": "Measure the change of directional derivatives.",
+            "math": "(D_x-D_y)u=\\langle v,u\\rangle",
+            "fallback": "The inner product represents the functional."
+          },
+          {
+            "title": "Vary the probe",
+            "detail": "Maximize the response over the unit ball.",
+            "math": "H(D_x-D_y)=\\|v\\|",
+            "fallback": "This is the Euclidean dual identity."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.gradient_dual_distance",
+        "BanditRLProof.PolicyGradient.smooth_equiv"
+      ],
+      "source_theorems": [
+        {
+          "label": "Support of a derivative difference",
+          "pages": "printed 116 / PDF 128",
+          "pdf_page": 128,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=128",
+          "math": "H(D_x-D_y)=\\|g_x-g_y\\|",
+          "fallback": "The Euclidean dual size measures the change in gradient exactly.",
+          "plain": "The Euclidean dual size measures the change in gradient exactly.",
+          "relationship": "Apply Euclidean self-duality to the representing vector.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A real inner product space of finite dimension with its Euclidean norm. Completeness is automatic. The defining gradient inequality itself makes sense on any real Hilbert space.",
+            "assumptions": "Finite-dimensional real inner product space.",
+            "parameters": "Any real objective and any two points.",
+            "guarantee": "The Euclidean dual size measures the change in gradient exactly.",
+            "evaluation": "Check the negative square at two points, a zero modulus for a constant on the plane and an exceptional sign in dimension zero."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The derivative and gradient operations are total in Lean."
+          }
+        },
+        {
+          "label": "Smoothness in gradient coordinates",
+          "pages": "printed 116 / PDF 128",
+          "pdf_page": 128,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=128",
+          "math": "\\|g_x-g_y\\|\\le\\beta\\|x-y\\|",
+          "fallback": "For a differentiable objective this inequality is equivalent to relative smoothness on the whole space.",
+          "plain": "For a differentiable objective this inequality is equivalent to relative smoothness on the whole space.",
+          "relationship": "Replace the signed support by the gradient distance in both directions.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A real inner product space of finite dimension with its Euclidean norm. Completeness is automatic. The defining gradient inequality itself makes sense on any real Hilbert space.",
+            "assumptions": "Nonnegative modulus and finite-dimensional real parameters. Differentiability belongs to both conditions.",
+            "parameters": "All pairs of points.",
+            "guarantee": "For a differentiable objective this inequality is equivalent to relative smoothness on the whole space.",
+            "evaluation": "Check the negative square at two points, a zero modulus for a constant on the plane and an exceptional sign in dimension zero."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The equivalence is a derived comparison with Online Learning."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A parabola with a tight modulus",
+        "intro": "Take the real objective J(x) equal to minus x squared.",
+        "steps": [
+          {
+            "title": "At the first point",
+            "detail": "The slope at one is negative.",
+            "math": "g_1=-2",
+            "fallback": "The derivative is minus twice the input."
+          },
+          {
+            "title": "At the second point",
+            "detail": "The slope at minus two is positive.",
+            "math": "g_{-2}=4",
+            "fallback": "The difference of the slopes is minus six."
+          },
+          {
+            "title": "Choose the sign",
+            "detail": "A unit step to the left produces the largest signed response.",
+            "math": "(-2-4)(-1)=6",
+            "fallback": "The points are three units apart. The ratio is two."
+          }
+        ],
+        "takeaway": "The sign of the best direction matters. Taking a supremum over the entire ball includes both signs.",
+        "boundary": "The gradient inequality on a one-point space holds for every real modulus. A nonnegative modulus is part of the relative predicate."
+      },
+      "proof_bridge": {
+        "title": "Use the existing dual norm theorem",
+        "summary": "The two conditions have the same differentiability requirement on the whole space.",
+        "steps": [
+          {
+            "title": "Identify the vector",
+            "detail": "Write the derivative as the functional represented by the gradient.",
+            "math": "D_x u=\\langle g_x,u\\rangle",
+            "fallback": "The Riesz isometry also relates the total derivative conventions used in Lean."
+          },
+          {
+            "title": "Transport the bound",
+            "detail": "Apply the Euclidean dual identity to the difference.",
+            "math": "H(D_x-D_y)\\le\\beta\\|x-y\\|",
+            "fallback": "This bound now has exactly the constant of (9.3)."
+          },
+          {
+            "title": "Compare the domains",
+            "detail": "An open neighborhood of the whole space contains every point.",
+            "math": "V=E",
+            "fallback": "Use differentiability everywhere in either formulation."
+          }
+        ],
+        "boundary": "The equality for totalized derivatives alone says nothing about differentiability. Both smoothness predicates require it."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The policy gradient",
+          "pages": "printed p. 113 / PDF p. 125",
+          "pdf_page": 125,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=125"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The stochastic step",
+          "pages": "printed p. 117 / PDF p. 129",
+          "pdf_page": 129,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=129"
+        }
+      ]
+    },
+    {
+      "slug": "rl-ascent-step",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Lemma 9.8, improvement in one step",
+        "pages": "printed p. 116 / PDF p. 128",
+        "pdf_page": 128,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=128"
+      },
+      "notation": [
+        {
+          "term": "g",
+          "meaning": "Gradient at the current point."
+        },
+        {
+          "term": "v",
+          "meaning": "Direction used in the update."
+        },
+        {
+          "term": "η",
+          "meaning": "Real step coefficient."
+        },
+        {
+          "term": "Δ",
+          "meaning": "Objective value after the move minus its old value."
+        }
+      ],
+      "algorithm": {
+        "title": "Compare prediction and curvature cost",
+        "kind": "The ascent step",
+        "steps": [
+          {
+            "title": "Predict",
+            "detail": "Evaluate the linear term for a step along v.",
+            "math": "L=\\eta\\langle g,v\\rangle",
+            "fallback": "It may have either sign."
+          },
+          {
+            "title": "Bound the error",
+            "detail": "Apply the remainder estimate to the displacement.",
+            "math": "C=\\tfrac\\beta2\\eta^2\\|v\\|^2",
+            "fallback": "Changing the step sign leaves this cost unchanged."
+          },
+          {
+            "title": "Keep a lower bound",
+            "detail": "Subtract the entire error allowance.",
+            "math": "\\Delta\\ge L-C",
+            "fallback": "The same inequality permits directions other than the gradient."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.direction_lower",
+        "BanditRLProof.PolicyGradient.ascent_gain",
+        "BanditRLProof.PolicyGradient.reciprocal_gain"
+      ],
+      "source_theorems": [
+        {
+          "label": "A general search direction",
+          "pages": "printed 116 / PDF 128",
+          "pdf_page": 128,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=128",
+          "math": "\\Delta\\ge L-\\tfrac{\\beta\\eta^2}2\\|v\\|^2",
+          "fallback": "Subtract the curvature allowance from the tangent prediction L.",
+          "plain": "Subtract the curvature allowance from the tangent prediction L.",
+          "relationship": "Apply the smooth remainder from Online Learning along the whole segment.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A differentiable real objective on a finite-dimensional real inner product space. The gradient is β-Lipschitz with β nonnegative. The reciprocal step uses β strictly positive.",
+            "assumptions": "Global β-smoothness with a nonnegative modulus.",
+            "parameters": "Every point, direction and real step.",
+            "guarantee": "Subtract the curvature allowance from the tangent prediction L.",
+            "evaluation": "On the negative square, test a negative step, a zero step, exact gain at the reciprocal step and a step large enough to decrease the objective."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Signed coefficients and arbitrary directions are allowed."
+          }
+        },
+        {
+          "label": "Gain along the gradient",
+          "pages": "printed 116 / PDF 128",
+          "pdf_page": 128,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=128",
+          "math": "\\Delta\\ge(\\eta-\\tfrac{\\beta\\eta^2}2)\\|g\\|^2",
+          "fallback": "Both terms now scale with the squared gradient norm.",
+          "plain": "Both terms now scale with the squared gradient norm.",
+          "relationship": "Evaluate the inner product of the gradient with itself.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A differentiable real objective on a finite-dimensional real inner product space. The gradient is β-Lipschitz with β nonnegative. The reciprocal step uses β strictly positive.",
+            "assumptions": "Global β-smoothness with a nonnegative modulus.",
+            "parameters": "Any real step along the gradient.",
+            "guarantee": "Both terms now scale with the squared gradient norm.",
+            "evaluation": "On the negative square, test a negative step, a zero step, exact gain at the reciprocal step and a step large enough to decrease the objective."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The coefficient can be negative for a large step."
+          }
+        },
+        {
+          "label": "Reciprocal-step improvement",
+          "pages": "printed 116 / PDF 128",
+          "pdf_page": 128,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=128",
+          "math": "\\Delta\\ge\\|g\\|^2/(2\\beta)",
+          "fallback": "A reciprocal step keeps at least half of its linear prediction.",
+          "plain": "A reciprocal step keeps at least half of its linear prediction.",
+          "relationship": "Evaluate the scalar coefficient at one over β.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A differentiable real objective on a finite-dimensional real inner product space. The gradient is β-Lipschitz with β nonnegative. The reciprocal step uses β strictly positive.",
+            "assumptions": "Positive modulus and global smoothness.",
+            "parameters": "Any starting point.",
+            "guarantee": "A reciprocal step keeps at least half of its linear prediction.",
+            "evaluation": "On the negative square, test a negative step, a zero step, exact gain at the reciprocal step and a step large enough to decrease the objective."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Positivity permits the division."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "An exact quadratic comparison",
+        "intro": "Start at three on the negative square, whose gradient has Lipschitz constant two.",
+        "steps": [
+          {
+            "title": "Compute the slope",
+            "detail": "The objective starts at minus nine.",
+            "math": "g=-6",
+            "fallback": "The slope points back toward zero."
+          },
+          {
+            "title": "Use half a step",
+            "detail": "The update reaches the maximum.",
+            "math": "3+\\tfrac12(-6)=0",
+            "fallback": "The increase is nine."
+          },
+          {
+            "title": "Check the coefficient",
+            "detail": "The predicted linear increase is eighteen. The error allowance is nine.",
+            "math": "\\Delta=36/4=9",
+            "fallback": "This objective attains the lower bound."
+          }
+        ],
+        "takeaway": "Even this simple example would fail a larger universal gain coefficient for that step.",
+        "boundary": "With step two the update from one lands at minus three. The objective drops from minus one to minus nine."
+      },
+      "proof_bridge": {
+        "title": "Get the coefficient without a concavity assumption",
+        "summary": "Use the lower side of the absolute remainder estimate.",
+        "steps": [
+          {
+            "title": "Use a displacement",
+            "detail": "Insert the target point into the shared estimate.",
+            "math": "y=x+\\eta v",
+            "fallback": "Its squared distance is the step squared times the squared norm of v."
+          },
+          {
+            "title": "Choose the gradient",
+            "detail": "The linear term now contains its squared norm.",
+            "math": "\\Delta\\ge(\\eta-\\tfrac\\beta2\\eta^2)\\|g\\|^2",
+            "fallback": "No normalization of the gradient occurs."
+          },
+          {
+            "title": "Set the step",
+            "detail": "Substitute the reciprocal modulus.",
+            "math": "\\eta-\\tfrac\\beta2\\eta^2=1/(2\\beta)",
+            "fallback": "A positive modulus makes this coefficient positive."
+          }
+        ],
+        "boundary": "This lower bound concerns one move. The finite-time guarantee also uses the objective upper bound."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "A noisy gradient",
+          "pages": "printed p. 117 / PDF p. 129",
+          "pdf_page": 129,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=129"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "A nonconcave example",
+          "pages": "printed p. 115 / PDF p. 127",
+          "pdf_page": 127,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=127"
+        }
+      ]
+    },
+    {
+      "slug": "rl-ascent-minimum",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Lemma 9.8, the best squared gradient in a run",
+        "pages": "printed p. 116 / PDF p. 128",
+        "pdf_page": 128,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=128"
+      },
+      "notation": [
+        {
+          "term": "aₜ",
+          "meaning": "Squared norm of the gradient at the point with index t."
+        },
+        {
+          "term": "Jₜ",
+          "meaning": "Objective at that point."
+        },
+        {
+          "term": "J⋆",
+          "meaning": "Supremum over the parameter space."
+        },
+        {
+          "term": "D",
+          "meaning": "Initial gap J⋆ minus J₀."
+        }
+      ],
+      "algorithm": {
+        "title": "Count the evaluations",
+        "kind": "The first T gradient evaluations",
+        "steps": [
+          {
+            "title": "Observe",
+            "detail": "Evaluate the gradient at the starting point of each move.",
+            "math": "a_t=\\|\\nabla J(\\theta_t)\\|^2",
+            "fallback": "The first evaluation uses t equal to zero."
+          },
+          {
+            "title": "Update",
+            "detail": "A step uses the just-computed gradient.",
+            "math": "\\theta_{t+1}=\\theta_t+\\beta^{-1}\\nabla J(\\theta_t)",
+            "fallback": "The final move lands at index T."
+          },
+          {
+            "title": "Take the minimum",
+            "detail": "Compare the T squared norms.",
+            "math": "m_T=\\min_{0\\le t<T}a_t",
+            "fallback": "The terminal objective is used without another gradient evaluation."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.ascent_budget",
+        "BanditRLProof.PolicyGradient.least_le_mean",
+        "BanditRLProof.PolicyGradient.lemma_9_8"
+      ],
+      "source_theorems": [
+        {
+          "label": "The sum of squared gradients",
+          "pages": "printed 116 / PDF 128",
+          "pdf_page": 128,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=128",
+          "math": "\\sum_{t<T}a_t/(2\\beta)\\le J_T-J_0",
+          "fallback": "The improvement at the endpoint bounds the full sum after scaling.",
+          "plain": "The improvement at the endpoint bounds the full sum after scaling.",
+          "relationship": "Sum the reciprocal-step inequalities over the finite prefix.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The objective on a finite-dimensional real inner product space is globally β-smooth with β positive. Each of the first T moves uses the reciprocal step. The minimum bound uses a positive horizon and boundedness above.",
+            "assumptions": "Smooth objective, positive modulus and the stated update rule.",
+            "parameters": "A run of any finite length T.",
+            "guarantee": "The improvement at the endpoint bounds the full sum after scaling.",
+            "evaluation": "Check an empty sum, a one-step run attaining the bound, and a second observation with zero gradient on a real quadratic."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This still works with an empty sum."
+          }
+        },
+        {
+          "label": "A minimum and its mean",
+          "pages": "printed 116 / PDF 128",
+          "pdf_page": 128,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=128",
+          "math": "m_T\\le T^{-1}\\sum_{t<T}a_t",
+          "fallback": "The least member of a nonempty real sequence prefix is at most its mean.",
+          "plain": "The least member of a nonempty real sequence prefix is at most its mean.",
+          "relationship": "Sum the individual lower bounds given by the minimum.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The objective on a finite-dimensional real inner product space is globally β-smooth with β positive. Each of the first T moves uses the reciprocal step. The minimum bound uses a positive horizon and boundedness above.",
+            "assumptions": "Real entries and T at least one.",
+            "parameters": "Any finite prefix of a sequence.",
+            "guarantee": "The least member of a nonempty real sequence prefix is at most its mean.",
+            "evaluation": "Check an empty sum, a one-step run attaining the bound, and a second observation with zero gradient on a real quadratic."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No positivity of the entries is needed."
+          }
+        },
+        {
+          "label": "Lemma 9.8",
+          "pages": "printed 116 / PDF 128",
+          "pdf_page": 128,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=128",
+          "math": "m_T\\le 2\\beta(J^\\star-J_0)/T",
+          "fallback": "Some evaluated gradient has squared norm at most twice the modulus times the initial gap divided by T.",
+          "plain": "Some evaluated gradient has squared norm at most twice the modulus times the initial gap divided by T.",
+          "relationship": "Compare the least squared norm with the mean and cap the final objective by its supremum.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "The objective on a finite-dimensional real inner product space is globally β-smooth with β positive. Each of the first T moves uses the reciprocal step. The minimum bound uses a positive horizon and boundedness above.",
+            "assumptions": "Smoothness, positive modulus, reciprocal-step iterates, boundedness above and positive horizon.",
+            "parameters": "The first T gradient evaluations.",
+            "guarantee": "Some evaluated gradient has squared norm at most twice the modulus times the initial gap divided by T.",
+            "evaluation": "Check an empty sum, a one-step run attaining the bound, and a second observation with zero gradient on a real quadratic."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The initial point is included. The point indexed T is excluded."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A run that reaches its peak immediately",
+        "intro": "Start the negative square at three with a step of one half. The initial gap is nine.",
+        "steps": [
+          {
+            "title": "First evaluation",
+            "detail": "The gradient at three is minus six.",
+            "math": "a_0=36",
+            "fallback": "For a horizon of one there is only this observation."
+          },
+          {
+            "title": "First landing",
+            "detail": "The update reaches zero.",
+            "math": "J_1-J_0=9",
+            "fallback": "All the available increase has been used."
+          },
+          {
+            "title": "Second evaluation",
+            "detail": "The next move starts at zero and stays there.",
+            "math": "m_1=36,\\quad m_2=0",
+            "fallback": "The minimum first sees the zero gradient at horizon two."
+          }
+        ],
+        "takeaway": "At horizon one the bound is attained even though the new point is already a maximizer.",
+        "boundary": "For an empty run the summed inequality still holds. There is no first evaluation to minimize over."
+      },
+      "proof_bridge": {
+        "title": "From an increase to a minimum",
+        "summary": "The reciprocal step controls the sum. Dividing by the number of evaluations controls the mean.",
+        "steps": [
+          {
+            "title": "Add the gains",
+            "detail": "Every intermediate objective cancels once.",
+            "math": "\\frac1{2\\beta}\\sum_{t<T}a_t\\le J_T-J_0",
+            "fallback": "The endpoint has index T."
+          },
+          {
+            "title": "Use the upper bound",
+            "detail": "The final value cannot exceed the supremum.",
+            "math": "J_T-J_0\\le D",
+            "fallback": "No maximizer has to exist."
+          },
+          {
+            "title": "Compare with the mean",
+            "detail": "Each summand is at least the minimum.",
+            "math": "T m_T\\le\\sum_{t<T}a_t",
+            "fallback": "Divide by T and multiply by the positive coefficient 2β."
+          }
+        ],
+        "boundary": "The bound controls a squared gradient at some evaluated point. It gives no distance estimate or global optimality conclusion."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The stochastic counterpart",
+          "pages": "printed p. 117 / PDF p. 129",
+          "pdf_page": 129,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=129"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Why concavity can fail",
+          "pages": "printed p. 115 / PDF p. 127",
+          "pdf_page": 127,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=127"
+        }
+      ]
     }
   ]
 }

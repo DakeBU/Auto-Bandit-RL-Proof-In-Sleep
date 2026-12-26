@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Lemma 9.8, the best squared gradient in a run, printed p. 116 / PDF p. 128",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=128"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "The objective on a finite-dimensional real inner product space is globally β-smooth with β positive. Each of the first T moves uses the reciprocal step. The minimum bound uses a positive horizon and boundedness above.",
+    "The update rule is needed only through the move with index T minus one. No attaining point for the supremum is required."
+  ],
+  "representation": [
+    "The bound controls a squared gradient at some evaluated point. It gives no distance estimate or global optimality conclusion.",
+    "A finite infimum over a nonempty range is the printed minimum. The supremum uses the range of J."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.ascent_budget": {
+      "header": "theorem ascent_budget {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] [CompleteSpace E] {J : E → ℝ} {β : ℝ}\n    (hb : 0 < β) (hs : gradientSmooth J β)\n    (θ : ℕ → E) (T : ℕ) (hu : ∀ t < T, θ (t+1) = θ t + (1/β) • gradient J (θ t)) :\n    1/(2*β) * (∑ t ∈ range T, ‖gradient J (θ t)‖^2) ≤ J (θ T) - J (θ 0)",
+      "sha256": "5a59dffc2bd0cf3a59e58d5e8552406a1840dca293a9ac0c80f783a903522710"
+    },
+    "BanditRLProof.PolicyGradient.least_le_mean": {
+      "header": "theorem least_le_mean (v : ℕ → ℝ) {T : ℕ} (ht : 0 < T) :\n    (range T).inf' (nonempty_range_iff.mpr ht.ne') v ≤ (∑ t ∈ range T, v t) / T",
+      "sha256": "4061fed4278b7c8fcee6addcfc18e8e78f349881eccffba325d8e38f3cf7bc3a"
+    },
+    "BanditRLProof.PolicyGradient.lemma_9_8": {
+      "header": "theorem lemma_9_8 {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] [CompleteSpace E] {J : E → ℝ} {β : ℝ}\n    (hb : 0 < β) (hs : gradientSmooth J β)\n    (θ : ℕ → E) (T : ℕ) (hu : ∀ t < T, θ (t+1) = θ t + (1/β) • gradient J (θ t))\n    (hJ : BddAbove (Set.range J)) (ht : 0 < T) :\n    (range T).inf' (nonempty_range_iff.mpr ht.ne') (fun t => ‖gradient J (θ t)‖ ^ 2) ≤\n      2*β*(sSup (Set.range J) - J (θ 0)) / T",
+      "sha256": "4c0bc473b598f2575d9f8f0933ff81f213be209328e146dc8160138d7aa062df"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/AscentMinimum.lean": "cc06ebbeec929749afb07a7e22839590068cf10b94a5ccb104983ea983521a5d"
+  },
+  "blind_packet_sha256": "d9b3c4a47b176365b02bcd51e56054f5b41efaadd09d6a66788ee3ce896e3a58",
+  "packet_digests": [
+    "d9b3c4a47b176365b02bcd51e56054f5b41efaadd09d6a66788ee3ce896e3a58"
+  ],
+  "reviewed_statement": "theorem ascent_budget {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] [CompleteSpace E] {J : E → ℝ} {β : ℝ}\n    (hb : 0 < β) (hs : gradientSmooth J β)\n    (θ : ℕ → E) (T : ℕ) (hu : ∀ t < T, θ (t+1) = θ t + (1/β) • gradient J (θ t)) :\n    1/(2*β) * (∑ t ∈ range T, ‖gradient J (θ t)‖^2) ≤ J (θ T) - J (θ 0)\n\ntheorem least_le_mean (v : ℕ → ℝ) {T : ℕ} (ht : 0 < T) :\n    (range T).inf' (nonempty_range_iff.mpr ht.ne') v ≤ (∑ t ∈ range T, v t) / T\n\ntheorem lemma_9_8 {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] [CompleteSpace E] {J : E → ℝ} {β : ℝ}\n    (hb : 0 < β) (hs : gradientSmooth J β)\n    (θ : ℕ → E) (T : ℕ) (hu : ∀ t < T, θ (t+1) = θ t + (1/β) • gradient J (θ t))\n    (hJ : BddAbove (Set.range J)) (ht : 0 < T) :\n    (range T).inf' (nonempty_range_iff.mpr ht.ne') (fun t => ‖gradient J (θ t)‖ ^ 2) ≤\n      2*β*(sSup (Set.range J) - J (θ 0)) / T",
+  "correspondence": "The output of the bound is a small gradient somewhere among the evaluated points."
+}

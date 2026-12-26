@@ -1299,3 +1299,6 @@ import BanditRLProof.RL.EpisodePrefix
 import BanditRLProof.RL.EpisodeRemainder
 import BanditRLProof.RL.EpisodeIntegrability
 import BanditRLProof.RL.EpisodeGradient
+import BanditRLProof.RL.GradientSmooth
+import BanditRLProof.RL.AscentStep
+import BanditRLProof.RL.AscentMinimum

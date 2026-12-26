@@ -40640,6 +40640,150 @@
         "BanditRLProof.PolicyGradient.episode_decay",
         "BanditRLProof.PolicyGradient.episode_bias"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.gradient_dual_distance",
+      "title": "Support of a derivative difference",
+      "chapter": "rl-gradient-smooth",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The Euclidean dual size measures the change in gradient exactly.",
+      "math": "H(D_x-D_y)=\\|g_x-g_y\\|",
+      "intuition": "Apply Euclidean self-duality to the representing vector.",
+      "why": "The gradient difference is a vector. The derivative difference is a linear functional. On the unit ball the largest signed response of the functional equals the length of that vector. This lets the RL proof use the same smoothness estimate as Online Learning.",
+      "position": "Support of a derivative difference",
+      "proof_idea": "Apply Euclidean self-duality to the representing vector.",
+      "lean_notes": "The derivative and gradient operations are total in Lean.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.euclidean_dual"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.smooth_equiv",
+      "title": "Smoothness in gradient coordinates",
+      "chapter": "rl-gradient-smooth",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "For a differentiable objective this inequality is equivalent to relative smoothness on the whole space.",
+      "math": "\\|g_x-g_y\\|\\le\\beta\\|x-y\\|",
+      "intuition": "Replace the signed support by the gradient distance in both directions.",
+      "why": "The gradient difference is a vector. The derivative difference is a linear functional. On the unit ball the largest signed response of the functional equals the length of that vector. This lets the RL proof use the same smoothness estimate as Online Learning.",
+      "position": "Smoothness in gradient coordinates",
+      "proof_idea": "Replace the signed support by the gradient distance in both directions.",
+      "lean_notes": "The equivalence is a derived comparison with Online Learning.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.gradient_dual_distance"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.direction_lower",
+      "title": "A general search direction",
+      "chapter": "rl-ascent-step",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Subtract the curvature allowance from the tangent prediction L.",
+      "math": "\\Delta\\ge L-\\tfrac{\\beta\\eta^2}2\\|v\\|^2",
+      "intuition": "Apply the smooth remainder from Online Learning along the whole segment.",
+      "why": "The tangent predicts a gain that is linear in the step. Smoothness caps the error by a quadratic term. In the gradient direction a step of one over the modulus keeps at least half of the predicted gain.",
+      "position": "A general search direction",
+      "proof_idea": "Apply the smooth remainder from Online Learning along the whole segment.",
+      "lean_notes": "Signed coefficients and arbitrary directions are allowed.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.smooth_equiv",
+        "BanditRL.OnlineLearning.GroupNorm.smooth_remainder"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.ascent_gain",
+      "title": "Gain along the gradient",
+      "chapter": "rl-ascent-step",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "Both terms now scale with the squared gradient norm.",
+      "math": "\\Delta\\ge(\\eta-\\tfrac{\\beta\\eta^2}2)\\|g\\|^2",
+      "intuition": "Evaluate the inner product of the gradient with itself.",
+      "why": "The tangent predicts a gain that is linear in the step. Smoothness caps the error by a quadratic term. In the gradient direction a step of one over the modulus keeps at least half of the predicted gain.",
+      "position": "Gain along the gradient",
+      "proof_idea": "Evaluate the inner product of the gradient with itself.",
+      "lean_notes": "The coefficient can be negative for a large step.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.direction_lower"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.reciprocal_gain",
+      "title": "Reciprocal-step improvement",
+      "chapter": "rl-ascent-step",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "A reciprocal step keeps at least half of its linear prediction.",
+      "math": "\\Delta\\ge\\|g\\|^2/(2\\beta)",
+      "intuition": "Evaluate the scalar coefficient at one over β.",
+      "why": "The tangent predicts a gain that is linear in the step. Smoothness caps the error by a quadratic term. In the gradient direction a step of one over the modulus keeps at least half of the predicted gain.",
+      "position": "Reciprocal-step improvement",
+      "proof_idea": "Evaluate the scalar coefficient at one over β.",
+      "lean_notes": "Positivity permits the division.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.ascent_gain"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.ascent_budget",
+      "title": "The sum of squared gradients",
+      "chapter": "rl-ascent-minimum",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The improvement at the endpoint bounds the full sum after scaling.",
+      "math": "\\sum_{t<T}a_t/(2\\beta)\\le J_T-J_0",
+      "intuition": "Sum the reciprocal-step inequalities over the finite prefix.",
+      "why": "Each update turns part of the available objective increase into a bound on a squared gradient. The sum starts at the initial point. Its last term uses the gradient immediately before the final update.",
+      "position": "The sum of squared gradients",
+      "proof_idea": "Sum the reciprocal-step inequalities over the finite prefix.",
+      "lean_notes": "This still works with an empty sum.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.reciprocal_gain"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.least_le_mean",
+      "title": "A minimum and its mean",
+      "chapter": "rl-ascent-minimum",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The least member of a nonempty real sequence prefix is at most its mean.",
+      "math": "m_T\\le T^{-1}\\sum_{t<T}a_t",
+      "intuition": "Sum the individual lower bounds given by the minimum.",
+      "why": "Each update turns part of the available objective increase into a bound on a squared gradient. The sum starts at the initial point. Its last term uses the gradient immediately before the final update.",
+      "position": "A minimum and its mean",
+      "proof_idea": "Sum the individual lower bounds given by the minimum.",
+      "lean_notes": "No positivity of the entries is needed.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.lemma_9_8",
+      "title": "Lemma 9.8",
+      "chapter": "rl-ascent-minimum",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "Some evaluated gradient has squared norm at most twice the modulus times the initial gap divided by T.",
+      "math": "m_T\\le 2\\beta(J^\\star-J_0)/T",
+      "intuition": "Compare the least squared norm with the mean and cap the final objective by its supremum.",
+      "why": "Each update turns part of the available objective increase into a bound on a squared gradient. The sum starts at the initial point. Its last term uses the gradient immediately before the final update.",
+      "position": "Lemma 9.8",
+      "proof_idea": "Compare the least squared norm with the mean and cap the final objective by its supremum.",
+      "lean_notes": "The initial point is included. The point indexed T is excluded.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.ascent_budget",
+        "BanditRLProof.PolicyGradient.least_le_mean"
+      ]
     }
   ]
 }

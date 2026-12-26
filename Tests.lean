@@ -686,3 +686,6 @@ import Tests.EpisodePrefix
 import Tests.EpisodeRemainder
 import Tests.EpisodeIntegrability
 import Tests.EpisodeGradient
+import Tests.GradientSmooth
+import Tests.AscentStep
+import Tests.AscentMinimum
