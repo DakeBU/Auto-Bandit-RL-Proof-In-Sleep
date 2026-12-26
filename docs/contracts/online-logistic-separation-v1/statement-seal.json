@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 3.1, Example 3.5, printed p. 26 / PDF p. 38",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=38"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Use any nonempty finite indexed sample in a real inner product space. The logistic score contains no extra intercept.",
+    "The common positive-margin assumption is required for the separation claim only. The zero-feature result instead assumes all feature norms are zero."
+  ],
+  "representation": [
+    "The sample is finite, so convergence of each term suffices. No limit is exchanged with an infinite population expectation.",
+    "The separating score is homogeneous and strict. The ray tends to positive infinity.",
+    "A greatest lower bound of zero and failure to attain it are separate conclusions."
+  ],
+  "signatures": {
+    "BanditRL.OnlineTraining.strict_separation": {
+      "header": "theorem strict_separation {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n    {N : ℕ} [NeZero N] (z : Fin N → V) (y : Fin N → ℝ) (v : V)\n    (hm : ∀ i, 0 < y i * inner ℝ (z i) v) :\n    Filter.Tendsto (fun r : ℝ => empirical (logisticLoss z y) (r • v)) Filter.atTop (nhds 0) ∧\n    IsGLB (Set.range (empirical (logisticLoss z y))) 0 ∧\n    ¬ ∃ x : V, ∀ u : V, empirical (logisticLoss z y) x ≤ empirical (logisticLoss z y) u",
+      "sha256": "67ddbcddae858262d37fc6b1c2b038ac89aa00f7988e32a2d4833ba55b8adf51"
+    },
+    "BanditRL.OnlineTraining.logistic_zero": {
+      "header": "theorem logistic_zero {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n    {N : ℕ} [NeZero N] (z : Fin N → V) (y : Fin N → ℝ) (hz : ∀ i, ‖z i‖ ≤ 0) :\n    ∀ x, empirical (logisticLoss z y) x = Real.log 2",
+      "sha256": "079b925b2d11a2eb35e9e34a73fc1e10e204fa41795f2c4505fcdc9d6f6a7d8c"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineLogisticSeparation.lean": "e9a5d86adbfc922c9b839c6a821e5b3bdd5341d0ccefa56c2943c3d72351c60d"
+  },
+  "blind_packet_sha256": "ce2f15c332c5a9d049fa55cc65d34f59283983e89a1303ec1f6c019e6dbc999e",
+  "packet_digests": [
+    "ce2f15c332c5a9d049fa55cc65d34f59283983e89a1303ec1f6c019e6dbc999e"
+  ],
+  "reviewed_statement": "theorem strict_separation {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n    {N : ℕ} [NeZero N] (z : Fin N → V) (y : Fin N → ℝ) (v : V)\n    (hm : ∀ i, 0 < y i * inner ℝ (z i) v) :\n    Filter.Tendsto (fun r : ℝ => empirical (logisticLoss z y) (r • v)) Filter.atTop (nhds 0) ∧\n    IsGLB (Set.range (empirical (logisticLoss z y))) 0 ∧\n    ¬ ∃ x : V, ∀ u : V, empirical (logisticLoss z y) x ≤ empirical (logisticLoss z y) u\n\ntheorem logistic_zero {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n    {N : ℕ} [NeZero N] (z : Fin N → V) (y : Fin N → ℝ) (hz : ∀ i, ‖z i‖ ≤ 0) :\n    ∀ x, empirical (logisticLoss z y) x = Real.log 2",
+  "correspondence": "The no-minimum explanation in Example 3.5 holds under strict positive signed margins in a common direction. A weak separator alone is insufficient."
+}

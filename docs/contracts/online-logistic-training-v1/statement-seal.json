@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 3.1, Example 3.5, printed p. 26 / PDF p. 38",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=38"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Finite indexed data, independent uniform draws with replacement and a policy fixed before the draws. The learner starts at zero and predicts before the new index is revealed.",
+    "Positive sample size, horizon and feature radius. All labels are binary. The policy is legal on every possible training path."
+  ],
+  "representation": [
+    "This is an empirical guarantee averaged over the training draws. The bound does not control prediction on a fresh population.",
+    "The expected loss is that of the unpenalized empirical objective at the pre-update average.",
+    "Only the comparator is penalized. A minimizer is produced as a witness."
+  ],
+  "signatures": {
+    "BanditRL.OnlineTraining.training_rate": {
+      "header": "theorem training_rate [MeasurableSpace E] [BorelSpace E]\n    {N T : ℕ} [NeZero N] (hT : 0 < T) (f : E → Fin N → ℝ)\n    (hf : Measurable (fun r : E × Fin N => f r.1 r.2))\n    (hs : ∀ i, SubdifferentiableOn fullSpace (fun x => (f x i : EReal)))\n    (R : ℝ) (hR : 0 < R)\n    (hb : ∀ i x b, b ∈ SourceSubdifferential (fun v => (f v i : EReal)) x → ‖b‖ ≤ R)\n    (p : SupportPolicy (E := E))\n    (hp : ∀ ω : Fin T → Fin N, LegalFeedback fullSpace (fun _ => 1 / (R * Real.sqrt (T : ℝ)))\n      (tapeLoss f (fun _ => 1) ω) 0 p T) (u : E) :\n    trainingGap f (fun _ => 1) (fun _ => 1) (1 / (R * Real.sqrt (T : ℝ))) p T u ≤\n      R * (‖u‖ ^ 2 + 1) / (2 * Real.sqrt (T : ℝ))",
+      "sha256": "8b67fbbd45443dc71138770ff51d3004ad4358f4ebdb5977ad7ec7b129e45135"
+    },
+    "BanditRL.OnlineTraining.example_3_5": {
+      "header": "theorem example_3_5 [MeasurableSpace E] [BorelSpace E]\n    {N T : ℕ} [NeZero N] (hT : 0 < T) (z : Fin N → E) (y : Fin N → ℝ)\n    (hy : ∀ i, y i = -1 ∨ y i = 1) (R : ℝ) (hz : ∀ i, ‖z i‖ ≤ R) (hR : 0 < R)\n    (p : SupportPolicy (E := E))\n    (hp : ∀ ω : Fin T → Fin N, LegalFeedback fullSpace (fun _ => 1 / (R * Real.sqrt (T : ℝ)))\n      (tapeLoss (logisticLoss z y) (fun _ => 1) ω) 0 p T) :\n    let c := R / (2 * Real.sqrt (T : ℝ))\n    let G := fun u : E => empirical (logisticLoss z y) u + c * ‖u‖ ^ 2\n    ∃ v : E, (∀ u : E, G v ≤ G u) ∧\n      (∫ ω : Fin T → Fin N, empirical (logisticLoss z y) ((range T).centerMass (fun _ => (1 : ℝ))\n        (output fullSpace (fun _ => 1 / (R * Real.sqrt (T : ℝ)))\n          (tapeLoss (logisticLoss z y) (fun _ => 1) ω) 0 p))\n        ∂Measure.pi (fun _ : Fin T => (PMF.uniformOfFintype (Fin N)).toMeasure)) ≤ c + G v",
+      "sha256": "072978816655588c5434225485a1f6419ec8ef7105234a47da181e7c88dde31d"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineLogisticTraining.lean": "26a4506fae5f5efbb661ee955577fff0b681f9258281afb7fdeb05368bb51e92"
+  },
+  "blind_packet_sha256": "ce2f15c332c5a9d049fa55cc65d34f59283983e89a1303ec1f6c019e6dbc999e",
+  "packet_digests": [
+    "ce2f15c332c5a9d049fa55cc65d34f59283983e89a1303ec1f6c019e6dbc999e"
+  ],
+  "reviewed_statement": "theorem training_rate [MeasurableSpace E] [BorelSpace E]\n    {N T : ℕ} [NeZero N] (hT : 0 < T) (f : E → Fin N → ℝ)\n    (hf : Measurable (fun r : E × Fin N => f r.1 r.2))\n    (hs : ∀ i, SubdifferentiableOn fullSpace (fun x => (f x i : EReal)))\n    (R : ℝ) (hR : 0 < R)\n    (hb : ∀ i x b, b ∈ SourceSubdifferential (fun v => (f v i : EReal)) x → ‖b‖ ≤ R)\n    (p : SupportPolicy (E := E))\n    (hp : ∀ ω : Fin T → Fin N, LegalFeedback fullSpace (fun _ => 1 / (R * Real.sqrt (T : ℝ)))\n      (tapeLoss f (fun _ => 1) ω) 0 p T) (u : E) :\n    trainingGap f (fun _ => 1) (fun _ => 1) (1 / (R * Real.sqrt (T : ℝ))) p T u ≤\n      R * (‖u‖ ^ 2 + 1) / (2 * Real.sqrt (T : ℝ))\n\ntheorem example_3_5 [MeasurableSpace E] [BorelSpace E]\n    {N T : ℕ} [NeZero N] (hT : 0 < T) (z : Fin N → E) (y : Fin N → ℝ)\n    (hy : ∀ i, y i = -1 ∨ y i = 1) (R : ℝ) (hz : ∀ i, ‖z i‖ ≤ R) (hR : 0 < R)\n    (p : SupportPolicy (E := E))\n    (hp : ∀ ω : Fin T → Fin N, LegalFeedback fullSpace (fun _ => 1 / (R * Real.sqrt (T : ℝ)))\n      (tapeLoss (logisticLoss z y) (fun _ => 1) ω) 0 p T) :\n    let c := R / (2 * Real.sqrt (T : ℝ))\n    let G := fun u : E => empirical (logisticLoss z y) u + c * ‖u‖ ^ 2\n    ∃ v : E, (∀ u : E, G v ≤ G u) ∧\n      (∫ ω : Fin T → Fin N, empirical (logisticLoss z y) ((range T).centerMass (fun _ => (1 : ℝ))\n        (output fullSpace (fun _ => 1 / (R * Real.sqrt (T : ℝ)))\n          (tapeLoss (logisticLoss z y) (fun _ => 1) ω) 0 p))\n        ∂Measure.pi (fun _ : Fin T => (PMF.uniformOfFintype (Fin N)).toMeasure)) ≤ c + G v",
+  "correspondence": "Example 3.5 with positive radius and the printed squared Euclidean penalty under uniform independent training draws. The finite comparator estimate alone does not cover Remark 3.4."
+}

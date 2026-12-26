@@ -90358,6 +90358,734 @@
           "url": "https://arxiv.org/pdf/1912.13213v10#page=32"
         }
       ]
+    },
+    {
+      "slug": "online-logistic-support",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 3.1, Example 3.5",
+        "pages": "printed p. 26 / PDF p. 38",
+        "pdf_page": 38,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=38"
+      },
+      "notation": [
+        {
+          "term": "z",
+          "meaning": "Feature vector of one observation."
+        },
+        {
+          "term": "y",
+          "meaning": "Its label, which may be any real number in this calculation."
+        },
+        {
+          "term": "m",
+          "meaning": "Negative signed margin."
+        },
+        {
+          "term": "a",
+          "meaning": "Exponential of the negative signed margin."
+        }
+      ],
+      "algorithm": {
+        "title": "Evaluate the direction before moving",
+        "kind": "Logistic supports",
+        "steps": [
+          {
+            "title": "Form the margin",
+            "detail": "The sign in the exponent reverses the signed score.",
+            "math": "m=-y\\langle z,x\\rangle",
+            "fallback": "Negate the signed margin."
+          },
+          {
+            "title": "Convert it to a weight",
+            "detail": "The denominator exceeds the positive numerator.",
+            "math": "a=e^m,\\quad p=a/(1+a)",
+            "fallback": "The weight lies strictly between zero and one."
+          },
+          {
+            "title": "Move against the support",
+            "detail": "The update subtracts this support vector times the step size.",
+            "math": "g=-p\\,y z",
+            "fallback": "Scale the signed feature by the negative weight."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineTraining.all_supports_bounded",
+        "BanditRL.OnlineTraining.logistic_support"
+      ],
+      "source_theorems": [
+        {
+          "label": "From one bounded choice to all supports",
+          "pages": "printed 26 / PDF 38",
+          "pdf_page": 38,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=38",
+          "math": "g\\in\\partial f(x)\\implies\\|g\\|\\le R",
+          "fallback": "Every global support has length at most R.",
+          "plain": "Every global support has length at most R.",
+          "relationship": "Compare the supporting inequalities at x and x plus g.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Work in a real inner product space. A global support gives an affine lower bound valid everywhere.",
+            "assumptions": "Each point admits at least one support of length at most R.",
+            "parameters": "The same bound R applies at every point.",
+            "guarantee": "Every global support has length at most R.",
+            "evaluation": "Prove the global support inequality and check its norm at zero for each label."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This uses a real-valued function on the whole space."
+          }
+        },
+        {
+          "label": "A support for the logistic loss",
+          "pages": "printed 26 / PDF 38",
+          "pdf_page": 38,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=38",
+          "math": "\\begin{gathered}g=-\\frac{a}{1+a}y z\\\\\\|g\\|\\le\\|y z\\|\\end{gathered}",
+          "fallback": "The displayed direction is a global support with length at most the signed feature norm.",
+          "plain": "The displayed direction is a global support with length at most the signed feature norm.",
+          "relationship": "Apply concavity of log to one and the exponential of the change in score.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Work in a real inner product space. A global support gives an affine lower bound valid everywhere.",
+            "assumptions": "Use the logistic loss with a negative signed margin.",
+            "parameters": "Any indexed observation at any point of the space.",
+            "guarantee": "The displayed direction is a global support with length at most the signed feature norm.",
+            "evaluation": "Prove the global support inequality and check its norm at zero for each label."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The formula remains valid with real labels. The bound still includes the label magnitude."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "One observation at the origin",
+        "intro": "Take a scalar feature equal to one. The current prediction is zero.",
+        "steps": [
+          {
+            "title": "Read the score",
+            "detail": "The margin is zero for either label.",
+            "math": "a=e^0=1",
+            "fallback": "The two classes get the same weight."
+          },
+          {
+            "title": "Use a positive label",
+            "detail": "A step against this vector moves to the right.",
+            "math": "y=1,\\quad g=-1/2",
+            "fallback": "The support is negative one half."
+          },
+          {
+            "title": "Change the label",
+            "detail": "The update now moves to the left.",
+            "math": "y=-1,\\quad g=1/2",
+            "fallback": "The support changes sign."
+          }
+        ],
+        "takeaway": "The offset one in the denominator is essential even when the feature has unit length.",
+        "boundary": "With label four the support at zero has length two. A bound using the feature norm alone needs a restriction on the label."
+      },
+      "proof_bridge": {
+        "title": "Test the same inequality in both directions",
+        "summary": "Suppose every point has some support of length at most R. Start from any support g at x.",
+        "steps": [
+          {
+            "title": "Go from x to x plus g",
+            "detail": "The linear term is the square of the length.",
+            "math": "f(x+g)\\ge f(x)+\\|g\\|^2",
+            "fallback": "Use g as the displacement."
+          },
+          {
+            "title": "Go back using a bounded support",
+            "detail": "Choose b at the new point.",
+            "math": "f(x)\\ge f(x+g)-\\langle b,g\\rangle",
+            "fallback": "The displacement is now the negative of g."
+          },
+          {
+            "title": "Add and cancel",
+            "detail": "Cauchy–Schwarz bounds the remaining inner product.",
+            "math": "\\|g\\|^2\\le R\\|g\\|",
+            "fallback": "A support of length greater than R would contradict this inequality."
+          }
+        ],
+        "boundary": "Both inequalities must hold globally. A constrained subgradient may include a normal vector."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Conversion from online to empirical risk, Theorem 3.1",
+          "pages": "printed p. 24 / PDF p. 36",
+          "pdf_page": 36,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=36"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Unit weights and fixed step, Example 3.2",
+          "pages": "printed p. 25 / PDF p. 37",
+          "pdf_page": 37,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=37"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Online subgradient descent, Algorithm 2.2",
+          "pages": "printed p. 20 / PDF p. 32",
+          "pdf_page": 32,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=32"
+        }
+      ]
+    },
+    {
+      "slug": "online-logistic-minimum",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 3.1, Example 3.5",
+        "pages": "printed p. 26 / PDF p. 38",
+        "pdf_page": 38,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=38"
+      },
+      "notation": [
+        {
+          "term": "F",
+          "meaning": "Continuous nonnegative objective."
+        },
+        {
+          "term": "c",
+          "meaning": "Positive penalty coefficient."
+        },
+        {
+          "term": "G",
+          "meaning": "Objective with the square of the norm added at weight c."
+        },
+        {
+          "term": "r",
+          "meaning": "Radius of the comparison ball."
+        }
+      ],
+      "algorithm": {
+        "title": "Reduce the existence question to a ball",
+        "kind": "An attained minimum",
+        "steps": [
+          {
+            "title": "Start from a known value",
+            "detail": "The penalty vanishes at zero.",
+            "math": "G(0)=F(0)",
+            "fallback": "Zero gives an upper bound on the infimum."
+          },
+          {
+            "title": "Choose a radius",
+            "detail": "At the boundary, the penalty alone equals that upper bound.",
+            "math": "r=\\sqrt{F(0)/c}",
+            "fallback": "Keep all points at distance at most r."
+          },
+          {
+            "title": "Take a minimum on the ball",
+            "detail": "Compactness and continuity supply a point v.",
+            "math": "G(v)\\le G(0)",
+            "fallback": "The center lies inside the ball."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineTraining.logistic_data",
+        "BanditRL.OnlineTraining.quadratic_minimum"
+      ],
+      "source_theorems": [
+        {
+          "label": "Regularity of the training loss",
+          "pages": "printed 26 / PDF 38",
+          "pdf_page": 38,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=38",
+          "math": "\\begin{gathered}F(x)>0\\\\g\\in\\partial f_i(x)\\Rightarrow\\|g\\|\\le R\\end{gathered}",
+          "fallback": "The mean risk is positive and continuous. The sample loss is measurable, admits supports and bounds them all by R.",
+          "plain": "The mean risk is positive and continuous. The sample loss is measurable, admits supports and bounds them all by R.",
+          "relationship": "Use the logistic support for each binary label and sum continuous positive terms.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "In finite dimension, consider the mean logistic risk and the sum of a nonnegative continuous objective and a positive quadratic penalty.",
+            "assumptions": "Finite dimensional real inner product space with its Borel structure and binary labels.",
+            "parameters": "At least one observation, with every feature norm bounded by R.",
+            "guarantee": "The mean risk is positive and continuous. The sample loss is measurable, admits supports and bounds them all by R.",
+            "evaluation": "Identify a compact set on which a global minimizer must occur."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "A nonempty indexed sample supplies the strict inequality."
+          }
+        },
+        {
+          "label": "Existence with a quadratic penalty",
+          "pages": "printed 26 / PDF 38",
+          "pdf_page": 38,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=38",
+          "math": "\\begin{gathered}G(u)=F(u)+c\\|u\\|^2\\\\\\exists v\\;\\forall u,\\quad G(v)\\le G(u)\\end{gathered}",
+          "fallback": "The penalized objective attains a minimum.",
+          "plain": "The penalized objective attains a minimum.",
+          "relationship": "First minimize on a closed ball around the origin. Compare the penalty outside the ball with the value at zero.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "In finite dimension, consider the mean logistic risk and the sum of a nonnegative continuous objective and a positive quadratic penalty.",
+            "assumptions": "A nonnegative continuous real function on a finite dimensional real inner product space.",
+            "parameters": "The penalty coefficient c must be strictly positive.",
+            "guarantee": "The penalized objective attains a minimum.",
+            "evaluation": "Identify a compact set on which a global minimizer must occur."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The result also applies to other nonnegative continuous objectives."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Why the square changes the comparison",
+        "intro": "Let the radius bound be one and the horizon four. Compare a scalar parameter u equal to two.",
+        "steps": [
+          {
+            "title": "Compute the coefficient",
+            "detail": "Use the coefficient from the source.",
+            "math": "c=1/(2\\sqrt4)=1/4",
+            "fallback": "The coefficient is one quarter."
+          },
+          {
+            "title": "Evaluate the quadratic term",
+            "detail": "The squared length is four.",
+            "math": "c\\|u\\|^2=1",
+            "fallback": "The penalty adds one to the objective."
+          },
+          {
+            "title": "Check the exponent",
+            "detail": "Dropping the square would give a different value.",
+            "math": "c\\|u\\|=1/2",
+            "fallback": "The linear cost would be one half."
+          }
+        ],
+        "takeaway": "The source display and its explanatory line both use the squared Euclidean norm.",
+        "boundary": "The comparison illustrates the objective. It does not identify the best vector for a particular data set."
+      },
+      "proof_bridge": {
+        "title": "Exclude every point outside the ball",
+        "summary": "Let u have norm strictly larger than the chosen radius.",
+        "steps": [
+          {
+            "title": "Square the comparison",
+            "detail": "Both lengths are nonnegative.",
+            "math": "\\|u\\|^2>F(0)/c",
+            "fallback": "The squared norm exceeds the squared radius."
+          },
+          {
+            "title": "Multiply by c",
+            "detail": "The coefficient is positive.",
+            "math": "c\\|u\\|^2>F(0)",
+            "fallback": "The penalty alone exceeds the benchmark."
+          },
+          {
+            "title": "Add the nonnegative risk",
+            "detail": "The value at u cannot beat the chosen minimum.",
+            "math": "G(u)>G(0)\\ge G(v)",
+            "fallback": "The ball contains a global minimizer."
+          }
+        ],
+        "boundary": "Closed bounded balls are compact in the finite dimensional space used here."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Conversion from online to empirical risk, Theorem 3.1",
+          "pages": "printed p. 24 / PDF p. 36",
+          "pdf_page": 36,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=36"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Unit weights and fixed step, Example 3.2",
+          "pages": "printed p. 25 / PDF p. 37",
+          "pdf_page": 37,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=37"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Online subgradient descent, Algorithm 2.2",
+          "pages": "printed p. 20 / PDF p. 32",
+          "pdf_page": 32,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=32"
+        }
+      ]
+    },
+    {
+      "slug": "online-logistic-separation",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 3.1, Example 3.5",
+        "pages": "printed p. 26 / PDF p. 38",
+        "pdf_page": 38,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=38"
+      },
+      "notation": [
+        {
+          "term": "v",
+          "meaning": "A common direction with strictly positive margins."
+        },
+        {
+          "term": "r",
+          "meaning": "Scalar distance parameter along the ray."
+        },
+        {
+          "term": "m_i",
+          "meaning": "Signed margin of observation i along v."
+        }
+      ],
+      "algorithm": {
+        "title": "Follow one ray",
+        "kind": "Strict separation",
+        "steps": [
+          {
+            "title": "Check each example",
+            "detail": "Use the same direction for every observation.",
+            "math": "m_i=y_i\\langle z_i,v\\rangle>0",
+            "fallback": "The signed margins are all positive."
+          },
+          {
+            "title": "Scale the direction",
+            "detail": "A large positive multiple enlarges every margin.",
+            "math": "x=r v",
+            "fallback": "Let r increase without bound."
+          },
+          {
+            "title": "Evaluate the loss",
+            "detail": "The exponential tends to zero for each i.",
+            "math": "\\log(1+e^{-r m_i})\\to 0",
+            "fallback": "The logarithm tends to log one."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineTraining.strict_separation",
+        "BanditRL.OnlineTraining.logistic_zero"
+      ],
+      "source_theorems": [
+        {
+          "label": "The risk has infimum zero and no minimizer",
+          "pages": "printed 26 / PDF 38",
+          "pdf_page": 38,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=38",
+          "math": "\\begin{gathered}F(rv)\\to 0,\\qquad\\inf_x F(x)=0\\\\\\nexists x\\;\\forall u,\\quad F(x)\\le F(u)\\end{gathered}",
+          "fallback": "The greatest lower bound is zero. Along the given ray the risk tends to zero, yet no finite point attains it.",
+          "plain": "The greatest lower bound is zero. Along the given ray the risk tends to zero, yet no finite point attains it.",
+          "relationship": "Every negative margin exponent tends to minus infinity. Every finite summand stays positive.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Use any nonempty finite indexed sample in a real inner product space. The logistic score contains no extra intercept.",
+            "assumptions": "Finite nonempty sample with strictly positive signed margins along v.",
+            "parameters": "The scalar r tends to positive infinity.",
+            "guarantee": "The greatest lower bound is zero. Along the given ray the risk tends to zero, yet no finite point attains it.",
+            "evaluation": "Prove convergence along a ray and contrast it with a zero feature data set."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Margins must be strictly positive in the same direction."
+          }
+        },
+        {
+          "label": "All features vanish",
+          "pages": "printed 26 / PDF 38",
+          "pdf_page": 38,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=38",
+          "math": "F(x)=\\log 2",
+          "fallback": "Every parameter gives the same risk when all input norms are zero.",
+          "plain": "Every parameter gives the same risk when all input norms are zero.",
+          "relationship": "Every exponential is one and the loss is the same at each index.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use any nonempty finite indexed sample in a real inner product space. The logistic score contains no extra intercept.",
+            "assumptions": "Nonempty sample, with every feature norm at most zero.",
+            "parameters": "Labels and prediction can be arbitrary.",
+            "guarantee": "Every parameter gives the same risk when all input norms are zero.",
+            "evaluation": "Prove convergence along a ray and contrast it with a zero feature data set."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The identity requires no step at radius zero."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Flip a single label",
+        "intro": "Take two identical scalar features equal to one and choose direction one.",
+        "steps": [
+          {
+            "title": "Start with two positive labels",
+            "detail": "The same direction works for both.",
+            "math": "F(r)=\\log(1+e^{-r})",
+            "fallback": "Each loss goes to zero."
+          },
+          {
+            "title": "Change the second label",
+            "detail": "The signed margins now have opposite signs.",
+            "math": "m_1=1,\\quad m_2=-1",
+            "fallback": "A direction improving one score worsens the other."
+          },
+          {
+            "title": "Compare at zero",
+            "detail": "The two supporting slopes cancel in the mean.",
+            "math": "F(x)\\ge F(0)=\\log 2",
+            "fallback": "Zero minimizes the risk of the mixed pair."
+          }
+        ],
+        "takeaway": "The change of one label can turn an unattained infimum into an attained minimum.",
+        "boundary": "The opposite-label calculation uses two equally weighted examples with the same feature."
+      },
+      "proof_bridge": {
+        "title": "A lower bound with no witness of equality",
+        "summary": "Use positivity at every finite parameter and convergence of the finite sum along the ray.",
+        "steps": [
+          {
+            "title": "Bound every term below",
+            "detail": "The argument of log is strictly greater than one.",
+            "math": "F(x)>0",
+            "fallback": "Zero is a lower bound."
+          },
+          {
+            "title": "Test any other lower bound",
+            "detail": "Every value on the ray must dominate it.",
+            "math": "b\\le F(rv)\\to 0",
+            "fallback": "The lower bound b is at most zero."
+          },
+          {
+            "title": "Try to attain the infimum",
+            "detail": "A minimizing x would give a nonpositive value.",
+            "math": "0<F(x)\\le 0",
+            "fallback": "This contradicts strict positivity."
+          }
+        ],
+        "boundary": "The sample is finite, so convergence of each term suffices. No limit is exchanged with an infinite population expectation."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Conversion from online to empirical risk, Theorem 3.1",
+          "pages": "printed p. 24 / PDF p. 36",
+          "pdf_page": 36,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=36"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Unit weights and fixed step, Example 3.2",
+          "pages": "printed p. 25 / PDF p. 37",
+          "pdf_page": 37,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=37"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Online subgradient descent, Algorithm 2.2",
+          "pages": "printed p. 20 / PDF p. 32",
+          "pdf_page": 32,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=32"
+        }
+      ]
+    },
+    {
+      "slug": "online-logistic-training",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 3.1, Example 3.5",
+        "pages": "printed p. 26 / PDF p. 38",
+        "pdf_page": 38,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=38"
+      },
+      "notation": [
+        {
+          "term": "F",
+          "meaning": "Mean logistic loss over the indexed sample."
+        },
+        {
+          "term": "R",
+          "meaning": "A positive upper bound on the feature norms."
+        },
+        {
+          "term": "T",
+          "meaning": "Number of independent training draws."
+        },
+        {
+          "term": "G",
+          "meaning": "Risk plus the quadratic comparator penalty."
+        }
+      ],
+      "algorithm": {
+        "title": "Train and average the points before each update",
+        "kind": "Logistic training",
+        "steps": [
+          {
+            "title": "Set the step size",
+            "detail": "Use the same step throughout the run.",
+            "math": "\\eta=1/(R\\sqrt T)",
+            "fallback": "The start is zero."
+          },
+          {
+            "title": "Sample and update",
+            "detail": "Draw after predicting and choose a legal support.",
+            "math": "x_{t+1}=x_t-\\eta g_t",
+            "fallback": "Each index is again available next round."
+          },
+          {
+            "title": "Return the average",
+            "detail": "Exclude the point obtained after the final update.",
+            "math": "\\bar x_T=T^{-1}\\sum_{t=1}^T x_t",
+            "fallback": "The first point in the average is zero."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineTraining.training_rate",
+        "BanditRL.OnlineTraining.example_3_5"
+      ],
+      "source_theorems": [
+        {
+          "label": "The finite training rate",
+          "pages": "printed 26 / PDF 38",
+          "pdf_page": 38,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=38",
+          "math": "\\mathbb E F(\\bar x_T)-F(u)\\le c(1+\\|u\\|^2)",
+          "fallback": "The expected gap to every fixed comparator has the reciprocal square root rate with its squared norm term.",
+          "plain": "The expected gap to every fixed comparator has the reciprocal square root rate with its squared norm term.",
+          "relationship": "Use unit weights in the finite training bound and insert the constant step.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite indexed data, independent uniform draws with replacement and a policy fixed before the draws. The learner starts at zero and predicts before the new index is revealed.",
+            "assumptions": "Independent uniform draws, global supports at every point, all support norms bounded by R, legal updates on every path.",
+            "parameters": "Positive sample size, horizon and R. Start at zero and use a step of one divided by the product of R and the square root of T.",
+            "guarantee": "The expected gap to every fixed comparator has the reciprocal square root rate with its squared norm term.",
+            "evaluation": "Control the expected empirical risk at the average using the exact coefficient in the source."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The loss is any measurable finite training loss with the stated support assumptions."
+          }
+        },
+        {
+          "label": "Example 3.5 with a minimizing witness",
+          "pages": "printed 26 / PDF 38",
+          "pdf_page": 38,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=38",
+          "math": "\\begin{gathered}G(u)=F(u)+c\\|u\\|^2\\\\G(v)=\\min_u G(u)\\\\\\mathbb E F(\\bar x_T)\\le c+G(v)\\end{gathered}",
+          "fallback": "There is a minimizing vector for the penalized logistic objective. Its value plus c bounds the expected empirical risk at the average.",
+          "plain": "There is a minimizing vector for the penalized logistic objective. Its value plus c bounds the expected empirical risk at the average.",
+          "relationship": "Apply the training rate to the minimizing vector furnished by compactness.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Finite indexed data, independent uniform draws with replacement and a policy fixed before the draws. The learner starts at zero and predicts before the new index is revealed.",
+            "assumptions": "Binary labels and feature norms at most R. A fixed policy gives legal feedback on every path.",
+            "parameters": "Finite positive sample size and horizon, positive R and coefficient R divided by twice the square root of T.",
+            "guarantee": "There is a minimizing vector for the penalized logistic objective. Its value plus c bounds the expected empirical risk at the average.",
+            "evaluation": "Control the expected empirical risk at the average using the exact coefficient in the source."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Both the display and the explanatory line use the square of the norm. No minimizer of the unregularized risk is assumed."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A bound for a four-draw run",
+        "intro": "Use the pair of unit features with opposite labels. Draw independently with replacement and use the canonical support policy.",
+        "steps": [
+          {
+            "title": "Set the two constants",
+            "detail": "The input bound is one and the horizon is four.",
+            "math": "\\eta=1/2,\\qquad c=1/4",
+            "fallback": "The penalty coefficient is half the step in this example."
+          },
+          {
+            "title": "Compare with zero",
+            "detail": "The comparator penalty vanishes.",
+            "math": "G(0)=F(0)=\\log 2",
+            "fallback": "The origin minimizes both risks for this pair."
+          },
+          {
+            "title": "Apply the bound",
+            "detail": "Take the mean over the sixteen possible sequences.",
+            "math": "\\mathbb E F(\\bar x_4)\\le\\log 2+1/4",
+            "fallback": "The upper bound concerns the original risk."
+          }
+        ],
+        "takeaway": "The minimum on the right can be used for comparison even when the learner never computes it.",
+        "boundary": "The sixteen paths come from sampling two indices independently for four rounds. This is an upper bound on the expectation."
+      },
+      "proof_bridge": {
+        "title": "Optimize the comparator, keeping the output fixed",
+        "summary": "The bound from online learning holds for each fixed u. The choice of comparator has no effect on the sequence.",
+        "steps": [
+          {
+            "title": "Use unit weights",
+            "detail": "The expected empirical gap is controlled by the training estimate.",
+            "math": "\\begin{gathered}c=R/(2\\sqrt T)\\\\\\mathbb E F(\\bar x_T)-F(u)\\le c(1+\\|u\\|^2)\\end{gathered}",
+            "fallback": "The comparator can be any fixed point."
+          },
+          {
+            "title": "Collect terms depending on u",
+            "detail": "Leave the additive constant separate.",
+            "math": "G(u)=F(u)+c\\|u\\|^2",
+            "fallback": "The risk and squared length are on the same side."
+          },
+          {
+            "title": "Use the minimizing witness",
+            "detail": "A positive coefficient ensures attainment.",
+            "math": "\\mathbb E F(\\bar x_T)\\le c+\\min_u G(u)",
+            "fallback": "The risk at the output is unregularized."
+          }
+        ],
+        "boundary": "This is an empirical guarantee averaged over the training draws. The bound does not control prediction on a fresh population."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Conversion from online to empirical risk, Theorem 3.1",
+          "pages": "printed p. 24 / PDF p. 36",
+          "pdf_page": 36,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=36"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Unit weights and fixed step, Example 3.2",
+          "pages": "printed p. 25 / PDF p. 37",
+          "pdf_page": 37,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=37"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Online subgradient descent, Algorithm 2.2",
+          "pages": "printed p. 20 / PDF p. 32",
+          "pdf_page": 32,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=32"
+        }
+      ]
     }
   ]
 }

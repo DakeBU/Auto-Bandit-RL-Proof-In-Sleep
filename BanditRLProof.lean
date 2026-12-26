@@ -1221,3 +1221,7 @@ import BanditRLProof.OnlineHingeTraining
 import BanditRLProof.OnlineTrainingAverages
 import BanditRLProof.OnlineTrainingWeights
 import BanditRLProof.OnlineTrainingSchedules
+import BanditRLProof.OnlineLogisticSupport
+import BanditRLProof.OnlineLogisticMinimum
+import BanditRLProof.OnlineLogisticSeparation
+import BanditRLProof.OnlineLogisticTraining

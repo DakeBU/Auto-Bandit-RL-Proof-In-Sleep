@@ -608,3 +608,7 @@ import Tests.OnlineHingeTraining
 import Tests.OnlineTrainingAverages
 import Tests.OnlineTrainingWeights
 import Tests.OnlineTrainingSchedules
+import Tests.OnlineLogisticSupport
+import Tests.OnlineLogisticMinimum
+import Tests.OnlineLogisticSeparation
+import Tests.OnlineLogisticTraining

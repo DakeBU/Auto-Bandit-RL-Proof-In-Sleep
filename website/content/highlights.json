@@ -37144,6 +37144,150 @@
         "BanditRL.OnlineTraining.root_mass",
         "BanditRL.OnlineTraining.reciprocal_energy"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.all_supports_bounded",
+      "title": "From one bounded choice to all supports",
+      "chapter": "online-logistic-support",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Every global support has length at most R.",
+      "math": "g\\in\\partial f(x)\\implies\\|g\\|\\le R",
+      "intuition": "Compare the supporting inequalities at x and x plus g.",
+      "why": "The slope of a single logistic loss gives a supporting vector of controlled length. A second support, evaluated at a different point, extends that bound to every legal choice.",
+      "position": "From one bounded choice to all supports",
+      "proof_idea": "Compare the supporting inequalities at x and x plus g.",
+      "lean_notes": "This uses a real-valued function on the whole space.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.logistic_support",
+      "title": "A support for the logistic loss",
+      "chapter": "online-logistic-support",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The displayed direction is a global support with length at most the signed feature norm.",
+      "math": "\\begin{gathered}g=-\\frac{a}{1+a}y z\\\\\\|g\\|\\le\\|y z\\|\\end{gathered}",
+      "intuition": "Apply concavity of log to one and the exponential of the change in score.",
+      "why": "The slope of a single logistic loss gives a supporting vector of controlled length. A second support, evaluated at a different point, extends that bound to every legal choice.",
+      "position": "A support for the logistic loss",
+      "proof_idea": "Apply concavity of log to one and the exponential of the change in score.",
+      "lean_notes": "The formula remains valid with real labels. The bound still includes the label magnitude.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.logistic_data",
+      "title": "Regularity of the training loss",
+      "chapter": "online-logistic-minimum",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The mean risk is positive and continuous. The sample loss is measurable, admits supports and bounds them all by R.",
+      "math": "\\begin{gathered}F(x)>0\\\\g\\in\\partial f_i(x)\\Rightarrow\\|g\\|\\le R\\end{gathered}",
+      "intuition": "Use the logistic support for each binary label and sum continuous positive terms.",
+      "why": "A comparator that minimizes the original risk may not exist. The quadratic penalty confines the search for a better point to a closed ball.",
+      "position": "Regularity of the training loss",
+      "proof_idea": "Use the logistic support for each binary label and sum continuous positive terms.",
+      "lean_notes": "A nonempty indexed sample supplies the strict inequality.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.logistic_support",
+        "BanditRL.OnlineTraining.all_supports_bounded",
+        "BanditRL.OnlineTraining.empirical"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.quadratic_minimum",
+      "title": "Existence with a quadratic penalty",
+      "chapter": "online-logistic-minimum",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The penalized objective attains a minimum.",
+      "math": "\\begin{gathered}G(u)=F(u)+c\\|u\\|^2\\\\\\exists v\\;\\forall u,\\quad G(v)\\le G(u)\\end{gathered}",
+      "intuition": "First minimize on a closed ball around the origin. Compare the penalty outside the ball with the value at zero.",
+      "why": "A comparator that minimizes the original risk may not exist. The quadratic penalty confines the search for a better point to a closed ball.",
+      "position": "Existence with a quadratic penalty",
+      "proof_idea": "First minimize on a closed ball around the origin. Compare the penalty outside the ball with the value at zero.",
+      "lean_notes": "The result also applies to other nonnegative continuous objectives.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.strict_separation",
+      "title": "The risk has infimum zero and no minimizer",
+      "chapter": "online-logistic-separation",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "The greatest lower bound is zero. Along the given ray the risk tends to zero, yet no finite point attains it.",
+      "math": "\\begin{gathered}F(rv)\\to 0,\\qquad\\inf_x F(x)=0\\\\\\nexists x\\;\\forall u,\\quad F(x)\\le F(u)\\end{gathered}",
+      "intuition": "Every negative margin exponent tends to minus infinity. Every finite summand stays positive.",
+      "why": "A single direction that makes every signed margin positive sends the empirical loss toward zero. Every finite point still has a positive loss.",
+      "position": "The risk has infimum zero and no minimizer",
+      "proof_idea": "Every negative margin exponent tends to minus infinity. Every finite summand stays positive.",
+      "lean_notes": "Margins must be strictly positive in the same direction.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.logisticLoss",
+        "BanditRL.OnlineTraining.empirical"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.logistic_zero",
+      "title": "All features vanish",
+      "chapter": "online-logistic-separation",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Every parameter gives the same risk when all input norms are zero.",
+      "math": "F(x)=\\log 2",
+      "intuition": "Every exponential is one and the loss is the same at each index.",
+      "why": "A single direction that makes every signed margin positive sends the empirical loss toward zero. Every finite point still has a positive loss.",
+      "position": "All features vanish",
+      "proof_idea": "Every exponential is one and the loss is the same at each index.",
+      "lean_notes": "The identity requires no step at radius zero.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.logisticLoss",
+        "BanditRL.OnlineTraining.empirical"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.training_rate",
+      "title": "The finite training rate",
+      "chapter": "online-logistic-training",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The expected gap to every fixed comparator has the reciprocal square root rate with its squared norm term.",
+      "math": "\\mathbb E F(\\bar x_T)-F(u)\\le c(1+\\|u\\|^2)",
+      "intuition": "Use unit weights in the finite training bound and insert the constant step.",
+      "why": "The online guarantee compares the averaged prediction with every fixed vector. Moving the comparator penalty into the objective gives a minimum that exists even for separable data.",
+      "position": "The finite training rate",
+      "proof_idea": "Use unit weights in the finite training bound and insert the constant step.",
+      "lean_notes": "The loss is any measurable finite training loss with the stated support assumptions.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.training_bound"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.example_3_5",
+      "title": "Example 3.5 with a minimizing witness",
+      "chapter": "online-logistic-training",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "There is a minimizing vector for the penalized logistic objective. Its value plus c bounds the expected empirical risk at the average.",
+      "math": "\\begin{gathered}G(u)=F(u)+c\\|u\\|^2\\\\G(v)=\\min_u G(u)\\\\\\mathbb E F(\\bar x_T)\\le c+G(v)\\end{gathered}",
+      "intuition": "Apply the training rate to the minimizing vector furnished by compactness.",
+      "why": "The online guarantee compares the averaged prediction with every fixed vector. Moving the comparator penalty into the objective gives a minimum that exists even for separable data.",
+      "position": "Example 3.5 with a minimizing witness",
+      "proof_idea": "Apply the training rate to the minimizing vector furnished by compactness.",
+      "lean_notes": "Both the display and the explanatory line use the square of the norm. No minimizer of the unregularized risk is assumed.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.training_rate",
+        "BanditRL.OnlineTraining.logistic_data",
+        "BanditRL.OnlineTraining.quadratic_minimum"
+      ]
     }
   ]
 }

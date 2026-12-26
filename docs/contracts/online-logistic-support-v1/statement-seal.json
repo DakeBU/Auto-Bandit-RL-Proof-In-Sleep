@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 3.1, Example 3.5, printed p. 26 / PDF p. 38",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=38"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Work in a real inner product space. A global support gives an affine lower bound valid everywhere.",
+    "The support inequality holds for every point of the full space."
+  ],
+  "representation": [
+    "Both inequalities must hold globally. A constrained subgradient may include a normal vector.",
+    "The exponent is the negative signed margin. A support norm bound for arbitrary labels retains their magnitude."
+  ],
+  "signatures": {
+    "BanditRL.OnlineTraining.all_supports_bounded": {
+      "header": "theorem all_supports_bounded {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n    (f : V → ℝ) (R : ℝ)\n    (h : ∀ x, ∃ b ∈ SourceSubdifferential (fun v => (f v : EReal)) x, ‖b‖ ≤ R) :\n    ∀ x g, g ∈ SourceSubdifferential (fun v => (f v : EReal)) x → ‖g‖ ≤ R",
+      "sha256": "053842f3fdafef5c7e880614e3ab1b7dfdd3789b8d21a153a2518a62749c89e0"
+    },
+    "BanditRL.OnlineTraining.logistic_support": {
+      "header": "theorem logistic_support {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n    {N : ℕ} (z : Fin N → V) (y : Fin N → ℝ) (x : V) (i : Fin N) :\n    let a := Real.exp (-(y i * inner ℝ (z i) x))\n    let w := -(a / (1 + a)) • (y i • z i)\n    w ∈ SourceSubdifferential (fun v => (logisticLoss z y v i : EReal)) x ∧\n    ‖w‖ ≤ ‖y i • z i‖",
+      "sha256": "4fb87273a5bb5bdc781c22cf36b4413fce39b74f746fe6c1c8d35d894d55cb94"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineLogisticSupport.lean": "08c4b6bb2af62854892771330d66659e3b0b8e24d4864193349bf3ece11766de"
+  },
+  "blind_packet_sha256": "ce2f15c332c5a9d049fa55cc65d34f59283983e89a1303ec1f6c019e6dbc999e",
+  "packet_digests": [
+    "ce2f15c332c5a9d049fa55cc65d34f59283983e89a1303ec1f6c019e6dbc999e"
+  ],
+  "reviewed_statement": "theorem all_supports_bounded {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n    (f : V → ℝ) (R : ℝ)\n    (h : ∀ x, ∃ b ∈ SourceSubdifferential (fun v => (f v : EReal)) x, ‖b‖ ≤ R) :\n    ∀ x g, g ∈ SourceSubdifferential (fun v => (f v : EReal)) x → ‖g‖ ≤ R\n\ntheorem logistic_support {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n    {N : ℕ} (z : Fin N → V) (y : Fin N → ℝ) (x : V) (i : Fin N) :\n    let a := Real.exp (-(y i * inner ℝ (z i) x))\n    let w := -(a / (1 + a)) • (y i • z i)\n    w ∈ SourceSubdifferential (fun v => (logisticLoss z y v i : EReal)) x ∧\n    ‖w‖ ≤ ‖y i • z i‖",
+  "correspondence": "Auxiliary global support and uniform support norm arguments for the logistic score. No constrained normal cone claim."
+}
