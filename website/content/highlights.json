@@ -38357,6 +38357,157 @@
         "BanditRLProof.PolicyGradient.baseline_zero",
         "BanditRLProof.PolicyGradient.subtract_baseline"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.future_step",
+      "title": "One reward and a remainder",
+      "chapter": "rl-future-return",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The current reward enters with weight one.",
+      "math": "G_t=r(X_t)+\\gamma G_{t+1}",
+      "intuition": "Separate the first term and pull one discount out of the remaining series.",
+      "why": "A return starting at time t counts the current reward in full. To recover its contribution at time zero, multiply the entire remaining return by the discount raised to t.",
+      "position": "One reward and a remainder",
+      "proof_idea": "Separate the first term and pull one discount out of the remaining series.",
+      "lean_notes": "The equality holds on every trajectory.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.pathReturn_summable"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.split_return",
+      "title": "Split the return at any time",
+      "chapter": "rl-future-return",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The earlier rewards and the discounted future recover the original path return.",
+      "math": "\\begin{gathered}G_0=\\sum_{i<t}\\gamma^i r(X_i)\\\\{}+\\gamma^tG_t\\end{gathered}",
+      "intuition": "Induct over the cut point using the one-step identity.",
+      "why": "A return starting at time t counts the current reward in full. To recover its contribution at time zero, multiply the entire remaining return by the discount raised to t.",
+      "position": "Split the return at any time",
+      "proof_idea": "Induct over the cut point using the one-step identity.",
+      "lean_notes": "Time zero gives an empty prefix.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.future_step"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.future_control",
+      "title": "A bounded measurable future",
+      "chapter": "rl-future-return",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The shifted return is measurable and integrable under any probability on paths.",
+      "math": "0\\le G_t\\le\\frac1{1-\\gamma}",
+      "intuition": "Take the pointwise limit of measurable partial sums and use a uniform bound.",
+      "why": "A return starting at time t counts the current reward in full. To recover its contribution at time zero, multiply the entire remaining return by the discount raised to t.",
+      "position": "A bounded measurable future",
+      "proof_idea": "Take the pointwise limit of measurable partial sums and use a uniform bound.",
+      "lean_notes": "The process need not be Markov.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.pathReturn_bounds",
+        "BanditRLProof.DiscountedRL.pathReturn_summable"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.prefix_transition",
+      "title": "Test a transition on the past",
+      "chapter": "rl-discounted-residual-event",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The two integrals coincide on every history event.",
+      "math": "\\int_D f(X_{t+1})=\\int_D Kf(X_t)",
+      "intuition": "Write the joint law of the prefix and the next point as a kernel product, then integrate the last coordinate.",
+      "why": "Test the next transition on the same event as the current point. The reward cancels between the observed return and the Bellman equation, leaving a discounted difference one step later.",
+      "position": "Test a transition on the past",
+      "proof_idea": "Write the joint law of the prefix and the next point as a kernel product, then integrate the last coordinate.",
+      "lean_notes": "The event may involve the whole prefix, including the current point.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.residual_step",
+      "title": "A discounted residual",
+      "chapter": "rl-discounted-residual-event",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The difference integrated on the fixed event propagates with one discount factor.",
+      "math": "e_t(D)=\\gamma e_{t+1}(D)",
+      "intuition": "Apply the transition test to the forced value and cancel the common current reward.",
+      "why": "Test the next transition on the same event as the current point. The reward cancels between the observed return and the Bellman equation, leaving a discounted difference one step later.",
+      "position": "A discounted residual",
+      "proof_idea": "Apply the transition test to the forced value and cancel the common current reward.",
+      "lean_notes": "The residual compares realized future rewards to the mean from the current point.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.future_step",
+        "BanditRLProof.PolicyGradient.future_control",
+        "BanditRLProof.PolicyGradient.prefix_transition",
+        "BanditRLProof.DiscountedRL.point_step",
+        "BanditRLProof.DiscountedRL.point_bounds"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.prefix_pay",
+      "title": "Return on a history event",
+      "chapter": "rl-conditional-return",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "On every event through time t the integrated return equals the integrated forced value.",
+      "math": "\\int_D G_t=\\int_D q(X_t)",
+      "intuition": "Iterate the residual identity and use the geometric upper bound on the absolute difference.",
+      "why": "The conditional mean of the remaining return is the value from the observed pair. A geometric bound on the integrated difference proves this even when the starting distribution misses some pairs.",
+      "position": "Return on a history event",
+      "proof_idea": "Iterate the residual identity and use the geometric upper bound on the absolute difference.",
+      "lean_notes": "The event may have probability zero.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.residual_step",
+        "BanditRLProof.PolicyGradient.future_control",
+        "BanditRLProof.DiscountedRL.point_bounds"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.conditional_pay",
+      "title": "Condition at an intermediate information level",
+      "chapter": "rl-conditional-return",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The equality holds almost surely at every information level that reveals the current point without inspecting the future.",
+      "math": "\\mathbb E[G_t\\mid\\mathcal M]=q(X_t)",
+      "intuition": "Test all measurable events and check that the proposed conditional value is measurable at that level.",
+      "why": "The conditional mean of the remaining return is the value from the observed pair. A geometric bound on the integrated difference proves this even when the starting distribution misses some pairs.",
+      "position": "Condition at an intermediate information level",
+      "proof_idea": "Test all measurable events and check that the proposed conditional value is measurable at that level.",
+      "lean_notes": "The conditioning sigma algebra lies inside the prefix and makes the current observation measurable.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.prefix_pay",
+        "BanditRLProof.PolicyGradient.future_control",
+        "BanditRLProof.DiscountedRL.point_bounds"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.conditional_action_value",
+      "title": "Return given a state and action",
+      "chapter": "rl-conditional-return",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "The Monte Carlo return has the correct conditional mean given the current state and action, almost surely.",
+      "math": "\\mathbb E[G_t\\mid s_t,a_t]=Q^\\pi(s_t,a_t)",
+      "intuition": "Apply the conditional identity to the chain of pairs started by sampling an action from the initial state.",
+      "why": "The conditional mean of the remaining return is the value from the observed pair. A geometric bound on the integrated difference proves this even when the starting distribution misses some pairs.",
+      "position": "Return given a state and action",
+      "proof_idea": "Apply the conditional identity to the chain of pairs started by sampling an action from the initial state.",
+      "lean_notes": "The current reward is included. The pre-action history used for a different centering identity does not reveal this action.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.conditional_pay"
+      ]
     }
   ]
 }

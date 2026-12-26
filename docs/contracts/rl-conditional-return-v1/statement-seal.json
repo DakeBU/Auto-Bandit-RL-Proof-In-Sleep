@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Chapter 9, conditional return in the proof of Lemma 9.5, printed p. 114 / PDF p. 126",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A stationary policy samples an action after each state. Given a pair, the transition kernel samples the next state. Start from any initial state distribution.",
+    "Start from any probability. A smaller sigma algebra must still reveal the current point."
+  ],
+  "representation": [
+    "The stationary specialization has countable states, finite actions, measurable singletons, deterministic rewards in the unit interval and discount in [0,1).",
+    "The forced value uses a point mass even at unreachable pairs. Conditional equality is almost sure."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.prefix_pay": {
+      "header": "theorem prefix_pay {X : Type*} [MeasurableSpace X] [Countable X] [MeasurableSingletonClass X]\n    (K : Kernel X X) [IsMarkovKernel K] (μ : Measure X) [IsProbabilityMeasure μ]\n    (r : X → ℝ) (γ : ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (t : ℕ)\n    (D : Set (ℕ → X)) (hD : MeasurableSet[piLE (X := fun _ : ℕ => X) t] D) :\n    (∫ ω in D, futurePay r γ t ω ∂paths K μ) =\n      ∫ ω in D, fromPoint K r γ (ω t) ∂paths K μ",
+      "sha256": "a7d51606965cb4c39fe1a9c4cba8c1d82556cf55c6d281c479748ad1c0f25365"
+    },
+    "BanditRLProof.PolicyGradient.conditional_pay": {
+      "header": "theorem conditional_pay {X : Type*} [MeasurableSpace X] [Countable X] [MeasurableSingletonClass X]\n    (K : Kernel X X) [IsMarkovKernel K] (μ : Measure X) [IsProbabilityMeasure μ]\n    (r : X → ℝ) (γ : ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (t : ℕ) (m : MeasurableSpace (ℕ → X))\n    (hm : m ≤ piLE (X := fun _ : ℕ => X) t)\n    (hx : Measurable[m] (fun ω : ℕ → X => ω t)) :\n    (paths K μ)[futurePay r γ t | m] =ᵐ[paths K μ] fun ω => fromPoint K r γ (ω t)",
+      "sha256": "7d0be80c7cb6d7e64bd5cfb4dcd129044da16ff0211f03a585154675161aea8c"
+    },
+    "BanditRLProof.PolicyGradient.conditional_action_value": {
+      "header": "theorem conditional_action_value {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Countable S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (π : Kernel S A) [IsMarkovKernel π]\n    (μ : Measure S) [IsProbabilityMeasure μ] (r : S × A → ℝ) (γ : ℝ)\n    (hr : ∀ x, r x ∈ Set.Icc 0 1) (hγ : 0 ≤ γ) (hlt : γ < 1) (t : ℕ) :\n    let ν := paths (transition P π) (choose π ∘ₘ μ)\n    let m := MeasurableSpace.comap (fun ω : ℕ → S × A => ω t) inferInstance\n    ν[futurePay r γ t | m] =ᵐ[ν] fun ω => actionValue P π r γ (ω t)",
+      "sha256": "2a0597c0221c55eb9a7a9f806abca7ec0e24b21d0fb9cb25d838335617182712"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ConditionalReturn.lean": "f18c79983f64e2cc94fdd34113a72107c8fdaf7f6ff4ccc2af689ef90606fcc2"
+  },
+  "blind_packet_sha256": "2e7b1659975bd238bb9eae8f4f0402c5e267027cc34fe480b900984b6f2b1ed5",
+  "packet_digests": [
+    "2e7b1659975bd238bb9eae8f4f0402c5e267027cc34fe480b900984b6f2b1ed5"
+  ],
+  "reviewed_statement": "theorem prefix_pay {X : Type*} [MeasurableSpace X] [Countable X] [MeasurableSingletonClass X]\n    (K : Kernel X X) [IsMarkovKernel K] (μ : Measure X) [IsProbabilityMeasure μ]\n    (r : X → ℝ) (γ : ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (t : ℕ)\n    (D : Set (ℕ → X)) (hD : MeasurableSet[piLE (X := fun _ : ℕ => X) t] D) :\n    (∫ ω in D, futurePay r γ t ω ∂paths K μ) =\n      ∫ ω in D, fromPoint K r γ (ω t) ∂paths K μ\n\ntheorem conditional_pay {X : Type*} [MeasurableSpace X] [Countable X] [MeasurableSingletonClass X]\n    (K : Kernel X X) [IsMarkovKernel K] (μ : Measure X) [IsProbabilityMeasure μ]\n    (r : X → ℝ) (γ : ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (t : ℕ) (m : MeasurableSpace (ℕ → X))\n    (hm : m ≤ piLE (X := fun _ : ℕ => X) t)\n    (hx : Measurable[m] (fun ω : ℕ → X => ω t)) :\n    (paths K μ)[futurePay r γ t | m] =ᵐ[paths K μ] fun ω => fromPoint K r γ (ω t)\n\ntheorem conditional_action_value {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Countable S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (π : Kernel S A) [IsMarkovKernel π]\n    (μ : Measure S) [IsProbabilityMeasure μ] (r : S × A → ℝ) (γ : ℝ)\n    (hr : ∀ x, r x ∈ Set.Icc 0 1) (hγ : 0 ≤ γ) (hlt : γ < 1) (t : ℕ) :\n    let ν := paths (transition P π) (choose π ∘ₘ μ)\n    let m := MeasurableSpace.comap (fun ω : ℕ → S × A => ω t) inferInstance\n    ν[futurePay r γ t | m] =ᵐ[ν] fun ω => actionValue P π r γ (ω t)",
+  "correspondence": "The conditional-value step on pages 113 and 114. The identities for differentiated objectives and infinite estimators remain separate."
+}

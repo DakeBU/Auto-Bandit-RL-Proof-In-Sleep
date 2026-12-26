@@ -1250,3 +1250,6 @@ import BanditRLProof.RL.BaselineSeries
 import BanditRLProof.RL.BaselineExchange
 import BanditRLProof.RL.BaselineAdjustment
 import BanditRLProof.RL.BoundedBaseline
+import BanditRLProof.RL.FutureReturn
+import BanditRLProof.RL.DiscountedResidualEvent
+import BanditRLProof.RL.ConditionalReturn

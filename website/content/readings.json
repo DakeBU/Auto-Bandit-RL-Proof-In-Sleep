@@ -95637,6 +95637,579 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=127"
         }
       ]
+    },
+    {
+      "slug": "rl-future-return",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Chapter 9, return split in the proof of Theorem 9.4",
+        "pages": "printed p. 113 / PDF p. 125",
+        "pdf_page": 125,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=125"
+      },
+      "notation": [
+        {
+          "term": "t",
+          "meaning": "Time of the current reward."
+        },
+        {
+          "term": "j",
+          "meaning": "Delay from that time."
+        },
+        {
+          "term": "γ",
+          "meaning": "One-step discount."
+        },
+        {
+          "term": "G_t",
+          "meaning": "Return with time t as origin."
+        }
+      ],
+      "algorithm": {
+        "title": "Restart the discount clock",
+        "kind": "Return from time t",
+        "steps": [
+          {
+            "title": "Pick the present",
+            "detail": "Begin at the reward at the chosen time.",
+            "math": "G_t=\\sum_{j\\ge0}\\gamma^j r(X_{t+j})",
+            "fallback": "The exponent measures delay."
+          },
+          {
+            "title": "Read the first weight",
+            "detail": "A delay of zero has weight one even at zero discount.",
+            "math": "\\gamma^0=1",
+            "fallback": "The first term stays."
+          },
+          {
+            "title": "Move back to time zero",
+            "detail": "Restore the discount for all earlier time steps.",
+            "math": "\\gamma^{t+j}=\\gamma^t\\gamma^j",
+            "fallback": "Every future term acquires the same extra factor."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.future_step",
+        "BanditRLProof.PolicyGradient.split_return",
+        "BanditRLProof.PolicyGradient.future_control"
+      ],
+      "source_theorems": [
+        {
+          "label": "One reward and a remainder",
+          "pages": "printed 113 / PDF 125",
+          "pdf_page": 125,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=125",
+          "math": "G_t=r(X_t)+\\gamma G_{t+1}",
+          "fallback": "The current reward enters with weight one.",
+          "plain": "The current reward enters with weight one.",
+          "relationship": "Separate the first term and pull one discount out of the remaining series.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A path has one reward between zero and one at each natural time. The discount lies between zero inclusive and one exclusive.",
+            "assumptions": "A reward in the unit interval at every point.",
+            "parameters": "A fixed natural time and a discount below one, including zero.",
+            "guarantee": "The current reward enters with weight one.",
+            "evaluation": "Check the split at zero and one, alternating rewards, the sharp constant path, a late starting time and discount zero."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The equality holds on every trajectory."
+          }
+        },
+        {
+          "label": "Split the return at any time",
+          "pages": "printed 113 / PDF 125",
+          "pdf_page": 125,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=125",
+          "math": "\\begin{gathered}G_0=\\sum_{i<t}\\gamma^i r(X_i)\\\\{}+\\gamma^tG_t\\end{gathered}",
+          "fallback": "The earlier rewards and the discounted future recover the original path return.",
+          "plain": "The earlier rewards and the discounted future recover the original path return.",
+          "relationship": "Induct over the cut point using the one-step identity.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A path has one reward between zero and one at each natural time. The discount lies between zero inclusive and one exclusive.",
+            "assumptions": "Every path of unit-interval rewards.",
+            "parameters": "Nonnegative discount below one and any natural cut.",
+            "guarantee": "The earlier rewards and the discounted future recover the original path return.",
+            "evaluation": "Check the split at zero and one, alternating rewards, the sharp constant path, a late starting time and discount zero."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Time zero gives an empty prefix."
+          }
+        },
+        {
+          "label": "A bounded measurable future",
+          "pages": "printed 113 / PDF 125",
+          "pdf_page": 125,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=125",
+          "math": "0\\le G_t\\le\\frac1{1-\\gamma}",
+          "fallback": "The shifted return is measurable and integrable under any probability on paths.",
+          "plain": "The shifted return is measurable and integrable under any probability on paths.",
+          "relationship": "Take the pointwise limit of measurable partial sums and use a uniform bound.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A path has one reward between zero and one at each natural time. The discount lies between zero inclusive and one exclusive.",
+            "assumptions": "A measurable reward in the unit interval and a probability on paths.",
+            "parameters": "Fixed time and nonnegative discount below one.",
+            "guarantee": "The shifted return is measurable and integrable under any probability on paths.",
+            "evaluation": "Check the split at zero and one, alternating rewards, the sharp constant path, a late starting time and discount zero."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The process need not be Markov."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Alternating rewards",
+        "intro": "Start with one, then zero, and repeat at discount one half.",
+        "steps": [
+          {
+            "title": "Sum the even times",
+            "detail": "Each nonzero reward has one quarter of the weight of the preceding one.",
+            "math": "G_0=1+1/4+\\cdots=4/3",
+            "fallback": "The geometric ratio is one quarter."
+          },
+          {
+            "title": "Move to the first zero",
+            "detail": "Every nonzero reward is now one step later in the shifted sequence.",
+            "math": "G_1=\\tfrac12 G_0=2/3",
+            "fallback": "The first unit reward arrives after one step."
+          },
+          {
+            "title": "Reassemble",
+            "detail": "Recover the full sum by adding the initial reward.",
+            "math": "1+\\tfrac12\\cdot\\tfrac23=\\tfrac43",
+            "fallback": "The remaining return is discounted once."
+          }
+        ],
+        "takeaway": "The first omitted index in a prefix of length one is one.",
+        "boundary": "For a constant unit reward the upper bound is attained at every time."
+      },
+      "proof_bridge": {
+        "title": "From each path to a random variable",
+        "summary": "Use summability on a shifted sequence, then bound all finite prefixes by the same geometric series.",
+        "steps": [
+          {
+            "title": "Remove the first term",
+            "detail": "The geometric bound allows splitting the series.",
+            "math": "G_t=r(X_t)+\\gamma G_{t+1}",
+            "fallback": "The remainder starts one step later."
+          },
+          {
+            "title": "Move the cut",
+            "detail": "Apply that recursion once more to extend a prefix by one.",
+            "math": "\\gamma^t G_t=\\gamma^t r(X_t)+\\gamma^{t+1}G_{t+1}",
+            "fallback": "The current reward joins the prefix."
+          },
+          {
+            "title": "Pass to a probability law",
+            "detail": "For measurable rewards finite sums are measurable and the limit is bounded.",
+            "math": "0\\le G_t\\le(1-\\gamma)^{-1}",
+            "fallback": "The bound gives integrability."
+          }
+        ],
+        "boundary": "The split holds path by path. Measurability of the reward enters only for a random path."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Trajectory return",
+          "pages": "printed p. 112 / PDF p. 124",
+          "pdf_page": 124,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Monte Carlo estimates",
+          "pages": "printed p. 114 / PDF p. 126",
+          "pdf_page": 126,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126"
+        }
+      ]
+    },
+    {
+      "slug": "rl-discounted-residual-event",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Chapter 9, Markov step in Theorem 9.4",
+        "pages": "printed p. 113 / PDF p. 125",
+        "pdf_page": 125,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=125"
+      },
+      "notation": [
+        {
+          "term": "D",
+          "meaning": "An event known through time t."
+        },
+        {
+          "term": "Kf",
+          "meaning": "Average of f after one transition."
+        },
+        {
+          "term": "q",
+          "meaning": "Mean return when started at a specified point."
+        },
+        {
+          "term": "e_t",
+          "meaning": "Integral of the return minus the forced value on D."
+        }
+      ],
+      "algorithm": {
+        "title": "Evaluate a reward one step ahead",
+        "kind": "A fixed history event",
+        "steps": [
+          {
+            "title": "Keep the prefix",
+            "detail": "Record a path only through the current point.",
+            "math": "H_t=(X_0,\\ldots,X_t)",
+            "fallback": "The event is known from this record."
+          },
+          {
+            "title": "Test the next draw",
+            "detail": "Evaluate a bounded function at the next point.",
+            "math": "f(X_{t+1})",
+            "fallback": "The test can have either sign."
+          },
+          {
+            "title": "Average locally",
+            "detail": "Hold the past fixed while integrating the last coordinate.",
+            "math": "Kf(x)=\\int f(y)\\,K(x,dy)",
+            "fallback": "The final point of the prefix supplies x."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.prefix_transition",
+        "BanditRLProof.PolicyGradient.residual_step"
+      ],
+      "source_theorems": [
+        {
+          "label": "Test a transition on the past",
+          "pages": "printed 113 / PDF 125",
+          "pdf_page": 125,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=125",
+          "math": "\\int_D f(X_{t+1})=\\int_D Kf(X_t)",
+          "fallback": "The two integrals coincide on every history event.",
+          "plain": "The two integrals coincide on every history event.",
+          "relationship": "Write the joint law of the prefix and the next point as a kernel product, then integrate the last coordinate.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Start a Markov chain from any probability on countably many points with measurable singletons. Fix an event determined by the history through time t.",
+            "assumptions": "Real test function with a uniform absolute bound on countably many points with measurable singletons.",
+            "parameters": "Any initial probability, Markov kernel and time t.",
+            "guarantee": "The two integrals coincide on every history event.",
+            "evaluation": "Use a deterministic alternating chain to check its two point values and the next reward on histories that end at one. Include zero discount."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The event may involve the whole prefix, including the current point."
+          }
+        },
+        {
+          "label": "A discounted residual",
+          "pages": "printed 113 / PDF 125",
+          "pdf_page": 125,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=125",
+          "math": "e_t(D)=\\gamma e_{t+1}(D)",
+          "fallback": "The difference integrated on the fixed event propagates with one discount factor.",
+          "plain": "The difference integrated on the fixed event propagates with one discount factor.",
+          "relationship": "Apply the transition test to the forced value and cancel the common current reward.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Start a Markov chain from any probability on countably many points with measurable singletons. Fix an event determined by the history through time t.",
+            "assumptions": "Unit-interval rewards on the chain and an event known through time t.",
+            "parameters": "Nonnegative discount below one.",
+            "guarantee": "The difference integrated on the fixed event propagates with one discount factor.",
+            "evaluation": "Use a deterministic alternating chain to check its two point values and the next reward on histories that end at one. Include zero discount."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The residual compares realized future rewards to the mean from the current point."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two points that alternate",
+        "intro": "A one always moves to a zero and a zero always moves to a one. The reward is the point itself and the discount is one half.",
+        "steps": [
+          {
+            "title": "Observe one",
+            "detail": "Every history ending in one has zero as its next reward.",
+            "math": "Kr(1)=0",
+            "fallback": "The integrated next reward on this event vanishes."
+          },
+          {
+            "title": "Write both value equations",
+            "detail": "The next forced value is the other point's value.",
+            "math": "\\begin{gathered}q(1)=1+q(0)/2\\\\q(0)=q(1)/2\\end{gathered}",
+            "fallback": "Only one of the current rewards is nonzero."
+          },
+          {
+            "title": "Solve together",
+            "detail": "Substitute the second equation into the first.",
+            "math": "q(1)=4/3,\\quad q(0)=2/3",
+            "fallback": "The pair matches the two shifted returns."
+          }
+        ],
+        "takeaway": "A deterministic kernel lets us check the transition term directly before using the general formula.",
+        "boundary": "For a random transition the observed next value can differ from the kernel average on an individual path."
+      },
+      "proof_bridge": {
+        "title": "Subtract two ways of valuing the future",
+        "summary": "Let the error be the integral on D of the shifted return minus the value obtained by starting afresh.",
+        "steps": [
+          {
+            "title": "Expose the two rewards",
+            "detail": "The path recursion and Bellman recursion have the same immediate reward.",
+            "math": "q=r+\\gamma Kq",
+            "fallback": "The current reward cancels."
+          },
+          {
+            "title": "Integrate on D",
+            "detail": "The transition test replaces the kernel average by the next value in the integral.",
+            "math": "\\int_D Kq(X_t)=\\int_D q(X_{t+1})",
+            "fallback": "The event stays unchanged."
+          },
+          {
+            "title": "Collect the difference",
+            "detail": "Both future terms carry one discount.",
+            "math": "e_t=\\gamma e_{t+1}",
+            "fallback": "A future error now has a smaller weight."
+          }
+        ],
+        "boundary": "This event is measurable through the current action. It must remain the same event when the time index increases."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Path law and value",
+          "pages": "printed p. 112 / PDF p. 124",
+          "pdf_page": 124,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Conditional Monte Carlo return",
+          "pages": "printed p. 114 / PDF p. 126",
+          "pdf_page": 126,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126"
+        }
+      ]
+    },
+    {
+      "slug": "rl-conditional-return",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Chapter 9, conditional return in the proof of Lemma 9.5",
+        "pages": "printed p. 114 / PDF p. 126",
+        "pdf_page": 126,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126"
+      },
+      "notation": [
+        {
+          "term": "X_t",
+          "meaning": "Current point, here the state and action."
+        },
+        {
+          "term": "D",
+          "meaning": "A fixed event observable through time t."
+        },
+        {
+          "term": "G_t",
+          "meaning": "Return starting at the current reward."
+        },
+        {
+          "term": "Q",
+          "meaning": "Value from a forced state and action."
+        }
+      ],
+      "algorithm": {
+        "title": "Use only observable information",
+        "kind": "Conditional action value",
+        "steps": [
+          {
+            "title": "Pick an event",
+            "detail": "Keep the event fixed throughout the calculation.",
+            "math": "D\\in\\sigma(X_0,\\ldots,X_t)",
+            "fallback": "It cannot depend on later random draws."
+          },
+          {
+            "title": "Integrate the difference",
+            "detail": "Compare the future return with the forced value on the event.",
+            "math": "e_t=\\int_D (G_t-q(X_t))",
+            "fallback": "The integral needs no division by the event probability."
+          },
+          {
+            "title": "Iterate",
+            "detail": "Advance the index while retaining the same event.",
+            "math": "e_t=\\gamma^k e_{t+k}",
+            "fallback": "The old event remains observable at every later date."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.prefix_pay",
+        "BanditRLProof.PolicyGradient.conditional_pay",
+        "BanditRLProof.PolicyGradient.conditional_action_value"
+      ],
+      "source_theorems": [
+        {
+          "label": "Return on a history event",
+          "pages": "printed 113 / PDF 125",
+          "pdf_page": 125,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=125",
+          "math": "\\int_D G_t=\\int_D q(X_t)",
+          "fallback": "On every event through time t the integrated return equals the integrated forced value.",
+          "plain": "On every event through time t the integrated return equals the integrated forced value.",
+          "relationship": "Iterate the residual identity and use the geometric upper bound on the absolute difference.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A stationary policy samples an action after each state. Given a pair, the transition kernel samples the next state. Start from any initial state distribution.",
+            "assumptions": "Countable Markov chain with measurable singletons and rewards in the unit interval.",
+            "parameters": "Any initial distribution and nonnegative discount below one.",
+            "guarantee": "On every event through time t the integrated return equals the integrated forced value.",
+            "evaluation": "Check a known current point, a history event of zero probability, an alternating kernel and the immediate reward at discount zero."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The event may have probability zero."
+          }
+        },
+        {
+          "label": "Condition at an intermediate information level",
+          "pages": "printed 113 / PDF 125",
+          "pdf_page": 125,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=125",
+          "math": "\\mathbb E[G_t\\mid\\mathcal M]=q(X_t)",
+          "fallback": "The equality holds almost surely at every information level that reveals the current point without inspecting the future.",
+          "plain": "The equality holds almost surely at every information level that reveals the current point without inspecting the future.",
+          "relationship": "Test all measurable events and check that the proposed conditional value is measurable at that level.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A stationary policy samples an action after each state. Given a pair, the transition kernel samples the next state. Start from any initial state distribution.",
+            "assumptions": "Unit-interval rewards on a countable Markov chain with measurable singletons.",
+            "parameters": "Any fixed time and nonnegative discount below one.",
+            "guarantee": "The equality holds almost surely at every information level that reveals the current point without inspecting the future.",
+            "evaluation": "Check a known current point, a history event of zero probability, an alternating kernel and the immediate reward at discount zero."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The conditioning sigma algebra lies inside the prefix and makes the current observation measurable."
+          }
+        },
+        {
+          "label": "Return given a state and action",
+          "pages": "printed 114 / PDF 126",
+          "pdf_page": 126,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126",
+          "math": "\\mathbb E[G_t\\mid s_t,a_t]=Q^\\pi(s_t,a_t)",
+          "fallback": "The Monte Carlo return has the correct conditional mean given the current state and action, almost surely.",
+          "plain": "The Monte Carlo return has the correct conditional mean given the current state and action, almost surely.",
+          "relationship": "Apply the conditional identity to the chain of pairs started by sampling an action from the initial state.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A stationary policy samples an action after each state. Given a pair, the transition kernel samples the next state. Start from any initial state distribution.",
+            "assumptions": "Countable states and finite actions with measurable singletons, stationary policy, Markov transitions and unit-interval rewards.",
+            "parameters": "Any initial state probability, natural time and nonnegative discount below one.",
+            "guarantee": "The Monte Carlo return has the correct conditional mean given the current state and action, almost surely.",
+            "evaluation": "Check a known current point, a history event of zero probability, an alternating kernel and the immediate reward at discount zero."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The current reward is included. The pre-action history used for a different centering identity does not reveal this action."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "An unreachable first point",
+        "intro": "The chain starts at zero, alternates deterministically and earns its point as reward. Take discount one half.",
+        "steps": [
+          {
+            "title": "Force a start at one",
+            "detail": "A separate path starting at one has a well-defined value.",
+            "math": "q(1)=4/3",
+            "fallback": "The dynamics determine this value."
+          },
+          {
+            "title": "Test the initial event",
+            "detail": "Starting from zero makes the event of an initial one impossible.",
+            "math": "\\Pr(X_0=1)=0",
+            "fallback": "Its integral is zero for any bounded return."
+          },
+          {
+            "title": "Advance one step",
+            "detail": "Now the same point is reached with certainty.",
+            "math": "\\Pr(X_1=1)=1",
+            "fallback": "The future return at that time has mean four thirds."
+          }
+        ],
+        "takeaway": "A forced value is defined at each point. A conditional expectation is determined only up to null sets.",
+        "boundary": "Dividing by the probability of an unreachable event would leave a gap in the argument."
+      },
+      "proof_bridge": {
+        "title": "Use geometric decay before conditioning",
+        "summary": "Both terms of the difference lie in the same interval. Increasing the number of transitions drives the bound to zero.",
+        "steps": [
+          {
+            "title": "Bound the remaining difference",
+            "detail": "On the same event the two future values are at most one over one minus the discount.",
+            "math": "|e_t|\\le\\frac{\\gamma^k\\Pr(D)}{1-\\gamma}",
+            "fallback": "One interval length suffices."
+          },
+          {
+            "title": "Let the delay grow",
+            "detail": "A nonnegative discount below one makes every fixed-event difference vanish.",
+            "math": "\\int_D G_t=\\int_D q(X_t)",
+            "fallback": "The equality holds for each trial event."
+          },
+          {
+            "title": "Observe the pair",
+            "detail": "The forced value depends measurably on just the observed state and action.",
+            "math": "\\mathbb E[G_t\\mid X_t]=q(X_t)",
+            "fallback": "This identifies the conditional mean almost surely."
+          }
+        ],
+        "boundary": "The stationary specialization has countable states, finite actions, measurable singletons, deterministic rewards in the unit interval and discount in [0,1)."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Trajectory distribution",
+          "pages": "printed p. 112 / PDF p. 124",
+          "pdf_page": 124,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Proof of Theorem 9.4",
+          "pages": "printed p. 113 / PDF p. 125",
+          "pdf_page": 125,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=125"
+        }
+      ]
     }
   ]
 }

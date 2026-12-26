@@ -637,3 +637,6 @@ import Tests.BaselineSeries
 import Tests.BaselineExchange
 import Tests.BaselineAdjustment
 import Tests.BoundedBaseline
+import Tests.FutureReturn
+import Tests.DiscountedResidualEvent
+import Tests.ConditionalReturn
