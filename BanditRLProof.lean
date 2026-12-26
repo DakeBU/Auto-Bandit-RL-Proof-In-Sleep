@@ -1287,3 +1287,7 @@ import BanditRLProof.OnlineValidationIndex
 import BanditRLProof.OnlineValidationSections
 import BanditRLProof.OnlineIndependentValidation
 import BanditRLProof.OnlineIndependentWinner
+import BanditRLProof.OnlineTrainingEvent
+import BanditRLProof.OnlineSplitEvents
+import BanditRLProof.OnlineEqualSplit
+import BanditRLProof.OnlineSplitWinner

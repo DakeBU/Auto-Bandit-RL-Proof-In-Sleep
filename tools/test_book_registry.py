@@ -53,6 +53,7 @@ ONLINE_LEARNING_ROUTES = {
     "online-agnostic-pac", "online-empirical-winner", "online-sample-budget", "online-finite-pac",
     "online-square-sample", "online-hinge-sample", "online-logistic-sample", "online-hidden-score",
     "online-validation-index", "online-validation-sections", "online-independent-validation", "online-independent-winner",
+    "online-training-event", "online-split-events", "online-equal-split", "online-split-winner",
     "online-kt-coordinate", "online-linearization", "online-lipschitz",
     "online-magnitude-direction", "online-kt-counterexample", "online-kt-rate", "online-minorant", "online-mixed", "online-quantile", "online-betting-reduction", "online-kt-advice", "online-paced-betting", "online-paced-oco", "online-ray-reduction", "online-sleeping-reduction", "online-skipping-kt", "online-sleeping-kt", "online-countable-kt", "online-normal-cone", "online-ogd", "online-optimal-step",
     "online-optimality", "online-osd", "online-osd-policy", "online-support-growth", "online-strong-monotonicity", "online-strong-attainment",
@@ -3284,6 +3285,31 @@ class BookRegistryTests(unittest.TestCase):
             )),
             ("online-independent-winner", (
                 "on_validation_success", "independent_winner",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineRisk." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_equal_training_validation_halves_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-training-event", (
+                "training_outputs_measurable", "training_average_measurable", "training_average_event",
+            )),
+            ("online-split-events", (
+                "two_success_events", "compare_with_mean",
+            )),
+            ("online-equal-split", (
+                "half_sample_radii", "equal_split_bound", "split_all_winners",
+            )),
+            ("online-split-winner", (
+                "split_model_measurable", "train_then_validate",
             )),
         ):
             chapter = "teaching:" + slug

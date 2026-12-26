@@ -11420,6 +11420,90 @@
         "This step compares the output with the trained list. A comparison with the full parameter space requires a training bound."
       ],
       "status": "compiled"
+    },
+    {
+      "slug": "online-training-event",
+      "title": "What guarantee reaches the validation stage?",
+      "short_title": "A measurable training event",
+      "summary": "Control the average population risk of the online predictions at a fixed minimizer of the penalized comparison objective. Show explicitly that this training event is measurable so it can be used in the joint experiment.",
+      "audience": "Readers studying the use of the training conversion inside the equal-split argument.",
+      "completion_definition": "Write the good training event at one deterministic minimizer and justify its measurability.",
+      "learning_goals": [
+        "Use only observations strictly before each prediction.",
+        "Place the comparator penalty inside the minimum.",
+        "Recognize the event to be lifted to the product space."
+      ],
+      "module_globs": [
+        "BanditRLProof/OnlineTrainingEvent.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "A bound on mean risk still leaves the task of choosing one predictor."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "online-split-events",
+      "title": "Are the two successes independent?",
+      "short_title": "Intersecting the training and validation events",
+      "summary": "Training and validation observations come from independent blocks. The validation event still refers to the trained list. A union bound for the two failures gives a common success event, and averaging converts comparisons with individual candidates into one mean-risk comparison.",
+      "audience": "Readers studying why a validation event tied to training can be combined with a training guarantee.",
+      "completion_definition": "Justify the confidence loss of twice delta, then deduce the mean comparison on the intersection.",
+      "learning_goals": [
+        "Lift a training event by projecting the joint observation.",
+        "Combine the two probabilities without an independence premise on the events.",
+        "Average inequalities with the same winning risk on the left."
+      ],
+      "module_globs": [
+        "BanditRLProof/OnlineSplitEvents.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The bound becomes vacuous if the failure budget per stage is at least one half."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "online-equal-split",
+      "title": "Where does the constant eight come from?",
+      "short_title": "The two radii in the equal split",
+      "summary": "The bound on training risk and the comparison from validation each contribute a radius. Use the larger logarithm for both, rewrite the training length in terms of the total sample size and keep the regret penalty inside the benchmark.",
+      "audience": "Readers studying the calculation immediately following Theorem 3.17.",
+      "completion_definition": "Recover the coefficient eight, the regret normalization and the confidence from the two previous estimates.",
+      "learning_goals": [
+        "Recognize which logarithm counts the candidates.",
+        "Convert the two half-sample radii into a total-sample expression.",
+        "Prove the bound at every empirical minimizer."
+      ],
+      "module_globs": [
+        "BanditRLProof/OnlineEqualSplit.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The result uses equal positive integer halves. Unequal sample sizes would change the two radii."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "online-split-winner",
+      "title": "Does the guarantee hold for the actual output?",
+      "short_title": "One measurable predictor from the two blocks",
+      "summary": "Choose a validation winner by the deterministic index rule and return its trained model. Its population-risk comparison is a measurable event containing the simultaneous success event. This yields the displayed bound for a single computed output.",
+      "audience": "Readers studying how the guarantee for all empirical minimizers leads to an implementable choice.",
+      "completion_definition": "State the comparison for the selected predictor with its probability, penalty and total sample size.",
+      "learning_goals": [
+        "Describe the predictor returned by the two-block algorithm.",
+        "Explain measurability when both the index and the list depend on data.",
+        "Recover the probability of the actual output event."
+      ],
+      "module_globs": [
+        "BanditRLProof/OnlineSplitWinner.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "Training must finish before the validation block affects any choice. No sample complexity guarantee for a particular regret growth rate is inferred here."
+      ],
+      "status": "compiled"
     }
   ]
 }

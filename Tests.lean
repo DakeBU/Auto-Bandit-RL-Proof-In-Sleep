@@ -674,3 +674,7 @@ import Tests.OnlineValidationIndex
 import Tests.OnlineValidationSections
 import Tests.OnlineIndependentValidation
 import Tests.OnlineIndependentWinner
+import Tests.OnlineTrainingEvent
+import Tests.OnlineSplitEvents
+import Tests.OnlineEqualSplit
+import Tests.OnlineSplitWinner

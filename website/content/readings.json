@@ -102524,6 +102524,754 @@
           "url": "https://arxiv.org/pdf/1912.13213v10#page=44"
         }
       ]
+    },
+    {
+      "slug": "online-training-event",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 3.2, online training before validation",
+        "pages": "printed p. 32 / PDF p. 44",
+        "pdf_page": 44,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=44"
+      },
+      "notation": [
+        {
+          "term": "n",
+          "meaning": "Size of the training block."
+        },
+        {
+          "term": "Xᵢ",
+          "meaning": "Predictor made before observation i."
+        },
+        {
+          "term": "F",
+          "meaning": "Population risk."
+        },
+        {
+          "term": "R",
+          "meaning": "Upper bound on cumulative regret."
+        }
+      ],
+      "algorithm": {
+        "title": "Form the good training event",
+        "kind": "A measurable training event",
+        "steps": [
+          {
+            "title": "Generate predictions",
+            "detail": "Use a measurable function of the previous observations.",
+            "math": "X_i=a_i(Z_{<i})",
+            "fallback": "At the first position the history is empty."
+          },
+          {
+            "title": "Choose the benchmark",
+            "detail": "Minimize the sum of risk and the comparator penalty.",
+            "math": "J(u)=F(u)+R(u,n)/n",
+            "fallback": "The minimizer v can be fixed before drawing samples."
+          },
+          {
+            "title": "Compare mean risk",
+            "detail": "Use the training theorem with its own confidence parameter.",
+            "math": "\\bar F\\le J(v)+a",
+            "fallback": "The symbol a denotes the training radius."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineRisk.training_outputs_measurable",
+        "BanditRL.OnlineRisk.training_average_measurable",
+        "BanditRL.OnlineRisk.training_average_event"
+      ],
+      "source_theorems": [
+        {
+          "label": "Measurable online outputs",
+          "pages": "printed 28 / PDF 40",
+          "pdf_page": 40,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=40",
+          "math": "X_i=a_i\\circ Z_{<i}",
+          "fallback": "Each trained candidate is measurable.",
+          "plain": "Each trained candidate is measurable.",
+          "relationship": "Compose a measurable prefix rule with the measurable history map.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let the sample size be 2n with n positive. Training uses n i.i.d. observations and measurable strict-prefix predictors. A fresh block of n i.i.d. observations with the same law is independent of training. The loss is jointly measurable in the unit interval. Assume a pathwise regret bound for each comparator and an attained minimum of risk plus the comparator penalty.",
+            "assumptions": "Measurable observations and deterministic measurable prefix rules.",
+            "parameters": "An index strictly below the training length.",
+            "guarantee": "Each trained candidate is measurable.",
+            "evaluation": "Check a constant first prediction, a second prediction copying the first bit, pathwise regret against two comparators and measurability of the empty average."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The current observation is excluded."
+          }
+        },
+        {
+          "label": "Measurable average risk",
+          "pages": "printed 28 / PDF 40",
+          "pdf_page": 40,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=40",
+          "math": "\\bar F=\\tfrac1n\\sum_{i<n}F(X_i)",
+          "fallback": "The mean of the population risks is measurable in training.",
+          "plain": "The mean of the population risks is measurable in training.",
+          "relationship": "Integrate the jointly measurable loss and sum the compositions.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let the sample size be 2n with n positive. Training uses n i.i.d. observations and measurable strict-prefix predictors. A fresh block of n i.i.d. observations with the same law is independent of training. The loss is jointly measurable in the unit interval. Assume a pathwise regret bound for each comparator and an attained minimum of risk plus the comparator penalty.",
+            "assumptions": "A probability law and jointly measurable loss with measurable predictors.",
+            "parameters": "Any finite length, including zero.",
+            "guarantee": "The mean of the population risks is measurable in training.",
+            "evaluation": "Check a constant first prediction, a second prediction copying the first bit, pathwise regret against two comparators and measurability of the empty average."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The isolated empty average uses the total arithmetic convention."
+          }
+        },
+        {
+          "label": "The training event",
+          "pages": "printed 32 / PDF 44",
+          "pdf_page": 44,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=44",
+          "math": "\\Pr(\\bar F\\le J(v)+a)\\ge 1-\\delta",
+          "fallback": "Some fixed minimizer of penalized risk gives a measurable event controlling the mean risk.",
+          "plain": "Some fixed minimizer of penalized risk gives a measurable event controlling the mean risk.",
+          "relationship": "Use Theorem 3.10 and the measurability of the average.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let the sample size be 2n with n positive. Training uses n i.i.d. observations and measurable strict-prefix predictors. A fresh block of n i.i.d. observations with the same law is independent of training. The loss is jointly measurable in the unit interval. Assume a pathwise regret bound for each comparator and an attained minimum of risk plus the comparator penalty.",
+            "assumptions": "Independent observations, a common law, measurable bounded losses and a pathwise regret bound.",
+            "parameters": "Positive training size, an attained penalized minimum and confidence parameter between zero and one.",
+            "guarantee": "Some fixed minimizer of penalized risk gives a measurable event controlling the mean risk.",
+            "evaluation": "Check a constant first prediction, a second prediction copying the first bit, pathwise regret against two comparators and measurability of the empty average."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This is the first of two confidence expenditures."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "The penalty changes the best comparator",
+        "intro": "Two models have different population risks and different regret penalties per training step.",
+        "steps": [
+          {
+            "title": "Score the first model",
+            "detail": "The first model incurs a large penalty.",
+            "math": "J(1)=0.10+0.30=0.40",
+            "fallback": "Its risk is smaller."
+          },
+          {
+            "title": "Score the second",
+            "detail": "The second has a smaller penalty.",
+            "math": "J(2)=0.20+0.05=0.25",
+            "fallback": "Its risk is larger."
+          },
+          {
+            "title": "Minimize the correct quantity",
+            "detail": "Choose the smaller combined value.",
+            "math": "J(2)<J(1)",
+            "fallback": "Use the second comparator in the training event."
+          }
+        ],
+        "takeaway": "The minimum in the final estimate includes the regret term. No separate assumption about a risk minimizer is needed.",
+        "boundary": "The theorem assumes the penalized minimum is attained. Substituting an unattained infimum would require an additional argument."
+      },
+      "proof_bridge": {
+        "title": "Put the training comparison in the probability space",
+        "summary": "The training theorem gives a probability inequality. The next step also needs a measurable event.",
+        "steps": [
+          {
+            "title": "Read the history",
+            "detail": "Each coordinate of a finite history is a measurable observation.",
+            "math": "\\omega\\mapsto Z_{<i}(\\omega)",
+            "fallback": "Composing with the prefix rule gives a measurable predictor."
+          },
+          {
+            "title": "Integrate and average",
+            "detail": "Joint measurability makes risk measurable in the model.",
+            "math": "\\bar F=\\frac1n\\sum_{i<n}F(X_i)",
+            "fallback": "Each term is measurable in the training outcome."
+          },
+          {
+            "title": "Use the fixed threshold",
+            "detail": "Theorem 3.10 supplies the probability at its chosen minimizer.",
+            "math": "a=2\\sqrt{2\\ln(2/\\delta)/n}",
+            "fallback": "The average is compared with a deterministic threshold."
+          }
+        ],
+        "boundary": "Training uses measurable strict-prefix rules. Sectionwise measurability of loss alone is too weak for this joint measurability argument."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Online training risk",
+          "pages": "printed p. 28 / PDF p. 40",
+          "pdf_page": 40,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=40"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Finite validation",
+          "pages": "printed p. 31 / PDF p. 43",
+          "pdf_page": 43,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=43"
+        }
+      ]
+    },
+    {
+      "slug": "online-split-events",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 3.2, combining the two success events",
+        "pages": "printed p. 32 / PDF p. 44",
+        "pdf_page": 44,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=44"
+      },
+      "notation": [
+        {
+          "term": "A",
+          "meaning": "Training success in the training space."
+        },
+        {
+          "term": "A′",
+          "meaning": "Training success lifted to the product."
+        },
+        {
+          "term": "B",
+          "meaning": "Joint validation success."
+        },
+        {
+          "term": "y",
+          "meaning": "Risk of one winning predictor."
+        }
+      ],
+      "algorithm": {
+        "title": "Work on one event",
+        "kind": "Intersecting the training and validation events",
+        "steps": [
+          {
+            "title": "Lift training",
+            "detail": "Read the training outcome from the first projection.",
+            "math": "A'=\\{(\\omega,z):\\omega\\in A\\}",
+            "fallback": "The lift has the original training probability."
+          },
+          {
+            "title": "Intersect",
+            "detail": "Keep the training and validation guarantees together.",
+            "math": "E=A'\\cap B",
+            "fallback": "Both statements hold for every pair in this event."
+          },
+          {
+            "title": "Compare to the average",
+            "detail": "Use every candidate comparison for the same winner.",
+            "math": "y\\le\\bar F+b",
+            "fallback": "Here b is the common validation radius."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineRisk.two_success_events",
+        "BanditRL.OnlineRisk.compare_with_mean"
+      ],
+      "source_theorems": [
+        {
+          "label": "Two successes",
+          "pages": "printed 32 / PDF 44",
+          "pdf_page": 44,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=44",
+          "math": "\\Pr(A'\\cap B)\\ge1-2\\delta",
+          "fallback": "The intersection of the lifted training success with the validation event is measurable and has the stated lower bound.",
+          "plain": "The intersection of the lifted training success with the validation event is measurable and has the stated lower bound.",
+          "relationship": "Use preservation of the first marginal and the sum formula for the union and intersection.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let the sample size be 2n with n positive. Training uses n i.i.d. observations and measurable strict-prefix predictors. A fresh block of n i.i.d. observations with the same law is independent of training. The loss is jointly measurable in the unit interval. Assume a pathwise regret bound for each comparator and an attained minimum of risk plus the comparator penalty.",
+            "assumptions": "Two probability measures and measurable events with the given lower bounds.",
+            "parameters": "Any real failure budget.",
+            "guarantee": "The intersection of the lifted training success with the validation event is measurable and has the stated lower bound.",
+            "evaluation": "Check an event repeated in both factors of the intersection, disjoint successes at half confidence and deterministic comparisons with one or two risks."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The events may depend on each other."
+          }
+        },
+        {
+          "label": "A shared upper bound from the mean",
+          "pages": "printed 32 / PDF 44",
+          "pdf_page": 44,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=44",
+          "math": "y\\le\\tfrac1n\\sum_{i<n}a_i+e",
+          "fallback": "Comparisons to every entry with common slack imply the comparison to the mean.",
+          "plain": "Comparisons to every entry with common slack imply the comparison to the mean.",
+          "relationship": "Sum the inequalities after subtracting the slack and divide by the positive length.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let the sample size be 2n with n positive. Training uses n i.i.d. observations and measurable strict-prefix predictors. A fresh block of n i.i.d. observations with the same law is independent of training. The loss is jointly measurable in the unit interval. Assume a pathwise regret bound for each comparator and an attained minimum of risk plus the comparator penalty.",
+            "assumptions": "A positive finite length and a simultaneous comparison with each entry.",
+            "parameters": "Real entries and any common slack.",
+            "guarantee": "Comparisons to every entry with common slack imply the comparison to the mean.",
+            "evaluation": "Check an event repeated in both factors of the intersection, disjoint successes at half confidence and deterministic comparisons with one or two risks."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No minimizer of the list needs to be selected for this step."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Equal events can be dependent",
+        "intro": "Let a training event have probability three quarters. Suppose the second event happens exactly when training succeeds.",
+        "steps": [
+          {
+            "title": "Lift",
+            "detail": "The extra independent sample changes no training probability.",
+            "math": "\\Pr(A')=3/4",
+            "fallback": "The extra data can be ignored by this event."
+          },
+          {
+            "title": "Repeat",
+            "detail": "Take the second event equal to the first.",
+            "math": "\\Pr(A'\\cap B)=3/4",
+            "fallback": "Multiplying the two probabilities would give nine sixteenths."
+          },
+          {
+            "title": "Use the universal bound",
+            "detail": "Charge at most a quarter to each failure.",
+            "math": "1-2(1/4)=1/2",
+            "fallback": "The valid lower bound is conservative here."
+          }
+        ],
+        "takeaway": "Data independence gives the fresh validation law. The event intersection uses only probability inequalities.",
+        "boundary": "With two disjoint events of probability one half, the intersection can be empty. At this confidence the lower bound of zero cannot be improved without additional information."
+      },
+      "proof_bridge": {
+        "title": "Two short inequalities",
+        "summary": "The probability calculation and the averaging calculation are separate.",
+        "steps": [
+          {
+            "title": "Preserve the marginal",
+            "detail": "The first projection preserves the training measure.",
+            "math": "\\Pr(A')=P(A)",
+            "fallback": "Both events can now be measured under the product law."
+          },
+          {
+            "title": "Bound the intersection",
+            "detail": "Subtract the probability of the union from the sum of the two probabilities.",
+            "math": "\\Pr(E)\\ge 1-2\\delta",
+            "fallback": "The union probability is at most one."
+          },
+          {
+            "title": "Sum the candidate bounds",
+            "detail": "Subtract the common tolerance from the winning risk and sum over positions.",
+            "math": "n(y-b)\\le\\sum_{i<n} F(X_i)",
+            "fallback": "Divide by the positive number of positions."
+          }
+        ],
+        "boundary": "The averaging step applies to risks as real numbers. It does not assume that predictors can be averaged."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Online training risk",
+          "pages": "printed p. 28 / PDF p. 40",
+          "pdf_page": 40,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=40"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Finite validation",
+          "pages": "printed p. 31 / PDF p. 43",
+          "pdf_page": 43,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=43"
+        }
+      ]
+    },
+    {
+      "slug": "online-equal-split",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 3.2, equal training and validation halves",
+        "pages": "printed p. 32 / PDF p. 44",
+        "pdf_page": 44,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=44"
+      },
+      "notation": [
+        {
+          "term": "T",
+          "meaning": "Total sample size, twice n."
+        },
+        {
+          "term": "a",
+          "meaning": "Training radius."
+        },
+        {
+          "term": "b",
+          "meaning": "Validation radius for n positions."
+        },
+        {
+          "term": "v",
+          "meaning": "Fixed minimizer of the penalized comparison."
+        }
+      ],
+      "algorithm": {
+        "title": "Put the two bounds on the same scale",
+        "kind": "The two radii in the equal split",
+        "steps": [
+          {
+            "title": "Average risk from training",
+            "detail": "The training logarithm counts the confidence term.",
+            "math": "a=2\\sqrt{2\\ln(2/\\delta)/n}",
+            "fallback": "The average risk is at most J(v) plus a."
+          },
+          {
+            "title": "Select by validation",
+            "detail": "The finite-list logarithm counts all n prediction positions.",
+            "math": "b=2\\sqrt{2\\ln(2n/\\delta)/n}",
+            "fallback": "Every empirical winner has risk at most the average plus b."
+          },
+          {
+            "title": "Add the radii",
+            "detail": "The second logarithm is at least the first.",
+            "math": "a+b\\le 2b",
+            "fallback": "The two radii coincide when n is one."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineRisk.half_sample_radii",
+        "BanditRL.OnlineRisk.equal_split_bound",
+        "BanditRL.OnlineRisk.split_all_winners"
+      ],
+      "source_theorems": [
+        {
+          "label": "Radius comparison",
+          "pages": "printed 32 / PDF 44",
+          "pdf_page": 44,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=44",
+          "math": "a+b\\le8\\sqrt{\\ln(2n/\\delta)/(2n)}",
+          "fallback": "The two radii sum to at most the stated total-length radius.",
+          "plain": "The two radii sum to at most the stated total-length radius.",
+          "relationship": "Use monotonicity of log and square root, then pull a factor of four through the square root.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let the sample size be 2n with n positive. Training uses n i.i.d. observations and measurable strict-prefix predictors. A fresh block of n i.i.d. observations with the same law is independent of training. The loss is jointly measurable in the unit interval. Assume a pathwise regret bound for each comparator and an attained minimum of risk plus the comparator penalty.",
+            "assumptions": "A positive half-length.",
+            "parameters": "Any positive delta.",
+            "guarantee": "The two radii sum to at most the stated total-length radius.",
+            "evaluation": "Check equality of the radii at a single training position and specialize the constants to two training observations, two validation observations and delta one quarter."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The numerical comparison only needs positive delta."
+          }
+        },
+        {
+          "label": "Combine the numerical bounds",
+          "pages": "printed 32 / PDF 44",
+          "pdf_page": 44,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=44",
+          "math": "y\\le F+2R/T+8\\sqrt{\\ln(T/\\delta)/T}",
+          "fallback": "The training inequality and simultaneous candidate comparisons yield the scaled bound.",
+          "plain": "The training inequality and simultaneous candidate comparisons yield the scaled bound.",
+          "relationship": "Compare the winner with the mean and add the radii.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let the sample size be 2n with n positive. Training uses n i.i.d. observations and measurable strict-prefix predictors. A fresh block of n i.i.d. observations with the same law is independent of training. The loss is jointly measurable in the unit interval. Assume a pathwise regret bound for each comparator and an attained minimum of risk plus the comparator penalty.",
+            "assumptions": "A positive half-length and the two numerical comparisons.",
+            "parameters": "Any real risk and regret parameters, with positive delta.",
+            "guarantee": "The training inequality and simultaneous candidate comparisons yield the scaled bound.",
+            "evaluation": "Check equality of the radii at a single training position and specialize the constants to two training observations, two validation observations and delta one quarter."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Here T is twice the number of training positions."
+          }
+        },
+        {
+          "label": "The equal split for all winners",
+          "pages": "printed 32 / PDF 44",
+          "pdf_page": 44,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=44",
+          "math": "\\Pr(E)\\ge 1-2\\delta",
+          "fallback": "A common measurable event gives the penalized risk comparison with the coefficient eight for every validation minimizer.",
+          "plain": "A common measurable event gives the penalized risk comparison with the coefficient eight for every validation minimizer.",
+          "relationship": "Intersect the training and validation events and use the numerical bound for each winning risk.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let the sample size be 2n with n positive. Training uses n i.i.d. observations and measurable strict-prefix predictors. A fresh block of n i.i.d. observations with the same law is independent of training. The loss is jointly measurable in the unit interval. Assume a pathwise regret bound for each comparator and an attained minimum of risk plus the comparator penalty.",
+            "assumptions": "Measurable prefix training, an attained penalized minimum and independent validation under the shared assumptions.",
+            "parameters": "Positive integer n and confidence parameter between zero and one.",
+            "guarantee": "A common measurable event gives the penalized risk comparison with the coefficient eight for every validation minimizer.",
+            "evaluation": "Check equality of the radii at a single training position and specialize the constants to two training observations, two validation observations and delta one quarter."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Validation has n observations and n candidates."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Four observations and two prediction positions",
+        "intro": "Split four observations in half. Use a failure budget of one quarter for each stage.",
+        "steps": [
+          {
+            "title": "Compute the logarithms",
+            "detail": "Training has no list factor. Validation has two positions.",
+            "math": "\\ln(2/\\delta)=\\ln 8,\\quad\\ln(T/\\delta)=\\ln 16",
+            "fallback": "The second term dominates."
+          },
+          {
+            "title": "Check the scale",
+            "detail": "Each half has length two.",
+            "math": "2b=4\\sqrt{\\ln 16}",
+            "fallback": "This equals eight times the square root of log sixteen divided by four inside the root."
+          },
+          {
+            "title": "Recover the penalty",
+            "detail": "The online regret bound pays for two predictions.",
+            "math": "2R(v,2)/4=R(v,2)/2",
+            "fallback": "The resulting confidence lower bound is one half."
+          }
+        ],
+        "takeaway": "Both halves contribute to the coefficient. The logarithm counts all training positions even when some predictors coincide.",
+        "boundary": "These constants can produce a radius larger than one for small samples. The theorem then gives a correct but loose bound on a unit-interval risk."
+      },
+      "proof_bridge": {
+        "title": "Apply the pointwise comparison to every winner",
+        "summary": "On the intersection event, fix any empirical minimizer and denote its risk by y.",
+        "steps": [
+          {
+            "title": "Use the training event",
+            "detail": "Compare the mean population risk with the penalized minimum.",
+            "math": "\\bar F\\le J(v)+a",
+            "fallback": "The same minimizer works for all successful inputs."
+          },
+          {
+            "title": "Use the validation event",
+            "detail": "Pass from each risk comparison to the average.",
+            "math": "y\\le\\bar F+b\\le J(v)+a+b",
+            "fallback": "All tied winners are covered."
+          },
+          {
+            "title": "Substitute the total length",
+            "detail": "Write the doubled validation radius using the total sample count.",
+            "math": "2b=8\\sqrt{\\ln(T/\\delta)/T}",
+            "fallback": "The regret penalty is twice the half-length regret divided by T."
+          }
+        ],
+        "boundary": "The result is an unnumbered consequence following Theorem 3.17. It uses the training theorem in addition to finite-list validation."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Online training risk",
+          "pages": "printed p. 28 / PDF p. 40",
+          "pdf_page": 40,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=40"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Finite validation",
+          "pages": "printed p. 31 / PDF p. 43",
+          "pdf_page": 43,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=43"
+        }
+      ]
+    },
+    {
+      "slug": "online-split-winner",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 3.2, the trained and validated model",
+        "pages": "printed p. 32 / PDF p. 44",
+        "pdf_page": 44,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=44"
+      },
+      "notation": [
+        {
+          "term": "v",
+          "meaning": "Deterministic minimizer of penalized risk."
+        },
+        {
+          "term": "k",
+          "meaning": "Empirical winner on the fresh observations."
+        },
+        {
+          "term": "T",
+          "meaning": "Total length, twice n."
+        },
+        {
+          "term": "c",
+          "meaning": "Combined radius with coefficient eight."
+        }
+      ],
+      "algorithm": {
+        "title": "Return one of the trained predictors",
+        "kind": "One measurable predictor from the two blocks",
+        "steps": [
+          {
+            "title": "Train",
+            "detail": "At each position use the preceding observations.",
+            "math": "X_i=a_i(Z_{<i}),\\qquad i<n",
+            "fallback": "Keep the n predictions in their original positions."
+          },
+          {
+            "title": "Validate",
+            "detail": "Use the second block to choose a position of minimum average loss.",
+            "math": "k\\in\\arg\\min_{i<n}\\widehat F_z(X_i)",
+            "fallback": "A fixed enumeration settles ties."
+          },
+          {
+            "title": "Return",
+            "detail": "Read off the predictor at the chosen position.",
+            "math": "\\hat x=X_k",
+            "fallback": "No averaging operation on predictors is required."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineRisk.split_model_measurable",
+        "BanditRL.OnlineRisk.train_then_validate"
+      ],
+      "source_theorems": [
+        {
+          "label": "Measurable output of the split procedure",
+          "pages": "printed 32 / PDF 44",
+          "pdf_page": 44,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=44",
+          "math": "(\\omega,z)\\mapsto X_{k(\\omega,z)}(\\omega)",
+          "fallback": "The computed predictor is jointly measurable in training and validation.",
+          "plain": "The computed predictor is jointly measurable in training and validation.",
+          "relationship": "Compose the strict-prefix measurability proof with selection from a random list.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let the sample size be 2n with n positive. Training uses n i.i.d. observations and measurable strict-prefix predictors. A fresh block of n i.i.d. observations with the same law is independent of training. The loss is jointly measurable in the unit interval. Assume a pathwise regret bound for each comparator and an attained minimum of risk plus the comparator penalty.",
+            "assumptions": "Measurable training observations, strict-prefix rules and joint loss measurability.",
+            "parameters": "Any positive half-length.",
+            "guarantee": "The computed predictor is jointly measurable in training and validation.",
+            "evaluation": "Use two online predictions on a bit sequence, check a duplicate candidate tie, and verify the output risk event with a comparator-dependent penalty."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Only the measurable structure is needed at this step."
+          }
+        },
+        {
+          "label": "Risk of the selected predictor",
+          "pages": "printed 32 / PDF 44",
+          "pdf_page": 44,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=44",
+          "math": "\\Pr(F(\\hat x)\\le J(v)+c)\\ge1-2\\delta",
+          "fallback": "For total length T the comparator penalty is twice its half-length regret divided by T. The radius is eight times the square root of log of T over delta divided by T.",
+          "plain": "For total length T the comparator penalty is twice its half-length regret divided by T. The radius is eight times the square root of log of T over delta divided by T.",
+          "relationship": "Measure the selected-output event and use empirical optimality to include the simultaneous event.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let the sample size be 2n with n positive. Training uses n i.i.d. observations and measurable strict-prefix predictors. A fresh block of n i.i.d. observations with the same law is independent of training. The loss is jointly measurable in the unit interval. Assume a pathwise regret bound for each comparator and an attained minimum of risk plus the comparator penalty.",
+            "assumptions": "The training and validation assumptions with a deterministic minimizer of the combined objective.",
+            "parameters": "Positive even total size and confidence parameter in the open unit interval.",
+            "guarantee": "For total length T the comparator penalty is twice its half-length regret divided by T. The radius is eight times the square root of log of T over delta divided by T.",
+            "evaluation": "Use two online predictions on a bit sequence, check a duplicate candidate tie, and verify the output risk event with a comparator-dependent penalty."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The comparison point minimizes the entire penalized objective."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Predict the first bit on the second round",
+        "intro": "The first prediction is true. The second copies the first training bit. Evaluate errors by zero-one loss.",
+        "steps": [
+          {
+            "title": "Check the regret",
+            "detail": "Compare the two online predictions with each fixed bit on every training sequence.",
+            "math": "R(1,2)=1,\\quad R(0,2)=2",
+            "fallback": "Only the second prediction can cost extra against true. Against false both predictions can cost extra."
+          },
+          {
+            "title": "Choose the law",
+            "detail": "All labels are true, so the penalized minimum is attained at true.",
+            "math": "J(1)=1/2,\\qquad J(0)=2",
+            "fallback": "The calculation uses half-length two."
+          },
+          {
+            "title": "Inspect the output",
+            "detail": "The observed first bit is true almost surely. Both candidates then predict true.",
+            "math": "X_0=X_1=1,\\quad F(\\hat x)=0",
+            "fallback": "The returned model is the same for either tied choice."
+          }
+        ],
+        "takeaway": "The algorithm needs only the prefix predictions and the validation observations. The unknown comparator and population risk appear solely in the guarantee.",
+        "boundary": "If the validation data influence training, the independence assumption behind the finite-list comparison can fail."
+      },
+      "proof_bridge": {
+        "title": "Transfer the simultaneous guarantee",
+        "summary": "Let E be the event covering every empirical minimizer and S the actual predictor's risk event.",
+        "steps": [
+          {
+            "title": "Measure the output",
+            "detail": "Use the measurable strict-prefix predictors with the measurable selection rule.",
+            "math": "(\\omega,z)\\mapsto\\hat x",
+            "fallback": "Population risk composed with the output is measurable."
+          },
+          {
+            "title": "Use empirical optimality",
+            "detail": "The chosen index qualifies as one of the winning positions on every input.",
+            "math": "E\\subseteq S=\\{F(\\hat x)\\le J(v)+c\\}",
+            "fallback": "The same deterministic comparison point is used throughout."
+          },
+          {
+            "title": "Take probabilities",
+            "detail": "Probability is monotone under event inclusion.",
+            "math": "\\Pr(S)\\ge\\Pr(E)\\ge1-2\\delta",
+            "fallback": "The selected predictor incurs no extra failure term."
+          }
+        ],
+        "boundary": "The product experiment consists of two independent blocks. A separate equivalence with a single concatenated observation vector is outside this statement."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Online training risk",
+          "pages": "printed p. 28 / PDF p. 40",
+          "pdf_page": 40,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=40"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Finite validation",
+          "pages": "printed p. 31 / PDF p. 43",
+          "pdf_page": 43,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=43"
+        }
+      ]
     }
   ]
 }
