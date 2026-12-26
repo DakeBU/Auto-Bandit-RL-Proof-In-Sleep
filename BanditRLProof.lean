@@ -1212,3 +1212,6 @@ import BanditRLProof.RL.FreshProjection
 import BanditRLProof.RL.SharedObservations
 import BanditRLProof.RL.EpisodeCost
 import BanditRLProof.RL.EpisodeGuarantee
+import BanditRLProof.OnlineSampleHistory
+import BanditRLProof.OnlineIndependentQuery
+import BanditRLProof.OnlineToBatch

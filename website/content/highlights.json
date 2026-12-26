@@ -36767,6 +36767,131 @@
         "BanditRLProof.RL.BellmanRank.readBatch",
         "BanditRLProof.RL.BellmanRank.recommendedValue"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineToBatch.independent_seed_pair",
+      "title": "Group the seed with the past",
+      "chapter": "online-past-samples",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Putting the seed together with the past preserves independence from the next value.",
+      "math": "\\begin{gathered}U\\perp(Y,Z),\\ Y\\perp Z\\\\\\Longrightarrow (U,Y)\\perp Z\\end{gathered}",
+      "intuition": "Factor the joint law, then reassociate the product measures.",
+      "why": "A randomized learner can remember its past. Current observations must still be fresh. A single independent seed can contain every internal random bit the learner needs.",
+      "position": "Group the seed with the past",
+      "proof_idea": "Factor the joint law, then reassociate the product measures.",
+      "lean_notes": "Joint independence from the pair matters.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineToBatch.past_prediction_independent",
+      "title": "A prediction is independent of the current sample",
+      "chapter": "online-past-samples",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Every played prediction is measurable and independent of its current observation.",
+      "math": "\\begin{gathered}X_t=A_t(U,Z_{<t})\\\\X_t\\perp Z_t\\end{gathered}",
+      "intuition": "Separate the sample indices and apply the measurable prediction rule to the past together with the independent seed.",
+      "why": "A randomized learner can remember its past. Current observations must still be fresh. A single independent seed can contain every internal random bit the learner needs.",
+      "position": "A prediction is independent of the current sample",
+      "proof_idea": "Separate the sample indices and apply the measurable prediction rule to the past together with the independent seed.",
+      "lean_notes": "This is the independence argument used for equation (3.1).",
+      "dependencies": [
+        "BanditRL.OnlineToBatch.independent_seed_pair"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineToBatch.independent_query",
+      "title": "A loss evaluated at an independent query",
+      "chapter": "online-independent-query",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The risk at the query is integrable and has the same expectation as the realized loss.",
+      "math": "\\begin{gathered}X\\perp Z,\\quad Z\\sim\\rho\\\\\\mathbb E F(X)=\\mathbb E f(X,Z)\\end{gathered}",
+      "intuition": "Transport the integrable loss to the product measure and integrate out the sample.",
+      "why": "Fix the prediction before drawing the next example. Taking the average loss over that example gives the risk at the prediction. Averaging over the prediction itself then gives the expected risk.",
+      "position": "A loss evaluated at an independent query",
+      "proof_idea": "Transport the integrable loss to the product measure and integrate out the sample.",
+      "lean_notes": "Fixed inputs outside the distribution of the query need no separate moment assumption.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineToBatch.equation_3_1",
+      "title": "Equation (3.1) for weighted losses",
+      "chapter": "online-independent-query",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "Both weighted sums are integrable and their expectations agree.",
+      "math": "\\begin{gathered}\\mathbb E\\sum_{t<T}a_t F(X_t)\\\\{}=\\mathbb E\\sum_{t<T}a_t f(X_t,Z_t)\\end{gathered}",
+      "intuition": "Apply the one-round product identity, pull each scalar outside its integral and sum over time.",
+      "why": "Fix the prediction before drawing the next example. Taking the average loss over that example gives the risk at the prediction. Averaging over the prediction itself then gives the expected risk.",
+      "position": "Equation (3.1) for weighted losses",
+      "proof_idea": "Apply the one-round product identity, pull each scalar outside its integral and sum over time.",
+      "lean_notes": "The identity includes zero horizon and signed weights.",
+      "dependencies": [
+        "BanditRL.OnlineToBatch.independent_query"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineToBatch.population_convex",
+      "title": "The population loss is convex on the feasible set",
+      "chapter": "online-weighted-conversion",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The expected loss is convex on the domain.",
+      "math": "\\begin{gathered}q=ax+by,\\quad a+b=1\\\\F(q)\\le aF(x)+bF(y)\\end{gathered}",
+      "intuition": "Apply the support inequality towards each endpoint, add with the same weights and integrate.",
+      "why": "Return the weighted average of the predictions. Convexity bounds its risk by the average of their risks. Fresh data replace those risks in expectation by the very losses that appear in online regret.",
+      "position": "The population loss is convex on the feasible set",
+      "proof_idea": "Apply the support inequality towards each endpoint, add with the same weights and integrate.",
+      "lean_notes": "No measurable choice of a support as a function of the sample is required.",
+      "dependencies": [
+        "BanditRL.OnlineLinearization.support_gap"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineToBatch.weighted_conversion",
+      "title": "The comparison from one-round independence",
+      "chapter": "online-weighted-conversion",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The average is feasible almost surely, regret is integrable and expected risk obeys the weighted comparison.",
+      "math": "\\begin{gathered}\\bar X\\in V\\ \\mathrm{a.s.}\\\\\\mathbb E F(\\bar X)\\le F(u)+\\frac{\\mathbb E R_T(u)}{S}\\end{gathered}",
+      "intuition": "Combine Jensen, equation (3.1) and integration of the fixed comparator loss.",
+      "why": "Return the weighted average of the predictions. Convexity bounds its risk by the average of their risks. Fresh data replace those risks in expectation by the very losses that appear in online regret.",
+      "position": "The comparison from one-round independence",
+      "proof_idea": "Combine Jensen, equation (3.1) and integration of the fixed comparator loss.",
+      "lean_notes": "Per-round independence suffices once population convexity and the moment conditions hold.",
+      "dependencies": [
+        "BanditRL.OnlineToBatch.equation_3_1",
+        "BanditRL.OnlineLearning.comparatorRegret"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineToBatch.theorem_3_1",
+      "title": "Theorem 3.1 for finite expectations",
+      "chapter": "online-weighted-conversion",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "Expected risk at the average is at most the comparator risk plus expected regret divided by the total weight.",
+      "math": "\\begin{gathered}S=\\sum_{t<T}a_t,\\quad S>0\\\\\\mathbb E F(\\bar X)\\le F(u)+\\frac{\\mathbb E R_T(u)}{S}\\end{gathered}",
+      "intuition": "Use the seed and the strict past to prove prediction independence. Derive population convexity and invoke the weighted comparison.",
+      "why": "Return the weighted average of the predictions. Convexity bounds its risk by the average of their risks. Fresh data replace those risks in expectation by the very losses that appear in online regret.",
+      "position": "Theorem 3.1 for finite expectations",
+      "proof_idea": "Use the seed and the strict past to prove prediction independence. Derive population convexity and invoke the weighted comparison.",
+      "lean_notes": "The real conversion agrees with each extended loss on the domain, where a global support ensures finiteness. The bound holds for each fixed comparator.",
+      "dependencies": [
+        "BanditRL.OnlineToBatch.past_prediction_independent",
+        "BanditRL.OnlineToBatch.population_convex",
+        "BanditRL.OnlineToBatch.weighted_conversion"
+      ]
     }
   ]
 }

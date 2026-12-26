@@ -9842,6 +9842,69 @@
         "The theorem assumes a compliant run. It does not construct an adaptive learner or prove the smaller printed estimation radius."
       ],
       "status": "compiled"
+    },
+    {
+      "slug": "online-past-samples",
+      "title": "What can a prediction know about the next sample?",
+      "short_title": "Prediction before sampling",
+      "summary": "A randomized learner can remember its past. Current observations must still be fresh. A single independent seed can contain every internal random bit the learner needs.",
+      "audience": "Readers studying how to justify independence when the learner remembers earlier data.",
+      "completion_definition": "Obtain a measurable prediction independent of its current sample for every index below the horizon.",
+      "learning_goals": [
+        "Separate the random seed from the data.",
+        "Handle the first prediction with no past samples.",
+        "Check exactly where current data would invalidate the argument."
+      ],
+      "module_globs": [
+        "BanditRLProof/OnlineSampleHistory.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "This step gives no independence between successive predictions. A guarantee on expected loss additionally requires the stated moment conditions."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "online-independent-query",
+      "title": "When does a sampled loss estimate population risk?",
+      "short_title": "An unbiased loss estimate",
+      "summary": "Fix the prediction before drawing the next example. Taking the average loss over that example gives the risk at the prediction. Averaging over the prediction itself then gives the expected risk.",
+      "audience": "Readers studying the distinction between an observed loss and the risk at a random point.",
+      "completion_definition": "Show that the weighted sums of population risks and of realized losses are integrable and have equal expectations.",
+      "learning_goals": [
+        "Write down the joint law at one round.",
+        "Explain why the risk evaluated at a random prediction is integrable.",
+        "Check the equality with unequal weights."
+      ],
+      "module_globs": [
+        "BanditRLProof/OnlineIndependentQuery.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The equality concerns expectations. On one realized sequence the two sums can differ."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "online-weighted-conversion",
+      "title": "Turn online regret into a bound on expected risk",
+      "short_title": "Weighted online-to-batch conversion",
+      "summary": "Return the weighted average of the predictions. Convexity bounds its risk by the average of their risks. Fresh data replace those risks in expectation by the very losses that appear in online regret.",
+      "audience": "Readers studying why the last iterate and the average can have different guarantees.",
+      "completion_definition": "Prove the comparison in Theorem 3.1, almost sure feasibility of the average and integrability of realized comparator regret under explicit moment conditions.",
+      "learning_goals": [
+        "Recover population convexity from support inequalities.",
+        "Keep the total weight in the denominator.",
+        "Separate the finite expectation assumptions from the regret guarantee."
+      ],
+      "module_globs": [
+        "BanditRLProof/OnlineToBatch.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The result gives an expectation bound. A rate requires a separate control of expected regret. The comparator is fixed before sampling."
+      ],
+      "status": "compiled"
     }
   ]
 }

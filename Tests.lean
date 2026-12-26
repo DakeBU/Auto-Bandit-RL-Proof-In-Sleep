@@ -599,3 +599,6 @@ import Tests.FreshProjection
 import Tests.SharedObservations
 import Tests.EpisodeCost
 import Tests.EpisodeGuarantee
+import Tests.OnlineSampleHistory
+import Tests.OnlineIndependentQuery
+import Tests.OnlineToBatch

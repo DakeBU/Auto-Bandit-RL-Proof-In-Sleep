@@ -88671,6 +88671,555 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=209"
         }
       ]
+    },
+    {
+      "slug": "online-past-samples",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 3.1, information used in the proof of Theorem 3.1",
+        "pages": "printed p. 24 / PDF p. 36",
+        "pdf_page": 36,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=36"
+      },
+      "notation": [
+        {
+          "term": "U",
+          "meaning": "All internal randomness."
+        },
+        {
+          "term": "Z_t",
+          "meaning": "Observation revealed after the prediction."
+        },
+        {
+          "term": "X_t",
+          "meaning": "Prediction made before observing Z_t."
+        },
+        {
+          "term": "A_t",
+          "meaning": "Measurable rule for the t earlier observations and the seed."
+        }
+      ],
+      "algorithm": {
+        "title": "Separate the available inputs",
+        "kind": "Prediction before sampling",
+        "steps": [
+          {
+            "title": "Freeze the round",
+            "detail": "The first round has index zero. At that time only the seed is available.",
+            "math": "X_0=A_0(U,())",
+            "fallback": "The data history is empty."
+          },
+          {
+            "title": "Make the prediction",
+            "detail": "At a later round the learner sees exactly the observations of smaller index.",
+            "math": "X_t=A_t(U,Z_{<t})",
+            "fallback": "This is a function of the seed and the strict past."
+          },
+          {
+            "title": "Reveal the next value",
+            "detail": "The new sample is independent of everything given to the rule.",
+            "math": "X_t\\perp Z_t",
+            "fallback": "The learner may use this sample from the following round onward."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineToBatch.independent_seed_pair",
+        "BanditRL.OnlineToBatch.past_prediction_independent"
+      ],
+      "source_theorems": [
+        {
+          "label": "Group the seed with the past",
+          "pages": "printed 24 / PDF 36",
+          "pdf_page": 36,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=36",
+          "math": "\\begin{gathered}U\\perp(Y,Z),\\ Y\\perp Z\\\\\\Longrightarrow (U,Y)\\perp Z\\end{gathered}",
+          "fallback": "Putting the seed together with the past preserves independence from the next value.",
+          "plain": "Putting the seed together with the past preserves independence from the next value.",
+          "relationship": "Factor the joint law, then reassociate the product measures.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The samples have a joint independent law. A measurable random seed is independent of the entire sample vector. At index t a measurable rule reads the seed and the preceding t observations.",
+            "assumptions": "All three random variables are measurable. The seed is independent of the pair and the two data components are independent.",
+            "parameters": "An arbitrary probability space.",
+            "guarantee": "Putting the seed together with the past preserves independence from the next value.",
+            "evaluation": "Show that the current sample is independent of its prediction."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Joint independence from the pair matters."
+          }
+        },
+        {
+          "label": "A prediction is independent of the current sample",
+          "pages": "printed 24 / PDF 36",
+          "pdf_page": 36,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=36",
+          "math": "\\begin{gathered}X_t=A_t(U,Z_{<t})\\\\X_t\\perp Z_t\\end{gathered}",
+          "fallback": "Every played prediction is measurable and independent of its current observation.",
+          "plain": "Every played prediction is measurable and independent of its current observation.",
+          "relationship": "Separate the sample indices and apply the measurable prediction rule to the past together with the independent seed.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The samples have a joint independent law. A measurable random seed is independent of the entire sample vector. At index t a measurable rule reads the seed and the preceding t observations.",
+            "assumptions": "The seed is independent of the whole finite data vector. The observations are jointly independent. Prediction uses only the seed and past data through a measurable rule.",
+            "parameters": "Any index t below T.",
+            "guarantee": "Every played prediction is measurable and independent of its current observation.",
+            "evaluation": "Show that the current sample is independent of its prediction."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This is the independence argument used for equation (3.1)."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two rounds with a remembered observation",
+        "intro": "Start with independent, equally likely bits and a separate random bit U.",
+        "steps": [
+          {
+            "title": "Use the seed",
+            "detail": "Guess the seed on the first round.",
+            "math": "X_0=U",
+            "fallback": "Neither sample is known."
+          },
+          {
+            "title": "Copy an earlier bit",
+            "detail": "On the second round repeat the first observation. It is independent of the second one.",
+            "math": "X_1=Z_0",
+            "fallback": "This prediction still obeys the information constraint."
+          },
+          {
+            "title": "Check the match rate",
+            "detail": "Two out of the four equally likely sample pairs agree.",
+            "math": "\\Pr(X_1=Z_1)=1/2",
+            "fallback": "The prediction is independent of the bit it is guessing."
+          }
+        ],
+        "takeaway": "Complete dependence on an earlier sample is compatible with independence from the current one.",
+        "boundary": "If the second prediction used the second bit itself, its match rate would be one."
+      },
+      "proof_bridge": {
+        "title": "Reassociate three random quantities",
+        "summary": "Write Y for the past and Z for the next observation. The joint law of the three inputs factors in two steps.",
+        "steps": [
+          {
+            "title": "Use joint seed independence",
+            "detail": "Since the seed is independent of all samples, it is independent of the pair consisting of the past and the current value.",
+            "math": "U\\perp(Y,Z)",
+            "fallback": "This isolates the seed from the two data blocks."
+          },
+          {
+            "title": "Separate the data blocks",
+            "detail": "Their index sets are disjoint. The joint product law of the data therefore separates them.",
+            "math": "Y\\perp Z",
+            "fallback": "Pairwise independence of all the individual data coordinates alone would be insufficient."
+          },
+          {
+            "title": "Regroup and compose",
+            "detail": "Regroup the product as a pair of available inputs and a fresh sample. A measurable function of the first block preserves independence.",
+            "math": "(U,Y)\\perp Z",
+            "fallback": "Apply the actual prediction rule to the first block."
+          }
+        ],
+        "boundary": "The rule can see earlier raw samples. A learner using only the earlier losses can ignore the additional information. The sample laws may differ in this lemma."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Expectation of the loss at the prediction, equation (3.1)",
+          "pages": "printed p. 24 / PDF p. 36",
+          "pdf_page": 36,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=36"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Completion of the conversion argument",
+          "pages": "printed p. 25 / PDF p. 37",
+          "pdf_page": 37,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=37"
+        }
+      ]
+    },
+    {
+      "slug": "online-independent-query",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 3.1, equation (3.1) in the proof of Theorem 3.1",
+        "pages": "printed p. 24 / PDF p. 36",
+        "pdf_page": 36,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=36"
+      },
+      "notation": [
+        {
+          "term": "f(x,z)",
+          "meaning": "Loss at prediction x on sample z."
+        },
+        {
+          "term": "F(x)",
+          "meaning": "Mean loss on a fresh sample with the prescribed law."
+        },
+        {
+          "term": "a_t",
+          "meaning": "Deterministic real weight at index t."
+        },
+        {
+          "term": "Z_t",
+          "meaning": "Observation used to evaluate the loss."
+        }
+      ],
+      "algorithm": {
+        "title": "Integrate first at one prediction",
+        "kind": "An unbiased loss estimate",
+        "steps": [
+          {
+            "title": "Fix a prediction",
+            "detail": "Average across new draws from the data distribution.",
+            "math": "F(x)=\\int f(x,z)\\,d\\rho(z)",
+            "fallback": "This gives the risk function."
+          },
+          {
+            "title": "Evaluate at a random query",
+            "detail": "For an independent prediction use the product of the two marginal laws.",
+            "math": "P_{X,Z}=P_X\\otimes\\rho",
+            "fallback": "The conditional data law stays the same."
+          },
+          {
+            "title": "Multiply by the known weight",
+            "detail": "Use the same scalar on both sides of the expectation.",
+            "math": "a_t\\,\\mathbb E F(X_t)=a_t\\,\\mathbb E f(X_t,Z_t)",
+            "fallback": "The equality holds separately at every date."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineToBatch.independent_query",
+        "BanditRL.OnlineToBatch.equation_3_1"
+      ],
+      "source_theorems": [
+        {
+          "label": "A loss evaluated at an independent query",
+          "pages": "printed 24 / PDF 36",
+          "pdf_page": 36,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=36",
+          "math": "\\begin{gathered}X\\perp Z,\\quad Z\\sim\\rho\\\\\\mathbb E F(X)=\\mathbb E f(X,Z)\\end{gathered}",
+          "fallback": "The risk at the query is integrable and has the same expectation as the realized loss.",
+          "plain": "The risk at the query is integrable and has the same expectation as the realized loss.",
+          "relationship": "Transport the integrable loss to the product measure and integrate out the sample.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The real loss is jointly measurable. At each date the prediction and sample are independent and measurable. Samples have a common law. Every realized loss is integrable.",
+            "assumptions": "The loss is measurable on pairs and integrable at the sampled pair. Both arguments are measurable and independent.",
+            "parameters": "One query and one draw of law ρ.",
+            "guarantee": "The risk at the query is integrable and has the same expectation as the realized loss.",
+            "evaluation": "Identify the expectations on both sides of equation (3.1)."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Fixed inputs outside the distribution of the query need no separate moment assumption."
+          }
+        },
+        {
+          "label": "Equation (3.1) for weighted losses",
+          "pages": "printed 24 / PDF 36",
+          "pdf_page": 36,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=36",
+          "math": "\\begin{gathered}\\mathbb E\\sum_{t<T}a_t F(X_t)\\\\{}=\\mathbb E\\sum_{t<T}a_t f(X_t,Z_t)\\end{gathered}",
+          "fallback": "Both weighted sums are integrable and their expectations agree.",
+          "plain": "Both weighted sums are integrable and their expectations agree.",
+          "relationship": "Apply the one-round product identity, pull each scalar outside its integral and sum over time.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "The real loss is jointly measurable. At each date the prediction and sample are independent and measurable. Samples have a common law. Every realized loss is integrable.",
+            "assumptions": "For every active round the current query and sample are independent. All draws have the same law and each observed loss is integrable.",
+            "parameters": "Finite horizon and deterministic weights.",
+            "guarantee": "Both weighted sums are integrable and their expectations agree.",
+            "evaluation": "Identify the expectations on both sides of equation (3.1)."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The identity includes zero horizon and signed weights."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "The cost of seeing the answer",
+        "intro": "Let Z be a fair bit and use squared loss. Start with a prediction fixed at zero.",
+        "steps": [
+          {
+            "title": "Draw a fresh bit",
+            "detail": "Half the losses are zero and half are one.",
+            "math": "F(0)=\\tfrac12",
+            "fallback": "The expected observed loss is one half."
+          },
+          {
+            "title": "Look ahead",
+            "detail": "If the prediction copies the current example, its observed loss is always zero.",
+            "math": "f(Z,Z)=0",
+            "fallback": "This violates the timing assumption."
+          },
+          {
+            "title": "Evaluate on independent data",
+            "detail": "Each possible copied value is still wrong half the time on a new draw.",
+            "math": "\\mathbb E F(Z)=\\tfrac12",
+            "fallback": "Even the expectations now disagree."
+          }
+        ],
+        "takeaway": "A perfect score on the example used for prediction can hide a positive population risk.",
+        "boundary": "The example with lookahead is deliberately outside the hypotheses of equation (3.1)."
+      },
+      "proof_bridge": {
+        "title": "From a product integral to a finite sum",
+        "summary": "The product integral has the same absolute first moment as the observed loss. This justifies both integrations.",
+        "steps": [
+          {
+            "title": "Transport the loss",
+            "detail": "Use the distribution of the pair to transfer integrability.",
+            "math": "\\int |f|\\,d(P_X\\otimes\\rho)<\\infty",
+            "fallback": "The first moment of the observed loss is finite."
+          },
+          {
+            "title": "Integrate out the sample",
+            "detail": "Fubini gives an integrable random risk and equality of expectations.",
+            "math": "\\mathbb E F(X)=\\mathbb E f(X,Z)",
+            "fallback": "The prediction can have any measurable distribution."
+          },
+          {
+            "title": "Sum the weighted equalities",
+            "detail": "Linearity holds for both finite sums of integrable variables.",
+            "math": "\\begin{gathered}\\mathbb E\\sum_t a_t F(X_t)\\\\{}=\\mathbb E\\sum_t a_t f(X_t,Z_t)\\end{gathered}",
+            "fallback": "No independence between successive predictions is used."
+          }
+        ],
+        "boundary": "Only independence within each prediction and sample pair enters this identity. Weights may be negative here. Positive weights are needed for the convex average in Theorem 3.1."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Independence from the past",
+          "pages": "printed p. 24 / PDF p. 36",
+          "pdf_page": 36,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=36"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Jensen step for the weighted prediction",
+          "pages": "printed p. 25 / PDF p. 37",
+          "pdf_page": 37,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=37"
+        }
+      ]
+    },
+    {
+      "slug": "online-weighted-conversion",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 3.1, Theorem 3.1 and the weighted Jensen step",
+        "pages": "printed p. 24 / PDF p. 36",
+        "pdf_page": 36,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=36"
+      },
+      "notation": [
+        {
+          "term": "S",
+          "meaning": "Sum of the positive deterministic weights."
+        },
+        {
+          "term": "F",
+          "meaning": "Expected loss on a new sample."
+        },
+        {
+          "term": "R_T(u)",
+          "meaning": "Weighted realized regret against a fixed point u."
+        },
+        {
+          "term": "x̄",
+          "meaning": "Weighted mean of all played predictions."
+        }
+      ],
+      "algorithm": {
+        "title": "Return a weighted average",
+        "kind": "Weighted online-to-batch conversion",
+        "steps": [
+          {
+            "title": "Choose the weights",
+            "detail": "Fix a positive weight for each date and add them.",
+            "math": "S=\\sum_{t<T}a_t>0",
+            "fallback": "A positive horizon makes the total positive."
+          },
+          {
+            "title": "Predict and then sample",
+            "detail": "Score the prediction on new data using its weight.",
+            "math": "\\ell_t(x)=a_t f(x,Z_t)",
+            "fallback": "The learner can update after observing this loss."
+          },
+          {
+            "title": "Report the average",
+            "detail": "Use exactly the same weights in the output.",
+            "math": "\\bar X=S^{-1}\\sum_{t<T}a_t X_t",
+            "fallback": "Convexity keeps the average in the domain."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineToBatch.population_convex",
+        "BanditRL.OnlineToBatch.weighted_conversion",
+        "BanditRL.OnlineToBatch.theorem_3_1"
+      ],
+      "source_theorems": [
+        {
+          "label": "The population loss is convex on the feasible set",
+          "pages": "printed 25 / PDF 37",
+          "pdf_page": 37,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=37",
+          "math": "\\begin{gathered}q=ax+by,\\quad a+b=1\\\\F(q)\\le aF(x)+bF(y)\\end{gathered}",
+          "fallback": "The expected loss is convex on the domain.",
+          "plain": "The expected loss is convex on the domain.",
+          "relationship": "Apply the support inequality towards each endpoint, add with the same weights and integrate.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A randomized online learner predicts in a nonempty closed convex subset of a finite-dimensional real inner product space. Each loss is proper with global supports on that set. Every feasible input has finite mean loss.",
+            "assumptions": "Proper extended losses with global supports throughout the feasible set. Each fixed feasible loss section is integrable.",
+            "parameters": "Any two feasible points and any convex combination.",
+            "guarantee": "The expected loss is convex on the domain.",
+            "evaluation": "Control expected population risk at the weighted average against any fixed feasible comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No measurable choice of a support as a function of the sample is required."
+          }
+        },
+        {
+          "label": "The comparison from one-round independence",
+          "pages": "printed 25 / PDF 37",
+          "pdf_page": 37,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=37",
+          "math": "\\begin{gathered}\\bar X\\in V\\ \\mathrm{a.s.}\\\\\\mathbb E F(\\bar X)\\le F(u)+\\frac{\\mathbb E R_T(u)}{S}\\end{gathered}",
+          "fallback": "The average is feasible almost surely, regret is integrable and expected risk obeys the weighted comparison.",
+          "plain": "The average is feasible almost surely, regret is integrable and expected risk obeys the weighted comparison.",
+          "relationship": "Combine Jensen, equation (3.1) and integration of the fixed comparator loss.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A randomized online learner predicts in a nonempty closed convex subset of a finite-dimensional real inner product space. Each loss is proper with global supports on that set. Every feasible input has finite mean loss.",
+            "assumptions": "A jointly measurable real loss has convex population risk and integrable sections at every feasible point. Each prediction is independent of the current draw. The draws have a common law. The played losses and risk at the average are integrable. Predictions are feasible almost surely.",
+            "parameters": "Positive horizon, positive deterministic weights and a fixed feasible comparator.",
+            "guarantee": "The average is feasible almost surely, regret is integrable and expected risk obeys the weighted comparison.",
+            "evaluation": "Control expected population risk at the weighted average against any fixed feasible comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Per-round independence suffices once population convexity and the moment conditions hold."
+          }
+        },
+        {
+          "label": "Theorem 3.1 for finite expectations",
+          "pages": "printed 24 / PDF 36",
+          "pdf_page": 36,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=36",
+          "math": "\\begin{gathered}S=\\sum_{t<T}a_t,\\quad S>0\\\\\\mathbb E F(\\bar X)\\le F(u)+\\frac{\\mathbb E R_T(u)}{S}\\end{gathered}",
+          "fallback": "Expected risk at the average is at most the comparator risk plus expected regret divided by the total weight.",
+          "plain": "Expected risk at the average is at most the comparator risk plus expected regret divided by the total weight.",
+          "relationship": "Use the seed and the strict past to prove prediction independence. Derive population convexity and invoke the weighted comparison.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A randomized online learner predicts in a nonempty closed convex subset of a finite-dimensional real inner product space. Each loss is proper with global supports on that set. Every feasible input has finite mean loss.",
+            "assumptions": "Independent identically distributed observations, an independent seed and measurable prediction rules using only the seed and earlier observations. Predictions are feasible almost surely. The real conversion is jointly measurable. All fixed feasible loss sections, played losses and the risk at the average are integrable.",
+            "parameters": "A positive finite horizon, strictly positive deterministic weights on that horizon and any fixed feasible point.",
+            "guarantee": "Expected risk at the average is at most the comparator risk plus expected regret divided by the total weight.",
+            "evaluation": "Control expected population risk at the weighted average against any fixed feasible comparator."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The real conversion agrees with each extended loss on the domain, where a global support ensures finiteness. The bound holds for each fixed comparator."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Why divide by total weight?",
+        "intro": "Use squared loss with predictions −1 and 2. Give the first prediction twice the weight of the second.",
+        "steps": [
+          {
+            "title": "Average the predictions",
+            "detail": "The first contribution is minus two. The second is two.",
+            "math": "\\bar x=\\frac{2(-1)+2}{3}=0",
+            "fallback": "The risk at the average is zero."
+          },
+          {
+            "title": "Subtract the comparator",
+            "detail": "At comparator one the weighted loss is three. The played points incur six.",
+            "math": "R_2(1)=2+4-3=3",
+            "fallback": "The total weight is three."
+          },
+          {
+            "title": "Apply the bound",
+            "detail": "The comparator risk is one. The normalized regret adds one.",
+            "math": "F(0)=0\\le 1+3/3=2",
+            "fallback": "The upper bound equals the average of the two risks with their original weights."
+          }
+        ],
+        "takeaway": "Both the reported point and the regret term use the same normalization.",
+        "boundary": "The bound can be strict even for deterministic data. A final prediction of two would have risk four in this example."
+      },
+      "proof_bridge": {
+        "title": "Compare with a fixed point",
+        "summary": "First obtain a convex function of the prediction. Then apply Jensen on each realized sequence before taking expectations.",
+        "steps": [
+          {
+            "title": "Take a common support",
+            "detail": "At a convex combination of two inputs choose a support for each sample loss. The two weighted linear terms cancel. Integrate that inequality.",
+            "math": "\\begin{gathered}q=ax+by,\\quad a+b=1\\\\F(q)\\le aF(x)+bF(y)\\end{gathered}",
+            "fallback": "Both coefficients are nonnegative. Feasible fixed inputs have integrable losses."
+          },
+          {
+            "title": "Use the finite Jensen inequality",
+            "detail": "For each feasible trajectory the risk at its average is at most its weighted mean risk.",
+            "math": "F(\\bar X)\\le S^{-1}\\sum_t a_t F(X_t)",
+            "fallback": "The assumed integrability of the left side lets us take expectations of this one-sided inequality."
+          },
+          {
+            "title": "Insert the comparator",
+            "detail": "Equation (3.1) identifies the mean played loss. A fixed comparator contributes its risk multiplied by the total weight.",
+            "math": "\\begin{gathered}\\mathbb E\\sum_t\\ell_t(X_t)\\\\{}= SF(u)+\\mathbb E R_T(u)\\end{gathered}",
+            "fallback": "Divide by S to finish the comparison."
+          }
+        ],
+        "boundary": "The proof assumes joint measurability after real conversion, integrability at all fixed feasible points, integrable realized losses and integrable risk at the average. The scalar risk is controlled. No claim about vector measurability under arbitrary sigma algebras is needed."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Weighted sample identity, equation (3.1)",
+          "pages": "printed p. 24 / PDF p. 36",
+          "pdf_page": 36,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=36"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Completion of the proof and the start of Example 3.2",
+          "pages": "printed p. 25 / PDF p. 37",
+          "pdf_page": 37,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=37"
+        }
+      ]
     }
   ]
 }

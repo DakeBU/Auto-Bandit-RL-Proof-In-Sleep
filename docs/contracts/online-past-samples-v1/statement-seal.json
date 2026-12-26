@@ -1,0 +1,40 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 3.1, information used in the proof of Theorem 3.1, printed p. 24 / PDF p. 36",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=36"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "The data are independent and identically distributed.",
+    "The internal randomness of the learner is independent of the sample vector.",
+    "Predictions are chosen before seeing the current example."
+  ],
+  "representation": [
+    "The rule can see earlier raw samples. A learner using only the earlier losses can ignore the additional information. The sample laws may differ in this lemma.",
+    "A single random variable supplies all internal randomness.",
+    "A measurable rule can use all earlier observations, including the data underlying earlier losses.",
+    "This step uses joint independence without requiring equal distributions."
+  ],
+  "signatures": {
+    "BanditRL.OnlineToBatch.independent_seed_pair": {
+      "header": "theorem independent_seed_pair {Ω R B D : Type*} [MeasurableSpace Ω] [MeasurableSpace R]\n    [MeasurableSpace B] [MeasurableSpace D] {P : Measure Ω} [IsProbabilityMeasure P]\n    {U : Ω → R} {Y : Ω → B} {Z : Ω → D}\n    (hu : Measurable U) (hy : Measurable Y) (hz : Measurable Z)\n    (hseed : IndepFun U (fun ω => (Y ω, Z ω)) P) (hpair : IndepFun Y Z P) :\n    IndepFun (fun ω => (U ω, Y ω)) Z P",
+      "sha256": "9beab265cb1e9cb16242eee886e4ae6995257ebbe7e02e9f7d22140df822e023"
+    },
+    "BanditRL.OnlineToBatch.past_prediction_independent": {
+      "header": "theorem past_prediction_independent {Ω R D E : Type*} [MeasurableSpace Ω] [MeasurableSpace R]\n    [MeasurableSpace D] [MeasurableSpace E] {P : Measure Ω} [IsProbabilityMeasure P]\n    {T : ℕ} (U : Ω → R) (Z : ℕ → Ω → D) (X : ℕ → Ω → E)\n    (hu : Measurable U) (hz : ∀ t < T, Measurable (Z t))\n    (hdraw : iIndepFun (fun i : Fin T => Z i.val) P)\n    (hseed : IndepFun U (fun ω (i : Fin T) => Z i.val ω) P)\n    (hpast : ∀ t < T, ∃ A : R × (Fin t → D) → E, Measurable A ∧\n      ∀ ω, X t ω = A (U ω, fun j => Z j.val ω))\n    {t : ℕ} (ht : t < T) :\n    Measurable (X t) ∧ IndepFun (X t) (Z t) P",
+      "sha256": "85bfca9a5c9f373ac6d0c89fe0abe9d1cf9954cc5223286701f7e6579f16cc81"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineSampleHistory.lean": "77895ac263c3809d00b4c5def9ba1ea1a486b3eed36b5eb276495d868e7a4166"
+  },
+  "blind_packet_sha256": "5d5fbf2a9244fa35ec6bb111ad1db015751a4dd964550aa274505b3a747e6fd4",
+  "packet_digests": [
+    "5d5fbf2a9244fa35ec6bb111ad1db015751a4dd964550aa274505b3a747e6fd4"
+  ],
+  "reviewed_statement": "theorem independent_seed_pair {Ω R B D : Type*} [MeasurableSpace Ω] [MeasurableSpace R]\n    [MeasurableSpace B] [MeasurableSpace D] {P : Measure Ω} [IsProbabilityMeasure P]\n    {U : Ω → R} {Y : Ω → B} {Z : Ω → D}\n    (hu : Measurable U) (hy : Measurable Y) (hz : Measurable Z)\n    (hseed : IndepFun U (fun ω => (Y ω, Z ω)) P) (hpair : IndepFun Y Z P) :\n    IndepFun (fun ω => (U ω, Y ω)) Z P\n\ntheorem past_prediction_independent {Ω R D E : Type*} [MeasurableSpace Ω] [MeasurableSpace R]\n    [MeasurableSpace D] [MeasurableSpace E] {P : Measure Ω} [IsProbabilityMeasure P]\n    {T : ℕ} (U : Ω → R) (Z : ℕ → Ω → D) (X : ℕ → Ω → E)\n    (hu : Measurable U) (hz : ∀ t < T, Measurable (Z t))\n    (hdraw : iIndepFun (fun i : Fin T => Z i.val) P)\n    (hseed : IndepFun U (fun ω (i : Fin T) => Z i.val ω) P)\n    (hpast : ∀ t < T, ∃ A : R × (Fin t → D) → E, Measurable A ∧\n      ∀ ω, X t ω = A (U ω, fun j => Z j.val ω))\n    {t : ℕ} (ht : t < T) :\n    Measurable (X t) ∧ IndepFun (X t) (Z t) P",
+  "correspondence": "The independence theorem needs no common distribution. It does not establish independence of the predictions at different dates."
+}
