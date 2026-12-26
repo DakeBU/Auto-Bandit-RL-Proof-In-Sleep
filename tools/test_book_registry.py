@@ -3004,6 +3004,39 @@ class BookRegistryTests(unittest.TestCase):
                 self.assertEqual([chapter], nodes[key]["chapters"])
                 self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
 
+    def test_score_series_and_baseline_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-binary-policy-score", (
+                "binary_score", "full_score_fails", "binaryPolicy",
+                "rowScore",
+            )),
+            ("rl-baseline-charges", (
+                "net_charge", "predictable_charge", "prefix_charge",
+                "stakeBefore", "charge",
+            )),
+            ("rl-baseline-series", (
+                "no_action_probability", "eventual_charge", "baseline_witness",
+            )),
+            ("rl-baseline-exchange", (
+                "centered_product", "absolute_exchange",
+            )),
+            ("rl-baseline-adjustment", (
+                "baseline_zero", "subtract_baseline",
+            )),
+            ("rl-bounded-baseline", (
+                "bounded_charges", "bounded_baseline",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.PolicyGradient." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
     def test_sleeping_kt_and_policy_comparisons_have_distinct_owners(self):
         registry = self.registry(verified=True)
         nodes = membership_index(registry)

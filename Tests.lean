@@ -631,3 +631,9 @@ import Tests.OnlineOnePassExample
 import Tests.TabularSoftmax
 import Tests.DifferentiablePolicy
 import Tests.PolicyScore
+import Tests.BinaryPolicyScore
+import Tests.BaselineCharges
+import Tests.BaselineSeries
+import Tests.BaselineExchange
+import Tests.BaselineAdjustment
+import Tests.BoundedBaseline

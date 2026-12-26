@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Bounded sufficient condition for Lemma 9.6, printed p. 114 / PDF p. 126",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "The discount is nonnegative and strictly below one. A predictable baseline and an integrable score have fixed almost sure magnitude bounds at every time.",
+    "The discount lies in the half-open unit interval. Bounds are uniform over time. Preservation of the mean also needs conditional centering and the original unbiased series."
+  ],
+  "representation": [
+    "The original estimator must already be an unbiased integrable unconditional sum. The proof takes that fact as an input.",
+    "The unrestricted exchange step is replaced by an explicit geometric estimate."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.bounded_charges": {
+      "header": "theorem bounded_charges {Ω E : Type*} [mΩ : MeasurableSpace Ω] [NormedAddCommGroup E] [NormedSpace ℝ E]\n    [CompleteSpace E] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (F : Filtration ℕ mΩ) (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (b : ℕ → Ω → ℝ) (s : ℕ → Ω → E)\n    (hb : ∀ t, StronglyMeasurable[F t] (b t)) (hs : ∀ t, Integrable (s t) μ)\n    (B M : ℝ) (hB : 0 ≤ B) (hM : 0 ≤ M)\n    (hbound : ∀ t, ∀ᵐ ω ∂μ, |b t ω| ≤ B ∧ ‖s t ω‖ ≤ M) :\n    (∀ t, Integrable (fun ω => b t ω • s t ω) μ) ∧\n    Summable (fun t => ∫ ω, ‖γ^t • (b t ω • s t ω)‖ ∂μ)",
+      "sha256": "edacb8bebc5c0febfe84f383b211987294bb17e14928d752e75c20a307f6d892"
+    },
+    "BanditRLProof.PolicyGradient.bounded_baseline": {
+      "header": "theorem bounded_baseline {Ω E : Type*} [mΩ : MeasurableSpace Ω] [NormedAddCommGroup E] [NormedSpace ℝ E]\n    [CompleteSpace E] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (F : Filtration ℕ mΩ) (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (b : ℕ → Ω → ℝ) (s : ℕ → Ω → E)\n    (hb : ∀ t, StronglyMeasurable[F t] (b t)) (hs : ∀ t, Integrable (s t) μ)\n    (hz : ∀ t, μ[s t | F t] =ᵐ[μ] (fun _ => 0))\n    (B M : ℝ) (hB : 0 ≤ B) (hM : 0 ≤ M)\n    (hbound : ∀ t, ∀ᵐ ω ∂μ, |b t ω| ≤ B ∧ ‖s t ω‖ ≤ M)\n    (q : ℕ → Ω → ℝ) (Y : Ω → E) (g : E) (hy : Integrable Y μ)\n    (hq : ∀ᵐ ω ∂μ, HasSum (fun t => γ^t • (q t ω • s t ω)) (Y ω))\n    (hg : (∫ ω, Y ω ∂μ) = g) :\n    let D := fun t ω => γ^t • ((q t ω - b t ω) • s t ω)\n    (∫ ω, ∑' t, γ^t • (b t ω • s t ω) ∂μ) = 0 ∧\n    (∀ᵐ ω ∂μ, Summable (fun t => D t ω)) ∧\n    Integrable (fun ω => ∑' t, D t ω) μ ∧ (∫ ω, ∑' t, D t ω ∂μ) = g",
+      "sha256": "dd0f283bea166bd9de05f5de4491c3d62f942e9108b98a25640d335596b182e3"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/BoundedBaseline.lean": "0e8b4b2ea3116af0f5495bc34614056353a76f0a5668308bb55aedb7c97ef53d"
+  },
+  "blind_packet_sha256": "4b619cd70bc3ae62108b8a1b61318454b856c2387a7a7616d5e5ed077427f241",
+  "packet_digests": [
+    "4b619cd70bc3ae62108b8a1b61318454b856c2387a7a7616d5e5ed077427f241"
+  ],
+  "reviewed_statement": "theorem bounded_charges {Ω E : Type*} [mΩ : MeasurableSpace Ω] [NormedAddCommGroup E] [NormedSpace ℝ E]\n    [CompleteSpace E] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (F : Filtration ℕ mΩ) (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (b : ℕ → Ω → ℝ) (s : ℕ → Ω → E)\n    (hb : ∀ t, StronglyMeasurable[F t] (b t)) (hs : ∀ t, Integrable (s t) μ)\n    (B M : ℝ) (hB : 0 ≤ B) (hM : 0 ≤ M)\n    (hbound : ∀ t, ∀ᵐ ω ∂μ, |b t ω| ≤ B ∧ ‖s t ω‖ ≤ M) :\n    (∀ t, Integrable (fun ω => b t ω • s t ω) μ) ∧\n    Summable (fun t => ∫ ω, ‖γ^t • (b t ω • s t ω)‖ ∂μ)\n\ntheorem bounded_baseline {Ω E : Type*} [mΩ : MeasurableSpace Ω] [NormedAddCommGroup E] [NormedSpace ℝ E]\n    [CompleteSpace E] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (F : Filtration ℕ mΩ) (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (b : ℕ → Ω → ℝ) (s : ℕ → Ω → E)\n    (hb : ∀ t, StronglyMeasurable[F t] (b t)) (hs : ∀ t, Integrable (s t) μ)\n    (hz : ∀ t, μ[s t | F t] =ᵐ[μ] (fun _ => 0))\n    (B M : ℝ) (hB : 0 ≤ B) (hM : 0 ≤ M)\n    (hbound : ∀ t, ∀ᵐ ω ∂μ, |b t ω| ≤ B ∧ ‖s t ω‖ ≤ M)\n    (q : ℕ → Ω → ℝ) (Y : Ω → E) (g : E) (hy : Integrable Y μ)\n    (hq : ∀ᵐ ω ∂μ, HasSum (fun t => γ^t • (q t ω • s t ω)) (Y ω))\n    (hg : (∫ ω, Y ω ∂μ) = g) :\n    let D := fun t ω => γ^t • ((q t ω - b t ω) • s t ω)\n    (∫ ω, ∑' t, γ^t • (b t ω • s t ω) ∂μ) = 0 ∧\n    (∀ᵐ ω ∂μ, Summable (fun t => D t ω)) ∧\n    Integrable (fun ω => ∑' t, D t ω) μ ∧ (∫ ω, ∑' t, D t ω ∂μ) = g",
+  "correspondence": "A bounded sufficient condition for Lemma 9.6. It establishes unbiasedness assuming the original target identity. It does not assert variance reduction."
+}

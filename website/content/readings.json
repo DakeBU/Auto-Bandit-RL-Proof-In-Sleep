@@ -94555,6 +94555,1088 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124"
         }
       ]
+    },
+    {
+      "slug": "rl-binary-policy-score",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 9.4, convergence question for the first identity",
+        "pages": "printed p. 112 / PDF p. 124",
+        "pdf_page": 124,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124"
+      },
+      "notation": [
+        {
+          "term": "x",
+          "meaning": "Scalar policy parameter."
+        },
+        {
+          "term": "a",
+          "meaning": "Boolean action."
+        },
+        {
+          "term": "g",
+          "meaning": "Log derivative at zero."
+        },
+        {
+          "term": "R",
+          "meaning": "Discounted return."
+        }
+      ],
+      "algorithm": {
+        "title": "Compare two infinite series",
+        "kind": "An infinite score",
+        "steps": [
+          {
+            "title": "Choose two logits",
+            "detail": "Use opposite slopes.",
+            "math": "z_x=(x,-x)",
+            "fallback": "Positive probabilities vary smoothly."
+          },
+          {
+            "title": "Set the parameter to zero",
+            "detail": "The two actions are equally likely.",
+            "math": "p_0=(1/2,1/2)",
+            "fallback": "The mean slope is zero."
+          },
+          {
+            "title": "Read off the scores",
+            "detail": "Subtract the mean slope.",
+            "math": "g=(1,-1)",
+            "fallback": "Every score has magnitude one."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.binary_score",
+        "BanditRLProof.PolicyGradient.full_score_fails"
+      ],
+      "source_theorems": [
+        {
+          "label": "The binary policy at zero",
+          "pages": "printed 112 / PDF 124",
+          "pdf_page": 124,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124",
+          "math": "p_0(a)=1/2,\\quad g(a)\\in\\{-1,1\\}",
+          "fallback": "The two probabilities are positive, normalized and differentiable. The log derivatives at zero are opposite unit signs.",
+          "plain": "The two probabilities are positive, normalized and differentiable. The log derivatives at zero are opposite unit signs.",
+          "relationship": "Use the centered-logit derivative for a one-dimensional curve.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "One state, two actions with logits x and minus x, unit rewards and discount one half. Evaluate the log derivatives at zero.",
+            "assumptions": "Use the stated two logits.",
+            "parameters": "A Boolean action and a real parameter.",
+            "guarantee": "The two probabilities are positive, normalized and differentiable. The log derivatives at zero are opposite unit signs.",
+            "evaluation": "Compare the size of one discounted reward with the size of one undiscounted score."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The same probability rows are used in the earlier policy examples."
+          }
+        },
+        {
+          "label": "The missing time discount",
+          "pages": "printed 112 / PDF 124",
+          "pdf_page": 124,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124",
+          "math": "R=2,\\qquad |R g(a_t)|=2",
+          "fallback": "The reward series has constant sum two and derivative zero. Both undiscounted score series fail summability.",
+          "plain": "The reward series has constant sum two and derivative zero. Both undiscounted score series fail summability.",
+          "relationship": "The individual terms stay away from zero on every sequence.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "One state, two actions with logits x and minus x, unit rewards and discount one half. Evaluate the log derivatives at zero.",
+            "assumptions": "Unit rewards and discount one half.",
+            "parameters": "An arbitrary sequence of Boolean actions.",
+            "guarantee": "The reward series has constant sum two and derivative zero. Both undiscounted score series fail summability.",
+            "evaluation": "Compare the size of one discounted reward with the size of one undiscounted score."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The first display is tested under smoothness alone. No claim about the validity of any additional interchange premise."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "An alternating action sequence",
+        "intro": "The first four actions give scores one, minus one, one and minus one.",
+        "steps": [
+          {
+            "title": "Accumulate the rewards",
+            "detail": "All rewards equal one.",
+            "math": "R=1+1/2+1/4+\\cdots=2",
+            "fallback": "The return converges."
+          },
+          {
+            "title": "Accumulate raw scores",
+            "detail": "Successive partial sums alternate.",
+            "math": "1,\\ 0,\\ 1,\\ 0,\\ \\ldots",
+            "fallback": "There is no unique limit."
+          },
+          {
+            "title": "Multiply by the return",
+            "detail": "The oscillation doubles.",
+            "math": "2,\\ 0,\\ 2,\\ 0,\\ \\ldots",
+            "fallback": "A constant return does not supply a time discount."
+          }
+        ],
+        "takeaway": "No action sequence makes these individual score terms tend to zero.",
+        "boundary": "The theorem mentions an interchange assumption. Interpreting the formula through limits of truncated expectations is a separate mathematical question."
+      },
+      "proof_bridge": {
+        "title": "Use consecutive partial sums",
+        "summary": "For convergence, subtract the limit of the partial sums from the limit of the sums shifted by one.",
+        "steps": [
+          {
+            "title": "Suppose both limits exist",
+            "detail": "Shifting the index preserves a finite limit.",
+            "math": "S_n\\to L,\\ S_{n+1}\\to L",
+            "fallback": "Both limits must agree."
+          },
+          {
+            "title": "Subtract",
+            "detail": "The difference must approach zero.",
+            "math": "S_{n+1}-S_n\\to0",
+            "fallback": "This is the term test."
+          },
+          {
+            "title": "Compute the difference",
+            "detail": "For a constant multiplier r it has fixed magnitude.",
+            "math": "|r g(a_n)|=|r|",
+            "fallback": "A nonzero multiplier gives a contradiction."
+          }
+        ],
+        "boundary": "The production result proves non-summability. The accompanying tests prove the stronger failure of ordinary ordered convergence directly."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Two-action probabilities",
+          "pages": "printed p. 111 / PDF p. 123",
+          "pdf_page": 123,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=123"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Discounted action-value form",
+          "pages": "printed p. 113 / PDF p. 125",
+          "pdf_page": 125,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=125"
+        }
+      ]
+    },
+    {
+      "slug": "rl-baseline-charges",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Lemma 9.6, predictable baseline and finite sums",
+        "pages": "printed p. 114 / PDF p. 126",
+        "pdf_page": 126,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126"
+      },
+      "notation": [
+        {
+          "term": "Eₜ",
+          "meaning": "All earlier signs are negative."
+        },
+        {
+          "term": "bₜ",
+          "meaning": "Baseline known at time t."
+        },
+        {
+          "term": "gₜ",
+          "meaning": "Current sign."
+        },
+        {
+          "term": "Yₜ",
+          "meaning": "Discounted baseline times the score."
+        }
+      ],
+      "algorithm": {
+        "title": "Stop after the first positive sign",
+        "kind": "Predictable charges",
+        "steps": [
+          {
+            "title": "Inspect the past",
+            "detail": "Include exactly the first t signs.",
+            "math": "E_t=\\{a_0=\\cdots=a_{t-1}=-\\}",
+            "fallback": "The condition holds at time zero."
+          },
+          {
+            "title": "Pick the baseline",
+            "detail": "Choose it before observing the current action.",
+            "math": "b_t=4^t\\mathbf1_{E_t}",
+            "fallback": "The first positive action still receives a charge."
+          },
+          {
+            "title": "Apply the discount",
+            "detail": "One factor of two remains per time step.",
+            "math": "Y_t=2^t\\mathbf1_{E_t}g_t",
+            "fallback": "A fair current sign makes the term conditionally centered."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.net_charge",
+        "BanditRLProof.PolicyGradient.predictable_charge",
+        "BanditRLProof.PolicyGradient.prefix_charge"
+      ],
+      "source_theorems": [
+        {
+          "label": "Reuse a signed stake",
+          "pages": "printed 114 / PDF 126",
+          "pdf_page": 126,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126",
+          "math": "Y_t=2^{-t} b_t g_t",
+          "fallback": "The discounted contribution is a signed stake chosen from the past.",
+          "plain": "The discounted contribution is a signed stake chosen from the past.",
+          "relationship": "At zero the score equals the observed sign.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use independent fair signs and a discount of one half. The baseline at time t is four to the power t while every previous action was negative, and zero thereafter.",
+            "assumptions": "Any sequence of Boolean observations.",
+            "parameters": "One round.",
+            "guarantee": "The discounted contribution is a signed stake chosen from the past.",
+            "evaluation": "Follow a path with three negative signs before the first positive sign."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This uses the existing one-step betting definition."
+          }
+        },
+        {
+          "label": "Zero mean in each round",
+          "pages": "printed 114 / PDF 126",
+          "pdf_page": 126,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126",
+          "math": "\\mathbb E[Y_t\\mid\\mathcal F_t]=0",
+          "fallback": "The multiplier is predictable. Each discounted charge is integrable and has zero conditional and unconditional means.",
+          "plain": "The multiplier is predictable. Each discounted charge is integrable and has zero conditional and unconditional means.",
+          "relationship": "Apply the fair-stake identity to the discounted stake.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use independent fair signs and a discount of one half. The baseline at time t is four to the power t while every previous action was negative, and zero thereafter.",
+            "assumptions": "Measurable fair signs independent of their respective strict histories.",
+            "parameters": "The prefix filtration and any round.",
+            "guarantee": "The multiplier is predictable. Each discounted charge is integrable and has zero conditional and unconditional means.",
+            "evaluation": "Follow a path with three negative signs before the first positive sign."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The baseline itself is checked before the action."
+          }
+        },
+        {
+          "label": "Exact prefix sum",
+          "pages": "printed 114 / PDF 126",
+          "pdf_page": 126,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126",
+          "math": "\\sum_{t<n}Y_t=1-2^n\\mathbf1_{E_n}",
+          "fallback": "The sum is one unless the entire prefix is negative, when the deficit is two to the power n.",
+          "plain": "The sum is one unless the entire prefix is negative, when the deficit is two to the power n.",
+          "relationship": "Induct on the number of observed signs.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use independent fair signs and a discount of one half. The baseline at time t is four to the power t while every previous action was negative, and zero thereafter.",
+            "assumptions": "Any Boolean sequence.",
+            "parameters": "The path and prefix length.",
+            "guarantee": "The sum is one unless the entire prefix is negative, when the deficit is two to the power n.",
+            "evaluation": "Follow a path with three negative signs before the first positive sign."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The empty sum is included."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "The fourth sign is positive",
+        "intro": "Start from zero. Keep the previous charges fixed as the next one is sampled.",
+        "steps": [
+          {
+            "title": "Observe three negatives",
+            "detail": "The losses double at each step.",
+            "math": "-1-2-4=-7",
+            "fallback": "The sum reaches minus seven."
+          },
+          {
+            "title": "Observe a positive",
+            "detail": "The fourth charge is eight.",
+            "math": "-7+8=1",
+            "fallback": "The sum becomes one."
+          },
+          {
+            "title": "Stop",
+            "detail": "Later histories already contain a positive sign.",
+            "math": "Y_t=0\\quad(t\\ge4)",
+            "fallback": "All later sums stay at one."
+          }
+        ],
+        "takeaway": "A rare run of negative outcomes balances the common positive terminal value at each finite horizon.",
+        "boundary": "The baseline may depend on earlier signs. It cannot use the current one when deciding whether to stop."
+      },
+      "proof_bridge": {
+        "title": "Track the deficit from one",
+        "summary": "On the event of no positive sign yet, the deficit doubles at each negative action.",
+        "steps": [
+          {
+            "title": "Initialize",
+            "detail": "The empty prefix has sum zero.",
+            "math": "S_0=1-2^0=0",
+            "fallback": "There are no charges yet."
+          },
+          {
+            "title": "Update",
+            "detail": "A positive action fills the deficit. A negative one doubles it.",
+            "math": "1-S_{t+1}\\in\\{0,2^{t+1}\\}",
+            "fallback": "The history decides whether the round was active."
+          },
+          {
+            "title": "Record the exact event",
+            "detail": "Only an entirely negative prefix leaves a deficit.",
+            "math": "S_n=1-2^n\\mathbf1_{E_n}",
+            "fallback": "The equality holds on every path."
+          }
+        ],
+        "boundary": "The conditioning argument uses the filtration of strict prefixes. The identity for the partial sums needs no probabilistic hypotheses."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Fixed-state cancellation",
+          "pages": "printed p. 113 / PDF p. 125",
+          "pdf_page": 125,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=125"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Continuation of the argument",
+          "pages": "printed p. 115 / PDF p. 127",
+          "pdf_page": 127,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=127"
+        }
+      ]
+    },
+    {
+      "slug": "rl-baseline-series",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Lemma 9.6, failure under the integrable-limit interpretation",
+        "pages": "printed p. 114 / PDF p. 126",
+        "pdf_page": 126,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126"
+      },
+      "notation": [
+        {
+          "term": "Eₙ",
+          "meaning": "All n observations are negative."
+        },
+        {
+          "term": "Sₙ",
+          "meaning": "Sum of the first n charges."
+        },
+        {
+          "term": "Yₜ",
+          "meaning": "Charge at time t."
+        },
+        {
+          "term": "S",
+          "meaning": "Almost sure sum."
+        }
+      ],
+      "algorithm": {
+        "title": "Separate the horizon from the limit",
+        "kind": "The baseline series",
+        "steps": [
+          {
+            "title": "Keep n finite",
+            "detail": "Every term has mean zero.",
+            "math": "\\mathbb E S_n=0",
+            "fallback": "There is no issue with a finite sum."
+          },
+          {
+            "title": "Locate the negative tail",
+            "detail": "The chance of still waiting falls geometrically.",
+            "math": "P(E_n)=2^{-n}",
+            "fallback": "Very few prefixes remain active."
+          },
+          {
+            "title": "Take the pathwise limit",
+            "detail": "A positive sign occurs almost surely.",
+            "math": "S_n\\to1\\quad\\text{a.s.}",
+            "fallback": "Only finitely many charges are nonzero on almost every path."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.no_action_probability",
+        "BanditRLProof.PolicyGradient.eventual_charge",
+        "BanditRLProof.PolicyGradient.baseline_witness"
+      ],
+      "source_theorems": [
+        {
+          "label": "Probability of a negative prefix",
+          "pages": "printed 114 / PDF 126",
+          "pdf_page": 126,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126",
+          "math": "P(E_n)=2^{-n}",
+          "fallback": "All n initial outcomes are negative with probability two to the minus n.",
+          "plain": "All n initial outcomes are negative with probability two to the minus n.",
+          "relationship": "Take expectations of the exact finite sum.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The current action at each round is a fair bit independent of its strict past. The discount is one half. Use the baseline that stops after the first positive sign.",
+            "assumptions": "Fair actions independent of their own strict history.",
+            "parameters": "Any natural prefix length.",
+            "guarantee": "All n initial outcomes are negative with probability two to the minus n.",
+            "evaluation": "Compute the probability of a negative prefix and multiply by the corresponding deficit."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The event records no positive action among the first n samples."
+          }
+        },
+        {
+          "label": "Almost sure stopping",
+          "pages": "printed 114 / PDF 126",
+          "pdf_page": 126,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126",
+          "math": "P(\\sum_tY_t=1)=1",
+          "fallback": "Almost surely every sufficiently late charge vanishes and the full sum is one.",
+          "plain": "Almost surely every sufficiently late charge vanishes and the full sum is one.",
+          "relationship": "A never-ending negative prefix has probability zero.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The current action at each round is a fair bit independent of its strict past. The discount is one half. Use the baseline that stops after the first positive sign.",
+            "assumptions": "The fair-action and history assumptions.",
+            "parameters": "A countable stream of actions.",
+            "guarantee": "Almost surely every sufficiently late charge vanishes and the full sum is one.",
+            "evaluation": "Compute the probability of a negative prefix and multiply by the corresponding deficit."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The cutoff depends on the realized path."
+          }
+        },
+        {
+          "label": "Integrable limit with a different mean",
+          "pages": "printed 114 / PDF 126",
+          "pdf_page": 126,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126",
+          "math": "\\mathbb E\\sum_tY_t=1,\\quad\\mathbb E\\sum_t(-Y_t)=-1",
+          "fallback": "Every term has mean zero, while the sum has mean one. Its negative has mean minus one. The expected norms are not summable.",
+          "plain": "Every term has mean zero, while the sum has mean one. Its negative has mean minus one. The expected norms are not summable.",
+          "relationship": "Combine predictability, termination and the integral of the constant one.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The current action at each round is a fair bit independent of its strict past. The discount is one half. Use the baseline that stops after the first positive sign.",
+            "assumptions": "Measurable fair signs independent of their strict prefixes.",
+            "parameters": "The specified predictable baseline and discount.",
+            "guarantee": "Every term has mean zero, while the sum has mean one. Its negative has mean minus one. The expected norms are not summable.",
+            "evaluation": "Compute the probability of a negative prefix and multiply by the corresponding deficit."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The explicit product-law test rules out vacuity. This is a counterexample under the ordinary integrability reading."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Three rounds",
+        "intro": "There are eight equally likely prefixes. Seven contain a positive sign.",
+        "steps": [
+          {
+            "title": "Compute the two outcomes",
+            "detail": "The exceptional prefix has sum minus seven.",
+            "math": "P(S_3=-7)=1/8",
+            "fallback": "The other seven sums equal one."
+          },
+          {
+            "title": "Check the mean",
+            "detail": "The two contributions cancel.",
+            "math": "\\mathbb E S_3=(7-7)/8=0",
+            "fallback": "The finite sum is centered."
+          },
+          {
+            "title": "Check distance to the limit",
+            "detail": "One prefix still has a deficit of eight.",
+            "math": "\\mathbb E|S_3-1|=8/8=1",
+            "fallback": "The same distance persists for every n."
+          }
+        ],
+        "takeaway": "The exceptional event shrinks but its contribution to the mean does not.",
+        "boundary": "For zero rewards the adjusted estimate is the negative of this series. Its expectation is minus one, while the derivative of the zero objective is zero."
+      },
+      "proof_bridge": {
+        "title": "Find the missing estimate",
+        "summary": "The active magnitude doubles while the probability of being active halves.",
+        "steps": [
+          {
+            "title": "Take the mean magnitude",
+            "detail": "The two changes cancel.",
+            "math": "\\mathbb E|Y_t|=2^t2^{-t}=1",
+            "fallback": "The series of expected magnitudes diverges."
+          },
+          {
+            "title": "Evaluate the series first",
+            "detail": "It equals one almost surely.",
+            "math": "\\mathbb E\\sum_t Y_t=1",
+            "fallback": "The sum itself is integrable."
+          },
+          {
+            "title": "Evaluate means first",
+            "detail": "Every term has zero mean.",
+            "math": "\\sum_t\\mathbb E Y_t=0",
+            "fallback": "The two orders disagree."
+          }
+        ],
+        "boundary": "The tests supply the countable product law and a zero-reward estimate. The one-state self-loop interpretation makes the action sequence the random part of a path."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Conclusion of the proof",
+          "pages": "printed p. 115 / PDF p. 127",
+          "pdf_page": 127,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=127"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Log derivatives",
+          "pages": "printed p. 113 / PDF p. 125",
+          "pdf_page": 125,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=125"
+        }
+      ]
+    },
+    {
+      "slug": "rl-baseline-exchange",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Additional sufficient condition for Lemma 9.6, exchange of expectation and summation",
+        "pages": "printed p. 114 / PDF p. 126",
+        "pdf_page": 126,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126"
+      },
+      "notation": [
+        {
+          "term": "s",
+          "meaning": "Vector with zero conditional mean."
+        },
+        {
+          "term": "b",
+          "meaning": "Real multiplier known before the action."
+        },
+        {
+          "term": "vₜ",
+          "meaning": "An integrable vector term."
+        }
+      ],
+      "algorithm": {
+        "title": "Check the products before summing",
+        "kind": "An exchange condition",
+        "steps": [
+          {
+            "title": "Center a score",
+            "detail": "Condition on the information available before acting.",
+            "math": "\\mathbb E[s\\mid\\mathcal F]=0",
+            "fallback": "The score has conditional mean zero."
+          },
+          {
+            "title": "Use the known multiplier",
+            "detail": "Check integrability of the product first.",
+            "math": "\\mathbb E[bs\\mid\\mathcal F]=b\\,\\mathbb E[s\\mid\\mathcal F]",
+            "fallback": "The product also has conditional mean zero."
+          },
+          {
+            "title": "Control the tail",
+            "detail": "Add the expected norms.",
+            "math": "\\sum_t\\mathbb E\\|v_t\\|<\\infty",
+            "fallback": "This is the extra condition for the series."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.centered_product",
+        "BanditRLProof.PolicyGradient.absolute_exchange"
+      ],
+      "source_theorems": [
+        {
+          "label": "Pull a known factor outside",
+          "pages": "printed 114 / PDF 126",
+          "pdf_page": 126,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126",
+          "math": "\\mathbb E[bs\\mid\\mathcal F_t]=0,\\quad\\mathbb E[bs]=0",
+          "fallback": "A predictable scalar times a conditionally centered score is centered when the score and product are integrable.",
+          "plain": "A predictable scalar times a conditionally centered score is centered when the score and product are integrable.",
+          "relationship": "Use the pull-out property and then take expectations.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a real Banach space, a probability measure and integrable vector terms. For a single action, the real multiplier is strongly measurable before sampling.",
+            "assumptions": "A strongly measurable pre-action factor, integrable score and integrable product.",
+            "parameters": "A time, multiplier and vector score.",
+            "guarantee": "A predictable scalar times a conditionally centered score is centered when the score and product are integrable.",
+            "evaluation": "Compare an expected magnitude of one at every time with a geometric bound."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This calculation concerns one fixed time."
+          }
+        },
+        {
+          "label": "An integrable centered series",
+          "pages": "printed 114 / PDF 126",
+          "pdf_page": 126,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126",
+          "math": "\\sum_t\\mathbb E\\|v_t\\|<\\infty\\ \\Longrightarrow\\ \\mathbb E\\sum_t v_t=0",
+          "fallback": "For centered integrable terms with summable expected norms the sum is almost surely absolutely convergent and integrable with mean zero.",
+          "plain": "For centered integrable terms with summable expected norms the sum is almost surely absolutely convergent and integrable with mean zero.",
+          "relationship": "First integrate the nonnegative series of norms.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a real Banach space, a probability measure and integrable vector terms. For a single action, the real multiplier is strongly measurable before sampling.",
+            "assumptions": "Mean zero at each time and a summable bound on expected norms.",
+            "parameters": "Any sequence of integrable random vectors.",
+            "guarantee": "For centered integrable terms with summable expected norms the sum is almost surely absolutely convergent and integrable with mean zero.",
+            "evaluation": "Compare an expected magnitude of one at every time with a geometric bound."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The vector space is complete."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Discounted fair signs",
+        "intro": "Multiply a fair sign by one half to the power t.",
+        "steps": [
+          {
+            "title": "Center",
+            "detail": "The sign has mean zero.",
+            "math": "\\mathbb E v_t=0",
+            "fallback": "The deterministic discount preserves centering."
+          },
+          {
+            "title": "Take norms",
+            "detail": "The magnitude is deterministic.",
+            "math": "\\mathbb E|v_t|=2^{-t}",
+            "fallback": "These numbers decrease."
+          },
+          {
+            "title": "Sum the bound",
+            "detail": "The geometric series is finite.",
+            "math": "\\sum_t 2^{-t}=2",
+            "fallback": "The expectation of the signed sum is zero."
+          }
+        ],
+        "takeaway": "An estimate on magnitudes supplies information about the tail that signed means cannot supply.",
+        "boundary": "The earlier growing baseline has expected charge magnitude one at every time. This criterion excludes that example."
+      },
+      "proof_bridge": {
+        "title": "Control the random norm series",
+        "summary": "A nonnegative sum allows integration term by term.",
+        "steps": [
+          {
+            "title": "Integrate norms",
+            "detail": "The total norm has finite expectation.",
+            "math": "\\mathbb E\\sum_t\\|v_t\\|<\\infty",
+            "fallback": "The norm sum is finite almost surely."
+          },
+          {
+            "title": "Use completeness",
+            "detail": "Absolute summability gives a vector sum.",
+            "math": "\\|\\sum_t v_t\\|\\le\\sum_t\\|v_t\\|",
+            "fallback": "This also controls its integral."
+          },
+          {
+            "title": "Exchange the signed series",
+            "detail": "Now integrate the sum of vectors.",
+            "math": "\\mathbb E\\sum_t v_t=\\sum_t\\mathbb E v_t=0",
+            "fallback": "The zero means pass to the sum."
+          }
+        ],
+        "boundary": "This is a proposed sufficient condition, recorded separately from the original lemma."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Passage to the infinite sum",
+          "pages": "printed p. 115 / PDF p. 127",
+          "pdf_page": 127,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=127"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Conditional centering",
+          "pages": "printed p. 113 / PDF p. 125",
+          "pdf_page": 125,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=125"
+        }
+      ]
+    },
+    {
+      "slug": "rl-baseline-adjustment",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Additional sufficient condition for Lemma 9.6, the adjusted estimator",
+        "pages": "printed p. 114 / PDF p. 126",
+        "pdf_page": 126,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126"
+      },
+      "notation": [
+        {
+          "term": "Y",
+          "meaning": "Original estimator of mean g."
+        },
+        {
+          "term": "Z",
+          "meaning": "Discounted baseline series."
+        },
+        {
+          "term": "sₜ",
+          "meaning": "Vector score at time t."
+        },
+        {
+          "term": "qₜ",
+          "meaning": "Original scalar coefficient."
+        }
+      ],
+      "algorithm": {
+        "title": "Subtract the two series",
+        "kind": "Unbiased subtraction",
+        "steps": [
+          {
+            "title": "Start with an unbiased sum",
+            "detail": "The original representation is an input.",
+            "math": "Y=\\sum_t\\gamma^t q_t s_t",
+            "fallback": "The equality holds almost surely."
+          },
+          {
+            "title": "Form a centered correction",
+            "detail": "Use the expected-norm condition.",
+            "math": "Z=\\sum_t\\gamma^t b_t s_t",
+            "fallback": "This sum has mean zero."
+          },
+          {
+            "title": "Take the difference",
+            "detail": "Subtract term by term.",
+            "math": "D_t=\\gamma^t(q_t-b_t)s_t",
+            "fallback": "The resulting sum equals Y minus Z."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.baseline_zero",
+        "BanditRLProof.PolicyGradient.subtract_baseline"
+      ],
+      "source_theorems": [
+        {
+          "label": "Center the discounted series",
+          "pages": "printed 114 / PDF 126",
+          "pdf_page": 126,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126",
+          "math": "\\mathbb E\\sum_t\\gamma^t b_t s_t=0",
+          "fallback": "The baseline series is summable almost surely, integrable and centered.",
+          "plain": "The baseline series is summable almost surely, integrable and centered.",
+          "relationship": "The known factor gives zero mean in each round. Summable expected norms allow exchange.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "An integrable score vector is conditionally centered at each time. A predictable real baseline gives integrable products whose discounted expected norms are summable.",
+            "assumptions": "Predictable baselines, centered integrable scores, integrable products and summable expected discounted norms.",
+            "parameters": "A history filtration and real geometric factor.",
+            "guarantee": "The baseline series is summable almost surely, integrable and centered.",
+            "evaluation": "Compute an original estimate equal to one and subtract a predictable baseline on the first action."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "With explicit norm control this result allows any real geometric factor."
+          }
+        },
+        {
+          "label": "Preserve a supplied mean",
+          "pages": "printed 114 / PDF 126",
+          "pdf_page": 126,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126",
+          "math": "\\mathbb E\\sum_t\\gamma^t(q_t-b_t)s_t=g",
+          "fallback": "The adjusted series is summable almost surely, integrable and has the same mean as the original estimator.",
+          "plain": "The adjusted series is summable almost surely, integrable and has the same mean as the original estimator.",
+          "relationship": "Subtract the two series on the event where both converge.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "An integrable score vector is conditionally centered at each time. A predictable real baseline gives integrable products whose discounted expected norms are summable.",
+            "assumptions": "Use the baseline conditions and an original integrable estimator with the stated representation and mean.",
+            "parameters": "Original coefficients, estimator and target vector.",
+            "guarantee": "The adjusted series is summable almost surely, integrable and has the same mean as the original estimator.",
+            "evaluation": "Compute an original estimate equal to one and subtract a predictable baseline on the first action."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The original series is supplied as an almost sure unconditional sum."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two possible estimates",
+        "intro": "Only time zero has a nonzero coefficient. The first score is a fair sign.",
+        "steps": [
+          {
+            "title": "Choose the coefficient",
+            "detail": "Use the same sign as the score.",
+            "math": "q_0=s_0,\\quad Y=s_0^2=1",
+            "fallback": "The original estimate is constant."
+          },
+          {
+            "title": "Choose a fixed baseline",
+            "detail": "Use two at time zero and zero later.",
+            "math": "Y-Z=1-2s_0",
+            "fallback": "The adjusted estimate is minus one or three."
+          },
+          {
+            "title": "Take the mean",
+            "detail": "Average the two equally likely results.",
+            "math": "(-1+3)/2=1",
+            "fallback": "The mean is unchanged."
+          }
+        ],
+        "takeaway": "The estimate can change on every sample even when its expectation stays fixed.",
+        "boundary": "The coefficients here illustrate the series identity. No particular MDP return model is imposed on them."
+      },
+      "proof_bridge": {
+        "title": "Track the exact target",
+        "summary": "The result relies on two almost sure series representations and two integrability facts.",
+        "steps": [
+          {
+            "title": "Use the original representation",
+            "detail": "The expected target is supplied.",
+            "math": "\\mathbb E Y=g",
+            "fallback": "Y is integrable."
+          },
+          {
+            "title": "Prove the correction has mean zero",
+            "detail": "Center each product and justify exchange.",
+            "math": "\\mathbb E Z=0",
+            "fallback": "Z is integrable."
+          },
+          {
+            "title": "Use linearity",
+            "detail": "The series of differences sums to the difference of the two sums.",
+            "math": "\\mathbb E(Y-Z)=g",
+            "fallback": "The adjusted series is integrable."
+          }
+        ],
+        "boundary": "HasSum uses convergence over finite subsets. For the original series this assumption can be stronger than convergence of ordinary ordered partial sums."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Conditional score identity",
+          "pages": "printed p. 113 / PDF p. 125",
+          "pdf_page": 125,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=125"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Baseline discussion",
+          "pages": "printed p. 115 / PDF p. 127",
+          "pdf_page": 127,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=127"
+        }
+      ]
+    },
+    {
+      "slug": "rl-bounded-baseline",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Bounded sufficient condition for Lemma 9.6",
+        "pages": "printed p. 114 / PDF p. 126",
+        "pdf_page": 126,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126"
+      },
+      "notation": [
+        {
+          "term": "B",
+          "meaning": "Bound on the absolute baseline."
+        },
+        {
+          "term": "M",
+          "meaning": "Bound on the norm of the score."
+        },
+        {
+          "term": "γ",
+          "meaning": "Discount in the half-open unit interval."
+        }
+      ],
+      "algorithm": {
+        "title": "Check a geometric bound",
+        "kind": "Bounded baselines",
+        "steps": [
+          {
+            "title": "Control the baseline",
+            "detail": "Use a common bound for every time.",
+            "math": "|b_t|\\le B",
+            "fallback": "The bound holds almost surely at each time."
+          },
+          {
+            "title": "Control the score",
+            "detail": "Use the norm of the vector.",
+            "math": "\\|s_t\\|\\le M",
+            "fallback": "This bounds every product."
+          },
+          {
+            "title": "Discount the product",
+            "detail": "The deterministic upper bound is geometric.",
+            "math": "\\|\\gamma^t b_t s_t\\|\\le\\gamma^t B M",
+            "fallback": "The expected norms are summable."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.bounded_charges",
+        "BanditRLProof.PolicyGradient.bounded_baseline"
+      ],
+      "source_theorems": [
+        {
+          "label": "Geometric control",
+          "pages": "printed 114 / PDF 126",
+          "pdf_page": 126,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126",
+          "math": "\\mathbb E\\|\\gamma^t b_t s_t\\|\\le\\gamma^t BM",
+          "fallback": "All products are integrable and their discounted expected norms form a summable sequence.",
+          "plain": "All products are integrable and their discounted expected norms form a summable sequence.",
+          "relationship": "Use the probability-space integral of a deterministic bound.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The discount is nonnegative and strictly below one. A predictable baseline and an integrable score have fixed almost sure magnitude bounds at every time.",
+            "assumptions": "History measurability and fixed almost sure bounds at every time.",
+            "parameters": "Two nonnegative bounds and a discount below one.",
+            "guarantee": "All products are integrable and their discounted expected norms form a summable sequence.",
+            "evaluation": "Calculate the variance before and after subtracting a baseline on a fair first action."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Centering is unnecessary for this size estimate."
+          }
+        },
+        {
+          "label": "A bounded version of the lemma",
+          "pages": "printed 114 / PDF 126",
+          "pdf_page": 126,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126",
+          "math": "\\mathbb E Z=0,\\qquad\\mathbb E(Y-Z)=g",
+          "fallback": "The baseline series has mean zero. The adjusted series is summable almost surely, integrable and has mean g.",
+          "plain": "The baseline series has mean zero. The adjusted series is summable almost surely, integrable and has mean g.",
+          "relationship": "Use the geometric bound to supply the extra hypothesis of the series theorem.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The discount is nonnegative and strictly below one. A predictable baseline and an integrable score have fixed almost sure magnitude bounds at every time.",
+            "assumptions": "The bounded setting, zero conditional score means, and a supplied integrable unbiased estimator.",
+            "parameters": "The original estimate and a pre-action baseline.",
+            "guarantee": "The baseline series has mean zero. The adjusted series is summable almost surely, integrable and has mean g.",
+            "evaluation": "Calculate the variance before and after subtracting a baseline on a fair first action."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This is a sufficient-condition repair. A variance claim would need additional information."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "An increase in variance",
+        "intro": "The previous example has two equally likely adjusted estimates. Their mean is one.",
+        "steps": [
+          {
+            "title": "Before subtraction",
+            "detail": "The original estimate is always one.",
+            "math": "\\mathbb E(Y-1)^2=0",
+            "fallback": "There is no variability."
+          },
+          {
+            "title": "After subtraction",
+            "detail": "The possible deviations are opposite.",
+            "math": "-1-1=-2,\\quad 3-1=2",
+            "fallback": "Both deviations have magnitude two."
+          },
+          {
+            "title": "Square and average",
+            "detail": "The squared deviations are equal.",
+            "math": "\\mathbb E(Y-Z-1)^2=4",
+            "fallback": "The variance increases to four."
+          }
+        ],
+        "takeaway": "Preserving a mean and reducing a variance require different arguments.",
+        "boundary": "The growing baseline in the counterexample has no uniform finite bound."
+      },
+      "proof_bridge": {
+        "title": "Apply the exchange criterion",
+        "summary": "A constant bound gives integrability of every product on a probability space.",
+        "steps": [
+          {
+            "title": "Integrate the pointwise inequality",
+            "detail": "The probability measure has total mass one.",
+            "math": "\\mathbb E\\|\\gamma^t b_t s_t\\|\\le\\gamma^t BM",
+            "fallback": "Take expectations term by term."
+          },
+          {
+            "title": "Sum the geometric majorant",
+            "detail": "The discount is below one.",
+            "math": "\\sum_t\\gamma^t BM=BM/(1-\\gamma)",
+            "fallback": "This is a finite number."
+          },
+          {
+            "title": "Invoke centering",
+            "detail": "The discounted correction has mean zero.",
+            "math": "\\mathbb E(Y-Z)=\\mathbb E Y",
+            "fallback": "The adjusted sum has the target mean."
+          }
+        ],
+        "boundary": "The original estimator must already be an unbiased integrable unconditional sum. The proof takes that fact as an input."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "State-dependent baselines",
+          "pages": "printed p. 115 / PDF p. 127",
+          "pdf_page": 127,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=127"
+        }
+      ]
     }
   ]
 }

@@ -38092,6 +38092,271 @@
         "BanditRLProof.PolicyGradient.log_derivative",
         "BanditRLProof.StochasticGradientBandit.softmaxProbability_sum"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.binary_score",
+      "title": "The binary policy at zero",
+      "chapter": "rl-binary-policy-score",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The two probabilities are positive, normalized and differentiable. The log derivatives at zero are opposite unit signs.",
+      "math": "p_0(a)=1/2,\\quad g(a)\\in\\{-1,1\\}",
+      "intuition": "Use the centered-logit derivative for a one-dimensional curve.",
+      "why": "The return is a finite constant. Every score has magnitude one. Differentiability of the action probabilities alone cannot justify the first infinite series in Theorem 9.4.",
+      "position": "The binary policy at zero",
+      "proof_idea": "Use the centered-logit derivative for a one-dimensional curve.",
+      "lean_notes": "The same probability rows are used in the earlier policy examples.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.binaryPolicy",
+        "BanditRLProof.PolicyGradient.rowScore",
+        "BanditRLProof.PolicyGradient.action_law",
+        "BanditRLProof.PolicyGradient.smooth_entry",
+        "BanditRLProof.PolicyGradient.log_derivative",
+        "BanditRL.OnlineBetting.signedOutcome"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.full_score_fails",
+      "title": "The missing time discount",
+      "chapter": "rl-binary-policy-score",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The reward series has constant sum two and derivative zero. Both undiscounted score series fail summability.",
+      "math": "R=2,\\qquad |R g(a_t)|=2",
+      "intuition": "The individual terms stay away from zero on every sequence.",
+      "why": "The return is a finite constant. Every score has magnitude one. Differentiability of the action probabilities alone cannot justify the first infinite series in Theorem 9.4.",
+      "position": "The missing time discount",
+      "proof_idea": "The individual terms stay away from zero on every sequence.",
+      "lean_notes": "The first display is tested under smoothness alone. No claim about the validity of any additional interchange premise.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.binary_score",
+        "BanditRLProof.PolicyGradient.rowScore"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.net_charge",
+      "title": "Reuse a signed stake",
+      "chapter": "rl-baseline-charges",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The discounted contribution is a signed stake chosen from the past.",
+      "math": "Y_t=2^{-t} b_t g_t",
+      "intuition": "At zero the score equals the observed sign.",
+      "why": "Each baseline is chosen before the action. Each discounted contribution is integrable with conditional mean zero. The finite sums can still become very large on rare paths.",
+      "position": "Reuse a signed stake",
+      "proof_idea": "At zero the score equals the observed sign.",
+      "lean_notes": "This uses the existing one-step betting definition.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.charge",
+        "BanditRLProof.PolicyGradient.stakeBefore",
+        "BanditRLProof.PolicyGradient.binary_score",
+        "BanditRL.OnlineBetting.netStep"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.predictable_charge",
+      "title": "Zero mean in each round",
+      "chapter": "rl-baseline-charges",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The multiplier is predictable. Each discounted charge is integrable and has zero conditional and unconditional means.",
+      "math": "\\mathbb E[Y_t\\mid\\mathcal F_t]=0",
+      "intuition": "Apply the fair-stake identity to the discounted stake.",
+      "why": "Each baseline is chosen before the action. Each discounted contribution is integrable with conditional mean zero. The finite sums can still become very large on rare paths.",
+      "position": "Zero mean in each round",
+      "proof_idea": "Apply the fair-stake identity to the discounted stake.",
+      "lean_notes": "The baseline itself is checked before the action.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.net_charge",
+        "BanditRL.OnlineBetting.predictable_net_step"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.prefix_charge",
+      "title": "Exact prefix sum",
+      "chapter": "rl-baseline-charges",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The sum is one unless the entire prefix is negative, when the deficit is two to the power n.",
+      "math": "\\sum_{t<n}Y_t=1-2^n\\mathbf1_{E_n}",
+      "intuition": "Induct on the number of observed signs.",
+      "why": "Each baseline is chosen before the action. Each discounted contribution is integrable with conditional mean zero. The finite sums can still become very large on rare paths.",
+      "position": "Exact prefix sum",
+      "proof_idea": "Induct on the number of observed signs.",
+      "lean_notes": "The empty sum is included.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.charge",
+        "BanditRLProof.PolicyGradient.stakeBefore",
+        "BanditRLProof.PolicyGradient.binary_score"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.no_action_probability",
+      "title": "Probability of a negative prefix",
+      "chapter": "rl-baseline-series",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "All n initial outcomes are negative with probability two to the minus n.",
+      "math": "P(E_n)=2^{-n}",
+      "intuition": "Take expectations of the exact finite sum.",
+      "why": "The partial sums have mean zero. Their integrable limit has mean one. Existence of the displayed expectations alone cannot justify interchanging expectation and infinite summation.",
+      "position": "Probability of a negative prefix",
+      "proof_idea": "Take expectations of the exact finite sum.",
+      "lean_notes": "The event records no positive action among the first n samples.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.predictable_charge",
+        "BanditRLProof.PolicyGradient.prefix_charge"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.eventual_charge",
+      "title": "Almost sure stopping",
+      "chapter": "rl-baseline-series",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Almost surely every sufficiently late charge vanishes and the full sum is one.",
+      "math": "P(\\sum_tY_t=1)=1",
+      "intuition": "A never-ending negative prefix has probability zero.",
+      "why": "The partial sums have mean zero. Their integrable limit has mean one. Existence of the displayed expectations alone cannot justify interchanging expectation and infinite summation.",
+      "position": "Almost sure stopping",
+      "proof_idea": "A never-ending negative prefix has probability zero.",
+      "lean_notes": "The cutoff depends on the realized path.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.no_action_probability",
+        "BanditRLProof.PolicyGradient.prefix_charge",
+        "BanditRLProof.PolicyGradient.charge"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.baseline_witness",
+      "title": "Integrable limit with a different mean",
+      "chapter": "rl-baseline-series",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Every term has mean zero, while the sum has mean one. Its negative has mean minus one. The expected norms are not summable.",
+      "math": "\\mathbb E\\sum_tY_t=1,\\quad\\mathbb E\\sum_t(-Y_t)=-1",
+      "intuition": "Combine predictability, termination and the integral of the constant one.",
+      "why": "The partial sums have mean zero. Their integrable limit has mean one. Existence of the displayed expectations alone cannot justify interchanging expectation and infinite summation.",
+      "position": "Integrable limit with a different mean",
+      "proof_idea": "Combine predictability, termination and the integral of the constant one.",
+      "lean_notes": "The explicit product-law test rules out vacuity. This is a counterexample under the ordinary integrability reading.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.predictable_charge",
+        "BanditRLProof.PolicyGradient.eventual_charge"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.centered_product",
+      "title": "Pull a known factor outside",
+      "chapter": "rl-baseline-exchange",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A predictable scalar times a conditionally centered score is centered when the score and product are integrable.",
+      "math": "\\mathbb E[bs\\mid\\mathcal F_t]=0,\\quad\\mathbb E[bs]=0",
+      "intuition": "Use the pull-out property and then take expectations.",
+      "why": "A known multiplier preserves the zero conditional mean of an integrable score if their product is integrable. A separate bound on the expected norms is sufficient to pass to an infinite series.",
+      "position": "Pull a known factor outside",
+      "proof_idea": "Use the pull-out property and then take expectations.",
+      "lean_notes": "This calculation concerns one fixed time.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.absolute_exchange",
+      "title": "An integrable centered series",
+      "chapter": "rl-baseline-exchange",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "For centered integrable terms with summable expected norms the sum is almost surely absolutely convergent and integrable with mean zero.",
+      "math": "\\sum_t\\mathbb E\\|v_t\\|<\\infty\\ \\Longrightarrow\\ \\mathbb E\\sum_t v_t=0",
+      "intuition": "First integrate the nonnegative series of norms.",
+      "why": "A known multiplier preserves the zero conditional mean of an integrable score if their product is integrable. A separate bound on the expected norms is sufficient to pass to an infinite series.",
+      "position": "An integrable centered series",
+      "proof_idea": "First integrate the nonnegative series of norms.",
+      "lean_notes": "The vector space is complete.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.baseline_zero",
+      "title": "Center the discounted series",
+      "chapter": "rl-baseline-adjustment",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The baseline series is summable almost surely, integrable and centered.",
+      "math": "\\mathbb E\\sum_t\\gamma^t b_t s_t=0",
+      "intuition": "The known factor gives zero mean in each round. Summable expected norms allow exchange.",
+      "why": "If an integrable original estimate has mean g and is almost surely the unconditional sum of its terms, subtracting the centered baseline series preserves that mean.",
+      "position": "Center the discounted series",
+      "proof_idea": "The known factor gives zero mean in each round. Summable expected norms allow exchange.",
+      "lean_notes": "With explicit norm control this result allows any real geometric factor.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.centered_product",
+        "BanditRLProof.PolicyGradient.absolute_exchange"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.subtract_baseline",
+      "title": "Preserve a supplied mean",
+      "chapter": "rl-baseline-adjustment",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The adjusted series is summable almost surely, integrable and has the same mean as the original estimator.",
+      "math": "\\mathbb E\\sum_t\\gamma^t(q_t-b_t)s_t=g",
+      "intuition": "Subtract the two series on the event where both converge.",
+      "why": "If an integrable original estimate has mean g and is almost surely the unconditional sum of its terms, subtracting the centered baseline series preserves that mean.",
+      "position": "Preserve a supplied mean",
+      "proof_idea": "Subtract the two series on the event where both converge.",
+      "lean_notes": "The original series is supplied as an almost sure unconditional sum.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.baseline_zero"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.bounded_charges",
+      "title": "Geometric control",
+      "chapter": "rl-bounded-baseline",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "All products are integrable and their discounted expected norms form a summable sequence.",
+      "math": "\\mathbb E\\|\\gamma^t b_t s_t\\|\\le\\gamma^t BM",
+      "intuition": "Use the probability-space integral of a deterministic bound.",
+      "why": "Uniform bounds on both factors make the expected norms geometrically summable. The resulting estimate keeps its original mean, although its variance may increase.",
+      "position": "Geometric control",
+      "proof_idea": "Use the probability-space integral of a deterministic bound.",
+      "lean_notes": "Centering is unnecessary for this size estimate.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.bounded_baseline",
+      "title": "A bounded version of the lemma",
+      "chapter": "rl-bounded-baseline",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The baseline series has mean zero. The adjusted series is summable almost surely, integrable and has mean g.",
+      "math": "\\mathbb E Z=0,\\qquad\\mathbb E(Y-Z)=g",
+      "intuition": "Use the geometric bound to supply the extra hypothesis of the series theorem.",
+      "why": "Uniform bounds on both factors make the expected norms geometrically summable. The resulting estimate keeps its original mean, although its variance may increase.",
+      "position": "A bounded version of the lemma",
+      "proof_idea": "Use the geometric bound to supply the extra hypothesis of the series theorem.",
+      "lean_notes": "This is a sufficient-condition repair. A variance claim would need additional information.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.bounded_charges",
+        "BanditRLProof.PolicyGradient.baseline_zero",
+        "BanditRLProof.PolicyGradient.subtract_baseline"
+      ]
     }
   ]
 }

@@ -1244,3 +1244,9 @@ import BanditRLProof.OnlineOnePassExample
 import BanditRLProof.RL.TabularSoftmax
 import BanditRLProof.RL.DifferentiablePolicy
 import BanditRLProof.RL.PolicyScore
+import BanditRLProof.RL.BinaryPolicyScore
+import BanditRLProof.RL.BaselineCharges
+import BanditRLProof.RL.BaselineSeries
+import BanditRLProof.RL.BaselineExchange
+import BanditRLProof.RL.BaselineAdjustment
+import BanditRLProof.RL.BoundedBaseline
