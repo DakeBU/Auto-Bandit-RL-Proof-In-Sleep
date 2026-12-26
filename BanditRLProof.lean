@@ -1357,3 +1357,7 @@ import BanditRLProof.OnlinePenaltyTraining
 import BanditRLProof.OnlinePenaltyRates
 import BanditRLProof.OnlineSVMRates
 import BanditRLProof.OnlineLogisticPenalty
+import BanditRLProof.RL.AscentRow
+import BanditRLProof.RL.AscentReciprocal
+import BanditRLProof.RL.AscentDenominator
+import BanditRLProof.RL.AscentLimit

@@ -115954,6 +115954,754 @@
           "sections": "Uniform training indices"
         }
       ]
+    },
+    {
+      "slug": "rl-ascent-row",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 121 / PDF p. 133",
+        "pdf_page": 133,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "A row argument for Theorem 10.3"
+      },
+      "notation": [
+        {
+          "term": "z",
+          "meaning": "Current logits."
+        },
+        {
+          "term": "p",
+          "meaning": "Probabilities proportional to the exponentials of the logits."
+        },
+        {
+          "term": "b",
+          "meaning": "Current gains, held fixed during one update."
+        },
+        {
+          "term": "c",
+          "meaning": "Scalar shared by the row."
+        }
+      ],
+      "algorithm": {
+        "title": "Update with centered gains",
+        "kind": "One softmax ascent step",
+        "steps": [
+          {
+            "title": "Take the mean",
+            "detail": "Use the old probabilities.",
+            "math": "\\sum_i p_i b_i=0",
+            "fallback": "The gain is centered."
+          },
+          {
+            "title": "Move the logits",
+            "detail": "Multiply by each action probability.",
+            "math": "z_i'=z_i+cp_i b_i",
+            "fallback": "The increments sum to zero."
+          },
+          {
+            "title": "Normalize again",
+            "detail": "Use the new logits.",
+            "math": "p_i'=e^{z_i'}/\\sum_j e^{z_j'}",
+            "fallback": "The gains still refer to the old policy."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.ascent_row_mass",
+        "BanditRLProof.PolicyGradient.ascent_row_gain"
+      ],
+      "source_theorems": [
+        {
+          "label": "Total logit invariant",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+          "math": "\\sum_i z'_i=\\sum_i z_i",
+          "fallback": "The sum of logits is preserved.",
+          "plain": "The sum of logits is preserved.",
+          "relationship": "Factor out the common coefficient.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "One finite nonempty softmax row with real logits and a real gain for each action. Each new logit adds the row coefficient times the old action probability times its gain.",
+            "assumptions": "Centered gains.",
+            "parameters": "Any real coefficient.",
+            "guarantee": "The sum of logits is preserved.",
+            "evaluation": "Check a negative coefficient for mass conservation, a large positive coefficient for improvement, and an uncentered failure."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The gains are centered under the old probabilities."
+          }
+        },
+        {
+          "label": "Old advantage under the new row",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+          "math": "0\\le\\sum_i p_i'b_i",
+          "fallback": "The new row averages old gains to a nonnegative number.",
+          "plain": "The new row averages old gains to a nonnegative number.",
+          "relationship": "Compare unnormalized summands by sign.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "One finite nonempty softmax row with real logits and a real gain for each action. Each new logit adds the row coefficient times the old action probability times its gain.",
+            "assumptions": "Centered gains.",
+            "parameters": "Nonnegative coefficient.",
+            "guarantee": "The new row averages old gains to a nonnegative number.",
+            "evaluation": "Check a negative coefficient for mass conservation, a large positive coefficient for improvement, and an uncentered failure."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Use both positive normalizers."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two equally likely actions",
+        "intro": "Start at zero logits with gains one and minus one.",
+        "steps": [
+          {
+            "title": "Initial row",
+            "detail": "Both weights are one.",
+            "math": "p_1=p_2=1/2",
+            "fallback": "The mean gain is zero."
+          },
+          {
+            "title": "Take a step",
+            "detail": "The logits move by opposite amounts.",
+            "math": "z'=(c/2,-c/2)",
+            "fallback": "Their sum stays zero."
+          },
+          {
+            "title": "Compare odds",
+            "detail": "For positive steps the first weight is larger.",
+            "math": "p_1'/p_2'=e^c>1",
+            "fallback": "The new mean gain is positive."
+          }
+        ],
+        "takeaway": "A positive step favors actions with positive old advantage.",
+        "boundary": "A negative coefficient preserves the sum of logits but may reverse the improvement."
+      },
+      "proof_bridge": {
+        "title": "Compare before dividing",
+        "summary": "Use positivity of the normalizer twice.",
+        "steps": [
+          {
+            "title": "Remove the old denominator",
+            "detail": "Multiply out the old centered mean.",
+            "math": "\\sum_i e^{z_i}b_i=0",
+            "fallback": "It is still zero."
+          },
+          {
+            "title": "Use both signs",
+            "detail": "A negative term receives a smaller weight and a positive term a larger one.",
+            "math": "e^{z_i'}b_i\\ge e^{z_i}b_i",
+            "fallback": "Each contribution increases weakly."
+          },
+          {
+            "title": "Sum and divide",
+            "detail": "Divide by the new normalizer.",
+            "math": "\\sum_i p_i'b_i\\ge0",
+            "fallback": "This gives the row condition."
+          }
+        ],
+        "boundary": "Apply the performance difference identity before concluding state values improve."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 120 / PDF p. 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "sections": "Softmax probabilities"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 119 / PDF p. 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+          "sections": "Initial state coverage"
+        }
+      ]
+    },
+    {
+      "slug": "rl-ascent-reciprocal",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 121 / PDF p. 133",
+        "pdf_page": 133,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Reciprocal weights in the proof of Theorem 10.3"
+      },
+      "notation": [
+        {
+          "term": "z",
+          "meaning": "Current logits."
+        },
+        {
+          "term": "p",
+          "meaning": "Probabilities proportional to the exponentials of the logits."
+        },
+        {
+          "term": "b",
+          "meaning": "Current gains, held fixed during one update."
+        },
+        {
+          "term": "c",
+          "meaning": "Scalar shared by the row."
+        }
+      ],
+      "algorithm": {
+        "title": "Change the quantity being tracked",
+        "kind": "Cancel a small action probability",
+        "steps": [
+          {
+            "title": "Record the increment",
+            "detail": "Keep the gain and step explicit.",
+            "math": "q_i=cp_i b_i",
+            "fallback": "Its magnitude is at most the product of the two bounds."
+          },
+          {
+            "title": "Take reciprocals",
+            "detail": "Use the unnormalized action weight.",
+            "math": "f_i=e^{-z_i}",
+            "fallback": "Now the action probability cancels."
+          },
+          {
+            "title": "Keep the common scale",
+            "detail": "Multiply the old reciprocal by the probability.",
+            "math": "f_i p_i=1/Z",
+            "fallback": "This factor is the same for all actions."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.reciprocal_exp_step",
+        "BanditRLProof.PolicyGradient.row_step_range",
+        "BanditRLProof.PolicyGradient.row_reciprocal_growth",
+        "BanditRLProof.PolicyGradient.row_reciprocal_drop"
+      ],
+      "source_theorems": [
+        {
+          "label": "Exponential tangent",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+          "math": "qe^{-x-q}\\le e^{-x}-e^{-x-q}",
+          "fallback": "A tangent bound controls a reciprocal difference.",
+          "plain": "A tangent bound controls a reciprocal difference.",
+          "relationship": "Multiply the tangent inequality at zero by a positive exponential.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "One finite nonempty softmax row with real logits and a real gain for each action. Each new logit adds the row coefficient times the old action probability times its gain.",
+            "assumptions": "No sign restrictions.",
+            "parameters": "Real input and increment.",
+            "guarantee": "A tangent bound controls a reciprocal difference.",
+            "evaluation": "Check a negative scalar increment, a uniform row, the bound on growth and the strict drop for a positive gain."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Combine exponents before rearranging."
+          }
+        },
+        {
+          "label": "Increment range",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+          "math": "|cp_i b_i|\\le uM",
+          "fallback": "Every step has bounded magnitude.",
+          "plain": "Every step has bounded magnitude.",
+          "relationship": "Use the unit upper bound on the probability.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "One finite nonempty softmax row with real logits and a real gain for each action. Each new logit adds the row coefficient times the old action probability times its gain.",
+            "assumptions": "Absolute gain at most M.",
+            "parameters": "Coefficient between zero and u.",
+            "guarantee": "Every step has bounded magnitude.",
+            "evaluation": "Check a negative scalar increment, a uniform row, the bound on growth and the strict drop for a positive gain."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Keep the upper bound on the coefficient nonnegative."
+          }
+        },
+        {
+          "label": "Possible growth",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+          "math": "f'_i-f_i\\le e^{uM}uM/Z",
+          "fallback": "No action grows faster than the stated reciprocal bound.",
+          "plain": "No action grows faster than the stated reciprocal bound.",
+          "relationship": "Use the upper exponential multiplier.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "One finite nonempty softmax row with real logits and a real gain for each action. Each new logit adds the row coefficient times the old action probability times its gain.",
+            "assumptions": "Nonnegative bounded coefficient and bounded gains.",
+            "parameters": "Any action.",
+            "guarantee": "No action grows faster than the stated reciprocal bound.",
+            "evaluation": "Check a negative scalar increment, a uniform row, the bound on growth and the strict drop for a positive gain."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The probability cancels after expanding the quotient."
+          }
+        },
+        {
+          "label": "Mandatory decrease",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+          "math": "f_i-f'_i\\ge e^{-uM}l\\delta/Z",
+          "fallback": "A sufficiently good action has a definite drop.",
+          "plain": "A sufficiently good action has a definite drop.",
+          "relationship": "Use lower bounds on the gain and the coefficient.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "One finite nonempty softmax row with real logits and a real gain for each action. Each new logit adds the row coefficient times the old action probability times its gain.",
+            "assumptions": "Positive floors and finite bounds.",
+            "parameters": "An action above the gain floor.",
+            "guarantee": "A sufficiently good action has a definite drop.",
+            "evaluation": "Check a negative scalar increment, a uniform row, the bound on growth and the strict drop for a positive gain."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Keep the common denominator positive."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "An action with small probability",
+        "intro": "Suppose the two unnormalized weights are one and ninety-nine.",
+        "steps": [
+          {
+            "title": "Small probability",
+            "detail": "The first action is selected once in a hundred draws on average.",
+            "math": "p_1=1/100",
+            "fallback": "Its reciprocal exponential is one."
+          },
+          {
+            "title": "Large probability",
+            "detail": "The second action has weight ninety-nine.",
+            "math": "p_2=99/100",
+            "fallback": "Its reciprocal exponential is one over ninety-nine."
+          },
+          {
+            "title": "Compare the products",
+            "detail": "Both products equal one over a hundred.",
+            "math": "f_1p_1=f_2p_2=1/100",
+            "fallback": "Only the common denominator survives."
+          }
+        ],
+        "takeaway": "The individual action can be rare. The reciprocal calculation pays the same denominator for every action.",
+        "boundary": "The descent bound needs a positive lower bound on both step and gain."
+      },
+      "proof_bridge": {
+        "title": "Two inequalities from one tangent",
+        "summary": "Let the coefficient lie between l and u and each absolute gain be at most M.",
+        "steps": [
+          {
+            "title": "Use a tangent",
+            "detail": "Multiply the exponential tangent inequality by the new reciprocal.",
+            "math": "f_i-f'_i\\ge q_i f'_i",
+            "fallback": "The sign of the increment is unrestricted."
+          },
+          {
+            "title": "Bound the multiplier",
+            "detail": "The new reciprocal differs by a bounded factor.",
+            "math": "e^{-uM}\\le e^{-q_i}\\le e^{uM}",
+            "fallback": "Use the upper end to bound possible growth."
+          },
+          {
+            "title": "Track a good action",
+            "detail": "If the gain exceeds a positive threshold, use the lower end.",
+            "math": "f_i-f_i'\\ge e^{-uM}l\\delta/Z",
+            "fallback": "The lower bound contains no individual probability."
+          }
+        ],
+        "boundary": "This comparison concerns unnormalized weights. The denominator can still vary between steps."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 120 / PDF p. 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "sections": "Softmax probabilities"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 119 / PDF p. 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+          "sections": "Initial state coverage"
+        }
+      ]
+    },
+    {
+      "slug": "rl-ascent-denominator",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 121 / PDF p. 133",
+        "pdf_page": 133,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Denominator bounds for the proof of Theorem 10.3"
+      },
+      "notation": [
+        {
+          "term": "z",
+          "meaning": "Current logits."
+        },
+        {
+          "term": "p",
+          "meaning": "Probabilities proportional to the exponentials of the logits."
+        },
+        {
+          "term": "b",
+          "meaning": "Current gains, held fixed during one update."
+        },
+        {
+          "term": "c",
+          "meaning": "Scalar shared by the row."
+        }
+      ],
+      "algorithm": {
+        "title": "Charge each increase to a decrease",
+        "kind": "Bound all action weights",
+        "steps": [
+          {
+            "title": "Fix two sequences",
+            "detail": "Let f fall and g rise on a common scale.",
+            "math": "f_t-f_{t+1}\\ge p/D_t",
+            "fallback": "The coefficient p is positive."
+          },
+          {
+            "title": "Use the same denominator",
+            "detail": "Bound the possible increase of g.",
+            "math": "g_{t+1}-g_t\\le q/D_t",
+            "fallback": "The coefficient q is nonnegative."
+          },
+          {
+            "title": "Compare",
+            "detail": "The indicated linear combination cannot increase.",
+            "math": "g_t+(q/p)f_t",
+            "fallback": "Use nonnegativity of f to bound g."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.bounded_row_denominators",
+        "BanditRLProof.PolicyGradient.row_barrier_bound"
+      ],
+      "source_theorems": [
+        {
+          "label": "A common upper bound",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+          "math": "\\exists B>0,\\ \\forall t\\ge N,\\ Z_t\\le B",
+          "fallback": "Bounded reciprocals and conserved total logits bound the normalizer.",
+          "plain": "Bounded reciprocals and conserved total logits bound the normalizer.",
+          "relationship": "Shift each coordinate until it is nonnegative.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "One finite nonempty softmax row with real logits and a real gain for each action. Each new logit adds the row coefficient times the old action probability times its gain.",
+            "assumptions": "Constant sum and individual reciprocal ceilings.",
+            "parameters": "Any tail of the sequence.",
+            "guarantee": "Bounded reciprocals and conserved total logits bound the normalizer.",
+            "evaluation": "Test constant rows, zero and signed comparison denominators and transfer with a factor of two."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Use a finite sum of fixed upper bounds."
+          }
+        },
+        {
+          "label": "Comparison of sequences",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+          "math": "g_t\\le g_N+(q/p)f_N",
+          "fallback": "A falling nonnegative sequence bounds another's growth.",
+          "plain": "A falling nonnegative sequence bounds another's growth.",
+          "relationship": "Combine the inequalities and induct from the start of the tail.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "One finite nonempty softmax row with real logits and a real gain for each action. Each new logit adds the row coefficient times the old action probability times its gain.",
+            "assumptions": "A nonnegative sequence f and the two stated change bounds.",
+            "parameters": "Positive p and nonnegative q.",
+            "guarantee": "A falling nonnegative sequence bounds another's growth.",
+            "evaluation": "Test constant rows, zero and signed comparison denominators and transfer with a factor of two."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Factor the common divisor before multiplying by the ratio."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Transferring a budget between coordinates",
+        "intro": "Suppose f starts at three and g at five. Allow twice as much growth as decrease.",
+        "steps": [
+          {
+            "title": "Set the ratio",
+            "detail": "Choose p equal to two and q equal to four.",
+            "math": "q/p=2",
+            "fallback": "Both comparisons use the same denominator."
+          },
+          {
+            "title": "Compute the initial sum",
+            "detail": "The weighted sum starts at eleven.",
+            "math": "5+2\\cdot3=11",
+            "fallback": "It can only decrease."
+          },
+          {
+            "title": "Discard a positive term",
+            "detail": "Nonnegativity of f bounds g.",
+            "math": "g_t\\le 11",
+            "fallback": "This holds at every later step."
+          }
+        ],
+        "takeaway": "Each other coordinate can use the same decreasing coordinate for its own bound.",
+        "boundary": "The comparison works even for totalized division by zero. A softmax normalizer is always strictly positive."
+      },
+      "proof_bridge": {
+        "title": "Conserve the sum of logits",
+        "summary": "Suppose each reciprocal exponential has a fixed upper bound.",
+        "steps": [
+          {
+            "title": "Lower bounds",
+            "detail": "The exponential tangent implies a lower bound on each coordinate.",
+            "math": "e^{-z_i}\\le R_i\\Rightarrow z_i+R_i\\ge0",
+            "fallback": "Each shifted coordinate is nonnegative."
+          },
+          {
+            "title": "Upper bounds",
+            "detail": "The sum of shifted coordinates is a fixed number K.",
+            "math": "z_i+R_i\\le K",
+            "fallback": "A single coordinate cannot exceed the whole sum."
+          },
+          {
+            "title": "Exponentiate",
+            "detail": "Sum finitely many bounds.",
+            "math": "Z\\le\\sum_i e^{K-R_i}",
+            "fallback": "The right side is independent of time."
+          }
+        ],
+        "boundary": "The application needs a constant logit sum and an upper bound for every reciprocal on the same tail."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 120 / PDF p. 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "sections": "Softmax probabilities"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 119 / PDF p. 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+          "sections": "Initial state coverage"
+        }
+      ]
+    },
+    {
+      "slug": "rl-ascent-limit",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 121 / PDF p. 133",
+        "pdf_page": 133,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Persistent gains in the proof of Theorem 10.3"
+      },
+      "notation": [
+        {
+          "term": "z",
+          "meaning": "Current logits."
+        },
+        {
+          "term": "p",
+          "meaning": "Probabilities proportional to the exponentials of the logits."
+        },
+        {
+          "term": "b",
+          "meaning": "Current gains, held fixed during one update."
+        },
+        {
+          "term": "c",
+          "meaning": "Scalar shared by the row."
+        }
+      ],
+      "algorithm": {
+        "title": "Assume a sustained positive gain",
+        "kind": "Rule out a persistent gain",
+        "steps": [
+          {
+            "title": "Select a tail",
+            "detail": "Keep one action above a fixed positive threshold.",
+            "math": "b_{t,i}\\ge\\delta\\quad(t\\ge N)",
+            "fallback": "The same action is selected throughout."
+          },
+          {
+            "title": "Compare reciprocals",
+            "detail": "Its decrease controls every other reciprocal.",
+            "math": "f_{t,i}-f_{t+1,i}\\ge p/Z_t",
+            "fallback": "Here p is a fixed positive constant."
+          },
+          {
+            "title": "Use the invariant",
+            "detail": "All logits have lower bounds and a constant sum.",
+            "math": "Z_t\\le B",
+            "fallback": "The normalizer has a common upper bound."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.no_persistent_gain",
+        "BanditRLProof.PolicyGradient.row_limit_nonpos"
+      ],
+      "source_theorems": [
+        {
+          "label": "No positive floor",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+          "math": "\\forall\\delta>0,\\ \\forall N,\\ \\exists t\\ge N,\\ b_{t,i}<\\delta",
+          "fallback": "Every tail has a gain below each prescribed positive threshold.",
+          "plain": "Every tail has a gain below each prescribed positive threshold.",
+          "relationship": "A persistent positive gain forces a uniformly decreasing positive reciprocal.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "One finite nonempty softmax row with real logits and a real gain for each action. Each new logit adds the row coefficient times the old action probability times its gain.",
+            "assumptions": "Centered bounded gains and the exact updates.",
+            "parameters": "The coefficient has positive lower and finite upper bounds.",
+            "guarantee": "Every tail has a gain below each prescribed positive threshold.",
+            "evaluation": "Test a flat single-action row and a centered pair that stays unchanged at zero step."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Bound the denominator before choosing the number of steps."
+          }
+        },
+        {
+          "label": "Sign of a coordinate limit",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+          "math": "b_{t,i}\\to v\\Rightarrow v\\le0",
+          "fallback": "A convergent gain cannot have a positive limit.",
+          "plain": "A convergent gain cannot have a positive limit.",
+          "relationship": "A positive limit would eventually give a floor at half that limit.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "One finite nonempty softmax row with real logits and a real gain for each action. Each new logit adds the row coefficient times the old action probability times its gain.",
+            "assumptions": "The row hypotheses and coordinate convergence.",
+            "parameters": "Any fixed action.",
+            "guarantee": "A convergent gain cannot have a positive limit.",
+            "evaluation": "Test a flat single-action row and a centered pair that stays unchanged at zero step."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Apply the tail conclusion at the resulting time."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Why the coefficient needs a positive floor",
+        "intro": "Take two zero logits with centered gains one and minus one.",
+        "steps": [
+          {
+            "title": "Start uniformly",
+            "detail": "The mean gain vanishes.",
+            "math": "p=(1/2,1/2)",
+            "fallback": "The first gain is positive."
+          },
+          {
+            "title": "Set the step to zero",
+            "detail": "Neither logit moves.",
+            "math": "z'=z",
+            "fallback": "The same pair persists."
+          },
+          {
+            "title": "Try to apply the result",
+            "detail": "No positive number is below every coefficient.",
+            "math": "0<l\\le0",
+            "fallback": "The inconsistent premise exposes the boundary."
+          }
+        ],
+        "takeaway": "A positive coefficient floor turns a persistent gain into a contradiction.",
+        "boundary": "A gain sequence may oscillate. The limit statement applies only when that coordinate converges."
+      },
+      "proof_bridge": {
+        "title": "Count enough steps",
+        "summary": "Let f be the reciprocal of the selected weight.",
+        "steps": [
+          {
+            "title": "Uniform drop",
+            "detail": "Use the ceiling on every denominator.",
+            "math": "f_t-f_{t+1}\\ge p/B",
+            "fallback": "Each drop has a fixed positive lower bound."
+          },
+          {
+            "title": "Repeat",
+            "detail": "Induct from the start of the tail.",
+            "math": "f_{N+k}+kp/B\\le f_N",
+            "fallback": "Take k large enough to exceed the initial budget."
+          },
+          {
+            "title": "Use positivity",
+            "detail": "The reciprocal exponential remains strictly positive.",
+            "math": "f_{N+k}>0",
+            "fallback": "The assumed tail cannot exist."
+          }
+        ],
+        "boundary": "The limit of a convergent coordinate is nonpositive. Establishing convergence requires an additional argument."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 120 / PDF p. 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "sections": "Softmax probabilities"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 119 / PDF p. 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+          "sections": "Initial state coverage"
+        }
+      ]
     }
   ]
 }

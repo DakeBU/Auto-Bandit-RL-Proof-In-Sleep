@@ -12891,6 +12891,90 @@
         "These are expected regularized empirical risk estimates at fixed parameter values."
       ],
       "status": "compiled"
+    },
+    {
+      "slug": "rl-ascent-row",
+      "title": "Can a large step spoil an improving row?",
+      "short_title": "One softmax ascent step",
+      "summary": "A centered gain averages to a nonnegative number under the updated row at every nonnegative step size. Compare the action weights before normalizing.",
+      "audience": "Readers studying how gain signs control a softmax update.",
+      "completion_definition": "Predict the sign of the new mean gain without computing the normalizer.",
+      "learning_goals": [
+        "Separate logits from probabilities.",
+        "Locate the centering assumption.",
+        "Compare the two weighted sums."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/AscentRow.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "Apply the performance difference identity before concluding state values improve."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-ascent-reciprocal",
+      "title": "Why study the reciprocal of an action weight?",
+      "short_title": "Cancel a small action probability",
+      "summary": "The logit increment includes the probability of the chosen action. Multiplying by the reciprocal exponential cancels that factor and reveals a common denominator for the entire row.",
+      "audience": "Readers studying why the same normalizer controls both growth and decrease.",
+      "completion_definition": "Explain which comparison requires a positive gain floor.",
+      "learning_goals": [
+        "Bound the logit increment.",
+        "Cancel the action weight.",
+        "Separate upper and lower estimates."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/AscentReciprocal.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "This comparison concerns unnormalized weights. The denominator can still vary between steps."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-ascent-denominator",
+      "title": "Can the other actions make the denominator explode?",
+      "short_title": "Bound all action weights",
+      "summary": "A single reciprocal that falls steadily on the common scale limits growth in every other coordinate. The invariant sum of logits converts these bounds into a ceiling on the normalizer.",
+      "audience": "Readers studying how a comparison between two sequences controls an entire finite row.",
+      "completion_definition": "Identify where finiteness turns coordinate bounds into a common bound.",
+      "learning_goals": [
+        "Combine two one-step inequalities.",
+        "Read a lower bound on a logit.",
+        "Use the constant sum for an upper bound."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/AscentDenominator.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The application needs a constant logit sum and an upper bound for every reciprocal on the same tail."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-ascent-limit",
+      "title": "Could a rare action stay better forever?",
+      "short_title": "Rule out a persistent gain",
+      "summary": "Suppose one gain were always at least a fixed positive threshold after some time. The reciprocal of that action weight would have to drop by a fixed amount at every later step. Positivity rules this out.",
+      "audience": "Readers studying the distinction between ruling out a positive tail and proving convergence.",
+      "completion_definition": "Explain why a positive limit contradicts the tail conclusion.",
+      "learning_goals": [
+        "State the tail quantifiers.",
+        "Find a uniform amount of decrease.",
+        "Pass to a coordinate limit."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/AscentLimit.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The limit of a convergent coordinate is nonpositive. Establishing convergence requires an additional argument."
+      ],
+      "status": "compiled"
     }
   ]
 }

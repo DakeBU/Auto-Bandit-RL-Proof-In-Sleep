@@ -744,3 +744,7 @@ import Tests.OnlinePenaltyTraining
 import Tests.OnlinePenaltyRates
 import Tests.OnlineSVMRates
 import Tests.OnlineLogisticPenalty
+import Tests.AscentRow
+import Tests.AscentReciprocal
+import Tests.AscentDenominator
+import Tests.AscentLimit

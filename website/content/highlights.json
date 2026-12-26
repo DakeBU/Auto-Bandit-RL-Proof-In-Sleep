@@ -43488,6 +43488,188 @@
         "BanditRL.OnlineTraining.logistic_zero_cap",
         "BanditRL.OnlineTraining.penalty_rates"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.ascent_row_mass",
+      "title": "Total logit invariant",
+      "chapter": "rl-ascent-row",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The sum of logits is preserved.",
+      "math": "\\sum_i z'_i=\\sum_i z_i",
+      "intuition": "Factor out the common coefficient.",
+      "why": "A centered gain averages to a nonnegative number under the updated row at every nonnegative step size. Compare the action weights before normalizing.",
+      "position": "Total logit invariant",
+      "proof_idea": "Factor out the common coefficient.",
+      "lean_notes": "The gains are centered under the old probabilities.",
+      "dependencies": [
+        "BanditRLProof.StochasticGradientBandit.softmaxProbability"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.ascent_row_gain",
+      "title": "Old advantage under the new row",
+      "chapter": "rl-ascent-row",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The new row averages old gains to a nonnegative number.",
+      "math": "0\\le\\sum_i p_i'b_i",
+      "intuition": "Compare unnormalized summands by sign.",
+      "why": "A centered gain averages to a nonnegative number under the updated row at every nonnegative step size. Compare the action weights before normalizing.",
+      "position": "Old advantage under the new row",
+      "proof_idea": "Compare unnormalized summands by sign.",
+      "lean_notes": "Use both positive normalizers.",
+      "dependencies": [
+        "BanditRLProof.StochasticGradientBandit.softmaxDenominator_pos"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.reciprocal_exp_step",
+      "title": "Exponential tangent",
+      "chapter": "rl-ascent-reciprocal",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A tangent bound controls a reciprocal difference.",
+      "math": "qe^{-x-q}\\le e^{-x}-e^{-x-q}",
+      "intuition": "Multiply the tangent inequality at zero by a positive exponential.",
+      "why": "The logit increment includes the probability of the chosen action. Multiplying by the reciprocal exponential cancels that factor and reveals a common denominator for the entire row.",
+      "position": "Exponential tangent",
+      "proof_idea": "Multiply the tangent inequality at zero by a positive exponential.",
+      "lean_notes": "Combine exponents before rearranging.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.row_step_range",
+      "title": "Increment range",
+      "chapter": "rl-ascent-reciprocal",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Every step has bounded magnitude.",
+      "math": "|cp_i b_i|\\le uM",
+      "intuition": "Use the unit upper bound on the probability.",
+      "why": "The logit increment includes the probability of the chosen action. Multiplying by the reciprocal exponential cancels that factor and reveals a common denominator for the entire row.",
+      "position": "Increment range",
+      "proof_idea": "Use the unit upper bound on the probability.",
+      "lean_notes": "Keep the upper bound on the coefficient nonnegative.",
+      "dependencies": [
+        "BanditRLProof.StochasticGradientBandit.softmaxProbability_le_one"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.row_reciprocal_growth",
+      "title": "Possible growth",
+      "chapter": "rl-ascent-reciprocal",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "No action grows faster than the stated reciprocal bound.",
+      "math": "f'_i-f_i\\le e^{uM}uM/Z",
+      "intuition": "Use the upper exponential multiplier.",
+      "why": "The logit increment includes the probability of the chosen action. Multiplying by the reciprocal exponential cancels that factor and reveals a common denominator for the entire row.",
+      "position": "Possible growth",
+      "proof_idea": "Use the upper exponential multiplier.",
+      "lean_notes": "The probability cancels after expanding the quotient.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.reciprocal_exp_step",
+        "BanditRLProof.PolicyGradient.row_step_range"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.row_reciprocal_drop",
+      "title": "Mandatory decrease",
+      "chapter": "rl-ascent-reciprocal",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "A sufficiently good action has a definite drop.",
+      "math": "f_i-f'_i\\ge e^{-uM}l\\delta/Z",
+      "intuition": "Use lower bounds on the gain and the coefficient.",
+      "why": "The logit increment includes the probability of the chosen action. Multiplying by the reciprocal exponential cancels that factor and reveals a common denominator for the entire row.",
+      "position": "Mandatory decrease",
+      "proof_idea": "Use lower bounds on the gain and the coefficient.",
+      "lean_notes": "Keep the common denominator positive.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.reciprocal_exp_step",
+        "BanditRLProof.PolicyGradient.row_step_range"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.bounded_row_denominators",
+      "title": "A common upper bound",
+      "chapter": "rl-ascent-denominator",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Bounded reciprocals and conserved total logits bound the normalizer.",
+      "math": "\\exists B>0,\\ \\forall t\\ge N,\\ Z_t\\le B",
+      "intuition": "Shift each coordinate until it is nonnegative.",
+      "why": "A single reciprocal that falls steadily on the common scale limits growth in every other coordinate. The invariant sum of logits converts these bounds into a ceiling on the normalizer.",
+      "position": "A common upper bound",
+      "proof_idea": "Shift each coordinate until it is nonnegative.",
+      "lean_notes": "Use a finite sum of fixed upper bounds.",
+      "dependencies": [
+        "BanditRLProof.StochasticGradientBandit.softmaxDenominator_pos"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.row_barrier_bound",
+      "title": "Comparison of sequences",
+      "chapter": "rl-ascent-denominator",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "A falling nonnegative sequence bounds another's growth.",
+      "math": "g_t\\le g_N+(q/p)f_N",
+      "intuition": "Combine the inequalities and induct from the start of the tail.",
+      "why": "A single reciprocal that falls steadily on the common scale limits growth in every other coordinate. The invariant sum of logits converts these bounds into a ceiling on the normalizer.",
+      "position": "Comparison of sequences",
+      "proof_idea": "Combine the inequalities and induct from the start of the tail.",
+      "lean_notes": "Factor the common divisor before multiplying by the ratio.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.no_persistent_gain",
+      "title": "No positive floor",
+      "chapter": "rl-ascent-limit",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Every tail has a gain below each prescribed positive threshold.",
+      "math": "\\forall\\delta>0,\\ \\forall N,\\ \\exists t\\ge N,\\ b_{t,i}<\\delta",
+      "intuition": "A persistent positive gain forces a uniformly decreasing positive reciprocal.",
+      "why": "Suppose one gain were always at least a fixed positive threshold after some time. The reciprocal of that action weight would have to drop by a fixed amount at every later step. Positivity rules this out.",
+      "position": "No positive floor",
+      "proof_idea": "A persistent positive gain forces a uniformly decreasing positive reciprocal.",
+      "lean_notes": "Bound the denominator before choosing the number of steps.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.ascent_row_mass",
+        "BanditRLProof.PolicyGradient.row_reciprocal_growth",
+        "BanditRLProof.PolicyGradient.row_reciprocal_drop",
+        "BanditRLProof.PolicyGradient.row_barrier_bound",
+        "BanditRLProof.PolicyGradient.bounded_row_denominators"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.row_limit_nonpos",
+      "title": "Sign of a coordinate limit",
+      "chapter": "rl-ascent-limit",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "A convergent gain cannot have a positive limit.",
+      "math": "b_{t,i}\\to v\\Rightarrow v\\le0",
+      "intuition": "A positive limit would eventually give a floor at half that limit.",
+      "why": "Suppose one gain were always at least a fixed positive threshold after some time. The reciprocal of that action weight would have to drop by a fixed amount at every later step. Positivity rules this out.",
+      "position": "Sign of a coordinate limit",
+      "proof_idea": "A positive limit would eventually give a floor at half that limit.",
+      "lean_notes": "Apply the tail conclusion at the resulting time.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.no_persistent_gain"
+      ]
     }
   ]
 }
