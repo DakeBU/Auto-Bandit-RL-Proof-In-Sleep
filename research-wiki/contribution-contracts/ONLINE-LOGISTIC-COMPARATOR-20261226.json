@@ -1,0 +1,172 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-LOGISTIC-COMPARATOR-20261226",
+  "route": "online-learning/chapter-3/logistic-comparator",
+  "frontier_cell": "online-logistic-comparator",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Problem 3.1, the penalized comparison term, printed p. 33 / PDF p. 45",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=45"
+  },
+  "target": "Upper bound the penalized objective at a specific point using two fixed constants and the horizon.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineLogisticComparator.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineTraining.log_ray_budget",
+    "BanditRL.OnlineTraining.logistic_comparator"
+  ],
+  "source_assumptions": [
+    "The training set is finite and nonempty. R is a nonnegative penalty scale and T is a positive natural number. The deterministic construction works with real labels in a real inner product space.",
+    "R may vanish here. Using the actual step of Example 3.5 requires a positive feature bound."
+  ],
+  "representation": [
+    "The result allows an unattained infimum of the original objective. It does not replace the separate analysis of the random training output.",
+    "The conclusion provides a feasible comparator with the exact quadratic coefficient from the example."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Reuse empirical and logisticLoss from Example 3.5 and Mathlib subspace compactness. The existing strict separation result concerns a narrower kind of dataset."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineTraining.logistic_ray",
+      "Real.log_sqrt",
+      "Real.exp_neg"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineTraining.log_ray_budget",
+      "BanditRL.OnlineTraining.logistic_comparator"
+    ],
+    "known_consumers": [
+      "Tests.OnlineLogisticComparatorCanary.first_horizon",
+      "Tests.OnlineLogisticComparatorCanary.four_observations",
+      "Tests.OnlineLogisticComparatorCanary.zero_penalty",
+      "Tests.OnlineLogisticComparatorCanary.opposed_data"
+    ],
+    "planned_consumers": [
+      "Insert the comparator under the penalized minimum in the verified stochastic estimate."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Choose the ray before the horizon so that the resulting constants are uniform."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-logistic-comparator",
+    "blind_decoder": "Independent neutral_o reconstructed the masked rows, residual subspace, summed versus averaged losses, fixed ray, horizon-dependent comparator and constants chosen before the horizon. Packet SHA256 values 3e0e8cc1ea3634f7d18401ade13b82d713844950d191bc9a257effa293f64240",
+    "source_reviewer": "Independent repair_source verified the source pages and all ten statements. The exercise gives no printed solution. This argument solves the deterministic comparison. The expected loss also uses the source sampling assumptions and an additional leading term.",
+    "remaining_semantic_delta": "The result allows an unattained infimum of the original objective. It does not replace the separate analysis of the random training output. The conclusion provides a feasible comparator with the exact quadratic coefficient from the example."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The infimum of the training risk may be unattained. The exercise asks for a bound on the regularized comparison term which survives that possibility.",
+    "focus_targets": [
+      "BanditRL.OnlineTraining.log_ray_budget",
+      "BanditRL.OnlineTraining.logistic_comparator"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: How far should the comparator move?",
+    "banditrlwiki": "no-change-with-reason: The logistic comparison permits arbitrary fixed nonempty finite data, including partially separable data. The expected training loss in Example 3.5 still has its own leading term and sampling assumptions.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The deterministic term alone does not include the expected excess of the sampled iterates.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineLogisticComparator",
+      "python -B -m unittest tools.test_book_registry",
+      "Check horizons one and four, the zero scale and training data with two opposing labels."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineLogisticComparator.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-logistic-comparator:3e0e8cc1ea3634f7d18401ade13b82d713844950d191bc9a257effa293f64240"
+      ],
+      "expected_information_gain": "Upper bound the penalized objective at a specific point using two fixed constants and the horizon.",
+      "shared_verified_context_digest": "3e0e8cc1ea3634f7d18401ade13b82d713844950d191bc9a257effa293f64240"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Use the two-term square bound.",
+      "selection_reason": "Choose the ray before the horizon so that the resulting constants are uniform."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 2,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Problem 3.1, the penalized comparison term",
+        "The regularized minimum",
+        "Averaging the training decisions"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineTraining.log_ray_budget",
+        "BanditRL.OnlineTraining.logistic_comparator"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

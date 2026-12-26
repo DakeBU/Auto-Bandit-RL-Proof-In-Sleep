@@ -689,3 +689,7 @@ import Tests.EpisodeGradient
 import Tests.GradientSmooth
 import Tests.AscentStep
 import Tests.AscentMinimum
+import Tests.OnlineMarginSplit
+import Tests.OnlineMarginSublevel
+import Tests.OnlineLogisticRay
+import Tests.OnlineLogisticComparator

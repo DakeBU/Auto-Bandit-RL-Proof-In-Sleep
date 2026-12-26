@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Problem 3.1, approximation to the infimum, printed p. 33 / PDF p. 45",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=45"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A nonempty finite training set in a real inner product space with real labels. The signed margins are linear in the parameter. The comparison is about training risk averaged over sample indices.",
+    "Only the conversion to a mean requires a positive sample count."
+  ],
+  "representation": [
+    "The exponential bound uses a deliberately chosen ray. It gives no claim that stochastic iterates follow this direction.",
+    "The signed-margin linear map gives the exact exponents of the earlier logistic loss."
+  ],
+  "signatures": {
+    "BanditRL.OnlineTraining.ray_comparison": {
+      "header": "theorem ray_comparison {E : Type*} [AddCommGroup E] [Module ℝ E] {N : ℕ}\n    (A : E →ₗ[ℝ] (Fin N → ℝ)) (u v x : E)\n    (hv : ∀ i, 0 ≤ A v i ∧ (movable A i → 1 ≤ A v i))\n    (t : ℝ) (ht : 0 ≤ t) :\n    marginLoss (A (u + t • v)) + marginLoss (fixedMargins A x) ≤\n      marginLoss (A x) + marginLoss (fixedMargins A u) +\n        (∑ i, Real.exp (-A u i)) * Real.exp (-t)",
+      "sha256": "28bbbe4b92f01b7bd51b5526efee11d16ec553b3795403dde53dbf466f9eed25"
+    },
+    "BanditRL.OnlineTraining.logistic_ray": {
+      "header": "theorem logistic_ray {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    {N : ℕ} [NeZero N] (z : Fin N → E) (y : Fin N → ℝ) :\n    ∃ (u v : E) (C : ℝ), 0 < C ∧ ∀ t : ℝ, 0 ≤ t →\n      empirical (logisticLoss z y) (u + t • v) ≤\n        sInf (Set.range (empirical (logisticLoss z y))) + C * Real.exp (-t)",
+      "sha256": "26097d2d826c6d6140cd4c89e8624a8b7cb2b931242908d7713b14bff61584aa"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineLogisticRay.lean": "7c44d2974a6e95a897faaa798d9d66ae09d14ac537a70bc34b2da66e9b2bf00f"
+  },
+  "blind_packet_sha256": "3e0e8cc1ea3634f7d18401ade13b82d713844950d191bc9a257effa293f64240",
+  "packet_digests": [
+    "3e0e8cc1ea3634f7d18401ade13b82d713844950d191bc9a257effa293f64240"
+  ],
+  "reviewed_statement": "theorem ray_comparison {E : Type*} [AddCommGroup E] [Module ℝ E] {N : ℕ}\n    (A : E →ₗ[ℝ] (Fin N → ℝ)) (u v x : E)\n    (hv : ∀ i, 0 ≤ A v i ∧ (movable A i → 1 ≤ A v i))\n    (t : ℝ) (ht : 0 ≤ t) :\n    marginLoss (A (u + t • v)) + marginLoss (fixedMargins A x) ≤\n      marginLoss (A x) + marginLoss (fixedMargins A u) +\n        (∑ i, Real.exp (-A u i)) * Real.exp (-t)\n\ntheorem logistic_ray {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    {N : ℕ} [NeZero N] (z : Fin N → E) (y : Fin N → ℝ) :\n    ∃ (u v : E) (C : ℝ), 0 < C ∧ ∀ t : ℝ, 0 ≤ t →\n      empirical (logisticLoss z y) (u + t • v) ≤\n        sInf (Set.range (empirical (logisticLoss z y))) + C * Real.exp (-t)",
+  "correspondence": "No classification error or out-of-sample performance is asserted."
+}

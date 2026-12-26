@@ -40784,6 +40784,181 @@
         "BanditRLProof.PolicyGradient.ascent_budget",
         "BanditRLProof.PolicyGradient.least_le_mean"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.common_escape",
+      "title": "Normalize the improving directions",
+      "chapter": "online-margin-split",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A single direction raises every movable row by at least one and lowers none.",
+      "math": "Av\\ge0,\\quad (Av)_i\\ge1",
+      "intuition": "Scale a separate witness at each movable coordinate and add.",
+      "why": "A row is movable if some direction raises that score while lowering none. A finite sum of scaled directions raises every movable score at once. This isolates the rows responsible for possible nonattainment.",
+      "position": "Normalize the improving directions",
+      "proof_idea": "Scale a separate witness at each movable coordinate and add.",
+      "lean_notes": "The lower bound of one applies only to the movable rows.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.lift_fixed",
+      "title": "Lift a masked vector",
+      "chapter": "online-margin-split",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "A nonnegative masked vector has a lift keeping all unmasked entries unchanged.",
+      "math": "Bx\\ge0\\ \\Longrightarrow\\ Au\\ge0",
+      "intuition": "Add enough of the common direction to cover the most negative score.",
+      "why": "A row is movable if some direction raises that score while lowering none. A finite sum of scaled directions raises every movable score at once. This isolates the rows responsible for possible nonattainment.",
+      "position": "Lift a masked vector",
+      "proof_idea": "Add enough of the common direction to cover the most negative score.",
+      "lean_notes": "The original x need not have nonnegative scores.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.common_escape"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.fixed_nonnegative",
+      "title": "The residual image",
+      "chapter": "online-margin-split",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Every nonnegative vector in the masked image vanishes.",
+      "math": "\\mathrm{im}(B)\\cap\\mathbb R_+^N=\\{0\\}",
+      "intuition": "Lift the vector and test any positive coordinate against the definition of movable.",
+      "why": "A row is movable if some direction raises that score while lowering none. A finite sum of scaled directions raises every movable score at once. This isolates the rows responsible for possible nonattainment.",
+      "position": "The residual image",
+      "proof_idea": "Lift the vector and test any positive coordinate against the definition of movable.",
+      "lean_notes": "Only the image property is claimed. The kernel may be large.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.lift_fixed"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.bounded_floor",
+      "title": "A floor controls the norm",
+      "chapter": "online-margin-sublevel",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "For each nonnegative M a finite bound works for the entire subspace above the common floor.",
+      "math": "q_i\\ge-M\\ \\Longrightarrow\\ \\|q\\|_\\infty\\le B",
+      "intuition": "Minimize the sum of negative parts on the unit sphere and rescale.",
+      "why": "A low logistic loss rules out a very negative score. On the residual subspace every nonzero direction has a negative coordinate. These facts together keep low-loss vectors in a bounded region where a minimum exists.",
+      "position": "A floor controls the norm",
+      "proof_idea": "Minimize the sum of negative parts on the unit sphere and rescale.",
+      "lean_notes": "If S is the zero subspace the bound is immediate.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.level_floor",
+      "title": "Loss bounds an adverse score",
+      "chapter": "online-margin-sublevel",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "An individual negative score cannot be worse than minus the total loss.",
+      "math": "q_i\\ge-L(q)",
+      "intuition": "Compare its loss with minus that score, then with the sum.",
+      "why": "A low logistic loss rules out a very negative score. On the residual subspace every nonzero direction has a negative coordinate. These facts together keep low-loss vectors in a bounded region where a minimum exists.",
+      "position": "Loss bounds an adverse score",
+      "proof_idea": "Compare its loss with minus that score, then with the sum.",
+      "lean_notes": "All entries contribute nonnegative losses.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.attain_margin",
+      "title": "Attainment in the residual space",
+      "chapter": "online-margin-sublevel",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The summed logistic loss attains its minimum on S.",
+      "math": "\\exists q_*\\in S,\\ L(q_*)=\\min_S L",
+      "intuition": "Bound all candidates beating zero and apply compactness.",
+      "why": "A low logistic loss rules out a very negative score. On the residual subspace every nonzero direction has a negative coordinate. These facts together keep low-loss vectors in a bounded region where a minimum exists.",
+      "position": "Attainment in the residual space",
+      "proof_idea": "Bound all candidates beating zero and apply compactness.",
+      "lean_notes": "Zeroed rows are counted as constant losses.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.bounded_floor",
+        "BanditRL.OnlineTraining.level_floor"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.ray_comparison",
+      "title": "A comparison of sums",
+      "chapter": "online-logistic-ray",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Here D is L(Bu) minus L(Bx), and K sums the initial negative-margin exponentials.",
+      "math": "L(Ax_t)-L(Ax)\\le D+K e^{-t}",
+      "intuition": "Compare each fixed row exactly and upper bound each rising term.",
+      "why": "Start at a parameter giving the best residual scores and move in the common improving direction. The fixed rows already have the best possible total loss. The remaining terms decay at least exponentially with the distance parameter.",
+      "position": "A comparison of sums",
+      "proof_idea": "Compare each fixed row exactly and upper bound each rising term.",
+      "lean_notes": "The starting parameter u is still arbitrary at this step.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.logistic_ray",
+      "title": "A fixed ray to the infimum",
+      "chapter": "online-logistic-ray",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "A single ray achieves exponentially small excess training risk even on mixed data.",
+      "math": "F(u+tv)-\\inf F\\le Ce^{-t}",
+      "intuition": "Use an attained minimum in the masked image, then compare with every parameter.",
+      "why": "Start at a parameter giving the best residual scores and move in the common improving direction. The fixed rows already have the best possible total loss. The remaining terms decay at least exponentially with the distance parameter.",
+      "position": "A fixed ray to the infimum",
+      "proof_idea": "Use an attained minimum in the masked image, then compare with every parameter.",
+      "lean_notes": "Only the averaged training loss enters the conclusion.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.attain_margin",
+        "BanditRL.OnlineTraining.fixed_nonnegative",
+        "BanditRL.OnlineTraining.common_escape",
+        "BanditRL.OnlineTraining.ray_comparison"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.log_ray_budget",
+      "title": "A norm budget",
+      "chapter": "online-logistic-comparator",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The squared norm grows at most quadratically in the log of the horizon.",
+      "math": "\\|x\\|^2\\le2\\|u\\|^2+\\tfrac12\\log^2 T\\,\\|v\\|^2",
+      "intuition": "Use the triangle inequality and the exact logarithm of the square root.",
+      "why": "A logarithmic displacement along the chosen ray reduces excess risk to inverse square-root order. The squared norm then costs at most a constant plus a squared logarithm. This bounds the penalized minimum in Example 3.5.",
+      "position": "A norm budget",
+      "proof_idea": "Use the triangle inequality and the exact logarithm of the square root.",
+      "lean_notes": "This auxiliary bound holds in a real normed space.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.logistic_comparator",
+      "title": "A feasible regularized value",
+      "chapter": "online-logistic-comparator",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "There are fixed nonnegative a and b and a suitable comparison point for every positive horizon.",
+      "math": "G_T(x)\\le\\inf F+\\tfrac{a+b\\log^2 T}{\\sqrt T}",
+      "intuition": "Follow the fixed ray for log square root T, then pay for its squared norm.",
+      "why": "A logarithmic displacement along the chosen ray reduces excess risk to inverse square-root order. The squared norm then costs at most a constant plus a squared logarithm. This bounds the penalized minimum in Example 3.5.",
+      "position": "A feasible regularized value",
+      "proof_idea": "Follow the fixed ray for log square root T, then pay for its squared norm.",
+      "lean_notes": "The existence of a minimizing parameter for F is unnecessary.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.logistic_ray",
+        "BanditRL.OnlineTraining.log_ray_budget"
+      ]
     }
   ]
 }

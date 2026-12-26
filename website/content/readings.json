@@ -105437,6 +105437,754 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=127"
         }
       ]
+    },
+    {
+      "slug": "online-margin-split",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Problem 3.1, which margins can escape?",
+        "pages": "printed p. 33 / PDF p. 45",
+        "pdf_page": 45,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=45"
+      },
+      "notation": [
+        {
+          "term": "A",
+          "meaning": "Map from a parameter to the vector of its scores."
+        },
+        {
+          "term": "i",
+          "meaning": "A row, or training index."
+        },
+        {
+          "term": "v",
+          "meaning": "Common direction improving the movable rows."
+        },
+        {
+          "term": "B",
+          "meaning": "Map with every movable row set to zero."
+        }
+      ],
+      "algorithm": {
+        "title": "Separate movable and fixed rows",
+        "kind": "A common improving direction",
+        "steps": [
+          {
+            "title": "Find a witness",
+            "detail": "Look for a nonnegative score vector with entry i positive.",
+            "math": "Ad\\ge0,\\quad (Ad)_i>0",
+            "fallback": "The witness may initially depend on the row."
+          },
+          {
+            "title": "Scale and add",
+            "detail": "Scale each witness by its own positive entry and sum the normalized directions.",
+            "math": "v=\\sum_i d_i/(Ad_i)_i",
+            "fallback": "Include only the movable rows in this formula."
+          },
+          {
+            "title": "Mask those rows",
+            "detail": "Keep each remaining linear functional unchanged.",
+            "math": "(Bx)_i=0\\ \\text{on movable rows}",
+            "fallback": "Every unmasked row has zero response to v."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineTraining.common_escape",
+        "BanditRL.OnlineTraining.lift_fixed",
+        "BanditRL.OnlineTraining.fixed_nonnegative"
+      ],
+      "source_theorems": [
+        {
+          "label": "Normalize the improving directions",
+          "pages": "printed 33 / PDF 45",
+          "pdf_page": 45,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=45",
+          "math": "Av\\ge0,\\quad (Av)_i\\ge1",
+          "fallback": "A single direction raises every movable row by at least one and lowers none.",
+          "plain": "A single direction raises every movable row by at least one and lowers none.",
+          "relationship": "Scale a separate witness at each movable coordinate and add.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A linear map A sends a parameter in a real vector space to N real scores. There is no norm assumption on the parameters. All comparisons between score vectors are coordinatewise.",
+            "assumptions": "A real linear score map with finite output.",
+            "parameters": "A simultaneous choice of v.",
+            "guarantee": "A single direction raises every movable row by at least one and lowers none.",
+            "evaluation": "Separate a free third score from two opposing scores, and check both a full image and an empty list."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The lower bound of one applies only to the movable rows."
+          }
+        },
+        {
+          "label": "Lift a masked vector",
+          "pages": "printed 33 / PDF 45",
+          "pdf_page": 45,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=45",
+          "math": "Bx\\ge0\\ \\Longrightarrow\\ Au\\ge0",
+          "fallback": "A nonnegative masked vector has a lift keeping all unmasked entries unchanged.",
+          "plain": "A nonnegative masked vector has a lift keeping all unmasked entries unchanged.",
+          "relationship": "Add enough of the common direction to cover the most negative score.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A linear map A sends a parameter in a real vector space to N real scores. There is no norm assumption on the parameters. All comparisons between score vectors are coordinatewise.",
+            "assumptions": "A nonnegative masked image.",
+            "parameters": "Every input x with this property.",
+            "guarantee": "A nonnegative masked vector has a lift keeping all unmasked entries unchanged.",
+            "evaluation": "Separate a free third score from two opposing scores, and check both a full image and an empty list."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The original x need not have nonnegative scores."
+          }
+        },
+        {
+          "label": "The residual image",
+          "pages": "printed 33 / PDF 45",
+          "pdf_page": 45,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=45",
+          "math": "\\mathrm{im}(B)\\cap\\mathbb R_+^N=\\{0\\}",
+          "fallback": "Every nonnegative vector in the masked image vanishes.",
+          "plain": "Every nonnegative vector in the masked image vanishes.",
+          "relationship": "Lift the vector and test any positive coordinate against the definition of movable.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A linear map A sends a parameter in a real vector space to N real scores. There is no norm assumption on the parameters. All comparisons between score vectors are coordinatewise.",
+            "assumptions": "Finite real score vectors.",
+            "parameters": "Every nonnegative member of the masked image.",
+            "guarantee": "Every nonnegative vector in the masked image vanishes.",
+            "evaluation": "Separate a free third score from two opposing scores, and check both a full image and an empty list."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Only the image property is claimed. The kernel may be large."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two conflicting observations and one free score",
+        "intro": "Consider the scores of two parameters a and b.",
+        "steps": [
+          {
+            "title": "Write the scores",
+            "detail": "The first two rows have opposite responses.",
+            "math": "A(a,b)=(a,-a,b)",
+            "fallback": "If both responses are nonnegative, a is zero."
+          },
+          {
+            "title": "Exhibit a direction",
+            "detail": "Increasing b raises only the last score.",
+            "math": "A(0,1)=(0,0,1)",
+            "fallback": "Only the third row is movable."
+          },
+          {
+            "title": "Suppress that row",
+            "detail": "Every masked score vector now has a zero in the last position.",
+            "math": "B(a,b)=(a,-a,0)",
+            "fallback": "Its only nonnegative vector is zero."
+          }
+        ],
+        "takeaway": "The whole dataset need not admit a strict separator for some rows to improve indefinitely.",
+        "boundary": "If no row is movable, the zero direction works. The construction also allows an empty coordinate family."
+      },
+      "proof_bridge": {
+        "title": "Why no positive residual can remain",
+        "summary": "A nonnegative masked score vector can be lifted back to the original image.",
+        "steps": [
+          {
+            "title": "Choose a large correction",
+            "detail": "The sum of the absolute scores covers every individual deficit.",
+            "math": "c=\\sum_i |(Ax)_i|",
+            "fallback": "The number of rows is finite."
+          },
+          {
+            "title": "Lift the vector",
+            "detail": "Add the correction along the common direction.",
+            "math": "u=x+cv",
+            "fallback": "Movable scores become nonnegative and unmasked scores do not change."
+          },
+          {
+            "title": "Use the definition",
+            "detail": "A positive unmasked score would make its row movable.",
+            "math": "Bx\\ge0\\ \\Longrightarrow\\ Bx=0",
+            "fallback": "This proves the residual image property used in the compactness argument."
+          }
+        ],
+        "boundary": "Masking a row replaces its score by zero. Its logistic loss will equal the logarithm of two."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The penalized training bound",
+          "pages": "printed p. 26 / PDF p. 38",
+          "pdf_page": 38,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=38"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Uniform sampling of training indices",
+          "pages": "printed p. 25 / PDF p. 37",
+          "pdf_page": 37,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=37"
+        }
+      ]
+    },
+    {
+      "slug": "online-margin-sublevel",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Problem 3.1, attaining a residual minimum",
+        "pages": "printed p. 33 / PDF p. 45",
+        "pdf_page": 45,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=45"
+      },
+      "notation": [
+        {
+          "term": "q",
+          "meaning": "Vector of signed scores."
+        },
+        {
+          "term": "S",
+          "meaning": "Residual image in the score space."
+        },
+        {
+          "term": "L",
+          "meaning": "Total logistic loss of all entries."
+        },
+        {
+          "term": "h",
+          "meaning": "Sum of the negative parts of the entries."
+        }
+      ],
+      "algorithm": {
+        "title": "Contain a sublevel set",
+        "kind": "Compact logistic sublevels",
+        "steps": [
+          {
+            "title": "Inspect a unit vector",
+            "detail": "Add up all the magnitudes of its negative coordinates.",
+            "math": "h(q)=\\sum_i\\max\\{-q_i,0\\}",
+            "fallback": "The result is strictly positive on the unit sphere of S."
+          },
+          {
+            "title": "Choose a uniform floor",
+            "detail": "This continuous function has a positive minimum on a nonempty compact sphere.",
+            "math": "h(q)\\ge\\delta\\|q\\|_\\infty",
+            "fallback": "Rescaling gives the inequality for all q in S."
+          },
+          {
+            "title": "Apply the loss bound",
+            "detail": "Each coordinate lies above minus the sum of the losses.",
+            "math": "\\|q\\|_\\infty\\le N L(q)/\\delta",
+            "fallback": "It suffices to consider scores whose loss is at most its value at zero."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineTraining.bounded_floor",
+        "BanditRL.OnlineTraining.level_floor",
+        "BanditRL.OnlineTraining.attain_margin"
+      ],
+      "source_theorems": [
+        {
+          "label": "A floor controls the norm",
+          "pages": "printed 33 / PDF 45",
+          "pdf_page": 45,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=45",
+          "math": "q_i\\ge-M\\ \\Longrightarrow\\ \\|q\\|_\\infty\\le B",
+          "fallback": "For each nonnegative M a finite bound works for the entire subspace above the common floor.",
+          "plain": "For each nonnegative M a finite bound works for the entire subspace above the common floor.",
+          "relationship": "Minimize the sum of negative parts on the unit sphere and rescale.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "S is a subspace of N real scores with no nonzero nonnegative vector. The score norm is the maximum absolute coordinate. The loss is a sum over the N entries.",
+            "assumptions": "S has no nonzero nonnegative vector.",
+            "parameters": "All q in S with every entry at least minus M.",
+            "guarantee": "For each nonnegative M a finite bound works for the entire subspace above the common floor.",
+            "evaluation": "Check a subspace with opposite scores, a floor of minus one, a masked zero score with positive loss and the empty sum."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "If S is the zero subspace the bound is immediate."
+          }
+        },
+        {
+          "label": "Loss bounds an adverse score",
+          "pages": "printed 33 / PDF 45",
+          "pdf_page": 45,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=45",
+          "math": "q_i\\ge-L(q)",
+          "fallback": "An individual negative score cannot be worse than minus the total loss.",
+          "plain": "An individual negative score cannot be worse than minus the total loss.",
+          "relationship": "Compare its loss with minus that score, then with the sum.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "S is a subspace of N real scores with no nonzero nonnegative vector. The score norm is the maximum absolute coordinate. The loss is a sum over the N entries.",
+            "assumptions": "Any finite real score vector.",
+            "parameters": "Every coordinate.",
+            "guarantee": "An individual negative score cannot be worse than minus the total loss.",
+            "evaluation": "Check a subspace with opposite scores, a floor of minus one, a masked zero score with positive loss and the empty sum."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "All entries contribute nonnegative losses."
+          }
+        },
+        {
+          "label": "Attainment in the residual space",
+          "pages": "printed 33 / PDF 45",
+          "pdf_page": 45,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=45",
+          "math": "\\exists q_*\\in S,\\ L(q_*)=\\min_S L",
+          "fallback": "The summed logistic loss attains its minimum on S.",
+          "plain": "The summed logistic loss attains its minimum on S.",
+          "relationship": "Bound all candidates beating zero and apply compactness.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "S is a subspace of N real scores with no nonzero nonnegative vector. The score norm is the maximum absolute coordinate. The loss is a sum over the N entries.",
+            "assumptions": "S contains no nonzero nonnegative vector.",
+            "parameters": "Any such subspace of the finite score space.",
+            "guarantee": "The summed logistic loss attains its minimum on S.",
+            "evaluation": "Check a subspace with opposite scores, a floor of minus one, a masked zero score with positive loss and the empty sum."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Zeroed rows are counted as constant losses."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A bound from two opposite scores",
+        "intro": "The third score has been set to zero.",
+        "steps": [
+          {
+            "title": "Write a residual score",
+            "detail": "Any candidate has the following form.",
+            "math": "q=(a,-a,0)",
+            "fallback": "Large positive a makes the second score very negative."
+          },
+          {
+            "title": "Impose a common floor",
+            "detail": "Suppose both nonzero entries are at least minus one.",
+            "math": "a\\ge-1,\\quad -a\\ge-1",
+            "fallback": "The simultaneous restriction is two-sided."
+          },
+          {
+            "title": "Bound the vector",
+            "detail": "The whole residual lies in a unit ball.",
+            "math": "\\|q\\|_\\infty=|a|\\le1",
+            "fallback": "The third entry still contributes log two to the loss."
+          }
+        ],
+        "takeaway": "The missing nonnegative directions make it possible to bound the full vector using only a lower floor.",
+        "boundary": "When S contains only zero, the unit sphere is empty. Zero already minimizes the loss."
+      },
+      "proof_bridge": {
+        "title": "Move from a floor to a minimizer",
+        "summary": "The logarithm is increasing, and each logistic summand is nonnegative.",
+        "steps": [
+          {
+            "title": "Pick one entry",
+            "detail": "The exponential alone is at most one plus itself.",
+            "math": "-q_i\\le\\log(1+e^{-q_i})",
+            "fallback": "The right side is at most the full loss."
+          },
+          {
+            "title": "Restrict the search",
+            "detail": "On the relevant sublevel all coordinates have a common floor.",
+            "math": "L(q)\\le L(0)\\ \\Rightarrow\\ q_i\\ge-L(0)",
+            "fallback": "Intersect the resulting closed ball with S."
+          },
+          {
+            "title": "Take the minimum",
+            "detail": "Apply the extreme value theorem and compare with zero.",
+            "math": "L(q_*)\\le L(0)",
+            "fallback": "Every point outside this bounded search with loss above L(0) is already worse."
+          }
+        ],
+        "boundary": "The minimizer belongs to the residual score subspace. The unmasked loss can still lack a minimizing weight."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Logistic loss in Example 3.5",
+          "pages": "printed p. 26 / PDF p. 38",
+          "pdf_page": 38,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=38"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The comparison principle",
+          "pages": "printed p. 25 / PDF p. 37",
+          "pdf_page": 37,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=37"
+        }
+      ]
+    },
+    {
+      "slug": "online-logistic-ray",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Problem 3.1, approximation to the infimum",
+        "pages": "printed p. 33 / PDF p. 45",
+        "pdf_page": 45,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=45"
+      },
+      "notation": [
+        {
+          "term": "A",
+          "meaning": "Map to signed margins."
+        },
+        {
+          "term": "B",
+          "meaning": "Map with movable scores erased."
+        },
+        {
+          "term": "L",
+          "meaning": "Sum of logistic losses."
+        },
+        {
+          "term": "F",
+          "meaning": "Mean training loss over the N observations."
+        }
+      ],
+      "algorithm": {
+        "title": "Choose an approximate minimizer",
+        "kind": "Exponential error along a ray",
+        "steps": [
+          {
+            "title": "Minimize on the image",
+            "detail": "Choose u whose masked score minimizes the residual sum.",
+            "math": "L(Bu)\\le L(Bx)",
+            "fallback": "This comparison holds against every x."
+          },
+          {
+            "title": "Move along the ray",
+            "detail": "Raise every movable margin by at least t.",
+            "math": "x_t=u+tv",
+            "fallback": "No fixed margin changes."
+          },
+          {
+            "title": "Bound the excess",
+            "detail": "Average the initial exponentials into one constant C.",
+            "math": "F(x_t)\\le\\inf F+C e^{-t}",
+            "fallback": "The same u, v and C work at every nonnegative t."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineTraining.ray_comparison",
+        "BanditRL.OnlineTraining.logistic_ray"
+      ],
+      "source_theorems": [
+        {
+          "label": "A comparison of sums",
+          "pages": "printed 33 / PDF 45",
+          "pdf_page": 45,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=45",
+          "math": "L(Ax_t)-L(Ax)\\le D+K e^{-t}",
+          "fallback": "Here D is L(Bu) minus L(Bx), and K sums the initial negative-margin exponentials.",
+          "plain": "Here D is L(Bu) minus L(Bx), and K sums the initial negative-margin exponentials.",
+          "relationship": "Compare each fixed row exactly and upper bound each rising term.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nonempty finite training set in a real inner product space with real labels. The signed margins are linear in the parameter. The comparison is about training risk averaged over sample indices.",
+            "assumptions": "A nonnegative image direction raising each movable coordinate by at least one.",
+            "parameters": "Any comparison x and any nonnegative t.",
+            "guarantee": "Here D is L(Bu) minus L(Bx), and K sums the initial negative-margin exponentials.",
+            "evaluation": "Compute the unit-feature loss, check two opposing labels and test the exponential bound when all margins increase together."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The starting parameter u is still arbitrary at this step."
+          }
+        },
+        {
+          "label": "A fixed ray to the infimum",
+          "pages": "printed 33 / PDF 45",
+          "pdf_page": 45,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=45",
+          "math": "F(u+tv)-\\inf F\\le Ce^{-t}",
+          "fallback": "A single ray achieves exponentially small excess training risk even on mixed data.",
+          "plain": "A single ray achieves exponentially small excess training risk even on mixed data.",
+          "relationship": "Use an attained minimum in the masked image, then compare with every parameter.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nonempty finite training set in a real inner product space with real labels. The signed margins are linear in the parameter. The comparison is about training risk averaged over sample indices.",
+            "assumptions": "A nonempty finite sample, real labels and a real inner product space.",
+            "parameters": "There exist u, v and positive C before t is chosen.",
+            "guarantee": "A single ray achieves exponentially small excess training risk even on mixed data.",
+            "evaluation": "Compute the unit-feature loss, check two opposing labels and test the exponential bound when all margins increase together."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Only the averaged training loss enters the conclusion."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Conflicting labels and an independent feature",
+        "intro": "Take signed margins a, minus a and b as before.",
+        "steps": [
+          {
+            "title": "Choose the base",
+            "detail": "The sum for opposing scores is minimized at a equal to zero.",
+            "math": "(1+e^a)(1+e^{-a})\\ge4",
+            "fallback": "The masked third loss adds the same constant everywhere."
+          },
+          {
+            "title": "Raise the third score",
+            "detail": "The three scores along the ray are zero, zero and t.",
+            "math": "3 F(x_t)=2\\log2+\\log(1+e^{-t})",
+            "fallback": "The first two terms already match their joint minimum."
+          },
+          {
+            "title": "Bound the last term",
+            "detail": "Use the logarithm inequality.",
+            "math": "F(x_t)-\\inf F\\le e^{-t}/3",
+            "fallback": "The best loss is positive and unattained."
+          }
+        ],
+        "takeaway": "Partial separability can produce an unattained infimum strictly above zero.",
+        "boundary": "When no row can improve alone without reducing another score, the zero direction suffices and the residual problem is the full one."
+      },
+      "proof_bridge": {
+        "title": "Compare with an arbitrary parameter",
+        "summary": "Compare with x before passing to the infimum.",
+        "steps": [
+          {
+            "title": "Match fixed rows",
+            "detail": "Every fixed row has the same score along the ray.",
+            "math": "(A x_t)_i=(Au)_i",
+            "fallback": "The masked comparison pays for their total contribution."
+          },
+          {
+            "title": "Control movable rows",
+            "detail": "For such a row the increment is at least t.",
+            "math": "\\ell((A x_t)_i)\\le e^{-(Au)_i} e^{-t}",
+            "fallback": "Masked versions on both sides contribute log two and cancel."
+          },
+          {
+            "title": "Pass to the mean",
+            "detail": "Divide by the positive sample count.",
+            "math": "C=N^{-1}\\sum_i e^{-(Au)_i}",
+            "fallback": "Taking all indices gives a valid constant before taking the infimum."
+          }
+        ],
+        "boundary": "The exponential bound uses a deliberately chosen ray. It gives no claim that stochastic iterates follow this direction."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The logistic objective",
+          "pages": "printed p. 26 / PDF p. 38",
+          "pdf_page": 38,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=38"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Selecting a comparison point",
+          "pages": "printed p. 25 / PDF p. 37",
+          "pdf_page": 37,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=37"
+        }
+      ]
+    },
+    {
+      "slug": "online-logistic-comparator",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Problem 3.1, the penalized comparison term",
+        "pages": "printed p. 33 / PDF p. 45",
+        "pdf_page": 45,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=45"
+      },
+      "notation": [
+        {
+          "term": "F",
+          "meaning": "Average training loss."
+        },
+        {
+          "term": "G_T",
+          "meaning": "Training loss plus the horizon-dependent quadratic penalty."
+        },
+        {
+          "term": "t",
+          "meaning": "Nonnegative displacement along the fixed ray."
+        },
+        {
+          "term": "a, b",
+          "meaning": "Constants chosen once for the dataset and scale."
+        }
+      ],
+      "algorithm": {
+        "title": "Balance approximation and norm costs",
+        "kind": "A squared-logarithm penalty",
+        "steps": [
+          {
+            "title": "Choose the point",
+            "detail": "Use the same base u and direction v as in the exponential bound.",
+            "math": "x=u+tv,\\quad t=\\log\\sqrt T",
+            "fallback": "T is at least one, so the displacement is nonnegative."
+          },
+          {
+            "title": "Pay the risk cost",
+            "detail": "The exponential of the negative displacement has a simple value.",
+            "math": "Ce^{-t}=C/\\sqrt T",
+            "fallback": "The approximation cost already has the desired denominator."
+          },
+          {
+            "title": "Add the penalty",
+            "detail": "Evaluate the expression minimized in the example.",
+            "math": "G_T(x)=F(x)+\\tfrac{R\\|x\\|^2}{2\\sqrt T}",
+            "fallback": "A feasible point gives an upper bound on the minimum."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineTraining.log_ray_budget",
+        "BanditRL.OnlineTraining.logistic_comparator"
+      ],
+      "source_theorems": [
+        {
+          "label": "A norm budget",
+          "pages": "printed 33 / PDF 45",
+          "pdf_page": 45,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=45",
+          "math": "\\|x\\|^2\\le2\\|u\\|^2+\\tfrac12\\log^2 T\\,\\|v\\|^2",
+          "fallback": "The squared norm grows at most quadratically in the log of the horizon.",
+          "plain": "The squared norm grows at most quadratically in the log of the horizon.",
+          "relationship": "Use the triangle inequality and the exact logarithm of the square root.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The training set is finite and nonempty. R is a nonnegative penalty scale and T is a positive natural number. The deterministic construction works with real labels in a real inner product space.",
+            "assumptions": "Two arbitrary vectors in a real normed space.",
+            "parameters": "Any positive natural horizon.",
+            "guarantee": "The squared norm grows at most quadratically in the log of the horizon.",
+            "evaluation": "Check horizons one and four, the zero scale and training data with two opposing labels."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This auxiliary bound holds in a real normed space."
+          }
+        },
+        {
+          "label": "A feasible regularized value",
+          "pages": "printed 33 / PDF 45",
+          "pdf_page": 45,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=45",
+          "math": "G_T(x)\\le\\inf F+\\tfrac{a+b\\log^2 T}{\\sqrt T}",
+          "fallback": "There are fixed nonnegative a and b and a suitable comparison point for every positive horizon.",
+          "plain": "There are fixed nonnegative a and b and a suitable comparison point for every positive horizon.",
+          "relationship": "Follow the fixed ray for log square root T, then pay for its squared norm.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The training set is finite and nonempty. R is a nonnegative penalty scale and T is a positive natural number. The deterministic construction works with real labels in a real inner product space.",
+            "assumptions": "Nonempty finite logistic data in a real inner product space and nonnegative scale.",
+            "parameters": "The point can depend on T. The constants cannot.",
+            "guarantee": "There are fixed nonnegative a and b and a suitable comparison point for every positive horizon.",
+            "evaluation": "Check horizons one and four, the zero scale and training data with two opposing labels."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The existence of a minimizing parameter for F is unnecessary."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Four observations",
+        "intro": "Take a unit feature, positive label, unit penalty scale, starting weight zero and direction one.",
+        "steps": [
+          {
+            "title": "Choose the displacement",
+            "detail": "The square root of the horizon is two.",
+            "math": "t=\\log2",
+            "fallback": "The signed score equals the displacement."
+          },
+          {
+            "title": "Check the approximation",
+            "detail": "The training risk is the logarithm of one and a half.",
+            "math": "\\log(1+1/2)\\le1/2",
+            "fallback": "Here the infimum is zero."
+          },
+          {
+            "title": "Add the penalty",
+            "detail": "The comparison point has squared norm equal to the square of log two.",
+            "math": "G_4(x)\\le\\tfrac12+\\tfrac14\\log^2 2",
+            "fallback": "This particular ray also permits a tighter norm calculation."
+          }
+        ],
+        "takeaway": "The constants describe the data and the scale. Only the chosen point changes with T.",
+        "boundary": "The case R equal to zero is valid for the deterministic comparison. The stochastic learning rate would divide by R."
+      },
+      "proof_bridge": {
+        "title": "Track both constants",
+        "summary": "The exponential bound supplies C, u and v before the horizon is selected.",
+        "steps": [
+          {
+            "title": "Square the triangle inequality",
+            "detail": "Use the two-term square bound.",
+            "math": "\\|u+tv\\|^2\\le2\\|u\\|^2+2t^2\\|v\\|^2",
+            "fallback": "The factor two pays for the cross term."
+          },
+          {
+            "title": "Separate the fixed costs",
+            "detail": "Use t equal to half the logarithm of T.",
+            "math": "a=C+R\\|u\\|^2,\\quad b=R\\|v\\|^2/4",
+            "fallback": "Both constants are nonnegative."
+          },
+          {
+            "title": "Compare with the infimum",
+            "detail": "Combine the two costs over the same denominator.",
+            "math": "G_T(x)-\\inf F\\le\\tfrac{a+b\\log^2 T}{\\sqrt T}",
+            "fallback": "The stochastic bound in Example 3.5 adds a separate leading term."
+          }
+        ],
+        "boundary": "The result allows an unattained infimum of the original objective. It does not replace the separate analysis of the random training output."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The regularized minimum",
+          "pages": "printed p. 26 / PDF p. 38",
+          "pdf_page": 38,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=38"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Averaging the training decisions",
+          "pages": "printed p. 25 / PDF p. 37",
+          "pdf_page": 37,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=37"
+        }
+      ]
     }
   ]
 }

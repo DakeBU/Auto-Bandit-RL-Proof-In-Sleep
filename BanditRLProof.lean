@@ -1302,3 +1302,7 @@ import BanditRLProof.RL.EpisodeGradient
 import BanditRLProof.RL.GradientSmooth
 import BanditRLProof.RL.AscentStep
 import BanditRLProof.RL.AscentMinimum
+import BanditRLProof.OnlineMarginSplit
+import BanditRLProof.OnlineMarginSublevel
+import BanditRLProof.OnlineLogisticRay
+import BanditRLProof.OnlineLogisticComparator

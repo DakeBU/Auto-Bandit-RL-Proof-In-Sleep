@@ -11736,6 +11736,90 @@
         "A minimum over the run gives no bound of this size on a particular last gradient."
       ],
       "status": "compiled"
+    },
+    {
+      "slug": "online-margin-split",
+      "title": "Which margins can improve together?",
+      "short_title": "A common improving direction",
+      "summary": "A row is movable if some direction raises that score while lowering none. A finite sum of scaled directions raises every movable score at once. This isolates the rows responsible for possible nonattainment.",
+      "audience": "Readers studying finite logistic training sets that need not be separable.",
+      "completion_definition": "Construct a direction raising every movable coordinate by at least one, and characterize nonnegative vectors in the masked image.",
+      "learning_goals": [
+        "Test one row for a nonnegative improving direction.",
+        "Build a simultaneous witness.",
+        "Explain why masking removes every positive direction from the remaining image."
+      ],
+      "module_globs": [
+        "BanditRLProof/OnlineMarginSplit.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "This step deals only with a finite linear map. It does not choose a learning rate."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "online-margin-sublevel",
+      "title": "Why is there a best residual score?",
+      "short_title": "Compact logistic sublevels",
+      "summary": "A low logistic loss rules out a very negative score. On the residual subspace every nonzero direction has a negative coordinate. These facts together keep low-loss vectors in a bounded region where a minimum exists.",
+      "audience": "Readers studying the role of finite dimension in logistic risk minimization.",
+      "completion_definition": "Explain why controlling negative coordinates also controls positive ones in this particular subspace.",
+      "learning_goals": [
+        "Bound the size of a score vector from a coordinate floor.",
+        "Obtain a floor from the loss.",
+        "Minimize continuously over a compact set."
+      ],
+      "module_globs": [
+        "BanditRLProof/OnlineMarginSublevel.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The original parameter may be arbitrarily large in the kernel of the score map."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "online-logistic-ray",
+      "title": "How can a single ray approach the best loss?",
+      "short_title": "Exponential error along a ray",
+      "summary": "Start at a parameter giving the best residual scores and move in the common improving direction. The fixed rows already have the best possible total loss. The remaining terms decay at least exponentially with the distance parameter.",
+      "audience": "Readers studying why a comparison point can exist even when the minimizing parameter does not.",
+      "completion_definition": "Choose one starting point, direction and constant that work for every nonnegative displacement.",
+      "learning_goals": [
+        "Keep the constant losses from masked rows on both sides.",
+        "Compare total loss with any other parameter.",
+        "Divide by the sample count and take the infimum."
+      ],
+      "module_globs": [
+        "BanditRLProof/OnlineLogisticRay.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "This comparison concerns a chosen parameter. It does not describe a training trajectory."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "online-logistic-comparator",
+      "title": "How far should the comparator move?",
+      "short_title": "A squared-logarithm penalty",
+      "summary": "A logarithmic displacement along the chosen ray reduces excess risk to inverse square-root order. The squared norm then costs at most a constant plus a squared logarithm. This bounds the penalized minimum in Example 3.5.",
+      "audience": "Readers studying the deterministic part of an explicit rate for logistic training.",
+      "completion_definition": "Upper bound the penalized objective at a specific point using two fixed constants and the horizon.",
+      "learning_goals": [
+        "Set the displacement using the horizon.",
+        "Track the norm cost of that choice.",
+        "Keep the constants independent of the horizon."
+      ],
+      "module_globs": [
+        "BanditRLProof/OnlineLogisticComparator.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "An expectation bound also requires the independent training sample, legal updates and the additional term from Example 3.5."
+      ],
+      "status": "compiled"
     }
   ]
 }

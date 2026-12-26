@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Problem 3.1, the penalized comparison term, printed p. 33 / PDF p. 45",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=45"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "The training set is finite and nonempty. R is a nonnegative penalty scale and T is a positive natural number. The deterministic construction works with real labels in a real inner product space.",
+    "R may vanish here. Using the actual step of Example 3.5 requires a positive feature bound."
+  ],
+  "representation": [
+    "The result allows an unattained infimum of the original objective. It does not replace the separate analysis of the random training output.",
+    "The conclusion provides a feasible comparator with the exact quadratic coefficient from the example."
+  ],
+  "signatures": {
+    "BanditRL.OnlineTraining.log_ray_budget": {
+      "header": "theorem log_ray_budget {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (u v : E) (T : ℕ) (ht : 0 < T) :\n    ‖u + Real.log (Real.sqrt (T : ℝ)) • v‖^2 ≤\n      2 * ‖u‖^2 + (Real.log (T : ℝ))^2 / 2 * ‖v‖^2",
+      "sha256": "bb7fd40390b313c41b66a6f86904a7eef4cd55be75f31a1d812ca56deaeffc82"
+    },
+    "BanditRL.OnlineTraining.logistic_comparator": {
+      "header": "theorem logistic_comparator {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    {N : ℕ} [NeZero N] (z : Fin N → E) (y : Fin N → ℝ)\n    (R : ℝ) (hr : 0 ≤ R) :\n    ∃ a b : ℝ, 0 ≤ a ∧ 0 ≤ b ∧ ∀ T : ℕ, 0 < T → ∃ x : E,\n      empirical (logisticLoss z y) x + R / (2 * Real.sqrt (T : ℝ)) * ‖x‖^2 ≤\n        sInf (Set.range (empirical (logisticLoss z y))) + (a + b * (Real.log (T : ℝ))^2) / Real.sqrt (T : ℝ)",
+      "sha256": "92d9d0b34260ddc954b707092762897e05aaedcdb48757f418ac6a32e9700405"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineLogisticComparator.lean": "76032ecfe52e9ea2bcfb3aeeb021eb0900e2a6458afb8c55d692aa2875a55076"
+  },
+  "blind_packet_sha256": "3e0e8cc1ea3634f7d18401ade13b82d713844950d191bc9a257effa293f64240",
+  "packet_digests": [
+    "3e0e8cc1ea3634f7d18401ade13b82d713844950d191bc9a257effa293f64240"
+  ],
+  "reviewed_statement": "theorem log_ray_budget {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (u v : E) (T : ℕ) (ht : 0 < T) :\n    ‖u + Real.log (Real.sqrt (T : ℝ)) • v‖^2 ≤\n      2 * ‖u‖^2 + (Real.log (T : ℝ))^2 / 2 * ‖v‖^2\n\ntheorem logistic_comparator {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    {N : ℕ} [NeZero N] (z : Fin N → E) (y : Fin N → ℝ)\n    (R : ℝ) (hr : 0 ≤ R) :\n    ∃ a b : ℝ, 0 ≤ a ∧ 0 ≤ b ∧ ∀ T : ℕ, 0 < T → ∃ x : E,\n      empirical (logisticLoss z y) x + R / (2 * Real.sqrt (T : ℝ)) * ‖x‖^2 ≤\n        sInf (Set.range (empirical (logisticLoss z y))) + (a + b * (Real.log (T : ℝ))^2) / Real.sqrt (T : ℝ)",
+  "correspondence": "The deterministic term alone does not include the expected excess of the sampled iterates."
+}
