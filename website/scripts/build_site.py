@@ -5070,12 +5070,8 @@ def build_lean_graph(
             for node_id in nodes
             if node_id in included_ids
         ]
-        # In cross-library views the same long module IDs recur in thousands of edges.
-        indexed = relative_path in {"views/book.json", "views/milestones.json"}
-        target = graph_dir / relative_path
-        write_text_lf(
-            target,
-            json.dumps(
+        def encode_slice(indexed: bool) -> str:
+            return json.dumps(
                 {
                     **graph_meta,
                     "schema_version": 2 if indexed else 1,
@@ -5085,8 +5081,15 @@ def build_lean_graph(
                 },
                 ensure_ascii=False,
                 separators=(",", ":"),
-            ),
-        )
+            )
+
+        # Large module neighborhoods repeat long endpoint IDs just like the
+        # cross-library views. Reuse their lossless format before the 1.2 MB cap.
+        encoded = encode_slice(relative_path in {"views/book.json", "views/milestones.json"})
+        if relative_path.startswith("modules/") and len(encoded.encode("utf-8")) >= 1_000_000:
+            encoded = encode_slice(True)
+        target = graph_dir / relative_path
+        write_text_lf(target, encoded)
         shard_paths.append(target)
 
     scope_options = []
