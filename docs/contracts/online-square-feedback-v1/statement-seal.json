@@ -1,0 +1,49 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Example 4.11 and the feedback in the guessing game, printed p. 38 / PDF p. 50",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=50"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A prediction in the unit interval and a revealed squared loss. The real loss is embedded in the extended reals used by the common support policy.",
+    "The general learner receives full losses after play and history through the current point."
+  ],
+  "representation": [
+    "Legality for this square stream does not impose a general differentiability assumption on the shared support algorithm.",
+    "Embed the real square in EReal and differentiate its finite real representative."
+  ],
+  "signatures": {
+    "BanditRL.OnlineSubgradientPolicy.square_support": {
+      "header": "theorem square_support (y : ℕ → ℝ) (t : ℕ) (x : ℝ) :\n    2 * (x-y t) ∈ SourceSubdifferential (squareStream y t) x",
+      "sha256": "fc39e42b7529d194aff1d7fee12aaeab06921218b6b12fcfb7748066721247aa"
+    },
+    "BanditRL.OnlineSubgradientPolicy.square_available": {
+      "header": "theorem square_available (y : ℕ → ℝ) (t : ℕ) :\n    BanditRL.OnlineSubgradientDescent.SubdifferentiableOn unitInterval (squareStream y t)",
+      "sha256": "c471d42db0771a59c27dcceb09a0c8f82c8dd92dd8a769cebebe86eff543e642"
+    },
+    "BanditRL.OnlineSubgradientPolicy.square_modulus": {
+      "header": "theorem square_modulus (y : ℕ → ℝ) (t : ℕ) :\n    curvature (squareStream y t) unitInterval.carrier 2",
+      "sha256": "97e0b7e7e0025a2374b339e1211afcb3cf2741f3109334ed837b53b131cf842c"
+    },
+    "BanditRL.OnlineSubgradientPolicy.observed_square": {
+      "header": "theorem observed_square (η : ℕ → ℝ) (y : ℕ → ℝ) (x₁ : ℝ) (t : ℕ) :\n    selected unitInterval η (squareStream y) x₁ observedSlope t =\n      2 * (output unitInterval η (squareStream y) x₁ observedSlope t - y t)",
+      "sha256": "9524be35e24ee9fc36cd3580b7a924133d6c58958db2e1271369907e710ab094"
+    },
+    "BanditRL.OnlineSubgradientPolicy.square_feedback": {
+      "header": "theorem square_feedback (η : ℕ → ℝ) (y : ℕ → ℝ) (x₁ : ℝ) (T : ℕ) :\n    LegalFeedback unitInterval η (squareStream y) x₁ observedSlope T",
+      "sha256": "9a88e51b8c3f258aaaa67385818d2b13c91c46582058b4fc8231b41bae903290"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineSquareFeedback.lean": "ecdb3c36a0d3ad70a4a994722c372a915bf543072b110b81cf787be37eeb46e8"
+  },
+  "blind_packet_sha256": "c2a337eb21873c4310c90ba335f255eabc0657688bf6712bf98775b45107cdb2",
+  "packet_digests": [
+    "c2a337eb21873c4310c90ba335f255eabc0657688bf6712bf98775b45107cdb2"
+  ],
+  "reviewed_statement": "theorem square_support (y : ℕ → ℝ) (t : ℕ) (x : ℝ) :\n    2 * (x-y t) ∈ SourceSubdifferential (squareStream y t) x\n\ntheorem square_available (y : ℕ → ℝ) (t : ℕ) :\n    BanditRL.OnlineSubgradientDescent.SubdifferentiableOn unitInterval (squareStream y t)\n\ntheorem square_modulus (y : ℕ → ℝ) (t : ℕ) :\n    curvature (squareStream y t) unitInterval.carrier 2\n\ntheorem observed_square (η : ℕ → ℝ) (y : ℕ → ℝ) (x₁ : ℝ) (t : ℕ) :\n    selected unitInterval η (squareStream y) x₁ observedSlope t =\n      2 * (output unitInterval η (squareStream y) x₁ observedSlope t - y t)\n\ntheorem square_feedback (η : ℕ → ℝ) (y : ℕ → ℝ) (x₁ : ℝ) (T : ℕ) :\n    LegalFeedback unitInterval η (squareStream y) x₁ observedSlope T",
+  "correspondence": "The support inequality alone does not bound the gradient outside the interval."
+}

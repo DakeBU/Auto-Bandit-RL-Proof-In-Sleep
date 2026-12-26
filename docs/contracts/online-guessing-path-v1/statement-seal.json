@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "The trajectory of Example 4.11, printed p. 38 / PDF p. 50",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=50"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "The unit-interval guessing game uses a feasible prediction, then a revealed outcome between zero and one. The learner projects the gradient step back to this interval.",
+    "The learner has the interval constraint and receives observations after play. The nonempty mean identity removes even an arbitrary first input."
+  ],
+  "representation": [
+    "The path identity with arbitrary input starts after one update. The regret theorem still requires a feasible initial prediction.",
+    "Use program index T for the point after T updates."
+  ],
+  "signatures": {
+    "BanditRL.OnlineSubgradientPolicy.square_clamp": {
+      "header": "theorem square_clamp (η : ℕ → ℝ) (y : ℕ → ℝ) (x₁ : ℝ) (t : ℕ) :\n    let x := output unitInterval η (squareStream y) x₁ observedSlope t\n    output unitInterval η (squareStream y) x₁ observedSlope (t+1) =\n      min (max (x - 2 * η t * (x-y t)) 0) 1",
+      "sha256": "264b22cc6b0aecb31720971b95873ad12abcabb07b5714f79fdba31f38cfcccc"
+    },
+    "BanditRL.OnlineSubgradientPolicy.square_norm": {
+      "header": "theorem square_norm (y : ℕ → ℝ) (x₁ : ℝ) (hx : x₁ ∈ Icc (0:ℝ) 1)\n    (t : ℕ) (hy : y t ∈ Icc (0:ℝ) 1) :\n    ‖selected unitInterval guessSchedule (squareStream y) x₁ observedSlope t‖ ≤ 2",
+      "sha256": "b0e309b47fbc976cef3b56bdc55e1504abbc42e4747fadfbc39c8c189083af8e"
+    },
+    "BanditRL.OnlineSubgradientPolicy.guess_is_mean": {
+      "header": "theorem guess_is_mean (y : ℕ → ℝ) (x₁ : ℝ) (T : ℕ) (ht : 0 < T) (hy : ∀ t < T, y t ∈ Icc (0:ℝ) 1) :\n    output unitInterval guessSchedule (squareStream y) x₁ observedSlope T = empiricalMean y T",
+      "sha256": "7a51972e52fcc01569d4dff1b6f8ec244b3f6c2ee166ecc6874993776e9d7720"
+    },
+    "BanditRL.OnlineSubgradientPolicy.mean_path": {
+      "header": "theorem mean_path (y : ℕ → ℝ) (T : ℕ) (hy : ∀ t < T, y t ∈ Icc (0:ℝ) 1) :\n    output unitInterval guessSchedule (squareStream y) (1/2) observedSlope T = meanPredict y T",
+      "sha256": "973861cd222c51773b79af8fd7fc5c7abce2724483968aebd404443a7923e998"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineGuessingPath.lean": "52b88f79bac3553543579f7bcb7bfe7a2ae6802b0a4d04a9e1854f5de2d767c1"
+  },
+  "blind_packet_sha256": "c2a337eb21873c4310c90ba335f255eabc0657688bf6712bf98775b45107cdb2",
+  "packet_digests": [
+    "c2a337eb21873c4310c90ba335f255eabc0657688bf6712bf98775b45107cdb2"
+  ],
+  "reviewed_statement": "theorem square_clamp (η : ℕ → ℝ) (y : ℕ → ℝ) (x₁ : ℝ) (t : ℕ) :\n    let x := output unitInterval η (squareStream y) x₁ observedSlope t\n    output unitInterval η (squareStream y) x₁ observedSlope (t+1) =\n      min (max (x - 2 * η t * (x-y t)) 0) 1\n\ntheorem square_norm (y : ℕ → ℝ) (x₁ : ℝ) (hx : x₁ ∈ Icc (0:ℝ) 1)\n    (t : ℕ) (hy : y t ∈ Icc (0:ℝ) 1) :\n    ‖selected unitInterval guessSchedule (squareStream y) x₁ observedSlope t‖ ≤ 2\n\ntheorem guess_is_mean (y : ℕ → ℝ) (x₁ : ℝ) (T : ℕ) (ht : 0 < T) (hy : ∀ t < T, y t ∈ Icc (0:ℝ) 1) :\n    output unitInterval guessSchedule (squareStream y) x₁ observedSlope T = empiricalMean y T\n\ntheorem mean_path (y : ℕ → ℝ) (T : ℕ) (hy : ∀ t < T, y t ∈ Icc (0:ℝ) 1) :\n    output unitInterval guessSchedule (squareStream y) (1/2) observedSlope T = meanPredict y T",
+  "correspondence": "The bound for a feasible learner and the algebraic identity for arbitrary starts have different premises."
+}

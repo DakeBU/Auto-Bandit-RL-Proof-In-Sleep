@@ -1,0 +1,187 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-GUESSING-PATH-20261227",
+  "route": "online-learning/chapter-4/guessing-path",
+  "frontier_cell": "online-guessing-path",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "The trajectory of Example 4.11, printed p. 38 / PDF p. 50",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=50"
+  },
+  "target": "Explain which observations can affect the prediction of the next round.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineGuessingPath.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineSubgradientPolicy.square_clamp",
+    "BanditRL.OnlineSubgradientPolicy.square_norm",
+    "BanditRL.OnlineSubgradientPolicy.guess_is_mean",
+    "BanditRL.OnlineSubgradientPolicy.mean_path"
+  ],
+  "source_assumptions": [
+    "The unit-interval guessing game uses a feasible prediction, then a revealed outcome between zero and one. The learner projects the gradient step back to this interval.",
+    "The learner has the interval constraint and receives observations after play. The nonempty mean identity removes even an arbitrary first input."
+  ],
+  "representation": [
+    "The path identity with arbitrary input starts after one update. The regret theorem still requires a feasible initial prediction.",
+    "Use program index T for the point after T updates."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Reuse the projected policy, gradient_square, gradient_square_bound, project_unitInterval, empiricalMean_update, the attained hindsight minimum and the selected-norm regret theorem."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineSubgradientPolicy.square_clamp",
+      "BanditRL.OnlineLearning.empiricalMean_update",
+      "BanditRL.OnlineLearning.empiricalMean_mem"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineSubgradientPolicy.square_clamp",
+      "BanditRL.OnlineSubgradientPolicy.square_norm",
+      "BanditRL.OnlineSubgradientPolicy.guess_is_mean",
+      "BanditRL.OnlineSubgradientPolicy.mean_path",
+      "BanditRL.OnlineSubgradientPolicy.guessSchedule"
+    ],
+    "known_consumers": [
+      "Tests.OnlineGuessingPathCanary.clip_large",
+      "Tests.OnlineGuessingPathCanary.measured_norm",
+      "Tests.OnlineGuessingPathCanary.first_step",
+      "Tests.OnlineGuessingPathCanary.second_step",
+      "Tests.OnlineGuessingPathCanary.initial_play",
+      "Tests.OnlineGuessingPathCanary.first_outcome",
+      "Tests.OnlineGuessingPathCanary.same_first",
+      "Tests.OnlineGuessingPathCanary.mean_after_two",
+      "Tests.OnlineGuessingPathCanary.empty_half",
+      "Tests.OnlineGuessingPathCanary.past_only"
+    ],
+    "planned_consumers": [
+      "Transfer a bound for the projected trajectory to the earlier mean predictor."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Use a separate first update because the empirical mean recurrence requires a nonempty prefix."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-guessing-path",
+    "blind_decoder": "Independent neutral_o recovered the real and extended losses, feedback order, clamp, index zero, comparator, three definitions and all twelve statements. Packet SHA256 values c2a337eb21873c4310c90ba335f255eabc0657688bf6712bf98775b45107cdb2",
+    "source_reviewer": "Independent dual_source checked the printed example, Chapter 1 and eleven existing modules. The sharp slope estimate holds on the closed interval and does not require the same constant on an open superset.",
+    "remaining_semantic_delta": "The path identity with arbitrary input starts after one update. The regret theorem still requires a feasible initial prediction. Use program index T for the point after T updates."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The squared loss makes the reciprocal-curvature update a running mean. Identifying the played path gives a sharper guarantee for a strategy the reader already knows.",
+    "focus_targets": [
+      "BanditRL.OnlineSubgradientPolicy.square_clamp",
+      "BanditRL.OnlineSubgradientPolicy.square_norm",
+      "BanditRL.OnlineSubgradientPolicy.guess_is_mean",
+      "BanditRL.OnlineSubgradientPolicy.mean_path"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Why does a gradient update produce a running mean?",
+    "banditrlwiki": "no-change-with-reason: Example 4.11 uses the sharp norm bound on the selected gradients on the closed interval. Its trajectory after a positive number of updates is the empirical mean. Starting at one half recovers the strategy of Chapter 1 exactly.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The bound for a feasible learner and the algebraic identity for arbitrary starts have different premises.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineGuessingPath",
+      "python -B -m unittest tools.test_book_registry",
+      "Check an oversized clipped update, the first two learning rates, removal of the initial value, the mean after two outcomes and equality with the earlier predictor including its initial half."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineGuessingPath.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-guessing-path:c2a337eb21873c4310c90ba335f255eabc0657688bf6712bf98775b45107cdb2"
+      ],
+      "expected_information_gain": "Explain which observations can affect the prediction of the next round.",
+      "shared_verified_context_digest": "c2a337eb21873c4310c90ba335f255eabc0657688bf6712bf98775b45107cdb2"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "The nearest point on the interval clips the real update.",
+      "selection_reason": "Use a separate first update because the empirical mean recurrence requires a nonempty prefix."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 4,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "The trajectory of Example 4.11",
+        "The mean strategy",
+        "Initialization at one half"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineSubgradientPolicy.square_clamp",
+        "BanditRL.OnlineSubgradientPolicy.square_norm",
+        "BanditRL.OnlineSubgradientPolicy.guess_is_mean",
+        "BanditRL.OnlineSubgradientPolicy.mean_path"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

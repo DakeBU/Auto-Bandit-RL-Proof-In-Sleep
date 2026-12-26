@@ -1331,3 +1331,6 @@ import BanditRLProof.OnlineCurvedStep
 import BanditRLProof.OnlineCurvedRegret
 import BanditRLProof.OnlineHarmonicRegret
 import BanditRLProof.OnlineCurvedDomain
+import BanditRLProof.OnlineSquareFeedback
+import BanditRLProof.OnlineGuessingPath
+import BanditRLProof.OnlineGuessingLogarithm

@@ -718,3 +718,6 @@ import Tests.OnlineCurvedStep
 import Tests.OnlineCurvedRegret
 import Tests.OnlineHarmonicRegret
 import Tests.OnlineCurvedDomain
+import Tests.OnlineSquareFeedback
+import Tests.OnlineGuessingPath
+import Tests.OnlineGuessingLogarithm

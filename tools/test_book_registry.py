@@ -59,6 +59,7 @@ ONLINE_LEARNING_ROUTES = {
     "online-norm-curvature", "online-hessian-lower", "online-hessian-curvature", "online-curvature-sum",
     "online-half-square", "online-kink-curvature", "online-kink-supports",
     "online-curved-step", "online-curved-regret", "online-harmonic-regret", "online-curved-domain",
+    "online-square-feedback", "online-guessing-path", "online-guessing-logarithm",
     "online-kt-coordinate", "online-linearization", "online-lipschitz",
     "online-magnitude-direction", "online-kt-counterexample", "online-kt-rate", "online-minorant", "online-mixed", "online-quantile", "online-betting-reduction", "online-kt-advice", "online-paced-betting", "online-paced-oco", "online-ray-reduction", "online-sleeping-reduction", "online-skipping-kt", "online-sleeping-kt", "online-countable-kt", "online-normal-cone", "online-ogd", "online-optimal-step",
     "online-optimality", "online-osd", "online-osd-policy", "online-support-growth", "online-strong-monotonicity", "online-strong-attainment",
@@ -3590,6 +3591,31 @@ class BookRegistryTests(unittest.TestCase):
             )),
             ("online-curved-domain", (
                 "corollary_4_8", "remark_4_9",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineSubgradientPolicy." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_curved_square_and_mean_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-square-feedback", (
+                "square_support", "square_available", "square_modulus",
+                "observed_square", "square_feedback", "squareStream",
+                "observedSlope",
+            )),
+            ("online-guessing-path", (
+                "square_clamp", "square_norm", "guess_is_mean",
+                "mean_path", "guessSchedule",
+            )),
+            ("online-guessing-logarithm", (
+                "guess_comparator", "example_4_11", "mean_regret_log",
             )),
         ):
             chapter = "teaching:" + slug

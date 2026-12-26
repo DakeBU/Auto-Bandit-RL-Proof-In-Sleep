@@ -110900,6 +110900,675 @@
           "url": "https://arxiv.org/pdf/1912.13213v10#page=46"
         }
       ]
+    },
+    {
+      "slug": "online-square-feedback",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 38 / PDF p. 50",
+        "pdf_page": 50,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Example 4.11 and the feedback in the guessing game"
+      },
+      "notation": [
+        {
+          "term": "y",
+          "meaning": "Outcome revealed this round."
+        },
+        {
+          "term": "x",
+          "meaning": "Prediction already made."
+        },
+        {
+          "term": "f",
+          "meaning": "Square loss centered at y."
+        },
+        {
+          "term": "g",
+          "meaning": "Observed gradient at x."
+        }
+      ],
+      "algorithm": {
+        "title": "Use the revealed loss",
+        "kind": "The slope of the revealed square",
+        "steps": [
+          {
+            "title": "Predict",
+            "detail": "Read the last point in the current history.",
+            "math": "x\\in[0,1]",
+            "fallback": "No current outcome is used in the prediction."
+          },
+          {
+            "title": "Observe",
+            "detail": "Receive the loss centered on the outcome.",
+            "math": "f(z)=(z-y)^2",
+            "fallback": "This loss is finite at every real argument."
+          },
+          {
+            "title": "Differentiate",
+            "detail": "Evaluate the derivative at the point just played.",
+            "math": "g=2(x-y)",
+            "fallback": "Use the selected gradient in the next projected step."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineSubgradientPolicy.square_support",
+        "BanditRL.OnlineSubgradientPolicy.square_available",
+        "BanditRL.OnlineSubgradientPolicy.square_modulus",
+        "BanditRL.OnlineSubgradientPolicy.observed_square",
+        "BanditRL.OnlineSubgradientPolicy.square_feedback"
+      ],
+      "source_theorems": [
+        {
+          "label": "Global support of a square",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "2(x-y)\\in\\partial f(x)",
+          "fallback": "The derivative is a support against every real comparison point.",
+          "plain": "The derivative is a support against every real comparison point.",
+          "relationship": "Leave a nonnegative square after linearization.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A prediction in the unit interval and a revealed squared loss. The real loss is embedded in the extended reals used by the common support policy.",
+            "assumptions": "Any real outcome.",
+            "parameters": "All times and prediction points.",
+            "guarantee": "The derivative is a support against every real comparison point.",
+            "evaluation": "Check both endpoint slopes, a support outside the interval, interval curvature, the first feedback value and prefix legality for arbitrary steps."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Real values embed directly in the extended loss."
+          }
+        },
+        {
+          "label": "Supports throughout the interval",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "\\partial f(x)\\ne\\varnothing",
+          "fallback": "The observed loss satisfies the required support convention.",
+          "plain": "The observed loss satisfies the required support convention.",
+          "relationship": "Use the global support and finiteness.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A prediction in the unit interval and a revealed squared loss. The real loss is embedded in the extended reals used by the common support policy.",
+            "assumptions": "Real square loss.",
+            "parameters": "Every round.",
+            "guarantee": "The observed loss satisfies the required support convention.",
+            "evaluation": "Check both endpoint slopes, a support outside the interval, interval curvature, the first feedback value and prefix legality for arbitrary steps."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The loss is proper."
+          }
+        },
+        {
+          "label": "Curvature of the square",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "\\mu=2",
+          "fallback": "The strong convexity inequality holds with modulus two.",
+          "plain": "The strong convexity inequality holds with modulus two.",
+          "relationship": "Expand the chord and collect the quadratic difference.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A prediction in the unit interval and a revealed squared loss. The real loss is embedded in the extended reals used by the common support policy.",
+            "assumptions": "Unit interval as comparison set.",
+            "parameters": "Any outcome and round.",
+            "guarantee": "The strong convexity inequality holds with modulus two.",
+            "evaluation": "Check both endpoint slopes, a support outside the interval, interval curvature, the first feedback value and prefix legality for arbitrary steps."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The loss is symmetric around its outcome."
+          }
+        },
+        {
+          "label": "Selected gradient",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "g_t=2(x_t-y_t)",
+          "fallback": "The shared selector returns the printed derivative.",
+          "plain": "The shared selector returns the printed derivative.",
+          "relationship": "Take the gradient of the finite real representative.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A prediction in the unit interval and a revealed squared loss. The real loss is embedded in the extended reals used by the common support policy.",
+            "assumptions": "The loss at this round is the square.",
+            "parameters": "All step sequences and real initial inputs.",
+            "guarantee": "The shared selector returns the printed derivative.",
+            "evaluation": "Check both endpoint slopes, a support outside the interval, interval curvature, the first feedback value and prefix legality for arbitrary steps."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The selector uses only the revealed loss and current point."
+          }
+        },
+        {
+          "label": "Legal feedback",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "g_t\\in\\partial f_t(x_t)",
+          "fallback": "Each selected gradient is a global support on the actual path.",
+          "plain": "Each selected gradient is a global support on the actual path.",
+          "relationship": "Combine the selection formula and the global support.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A prediction in the unit interval and a revealed squared loss. The real loss is embedded in the extended reals used by the common support policy.",
+            "assumptions": "History starts at the supplied scalar.",
+            "parameters": "All finite horizons.",
+            "guarantee": "Each selected gradient is a global support on the actual path.",
+            "evaluation": "Check both endpoint slopes, a support outside the interval, interval curvature, the first feedback value and prefix legality for arbitrary steps."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No bound on the outcome is needed for this part."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Both endpoints",
+        "intro": "Let the first outcome be one and the next zero.",
+        "steps": [
+          {
+            "title": "Miss from below",
+            "detail": "A prediction of zero is below one.",
+            "math": "g=2(0-1)=-2",
+            "fallback": "A positive step raises the prediction."
+          },
+          {
+            "title": "Miss from above",
+            "detail": "A prediction of one is above zero.",
+            "math": "g=2(1-0)=2",
+            "fallback": "The same step would lower the prediction."
+          },
+          {
+            "title": "Hit the observation",
+            "detail": "The derivative at the center is zero.",
+            "math": "2(y-y)=0",
+            "fallback": "This update leaves a feasible prediction unchanged."
+          }
+        ],
+        "takeaway": "The sign tells the update which way to move. The magnitude is at most two for feasible predictions and outcomes.",
+        "boundary": "The square has a global supporting slope even outside the unit interval. Its norm there can exceed two."
+      },
+      "proof_bridge": {
+        "title": "Use an exact quadratic identity",
+        "summary": "The real derivative and extended support describe one loss.",
+        "steps": [
+          {
+            "title": "Expand around x",
+            "detail": "Subtract the affine approximation at x.",
+            "math": "f(z)-f(x)-g(z-x)=(z-x)^2",
+            "fallback": "Nonnegativity gives a global support."
+          },
+          {
+            "title": "Read the modulus",
+            "detail": "The coefficient of the squared distance is one.",
+            "math": "\\mu/2=1",
+            "fallback": "The chord formula holds with modulus two."
+          },
+          {
+            "title": "Identify the selector",
+            "detail": "Convert the finite loss back to reals and apply the known derivative.",
+            "math": "\\nabla f(x)=2(x-y)",
+            "fallback": "The path therefore uses legal feedback."
+          }
+        ],
+        "boundary": "Legality for this square stream does not impose a general differentiability assumption on the shared support algorithm."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 1 / PDF p. 13",
+          "pdf_page": 13,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=13",
+          "sections": "Rules of the game"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 20 / PDF p. 32",
+          "pdf_page": 32,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=32",
+          "sections": "The projected algorithm"
+        }
+      ]
+    },
+    {
+      "slug": "online-guessing-path",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 38 / PDF p. 50",
+        "pdf_page": 50,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "The trajectory of Example 4.11"
+      },
+      "notation": [
+        {
+          "term": "t",
+          "meaning": "Round number, starting at one in these formulas."
+        },
+        {
+          "term": "xₜ",
+          "meaning": "Point before outcome t is observed."
+        },
+        {
+          "term": "mₜ",
+          "meaning": "Mean after observing the first t outcomes."
+        },
+        {
+          "term": "ηₜ",
+          "meaning": "Step of the projected update."
+        }
+      ],
+      "algorithm": {
+        "title": "Average by taking one step",
+        "kind": "The projected running mean",
+        "steps": [
+          {
+            "title": "Use the stated step",
+            "detail": "Include the current round in the denominator.",
+            "math": "\\eta_t=1/(2t)",
+            "fallback": "The factor two cancels the derivative coefficient."
+          },
+          {
+            "title": "Collect the coefficients",
+            "detail": "Write the point before projection as a weighted average.",
+            "math": "x'=((t-1)x_t+y_t)/t",
+            "fallback": "The old point has weight zero at t equal to one."
+          },
+          {
+            "title": "Project",
+            "detail": "A feasible mean already lies in the interval.",
+            "math": "P_{[0,1]}(m_t)=m_t",
+            "fallback": "The update appends the next prediction."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineSubgradientPolicy.square_clamp",
+        "BanditRL.OnlineSubgradientPolicy.square_norm",
+        "BanditRL.OnlineSubgradientPolicy.guess_is_mean",
+        "BanditRL.OnlineSubgradientPolicy.mean_path"
+      ],
+      "source_theorems": [
+        {
+          "label": "Clamped update",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "P_{[0,1]}(x-2\\eta(x-y))",
+          "fallback": "Clip the gradient step at the two endpoints.",
+          "plain": "Clip the gradient step at the two endpoints.",
+          "relationship": "Use the actual output recurrence and interval projection.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The unit-interval guessing game uses a feasible prediction, then a revealed outcome between zero and one. The learner projects the gradient step back to this interval.",
+            "assumptions": "Real square stream.",
+            "parameters": "Any initialization and step sequence.",
+            "guarantee": "Clip the gradient step at the two endpoints.",
+            "evaluation": "Check an oversized clipped update, the first two learning rates, removal of the initial value, the mean after two outcomes and equality with the earlier predictor including its initial half."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The identity is independent of the learning-rate choice."
+          }
+        },
+        {
+          "label": "Norm bound on the path",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "\\|g_t\\|\\le2",
+          "fallback": "A feasible prediction and outcome bound the derivative.",
+          "plain": "A feasible prediction and outcome bound the derivative.",
+          "relationship": "Use the earlier square-gradient estimate at the projected point.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The unit-interval guessing game uses a feasible prediction, then a revealed outcome between zero and one. The learner projects the gradient step back to this interval.",
+            "assumptions": "Feasible start and current outcome.",
+            "parameters": "Any round of the specified schedule.",
+            "guarantee": "A feasible prediction and outcome bound the derivative.",
+            "evaluation": "Check an oversized clipped update, the first two learning rates, removal of the initial value, the mean after two outcomes and equality with the earlier predictor including its initial half."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Only the current outcome is needed for this inequality."
+          }
+        },
+        {
+          "label": "The nonempty mean",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "x_{T+1}=m_T",
+          "fallback": "Every positive prefix gives its own empirical mean.",
+          "plain": "Every positive prefix gives its own empirical mean.",
+          "relationship": "Induct using the clamped update and feasibility of the mean.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The unit-interval guessing game uses a feasible prediction, then a revealed outcome between zero and one. The learner projects the gradient step back to this interval.",
+            "assumptions": "Positive prefix length and feasible outcomes.",
+            "parameters": "Any initial scalar for this identity.",
+            "guarantee": "Every positive prefix gives its own empirical mean.",
+            "evaluation": "Check an oversized clipped update, the first two learning rates, removal of the initial value, the mean after two outcomes and equality with the earlier predictor including its initial half."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "T counts the number of updates."
+          }
+        },
+        {
+          "label": "Same predictions as Chapter 1",
+          "pages": "printed 4 / PDF 16",
+          "pdf_page": 16,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=16",
+          "math": "x_1=1/2,\\quad x_{t+1}=m_t",
+          "fallback": "The two policies agree on the entire prediction path.",
+          "plain": "The two policies agree on the entire prediction path.",
+          "relationship": "Separate the empty prefix before applying the mean identity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The unit-interval guessing game uses a feasible prediction, then a revealed outcome between zero and one. The learner projects the gradient step back to this interval.",
+            "assumptions": "The first prediction is one half and past outcomes are feasible.",
+            "parameters": "All prefix lengths including zero.",
+            "guarantee": "The two policies agree on the entire prediction path.",
+            "evaluation": "Check an oversized clipped update, the first two learning rates, removal of the initial value, the mean after two outcomes and equality with the earlier predictor including its initial half."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The algorithm observes the current outcome after play."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two observations, one and zero",
+        "intro": "Use the initial value zero for one run and one for another.",
+        "steps": [
+          {
+            "title": "After one observation",
+            "detail": "Move to the observed one from either initial value.",
+            "math": "m_1=1",
+            "fallback": "The first update removes dependence on the start."
+          },
+          {
+            "title": "After two observations",
+            "detail": "Put equal weight on the old mean and zero.",
+            "math": "m_2=(1+0)/2=1/2",
+            "fallback": "This point predicts the next outcome."
+          },
+          {
+            "title": "Change the first step",
+            "detail": "An oversized step from zero overshoots the first outcome.",
+            "math": "P_{[0,1]}(4)=1",
+            "fallback": "Clamping matters for arbitrary schedules."
+          }
+        ],
+        "takeaway": "After a positive number of updates the point is the empirical mean of exactly those observations.",
+        "boundary": "At the empty prefix the actual point is the input. The Chapter 1 predictor uses one half there."
+      },
+      "proof_bridge": {
+        "title": "An induction with a separate first update",
+        "summary": "The proof uses the shared clamp and the earlier empirical-mean update.",
+        "steps": [
+          {
+            "title": "Identify the clamp",
+            "detail": "The nearest point on the interval clips the real update.",
+            "math": "P_{[0,1]}(z)=\\min(1,\\max(0,z))",
+            "fallback": "This holds for arbitrary steps."
+          },
+          {
+            "title": "Handle the first update",
+            "detail": "For step one half the old point drops out.",
+            "math": "x_2=y_1",
+            "fallback": "Only the outcome must be feasible for this identity."
+          },
+          {
+            "title": "Extend the prefix",
+            "detail": "Use the standard mean update after a nonempty history.",
+            "math": "m_{t+1}=m_t+(y_{t+1}-m_t)/(t+1)",
+            "fallback": "The recurrence and feasibility give equality after projection."
+          }
+        ],
+        "boundary": "The path identity with arbitrary input starts after one update. The regret theorem still requires a feasible initial prediction."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 3 / PDF p. 15",
+          "pdf_page": 15,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=15",
+          "sections": "The mean strategy"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 4 / PDF p. 16",
+          "pdf_page": 16,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=16",
+          "sections": "Initialization at one half"
+        }
+      ]
+    },
+    {
+      "slug": "online-guessing-logarithm",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 38 / PDF p. 50",
+        "pdf_page": 50,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "The regret guarantee in Example 4.11"
+      },
+      "notation": [
+        {
+          "term": "R",
+          "meaning": "Total loss minus the best fixed total loss."
+        },
+        {
+          "term": "G",
+          "meaning": "Bound on selected slope magnitudes."
+        },
+        {
+          "term": "μ",
+          "meaning": "Curvature modulus of each square."
+        },
+        {
+          "term": "m",
+          "meaning": "Empirical mean of the entire comparison prefix."
+        }
+      ],
+      "algorithm": {
+        "title": "Specialize the general inequality",
+        "kind": "A sharper bound for the same path",
+        "steps": [
+          {
+            "title": "Insert curvature",
+            "detail": "Every round contributes two units of curvature.",
+            "math": "B_t=2t",
+            "fallback": "The reciprocal step matches the printed schedule."
+          },
+          {
+            "title": "Use the slope bound",
+            "detail": "Both the prediction and outcome lie in the interval.",
+            "math": "G^2/(2B_t)=1/t",
+            "fallback": "This bounds the charge in the regret sum."
+          },
+          {
+            "title": "Sum",
+            "detail": "Use the harmonic comparison through T.",
+            "math": "R_T\\le1+\\ln T",
+            "fallback": "The same proof holds for every fixed feasible guess."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineSubgradientPolicy.guess_comparator",
+        "BanditRL.OnlineSubgradientPolicy.example_4_11",
+        "BanditRL.OnlineSubgradientPolicy.mean_regret_log"
+      ],
+      "source_theorems": [
+        {
+          "label": "All fixed guesses",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "R_T(u)\\le1+\\ln T",
+          "fallback": "The projected strategy has logarithmic regret against every fixed guess.",
+          "plain": "The projected strategy has logarithmic regret against every fixed guess.",
+          "relationship": "Use the slope-only version with G and μ both two.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A positive number of rounds in the unit-interval guessing game. Compare with a single feasible guess kept fixed over all rounds.",
+            "assumptions": "Positive horizon, feasible start and feasible outcomes.",
+            "parameters": "Every feasible fixed comparator.",
+            "guarantee": "The projected strategy has logarithmic regret against every fixed guess.",
+            "evaluation": "Compute two positive regrets for the same outcomes and different initializations. Check the one-round constant, the fixed comparator and the bound for the Chapter 1 path."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The step at index zero is one half."
+          }
+        },
+        {
+          "label": "Example 4.11",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "R_T\\le1+\\ln T",
+          "fallback": "The same upper bound holds against the best fixed prediction in hindsight.",
+          "plain": "The same upper bound holds against the best fixed prediction in hindsight.",
+          "relationship": "Use the attained empirical-mean minimum.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A positive number of rounds in the unit-interval guessing game. Compare with a single feasible guess kept fixed over all rounds.",
+            "assumptions": "Positive horizon and unit-interval data and start.",
+            "parameters": "Every bounded observation prefix.",
+            "guarantee": "The same upper bound holds against the best fixed prediction in hindsight.",
+            "evaluation": "Compute two positive regrets for the same outcomes and different initializations. Check the one-round constant, the fixed comparator and the bound for the Chapter 1 path."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The infimum is over the unit interval."
+          }
+        },
+        {
+          "label": "A sharper mean guarantee",
+          "pages": "printed 4 / PDF 16",
+          "pdf_page": 16,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=16",
+          "math": "R_T(p)\\le1+\\ln T",
+          "fallback": "The earlier mean predictor has the new bound.",
+          "plain": "The earlier mean predictor has the new bound.",
+          "relationship": "Use equality of the predictions before each observation.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A positive number of rounds in the unit-interval guessing game. Compare with a single feasible guess kept fixed over all rounds.",
+            "assumptions": "Positive horizon and feasible outcomes.",
+            "parameters": "The exact Chapter 1 strategy.",
+            "guarantee": "The earlier mean predictor has the new bound.",
+            "evaluation": "Compute two positive regrets for the same outcomes and different initializations. Check the one-round constant, the fixed comparator and the bound for the Chapter 1 path."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Initialize at one half as in Chapter 1."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Same final point, different regrets",
+        "intro": "Take two outcomes one and zero. The best constant guess is one half.",
+        "steps": [
+          {
+            "title": "Best fixed guess",
+            "detail": "Use one half on both rounds.",
+            "math": "(1/2)^2+(1/2)^2=1/2",
+            "fallback": "This total is subtracted from the learner's loss."
+          },
+          {
+            "title": "Initial zero",
+            "detail": "Predict zero and then one.",
+            "math": "1+1-1/2=3/2",
+            "fallback": "The first prediction misses by one."
+          },
+          {
+            "title": "Initial half",
+            "detail": "Predict one half and then one.",
+            "math": "1/4+1-1/2=3/4",
+            "fallback": "The first prediction changes only the first cost."
+          }
+        ],
+        "takeaway": "The final mean is one half in both runs. Regret depends on the predictions actually made before each observation.",
+        "boundary": "The one-round bound is one. A first prediction at the wrong endpoint can attain it."
+      },
+      "proof_bridge": {
+        "title": "Match the benchmark and the path",
+        "summary": "Work with the exact loss difference and the previously proved minimum identity.",
+        "steps": [
+          {
+            "title": "Compare to any fixed point",
+            "detail": "Use the chosen-slope estimate on the actual trajectory.",
+            "math": "R_T(u)\\le1+\\ln T",
+            "fallback": "No open-neighborhood constant of two is needed."
+          },
+          {
+            "title": "Choose the hindsight mean",
+            "detail": "It lies in the interval and attains the minimum.",
+            "math": "u=m_T",
+            "fallback": "This changes the benchmark to the best fixed guess."
+          },
+          {
+            "title": "Transfer to the old strategy",
+            "detail": "Start at one half and compare predictions on every strict prefix.",
+            "math": "x_t=p_t",
+            "fallback": "The cumulative loss and benchmark agree term by term."
+          }
+        ],
+        "boundary": "The estimate is a one-sided upper bound at positive horizons. It makes no claim about an optimal possible constant."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 37 / PDF p. 49",
+          "pdf_page": 49,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=49",
+          "sections": "Theorem 4.7"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 4 / PDF p. 16",
+          "pdf_page": 16,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=16",
+          "sections": "The earlier guarantee"
+        }
+      ]
     }
   ]
 }

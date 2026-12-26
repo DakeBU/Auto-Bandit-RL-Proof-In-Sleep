@@ -42134,6 +42134,233 @@
         "BanditRL.OnlineSubgradientPolicy.curvature_gap",
         "BanditRL.OnlineSubgradientPolicy.support_open"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSubgradientPolicy.square_support",
+      "title": "Global support of a square",
+      "chapter": "online-square-feedback",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The derivative is a support against every real comparison point.",
+      "math": "2(x-y)\\in\\partial f(x)",
+      "intuition": "Leave a nonnegative square after linearization.",
+      "why": "The prediction is fixed before the current loss arrives. After that loss is revealed the learner takes its gradient at the prediction. The derivative supplies a global support, and the square contributes curvature two.",
+      "position": "Global support of a square",
+      "proof_idea": "Leave a nonnegative square after linearization.",
+      "lean_notes": "Real values embed directly in the extended loss.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineSubgradientPolicy.square_available",
+      "title": "Supports throughout the interval",
+      "chapter": "online-square-feedback",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The observed loss satisfies the required support convention.",
+      "math": "\\partial f(x)\\ne\\varnothing",
+      "intuition": "Use the global support and finiteness.",
+      "why": "The prediction is fixed before the current loss arrives. After that loss is revealed the learner takes its gradient at the prediction. The derivative supplies a global support, and the square contributes curvature two.",
+      "position": "Supports throughout the interval",
+      "proof_idea": "Use the global support and finiteness.",
+      "lean_notes": "The loss is proper.",
+      "dependencies": [
+        "BanditRL.OnlineSubgradientPolicy.square_support"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSubgradientPolicy.square_modulus",
+      "title": "Curvature of the square",
+      "chapter": "online-square-feedback",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "The strong convexity inequality holds with modulus two.",
+      "math": "\\mu=2",
+      "intuition": "Expand the chord and collect the quadratic difference.",
+      "why": "The prediction is fixed before the current loss arrives. After that loss is revealed the learner takes its gradient at the prediction. The derivative supplies a global support, and the square contributes curvature two.",
+      "position": "Curvature of the square",
+      "proof_idea": "Expand the chord and collect the quadratic difference.",
+      "lean_notes": "The loss is symmetric around its outcome.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineSubgradientPolicy.observed_square",
+      "title": "Selected gradient",
+      "chapter": "online-square-feedback",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "closest-source",
+      "plain": "The shared selector returns the printed derivative.",
+      "math": "g_t=2(x_t-y_t)",
+      "intuition": "Take the gradient of the finite real representative.",
+      "why": "The prediction is fixed before the current loss arrives. After that loss is revealed the learner takes its gradient at the prediction. The derivative supplies a global support, and the square contributes curvature two.",
+      "position": "Selected gradient",
+      "proof_idea": "Take the gradient of the finite real representative.",
+      "lean_notes": "The selector uses only the revealed loss and current point.",
+      "dependencies": [
+        "BanditRL.OnlineGradientDescent.gradient_square"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSubgradientPolicy.square_feedback",
+      "title": "Legal feedback",
+      "chapter": "online-square-feedback",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "Each selected gradient is a global support on the actual path.",
+      "math": "g_t\\in\\partial f_t(x_t)",
+      "intuition": "Combine the selection formula and the global support.",
+      "why": "The prediction is fixed before the current loss arrives. After that loss is revealed the learner takes its gradient at the prediction. The derivative supplies a global support, and the square contributes curvature two.",
+      "position": "Legal feedback",
+      "proof_idea": "Combine the selection formula and the global support.",
+      "lean_notes": "No bound on the outcome is needed for this part.",
+      "dependencies": [
+        "BanditRL.OnlineSubgradientPolicy.observed_square",
+        "BanditRL.OnlineSubgradientPolicy.square_support"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSubgradientPolicy.square_clamp",
+      "title": "Clamped update",
+      "chapter": "online-guessing-path",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Clip the gradient step at the two endpoints.",
+      "math": "P_{[0,1]}(x-2\\eta(x-y))",
+      "intuition": "Use the actual output recurrence and interval projection.",
+      "why": "The step size cancels the factor two in the derivative. Each update puts weight one over the round number on the new outcome. The resulting point is already in the interval, so the projection preserves it.",
+      "position": "Clamped update",
+      "proof_idea": "Use the actual output recurrence and interval projection.",
+      "lean_notes": "The identity is independent of the learning-rate choice.",
+      "dependencies": [
+        "BanditRL.OnlineSubgradientPolicy.output_succ",
+        "BanditRL.OnlineSubgradientPolicy.observed_square",
+        "BanditRL.OnlineGradientDescent.project_unitInterval"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSubgradientPolicy.square_norm",
+      "title": "Norm bound on the path",
+      "chapter": "online-guessing-path",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "A feasible prediction and outcome bound the derivative.",
+      "math": "\\|g_t\\|\\le2",
+      "intuition": "Use the earlier square-gradient estimate at the projected point.",
+      "why": "The step size cancels the factor two in the derivative. Each update puts weight one over the round number on the new outcome. The resulting point is already in the interval, so the projection preserves it.",
+      "position": "Norm bound on the path",
+      "proof_idea": "Use the earlier square-gradient estimate at the projected point.",
+      "lean_notes": "Only the current outcome is needed for this inequality.",
+      "dependencies": [
+        "BanditRL.OnlineSubgradientPolicy.observed_square",
+        "BanditRL.OnlineSubgradientPolicy.output_mem",
+        "BanditRL.OnlineGradientDescent.gradient_square_bound"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSubgradientPolicy.guess_is_mean",
+      "title": "The nonempty mean",
+      "chapter": "online-guessing-path",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Every positive prefix gives its own empirical mean.",
+      "math": "x_{T+1}=m_T",
+      "intuition": "Induct using the clamped update and feasibility of the mean.",
+      "why": "The step size cancels the factor two in the derivative. Each update puts weight one over the round number on the new outcome. The resulting point is already in the interval, so the projection preserves it.",
+      "position": "The nonempty mean",
+      "proof_idea": "Induct using the clamped update and feasibility of the mean.",
+      "lean_notes": "T counts the number of updates.",
+      "dependencies": [
+        "BanditRL.OnlineSubgradientPolicy.square_clamp",
+        "BanditRL.OnlineLearning.empiricalMean_update",
+        "BanditRL.OnlineLearning.empiricalMean_mem"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSubgradientPolicy.mean_path",
+      "title": "Same predictions as Chapter 1",
+      "chapter": "online-guessing-path",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The two policies agree on the entire prediction path.",
+      "math": "x_1=1/2,\\quad x_{t+1}=m_t",
+      "intuition": "Separate the empty prefix before applying the mean identity.",
+      "why": "The step size cancels the factor two in the derivative. Each update puts weight one over the round number on the new outcome. The resulting point is already in the interval, so the projection preserves it.",
+      "position": "Same predictions as Chapter 1",
+      "proof_idea": "Separate the empty prefix before applying the mean identity.",
+      "lean_notes": "The algorithm observes the current outcome after play.",
+      "dependencies": [
+        "BanditRL.OnlineSubgradientPolicy.guess_is_mean"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSubgradientPolicy.guess_comparator",
+      "title": "All fixed guesses",
+      "chapter": "online-guessing-logarithm",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The projected strategy has logarithmic regret against every fixed guess.",
+      "math": "R_T(u)\\le1+\\ln T",
+      "intuition": "Use the slope-only version with G and μ both two.",
+      "why": "The slope bound and curvature modulus are both two. Each round therefore costs at most its reciprocal in the regret calculation. The resulting bound also holds against the best fixed guess in hindsight.",
+      "position": "All fixed guesses",
+      "proof_idea": "Use the slope-only version with G and μ both two.",
+      "lean_notes": "The step at index zero is one half.",
+      "dependencies": [
+        "BanditRL.OnlineSubgradientPolicy.bounded_regret",
+        "BanditRL.OnlineSubgradientPolicy.square_available",
+        "BanditRL.OnlineSubgradientPolicy.square_modulus",
+        "BanditRL.OnlineSubgradientPolicy.square_feedback",
+        "BanditRL.OnlineSubgradientPolicy.square_norm",
+        "BanditRL.OnlineSubgradientPolicy.constant_step"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSubgradientPolicy.example_4_11",
+      "title": "Example 4.11",
+      "chapter": "online-guessing-logarithm",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The same upper bound holds against the best fixed prediction in hindsight.",
+      "math": "R_T\\le1+\\ln T",
+      "intuition": "Use the attained empirical-mean minimum.",
+      "why": "The slope bound and curvature modulus are both two. Each round therefore costs at most its reciprocal in the regret calculation. The resulting bound also holds against the best fixed guess in hindsight.",
+      "position": "Example 4.11",
+      "proof_idea": "Use the attained empirical-mean minimum.",
+      "lean_notes": "The infimum is over the unit interval.",
+      "dependencies": [
+        "BanditRL.OnlineSubgradientPolicy.guess_comparator",
+        "BanditRL.OnlineLearning.squaredBestRegret_eq_comparatorRegret",
+        "BanditRL.OnlineLearning.empiricalMean_mem"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSubgradientPolicy.mean_regret_log",
+      "title": "A sharper mean guarantee",
+      "chapter": "online-guessing-logarithm",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The earlier mean predictor has the new bound.",
+      "math": "R_T(p)\\le1+\\ln T",
+      "intuition": "Use equality of the predictions before each observation.",
+      "why": "The slope bound and curvature modulus are both two. Each round therefore costs at most its reciprocal in the regret calculation. The resulting bound also holds against the best fixed guess in hindsight.",
+      "position": "A sharper mean guarantee",
+      "proof_idea": "Use equality of the predictions before each observation.",
+      "lean_notes": "Initialize at one half as in Chapter 1.",
+      "dependencies": [
+        "BanditRL.OnlineSubgradientPolicy.example_4_11",
+        "BanditRL.OnlineSubgradientPolicy.mean_path"
+      ]
     }
   ]
 }
