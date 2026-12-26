@@ -2538,6 +2538,40 @@ class BookRegistryTests(unittest.TestCase):
                 self.assertEqual([chapter], nodes[key]["chapters"])
                 self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
 
+    def test_paired_linear_rank_and_signed_continuation(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-feature-blocks", (
+                "blocks_inner", "feature_blocks", "featureBlocks",
+            )),
+            ("rl-paired-scores", (
+                "paired_scores", "pairedScores", "valueVector",
+            )),
+            ("rl-successor-features", (
+                "feature_integrable", "successor_features",
+            )),
+            ("rl-paired-residual", (
+                "paired_residual",
+            )),
+            ("rl-paired-error", (
+                "paired_error",
+            )),
+            ("rl-paired-rank", (
+                "paired_rank",
+            )),
+            ("rl-continuation-sign", (
+                "continuation_sign",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.RL.BellmanRank." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
     def test_sleeping_kt_and_policy_comparisons_have_distinct_owners(self):
         registry = self.registry(verified=True)
         nodes = membership_index(registry)
@@ -2710,6 +2744,29 @@ class BookRegistryTests(unittest.TestCase):
         self.assertIn("teaching:online-ogd", next(b for b in self.config["books"]
                       if b["id"] == "online-learning")["chapter_refs"])
 
+
+    def test_chapter_two_recurrences_stop_before_the_next_declaration(self):
+        nodes = membership_index(self.registry())
+        declarations = {d["full_name"]: d for d in self.declarations}
+        for name, next_name in (
+            ("BanditRL.OnlineGradientDescent.iterate", "regret"),
+            ("BanditRL.OnlineGradientDescent.iterateVariable", "regretVariable"),
+            ("BanditRL.OnlineLearning.prefixCoefficient", "linearFTLPredict"),
+        ):
+            with self.subTest(name=name):
+                declaration = declarations[name]
+                lines = (site.ROOT / declaration["file"]).read_text(encoding="utf-8").splitlines()
+                start = declaration["line"] - 1
+                expected = "\n".join(lines[start:start + 3])
+                self.assertEqual(2, expected.count("\n  | "))
+                self.assertEqual(expected, declaration["statement"])
+                self.assertNotIn("def " + next_name, expected)
+                key = "declaration:" + name
+                self.assertEqual(hashlib.sha256(expected.encode()).hexdigest(),
+                                 nodes[key]["statement_sha256"])
+                following = name.rsplit(".", 1)[0] + "." + next_name
+                self.assertIn("declaration:" + following, nodes)
+                self.assertTrue(declarations[following]["statement"].startswith("def " + next_name + " "))
 
     def test_ftl_failure_source_uses_shared_registry_with_chapter_boundary(self):
         registry = self.registry()

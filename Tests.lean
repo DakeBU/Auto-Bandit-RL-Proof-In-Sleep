@@ -550,3 +550,10 @@ import Tests.FiniteDraws
 import Tests.FiniteSchedule
 import Tests.FiniteActionGuarantee
 import Tests.FiniteValueGuarantee
+import Tests.FeatureBlocks
+import Tests.PairedScores
+import Tests.SuccessorFeatures
+import Tests.PairedResidual
+import Tests.PairedError
+import Tests.PairedRank
+import Tests.ContinuationSign

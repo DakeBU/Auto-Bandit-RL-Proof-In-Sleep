@@ -81172,6 +81172,1095 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=117"
         }
       ]
+    },
+    {
+      "slug": "rl-feature-blocks",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Proposition 8.9, concatenating the two representations",
+        "pages": "printed p. 101 / PDF p. 113",
+        "pdf_page": 113,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=113"
+      },
+      "notation": [
+        {
+          "term": "x",
+          "meaning": "First row block."
+        },
+        {
+          "term": "y",
+          "meaning": "Second row block."
+        },
+        {
+          "term": "u",
+          "meaning": "First coefficient block."
+        },
+        {
+          "term": "v",
+          "meaning": "Second coefficient block."
+        }
+      ],
+      "algorithm": {
+        "title": "Join the features",
+        "kind": "Two feature blocks",
+        "steps": [
+          {
+            "title": "Allocate coordinates",
+            "detail": "Take two copies of the same index type.",
+            "math": "d+d=2d",
+            "fallback": "Both blocks have equal dimension."
+          },
+          {
+            "title": "Stack the row",
+            "detail": "Place the second block after the first.",
+            "math": "X=[x,y]",
+            "fallback": "The blocks keep their separate coordinates."
+          },
+          {
+            "title": "Stack the column",
+            "detail": "Place each coefficient beside its own feature block.",
+            "math": "W=[u,v]",
+            "fallback": "Cross pairings do not appear."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.blocks_inner",
+        "BanditRLProof.RL.BellmanRank.feature_blocks"
+      ],
+      "source_theorems": [
+        {
+          "label": "The inner product splits",
+          "pages": "printed 102 / PDF 114",
+          "pdf_page": 114,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=114",
+          "math": "\\langle X,W\\rangle=\\langle x,u\\rangle+\\langle y,v\\rangle",
+          "fallback": "The inner product of concatenated vectors equals the sum of their blockwise inner products.",
+          "plain": "The inner product of concatenated vectors equals the sum of their blockwise inner products.",
+          "relationship": "Split the coordinate sum at the end of the first block.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use two Euclidean vectors of length d in each row and each column.",
+            "assumptions": "Two equally sized blocks on each side.",
+            "parameters": "Arbitrary finite dimension.",
+            "guarantee": "The inner product of concatenated vectors equals the sum of their blockwise inner products.",
+            "evaluation": "Preserve both pairings and bound the norm of a concatenated vector."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This identity preserves the sign of each supplied block."
+          }
+        },
+        {
+          "label": "A valid norm budget",
+          "pages": "printed 102 / PDF 114",
+          "pdf_page": 114,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=114",
+          "math": "\\lVert X\\rVert\\le\\lVert x\\rVert+\\lVert y\\rVert",
+          "fallback": "The split identity holds and the combined norm is bounded by the sum of the two norms.",
+          "plain": "The split identity holds and the combined norm is bounded by the sum of the two norms.",
+          "relationship": "Apply the split formula to the row paired with itself and compare the squares.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use two Euclidean vectors of length d in each row and each column.",
+            "assumptions": "Euclidean norm and real inner product.",
+            "parameters": "All four input vectors have the same dimension.",
+            "guarantee": "The split identity holds and the combined norm is bounded by the sum of the two norms.",
+            "evaluation": "Preserve both pairings and bound the norm of a concatenated vector."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This bound need not be the smallest possible budget."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two coordinates per block",
+        "intro": "Consider a row with only one nonzero coordinate in each block.",
+        "steps": [
+          {
+            "title": "Choose the row",
+            "detail": "Use the first coordinate then the second.",
+            "math": "X=(1,0,0,1)",
+            "fallback": "There are four coordinates."
+          },
+          {
+            "title": "Choose the column",
+            "detail": "Use different signs for the two contributions.",
+            "math": "W=(2,0,0,-3)",
+            "fallback": "The negative sign is retained."
+          },
+          {
+            "title": "Evaluate",
+            "detail": "The active coordinates contribute two and minus three.",
+            "math": "\\langle X,W\\rangle=2-3=-1",
+            "fallback": "Changing the sign in the second block changes the result."
+          }
+        ],
+        "takeaway": "Stacking alone does not account for subtraction. The signs must be in the vectors.",
+        "boundary": "A sign change affects the dot product without changing the norm of the individual block."
+      },
+      "proof_bridge": {
+        "title": "Split a finite sum",
+        "summary": "The proof uses the canonical embedding of the first and second finite index intervals.",
+        "steps": [
+          {
+            "title": "Expand the dot product",
+            "detail": "Separate the first d terms from the last d terms.",
+            "math": "\\langle X,W\\rangle=x^\\top u+y^\\top v",
+            "fallback": "The two sums have the same index size."
+          },
+          {
+            "title": "Apply to the row itself",
+            "detail": "This gives an identity for the squared norm.",
+            "math": "\\lVert X\\rVert^2=\\lVert x\\rVert^2+\\lVert y\\rVert^2",
+            "fallback": "There is no cross term."
+          },
+          {
+            "title": "Bound the norm",
+            "detail": "The missing cross term is nonnegative.",
+            "math": "\\lVert X\\rVert\\le\\lVert x\\rVert+\\lVert y\\rVert",
+            "fallback": "This simple bound suffices for rank."
+          }
+        ],
+        "boundary": "The algebra holds also in dimension zero."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The two-block factorization",
+          "pages": "printed p. 102 / PDF p. 114",
+          "pdf_page": 114,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=114"
+        }
+      ]
+    },
+    {
+      "slug": "rl-paired-scores",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Proposition 8.9, consistency of paired representations",
+        "pages": "printed p. 101 / PDF p. 113",
+        "pdf_page": 113,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=113"
+      },
+      "notation": [
+        {
+          "term": "θ",
+          "meaning": "Coefficient of the score."
+        },
+        {
+          "term": "w",
+          "meaning": "Coefficient of the state value."
+        },
+        {
+          "term": "ψ",
+          "meaning": "State feature."
+        },
+        {
+          "term": "H",
+          "meaning": "Terminal date."
+        }
+      ],
+      "algorithm": {
+        "title": "Check the two representations",
+        "kind": "Consistent score and value models",
+        "steps": [
+          {
+            "title": "Represent each action",
+            "detail": "The coefficient is shared by all state-action pairs at a stage.",
+            "math": "Q_h(s,a)=\\langle\\theta_h,\\phi(s,a)\\rangle",
+            "fallback": "This is the score model."
+          },
+          {
+            "title": "Represent the envelope",
+            "detail": "Require equality to the second linear model.",
+            "math": "\\sup_a Q_h(s,a)=\\langle w_h,\\psi(s)\\rangle",
+            "fallback": "Greedy candidates attain this supremum."
+          },
+          {
+            "title": "Set the last value",
+            "detail": "Use the zero vector whenever no reward remains.",
+            "math": "\\widehat w_H=0",
+            "fallback": "The raw coefficient at H has no effect."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.paired_scores"
+      ],
+      "source_theorems": [
+        {
+          "label": "The two terminal extensions",
+          "pages": "printed 101 / PDF 113",
+          "pdf_page": 113,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=113",
+          "math": "\\begin{gathered}V_{g,h}(s)=\\langle\\widehat w_{g,h},\\psi(s)\\rangle\\\\V_h^\\star(s)=\\langle\\widehat w_h^\\star,\\psi(s)\\rangle\\end{gathered}",
+          "fallback": "Both the candidate prediction and the optimal envelope equal their linear value expressions through the terminal date.",
+          "plain": "Both the candidate prediction and the optimal envelope equal their linear value expressions through the terminal date.",
+          "relationship": "Use the two paired equations at active dates and the zero Bellman table at the endpoint.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a score feature on state-action pairs and a value feature on states. Assume the displayed representations for the candidate and the optimal Bellman table.",
+            "assumptions": "Nonempty action type and paired representations of the candidate and optimum.",
+            "parameters": "Each date up to and including the terminal date.",
+            "guarantee": "Both the candidate prediction and the optimal envelope equal their linear value expressions through the terminal date.",
+            "evaluation": "Represent the candidate and optimal continuations all the way through the terminal date."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The auxiliary equations refer to suprema, with no separate assertion of attainment."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A horizon of two",
+        "intro": "Only dates zero and one have active action scores.",
+        "steps": [
+          {
+            "title": "Look from date zero",
+            "detail": "The next coefficient is still active.",
+            "math": "\\widehat w_1=w_1",
+            "fallback": "Consistency determines the successor value."
+          },
+          {
+            "title": "Look from date one",
+            "detail": "The next date is terminal.",
+            "math": "\\widehat w_2=0",
+            "fallback": "A stored nonzero coefficient at date two is ignored."
+          },
+          {
+            "title": "Repeat for the optimum",
+            "detail": "The Bellman table is also zero at the terminal date.",
+            "math": "V^\\star_2=0",
+            "fallback": "Both representations give the same endpoint."
+          }
+        ],
+        "takeaway": "The terminal convention follows from the horizon, independently of the candidate.",
+        "boundary": "An empty horizon is also covered by the endpoint identity."
+      },
+      "proof_bridge": {
+        "title": "Separate the active and terminal cases",
+        "summary": "The representation theorem is applied separately to the two score functions.",
+        "steps": [
+          {
+            "title": "Before the terminal date",
+            "detail": "Apply the consistency equation to the candidate prediction.",
+            "math": "V_{g,h}=\\langle w_{g,h},\\psi\\rangle",
+            "fallback": "The optimum uses its own coefficient."
+          },
+          {
+            "title": "At the terminal date",
+            "detail": "The recursion assigns zero to the optimal action table.",
+            "math": "Q_H^\\star=0",
+            "fallback": "Its supremum is zero."
+          },
+          {
+            "title": "Unify the cases",
+            "detail": "The coefficient extension matches each value.",
+            "math": "\\widehat w_h=\\mathbf1_{h<H}w_h",
+            "fallback": "No terminal weight assumption is needed."
+          }
+        ],
+        "boundary": "Only the later rank statement imposes the candidate coefficient budgets and greedy policies."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Greedy predictions and terminal value",
+          "pages": "printed p. 96 / PDF p. 108",
+          "pdf_page": 108,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=108"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The successor coefficient",
+          "pages": "printed p. 102 / PDF p. 114",
+          "pdf_page": 114,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=114"
+        }
+      ]
+    },
+    {
+      "slug": "rl-successor-features",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Proposition 8.9, the successor feature mean",
+        "pages": "printed p. 102 / PDF p. 114",
+        "pdf_page": 114,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=114"
+      },
+      "notation": [
+        {
+          "term": "ξ",
+          "meaning": "Current state-action law."
+        },
+        {
+          "term": "P",
+          "meaning": "One-step transition kernel."
+        },
+        {
+          "term": "ψ",
+          "meaning": "State feature."
+        },
+        {
+          "term": "y",
+          "meaning": "Mean feature under the next state law."
+        }
+      ],
+      "algorithm": {
+        "title": "Form the second block",
+        "kind": "Average successor features",
+        "steps": [
+          {
+            "title": "Roll in",
+            "detail": "Use the supplied policy until and including the current action.",
+            "math": "(s,a)\\sim\\xi_h",
+            "fallback": "This is the Q sampling convention."
+          },
+          {
+            "title": "Transition",
+            "detail": "Draw the next state from the real kernel.",
+            "math": "s'\\sim P_h(\\cdot\\mid s,a)",
+            "fallback": "The action is already fixed."
+          },
+          {
+            "title": "Average",
+            "detail": "Use the marginal distribution of the resulting state.",
+            "math": "y=\\mathbb E[\\psi(s')]",
+            "fallback": "This vector depends only on the roll-in."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.feature_integrable",
+        "BanditRLProof.RL.BellmanRank.successor_features"
+      ],
+      "source_theorems": [
+        {
+          "label": "Integrability of a bounded feature",
+          "pages": "printed 102 / PDF 114",
+          "pdf_page": 114,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=114",
+          "math": "\\lVert\\psi(s)\\rVert\\le1\\implies\\int\\lVert\\psi\\rVert\\,d\\nu<\\infty",
+          "fallback": "A measurable unit-bounded Euclidean feature is integrable under any probability law.",
+          "plain": "A measurable unit-bounded Euclidean feature is integrable under any probability law.",
+          "relationship": "Use the constant one as an integrable bound on the norm.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a probability distribution over starting states, a measurable roll-in policy and a measurable state feature of norm at most one.",
+            "assumptions": "Measurable feature bounded by one.",
+            "parameters": "Any finite-dimensional Euclidean feature space.",
+            "guarantee": "A measurable unit-bounded Euclidean feature is integrable under any probability law.",
+            "evaluation": "Establish integrability of each conditional pairing, identify its average and bound the next feature mean."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This step uses a probability law."
+          }
+        },
+        {
+          "label": "Averaged conditional inner product",
+          "pages": "printed 102 / PDF 114",
+          "pdf_page": 114,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=114",
+          "math": "\\begin{gathered}\\lVert y\\rVert\\le1,\\quad k(x)=\\mathbb E[\\langle b,\\psi\\rangle\\mid x]\\\\\\int k\\,d\\xi_h=\\langle y,b\\rangle\\end{gathered}",
+          "fallback": "The conditional pairing is integrable under the pair law and averages to the inner product with the next feature mean of norm at most one.",
+          "plain": "The conditional pairing is integrable under the pair law and averages to the inner product with the next feature mean of norm at most one.",
+          "relationship": "Use the next-state marginal law and commutation of continuous linear functionals with integration.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a probability distribution over starting states, a measurable roll-in policy and a measurable state feature of norm at most one.",
+            "assumptions": "Measurable policy, measurable unit-bounded state feature and an initial probability law.",
+            "parameters": "Any date and any coefficient.",
+            "guarantee": "The conditional pairing is integrable under the pair law and averages to the inner product with the next feature mean of norm at most one.",
+            "evaluation": "Establish integrability of each conditional pairing, identify its average and bound the next feature mean."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The mean is independent of b."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two possible successor features",
+        "intro": "Suppose the next feature lies on the real line.",
+        "steps": [
+          {
+            "title": "List the possibilities",
+            "detail": "Take minus one or one.",
+            "math": "\\psi(s')\\in\\{-1,1\\}",
+            "fallback": "Both features satisfy the unit bound."
+          },
+          {
+            "title": "Average with unequal weights",
+            "detail": "The probability of the positive value is three quarters.",
+            "math": "y=3/4-1/4=1/2",
+            "fallback": "The mean also satisfies the unit bound."
+          },
+          {
+            "title": "Test a coefficient",
+            "detail": "For coefficient four the expected pairing is two.",
+            "math": "4\\cdot(1/2)=2",
+            "fallback": "The same result follows by averaging the two pairings."
+          }
+        ],
+        "takeaway": "Linearity permits one feature mean to serve every coefficient.",
+        "boundary": "The conditional mean can vary with the current state and action."
+      },
+      "proof_bridge": {
+        "title": "Move the coefficient through the expectation",
+        "summary": "The proof checks both the inner and outer integrals.",
+        "steps": [
+          {
+            "title": "Integrate the vector",
+            "detail": "The feature norm is bounded on a probability space.",
+            "math": "\\lVert y\\rVert\\le1",
+            "fallback": "This also gives vector integrability."
+          },
+          {
+            "title": "Control the paired function",
+            "detail": "The pairing is bounded by the norm of the coefficient.",
+            "math": "\\lvert\\langle b,\\psi(s')\\rangle\\rvert\\le\\lVert b\\rVert",
+            "fallback": "Its conditional mean is measurable and integrable."
+          },
+          {
+            "title": "Use the next-state identity",
+            "detail": "Average over the current law and then pull the coefficient outside.",
+            "math": "\\mathbb E_{\\xi_h}\\mathbb E_{P_h}\\langle b,\\psi\\rangle=\\langle y,b\\rangle",
+            "fallback": "The same kernel appears in the occupancy recursion."
+          }
+        ],
+        "boundary": "No assumption about which candidate will be tested is needed for this mean."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "On-policy state-action occupancy",
+          "pages": "printed p. 97 / PDF p. 109",
+          "pdf_page": 109,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=109"
+        }
+      ]
+    },
+    {
+      "slug": "rl-paired-residual",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Proposition 8.9, correction to the conditional residual",
+        "pages": "printed p. 102 / PDF p. 114",
+        "pdf_page": 114,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=114"
+      },
+      "notation": [
+        {
+          "term": "x",
+          "meaning": "Fixed state-action pair."
+        },
+        {
+          "term": "a",
+          "meaning": "Candidate score coefficient minus the optimal one."
+        },
+        {
+          "term": "b",
+          "meaning": "Candidate successor coefficient minus the optimal one."
+        },
+        {
+          "term": "P",
+          "meaning": "Transition law at x."
+        }
+      ],
+      "algorithm": {
+        "title": "Expand before averaging",
+        "kind": "Subtract the continuation",
+        "steps": [
+          {
+            "title": "Write the expectation",
+            "detail": "Only the successor is random at this point.",
+            "math": "E[\\ell]=Q_g-r-E[V_g']",
+            "fallback": "The continuation is subtracted."
+          },
+          {
+            "title": "Insert the optimal identity",
+            "detail": "Solve the Bellman equation for the reward.",
+            "math": "r=Q^\\star-E[V^{\\star\\prime}]",
+            "fallback": "This brings in a positive optimal continuation."
+          },
+          {
+            "title": "Collect differences",
+            "detail": "Group the two current scores and the two future values.",
+            "math": "E[\\ell]=(Q_g-Q^\\star)-E[V_g'-V^{\\star\\prime}]",
+            "fallback": "Both differences use candidate minus optimum."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.paired_residual"
+      ],
+      "source_theorems": [
+        {
+          "label": "The signed conditional identity",
+          "pages": "printed 102 / PDF 114",
+          "pdf_page": 114,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=114",
+          "math": "\\begin{gathered}E[\\ell\\mid x]=\\langle a,\\phi(x)\\rangle\\\\{}-E[\\langle b,\\psi\\rangle\\mid x]\\end{gathered}",
+          "fallback": "The conditional mean residual is the current coefficient difference paired with the score feature minus the expected successor difference pairing.",
+          "plain": "The conditional mean residual is the current coefficient difference paired with the score feature minus the expected successor difference pairing.",
+          "relationship": "Use the optimal Bellman recursion and the paired equations with both terminal extensions.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a current state-action pair. Use the candidate and optimal paired representations and a measurable state feature bounded by one.",
+            "assumptions": "Nonempty actions, a measurable unit-bounded state feature and candidate and optimal paired representations.",
+            "parameters": "Each active date and fixed state-action pair.",
+            "guarantee": "The conditional mean residual is the current coefficient difference paired with the score feature minus the expected successor difference pairing.",
+            "evaluation": "Identify the conditional mean of the actual residual before averaging over any policy."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The printed proof adds the continuation with this orientation of b. The corrected expression subtracts it."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A terminal transition",
+        "intro": "At the last active date there is no future contribution.",
+        "steps": [
+          {
+            "title": "Check the candidate",
+            "detail": "The next prediction is zero.",
+            "math": "V'_{g}=0",
+            "fallback": "This follows from the terminal convention."
+          },
+          {
+            "title": "Check the optimum",
+            "detail": "The next Bellman table is zero.",
+            "math": "V^{\\star\\prime}=0",
+            "fallback": "Its envelope vanishes as well."
+          },
+          {
+            "title": "Read the remaining term",
+            "detail": "Only the current feature pairing survives.",
+            "math": "E[\\ell]=\\langle a,\\phi(x)\\rangle",
+            "fallback": "Both signs give the same answer here."
+          }
+        ],
+        "takeaway": "A terminal-only example cannot detect the sign error.",
+        "boundary": "Use at least two active dates to test a nonzero continuation."
+      },
+      "proof_bridge": {
+        "title": "Pass to the linear formulas",
+        "summary": "The conditional integral is taken under a single probability law.",
+        "steps": [
+          {
+            "title": "Check the pairings",
+            "detail": "Each coefficient multiplies a bounded measurable feature.",
+            "math": "\\lvert\\langle w,\\psi\\rangle\\rvert\\le\\lVert w\\rVert",
+            "fallback": "Both continuation pairings are integrable."
+          },
+          {
+            "title": "Use linearity",
+            "detail": "Move the difference inside the conditional expectation.",
+            "math": "E[V_g'-V^{\\star\\prime}]=E[\\langle b,\\psi\\rangle]",
+            "fallback": "The same transition law is used twice."
+          },
+          {
+            "title": "Subtract",
+            "detail": "Use the current score feature for the first difference.",
+            "math": "\\langle a,\\phi(x)\\rangle-E[\\langle b,\\psi\\rangle]",
+            "fallback": "The alternative column can absorb the minus sign."
+          }
+        ],
+        "boundary": "The pointwise calculation requires no roll-in distribution and no bound on the current feature."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The sign in the residual",
+          "pages": "printed p. 96 / PDF p. 108",
+          "pdf_page": 108,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=108"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Paired linear scores",
+          "pages": "printed p. 101 / PDF p. 113",
+          "pdf_page": 113,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=113"
+        }
+      ]
+    },
+    {
+      "slug": "rl-paired-error",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Proposition 8.9, correction to the factor column",
+        "pages": "printed p. 102 / PDF p. 114",
+        "pdf_page": 114,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=114"
+      },
+      "notation": [
+        {
+          "term": "x",
+          "meaning": "Mean current score feature."
+        },
+        {
+          "term": "y",
+          "meaning": "Mean successor state feature."
+        },
+        {
+          "term": "a",
+          "meaning": "Current candidate coefficient minus the optimal one."
+        },
+        {
+          "term": "b",
+          "meaning": "Successor candidate coefficient minus the optimal one."
+        }
+      ],
+      "algorithm": {
+        "title": "Form row and column",
+        "kind": "A corrected coefficient block",
+        "steps": [
+          {
+            "title": "Average current features",
+            "detail": "Use state-action pairs from the roll-in policy.",
+            "math": "x=E_{\\xi_h}[\\phi]",
+            "fallback": "The row contains no tested coefficient."
+          },
+          {
+            "title": "Average successor features",
+            "detail": "Use the next state law of the same policy.",
+            "math": "y=E_{d_{h+1}}[\\psi]",
+            "fallback": "No sign change is made here."
+          },
+          {
+            "title": "Stack the coefficients",
+            "detail": "Put the opposite orientation in the second block.",
+            "math": "W=[a,-b]",
+            "fallback": "The negative sign applies only to the continuation."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.paired_error"
+      ],
+      "source_theorems": [
+        {
+          "label": "Mean features and the reversed successor",
+          "pages": "printed 102 / PDF 114",
+          "pdf_page": 114,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=114",
+          "math": "\\begin{gathered}X=[x,y],\\quad W=[a,-b]\\\\\\lVert X\\rVert\\le2,\\qquad E_h^Q=\\langle X,W\\rangle\\end{gathered}",
+          "fallback": "The on-policy average residual is a two-block pairing with the optimal successor coefficient minus the candidate one. The row norm is at most two.",
+          "plain": "The on-policy average residual is a two-block pairing with the optimal successor coefficient minus the candidate one. The row norm is at most two.",
+          "relationship": "Integrate each part of the conditional identity against the pair law, then stack the two means.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use measurable feature maps of norm at most one, paired representations, an initial probability law and any measurable roll-in policy.",
+            "assumptions": "Initial probability law, measurable policy and unit-bounded measurable features representing both score and value models.",
+            "parameters": "An active date, with the candidate and optimal coefficient sequences.",
+            "guarantee": "The on-policy average residual is a two-block pairing with the optimal successor coefficient minus the candidate one. The row norm is at most two.",
+            "evaluation": "Give an exact inner-product expression and a uniform bound on the row norm."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The observation policy can be any measurable roll-in policy in this identity."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "When both representations are exact",
+        "intro": "Use the optimal coefficients themselves as the candidate.",
+        "steps": [
+          {
+            "title": "Compare the current scores",
+            "detail": "Their coefficient difference vanishes.",
+            "math": "a=0",
+            "fallback": "The first pairing is zero."
+          },
+          {
+            "title": "Compare the continuations",
+            "detail": "The second difference also vanishes.",
+            "math": "b=0",
+            "fallback": "This includes the terminal case."
+          },
+          {
+            "title": "Take any roll-in",
+            "detail": "A zero column pairs to zero with every row.",
+            "math": "\\langle[x,y],[0,0]\\rangle=0",
+            "fallback": "No greedy property of the roll-in enters this equality."
+          }
+        ],
+        "takeaway": "An exact column vanishes independently of how the current states are visited.",
+        "boundary": "This check alone cannot distinguish the two possible signs."
+      },
+      "proof_bridge": {
+        "title": "Average the conditional residual",
+        "summary": "Both terms are integrable under the same current pair law.",
+        "steps": [
+          {
+            "title": "Pull out the first coefficient",
+            "detail": "Use the current feature mean.",
+            "math": "E[\\langle a,\\phi\\rangle]=\\langle x,a\\rangle",
+            "fallback": "Linearity applies to an integrable vector."
+          },
+          {
+            "title": "Apply the next-state formula",
+            "detail": "Use the conditional mean of the second pairing.",
+            "math": "E[E[\\langle b,\\psi\\rangle\\mid s,u]]=\\langle y,b\\rangle",
+            "fallback": "The true transition determines this law."
+          },
+          {
+            "title": "Use the two-block identity",
+            "detail": "The second coefficient contributes its negative.",
+            "math": "\\langle x,a\\rangle-\\langle y,b\\rangle=\\langle[x,y],[a,-b]\\rangle",
+            "fallback": "The row norm is at most two."
+          }
+        ],
+        "boundary": "The coefficient budget for a whole candidate class requires its own bounds."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The roll-in tuple",
+          "pages": "printed p. 96 / PDF p. 108",
+          "pdf_page": 108,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=108"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "State and action features",
+          "pages": "printed p. 101 / PDF p. 113",
+          "pdf_page": 113,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=113"
+        }
+      ]
+    },
+    {
+      "slug": "rl-paired-rank",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Proposition 8.9, rank for a restricted consistent class",
+        "pages": "printed p. 101 / PDF p. 113",
+        "pdf_page": 113,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=113"
+      },
+      "notation": [
+        {
+          "term": "B",
+          "meaning": "Uniform bound on candidate score coefficients."
+        },
+        {
+          "term": "C",
+          "meaning": "Uniform bound on candidate value coefficients."
+        },
+        {
+          "term": "X",
+          "meaning": "Two-block row depending on the roll-in."
+        },
+        {
+          "term": "W",
+          "meaning": "Two-block column for the tested candidate."
+        }
+      ],
+      "algorithm": {
+        "title": "Separate the indices",
+        "kind": "Rank from paired representations",
+        "steps": [
+          {
+            "title": "Fix a roll-in candidate",
+            "detail": "Use its greedy policy for the state and action law.",
+            "math": "X_h(f)=[E_f\\phi,E_f\\psi']",
+            "fallback": "Each of the two means has norm at most one."
+          },
+          {
+            "title": "Fix a tested candidate",
+            "detail": "Use its parameters at the current and next dates.",
+            "math": "W_h(g)=[\\theta_g-\\theta^\\star,w^{\\star\\prime}-w'_g]",
+            "fallback": "Optimal coefficients stay fixed at that date."
+          },
+          {
+            "title": "Check each entry",
+            "detail": "Pair the corresponding vectors.",
+            "math": "E_h^Q(f,g)=\\langle X_h(f),W_h(g)\\rangle",
+            "fallback": "The two indices enter separate factors."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.paired_rank"
+      ],
+      "source_theorems": [
+        {
+          "label": "Proposition 8.9 with corrected proof",
+          "pages": "printed 101 / PDF 113",
+          "pdf_page": 113,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=113",
+          "math": "\\begin{gathered}\\operatorname{rank}_Q\\le2d\\\\E_h^Q(f,g)=\\langle X_h(f),W_h(g)\\rangle\\end{gathered}",
+          "fallback": "Paired optimal representations and bounded consistent candidates give Q rank at most twice the feature dimension. The proof also supplies explicit stagewise factors.",
+          "plain": "Paired optimal representations and bounded consistent candidates give Q rank at most twice the feature dimension. The proof also supplies explicit stagewise factors.",
+          "relationship": "Use the signed average identity, bounded coefficient differences and residual integrability for the on-policy observations.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Use a family of consistent candidates with bounded score and value coefficients, measurable unit features and a pair of representations for the optimal table and its envelope.",
+            "assumptions": "Measurable unit-bounded features, optimal representations, bounded internally consistent candidates with measurable greedy policies and an initial probability distribution.",
+            "parameters": "Any indexed family meeting these conditions, with a common dimension for both blocks.",
+            "guarantee": "Paired optimal representations and bounded consistent candidates give Q rank at most twice the feature dimension. The proof also supplies explicit stagewise factors.",
+            "evaluation": "Exhibit both stage factors, their budgets and integrability of every tested residual."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The dimension statement is retained. The positive successor mean uses the reversed coefficient difference in the corrected proof."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two features in each model",
+        "intro": "Take dimension two and candidate bounds three and four.",
+        "steps": [
+          {
+            "title": "Count the row coordinates",
+            "detail": "Two coordinates describe each mean.",
+            "math": "2+2=4",
+            "fallback": "The bound allows four coordinates."
+          },
+          {
+            "title": "Consider a nonterminal date",
+            "detail": "Suppose the optimal coefficient norms are five and six.",
+            "math": "3+5+6+4=18",
+            "fallback": "These optimal norms may exceed the candidate budgets."
+          },
+          {
+            "title": "Consider the last date",
+            "detail": "The successor difference is zero.",
+            "math": "W_{H-1}(g)=[\\theta_g-\\theta^\\star,0]",
+            "fallback": "A smaller bound may be possible here."
+          }
+        ],
+        "takeaway": "A stagewise bound can depend on the fixed optimal representation.",
+        "boundary": "An optimal representation alone does not imply that the chosen index family contains it."
+      },
+      "proof_bridge": {
+        "title": "Check the bounded rank definition",
+        "summary": "The corrected identity supplies one part of the rank predicate.",
+        "steps": [
+          {
+            "title": "Check integrability",
+            "detail": "Bound the scores by their coefficient budget.",
+            "math": "\\lvert Q_{g,h}\\rvert\\le B",
+            "fallback": "The bounded-residual lemma gives integrability under each observation law."
+          },
+          {
+            "title": "Control the column",
+            "detail": "Use the two triangle inequalities.",
+            "math": "\\begin{gathered}\\lVert W\\rVert\\le B+\\lVert\\theta^\\star\\rVert\\\\{}+\\lVert w^{\\star\\prime}\\rVert+\\max(0,C)\\end{gathered}",
+            "fallback": "Enlarge this bound to at least one."
+          },
+          {
+            "title": "Count the blocks",
+            "detail": "Use the same dimension at every stage.",
+            "math": "d+d=2d",
+            "fallback": "The row budget two also meets the lower convention."
+          }
+        ],
+        "boundary": "The rank assertion carries no policy sample bound or claim of minimal dimension."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Definition 8.2",
+          "pages": "printed p. 97 / PDF p. 109",
+          "pdf_page": 109,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=109"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The proof with corrected successor orientation",
+          "pages": "printed p. 102 / PDF p. 114",
+          "pdf_page": 114,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=114"
+        }
+      ]
+    },
+    {
+      "slug": "rl-continuation-sign",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "A check of the sign in the proof of Proposition 8.9",
+        "pages": "printed p. 102 / PDF p. 114",
+        "pdf_page": 114,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=114"
+      },
+      "notation": [
+        {
+          "term": "u",
+          "meaning": "Scalar feature equal to one."
+        },
+        {
+          "term": "f",
+          "meaning": "The zero candidate used to roll in."
+        },
+        {
+          "term": "g",
+          "meaning": "The candidate with a nonzero second score."
+        },
+        {
+          "term": "X",
+          "meaning": "The two mean features, both equal to one."
+        }
+      ],
+      "algorithm": {
+        "title": "Build the candidate pair",
+        "kind": "A sign check in two stages",
+        "steps": [
+          {
+            "title": "Use the optimal candidate",
+            "detail": "With zero rewards all optimal scores vanish.",
+            "math": "Q_f=Q^\\star=0",
+            "fallback": "Its coefficients are zero."
+          },
+          {
+            "title": "Use an alternative",
+            "detail": "Give the only action a score of one at date one.",
+            "math": "Q_{g,0}=0,\\quad Q_{g,1}=1",
+            "fallback": "The two coefficient bounds are one."
+          },
+          {
+            "title": "Check agreement",
+            "detail": "With one action the envelope is the action score.",
+            "math": "V_{g,h}=Q_{g,h}",
+            "fallback": "Both candidates have a measurable greedy choice."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.continuation_sign"
+      ],
+      "source_theorems": [
+        {
+          "label": "An exact sign discrepancy",
+          "pages": "printed 102 / PDF 114",
+          "pdf_page": 114,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=114",
+          "math": "\\begin{gathered}E_0^Q(f,g)=-1\\\\\\langle(1,1),(0,1)\\rangle=1\\end{gathered}",
+          "fallback": "The two-stage zero-reward model admits both paired candidates, including a realizing one. The tested Q error is minus one and the printed factor gives plus one.",
+          "plain": "The two-stage zero-reward model admits both paired candidates, including a realizing one. The tested Q error is minus one and the printed factor gives plus one.",
+          "relationship": "Evaluate the Bellman table and the two means, then compare the signed identity with the positive continuation block.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use two stages, a deterministic self-transition, zero rewards and unit score and value features.",
+            "assumptions": "The specified singleton model with two candidates and unit features.",
+            "parameters": "Stage zero of a two-stage problem, with a point mass start.",
+            "guarantee": "The two-stage zero-reward model admits both paired candidates, including a realizing one. The tested Q error is minus one and the printed factor gives plus one.",
+            "evaluation": "Evaluate the residual and the proposed inner product on exactly the same pair of candidates."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This checks both signs in the source proof at the same entry."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Evaluate date zero",
+        "intro": "Every observation has the same state, action and next state.",
+        "steps": [
+          {
+            "title": "Compute the residual",
+            "detail": "The current score is zero and the successor value is one.",
+            "math": "\\ell_0=0-0-1=-1",
+            "fallback": "The mean is also minus one."
+          },
+          {
+            "title": "Use the printed column",
+            "detail": "It puts a positive one in the continuation block.",
+            "math": "(1,1)\\cdot(0,1)=1",
+            "fallback": "This gives the opposite sign."
+          },
+          {
+            "title": "Use the corrected column",
+            "detail": "Reverse the successor difference.",
+            "math": "(1,1)\\cdot(0,-1)=-1",
+            "fallback": "The pairing now equals the error."
+          }
+        ],
+        "takeaway": "A nonzero continuation is enough to expose the discrepancy.",
+        "boundary": "The example is an eligible pair within the bounded class. It does not require excluding other candidates."
+      },
+      "proof_bridge": {
+        "title": "Check the instance in the actual control model",
+        "summary": "The instance uses the same deterministic zero-reward transition as the round-count example, here with a longer horizon.",
+        "steps": [
+          {
+            "title": "Verify the features",
+            "detail": "Both scalar maps are unit vectors.",
+            "math": "\\lVert u\\rVert=1",
+            "fallback": "The norms meet the stated upper bounds."
+          },
+          {
+            "title": "Check both representations",
+            "detail": "The zero candidate realizes the chronological Bellman table.",
+            "math": "Q^\\star_0=Q^\\star_1=0",
+            "fallback": "The other candidate is internally consistent."
+          },
+          {
+            "title": "Compare the outputs",
+            "detail": "The actual Q error and the displayed positive product differ.",
+            "math": "E^Q_0(f,g)=-1\\ne1",
+            "fallback": "Both quantities use the same two mean features."
+          }
+        ],
+        "boundary": "This example supplies no lower bound on the required rank."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Residual convention",
+          "pages": "printed p. 96 / PDF p. 108",
+          "pdf_page": 108,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=108"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Eligible pairs of coefficients",
+          "pages": "printed p. 101 / PDF p. 113",
+          "pdf_page": 113,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=113"
+        }
+      ]
     }
   ]
 }

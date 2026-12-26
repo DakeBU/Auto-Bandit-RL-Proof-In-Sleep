@@ -1,0 +1,168 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-CH2-RECURRENCE-DISPLAY-20261226",
+  "route": "online-learning/chapter-2/recurrence-display",
+  "frontier_cell": "online-learning-chapter-2-recursive-definitions",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Algorithm 2.1 and Example 2.10, printed p. 12 / PDF p. 24. Theorem 2.13, printed p. 13 / PDF p. 25.",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=24"
+  },
+  "target": "Show the initial value and the update of each recursion in its own Lean entry. Keep cumulative regret and the FTL prediction rule in their separate entries.",
+  "affected_files": [
+    "website/content/declaration-boundaries.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineGradientDescent.iterate",
+    "BanditRL.OnlineGradientDescent.iterateVariable",
+    "BanditRL.OnlineLearning.prefixCoefficient"
+  ],
+  "source_assumptions": [
+    "The OGD domain is nonempty, closed and convex in Euclidean space.",
+    "The initial OGD prediction belongs to the domain.",
+    "The learning rates are positive.",
+    "The losses are convex on the domain.",
+    "Each loss is differentiable in an open neighborhood of the domain.",
+    "In Example 2.10 the first coefficient is minus one half.",
+    "Subsequent coefficients alternate between one and minus one, starting at one.",
+    "The first FTL prediction belongs to the interval from minus one to one."
+  ],
+  "representation": [
+    "Index zero represents the first prediction. Step t updates the next prediction using loss t.",
+    "The two projected recursions work in a complete real inner product space. Their defining equations take arbitrary steps. Regret guarantees separately assume positive steps.",
+    "The coefficient sum takes an arbitrary real sequence. The example instantiates it with the alternating sequence."
+  ],
+  "reuse_plan": {
+    "classification": "reuse",
+    "decision": "reuse_existing",
+    "searched_existing": [
+      "BanditRLProof/OnlineGradientDescent.lean",
+      "BanditRLProof/OnlineGradientDescentVariable.lean",
+      "BanditRLProof/OnlineFTLFailure.lean",
+      "website/content/declaration-boundaries.json",
+      "website/scripts/build_site.py"
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineGradientDescent.iterate",
+      "BanditRL.OnlineGradientDescent.iterateVariable",
+      "BanditRL.OnlineLearning.prefixCoefficient"
+    ],
+    "new_shared_declarations": [],
+    "known_consumers": [
+      "online-ogd",
+      "online-ftl-failure"
+    ],
+    "planned_consumers": [],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "The original equations already define the required functions. Reviewed declaration boundaries select their exact source lines."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "formalizer": "Codex source and executable interface audit",
+    "blind_decoder": "Independent neutral_o recovered the strict prefix, fixed and variable updates and the running coefficient sum from packet f5f4d26059f15dc8701aa8111d1cc35f2ba8f8a0c3604b8d1bd36fca806f0b75.",
+    "source_reviewer": "Independent dual_source read the printed statements first. Independent repair_source checked the three complete source blocks and reproduced all three LF hashes.",
+    "verdict": "accepted-with-explicit-delta",
+    "remaining_semantic_delta": "The library uses zero-based indices, a complete real inner product space and an arbitrary coefficient sequence for the sum. The strict prefix result holds for a fixed learning-rate schedule. The three definitions alone give no regret guarantee."
+  },
+  "graph_contribution": {
+    "lean_graph": "reuse-only",
+    "overview_graph": "no-change-with-reason",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "Selecting the existing source equations leaves mathematical dependencies and transport claims unchanged.",
+    "focus_targets": [
+      "BanditRL.OnlineGradientDescent.iterate",
+      "BanditRL.OnlineGradientDescent.iterateVariable",
+      "BanditRL.OnlineLearning.prefixCoefficient"
+    ],
+    "visual_review": "Inspect each exact statement and its graph entry at desktop and phone widths. Check that the next definition has its own entry.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "no-change-with-reason: Reuse online-ogd and online-ftl-failure. Keep all three links and chapter assignments.",
+    "banditrlwiki": "no-change-with-reason: the projected-gradient and linear-loss settings are unchanged.",
+    "results_ledger": "no-change-with-reason: the correction adds no mathematical result.",
+    "roadmap": "no-change-with-reason: the existing Chapter 2 routes own the same definitions.",
+    "website_surfaces": [
+      "books/registry.json",
+      "lean-graph/graph.json",
+      "chapters/online-ogd/index.html",
+      "chapters/online-ftl-failure/index.html"
+    ]
+  },
+  "truth_boundary": "Only the three statement displays and metadata derived from them change. Their declaration identifiers, Lean source, types, proofs and locations are unchanged. This work adds no new theorem or chapter completion claim.",
+  "verification": {
+    "focused_checks": [
+      "Compare exact source ranges and both recursion equations.",
+      "Run the three subcases in test_chapter_two_recurrences_stop_before_the_next_declaration.",
+      "Check every previous declaration identifier, link, module and chapter. Only these three statement digests should change."
+    ],
+    "bandit_check": "Run the combined library, Tests and the full harness on this commit.",
+    "site_build": "Build from the content and verify the three full LF blocks.",
+    "site_check": "Run check_site.py and inspect the declaration links.",
+    "independent_review": "The source review, blind reconstruction and separate range check agreed. Both equations of each recursion were checked by reflexivity in Lean."
+  },
+  "contributor": {
+    "name": "Codex",
+    "role": "Source verification and display correction. The Lean definitions retain their authorship."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "All three existing recursions were verified.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-recurrences:f5f4d26059f15dc8701aa8111d1cc35f2ba8f8a0c3604b8d1bd36fca806f0b75"
+      ],
+      "expected_information_gain": "Separate the defining equations from adjacent definitions in the catalog and graph.",
+      "shared_verified_context_digest": "f5f4d26059f15dc8701aa8111d1cc35f2ba8f8a0c3604b8d1bd36fca806f0b75"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One metadata route with independent source validation.",
+      "canonical_route": "Use existing file and LF block hashes for the three recursions.",
+      "selection_reason": "Each recursive declaration ends before a separately indexed definition."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 0,
+      "exposition_evidence": "The existing proof explanations are retained. Human calibration remains open.",
+      "source_expansion_nodes": [
+        "Algorithm 2.1",
+        "Example 2.10"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineGradientDescent.iterate",
+        "BanditRL.OnlineGradientDescent.iterateVariable",
+        "BanditRL.OnlineLearning.prefixCoefficient"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

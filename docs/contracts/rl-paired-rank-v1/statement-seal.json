@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Proposition 8.9, rank for a restricted consistent class, printed p. 101 / PDF p. 113",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=113"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use a family of consistent candidates with bounded score and value coefficients, measurable unit features and a pair of representations for the optimal table and its envelope.",
+    "Measurable unit-bounded features, optimal representations, bounded internally consistent candidates with measurable greedy policies and an initial probability distribution."
+  ],
+  "representation": [
+    "The rank assertion carries no policy sample bound or claim of minimal dimension.",
+    "Keep candidate bounds only for the given index family. Use the actual fixed optimal norms in the column budget. Include the integrability clause for every on-policy triple law."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.paired_rank": {
+      "header": "theorem paired_rank :\n  ∀ {S A F : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A]\n    (M : Model S A) (μ : Measure S) [IsProbabilityMeasure μ] (H d : ℕ)\n    (φ : S × A → EuclideanSpace ℝ (Fin d)) (ψ : S → EuclideanSpace ℝ (Fin d))\n    (q : F → ℕ → S × A → ℝ) (π : F → ℕ → S → A)\n    (θ w : F → ℕ → EuclideanSpace ℝ (Fin d)) (θ₀ w₀ : ℕ → EuclideanSpace ℝ (Fin d))\n    (B C : ℝ),\n    Measurable φ → (∀ x, ‖φ x‖ ≤ 1) → Measurable ψ → (∀ s, ‖ψ s‖ ≤ 1) →\n    pairedScores H φ ψ (atStage M H) θ₀ w₀ →\n    (∀ g, consistent H (q g) (π g)) → (∀ g, pairedScores H φ ψ (q g) (θ g) (w g)) →\n    (∀ g h, h < H → ‖θ g h‖ ≤ B ∧ ‖w g h‖ ≤ C) →\n    qRank M μ H (2*d) q π ∧\n    ∀ h < H, factors (fun f g => qError M μ H h (π f) (q g))\n      (fun f => featureBlocks (∫ z, φ z ∂pairLaw M μ (π f) h)\n        (∫ s, ψ s ∂stateLaw M μ (π f) (h+1)))\n      (fun g => featureBlocks (θ g h - θ₀ h)\n        (valueVector H w₀ (h+1) - valueVector H (w g) (h+1)))\n      2 (max 1 (B + ‖θ₀ h‖ + (‖valueVector H w₀ (h+1)‖ + max 0 C)))",
+      "sha256": "191cdd4b6c23d74ba1c091bbc480b91603f1702eed3418090f57bcc81be8ade0"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/PairedRank.lean": "597e94ce7f06c275d955317e623ac19d21f468d663cdb56cd03400f1b599fc7c"
+  },
+  "blind_packet_sha256": "3e4d545839350b5c5ebc7a18e14515b7d9de6294cf9f99226fc065c2e3fa22ee",
+  "packet_digests": [
+    "3e4d545839350b5c5ebc7a18e14515b7d9de6294cf9f99226fc065c2e3fa22ee"
+  ],
+  "reviewed_statement": "def pairedRankTarget : Prop :=\n  ∀ {S A F : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A]\n    (M : Model S A) (μ : Measure S) [IsProbabilityMeasure μ] (H d : ℕ)\n    (φ : S × A → EuclideanSpace ℝ (Fin d)) (ψ : S → EuclideanSpace ℝ (Fin d))\n    (q : F → ℕ → S × A → ℝ) (π : F → ℕ → S → A)\n    (θ w : F → ℕ → EuclideanSpace ℝ (Fin d)) (θ₀ w₀ : ℕ → EuclideanSpace ℝ (Fin d))\n    (B C : ℝ),\n    Measurable φ → (∀ x, ‖φ x‖ ≤ 1) → Measurable ψ → (∀ s, ‖ψ s‖ ≤ 1) →\n    pairedScores H φ ψ (atStage M H) θ₀ w₀ →\n    (∀ g, consistent H (q g) (π g)) → (∀ g, pairedScores H φ ψ (q g) (θ g) (w g)) →\n    (∀ g h, h < H → ‖θ g h‖ ≤ B ∧ ‖w g h‖ ≤ C) →\n    qRank M μ H (2*d) q π ∧\n    ∀ h < H, factors (fun f g => qError M μ H h (π f) (q g))\n      (fun f => featureBlocks (∫ z, φ z ∂pairLaw M μ (π f) h)\n        (∫ s, ψ s ∂stateLaw M μ (π f) (h+1)))\n      (fun g => featureBlocks (θ g h - θ₀ h)\n        (valueVector H w₀ (h+1) - valueVector H (w g) (h+1)))\n      2 (max 1 (B + ‖θ₀ h‖ + (‖valueVector H w₀ (h+1)‖ + max 0 C)))",
+  "correspondence": "No optimal candidate membership, minimal dimension, sample rate or PAC conclusion follows from this result."
+}

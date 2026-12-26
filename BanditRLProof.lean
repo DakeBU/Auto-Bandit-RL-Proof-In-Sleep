@@ -1163,3 +1163,10 @@ import BanditRLProof.RL.FiniteDraws
 import BanditRLProof.RL.FiniteSchedule
 import BanditRLProof.RL.FiniteActionGuarantee
 import BanditRLProof.RL.FiniteValueGuarantee
+import BanditRLProof.RL.FeatureBlocks
+import BanditRLProof.RL.PairedScores
+import BanditRLProof.RL.SuccessorFeatures
+import BanditRLProof.RL.PairedResidual
+import BanditRLProof.RL.PairedError
+import BanditRLProof.RL.PairedRank
+import BanditRLProof.RL.ContinuationSign

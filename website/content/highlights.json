@@ -35673,6 +35673,194 @@
         "BanditRLProof.RL.BellmanRank.value_guarantee",
         "BanditRLProof.RL.BellmanRank.recommendedValue"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.blocks_inner",
+      "title": "The inner product splits",
+      "chapter": "rl-feature-blocks",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The inner product of concatenated vectors equals the sum of their blockwise inner products.",
+      "math": "\\langle X,W\\rangle=\\langle x,u\\rangle+\\langle y,v\\rangle",
+      "intuition": "Split the coordinate sum at the end of the first block.",
+      "why": "Stack the score and value features in separate coordinate blocks. Their inner products add, so the sign of either contribution can be chosen through its coefficient block.",
+      "position": "The inner product splits",
+      "proof_idea": "Split the coordinate sum at the end of the first block.",
+      "lean_notes": "This identity preserves the sign of each supplied block.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.featureBlocks"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.feature_blocks",
+      "title": "A valid norm budget",
+      "chapter": "rl-feature-blocks",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The split identity holds and the combined norm is bounded by the sum of the two norms.",
+      "math": "\\lVert X\\rVert\\le\\lVert x\\rVert+\\lVert y\\rVert",
+      "intuition": "Apply the split formula to the row paired with itself and compare the squares.",
+      "why": "Stack the score and value features in separate coordinate blocks. Their inner products add, so the sign of either contribution can be chosen through its coefficient block.",
+      "position": "A valid norm budget",
+      "proof_idea": "Apply the split formula to the row paired with itself and compare the squares.",
+      "lean_notes": "This bound need not be the smallest possible budget.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.featureBlocks",
+        "BanditRLProof.RL.BellmanRank.blocks_inner"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.paired_scores",
+      "title": "The two terminal extensions",
+      "chapter": "rl-paired-scores",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Both the candidate prediction and the optimal envelope equal their linear value expressions through the terminal date.",
+      "math": "\\begin{gathered}V_{g,h}(s)=\\langle\\widehat w_{g,h},\\psi(s)\\rangle\\\\V_h^\\star(s)=\\langle\\widehat w_h^\\star,\\psi(s)\\rangle\\end{gathered}",
+      "intuition": "Use the two paired equations at active dates and the zero Bellman table at the endpoint.",
+      "why": "One vector represents state-action scores. The other represents their statewise supremum. Both models describe the same candidate at every active date.",
+      "position": "The two terminal extensions",
+      "proof_idea": "Use the two paired equations at active dates and the zero Bellman table at the endpoint.",
+      "lean_notes": "The auxiliary equations refer to suprema, with no separate assertion of attainment.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.pairedScores",
+        "BanditRLProof.RL.BellmanRank.valueVector",
+        "BanditRLProof.RL.BellmanRank.predicted",
+        "BanditRLProof.StageControl.switch_seed"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.feature_integrable",
+      "title": "Integrability of a bounded feature",
+      "chapter": "rl-successor-features",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A measurable unit-bounded Euclidean feature is integrable under any probability law.",
+      "math": "\\lVert\\psi(s)\\rVert\\le1\\implies\\int\\lVert\\psi\\rVert\\,d\\nu<\\infty",
+      "intuition": "Use the constant one as an integrable bound on the norm.",
+      "why": "The state-action law at a date and the true transition kernel determine the next state law. An inner product with its mean feature therefore represents the whole expected continuation term.",
+      "position": "Integrability of a bounded feature",
+      "proof_idea": "Use the constant one as an integrable bound on the norm.",
+      "lean_notes": "This step uses a probability law.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.successor_features",
+      "title": "Averaged conditional inner product",
+      "chapter": "rl-successor-features",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The conditional pairing is integrable under the pair law and averages to the inner product with the next feature mean of norm at most one.",
+      "math": "\\begin{gathered}\\lVert y\\rVert\\le1,\\quad k(x)=\\mathbb E[\\langle b,\\psi\\rangle\\mid x]\\\\\\int k\\,d\\xi_h=\\langle y,b\\rangle\\end{gathered}",
+      "intuition": "Use the next-state marginal law and commutation of continuous linear functionals with integration.",
+      "why": "The state-action law at a date and the true transition kernel determine the next state law. An inner product with its mean feature therefore represents the whole expected continuation term.",
+      "position": "Averaged conditional inner product",
+      "proof_idea": "Use the next-state marginal law and commutation of continuous linear functionals with integration.",
+      "lean_notes": "The mean is independent of b.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.feature_integrable",
+        "BanditRLProof.RL.BellmanRank.occupancy_laws",
+        "BanditRLProof.RL.BellmanRank.next_mean",
+        "BanditRLProof.RL.BellmanRank.pairLaw",
+        "BanditRLProof.RL.BellmanRank.stateLaw"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.paired_residual",
+      "title": "The signed conditional identity",
+      "chapter": "rl-paired-residual",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The conditional mean residual is the current coefficient difference paired with the score feature minus the expected successor difference pairing.",
+      "math": "\\begin{gathered}E[\\ell\\mid x]=\\langle a,\\phi(x)\\rangle\\\\{}-E[\\langle b,\\psi\\rangle\\mid x]\\end{gathered}",
+      "intuition": "Use the optimal Bellman recursion and the paired equations with both terminal extensions.",
+      "why": "The candidate loss subtracts the next prediction. After using the optimal Bellman equation the successor difference retains this minus sign.",
+      "position": "The signed conditional identity",
+      "proof_idea": "Use the optimal Bellman recursion and the paired equations with both terminal extensions.",
+      "lean_notes": "The printed proof adds the continuation with this orientation of b. The corrected expression subtracts it.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.paired_scores",
+        "BanditRLProof.RL.BellmanRank.feature_integrable",
+        "BanditRLProof.RL.BellmanRank.stepMean",
+        "BanditRLProof.RL.BellmanRank.valueVector",
+        "BanditRLProof.StageControl.switch_seed"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.paired_error",
+      "title": "Mean features and the reversed successor",
+      "chapter": "rl-paired-error",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The on-policy average residual is a two-block pairing with the optimal successor coefficient minus the candidate one. The row norm is at most two.",
+      "math": "\\begin{gathered}X=[x,y],\\quad W=[a,-b]\\\\\\lVert X\\rVert\\le2,\\qquad E_h^Q=\\langle X,W\\rangle\\end{gathered}",
+      "intuition": "Integrate each part of the conditional identity against the pair law, then stack the two means.",
+      "why": "Use the current feature mean and the next feature mean as a positive row. Reversing the successor coefficient difference in the column turns subtraction into a sum of block pairings.",
+      "position": "Mean features and the reversed successor",
+      "proof_idea": "Integrate each part of the conditional identity against the pair law, then stack the two means.",
+      "lean_notes": "The observation policy can be any measurable roll-in policy in this identity.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.paired_residual",
+        "BanditRLProof.RL.BellmanRank.successor_features",
+        "BanditRLProof.RL.BellmanRank.feature_means",
+        "BanditRLProof.RL.BellmanRank.feature_blocks",
+        "BanditRLProof.RL.BellmanRank.blocks_inner",
+        "BanditRLProof.RL.BellmanRank.qError"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.paired_rank",
+      "title": "Proposition 8.9 with corrected proof",
+      "chapter": "rl-paired-rank",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "Paired optimal representations and bounded consistent candidates give Q rank at most twice the feature dimension. The proof also supplies explicit stagewise factors.",
+      "math": "\\begin{gathered}\\operatorname{rank}_Q\\le2d\\\\E_h^Q(f,g)=\\langle X_h(f),W_h(g)\\rangle\\end{gathered}",
+      "intuition": "Use the signed average identity, bounded coefficient differences and residual integrability for the on-policy observations.",
+      "why": "The mean features form a row depending on the roll-in policy. A separate column contains only the tested candidate and the fixed optimal coefficients. Uniform bounds at each stage turn this identity into the Q rank result.",
+      "position": "Proposition 8.9 with corrected proof",
+      "proof_idea": "Use the signed average identity, bounded coefficient differences and residual integrability for the on-policy observations.",
+      "lean_notes": "The dimension statement is retained. The positive successor mean uses the reversed coefficient difference in the corrected proof.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.paired_error",
+        "BanditRLProof.RL.BellmanRank.feature_blocks",
+        "BanditRLProof.RL.BellmanRank.loss_integrable",
+        "BanditRLProof.RL.BellmanRank.observation_probability",
+        "BanditRLProof.RL.BellmanRank.pairedScores",
+        "BanditRLProof.RL.BellmanRank.qRank",
+        "BanditRLProof.RL.BellmanRank.factors"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.continuation_sign",
+      "title": "An exact sign discrepancy",
+      "chapter": "rl-continuation-sign",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The two-stage zero-reward model admits both paired candidates, including a realizing one. The tested Q error is minus one and the printed factor gives plus one.",
+      "math": "\\begin{gathered}E_0^Q(f,g)=-1\\\\\\langle(1,1),(0,1)\\rangle=1\\end{gathered}",
+      "intuition": "Evaluate the Bellman table and the two means, then compare the signed identity with the positive continuation block.",
+      "why": "Use a realizable model with one state, one action and two candidates. Its actual first-stage error is minus one, while the displayed positive continuation gives plus one.",
+      "position": "An exact sign discrepancy",
+      "proof_idea": "Evaluate the Bellman table and the two means, then compare the signed identity with the positive continuation block.",
+      "lean_notes": "This checks both signs in the source proof at the same entry.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.zeroStage",
+        "BanditRLProof.RL.BellmanRank.pairedScores",
+        "BanditRLProof.RL.BellmanRank.paired_error",
+        "BanditRLProof.RL.BellmanRank.occupancy_laws",
+        "BanditRLProof.RL.BellmanRank.blocks_inner",
+        "BanditRLProof.RL.BellmanRank.qError"
+      ]
     }
   ]
 }
