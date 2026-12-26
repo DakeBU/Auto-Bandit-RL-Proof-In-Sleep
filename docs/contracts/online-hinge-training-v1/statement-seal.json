@@ -1,0 +1,40 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 3.1, Examples 3.2 and 3.3, printed p. 25 / PDF p. 37",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=37"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "The training set consists of N indexed examples.",
+    "Samples are drawn uniformly and independently with replacement.",
+    "The learner starts at zero and predicts before the new observation.",
+    "The labels have absolute value one. Feature norms are bounded by the stated radius."
+  ],
+  "representation": [
+    "This wrapper takes a policy that works on all admissible histories. The following page only needs legal feedback on every sampled trajectory.",
+    "An upper bound on the feature norm suffices.",
+    "The wrapper uses a policy legal on every admissible history. The next lemma also covers legality on just the sampled histories."
+  ],
+  "signatures": {
+    "BanditRL.OnlineTraining.hinge_training_data": {
+      "header": "theorem hinge_training_data [MeasurableSpace E] [BorelSpace E] {N : ℕ}\n    (z : Fin N → E) (y : Fin N → ℝ)\n    (hy : ∀ i, y i = -1 ∨ y i = 1) (R : ℝ) (hz : ∀ i, ‖z i‖ ≤ R) :\n    (∀ x i, labeledHinge z y x i = max (1 - y i * inner ℝ (z i) x) 0) ∧\n    Measurable (fun r : E × Fin N => labeledHinge z y r.1 r.2) ∧\n    (∀ i, SubdifferentiableOn fullSpace (fun x => (labeledHinge z y x i : EReal))) ∧\n    ∀ i x b, b ∈ SourceSubdifferential (fun v => (labeledHinge z y v i : EReal)) x → ‖b‖ ≤ R",
+      "sha256": "d0a73e5c144617e3603e61a5ec455ad58553b673d69b00523ed38099925cc72d"
+    },
+    "BanditRL.OnlineTraining.hinge_training_bound": {
+      "header": "theorem hinge_training_bound [MeasurableSpace E] [BorelSpace E]\n    {N T : ℕ} [NeZero N] (hT : 0 < T) (z : Fin N → E) (y : Fin N → ℝ)\n    (hy : ∀ i, y i = -1 ∨ y i = 1) (R : ℝ) (hz : ∀ i, ‖z i‖ ≤ R)\n    (α : ℕ → ℝ) (hα : ∀ t < T, 0 < α t) (η : ℝ) (hη : 0 < η)\n    (p : SupportPolicy (E := E)) (hp : OracleLaw fullSpace p) (u : E) :\n    trainingGap (labeledHinge z y) α α η p T u ≤\n      (‖u‖ ^ 2 / (2 * η) + η / 2 * (∑ t ∈ range T, (α t * R) ^ 2)) /\n        (∑ t ∈ range T, α t)",
+      "sha256": "f2813d38bccc4c1bd7ae88a89a0bbd77b2ac4932ae3335c1d82becd756884f12"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineHingeTraining.lean": "3d67b71a2e234e3ad8797648715977cb797904c0f1dbd65ed06ac88cc1ad1ce0"
+  },
+  "blind_packet_sha256": "269b7c58df451db884a882ce8c360329758ef75e5a34279656b531294b1754aa",
+  "packet_digests": [
+    "269b7c58df451db884a882ce8c360329758ef75e5a34279656b531294b1754aa"
+  ],
+  "reviewed_statement": "theorem hinge_training_data [MeasurableSpace E] [BorelSpace E] {N : ℕ}\n    (z : Fin N → E) (y : Fin N → ℝ)\n    (hy : ∀ i, y i = -1 ∨ y i = 1) (R : ℝ) (hz : ∀ i, ‖z i‖ ≤ R) :\n    (∀ x i, labeledHinge z y x i = max (1 - y i * inner ℝ (z i) x) 0) ∧\n    Measurable (fun r : E × Fin N => labeledHinge z y r.1 r.2) ∧\n    (∀ i, SubdifferentiableOn fullSpace (fun x => (labeledHinge z y x i : EReal))) ∧\n    ∀ i x b, b ∈ SourceSubdifferential (fun v => (labeledHinge z y v i : EReal)) x → ‖b‖ ≤ R\n\ntheorem hinge_training_bound [MeasurableSpace E] [BorelSpace E]\n    {N T : ℕ} [NeZero N] (hT : 0 < T) (z : Fin N → E) (y : Fin N → ℝ)\n    (hy : ∀ i, y i = -1 ∨ y i = 1) (R : ℝ) (hz : ∀ i, ‖z i‖ ≤ R)\n    (α : ℕ → ℝ) (hα : ∀ t < T, 0 < α t) (η : ℝ) (hη : 0 < η)\n    (p : SupportPolicy (E := E)) (hp : OracleLaw fullSpace p) (u : E) :\n    trainingGap (labeledHinge z y) α α η p T u ≤\n      (‖u‖ ^ 2 / (2 * η) + η / 2 * (∑ t ∈ range T, (α t * R) ^ 2)) /\n        (∑ t ∈ range T, α t)",
+  "correspondence": "The empirical hinge bound holds for every fixed comparison point and every everywhere legal policy under positive weights and step. This is a bound on training risk."
+}

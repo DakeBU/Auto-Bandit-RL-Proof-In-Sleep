@@ -602,3 +602,9 @@ import Tests.EpisodeGuarantee
 import Tests.OnlineSampleHistory
 import Tests.OnlineIndependentQuery
 import Tests.OnlineToBatch
+import Tests.OnlineTrainingSample
+import Tests.OnlineTrainingTransfer
+import Tests.OnlineHingeTraining
+import Tests.OnlineTrainingAverages
+import Tests.OnlineTrainingWeights
+import Tests.OnlineTrainingSchedules

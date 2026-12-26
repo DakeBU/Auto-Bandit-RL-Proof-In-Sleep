@@ -89220,6 +89220,1144 @@
           "url": "https://arxiv.org/pdf/1912.13213v10#page=37"
         }
       ]
+    },
+    {
+      "slug": "online-training-sample",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 3.1, Examples 3.2 and 3.3",
+        "pages": "printed p. 25 / PDF p. 37",
+        "pdf_page": 37,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=37"
+      },
+      "notation": [
+        {
+          "term": "N",
+          "meaning": "Number of labeled training indices."
+        },
+        {
+          "term": "I_t",
+          "meaning": "Index revealed at time t."
+        },
+        {
+          "term": "x_t",
+          "meaning": "Prediction made before observing the current index."
+        }
+      ],
+      "algorithm": {
+        "title": "Read the sample sequence in order",
+        "kind": "Sampling by index",
+        "steps": [
+          {
+            "title": "Set the starting point",
+            "detail": "There is no sample to read yet.",
+            "math": "x_0=0",
+            "fallback": "The initial point is zero."
+          },
+          {
+            "title": "Reveal one index",
+            "detail": "Evaluate the weighted loss after predicting.",
+            "math": "\\ell_t(x)=a_t f(x,I_t)",
+            "fallback": "The update uses the current loss."
+          },
+          {
+            "title": "Update",
+            "detail": "The next point may depend on this index.",
+            "math": "x_{t+1}=x_t-\\eta g_t",
+            "fallback": "The domain is the full space."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineTraining.uniform_mean",
+        "BanditRL.OnlineTraining.tape_prefix"
+      ],
+      "source_theorems": [
+        {
+          "label": "An average over all positions",
+          "pages": "printed 25 / PDF 37",
+          "pdf_page": 37,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=37",
+          "math": "\\mathbb E g(I)=\\frac{1}{N}\\sum_i g(i)",
+          "fallback": "The mean of a uniformly selected value is the ordinary indexed average.",
+          "plain": "The mean of a uniformly selected value is the ordinary indexed average.",
+          "relationship": "Integrate against the uniform probability mass function and collect the common factor.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A fixed policy starts at zero in a finite dimensional real inner product space. It draws training indices independently and uniformly with replacement and updates after each prediction.",
+            "assumptions": "The index set is finite and nonempty.",
+            "parameters": "Any real function of the index.",
+            "guarantee": "The mean of a uniformly selected value is the ordinary indexed average.",
+            "evaluation": "Match the finite expectation and check predictions at every prefix."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Duplicated observations retain their separate probability mass."
+          }
+        },
+        {
+          "label": "Predict from the strict past",
+          "pages": "printed 25 / PDF 37",
+          "pdf_page": 37,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=37",
+          "math": "I_{<t}=I^\\prime_{<t}\\Rightarrow x_t=x_t^\\prime",
+          "fallback": "Identical earlier sample indices give the same prediction at time t.",
+          "plain": "Identical earlier sample indices give the same prediction at time t.",
+          "relationship": "Use equality of all preceding loss functions in the policy prefix theorem.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A fixed policy starts at zero in a finite dimensional real inner product space. It draws training indices independently and uniformly with replacement and updates after each prediction.",
+            "assumptions": "One fixed policy and step size, the same loss function and the same weights.",
+            "parameters": "Any index from zero through the horizon, inclusive.",
+            "guarantee": "Identical earlier sample indices give the same prediction at time t.",
+            "evaluation": "Match the finite expectation and check predictions at every prefix."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The loss stream uses a default index after the horizon. It never enters this prefix."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Three positions with two distinct labels",
+        "intro": "All three features equal one. The labels are positive, positive, negative.",
+        "steps": [
+          {
+            "title": "Count the positives",
+            "detail": "Two indices carry the positive label.",
+            "math": "\\Pr(Y=1)=2/3",
+            "fallback": "There are three possible draws."
+          },
+          {
+            "title": "Average the signs",
+            "detail": "Every index contributes its own term.",
+            "math": "\\mathbb E Y=(1+1-1)/3=1/3",
+            "fallback": "The two positive examples both count."
+          },
+          {
+            "title": "Repeat the experiment",
+            "detail": "On the next round both positive positions remain available.",
+            "math": "\\Pr(Y_1=Y_2=1)=4/9",
+            "fallback": "Four of the nine ordered pairs have two positive labels."
+          }
+        ],
+        "takeaway": "Collapsing repeated rows to one positive and one negative would change the mean from one third to zero.",
+        "boundary": "This calculation uses independent sampling with replacement."
+      },
+      "proof_bridge": {
+        "title": "Compare two copies of the learner",
+        "summary": "Freeze the policy and all weights. Change the samples from index t onward.",
+        "steps": [
+          {
+            "title": "Fix the shared past",
+            "detail": "Earlier indices coincide in the two copies.",
+            "math": "I_j=I_j^\\prime\\quad(j<t)",
+            "fallback": "The prefix can be empty."
+          },
+          {
+            "title": "Compare earlier losses",
+            "detail": "Equal indices give equal functions for the update rule.",
+            "math": "\\ell_j=\\ell_j^\\prime\\quad(j<t)",
+            "fallback": "Equality holds as functions on the entire space."
+          },
+          {
+            "title": "Invoke the prefix result",
+            "detail": "The policy sees the same histories before round t.",
+            "math": "x_t=x_t^\\prime",
+            "fallback": "The current loss remains unavailable to this prediction."
+          }
+        ],
+        "boundary": "The rule used for both runs must be the same. An arbitrary rule selected after seeing the whole sample sequence could encode information about future observations."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Online-to-batch conversion, Theorem 3.1",
+          "pages": "printed p. 24 / PDF p. 36",
+          "pdf_page": 36,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=36"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The hinge subdifferential, Example 2.27",
+          "pages": "printed p. 18 / PDF p. 30",
+          "pdf_page": 30,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=30"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Online subgradient descent, Algorithm 2.2",
+          "pages": "printed p. 20 / PDF p. 32",
+          "pdf_page": 32,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=32"
+        }
+      ]
+    },
+    {
+      "slug": "online-training-transfer",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 3.1, Examples 3.2 and 3.3",
+        "pages": "printed p. 25 / PDF p. 37",
+        "pdf_page": 37,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=37"
+      },
+      "notation": [
+        {
+          "term": "S",
+          "meaning": "Sum of positive loss weights."
+        },
+        {
+          "term": "D",
+          "meaning": "Expected training risk at the average, minus the comparator risk."
+        },
+        {
+          "term": "R",
+          "meaning": "Uniform upper bound on the norms of unweighted subgradients."
+        },
+        {
+          "term": "Q",
+          "meaning": "Sum of the squared bounds for scaled subgradients."
+        }
+      ],
+      "algorithm": {
+        "title": "Fix the policy and the step",
+        "kind": "From regret to training risk",
+        "steps": [
+          {
+            "title": "Draw with replacement",
+            "detail": "Use an independent index at every round.",
+            "math": "I_t\\sim\\mathrm{Unif}\\{1,\\ldots,N\\}",
+            "fallback": "Each index has mass one over N."
+          },
+          {
+            "title": "Choose a legal direction",
+            "detail": "The direction supports the observed weighted function at the current point.",
+            "math": "g_t\\in\\partial(a_t f_{I_t})(x_t)",
+            "fallback": "The choice can include earlier history."
+          },
+          {
+            "title": "Report the average",
+            "detail": "Use the same positive weights in the returned point.",
+            "math": "\\bar x=S^{-1}\\sum_t a_tx_t",
+            "fallback": "Average the points used to predict."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineTraining.positive_rescale",
+        "BanditRL.OnlineTraining.tape_conversion",
+        "BanditRL.OnlineTraining.training_bound"
+      ],
+      "source_theorems": [
+        {
+          "label": "Scaling a support vector",
+          "pages": "printed 25 / PDF 37",
+          "pdf_page": 37,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=37",
+          "math": "\\partial(af)(x)=a\\partial f(x)",
+          "fallback": "Multiplication by a positive constant scales the full subdifferential by that constant.",
+          "plain": "Multiplication by a positive constant scales the full subdifferential by that constant.",
+          "relationship": "Multiply the global support inequalities, then use the reciprocal for the reverse inclusion.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A fixed policy starts at zero in a finite dimensional real inner product space. It draws training indices independently and uniformly with replacement and updates after each prediction.",
+            "assumptions": "Real loss with global support at every point.",
+            "parameters": "Positive multiplier and arbitrary point.",
+            "guarantee": "Multiplication by a positive constant scales the full subdifferential by that constant.",
+            "evaluation": "Bound expected training risk at the average minus the risk at one fixed point."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The proof also constructs a support at every point of the scaled function."
+          }
+        },
+        {
+          "label": "Expected regret divided by total weight",
+          "pages": "printed 25 / PDF 37",
+          "pdf_page": 37,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=37",
+          "math": "D\\le\\mathbb E R_T(u)/S",
+          "fallback": "The risk gap is at most expected weighted regret divided by the weight sum.",
+          "plain": "The risk gap is at most expected weighted regret divided by the weight sum.",
+          "relationship": "Realize the samples as coordinates of the product space and apply Theorem 3.1.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A fixed policy starts at zero in a finite dimensional real inner product space. It draws training indices independently and uniformly with replacement and updates after each prediction.",
+            "assumptions": "Independent uniform samples and a jointly measurable, subdifferentiable loss for each index.",
+            "parameters": "Nonempty data, positive horizon and weights, fixed rule, step and comparator.",
+            "guarantee": "The risk gap is at most expected weighted regret divided by the weight sum.",
+            "evaluation": "Bound expected training risk at the average minus the risk at one fixed point."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "All predictions are measurable because the sample space is finite. Each loss is jointly measurable."
+          }
+        },
+        {
+          "label": "An explicit bound for training risk",
+          "pages": "printed 25 / PDF 37",
+          "pdf_page": 37,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=37",
+          "math": "\\begin{gathered}Q=\\sum_t(a_tR)^2\\\\D\\le\\frac{\\|u\\|^2/\\eta+\\eta Q}{2S}\\end{gathered}",
+          "fallback": "The gap is controlled by initial distance, step size and the squared weighted subgradient bounds.",
+          "plain": "The gap is controlled by initial distance, step size and the squared weighted subgradient bounds.",
+          "relationship": "Apply fixed-step regret path by path and integrate a constant upper bound.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A fixed policy starts at zero in a finite dimensional real inner product space. It draws training indices independently and uniformly with replacement and updates after each prediction.",
+            "assumptions": "Measurable real losses with global supports of norm at most R and a legal policy on the sampled trajectories.",
+            "parameters": "Fixed positive step, positive deterministic weights, nonempty sample set and horizon.",
+            "guarantee": "The gap is controlled by initial distance, step size and the squared weighted subgradient bounds.",
+            "evaluation": "Bound expected training risk at the average minus the risk at one fixed point."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The feedback must be legal for every possible sample sequence through the horizon."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "What changes if the second loss doubles?",
+        "intro": "Use two samples, step one, comparator norm one and unweighted subgradient bound one.",
+        "steps": [
+          {
+            "title": "Count the weights",
+            "detail": "The weights one and two sum to three.",
+            "math": "S=1+2=3",
+            "fallback": "This is the denominator in the conversion."
+          },
+          {
+            "title": "Square each bound",
+            "detail": "The squared norms can contribute one and four.",
+            "math": "Q=1^2+2^2=5",
+            "fallback": "Squaring the total weight would incorrectly give nine."
+          },
+          {
+            "title": "Insert the initial cost",
+            "detail": "The squared distance to the starting point is one.",
+            "math": "D\\le(1+5)/(2\\cdot3)=1",
+            "fallback": "This is a sufficient upper bound."
+          }
+        ],
+        "takeaway": "The conversion uses a sum of weights. The regret estimate uses a sum of squares.",
+        "boundary": "Scaling the losses can also change the points produced by the policy."
+      },
+      "proof_bridge": {
+        "title": "Two bounds with different assumptions",
+        "summary": "Independence applies to one draw and its prediction. The regret inequality applies after an entire sequence is fixed.",
+        "steps": [
+          {
+            "title": "Read the strict past",
+            "detail": "The prediction is a function of a finite prefix. The current coordinate is independent of that prefix.",
+            "math": "X_t\\perp I_t",
+            "fallback": "Every function of this finite history is measurable."
+          },
+          {
+            "title": "Apply Theorem 3.1",
+            "detail": "Take the constant seed and the product law on training indices.",
+            "math": "D\\le\\mathbb E R_T(u)/S",
+            "fallback": "Every risk involved is a finite expectation."
+          },
+          {
+            "title": "Bound each update",
+            "detail": "Positive scaling gives a norm bound on every legal choice.",
+            "math": "\\|g_t\\|\\le a_t R",
+            "fallback": "Apply fixed-step regret and then integrate the pointwise inequality."
+          }
+        ],
+        "boundary": "The conversion alone uses neither the step sign nor feedback legality. The regret estimate needs a positive step and legal feedback on the sampled paths."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Online-to-batch conversion, Theorem 3.1",
+          "pages": "printed p. 24 / PDF p. 36",
+          "pdf_page": 36,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=36"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The hinge subdifferential, Example 2.27",
+          "pages": "printed p. 18 / PDF p. 30",
+          "pdf_page": 30,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=30"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Online subgradient descent, Algorithm 2.2",
+          "pages": "printed p. 20 / PDF p. 32",
+          "pdf_page": 32,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=32"
+        }
+      ]
+    },
+    {
+      "slug": "online-hinge-training",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 3.1, Examples 3.2 and 3.3",
+        "pages": "printed p. 25 / PDF p. 37",
+        "pdf_page": 37,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=37"
+      },
+      "notation": [
+        {
+          "term": "y",
+          "meaning": "Binary label, positive one or negative one."
+        },
+        {
+          "term": "z",
+          "meaning": "Input vector."
+        },
+        {
+          "term": "m",
+          "meaning": "Signed margin at a prediction."
+        },
+        {
+          "term": "R",
+          "meaning": "Upper bound for the norm of each input."
+        }
+      ],
+      "algorithm": {
+        "title": "Read the signed margin",
+        "kind": "Training at the margin",
+        "steps": [
+          {
+            "title": "Multiply by the label",
+            "detail": "The label reverses or preserves direction.",
+            "math": "v=yz,\\quad\\|v\\|=\\|z\\|",
+            "fallback": "Its magnitude is one."
+          },
+          {
+            "title": "Compute the margin",
+            "detail": "Take the inner product with the current prediction.",
+            "math": "m=\\langle v,x\\rangle",
+            "fallback": "The result can be positive or negative."
+          },
+          {
+            "title": "Measure the shortfall",
+            "detail": "The loss vanishes once the margin reaches one.",
+            "math": "f(x)=\\max(1-m,0)",
+            "fallback": "Loss zero does not force a unique slope at equality."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineTraining.hinge_training_data",
+        "BanditRL.OnlineTraining.hinge_training_bound"
+      ],
+      "source_theorems": [
+        {
+          "label": "The signed hinge and its supports",
+          "pages": "printed 25 / PDF 37",
+          "pdf_page": 37,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=37",
+          "math": "\\begin{gathered}f(x,i)=\\max(1-m_i,0)\\\\g\\in\\partial f_i(x)\\Rightarrow\\|g\\|\\le R\\end{gathered}",
+          "fallback": "Every training hinge has a global support at every point. Every support has norm at most the sample radius.",
+          "plain": "Every training hinge has a global support at every point. Every support has norm at most the sample radius.",
+          "relationship": "Combine measurability of the signed inner product with the three cases of the hinge subdifferential.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A fixed policy starts at zero in a finite dimensional real inner product space. It draws training indices independently and uniformly with replacement and updates after each prediction.",
+            "assumptions": "Borel structure on a finite dimensional real inner product space.",
+            "parameters": "Binary labels, input norms at most R and a finite index set.",
+            "guarantee": "Every training hinge has a global support at every point. Every support has norm at most the sample radius.",
+            "evaluation": "Use the full subdifferential to control each update in the empirical risk bound."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The assertion about individual indices is vacuous for an empty data set. The stochastic guarantee requires a nonempty set."
+          }
+        },
+        {
+          "label": "Hinge training with an everywhere legal selector",
+          "pages": "printed 25 / PDF 37",
+          "pdf_page": 37,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=37",
+          "math": "\\begin{gathered}S=\\sum_t a_t,\\ Q=\\sum_t(a_tR)^2\\\\D\\le\\frac{\\|u\\|^2/\\eta+\\eta Q}{2S}\\end{gathered}",
+          "fallback": "The expected difference in training risk obeys the fixed-step bound for each fixed comparison point.",
+          "plain": "The expected difference in training risk obeys the fixed-step bound for each fixed comparison point.",
+          "relationship": "Use the selector law to infer actual feedback legality, then apply the training bound.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A fixed policy starts at zero in a finite dimensional real inner product space. It draws training indices independently and uniformly with replacement and updates after each prediction.",
+            "assumptions": "Uniform independent training indices and a selector legal for every admissible history.",
+            "parameters": "Positive horizon, nonempty training set, positive fixed step and positive weights.",
+            "guarantee": "The expected difference in training risk obeys the fixed-step bound for each fixed comparison point.",
+            "evaluation": "Use the full subdifferential to control each update in the empirical risk bound."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The selector may read past losses and predictions. It receives the current loss only after predicting."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Slope choices on the line",
+        "intro": "Take a positive example with unit input. Consider three possible predictions.",
+        "steps": [
+          {
+            "title": "Before the margin",
+            "detail": "At zero the affine branch is strictly active.",
+            "math": "\\partial f(0)=\\{-1\\}",
+            "fallback": "A unit step moves the point to one."
+          },
+          {
+            "title": "At the margin",
+            "detail": "At one both pieces touch. A slope of minus one half is legal.",
+            "math": "-1/2\\in\\partial f(1)=[-1,0]",
+            "fallback": "Zero is another valid choice."
+          },
+          {
+            "title": "Above the margin",
+            "detail": "At two the loss is locally constant.",
+            "math": "\\partial f(2)=\\{0\\}",
+            "fallback": "The input has no effect on this update."
+          }
+        ],
+        "takeaway": "A step from the margin can move or stay still. Both choices satisfy the same norm bound.",
+        "boundary": "The norm bound must cover every slope that the policy may choose."
+      },
+      "proof_bridge": {
+        "title": "Use the complete hinge formula",
+        "summary": "The earlier subdifferential computation includes the equality case. Use the same formula with a signed input.",
+        "steps": [
+          {
+            "title": "Account for both labels",
+            "detail": "The two allowed values make the signed feature norm equal to the original norm.",
+            "math": "\\|yz\\|\\le R",
+            "fallback": "No separate radius is needed for negative examples."
+          },
+          {
+            "title": "Bound the whole segment",
+            "detail": "Every candidate at a tie is a negative scalar multiple with factor in the unit interval.",
+            "math": "\\|{-a}yz\\|=a\\|z\\|\\le R",
+            "fallback": "The endpoints include the two strict cases."
+          },
+          {
+            "title": "Scale and apply the guarantee",
+            "detail": "A positive loss weight scales the support.",
+            "math": "\\|g_t\\|\\le a_t R",
+            "fallback": "The training bound now applies to the actual selected vector."
+          }
+        ],
+        "boundary": "This wrapper takes a policy that works on all admissible histories. The following page only needs legal feedback on every sampled trajectory."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Online-to-batch conversion, Theorem 3.1",
+          "pages": "printed p. 24 / PDF p. 36",
+          "pdf_page": 36,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=36"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The hinge subdifferential, Example 2.27",
+          "pages": "printed p. 18 / PDF p. 30",
+          "pdf_page": 30,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=30"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Online subgradient descent, Algorithm 2.2",
+          "pages": "printed p. 20 / PDF p. 32",
+          "pdf_page": 32,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=32"
+        }
+      ]
+    },
+    {
+      "slug": "online-training-averages",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 3.1, Examples 3.2 and 3.3",
+        "pages": "printed p. 25 / PDF p. 37",
+        "pdf_page": 37,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=37"
+      },
+      "notation": [
+        {
+          "term": "a_t",
+          "meaning": "Multiplier applied to the training loss."
+        },
+        {
+          "term": "b_t",
+          "meaning": "Coefficient in the reported average."
+        },
+        {
+          "term": "D(a,b)",
+          "meaning": "Expected empirical risk difference under these two choices."
+        },
+        {
+          "term": "c",
+          "meaning": "Common nonzero rescaling of the output coefficients."
+        }
+      ],
+      "algorithm": {
+        "title": "Keep the sequence of updates fixed",
+        "kind": "Loss and output weights",
+        "steps": [
+          {
+            "title": "Form the actual losses",
+            "detail": "Multiply the sampled function at each round by its prescribed coefficient.",
+            "math": "\\ell_t=a_tf_{I_t}",
+            "fallback": "These functions are the inputs to the policy."
+          },
+          {
+            "title": "Run the updates",
+            "detail": "The selected vector supports the weighted function.",
+            "math": "g_t\\in\\partial\\ell_t(x_t)",
+            "fallback": "Only the realized history must satisfy this condition."
+          },
+          {
+            "title": "Choose an output average",
+            "detail": "A second set of weights specifies the returned point.",
+            "math": "\\bar x_b=\\frac{\\sum b_tx_t}{\\sum b_t}",
+            "fallback": "In the source examples the denominator is positive."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineTraining.trajectory_hinge",
+        "BanditRL.OnlineTraining.average_scale",
+        "BanditRL.OnlineTraining.zero_features"
+      ],
+      "source_theorems": [
+        {
+          "label": "Legal feedback on sampled paths",
+          "pages": "printed 25 / PDF 37",
+          "pdf_page": 37,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=37",
+          "math": "\\begin{gathered}S=\\sum_t a_t,\\ Q=\\sum_t(a_tR)^2\\\\D(a,a)\\le\\frac{\\|u\\|^2/\\eta+\\eta Q}{2S}\\end{gathered}",
+          "fallback": "For weighted hinge losses, legality on all realized trajectories suffices for the expected training bound.",
+          "plain": "For weighted hinge losses, legality on all realized trajectories suffices for the expected training bound.",
+          "relationship": "Supply the hinge assumptions to the empirical comparison.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A fixed policy starts at zero in a finite dimensional real inner product space. It draws training indices independently and uniformly with replacement and updates after each prediction.",
+            "assumptions": "Binary labels and bounded feature norms. Each actual choice supports the current scaled loss.",
+            "parameters": "Nonempty data, positive step, positive horizon and positive loss weights.",
+            "guarantee": "For weighted hinge losses, legality on all realized trajectories suffices for the expected training bound.",
+            "evaluation": "Rescale the output weights while keeping all loss functions and updates fixed."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No correctness obligation is imposed on impossible histories."
+          }
+        },
+        {
+          "label": "One common output factor",
+          "pages": "printed 25 / PDF 37",
+          "pdf_page": 37,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=37",
+          "math": "D(a,cb)=D(a,b)",
+          "fallback": "A nonzero common factor in the reporting weights leaves the gap unchanged.",
+          "plain": "A nonzero common factor in the reporting weights leaves the gap unchanged.",
+          "relationship": "Use invariance of the weighted center on each path.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A fixed policy starts at zero in a finite dimensional real inner product space. It draws training indices independently and uniformly with replacement and updates after each prediction.",
+            "assumptions": "A fixed policy and the same empirical objective.",
+            "parameters": "Any real step, any horizon and any nonzero factor.",
+            "guarantee": "A nonzero common factor in the reporting weights leaves the gap unchanged.",
+            "evaluation": "Rescale the output weights while keeping all loss functions and updates fixed."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The first weight argument fixes the losses and remains unchanged."
+          }
+        },
+        {
+          "label": "The zero-radius case",
+          "pages": "printed 25 / PDF 37",
+          "pdf_page": 37,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=37",
+          "math": "z_i=0\\ \\forall i\\Rightarrow F\\equiv1",
+          "fallback": "With all features zero the empirical objective is one at every point and the gap is zero.",
+          "plain": "With all features zero the empirical objective is one at every point and the gap is zero.",
+          "relationship": "Evaluate the inner products and integrate the constant.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A fixed policy starts at zero in a finite dimensional real inner product space. It draws training indices independently and uniformly with replacement and updates after each prediction.",
+            "assumptions": "Every feature has norm at most zero.",
+            "parameters": "Nonempty finite data and any fixed comparator.",
+            "guarantee": "With all features zero the empirical objective is one at every point and the gap is zero.",
+            "evaluation": "Rescale the output weights while keeping all loss functions and updates fixed."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The statement remains true for arbitrary real labels. It assigns no learning rate to the zero radius."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two predictions with two output weights",
+        "intro": "Suppose the predictions are zero and one.",
+        "steps": [
+          {
+            "title": "Start from weights one and two",
+            "detail": "The second prediction receives twice as much weight.",
+            "math": "\\bar x=(0+2)/3=2/3",
+            "fallback": "The order of the predictions matters."
+          },
+          {
+            "title": "Multiply both weights by three",
+            "detail": "Both numerator and denominator triple.",
+            "math": "\\bar x=(0+6)/9=2/3",
+            "fallback": "The computed point is the same."
+          },
+          {
+            "title": "Change the first update instead",
+            "detail": "A unit step with slope minus one gives one. Multiplying the slope by three gives three.",
+            "math": "0-1(-3)=3",
+            "fallback": "That would change the second prediction."
+          }
+        ],
+        "takeaway": "Cancel a common factor only in the output weights.",
+        "boundary": "When every input vanishes, each loss is one at every point. The gap vanishes without evaluating any reciprocal radius."
+      },
+      "proof_bridge": {
+        "title": "One identity and two boundary checks",
+        "summary": "Keep the policy fixed and compare output points on each possible training sequence.",
+        "steps": [
+          {
+            "title": "Use only actual feedback",
+            "detail": "The cross-sample estimate needs an upper bound on each possible realized path.",
+            "math": "\\|g_t\\|\\le a_tR",
+            "fallback": "The premise covers every training sequence."
+          },
+          {
+            "title": "Cancel the common factor",
+            "detail": "Apply the center identity inside the expectation.",
+            "math": "\\bar x_{cb}=\\bar x_b",
+            "fallback": "No loss or prediction is altered."
+          },
+          {
+            "title": "Inspect zero input",
+            "detail": "Every signed inner product vanishes.",
+            "math": "F(x)=1,\\quad D=0",
+            "fallback": "No special policy is needed."
+          }
+        ],
+        "boundary": "Output rescaling is also a formal identity for negative factors and zero total weight under totalized division. Both source schedules use positive weights with positive sum."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Online-to-batch conversion, Theorem 3.1",
+          "pages": "printed p. 24 / PDF p. 36",
+          "pdf_page": 36,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=36"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The hinge subdifferential, Example 2.27",
+          "pages": "printed p. 18 / PDF p. 30",
+          "pdf_page": 30,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=30"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Online subgradient descent, Algorithm 2.2",
+          "pages": "printed p. 20 / PDF p. 32",
+          "pdf_page": 32,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=32"
+        }
+      ]
+    },
+    {
+      "slug": "online-training-weights",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 3.1, Examples 3.2 and 3.3",
+        "pages": "printed p. 25 / PDF p. 37",
+        "pdf_page": 37,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=37"
+      },
+      "notation": [
+        {
+          "term": "t",
+          "meaning": "Round number starting at one."
+        },
+        {
+          "term": "R",
+          "meaning": "Positive radius in the loss weight."
+        },
+        {
+          "term": "H_T",
+          "meaning": "Sum of the reciprocals from one through T."
+        }
+      ],
+      "algorithm": {
+        "title": "Keep the sums separate",
+        "kind": "Two sums of reciprocal weights",
+        "steps": [
+          {
+            "title": "Read the loss multiplier",
+            "detail": "The radius divides every loss weight.",
+            "math": "a_t=1/(R\\sqrt t)",
+            "fallback": "The step itself stays at one."
+          },
+          {
+            "title": "Add the weights",
+            "detail": "This sum will divide regret.",
+            "math": "M=\\sum_{t=1}^T a_t",
+            "fallback": "A lower bound on M is useful."
+          },
+          {
+            "title": "Square the update bounds",
+            "detail": "The radius cancels before summation.",
+            "math": "(a_tR)^2=1/t",
+            "fallback": "An upper bound on this sum is useful."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineTraining.root_mass",
+        "BanditRL.OnlineTraining.reciprocal_energy"
+      ],
+      "source_theorems": [
+        {
+          "label": "A lower bound on the weight sum",
+          "pages": "printed 25 / PDF 37",
+          "pdf_page": 37,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=37",
+          "math": "\\sum_{t=1}^T\\frac1{\\sqrt t}\\ge2\\sqrt{T+1}-2",
+          "fallback": "The sum of reciprocal square roots is at least twice the square root of the next integer minus two.",
+          "plain": "The sum of reciprocal square roots is at least twice the square root of the next integer minus two.",
+          "relationship": "Sum the lower estimates from consecutive square-root differences.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Use the scalar coefficients of the second training schedule with rounds numbered from one. The implementation indexes the same rounds from zero.",
+            "assumptions": "Finite sum of positive-index terms.",
+            "parameters": "Any natural horizon.",
+            "guarantee": "The sum of reciprocal square roots is at least twice the square root of the next integer minus two.",
+            "evaluation": "Give a lower estimate for the denominator and an upper estimate for the squared update budget."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The induction starts with both sides equal to zero."
+          }
+        },
+        {
+          "label": "From squared bounds to harmonic numbers",
+          "pages": "printed 25 / PDF 37",
+          "pdf_page": 37,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=37",
+          "math": "\\begin{gathered}\\sum_t(a_tR)^2=H_T\\\\H_T\\le1+\\log T\\end{gathered}",
+          "fallback": "The squared radius contributions sum exactly to a harmonic number, at most one plus log T.",
+          "plain": "The squared radius contributions sum exactly to a harmonic number, at most one plus log T.",
+          "relationship": "Cancel R in every term and use the harmonic-number upper estimate.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the scalar coefficients of the second training schedule with rounds numbered from one. The implementation indexes the same rounds from zero.",
+            "assumptions": "Loss weights equal to the reciprocal radius times the reciprocal square root of time.",
+            "parameters": "Positive radius and horizon.",
+            "guarantee": "The squared radius contributions sum exactly to a harmonic number, at most one plus log T.",
+            "evaluation": "Give a lower estimate for the denominator and an upper estimate for the squared update budget."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The sum uses the positive integers through T. No logarithm of zero enters the source result."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two updates of different sizes",
+        "intro": "Set the radius to three and take two rounds.",
+        "steps": [
+          {
+            "title": "First contribution",
+            "detail": "The multiplier is one third.",
+            "math": "(3/3)^2=1",
+            "fallback": "The first squared bound is one."
+          },
+          {
+            "title": "Second contribution",
+            "detail": "A square root appears in the denominator.",
+            "math": "(3/(3\\sqrt2))^2=1/2",
+            "fallback": "The next squared bound is one half."
+          },
+          {
+            "title": "Add the terms",
+            "detail": "The sum equals the second harmonic number.",
+            "math": "H_2=1+1/2=3/2",
+            "fallback": "The radius is absent from this sum."
+          }
+        ],
+        "takeaway": "The energy sum is independent of the positive radius. The weight sum still carries the reciprocal radius.",
+        "boundary": "Starting at zero without shifting the index would put a zero in the denominator."
+      },
+      "proof_bridge": {
+        "title": "Compare consecutive square roots",
+        "summary": "A nonnegative square controls each increment before summation.",
+        "steps": [
+          {
+            "title": "Use the square",
+            "detail": "Expand the squared difference of adjacent square roots.",
+            "math": "(\\sqrt{t+1}-\\sqrt t)^2\\ge0",
+            "fallback": "The two squared terms are consecutive integers."
+          },
+          {
+            "title": "Rearrange",
+            "detail": "Divide by the positive square root of t.",
+            "math": "2(\\sqrt{t+1}-\\sqrt t)\\le1/\\sqrt t",
+            "fallback": "The inequality holds from the first round."
+          },
+          {
+            "title": "Telescope",
+            "detail": "The interior square roots cancel. Divide by the radius only after summing.",
+            "math": "RM\\ge2\\sqrt{T+1}-2",
+            "fallback": "This lower bound is positive for a positive horizon."
+          }
+        ],
+        "boundary": "The lower estimate holds also for the empty sum. The logarithmic upper estimate is used only at positive horizons."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Online-to-batch conversion, Theorem 3.1",
+          "pages": "printed p. 24 / PDF p. 36",
+          "pdf_page": 36,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=36"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The hinge subdifferential, Example 2.27",
+          "pages": "printed p. 18 / PDF p. 30",
+          "pdf_page": 30,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=30"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Online subgradient descent, Algorithm 2.2",
+          "pages": "printed p. 20 / PDF p. 32",
+          "pdf_page": 32,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=32"
+        }
+      ]
+    },
+    {
+      "slug": "online-training-schedules",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 3.1, Examples 3.2 and 3.3",
+        "pages": "printed p. 25 / PDF p. 37",
+        "pdf_page": 37,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=37"
+      },
+      "notation": [
+        {
+          "term": "u",
+          "meaning": "Any fixed comparison point, including any fixed minimizer if one exists."
+        },
+        {
+          "term": "D",
+          "meaning": "Expected empirical risk difference from u."
+        },
+        {
+          "term": "M",
+          "meaning": "Total loss weight in the second schedule."
+        },
+        {
+          "term": "H_T",
+          "meaning": "Harmonic number at the positive horizon."
+        }
+      ],
+      "algorithm": {
+        "title": "Choose a schedule before drawing samples",
+        "kind": "Two stochastic hinge bounds",
+        "steps": [
+          {
+            "title": "Uniform schedule",
+            "detail": "Use the original losses and average the T predictions equally.",
+            "math": "\\eta=1/(R\\sqrt T),\\quad a_t=1",
+            "fallback": "This requires the horizon to set the step."
+          },
+          {
+            "title": "Decreasing weights",
+            "detail": "Keep a unit step and rescale the observed loss.",
+            "math": "\\eta=1,\\quad a_t=1/(R\\sqrt t)",
+            "fallback": "Number the first round one."
+          },
+          {
+            "title": "Report the weighted average",
+            "detail": "Only the output weights lose the common reciprocal radius.",
+            "math": "b_t=1/\\sqrt t",
+            "fallback": "The losses retain their radius factor."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineTraining.example_3_2",
+        "BanditRL.OnlineTraining.example_3_3"
+      ],
+      "source_theorems": [
+        {
+          "label": "Example 3.2 with a fixed step",
+          "pages": "printed 25 / PDF 37",
+          "pdf_page": 37,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=37",
+          "math": "D\\le R\\frac{\\|u\\|^2+1}{2\\sqrt T}",
+          "fallback": "The expected training gap of the ordinary average is bounded by the displayed reciprocal-square-root rate.",
+          "plain": "The expected training gap of the ordinary average is bounded by the displayed reciprocal-square-root rate.",
+          "relationship": "Substitute unit weights and the horizon-dependent step into the pathwise hinge comparison.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A fixed policy starts at zero in a finite dimensional real inner product space. It draws training indices independently and uniformly with replacement and updates after each prediction.",
+            "assumptions": "Independent uniform training draws, binary labels, feature norms bounded by R and legal feedback on all realized prefixes.",
+            "parameters": "Positive data size, horizon and R. Start at zero with unit loss weights and step the reciprocal of the product of R and the square root of T.",
+            "guarantee": "The expected training gap of the ordinary average is bounded by the displayed reciprocal-square-root rate.",
+            "evaluation": "Prove the two displayed rates and the intermediate weighted inequality for a fixed comparison point."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The result holds for every fixed comparator. Existence of a minimizing point is unnecessary."
+          }
+        },
+        {
+          "label": "Example 3.3 with decreasing loss weights",
+          "pages": "printed 25 / PDF 37",
+          "pdf_page": 37,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=37",
+          "math": "\\begin{gathered}D\\le\\frac{\\|u\\|^2+H_T}{2M}\\\\\\le R\\frac{\\|u\\|^2+1+\\log T}{4\\sqrt{T+1}-4}\\end{gathered}",
+          "fallback": "The expected training gap of the reciprocal-square-root average has both the harmonic bound and the displayed logarithmic bound.",
+          "plain": "The expected training gap of the reciprocal-square-root average has both the harmonic bound and the displayed logarithmic bound.",
+          "relationship": "Cancel the common output factor and estimate the two sums from opposite directions.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A fixed policy starts at zero in a finite dimensional real inner product space. It draws training indices independently and uniformly with replacement and updates after each prediction.",
+            "assumptions": "Independent uniform training draws, binary labels, feature norms bounded by R and legal feedback on all realized prefixes.",
+            "parameters": "Positive data size, horizon and R. Start at zero, step one and loss multiplier equal to the reciprocal of the product of R and the square root of the round index.",
+            "guarantee": "The expected training gap of the reciprocal-square-root average has both the harmonic bound and the displayed logarithmic bound.",
+            "evaluation": "Prove the two displayed rates and the intermediate weighted inequality for a fixed comparison point."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The unit step applies to the scaled loss. Using the unscaled loss would give a different trajectory."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Compute a two-round risk exactly",
+        "intro": "Use three inputs equal to one and labels positive, positive, negative. Set R and the comparator to one. In the second schedule, the first two predictions are zero and the first label.",
+        "steps": [
+          {
+            "title": "Compute the weighted point",
+            "detail": "Only the second prediction contributes to the numerator.",
+            "math": "\\bar x=(\\sqrt2-1)Y_1",
+            "fallback": "The positive first label occurs twice as often as the negative one."
+          },
+          {
+            "title": "Evaluate on the unit interval",
+            "detail": "Average the three hinge terms for any point between minus one and one.",
+            "math": "F(x)=1-x/3,\\quad F(1)=2/3",
+            "fallback": "For these points all three affine shortfalls are nonnegative."
+          },
+          {
+            "title": "Take expectation",
+            "detail": "The mean first label is one third.",
+            "math": "D=(4-\\sqrt2)/9\\approx0.2873",
+            "fallback": "The intermediate estimate is about 0.7322. The final bound is about 0.9197."
+          }
+        ],
+        "takeaway": "The observed gap can be well below both bounds. The constants describe guarantees.",
+        "boundary": "The first schedule on the same example has a two-round gap of about 0.2940 despite its smaller final upper bound."
+      },
+      "proof_bridge": {
+        "title": "Start from the same trajectory inequality",
+        "summary": "The norm bound on a weighted hinge support is the input radius times the loss multiplier.",
+        "steps": [
+          {
+            "title": "Use the uniform sum",
+            "detail": "Both the number of weights and the weight sum are T.",
+            "math": "\\sum_t(a_tR)^2=TR^2",
+            "fallback": "Insert the first step size and simplify."
+          },
+          {
+            "title": "Retain the exact weighted denominator",
+            "detail": "In the unit-step case the squared sum is harmonic.",
+            "math": "D\\le\\frac{\\|u\\|^2+H_T}{2M}",
+            "fallback": "This is the intermediate bound before any approximation."
+          },
+          {
+            "title": "Bound the two sums separately",
+            "detail": "Use the lower estimate for the denominator and the upper one for the numerator.",
+            "math": "\\begin{gathered}2RM\\ge4\\sqrt{T+1}-4\\\\H_T\\le1+\\log T\\end{gathered}",
+            "fallback": "The lower bound is strictly positive for T at least one."
+          }
+        ],
+        "boundary": "The radius can be any positive upper bound on the input norms. The zero-feature objective is handled separately. This is an expectation over uniform training draws with replacement."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Online-to-batch conversion, Theorem 3.1",
+          "pages": "printed p. 24 / PDF p. 36",
+          "pdf_page": 36,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=36"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The hinge subdifferential, Example 2.27",
+          "pages": "printed p. 18 / PDF p. 30",
+          "pdf_page": 30,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=30"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Online subgradient descent, Algorithm 2.2",
+          "pages": "printed p. 20 / PDF p. 32",
+          "pdf_page": 32,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=32"
+        }
+      ]
     }
   ]
 }

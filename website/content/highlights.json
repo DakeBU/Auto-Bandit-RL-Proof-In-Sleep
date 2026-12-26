@@ -36892,6 +36892,258 @@
         "BanditRL.OnlineToBatch.population_convex",
         "BanditRL.OnlineToBatch.weighted_conversion"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.uniform_mean",
+      "title": "An average over all positions",
+      "chapter": "online-training-sample",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The mean of a uniformly selected value is the ordinary indexed average.",
+      "math": "\\mathbb E g(I)=\\frac{1}{N}\\sum_i g(i)",
+      "intuition": "Integrate against the uniform probability mass function and collect the common factor.",
+      "why": "Two identical observations can have different indices. Counting the indices gives the correct training risk and determines what the next prediction may depend on.",
+      "position": "An average over all positions",
+      "proof_idea": "Integrate against the uniform probability mass function and collect the common factor.",
+      "lean_notes": "Duplicated observations retain their separate probability mass.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.tape_prefix",
+      "title": "Predict from the strict past",
+      "chapter": "online-training-sample",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Identical earlier sample indices give the same prediction at time t.",
+      "math": "I_{<t}=I^\\prime_{<t}\\Rightarrow x_t=x_t^\\prime",
+      "intuition": "Use equality of all preceding loss functions in the policy prefix theorem.",
+      "why": "Two identical observations can have different indices. Counting the indices gives the correct training risk and determines what the next prediction may depend on.",
+      "position": "Predict from the strict past",
+      "proof_idea": "Use equality of all preceding loss functions in the policy prefix theorem.",
+      "lean_notes": "The loss stream uses a default index after the horizon. It never enters this prefix.",
+      "dependencies": [
+        "BanditRL.OnlineSubgradientPolicy.output_prefix"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.positive_rescale",
+      "title": "Scaling a support vector",
+      "chapter": "online-training-transfer",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Multiplication by a positive constant scales the full subdifferential by that constant.",
+      "math": "\\partial(af)(x)=a\\partial f(x)",
+      "intuition": "Multiply the global support inequalities, then use the reciprocal for the reverse inclusion.",
+      "why": "First average over the sampled sequences. Then bound the regret on each sequence using the actual subgradients selected by the algorithm.",
+      "position": "Scaling a support vector",
+      "proof_idea": "Multiply the global support inequalities, then use the reciprocal for the reverse inclusion.",
+      "lean_notes": "The proof also constructs a support at every point of the scaled function.",
+      "dependencies": [
+        "BanditRL.OnlineSubgradientDescent.currentSubgradient_mem"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.tape_conversion",
+      "title": "Expected regret divided by total weight",
+      "chapter": "online-training-transfer",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The risk gap is at most expected weighted regret divided by the weight sum.",
+      "math": "D\\le\\mathbb E R_T(u)/S",
+      "intuition": "Realize the samples as coordinates of the product space and apply Theorem 3.1.",
+      "why": "First average over the sampled sequences. Then bound the regret on each sequence using the actual subgradients selected by the algorithm.",
+      "position": "Expected regret divided by total weight",
+      "proof_idea": "Realize the samples as coordinates of the product space and apply Theorem 3.1.",
+      "lean_notes": "All predictions are measurable because the sample space is finite. Each loss is jointly measurable.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.uniform_mean",
+        "BanditRL.OnlineTraining.tape_prefix",
+        "BanditRL.OnlineToBatch.theorem_3_1"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.training_bound",
+      "title": "An explicit bound for training risk",
+      "chapter": "online-training-transfer",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The gap is controlled by initial distance, step size and the squared weighted subgradient bounds.",
+      "math": "\\begin{gathered}Q=\\sum_t(a_tR)^2\\\\D\\le\\frac{\\|u\\|^2/\\eta+\\eta Q}{2S}\\end{gathered}",
+      "intuition": "Apply fixed-step regret path by path and integrate a constant upper bound.",
+      "why": "First average over the sampled sequences. Then bound the regret on each sequence using the actual subgradients selected by the algorithm.",
+      "position": "An explicit bound for training risk",
+      "proof_idea": "Apply fixed-step regret path by path and integrate a constant upper bound.",
+      "lean_notes": "The feedback must be legal for every possible sample sequence through the horizon.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.positive_rescale",
+        "BanditRL.OnlineTraining.tape_conversion",
+        "BanditRL.OnlineSubgradientPolicy.regret_fixed_coarse"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.hinge_training_data",
+      "title": "The signed hinge and its supports",
+      "chapter": "online-hinge-training",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Every training hinge has a global support at every point. Every support has norm at most the sample radius.",
+      "math": "\\begin{gathered}f(x,i)=\\max(1-m_i,0)\\\\g\\in\\partial f_i(x)\\Rightarrow\\|g\\|\\le R\\end{gathered}",
+      "intuition": "Combine measurability of the signed inner product with the three cases of the hinge subdifferential.",
+      "why": "The signed input determines a direction. Away from the margin the slope is fixed. At the margin every vector in a segment is a valid choice.",
+      "position": "The signed hinge and its supports",
+      "proof_idea": "Combine measurability of the signed inner product with the three cases of the hinge subdifferential.",
+      "lean_notes": "The assertion about individual indices is vacuous for an empty data set. The stochastic guarantee requires a nonempty set.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.example_2_27"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.hinge_training_bound",
+      "title": "Hinge training with an everywhere legal selector",
+      "chapter": "online-hinge-training",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The expected difference in training risk obeys the fixed-step bound for each fixed comparison point.",
+      "math": "\\begin{gathered}S=\\sum_t a_t,\\ Q=\\sum_t(a_tR)^2\\\\D\\le\\frac{\\|u\\|^2/\\eta+\\eta Q}{2S}\\end{gathered}",
+      "intuition": "Use the selector law to infer actual feedback legality, then apply the training bound.",
+      "why": "The signed input determines a direction. Away from the margin the slope is fixed. At the margin every vector in a segment is a valid choice.",
+      "position": "Hinge training with an everywhere legal selector",
+      "proof_idea": "Use the selector law to infer actual feedback legality, then apply the training bound.",
+      "lean_notes": "The selector may read past losses and predictions. It receives the current loss only after predicting.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.hinge_training_data",
+        "BanditRL.OnlineTraining.training_bound",
+        "BanditRL.OnlineSubgradientPolicy.oracle_feedback"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.trajectory_hinge",
+      "title": "Legal feedback on sampled paths",
+      "chapter": "online-training-averages",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "For weighted hinge losses, legality on all realized trajectories suffices for the expected training bound.",
+      "math": "\\begin{gathered}S=\\sum_t a_t,\\ Q=\\sum_t(a_tR)^2\\\\D(a,a)\\le\\frac{\\|u\\|^2/\\eta+\\eta Q}{2S}\\end{gathered}",
+      "intuition": "Supply the hinge assumptions to the empirical comparison.",
+      "why": "Multiplying the coefficients of an average by a common factor leaves the average unchanged. Multiplying the losses by that factor can move every later prediction.",
+      "position": "Legal feedback on sampled paths",
+      "proof_idea": "Supply the hinge assumptions to the empirical comparison.",
+      "lean_notes": "No correctness obligation is imposed on impossible histories.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.hinge_training_data",
+        "BanditRL.OnlineTraining.training_bound"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.average_scale",
+      "title": "One common output factor",
+      "chapter": "online-training-averages",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "A nonzero common factor in the reporting weights leaves the gap unchanged.",
+      "math": "D(a,cb)=D(a,b)",
+      "intuition": "Use invariance of the weighted center on each path.",
+      "why": "Multiplying the coefficients of an average by a common factor leaves the average unchanged. Multiplying the losses by that factor can move every later prediction.",
+      "position": "One common output factor",
+      "proof_idea": "Use invariance of the weighted center on each path.",
+      "lean_notes": "The first weight argument fixes the losses and remains unchanged.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.zero_features",
+      "title": "The zero-radius case",
+      "chapter": "online-training-averages",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "With all features zero the empirical objective is one at every point and the gap is zero.",
+      "math": "z_i=0\\ \\forall i\\Rightarrow F\\equiv1",
+      "intuition": "Evaluate the inner products and integrate the constant.",
+      "why": "Multiplying the coefficients of an average by a common factor leaves the average unchanged. Multiplying the losses by that factor can move every later prediction.",
+      "position": "The zero-radius case",
+      "proof_idea": "Evaluate the inner products and integrate the constant.",
+      "lean_notes": "The statement remains true for arbitrary real labels. It assigns no learning rate to the zero radius.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.root_mass",
+      "title": "A lower bound on the weight sum",
+      "chapter": "online-training-weights",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "The sum of reciprocal square roots is at least twice the square root of the next integer minus two.",
+      "math": "\\sum_{t=1}^T\\frac1{\\sqrt t}\\ge2\\sqrt{T+1}-2",
+      "intuition": "Sum the lower estimates from consecutive square-root differences.",
+      "why": "The weights decay like the reciprocal square root. Their sum grows at least on the square-root scale. Their squared contributions grow at most logarithmically.",
+      "position": "A lower bound on the weight sum",
+      "proof_idea": "Sum the lower estimates from consecutive square-root differences.",
+      "lean_notes": "The induction starts with both sides equal to zero.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.reciprocal_energy",
+      "title": "From squared bounds to harmonic numbers",
+      "chapter": "online-training-weights",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The squared radius contributions sum exactly to a harmonic number, at most one plus log T.",
+      "math": "\\begin{gathered}\\sum_t(a_tR)^2=H_T\\\\H_T\\le1+\\log T\\end{gathered}",
+      "intuition": "Cancel R in every term and use the harmonic-number upper estimate.",
+      "why": "The weights decay like the reciprocal square root. Their sum grows at least on the square-root scale. Their squared contributions grow at most logarithmically.",
+      "position": "From squared bounds to harmonic numbers",
+      "proof_idea": "Cancel R in every term and use the harmonic-number upper estimate.",
+      "lean_notes": "The sum uses the positive integers through T. No logarithm of zero enters the source result.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.example_3_2",
+      "title": "Example 3.2 with a fixed step",
+      "chapter": "online-training-schedules",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "The expected training gap of the ordinary average is bounded by the displayed reciprocal-square-root rate.",
+      "math": "D\\le R\\frac{\\|u\\|^2+1}{2\\sqrt T}",
+      "intuition": "Substitute unit weights and the horizon-dependent step into the pathwise hinge comparison.",
+      "why": "A fixed step depending on the horizon gives one training guarantee. A unit step with decreasing loss weights gives another. Both bounds use predictions made before the corresponding updates.",
+      "position": "Example 3.2 with a fixed step",
+      "proof_idea": "Substitute unit weights and the horizon-dependent step into the pathwise hinge comparison.",
+      "lean_notes": "The result holds for every fixed comparator. Existence of a minimizing point is unnecessary.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.trajectory_hinge"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.example_3_3",
+      "title": "Example 3.3 with decreasing loss weights",
+      "chapter": "online-training-schedules",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The expected training gap of the reciprocal-square-root average has both the harmonic bound and the displayed logarithmic bound.",
+      "math": "\\begin{gathered}D\\le\\frac{\\|u\\|^2+H_T}{2M}\\\\\\le R\\frac{\\|u\\|^2+1+\\log T}{4\\sqrt{T+1}-4}\\end{gathered}",
+      "intuition": "Cancel the common output factor and estimate the two sums from opposite directions.",
+      "why": "A fixed step depending on the horizon gives one training guarantee. A unit step with decreasing loss weights gives another. Both bounds use predictions made before the corresponding updates.",
+      "position": "Example 3.3 with decreasing loss weights",
+      "proof_idea": "Cancel the common output factor and estimate the two sums from opposite directions.",
+      "lean_notes": "The unit step applies to the scaled loss. Using the unscaled loss would give a different trajectory.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.trajectory_hinge",
+        "BanditRL.OnlineTraining.average_scale",
+        "BanditRL.OnlineTraining.root_mass",
+        "BanditRL.OnlineTraining.reciprocal_energy"
+      ]
     }
   ]
 }

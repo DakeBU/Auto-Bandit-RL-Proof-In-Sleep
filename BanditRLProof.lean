@@ -1215,3 +1215,9 @@ import BanditRLProof.RL.EpisodeGuarantee
 import BanditRLProof.OnlineSampleHistory
 import BanditRLProof.OnlineIndependentQuery
 import BanditRLProof.OnlineToBatch
+import BanditRLProof.OnlineTrainingSample
+import BanditRLProof.OnlineTrainingTransfer
+import BanditRLProof.OnlineHingeTraining
+import BanditRLProof.OnlineTrainingAverages
+import BanditRLProof.OnlineTrainingWeights
+import BanditRLProof.OnlineTrainingSchedules

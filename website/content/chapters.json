@@ -9905,6 +9905,132 @@
         "The result gives an expectation bound. A rate requires a separate control of expected regret. The comparator is fixed before sampling."
       ],
       "status": "compiled"
+    },
+    {
+      "slug": "online-training-sample",
+      "title": "What does a uniform draw count?",
+      "short_title": "Sampling by index",
+      "summary": "Two identical observations can have different indices. Counting the indices gives the correct training risk and determines what the next prediction may depend on.",
+      "audience": "Readers studying why the sampling model matters when the same example occurs more than once.",
+      "completion_definition": "Identify the empirical average and prove equality of predictions from identical strict prefixes.",
+      "learning_goals": [
+        "Keep duplicate training examples.",
+        "Separate the prediction from its update.",
+        "Explain why a later index cannot change an earlier point."
+      ],
+      "module_globs": [
+        "BanditRLProof/OnlineTrainingSample.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "Sampling without replacement uses a different joint law."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "online-training-transfer",
+      "title": "How does a pathwise regret bound control training risk?",
+      "short_title": "From regret to training risk",
+      "summary": "First average over the sampled sequences. Then bound the regret on each sequence using the actual subgradients selected by the algorithm.",
+      "audience": "Readers studying how an online guarantee yields an expectation over a finite training set.",
+      "completion_definition": "Derive the empirical risk comparison from the product law, legal feedback and the fixed-step inequality.",
+      "learning_goals": [
+        "Separate the two uses of expectation.",
+        "Track the square of each loss weight.",
+        "Keep the comparator fixed across all samples."
+      ],
+      "module_globs": [
+        "BanditRLProof/OnlineTrainingTransfer.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "A training guarantee alone gives no bound for the risk of unseen data."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "online-hinge-training",
+      "title": "What happens exactly at the hinge?",
+      "short_title": "Training at the margin",
+      "summary": "The signed input determines a direction. Away from the margin the slope is fixed. At the margin every vector in a segment is a valid choice.",
+      "audience": "Readers studying how to control nonsmooth updates without prescribing a particular tie rule.",
+      "completion_definition": "Verify all hinge training assumptions and deduce the weighted comparison for a legal selector.",
+      "learning_goals": [
+        "Absorb the label into the input.",
+        "Describe all choices at equality.",
+        "Track the sign and norm of each update."
+      ],
+      "module_globs": [
+        "BanditRLProof/OnlineHingeTraining.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The loss is nonsmooth at the margin. The trajectory need not be unique."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "online-training-averages",
+      "title": "Which weights can be rescaled?",
+      "short_title": "Loss and output weights",
+      "summary": "Multiplying the coefficients of an average by a common factor leaves the average unchanged. Multiplying the losses by that factor can move every later prediction.",
+      "audience": "Readers studying how to distinguish the two roles of the weights in the second hinge example.",
+      "completion_definition": "Derive the hinge bound from trajectory legality, justify a common output rescaling and isolate the zero-feature case.",
+      "learning_goals": [
+        "Distinguish update weights from averaging weights.",
+        "State legality on actual paths.",
+        "Handle zero features separately."
+      ],
+      "module_globs": [
+        "BanditRLProof/OnlineTrainingAverages.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "A zero sample radius cannot be inserted into the displayed step sizes."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "online-training-weights",
+      "title": "Why does the weighted estimate contain a logarithm?",
+      "short_title": "Two sums of reciprocal weights",
+      "summary": "The weights decay like the reciprocal square root. Their sum grows at least on the square-root scale. Their squared contributions grow at most logarithmically.",
+      "audience": "Readers studying how the two sums enter different parts of the final bound.",
+      "completion_definition": "Prove the finite lower bound and identify the squared budget with the harmonic number before bounding it.",
+      "learning_goals": [
+        "Compare one weight with a square-root increment.",
+        "Telescope the comparison.",
+        "Recognize the harmonic sum in the numerator."
+      ],
+      "module_globs": [
+        "BanditRLProof/OnlineTrainingWeights.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The estimates do not assert that the resulting bound is attained."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "online-training-schedules",
+      "title": "How do two hinge training schedules compare?",
+      "short_title": "Two stochastic hinge bounds",
+      "summary": "A fixed step depending on the horizon gives one training guarantee. A unit step with decreasing loss weights gives another. Both bounds use predictions made before the corresponding updates.",
+      "audience": "Readers studying how Examples 3.2 and 3.3 turn regret into expected training accuracy.",
+      "completion_definition": "Apply the empirical hinge inequality to both schedules, preserving the loss scaling and the two averaging rules.",
+      "learning_goals": [
+        "Keep the horizon-dependent step separate from the unit step.",
+        "Recover both denominators.",
+        "Compare the bounds with an exact small example."
+      ],
+      "module_globs": [
+        "BanditRLProof/OnlineTrainingSchedules.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "These bounds do not rank the actual risks of the two policies on every data set."
+      ],
+      "status": "compiled"
     }
   ]
 }
