@@ -1346,3 +1346,6 @@ import BanditRLProof.OnlineProjectedSampling
 import BanditRLProof.OnlineProjectedConversion
 import BanditRLProof.OnlineProjectedCenters
 import BanditRLProof.OnlineProjectedRates
+import BanditRLProof.OnlinePenaltyMean
+import BanditRLProof.OnlinePenaltyBall
+import BanditRLProof.OnlinePenaltyMinimum

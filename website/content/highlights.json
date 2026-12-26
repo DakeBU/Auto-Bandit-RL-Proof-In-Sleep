@@ -42961,6 +42961,173 @@
         "BanditRL.OnlineTraining.linear_expected",
         "BanditRL.OnlineSubgradientPolicy.canonicalPolicy_legal"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.penalty_mean",
+      "title": "Average the penalty",
+      "chapter": "online-penalty-mean",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The regularized average is the original mean plus the shared penalty.",
+      "math": "J=q+F",
+      "intuition": "Sum a constant over a finite type.",
+      "why": "Each sample receives the full quadratic penalty. Summing gives one copy per sample, and dividing by the number of samples leaves exactly one copy in the objective.",
+      "position": "Average the penalty",
+      "proof_idea": "Sum a constant over a finite type.",
+      "lean_notes": "This identity holds for arbitrary real coefficients.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.empirical",
+        "BanditRL.OnlineTraining.penaltySample"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.penalty_origin",
+      "title": "Evaluate at the origin",
+      "chapter": "online-penalty-mean",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The squared norm of zero vanishes.",
+      "math": "J(0)=F(0)",
+      "intuition": "Use the preceding identity at zero.",
+      "why": "Each sample receives the full quadratic penalty. Summing gives one copy per sample, and dividing by the number of samples leaves exactly one copy in the objective.",
+      "position": "Evaluate at the origin",
+      "proof_idea": "Use the preceding identity at zero.",
+      "lean_notes": "The data cost may be positive.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.penalty_mean"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.penalty_floor",
+      "title": "Use the penalty as a lower bound",
+      "chapter": "online-penalty-mean",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Nonnegative mean data loss bounds the penalty by the objective.",
+      "math": "\\lambda\\|x\\|^2/2\\le J(x)",
+      "intuition": "Expand the regularized mean.",
+      "why": "Each sample receives the full quadratic penalty. Summing gives one copy per sample, and dividing by the number of samples leaves exactly one copy in the objective.",
+      "position": "Use the penalty as a lower bound",
+      "proof_idea": "Expand the regularized mean.",
+      "lean_notes": "The bound uses the mean across samples.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.penalty_mean"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.penalty_membership",
+      "title": "Read ball membership",
+      "chapter": "online-penalty-ball",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Rewrite a distance test as a norm comparison.",
+      "math": "x\\in V\\iff\\|x\\|\\le\\sqrt{2/\\lambda}",
+      "intuition": "Expand the closed ball definition.",
+      "why": "A point that costs no more than zero has a bounded quadratic penalty. If the data mean is nonnegative and at most one at zero, the same ball contains every such point.",
+      "position": "Read ball membership",
+      "proof_idea": "Expand the closed ball definition.",
+      "lean_notes": "The coefficient is positive in the optimization problem.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.penaltyBall"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.penalty_start",
+      "title": "Start inside the ball",
+      "chapter": "online-penalty-ball",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The center itself is feasible.",
+      "math": "0\\in V",
+      "intuition": "Use the nonnegative radius.",
+      "why": "A point that costs no more than zero has a bounded quadratic penalty. If the data mean is nonnegative and at most one at zero, the same ball contains every such point.",
+      "position": "Start inside the ball",
+      "proof_idea": "Use the nonnegative radius.",
+      "lean_notes": "This is the starting point for both schedules.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.penalty_membership"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.penalty_sublevel",
+      "title": "Localize the zero sublevel",
+      "chapter": "online-penalty-ball",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The radius follows from the bound on the penalty.",
+      "math": "J(x)\\le J(0)\\implies x\\in V",
+      "intuition": "Use the origin identity and take a square root.",
+      "why": "A point that costs no more than zero has a bounded quadratic penalty. If the data mean is nonnegative and at most one at zero, the same ball contains every such point.",
+      "position": "Localize the zero sublevel",
+      "proof_idea": "Use the origin identity and take a square root.",
+      "lean_notes": "Every optimizer automatically meets the first condition.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.penalty_membership",
+        "BanditRL.OnlineTraining.penalty_floor",
+        "BanditRL.OnlineTraining.penalty_origin"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.penalty_exists",
+      "title": "Existence without a unit cap",
+      "chapter": "online-penalty-minimum",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The regularized empirical objective attains a global minimum.",
+      "math": "\\exists u\\ \\forall x,\\ J(u)\\le J(x)",
+      "intuition": "Apply the existing existence theorem with coefficient λ over two.",
+      "why": "Continuity and nonnegativity in finite dimension give an actual optimum after positive regularization. The unit cap at zero then puts every global minimizer in the chosen ball.",
+      "position": "Existence without a unit cap",
+      "proof_idea": "Apply the existing existence theorem with coefficient λ over two.",
+      "lean_notes": "The theorem needs no upper bound at zero.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.quadratic_minimum",
+        "BanditRL.OnlineTraining.penalty_mean"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.penalty_every_minimum",
+      "title": "Every optimum belongs",
+      "chapter": "online-penalty-minimum",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Apply the origin comparison to any minimizer.",
+      "math": "u\\in V",
+      "intuition": "Choose zero as a competitor.",
+      "why": "Continuity and nonnegativity in finite dimension give an actual optimum after positive regularization. The unit cap at zero then puts every global minimizer in the chosen ball.",
+      "position": "Every optimum belongs",
+      "proof_idea": "Choose zero as a competitor.",
+      "lean_notes": "This argument assumes a minimizer is given.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.penalty_sublevel"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.penalty_minimum",
+      "title": "A feasible global comparator",
+      "chapter": "online-penalty-minimum",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Select a feasible point attaining the unrestricted infimum.",
+      "math": "J(u)=\\inf_x J(x)",
+      "intuition": "Use a least element of the objective range.",
+      "why": "Continuity and nonnegativity in finite dimension give an actual optimum after positive regularization. The unit cap at zero then puts every global minimizer in the chosen ball.",
+      "position": "A feasible global comparator",
+      "proof_idea": "Use a least element of the objective range.",
+      "lean_notes": "The comparator is independent of the sample draws.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.penalty_exists",
+        "BanditRL.OnlineTraining.penalty_every_minimum"
+      ]
     }
   ]
 }

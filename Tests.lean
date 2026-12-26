@@ -733,3 +733,6 @@ import Tests.OnlineProjectedSampling
 import Tests.OnlineProjectedConversion
 import Tests.OnlineProjectedCenters
 import Tests.OnlineProjectedRates
+import Tests.OnlinePenaltyMean
+import Tests.OnlinePenaltyBall
+import Tests.OnlinePenaltyMinimum

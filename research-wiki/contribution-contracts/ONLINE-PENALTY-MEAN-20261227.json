@@ -1,0 +1,179 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-PENALTY-MEAN-20261227",
+  "route": "online-learning/chapter-4/penalty-mean",
+  "frontier_cell": "online-penalty-mean",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "The regularized data mean, printed p. 38 / PDF p. 50",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=50"
+  },
+  "target": "Derive the objective and its value at zero.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlinePenaltyMean.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineTraining.penalty_mean",
+    "BanditRL.OnlineTraining.penalty_origin",
+    "BanditRL.OnlineTraining.penalty_floor"
+  ],
+  "source_assumptions": [
+    "A nonempty finite family of real data losses on a real inner product space. The same quadratic penalty is added to each component. The coefficient is positive for the localization and existence results.",
+    "Average a fixed quadratic over the entire nonempty sample family."
+  ],
+  "representation": [
+    "A lower bound alone gives no existence theorem. A later argument will produce a global minimizer.",
+    "The underlying empirical mean is shared with the earlier finite training library."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Reuse the empirical average, the domain of projected subgradient descent and quadratic_minimum from the logistic analysis. A comparison at zero provides the radius for every minimizer."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineTraining.empirical",
+      "BanditRL.OnlineTraining.penalty_mean"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineTraining.penalty_mean",
+      "BanditRL.OnlineTraining.penalty_origin",
+      "BanditRL.OnlineTraining.penalty_floor",
+      "BanditRL.OnlineTraining.penaltySample"
+    ],
+    "known_consumers": [
+      "Tests.OnlinePenaltyMeanCanary.paired_mean",
+      "Tests.OnlinePenaltyMeanCanary.paired_nonnegative",
+      "Tests.OnlinePenaltyMeanCanary.paired_zero",
+      "Tests.OnlinePenaltyMeanCanary.paired_objective",
+      "Tests.OnlinePenaltyMeanCanary.paired_start",
+      "Tests.OnlinePenaltyMeanCanary.lower_any",
+      "Tests.OnlinePenaltyMeanCanary.penalty_once"
+    ],
+    "planned_consumers": [
+      "Compare an arbitrary point with zero to obtain a radius."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Move the quadratic inside the component without scaling it by the sample count."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-penalty-mean",
+    "blind_decoder": "Independent neutral_o distinguished the algebra for nonempty samples, the entire zero sublevel, existence and the global real infimum. Packet SHA256 values 31a42d90a7dddbdb4243bd24cd3badbac8349c0e35312f81cb94dc8a32eab084",
+    "source_reviewer": "Independent dual_source checked the radius exercise and both missing model checks. Only existence needs continuity in finite dimension.",
+    "remaining_semantic_delta": "A lower bound alone gives no existence theorem. A later argument will produce a global minimizer. The underlying empirical mean is shared with the earlier finite training library."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The projected estimates compare to a point in the domain. To use the global optimum one must first prove that the chosen ball contains it.",
+    "focus_targets": [
+      "BanditRL.OnlineTraining.penalty_mean",
+      "BanditRL.OnlineTraining.penalty_origin",
+      "BanditRL.OnlineTraining.penalty_floor"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: How many copies of the penalty remain?",
+    "banditrlwiki": "no-change-with-reason: Example 4.12 asks for a ball containing the optimizers. For continuous nonnegative data risk at most one at the origin, a global minimizer exists in finite dimension and the entire zero sublevel lies in the ball of radius √(2/λ).",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The radius depends on an upper bound at zero.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlinePenaltyMean",
+      "python -B -m unittest tools.test_book_registry",
+      "Average two different component losses and check the result at zero and one."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlinePenaltyMean.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-penalty-mean:31a42d90a7dddbdb4243bd24cd3badbac8349c0e35312f81cb94dc8a32eab084"
+      ],
+      "expected_information_gain": "Derive the objective and its value at zero.",
+      "shared_verified_context_digest": "31a42d90a7dddbdb4243bd24cd3badbac8349c0e35312f81cb94dc8a32eab084"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Use the common term formula.",
+      "selection_reason": "Move the quadratic inside the component without scaling it by the sample count."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 3,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "The regularized data mean",
+        "The sampled training objective",
+        "Logistic training"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineTraining.penalty_mean",
+        "BanditRL.OnlineTraining.penalty_origin",
+        "BanditRL.OnlineTraining.penalty_floor"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

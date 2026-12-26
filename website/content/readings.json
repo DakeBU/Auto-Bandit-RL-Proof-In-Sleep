@@ -113885,6 +113885,603 @@
           "sections": "The two step sizes"
         }
       ]
+    },
+    {
+      "slug": "online-penalty-mean",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 38 / PDF p. 50",
+        "pdf_page": 50,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "The regularized data mean"
+      },
+      "notation": [
+        {
+          "term": "N",
+          "meaning": "Number of samples."
+        },
+        {
+          "term": "F",
+          "meaning": "Empirical mean of the data terms."
+        },
+        {
+          "term": "q",
+          "meaning": "Shared quadratic penalty."
+        },
+        {
+          "term": "J",
+          "meaning": "Mean of the regularized components."
+        }
+      ],
+      "algorithm": {
+        "title": "Rewrite one full objective",
+        "kind": "Average a shared penalty",
+        "steps": [
+          {
+            "title": "Form a component",
+            "detail": "Use the same regularizer at every index.",
+            "math": "L_i(x)=q(x)+f_i(x)",
+            "fallback": "Only the data term depends on the sample index."
+          },
+          {
+            "title": "Sum the components",
+            "detail": "The sample count multiplies the shared term.",
+            "math": "\\sum_i L_i=Nq+\\sum_i f_i",
+            "fallback": "The data terms can differ."
+          },
+          {
+            "title": "Take the mean",
+            "detail": "Divide by the positive count.",
+            "math": "J(x)=q(x)+F(x)",
+            "fallback": "One copy of q remains."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineTraining.penalty_mean",
+        "BanditRL.OnlineTraining.penalty_origin",
+        "BanditRL.OnlineTraining.penalty_floor"
+      ],
+      "source_theorems": [
+        {
+          "label": "Average the penalty",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "J=q+F",
+          "fallback": "The regularized average is the original mean plus the shared penalty.",
+          "plain": "The regularized average is the original mean plus the shared penalty.",
+          "relationship": "Sum a constant over a finite type.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nonempty finite family of real data losses on a real inner product space. The same quadratic penalty is added to each component. The coefficient is positive for the localization and existence results.",
+            "assumptions": "The sample set is nonempty.",
+            "parameters": "Every evaluation point and real coefficient.",
+            "guarantee": "The regularized average is the original mean plus the shared penalty.",
+            "evaluation": "Average two different component losses and check the result at zero and one."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This identity holds for arbitrary real coefficients."
+          }
+        },
+        {
+          "label": "Evaluate at the origin",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "J(0)=F(0)",
+          "fallback": "The squared norm of zero vanishes.",
+          "plain": "The squared norm of zero vanishes.",
+          "relationship": "Use the preceding identity at zero.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nonempty finite family of real data losses on a real inner product space. The same quadratic penalty is added to each component. The coefficient is positive for the localization and existence results.",
+            "assumptions": "Nonempty sample set.",
+            "parameters": "Any real coefficient.",
+            "guarantee": "The squared norm of zero vanishes.",
+            "evaluation": "Average two different component losses and check the result at zero and one."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The data cost may be positive."
+          }
+        },
+        {
+          "label": "Use the penalty as a lower bound",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "\\lambda\\|x\\|^2/2\\le J(x)",
+          "fallback": "Nonnegative mean data loss bounds the penalty by the objective.",
+          "plain": "Nonnegative mean data loss bounds the penalty by the objective.",
+          "relationship": "Expand the regularized mean.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nonempty finite family of real data losses on a real inner product space. The same quadratic penalty is added to each component. The coefficient is positive for the localization and existence results.",
+            "assumptions": "Positive coefficient and nonnegative mean data loss.",
+            "parameters": "Every evaluation point.",
+            "guarantee": "Nonnegative mean data loss bounds the penalty by the objective.",
+            "evaluation": "Average two different component losses and check the result at zero and one."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The bound uses the mean across samples."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two unequal samples",
+        "intro": "Set the coefficient to two, so the penalty is the square. Use data terms zero and twice the squared distance to one.",
+        "steps": [
+          {
+            "title": "Average the data",
+            "detail": "The two terms have equal weight.",
+            "math": "F(x)=(x-1)^2",
+            "fallback": "The data mean is nonnegative."
+          },
+          {
+            "title": "Evaluate at zero",
+            "detail": "The regularizer contributes nothing.",
+            "math": "J(0)=F(0)=1",
+            "fallback": "All of the cost comes from the data."
+          },
+          {
+            "title": "Evaluate at one",
+            "detail": "Both data terms vanish.",
+            "math": "J(1)=1",
+            "fallback": "All of the cost now comes from the penalty."
+          }
+        ],
+        "takeaway": "The cost at the origin is a benchmark supplied entirely by the data.",
+        "boundary": "An empty list would not contain any copies of the penalty. The identity requires a positive sample count."
+      },
+      "proof_bridge": {
+        "title": "Isolate the lower bound",
+        "summary": "The data mean need only be nonnegative as a whole.",
+        "steps": [
+          {
+            "title": "Decompose",
+            "detail": "Use the common term formula.",
+            "math": "J(x)=\\lambda\\|x\\|^2/2+F(x)",
+            "fallback": "The order of addition does not affect the identity."
+          },
+          {
+            "title": "Drop a nonnegative quantity",
+            "detail": "Assume the mean data loss is nonnegative.",
+            "math": "J(x)\\ge\\lambda\\|x\\|^2/2",
+            "fallback": "The right side is independent of the data index."
+          },
+          {
+            "title": "Compare to zero",
+            "detail": "Test a point no more costly than zero.",
+            "math": "\\lambda\\|x\\|^2/2\\le F(0)",
+            "fallback": "This is the key inequality for the ball."
+          }
+        ],
+        "boundary": "A lower bound alone gives no existence theorem. A later argument will produce a global minimizer."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 25 / PDF p. 37",
+          "pdf_page": 37,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=37",
+          "sections": "The sampled training objective"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 26 / PDF p. 38",
+          "pdf_page": 38,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=38",
+          "sections": "Logistic training"
+        }
+      ]
+    },
+    {
+      "slug": "online-penalty-ball",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 38 / PDF p. 50",
+        "pdf_page": 50,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "The radius exercise in Example 4.12"
+      },
+      "notation": [
+        {
+          "term": "λ",
+          "meaning": "Positive regularization coefficient."
+        },
+        {
+          "term": "J",
+          "meaning": "Regularized objective."
+        },
+        {
+          "term": "F",
+          "meaning": "Mean data loss."
+        },
+        {
+          "term": "V",
+          "meaning": "Closed projection ball centered at zero."
+        }
+      ],
+      "algorithm": {
+        "title": "Find the radius",
+        "kind": "Compare with the origin",
+        "steps": [
+          {
+            "title": "Test a point",
+            "detail": "Assume the point is at least as good as zero.",
+            "math": "J(x)\\le J(0)",
+            "fallback": "An optimizer will satisfy this condition."
+          },
+          {
+            "title": "Use both bounds",
+            "detail": "Put the penalty below the objective and one above it.",
+            "math": "\\lambda\\|x\\|^2/2\\le1",
+            "fallback": "The origin cost contains no penalty."
+          },
+          {
+            "title": "Solve for the norm",
+            "detail": "Divide by the positive coefficient and take a square root.",
+            "math": "\\|x\\|\\le\\sqrt{2/\\lambda}",
+            "fallback": "The desired set is closed and convex."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineTraining.penalty_membership",
+        "BanditRL.OnlineTraining.penalty_start",
+        "BanditRL.OnlineTraining.penalty_sublevel"
+      ],
+      "source_theorems": [
+        {
+          "label": "Read ball membership",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "x\\in V\\iff\\|x\\|\\le\\sqrt{2/\\lambda}",
+          "fallback": "Rewrite a distance test as a norm comparison.",
+          "plain": "Rewrite a distance test as a norm comparison.",
+          "relationship": "Expand the closed ball definition.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nonempty finite family of real data losses on a real inner product space. The same quadratic penalty is added to each component. The coefficient is positive for the localization and existence results.",
+            "assumptions": "The definition is total for every coefficient.",
+            "parameters": "Every point in the ambient space.",
+            "guarantee": "Rewrite a distance test as a norm comparison.",
+            "evaluation": "Check a point exactly on the boundary and see how a larger cost at zero can invalidate the radius."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The coefficient is positive in the optimization problem."
+          }
+        },
+        {
+          "label": "Start inside the ball",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "0\\in V",
+          "fallback": "The center itself is feasible.",
+          "plain": "The center itself is feasible.",
+          "relationship": "Use the nonnegative radius.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nonempty finite family of real data losses on a real inner product space. The same quadratic penalty is added to each component. The coefficient is positive for the localization and existence results.",
+            "assumptions": "The square root is nonnegative.",
+            "parameters": "Any coefficient.",
+            "guarantee": "The center itself is feasible.",
+            "evaluation": "Check a point exactly on the boundary and see how a larger cost at zero can invalidate the radius."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This is the starting point for both schedules."
+          }
+        },
+        {
+          "label": "Localize the zero sublevel",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "J(x)\\le J(0)\\implies x\\in V",
+          "fallback": "The radius follows from the bound on the penalty.",
+          "plain": "The radius follows from the bound on the penalty.",
+          "relationship": "Use the origin identity and take a square root.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nonempty finite family of real data losses on a real inner product space. The same quadratic penalty is added to each component. The coefficient is positive for the localization and existence results.",
+            "assumptions": "Positive coefficient, nonnegative data mean and unit origin cap.",
+            "parameters": "Any point of the zero sublevel.",
+            "guarantee": "The radius follows from the bound on the penalty.",
+            "evaluation": "Check a point exactly on the boundary and see how a larger cost at zero can invalidate the radius."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Every optimizer automatically meets the first condition."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "The boundary can matter",
+        "intro": "Set the coefficient to two and use the previous two-sample objective.",
+        "steps": [
+          {
+            "title": "Compute the radius",
+            "detail": "The projection ball in one dimension is the closed unit interval about zero.",
+            "math": "\\sqrt{2/2}=1",
+            "fallback": "Both endpoints are included."
+          },
+          {
+            "title": "Test the right endpoint",
+            "detail": "It ties the origin.",
+            "math": "J(1)=J(0)=1",
+            "fallback": "An open ball would miss this comparison point."
+          },
+          {
+            "title": "Test a more distant point",
+            "detail": "At two, the cost is larger.",
+            "math": "J(2)=5",
+            "fallback": "This point lies outside the sublevel."
+          }
+        ],
+        "takeaway": "The comparison covers every point no worse than the origin. It never uses a derivative or a minimizer.",
+        "boundary": "For data cost (x−4)² and penalty x² the optimum is two. The data cost at zero is sixteen, so the unit cap fails."
+      },
+      "proof_bridge": {
+        "title": "Use the closed ball as a domain",
+        "summary": "The projection interface requires a nonempty closed convex set.",
+        "steps": [
+          {
+            "title": "Check the center",
+            "detail": "A square root is nonnegative.",
+            "math": "0\\in V",
+            "fallback": "This supplies an initialization."
+          },
+          {
+            "title": "Check membership",
+            "detail": "Distance to zero equals norm.",
+            "math": "x\\in V\\iff\\|x\\|\\le\\sqrt{2/\\lambda}",
+            "fallback": "A norm inequality now suffices."
+          },
+          {
+            "title": "Apply the sublevel bound",
+            "detail": "Combine both inequalities with the value at zero.",
+            "math": "\\{x:J(x)\\le J(0)\\}\\subseteq V",
+            "fallback": "No finite-dimensional argument has entered yet."
+          }
+        ],
+        "boundary": "A ball containing a sublevel need not consist entirely of points in that sublevel."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 25 / PDF p. 37",
+          "pdf_page": 37,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=37",
+          "sections": "The sampled training objective"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 26 / PDF p. 38",
+          "pdf_page": 38,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=38",
+          "sections": "Logistic training"
+        }
+      ]
+    },
+    {
+      "slug": "online-penalty-minimum",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 38 / PDF p. 50",
+        "pdf_page": 50,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Attaining the regularized minimum"
+      },
+      "notation": [
+        {
+          "term": "u",
+          "meaning": "Global minimizer of the regularized objective."
+        },
+        {
+          "term": "V",
+          "meaning": "Projection ball."
+        },
+        {
+          "term": "J",
+          "meaning": "Regularized objective."
+        },
+        {
+          "term": "F",
+          "meaning": "Mean of the unregularized data losses."
+        }
+      ],
+      "algorithm": {
+        "title": "Obtain a comparator",
+        "kind": "Find a feasible minimizer",
+        "steps": [
+          {
+            "title": "Attain a minimum",
+            "detail": "Apply the earlier quadratic existence result.",
+            "math": "J(u)\\le J(x)\\quad\\forall x",
+            "fallback": "The comparison covers the entire space."
+          },
+          {
+            "title": "Test zero",
+            "detail": "Specialize the inequality.",
+            "math": "J(u)\\le J(0)",
+            "fallback": "Use the unit cap for the ball."
+          },
+          {
+            "title": "Record its value",
+            "detail": "The attained value is a lower bound on every other value.",
+            "math": "J(u)=\\inf_x J(x)",
+            "fallback": "A projected training result may now compare with this point."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineTraining.penalty_exists",
+        "BanditRL.OnlineTraining.penalty_every_minimum",
+        "BanditRL.OnlineTraining.penalty_minimum"
+      ],
+      "source_theorems": [
+        {
+          "label": "Existence without a unit cap",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "\\exists u\\ \\forall x,\\ J(u)\\le J(x)",
+          "fallback": "The regularized empirical objective attains a global minimum.",
+          "plain": "The regularized empirical objective attains a global minimum.",
+          "relationship": "Apply the existing existence theorem with coefficient λ over two.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nonempty finite family of real data losses on a real inner product space. The same quadratic penalty is added to each component. The coefficient is positive for the localization and existence results.",
+            "assumptions": "Finite dimension, continuous nonnegative data mean and positive coefficient.",
+            "parameters": "Any nonempty finite data set.",
+            "guarantee": "The regularized empirical objective attains a global minimum.",
+            "evaluation": "Complete a square to check the global value and the norm of the optimizer. Identify which hypotheses are needed for each conclusion."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The theorem needs no upper bound at zero."
+          }
+        },
+        {
+          "label": "Every optimum belongs",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "u\\in V",
+          "fallback": "Apply the origin comparison to any minimizer.",
+          "plain": "Apply the origin comparison to any minimizer.",
+          "relationship": "Choose zero as a competitor.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nonempty finite family of real data losses on a real inner product space. The same quadratic penalty is added to each component. The coefficient is positive for the localization and existence results.",
+            "assumptions": "Positive coefficient, nonnegative data mean and unit cap at zero.",
+            "parameters": "Any global minimizer.",
+            "guarantee": "Apply the origin comparison to any minimizer.",
+            "evaluation": "Complete a square to check the global value and the norm of the optimizer. Identify which hypotheses are needed for each conclusion."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This argument assumes a minimizer is given."
+          }
+        },
+        {
+          "label": "A feasible global comparator",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "J(u)=\\inf_x J(x)",
+          "fallback": "Select a feasible point attaining the unrestricted infimum.",
+          "plain": "Select a feasible point attaining the unrestricted infimum.",
+          "relationship": "Use a least element of the objective range.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nonempty finite family of real data losses on a real inner product space. The same quadratic penalty is added to each component. The coefficient is positive for the localization and existence results.",
+            "assumptions": "Finite dimension, continuity, nonnegative data mean, unit origin cap and positive coefficient.",
+            "parameters": "One fixed global minimizer.",
+            "guarantee": "Select a feasible point attaining the unrestricted infimum.",
+            "evaluation": "Complete a square to check the global value and the norm of the optimizer. Identify which hypotheses are needed for each conclusion."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The comparator is independent of the sample draws."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "An optimum away from zero",
+        "intro": "Use the same objective with two samples and coefficient two.",
+        "steps": [
+          {
+            "title": "Complete the square",
+            "detail": "Regroup the two costs.",
+            "math": "J(x)=2(x-1/2)^2+1/2",
+            "fallback": "The first term is nonnegative."
+          },
+          {
+            "title": "Find the optimum",
+            "detail": "Make that square vanish.",
+            "math": "u=1/2",
+            "fallback": "This point belongs to the unit ball."
+          },
+          {
+            "title": "Evaluate the infimum",
+            "detail": "The objective attains its lower bound.",
+            "math": "J(u)=1/2",
+            "fallback": "Both endpoints of the zero sublevel cost more."
+          }
+        ],
+        "takeaway": "A single comparator selected from the data and the penalty can be held fixed while averaging over index draws.",
+        "boundary": "Without the cap at zero, the same existence proof still produces an optimizer. Its norm may exceed the advertised radius."
+      },
+      "proof_bridge": {
+        "title": "Separate the assumptions",
+        "summary": "The existence argument may choose a radius using the actual data cost at zero. The training procedure uses a common radius for two different models.",
+        "steps": [
+          {
+            "title": "Use coercivity",
+            "detail": "A positive quadratic dominates outside a sufficiently large ball.",
+            "math": "J(x)\\ge\\lambda\\|x\\|^2/2",
+            "fallback": "Nonnegative data cost is enough."
+          },
+          {
+            "title": "Apply compactness",
+            "detail": "Minimize on a closed ball containing the relevant sublevel.",
+            "math": "\\exists u\\ \\forall x,\\ J(u)\\le J(x)",
+            "fallback": "The mean is continuous and dimension finite."
+          },
+          {
+            "title": "Substitute the unit cap",
+            "detail": "Use the already proved localization result.",
+            "math": "u\\in V",
+            "fallback": "This last step requires no compactness."
+          }
+        ],
+        "boundary": "The argument establishes existence and localization. Uniqueness is unnecessary for either expected risk bound."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 25 / PDF p. 37",
+          "pdf_page": 37,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=37",
+          "sections": "The sampled training objective"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 26 / PDF p. 38",
+          "pdf_page": 38,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=38",
+          "sections": "Logistic training"
+        }
+      ]
     }
   ]
 }

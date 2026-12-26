@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Attaining the regularized minimum, printed p. 38 / PDF p. 50",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=50"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A nonempty finite family of real data losses on a real inner product space. The same quadratic penalty is added to each component. The coefficient is positive for the localization and existence results.",
+    "Continuity and finite dimension supply existence. The origin cap locates every optimum."
+  ],
+  "representation": [
+    "The argument establishes existence and localization. Uniqueness is unnecessary for either expected risk bound.",
+    "An ordinary real infimum records the same value as the selected feasible comparator."
+  ],
+  "signatures": {
+    "BanditRL.OnlineTraining.penalty_exists": {
+      "header": "theorem penalty_exists {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (μ : ℝ) (hm : 0 < μ) {N : ℕ} [NeZero N] (f : E → Fin N → ℝ)\n    (hc : Continuous (empirical f)) (hn : ∀ x, 0 ≤ empirical f x) :\n    ∃ v, ∀ u, empirical (penaltySample μ f) v ≤ empirical (penaltySample μ f) u",
+      "sha256": "023d935438bdf35332f76211c27f5fb414ef3b00ed404b49ddaa9ad7a887f986"
+    },
+    "BanditRL.OnlineTraining.penalty_every_minimum": {
+      "header": "theorem penalty_every_minimum {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (μ : ℝ) (hm : 0 < μ) {N : ℕ} [NeZero N] (f : E → Fin N → ℝ)\n    (hn : ∀ x, 0 ≤ empirical f x) (hz : empirical f 0 ≤ 1) (v : E)\n    (hv : ∀ u, empirical (penaltySample μ f) v ≤ empirical (penaltySample μ f) u) :\n    v ∈ (penaltyBall (E := E) μ).carrier",
+      "sha256": "7f96e0e231affa8658e95b9e4b10c052eb93a56d0b79cc6eac9ff2f5b5191776"
+    },
+    "BanditRL.OnlineTraining.penalty_minimum": {
+      "header": "theorem penalty_minimum {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (μ : ℝ) (hm : 0 < μ) {N : ℕ} [NeZero N] (f : E → Fin N → ℝ)\n    (hc : Continuous (empirical f)) (hn : ∀ x, 0 ≤ empirical f x) (hz : empirical f 0 ≤ 1) :\n    ∃ v ∈ (penaltyBall (E := E) μ).carrier,\n      (∀ u, empirical (penaltySample μ f) v ≤ empirical (penaltySample μ f) u) ∧\n      empirical (penaltySample μ f) v = sInf (Set.range (empirical (penaltySample μ f)))",
+      "sha256": "b8e3f4ff691b99031497a6035ce98b8bc2a24f972ae9627064b66ca6f2e358a5"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlinePenaltyMinimum.lean": "f0ae237147ab876dd53a84354eb2116b23f217663e58543217b3a9fcd6c7e02b"
+  },
+  "blind_packet_sha256": "31a42d90a7dddbdb4243bd24cd3badbac8349c0e35312f81cb94dc8a32eab084",
+  "packet_digests": [
+    "31a42d90a7dddbdb4243bd24cd3badbac8349c0e35312f81cb94dc8a32eab084"
+  ],
+  "reviewed_statement": "theorem penalty_exists {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (μ : ℝ) (hm : 0 < μ) {N : ℕ} [NeZero N] (f : E → Fin N → ℝ)\n    (hc : Continuous (empirical f)) (hn : ∀ x, 0 ≤ empirical f x) :\n    ∃ v, ∀ u, empirical (penaltySample μ f) v ≤ empirical (penaltySample μ f) u\n\ntheorem penalty_every_minimum {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (μ : ℝ) (hm : 0 < μ) {N : ℕ} [NeZero N] (f : E → Fin N → ℝ)\n    (hn : ∀ x, 0 ≤ empirical f x) (hz : empirical f 0 ≤ 1) (v : E)\n    (hv : ∀ u, empirical (penaltySample μ f) v ≤ empirical (penaltySample μ f) u) :\n    v ∈ (penaltyBall (E := E) μ).carrier\n\ntheorem penalty_minimum {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (μ : ℝ) (hm : 0 < μ) {N : ℕ} [NeZero N] (f : E → Fin N → ℝ)\n    (hc : Continuous (empirical f)) (hn : ∀ x, 0 ≤ empirical f x) (hz : empirical f 0 ≤ 1) :\n    ∃ v ∈ (penaltyBall (E := E) μ).carrier,\n      (∀ u, empirical (penaltySample μ f) v ≤ empirical (penaltySample μ f) u) ∧\n      empirical (penaltySample μ f) v = sInf (Set.range (empirical (penaltySample μ f)))",
+  "correspondence": "No uniqueness or stochastic convergence claim is required here."
+}
