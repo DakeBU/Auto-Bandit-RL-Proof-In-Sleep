@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "After Corollary 8.8, The Q guarantee from shared episodes, printed p. 101 / PDF p. 113",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=113"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Consider the full product of legal weights at a fixed start. Use bounded linear backups, measurable unit-bounded features and supplied consistent measurable greedy policies.",
+    "Conditional product law of full episodes given the recorded history, measurable joint deviation tests and almost sure optimistic choices whenever feasible."
+  ],
+  "representation": [
+    "The theorem assumes a compliant run. It does not construct an adaptive learner or prove the smaller printed estimation radius.",
+    "Positive dimension, horizon and target, nonnegative weight bound, δ strictly between zero and one and batch size at least the explicit sufficient threshold."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.episode_guarantee": {
+      "header": "theorem episode_guarantee :\n  ∀ {S A Ω Y : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A]\n    [MeasurableSpace Ω] [MeasurableSpace Y] {d : ℕ}\n    (M : Model S A) (x : S) (H m : ℕ) (φ : S × A → EuclideanSpace ℝ (Fin d)) (W δ α : ℝ)\n    (U : ℕ → EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d)),\n    ∀ (hh : 0 < H), 0 < d → 0 ≤ W → 0 < δ → δ < 1 → 0 < α →\n    Measurable φ → (∀ y, ‖φ y‖ ≤ 1) → boundedBackups M H φ W U →\n    let G := Fin H → ↥(weights (fun s a => φ (s,a)) W H)\n    let q := productScore H φ W\n    let C := max 1 (2*W)\n    let ε := targetTolerance H d 1 C α\n    let T := rankRounds H d 1 C ε\n    let p := δ / (T * (H:ℝ))\n    linearBatch H d W ε p ≤ m →\n    ∀ (π : G → ℕ → S → A) (hc : ∀ g, consistent H (q g) (π g))\n      (P : Measure Ω) [IsProbabilityMeasure P] (past : ℕ → Ω → Y)\n      (pick : ℕ → Y → G) (D : ℕ → Ω → Fin m → Fin H → (S × A) × S),\n    let E := modeError false M x H q π\n    let L := scoreFamily M H q\n    (∀ t < T, freshBatch P (past t) (D t) (fun y =>\n      episodeLaw M (Measure.dirac x) H (π (pick t y)) (hc (pick t y)).1)) →\n    (∀ t < T, ∀ h < H, MeasurableSet\n      (batchEvent m (L h) (fun y => E h (pick t y)) (qRadius d m W H p))) →\n    let f := fun (ω : Ω) t => pick t (past t ω)\n    let e := fun (ω : Ω) t h g => batchMean (L h g) (readBatch hh (D t) h ω)\n    (∀ᵐ ω ∂P, followsChoices H T ε (fun g => predicted H (q g) 0 x) (e ω) (f ω)) →\n    ∃ V : Set Ω, MeasurableSet V ∧ ENNReal.ofReal (1-δ) ≤ P V ∧\n      ∀ ω ∈ V, recommendedValue M x H T q π hc (e ω) (f ω) α",
+      "sha256": "91629e21be5c6959b44ff054f19a729bfdbd069e27a463a08cd7afca286c36e2"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/EpisodeGuarantee.lean": "b30834f77aeab41d4f613cde679b8cacf8ad177092b6046def20ca803673a58a"
+  },
+  "blind_packet_sha256": "b4522793c5e210fffe202188841c68ad171423e9b0d5c8bf1b1df845e0678150",
+  "packet_digests": [
+    "b4522793c5e210fffe202188841c68ad171423e9b0d5c8bf1b1df845e0678150"
+  ],
+  "reviewed_statement": "def episodeGuaranteeTarget : Prop :=\n  ∀ {S A Ω Y : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A]\n    [MeasurableSpace Ω] [MeasurableSpace Y] {d : ℕ}\n    (M : Model S A) (x : S) (H m : ℕ) (φ : S × A → EuclideanSpace ℝ (Fin d)) (W δ α : ℝ)\n    (U : ℕ → EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d)),\n    ∀ (hh : 0 < H), 0 < d → 0 ≤ W → 0 < δ → δ < 1 → 0 < α →\n    Measurable φ → (∀ y, ‖φ y‖ ≤ 1) → boundedBackups M H φ W U →\n    let G := Fin H → ↥(weights (fun s a => φ (s,a)) W H)\n    let q := productScore H φ W\n    let C := max 1 (2*W)\n    let ε := targetTolerance H d 1 C α\n    let T := rankRounds H d 1 C ε\n    let p := δ / (T * (H:ℝ))\n    linearBatch H d W ε p ≤ m →\n    ∀ (π : G → ℕ → S → A) (hc : ∀ g, consistent H (q g) (π g))\n      (P : Measure Ω) [IsProbabilityMeasure P] (past : ℕ → Ω → Y)\n      (pick : ℕ → Y → G) (D : ℕ → Ω → Fin m → Fin H → (S × A) × S),\n    let E := modeError false M x H q π\n    let L := scoreFamily M H q\n    (∀ t < T, freshBatch P (past t) (D t) (fun y =>\n      episodeLaw M (Measure.dirac x) H (π (pick t y)) (hc (pick t y)).1)) →\n    (∀ t < T, ∀ h < H, MeasurableSet\n      (batchEvent m (L h) (fun y => E h (pick t y)) (qRadius d m W H p))) →\n    let f := fun (ω : Ω) t => pick t (past t ω)\n    let e := fun (ω : Ω) t h g => batchMean (L h g) (readBatch hh (D t) h ω)\n    (∀ᵐ ω ∂P, followsChoices H T ε (fun g => predicted H (q g) 0 x) (e ω) (f ω)) →\n    ∃ V : Set Ω, MeasurableSet V ∧ ENNReal.ofReal (1-δ) ≤ P V ∧\n      ∀ ω ∈ V, recommendedValue M x H T q π hc (e ω) (f ω) α",
+  "correspondence": "The theorem assumes a compliant run. It does not construct an adaptive learner or prove the smaller printed estimation radius."
+}

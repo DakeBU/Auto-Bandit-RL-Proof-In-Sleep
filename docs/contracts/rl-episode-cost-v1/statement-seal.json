@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "After Corollary 8.8, Counting complete episodes, printed p. 101 / PDF p. 113",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=113"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use the explicit sufficient schedule for the full linear product at a target accuracy at most one.",
+    "H and d are positive integers, the weight radius is nonnegative and δ lies strictly between zero and one."
+  ],
+  "representation": [
+    "The bound is for the specified sufficient batch size. Each full episode still contains H transitions.",
+    "Use the stated integer threshold at 0 < α ≤ 1. The coefficient and logarithms come from the corrected sufficient schedule."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.episode_cost": {
+      "header": "theorem episode_cost :\n  ∀ (H d : ℕ) (W δ α : ℝ),\n    0 < H → 0 < d → 0 ≤ W → 0 < δ → δ < 1 → 0 < α → α ≤ 1 →\n    let C := max 1 (2*W)\n    let ε := targetTolerance H d 1 C α\n    let T := rankRounds H d 1 C ε\n    let p := δ / (T * (H:ℝ))\n    let m := linearBatch H d W ε p\n    let L := rankLog H d 1 C (targetScale H d α)\n    let u := 78732 * (d:ℝ)^2 * (H:ℝ)^5 * L / α^2\n    let N := 27 * (H:ℝ) * d * L\n    Fintype.card (Fin T × Fin m) = T*m ∧\n    ((T*m:ℕ):ℝ) ≤ N * (u * (2 + Real.log ((1+4*W)*u) + Real.log (2*N*H/δ)))",
+      "sha256": "4398da7040a84500276a0a1b5f625645d7a465be72c066e923c825415ca43bd2"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/EpisodeCost.lean": "f282f388423490c1974cc08754747e7e408eb5c524d7c8ac426aee91bb3811bf"
+  },
+  "blind_packet_sha256": "b4522793c5e210fffe202188841c68ad171423e9b0d5c8bf1b1df845e0678150",
+  "packet_digests": [
+    "b4522793c5e210fffe202188841c68ad171423e9b0d5c8bf1b1df845e0678150"
+  ],
+  "reviewed_statement": "def episodeCostTarget : Prop :=\n  ∀ (H d : ℕ) (W δ α : ℝ),\n    0 < H → 0 < d → 0 ≤ W → 0 < δ → δ < 1 → 0 < α → α ≤ 1 →\n    let C := max 1 (2*W)\n    let ε := targetTolerance H d 1 C α\n    let T := rankRounds H d 1 C ε\n    let p := δ / (T * (H:ℝ))\n    let m := linearBatch H d W ε p\n    let L := rankLog H d 1 C (targetScale H d α)\n    let u := 78732 * (d:ℝ)^2 * (H:ℝ)^5 * L / α^2\n    let N := 27 * (H:ℝ) * d * L\n    Fintype.card (Fin T × Fin m) = T*m ∧\n    ((T*m:ℕ):ℝ) ≤ N * (u * (2 + Real.log ((1+4*W)*u) + Real.log (2*N*H/δ)))",
+  "correspondence": "The bound is for the specified sufficient batch size. Each full episode still contains H transitions."
+}

@@ -9695,6 +9695,153 @@
         "The run, joint measurability and choices are assumed. Reusing a batch of whole trajectories and the smaller printed estimate require separate arguments."
       ],
       "status": "compiled"
+    },
+    {
+      "slug": "rl-prefix-transition",
+      "title": "Which part of the history does a transition see?",
+      "short_title": "A prefix and its next state",
+      "summary": "When a kernel takes a measured input from a history, the joint law of that input and its successor can be computed using only the input distribution.",
+      "audience": "Readers studying the joint law behind a single Q observation.",
+      "completion_definition": "Sampling the successor from K at f(X) and keeping the input gives the same joint law as first drawing the input from its image distribution and applying K.",
+      "learning_goals": [
+        "Start with a prefix.",
+        "Read the input.",
+        "Sample the successor."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/PrefixTransition.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The transition must use the recorded input through K. Dependence on further history would change the claim."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-dated-state-law",
+      "title": "What distribution reaches date h?",
+      "short_title": "Chronological state marginals",
+      "summary": "Starting with the initial state law, applying the policy and its dated transition recursively gives the same distribution as observing the state at that date on a full path.",
+      "audience": "Readers studying how a policy induces the roll-in distributions used by Algorithm 8.",
+      "completion_definition": "The path law is a probability and its state at every natural date has the recursive roll-in distribution.",
+      "learning_goals": [
+        "Set the initial coordinate.",
+        "Select the action.",
+        "Extend the path."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/DatedStateLaw.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "This concerns a supplied policy. The infinite path is an auxiliary way to define observations of finite duration."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-episode-projection",
+      "title": "Does an episode supply the required transition?",
+      "short_title": "The law of a recorded triple",
+      "summary": "At date h a recorded episode gives the current state, the policy action and the next state. Their joint law is exactly the Q sampling law.",
+      "audience": "Readers studying why projecting a trajectory gives a valid algorithm observation.",
+      "completion_definition": "The episode has a probability law. For every active date its triple follows the Q observation law with the same policy for roll-in and action selection.",
+      "learning_goals": [
+        "Follow one path.",
+        "Pair each state with its action.",
+        "Read one coordinate."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/EpisodeProjection.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "Distinct coordinates of an episode can be dependent. Equality here concerns the distribution of each coordinate."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-fresh-projection",
+      "title": "What happens to a fresh batch after projection?",
+      "short_title": "Projecting a conditional product",
+      "summary": "Apply a fixed measurable reading to every sample. The joint law with the recorded history keeps its product form, with the projected single-sample law.",
+      "audience": "Readers studying why a batch remains valid after reading one coordinate from each observation.",
+      "completion_definition": "The mapped samples form a fresh batch at the same history with each single-sample law pushed forward by the reading map.",
+      "learning_goals": [
+        "Read the batch.",
+        "Map the kernel.",
+        "Substitute the product."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/FreshProjection.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The reading is fixed and measurable. The result does not assert independence between two readings of one sample."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-shared-observations",
+      "title": "How can the same episodes serve every stage?",
+      "short_title": "One batch for all active dates",
+      "summary": "Imagine one row per episode and one column per date. A column gives a fresh batch of Q triples. The next column can reuse states from the first.",
+      "audience": "Readers studying how trajectory access supplies all the Q batches in one round.",
+      "completion_definition": "At every active date the corresponding column is a fresh batch of on-policy triples, even though all columns use the same episodes.",
+      "learning_goals": [
+        "Hold the policy fixed within a history.",
+        "Fix the date.",
+        "Extract every row."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/SharedObservations.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The statement gives a distributional identity. It assumes the recorded histories and the joint law on complete episodes. It does not give independence between columns."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-episode-cost",
+      "title": "How many complete episodes does the schedule use?",
+      "short_title": "Counting complete episodes",
+      "summary": "With shared Q data, a sample is indexed by its round and episode number. The number of dates affects the schedule and the length of each episode, without introducing a third index for fresh draws.",
+      "audience": "Readers studying the difference between the number of trajectories and the number of transitions.",
+      "completion_definition": "There are Tm episode slots. Their count is at most N times u times the sum of two, log of (1 + 4W)u and log of 2NH divided by δ.",
+      "learning_goals": [
+        "Identify one draw.",
+        "Count the product.",
+        "Account for length."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/EpisodeCost.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The bound is for the specified sufficient batch size. Each full episode still contains H transitions."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-episode-guarantee",
+      "title": "Does sharing the trajectories change the policy guarantee?",
+      "short_title": "The Q guarantee from shared episodes",
+      "summary": "From the conditional law of one batch of full episodes per round, derive every stage distribution needed by the linear Q guarantee. All empirical ties are covered on one event.",
+      "audience": "Readers studying how the full linear product uses trajectory data in Q mode.",
+      "completion_definition": "With the sufficient linear schedule, conditional episode laws, measurable joint tests and almost sure optimistic optimization when feasible, an event of mass at least one minus δ covers the existence and accuracy of every minimizing recommendation.",
+      "learning_goals": [
+        "Condition on the recorded history.",
+        "Read all stage batches.",
+        "Compare the empirical sums."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/EpisodeGuarantee.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The theorem assumes a compliant run. It does not construct an adaptive learner or prove the smaller printed estimation radius."
+      ],
+      "status": "compiled"
     }
   ]
 }

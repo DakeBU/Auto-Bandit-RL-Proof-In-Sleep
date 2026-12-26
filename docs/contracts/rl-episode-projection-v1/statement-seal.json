@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "After Corollary 8.8, The law of a recorded triple, printed p. 101 / PDF p. 113",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=113"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Choose any initial probability law, a dated transition model, a deterministic measurable policy and a finite horizon.",
+    "A probability starting law, a deterministic policy measurable at every date and the given Markov model."
+  ],
+  "representation": [
+    "Distinct coordinates of an episode can be dependent. Equality here concerns the distribution of each coordinate.",
+    "Any natural horizon, including zero. The coordinate quantifier runs over Fin H."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.episode_projection": {
+      "header": "theorem episode_projection :\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    (M : Model S A) (μ : Measure S) [IsProbabilityMeasure μ] (H : ℕ)\n    (π : ℕ → S → A) (hp : ∀ h, Measurable (π h)),\n    IsProbabilityMeasure (episodeLaw M μ H π hp) ∧\n    ∀ h : Fin H, (episodeLaw M μ H π hp).map (fun z => z h) = observationLaw M μ h π π",
+      "sha256": "41faf374586460308e9962279947ed8c2cfefe68ee9c5956c44aba1729e9e454"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/EpisodeProjection.lean": "a580b4f3de5eca37518e3287cbbf6db26db5a827e24d6d83d2ab7f209cdf0104"
+  },
+  "blind_packet_sha256": "b4522793c5e210fffe202188841c68ad171423e9b0d5c8bf1b1df845e0678150",
+  "packet_digests": [
+    "b4522793c5e210fffe202188841c68ad171423e9b0d5c8bf1b1df845e0678150"
+  ],
+  "reviewed_statement": "def episodeLaw {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    (M : Model S A) (μ : Measure S) (H : ℕ) (π : ℕ → S → A)\n    (hp : ∀ h, Measurable (π h)) : Measure (Fin H → (S × A) × S) :=\n  (rolloutLaw M μ π hp).map\n    (fun w (h : Fin H) => ((w h,π h (w h)),w (h.val+1)))\n\ndef episodeProjectionTarget : Prop :=\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    (M : Model S A) (μ : Measure S) [IsProbabilityMeasure μ] (H : ℕ)\n    (π : ℕ → S → A) (hp : ∀ h, Measurable (π h)),\n    IsProbabilityMeasure (episodeLaw M μ H π hp) ∧\n    ∀ h : Fin H, (episodeLaw M μ H π hp).map (fun z => z h) = observationLaw M μ h π π",
+  "correspondence": "Distinct coordinates of an episode can be dependent. Equality here concerns the distribution of each coordinate."
+}

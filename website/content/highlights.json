@@ -36627,6 +36627,146 @@
         "BanditRLProof.RL.BellmanRank.followsChoices",
         "BanditRLProof.RL.BellmanRank.recommendedValue"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.prefix_transition",
+      "title": "A prefix and its next state",
+      "chapter": "rl-prefix-transition",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Sampling the successor from K at f(X) and keeping the input gives the same joint law as first drawing the input from its image distribution and applying K.",
+      "math": "\\begin{gathered}Y=f(X),\\quad X\\sim\\mu\\\\ \\mathcal L(Y,Z)=(f_\\#\\mu)\\otimes K\\end{gathered}",
+      "intuition": "Evaluate both joint laws on a measurable set and change variables along f in the integral over inputs.",
+      "why": "When a kernel takes a measured input from a history, the joint law of that input and its successor can be computed using only the input distribution.",
+      "position": "A prefix and its next state",
+      "proof_idea": "Evaluate both joint laws on a measurable set and change variables along f in the integral over inputs.",
+      "lean_notes": "The transition must use the recorded input through K. Dependence on further history would change the claim.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.dated_state_law",
+      "title": "Chronological state marginals",
+      "chapter": "rl-dated-state-law",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The path law is a probability and its state at every natural date has the recursive roll-in distribution.",
+      "math": "\\mathcal L(S_h)=d_h^\\pi,\\qquad h\\ge0",
+      "intuition": "Start with the singleton prefix and project the joint prefix and successor identity onto its second coordinate at each induction step.",
+      "why": "Starting with the initial state law, applying the policy and its dated transition recursively gives the same distribution as observing the state at that date on a full path.",
+      "position": "Chronological state marginals",
+      "proof_idea": "Start with the singleton prefix and project the joint prefix and successor identity onto its second coordinate at each induction step.",
+      "lean_notes": "This concerns a supplied policy. The infinite path is an auxiliary way to define observations of finite duration.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.rolloutStep",
+        "BanditRLProof.RL.BellmanRank.rolloutLaw",
+        "BanditRLProof.RL.BellmanRank.stateLaw"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.episode_projection",
+      "title": "The law of a recorded triple",
+      "chapter": "rl-episode-projection",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The episode has a probability law. For every active date its triple follows the Q observation law with the same policy for roll-in and action selection.",
+      "math": "\\begin{gathered}Z_h=((S_h,\\pi_h(S_h)),S_{h+1})\\\\ \\mathcal L(Z_h)=\\nu_h^{\\pi,\\pi},\\quad h<H\\end{gathered}",
+      "intuition": "Map the last prefix state to its state and action pair, keep the successor, and substitute the chronological state marginal.",
+      "why": "At date h a recorded episode gives the current state, the policy action and the next state. Their joint law is exactly the Q sampling law.",
+      "position": "The law of a recorded triple",
+      "proof_idea": "Map the last prefix state to its state and action pair, keep the successor, and substitute the chronological state marginal.",
+      "lean_notes": "Distinct coordinates of an episode can be dependent. Equality here concerns the distribution of each coordinate.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.episodeLaw",
+        "BanditRLProof.RL.BellmanRank.dated_state_law",
+        "BanditRLProof.RL.BellmanRank.prefix_transition",
+        "BanditRLProof.RL.BellmanRank.observationLaw"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.fresh_projection",
+      "title": "Projecting a conditional product",
+      "chapter": "rl-fresh-projection",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The mapped samples form a fresh batch at the same history with each single-sample law pushed forward by the reading map.",
+      "math": "\\begin{gathered}\\mathcal L(D\\mid Y=y)=\\nu_y^{\\otimes m}\\\\ \\mathcal L(R(D)\\mid Y=y)\\\\ {}=(r_\\#\\nu_y)^{\\otimes m}\\end{gathered}",
+      "intuition": "Use the measurable pushforward of a kernel for the joint law, then use the product-measure mapping identity at almost every recorded history.",
+      "why": "Apply a fixed measurable reading to every sample. The joint law with the recorded history keeps its product form, with the projected single-sample law.",
+      "position": "Projecting a conditional product",
+      "proof_idea": "Use the measurable pushforward of a kernel for the joint law, then use the product-measure mapping identity at almost every recorded history.",
+      "lean_notes": "The reading is fixed and measurable. The result does not assert independence between two readings of one sample.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.freshBatch"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.shared_observations",
+      "title": "One batch for all active dates",
+      "chapter": "rl-shared-observations",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "At every active date the corresponding column is a fresh batch of on-policy triples, even though all columns use the same episodes.",
+      "math": "\\begin{gathered}\\forall h<H,\\qquad D_h=(D_{ih})_{i<m}\\\\ \\mathcal L(D_h\\mid Y=y)\\\\ {}=(\\nu_h^{\\pi_y,\\pi_y})^{\\otimes m}\\end{gathered}",
+      "intuition": "Project each conditional product onto a fixed date and substitute the single-episode coordinate law for the same policy.",
+      "why": "Imagine one row per episode and one column per date. A column gives a fresh batch of Q triples. The next column can reuse states from the first.",
+      "position": "One batch for all active dates",
+      "proof_idea": "Project each conditional product onto a fixed date and substitute the single-episode coordinate law for the same policy.",
+      "lean_notes": "The statement gives a distributional identity. It assumes the recorded histories and the joint law on complete episodes. It does not give independence between columns.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.readBatch",
+        "BanditRLProof.RL.BellmanRank.episode_projection",
+        "BanditRLProof.RL.BellmanRank.fresh_projection",
+        "BanditRLProof.RL.BellmanRank.freshBatch",
+        "BanditRLProof.RL.BellmanRank.observationLaw"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.episode_cost",
+      "title": "Counting complete episodes",
+      "chapter": "rl-episode-cost",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "There are Tm episode slots. Their count is at most N times u times the sum of two, log of (1 + 4W)u and log of 2NH divided by δ.",
+      "math": "\\begin{gathered}|\\mathcal I|=Tm\\\\ Tm\\le Nu\\bigl(2+\\log((1+4W)u)\\\\ {}+\\log(2NH/\\delta)\\bigr)\\end{gathered}",
+      "intuition": "Use the upper bound N for T twice, once in the failure logarithm and once as the number of rounds.",
+      "why": "With shared Q data, a sample is indexed by its round and episode number. The number of dates affects the schedule and the length of each episode, without introducing a third index for fresh draws.",
+      "position": "Counting complete episodes",
+      "proof_idea": "Use the upper bound N for T twice, once in the failure logarithm and once as the number of rounds.",
+      "lean_notes": "The bound is for the specified sufficient batch size. Each full episode still contains H transitions.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.linear_schedule",
+        "BanditRLProof.RL.BellmanRank.linear_batch_cost",
+        "BanditRLProof.RL.BellmanRank.rank_scale",
+        "BanditRLProof.RL.BellmanRank.linearBatch"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.episode_guarantee",
+      "title": "The Q guarantee from shared episodes",
+      "chapter": "rl-episode-guarantee",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "With the sufficient linear schedule, conditional episode laws, measurable joint tests and almost sure optimistic optimization when feasible, an event of mass at least one minus δ covers the existence and accuracy of every minimizing recommendation.",
+      "math": "\\begin{gathered}\\Pr(V)\\ge 1-\\delta\\\\ \\omega\\in V\\ \\Longrightarrow I\\ne\\varnothing\\\\ \\forall t\\in I,\\quad V^*(x)-V^{\\pi_{f_t}}(x)\\le\\alpha\\end{gathered}",
+      "intuition": "The episode projection supplies the conditional law of each required stage batch. All remaining inputs match the linear policy guarantee.",
+      "why": "From the conditional law of one batch of full episodes per round, derive every stage distribution needed by the linear Q guarantee. All empirical ties are covered on one event.",
+      "position": "The Q guarantee from shared episodes",
+      "proof_idea": "The episode projection supplies the conditional law of each required stage batch. All remaining inputs match the linear policy guarantee.",
+      "lean_notes": "The theorem assumes a compliant run. It does not construct an adaptive learner or prove the smaller printed estimation radius.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.shared_observations",
+        "BanditRLProof.RL.BellmanRank.product_guarantee",
+        "BanditRLProof.RL.BellmanRank.episodeLaw",
+        "BanditRLProof.RL.BellmanRank.readBatch",
+        "BanditRLProof.RL.BellmanRank.recommendedValue"
+      ]
     }
   ]
 }

@@ -87654,6 +87654,1023 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=209"
         }
       ]
+    },
+    {
+      "slug": "rl-prefix-transition",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "After Corollary 8.8, A prefix and its next state",
+        "pages": "printed p. 101 / PDF p. 113",
+        "pdf_page": 113,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=113"
+      },
+      "notation": [
+        {
+          "term": "μ",
+          "meaning": "Probability law on prefixes."
+        },
+        {
+          "term": "f",
+          "meaning": "Measurable function extracting the input."
+        },
+        {
+          "term": "K",
+          "meaning": "Transition kernel on the input space."
+        }
+      ],
+      "algorithm": {
+        "title": "Keep the input and successor",
+        "kind": "A prefix and its next state",
+        "steps": [
+          {
+            "title": "Start with a prefix",
+            "detail": "Draw a history from its probability law.",
+            "math": "X\\sim\\mu",
+            "fallback": "There is no restriction on the prefix space beyond measurability."
+          },
+          {
+            "title": "Read the input",
+            "detail": "Apply f to that prefix.",
+            "math": "Y=f(X)",
+            "fallback": "The image distribution is the law of Y."
+          },
+          {
+            "title": "Sample the successor",
+            "detail": "Feed this input to K.",
+            "math": "Z\\sim K(Y,\\cdot)",
+            "fallback": "Retain the ordered pair consisting of Y and Z."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.prefix_transition"
+      ],
+      "source_theorems": [
+        {
+          "label": "A prefix and its next state",
+          "pages": "printed 101 / PDF 113",
+          "pdf_page": 113,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=113",
+          "math": "\\begin{gathered}Y=f(X),\\quad X\\sim\\mu\\\\ \\mathcal L(Y,Z)=(f_\\#\\mu)\\otimes K\\end{gathered}",
+          "fallback": "Sampling the successor from K at f(X) and keeping the input gives the same joint law as first drawing the input from its image distribution and applying K.",
+          "plain": "Sampling the successor from K at f(X) and keeping the input gives the same joint law as first drawing the input from its image distribution and applying K.",
+          "relationship": "Evaluate both joint laws on a measurable set and change variables along f in the integral over inputs.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let X have a probability law μ. A measurable map f turns X into an input for a Markov kernel K.",
+            "assumptions": "A probability law, a measurable input map and a Markov transition kernel applied to that input.",
+            "parameters": "The spaces of histories, inputs and successors are arbitrary measurable spaces.",
+            "guarantee": "Sampling the successor from K at f(X) and keeping the input gives the same joint law as first drawing the input from its image distribution and applying K.",
+            "evaluation": "Compare the two joint laws on input and successor pairs."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The transition must use the recorded input through K. Dependence on further history would change the claim."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two prefixes, one input",
+        "intro": "Suppose two prefixes have probabilities one third and two thirds. Both give input y.",
+        "steps": [
+          {
+            "title": "Combine the mass",
+            "detail": "The input is certain.",
+            "math": "\\Pr(Y=y)=1",
+            "fallback": "The prefix distinction disappears."
+          },
+          {
+            "title": "Choose a transition",
+            "detail": "Let the probability of a successor in B be one half.",
+            "math": "K(y,B)=1/2",
+            "fallback": "Both prefixes use that same kernel row."
+          },
+          {
+            "title": "Sum the contributions",
+            "detail": "Compute the probability via the two prefixes.",
+            "math": "\\tfrac13\\cdot\\tfrac12+\\tfrac23\\cdot\\tfrac12=\\tfrac12",
+            "fallback": "The answer agrees with sampling from y."
+          }
+        ],
+        "takeaway": "The kernel sees the extracted input.",
+        "boundary": "This finite illustration uses singletons. The statement is about measurable sets in general spaces."
+      },
+      "proof_bridge": {
+        "title": "Integrate a measurable section",
+        "summary": "Evaluate both joint laws on a measurable set and change variables along f in the integral over inputs.",
+        "steps": [
+          {
+            "title": "Take a section",
+            "detail": "Fix an input and collect the admissible successors.",
+            "math": "B_y=\\{z:(y,z)\\in B\\}",
+            "fallback": "Each section is measurable."
+          },
+          {
+            "title": "Integrate over inputs",
+            "detail": "Use the section at the sampled input.",
+            "math": "\\int K(y,B_y)\\,d(f_\\#\\mu)(y)",
+            "fallback": "The kernel section probability is measurable."
+          },
+          {
+            "title": "Change variables",
+            "detail": "Return to the original history space.",
+            "math": "\\int K(f(x),B_{f(x)})\\,d\\mu(x)",
+            "fallback": "This is the other joint probability."
+          }
+        ],
+        "boundary": "The transition must use the recorded input through K. Dependence on further history would change the claim."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Generating a transition",
+          "pages": "printed p. 99 / PDF p. 111",
+          "pdf_page": 111,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111"
+        }
+      ]
+    },
+    {
+      "slug": "rl-dated-state-law",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "After Corollary 8.8, Chronological state marginals",
+        "pages": "printed p. 101 / PDF p. 113",
+        "pdf_page": 113,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=113"
+      },
+      "notation": [
+        {
+          "term": "μ",
+          "meaning": "Distribution of the starting state."
+        },
+        {
+          "term": "dₕ",
+          "meaning": "Distribution after h policy transitions."
+        },
+        {
+          "term": "πₕ",
+          "meaning": "Action selected at date h."
+        },
+        {
+          "term": "Pₕ",
+          "meaning": "Transition kernel for that date."
+        }
+      ],
+      "algorithm": {
+        "title": "Grow a path in chronological order",
+        "kind": "Chronological state marginals",
+        "steps": [
+          {
+            "title": "Set the initial coordinate",
+            "detail": "Use the initial law.",
+            "math": "S_0\\sim\\mu",
+            "fallback": "No policy action precedes it."
+          },
+          {
+            "title": "Select the action",
+            "detail": "Read the last state of the prefix.",
+            "math": "A_h=\\pi_h(S_h)",
+            "fallback": "The policy can differ across dates."
+          },
+          {
+            "title": "Extend the path",
+            "detail": "Draw one more state.",
+            "math": "S_{h+1}\\sim P_h(\\cdot\\mid S_h,A_h)",
+            "fallback": "Use the transition for this date."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.dated_state_law"
+      ],
+      "source_theorems": [
+        {
+          "label": "Chronological state marginals",
+          "pages": "printed 101 / PDF 113",
+          "pdf_page": 113,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=113",
+          "math": "\\mathcal L(S_h)=d_h^\\pi,\\qquad h\\ge0",
+          "fallback": "The path law is a probability and its state at every natural date has the recursive roll-in distribution.",
+          "plain": "The path law is a probability and its state at every natural date has the recursive roll-in distribution.",
+          "relationship": "Start with the singleton prefix and project the joint prefix and successor identity onto its second coordinate at each induction step.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A controlled process with Markov transitions indexed by date, a probability initial law and a deterministic policy measurable at each date.",
+            "assumptions": "An initial probability, dated Markov kernels and policy maps measurable at every date.",
+            "parameters": "The marginal index is any natural number.",
+            "guarantee": "The path law is a probability and its state at every natural date has the recursive roll-in distribution.",
+            "evaluation": "Identify each coordinate distribution of the state path."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This concerns a supplied policy. The infinite path is an auxiliary way to define observations of finite duration."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A policy that changes with time",
+        "intro": "Let the next state equal the action, with states and actions zero or one.",
+        "steps": [
+          {
+            "title": "Start at zero",
+            "detail": "The starting law is a point mass.",
+            "math": "d_0=\\delta_0",
+            "fallback": "The initial state is fixed."
+          },
+          {
+            "title": "Choose one",
+            "detail": "The first action sends the state to one.",
+            "math": "\\pi_0(s)=1,\\quad d_1=\\delta_1",
+            "fallback": "The action determines the successor."
+          },
+          {
+            "title": "Choose zero",
+            "detail": "The second action sends it back.",
+            "math": "\\pi_1(s)=0,\\quad d_2=\\delta_0",
+            "fallback": "The two actions need not agree."
+          }
+        ],
+        "takeaway": "Reading the path at date two gives the same point mass as the two-step recursion.",
+        "boundary": "The kernels can also depend on time in the theorem."
+      },
+      "proof_bridge": {
+        "title": "Use the last coordinate of the prefix",
+        "summary": "Start with the singleton prefix and project the joint prefix and successor identity onto its second coordinate at each induction step.",
+        "steps": [
+          {
+            "title": "Identify the first coordinate",
+            "detail": "The initial prefix contains just the starting state.",
+            "math": "\\mathcal L(S_0)=\\mu",
+            "fallback": "The path construction preserves its law."
+          },
+          {
+            "title": "Use the induction hypothesis",
+            "detail": "Map the state marginal through the policy.",
+            "math": "\\mathcal L(S_h,A_h)=(\\mathrm{id},\\pi_h)_\\#d_h",
+            "fallback": "Only the last state enters the decision."
+          },
+          {
+            "title": "Take the successor marginal",
+            "detail": "The next distribution is the corresponding kernel mixture.",
+            "math": "\\mathcal L(S_{h+1})=d_{h+1}",
+            "fallback": "This is precisely the recursive definition."
+          }
+        ],
+        "boundary": "This concerns a supplied policy. The infinite path is an auxiliary way to define observations of finite duration."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The roll-in distribution",
+          "pages": "printed p. 95 / PDF p. 107",
+          "pdf_page": 107,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=107"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Sampling a batch",
+          "pages": "printed p. 99 / PDF p. 111",
+          "pdf_page": 111,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111"
+        }
+      ]
+    },
+    {
+      "slug": "rl-episode-projection",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "After Corollary 8.8, The law of a recorded triple",
+        "pages": "printed p. 101 / PDF p. 113",
+        "pdf_page": 113,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=113"
+      },
+      "notation": [
+        {
+          "term": "Zₕ",
+          "meaning": "The state, action and successor at date h."
+        },
+        {
+          "term": "dₕ",
+          "meaning": "Roll-in distribution of the state at date h."
+        },
+        {
+          "term": "H",
+          "meaning": "Number of active reward and transition dates."
+        }
+      ],
+      "algorithm": {
+        "title": "Record consecutive triples",
+        "kind": "The law of a recorded triple",
+        "steps": [
+          {
+            "title": "Follow one path",
+            "detail": "Start with the state sequence.",
+            "math": "S_0,S_1,\\ldots,S_H",
+            "fallback": "The final successor is included."
+          },
+          {
+            "title": "Pair each state with its action",
+            "detail": "Use the same policy as in the roll-in.",
+            "math": "A_h=\\pi_h(S_h)",
+            "fallback": "Only dates strictly before H use an action."
+          },
+          {
+            "title": "Read one coordinate",
+            "detail": "Keep the two successive states and the selected action.",
+            "math": "Z_h=((S_h,A_h),S_{h+1})",
+            "fallback": "The record has H entries."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.episode_projection"
+      ],
+      "source_theorems": [
+        {
+          "label": "The law of a recorded triple",
+          "pages": "printed 101 / PDF 113",
+          "pdf_page": 113,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=113",
+          "math": "\\begin{gathered}Z_h=((S_h,\\pi_h(S_h)),S_{h+1})\\\\ \\mathcal L(Z_h)=\\nu_h^{\\pi,\\pi},\\quad h<H\\end{gathered}",
+          "fallback": "The episode has a probability law. For every active date its triple follows the Q observation law with the same policy for roll-in and action selection.",
+          "plain": "The episode has a probability law. For every active date its triple follows the Q observation law with the same policy for roll-in and action selection.",
+          "relationship": "Map the last prefix state to its state and action pair, keep the successor, and substitute the chronological state marginal.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Choose any initial probability law, a dated transition model, a deterministic measurable policy and a finite horizon.",
+            "assumptions": "A probability starting law, a deterministic policy measurable at every date and the given Markov model.",
+            "parameters": "Any natural horizon, including zero. The coordinate quantifier runs over Fin H.",
+            "guarantee": "The episode has a probability law. For every active date its triple follows the Q observation law with the same policy for roll-in and action selection.",
+            "evaluation": "Identify each coordinate of the finite record of consecutive triples."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Distinct coordinates of an episode can be dependent. Equality here concerns the distribution of each coordinate."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "The shared middle state",
+        "intro": "Take two transitions from s to u to v with actions a and b.",
+        "steps": [
+          {
+            "title": "Read date zero",
+            "detail": "Store the starting state and its successor.",
+            "math": "Z_0=((s,a),u)",
+            "fallback": "The first successor is u."
+          },
+          {
+            "title": "Read date one",
+            "detail": "The next transition starts at that same state.",
+            "math": "Z_1=((u,b),v)",
+            "fallback": "The second successor is v."
+          },
+          {
+            "title": "Check the terminal state",
+            "detail": "The record ends with the state after the final action.",
+            "math": "S_2=v",
+            "fallback": "There is no third action."
+          }
+        ],
+        "takeaway": "The state u appears in both records.",
+        "boundary": "A horizon of zero gives an empty record and a vacuous coordinate claim."
+      },
+      "proof_bridge": {
+        "title": "Project a joint prefix law",
+        "summary": "Map the last prefix state to its state and action pair, keep the successor, and substitute the chronological state marginal.",
+        "steps": [
+          {
+            "title": "Project the path",
+            "detail": "Taking a coordinate of the finite record is measurable.",
+            "math": "z\\mapsto z_h",
+            "fallback": "The image law is a probability."
+          },
+          {
+            "title": "Use the joint transition",
+            "detail": "The prefix enters the kernel through the selected input.",
+            "math": "f(w)=(w_h,\\pi_h(w_h))",
+            "fallback": "Keep the successor in the same pair."
+          },
+          {
+            "title": "Identify the law",
+            "detail": "The input distribution is induced by the roll-in.",
+            "math": "\\mathcal L(Z_h)=\\mathcal L(S_h,A_h)\\otimes P_h",
+            "fallback": "The formula agrees with the Q observation law."
+          }
+        ],
+        "boundary": "Distinct coordinates of an episode can be dependent. Equality here concerns the distribution of each coordinate."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The observed triple",
+          "pages": "printed p. 99 / PDF p. 111",
+          "pdf_page": 111,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111"
+        }
+      ]
+    },
+    {
+      "slug": "rl-fresh-projection",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "After Corollary 8.8, Projecting a conditional product",
+        "pages": "printed p. 101 / PDF p. 113",
+        "pdf_page": 113,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=113"
+      },
+      "notation": [
+        {
+          "term": "Y",
+          "meaning": "Recorded history."
+        },
+        {
+          "term": "νᵧ",
+          "meaning": "One-sample law associated with history y."
+        },
+        {
+          "term": "r",
+          "meaning": "Fixed measurable reading."
+        },
+        {
+          "term": "R",
+          "meaning": "Apply r to each of the m coordinates."
+        }
+      ],
+      "algorithm": {
+        "title": "Keep the history coordinate",
+        "kind": "Projecting a conditional product",
+        "steps": [
+          {
+            "title": "Read the batch",
+            "detail": "Use the same map for every coordinate.",
+            "math": "R(z)_i=r(z_i)",
+            "fallback": "There are m coordinates."
+          },
+          {
+            "title": "Map the kernel",
+            "detail": "Transform the batch component of the joint law.",
+            "math": "K'_y=R_\\#K_y",
+            "fallback": "The history coordinate is unchanged."
+          },
+          {
+            "title": "Substitute the product",
+            "detail": "At histories where the product identity holds, map it coordinatewise.",
+            "math": "K'_y=(r_\\#\\nu_y)^{\\otimes m}",
+            "fallback": "The identity holds almost everywhere in the recorded history."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.fresh_projection"
+      ],
+      "source_theorems": [
+        {
+          "label": "Projecting a conditional product",
+          "pages": "printed 101 / PDF 113",
+          "pdf_page": 113,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=113",
+          "math": "\\begin{gathered}\\mathcal L(D\\mid Y=y)=\\nu_y^{\\otimes m}\\\\ \\mathcal L(R(D)\\mid Y=y)\\\\ {}=(r_\\#\\nu_y)^{\\otimes m}\\end{gathered}",
+          "fallback": "The mapped samples form a fresh batch at the same history with each single-sample law pushed forward by the reading map.",
+          "plain": "The mapped samples form a fresh batch at the same history with each single-sample law pushed forward by the reading map.",
+          "relationship": "Use the measurable pushforward of a kernel for the joint law, then use the product-measure mapping identity at almost every recorded history.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Given a recorded history and a batch, their joint law is described by a Markov kernel. For almost every history the kernel is a product of m copies of the prescribed probability.",
+            "assumptions": "A probability experiment with a fresh batch, probability laws for all histories and a measurable reading map.",
+            "parameters": "Any natural sample size, including zero. The conditional equality is almost sure in the history.",
+            "guarantee": "The mapped samples form a fresh batch at the same history with each single-sample law pushed forward by the reading map.",
+            "evaluation": "Identify the kernel and the product law for the mapped batch."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The reading is fixed and measurable. The result does not assert independence between two readings of one sample."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Copy one bit twice",
+        "intro": "Let each sample be a bit. Map it to a pair containing the same bit in both positions.",
+        "steps": [
+          {
+            "title": "Map a bit",
+            "detail": "The reading repeats the bit.",
+            "math": "r(b)=(b,b)",
+            "fallback": "The two entries cannot disagree."
+          },
+          {
+            "title": "Apply it twice",
+            "detail": "Take two separate sample indices.",
+            "math": "R(b_1,b_2)=((b_1,b_1),(b_2,b_2))",
+            "fallback": "Each pair uses only its own sample."
+          },
+          {
+            "title": "Locate independence",
+            "detail": "The two pairs are conditionally independent when the bits are.",
+            "math": "r(B_1)\\perp r(B_2)\\mid Y",
+            "fallback": "The coordinates inside each pair can be identical."
+          }
+        ],
+        "takeaway": "The product is over sample indices.",
+        "boundary": "Combining information from different samples within each output can destroy the product structure."
+      },
+      "proof_bridge": {
+        "title": "Map the joint law and the product separately",
+        "summary": "Use the measurable pushforward of a kernel for the joint law, then use the product-measure mapping identity at almost every recorded history.",
+        "steps": [
+          {
+            "title": "Check measurability",
+            "detail": "A finite tuple of measurable coordinate maps is measurable.",
+            "math": "R:Z^m\\to X^m",
+            "fallback": "The case of an empty tuple is allowed."
+          },
+          {
+            "title": "Keep the history",
+            "detail": "Map only the second component of the joint law.",
+            "math": "(y,z)\\mapsto(y,R(z))",
+            "fallback": "The resulting kernel is still Markov."
+          },
+          {
+            "title": "Use the conditional product",
+            "detail": "Push the m-fold product through R.",
+            "math": "R_\\#(\\nu_y^{\\otimes m})=(r_\\#\\nu_y)^{\\otimes m}",
+            "fallback": "Every factor is a probability."
+          }
+        ],
+        "boundary": "The reading is fixed and measurable. The result does not assert independence between two readings of one sample."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Within-batch sampling",
+          "pages": "printed p. 99 / PDF p. 111",
+          "pdf_page": 111,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111"
+        }
+      ]
+    },
+    {
+      "slug": "rl-shared-observations",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "After Corollary 8.8, One batch for all active dates",
+        "pages": "printed p. 101 / PDF p. 113",
+        "pdf_page": 113,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=113"
+      },
+      "notation": [
+        {
+          "term": "H",
+          "meaning": "Positive horizon."
+        },
+        {
+          "term": "Dᵢ",
+          "meaning": "Episode i, a vector of H triples."
+        },
+        {
+          "term": "πᵧ",
+          "meaning": "Dated policy used at recorded history y."
+        },
+        {
+          "term": "Dᵢₕ",
+          "meaning": "The triple from episode i at date h."
+        }
+      ],
+      "algorithm": {
+        "title": "Read a column",
+        "kind": "One batch for all active dates",
+        "steps": [
+          {
+            "title": "Hold the policy fixed within a history",
+            "detail": "Use the selected policy for all episodes in the round.",
+            "math": "\\pi=\\pi_y",
+            "fallback": "Each episode starts from the same initial distribution."
+          },
+          {
+            "title": "Fix the date",
+            "detail": "Choose an active coordinate.",
+            "math": "0\\le h<H",
+            "fallback": "The choice of h is fixed for the test."
+          },
+          {
+            "title": "Extract every row",
+            "detail": "Read the same coordinate from every episode.",
+            "math": "D_h=(D_{1h},\\ldots,D_{mh})",
+            "fallback": "The batch has m observations."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.shared_observations"
+      ],
+      "source_theorems": [
+        {
+          "label": "One batch for all active dates",
+          "pages": "printed 101 / PDF 113",
+          "pdf_page": 113,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=113",
+          "math": "\\begin{gathered}\\forall h<H,\\qquad D_h=(D_{ih})_{i<m}\\\\ \\mathcal L(D_h\\mid Y=y)\\\\ {}=(\\nu_h^{\\pi_y,\\pi_y})^{\\otimes m}\\end{gathered}",
+          "fallback": "At every active date the corresponding column is a fresh batch of on-policy triples, even though all columns use the same episodes.",
+          "plain": "At every active date the corresponding column is a fresh batch of on-policy triples, even though all columns use the same episodes.",
+          "relationship": "Project each conditional product onto a fixed date and substitute the single-episode coordinate law for the same policy.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Given a recorded history, each of m episodes follows the selected policy from the initial distribution. Their conditional joint law is the specified product.",
+            "assumptions": "An initial probability, a positive horizon, policies measurable in the state at every history and date, and a supplied fresh batch of complete episodes.",
+            "parameters": "Any natural batch size. The reader defaults to date zero outside the active range, where no sampling guarantee is required.",
+            "guarantee": "At every active date the corresponding column is a fresh batch of on-policy triples, even though all columns use the same episodes.",
+            "evaluation": "Recover each stage-specific batch law with the same recorded history."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The statement gives a distributional identity. It assumes the recorded histories and the joint law on complete episodes. It does not give independence between columns."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Four episodes of length three",
+        "intro": "Line up four recorded episodes with three active dates.",
+        "steps": [
+          {
+            "title": "Read date zero",
+            "detail": "Collect the first triple in every row.",
+            "math": "|D_0|=4",
+            "fallback": "All four episodes contribute."
+          },
+          {
+            "title": "Read the other dates",
+            "detail": "Repeat with the same rows.",
+            "math": "|D_1|=|D_2|=4",
+            "fallback": "There are three columns."
+          },
+          {
+            "title": "Count the episodes",
+            "detail": "Count rows once.",
+            "math": "m=4,\\qquad mH=12",
+            "fallback": "Four episodes produce twelve transitions."
+          }
+        ],
+        "takeaway": "Each column has the required conditional distribution.",
+        "boundary": "For the V mode the algorithm can demand a different action distribution at a tested date."
+      },
+      "proof_bridge": {
+        "title": "Combine two projection results",
+        "summary": "Project each conditional product onto a fixed date and substitute the single-episode coordinate law for the same policy.",
+        "steps": [
+          {
+            "title": "Use a measurable projection",
+            "detail": "Read one coordinate of the finite record.",
+            "math": "r_h(z)=z_h",
+            "fallback": "This map is fixed across histories."
+          },
+          {
+            "title": "Identify the factor",
+            "detail": "For a given history use the policy selected there.",
+            "math": "(r_h)_\\#\\nu_y=\\nu_h^{\\pi_y,\\pi_y}",
+            "fallback": "Both policy arguments agree."
+          },
+          {
+            "title": "Form the product",
+            "detail": "Apply the projection to all episodes in the batch.",
+            "math": "\\mathcal L(D_h\\mid Y=y)=(\\nu_h^{\\pi_y,\\pi_y})^{\\otimes m}",
+            "fallback": "This holds almost surely in the recorded history."
+          }
+        ],
+        "boundary": "The statement gives a distributional identity. It assumes the recorded histories and the joint law on complete episodes. It does not give independence between columns."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "On-policy triples",
+          "pages": "printed p. 99 / PDF p. 111",
+          "pdf_page": 111,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111"
+        }
+      ]
+    },
+    {
+      "slug": "rl-episode-cost",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "After Corollary 8.8, Counting complete episodes",
+        "pages": "printed p. 101 / PDF p. 113",
+        "pdf_page": 113,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=113"
+      },
+      "notation": [
+        {
+          "term": "T, m",
+          "meaning": "Scheduled round count and chosen integer batch threshold."
+        },
+        {
+          "term": "L",
+          "meaning": "Rank logarithm at x = α² divided by 81dH³, with budgets one and max(1, 2W)."
+        },
+        {
+          "term": "N",
+          "meaning": "Round bound 27HdL."
+        },
+        {
+          "term": "u",
+          "meaning": "Batch scale 78732d²H⁵L divided by α²."
+        }
+      ],
+      "algorithm": {
+        "title": "Count episode indices",
+        "kind": "Counting complete episodes",
+        "steps": [
+          {
+            "title": "Identify one draw",
+            "detail": "An episode has a round and an index inside that round.",
+            "math": "0\\le t<T,\\quad 0\\le i<m",
+            "fallback": "A stage is a reading of the same draw."
+          },
+          {
+            "title": "Count the product",
+            "detail": "Each of T rounds contains m indices.",
+            "math": "|\\mathcal I|=Tm",
+            "fallback": "This uses the exact integer parameters."
+          },
+          {
+            "title": "Account for length",
+            "detail": "Each episode supplies H transitions.",
+            "math": "\\text{transitions}=HTm",
+            "fallback": "The transition count is a separate quantity."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.episode_cost"
+      ],
+      "source_theorems": [
+        {
+          "label": "Counting complete episodes",
+          "pages": "printed 101 / PDF 113",
+          "pdf_page": 113,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=113",
+          "math": "\\begin{gathered}|\\mathcal I|=Tm\\\\ Tm\\le Nu\\bigl(2+\\log((1+4W)u)\\\\ {}+\\log(2NH/\\delta)\\bigr)\\end{gathered}",
+          "fallback": "There are Tm episode slots. Their count is at most N times u times the sum of two, log of (1 + 4W)u and log of 2NH divided by δ.",
+          "plain": "There are Tm episode slots. Their count is at most N times u times the sum of two, log of (1 + 4W)u and log of 2NH divided by δ.",
+          "relationship": "Use the upper bound N for T twice, once in the failure logarithm and once as the number of rounds.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the explicit sufficient schedule for the full linear product at a target accuracy at most one.",
+            "assumptions": "H and d are positive integers, the weight radius is nonnegative and δ lies strictly between zero and one.",
+            "parameters": "Use the stated integer threshold at 0 < α ≤ 1. The coefficient and logarithms come from the corrected sufficient schedule.",
+            "guarantee": "There are Tm episode slots. Their count is at most N times u times the sum of two, log of (1 + 4W)u and log of 2NH divided by δ.",
+            "evaluation": "Count the episode slots and substitute explicit upper bounds for the two factors."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The bound is for the specified sufficient batch size. Each full episode still contains H transitions."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Twelve full episodes",
+        "intro": "Use three rounds with four complete episodes per round and five dates.",
+        "steps": [
+          {
+            "title": "Count round and episode pairs",
+            "detail": "Each round contributes four rows.",
+            "math": "3\\cdot4=12",
+            "fallback": "There are twelve trajectories."
+          },
+          {
+            "title": "Read five stages",
+            "detail": "Every episode contains five transitions.",
+            "math": "12\\cdot5=60",
+            "fallback": "Each observation is a triple."
+          },
+          {
+            "title": "Read another column",
+            "detail": "No new episode is drawn.",
+            "math": "|\\mathcal I|=12",
+            "fallback": "The information was already recorded."
+          }
+        ],
+        "takeaway": "Counting all stage observations as separate trajectories would count each row five times.",
+        "boundary": "These numbers illustrate the indexing. They do not certify the statistical threshold for a specific problem."
+      },
+      "proof_bridge": {
+        "title": "Eliminate T inside the logarithm",
+        "summary": "Use the upper bound N for T twice, once in the failure logarithm and once as the number of rounds.",
+        "steps": [
+          {
+            "title": "Bound the round count",
+            "detail": "Use the scheduled tolerance.",
+            "math": "T\\le N=27HdL",
+            "fallback": "Both sides are positive."
+          },
+          {
+            "title": "Compare confidence terms",
+            "detail": "The stage budget is δ divided by TH.",
+            "math": "2/p=2TH/\\delta\\le 2NH/\\delta",
+            "fallback": "The natural logarithm preserves this order."
+          },
+          {
+            "title": "Apply the batch bound",
+            "detail": "Multiply the bound on the selected m by N.",
+            "math": "Tm\\le N m",
+            "fallback": "Substitute the larger logarithm after multiplying."
+          }
+        ],
+        "boundary": "The bound is for the specified sufficient batch size. Each full episode still contains H transitions."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Allocating confidence",
+          "pages": "printed p. 100 / PDF p. 112",
+          "pdf_page": 112,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112"
+        }
+      ]
+    },
+    {
+      "slug": "rl-episode-guarantee",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "After Corollary 8.8, The Q guarantee from shared episodes",
+        "pages": "printed p. 101 / PDF p. 113",
+        "pdf_page": 113,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=113"
+      },
+      "notation": [
+        {
+          "term": "Dₜ",
+          "meaning": "One batch of m full episodes in round t."
+        },
+        {
+          "term": "Dₜₕ",
+          "meaning": "The column of triples at active date h."
+        },
+        {
+          "term": "I",
+          "meaning": "Indices minimizing the sum of absolute empirical self-errors."
+        },
+        {
+          "term": "α",
+          "meaning": "Desired upper bound on the policy gap."
+        }
+      ],
+      "algorithm": {
+        "title": "Use each trajectory once",
+        "kind": "The Q guarantee from shared episodes",
+        "steps": [
+          {
+            "title": "Condition on the recorded history",
+            "detail": "In each round use m independent episodes of the chosen policy given this history.",
+            "math": "\\mathcal L(D_t\\mid Y_t)=\\nu_{f_t}^{\\otimes m}",
+            "fallback": "The policy can change across rounds."
+          },
+          {
+            "title": "Read all stage batches",
+            "detail": "Use the same episodes at every active date.",
+            "math": "D_{th}=(Z_{tih})_{i<m}",
+            "fallback": "Each column has the required conditional law."
+          },
+          {
+            "title": "Compare the empirical sums",
+            "detail": "Keep every minimum over the scheduled rounds.",
+            "math": "J_t=\\sum_{h<H}|\\widehat{\\mathcal E}_{th}(f_t)|",
+            "fallback": "This statistic uses the recorded triples and rewards."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.episode_guarantee"
+      ],
+      "source_theorems": [
+        {
+          "label": "The Q guarantee from shared episodes",
+          "pages": "printed 101 / PDF 113",
+          "pdf_page": 113,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=113",
+          "math": "\\begin{gathered}\\Pr(V)\\ge 1-\\delta\\\\ \\omega\\in V\\ \\Longrightarrow I\\ne\\varnothing\\\\ \\forall t\\in I,\\quad V^*(x)-V^{\\pi_{f_t}}(x)\\le\\alpha\\end{gathered}",
+          "fallback": "With the sufficient linear schedule, conditional episode laws, measurable joint tests and almost sure optimistic optimization when feasible, an event of mass at least one minus δ covers the existence and accuracy of every minimizing recommendation.",
+          "plain": "With the sufficient linear schedule, conditional episode laws, measurable joint tests and almost sure optimistic optimization when feasible, an event of mass at least one minus δ covers the existence and accuracy of every minimizing recommendation.",
+          "relationship": "The episode projection supplies the conditional law of each required stage batch. All remaining inputs match the linear policy guarantee.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Consider the full product of legal weights at a fixed start. Use bounded linear backups, measurable unit-bounded features and supplied consistent measurable greedy policies.",
+            "assumptions": "Conditional product law of full episodes given the recorded history, measurable joint deviation tests and almost sure optimistic choices whenever feasible.",
+            "parameters": "Positive dimension, horizon and target, nonnegative weight bound, δ strictly between zero and one and batch size at least the explicit sufficient threshold.",
+            "guarantee": "With the sufficient linear schedule, conditional episode laws, measurable joint tests and almost sure optimistic optimization when feasible, an event of mass at least one minus δ covers the existence and accuracy of every minimizing recommendation.",
+            "evaluation": "Compare actual policy values of all empirically minimizing rounds to the optimal value at the initial state."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The theorem assumes a compliant run. It does not construct an adaptive learner or prove the smaller printed estimation radius."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two dates from one batch",
+        "intro": "Suppose two episodes go through the intermediate states u and v.",
+        "steps": [
+          {
+            "title": "Read the first successors",
+            "detail": "The first column ends at the two intermediate states.",
+            "math": "(S_{1,1},S_{2,1})=(u,v)",
+            "fallback": "The first index identifies the episode."
+          },
+          {
+            "title": "Read the second inputs",
+            "detail": "The next column begins at the same pair.",
+            "math": "(S_{1,1},S_{2,1})=(u,v)",
+            "fallback": "No new roll-in is needed."
+          },
+          {
+            "title": "Allocate confidence",
+            "detail": "Charge the two tests separately.",
+            "math": "\\Pr(E_0^c\\cup E_1^c)\\le2p",
+            "fallback": "This bound holds even if the tests are dependent."
+          }
+        ],
+        "takeaway": "Sharing states across dates leaves the per-date confidence argument intact.",
+        "boundary": "Both tests concern the same round. The schedule also allocates probability across rounds."
+      },
+      "proof_bridge": {
+        "title": "Replace the stage sampling premise",
+        "summary": "The episode projection supplies the conditional law of each required stage batch. All remaining inputs match the linear policy guarantee.",
+        "steps": [
+          {
+            "title": "Fix an active date",
+            "detail": "Use the conditional product projection for that column.",
+            "math": "\\mathcal L(D_{th}\\mid Y_t)=(\\nu_h^{f_t,f_t})^{\\otimes m}",
+            "fallback": "The identity holds almost surely in the history."
+          },
+          {
+            "title": "Check the error budget",
+            "detail": "Use the sufficient schedule and the corrected radius.",
+            "math": "p=\\delta/(TH),\\qquad \\rho\\le\\varepsilon",
+            "fallback": "The data for the empirical choices are precisely these columns."
+          },
+          {
+            "title": "Use the common event",
+            "detail": "Apply the guarantee for the full linear class.",
+            "math": "\\forall t\\in I,\\quad V^*-V^{\\pi_{f_t}}\\le\\alpha",
+            "fallback": "No tie-breaker enters the probability calculation."
+          }
+        ],
+        "boundary": "The theorem assumes a compliant run. It does not construct an adaptive learner or prove the smaller printed estimation radius."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The Q version of Algorithm 8",
+          "pages": "printed p. 99 / PDF p. 111",
+          "pdf_page": 111,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The policy guarantee",
+          "pages": "printed p. 100 / PDF p. 112",
+          "pdf_page": 112,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The uniform estimate",
+          "pages": "printed p. 197 / PDF p. 209",
+          "pdf_page": 209,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=209"
+        }
+      ]
     }
   ]
 }

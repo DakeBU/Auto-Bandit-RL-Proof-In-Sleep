@@ -592,3 +592,10 @@ import Tests.LinearSchedule
 import Tests.LinearBatchCost
 import Tests.ProductInputs
 import Tests.ProductGuarantee
+import Tests.PrefixTransition
+import Tests.DatedStateLaw
+import Tests.EpisodeProjection
+import Tests.FreshProjection
+import Tests.SharedObservations
+import Tests.EpisodeCost
+import Tests.EpisodeGuarantee

@@ -1205,3 +1205,10 @@ import BanditRLProof.RL.LinearSchedule
 import BanditRLProof.RL.LinearBatchCost
 import BanditRLProof.RL.ProductInputs
 import BanditRLProof.RL.ProductGuarantee
+import BanditRLProof.RL.PrefixTransition
+import BanditRLProof.RL.DatedStateLaw
+import BanditRLProof.RL.EpisodeProjection
+import BanditRLProof.RL.FreshProjection
+import BanditRLProof.RL.SharedObservations
+import BanditRLProof.RL.EpisodeCost
+import BanditRLProof.RL.EpisodeGuarantee
