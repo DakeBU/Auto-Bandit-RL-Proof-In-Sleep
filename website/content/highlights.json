@@ -36473,6 +36473,160 @@
         "BanditRLProof.RL.BellmanRank.qRank",
         "BanditRLProof.RL.BellmanRank.uniformRate"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.bounded_optimum",
+      "title": "Bounded optimal stage values",
+      "chapter": "rl-bounded-optimum",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "At every date h through H, a weight of norm at most W represents the optimal table and all its entries lie between zero and H minus h.",
+      "math": "\\begin{gathered}\\exists\\,w_h,\\quad \\|w_h\\|\\le W\\\\ Q_h^*=\\langle w_h,\\phi\\rangle\\\\ 0\\le Q_h^*\\le H-h\\end{gathered}",
+      "intuition": "Combine the all-weight backup identity with the stage recursion and a bound on the expectation of the next envelope.",
+      "why": "A Bellman backup moves one date earlier without leaving the weight ball. Each move increases the largest possible reward still to come by at most one.",
+      "position": "Bounded optimal stage values",
+      "proof_idea": "Combine the all-weight backup identity with the stage recursion and a bound on the expectation of the next envelope.",
+      "lean_notes": "The representation concerns optimal tables. It does not construct a measurable greedy selector.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.boundedBackups",
+        "BanditRLProof.RL.BellmanRank.table_inner",
+        "BanditRLProof.StageControl.switch_seed",
+        "BanditRLProof.StageControl.finite_mean",
+        "BanditRLProof.StageControl.envelope_bounds"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.product_realization",
+      "title": "Joint realization in the product",
+      "chapter": "rl-product-realization",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A single candidate realizes all active optimal tables. Every candidate has legal active weights and scores, and its terminal weight is zero.",
+      "math": "\\begin{gathered}\\exists z\\in K^H,\\quad \\forall h<H\\\\ Q_h^z=Q_h^*\\\\ \\forall g\\in K^H,\\quad w_H(g)=0\\end{gathered}",
+      "intuition": "Choose the realizing sequence from the stage witnesses, then use membership in the product to bound every other candidate.",
+      "why": "A separate witness for each date becomes a single candidate when the class contains every legal sequence of weights.",
+      "position": "Joint realization in the product",
+      "proof_idea": "Choose the realizing sequence from the stage witnesses, then use membership in the product to bound every other candidate.",
+      "lean_notes": "An arbitrary subclass could omit this witness. The conclusion uses the entire product.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.bounded_optimum",
+        "BanditRLProof.RL.BellmanRank.productWeight",
+        "BanditRLProof.RL.BellmanRank.productScore",
+        "BanditRLProof.RL.BellmanRank.realizes",
+        "BanditRLProof.RL.UniformLoss.weights"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.linear_radius",
+      "title": "A sufficient linear batch size",
+      "chapter": "rl-linear-radius",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Every integer batch size at least the maximum of the two displayed ceilings is positive and makes the corrected radius at most ε.",
+      "math": "\\begin{gathered}m\\ge \\max(m_1,\\lceil4/\\varepsilon\\rceil)\\\\ \\Longrightarrow\\quad m>0,\\quad \\rho\\le\\varepsilon\\end{gathered}",
+      "intuition": "Use logarithmic inversion for the sampling term and a direct inequality for the two approximation terms.",
+      "why": "The corrected radius has two parts. A logarithmic threshold controls the sampling term, and a second ceiling pays for approximation on the sample and under the population law.",
+      "position": "A sufficient linear batch size",
+      "proof_idea": "Use logarithmic inversion for the sampling term and a direct inequality for the two approximation terms.",
+      "lean_notes": "The threshold is sufficient. Its larger logarithm and both approximation errors are retained.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.linearBatch",
+        "BanditRLProof.RL.BellmanRank.log_batch",
+        "BanditRLProof.RL.UniformLoss.qRadius"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.linear_schedule",
+      "title": "Round and confidence allocation",
+      "chapter": "rl-linear-schedule",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The schedule gives a positive tolerance and round count, a valid per-test budget, radius at most ε and policy error expression at most α. The count is at most 27Hd times L(x).",
+      "math": "\\begin{gathered}T\\le 27HdL(x),\\quad 0<p<1\\\\ \\rho\\le\\varepsilon\\\\ 9\\varepsilon\\sqrt{dH^3L(\\varepsilon)}\\le\\alpha\\end{gathered}",
+      "intuition": "Combine the target tolerance estimate, the rounded rank count and the sufficient linear batch inequality.",
+      "why": "A target policy error determines a tolerance. Once the integer round count is fixed, the failure budget can be shared among all dates and rounds.",
+      "position": "Round and confidence allocation",
+      "proof_idea": "Combine the target tolerance estimate, the rounded rank count and the sufficient linear batch inequality.",
+      "lean_notes": "The formula bounds an error expression. A policy guarantee also requires the stated sampling and optimization conditions.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.linear_radius",
+        "BanditRLProof.RL.BellmanRank.target_tolerance",
+        "BanditRLProof.RL.BellmanRank.rank_rounds",
+        "BanditRLProof.RL.BellmanRank.allocated_radius",
+        "BanditRLProof.RL.BellmanRank.tolerance_log"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.linear_batch_cost",
+      "title": "The cost of the chosen batch",
+      "chapter": "rl-linear-batch-cost",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "For accuracy at most one, the chosen batch size is bounded by u times the sum of two, the log of (1 + 4W)u and the log of 2 divided by p.",
+      "math": "\\begin{gathered}u=78732d^2H^5L/\\alpha^2\\\\ m_0\\le u\\bigl(2+\\log((1+4W)u)\\\\ {}+\\log(2/p)\\bigr)\\end{gathered}",
+      "intuition": "Show that u dominates one and the approximation threshold before rounding. Bound the two ceilings separately and take the maximum.",
+      "why": "Substituting the target tolerance into the batch formula exposes two factors of the dimension and five of the horizon. The logarithms and the cost of rounding are explicit.",
+      "position": "The cost of the chosen batch",
+      "proof_idea": "Show that u dominates one and the approximation threshold before rounding. Bound the two ceilings separately and take the maximum.",
+      "lean_notes": "The upper bound applies to the specified threshold. Arbitrarily larger valid batches are not bounded by this expression.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.linearBatch",
+        "BanditRLProof.RL.BellmanRank.logBatch",
+        "BanditRLProof.RL.BellmanRank.target_tolerance",
+        "BanditRLProof.RL.BellmanRank.rank_scale",
+        "BanditRLProof.RL.BellmanRank.targetScale"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.product_inputs",
+      "title": "Three properties of one class",
+      "chapter": "rl-product-inputs",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The full class realizes the optimum, its Q errors factor in dimension d with budgets one and C, and its observed score losses admit the corrected uniform radius.",
+      "math": "\\begin{gathered}\\exists z\\in G,\\quad Q^z=Q^*\\\\ B_X=1,\\quad B_Y=\\max(1,2W)\\\\ \\Pr(E_h)\\ge1-p\\end{gathered}",
+      "intuition": "Use product realization to discharge the terminal, norm and score conditions of the complete linear approximation theorem.",
+      "why": "Realization, low rank and uniform estimation have to hold for the same family of scores and policies. The full product of legal weights supplies all three.",
+      "position": "Three properties of one class",
+      "proof_idea": "Use product realization to discharge the terminal, norm and score conditions of the complete linear approximation theorem.",
+      "lean_notes": "The policy family is supplied. The estimate is uniform over tested candidates for each given date and observation law.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.product_realization",
+        "BanditRLProof.RL.BellmanRank.complete_approximation",
+        "BanditRLProof.RL.BellmanRank.budgeted",
+        "BanditRLProof.RL.BellmanRank.uniformRate",
+        "BanditRLProof.RL.BellmanRank.modeError",
+        "BanditRLProof.RL.BellmanRank.scoreFamily"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.product_guarantee",
+      "title": "A policy guarantee for the full product",
+      "chapter": "rl-product-guarantee",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "With probability at least one minus δ, a minimizing round exists and the true value gap of every such round is at most α under the stated run assumptions.",
+      "math": "\\begin{gathered}\\Pr(V)\\ge1-\\delta\\\\ \\omega\\in V\\ \\Longrightarrow\\ I\\ne\\varnothing\\\\ \\forall t\\in I,\\quad V^*-V^t\\le\\alpha\\end{gathered}",
+      "intuition": "Use the class properties and schedule with the supplied sampling process, then bound the policy gap uniformly over the minimizing rounds.",
+      "why": "One high-probability event controls every round that minimizes the empirical sum of absolute self-errors. The policy gap bound holds whatever the tie-breaking rule chooses.",
+      "position": "A policy guarantee for the full product",
+      "proof_idea": "Use the class properties and schedule with the supplied sampling process, then bound the policy gap uniformly over the minimizing rounds.",
+      "lean_notes": "The run, joint measurability and choices are assumed. Reusing a batch of whole trajectories and the smaller printed estimate require separate arguments.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.product_inputs",
+        "BanditRLProof.RL.BellmanRank.linear_schedule",
+        "BanditRLProof.RL.BellmanRank.action_guarantee",
+        "BanditRLProof.RL.BellmanRank.sampledRun",
+        "BanditRLProof.RL.BellmanRank.followsChoices",
+        "BanditRLProof.RL.BellmanRank.recommendedValue"
+      ]
     }
   ]
 }

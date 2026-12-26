@@ -585,3 +585,10 @@ import Tests.PullEvent
 import Tests.MeasurableScores
 import Tests.LinearApproximation
 import Tests.CompleteApproximation
+import Tests.BoundedOptimum
+import Tests.ProductRealization
+import Tests.LinearRadius
+import Tests.LinearSchedule
+import Tests.LinearBatchCost
+import Tests.ProductInputs
+import Tests.ProductGuarantee

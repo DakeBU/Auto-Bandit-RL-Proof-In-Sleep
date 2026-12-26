@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Corollary 8.8, Round and confidence allocation, printed p. 101 / PDF p. 113",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=113"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use the Q factor budgets one and C, where C is the maximum of one and twice the weight radius W.",
+    "Positive H, d and α, nonnegative W, total failure allowance strictly between zero and one."
+  ],
+  "representation": [
+    "The formula bounds an error expression. A policy guarantee also requires the stated sampling and optimization conditions.",
+    "Choose ε, T and p in that order and take any m at least the explicit linear batch threshold."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.linear_schedule": {
+      "header": "theorem linear_schedule :\n  ∀ (H d m : ℕ) (W δ α : ℝ),\n    0 < H → 0 < d → 0 ≤ W → 0 < δ → δ < 1 → 0 < α →\n    let C := max 1 (2*W)\n    let ε := targetTolerance H d 1 C α\n    let T := rankRounds H d 1 C ε\n    let p := δ / (T * (H:ℝ))\n    linearBatch H d W ε p ≤ m →\n    0 < ε ∧ 0 < T ∧ 0 < p ∧ p < 1 ∧ 0 < m ∧ qRadius d m W H p ≤ ε ∧\n      9 * (ε * Real.sqrt ((d:ℝ) * (H:ℝ)^3 * rankLog H d 1 C ε)) ≤ α ∧\n      (T:ℝ) ≤ 27 * H * d * rankLog H d 1 C (targetScale H d α)",
+      "sha256": "c3079f243c0792ab5f2122eadc9802cce4f250a112c43c9cfe1b914ae44c86d2"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/LinearSchedule.lean": "7755b26a11907549611e47bf101353bf8b446bcb991f8d370d46e46c28016b79"
+  },
+  "blind_packet_sha256": "3a1153a32071ca187f6ed507ab608acdfef60a3d53cdbadd0ffecde4048dcd34",
+  "packet_digests": [
+    "3a1153a32071ca187f6ed507ab608acdfef60a3d53cdbadd0ffecde4048dcd34"
+  ],
+  "reviewed_statement": "def linearScheduleTarget : Prop :=\n  ∀ (H d m : ℕ) (W δ α : ℝ),\n    0 < H → 0 < d → 0 ≤ W → 0 < δ → δ < 1 → 0 < α →\n    let C := max 1 (2*W)\n    let ε := targetTolerance H d 1 C α\n    let T := rankRounds H d 1 C ε\n    let p := δ / (T * (H:ℝ))\n    linearBatch H d W ε p ≤ m →\n    0 < ε ∧ 0 < T ∧ 0 < p ∧ p < 1 ∧ 0 < m ∧ qRadius d m W H p ≤ ε ∧\n      9 * (ε * Real.sqrt ((d:ℝ) * (H:ℝ)^3 * rankLog H d 1 C ε)) ≤ α ∧\n      (T:ℝ) ≤ 27 * H * d * rankLog H d 1 C (targetScale H d α)",
+  "correspondence": "The formula bounds an error expression. A policy guarantee also requires the stated sampling and optimization conditions."
+}

@@ -9548,6 +9548,153 @@
         "The printed statistical constant under completeness remains open."
       ],
       "status": "compiled"
+    },
+    {
+      "slug": "rl-bounded-optimum",
+      "title": "Why the optimal tables fit the weight ball",
+      "short_title": "Bounded optimal stage values",
+      "summary": "A Bellman backup moves one date earlier without leaving the weight ball. Each move increases the largest possible reward still to come by at most one.",
+      "audience": "Readers studying how linear completeness implies bounded realization.",
+      "completion_definition": "At every date h through H, a weight of norm at most W represents the optimal table and all its entries lie between zero and H minus h.",
+      "learning_goals": [
+        "Start with zero.",
+        "Apply the backup.",
+        "Count remaining rewards."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/BoundedOptimum.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The representation concerns optimal tables. It does not construct a measurable greedy selector."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-product-realization",
+      "title": "Can one candidate represent every date?",
+      "short_title": "Joint realization in the product",
+      "summary": "A separate witness for each date becomes a single candidate when the class contains every legal sequence of weights.",
+      "audience": "Readers studying the role of the full product in Corollary 8.8.",
+      "completion_definition": "A single candidate realizes all active optimal tables. Every candidate has legal active weights and scores, and its terminal weight is zero.",
+      "learning_goals": [
+        "Find each vector.",
+        "Check the score cap.",
+        "Choose one sequence."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/ProductRealization.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "An arbitrary subclass could omit this witness. The conclusion uses the entire product."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-linear-radius",
+      "title": "How large must the batch be?",
+      "short_title": "A sufficient linear batch size",
+      "summary": "The corrected radius has two parts. A logarithmic threshold controls the sampling term, and a second ceiling pays for approximation on the sample and under the population law.",
+      "audience": "Readers studying how to choose a batch without leaving its size inside a logarithm.",
+      "completion_definition": "Every integer batch size at least the maximum of the two displayed ceilings is positive and makes the corrected radius at most ε.",
+      "learning_goals": [
+        "Set the logarithmic threshold.",
+        "Set the approximation threshold.",
+        "Use the larger threshold."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/LinearRadius.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The threshold is sufficient. Its larger logarithm and both approximation errors are retained."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-linear-schedule",
+      "title": "Choose the tolerance before counting rounds",
+      "short_title": "Round and confidence allocation",
+      "summary": "A target policy error determines a tolerance. Once the integer round count is fixed, the failure budget can be shared among all dates and rounds.",
+      "audience": "Readers studying how the order of parameter choices removes the implicit equation.",
+      "completion_definition": "The schedule gives a positive tolerance and round count, a valid per-test budget, radius at most ε and policy error expression at most α. The count is at most 27Hd times L(x).",
+      "learning_goals": [
+        "Fix the tolerance.",
+        "Round up.",
+        "Allocate confidence."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/LinearSchedule.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The formula bounds an error expression. A policy guarantee also requires the stated sampling and optimization conditions."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-linear-batch-cost",
+      "title": "Where do the powers of d and H come from?",
+      "short_title": "The cost of the chosen batch",
+      "summary": "Substituting the target tolerance into the batch formula exposes two factors of the dimension and five of the horizon. The logarithms and the cost of rounding are explicit.",
+      "audience": "Readers studying how the linear Q batch cost depends on the target accuracy.",
+      "completion_definition": "For accuracy at most one, the chosen batch size is bounded by u times the sum of two, the log of (1 + 4W)u and the log of 2 divided by p.",
+      "learning_goals": [
+        "Remove the minimum.",
+        "Substitute ε.",
+        "Collect powers."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/LinearBatchCost.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The upper bound applies to the specified threshold. Arbitrarily larger valid batches are not bounded by this expression."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-product-inputs",
+      "title": "Which class satisfies all three premises?",
+      "short_title": "Three properties of one class",
+      "summary": "Realization, low rank and uniform estimation have to hold for the same family of scores and policies. The full product of legal weights supplies all three.",
+      "audience": "Readers studying how approximation and Bellman rank enter the Q algorithm together.",
+      "completion_definition": "The full class realizes the optimum, its Q errors factor in dimension d with budgets one and C, and its observed score losses admit the corrected uniform radius.",
+      "learning_goals": [
+        "Choose the witness.",
+        "Bound every factor.",
+        "Estimate all columns."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/ProductInputs.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The policy family is supplied. The estimate is uniform over tested candidates for each given date and observation law."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-product-guarantee",
+      "title": "What if several rounds tie for the minimum?",
+      "short_title": "A policy guarantee for the full product",
+      "summary": "One high-probability event controls every round that minimizes the empirical sum of absolute self-errors. The policy gap bound holds whatever the tie-breaking rule chooses.",
+      "audience": "Readers studying what the sufficient linear schedule implies for a returned policy.",
+      "completion_definition": "With probability at least one minus δ, a minimizing round exists and the true value gap of every such round is at most α under the stated run assumptions.",
+      "learning_goals": [
+        "Allocate the budget.",
+        "Score the current candidate.",
+        "Keep all minimizers."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/ProductGuarantee.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The run, joint measurability and choices are assumed. Reusing a batch of whole trajectories and the smaller printed estimate require separate arguments."
+      ],
+      "status": "compiled"
     }
   ]
 }

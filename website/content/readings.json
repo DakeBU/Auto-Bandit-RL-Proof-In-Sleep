@@ -86577,6 +86577,1083 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=209"
         }
       ]
+    },
+    {
+      "slug": "rl-bounded-optimum",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Corollary 8.8, Bounded optimal stage values",
+        "pages": "printed p. 101 / PDF p. 113",
+        "pdf_page": 113,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=113"
+      },
+      "notation": [
+        {
+          "term": "H",
+          "meaning": "Number of reward dates."
+        },
+        {
+          "term": "W",
+          "meaning": "Nonnegative radius of the weight ball."
+        },
+        {
+          "term": "Tₕ",
+          "meaning": "Weight update that implements the Bellman backup."
+        },
+        {
+          "term": "Q*",
+          "meaning": "Recursive optimal action values."
+        }
+      ],
+      "algorithm": {
+        "title": "Work back from the terminal table",
+        "kind": "Bounded optimal stage values",
+        "steps": [
+          {
+            "title": "Start with zero",
+            "detail": "After the last reward there is nothing to collect.",
+            "math": "Q_H^*=0",
+            "fallback": "The zero vector is admissible."
+          },
+          {
+            "title": "Apply the backup",
+            "detail": "Use the representation one date later.",
+            "math": "w_h=T_h(w_{h+1})",
+            "fallback": "The radius is preserved."
+          },
+          {
+            "title": "Count remaining rewards",
+            "detail": "Each reward lies in the unit interval.",
+            "math": "0\\le Q_h^*\\le H-h",
+            "fallback": "Only active dates can contribute."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.bounded_optimum"
+      ],
+      "source_theorems": [
+        {
+          "label": "Bounded optimal stage values",
+          "pages": "printed 101 / PDF 113",
+          "pdf_page": 113,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=113",
+          "math": "\\begin{gathered}\\exists\\,w_h,\\quad \\|w_h\\|\\le W\\\\ Q_h^*=\\langle w_h,\\phi\\rangle\\\\ 0\\le Q_h^*\\le H-h\\end{gathered}",
+          "fallback": "At every date h through H, a weight of norm at most W represents the optimal table and all its entries lie between zero and H minus h.",
+          "plain": "At every date h through H, a weight of norm at most W represents the optimal table and all its entries lie between zero and H minus h.",
+          "relationship": "Combine the all-weight backup identity with the stage recursion and a bound on the expectation of the next envelope.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take a finite horizon, nonempty actions, measurable attained linear envelopes and rewards in the unit interval.",
+            "assumptions": "The all-weight operator implements each active backup, preserves the radius, and supplies measurable attained envelopes.",
+            "parameters": "Every h from zero through H, with W nonnegative. No unit feature bound is needed for this step.",
+            "guarantee": "At every date h through H, a weight of norm at most W represents the optimal table and all its entries lie between zero and H minus h.",
+            "evaluation": "Represent the optimal action table and bound its entries at every date through the terminal date."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The representation concerns optimal tables. It does not construct a measurable greedy selector."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "The score cap at three dates",
+        "intro": "For H equal to three, use just the reward bounds. The same calculation works for any number of states and actions.",
+        "steps": [
+          {
+            "title": "Terminal date",
+            "detail": "The terminal value is zero.",
+            "math": "Q_3^*=0",
+            "fallback": "No rewards remain."
+          },
+          {
+            "title": "Last date",
+            "detail": "One reward remains.",
+            "math": "0\\le Q_2^*\\le 1",
+            "fallback": "No assumption on the transition is needed beyond the model."
+          },
+          {
+            "title": "Two earlier dates",
+            "detail": "Add at most one for each new date.",
+            "math": "Q_1^*\\le 2,\\quad Q_0^*\\le 3",
+            "fallback": "The initial bound is three."
+          }
+        ],
+        "takeaway": "The remaining horizon is a tighter bound than H after the first date.",
+        "boundary": "These are upper bounds. They need not be attained by a model with a radius-preserving backup."
+      },
+      "proof_bridge": {
+        "title": "Induct on the remaining horizon",
+        "summary": "Combine the all-weight backup identity with the stage recursion and a bound on the expectation of the next envelope.",
+        "steps": [
+          {
+            "title": "Keep a witness",
+            "detail": "At the terminal date the zero weight represents every entry.",
+            "math": "\\|0\\|\\le W",
+            "fallback": "Nonnegative W suffices."
+          },
+          {
+            "title": "Bound the mean",
+            "detail": "Maximization and averaging preserve a common interval.",
+            "math": "0\\le \\mathbb E V^*_{h+1}\\le H-h-1",
+            "fallback": "The model supplies a probability kernel."
+          },
+          {
+            "title": "Add one reward",
+            "detail": "Use radius invariance for the witness and the reward bound for the table.",
+            "math": "\\|T_h(w_{h+1})\\|\\le W",
+            "fallback": "The two bounds propagate together."
+          }
+        ],
+        "boundary": "The representation concerns optimal tables. It does not construct a measurable greedy selector."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Bounded linear backups",
+          "pages": "printed p. 98 / PDF p. 110",
+          "pdf_page": 110,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=110"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Realization",
+          "pages": "printed p. 96 / PDF p. 108",
+          "pdf_page": 108,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=108"
+        }
+      ]
+    },
+    {
+      "slug": "rl-product-realization",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Corollary 8.8, Joint realization in the product",
+        "pages": "printed p. 101 / PDF p. 113",
+        "pdf_page": 113,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=113"
+      },
+      "notation": [
+        {
+          "term": "K",
+          "meaning": "Weights of norm at most W with every absolute score at most H."
+        },
+        {
+          "term": "g",
+          "meaning": "One element of the H-fold product of K."
+        },
+        {
+          "term": "wₕ",
+          "meaning": "Coordinate of g before H and zero thereafter."
+        }
+      ],
+      "algorithm": {
+        "title": "Collect the stage witnesses",
+        "kind": "Joint realization in the product",
+        "steps": [
+          {
+            "title": "Find each vector",
+            "detail": "Use the optimal table bound at an active date.",
+            "math": "0\\le Q_h^*\\le H-h",
+            "fallback": "This bound concerns the optimal table."
+          },
+          {
+            "title": "Check the score cap",
+            "detail": "The smaller interval fits the required absolute bound.",
+            "math": "|Q_h^*|\\le H",
+            "fallback": "The norm bound already holds."
+          },
+          {
+            "title": "Choose one sequence",
+            "detail": "Use one admissible vector for every coordinate.",
+            "math": "z\\in K^H",
+            "fallback": "The same z works at all dates."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.product_realization"
+      ],
+      "source_theorems": [
+        {
+          "label": "Joint realization in the product",
+          "pages": "printed 101 / PDF 113",
+          "pdf_page": 113,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=113",
+          "math": "\\begin{gathered}\\exists z\\in K^H,\\quad \\forall h<H\\\\ Q_h^z=Q_h^*\\\\ \\forall g\\in K^H,\\quad w_H(g)=0\\end{gathered}",
+          "fallback": "A single candidate realizes all active optimal tables. Every candidate has legal active weights and scores, and its terminal weight is zero.",
+          "plain": "A single candidate realizes all active optimal tables. Every candidate has legal active weights and scores, and its terminal weight is zero.",
+          "relationship": "Choose the realizing sequence from the stage witnesses, then use membership in the product to bound every other candidate.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the bounded linear backup model. Each coordinate must satisfy the weight bound and the score bound on every state and action.",
+            "assumptions": "Nonempty actions, measurable attained envelopes, all-weight backup identity and radius invariance.",
+            "parameters": "A nonnegative radius and the full H-fold product. Zero coordinates are used outside the horizon.",
+            "guarantee": "A single candidate realizes all active optimal tables. Every candidate has legal active weights and scores, and its terminal weight is zero.",
+            "evaluation": "Check membership in the full class and extend its scores beyond the last reward."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "An arbitrary subclass could omit this witness. The conclusion uses the entire product."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two coordinates and a terminal zero",
+        "intro": "Take H equal to two. Suppose the optimal tables have legal witnesses u and v.",
+        "steps": [
+          {
+            "title": "Store the first vector",
+            "detail": "Use u at date zero.",
+            "math": "z_0=u",
+            "fallback": "It represents the initial table."
+          },
+          {
+            "title": "Store the second vector",
+            "detail": "Use v at date one.",
+            "math": "z_1=v",
+            "fallback": "There is no constraint linking these two weights."
+          },
+          {
+            "title": "Extend by zero",
+            "detail": "The extension is fixed by definition.",
+            "math": "w_2(z)=w_3(z)=0",
+            "fallback": "Neither date is an extra parameter."
+          }
+        ],
+        "takeaway": "Two independent witnesses give one candidate when every legal pair is available.",
+        "boundary": "Tying the two coordinates together would require a new argument."
+      },
+      "proof_bridge": {
+        "title": "Separate existence from uniform bounds",
+        "summary": "Choose the realizing sequence from the stage witnesses, then use membership in the product to bound every other candidate.",
+        "steps": [
+          {
+            "title": "Use the score identity",
+            "detail": "The witness gives the table at each indexed date.",
+            "math": "\\langle z_h,\\phi\\rangle=Q_h^*",
+            "fallback": "The date has a proof that it is active."
+          },
+          {
+            "title": "Project a legal coordinate",
+            "detail": "Each coordinate comes with its norm certificate.",
+            "math": "\\|w_h(g)\\|\\le W",
+            "fallback": "This holds for every g at an active date."
+          },
+          {
+            "title": "Project the other bound",
+            "detail": "The same certificate bounds the absolute score.",
+            "math": "|Q_h^g|\\le H",
+            "fallback": "Negative candidate scores are permitted."
+          }
+        ],
+        "boundary": "An arbitrary subclass could omit this witness. The conclusion uses the entire product."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Realizability across stages",
+          "pages": "printed p. 96 / PDF p. 108",
+          "pdf_page": 108,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=108"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Linear completeness",
+          "pages": "printed p. 98 / PDF p. 110",
+          "pdf_page": 110,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=110"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Legal weight pairs",
+          "pages": "printed p. 197 / PDF p. 209",
+          "pdf_page": 209,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=209"
+        }
+      ]
+    },
+    {
+      "slug": "rl-linear-radius",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Corollary 8.8, A sufficient linear batch size",
+        "pages": "printed p. 101 / PDF p. 113",
+        "pdf_page": 113,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=113"
+      },
+      "notation": [
+        {
+          "term": "a, b",
+          "meaning": "Twice the dimension and one plus four times W, respectively."
+        },
+        {
+          "term": "K, R",
+          "meaning": "Nine times H and the natural logarithm of 2 divided by p."
+        },
+        {
+          "term": "v",
+          "meaning": "The maximum of one and 2K²a divided by ε²."
+        },
+        {
+          "term": "ρ",
+          "meaning": "The corrected Q radius including 2 divided by m."
+        }
+      ],
+      "algorithm": {
+        "title": "Split the error allowance",
+        "kind": "A sufficient linear batch size",
+        "steps": [
+          {
+            "title": "Set the logarithmic threshold",
+            "detail": "Use the inversion lemma with the indicated v.",
+            "math": "\\begin{gathered}A=v(1+\\log(bv))\\\\ m_1=\\lceil A+2K^2R/\\varepsilon^2\\rceil\\end{gathered}",
+            "fallback": "All quantities on the right are known before sampling."
+          },
+          {
+            "title": "Set the approximation threshold",
+            "detail": "Reserve half of the tolerance for the two approximations.",
+            "math": "m_2=\\lceil 4/\\varepsilon\\rceil",
+            "fallback": "Each approximation costs at most one divided by m."
+          },
+          {
+            "title": "Use the larger threshold",
+            "detail": "The batch may be increased further.",
+            "math": "m_0=\\max(m_1,m_2)",
+            "fallback": "Both tests now hold."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.linear_radius"
+      ],
+      "source_theorems": [
+        {
+          "label": "A sufficient linear batch size",
+          "pages": "printed 101 / PDF 113",
+          "pdf_page": 113,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=113",
+          "math": "\\begin{gathered}m\\ge \\max(m_1,\\lceil4/\\varepsilon\\rceil)\\\\ \\Longrightarrow\\quad m>0,\\quad \\rho\\le\\varepsilon\\end{gathered}",
+          "fallback": "Every integer batch size at least the maximum of the two displayed ceilings is positive and makes the corrected radius at most ε.",
+          "plain": "Every integer batch size at least the maximum of the two displayed ceilings is positive and makes the corrected radius at most ε.",
+          "relationship": "Use logarithmic inversion for the sampling term and a direct inequality for the two approximation terms.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the corrected linear Q radius for a pair of legal weights. This step is an inequality in real numbers.",
+            "assumptions": "The tolerance is positive, the radius W is nonnegative and p is strictly between zero and one.",
+            "parameters": "Nonnegative integer horizon and dimension, with m at least the explicit threshold.",
+            "guarantee": "Every integer batch size at least the maximum of the two displayed ceilings is positive and makes the corrected radius at most ε.",
+            "evaluation": "Ensure the batch is nonempty and the whole radius is at most the tolerance."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The threshold is sufficient. Its larger logarithm and both approximation errors are retained."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A tolerance of one half",
+        "intro": "Look at the approximation term on its own.",
+        "steps": [
+          {
+            "title": "Compute the second ceiling",
+            "detail": "Substitute a tolerance of one half.",
+            "math": "m_2=\\lceil 4/(1/2)\\rceil=8",
+            "fallback": "The approximation allowance is one quarter."
+          },
+          {
+            "title": "Check the threshold",
+            "detail": "Use exactly eight observations.",
+            "math": "2/8=1/4",
+            "fallback": "The term uses the entire allowance."
+          },
+          {
+            "title": "Double that size",
+            "detail": "The approximation term falls by half.",
+            "math": "2/16=1/8",
+            "fallback": "There is now slack in this part."
+          }
+        ],
+        "takeaway": "The ceiling controls the sum of two errors.",
+        "boundary": "Eight observations need not meet the logarithmic threshold."
+      },
+      "proof_bridge": {
+        "title": "Bound each term separately",
+        "summary": "Use logarithmic inversion for the sampling term and a direct inequality for the two approximation terms.",
+        "steps": [
+          {
+            "title": "Enlarge the logarithm",
+            "detail": "Positive integer m is at least one.",
+            "math": "1+4Wm\\le (1+4W)m",
+            "fallback": "The natural logarithm preserves order."
+          },
+          {
+            "title": "Apply inversion",
+            "detail": "The first threshold gives the squared estimate.",
+            "math": "K^2(a\\log(bm)+R)\\le\\varepsilon^2m",
+            "fallback": "The sampling term is at most one half of ε since 9 exceeds six times the square root of two."
+          },
+          {
+            "title": "Add the approximation term",
+            "detail": "The second threshold controls the remainder.",
+            "math": "\\rho\\le\\varepsilon/2+2/m\\le\\varepsilon",
+            "fallback": "This argument works for every larger m."
+          }
+        ],
+        "boundary": "The threshold is sufficient. Its larger logarithm and both approximation errors are retained."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The uniform pair estimate",
+          "pages": "printed p. 197 / PDF p. 209",
+          "pdf_page": 209,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=209"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The two net errors",
+          "pages": "printed p. 198 / PDF p. 210",
+          "pdf_page": 210,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=210"
+        }
+      ]
+    },
+    {
+      "slug": "rl-linear-schedule",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Corollary 8.8, Round and confidence allocation",
+        "pages": "printed p. 101 / PDF p. 113",
+        "pdf_page": 113,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=113"
+      },
+      "notation": [
+        {
+          "term": "L(y)",
+          "meaning": "Natural log of eHd times the quantity 1 + C²/y²."
+        },
+        {
+          "term": "α, δ",
+          "meaning": "Desired policy accuracy and total failure allowance."
+        },
+        {
+          "term": "x",
+          "meaning": "The minimum of one and α² divided by 81dH³."
+        },
+        {
+          "term": "p",
+          "meaning": "Failure allowance for one date in one round."
+        }
+      ],
+      "algorithm": {
+        "title": "Make the choices in order",
+        "kind": "Round and confidence allocation",
+        "steps": [
+          {
+            "title": "Fix the tolerance",
+            "detail": "Use the target scale x.",
+            "math": "\\varepsilon=\\sqrt{x/(3L(x))}",
+            "fallback": "The tolerance is positive."
+          },
+          {
+            "title": "Round up",
+            "detail": "Use the rank count for this tolerance.",
+            "math": "T=\\lceil8HdL(\\varepsilon)\\rceil",
+            "fallback": "There is at least one round."
+          },
+          {
+            "title": "Allocate confidence",
+            "detail": "Divide the available error probability evenly.",
+            "math": "p=\\delta/(TH)",
+            "fallback": "Now evaluate the sufficient batch size."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.linear_schedule"
+      ],
+      "source_theorems": [
+        {
+          "label": "Round and confidence allocation",
+          "pages": "printed 101 / PDF 113",
+          "pdf_page": 113,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=113",
+          "math": "\\begin{gathered}T\\le 27HdL(x),\\quad 0<p<1\\\\ \\rho\\le\\varepsilon\\\\ 9\\varepsilon\\sqrt{dH^3L(\\varepsilon)}\\le\\alpha\\end{gathered}",
+          "fallback": "The schedule gives a positive tolerance and round count, a valid per-test budget, radius at most ε and policy error expression at most α. The count is at most 27Hd times L(x).",
+          "plain": "The schedule gives a positive tolerance and round count, a valid per-test budget, radius at most ε and policy error expression at most α. The count is at most 27Hd times L(x).",
+          "relationship": "Combine the target tolerance estimate, the rounded rank count and the sufficient linear batch inequality.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the Q factor budgets one and C, where C is the maximum of one and twice the weight radius W.",
+            "assumptions": "Positive H, d and α, nonnegative W, total failure allowance strictly between zero and one.",
+            "parameters": "Choose ε, T and p in that order and take any m at least the explicit linear batch threshold.",
+            "guarantee": "The schedule gives a positive tolerance and round count, a valid per-test budget, radius at most ε and policy error expression at most α. The count is at most 27Hd times L(x).",
+            "evaluation": "Control the radius and the policy error expression with a single consistent schedule."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The formula bounds an error expression. A policy guarantee also requires the stated sampling and optimization conditions."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Sharing a budget over dates",
+        "intro": "To isolate the allocation step, suppose there are ten rounds, two dates and a failure allowance of one tenth.",
+        "steps": [
+          {
+            "title": "Count tests",
+            "detail": "Each round uses both dates.",
+            "math": "TH=10\\cdot 2=20",
+            "fallback": "There are twenty stage tests."
+          },
+          {
+            "title": "Divide the allowance",
+            "detail": "Give each one the same budget.",
+            "math": "p=(1/10)/20=1/200",
+            "fallback": "This lies strictly between zero and one."
+          },
+          {
+            "title": "Check the sum",
+            "detail": "A union bound charges each test once.",
+            "math": "20p=1/10",
+            "fallback": "The full allowance is used."
+          }
+        ],
+        "takeaway": "The allocation does not rely on independence between dates.",
+        "boundary": "Ten is an illustrative count for this division. The schedule itself uses the rank formula."
+      },
+      "proof_bridge": {
+        "title": "Check the schedule against both bounds",
+        "summary": "Combine the target tolerance estimate, the rounded rank count and the sufficient linear batch inequality.",
+        "steps": [
+          {
+            "title": "Bound the loss expression",
+            "detail": "The tolerance lemma accounts for its own logarithm.",
+            "math": "9\\varepsilon\\sqrt{dH^3L(\\varepsilon)}\\le\\alpha",
+            "fallback": "The logarithm uses the chosen ε."
+          },
+          {
+            "title": "Compare logarithms",
+            "detail": "The tolerance logarithm costs at most a factor of three.",
+            "math": "L(\\varepsilon)\\le 3L(x)",
+            "fallback": "The rounded count is bounded by 9Hd times the tolerance logarithm."
+          },
+          {
+            "title": "Invoke the batch bound",
+            "detail": "Use the computed p and any sufficiently large batch.",
+            "math": "\\rho(d,m,W,H,p)\\le\\varepsilon",
+            "fallback": "The threshold also ensures positive batch size."
+          }
+        ],
+        "boundary": "The formula bounds an error expression. A policy guarantee also requires the stated sampling and optimization conditions."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The policy error expression",
+          "pages": "printed p. 100 / PDF p. 112",
+          "pdf_page": 112,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Conditional tests",
+          "pages": "printed p. 99 / PDF p. 111",
+          "pdf_page": 111,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111"
+        }
+      ]
+    },
+    {
+      "slug": "rl-linear-batch-cost",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Corollary 8.8, The cost of the chosen batch",
+        "pages": "printed p. 101 / PDF p. 113",
+        "pdf_page": 113,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=113"
+      },
+      "notation": [
+        {
+          "term": "x",
+          "meaning": "For this regime, α² divided by 81dH³."
+        },
+        {
+          "term": "L",
+          "meaning": "The natural log of eHd times the quantity 1 + C²/x²."
+        },
+        {
+          "term": "ε",
+          "meaning": "Square root of x divided by 3L inside the radical."
+        },
+        {
+          "term": "u",
+          "meaning": "The explicit scale 78732d²H⁵L divided by α²."
+        }
+      ],
+      "algorithm": {
+        "title": "Expand the scale",
+        "kind": "The cost of the chosen batch",
+        "steps": [
+          {
+            "title": "Remove the minimum",
+            "detail": "The ratio defining x is at most one.",
+            "math": "x=\\alpha^2/(81dH^3)",
+            "fallback": "Use α at most one and positive integer d and H."
+          },
+          {
+            "title": "Substitute ε",
+            "detail": "Invert its squared value.",
+            "math": "1/\\varepsilon^2=243dH^3L/\\alpha^2",
+            "fallback": "This contributes three powers of H."
+          },
+          {
+            "title": "Collect powers",
+            "detail": "The pair estimate adds another d and two powers of H.",
+            "math": "u=2(9H)^2(2d)/\\varepsilon^2",
+            "fallback": "The constant becomes 78732."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.linear_batch_cost"
+      ],
+      "source_theorems": [
+        {
+          "label": "The cost of the chosen batch",
+          "pages": "printed 101 / PDF 113",
+          "pdf_page": 113,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=113",
+          "math": "\\begin{gathered}u=78732d^2H^5L/\\alpha^2\\\\ m_0\\le u\\bigl(2+\\log((1+4W)u)\\\\ {}+\\log(2/p)\\bigr)\\end{gathered}",
+          "fallback": "For accuracy at most one, the chosen batch size is bounded by u times the sum of two, the log of (1 + 4W)u and the log of 2 divided by p.",
+          "plain": "For accuracy at most one, the chosen batch size is bounded by u times the sum of two, the log of (1 + 4W)u and the log of 2 divided by p.",
+          "relationship": "Show that u dominates one and the approximation threshold before rounding. Bound the two ceilings separately and take the maximum.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the sufficient batch schedule with budgets one and C equal to the maximum of one and twice W.",
+            "assumptions": "Positive integers d and H, nonnegative W and p strictly between zero and one.",
+            "parameters": "The target α lies in the interval (0,1]. The bound is for the explicit integer batch size.",
+            "guarantee": "For accuracy at most one, the chosen batch size is bounded by u times the sum of two, the log of (1 + 4W)u and the log of 2 divided by p.",
+            "evaluation": "Bound the selected integer threshold before multiplying by any number of rounds."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The upper bound applies to the specified threshold. Arbitrarily larger valid batches are not bounded by this expression."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Accounting for the coefficient",
+        "intro": "Take dimension and horizon one, accuracy one and radius zero. Leave L symbolic.",
+        "steps": [
+          {
+            "title": "Compute the scale",
+            "detail": "The target fraction is fixed.",
+            "math": "x=1/81",
+            "fallback": "The minimum is inactive."
+          },
+          {
+            "title": "Compute the inverse square",
+            "detail": "The log factor remains.",
+            "math": "\\varepsilon^{-2}=243L",
+            "fallback": "All powers of d and H are one."
+          },
+          {
+            "title": "Multiply",
+            "detail": "The squared concentration coefficient contributes 324.",
+            "math": "324\\cdot 243L=78732L",
+            "fallback": "The final two logarithms still multiply this scale."
+          }
+        ],
+        "takeaway": "The large numerical coefficient comes from sufficient estimates at several steps.",
+        "boundary": "No lower bound on the required number of observations follows."
+      },
+      "proof_bridge": {
+        "title": "Cover both ceilings",
+        "summary": "Show that u dominates one and the approximation threshold before rounding. Bound the two ceilings separately and take the maximum.",
+        "steps": [
+          {
+            "title": "Compare the scales",
+            "detail": "The tolerance is at most one.",
+            "math": "1\\le 4/\\varepsilon\\le u",
+            "fallback": "This also resolves the maximum inside logarithmic inversion."
+          },
+          {
+            "title": "Bound the confidence term",
+            "detail": "The coefficient of the failure logarithm is at most u.",
+            "math": "2(9H)^2/\\varepsilon^2\\le u",
+            "fallback": "The failure logarithm is nonnegative."
+          },
+          {
+            "title": "Pay for rounding",
+            "detail": "A ceiling adds at most one.",
+            "math": "\\lceil y\\rceil\\le y+1",
+            "fallback": "The extra unit fits inside another u."
+          }
+        ],
+        "boundary": "The upper bound applies to the specified threshold. Arbitrarily larger valid batches are not bounded by this expression."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The target accuracy",
+          "pages": "printed p. 100 / PDF p. 112",
+          "pdf_page": 112,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The linear estimate",
+          "pages": "printed p. 197 / PDF p. 209",
+          "pdf_page": 209,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=209"
+        }
+      ]
+    },
+    {
+      "slug": "rl-product-inputs",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Corollary 8.8, Three properties of one class",
+        "pages": "printed p. 101 / PDF p. 113",
+        "pdf_page": 113,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=113"
+      },
+      "notation": [
+        {
+          "term": "G",
+          "meaning": "All sequences of H legal weights."
+        },
+        {
+          "term": "πᵍ",
+          "meaning": "A measurable greedy policy supplied for candidate g."
+        },
+        {
+          "term": "C",
+          "meaning": "The larger of one and twice the weight radius W."
+        },
+        {
+          "term": "ρ",
+          "meaning": "The two-sided Q radius with both approximation terms."
+        }
+      ],
+      "algorithm": {
+        "title": "Use one family throughout",
+        "kind": "Three properties of one class",
+        "steps": [
+          {
+            "title": "Choose the witness",
+            "detail": "The product contains an optimal sequence.",
+            "math": "\\exists z\\in G,\\quad Q^z=Q^*",
+            "fallback": "This equality is for all active dates."
+          },
+          {
+            "title": "Bound every factor",
+            "detail": "Use a feature mean and a difference of weights.",
+            "math": "\\|X_h(f)\\|\\le1,\\quad\\|Y_h(g)\\|\\le C",
+            "fallback": "The bounds are independent of the candidates."
+          },
+          {
+            "title": "Estimate all columns",
+            "detail": "Apply the transferred rate to the actual triples.",
+            "math": "\\Pr(E_h)\\ge 1-p",
+            "fallback": "One event controls all tested candidates at this date for the given law."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.product_inputs"
+      ],
+      "source_theorems": [
+        {
+          "label": "Three properties of one class",
+          "pages": "printed 101 / PDF 113",
+          "pdf_page": 113,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=113",
+          "math": "\\begin{gathered}\\exists z\\in G,\\quad Q^z=Q^*\\\\ B_X=1,\\quad B_Y=\\max(1,2W)\\\\ \\Pr(E_h)\\ge1-p\\end{gathered}",
+          "fallback": "The full class realizes the optimum, its Q errors factor in dimension d with budgets one and C, and its observed score losses admit the corrected uniform radius.",
+          "plain": "The full class realizes the optimum, its Q errors factor in dimension d with budgets one and C, and its observed score losses admit the corrected uniform radius.",
+          "relationship": "Use product realization to discharge the terminal, norm and score conditions of the complete linear approximation theorem.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use measurable unit-bounded features, bounded backups and a fixed initial state. Each candidate in the product has a supplied consistent measurable greedy policy.",
+            "assumptions": "The model has nonempty actions, measurable features of norm at most one and an all-weight backup preserving the nonnegative radius W.",
+            "parameters": "A fixed initial state and consistent measurable policies for every member of the full product.",
+            "guarantee": "The full class realizes the optimum, its Q errors factor in dimension d with budgets one and C, and its observed score losses admit the corrected uniform radius.",
+            "evaluation": "Obtain one realizing candidate and common factor budgets and estimation radius for the whole product."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The policy family is supplied. The estimate is uniform over tested candidates for each given date and observation law."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "The last active column",
+        "intro": "At the final active date the continuation weight is zero. Suppose W equals one.",
+        "steps": [
+          {
+            "title": "Read the continuation",
+            "detail": "The product extension fixes the terminal weight.",
+            "math": "w_H=0",
+            "fallback": "The backup can still have a reward term."
+          },
+          {
+            "title": "Check both vectors",
+            "detail": "The current weight and the backup of zero are in the ball.",
+            "math": "\\|w_{H-1}\\|,\\ \\|T_{H-1}(0)\\|\\le1",
+            "fallback": "The backup preserves the radius."
+          },
+          {
+            "title": "Subtract",
+            "detail": "Apply the triangle inequality.",
+            "math": "\\|w_{H-1}-T_{H-1}(0)\\|\\le2",
+            "fallback": "The same column budget works at this date."
+          }
+        ],
+        "takeaway": "Terminal zero padding makes the last residual fit the common factorization.",
+        "boundary": "A zero continuation does not force the current reward to vanish."
+      },
+      "proof_bridge": {
+        "title": "Match the inputs of the earlier theorems",
+        "summary": "Use product realization to discharge the terminal, norm and score conditions of the complete linear approximation theorem.",
+        "steps": [
+          {
+            "title": "Recover the optimal sequence",
+            "detail": "The legal product includes all coordinate choices.",
+            "math": "z\\in G",
+            "fallback": "The single witness also fixes the candidate type."
+          },
+          {
+            "title": "Retain both factors",
+            "detail": "Keep the vectors that witness the rank claim.",
+            "math": "\\mathcal E_h(f,g)=\\langle X_h(f),Y_h(g)\\rangle",
+            "fallback": "The round bound requires their norms."
+          },
+          {
+            "title": "Use the given policy family",
+            "detail": "Test the same scores on the observation triples.",
+            "math": "\\rho=3H\\sqrt{2A/m}+2/m",
+            "fallback": "Here A is twice d times log of 1 + 4Wm, plus log of 2 divided by p."
+          }
+        ],
+        "boundary": "The policy family is supplied. The estimate is uniform over tested candidates for each given date and observation law."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The Q residual",
+          "pages": "printed p. 96 / PDF p. 108",
+          "pdf_page": 108,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=108"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The linear factors",
+          "pages": "printed p. 98 / PDF p. 110",
+          "pdf_page": 110,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=110"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The approximation requirement",
+          "pages": "printed p. 99 / PDF p. 111",
+          "pdf_page": 111,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111"
+        }
+      ]
+    },
+    {
+      "slug": "rl-product-guarantee",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Corollary 8.8, A policy guarantee for the full product",
+        "pages": "printed p. 101 / PDF p. 113",
+        "pdf_page": 113,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=113"
+      },
+      "notation": [
+        {
+          "term": "T, m",
+          "meaning": "Scheduled number of rounds and a batch at least as large as the sufficient threshold."
+        },
+        {
+          "term": "eₜₕ",
+          "meaning": "Empirical mean score residual in round t at date h."
+        },
+        {
+          "term": "Jₜ",
+          "meaning": "Sum over dates of absolute empirical residuals for the candidate of round t."
+        },
+        {
+          "term": "Vᵗ",
+          "meaning": "Actual expected return of that candidate’s policy from the initial state."
+        }
+      ],
+      "algorithm": {
+        "title": "Evaluate the returned rounds",
+        "kind": "A policy guarantee for the full product",
+        "steps": [
+          {
+            "title": "Allocate the budget",
+            "detail": "Use the schedule with tolerance ε and failure allowance δ.",
+            "math": "p=\\delta/(TH)",
+            "fallback": "Each date in each round receives this allowance."
+          },
+          {
+            "title": "Score the current candidate",
+            "detail": "Use the absolute residual separately at every date.",
+            "math": "J_t=\\sum_{h<H}|e_{th}(f_t)|",
+            "fallback": "Signs at different dates cannot cancel."
+          },
+          {
+            "title": "Keep all minimizers",
+            "detail": "Compare over the finite set of rounds.",
+            "math": "I=\\operatorname{argmin}_{t<T}J_t",
+            "fallback": "The theorem covers every member of I."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.product_guarantee"
+      ],
+      "source_theorems": [
+        {
+          "label": "A policy guarantee for the full product",
+          "pages": "printed 101 / PDF 113",
+          "pdf_page": 113,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=113",
+          "math": "\\begin{gathered}\\Pr(V)\\ge1-\\delta\\\\ \\omega\\in V\\ \\Longrightarrow\\ I\\ne\\varnothing\\\\ \\forall t\\in I,\\quad V^*-V^t\\le\\alpha\\end{gathered}",
+          "fallback": "With probability at least one minus δ, a minimizing round exists and the true value gap of every such round is at most α under the stated run assumptions.",
+          "plain": "With probability at least one minus δ, a minimizing round exists and the true value gap of every such round is at most α under the stated run assumptions.",
+          "relationship": "Use the class properties and schedule with the supplied sampling process, then bound the policy gap uniformly over the minimizing rounds.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At a fixed initial state, use the full product of admissible linear weights with bounded backups, measurable features of norm at most one and consistent measurable greedy policies.",
+            "assumptions": "Given histories and choices, assume the specified conditional batch laws, jointly measurable deviation events and almost sure optimistic choices whenever the feasible set is nonempty.",
+            "parameters": "Positive horizon, dimension and target accuracy, nonnegative weight radius, confidence parameter strictly between zero and one and a sufficiently large integer batch.",
+            "guarantee": "With probability at least one minus δ, a minimizing round exists and the true value gap of every such round is at most α under the stated run assumptions.",
+            "evaluation": "Bound the gap between the optimal initial value and the actual return of any empirically minimizing round."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The run, joint measurability and choices are assumed. Reusing a batch of whole trajectories and the smaller printed estimate require separate arguments."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two equally good empirical scores",
+        "intro": "Suppose three rounds produce the following pairs of self-errors at two dates.",
+        "steps": [
+          {
+            "title": "First round",
+            "detail": "Sum the absolute values.",
+            "math": "|0.1|+|{-0.2}|=0.3",
+            "fallback": "The negative residual counts positively."
+          },
+          {
+            "title": "Second round",
+            "detail": "Another pair has the same sum.",
+            "math": "|{-0.3}|+|0|=0.3",
+            "fallback": "This candidate may differ from the first."
+          },
+          {
+            "title": "Third round",
+            "detail": "Compare a larger sum.",
+            "math": "|0.2|+|0.2|=0.4",
+            "fallback": "The first two rounds are both minimizers."
+          }
+        ],
+        "takeaway": "On the common good event the guarantee applies simultaneously to both minimizing policies.",
+        "boundary": "Equal empirical sums need not imply equal true returns."
+      },
+      "proof_bridge": {
+        "title": "Apply the conditional Q guarantee",
+        "summary": "Use the class properties and schedule with the supplied sampling process, then bound the policy gap uniformly over the minimizing rounds.",
+        "steps": [
+          {
+            "title": "Identify the same class",
+            "detail": "Realization, rank and estimation use the same candidates.",
+            "math": "B_X=1,\\quad B_Y=\\max(1,2W)",
+            "fallback": "The observation law follows the selected policy at the given date."
+          },
+          {
+            "title": "Use the conditional laws",
+            "detail": "For each history the date batch has the required conditional product law.",
+            "math": "\\Pr(V)\\ge1-\\delta",
+            "fallback": "Measurable simultaneous tests and the almost sure choice rule allow the conditional theorem to apply."
+          },
+          {
+            "title": "Substitute the schedule",
+            "detail": "Its tolerance bounds the value gap for each minimizing round.",
+            "math": "9\\varepsilon\\sqrt{dH^3L(\\varepsilon)}\\le\\alpha",
+            "fallback": "The common event does not depend on how a tie is settled."
+          }
+        ],
+        "boundary": "The run, joint measurability and choices are assumed. Reusing a batch of whole trajectories and the smaller printed estimate require separate arguments."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Elimination and sampling",
+          "pages": "printed p. 99 / PDF p. 111",
+          "pdf_page": 111,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The conditional policy estimate",
+          "pages": "printed p. 100 / PDF p. 112",
+          "pdf_page": 112,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Uniform linear estimation",
+          "pages": "printed p. 197 / PDF p. 209",
+          "pdf_page": 209,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=209"
+        }
+      ]
     }
   ]
 }

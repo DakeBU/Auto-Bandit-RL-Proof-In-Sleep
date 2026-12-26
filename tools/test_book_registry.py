@@ -2708,6 +2708,40 @@ class BookRegistryTests(unittest.TestCase):
                 self.assertEqual([chapter], nodes[key]["chapters"])
                 self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
 
+    def test_complete_product_realization_batch_and_tied_policies(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-bounded-optimum", (
+                "bounded_optimum",
+            )),
+            ("rl-product-realization", (
+                "product_realization", "productWeight", "productScore",
+            )),
+            ("rl-linear-radius", (
+                "linear_radius", "linearBatch",
+            )),
+            ("rl-linear-schedule", (
+                "linear_schedule",
+            )),
+            ("rl-linear-batch-cost", (
+                "linear_batch_cost",
+            )),
+            ("rl-product-inputs", (
+                "product_inputs",
+            )),
+            ("rl-product-guarantee", (
+                "product_guarantee",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.RL.BellmanRank." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
     def test_sleeping_kt_and_policy_comparisons_have_distinct_owners(self):
         registry = self.registry(verified=True)
         nodes = membership_index(registry)

@@ -1198,3 +1198,10 @@ import BanditRLProof.RL.PullEvent
 import BanditRLProof.RL.MeasurableScores
 import BanditRLProof.RL.LinearApproximation
 import BanditRLProof.RL.CompleteApproximation
+import BanditRLProof.RL.BoundedOptimum
+import BanditRLProof.RL.ProductRealization
+import BanditRLProof.RL.LinearRadius
+import BanditRLProof.RL.LinearSchedule
+import BanditRLProof.RL.LinearBatchCost
+import BanditRLProof.RL.ProductInputs
+import BanditRLProof.RL.ProductGuarantee
