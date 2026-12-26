@@ -682,3 +682,7 @@ import Tests.SoftmaxKernel
 import Tests.TwoMoveValue
 import Tests.TwoMoveLogits
 import Tests.NonconcaveSoftmax
+import Tests.EpisodePrefix
+import Tests.EpisodeRemainder
+import Tests.EpisodeIntegrability
+import Tests.EpisodeGradient

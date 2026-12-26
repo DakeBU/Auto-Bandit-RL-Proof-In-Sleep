@@ -1295,3 +1295,7 @@ import BanditRLProof.RL.SoftmaxKernel
 import BanditRLProof.RL.TwoMoveValue
 import BanditRLProof.RL.TwoMoveLogits
 import BanditRLProof.RL.NonconcaveSoftmax
+import BanditRLProof.RL.EpisodePrefix
+import BanditRLProof.RL.EpisodeRemainder
+import BanditRLProof.RL.EpisodeIntegrability
+import BanditRLProof.RL.EpisodeGradient

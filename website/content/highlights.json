@@ -40460,6 +40460,186 @@
         "BanditRLProof.PolicyGradient.fork_discounted",
         "BanditRLProof.PolicyGradient.positive_fork_gap"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.future_episode_split",
+      "title": "Split at the common endpoint",
+      "chapter": "rl-episode-prefix",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The complete return equals the observed return plus one discounted continuation.",
+      "math": "G_t=G_{t,T}+\\gamma^{T-t}G_T",
+      "intuition": "Apply the shared path split to the trajectory starting at the chosen time.",
+      "why": "A stopped trajectory supplies only rewards before the horizon. Every retained score loses a tail of its return. After multiplying by the time discount, the missing rewards have a common factor across positions.",
+      "position": "Split at the common endpoint",
+      "proof_idea": "Apply the shared path split to the trajectory starting at the chosen time.",
+      "lean_notes": "Time T belongs to the continuation.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.split_return"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.episode_difference",
+      "title": "Difference on the retained terms",
+      "chapter": "rl-episode-prefix",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The difference factors through the vector sum of the retained weights.",
+      "math": "U_T-H_T=\\gamma^TG_T\\sum_{t<T}w_t",
+      "intuition": "Combine powers at every time and distribute scalar multiplication over a finite sum.",
+      "why": "A stopped trajectory supplies only rewards before the horizon. Every retained score loses a tail of its return. After multiplying by the time discount, the missing rewards have a common factor across positions.",
+      "position": "Difference on the retained terms",
+      "proof_idea": "Combine powers at every time and distribute scalar multiplication over a finite sum.",
+      "lean_notes": "The identity is signed.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.future_episode_split"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.episode_only_prefix",
+      "title": "Dependence on the observed prefix",
+      "chapter": "rl-episode-prefix",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Two trajectories with identical observations before T give the same stopped vector.",
+      "math": "X_{<T}=Y_{<T}\\Rightarrow H_T(X)=H_T(Y)",
+      "intuition": "Check each reward and weight index lies before T.",
+      "why": "A stopped trajectory supplies only rewards before the horizon. Every retained score loses a tail of its return. After multiplying by the time discount, the missing rewards have a common factor across positions.",
+      "position": "Dependence on the observed prefix",
+      "proof_idea": "Check each reward and weight index lies before T.",
+      "lean_notes": "No infinite return enters this step.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.episode_inner_bound",
+      "title": "Loss in the retained terms",
+      "chapter": "rl-episode-remainder",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The missing part in the retained terms is bounded using the number of weights and the geometric return.",
+      "math": "\\|U_T-H_T\\|\\le T\\gamma^TM/(1-\\gamma)",
+      "intuition": "Apply the norm to the shared continuation identity and sum the weight bounds.",
+      "why": "Bound the lost continuation in each retained return, then add the tail of the outer series. The resulting bound vanishes with the horizon for every fixed discount below one.",
+      "position": "Loss in the retained terms",
+      "proof_idea": "Apply the norm to the shared continuation identity and sum the weight bounds.",
+      "lean_notes": "Cancellation could improve this estimate.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.episode_difference",
+        "BanditRLProof.DiscountedRL.pathReturn_bounds"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.episode_path_bound",
+      "title": "Full episode error",
+      "chapter": "rl-episode-remainder",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The complete vector differs from the episode by at most the geometric outer tail plus the retained-return bound.",
+      "math": "\\|U_\\infty-H_T\\|\\le O+I",
+      "intuition": "Insert the partial sum with complete returns and add the two inequalities.",
+      "why": "Bound the lost continuation in each retained return, then add the tail of the outer series. The resulting bound vanishes with the horizon for every fixed discount below one.",
+      "position": "Full episode error",
+      "proof_idea": "Insert the partial sum with complete returns and add the two inequalities.",
+      "lean_notes": "The formula includes the empty horizon.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.pathReturn_bounds",
+        "BanditRLProof.PolicyGradient.outer_remainder",
+        "BanditRLProof.PolicyGradient.episode_inner_bound"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.episode_decay",
+      "title": "Both terms vanish",
+      "chapter": "rl-episode-remainder",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The numerical expression tends to zero for a fixed discount.",
+      "math": "O+I\\longrightarrow0",
+      "intuition": "Use geometric decay and geometric decay multiplied by the horizon.",
+      "why": "Bound the lost continuation in each retained return, then add the tail of the outer series. The resulting bound vanishes with the horizon for every fixed discount below one.",
+      "position": "Both terms vanish",
+      "proof_idea": "Use geometric decay and geometric decay multiplied by the horizon.",
+      "lean_notes": "The expression has a limit even for a real coefficient of either sign.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.episode_measurable",
+      "title": "Measurable finite calculation",
+      "chapter": "rl-episode-integrability",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The stopped estimator is measurable with a second-countable Borel target.",
+      "math": "\\omega\\mapsto H_T(\\omega)",
+      "intuition": "Compose the coordinate functions with rewards and weights, then apply finite sums.",
+      "why": "All observations used by the stopped estimator form a finite vector with finitely many possible values. This yields integrability even for a weight vector in a large ambient space. The usual direct Borel measurability check is also available for a second-countable target.",
+      "position": "Measurable finite calculation",
+      "proof_idea": "Compose the coordinate functions with rewards and weights, then apply finite sums.",
+      "lean_notes": "Only finite operations occur.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.episode_integrable",
+      "title": "Integrability by a finite prefix",
+      "chapter": "rl-episode-integrability",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The stopped estimator is integrable under any trajectory probability.",
+      "math": "H_T=g\\circ p\\in L^1(\\nu)",
+      "intuition": "Factor through the finite prefix, use integrability on that finite set and compose with the projection.",
+      "why": "All observations used by the stopped estimator form a finite vector with finitely many possible values. This yields integrability even for a weight vector in a large ambient space. The usual direct Borel measurability check is also available for a second-countable target.",
+      "position": "Integrability by a finite prefix",
+      "proof_idea": "Factor through the finite prefix, use integrability on that finite set and compose with the projection.",
+      "lean_notes": "The target can be any real normed space.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.episode_only_prefix"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.episode_bias",
+      "title": "Bias at a specified cutoff",
+      "chapter": "rl-episode-gradient",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The norm of the gradient bias is bounded by the omitted outer sum and the truncated inner returns.",
+      "math": "\\|\\nabla J-\\mathbb E H_T\\|\\le B_T",
+      "intuition": "Replace the gradient by the mean in Lemma 9.5 and integrate the pathwise norm estimate.",
+      "why": "The full estimator has expectation equal to the objective gradient. The stopped estimator is integrable and its difference from the full one admits a two-term pathwise bound. The same bound controls the norm of its bias, so its expectation tends to the gradient.",
+      "position": "Bias at a specified cutoff",
+      "proof_idea": "Replace the gradient by the mean in Lemma 9.5 and integrate the pathwise norm estimate.",
+      "lean_notes": "M bounds scores at the chosen parameter. No bound uniform over parameters is assumed.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.lemma_9_5",
+        "BanditRLProof.PolicyGradient.episode_integrable",
+        "BanditRLProof.PolicyGradient.episode_path_bound"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.episode_gradient_limit",
+      "title": "Convergence of the expected estimator",
+      "chapter": "rl-episode-gradient",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The mean of the stopped vector tends to the objective gradient.",
+      "math": "\\lim_{T\\to\\infty}\\mathbb E H_T=\\nabla J(\\theta)",
+      "intuition": "Sum the finitely many score norms and squeeze the mean error between zero and the decaying bound.",
+      "why": "The full estimator has expectation equal to the objective gradient. The stopped estimator is integrable and its difference from the full one admits a two-term pathwise bound. The same bound controls the norm of its bias, so its expectation tends to the gradient.",
+      "position": "Convergence of the expected estimator",
+      "proof_idea": "Sum the finitely many score norms and squeeze the mean error between zero and the decaying bound.",
+      "lean_notes": "No separate score bound enters this statement.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.episode_decay",
+        "BanditRLProof.PolicyGradient.episode_bias"
+      ]
     }
   ]
 }

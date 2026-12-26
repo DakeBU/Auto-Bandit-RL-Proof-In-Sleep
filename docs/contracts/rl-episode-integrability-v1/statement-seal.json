@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 9.2, finite episode as a random vector, printed p. 114 / PDF p. 126",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Let each observation lie in a finite space with measurable singletons. Use a fixed finite horizon and a vector weight on that alphabet. The trajectory law can be any probability law. The integrability claim permits a general real normed range.",
+    "The probability law need not be Markov. No reward bound or discount constraint is needed for this finite calculation."
+  ],
+  "representation": [
+    "The Borel claim uses second countability of its target. Integrability uses the finite prefix and does not require that additional topological hypothesis.",
+    "Use a prefix with one spare entry, then use prefix invariance to remove any influence of the extra observation."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.episode_measurable": {
+      "header": "theorem episode_measurable {X : Type*} [Fintype X] [MeasurableSpace X] [MeasurableSingletonClass X]\n    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E]\n    (r : X → ℝ) (γ : ℝ) (w : X → E) (T : ℕ) :\n    Measurable (episodeVector r γ w T)",
+      "sha256": "c39e317e23811d4acde102f3d52a7dcb801626130ad23665eb5cbda187426fea"
+    },
+    "BanditRLProof.PolicyGradient.episode_integrable": {
+      "header": "theorem episode_integrable {X : Type*} [Fintype X] [MeasurableSpace X] [MeasurableSingletonClass X]\n    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (ν : Measure (ℕ → X)) [IsProbabilityMeasure ν]\n    (r : X → ℝ) (γ : ℝ) (w : X → E) (T : ℕ) :\n    Integrable (episodeVector r γ w T) ν",
+      "sha256": "1abb087f8c7fd8b0bddc465b6857b962fee33492476fecf84baa6d992a58635d"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/EpisodeIntegrability.lean": "0cc6c380b1f65c000f4f0552ae71bcd873f099b17225a3b5615415546d51de97"
+  },
+  "blind_packet_sha256": "3fa737771d43a30c9a784d85730a0bb425d39043c83a8d82087badba04096c6e",
+  "packet_digests": [
+    "3fa737771d43a30c9a784d85730a0bb425d39043c83a8d82087badba04096c6e"
+  ],
+  "reviewed_statement": "theorem episode_measurable {X : Type*} [Fintype X] [MeasurableSpace X] [MeasurableSingletonClass X]\n    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E]\n    (r : X → ℝ) (γ : ℝ) (w : X → E) (T : ℕ) :\n    Measurable (episodeVector r γ w T)\n\ntheorem episode_integrable {X : Type*} [Fintype X] [MeasurableSpace X] [MeasurableSingletonClass X]\n    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (ν : Measure (ℕ → X)) [IsProbabilityMeasure ν]\n    (r : X → ℝ) (γ : ℝ) (w : X → E) (T : ℕ) :\n    Integrable (episodeVector r γ w T) ν",
+  "correspondence": "This is an integrability result at each fixed horizon and supplies no uniform bound by itself."
+}

@@ -11588,6 +11588,91 @@
         "The example does not determine the behavior of a particular optimization algorithm."
       ],
       "status": "compiled"
+    },
+    {
+      "slug": "rl-episode-prefix",
+      "title": "Which rewards are available by the stopping time?",
+      "short_title": "The observed episode prefix",
+      "summary": "A stopped trajectory supplies only rewards before the horizon. Every retained score loses a tail of its return. After multiplying by the time discount, the missing rewards have a common factor across positions.",
+      "audience": "Readers studying the finite-trajectory approximation following Lemma 9.5.",
+      "completion_definition": "Write the stopped estimator using only the observed prefix and identify its exact difference from the finite outer sum with full returns.",
+      "learning_goals": [
+        "Use the last observed reward at time T minus one.",
+        "Separate a finite outer sum with full returns from an actual episode.",
+        "Recover the common missing future from time T."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/EpisodePrefix.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The exact difference is a signed vector and does not determine its expected norm."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-episode-remainder",
+      "title": "How large can the two omitted parts be?",
+      "short_title": "A two-term episode bound",
+      "summary": "Bound the lost continuation in each retained return, then add the tail of the outer series. The resulting bound vanishes with the horizon for every fixed discount below one.",
+      "audience": "Readers studying the difference between a deterministic truncation estimate and an order claim about statistical bias.",
+      "completion_definition": "Derive the two terms in the norm estimate and give a path on which both contribute.",
+      "learning_goals": [
+        "Locate the factor T from the retained terms.",
+        "Account separately for positions starting at the cutoff.",
+        "Explain why both errors vanish for fixed discount."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/EpisodeRemainder.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "This estimate alone cannot determine the sharp decay rate of the bias of an expected score."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-episode-integrability",
+      "title": "Why can we average the stopped estimator?",
+      "short_title": "Measurability and integrability of the prefix",
+      "summary": "All observations used by the stopped estimator form a finite vector with finitely many possible values. This yields integrability even for a weight vector in a large ambient space. The usual direct Borel measurability check is also available for a second-countable target.",
+      "audience": "Readers studying the probability assumptions needed before estimating a gradient by expectation.",
+      "completion_definition": "Explain why no assumption about independence or the long-run distribution is needed for the finite-episode integral.",
+      "learning_goals": [
+        "Distinguish a finite prefix from a finite trajectory space.",
+        "Factor the estimator through a finite alphabet of prefixes.",
+        "Separate finite-horizon integrability from infinite-horizon convergence."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/EpisodeIntegrability.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "Integrability at each horizon does not by itself justify taking the limit inside an expectation."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-episode-gradient",
+      "title": "Does the expected finite estimate converge to the gradient?",
+      "short_title": "Mean error of the stopped gradient",
+      "summary": "The full estimator has expectation equal to the objective gradient. The stopped estimator is integrable and its difference from the full one admits a two-term pathwise bound. The same bound controls the norm of its bias, so its expectation tends to the gradient.",
+      "audience": "Readers studying the statistical meaning of the finite-trajectory approximation in the paragraph after Lemma 9.5.",
+      "completion_definition": "State exactly which expectation converges, what determines the bound and which asymptotic question remains.",
+      "learning_goals": [
+        "Use the infinite estimator's expectation identity.",
+        "Control the norm of the bias by a pathwise error.",
+        "Obtain convergence without assuming a separate score bound in the limit statement."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/EpisodeGradient.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The shorter order stated in the source is unresolved by this pathwise estimate.",
+        "There is no finite-sample variance or concentration guarantee here."
+      ],
+      "status": "compiled"
     }
   ]
 }

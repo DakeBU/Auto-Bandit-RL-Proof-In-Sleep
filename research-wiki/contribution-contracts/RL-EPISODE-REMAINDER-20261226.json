@@ -1,0 +1,179 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-EPISODE-REMAINDER-20261226",
+  "route": "reinforcement-learning/chapter-9/episode-remainder",
+  "frontier_cell": "rl-episode-remainder",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 9.2, error from a stopped episode, printed p. 114 / PDF p. 126",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126"
+  },
+  "target": "Derive the two terms in the norm estimate and give a path on which both contribute.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/EpisodeRemainder.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.PolicyGradient.episode_inner_bound",
+    "BanditRLProof.PolicyGradient.episode_path_bound",
+    "BanditRLProof.PolicyGradient.episode_decay"
+  ],
+  "source_assumptions": [
+    "An episode of length T contains state-action pairs at times zero through T minus one. A retained return includes the current reward and ends at the last observed time. For the error bounds rewards lie in the unit interval and the discount lies between zero inclusive and one exclusive.",
+    "For a norm bound take M nonnegative. The standalone numerical limit accepts any real scale."
+  ],
+  "representation": [
+    "The complete-space hypothesis belongs to the infinite vector series. The other estimates use only finite sums, scalar returns and norms.",
+    "The two radii correspond to distinct differences of trajectories' weighted sums."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Reuse split_return, pathReturn_bounds, outer_remainder and the expectation identity in lemma_9_5. No independence between score weights at different times is introduced."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.PolicyGradient.episode_difference",
+      "BanditRLProof.PolicyGradient.outer_remainder",
+      "BanditRLProof.DiscountedRL.pathReturn_bounds"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.PolicyGradient.episode_inner_bound",
+      "BanditRLProof.PolicyGradient.episode_path_bound",
+      "BanditRLProof.PolicyGradient.episode_decay"
+    ],
+    "known_consumers": [
+      "Tests.EpisodeRemainderCanary.constant_inner",
+      "Tests.EpisodeRemainderCanary.opposite_inner",
+      "Tests.EpisodeRemainderCanary.full_four",
+      "Tests.EpisodeRemainderCanary.both_tails",
+      "Tests.EpisodeRemainderCanary.uniform_two",
+      "Tests.EpisodeRemainderCanary.first_only",
+      "Tests.EpisodeRemainderCanary.half_decay"
+    ],
+    "planned_consumers": [
+      "Integrate the two-term estimate to bound the error in the mean of a finite sample."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Separate the missing continuations from the omitted outer positions."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-episode-remainder",
+    "blind_decoder": "Independent neutral_o recovered the two finite sums, their exact difference, the two radii, prefix dependence and the distinct regularity requirements of the ten statements. Packet SHA256 values 3fa737771d43a30c9a784d85730a0bb425d39043c83a8d82087badba04096c6e",
+    "source_reviewer": "Independent dual_source compared the four source pages and all ten declarations with the existing score definition and the path law. This is a derived two-term estimate. The shorter printed bias rate remains open.",
+    "remaining_semantic_delta": "The complete-space hypothesis belongs to the infinite vector series. The other estimates use only finite sums, scalar returns and norms. The two radii correspond to distinct differences of trajectories' weighted sums."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "A trajectory stopped before T loses both the terms starting at T and the future rewards used by the retained terms. The earlier outer bound only treats the first operation.",
+    "focus_targets": [
+      "BanditRLProof.PolicyGradient.episode_inner_bound",
+      "BanditRLProof.PolicyGradient.episode_path_bound",
+      "BanditRLProof.PolicyGradient.episode_decay"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: How large can the two omitted parts be?",
+    "banditrlwiki": "no-change-with-reason: The episode ends before position T. This bound on the bias does not establish the shorter asymptotic order stated after Lemma 9.5.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The extra factor T comes from a pathwise triangle inequality. It does not prove or refute a sharper bias order.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.EpisodeRemainder",
+      "python -B -m unittest tools.test_book_registry",
+      "Use constant scalar weights for equality in both error terms, opposite weights for cancellation, a zero-discount identity and a half-discount limit."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/EpisodeRemainder.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-episode-remainder:3fa737771d43a30c9a784d85730a0bb425d39043c83a8d82087badba04096c6e"
+      ],
+      "expected_information_gain": "Derive the two terms in the norm estimate and give a path on which both contribute.",
+      "shared_verified_context_digest": "3fa737771d43a30c9a784d85730a0bb425d39043c83a8d82087badba04096c6e"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "The triangle inequality accounts for both omitted parts.",
+      "selection_reason": "Separate the missing continuations from the omitted outer positions."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 3,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Section 9.2, error from a stopped episode",
+        "The discounted return",
+        "Action scores"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.PolicyGradient.episode_inner_bound",
+        "BanditRLProof.PolicyGradient.episode_path_bound",
+        "BanditRLProof.PolicyGradient.episode_decay"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

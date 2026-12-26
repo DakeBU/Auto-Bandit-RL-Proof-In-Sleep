@@ -104116,6 +104116,754 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=16"
         }
       ]
+    },
+    {
+      "slug": "rl-episode-prefix",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section 9.2, terminating the episode",
+        "pages": "printed p. 114 / PDF p. 126",
+        "pdf_page": 126,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126"
+      },
+      "notation": [
+        {
+          "term": "G(t)",
+          "meaning": "Full return starting at time t."
+        },
+        {
+          "term": "G(t,T)",
+          "meaning": "Return ending just before time T."
+        },
+        {
+          "term": "U(T)",
+          "meaning": "Finite outer sum using full futures."
+        },
+        {
+          "term": "H(T)",
+          "meaning": "Estimator using only the observed episode."
+        }
+      ],
+      "algorithm": {
+        "title": "Compute a gradient-shaped vector from the available sample",
+        "kind": "The observed episode prefix",
+        "steps": [
+          {
+            "title": "Read the prefix",
+            "detail": "Only observations before T are available.",
+            "math": "X_0,\\ldots,X_{T-1}",
+            "fallback": "The observation at time T is excluded."
+          },
+          {
+            "title": "Stop the futures",
+            "detail": "At position t include exactly T minus t rewards.",
+            "math": "G_{t,T}=\\sum_{j<T-t}\\gamma^j r_{t+j}",
+            "fallback": "The last retained return is its current reward."
+          },
+          {
+            "title": "Weight each position",
+            "detail": "Multiply the truncated return by its score or other vector weight.",
+            "math": "H_T=\\sum_{t<T}\\gamma^tG_{t,T}w_t",
+            "fallback": "The empty episode gives the zero vector."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.future_episode_split",
+        "BanditRLProof.PolicyGradient.episode_difference",
+        "BanditRLProof.PolicyGradient.episode_only_prefix"
+      ],
+      "source_theorems": [
+        {
+          "label": "Split at the common endpoint",
+          "pages": "printed 114 / PDF 126",
+          "pdf_page": 126,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126",
+          "math": "G_t=G_{t,T}+\\gamma^{T-t}G_T",
+          "fallback": "The complete return equals the observed return plus one discounted continuation.",
+          "plain": "The complete return equals the observed return plus one discounted continuation.",
+          "relationship": "Apply the shared path split to the trajectory starting at the chosen time.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "An episode of length T contains state-action pairs at times zero through T minus one. A retained return includes the current reward and ends at the last observed time. For the error bounds rewards lie in the unit interval and the discount lies between zero inclusive and one exclusive.",
+            "assumptions": "Unit rewards and an admissible discount.",
+            "parameters": "Every trajectory and position up to and including the cutoff.",
+            "guarantee": "The complete return equals the observed return plus one discounted continuation.",
+            "evaluation": "Check the empty episode, a cutoff before the current time, two unit rewards, two inputs with identical prefixes and a constant-weight example for all horizons."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Time T belongs to the continuation."
+          }
+        },
+        {
+          "label": "Difference on the retained terms",
+          "pages": "printed 114 / PDF 126",
+          "pdf_page": 126,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126",
+          "math": "U_T-H_T=\\gamma^TG_T\\sum_{t<T}w_t",
+          "fallback": "The difference factors through the vector sum of the retained weights.",
+          "plain": "The difference factors through the vector sum of the retained weights.",
+          "relationship": "Combine powers at every time and distribute scalar multiplication over a finite sum.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "An episode of length T contains state-action pairs at times zero through T minus one. A retained return includes the current reward and ends at the last observed time. For the error bounds rewards lie in the unit interval and the discount lies between zero inclusive and one exclusive.",
+            "assumptions": "Unit rewards, a nonnegative discount below one and a real normed target.",
+            "parameters": "Any weight function, horizon and path.",
+            "guarantee": "The difference factors through the vector sum of the retained weights.",
+            "evaluation": "Check the empty episode, a cutoff before the current time, two unit rewards, two inputs with identical prefixes and a constant-weight example for all horizons."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The identity is signed."
+          }
+        },
+        {
+          "label": "Dependence on the observed prefix",
+          "pages": "printed 114 / PDF 126",
+          "pdf_page": 126,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126",
+          "math": "X_{<T}=Y_{<T}\\Rightarrow H_T(X)=H_T(Y)",
+          "fallback": "Two trajectories with identical observations before T give the same stopped vector.",
+          "plain": "Two trajectories with identical observations before T give the same stopped vector.",
+          "relationship": "Check each reward and weight index lies before T.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "An episode of length T contains state-action pairs at times zero through T minus one. A retained return includes the current reward and ends at the last observed time. For the error bounds rewards lie in the unit interval and the discount lies between zero inclusive and one exclusive.",
+            "assumptions": "A real normed target.",
+            "parameters": "Any real discount and reward, any two paths agreeing up to the cutoff.",
+            "guarantee": "Two trajectories with identical observations before T give the same stopped vector.",
+            "evaluation": "Check the empty episode, a cutoff before the current time, two unit rewards, two inputs with identical prefixes and a constant-weight example for all horizons."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No infinite return enters this step."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two unit rewards at discount one half",
+        "intro": "Keep two observations. For comparison assume all later rewards are also one, and set each scalar weight to one.",
+        "steps": [
+          {
+            "title": "First future",
+            "detail": "The observation at zero sees both rewards.",
+            "math": "G_{0,2}=1+1/2=3/2",
+            "fallback": "The complete future would be two."
+          },
+          {
+            "title": "Last future",
+            "detail": "Only the second reward remains.",
+            "math": "G_{1,2}=1",
+            "fallback": "Its contribution receives one outer discount."
+          },
+          {
+            "title": "Add the terms",
+            "detail": "Use only the two observed rewards.",
+            "math": "H_2=3/2+1/2=2",
+            "fallback": "The finite outer sum with both complete futures would be three."
+          }
+        ],
+        "takeaway": "Stopping a trajectory changes returns even for positions already visited.",
+        "boundary": "At the cutoff itself the finite inner sum is empty. The full continuation starts at that very time."
+      },
+      "proof_bridge": {
+        "title": "Group the missing rewards",
+        "summary": "The omitted return from a position depends on its distance to the common cutoff.",
+        "steps": [
+          {
+            "title": "Split each future",
+            "detail": "Separate the rewards before T from the continuation at T.",
+            "math": "G_t=G_{t,T}+\\gamma^{T-t}G_T",
+            "fallback": "This includes the boundary t equal to T."
+          },
+          {
+            "title": "Combine the two powers",
+            "detail": "The outer discount removes dependence on the starting position.",
+            "math": "\\gamma^t\\gamma^{T-t}=\\gamma^T",
+            "fallback": "Every missing vector now has the same scalar multiplier."
+          },
+          {
+            "title": "Factor the common return",
+            "detail": "Subtract the stopped vector from the finite sum with full futures.",
+            "math": "U_T-H_T=\\gamma^TG_T\\sum_{t<T}w_t",
+            "fallback": "The vector sum can exhibit cancellation."
+          }
+        ],
+        "boundary": "These are deterministic identities. Prefix dependence holds for arbitrary real discounts and rewards because only finite sums are involved."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The discounted return",
+          "pages": "printed p. 112 / PDF p. 124",
+          "pdf_page": 124,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Action scores",
+          "pages": "printed p. 113 / PDF p. 125",
+          "pdf_page": 125,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=125"
+        }
+      ]
+    },
+    {
+      "slug": "rl-episode-remainder",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section 9.2, error from a stopped episode",
+        "pages": "printed p. 114 / PDF p. 126",
+        "pdf_page": 126,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126"
+      },
+      "notation": [
+        {
+          "term": "M",
+          "meaning": "Uniform upper bound for the norm of a weight."
+        },
+        {
+          "term": "I",
+          "meaning": "Bound for the shortened inner returns."
+        },
+        {
+          "term": "O",
+          "meaning": "Bound for the omitted outer sum."
+        },
+        {
+          "term": "B",
+          "meaning": "Sum of both error bounds."
+        }
+      ],
+      "algorithm": {
+        "title": "Bound the two changes separately",
+        "kind": "A two-term episode bound",
+        "steps": [
+          {
+            "title": "Bound the missing continuation",
+            "detail": "A unit reward sequence has a geometric upper bound.",
+            "math": "0\\le G_T\\le 1/(1-\\gamma)",
+            "fallback": "Every retained position loses this same continuation at a different delay."
+          },
+          {
+            "title": "Control the retained terms",
+            "detail": "The sum of T weights has norm at most TM.",
+            "math": "I=T\\gamma^T M/(1-\\gamma)",
+            "fallback": "Weights that point in opposite directions can give a smaller difference."
+          },
+          {
+            "title": "Control later positions",
+            "detail": "Apply the earlier outer-series estimate to the remaining infinite sum.",
+            "math": "O=\\gamma^T M/(1-\\gamma)^2",
+            "fallback": "One geometric denominator bounds the returns and the other sums the outer tail."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.episode_inner_bound",
+        "BanditRLProof.PolicyGradient.episode_path_bound",
+        "BanditRLProof.PolicyGradient.episode_decay"
+      ],
+      "source_theorems": [
+        {
+          "label": "Loss in the retained terms",
+          "pages": "printed 114 / PDF 126",
+          "pdf_page": 126,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126",
+          "math": "\\|U_T-H_T\\|\\le T\\gamma^TM/(1-\\gamma)",
+          "fallback": "The missing part in the retained terms is bounded using the number of weights and the geometric return.",
+          "plain": "The missing part in the retained terms is bounded using the number of weights and the geometric return.",
+          "relationship": "Apply the norm to the shared continuation identity and sum the weight bounds.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "An episode of length T contains state-action pairs at times zero through T minus one. A retained return includes the current reward and ends at the last observed time. For the error bounds rewards lie in the unit interval and the discount lies between zero inclusive and one exclusive.",
+            "assumptions": "Unit rewards and weights of norm at most M for a nonnegative discount below one.",
+            "parameters": "Every cutoff and every trajectory.",
+            "guarantee": "The missing part in the retained terms is bounded using the number of weights and the geometric return.",
+            "evaluation": "Use constant scalar weights for equality in both error terms, opposite weights for cancellation, a zero-discount identity and a half-discount limit."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Cancellation could improve this estimate."
+          }
+        },
+        {
+          "label": "Full episode error",
+          "pages": "printed 114 / PDF 126",
+          "pdf_page": 126,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126",
+          "math": "\\|U_\\infty-H_T\\|\\le O+I",
+          "fallback": "The complete vector differs from the episode by at most the geometric outer tail plus the retained-return bound.",
+          "plain": "The complete vector differs from the episode by at most the geometric outer tail plus the retained-return bound.",
+          "relationship": "Insert the partial sum with complete returns and add the two inequalities.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "An episode of length T contains state-action pairs at times zero through T minus one. A retained return includes the current reward and ends at the last observed time. For the error bounds rewards lie in the unit interval and the discount lies between zero inclusive and one exclusive.",
+            "assumptions": "A complete normed real target with the same boundedness and discount assumptions.",
+            "parameters": "All trajectories and natural horizons.",
+            "guarantee": "The complete vector differs from the episode by at most the geometric outer tail plus the retained-return bound.",
+            "evaluation": "Use constant scalar weights for equality in both error terms, opposite weights for cancellation, a zero-discount identity and a half-discount limit."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The formula includes the empty horizon."
+          }
+        },
+        {
+          "label": "Both terms vanish",
+          "pages": "printed 114 / PDF 126",
+          "pdf_page": 126,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126",
+          "math": "O+I\\longrightarrow0",
+          "fallback": "The numerical expression tends to zero for a fixed discount.",
+          "plain": "The numerical expression tends to zero for a fixed discount.",
+          "relationship": "Use geometric decay and geometric decay multiplied by the horizon.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "An episode of length T contains state-action pairs at times zero through T minus one. A retained return includes the current reward and ends at the last observed time. For the error bounds rewards lie in the unit interval and the discount lies between zero inclusive and one exclusive.",
+            "assumptions": "Discount in the half-open unit interval.",
+            "parameters": "Any real scale.",
+            "guarantee": "The numerical expression tends to zero for a fixed discount.",
+            "evaluation": "Use constant scalar weights for equality in both error terms, opposite weights for cancellation, a zero-discount identity and a half-discount limit."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The expression has a limit even for a real coefficient of either sign."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Both missing parts can matter",
+        "intro": "Take unit rewards and scalar weights, discount one half and horizon two.",
+        "steps": [
+          {
+            "title": "Stop both sums",
+            "detail": "The finite estimator uses the two observed rewards.",
+            "math": "H_2=2",
+            "fallback": "There are two retained contributions."
+          },
+          {
+            "title": "Restore the inner futures",
+            "detail": "Allow each retained time to see its infinite return.",
+            "math": "U_2=3,\\quad U_2-H_2=1",
+            "fallback": "This recovers the lost inner part."
+          },
+          {
+            "title": "Restore the remaining times",
+            "detail": "Sum all the discounted contributions.",
+            "math": "U_\\infty=4,\\quad U_\\infty-U_2=1",
+            "fallback": "The omitted outer times contribute one more unit."
+          }
+        ],
+        "takeaway": "The pathwise error is two in this example. Reversing the second weight makes the inner error zero.",
+        "boundary": "A constant nonzero scalar weight need not be a policy score. This example tests the deterministic estimate and provides no lower bound for statistical bias."
+      },
+      "proof_bridge": {
+        "title": "Add the bounds and take the limit",
+        "summary": "Use the finite sum with complete future returns as the intermediate vector.",
+        "steps": [
+          {
+            "title": "Split the norm",
+            "detail": "The triangle inequality accounts for both omitted parts.",
+            "math": "\\|U_\\infty-H_T\\|\\le O+I",
+            "fallback": "An upper bound need not be tight on any particular stochastic model."
+          },
+          {
+            "title": "Fix the discount",
+            "detail": "A geometric power tends to zero.",
+            "math": "\\gamma^T\\to0",
+            "fallback": "For the outer term all other factors are constant."
+          },
+          {
+            "title": "Absorb the horizon",
+            "detail": "A geometric sequence times this linear factor still tends to zero.",
+            "math": "T\\gamma^T\\to0",
+            "fallback": "The entire deterministic estimate tends to zero."
+          }
+        ],
+        "boundary": "The complete-space hypothesis belongs to the infinite vector series. The other estimates use only finite sums, scalar returns and norms."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The discounted return",
+          "pages": "printed p. 112 / PDF p. 124",
+          "pdf_page": 124,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Action scores",
+          "pages": "printed p. 113 / PDF p. 125",
+          "pdf_page": 125,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=125"
+        }
+      ]
+    },
+    {
+      "slug": "rl-episode-integrability",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section 9.2, finite episode as a random vector",
+        "pages": "printed p. 114 / PDF p. 126",
+        "pdf_page": 126,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126"
+      },
+      "notation": [
+        {
+          "term": "X",
+          "meaning": "Finite observation alphabet."
+        },
+        {
+          "term": "p",
+          "meaning": "Projection to an initial finite vector."
+        },
+        {
+          "term": "g",
+          "meaning": "Function of that vector alone."
+        },
+        {
+          "term": "ν",
+          "meaning": "Probability law on full trajectories."
+        }
+      ],
+      "algorithm": {
+        "title": "Read only finitely many coordinates",
+        "kind": "Measurability and integrability of the prefix",
+        "steps": [
+          {
+            "title": "Project",
+            "detail": "Read a finite prefix of the trajectory.",
+            "math": "p(\\omega)=(X_0,\\ldots,X_T)",
+            "fallback": "One spare entry allows a uniform representation even when T is zero."
+          },
+          {
+            "title": "Extend",
+            "detail": "Complete each prefix to an arbitrary path by repeating its first symbol.",
+            "math": "\\tilde\\omega_i=X_0\\quad(i>T)",
+            "fallback": "Only positions strictly below T affect the estimator."
+          },
+          {
+            "title": "Compute",
+            "detail": "Apply the finite formula to the extension.",
+            "math": "H_T=g\\circ p",
+            "fallback": "The spare coordinate and the chosen extension have no effect."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.episode_measurable",
+        "BanditRLProof.PolicyGradient.episode_integrable"
+      ],
+      "source_theorems": [
+        {
+          "label": "Measurable finite calculation",
+          "pages": "printed 114 / PDF 126",
+          "pdf_page": 126,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126",
+          "math": "\\omega\\mapsto H_T(\\omega)",
+          "fallback": "The stopped estimator is measurable with a second-countable Borel target.",
+          "plain": "The stopped estimator is measurable with a second-countable Borel target.",
+          "relationship": "Compose the coordinate functions with rewards and weights, then apply finite sums.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let each observation lie in a finite space with measurable singletons. Use a fixed finite horizon and a vector weight on that alphabet. The trajectory law can be any probability law. The integrability claim permits a general real normed range.",
+            "assumptions": "Finite observable alphabet with measurable singletons and a second-countable Borel normed target.",
+            "parameters": "Any real discount, weights, rewards and horizon.",
+            "guarantee": "The stopped estimator is measurable with a second-countable Borel target.",
+            "evaluation": "Test a two-coordinate weight, negative discount in a finite sum, arbitrary normed weights on one symbol and a measurable empty observation type."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Only finite operations occur."
+          }
+        },
+        {
+          "label": "Integrability by a finite prefix",
+          "pages": "printed 114 / PDF 126",
+          "pdf_page": 126,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126",
+          "math": "H_T=g\\circ p\\in L^1(\\nu)",
+          "fallback": "The stopped estimator is integrable under any trajectory probability.",
+          "plain": "The stopped estimator is integrable under any trajectory probability.",
+          "relationship": "Factor through the finite prefix, use integrability on that finite set and compose with the projection.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let each observation lie in a finite space with measurable singletons. Use a fixed finite horizon and a vector weight on that alphabet. The trajectory law can be any probability law. The integrability claim permits a general real normed range.",
+            "assumptions": "Finite alphabet with measurable singletons and a probability on trajectories.",
+            "parameters": "Any real discount, weights, rewards and horizon.",
+            "guarantee": "The stopped estimator is integrable under any trajectory probability.",
+            "evaluation": "Test a two-coordinate weight, negative discount in a finite sum, arbitrary normed weights on one symbol and a measurable empty observation type."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The target can be any real normed space."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two possible labels over two observed times",
+        "intro": "Each observation is false or true. Only the first two positions enter the stopped vector.",
+        "steps": [
+          {
+            "title": "Count observed prefixes",
+            "detail": "Each of the first two labels has two possibilities.",
+            "math": "2^2=4",
+            "fallback": "Possible paths after the prefix may still be infinite in number."
+          },
+          {
+            "title": "Add the spare coordinate",
+            "detail": "The representation in the proof uses a third entry.",
+            "math": "2^3=8",
+            "fallback": "The two extensions of each observed pair return the same vector."
+          },
+          {
+            "title": "Average",
+            "detail": "Group the probabilities by the observed pair.",
+            "math": "\\mathbb E H_2=\\sum_x p_x g_x",
+            "fallback": "There are at most four distinct outputs."
+          }
+        ],
+        "takeaway": "A finite number of possible output vectors suffices to establish the required integrability.",
+        "boundary": "With an empty observed prefix the vector is identically zero. An unused coordinate in the factorization introduces no dependence on the observation."
+      },
+      "proof_bridge": {
+        "title": "Two routes for two claims",
+        "summary": "Measurability can be read from the arithmetic formula. Integrability can be obtained directly from the prefix representation.",
+        "steps": [
+          {
+            "title": "Measure the formula",
+            "detail": "Each coordinate and each function on the finite alphabet is measurable.",
+            "math": "\\omega\\mapsto r(X_{t+j})",
+            "fallback": "Finite sums and continuous scalar multiplication preserve measurability under the Borel assumptions."
+          },
+          {
+            "title": "Push the law forward",
+            "detail": "The distribution of the prefix is a probability on a finite set.",
+            "math": "\\nu_p=\\nu\\circ p^{-1}",
+            "fallback": "Every normed-space-valued function on this finite measured set is integrable."
+          },
+          {
+            "title": "Compose",
+            "detail": "Pull the finite calculation back to the trajectory space.",
+            "math": "\\int\\|g\\circ p\\|\\,d\\nu<\\infty",
+            "fallback": "This argument also supplies strong measurability up to null sets."
+          }
+        ],
+        "boundary": "The Borel claim uses second countability of its target. Integrability uses the finite prefix and does not require that additional topological hypothesis."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The discounted return",
+          "pages": "printed p. 112 / PDF p. 124",
+          "pdf_page": 124,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Action scores",
+          "pages": "printed p. 113 / PDF p. 125",
+          "pdf_page": 125,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=125"
+        }
+      ]
+    },
+    {
+      "slug": "rl-episode-gradient",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section 9.2, the bias of the finite episode",
+        "pages": "printed p. 114 / PDF p. 126",
+        "pdf_page": 126,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126"
+      },
+      "notation": [
+        {
+          "term": "J",
+          "meaning": "Expected discounted return."
+        },
+        {
+          "term": "H(T)",
+          "meaning": "Estimator from the first T positions."
+        },
+        {
+          "term": "M",
+          "meaning": "A bound on the supported score norm at the fixed parameter."
+        },
+        {
+          "term": "B(T)",
+          "meaning": "Sum of the two error terms."
+        }
+      ],
+      "algorithm": {
+        "title": "Control the bias of the finite procedure",
+        "kind": "Mean error of the stopped gradient",
+        "steps": [
+          {
+            "title": "Fix the policy point",
+            "detail": "Read the supported log-score vector at each state and action.",
+            "math": "w(s,a)=\\nabla\\log\\pi_\\theta(a\\mid s)",
+            "fallback": "Use this formula on positive entries and zero on absent entries."
+          },
+          {
+            "title": "Stop the episode",
+            "detail": "Use returns ending before time T to compute the vector.",
+            "math": "H_T=\\sum_{t<T}\\gamma^tG_{t,T}w_t",
+            "fallback": "The data include the initial action from the policy."
+          },
+          {
+            "title": "Measure bias",
+            "detail": "Average over the trajectory law and compare with the true objective gradient.",
+            "math": "\\|\\nabla J(\\theta)-\\mathbb E H_T\\|\\le B_T",
+            "fallback": "The two terms of the preceding estimate supply the upper bound."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.episode_bias",
+        "BanditRLProof.PolicyGradient.episode_gradient_limit"
+      ],
+      "source_theorems": [
+        {
+          "label": "Bias at a specified cutoff",
+          "pages": "printed 114 / PDF 126",
+          "pdf_page": 126,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126",
+          "math": "\\|\\nabla J-\\mathbb E H_T\\|\\le B_T",
+          "fallback": "The norm of the gradient bias is bounded by the omitted outer sum and the truncated inner returns.",
+          "plain": "The norm of the gradient bias is bounded by the omitted outer sum and the truncated inner returns.",
+          "relationship": "Replace the gradient by the mean in Lemma 9.5 and integrate the pathwise norm estimate.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a finite state and action model with measurable singletons, a fixed initial distribution and fixed Markov dynamics. Rewards lie in the unit interval and the discount is nonnegative and below one. Each action probability of the stationary policy is differentiable at the chosen point in a real Hilbert parameter space. The action score is set to zero off support.",
+            "assumptions": "The finite stationary Hilbert model with differentiable action probabilities and a nonnegative score norm bound.",
+            "parameters": "Any natural horizon.",
+            "guarantee": "The norm of the gradient bias is bounded by the omitted outer sum and the truncated inner returns.",
+            "evaluation": "Use a parameter-independent policy with vanishing score, the zero bound at every horizon and a specialization of convergence under fixed dynamics."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "M bounds scores at the chosen parameter. No bound uniform over parameters is assumed."
+          }
+        },
+        {
+          "label": "Convergence of the expected estimator",
+          "pages": "printed 114 / PDF 126",
+          "pdf_page": 126,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126",
+          "math": "\\lim_{T\\to\\infty}\\mathbb E H_T=\\nabla J(\\theta)",
+          "fallback": "The mean of the stopped vector tends to the objective gradient.",
+          "plain": "The mean of the stopped vector tends to the objective gradient.",
+          "relationship": "Sum the finitely many score norms and squeeze the mean error between zero and the decaying bound.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a finite state and action model with measurable singletons, a fixed initial distribution and fixed Markov dynamics. Rewards lie in the unit interval and the discount is nonnegative and below one. Each action probability of the stationary policy is differentiable at the chosen point in a real Hilbert parameter space. The action score is set to zero off support.",
+            "assumptions": "The stated finite stationary model and ambient differentiability at the parameter.",
+            "parameters": "Each fixed parameter satisfying the assumptions and each fixed admissible discount.",
+            "guarantee": "The mean of the stopped vector tends to the objective gradient.",
+            "evaluation": "Use a parameter-independent policy with vanishing score, the zero bound at every horizon and a specialization of convergence under fixed dynamics."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No separate score bound enters this statement."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A parameter-independent policy",
+        "intro": "Take a one-state, one-action model with constant reward. Changing the parameter never changes the action distribution.",
+        "steps": [
+          {
+            "title": "Compute the score",
+            "detail": "The sole action has constant probability one.",
+            "math": "\\nabla\\log 1=0",
+            "fallback": "Its score bound M can be chosen zero."
+          },
+          {
+            "title": "Compute the episode",
+            "detail": "Each vector contribution is zero for every possible horizon.",
+            "math": "H_T=0",
+            "fallback": "The return can be positive even though its gradient vanishes."
+          },
+          {
+            "title": "Read the estimate",
+            "detail": "Both error terms contain M.",
+            "math": "B_T=0,\\quad \\mathbb E H_T=\\nabla J",
+            "fallback": "Here exact equality holds already at finite T."
+          }
+        ],
+        "takeaway": "For a changing policy the theorem guarantees convergence of the expected estimator. Exact equality at every horizon is special to cases such as this example.",
+        "boundary": "The norm of an expectation can be smaller than the expectation of a norm. A pathwise estimate cannot rule out stronger statistical cancellation."
+      },
+      "proof_bridge": {
+        "title": "Use the infinite unbiased estimator once",
+        "summary": "Let U denote the original infinite estimator, whose mean is available from Lemma 9.5.",
+        "steps": [
+          {
+            "title": "Subtract the expectations",
+            "detail": "Both the infinite and the finite vectors are integrable.",
+            "math": "\\nabla J-\\mathbb E H_T=\\mathbb E(U-H_T)",
+            "fallback": "The probability law includes the action drawn at the initial state."
+          },
+          {
+            "title": "Use the norm bound",
+            "detail": "The expectation of the norm is bounded by the same pathwise envelope.",
+            "math": "\\|\\mathbb E(U-H_T)\\|\\le B_T",
+            "fallback": "There is no union bound over time."
+          },
+          {
+            "title": "Let the horizon increase",
+            "detail": "There are finitely many score entries at the fixed parameter. Their norm sum is a finite upper bound.",
+            "math": "\\mathbb E H_T\\to \\nabla J(\\theta)",
+            "fallback": "Use geometric decay at the fixed discount."
+          }
+        ],
+        "boundary": "The two-term bound is derived for a common cutoff with zero continuation. It leaves the source's shorter bias order unsettled."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The discounted return",
+          "pages": "printed p. 112 / PDF p. 124",
+          "pdf_page": 124,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Action scores",
+          "pages": "printed p. 113 / PDF p. 125",
+          "pdf_page": 125,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=125"
+        }
+      ]
     }
   ]
 }
