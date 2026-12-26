@@ -36047,6 +36047,152 @@
         "BanditRLProof.RL.BellmanRank.qRank",
         "BanditRLProof.RL.BellmanRank.vRank"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.transition_dimension",
+      "title": "Positive horizon forces positive dimension",
+      "chapter": "rl-transition-dimension",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "On nonempty spaces any normalized representation of the transition at an active stage requires positive dimension.",
+      "math": "H>0\\quad\\Longrightarrow\\quad d>0",
+      "intuition": "Integrate the constant function one against a transition. In dimension zero the singleton expansion gives zero.",
+      "why": "The first row of the proposed V factorization is a unit vector. Its existence follows from the probability law of any active transition on nonempty state and action spaces.",
+      "position": "Positive horizon forces positive dimension",
+      "proof_idea": "Integrate the constant function one against a transition. In dimension zero the singleton expansion gives zero.",
+      "lean_notes": "The probability axiom supplies a contradiction even if there is a single successor.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.normalizedTransitions"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.transition_row",
+      "title": "A bounded representation of the next state law",
+      "chapter": "rl-transition-row",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "The expectation of the pair feature at date h has norm at most one and represents the next state probabilities for all policies in the family.",
+      "math": "\\begin{gathered}X_f=\\int\\phi_h\\,d\\nu_{f,h}\\\\\\lVert X_f\\rVert\\le1\\\\p_{f,h+1}(s)=\\langle X_f,\\psi_h(s)\\rangle\\end{gathered}",
+      "intuition": "Apply the composition identity to an indicator, substitute the transition pairing and integrate the bounded feature.",
+      "why": "Averaging a transition feature over the current state and action gives a vector that represents the next state distribution. Taking this expectation preserves the unit norm bound.",
+      "position": "A bounded representation of the next state law",
+      "proof_idea": "Apply the composition identity to an indicator, substitute the transition pairing and integrate the bounded feature.",
+      "lean_notes": "The row uses the pair distribution at the preceding date.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.normalizedTransitions",
+        "BanditRLProof.RL.BellmanRank.occupancy_laws",
+        "BanditRLProof.RL.BellmanRank.feature_means",
+        "BanditRLProof.RL.BellmanRank.representsLaw",
+        "BanditRLProof.DiscountedRL.integral_after_kernel"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.initial_value_factors",
+      "title": "A unit direction for the initial expectation",
+      "chapter": "rl-initial-value-factors",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "One fixed unit vector and columns given by the mean test values times that vector factor the entire initial table with budgets one and B times c.",
+      "math": "\\begin{gathered}\\lVert u\\rVert=1,\\quad X_f=u\\\\W_g=(\\int r_g\\,d\\mu)u\\\\\\lVert W_g\\rVert\\le Bc\\end{gathered}",
+      "intuition": "Use a coordinate vector, integrate the absolute bound and simplify its squared norm in the pairing.",
+      "why": "No transition precedes the initial state. A shared initial law makes every matrix row identical. Choose one unit direction and put each expected value into the coefficient of that direction.",
+      "position": "A unit direction for the initial expectation",
+      "proof_idea": "Use a coordinate vector, integrate the absolute bound and simplify its squared norm in the pairing.",
+      "lean_notes": "The test functions are individually integrable under the given initial law.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.factors"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.successor_value_factors",
+      "title": "Exact successor factors for bounded tests",
+      "chapter": "rl-successor-value-factors",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The integral of each bounded test with respect to the actual next state law has the displayed factors and budgets.",
+      "math": "\\begin{gathered}W_g=\\sum_s r_g(s)\\psi_h(s)\\\\E(f,g)=\\langle X_f,W_g\\rangle\\\\\\lVert X_f\\rVert\\le1,\\quad\\lVert W_g\\rVert\\le Bc\\end{gathered}",
+      "intuition": "Use the preceding row lemma and finite integral formula, then specialize the weighted-sum bound to the given test.",
+      "why": "The next state law is already represented by a mean feature. Put the state test weights on the successor features, then apply the normalization inequality to bound the resulting vector.",
+      "position": "Exact successor factors for bounded tests",
+      "proof_idea": "Use the preceding row lemma and finite integral formula, then specialize the weighted-sum bound to the given test.",
+      "lean_notes": "The state test is arbitrary within its common cap.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.transition_row",
+        "BanditRLProof.RL.BellmanRank.occupancy_sum",
+        "BanditRLProof.RL.BellmanRank.occupancy_laws",
+        "BanditRLProof.RL.BellmanRank.normalizedTransitions",
+        "BanditRLProof.RL.BellmanRank.factors"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.normalized_value_rank",
+      "title": "A quantitative V rank bound from conditional means",
+      "chapter": "rl-normalized-value-rank",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A common bound on conditional means at the tested greedy actions gives the stated budgets in the original dimension, including the required integrability.",
+      "math": "\\begin{gathered}\\lvert b_{h,g}(s)\\rvert\\le c\\\\\\mathrm{rank}_V\\le d\\\\B_X=1,\\qquad B_W=Bc\\end{gathered}",
+      "intuition": "Check the observed losses with the absolute score bound. Use the two different factorizations at the initial and successor dates.",
+      "why": "The one-step score bound controls integrability. A separate bound on conditional mean residuals controls the column norm. The two parts enter at different places in the proof.",
+      "position": "A quantitative V rank bound from conditional means",
+      "proof_idea": "Check the observed losses with the absolute score bound. Use the two different factorizations at the initial and successor dates.",
+      "lean_notes": "The underlying V rank also follows by forgetting the specified constants.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.transition_dimension",
+        "BanditRLProof.RL.BellmanRank.initial_value_factors",
+        "BanditRLProof.RL.BellmanRank.successor_value_factors",
+        "BanditRLProof.RL.BellmanRank.loss_integrable",
+        "BanditRLProof.RL.BellmanRank.observation_probability",
+        "BanditRLProof.RL.BellmanRank.valueBudgets"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.transition_budgets",
+      "title": "Two explicit choices of budgets",
+      "chapter": "rl-transition-budgets",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Under the absolute score cap the dimension is preserved and a column budget of B times twice H plus one suffices. Under the additional positive-horizon conditional mean hypothesis, the printed column budget works.",
+      "math": "\\begin{gathered}\\mathrm{rank}_V\\le d,\\quad B_X=1\\\\B_W=B(2H+1)\\\\H\\ge1,\\ \\lvert b\\rvert\\le H\\ \\Longrightarrow B_W=BH\\end{gathered}",
+      "intuition": "Use the quantitative rank theorem with the general step bound and then again with the supplied stronger bound.",
+      "why": "Normalized transitions preserve the dimension bound on V rank. To use the very same normalization constant in a bound for the column norm, one must track the size of the conditional residual.",
+      "position": "Two explicit choices of budgets",
+      "proof_idea": "Use the quantitative rank theorem with the general step bound and then again with the supplied stronger bound.",
+      "lean_notes": "Each displayed budget is an admissible choice. No optimality is claimed.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.normalized_value_rank",
+        "BanditRLProof.RL.BellmanRank.bounded_step_mean",
+        "BanditRLProof.RL.BellmanRank.valueBudgets"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.unit_budget_failure",
+      "title": "The supplied unit normalization does not force unit budgets",
+      "chapter": "rl-unit-budget-failure",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The two-candidate model realizes the optimum and meets the printed score and transition bounds. A unit row and column of norm at most two work in dimension one, but two unit budgets fail in every dimension.",
+      "math": "\\begin{gathered}B=H=1,\\quad E(+,-)=-2\\\\{}(B_X,B_W)=(1,2)\\ \\text{works in }d=1\\\\{}(1,1)\\ \\text{fails for all }d\\end{gathered}",
+      "intuition": "Evaluate the negative score exactly and use the absolute entry inequality to exclude unit factors. Apply the conditional theorem with cap two for the positive result.",
+      "why": "A deterministic one-step example satisfies the score bound and realizes the optimal score. With the supplied normalization equal to one, the stated two unit budgets would force an impossible entry bound.",
+      "position": "The supplied unit normalization does not force unit budgets",
+      "proof_idea": "Evaluate the negative score exactly and use the absolute entry inequality to exclude unit factors. Apply the conditional theorem with cap two for the positive result.",
+      "lean_notes": "The failure concerns the numerical choice relative to the given normalization constant.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.zeroStage",
+        "BanditRLProof.RL.BellmanRank.normalizedTransitions",
+        "BanditRLProof.RL.BellmanRank.normalized_value_rank",
+        "BanditRLProof.RL.BellmanRank.valueBudgets",
+        "BanditRLProof.RL.BellmanRank.error_size",
+        "BanditRLProof.StageControl.switch_seed"
+      ]
     }
   ]
 }

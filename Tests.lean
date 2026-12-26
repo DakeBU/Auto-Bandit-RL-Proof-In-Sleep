@@ -564,3 +564,10 @@ import Tests.PairOccupancyRank
 import Tests.StateOccupancyRank
 import Tests.UnboundedScores
 import Tests.OccupancyObstruction
+import Tests.TransitionDimension
+import Tests.TransitionRow
+import Tests.InitialValueFactors
+import Tests.SuccessorValueFactors
+import Tests.NormalizedValueRank
+import Tests.TransitionBudgets
+import Tests.UnitBudgetFailure

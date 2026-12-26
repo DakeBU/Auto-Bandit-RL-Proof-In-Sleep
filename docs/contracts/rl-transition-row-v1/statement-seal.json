@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Proposition 8.12, the row at a successor date, printed p. 103 / PDF p. 115",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=115"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use normalized transitions with measurable pair features and an initial probability law. Policies may depend on the row index and the date.",
+    "Finite states with measurable singletons, normalized transitions, initial probability and measurable policies."
+  ],
+  "representation": [
+    "The formula constructs successor rows only. There is a separate argument for the initial law.",
+    "Use the existing state and pair laws and integrate a singleton indicator after one transition. The pair feature at date h is averaged for the row of date h plus one."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.transition_row": {
+      "header": "theorem transition_row :\n  ∀ {S A F : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [MeasurableSingletonClass S] {d : ℕ}\n    (M : Model S A) (μ : Measure S) [IsProbabilityMeasure μ] (H h : ℕ)\n    (φ : ℕ → S × A → EuclideanSpace ℝ (Fin d))\n    (ψ : ℕ → S → EuclideanSpace ℝ (Fin d)) (B : ℝ) (π : F → ℕ → S → A),\n    h < H → normalizedTransitions M H φ ψ B → (∀ f i, Measurable (π f i)) →\n    let X := fun f => ∫ x, φ h x ∂pairLaw M μ (π f) h\n    (∀ f, ‖X f‖ ≤ 1) ∧\n    representsLaw (fun f => stateLaw M μ (π f) (h+1)) X (ψ h)",
+      "sha256": "8bea01d596df8079264916146aaadfc1f9c368d2127e2cf1e53eb002d76040a2"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/TransitionRow.lean": "d546dddba6d2f75e57702085542a9022a3967f42469a15c90b2e1b39a6e13218"
+  },
+  "blind_packet_sha256": "fc07e48ee476a6b91783de1d94551ccb953a51c8fc5202903e59e0940661a6a6",
+  "packet_digests": [
+    "fc07e48ee476a6b91783de1d94551ccb953a51c8fc5202903e59e0940661a6a6"
+  ],
+  "reviewed_statement": "def transitionRowTarget : Prop :=\n  ∀ {S A F : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [MeasurableSingletonClass S] {d : ℕ}\n    (M : Model S A) (μ : Measure S) [IsProbabilityMeasure μ] (H h : ℕ)\n    (φ : ℕ → S × A → EuclideanSpace ℝ (Fin d))\n    (ψ : ℕ → S → EuclideanSpace ℝ (Fin d)) (B : ℝ) (π : F → ℕ → S → A),\n    h < H → normalizedTransitions M H φ ψ B → (∀ f i, Measurable (π f i)) →\n    let X := fun f => ∫ x, φ h x ∂pairLaw M μ (π f) h\n    (∀ f, ‖X f‖ ≤ 1) ∧\n    representsLaw (fun f => stateLaw M μ (π f) (h+1)) X (ψ h)",
+  "correspondence": "The feature map is measurable for the general action space. The state space is finite with measurable singletons."
+}

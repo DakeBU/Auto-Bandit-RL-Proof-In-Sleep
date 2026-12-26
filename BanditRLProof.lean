@@ -1177,3 +1177,10 @@ import BanditRLProof.RL.PairOccupancyRank
 import BanditRLProof.RL.StateOccupancyRank
 import BanditRLProof.RL.UnboundedScores
 import BanditRLProof.RL.OccupancyObstruction
+import BanditRLProof.RL.TransitionDimension
+import BanditRLProof.RL.TransitionRow
+import BanditRLProof.RL.InitialValueFactors
+import BanditRLProof.RL.SuccessorValueFactors
+import BanditRLProof.RL.NormalizedValueRank
+import BanditRLProof.RL.TransitionBudgets
+import BanditRLProof.RL.UnitBudgetFailure
