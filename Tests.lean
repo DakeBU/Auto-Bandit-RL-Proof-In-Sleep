@@ -646,3 +646,7 @@ import Tests.MonteCarloReturn
 import Tests.OnlineEmpiricalRisk
 import Tests.OnlineValidationTails
 import Tests.OnlineValidation
+import Tests.InitialOccupation
+import Tests.PolicyFactor
+import Tests.VectorOccupation
+import Tests.CenteredOccupation

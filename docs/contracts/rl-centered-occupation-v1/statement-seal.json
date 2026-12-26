@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Chapter 9, advantage step in the proof of Theorem 9.4, printed p. 113 / PDF p. 125",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=125"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use finite states and actions with measurable singletons. From any initial state probability choose an action with the stationary policy. Each step draws a new state and applies the same policy. The discount lies in the half-open unit interval.",
+    "The row mean is zero under the action distribution at every state. Only the sampled comparison requires unit-interval rewards."
+  ],
+  "representation": [
+    "The equalities hold for centered weights. They provide no derivative or convergence claim about an undiscounted sum of scores.",
+    "Use the existing advantage equal to action value minus state value."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.advantage_shift": {
+      "header": "theorem advantage_shift {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (π : Kernel S A) [IsMarkovKernel π]\n    (μ : Measure S) [IsProbabilityMeasure μ]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1) (r : S × A → ℝ) (w : S × A → E)\n    (hc : ∀ s, ∑ a, (π s).real {a} • w (s,a) = 0) :\n    (∑ x, planMass P γ μ π x • (actionValue P π r γ x • w x)) =\n      ∑ x, planMass P γ μ π x • (advantage P r γ π x • w x)",
+      "sha256": "23f6022f08c5601e763c7ee0169dc9290d888bc109c2cdc1fa7cd744b69755ca"
+    },
+    "BanditRLProof.PolicyGradient.centered_means": {
+      "header": "theorem centered_means {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (π : Kernel S A) [IsMarkovKernel π]\n    (μ : Measure S) [IsProbabilityMeasure μ]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1) (r : S × A → ℝ)\n    (hr : ∀ x, r x ∈ Set.Icc 0 1) (w : S × A → E)\n    (hc : ∀ s, ∑ a, (π s).real {a} • w (s,a) = 0) :\n    let ν := paths (transition P π) (choose π ∘ₘ μ)\n    let U := fun ω => ∑' t : ℕ, γ^t • (futurePay r γ t ω • w (ω t))\n    let V := fun ω => ∑' t : ℕ, γ^t • (actionValue P π r γ (ω t) • w (ω t))\n    let D := planMass P γ μ π\n    (∫ ω, U ω ∂ν) = (∫ ω, V ω ∂ν) ∧\n      (∫ ω, V ω ∂ν) = (1-γ)⁻¹ • (∑ x, D x • (actionValue P π r γ x • w x)) ∧\n      (∫ ω, V ω ∂ν) = (1-γ)⁻¹ • (∑ x, D x • (advantage P r γ π x • w x))",
+      "sha256": "78defcac2dad1908acd0b67c115899eefb6b6b009a6def09d4f6774a754e8804"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/CenteredOccupation.lean": "98a7ce342488cb7774642ecea78619a8ecc9f5fbe8c5f5fc36a6b11c2fd0555e"
+  },
+  "blind_packet_sha256": "5cf1d3ceac58c486bc4c775740f97a59969f611ad89741bb137407ee2e94d200",
+  "packet_digests": [
+    "5cf1d3ceac58c486bc4c775740f97a59969f611ad89741bb137407ee2e94d200"
+  ],
+  "reviewed_statement": "theorem advantage_shift {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (π : Kernel S A) [IsMarkovKernel π]\n    (μ : Measure S) [IsProbabilityMeasure μ]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1) (r : S × A → ℝ) (w : S × A → E)\n    (hc : ∀ s, ∑ a, (π s).real {a} • w (s,a) = 0) :\n    (∑ x, planMass P γ μ π x • (actionValue P π r γ x • w x)) =\n      ∑ x, planMass P γ μ π x • (advantage P r γ π x • w x)\n\ntheorem centered_means {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (π : Kernel S A) [IsMarkovKernel π]\n    (μ : Measure S) [IsProbabilityMeasure μ]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1) (r : S × A → ℝ)\n    (hr : ∀ x, r x ∈ Set.Icc 0 1) (w : S × A → E)\n    (hc : ∀ s, ∑ a, (π s).real {a} • w (s,a) = 0) :\n    let ν := paths (transition P π) (choose π ∘ₘ μ)\n    let U := fun ω => ∑' t : ℕ, γ^t • (futurePay r γ t ω • w (ω t))\n    let V := fun ω => ∑' t : ℕ, γ^t • (actionValue P π r γ (ω t) • w (ω t))\n    let D := planMass P γ μ π\n    (∫ ω, U ω ∂ν) = (∫ ω, V ω ∂ν) ∧\n      (∫ ω, V ω ∂ν) = (1-γ)⁻¹ • (∑ x, D x • (actionValue P π r γ x • w x)) ∧\n      (∫ ω, V ω ∂ν) = (1-γ)⁻¹ • (∑ x, D x • (advantage P r γ π x • w x))",
+  "correspondence": "This step does not settle the derivative identity in Theorem 9.4 or the raw infinite sum of scores."
+}

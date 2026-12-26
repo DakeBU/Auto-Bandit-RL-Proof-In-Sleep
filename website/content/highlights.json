@@ -38741,6 +38741,184 @@
         "BanditRL.OnlineRisk.uniform_tail",
         "BanditRL.OnlineRisk.minimizer_transfer"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.initial_objective",
+      "title": "Objective from a mixed start",
+      "chapter": "rl-initial-occupation",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "The return under the initial pair law equals the initial-state average of values.",
+      "math": "\\mathbb E G_0=\\sum_s\\mu(s)V(s)",
+      "intuition": "Average the forced action values first over actions and then over states.",
+      "why": "A random starting state gives a mixture of state values. Applying the same calculation to a pair indicator recovers the normalized occupation table from Chapter 1.",
+      "position": "Objective from a mixed start",
+      "proof_idea": "Average the forced action values first over actions and then over states.",
+      "lean_notes": "The initial action is drawn from the policy.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.expected_eq_integral_actionValue",
+        "BanditRLProof.DiscountedRL.integral_after_kernel",
+        "BanditRLProof.DiscountedRL.table_integrable"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.discounted_pair",
+      "title": "Normalized pair counts",
+      "chapter": "rl-initial-occupation",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The mixed occupation table gives the normalized expected discounted count of each pair.",
+      "math": "\\begin{gathered}N_x=\\sum_t\\gamma^t\\mathbf1_{\\{X_t=x\\}}\\\\D(x)=(1-\\gamma)\\mathbb E N_x\\end{gathered}",
+      "intuition": "Evaluate the objective identity on a pair indicator and distribute the normalization through the finite sum.",
+      "why": "A random starting state gives a mixture of state values. Applying the same calculation to a pair indicator recovers the normalized occupation table from Chapter 1.",
+      "position": "Normalized pair counts",
+      "proof_idea": "Evaluate the objective identity on a pair indicator and distribute the normalization through the finite sum.",
+      "lean_notes": "This is the existing planning table under the same initial law.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.initial_objective",
+        "BanditRLProof.DiscountedRL.eventPay_bounds"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.marginal_policy",
+      "title": "Policy at a single time",
+      "chapter": "rl-policy-factor",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The marginal on a pair factors into its state marginal and policy probability.",
+      "math": "m_t(s,a)=m_t^S(s)\\pi(a\\mid s)",
+      "intuition": "Write the pair law as a policy kernel applied to a state distribution, including at time zero.",
+      "why": "At each time the action is sampled from the current state using the same policy. That policy factor survives the entire discounted sum, even at a state that is never visited.",
+      "position": "Policy at a single time",
+      "proof_idea": "Write the pair law as a policy kernel applied to a state distribution, including at time zero.",
+      "lean_notes": "There is no conditioning by division.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.marginal_zero",
+        "BanditRLProof.DiscountedRL.marginal_succ",
+        "BanditRLProof.DiscountedRL.choose_apply",
+        "BanditRLProof.DiscountedRL.integral_after_kernel"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.discounted_state",
+      "title": "State visits",
+      "chapter": "rl-policy-factor",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The action sum of the occupation table gives the source’s discounted visitation distribution on states.",
+      "math": "\\begin{gathered}N_s=\\sum_t\\gamma^t\\mathbf1_{\\{S_t=s\\}}\\\\d(s)=(1-\\gamma)\\mathbb E N_s\\end{gathered}",
+      "intuition": "Apply the objective and existing flow formula to a reward that indicates the state.",
+      "why": "At each time the action is sampled from the current state using the same policy. That policy factor survives the entire discounted sum, even at a state that is never visited.",
+      "position": "State visits",
+      "proof_idea": "Apply the objective and existing flow formula to a reward that indicates the state.",
+      "lean_notes": "The initial state counts once.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.initial_objective",
+        "BanditRLProof.DiscountedRL.average_flow",
+        "BanditRLProof.DiscountedRL.eventPay_bounds"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.discounted_factor",
+      "title": "Pair visits",
+      "chapter": "rl-policy-factor",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "The normalized pair table is exactly the product of the state visitation mass and the policy row.",
+      "math": "D(s,a)=d(s)\\pi(a\\mid s)",
+      "intuition": "Use the single-time identity in the two indicator series and pull out the constant probability.",
+      "why": "At each time the action is sampled from the current state using the same policy. That policy factor survives the entire discounted sum, even at a state that is never visited.",
+      "position": "Pair visits",
+      "proof_idea": "Use the single-time identity in the two indicator series and pull out the constant probability.",
+      "lean_notes": "The statement includes zero state mass.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.marginal_policy",
+        "BanditRLProof.PolicyGradient.discounted_state",
+        "BanditRLProof.PolicyGradient.discounted_pair",
+        "BanditRLProof.DiscountedRL.expected_hasSum"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.path_vector_basis",
+      "title": "Convergent vector expansion",
+      "chapter": "rl-vector-occupation",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The discounted series converges to a finite combination of indicator returns.",
+      "math": "\\sum_t\\gamma^t v(X_t)=\\sum_x N_xv(x)",
+      "intuition": "Multiply scalar indicator sums by vectors and add them over the finite type.",
+      "why": "A finite table of vectors can be averaged using the normalized pair counts. Divide by one minus the discount to recover the expected discounted vector sum.",
+      "position": "Convergent vector expansion",
+      "proof_idea": "Multiply scalar indicator sums by vectors and add them over the finite type.",
+      "lean_notes": "The path need not be random.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.pathReturn_summable",
+        "BanditRLProof.DiscountedRL.eventPay_bounds"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.vector_occupation",
+      "title": "Occupation average",
+      "chapter": "rl-vector-occupation",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The expected discounted sum is the normalized table average divided by one minus the discount.",
+      "math": "\\begin{gathered}Y=\\sum_t\\gamma^t v(X_t)\\\\\\mathbb E Y=\\frac{\\sum_xD(x)v(x)}{1-\\gamma}\\end{gathered}",
+      "intuition": "Integrate each scalar indicator times its vector and use the mixed occupancy formula.",
+      "why": "A finite table of vectors can be averaged using the normalized pair counts. Divide by one minus the discount to recover the expected discounted vector sum.",
+      "position": "Occupation average",
+      "proof_idea": "Integrate each scalar indicator times its vector and use the mixed occupancy formula.",
+      "lean_notes": "No centering assumption is needed for this equality.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.path_vector_basis",
+        "BanditRLProof.PolicyGradient.discounted_pair",
+        "BanditRLProof.DiscountedRL.pathReturn_integrable"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.advantage_shift",
+      "title": "Subtract a state value",
+      "chapter": "rl-centered-occupation",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The two occupation sums agree for any row-centered table of weights.",
+      "math": "\\sum_xD_x Q_x w_x=\\sum_x D_x A_x w_x",
+      "intuition": "Factor each pair probability and remove the fixed state value from the inner sum.",
+      "why": "If the policy-weighted mean of the vector is zero at each state, subtracting the state value changes no occupation average. This links the action-value and advantage expressions to the sampled mean.",
+      "position": "Subtract a state value",
+      "proof_idea": "Factor each pair probability and remove the fixed state value from the inner sum.",
+      "lean_notes": "The algebraic shift permits any real reward table.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.discounted_factor"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.centered_means",
+      "title": "Common mean",
+      "chapter": "rl-centered-occupation",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The sampled and action-value trajectory means coincide with the two scaled occupation averages.",
+      "math": "\\begin{gathered}U=\\sum_t\\gamma^tG_tw_t\\\\ \\mathbb E U=\\frac{\\sum_xD_x A_x w_x}{1-\\gamma}\\end{gathered}",
+      "intuition": "Use the finite-table sampled comparison, the vector occupation identity and the centered shift.",
+      "why": "If the policy-weighted mean of the vector is zero at each state, subtracting the state value changes no occupation average. This links the action-value and advantage expressions to the sampled mean.",
+      "position": "Common mean",
+      "proof_idea": "Use the finite-table sampled comparison, the vector occupation identity and the centered shift.",
+      "lean_notes": "This identity compares four expressions before identifying a gradient.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.finite_weight_mean",
+        "BanditRLProof.PolicyGradient.vector_occupation",
+        "BanditRLProof.PolicyGradient.advantage_shift"
+      ]
     }
   ]
 }

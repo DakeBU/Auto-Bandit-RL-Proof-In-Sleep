@@ -97276,6 +97276,726 @@
           "url": "https://arxiv.org/pdf/1912.13213v10#page=44"
         }
       ]
+    },
+    {
+      "slug": "rl-initial-occupation",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Chapter 9, the objective and discounted visitation before Theorem 9.4",
+        "pages": "printed p. 112 / PDF p. 124",
+        "pdf_page": 124,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124"
+      },
+      "notation": [
+        {
+          "term": "μ",
+          "meaning": "Initial state probability."
+        },
+        {
+          "term": "π",
+          "meaning": "Stationary action law."
+        },
+        {
+          "term": "X_t",
+          "meaning": "State and action at time t."
+        },
+        {
+          "term": "D(x)",
+          "meaning": "Normalized mass of pair x."
+        }
+      ],
+      "algorithm": {
+        "title": "Choose the first action",
+        "kind": "Initial state and occupation",
+        "steps": [
+          {
+            "title": "Draw the state",
+            "detail": "The initial state has the prescribed law.",
+            "math": "S_0\\sim\\mu",
+            "fallback": "The starting state may be random."
+          },
+          {
+            "title": "Select the action",
+            "detail": "Apply the policy at that state.",
+            "math": "A_0\\sim\\pi(\\cdot\\mid S_0)",
+            "fallback": "The first pair now has a joint law."
+          },
+          {
+            "title": "Run the path",
+            "detail": "Give the first reward weight one.",
+            "math": "G_0=\\sum_{t\\ge0}\\gamma^t r(X_t)",
+            "fallback": "Use the transition and policy for every future pair."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.initial_objective",
+        "BanditRLProof.PolicyGradient.discounted_pair"
+      ],
+      "source_theorems": [
+        {
+          "label": "Objective from a mixed start",
+          "pages": "printed 112 / PDF 124",
+          "pdf_page": 124,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124",
+          "math": "\\mathbb E G_0=\\sum_s\\mu(s)V(s)",
+          "fallback": "The return under the initial pair law equals the initial-state average of values.",
+          "plain": "The return under the initial pair law equals the initial-state average of values.",
+          "relationship": "Average the forced action values first over actions and then over states.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Use finite states and actions with measurable singletons. From any initial state probability choose an action with the stationary policy. Each step draws a new state and applies the same policy. The discount lies in the half-open unit interval.",
+            "assumptions": "The stated finite trajectory model with unit-interval rewards.",
+            "parameters": "Any initial state probability and nonnegative discount below one.",
+            "guarantee": "The return under the initial pair law equals the initial-state average of values.",
+            "evaluation": "Use two equally likely starting states, check total mass one and recover the expected indicator sum at discount one half."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The initial action is drawn from the policy."
+          }
+        },
+        {
+          "label": "Normalized pair counts",
+          "pages": "printed 112 / PDF 124",
+          "pdf_page": 124,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124",
+          "math": "\\begin{gathered}N_x=\\sum_t\\gamma^t\\mathbf1_{\\{X_t=x\\}}\\\\D(x)=(1-\\gamma)\\mathbb E N_x\\end{gathered}",
+          "fallback": "The mixed occupation table gives the normalized expected discounted count of each pair.",
+          "plain": "The mixed occupation table gives the normalized expected discounted count of each pair.",
+          "relationship": "Evaluate the objective identity on a pair indicator and distribute the normalization through the finite sum.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use finite states and actions with measurable singletons. From any initial state probability choose an action with the stationary policy. Each step draws a new state and applies the same policy. The discount lies in the half-open unit interval.",
+            "assumptions": "The stated finite stationary path law.",
+            "parameters": "Any pair and any nonnegative discount below one.",
+            "guarantee": "The mixed occupation table gives the normalized expected discounted count of each pair.",
+            "evaluation": "Use two equally likely starting states, check total mass one and recover the expected indicator sum at discount one half."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This is the existing planning table under the same initial law."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A fair starting bit",
+        "intro": "Start in either of two states with equal probability and choose a fair action in each.",
+        "steps": [
+          {
+            "title": "Average within one state",
+            "detail": "A state value already averages the first action.",
+            "math": "V(s)=\\tfrac12(Q(s,0)+Q(s,1))",
+            "fallback": "Each action has probability one half."
+          },
+          {
+            "title": "Average between states",
+            "detail": "Give each state half of the initial mass.",
+            "math": "J=\\tfrac12(V(0)+V(1))",
+            "fallback": "The two averages have different roles."
+          },
+          {
+            "title": "Count visits",
+            "detail": "At discount one half, the total expected discounted count is two.",
+            "math": "\\sum_{t\\ge0}2^{-t}=2",
+            "fallback": "Multiplying by half produces a probability table."
+          }
+        ],
+        "takeaway": "The expected count of a pair at this discount equals twice its normalized mass.",
+        "boundary": "At zero discount only the starting pair matters."
+      },
+      "proof_bridge": {
+        "title": "Integrate the forced values",
+        "summary": "Each pair has a value defined by starting there. Use the first-pair distribution to average them.",
+        "steps": [
+          {
+            "title": "Integrate by state",
+            "detail": "The conditional distribution of the first action is the policy.",
+            "math": "V(s)=\\mathbb E_{a\\mid s}Q(s,a)",
+            "fallback": "A fixed initial state still involves a random action."
+          },
+          {
+            "title": "Use the finite integral",
+            "detail": "An integral on the finite state space becomes a weighted sum.",
+            "math": "J=\\sum_s\\mu(s)V(s)",
+            "fallback": "This is the existing planning objective."
+          },
+          {
+            "title": "Choose a counting reward",
+            "detail": "Replace the reward by the indicator of one pair.",
+            "math": "D(x)=(1-\\gamma)J_{\\mathbf1_x}",
+            "fallback": "The normalized mixture is the Chapter 1 table."
+          }
+        ],
+        "boundary": "Indicator rewards count every visit to the pair, including the initial choice."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The occupation formula in the proof",
+          "pages": "printed p. 113 / PDF p. 125",
+          "pdf_page": 125,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=125"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Sampled future returns",
+          "pages": "printed p. 114 / PDF p. 126",
+          "pdf_page": 126,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126"
+        }
+      ]
+    },
+    {
+      "slug": "rl-policy-factor",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Chapter 9, state and pair visitation before Theorem 9.4",
+        "pages": "printed p. 112 / PDF p. 124",
+        "pdf_page": 124,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124"
+      },
+      "notation": [
+        {
+          "term": "m_t",
+          "meaning": "Pair distribution at time t."
+        },
+        {
+          "term": "D",
+          "meaning": "Normalized pair table."
+        },
+        {
+          "term": "d",
+          "meaning": "State marginal of D."
+        },
+        {
+          "term": "π",
+          "meaning": "The fixed policy."
+        }
+      ],
+      "algorithm": {
+        "title": "Keep the same policy row",
+        "kind": "State and action visits",
+        "steps": [
+          {
+            "title": "Find the state law",
+            "detail": "At time zero use the starting distribution.",
+            "math": "p_0=\\mu",
+            "fallback": "At later times the preceding transition supplies the new law."
+          },
+          {
+            "title": "Attach an action",
+            "detail": "Use the row belonging to that state.",
+            "math": "m_t(s,a)=p_t(s)\\pi(a\\mid s)",
+            "fallback": "The state can have zero probability."
+          },
+          {
+            "title": "Apply the discount",
+            "detail": "Only the state law changes with time in this product.",
+            "math": "D(s,a)=d(s)\\pi(a\\mid s)",
+            "fallback": "The policy row leaves the sum."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.marginal_policy",
+        "BanditRLProof.PolicyGradient.discounted_state",
+        "BanditRLProof.PolicyGradient.discounted_factor"
+      ],
+      "source_theorems": [
+        {
+          "label": "Policy at a single time",
+          "pages": "printed 112 / PDF 124",
+          "pdf_page": 124,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124",
+          "math": "m_t(s,a)=m_t^S(s)\\pi(a\\mid s)",
+          "fallback": "The marginal on a pair factors into its state marginal and policy probability.",
+          "plain": "The marginal on a pair factors into its state marginal and policy probability.",
+          "relationship": "Write the pair law as a policy kernel applied to a state distribution, including at time zero.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use finite states and actions with measurable singletons. From any initial state probability choose an action with the stationary policy. Each step draws a new state and applies the same policy. The discount lies in the half-open unit interval.",
+            "assumptions": "Finite stationary state and action model.",
+            "parameters": "Every time and pair, without any discount condition.",
+            "guarantee": "The marginal on a pair factors into its state marginal and policy probability.",
+            "evaluation": "Check a forbidden action, an unreachable state, the initial pair at zero discount and a state visited only at the first step."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "There is no conditioning by division."
+          }
+        },
+        {
+          "label": "State visits",
+          "pages": "printed 112 / PDF 124",
+          "pdf_page": 124,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124",
+          "math": "\\begin{gathered}N_s=\\sum_t\\gamma^t\\mathbf1_{\\{S_t=s\\}}\\\\d(s)=(1-\\gamma)\\mathbb E N_s\\end{gathered}",
+          "fallback": "The action sum of the occupation table gives the source’s discounted visitation distribution on states.",
+          "plain": "The action sum of the occupation table gives the source’s discounted visitation distribution on states.",
+          "relationship": "Apply the objective and existing flow formula to a reward that indicates the state.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Use finite states and actions with measurable singletons. From any initial state probability choose an action with the stationary policy. Each step draws a new state and applies the same policy. The discount lies in the half-open unit interval.",
+            "assumptions": "Finite stationary model with an arbitrary start.",
+            "parameters": "Any state and nonnegative discount below one.",
+            "guarantee": "The action sum of the occupation table gives the source’s discounted visitation distribution on states.",
+            "evaluation": "Check a forbidden action, an unreachable state, the initial pair at zero discount and a state visited only at the first step."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The initial state counts once."
+          }
+        },
+        {
+          "label": "Pair visits",
+          "pages": "printed 112 / PDF 124",
+          "pdf_page": 124,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124",
+          "math": "D(s,a)=d(s)\\pi(a\\mid s)",
+          "fallback": "The normalized pair table is exactly the product of the state visitation mass and the policy row.",
+          "plain": "The normalized pair table is exactly the product of the state visitation mass and the policy row.",
+          "relationship": "Use the single-time identity in the two indicator series and pull out the constant probability.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Use finite states and actions with measurable singletons. From any initial state probability choose an action with the stationary policy. Each step draws a new state and applies the same policy. The discount lies in the half-open unit interval.",
+            "assumptions": "The same finite model and stationary policy.",
+            "parameters": "Any pair and nonnegative discount below one.",
+            "guarantee": "The normalized pair table is exactly the product of the state visitation mass and the policy row.",
+            "evaluation": "Check a forbidden action, an unreachable state, the initial pair at zero discount and a state visited only at the first step."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The statement includes zero state mass."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A state that appears only at the start",
+        "intro": "Draw the initial state as a fair bit. Every subsequent state is false. Use a fair action row and discount one half.",
+        "steps": [
+          {
+            "title": "Count the visits to true",
+            "detail": "Only the time-zero term can be nonzero.",
+            "math": "\\Pr(S_0=1)=1/2",
+            "fallback": "All later state probabilities vanish."
+          },
+          {
+            "title": "Normalize the count",
+            "detail": "Multiply by one minus the discount.",
+            "math": "d(1)=(1-1/2)/2=1/4",
+            "fallback": "A state seen only initially retains some mass."
+          },
+          {
+            "title": "Split the two actions",
+            "detail": "Each receives half of the normalized state mass.",
+            "math": "D(1,a)=1/8",
+            "fallback": "Changing the initial state to false gives zero for both."
+          }
+        ],
+        "takeaway": "The formula multiplies by a probability. It remains valid when the state mass vanishes.",
+        "boundary": "A deterministic action rule assigns zero to every forbidden pair at every time."
+      },
+      "proof_bridge": {
+        "title": "From one step to all visits",
+        "summary": "Construct each time marginal by applying the policy to a state law. Evaluate a singleton pair and a singleton state.",
+        "steps": [
+          {
+            "title": "Push the law forward",
+            "detail": "Retaining the state while drawing its action leaves the state law unchanged.",
+            "math": "m_t^S=p_t",
+            "fallback": "This gives a factorization without a ratio."
+          },
+          {
+            "title": "Count the state",
+            "detail": "The indicator of the state is the sum of its pair indicators.",
+            "math": "d(s)=\\sum_a D(s,a)",
+            "fallback": "The total is the normalized state count."
+          },
+          {
+            "title": "Sum the time identities",
+            "detail": "Apply the summable indicator expansions to both state and pair.",
+            "math": "\\sum_t\\gamma^t m_t(s,a)",
+            "fallback": "Pull the unchanged action probability outside the series."
+          }
+        ],
+        "boundary": "The identity holds for all states. It requires no particular choice of a conditional probability on an unreachable event."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The occupation formula in the proof",
+          "pages": "printed p. 113 / PDF p. 125",
+          "pdf_page": 125,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=125"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Sampled future returns",
+          "pages": "printed p. 114 / PDF p. 126",
+          "pdf_page": 126,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126"
+        }
+      ]
+    },
+    {
+      "slug": "rl-vector-occupation",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Chapter 9, occupation step in the proof of Theorem 9.4",
+        "pages": "printed p. 113 / PDF p. 125",
+        "pdf_page": 125,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=125"
+      },
+      "notation": [
+        {
+          "term": "v",
+          "meaning": "A vector assigned to each pair."
+        },
+        {
+          "term": "N_x",
+          "meaning": "Discounted count of pair x."
+        },
+        {
+          "term": "D",
+          "meaning": "Normalized expected counts."
+        }
+      ],
+      "algorithm": {
+        "title": "Group visits to the same point",
+        "kind": "Vector occupation",
+        "steps": [
+          {
+            "title": "Give each visit a vector",
+            "detail": "Whenever a pair appears it contributes its fixed table entry.",
+            "math": "v(X_t)=\\sum_x\\mathbf1_{\\{X_t=x\\}}v(x)",
+            "fallback": "Only one indicator is active."
+          },
+          {
+            "title": "Accumulate its count",
+            "detail": "Each visit has the discount for its own date.",
+            "math": "N_x=\\sum_t\\gamma^t\\mathbf1_{\\{X_t=x\\}}",
+            "fallback": "The count is bounded by a geometric series."
+          },
+          {
+            "title": "Group the contributions",
+            "detail": "Multiply the vector at a point by the total discounted count.",
+            "math": "\\sum_x N_x v(x)",
+            "fallback": "This finite sum is the original discounted trajectory sum."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.path_vector_basis",
+        "BanditRLProof.PolicyGradient.vector_occupation"
+      ],
+      "source_theorems": [
+        {
+          "label": "Convergent vector expansion",
+          "pages": "printed 113 / PDF 125",
+          "pdf_page": 125,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=125",
+          "math": "\\sum_t\\gamma^t v(X_t)=\\sum_x N_xv(x)",
+          "fallback": "The discounted series converges to a finite combination of indicator returns.",
+          "plain": "The discounted series converges to a finite combination of indicator returns.",
+          "relationship": "Multiply scalar indicator sums by vectors and add them over the finite type.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use finite states and actions with measurable singletons. From any initial state probability choose an action with the stationary policy. Each step draws a new state and applies the same policy. The discount lies in the half-open unit interval.",
+            "assumptions": "A finite type and a table in a real Banach space.",
+            "parameters": "Any path and nonnegative discount below one.",
+            "guarantee": "The discounted series converges to a finite combination of indicator returns.",
+            "evaluation": "Use signed vectors in two coordinates. Check summability on any path, the factor two at discount one half, the time-zero term and a table with zero mean."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The path need not be random."
+          }
+        },
+        {
+          "label": "Occupation average",
+          "pages": "printed 113 / PDF 125",
+          "pdf_page": 125,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=125",
+          "math": "\\begin{gathered}Y=\\sum_t\\gamma^t v(X_t)\\\\\\mathbb E Y=\\frac{\\sum_xD(x)v(x)}{1-\\gamma}\\end{gathered}",
+          "fallback": "The expected discounted sum is the normalized table average divided by one minus the discount.",
+          "plain": "The expected discounted sum is the normalized table average divided by one minus the discount.",
+          "relationship": "Integrate each scalar indicator times its vector and use the mixed occupancy formula.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use finite states and actions with measurable singletons. From any initial state probability choose an action with the stationary policy. Each step draws a new state and applies the same policy. The discount lies in the half-open unit interval.",
+            "assumptions": "Finite stationary model and a Banach-valued table.",
+            "parameters": "Arbitrary initial state probability and discount in the half-open unit interval.",
+            "guarantee": "The expected discounted sum is the normalized table average divided by one minus the discount.",
+            "evaluation": "Use signed vectors in two coordinates. Check summability on any path, the factor two at discount one half, the time-zero term and a table with zero mean."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No centering assumption is needed for this equality."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A signed vector at a repeated pair",
+        "intro": "Let a path stay at one point whose vector is one in its first coordinate and negative two in its second.",
+        "steps": [
+          {
+            "title": "Set the discount",
+            "detail": "Take one half at each step.",
+            "math": "v(x)=(1,-2)",
+            "fallback": "Both signs are allowed."
+          },
+          {
+            "title": "Count the point",
+            "detail": "The discounted visits to this one point sum to two.",
+            "math": "N_x=1+1/2+\\cdots=2",
+            "fallback": "All other counts are zero."
+          },
+          {
+            "title": "Multiply the vector",
+            "detail": "Scale the entire vector by the same count.",
+            "math": "2(1,-2)=(2,-4)",
+            "fallback": "A probability table alone would give the unscaled vector."
+          }
+        ],
+        "takeaway": "The factor two reverses the normalization of the occupation table at this discount.",
+        "boundary": "At zero discount the expansion returns exactly the first vector."
+      },
+      "proof_bridge": {
+        "title": "First sum, then integrate",
+        "summary": "Each scalar indicator series has a sum. Multiplying it by a fixed vector and adding over a finite type preserves convergence.",
+        "steps": [
+          {
+            "title": "Establish convergence",
+            "detail": "Use the sum of each indicator series multiplied by its table entry.",
+            "math": "\\sum_t\\gamma^t v(X_t)=\\sum_x N_xv(x)",
+            "fallback": "This equality holds on each path."
+          },
+          {
+            "title": "Exchange a finite sum",
+            "detail": "Every discounted count is integrable.",
+            "math": "\\mathbb E[N_xv(x)]=\\mathbb E[N_x]v(x)",
+            "fallback": "The vector is fixed for this point."
+          },
+          {
+            "title": "Restore the scale",
+            "detail": "Substitute the normalized mass for the expected count.",
+            "math": "\\mathbb E N_x=D(x)/(1-\\gamma)",
+            "fallback": "The denominator is positive."
+          }
+        ],
+        "boundary": "The first argument works on an arbitrary path in a finite type. Only the second step uses the state-action model."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Normalized visitation",
+          "pages": "printed p. 112 / PDF p. 124",
+          "pdf_page": 124,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Monte Carlo estimates",
+          "pages": "printed p. 114 / PDF p. 126",
+          "pdf_page": 126,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126"
+        }
+      ]
+    },
+    {
+      "slug": "rl-centered-occupation",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Chapter 9, advantage step in the proof of Theorem 9.4",
+        "pages": "printed p. 113 / PDF p. 125",
+        "pdf_page": 125,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=125"
+      },
+      "notation": [
+        {
+          "term": "Q",
+          "meaning": "Value starting from a state and action."
+        },
+        {
+          "term": "V",
+          "meaning": "Value starting from a state."
+        },
+        {
+          "term": "A",
+          "meaning": "Difference between Q and V."
+        },
+        {
+          "term": "w",
+          "meaning": "A vector weight with zero policy mean in every row."
+        }
+      ],
+      "algorithm": {
+        "title": "Remove one state value at a time",
+        "kind": "Centered advantages",
+        "steps": [
+          {
+            "title": "Center the row",
+            "detail": "At each state take the mean of the weights using its action probabilities.",
+            "math": "\\sum_a\\pi(a\\mid s)w(s,a)=0",
+            "fallback": "The zero is a vector."
+          },
+          {
+            "title": "Split the value",
+            "detail": "The state component is the same for every action in that row.",
+            "math": "Q(s,a)=A(s,a)+V(s)",
+            "fallback": "The advantage is the remaining part."
+          },
+          {
+            "title": "Cancel",
+            "detail": "The state component multiplies the zero row mean.",
+            "math": "d(s)V(s)\\cdot0=0",
+            "fallback": "Sum the remaining advantages over all states."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.advantage_shift",
+        "BanditRLProof.PolicyGradient.centered_means"
+      ],
+      "source_theorems": [
+        {
+          "label": "Subtract a state value",
+          "pages": "printed 113 / PDF 125",
+          "pdf_page": 125,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=125",
+          "math": "\\sum_xD_x Q_x w_x=\\sum_x D_x A_x w_x",
+          "fallback": "The two occupation sums agree for any row-centered table of weights.",
+          "plain": "The two occupation sums agree for any row-centered table of weights.",
+          "relationship": "Factor each pair probability and remove the fixed state value from the inner sum.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use finite states and actions with measurable singletons. From any initial state probability choose an action with the stationary policy. Each step draws a new state and applies the same policy. The discount lies in the half-open unit interval.",
+            "assumptions": "Finite model, Banach-valued weights and zero weight mean in every policy row.",
+            "parameters": "Any initial state probability and discount from zero up to one exclusive.",
+            "guarantee": "The two occupation sums agree for any row-centered table of weights.",
+            "evaluation": "Use two opposite vectors with fair actions. Check the sampled and advantage expressions, then show that an uncentered constant weight changes the answer."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The algebraic shift permits any real reward table."
+          }
+        },
+        {
+          "label": "Common mean",
+          "pages": "printed 114 / PDF 126",
+          "pdf_page": 126,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126",
+          "math": "\\begin{gathered}U=\\sum_t\\gamma^tG_tw_t\\\\ \\mathbb E U=\\frac{\\sum_xD_x A_x w_x}{1-\\gamma}\\end{gathered}",
+          "fallback": "The sampled and action-value trajectory means coincide with the two scaled occupation averages.",
+          "plain": "The sampled and action-value trajectory means coincide with the two scaled occupation averages.",
+          "relationship": "Use the finite-table sampled comparison, the vector occupation identity and the centered shift.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use finite states and actions with measurable singletons. From any initial state probability choose an action with the stationary policy. Each step draws a new state and applies the same policy. The discount lies in the half-open unit interval.",
+            "assumptions": "Finite stationary model, unit-interval rewards and a centered vector in each policy row.",
+            "parameters": "Any starting probability and nonnegative discount below one.",
+            "guarantee": "The sampled and action-value trajectory means coincide with the two scaled occupation averages.",
+            "evaluation": "Use two opposite vectors with fair actions. Check the sampled and advantage expressions, then show that an uncentered constant weight changes the answer."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This identity compares four expressions before identifying a gradient."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "What happens without centering?",
+        "intro": "Take two equally likely actions whose action values are zero and one. Use the constant weight one.",
+        "steps": [
+          {
+            "title": "Compute the mean",
+            "detail": "The state value is one half.",
+            "math": "V=(0+1)/2=1/2",
+            "fallback": "The weighted action value also averages to one half."
+          },
+          {
+            "title": "Subtract this value",
+            "detail": "The two advantages now have opposite signs.",
+            "math": "A=(-1/2,1/2)",
+            "fallback": "Their mean is zero."
+          },
+          {
+            "title": "Check the weight",
+            "detail": "The mean of two constant unit weights is one.",
+            "math": "\\mathbb E w=1",
+            "fallback": "The subtraction has changed the expected product."
+          }
+        ],
+        "takeaway": "The condition is on the weight. A constant weight generally fails it.",
+        "boundary": "With fair actions the vectors (1, −2) and (−1, 2) do satisfy the required centering."
+      },
+      "proof_bridge": {
+        "title": "Join the expectation formulas",
+        "summary": "For the sampled comparison assume the reward lies between zero and one. Keep the same weight in every expression.",
+        "steps": [
+          {
+            "title": "Use the sampled mean",
+            "detail": "At a fixed time the return has the action value as its conditional mean.",
+            "math": "\\mathbb E[G_tw_t]=\\mathbb E[Q_tw_t]",
+            "fallback": "The integrated series comparison handles the full sums."
+          },
+          {
+            "title": "Use normalized counts",
+            "detail": "Take the table of action values times weights.",
+            "math": "v(x)=Q(x)w(x)",
+            "fallback": "Divide its occupation mean by one minus the discount."
+          },
+          {
+            "title": "Apply centering",
+            "detail": "The state-only contributions vanish after factorization.",
+            "math": "\\sum_xD(x)V(s_x)w(x)=0",
+            "fallback": "The remaining table uses advantages."
+          }
+        ],
+        "boundary": "The equalities hold for centered weights. They provide no derivative or convergence claim about an undiscounted sum of scores."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Action values and advantages in Theorem 9.4",
+          "pages": "printed p. 112 / PDF p. 124",
+          "pdf_page": 124,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Sampled returns in Lemma 9.5",
+          "pages": "printed p. 114 / PDF p. 126",
+          "pdf_page": 126,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126"
+        }
+      ]
     }
   ]
 }

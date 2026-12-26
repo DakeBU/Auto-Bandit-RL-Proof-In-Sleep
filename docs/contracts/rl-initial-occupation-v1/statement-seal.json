@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Chapter 9, the objective and discounted visitation before Theorem 9.4, printed p. 112 / PDF p. 124",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use finite states and actions with measurable singletons. From any initial state probability choose an action with the stationary policy. Each step draws a new state and applies the same policy. The discount lies in the half-open unit interval.",
+    "Use unit-interval rewards in the expected-return identity. A singleton indicator satisfies these bounds."
+  ],
+  "representation": [
+    "Indicator rewards count every visit to the pair, including the initial choice.",
+    "The policy kernel retains the state in the initial pair. The objective is the planning primal cost at the policy value."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.initial_objective": {
+      "header": "theorem initial_objective {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (π : Kernel S A) [IsMarkovKernel π]\n    (μ : Measure S) [IsProbabilityMeasure μ]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1) :\n    expected (transition P π) (choose π ∘ₘ μ) r γ = primalCost μ (stateValue P π r γ)",
+      "sha256": "bf23a7df2c2d2c3fefe9c26d0f9cc47b564aaef4220d657e38de0516eb4c8d7f"
+    },
+    "BanditRLProof.PolicyGradient.discounted_pair": {
+      "header": "theorem discounted_pair {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (π : Kernel S A) [IsMarkovKernel π]\n    (μ : Measure S) [IsProbabilityMeasure μ]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1) (x : S × A) :\n    let ν := paths (transition P π) (choose π ∘ₘ μ)\n    planMass P γ μ π x = (1-γ) * ∫ ω, pathReturn (({x} : Set (S × A)).indicator 1) γ ω ∂ν",
+      "sha256": "8a473e9f185ce6ae5d0dce1bc2209a930d2c433b45c3c82214f8e71039467377"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/InitialOccupation.lean": "fa24e10d3eb204f178b70c85abac347eae21bf9dc51cde44d374c624107493d6"
+  },
+  "blind_packet_sha256": "5cf1d3ceac58c486bc4c775740f97a59969f611ad89741bb137407ee2e94d200",
+  "packet_digests": [
+    "5cf1d3ceac58c486bc4c775740f97a59969f611ad89741bb137407ee2e94d200"
+  ],
+  "reviewed_statement": "theorem initial_objective {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (π : Kernel S A) [IsMarkovKernel π]\n    (μ : Measure S) [IsProbabilityMeasure μ]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1) :\n    expected (transition P π) (choose π ∘ₘ μ) r γ = primalCost μ (stateValue P π r γ)\n\ntheorem discounted_pair {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (π : Kernel S A) [IsMarkovKernel π]\n    (μ : Measure S) [IsProbabilityMeasure μ]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1) (x : S × A) :\n    let ν := paths (transition P π) (choose π ∘ₘ μ)\n    planMass P γ μ π x = (1-γ) * ∫ ω, pathReturn (({x} : Set (S × A)).indicator 1) γ ω ∂ν",
+  "correspondence": "The identities refer to a fixed policy on a finite table. They do not identify a derivative."
+}

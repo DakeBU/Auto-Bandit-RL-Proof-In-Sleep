@@ -1259,3 +1259,7 @@ import BanditRLProof.RL.MonteCarloReturn
 import BanditRLProof.OnlineEmpiricalRisk
 import BanditRLProof.OnlineValidationTails
 import BanditRLProof.OnlineValidation
+import BanditRLProof.RL.InitialOccupation
+import BanditRLProof.RL.PolicyFactor
+import BanditRLProof.RL.VectorOccupation
+import BanditRLProof.RL.CenteredOccupation
