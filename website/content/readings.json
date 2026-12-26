@@ -91086,6 +91086,670 @@
           "url": "https://arxiv.org/pdf/1912.13213v10#page=32"
         }
       ]
+    },
+    {
+      "slug": "online-martingale-steps",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 3.1.1, Definitions 3.6 and 3.7 and Example 3.8",
+        "pages": "printed p. 27 / PDF p. 39",
+        "pdf_page": 39,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=39"
+      },
+      "notation": [
+        {
+          "term": "F_t",
+          "meaning": "Information available at time t."
+        },
+        {
+          "term": "Z_t",
+          "meaning": "The real value of a process at time t."
+        },
+        {
+          "term": "D_t",
+          "meaning": "Cumulative amount deducted by time t."
+        }
+      ],
+      "algorithm": {
+        "title": "Test the process one date at a time",
+        "kind": "One-step conditions",
+        "steps": [
+          {
+            "title": "Check observability",
+            "detail": "The current value is determined by current information.",
+            "math": "Z_t\\text{ is }\\mathcal F_t\\text{-measurable}",
+            "fallback": "The process is adapted."
+          },
+          {
+            "title": "Check integrability",
+            "detail": "Use the expected absolute value at this time.",
+            "math": "\\mathbb E|Z_t|<\\infty",
+            "fallback": "Finiteness is required for every t."
+          },
+          {
+            "title": "Compare the next mean",
+            "detail": "An upper bound suffices for a supermartingale. Equality gives a martingale.",
+            "math": "\\mathbb E[Z_{t+1}\\mid\\mathcal F_t]\\le Z_t",
+            "fallback": "This inequality holds almost surely."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineBetting.definition_3_6",
+        "BanditRL.OnlineBetting.definition_3_7",
+        "BanditRL.OnlineBetting.discard_gain"
+      ],
+      "source_theorems": [
+        {
+          "label": "Definition 3.6, martingale",
+          "pages": "printed 27 / PDF 39",
+          "pdf_page": 39,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=39",
+          "math": "\\mathbb E[Z_{t+1}\\mid\\mathcal F_t]=Z_t",
+          "fallback": "For an adapted integrable process the successive conditional equalities are equivalent to the martingale property.",
+          "plain": "For an adapted integrable process the successive conditional equalities are equivalent to the martingale property.",
+          "relationship": "Read consecutive dates from the general definition. In the reverse direction iterate the one-step equality with the tower property.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A filtered probability space in discrete time starting at zero. Variables are real. Conditional relations hold almost surely at each time.",
+            "assumptions": "A real process on a filtered probability space. Check adaptedness and finite absolute first moments at every time.",
+            "parameters": "All natural times, starting at zero. Conditional equality is almost sure.",
+            "guarantee": "For an adapted integrable process the successive conditional equalities are equivalent to the martingale property.",
+            "evaluation": "Check both directions of the one-step characterizations, including the finite absolute moment."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Finite first absolute moments are expressed as finite nonnegative extended integrals."
+          }
+        },
+        {
+          "label": "Definition 3.7, supermartingale",
+          "pages": "printed 27 / PDF 39",
+          "pdf_page": 39,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=39",
+          "math": "\\mathbb E[Z_{t+1}\\mid\\mathcal F_t]\\le Z_t",
+          "fallback": "For an adapted integrable process the one-step upper bounds are equivalent to the supermartingale property.",
+          "plain": "For an adapted integrable process the one-step upper bounds are equivalent to the supermartingale property.",
+          "relationship": "Use the tower property together with monotonicity to pass from adjacent dates to all ordered dates.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A filtered probability space in discrete time starting at zero. Variables are real. Conditional relations hold almost surely at each time.",
+            "assumptions": "A real process on a filtered probability space. Check adaptedness and finite absolute first moments at every time.",
+            "parameters": "All natural times, starting at zero. Conditional inequality is almost sure.",
+            "guarantee": "For an adapted integrable process the one-step upper bounds are equivalent to the supermartingale property.",
+            "evaluation": "Check both directions of the one-step characterizations, including the finite absolute moment."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The upper bound is on the conditional mean. One realized step can still increase."
+          }
+        },
+        {
+          "label": "Deduct cumulative costs",
+          "pages": "printed 27 / PDF 39",
+          "pdf_page": 39,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=39",
+          "math": "\\begin{gathered}W_t=Z_t-D_t\\\\\\mathbb E[W_{t+1}\\mid\\mathcal F_t]\\le W_t\\end{gathered}",
+          "fallback": "The martingale minus the cumulative deduction is a supermartingale.",
+          "plain": "The martingale minus the cumulative deduction is a supermartingale.",
+          "relationship": "Condition the nondecreasing deduction at the earlier date and subtract the resulting inequality.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A filtered probability space in discrete time starting at zero. Variables are real. Conditional relations hold almost surely at each time.",
+            "assumptions": "A martingale and an adapted integrable real process with almost surely nonnegative increments.",
+            "parameters": "The deduction may be random and known only at its own date.",
+            "guarantee": "The martingale minus the cumulative deduction is a supermartingale.",
+            "evaluation": "Check both directions of the one-step characterizations, including the finite absolute moment."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Taking the initial deduction to be zero models cumulative discarded wealth."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Subtract an increasing cost",
+        "intro": "Begin with a martingale. Deduct the square of the time index from its value at each date.",
+        "steps": [
+          {
+            "title": "At time one",
+            "detail": "The cumulative deduction equals one.",
+            "math": "D_1=1",
+            "fallback": "The adjusted process is one unit below the original."
+          },
+          {
+            "title": "At time two",
+            "detail": "The cumulative deduction is now four.",
+            "math": "D_2=4",
+            "fallback": "Three more units have been deducted."
+          },
+          {
+            "title": "Compare conditional means",
+            "detail": "The original process preserves the mean conditional on time one.",
+            "math": "\\mathbb E[Z_2-4\\mid\\mathcal F_1]=Z_1-4",
+            "fallback": "This is three below the adjusted value at time one."
+          }
+        ],
+        "takeaway": "A deduction with nonnegative increments turns equality into an upper bound.",
+        "boundary": "The mathematical example has no balance constraint. It does not assert that a given account could fund these amounts."
+      },
+      "proof_bridge": {
+        "title": "Subtract a deduction that may depend on the latest outcome",
+        "summary": "Suppose the cumulative deduction is adapted and integrable and does not decrease almost surely.",
+        "steps": [
+          {
+            "title": "Use monotonicity",
+            "detail": "The new cumulative deduction dominates the current amount.",
+            "math": "\\mathbb E[D_{t+1}\\mid\\mathcal F_t]\\ge D_t",
+            "fallback": "The earlier amount is already observable."
+          },
+          {
+            "title": "Subtract the conditional means",
+            "detail": "Integrability allows the subtraction.",
+            "math": "\\begin{gathered}W_t=Z_t-D_t\\\\\\mathbb E[W_{t+1}\\mid\\mathcal F_t]\\le W_t\\end{gathered}",
+            "fallback": "The martingale part preserves its mean."
+          },
+          {
+            "title": "Extend to later dates",
+            "detail": "Use the one-step characterization.",
+            "math": "\\mathbb E[W_j\\mid\\mathcal F_i]\\le W_i\\quad(i\\le j)",
+            "fallback": "This is the library supermartingale property."
+          }
+        ],
+        "boundary": "No predictability of the deduction is required. Nondecreasing cumulative deductions may have zero increments."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Filtered spaces and adapted processes",
+          "pages": "printed p. 26 / PDF p. 38",
+          "pdf_page": 38,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=38"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Conditional expectation in the conversion proof",
+          "pages": "printed p. 28 / PDF p. 40",
+          "pdf_page": 40,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=40"
+        }
+      ]
+    },
+    {
+      "slug": "online-fair-sign",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 3.1.1, Definitions 3.6 and 3.7 and Example 3.8",
+        "pages": "printed p. 27 / PDF p. 39",
+        "pdf_page": 39,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=39"
+      },
+      "notation": [
+        {
+          "term": "c_i",
+          "meaning": "Boolean outcome at coordinate i, corresponding to round i plus one."
+        },
+        {
+          "term": "H_t",
+          "meaning": "The prefix containing exactly t outcomes."
+        },
+        {
+          "term": "S",
+          "meaning": "Sign equal to one on true and negative one on false."
+        }
+      ],
+      "algorithm": {
+        "title": "Grow the observable record",
+        "kind": "The coin history",
+        "steps": [
+          {
+            "title": "Begin with an empty record",
+            "detail": "There is only one possible history before the first toss.",
+            "math": "H_0=()",
+            "fallback": "The first action cannot depend on a toss."
+          },
+          {
+            "title": "Append one outcome",
+            "detail": "Add coordinate t after observing it.",
+            "math": "H_{t+1}=(H_t,c_t)",
+            "fallback": "The earlier record is a projection of the later one."
+          },
+          {
+            "title": "Record observable events",
+            "detail": "Use all inverse images of measurable sets of histories.",
+            "math": "\\mathcal F_t=\\sigma(H_t)",
+            "fallback": "The information increases with t."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineBetting.past_filtration",
+        "BanditRL.OnlineBetting.fair_signed_mean"
+      ],
+      "source_theorems": [
+        {
+          "label": "The exact filtration of prefixes",
+          "pages": "printed 27 / PDF 39",
+          "pdf_page": 39,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=39",
+          "math": "\\mathcal F_t=\\sigma(c_0,\\ldots,c_{t-1})",
+          "fallback": "There exists a filtration generated at each time by the earlier Boolean observations.",
+          "plain": "There exists a filtration generated at each time by the earlier Boolean observations.",
+          "relationship": "Realize each sigma algebra by pulling back measurable sets along the prefix map.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A filtered probability space in discrete time starting at zero. Variables are real. Conditional relations hold almost surely at each time.",
+            "assumptions": "Every coordinate is a measurable Boolean function on one measurable space.",
+            "parameters": "Natural time, with an empty prefix at zero.",
+            "guarantee": "There exists a filtration generated at each time by the earlier Boolean observations.",
+            "evaluation": "Construct the history filtration and compute the mean of a fair sign."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This is a statement about measurability and uses no independence."
+          }
+        },
+        {
+          "label": "Mean of a fair sign",
+          "pages": "printed 27 / PDF 39",
+          "pdf_page": 39,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=39",
+          "math": "\\Pr(A)=1/2\\implies\\mathbb E S=0",
+          "fallback": "The sign of a fair Boolean outcome is integrable and has mean zero.",
+          "plain": "The sign of a fair Boolean outcome is integrable and has mean zero.",
+          "relationship": "Write the signed payoff as twice an indicator minus one.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A filtered probability space in discrete time starting at zero. Variables are real. Conditional relations hold almost surely at each time.",
+            "assumptions": "A measurable Boolean variable on a probability space.",
+            "parameters": "The probability of true equals one half.",
+            "guarantee": "The sign of a fair Boolean outcome is integrable and has mean zero.",
+            "evaluation": "Construct the history filtration and compute the mean of a fair sign."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This conclusion concerns one marginal distribution."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A fair outcome expressed as a sign",
+        "intro": "Let A be the event that a single Boolean observation is true.",
+        "steps": [
+          {
+            "title": "Assign a sign",
+            "detail": "A true observation pays one unit and a false one costs one.",
+            "math": "S=2\\mathbf 1_A-1",
+            "fallback": "The sign is bounded and integrable."
+          },
+          {
+            "title": "Compute the expectation",
+            "detail": "The mean of an indicator is its probability.",
+            "math": "\\mathbb E S=2\\Pr(A)-1",
+            "fallback": "Both terms can be integrated separately."
+          },
+          {
+            "title": "Use fairness",
+            "detail": "The two outcomes have equal probability.",
+            "math": "2(1/2)-1=0",
+            "fallback": "The expected sign vanishes."
+          }
+        ],
+        "takeaway": "The calculation used only the distribution of one observation.",
+        "boundary": "Even a sign copied from an earlier fair observation has this same marginal mean."
+      },
+      "proof_bridge": {
+        "title": "Obtain the filtration from the actual prefixes",
+        "summary": "No probability measure is needed to construct these sigma algebras.",
+        "steps": [
+          {
+            "title": "Read coordinate k",
+            "detail": "Every component of the history is measurable.",
+            "math": "H_t(k)=c_k\\quad(k<t)",
+            "fallback": "The tuple is measurable as a map to a finite product."
+          },
+          {
+            "title": "Truncate later histories",
+            "detail": "For i at most j, keep only the first i components.",
+            "math": "H_i=\\pi_{i,j}(H_j)",
+            "fallback": "The truncation map is measurable."
+          },
+          {
+            "title": "Compare observable events",
+            "detail": "Every event read from the shorter prefix is observable later.",
+            "math": "\\mathcal F_i\\subseteq\\mathcal F_j",
+            "fallback": "Together these sigma algebras form a filtration."
+          }
+        ],
+        "boundary": "The stored coordinates exclude the new toss. Independence of that toss from the stored values is a distinct hypothesis."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Filtered spaces and adapted processes",
+          "pages": "printed p. 26 / PDF p. 38",
+          "pdf_page": 38,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=38"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Conditional expectation in the conversion proof",
+          "pages": "printed p. 28 / PDF p. 40",
+          "pdf_page": 40,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=40"
+        }
+      ]
+    },
+    {
+      "slug": "online-signed-stakes",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 3.1.1, Definitions 3.6 and 3.7 and Example 3.8",
+        "pages": "printed p. 27 / PDF p. 39",
+        "pdf_page": 39,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=39"
+      },
+      "notation": [
+        {
+          "term": "H_t",
+          "meaning": "History of the first t tosses."
+        },
+        {
+          "term": "X_t",
+          "meaning": "Signed stake evaluated on that history."
+        },
+        {
+          "term": "S_t",
+          "meaning": "New sign at coordinate t."
+        },
+        {
+          "term": "Y_t",
+          "meaning": "Net gain on this step."
+        }
+      ],
+      "algorithm": {
+        "title": "Choose the stake, then observe the sign",
+        "kind": "A predictable stake",
+        "steps": [
+          {
+            "title": "Read the earlier record",
+            "detail": "Evaluate the chosen function on its finite input.",
+            "math": "X_t=x_t(H_t)",
+            "fallback": "The stake is measurable at t."
+          },
+          {
+            "title": "Observe one fresh sign",
+            "detail": "Its distribution remains fair after conditioning on the past.",
+            "math": "\\mathbb E[S_t\\mid\\mathcal F_t]=0",
+            "fallback": "Independence gives the unconditional mean."
+          },
+          {
+            "title": "Record the result",
+            "detail": "The gain is known after the toss.",
+            "math": "Y_t=X_tS_t",
+            "fallback": "The gain is measurable at time t plus one."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineBetting.predictable_net_step"
+      ],
+      "source_theorems": [
+        {
+          "label": "The next gain has zero conditional mean",
+          "pages": "printed 27 / PDF 39",
+          "pdf_page": 39,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=39",
+          "math": "\\begin{gathered}Y_t=X_tS_t\\\\\\mathbb E[Y_t\\mid\\mathcal F_t]=0\\end{gathered}",
+          "fallback": "The stake is measurable at t. The gain is measurable at t plus one, is integrable and has conditional mean zero at t.",
+          "plain": "The stake is measurable at t. The gain is measurable at t plus one, is integrable and has conditional mean zero at t.",
+          "relationship": "The stake has finite range at the given time. Pull it outside the conditional expectation and use independence.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A filtered probability space in discrete time starting at zero. Variables are real. Conditional relations hold almost surely at each time.",
+            "assumptions": "The filtration is generated by the recorded prefixes. Each sign is fair and independent of its past.",
+            "parameters": "The stake is an arbitrary real function of the t earlier Boolean observations.",
+            "guarantee": "The stake is measurable at t. The gain is measurable at t plus one, is integrable and has conditional mean zero at t.",
+            "evaluation": "Check the two dates of measurability, integrability of the product and its conditional mean."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Each toss must be independent of the entire earlier history."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Predicting a repeated toss",
+        "intro": "Draw one fair sign. Reuse it on the second round and stake the first sign on that round.",
+        "steps": [
+          {
+            "title": "Check the marginals",
+            "detail": "Each sign is equally likely to be positive or negative.",
+            "math": "\\mathbb E S_0=\\mathbb E S_1=0",
+            "fallback": "Each sign has mean zero."
+          },
+          {
+            "title": "Check the time of the stake",
+            "detail": "The first sign is available when the second stake is chosen.",
+            "math": "X_1=S_0",
+            "fallback": "This rule uses the earlier history only."
+          },
+          {
+            "title": "Compute the gain",
+            "detail": "The second sign repeats the first one.",
+            "math": "Y_1=S_0^2=1",
+            "fallback": "The second gain is always positive."
+          }
+        ],
+        "takeaway": "A fair marginal at each date does not guarantee independence of the past.",
+        "boundary": "The example violates precisely the independence assumption. The second sign can be recovered from the first."
+      },
+      "proof_bridge": {
+        "title": "Condition the product on the earlier history",
+        "summary": "First show that each individual stake has finite range and is measurable.",
+        "steps": [
+          {
+            "title": "Bound the possible values",
+            "detail": "A history of length t has at most two to the power t possible values.",
+            "math": "|X_t|\\le M_t<\\infty",
+            "fallback": "The bound may grow with time."
+          },
+          {
+            "title": "Check integrability",
+            "detail": "A sign has absolute value one.",
+            "math": "|Y_t|=|X_t|",
+            "fallback": "This permits conditioning the product."
+          },
+          {
+            "title": "Take the known factor outside",
+            "detail": "Use independence and the zero mean of the new sign.",
+            "math": "\\begin{gathered}\\mathbb E[Y_t\\mid\\mathcal F_t]\\\\=X_t\\mathbb E[S_t\\mid\\mathcal F_t]=0\\end{gathered}",
+            "fallback": "The stake is known at the conditioning date."
+          }
+        ],
+        "boundary": "No time-independent bound on all stakes is assumed. The deterministic rule has a finite input set at each fixed date."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Filtered spaces and adapted processes",
+          "pages": "printed p. 26 / PDF p. 38",
+          "pdf_page": 38,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=38"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Conditional expectation in the conversion proof",
+          "pages": "printed p. 28 / PDF p. 40",
+          "pdf_page": 40,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=40"
+        }
+      ]
+    },
+    {
+      "slug": "online-betting-gain",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 3.1.1, Definitions 3.6 and 3.7 and Example 3.8",
+        "pages": "printed p. 27 / PDF p. 39",
+        "pdf_page": 39,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=39"
+      },
+      "notation": [
+        {
+          "term": "Z_t",
+          "meaning": "Total gain after t completed rounds."
+        },
+        {
+          "term": "Y_t",
+          "meaning": "Gain on round t plus one."
+        },
+        {
+          "term": "F_t",
+          "meaning": "Information from exactly the first t tosses."
+        }
+      ],
+      "algorithm": {
+        "title": "Accumulate the signed gains",
+        "kind": "Cumulative gain",
+        "steps": [
+          {
+            "title": "Start from the empty sum",
+            "detail": "No stake has been settled yet.",
+            "math": "Z_0=0",
+            "fallback": "The initial gain vanishes pointwise."
+          },
+          {
+            "title": "Settle one round",
+            "detail": "Add the product of the earlier stake and the new sign.",
+            "math": "Z_{t+1}=Z_t+Y_t",
+            "fallback": "The new value is observable at t plus one."
+          },
+          {
+            "title": "Condition at the earlier time",
+            "detail": "The new increment has zero conditional mean.",
+            "math": "\\mathbb E[Z_{t+1}\\mid\\mathcal F_t]=Z_t",
+            "fallback": "The earlier total is already known."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineBetting.example_3_8"
+      ],
+      "source_theorems": [
+        {
+          "label": "Example 3.8, accumulated signed gains",
+          "pages": "printed 27 / PDF 39",
+          "pdf_page": 39,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=39",
+          "math": "\\begin{gathered}Z_0=0,\\quad Z_t=\\sum_{i<t}X_iS_i\\\\\\mathbb E[Z_{t+1}\\mid\\mathcal F_t]=Z_t\\end{gathered}",
+          "fallback": "The cumulative gain starts at zero and is a martingale for the filtration generated by earlier tosses.",
+          "plain": "The cumulative gain starts at zero and is a martingale for the filtration generated by earlier tosses.",
+          "relationship": "Insert each gain as a centered difference at the date when it becomes observable.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A filtered probability space in discrete time starting at zero. Variables are real. Conditional relations hold almost surely at each time.",
+            "assumptions": "Each Boolean outcome has probability one half of true and is independent of the complete previous record.",
+            "parameters": "Deterministic signed stakes, even odds and natural time starting with zero gain.",
+            "guarantee": "The cumulative gain starts at zero and is a martingale for the filtration generated by earlier tosses.",
+            "evaluation": "Verify the initial value, the martingale property and the conditional identity at every time."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The equality holds almost surely at every time. Each stake may be any real number based on its prefix."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A loss followed by a negative stake",
+        "intro": "Stake one on the first round. On the second, stake the first sign. Assume the first sign was negative.",
+        "steps": [
+          {
+            "title": "Read the first total",
+            "detail": "The unit stake lost one.",
+            "math": "Z_1=-1,\\qquad X_1=-1",
+            "fallback": "The next stake now favors the negative outcome."
+          },
+          {
+            "title": "List both continuations",
+            "detail": "A positive sign causes a second loss. A negative sign recovers the loss.",
+            "math": "Z_2\\in\\{-2,0\\}",
+            "fallback": "Both continuations have conditional probability one half."
+          },
+          {
+            "title": "Compute the conditional average",
+            "detail": "Average the two possible totals.",
+            "math": "(-2+0)/2=-1",
+            "fallback": "The mean matches the first total."
+          }
+        ],
+        "takeaway": "The stake changes its sign based on past outcomes. This leaves the conditional mean unchanged.",
+        "boundary": "The concrete test realizes an independent infinite Boolean stream. Repetition of just one fair sign fails the martingale property."
+      },
+      "proof_bridge": {
+        "title": "Use the shared partial sum result",
+        "summary": "The library indexes the first increment by one. The finite prefix in the learning chapter uses coordinate zero for that increment.",
+        "steps": [
+          {
+            "title": "Shift the index",
+            "detail": "Insert a zero at index zero in the difference process.",
+            "math": "A_0=0,\\quad A_{t+1}=Y_t",
+            "fallback": "The shift places the increment at its observation date."
+          },
+          {
+            "title": "Check the hypotheses",
+            "detail": "The differences are adapted, integrable and centered given the earlier date.",
+            "math": "\\mathbb E[A_{t+1}\\mid\\mathcal F_t]=0",
+            "fallback": "These are the three requirements of the shared contract."
+          },
+          {
+            "title": "Identify the two sums",
+            "detail": "Match terms after the shift.",
+            "math": "Z_t=\\sum_{i<t}A_{i+1}",
+            "fallback": "The library theorem now supplies the martingale."
+          }
+        ],
+        "boundary": "The rule uses every earlier toss and no future tosses. Each new outcome must be independent of the whole previous record."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Filtered spaces and adapted processes",
+          "pages": "printed p. 26 / PDF p. 38",
+          "pdf_page": 38,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=38"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Conditional expectation in the conversion proof",
+          "pages": "printed p. 28 / PDF p. 40",
+          "pdf_page": 40,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=40"
+        }
+      ]
     }
   ]
 }

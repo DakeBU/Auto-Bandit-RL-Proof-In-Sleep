@@ -612,3 +612,7 @@ import Tests.OnlineLogisticSupport
 import Tests.OnlineLogisticMinimum
 import Tests.OnlineLogisticSeparation
 import Tests.OnlineLogisticTraining
+import Tests.OnlineMartingaleSteps
+import Tests.OnlineFairSign
+import Tests.OnlineSignedStakes
+import Tests.OnlineBettingGain

@@ -37288,6 +37288,133 @@
         "BanditRL.OnlineTraining.logistic_data",
         "BanditRL.OnlineTraining.quadratic_minimum"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineBetting.definition_3_6",
+      "title": "Definition 3.6, martingale",
+      "chapter": "online-martingale-steps",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "For an adapted integrable process the successive conditional equalities are equivalent to the martingale property.",
+      "math": "\\mathbb E[Z_{t+1}\\mid\\mathcal F_t]=Z_t",
+      "intuition": "Read consecutive dates from the general definition. In the reverse direction iterate the one-step equality with the tower property.",
+      "why": "A relation at successive times can determine every conditional comparison between earlier and later times. Integrability and the information available at each date are part of both definitions.",
+      "position": "Definition 3.6, martingale",
+      "proof_idea": "Read consecutive dates from the general definition. In the reverse direction iterate the one-step equality with the tower property.",
+      "lean_notes": "Finite first absolute moments are expressed as finite nonnegative extended integrals.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineBetting.definition_3_7",
+      "title": "Definition 3.7, supermartingale",
+      "chapter": "online-martingale-steps",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "For an adapted integrable process the one-step upper bounds are equivalent to the supermartingale property.",
+      "math": "\\mathbb E[Z_{t+1}\\mid\\mathcal F_t]\\le Z_t",
+      "intuition": "Use the tower property together with monotonicity to pass from adjacent dates to all ordered dates.",
+      "why": "A relation at successive times can determine every conditional comparison between earlier and later times. Integrability and the information available at each date are part of both definitions.",
+      "position": "Definition 3.7, supermartingale",
+      "proof_idea": "Use the tower property together with monotonicity to pass from adjacent dates to all ordered dates.",
+      "lean_notes": "The upper bound is on the conditional mean. One realized step can still increase.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineBetting.discard_gain",
+      "title": "Deduct cumulative costs",
+      "chapter": "online-martingale-steps",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The martingale minus the cumulative deduction is a supermartingale.",
+      "math": "\\begin{gathered}W_t=Z_t-D_t\\\\\\mathbb E[W_{t+1}\\mid\\mathcal F_t]\\le W_t\\end{gathered}",
+      "intuition": "Condition the nondecreasing deduction at the earlier date and subtract the resulting inequality.",
+      "why": "A relation at successive times can determine every conditional comparison between earlier and later times. Integrability and the information available at each date are part of both definitions.",
+      "position": "Deduct cumulative costs",
+      "proof_idea": "Condition the nondecreasing deduction at the earlier date and subtract the resulting inequality.",
+      "lean_notes": "Taking the initial deduction to be zero models cumulative discarded wealth.",
+      "dependencies": [
+        "BanditRL.OnlineBetting.definition_3_6",
+        "BanditRL.OnlineBetting.definition_3_7"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineBetting.past_filtration",
+      "title": "The exact filtration of prefixes",
+      "chapter": "online-fair-sign",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "There exists a filtration generated at each time by the earlier Boolean observations.",
+      "math": "\\mathcal F_t=\\sigma(c_0,\\ldots,c_{t-1})",
+      "intuition": "Realize each sigma algebra by pulling back measurable sets along the prefix map.",
+      "why": "A finite list of observed outcomes determines the information at a date. The current toss has its own distribution, separate from the information in that list.",
+      "position": "The exact filtration of prefixes",
+      "proof_idea": "Realize each sigma algebra by pulling back measurable sets along the prefix map.",
+      "lean_notes": "This is a statement about measurability and uses no independence.",
+      "dependencies": [
+        "BanditRL.OnlineBetting.past"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineBetting.fair_signed_mean",
+      "title": "Mean of a fair sign",
+      "chapter": "online-fair-sign",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The sign of a fair Boolean outcome is integrable and has mean zero.",
+      "math": "\\Pr(A)=1/2\\implies\\mathbb E S=0",
+      "intuition": "Write the signed payoff as twice an indicator minus one.",
+      "why": "A finite list of observed outcomes determines the information at a date. The current toss has its own distribution, separate from the information in that list.",
+      "position": "Mean of a fair sign",
+      "proof_idea": "Write the signed payoff as twice an indicator minus one.",
+      "lean_notes": "This conclusion concerns one marginal distribution.",
+      "dependencies": [
+        "BanditRL.OnlineBetting.signedOutcome"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineBetting.predictable_net_step",
+      "title": "The next gain has zero conditional mean",
+      "chapter": "online-signed-stakes",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The stake is measurable at t. The gain is measurable at t plus one, is integrable and has conditional mean zero at t.",
+      "math": "\\begin{gathered}Y_t=X_tS_t\\\\\\mathbb E[Y_t\\mid\\mathcal F_t]=0\\end{gathered}",
+      "intuition": "The stake has finite range at the given time. Pull it outside the conditional expectation and use independence.",
+      "why": "The stake can depend on the entire previous record. A fresh fair sign remains unpredictable after that record is known, so multiplying it by the chosen stake gives zero conditional gain.",
+      "position": "The next gain has zero conditional mean",
+      "proof_idea": "The stake has finite range at the given time. Pull it outside the conditional expectation and use independence.",
+      "lean_notes": "Each toss must be independent of the entire earlier history.",
+      "dependencies": [
+        "BanditRL.OnlineBetting.past_filtration",
+        "BanditRL.OnlineBetting.fair_signed_mean",
+        "BanditRL.OnlineBetting.netStep"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineBetting.example_3_8",
+      "title": "Example 3.8, accumulated signed gains",
+      "chapter": "online-betting-gain",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "The cumulative gain starts at zero and is a martingale for the filtration generated by earlier tosses.",
+      "math": "\\begin{gathered}Z_0=0,\\quad Z_t=\\sum_{i<t}X_iS_i\\\\\\mathbb E[Z_{t+1}\\mid\\mathcal F_t]=Z_t\\end{gathered}",
+      "intuition": "Insert each gain as a centered difference at the date when it becomes observable.",
+      "why": "A zero conditional mean for every new increment makes each accumulated gain the conditional expectation of the next one. The initial gain is exactly zero.",
+      "position": "Example 3.8, accumulated signed gains",
+      "proof_idea": "Insert each gain as a centered difference at the date when it becomes observable.",
+      "lean_notes": "The equality holds almost surely at every time. Each stake may be any real number based on its prefix.",
+      "dependencies": [
+        "BanditRL.OnlineBetting.predictable_net_step",
+        "BanditRL.OnlineBetting.netGain",
+        "BanditRL.OnlineBetting.definition_3_6"
+      ]
     }
   ]
 }

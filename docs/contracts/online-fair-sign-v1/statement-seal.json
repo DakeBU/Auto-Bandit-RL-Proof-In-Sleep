@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 3.1.1, Definitions 3.6 and 3.7 and Example 3.8, printed p. 27 / PDF p. 39",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=39"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A filtered probability space in discrete time starting at zero. Variables are real. Conditional relations hold almost surely at each time.",
+    "The Boolean coordinates are measurable. Only the expectation calculation requires a probability measure and a fair marginal."
+  ],
+  "representation": [
+    "The stored coordinates exclude the new toss. Independence of that toss from the stored values is a distinct hypothesis.",
+    "Coordinate zero is the first round. The comap of the whole earlier prefix is the observed sigma algebra."
+  ],
+  "signatures": {
+    "BanditRL.OnlineBetting.past_filtration": {
+      "header": "theorem past_filtration (c : ℕ → Ω → Bool) (hc : ∀ i, Measurable (c i)) :\n    ∃ F : Filtration ℕ mΩ, ∀ i, F i = MeasurableSpace.comap (past c i) inferInstance",
+      "sha256": "5c261dba05ffa8f84b094d0bf202639931556cfde4e86521440babe5df5dacce"
+    },
+    "BanditRL.OnlineBetting.fair_signed_mean": {
+      "header": "theorem fair_signed_mean (μ : Measure Ω) [IsProbabilityMeasure μ] (b : Ω → Bool)\n    (hb : Measurable b) (hf : μ.real {ω | b ω = true} = 1/2) :\n    Integrable (fun ω => signedOutcome (b ω)) μ ∧\n      (∫ ω, signedOutcome (b ω) ∂μ) = 0",
+      "sha256": "ffc526f45d73c17946d855341e5669f3fa7754615656105c00832b4c09030550"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineFairSign.lean": "eeb1919561e70a975dccbb50b7c0939b4b37d713a4fa2d85b61da83f4f2d5655"
+  },
+  "blind_packet_sha256": "4cfcee4fee33c69861cb1974d4f91c962c8f6e3f879ebd6e5fb6c7575ee8ab39",
+  "packet_digests": [
+    "4cfcee4fee33c69861cb1974d4f91c962c8f6e3f879ebd6e5fb6c7575ee8ab39"
+  ],
+  "reviewed_statement": "theorem past_filtration (c : ℕ → Ω → Bool) (hc : ∀ i, Measurable (c i)) :\n    ∃ F : Filtration ℕ mΩ, ∀ i, F i = MeasurableSpace.comap (past c i) inferInstance\n\ntheorem fair_signed_mean (μ : Measure Ω) [IsProbabilityMeasure μ] (b : Ω → Bool)\n    (hb : Measurable b) (hf : μ.real {ω | b ω = true} = 1/2) :\n    Integrable (fun ω => signedOutcome (b ω)) μ ∧\n      (∫ ω, signedOutcome (b ω) ∂μ) = 0",
+  "correspondence": "Derived constructions for Example 3.8. The filtration needs no distribution. The sign mean uses marginal fairness only."
+}
