@@ -725,3 +725,7 @@ import Tests.OnlineRootSchedule
 import Tests.OnlineEstimateOrder
 import Tests.OnlineGuessingEstimates
 import Tests.OnlineRegretOrdering
+import Tests.OnlineWeightedSupport
+import Tests.OnlineWeightedPath
+import Tests.OnlineIndexWeight
+import Tests.OnlineIndexBudget

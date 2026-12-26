@@ -1338,3 +1338,7 @@ import BanditRLProof.OnlineRootSchedule
 import BanditRLProof.OnlineEstimateOrder
 import BanditRLProof.OnlineGuessingEstimates
 import BanditRLProof.OnlineRegretOrdering
+import BanditRLProof.OnlineWeightedSupport
+import BanditRLProof.OnlineWeightedPath
+import BanditRLProof.OnlineIndexWeight
+import BanditRLProof.OnlineIndexBudget

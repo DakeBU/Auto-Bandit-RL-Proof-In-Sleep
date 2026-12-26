@@ -112365,6 +112365,778 @@
           "sections": "The actual projected step"
         }
       ]
+    },
+    {
+      "slug": "online-weighted-support",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 38 / PDF p. 50",
+        "pdf_page": 50,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Scaling a loss in Example 4.12"
+      },
+      "notation": [
+        {
+          "term": "f",
+          "meaning": "A real sample loss."
+        },
+        {
+          "term": "a",
+          "meaning": "Positive sample weight."
+        },
+        {
+          "term": "μ",
+          "meaning": "Component curvature modulus."
+        },
+        {
+          "term": "G",
+          "meaning": "Bound on support norms at feasible points."
+        }
+      ],
+      "algorithm": {
+        "title": "Scale the sample",
+        "kind": "Scale the entire loss",
+        "steps": [
+          {
+            "title": "Multiply the full expression",
+            "detail": "Write the regularizer as r and the data term as q.",
+            "math": "af=a(r+q)",
+            "fallback": "Both parts receive a."
+          },
+          {
+            "title": "Scale the quadratic term",
+            "detail": "Multiply the chord inequality by the weight.",
+            "math": "\\mu'=a\\mu",
+            "fallback": "The same norm measures the distance."
+          },
+          {
+            "title": "Scale the support",
+            "detail": "Multiply a supporting inequality by a.",
+            "math": "g'=ag",
+            "fallback": "Every support of the new loss arises this way."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineTraining.curvature_scale",
+        "BanditRL.OnlineTraining.feasible_rescale",
+        "BanditRL.OnlineTraining.scaled_support"
+      ],
+      "source_theorems": [
+        {
+          "label": "Multiply the modulus",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "\\mu'=a\\mu",
+          "fallback": "The same chord identity scales by a positive factor.",
+          "plain": "The same chord identity scales by a positive factor.",
+          "relationship": "Multiply the real chord inequality.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Real finite component losses on a Euclidean space. The feasible set is closed, nonempty and convex. Global supports exist on the whole space, and their size is bounded on the feasible set.",
+            "assumptions": "Positive scale and the original chord inequality.",
+            "parameters": "Any real sample loss on the carrier.",
+            "guarantee": "The same chord identity scales by a positive factor.",
+            "evaluation": "Use a real square on the unit interval to test a triple weight, a scaled support bound and the exceptional case of a singleton."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The algebraic implication allows any real parameter."
+          }
+        },
+        {
+          "label": "Restrict the points of support",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "\\partial(af)(x)\\ne\\varnothing",
+          "fallback": "Every feasible point has a support of the weighted loss.",
+          "plain": "Every feasible point has a support of the weighted loss.",
+          "relationship": "Use positive rescaling and membership in the whole space.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Real finite component losses on a Euclidean space. The feasible set is closed, nonempty and convex. Global supports exist on the whole space, and their size is bounded on the feasible set.",
+            "assumptions": "Global admissibility and positive weight.",
+            "parameters": "Every feasible location.",
+            "guarantee": "Every feasible point has a support of the weighted loss.",
+            "evaluation": "Use a real square on the unit interval to test a triple weight, a scaled support bound and the exceptional case of a singleton."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The support still tests all ambient points."
+          }
+        },
+        {
+          "label": "Bound all scaled slopes",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "\\|g'\\|\\le aG",
+          "fallback": "Each global support of the weighted sample has the stated norm bound.",
+          "plain": "Each global support of the weighted sample has the stated norm bound.",
+          "relationship": "Pull the support back through the exact image identity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Real finite component losses on a Euclidean space. The feasible set is closed, nonempty and convex. Global supports exist on the whole space, and their size is bounded on the feasible set.",
+            "assumptions": "All original supports there have norm at most G.",
+            "parameters": "Any feasible point and scaled support.",
+            "guarantee": "Each global support of the weighted sample has the stated norm bound.",
+            "evaluation": "Use a real square on the unit interval to test a triple weight, a scaled support bound and the exceptional case of a singleton."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The size bound is required only on the carrier."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Triple a square",
+        "intro": "Take the square on the unit interval and multiply it by three.",
+        "steps": [
+          {
+            "title": "Check curvature",
+            "detail": "The original square has modulus two.",
+            "math": "3\\cdot2=6",
+            "fallback": "The weighted square admits modulus six."
+          },
+          {
+            "title": "Check a support",
+            "detail": "At one the slope of the original square is two.",
+            "math": "3\\cdot2=6",
+            "fallback": "This time the six is a slope at a specific point."
+          },
+          {
+            "title": "Use a loose norm bound",
+            "detail": "A bound of three on the original slopes is sufficient.",
+            "math": "3\\cdot3=9",
+            "fallback": "The selected slope six lies below nine."
+          }
+        ],
+        "takeaway": "One factor changes both the feedback and the curvature. A later step will account for their different roles.",
+        "boundary": "On a singleton every chord has zero length. The same scaling identity holds for any stated modulus there."
+      },
+      "proof_bridge": {
+        "title": "Use the full set of global supports",
+        "summary": "To bound an arbitrary selected support of a weighted loss, it is important to know that all its supports come from the original ones.",
+        "steps": [
+          {
+            "title": "Start with finiteness",
+            "detail": "Each sample has a real value at every point.",
+            "math": "f(x)\\in\\mathbb R",
+            "fallback": "Extended real arithmetic reduces to real arithmetic."
+          },
+          {
+            "title": "Use the support identity",
+            "detail": "Invoke the positive-rescaling theorem.",
+            "math": "\\partial(af)(x)=a\\partial f(x)",
+            "fallback": "Restriction changes the allowed locations of x."
+          },
+          {
+            "title": "Bound the norm",
+            "detail": "Choose the corresponding original support.",
+            "math": "\\|ag\\|=a\\|g\\|\\le aG",
+            "fallback": "The estimate requires x in the feasible set."
+          }
+        ],
+        "boundary": "The support inequality remains global. Only the points at which a size bound is requested are restricted."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 34 / PDF p. 46",
+          "pdf_page": 46,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=46",
+          "sections": "The curvature condition"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 24 / PDF p. 36",
+          "pdf_page": 36,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=36",
+          "sections": "The weighted reduction"
+        }
+      ]
+    },
+    {
+      "slug": "online-weighted-path",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 38 / PDF p. 50",
+        "pdf_page": 50,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "The deterministic regret calculation in Example 4.12"
+      },
+      "notation": [
+        {
+          "term": "ω",
+          "meaning": "List of component indices."
+        },
+        {
+          "term": "αₜ",
+          "meaning": "Weight of the t-th sample."
+        },
+        {
+          "term": "Bₜ",
+          "meaning": "Cumulative weighted curvature."
+        },
+        {
+          "term": "gₜ",
+          "meaning": "Selected support of the weighted loss."
+        }
+      ],
+      "algorithm": {
+        "title": "Follow an index list",
+        "kind": "A bound on every index sequence",
+        "steps": [
+          {
+            "title": "Select the loss",
+            "detail": "Read the component after making the prediction.",
+            "math": "\\ell_t=\\alpha_t f_{\\omega_t}",
+            "fallback": "The sample may occur more than once."
+          },
+          {
+            "title": "Bound its feedback",
+            "detail": "Use legality at the actual feasible point.",
+            "math": "\\|g_t\\|\\le\\alpha_t G",
+            "fallback": "Positive weighting also scales the modulus."
+          },
+          {
+            "title": "Choose the step",
+            "detail": "Sum the weighted moduli through the current round.",
+            "math": "B_t=\\mu\\sum_{i=1}^t\\alpha_i",
+            "fallback": "Use its reciprocal in the projected update."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineTraining.weighted_support",
+        "BanditRL.OnlineTraining.weighted_regret"
+      ],
+      "source_theorems": [
+        {
+          "label": "Selected weighted support",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "\\|g_t\\|\\le\\alpha_tG",
+          "fallback": "The actual selection has the scaled norm bound.",
+          "plain": "The actual selection has the scaled norm bound.",
+          "relationship": "Use the oracle law, feasibility and the scaled support estimate.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite nonempty family of sample losses and an arbitrary fixed sequence of their indices. The projected learner starts at a feasible point and uses a selector satisfying the support law at all feasible histories.",
+            "assumptions": "Positive weights and a legal support oracle.",
+            "parameters": "Every finite list and each index before T.",
+            "guarantee": "The actual selection has the scaled norm bound.",
+            "evaluation": "Check two unequal sample weights, the selected direction, an exact two-step bound on a finite list and the empty-prefix convention."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This estimate allows any step sequence."
+          }
+        },
+        {
+          "label": "Weighted pathwise regret",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "R_T(u)\\le\\frac12\\sum_t(\\alpha_t G)^2/B_t",
+          "fallback": "The weighted losses satisfy the projected regret bound.",
+          "plain": "The weighted losses satisfy the projected regret bound.",
+          "relationship": "Combine the varying-modulus theorem with weighted feedback and curvature.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite nonempty family of sample losses and an arbitrary fixed sequence of their indices. The projected learner starts at a feasible point and uses a selector satisfying the support law at all feasible histories.",
+            "assumptions": "Common positive curvature and globally admissible components with bounded supports on the carrier.",
+            "parameters": "All feasible comparators and index sequences.",
+            "guarantee": "The weighted losses satisfy the projected regret bound.",
+            "evaluation": "Check two unequal sample weights, the selected direction, an exact two-step bound on a finite list and the empty-prefix convention."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The sequence of sample indices is arbitrary."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Weights one and three",
+        "intro": "Take curvature two and a component norm bound three. Use two observations with weights one and three.",
+        "steps": [
+          {
+            "title": "First charge",
+            "detail": "The cumulative curvature is two.",
+            "math": "3^2/(2\\cdot2)=9/4",
+            "fallback": "The first weight is one."
+          },
+          {
+            "title": "Second charge",
+            "detail": "The second slope is bounded by nine and the cumulative curvature is eight.",
+            "math": "9^2/(2\\cdot8)=81/16",
+            "fallback": "The denominator includes both rounds."
+          },
+          {
+            "title": "Sum the upper bounds",
+            "detail": "The two charges bound weighted regret.",
+            "math": "9/4+81/16=117/16",
+            "fallback": "No probability distribution entered the calculation."
+          }
+        ],
+        "takeaway": "Fixing the entire list for analysis is compatible with an algorithm that only uses preceding samples for its current prediction.",
+        "boundary": "A zero-length list has zero regret and zero total charge. No normalization is needed for this case."
+      },
+      "proof_bridge": {
+        "title": "Apply the shared projected theorem",
+        "summary": "The oracle law supplies a valid support at every feasible history, hence on the trajectory generated from this list.",
+        "steps": [
+          {
+            "title": "Verify admissibility",
+            "detail": "A positive rescaling preserves existence of a global support.",
+            "math": "\\partial\\ell_t(x_t)\\ne\\varnothing",
+            "fallback": "The initial point and projections stay feasible."
+          },
+          {
+            "title": "Scale curvature",
+            "detail": "Use the component bound on the common domain.",
+            "math": "\\mu_t=\\alpha_t\\mu",
+            "fallback": "This identifies the trajectory's step."
+          },
+          {
+            "title": "Compare charges",
+            "detail": "Replace each selected norm by its upper bound.",
+            "math": "R_T(u)\\le\\frac12\\sum_t(\\alpha_t G)^2/B_t",
+            "fallback": "Each denominator is positive."
+          }
+        ],
+        "boundary": "The result uses the stronger all-history legality condition. It supplies a deterministic inequality for each loss sequence."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 37 / PDF p. 49",
+          "pdf_page": 49,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=49",
+          "sections": "The variable-curvature estimate"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 20 / PDF p. 32",
+          "pdf_page": 32,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=32",
+          "sections": "Algorithm 2.2"
+        }
+      ]
+    },
+    {
+      "slug": "online-index-weight",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 38 / PDF p. 50",
+        "pdf_page": 50,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "The two choices of weights in Example 4.12"
+      },
+      "notation": [
+        {
+          "term": "t",
+          "meaning": "One-based round number."
+        },
+        {
+          "term": "wₜ",
+          "meaning": "Round weight, equal to t."
+        },
+        {
+          "term": "Sₜ",
+          "meaning": "Cumulative weight through t."
+        },
+        {
+          "term": "μ",
+          "meaning": "Unweighted component modulus."
+        }
+      ],
+      "algorithm": {
+        "title": "Add the round weights",
+        "kind": "The sum of linear weights",
+        "steps": [
+          {
+            "title": "Choose weights",
+            "detail": "Use the one-based index itself.",
+            "math": "w_t=t",
+            "fallback": "The first weight equals one."
+          },
+          {
+            "title": "Sum through the current index",
+            "detail": "The cumulative weight is triangular.",
+            "math": "S_t=t(t+1)/2",
+            "fallback": "Each component contributes its own scaled curvature."
+          },
+          {
+            "title": "Take the reciprocal",
+            "detail": "Invert the total weighted modulus.",
+            "math": "\\eta_t=2/(\\mu t(t+1))",
+            "fallback": "Multiply this by the weighted support."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineTraining.index_positive",
+        "BanditRL.OnlineTraining.index_mass",
+        "BanditRL.OnlineTraining.index_step",
+        "BanditRL.OnlineTraining.uniform_budget"
+      ],
+      "source_theorems": [
+        {
+          "label": "Positive linear weights",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "w_t=t>0",
+          "fallback": "The first weight is one.",
+          "plain": "The first weight is one.",
+          "relationship": "Use the index plus one in Lean.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Positive weights on a finite sequence of projected losses. Each unweighted component has a common positive curvature modulus μ. Number the first round one.",
+            "assumptions": "Natural program index.",
+            "parameters": "Every round.",
+            "guarantee": "The first weight is one.",
+            "evaluation": "Check the starting weight, positivity, a triangular sum, both effective second-round coefficients, zero-scale arithmetic and a one-round uniform estimate."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The offset avoids a zero first weight."
+          }
+        },
+        {
+          "label": "Total linear weight",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "S_T=T(T+1)/2",
+          "fallback": "The sum is the triangular number.",
+          "plain": "The sum is the triangular number.",
+          "relationship": "Induct by adding the next index.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Positive weights on a finite sequence of projected losses. Each unweighted component has a common positive curvature modulus μ. Number the first round one.",
+            "assumptions": "Real-valued linear weights.",
+            "parameters": "All natural horizons.",
+            "guarantee": "The sum is the triangular number.",
+            "evaluation": "Check the starting weight, positivity, a triangular sum, both effective second-round coefficients, zero-scale arithmetic and a one-round uniform estimate."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The formula allows an empty sum."
+          }
+        },
+        {
+          "label": "Step on weighted feedback",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "\\eta_t=2/(\\mu t(t+1))",
+          "fallback": "The step is the reciprocal cumulative modulus.",
+          "plain": "The step is the reciprocal cumulative modulus.",
+          "relationship": "Factor μ out and apply the triangular sum.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Positive weights on a finite sequence of projected losses. Each unweighted component has a common positive curvature modulus μ. Number the first round one.",
+            "assumptions": "Algebraic identity for total division.",
+            "parameters": "All one-based rounds.",
+            "guarantee": "The step is the reciprocal cumulative modulus.",
+            "evaluation": "Check the starting weight, positivity, a triangular sum, both effective second-round coefficients, zero-scale arithmetic and a one-round uniform estimate."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "For updates μ is positive."
+          }
+        },
+        {
+          "label": "Uniform normalization",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "G^2(1+\\ln T)/(2\\mu T)",
+          "fallback": "The normalized uniform charges are at most the displayed quantity.",
+          "plain": "The normalized uniform charges are at most the displayed quantity.",
+          "relationship": "Apply the harmonic comparison and divide by T.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Positive weights on a finite sequence of projected losses. Each unweighted component has a common positive curvature modulus μ. Number the first round one.",
+            "assumptions": "Positive modulus and horizon.",
+            "parameters": "Any real scalar G.",
+            "guarantee": "The normalized uniform charges are at most the displayed quantity.",
+            "evaluation": "Check the starting weight, positivity, a triangular sum, both effective second-round coefficients, zero-scale arithmetic and a one-round uniform estimate."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The risk estimate needs the online-to-batch conversion."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "At the second update",
+        "intro": "Use a component modulus of two.",
+        "steps": [
+          {
+            "title": "Compute curvature",
+            "detail": "The first two weights are one and two.",
+            "math": "2(1+2)=6",
+            "fallback": "The cumulative scaled modulus is six."
+          },
+          {
+            "title": "Take the step",
+            "detail": "Use the reciprocal of this sum.",
+            "math": "\\eta_2=1/6",
+            "fallback": "The loss and its support are doubled."
+          },
+          {
+            "title": "Read the effective multiplier",
+            "detail": "Express the move using the original support.",
+            "math": "2\\eta_2=1/3",
+            "fallback": "This is the multiplier on an unscaled support."
+          }
+        ],
+        "takeaway": "One power of the round number cancels when the multiplier is written for the original support.",
+        "boundary": "For uniform weights the denominator is just μ times the round number. The normalized charge sum then contains a harmonic factor."
+      },
+      "proof_bridge": {
+        "title": "Compare the schedules at a common horizon",
+        "summary": "The two cases come from the same definition of reciprocal cumulative curvature.",
+        "steps": [
+          {
+            "title": "Add one index",
+            "detail": "Use the triangular-number recurrence.",
+            "math": "S_{t+1}=S_t+t+1",
+            "fallback": "The base sum at zero is empty."
+          },
+          {
+            "title": "Factor the modulus",
+            "detail": "It is constant across the unweighted components.",
+            "math": "\\sum_{i=1}^t i\\mu=\\mu S_t",
+            "fallback": "This determines the displayed step."
+          },
+          {
+            "title": "Normalize uniform weights",
+            "detail": "Divide the harmonic estimate by the number of rounds.",
+            "math": "G^2(1+\\ln T)/(2\\mu T)",
+            "fallback": "This is the deterministic normalized charge bound."
+          }
+        ],
+        "boundary": "The weights control both the loss and the eventual average. The stochastic conversion is a separate argument."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 37 / PDF p. 49",
+          "pdf_page": 49,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=49",
+          "sections": "Variable curvature"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 24 / PDF p. 36",
+          "pdf_page": 36,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=36",
+          "sections": "Previous weighted reduction"
+        }
+      ]
+    },
+    {
+      "slug": "online-index-budget",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 38 / PDF p. 50",
+        "pdf_page": 50,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Removing the logarithm in the deterministic estimate"
+      },
+      "notation": [
+        {
+          "term": "G",
+          "meaning": "Bound on each original support norm."
+        },
+        {
+          "term": "μ",
+          "meaning": "Common positive curvature modulus."
+        },
+        {
+          "term": "cₜ",
+          "meaning": "Upper charge in the weighted regret estimate."
+        },
+        {
+          "term": "S",
+          "meaning": "Total linear weight."
+        }
+      ],
+      "algorithm": {
+        "title": "Simplify a charge",
+        "kind": "Normalized linear charges",
+        "steps": [
+          {
+            "title": "Square the norm bound",
+            "detail": "The selected weighted norm is at most t times G.",
+            "math": "(tG)^2=t^2G^2",
+            "fallback": "The numerator has a quadratic factor."
+          },
+          {
+            "title": "Divide by cumulative curvature",
+            "detail": "Include the factor of two in the denominator.",
+            "math": "c_t=\\frac{G^2}{\\mu}\\frac{t}{t+1}",
+            "fallback": "The triangular sum contributes the other quadratic factor."
+          },
+          {
+            "title": "Bound the ratio",
+            "detail": "No growing factor remains in a single charge.",
+            "math": "t/(t+1)<1",
+            "fallback": "Sum at most T copies of the common bound."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineTraining.index_charge",
+        "BanditRL.OnlineTraining.index_budget"
+      ],
+      "source_theorems": [
+        {
+          "label": "Exact linear charge",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "c_t=(G^2/\\mu)t/(t+1)",
+          "fallback": "This is the upper charge computed from the norm bound.",
+          "plain": "This is the upper charge computed from the norm bound.",
+          "relationship": "Use the exact cumulative weight and cancel the positive factors.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A positive horizon with linearly increasing weights. The unweighted components have common positive curvature μ and support norm bound G on the carrier.",
+            "assumptions": "Positive component modulus.",
+            "parameters": "All one-based rounds.",
+            "guarantee": "This is the upper charge computed from the norm bound.",
+            "evaluation": "Check the exact first two charges, a two-round upper bound and the zero-norm case."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The formula is for the charge bound, which may exceed the true cost."
+          }
+        },
+        {
+          "label": "Linear normalization",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "\\sum_t c_t/S\\le2G^2/(\\mu(T+1))",
+          "fallback": "Dividing by total weight removes the harmonic factor.",
+          "plain": "Dividing by total weight removes the harmonic factor.",
+          "relationship": "Cap the ratio by one and sum before normalizing.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A positive horizon with linearly increasing weights. The unweighted components have common positive curvature μ and support norm bound G on the carrier.",
+            "assumptions": "Positive modulus and horizon.",
+            "parameters": "Any real scalar G.",
+            "guarantee": "Dividing by total weight removes the harmonic factor.",
+            "evaluation": "Check the exact first two charges, a two-round upper bound and the zero-norm case."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The horizon is positive for the division."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two rounds with μ and G equal to two",
+        "intro": "The common charge cap is two. The actual upper charges are smaller.",
+        "steps": [
+          {
+            "title": "First charge",
+            "detail": "The first weight equals one.",
+            "math": "2\\cdot1/2=1",
+            "fallback": "This agrees with the single uniform charge."
+          },
+          {
+            "title": "Second charge",
+            "detail": "The weight now equals two.",
+            "math": "2\\cdot2/3=4/3",
+            "fallback": "The sum of the two charges is seven thirds."
+          },
+          {
+            "title": "Divide by three",
+            "detail": "The sum of the two weights is three.",
+            "math": "(1+4/3)/3=7/9",
+            "fallback": "The looser bound is four thirds."
+          }
+        ],
+        "takeaway": "The normalized estimate decreases like the reciprocal of the horizon. The harmonic factor is absent.",
+        "boundary": "If G is zero, the scalar charge vanishes at every index."
+      },
+      "proof_bridge": {
+        "title": "Keep the normalization explicit",
+        "summary": "The original weighted regret sum has no factor dividing by total weight. Introduce it for the comparison of averages.",
+        "steps": [
+          {
+            "title": "Bound the sum",
+            "detail": "Use the charge cap at every positive round.",
+            "math": "\\sum_t c_t\\le TG^2/\\mu",
+            "fallback": "T is positive in the normalized estimate."
+          },
+          {
+            "title": "Read total weight",
+            "detail": "All linearly increasing weights contribute.",
+            "math": "S=T(T+1)/2",
+            "fallback": "Division preserves order."
+          },
+          {
+            "title": "Cancel T",
+            "detail": "Finish the scalar estimate.",
+            "math": "\\frac{\\sum_t c_t}{S}\\le\\frac{2G^2}{\\mu(T+1)}",
+            "fallback": "The remaining plus one comes from the triangular sum."
+          }
+        ],
+        "boundary": "The weights in this calculation multiply the entire loss. Weighting just the data term changes the accumulated modulus."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 37 / PDF p. 49",
+          "pdf_page": 49,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=49",
+          "sections": "Curvature-dependent charges"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 24 / PDF p. 36",
+          "pdf_page": 36,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=36",
+          "sections": "The weighted average"
+        }
+      ]
     }
   ]
 }

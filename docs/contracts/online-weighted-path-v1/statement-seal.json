@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "The deterministic regret calculation in Example 4.12, printed p. 38 / PDF p. 50",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=50"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A finite nonempty family of sample losses and an arbitrary fixed sequence of their indices. The projected learner starts at a feasible point and uses a selector satisfying the support law at all feasible histories.",
+    "The selector must be legal for all feasible histories and admissible current losses. The initial point is feasible."
+  ],
+  "representation": [
+    "The result uses the stronger all-history legality condition. It supplies a deterministic inequality for each loss sequence.",
+    "Use the same finite sample tape and actual history-based projection as in the previous chapters."
+  ],
+  "signatures": {
+    "BanditRL.OnlineTraining.weighted_support": {
+      "header": "theorem weighted_support {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) {N T : ℕ} [NeZero N] (f : E → Fin N → ℝ)\n    (hs : ∀ i, SubdifferentiableOn fullSpace (fun x => (f x i : EReal)))\n    (G : ℝ) (hb : ∀ i, ∀ x ∈ V.carrier,\n      ∀ g ∈ SourceSubdifferential (fun z => (f z i : EReal)) x, ‖g‖ ≤ G)\n    (α : ℕ → ℝ) (ha : ∀ t < T, 0 < α t) (ω : Fin T → Fin N)\n    (η : ℕ → ℝ) (p : SupportPolicy (E := E)) (hp : OracleLaw V p)\n    (x₁ : E) (hx : x₁ ∈ V.carrier)\n    (t : ℕ) (ht : t < T) :\n    ‖selected V η (tapeLoss f α ω) x₁ p t‖ ≤ α t * G",
+      "sha256": "de8da4d34eb5eaf61a8f0fb364861d7a04c64b1457a8bd824b1fc1f3f4ee469f"
+    },
+    "BanditRL.OnlineTraining.weighted_regret": {
+      "header": "theorem weighted_regret {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) {N T : ℕ} [NeZero N] (f : E → Fin N → ℝ)\n    (hs : ∀ i, SubdifferentiableOn fullSpace (fun x => (f x i : EReal)))\n    (μ : ℝ) (hm : 0 < μ) (hc : ∀ i, curvature (fun x => (f x i : EReal)) V.carrier μ)\n    (G : ℝ) (hb : ∀ i, ∀ x ∈ V.carrier,\n      ∀ g ∈ SourceSubdifferential (fun z => (f z i : EReal)) x, ‖g‖ ≤ G)\n    (α : ℕ → ℝ) (ha : ∀ t < T, 0 < α t) (ω : Fin T → Fin N)\n    (p : SupportPolicy (E := E)) (hp : OracleLaw V p)\n    (x₁ : E) (hx : x₁ ∈ V.carrier)\n    (u : E) (hu : u ∈ V.carrier) :\n    regret V (curvedStep (fun i => α i * μ)) (tapeLoss f α ω) x₁ p u T ≤\n      (∑ t ∈ range T, (α t * G)^2 / (∑ i ∈ range (t+1), α i * μ)) / 2",
+      "sha256": "f41984ba4bc07778ad3184bce6666d5ea92200bf47bf9a9d4a4d02d4e8973834"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineWeightedPath.lean": "b1ce74bd1d2a4d5456003386780af00b67bc72441adc76dd753358e99ba72c5c"
+  },
+  "blind_packet_sha256": "a69f939f40981f8ebf2066d34cf15030fbb76085eb8ed64b12e73f024dbb4afe",
+  "packet_digests": [
+    "a69f939f40981f8ebf2066d34cf15030fbb76085eb8ed64b12e73f024dbb4afe"
+  ],
+  "reviewed_statement": "theorem weighted_support {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) {N T : ℕ} [NeZero N] (f : E → Fin N → ℝ)\n    (hs : ∀ i, SubdifferentiableOn fullSpace (fun x => (f x i : EReal)))\n    (G : ℝ) (hb : ∀ i, ∀ x ∈ V.carrier,\n      ∀ g ∈ SourceSubdifferential (fun z => (f z i : EReal)) x, ‖g‖ ≤ G)\n    (α : ℕ → ℝ) (ha : ∀ t < T, 0 < α t) (ω : Fin T → Fin N)\n    (η : ℕ → ℝ) (p : SupportPolicy (E := E)) (hp : OracleLaw V p)\n    (x₁ : E) (hx : x₁ ∈ V.carrier)\n    (t : ℕ) (ht : t < T) :\n    ‖selected V η (tapeLoss f α ω) x₁ p t‖ ≤ α t * G\n\ntheorem weighted_regret {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) {N T : ℕ} [NeZero N] (f : E → Fin N → ℝ)\n    (hs : ∀ i, SubdifferentiableOn fullSpace (fun x => (f x i : EReal)))\n    (μ : ℝ) (hm : 0 < μ) (hc : ∀ i, curvature (fun x => (f x i : EReal)) V.carrier μ)\n    (G : ℝ) (hb : ∀ i, ∀ x ∈ V.carrier,\n      ∀ g ∈ SourceSubdifferential (fun z => (f z i : EReal)) x, ‖g‖ ≤ G)\n    (α : ℕ → ℝ) (ha : ∀ t < T, 0 < α t) (ω : Fin T → Fin N)\n    (p : SupportPolicy (E := E)) (hp : OracleLaw V p)\n    (x₁ : E) (hx : x₁ ∈ V.carrier)\n    (u : E) (hu : u ∈ V.carrier) :\n    regret V (curvedStep (fun i => α i * μ)) (tapeLoss f α ω) x₁ p u T ≤\n      (∑ t ∈ range T, (α t * G)^2 / (∑ i ∈ range (t+1), α i * μ)) / 2",
+  "correspondence": "The result includes no statement about expected performance of a fresh sample."
+}

@@ -42574,6 +42574,204 @@
         "BanditRL.OnlineSubgradientPolicy.pair_log",
         "BanditRL.OnlineSubgradientPolicy.pair_root"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.curvature_scale",
+      "title": "Multiply the modulus",
+      "chapter": "online-weighted-support",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The same chord identity scales by a positive factor.",
+      "math": "\\mu'=a\\mu",
+      "intuition": "Multiply the real chord inequality.",
+      "why": "A positive factor multiplies a sample's regularizer and data cost together. The curvature modulus and all supporting slopes scale by this same factor. Only feasible points need the norm bound.",
+      "position": "Multiply the modulus",
+      "proof_idea": "Multiply the real chord inequality.",
+      "lean_notes": "The algebraic implication allows any real parameter.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.feasible_rescale",
+      "title": "Restrict the points of support",
+      "chapter": "online-weighted-support",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Every feasible point has a support of the weighted loss.",
+      "math": "\\partial(af)(x)\\ne\\varnothing",
+      "intuition": "Use positive rescaling and membership in the whole space.",
+      "why": "A positive factor multiplies a sample's regularizer and data cost together. The curvature modulus and all supporting slopes scale by this same factor. Only feasible points need the norm bound.",
+      "position": "Restrict the points of support",
+      "proof_idea": "Use positive rescaling and membership in the whole space.",
+      "lean_notes": "The support still tests all ambient points.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.positive_rescale"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.scaled_support",
+      "title": "Bound all scaled slopes",
+      "chapter": "online-weighted-support",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Each global support of the weighted sample has the stated norm bound.",
+      "math": "\\|g'\\|\\le aG",
+      "intuition": "Pull the support back through the exact image identity.",
+      "why": "A positive factor multiplies a sample's regularizer and data cost together. The curvature modulus and all supporting slopes scale by this same factor. Only feasible points need the norm bound.",
+      "position": "Bound all scaled slopes",
+      "proof_idea": "Pull the support back through the exact image identity.",
+      "lean_notes": "The size bound is required only on the carrier.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.positive_rescale"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.weighted_support",
+      "title": "Selected weighted support",
+      "chapter": "online-weighted-path",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The actual selection has the scaled norm bound.",
+      "math": "\\|g_t\\|\\le\\alpha_tG",
+      "intuition": "Use the oracle law, feasibility and the scaled support estimate.",
+      "why": "Fix a list of sample indices. Each loss is weighted, and the projected update uses a legal global support of that weighted loss. The varying curvature theorem now bounds the weighted regret on this entire list.",
+      "position": "Selected weighted support",
+      "proof_idea": "Use the oracle law, feasibility and the scaled support estimate.",
+      "lean_notes": "This estimate allows any step sequence.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.scaled_support",
+        "BanditRL.OnlineTraining.feasible_rescale",
+        "BanditRL.OnlineSubgradientPolicy.oracle_feedback"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.weighted_regret",
+      "title": "Weighted pathwise regret",
+      "chapter": "online-weighted-path",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The weighted losses satisfy the projected regret bound.",
+      "math": "R_T(u)\\le\\frac12\\sum_t(\\alpha_t G)^2/B_t",
+      "intuition": "Combine the varying-modulus theorem with weighted feedback and curvature.",
+      "why": "Fix a list of sample indices. Each loss is weighted, and the projected update uses a legal global support of that weighted loss. The varying curvature theorem now bounds the weighted regret on this entire list.",
+      "position": "Weighted pathwise regret",
+      "proof_idea": "Combine the varying-modulus theorem with weighted feedback and curvature.",
+      "lean_notes": "The sequence of sample indices is arbitrary.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.weighted_support",
+        "BanditRL.OnlineTraining.curvature_scale",
+        "BanditRL.OnlineTraining.feasible_rescale",
+        "BanditRL.OnlineSubgradientPolicy.theorem_4_7"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.index_positive",
+      "title": "Positive linear weights",
+      "chapter": "online-index-weight",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The first weight is one.",
+      "math": "w_t=t>0",
+      "intuition": "Use the index plus one in Lean.",
+      "why": "Giving a weight equal to each round number turns the cumulative weight into a triangular number. The step is reciprocal cumulative curvature. It multiplies a gradient that is already weighted.",
+      "position": "Positive linear weights",
+      "proof_idea": "Use the index plus one in Lean.",
+      "lean_notes": "The offset avoids a zero first weight.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.index_mass",
+      "title": "Total linear weight",
+      "chapter": "online-index-weight",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The sum is the triangular number.",
+      "math": "S_T=T(T+1)/2",
+      "intuition": "Induct by adding the next index.",
+      "why": "Giving a weight equal to each round number turns the cumulative weight into a triangular number. The step is reciprocal cumulative curvature. It multiplies a gradient that is already weighted.",
+      "position": "Total linear weight",
+      "proof_idea": "Induct by adding the next index.",
+      "lean_notes": "The formula allows an empty sum.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.index_step",
+      "title": "Step on weighted feedback",
+      "chapter": "online-index-weight",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "The step is the reciprocal cumulative modulus.",
+      "math": "\\eta_t=2/(\\mu t(t+1))",
+      "intuition": "Factor μ out and apply the triangular sum.",
+      "why": "Giving a weight equal to each round number turns the cumulative weight into a triangular number. The step is reciprocal cumulative curvature. It multiplies a gradient that is already weighted.",
+      "position": "Step on weighted feedback",
+      "proof_idea": "Factor μ out and apply the triangular sum.",
+      "lean_notes": "For updates μ is positive.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.index_mass"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.uniform_budget",
+      "title": "Uniform normalization",
+      "chapter": "online-index-weight",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The normalized uniform charges are at most the displayed quantity.",
+      "math": "G^2(1+\\ln T)/(2\\mu T)",
+      "intuition": "Apply the harmonic comparison and divide by T.",
+      "why": "Giving a weight equal to each round number turns the cumulative weight into a triangular number. The step is reciprocal cumulative curvature. It multiplies a gradient that is already weighted.",
+      "position": "Uniform normalization",
+      "proof_idea": "Apply the harmonic comparison and divide by T.",
+      "lean_notes": "The risk estimate needs the online-to-batch conversion.",
+      "dependencies": [
+        "BanditRL.OnlineSubgradientPolicy.harmonic_cost"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.index_charge",
+      "title": "Exact linear charge",
+      "chapter": "online-index-budget",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "This is the upper charge computed from the norm bound.",
+      "math": "c_t=(G^2/\\mu)t/(t+1)",
+      "intuition": "Use the exact cumulative weight and cancel the positive factors.",
+      "why": "A squared weight in the numerator is divided by a triangular sum of weights. The remaining ratio is less than one. The total cost grows at most linearly while the normalizing weight grows quadratically.",
+      "position": "Exact linear charge",
+      "proof_idea": "Use the exact cumulative weight and cancel the positive factors.",
+      "lean_notes": "The formula is for the charge bound, which may exceed the true cost.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.index_mass"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.index_budget",
+      "title": "Linear normalization",
+      "chapter": "online-index-budget",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Dividing by total weight removes the harmonic factor.",
+      "math": "\\sum_t c_t/S\\le2G^2/(\\mu(T+1))",
+      "intuition": "Cap the ratio by one and sum before normalizing.",
+      "why": "A squared weight in the numerator is divided by a triangular sum of weights. The remaining ratio is less than one. The total cost grows at most linearly while the normalizing weight grows quadratically.",
+      "position": "Linear normalization",
+      "proof_idea": "Cap the ratio by one and sum before normalizing.",
+      "lean_notes": "The horizon is positive for the division.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.index_charge",
+        "BanditRL.OnlineTraining.index_mass"
+      ]
     }
   ]
 }

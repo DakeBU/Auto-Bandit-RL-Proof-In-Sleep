@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "The two choices of weights in Example 4.12, printed p. 38 / PDF p. 50",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=50"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Positive weights on a finite sequence of projected losses. Each unweighted component has a common positive curvature modulus μ. Number the first round one.",
+    "The algorithm uses positive curvature. The displayed rational identity can be expressed for arbitrary real moduli in Lean."
+  ],
+  "representation": [
+    "The weights control both the loss and the eventual average. The stochastic conversion is a separate argument.",
+    "Use real casts of the zero-based indices plus one."
+  ],
+  "signatures": {
+    "BanditRL.OnlineTraining.index_positive": {
+      "header": "theorem index_positive (t : ℕ) :\n    0 < indexWeight t",
+      "sha256": "c07e930c1a1b68b671ff397d4e5595bf55f87b20319918254802c41ad34508d8"
+    },
+    "BanditRL.OnlineTraining.index_mass": {
+      "header": "theorem index_mass (T : ℕ) :\n    (∑ t ∈ range T, indexWeight t) = (T:ℝ)*((T:ℝ)+1)/2",
+      "sha256": "336278ac474abc514fae8555812805e67d1384bd8ce2b4e21a71d83ba592b165"
+    },
+    "BanditRL.OnlineTraining.index_step": {
+      "header": "theorem index_step (μ : ℝ) (t : ℕ) :\n    curvedStep (fun i => indexWeight i * μ) t =\n      2 / (μ * ((t:ℝ)+1) * ((t:ℝ)+2))",
+      "sha256": "37030c7892ec12ffcec2cb44a8808ebdf992f70d41a2410a89c85b1894e68111"
+    },
+    "BanditRL.OnlineTraining.uniform_budget": {
+      "header": "theorem uniform_budget (μ G : ℝ) (hm : 0 < μ) (T : ℕ) (ht : 0 < T) :\n    ((∑ t ∈ range T, (1 * G)^2 / (∑ _i ∈ range (t+1), 1 * μ)) / 2) /\n      (∑ _t ∈ range T, (1:ℝ)) ≤ G^2 * (1 + Real.log T) / (2*μ*T)",
+      "sha256": "9c10e62cc4370845de9491b79fc98ace5477735f9fe55b5eacbea6870543d712"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineIndexWeight.lean": "37bcf2dd3b6b35e87add8a0c87fe3b40c62147b8958417ee9d7b3510a1ebc352"
+  },
+  "blind_packet_sha256": "a69f939f40981f8ebf2066d34cf15030fbb76085eb8ed64b12e73f024dbb4afe",
+  "packet_digests": [
+    "a69f939f40981f8ebf2066d34cf15030fbb76085eb8ed64b12e73f024dbb4afe"
+  ],
+  "reviewed_statement": "theorem index_positive (t : ℕ) :\n    0 < indexWeight t\n\ntheorem index_mass (T : ℕ) :\n    (∑ t ∈ range T, indexWeight t) = (T:ℝ)*((T:ℝ)+1)/2\n\ntheorem index_step (μ : ℝ) (t : ℕ) :\n    curvedStep (fun i => indexWeight i * μ) t =\n      2 / (μ * ((t:ℝ)+1) * ((t:ℝ)+2))\n\ntheorem uniform_budget (μ G : ℝ) (hm : 0 < μ) (T : ℕ) (ht : 0 < T) :\n    ((∑ t ∈ range T, (1 * G)^2 / (∑ _i ∈ range (t+1), 1 * μ)) / 2) /\n      (∑ _t ∈ range T, (1:ℝ)) ≤ G^2 * (1 + Real.log T) / (2*μ*T)",
+  "correspondence": "Neither scalar estimate by itself asserts a bound on expected risk."
+}
