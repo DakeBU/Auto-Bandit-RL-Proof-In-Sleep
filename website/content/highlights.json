@@ -37551,6 +37551,131 @@
       "proof_idea": "The event is certain and the exponential is strictly less than one.",
       "lean_notes": "This tests the unrestricted reading of the display. The nonnegative-threshold theorem is unaffected.",
       "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineRisk.conditional_query",
+      "title": "Evaluate a fresh loss",
+      "chapter": "online-conditional-risk",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The conditional expectation of the observed loss equals population risk at the observable decision, almost surely.",
+      "math": "E[f(U,Y)\\mid m]=F(U)",
+      "intuition": "Apply the independent query integral to the decision together with an indicator of a past event.",
+      "why": "The learner can adapt to earlier data. Once that history is given, the expected loss of the chosen action on the next draw equals its population risk.",
+      "position": "Evaluate a fresh loss",
+      "proof_idea": "Apply the independent query integral to the decision together with an indicator of a past event.",
+      "lean_notes": "Joint measurability is explicit here. The book states only measurability of sample sections.",
+      "dependencies": [
+        "BanditRL.OnlineToBatch.independent_query"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineRisk.observation_filtration",
+      "title": "Separate past from present",
+      "chapter": "online-conditional-risk",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The information at date i consists of the first i observations. The current draw is measurable at the next date and independent of this history.",
+      "math": "\\mathcal F_i=\\sigma(H_i),\\quad Z_i\\perp\\mathcal F_i",
+      "intuition": "Project independent groups of coordinates onto the strict prefix and the current draw.",
+      "why": "The learner can adapt to earlier data. Once that history is given, the expected loss of the chosen action on the next draw equals its population risk.",
+      "position": "Separate past from present",
+      "proof_idea": "Project independent groups of coordinates onto the strict prefix and the current draw.",
+      "lean_notes": "All dates from zero to T are present. Independence here does not require identical laws.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineRisk.unit_loss_difference",
+      "title": "One centered increment",
+      "chapter": "online-risk-deviation",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Risk minus observed loss is integrable, has absolute value at most one everywhere and has zero conditional mean.",
+      "math": "|A|\\le1,\\qquad E[A\\mid m]=0",
+      "intuition": "Integrate the pointwise loss bounds and subtract the conditional risk identity.",
+      "why": "Subtract each observed loss from its conditional mean. The accumulated differences have zero expected change given the past and each change lies between minus one and one.",
+      "position": "One centered increment",
+      "proof_idea": "Integrate the pointwise loss bounds and subtract the conditional risk identity.",
+      "lean_notes": "Only the conditional mean identity is an almost sure statement.",
+      "dependencies": [
+        "BanditRL.OnlineRisk.conditional_query"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineRisk.deviation_law",
+      "title": "A martingale of prediction errors",
+      "chapter": "online-risk-deviation",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The sum starts at zero and is a martingale for the exact observation filtration with unit-bounded increments.",
+      "math": "M_t=\\sum_{j<t}(F(X_j)-f(X_j,Z_j))",
+      "intuition": "Prove the one-step update and then induct over the terminal date using the tower property.",
+      "why": "Subtract each observed loss from its conditional mean. The accumulated differences have zero expected change given the past and each change lies between minus one and one.",
+      "position": "A martingale of prediction errors",
+      "proof_idea": "Prove the one-step update and then induct over the terminal date using the tower property.",
+      "lean_notes": "The index set contains T plus one dates for T observations. No independent random seed is supplied.",
+      "dependencies": [
+        "BanditRL.OnlineRisk.observation_filtration",
+        "BanditRL.OnlineRisk.unit_loss_difference"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineRisk.unit_threshold",
+      "title": "Choose the confidence threshold",
+      "chapter": "online-risk-conversion",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Each of the two signed tails has probability at most half of delta, considered separately.",
+      "math": "\\Pr(\\pm(M_T-M_0)\\ge Tq)\\le\\delta/2",
+      "intuition": "Substitute the threshold into the denominator of the finite martingale tail bound.",
+      "why": "Fix a minimizer of population risk plus the regret allowance per round. Apply opposite one-sided tails to the learner and this comparator, then add the two failure budgets.",
+      "position": "Choose the confidence threshold",
+      "proof_idea": "Substitute the threshold into the denominator of the finite martingale tail bound.",
+      "lean_notes": "This controls the two terminal differences separately.",
+      "dependencies": [
+        "BanditRL.OnlineDeviation.theorem_3_9"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineRisk.budget_comparison",
+      "title": "Rearrange regret on one path",
+      "chapter": "online-risk-conversion",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "At most twice q is added to the risk and the budget per round.",
+      "math": "\\frac1T\\sum_{t<T}F(X_t)\\le F(u)+R/T+2q",
+      "intuition": "Subtract the comparator deviation from the learner deviation and divide by the positive horizon.",
+      "why": "Fix a minimizer of population risk plus the regret allowance per round. Apply opposite one-sided tails to the learner and this comparator, then add the two failure budgets.",
+      "position": "Rearrange regret on one path",
+      "proof_idea": "Subtract the comparator deviation from the learner deviation and divide by the positive horizon.",
+      "lean_notes": "This calculation does not require either a probability measure or a nonnegative regret allowance.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineRisk.theorem_3_10",
+      "title": "Mean population risk with high probability",
+      "chapter": "online-risk-conversion",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "With probability at least one minus delta the mean risk is at most the minimum penalized risk plus twice the confidence radius.",
+      "math": "\\begin{gathered}\\frac1T\\sum_{t<T}F(X_t)\\\\\\le\\min_u\\{F(u)+R(u,T)/T\\}\\\\{}+2\\sqrt{2\\log(2/\\delta)/T}\\end{gathered}",
+      "intuition": "Use the same martingale construction for the learner and a constant minimizer. Control the two opposite tails by a union bound.",
+      "why": "Fix a minimizer of population risk plus the regret allowance per round. Apply opposite one-sided tails to the learner and this comparator, then add the two failure budgets.",
+      "position": "Mean population risk with high probability",
+      "proof_idea": "Use the same martingale construction for the learner and a constant minimizer. Control the two opposite tails by a union bound.",
+      "lean_notes": "Joint measurability and measurable prediction rules make the source argument precise. The comparator is selected outside the event.",
+      "dependencies": [
+        "BanditRL.OnlineRisk.deviation_law",
+        "BanditRL.OnlineRisk.unit_threshold",
+        "BanditRL.OnlineRisk.budget_comparison"
+      ]
     }
   ]
 }

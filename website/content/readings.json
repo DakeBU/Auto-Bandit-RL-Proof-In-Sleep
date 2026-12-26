@@ -92319,6 +92319,555 @@
           "url": "https://arxiv.org/pdf/1912.13213v10#page=40"
         }
       ]
+    },
+    {
+      "slug": "online-conditional-risk",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 3.1.2, Theorem 3.10, proof",
+        "pages": "printed p. 28 / PDF p. 40",
+        "pdf_page": 40,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=40"
+      },
+      "notation": [
+        {
+          "term": "Z_t",
+          "meaning": "Observation at index t, starting at zero."
+        },
+        {
+          "term": "H_t",
+          "meaning": "List of the first t observations."
+        },
+        {
+          "term": "F(v)",
+          "meaning": "Population risk at a fixed decision v."
+        },
+        {
+          "term": "m",
+          "meaning": "Information available before a fresh draw."
+        }
+      ],
+      "algorithm": {
+        "title": "Read the strict prefix",
+        "kind": "Conditional risk",
+        "steps": [
+          {
+            "title": "Observe the past",
+            "detail": "Collect the earlier draws in order.",
+            "math": "H_t=(Z_j)_{0\\le j<t}",
+            "fallback": "At time zero this list is empty."
+          },
+          {
+            "title": "Choose the prediction",
+            "detail": "Use a measurable rule on this list.",
+            "math": "X_t=a_t(H_t)",
+            "fallback": "The rule sees only earlier samples."
+          },
+          {
+            "title": "Reveal the loss",
+            "detail": "The new draw has its original law given the past.",
+            "math": "L_t=f(X_t,Z_t)",
+            "fallback": "The loss depends on the new draw and the already chosen action."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineRisk.conditional_query",
+        "BanditRL.OnlineRisk.observation_filtration"
+      ],
+      "source_theorems": [
+        {
+          "label": "Evaluate a fresh loss",
+          "pages": "printed 28 / PDF 40",
+          "pdf_page": 40,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=40",
+          "math": "E[f(U,Y)\\mid m]=F(U)",
+          "fallback": "The conditional expectation of the observed loss equals population risk at the observable decision, almost surely.",
+          "plain": "The conditional expectation of the observed loss equals population risk at the observable decision, almost surely.",
+          "relationship": "Apply the independent query integral to the decision together with an indicator of a past event.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A jointly measurable loss with values in the closed unit interval. Each prediction is a measurable function of the observations strictly before the current draw.",
+            "assumptions": "The decision is measurable for m. The sample is independent of m and has law rho.",
+            "parameters": "Any probability space and sub-sigma algebra m.",
+            "guarantee": "The conditional expectation of the observed loss equals population risk at the observable decision, almost surely.",
+            "evaluation": "Check independence at the empty prefix and at later prefixes, then test against a past event."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Joint measurability is explicit here. The book states only measurability of sample sections."
+          }
+        },
+        {
+          "label": "Separate past from present",
+          "pages": "printed 28 / PDF 40",
+          "pdf_page": 40,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=40",
+          "math": "\\mathcal F_i=\\sigma(H_i),\\quad Z_i\\perp\\mathcal F_i",
+          "fallback": "The information at date i consists of the first i observations. The current draw is measurable at the next date and independent of this history.",
+          "plain": "The information at date i consists of the first i observations. The current draw is measurable at the next date and independent of this history.",
+          "relationship": "Project independent groups of coordinates onto the strict prefix and the current draw.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A jointly measurable loss with values in the closed unit interval. Each prediction is a measurable function of the observations strictly before the current draw.",
+            "assumptions": "The first T observations are measurable and mutually independent.",
+            "parameters": "Any natural T, including zero.",
+            "guarantee": "The information at date i consists of the first i observations. The current draw is measurable at the next date and independent of this history.",
+            "evaluation": "Check independence at the empty prefix and at later prefixes, then test against a past event."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "All dates from zero to T are present. Independence here does not require identical laws."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "One fair bit and two actions",
+        "intro": "A safe action always costs one. A variable action costs the next bit, with zero and one equally likely.",
+        "steps": [
+          {
+            "title": "Compute both risks",
+            "detail": "Integrate over a new independent bit.",
+            "math": "F(0)=1/2,\\quad F(1)=1",
+            "fallback": "The action coded by one is the constant-cost action."
+          },
+          {
+            "title": "Use the preceding bit",
+            "detail": "At the second date choose the initial bit as the action.",
+            "math": "X_1=Z_0",
+            "fallback": "Knowing the first bit fixes the next prediction."
+          },
+          {
+            "title": "Condition on zero",
+            "detail": "The next bit is still fair.",
+            "math": "E[L_1\\mid Z_0=0]=1/2",
+            "fallback": "On the other branch the loss is one."
+          }
+        ],
+        "takeaway": "A random action has a random conditional risk, even with identical independent samples.",
+        "boundary": "A first prediction equal to the first bit is impossible from an empty prefix. It would use information from the future."
+      },
+      "proof_bridge": {
+        "title": "Test the mean on a past event",
+        "summary": "Let U be a prediction measurable for m and Y an independent observation of law rho.",
+        "steps": [
+          {
+            "title": "Record an event",
+            "detail": "For any event S known before Y, augment the prediction.",
+            "math": "W=(U,1_S)",
+            "fallback": "Both entries are already observable."
+          },
+          {
+            "title": "Use a product law",
+            "detail": "The pair is independent of the new observation.",
+            "math": "E[1_S f(U,Y)]=E[1_S F(U)]",
+            "fallback": "The independent query rule integrates over the fresh coordinate first."
+          },
+          {
+            "title": "Identify the mean",
+            "detail": "The equality holds for every past event.",
+            "math": "E[f(U,Y)\\mid m]=F(U)",
+            "fallback": "Joint measurability makes the right side measurable for m."
+          }
+        ],
+        "boundary": "For the conditional identity U may use any information independent of Y. The history construction only needs independent observations and permits distinct laws."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Theorem 3.10 and the two tails of Theorem 3.9",
+          "pages": "printed p. 27 / PDF p. 39",
+          "pdf_page": 39,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=39"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Union bound and the convex case",
+          "pages": "printed p. 29 / PDF p. 41",
+          "pdf_page": 41,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=41"
+        }
+      ]
+    },
+    {
+      "slug": "online-risk-deviation",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 3.1.2, Theorem 3.10, proof",
+        "pages": "printed p. 28 / PDF p. 40",
+        "pdf_page": 40,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=40"
+      },
+      "notation": [
+        {
+          "term": "X_t",
+          "meaning": "Prediction selected from the strict history."
+        },
+        {
+          "term": "Z_t",
+          "meaning": "Observation revealed after the prediction."
+        },
+        {
+          "term": "A_t",
+          "meaning": "Risk minus the observed loss at index t."
+        },
+        {
+          "term": "M_t",
+          "meaning": "Sum of the first t signed differences."
+        }
+      ],
+      "algorithm": {
+        "title": "Accumulate signed errors",
+        "kind": "Risk deviations",
+        "steps": [
+          {
+            "title": "Start at zero",
+            "detail": "No observations have been used.",
+            "math": "M_0=0",
+            "fallback": "There is no error to accumulate yet."
+          },
+          {
+            "title": "Center the loss",
+            "detail": "Use the same prediction in both terms.",
+            "math": "A_t=F(X_t)-f(X_t,Z_t)",
+            "fallback": "The conditional mean of this difference is zero."
+          },
+          {
+            "title": "Append one term",
+            "detail": "Include precisely the new difference.",
+            "math": "M_{t+1}=M_t+A_t",
+            "fallback": "The updated sum uses observations through index t."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineRisk.unit_loss_difference",
+        "BanditRL.OnlineRisk.deviation_law"
+      ],
+      "source_theorems": [
+        {
+          "label": "One centered increment",
+          "pages": "printed 28 / PDF 40",
+          "pdf_page": 40,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=40",
+          "math": "|A|\\le1,\\qquad E[A\\mid m]=0",
+          "fallback": "Risk minus observed loss is integrable, has absolute value at most one everywhere and has zero conditional mean.",
+          "plain": "Risk minus observed loss is integrable, has absolute value at most one everywhere and has zero conditional mean.",
+          "relationship": "Integrate the pointwise loss bounds and subtract the conditional risk identity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A jointly measurable loss with values in the closed unit interval. Each prediction is a measurable function of the observations strictly before the current draw.",
+            "assumptions": "A prediction measurable for m and a fresh draw independent of m with the specified law.",
+            "parameters": "Any sub-sigma algebra m.",
+            "guarantee": "Risk minus observed loss is integrable, has absolute value at most one everywhere and has zero conditional mean.",
+            "evaluation": "Compute both signs at the first draw and verify that a constant loss at the next draw leaves the sum unchanged."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Only the conditional mean identity is an almost sure statement."
+          }
+        },
+        {
+          "label": "A martingale of prediction errors",
+          "pages": "printed 28 / PDF 40",
+          "pdf_page": 40,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=40",
+          "math": "M_t=\\sum_{j<t}(F(X_j)-f(X_j,Z_j))",
+          "fallback": "The sum starts at zero and is a martingale for the exact observation filtration with unit-bounded increments.",
+          "plain": "The sum starts at zero and is a martingale for the exact observation filtration with unit-bounded increments.",
+          "relationship": "Prove the one-step update and then induct over the terminal date using the tower property.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A jointly measurable loss with values in the closed unit interval. Each prediction is a measurable function of the observations strictly before the current draw.",
+            "assumptions": "Independent observations of law rho and measurable prediction maps on each strict prefix.",
+            "parameters": "Any finite natural horizon, including zero.",
+            "guarantee": "The sum starts at zero and is a martingale for the exact observation filtration with unit-bounded increments.",
+            "evaluation": "Compute both signs at the first draw and verify that a constant loss at the next draw leaves the sum unchanged."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The index set contains T plus one dates for T observations. No independent random seed is supplied."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "An adaptive two-round prediction",
+        "intro": "On a fair bit choose the variable loss first. Then choose constant loss one if the first bit was one.",
+        "steps": [
+          {
+            "title": "See a zero",
+            "detail": "The variable loss costs zero.",
+            "math": "A_0=1/2-0=1/2",
+            "fallback": "The observed loss understates risk."
+          },
+          {
+            "title": "Consider the other branch",
+            "detail": "If the first bit is one, the difference changes sign.",
+            "math": "A_0=1/2-1=-1/2",
+            "fallback": "The observed loss overstates risk."
+          },
+          {
+            "title": "Stay on that branch",
+            "detail": "The second decision now costs one on either outcome.",
+            "math": "M_2=-1/2+(1-1)=-1/2",
+            "fallback": "The second draw cannot change this sum."
+          }
+        ],
+        "takeaway": "The differences may depend on the previous observations. Their conditional means vanish at each step.",
+        "boundary": "The unit bound is pointwise for this loss model. A conditional expectation identity holds up to a null set."
+      },
+      "proof_bridge": {
+        "title": "Verify the finite martingale",
+        "summary": "The prediction is measurable at the earlier date. The current sample becomes observable at the following date.",
+        "steps": [
+          {
+            "title": "Check the range",
+            "detail": "Both the observed loss and its risk lie in the unit interval.",
+            "math": "|A_t|\\le1",
+            "fallback": "Each new difference is integrable."
+          },
+          {
+            "title": "Condition one step back",
+            "detail": "The centered difference has conditional mean zero.",
+            "math": "E[M_{t+1}\\mid\\mathcal F_t]=M_t",
+            "fallback": "The old sum is already known."
+          },
+          {
+            "title": "Iterate conditioning",
+            "detail": "Apply the tower property for nested prefixes.",
+            "math": "E[M_j\\mid\\mathcal F_i]=M_i\\quad(i\\le j)",
+            "fallback": "This covers every pair of dates through T."
+          }
+        ],
+        "boundary": "The construction uses independent observations with a common law and measurable functions of strict histories. It requires neither convexity nor a regret guarantee."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Theorem 3.10 and the two tails of Theorem 3.9",
+          "pages": "printed p. 27 / PDF p. 39",
+          "pdf_page": 39,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=39"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Union bound and the convex case",
+          "pages": "printed p. 29 / PDF p. 41",
+          "pdf_page": 41,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=41"
+        }
+      ]
+    },
+    {
+      "slug": "online-risk-conversion",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 3.1.2, Theorem 3.10",
+        "pages": "printed p. 27 / PDF p. 39",
+        "pdf_page": 39,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=39"
+      },
+      "notation": [
+        {
+          "term": "M_T",
+          "meaning": "Accumulated risk minus realized loss for the learner."
+        },
+        {
+          "term": "N_T",
+          "meaning": "The same signed difference for the fixed comparator."
+        },
+        {
+          "term": "R(u,T)",
+          "meaning": "Upper bound on regret against u over T rounds."
+        },
+        {
+          "term": "q",
+          "meaning": "Square root of twice log of two over delta, divided by T inside the root."
+        }
+      ],
+      "algorithm": {
+        "title": "Control the two deviations",
+        "kind": "Risk conversion",
+        "steps": [
+          {
+            "title": "Fix the benchmark",
+            "detail": "Choose a minimizer before observing the data.",
+            "math": "u\\in\\operatorname{argmin}_v\\{F(v)+R(v,T)/T\\}",
+            "fallback": "Only this comparator needs a concentration bound."
+          },
+          {
+            "title": "Bound the learner error",
+            "detail": "Use the upper tail at T times q.",
+            "math": "\\Pr(M_T\\ge Tq)\\le\\delta/2",
+            "fallback": "The learner may look too good on the observed data."
+          },
+          {
+            "title": "Reverse the comparator sign",
+            "detail": "Use the other one-sided tail.",
+            "math": "\\Pr(-N_T\\ge Tq)\\le\\delta/2",
+            "fallback": "The comparator may look too bad on those data."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineRisk.unit_threshold",
+        "BanditRL.OnlineRisk.budget_comparison",
+        "BanditRL.OnlineRisk.theorem_3_10"
+      ],
+      "source_theorems": [
+        {
+          "label": "Choose the confidence threshold",
+          "pages": "printed 28 / PDF 40",
+          "pdf_page": 40,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=40",
+          "math": "\\Pr(\\pm(M_T-M_0)\\ge Tq)\\le\\delta/2",
+          "fallback": "Each of the two signed tails has probability at most half of delta, considered separately.",
+          "plain": "Each of the two signed tails has probability at most half of delta, considered separately.",
+          "relationship": "Substitute the threshold into the denominator of the finite martingale tail bound.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A jointly measurable loss with values in the closed unit interval. Each prediction is a measurable function of the observations strictly before the current draw.",
+            "assumptions": "A real martingale with each absolute difference at most one almost surely.",
+            "parameters": "Positive horizon and delta strictly between zero and one.",
+            "guarantee": "Each of the two signed tails has probability at most half of delta, considered separately.",
+            "evaluation": "Verify both signs on the same path and use the two failure bounds without requiring independence between the two events."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This controls the two terminal differences separately."
+          }
+        },
+        {
+          "label": "Rearrange regret on one path",
+          "pages": "printed 28 / PDF 40",
+          "pdf_page": 40,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=40",
+          "math": "\\frac1T\\sum_{t<T}F(X_t)\\le F(u)+R/T+2q",
+          "fallback": "At most twice q is added to the risk and the budget per round.",
+          "plain": "At most twice q is added to the risk and the budget per round.",
+          "relationship": "Subtract the comparator deviation from the learner deviation and divide by the positive horizon.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A jointly measurable loss with values in the closed unit interval. Each prediction is a measurable function of the observations strictly before the current draw.",
+            "assumptions": "Realized regret is at most R. The learner deviation and the negated comparator deviation are at most T times q.",
+            "parameters": "Positive horizon, fixed path, fixed comparator and real budget and threshold.",
+            "guarantee": "At most twice q is added to the risk and the budget per round.",
+            "evaluation": "Verify both signs on the same path and use the two failure bounds without requiring independence between the two events."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This calculation does not require either a probability measure or a nonnegative regret allowance."
+          }
+        },
+        {
+          "label": "Mean population risk with high probability",
+          "pages": "printed 27 / PDF 39",
+          "pdf_page": 39,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=39",
+          "math": "\\begin{gathered}\\frac1T\\sum_{t<T}F(X_t)\\\\\\le\\min_u\\{F(u)+R(u,T)/T\\}\\\\{}+2\\sqrt{2\\log(2/\\delta)/T}\\end{gathered}",
+          "fallback": "With probability at least one minus delta the mean risk is at most the minimum penalized risk plus twice the confidence radius.",
+          "plain": "With probability at least one minus delta the mean risk is at most the minimum penalized risk plus twice the confidence radius.",
+          "relationship": "Use the same martingale construction for the learner and a constant minimizer. Control the two opposite tails by a union bound.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A jointly measurable loss with values in the closed unit interval. Each prediction is a measurable function of the observations strictly before the current draw.",
+            "assumptions": "Independent samples from a common law, regret bound for all comparators on every path and attainment of the penalized minimum.",
+            "parameters": "Positive horizon and delta strictly between zero and one.",
+            "guarantee": "With probability at least one minus delta the mean risk is at most the minimum penalized risk plus twice the confidence radius.",
+            "evaluation": "Verify both signs on the same path and use the two failure bounds without requiring independence between the two events."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Joint measurability and measurable prediction rules make the source argument precise. The comparator is selected outside the event."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A sign check on one draw",
+        "intro": "The learner always pays one. Its comparator pays a fair bit. Consider a draw equal to one.",
+        "steps": [
+          {
+            "title": "Compare their observed losses",
+            "detail": "Both pay one on this path.",
+            "math": "R_{\\mathrm{obs}}=1-1=0",
+            "fallback": "There is no observed regret."
+          },
+          {
+            "title": "Compute signed deviations",
+            "detail": "The comparator has population risk one half.",
+            "math": "M_1=0,\\quad N_1=-1/2",
+            "fallback": "Both deviations are nonpositive."
+          },
+          {
+            "title": "Recover the actual gap",
+            "detail": "Subtract the comparator deviation.",
+            "math": "M_1-N_1=1/2",
+            "fallback": "A zero observed gap can hide positive excess risk."
+          }
+        ],
+        "takeaway": "The required bound is an upper bound on the negative of the comparator deviation.",
+        "boundary": "This example checks a pathwise sign. A pathwise regret of zero on one draw does not certify a uniform budget."
+      },
+      "proof_bridge": {
+        "title": "Add two half-delta guarantees",
+        "summary": "Write the cumulative observed losses as the cumulative population risks minus their respective deviations.",
+        "steps": [
+          {
+            "title": "Rearrange regret",
+            "detail": "The two sums of observed losses yield a deterministic comparison.",
+            "math": "\\begin{gathered}\\sum_{t<T} F(X_t)\\\\\\le TF(u)+R(u,T)+M_T-N_T\\end{gathered}",
+            "fallback": "The regret bound is required on each realized path."
+          },
+          {
+            "title": "Substitute the threshold",
+            "detail": "Use the two tails of Theorem 3.9 with unit increments.",
+            "math": "q=\\sqrt{2\\log(2/\\delta)/T}",
+            "fallback": "Each tail has probability at most half of delta."
+          },
+          {
+            "title": "Take a union bound",
+            "detail": "Both desirable inequalities hold together outside an event of probability at most delta.",
+            "math": "(M_T-N_T)/T\\le 2q",
+            "fallback": "The two processes need not be independent."
+          }
+        ],
+        "boundary": "The average here is over T population risks. Jensen’s inequality gives a further guarantee for the averaged decision only when the feasible set and risk are convex."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Fixed minimizer and the two deviations",
+          "pages": "printed p. 28 / PDF p. 40",
+          "pdf_page": 40,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=40"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Union bound and the convex case",
+          "pages": "printed p. 29 / PDF p. 41",
+          "pdf_page": 41,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=41"
+        }
+      ]
     }
   ]
 }

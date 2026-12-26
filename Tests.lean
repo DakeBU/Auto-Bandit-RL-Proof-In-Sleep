@@ -619,3 +619,6 @@ import Tests.OnlineBettingGain
 import Tests.OnlineExponentialChord
 import Tests.OnlineMartingaleMoments
 import Tests.OnlineMartingaleTails
+import Tests.OnlineConditionalRisk
+import Tests.OnlineRiskDeviation
+import Tests.OnlineRiskConversion

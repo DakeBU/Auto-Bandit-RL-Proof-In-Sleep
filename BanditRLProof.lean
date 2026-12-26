@@ -1232,3 +1232,6 @@ import BanditRLProof.OnlineBettingGain
 import BanditRLProof.OnlineExponentialChord
 import BanditRLProof.OnlineMartingaleMoments
 import BanditRLProof.OnlineMartingaleTails
+import BanditRLProof.OnlineConditionalRisk
+import BanditRLProof.OnlineRiskDeviation
+import BanditRLProof.OnlineRiskConversion
