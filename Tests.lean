@@ -650,3 +650,7 @@ import Tests.InitialOccupation
 import Tests.PolicyFactor
 import Tests.VectorOccupation
 import Tests.CenteredOccupation
+import Tests.OnlineAgnosticPAC
+import Tests.OnlineEmpiricalWinner
+import Tests.OnlineSampleBudget
+import Tests.OnlineFinitePAC

@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 3.2, finite-class consequence of Definition 3.16 and Theorem 3.17, printed p. 31 / PDF p. 43",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=43"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Fix a finite nonempty parameter type. Each loss section is measurable in the observation and takes values between zero and one. The empirical rule uses no input about the unknown law.",
+    "The hypotheses do not require a zero-risk parameter. The argument uses no convexity assumption."
+  ],
+  "representation": [
+    "The statement is distribution independent for each eligible sample size. It does not guarantee one event for infinitely many sample sizes.",
+    "The index set is the full class of parameters, which may include duplicates."
+  ],
+  "signatures": {
+    "BanditRL.OnlineRisk.winner_accuracy": {
+      "header": "theorem winner_accuracy {D V : Type*} [MeasurableSpace D] [Fintype V] [Nonempty V]\n    (f : V → D → ℝ) (hf : ∀ x, Measurable (f x)) (hb : ∀ x z, f x z ∈ Set.Icc (0 : ℝ) 1)\n    (ε δ : ℝ) (he : 0 < ε) (hd : 0 < δ) (hlt : δ < 1)\n    (ρ : Measure D) [IsProbabilityMeasure ρ] (T : ℕ) (ht : finiteSampleBudget (Fintype.card V) ε δ ≤ T) :\n    let E := {z | excessRisk ρ f (empiricalWinner f T z) ≤ ε}\n    MeasurableSet E ∧ 1 - δ ≤ (Measure.pi (fun _ : Fin T => ρ)).real E",
+      "sha256": "15cb1aa1bc1ed4183c362dc92c764c2b6e1284e24a151fd565d1f320385a3d77"
+    },
+    "BanditRL.OnlineRisk.finite_agnostic": {
+      "header": "theorem finite_agnostic {D V : Type*} [MeasurableSpace D] [Fintype V] [Nonempty V]\n    (f : V → D → ℝ) (hf : ∀ x, Measurable (f x)) (hb : ∀ x z, f x z ∈ Set.Icc (0 : ℝ) 1) :\n    realAgnosticPAC f",
+      "sha256": "16298a79312e5cb30eb92b2a3f91dfd5e8973b647c2d398c8ef77e006c3994e5"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineFinitePAC.lean": "5b7cc6b95fa42f602f5bf14f728175432e858105a5799d94b9d839a3fcdb26ec"
+  },
+  "blind_packet_sha256": "38d253350ef923d74835f7686d97ca9cf8f3e3560db3c3eb91364775d8b5f907",
+  "packet_digests": [
+    "38d253350ef923d74835f7686d97ca9cf8f3e3560db3c3eb91364775d8b5f907"
+  ],
+  "reviewed_statement": "theorem winner_accuracy {D V : Type*} [MeasurableSpace D] [Fintype V] [Nonempty V]\n    (f : V → D → ℝ) (hf : ∀ x, Measurable (f x)) (hb : ∀ x z, f x z ∈ Set.Icc (0 : ℝ) 1)\n    (ε δ : ℝ) (he : 0 < ε) (hd : 0 < δ) (hlt : δ < 1)\n    (ρ : Measure D) [IsProbabilityMeasure ρ] (T : ℕ) (ht : finiteSampleBudget (Fintype.card V) ε δ ≤ T) :\n    let E := {z | excessRisk ρ f (empiricalWinner f T z) ≤ ε}\n    MeasurableSet E ∧ 1 - δ ≤ (Measure.pi (fun _ : Fin T => ρ)).real E\n\ntheorem finite_agnostic {D V : Type*} [MeasurableSpace D] [Fintype V] [Nonempty V]\n    (f : V → D → ℝ) (hf : ∀ x, Measurable (f x)) (hb : ∀ x z, f x z ∈ Set.Icc (0 : ℝ) 1) :\n    realAgnosticPAC f",
+  "correspondence": "Derived finite case of the deterministic real-risk definition. This is a sufficient sample size."
+}

@@ -38919,6 +38919,184 @@
         "BanditRLProof.PolicyGradient.vector_occupation",
         "BanditRLProof.PolicyGradient.advantage_shift"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineRisk.excess_iff",
+      "title": "Excess without attainment",
+      "chapter": "online-agnostic-pac",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Being within the tolerance of the infimum is equivalent to the same comparison with every candidate.",
+      "math": "\\begin{gathered}\\Delta(y)\\le\\epsilon\\iff\\\\ \\forall x,\\ L(y)\\le L(x)+\\epsilon\\end{gathered}",
+      "intuition": "Use the defining property of a greatest lower bound.",
+      "why": "Agnostic learning compares the returned predictor with the best risk available in the class. One learner and one sample threshold must work for every distribution.",
+      "position": "Excess without attainment",
+      "proof_idea": "Use the defining property of a greatest lower bound.",
+      "lean_notes": "Risk integrability is a separate check.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineRisk.risk_well_defined",
+      "title": "When risks are well defined",
+      "chapter": "online-agnostic-pac",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "For a probability law and measurable unit-interval losses the sections are integrable and their risks bounded below.",
+      "math": "0\\le f(x,z)\\le1",
+      "intuition": "Bound the integrand by one and use nonnegativity.",
+      "why": "Agnostic learning compares the returned predictor with the best risk available in the class. One learner and one sample threshold must work for every distribution.",
+      "position": "When risks are well defined",
+      "proof_idea": "Bound the integrand by one and use nonnegativity.",
+      "lean_notes": "These conditions provide a sufficient model for the real-risk definition.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineRisk.finite_floor",
+      "title": "The finite floor",
+      "chapter": "online-agnostic-pac",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "For a finite nonempty type the real infimum of the risks is the finite minimum.",
+      "math": "\\inf_x L(x)=\\min_x L(x)",
+      "intuition": "Find the minimizing entry and use both infimum inequalities.",
+      "why": "Agnostic learning compares the returned predictor with the best risk available in the class. One learner and one sample threshold must work for every distribution.",
+      "position": "The finite floor",
+      "proof_idea": "Find the minimizing entry and use both infimum inequalities.",
+      "lean_notes": "This is a finite-order comparison of real numbers.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineRisk.empirical_minimum",
+      "title": "A concrete empirical minimizer",
+      "chapter": "online-empirical-winner",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The selected parameter achieves empirical loss no larger than any candidate.",
+      "math": "a_z(y(z))\\le a_z(x)",
+      "intuition": "Apply maximality to the negatives of the sample risks.",
+      "why": "Maximizing the negative empirical risk gives a concrete minimizer. A fixed enumeration resolves ties and gives a measurable rule, so its success event has a probability.",
+      "position": "A concrete empirical minimizer",
+      "proof_idea": "Apply maximality to the negatives of the sample risks.",
+      "lean_notes": "This comparison also holds at ties.",
+      "dependencies": [
+        "BanditRLProof.FiniteRealArgmax.score_le_choose"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineRisk.measurable_winner",
+      "title": "Measurable choice",
+      "chapter": "online-empirical-winner",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The empirical minimizer is measurable when every fixed loss section is measurable.",
+      "math": "z\\mapsto y(z)",
+      "intuition": "Sum measurable losses at the sample coordinates and use the measurable finite maximizer.",
+      "why": "Maximizing the negative empirical risk gives a concrete minimizer. A fixed enumeration resolves ties and gives a measurable rule, so its success event has a probability.",
+      "position": "Measurable choice",
+      "proof_idea": "Sum measurable losses at the sample coordinates and use the measurable finite maximizer.",
+      "lean_notes": "No distribution is an input to selection.",
+      "dependencies": [
+        "BanditRLProof.FiniteRealArgmax.measurable_choose_of_forall_measurable"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineRisk.measurable_error",
+      "title": "A measurable success event",
+      "chapter": "online-empirical-winner",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The selected rule has a measurable success event even when no measurable structure was supplied on the parameter type.",
+      "math": "E=\\{z:\\Delta(y(z))\\le\\epsilon\\}",
+      "intuition": "Evaluate the selected population risk using a discrete structure on the finite type.",
+      "why": "Maximizing the negative empirical risk gives a concrete minimizer. A fixed enumeration resolves ties and gives a measurable rule, so its success event has a probability.",
+      "position": "A measurable success event",
+      "proof_idea": "Evaluate the selected population risk using a discrete structure on the finite type.",
+      "lean_notes": "This conclusion alone gives no probability lower bound.",
+      "dependencies": [
+        "BanditRL.OnlineRisk.measurable_winner",
+        "BanditRLProof.FiniteRealArgmax.measurable_selected_score_of_forall_measurable"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineRisk.sufficient_budget",
+      "title": "A sufficient positive threshold",
+      "chapter": "online-sample-budget",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Every length above or at the budget makes the validation radius no larger than the requested tolerance.",
+      "math": "\\begin{gathered}T\\ge N\\Longrightarrow T>0\\\\2\\sqrt{2\\ln(2n/\\delta)/T}\\le\\epsilon\\end{gathered}",
+      "intuition": "Apply the ceiling bound, multiply through by positive quantities and compare the squares.",
+      "why": "Solve the validation inequality for the sample length and round up. The resulting integer threshold works for that length and all larger ones.",
+      "position": "A sufficient positive threshold",
+      "proof_idea": "Apply the ceiling bound, multiply through by positive quantities and compare the squares.",
+      "lean_notes": "The number of candidates and the resulting length are positive.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineRisk.validation_product",
+      "title": "The product-sample experiment",
+      "chapter": "online-sample-budget",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "One measurable event protects every empirical minimizer of a fixed finite list at the source radius.",
+      "math": "\\rho^{\\otimes T}(E)\\ge1-\\delta",
+      "intuition": "Use independent coordinate projections as the first T observations of the validation theorem.",
+      "why": "Solve the validation inequality for the sample length and round up. The resulting integer threshold works for that length and all larger ones.",
+      "position": "The product-sample experiment",
+      "proof_idea": "Use independent coordinate projections as the first T observations of the validation theorem.",
+      "lean_notes": "The sample outside these coordinates is irrelevant.",
+      "dependencies": [
+        "BanditRL.OnlineRisk.theorem_3_17"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineRisk.winner_accuracy",
+      "title": "Accuracy of the selected rule",
+      "chapter": "online-finite-pac",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "At every length at least the stated budget the selected learner has a measurable success event of the required probability.",
+      "math": "\\Pr\\{\\Delta(A_T)\\le\\epsilon\\}\\ge1-\\delta",
+      "intuition": "Use the product-sample event for every empirical minimizer and the finite infimum identity.",
+      "why": "Apply the fixed-list validation guarantee to the whole finite class. The measurable empirical minimizer and a distribution-independent threshold witness agnostic PAC learning in the real-risk setting.",
+      "position": "Accuracy of the selected rule",
+      "proof_idea": "Use the product-sample event for every empirical minimizer and the finite infimum identity.",
+      "lean_notes": "The same rule resolves ties at every length.",
+      "dependencies": [
+        "BanditRL.OnlineRisk.sufficient_budget",
+        "BanditRL.OnlineRisk.validation_product",
+        "BanditRL.OnlineRisk.measurable_error",
+        "BanditRL.OnlineRisk.empirical_minimum",
+        "BanditRL.OnlineRisk.finite_floor"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineRisk.finite_agnostic",
+      "title": "Agnostic learning of a finite class",
+      "chapter": "online-finite-pac",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The fixed learner and threshold witness the real-risk version of agnostic PAC learnability.",
+      "math": "\\begin{gathered}\\exists A,N\\ \\forall\\epsilon,\\delta,\\rho\\\\ T\\ge N(\\epsilon,\\delta)\\ \\Longrightarrow\\\\ \\Pr(\\Delta(A_T)\\le\\epsilon)\\ge 1-\\delta\\end{gathered}",
+      "intuition": "Use the risk conditions from boundedness and the success statement just proved for the chosen rule.",
+      "why": "Apply the fixed-list validation guarantee to the whole finite class. The measurable empirical minimizer and a distribution-independent threshold witness agnostic PAC learning in the real-risk setting.",
+      "position": "Agnostic learning of a finite class",
+      "proof_idea": "Use the risk conditions from boundedness and the success statement just proved for the chosen rule.",
+      "lean_notes": "The displayed quantifier order abbreviates the per-length probability guarantee.",
+      "dependencies": [
+        "BanditRL.OnlineRisk.risk_well_defined",
+        "BanditRL.OnlineRisk.winner_accuracy"
+      ]
     }
   ]
 }

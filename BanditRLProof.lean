@@ -1263,3 +1263,7 @@ import BanditRLProof.RL.InitialOccupation
 import BanditRLProof.RL.PolicyFactor
 import BanditRLProof.RL.VectorOccupation
 import BanditRLProof.RL.CenteredOccupation
+import BanditRLProof.OnlineAgnosticPAC
+import BanditRLProof.OnlineEmpiricalWinner
+import BanditRLProof.OnlineSampleBudget
+import BanditRLProof.OnlineFinitePAC

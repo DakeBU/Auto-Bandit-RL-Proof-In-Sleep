@@ -97996,6 +97996,750 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126"
         }
       ]
+    },
+    {
+      "slug": "online-agnostic-pac",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 3.2, excess risk and Definition 3.16",
+        "pages": "printed p. 30 / PDF p. 42",
+        "pdf_page": 42,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=42"
+      },
+      "notation": [
+        {
+          "term": "L",
+          "meaning": "Population loss under the data law."
+        },
+        {
+          "term": "Δ",
+          "meaning": "Risk above the infimum."
+        },
+        {
+          "term": "ε",
+          "meaning": "Allowed excess risk."
+        },
+        {
+          "term": "δ",
+          "meaning": "Allowed failure probability."
+        }
+      ],
+      "algorithm": {
+        "title": "Read the guarantee from left to right",
+        "kind": "Agnostic PAC learning",
+        "steps": [
+          {
+            "title": "Fix the rule",
+            "detail": "Choose a learner and a threshold function before the distribution is specified.",
+            "math": "A,\\quad N(\\epsilon,\\delta)",
+            "fallback": "The learner takes only the length and sample."
+          },
+          {
+            "title": "Specify an experiment",
+            "detail": "Choose positive precision, a failure probability between zero and one, a law and an eligible length.",
+            "math": "T\\ge N(\\epsilon,\\delta)",
+            "fallback": "The threshold is independent of the law."
+          },
+          {
+            "title": "Draw the sample",
+            "detail": "Test the excess of the returned decision on a product sample.",
+            "math": "\\Pr\\{\\Delta(A_T)\\le\\epsilon\\}\\ge1-\\delta",
+            "fallback": "Evaluate this event at each eligible length."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineRisk.excess_iff",
+        "BanditRL.OnlineRisk.risk_well_defined",
+        "BanditRL.OnlineRisk.finite_floor"
+      ],
+      "source_theorems": [
+        {
+          "label": "Excess without attainment",
+          "pages": "printed 30 / PDF 42",
+          "pdf_page": 42,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=42",
+          "math": "\\begin{gathered}\\Delta(y)\\le\\epsilon\\iff\\\\ \\forall x,\\ L(y)\\le L(x)+\\epsilon\\end{gathered}",
+          "fallback": "Being within the tolerance of the infimum is equivalent to the same comparison with every candidate.",
+          "plain": "Being within the tolerance of the infimum is equivalent to the same comparison with every candidate.",
+          "relationship": "Use the defining property of a greatest lower bound.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A parameter selects a loss measurable in the observation. Work with real integrable risks that are bounded below under every data probability. A deterministic learner returns a parameter using only the sample length and the ordered sample.",
+            "assumptions": "A real risk range bounded below and a returned parameter.",
+            "parameters": "Any measure and real tolerance.",
+            "guarantee": "Being within the tolerance of the infimum is equivalent to the same comparison with every candidate.",
+            "evaluation": "Check two constant classifiers with best risk one half, and a positive loss on real parameters whose infimum is never attained."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Risk integrability is a separate check."
+          }
+        },
+        {
+          "label": "When risks are well defined",
+          "pages": "printed 30 / PDF 42",
+          "pdf_page": 42,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=42",
+          "math": "0\\le f(x,z)\\le1",
+          "fallback": "For a probability law and measurable unit-interval losses the sections are integrable and their risks bounded below.",
+          "plain": "For a probability law and measurable unit-interval losses the sections are integrable and their risks bounded below.",
+          "relationship": "Bound the integrand by one and use nonnegativity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A parameter selects a loss measurable in the observation. Work with real integrable risks that are bounded below under every data probability. A deterministic learner returns a parameter using only the sample length and the ordered sample.",
+            "assumptions": "Measurable sections in the observation and unit-interval losses.",
+            "parameters": "All candidates and probability laws.",
+            "guarantee": "For a probability law and measurable unit-interval losses the sections are integrable and their risks bounded below.",
+            "evaluation": "Check two constant classifiers with best risk one half, and a positive loss on real parameters whose infimum is never attained."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "These conditions provide a sufficient model for the real-risk definition."
+          }
+        },
+        {
+          "label": "The finite floor",
+          "pages": "printed 30 / PDF 42",
+          "pdf_page": 42,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=42",
+          "math": "\\inf_x L(x)=\\min_x L(x)",
+          "fallback": "For a finite nonempty type the real infimum of the risks is the finite minimum.",
+          "plain": "For a finite nonempty type the real infimum of the risks is the finite minimum.",
+          "relationship": "Find the minimizing entry and use both infimum inequalities.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A parameter selects a loss measurable in the observation. Work with real integrable risks that are bounded below under every data probability. A deterministic learner returns a parameter using only the sample length and the ordered sample.",
+            "assumptions": "A finite nonempty parameter type.",
+            "parameters": "Any underlying measure and real loss table.",
+            "guarantee": "For a finite nonempty type the real infimum of the risks is the finite minimum.",
+            "evaluation": "Check two constant classifiers with best risk one half, and a positive loss on real parameters whose infimum is never attained."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This is a finite-order comparison of real numbers."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A fair label",
+        "intro": "The only available predictors always say true or always say false. The label is a fair bit.",
+        "steps": [
+          {
+            "title": "Count errors",
+            "detail": "Either fixed prediction makes a mistake half the time.",
+            "math": "L(0)=L(1)=1/2",
+            "fallback": "No predictor has zero risk."
+          },
+          {
+            "title": "Find the best risk",
+            "detail": "The two candidates attain the same minimum.",
+            "math": "\\inf_x L(x)=1/2",
+            "fallback": "The comparison uses the available class."
+          },
+          {
+            "title": "Subtract the best risk",
+            "detail": "Either choice is as good as possible within that class.",
+            "math": "\\Delta(0)=\\Delta(1)=0",
+            "fallback": "The entire excess has vanished."
+          }
+        ],
+        "takeaway": "Positive prediction error and zero excess are compatible.",
+        "boundary": "The loss exp(x) on real parameters has infimum zero and improves whenever x is decreased. No finite parameter attains this infimum."
+      },
+      "proof_bridge": {
+        "title": "Work with every comparator",
+        "summary": "A real lower bound and the presence of the returned parameter make the infimum meaningful.",
+        "steps": [
+          {
+            "title": "Start with the excess",
+            "detail": "Subtract the infimum of the risks.",
+            "math": "\\Delta(y)=L(y)-\\inf_x L(x)",
+            "fallback": "An optimizer is unnecessary."
+          },
+          {
+            "title": "Check all candidates",
+            "detail": "The excess bound gives one inequality for every candidate.",
+            "math": "L(y)-\\epsilon\\le L(x)",
+            "fallback": "Conversely the left side is then a lower bound."
+          },
+          {
+            "title": "Specialize to a finite class",
+            "detail": "A nonempty finite list has an entry attaining the infimum.",
+            "math": "\\inf_x L(x)=\\min_x L(x)",
+            "fallback": "This supplies the comparison needed for selection."
+          }
+        ],
+        "boundary": "The real-valued version explicitly requires integrability under every data law, a lower bound on the risks and a measurable success event."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Risk as an expectation",
+          "pages": "printed p. 29 / PDF p. 41",
+          "pdf_page": 41,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=41"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The probability guarantee",
+          "pages": "printed p. 31 / PDF p. 43",
+          "pdf_page": 43,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=43"
+        }
+      ]
+    },
+    {
+      "slug": "online-empirical-winner",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 3.2, an empirical risk minimizer after Definition 3.16",
+        "pages": "printed p. 31 / PDF p. 43",
+        "pdf_page": 43,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=43"
+      },
+      "notation": [
+        {
+          "term": "a",
+          "meaning": "Empirical risk on the sample."
+        },
+        {
+          "term": "s",
+          "meaning": "Score used for selection."
+        },
+        {
+          "term": "y",
+          "meaning": "Returned parameter."
+        }
+      ],
+      "algorithm": {
+        "title": "Use a fixed enumeration",
+        "kind": "Choosing a minimizer",
+        "steps": [
+          {
+            "title": "Score the candidates",
+            "detail": "Negate each average loss.",
+            "math": "s(x)=-a(x)",
+            "fallback": "Larger scores give smaller empirical risk."
+          },
+          {
+            "title": "Scan in order",
+            "detail": "Replace the current choice only when a candidate has strictly higher score.",
+            "math": "s(x)>s(y)",
+            "fallback": "A tie keeps the earlier choice."
+          },
+          {
+            "title": "Return the winner",
+            "detail": "The selected score dominates every candidate’s score.",
+            "math": "a(y)\\le a(x)",
+            "fallback": "The winner minimizes the empirical average."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineRisk.empirical_minimum",
+        "BanditRL.OnlineRisk.measurable_winner",
+        "BanditRL.OnlineRisk.measurable_error"
+      ],
+      "source_theorems": [
+        {
+          "label": "A concrete empirical minimizer",
+          "pages": "printed 31 / PDF 43",
+          "pdf_page": 43,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=43",
+          "math": "a_z(y(z))\\le a_z(x)",
+          "fallback": "The selected parameter achieves empirical loss no larger than any candidate.",
+          "plain": "The selected parameter achieves empirical loss no larger than any candidate.",
+          "relationship": "Apply maximality to the negatives of the sample risks.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a finite nonempty parameter type and fix its enumeration once. Each parameter’s loss is a measurable function of the observation. The algorithm receives the ordered sample.",
+            "assumptions": "Nonempty finite parameter type.",
+            "parameters": "Any length, sample and comparator.",
+            "guarantee": "The selected parameter achieves empirical loss no larger than any candidate.",
+            "evaluation": "Check a repeated label, a tie, the auxiliary empty average, a binary measurable output and the event of zero excess."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This comparison also holds at ties."
+          }
+        },
+        {
+          "label": "Measurable choice",
+          "pages": "printed 31 / PDF 43",
+          "pdf_page": 43,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=43",
+          "math": "z\\mapsto y(z)",
+          "fallback": "The empirical minimizer is measurable when every fixed loss section is measurable.",
+          "plain": "The empirical minimizer is measurable when every fixed loss section is measurable.",
+          "relationship": "Sum measurable losses at the sample coordinates and use the measurable finite maximizer.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a finite nonempty parameter type and fix its enumeration once. Each parameter’s loss is a measurable function of the observation. The algorithm receives the ordered sample.",
+            "assumptions": "A finite nonempty measurable parameter type and measurable loss sections.",
+            "parameters": "Any sample length.",
+            "guarantee": "The empirical minimizer is measurable when every fixed loss section is measurable.",
+            "evaluation": "Check a repeated label, a tie, the auxiliary empty average, a binary measurable output and the event of zero excess."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No distribution is an input to selection."
+          }
+        },
+        {
+          "label": "A measurable success event",
+          "pages": "printed 31 / PDF 43",
+          "pdf_page": 43,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=43",
+          "math": "E=\\{z:\\Delta(y(z))\\le\\epsilon\\}",
+          "fallback": "The selected rule has a measurable success event even when no measurable structure was supplied on the parameter type.",
+          "plain": "The selected rule has a measurable success event even when no measurable structure was supplied on the parameter type.",
+          "relationship": "Evaluate the selected population risk using a discrete structure on the finite type.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a finite nonempty parameter type and fix its enumeration once. Each parameter’s loss is a measurable function of the observation. The algorithm receives the ordered sample.",
+            "assumptions": "A finite nonempty candidate type and measurable loss sections.",
+            "parameters": "Any real tolerance, sample length and measure.",
+            "guarantee": "The selected rule has a measurable success event even when no measurable structure was supplied on the parameter type.",
+            "evaluation": "Check a repeated label, a tie, the auxiliary empty average, a binary measurable output and the event of zero excess."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This conclusion alone gives no probability lower bound."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "The majority changes the choice",
+        "intro": "Compare the two constant binary predictions with zero-one loss.",
+        "steps": [
+          {
+            "title": "Read three observations",
+            "detail": "Two true labels and one false label give different empirical risks.",
+            "math": "a(1)=1/3,\\quad a(0)=2/3",
+            "fallback": "The constant true prediction makes fewer mistakes."
+          },
+          {
+            "title": "Compare scores",
+            "detail": "Use the existing maximizer to select the strictly better score.",
+            "math": "-1/3>-2/3",
+            "fallback": "The returned parameter predicts true."
+          },
+          {
+            "title": "Remove one true label",
+            "detail": "The remaining sample has one of each value.",
+            "math": "a(0)=a(1)=1/2",
+            "fallback": "Whichever entry comes first attains the minimum."
+          }
+        ],
+        "takeaway": "A tie requires a rule for choosing the output even when both empirical risks agree.",
+        "boundary": "The empty mean is totalized to zero in the auxiliary definitions. The statistical sample budget always starts at a positive length."
+      },
+      "proof_bridge": {
+        "title": "Why the success event is measurable",
+        "summary": "Start with one measurable score per candidate. The finite selector uses measurable comparisons.",
+        "steps": [
+          {
+            "title": "Fix a candidate",
+            "detail": "Take the sum of its losses over measurable sample projections.",
+            "math": "z\\mapsto-a_z(x)",
+            "fallback": "Each coordinate is measurable."
+          },
+          {
+            "title": "Select",
+            "detail": "A finite sequence of comparisons gives a measurable choice.",
+            "math": "z\\mapsto y(z)",
+            "fallback": "Use the finite maximizer already in the library."
+          },
+          {
+            "title": "Evaluate the true risk",
+            "detail": "Evaluate the selected entry of the fixed population table.",
+            "math": "\\{z:\\Delta(y(z))\\le\\epsilon\\}",
+            "fallback": "Subtracting the infimum and comparing with a constant gives a measurable event."
+          }
+        ],
+        "boundary": "The proof of event measurability equips the finite parameter type with its discrete measurable structure internally."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The agnostic learning requirement",
+          "pages": "printed p. 30 / PDF p. 42",
+          "pdf_page": 42,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=42"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The validation event",
+          "pages": "printed p. 32 / PDF p. 44",
+          "pdf_page": 44,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=44"
+        }
+      ]
+    },
+    {
+      "slug": "online-sample-budget",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 3.2, inverting the validation bound of Theorem 3.17",
+        "pages": "printed p. 32 / PDF p. 44",
+        "pdf_page": 44,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=44"
+      },
+      "notation": [
+        {
+          "term": "n",
+          "meaning": "Number of listed parameters."
+        },
+        {
+          "term": "T",
+          "meaning": "Sample length."
+        },
+        {
+          "term": "b",
+          "meaning": "Radius in Theorem 3.17."
+        },
+        {
+          "term": "N",
+          "meaning": "Integer sample threshold."
+        }
+      ],
+      "algorithm": {
+        "title": "Invert the radius",
+        "kind": "A sufficient sample size",
+        "steps": [
+          {
+            "title": "Identify the logarithm",
+            "detail": "Its argument exceeds one under the stated conditions.",
+            "math": "L=\\ln(2n/\\delta)",
+            "fallback": "The logarithm is positive."
+          },
+          {
+            "title": "Square the inequality",
+            "detail": "Both sides are nonnegative.",
+            "math": "2\\sqrt{2L/T}\\le\\epsilon",
+            "fallback": "Squaring gives eight times the logarithm divided by T."
+          },
+          {
+            "title": "Round up",
+            "detail": "Choose a natural size at least one and at least the real threshold.",
+            "math": "N=\\max(1,\\lceil8L/\\epsilon^2\\rceil)",
+            "fallback": "Every larger size satisfies the same accuracy requirement."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineRisk.sufficient_budget",
+        "BanditRL.OnlineRisk.validation_product"
+      ],
+      "source_theorems": [
+        {
+          "label": "A sufficient positive threshold",
+          "pages": "printed 32 / PDF 44",
+          "pdf_page": 44,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=44",
+          "math": "\\begin{gathered}T\\ge N\\Longrightarrow T>0\\\\2\\sqrt{2\\ln(2n/\\delta)/T}\\le\\epsilon\\end{gathered}",
+          "fallback": "Every length above or at the budget makes the validation radius no larger than the requested tolerance.",
+          "plain": "Every length above or at the budget makes the validation radius no larger than the requested tolerance.",
+          "relationship": "Apply the ceiling bound, multiply through by positive quantities and compare the squares.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use n positive fixed candidates and a positive target accuracy. The allowed failure probability is strictly between zero and one. Observations follow a product probability with a common law.",
+            "assumptions": "Positive candidate count and target accuracy.",
+            "parameters": "Failure probability strictly between zero and one and every eligible length.",
+            "guarantee": "Every length above or at the budget makes the validation radius no larger than the requested tolerance.",
+            "evaluation": "Check the radius at the ceiling and after adding observations for two candidates. Check the product-sample event for the binary prediction rule."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The number of candidates and the resulting length are positive."
+          }
+        },
+        {
+          "label": "The product-sample experiment",
+          "pages": "printed 32 / PDF 44",
+          "pdf_page": 44,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=44",
+          "math": "\\rho^{\\otimes T}(E)\\ge1-\\delta",
+          "fallback": "One measurable event protects every empirical minimizer of a fixed finite list at the source radius.",
+          "plain": "One measurable event protects every empirical minimizer of a fixed finite list at the source radius.",
+          "relationship": "Use independent coordinate projections as the first T observations of the validation theorem.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use n positive fixed candidates and a positive target accuracy. The allowed failure probability is strictly between zero and one. Observations follow a product probability with a common law.",
+            "assumptions": "A nonempty finite list fixed before independent observations and measurable unit-interval losses.",
+            "parameters": "Any probability law, positive length and failure probability in the open unit interval.",
+            "guarantee": "One measurable event protects every empirical minimizer of a fixed finite list at the source radius.",
+            "evaluation": "Check the radius at the ceiling and after adding observations for two candidates. Check the product-sample event for the binary prediction rule."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The sample outside these coordinates is irrelevant."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two candidates at precision one half",
+        "intro": "Take n equal to two and allow failure probability one quarter.",
+        "steps": [
+          {
+            "title": "Substitute the confidence",
+            "detail": "Twice the number of candidates divided by one quarter is sixteen.",
+            "math": "L=\\ln16",
+            "fallback": "This is the same logarithm as in the validation example."
+          },
+          {
+            "title": "Set the precision",
+            "detail": "One half squared is one quarter.",
+            "math": "8L/(1/2)^2=32\\ln16",
+            "fallback": "The threshold scales with the inverse square of precision."
+          },
+          {
+            "title": "Use the ceiling",
+            "detail": "At the chosen length and for every larger sample the radius is at most one half.",
+            "math": "T\\ge\\lceil32\\ln16\\rceil",
+            "fallback": "The unknown distribution does not enter the formula."
+          }
+        ],
+        "takeaway": "The tolerance controls the denominator quadratically. The list size enters through a logarithm.",
+        "boundary": "Rounding down may leave the validation radius above the target."
+      },
+      "proof_bridge": {
+        "title": "Realize the source experiment",
+        "summary": "Use the T coordinate projections of the product probability as the observations.",
+        "steps": [
+          {
+            "title": "Read each coordinate",
+            "detail": "Every observation has the original data law.",
+            "math": "Z_i(z)=z_i",
+            "fallback": "Product coordinates are independent."
+          },
+          {
+            "title": "Recover the same sample",
+            "detail": "The first T observations in order are the input sample itself.",
+            "math": "(Z_i(z))_{i<T}=z",
+            "fallback": "Any extension to later indices is irrelevant."
+          },
+          {
+            "title": "Apply validation",
+            "detail": "All empirical minimizers on the fixed list obey the bound on one measurable event.",
+            "math": "L(y)\\le\\min_{x\\in S}L(x)+b",
+            "fallback": "Insert the sample budget to make the radius at most the tolerance."
+          }
+        ],
+        "boundary": "The product law concerns this one fixed list. A random list chosen using the validation sample falls outside the argument."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Sample complexity in Definition 3.16",
+          "pages": "printed p. 30 / PDF p. 42",
+          "pdf_page": 42,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=42"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The fixed validation list",
+          "pages": "printed p. 31 / PDF p. 43",
+          "pdf_page": 43,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=43"
+        }
+      ]
+    },
+    {
+      "slug": "online-finite-pac",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 3.2, finite-class consequence of Definition 3.16 and Theorem 3.17",
+        "pages": "printed p. 31 / PDF p. 43",
+        "pdf_page": 43,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=43"
+      },
+      "notation": [
+        {
+          "term": "n",
+          "meaning": "Number of parameters."
+        },
+        {
+          "term": "y",
+          "meaning": "Selected empirical minimizer."
+        },
+        {
+          "term": "E",
+          "meaning": "Event of excess at most the tolerance."
+        },
+        {
+          "term": "N",
+          "meaning": "Sufficient sample threshold."
+        }
+      ],
+      "algorithm": {
+        "title": "Choose the learner once",
+        "kind": "Finite-class PAC guarantee",
+        "steps": [
+          {
+            "title": "Fix the candidates",
+            "detail": "Use the entire finite set of parameter values.",
+            "math": "S=V,\\qquad n=|V|",
+            "fallback": "The candidates do not depend on the observations."
+          },
+          {
+            "title": "Fix the rule",
+            "detail": "Minimize the sample average with consistent tie breaking.",
+            "math": "y=A_T(z)",
+            "fallback": "This rule returns a member of the same parameter type."
+          },
+          {
+            "title": "Fix the budget",
+            "detail": "Use the integer threshold from the validation radius.",
+            "math": "N=\\max(1,\\lceil8\\ln(2n/\\delta)/\\epsilon^2\\rceil)",
+            "fallback": "The law is absent from this threshold."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineRisk.winner_accuracy",
+        "BanditRL.OnlineRisk.finite_agnostic"
+      ],
+      "source_theorems": [
+        {
+          "label": "Accuracy of the selected rule",
+          "pages": "printed 32 / PDF 44",
+          "pdf_page": 44,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=44",
+          "math": "\\Pr\\{\\Delta(A_T)\\le\\epsilon\\}\\ge1-\\delta",
+          "fallback": "At every length at least the stated budget the selected learner has a measurable success event of the required probability.",
+          "plain": "At every length at least the stated budget the selected learner has a measurable success event of the required probability.",
+          "relationship": "Use the product-sample event for every empirical minimizer and the finite infimum identity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a finite nonempty parameter type. Each loss section is measurable in the observation and takes values between zero and one. The empirical rule uses no input about the unknown law.",
+            "assumptions": "A finite nonempty parameter class with measurable loss sections between zero and one.",
+            "parameters": "Any law, positive precision, admissible failure probability and eligible length.",
+            "guarantee": "At every length at least the stated budget the selected learner has a measurable success event of the required probability.",
+            "evaluation": "Check every binary label law, a class of constant predictions, seven identical loss sections and a class containing just one decision."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The same rule resolves ties at every length."
+          }
+        },
+        {
+          "label": "Agnostic learning of a finite class",
+          "pages": "printed 31 / PDF 43",
+          "pdf_page": 43,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=43",
+          "math": "\\begin{gathered}\\exists A,N\\ \\forall\\epsilon,\\delta,\\rho\\\\ T\\ge N(\\epsilon,\\delta)\\ \\Longrightarrow\\\\ \\Pr(\\Delta(A_T)\\le\\epsilon)\\ge 1-\\delta\\end{gathered}",
+          "fallback": "The fixed learner and threshold witness the real-risk version of agnostic PAC learnability.",
+          "plain": "The fixed learner and threshold witness the real-risk version of agnostic PAC learnability.",
+          "relationship": "Use the risk conditions from boundedness and the success statement just proved for the chosen rule.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a finite nonempty parameter type. Each loss section is measurable in the observation and takes values between zero and one. The empirical rule uses no input about the unknown law.",
+            "assumptions": "Finite nonempty parameter type. Losses have measurable sections in the unit interval.",
+            "parameters": "All positive precisions and failure probabilities strictly between zero and one.",
+            "guarantee": "The fixed learner and threshold witness the real-risk version of agnostic PAC learnability.",
+            "evaluation": "Check every binary label law, a class of constant predictions, seven identical loss sections and a class containing just one decision."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The displayed quantifier order abbreviates the per-length probability guarantee."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Several names for the same loss",
+        "intro": "Suppose seven different parameters all produce loss one on every observation.",
+        "steps": [
+          {
+            "title": "Evaluate every score",
+            "detail": "All empirical risks coincide for every positive length.",
+            "math": "a(x)=1",
+            "fallback": "All seven parameters minimize."
+          },
+          {
+            "title": "Compute the comparison",
+            "detail": "Every true risk is also one.",
+            "math": "\\Delta(y)=1-1=0",
+            "fallback": "The learner attains the best available risk."
+          },
+          {
+            "title": "Count parameters",
+            "detail": "The general bound still counts all seven entries.",
+            "math": "2n/\\delta=14/\\delta",
+            "fallback": "A smaller bound could exploit the duplicate functions."
+          }
+        ],
+        "takeaway": "This calculation certifies a working threshold without needing to identify equivalent hypotheses.",
+        "boundary": "Even one parameter is enough to satisfy the finite-class theorem. There is no requirement that its loss vanish."
+      },
+      "proof_bridge": {
+        "title": "From the common event to the chosen output",
+        "summary": "Use the true-risk infimum as the comparison level and consider any distribution.",
+        "steps": [
+          {
+            "title": "Apply the fixed-list theorem",
+            "detail": "Every empirical minimizer is within the validation radius on one common event.",
+            "math": "L(y)\\le\\min_x L(x)+b",
+            "fallback": "The selected output is one such minimizer."
+          },
+          {
+            "title": "Read the excess",
+            "detail": "The true minimum equals the infimum and the budget controls the radius.",
+            "math": "\\Delta(y)\\le b\\le\\epsilon",
+            "fallback": "The success event includes the common event."
+          },
+          {
+            "title": "Conclude for every law",
+            "detail": "Measurability lets us assign the success event its product probability.",
+            "math": "\\rho^{\\otimes T}(E)\\ge1-\\delta",
+            "fallback": "The algorithm and threshold were fixed beforehand."
+          }
+        ],
+        "boundary": "The statement is distribution independent for each eligible sample size. It does not guarantee one event for infinitely many sample sizes."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Definition begins",
+          "pages": "printed p. 30 / PDF p. 42",
+          "pdf_page": 42,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=42"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The validation guarantee",
+          "pages": "printed p. 32 / PDF p. 44",
+          "pdf_page": 44,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=44"
+        }
+      ]
     }
   ]
 }

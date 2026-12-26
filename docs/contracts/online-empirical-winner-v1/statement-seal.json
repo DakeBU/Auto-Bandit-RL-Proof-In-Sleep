@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 3.2, an empirical risk minimizer after Definition 3.16, printed p. 31 / PDF p. 43",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=43"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Use a finite nonempty parameter type and fix its enumeration once. Each parameter’s loss is a measurable function of the observation. The algorithm receives the ordered sample.",
+    "A finite nonempty type supplies the fixed enumeration. Section measurability is sufficient for coordinate measurability."
+  ],
+  "representation": [
+    "The proof of event measurability equips the finite parameter type with its discrete measurable structure internally.",
+    "The existing finite maximizer replaces only for a strict improvement and therefore resolves ties consistently."
+  ],
+  "signatures": {
+    "BanditRL.OnlineRisk.empirical_minimum": {
+      "header": "theorem empirical_minimum {D V : Type*} [Fintype V] [Nonempty V]\n    (f : V → D → ℝ) (T : ℕ) (z : Fin T → D) (x : V) :\n    sampleRisk f z (empiricalWinner f T z) ≤ sampleRisk f z x",
+      "sha256": "c3581680d6f27620e921ef347870e37b062131937d82619ec98ccf751eaade81"
+    },
+    "BanditRL.OnlineRisk.measurable_winner": {
+      "header": "theorem measurable_winner {D V : Type*} [MeasurableSpace D] [Fintype V] [Nonempty V] [MeasurableSpace V]\n    (f : V → D → ℝ) (hf : ∀ x, Measurable (f x)) (T : ℕ) :\n    Measurable (empiricalWinner f T)",
+      "sha256": "8d4ca35bf032cf635c0fd68b9582d30ab8f258fbf3342277a955597d41c93c2b"
+    },
+    "BanditRL.OnlineRisk.measurable_error": {
+      "header": "theorem measurable_error {D V : Type*} [MeasurableSpace D] [Fintype V] [Nonempty V]\n    (ρ : Measure D) (f : V → D → ℝ) (hf : ∀ x, Measurable (f x)) (T : ℕ) (ε : ℝ) :\n    MeasurableSet {z | excessRisk ρ f (empiricalWinner f T z) ≤ ε}",
+      "sha256": "9a5e42ea228c2ac6a09d85cc7e9383dd3a90ae8f026b2d2d1a5bf7634dc46c1f"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineEmpiricalWinner.lean": "2230e188540726ee27bf6451c1a425f0012a049c2c5823b04f34cca2c61739c4"
+  },
+  "blind_packet_sha256": "38d253350ef923d74835f7686d97ca9cf8f3e3560db3c3eb91364775d8b5f907",
+  "packet_digests": [
+    "38d253350ef923d74835f7686d97ca9cf8f3e3560db3c3eb91364775d8b5f907"
+  ],
+  "reviewed_statement": "theorem empirical_minimum {D V : Type*} [Fintype V] [Nonempty V]\n    (f : V → D → ℝ) (T : ℕ) (z : Fin T → D) (x : V) :\n    sampleRisk f z (empiricalWinner f T z) ≤ sampleRisk f z x\n\ntheorem measurable_winner {D V : Type*} [MeasurableSpace D] [Fintype V] [Nonempty V] [MeasurableSpace V]\n    (f : V → D → ℝ) (hf : ∀ x, Measurable (f x)) (T : ℕ) :\n    Measurable (empiricalWinner f T)\n\ntheorem measurable_error {D V : Type*} [MeasurableSpace D] [Fintype V] [Nonempty V]\n    (ρ : Measure D) (f : V → D → ℝ) (hf : ∀ x, Measurable (f x)) (T : ℕ) (ε : ℝ) :\n    MeasurableSet {z | excessRisk ρ f (empiricalWinner f T z) ≤ ε}",
+  "correspondence": "Minimality and measurability are verified. Statistical accuracy uses a separate uniform bound."
+}
