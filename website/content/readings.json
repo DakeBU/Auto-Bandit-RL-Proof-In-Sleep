@@ -101776,6 +101776,754 @@
           "url": "https://arxiv.org/pdf/1912.13213v10#page=43"
         }
       ]
+    },
+    {
+      "slug": "online-validation-index",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 3.2, choosing among trained predictors",
+        "pages": "printed p. 31 / PDF p. 43",
+        "pdf_page": 43,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=43"
+      },
+      "notation": [
+        {
+          "term": "i",
+          "meaning": "Position in the finite list."
+        },
+        {
+          "term": "ω",
+          "meaning": "Training outcome."
+        },
+        {
+          "term": "z",
+          "meaning": "Vector of validation observations."
+        },
+        {
+          "term": "Xᵢ",
+          "meaning": "Predictor in position i."
+        }
+      ],
+      "algorithm": {
+        "title": "Use the same validation block for each position",
+        "kind": "A measurable validation rule",
+        "steps": [
+          {
+            "title": "Build the list",
+            "detail": "Fix a training outcome and read off every model.",
+            "math": "x_i=X_i(\\omega)",
+            "fallback": "Positions may repeat the same predictor."
+          },
+          {
+            "title": "Score each candidate",
+            "detail": "Average losses on the validation observations.",
+            "math": "s_i=\\widehat F_z(x_i)",
+            "fallback": "Two different predictors can have the same score."
+          },
+          {
+            "title": "Return the winner",
+            "detail": "Use a fixed enumeration to settle ties and return the predictor at the selected index.",
+            "math": "k\\in\\arg\\min_i s_i,\\quad \\hat x=x_k",
+            "fallback": "The returned object is a predictor."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineRisk.validate_by_index",
+        "BanditRL.OnlineRisk.measurable_validation_score",
+        "BanditRL.OnlineRisk.measurable_validation_index",
+        "BanditRL.OnlineRisk.measurable_held_out"
+      ],
+      "source_theorems": [
+        {
+          "label": "An empirical winner",
+          "pages": "printed 31 / PDF 43",
+          "pdf_page": 43,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=43",
+          "math": "\\widehat F_z(\\hat x)\\le \\widehat F_z(x_i)",
+          "fallback": "The returned model has minimum empirical loss.",
+          "plain": "The returned model has minimum empirical loss.",
+          "relationship": "Apply the finite empirical minimizer on indices.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "An arbitrary training outcome produces finitely many indexed predictors. The individual training outputs are measurable. The loss is jointly measurable in the model and observation. In the probability bounds use a nonempty list, a positive validation size, unit-interval losses and a fresh i.i.d. validation block independent of training.",
+            "assumptions": "A finite nonempty index type.",
+            "parameters": "Any data blocks and position.",
+            "guarantee": "The returned model has minimum empirical loss.",
+            "evaluation": "Check a binary list whose order depends on training. One validation label determines the returned bit even when the positions change."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The comparison includes repeated entries."
+          }
+        },
+        {
+          "label": "Measurable scores",
+          "pages": "printed 31 / PDF 43",
+          "pdf_page": 43,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=43",
+          "math": "s_i=\\tfrac1T\\sum_t f(x_i,z_t)",
+          "fallback": "Each validation score is jointly measurable.",
+          "plain": "Each validation score is jointly measurable.",
+          "relationship": "Compose each loss with the corresponding projections and average over the block.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "An arbitrary training outcome produces finitely many indexed predictors. The individual training outputs are measurable. The loss is jointly measurable in the model and observation. In the probability bounds use a nonempty list, a positive validation size, unit-interval losses and a fresh i.i.d. validation block independent of training.",
+            "assumptions": "Jointly measurable loss and measurable training outputs.",
+            "parameters": "Any validation length and position.",
+            "guarantee": "Each validation score is jointly measurable.",
+            "evaluation": "Check a binary list whose order depends on training. One validation label determines the returned bit even when the positions change."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This property does not require bounded loss."
+          }
+        },
+        {
+          "label": "Measurable index",
+          "pages": "printed 31 / PDF 43",
+          "pdf_page": 43,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=43",
+          "math": "(\\omega,z)\\mapsto k",
+          "fallback": "The minimizing index is measurable.",
+          "plain": "The minimizing index is measurable.",
+          "relationship": "Apply the shared measurable maximizer to the negated scores.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "An arbitrary training outcome produces finitely many indexed predictors. The individual training outputs are measurable. The loss is jointly measurable in the model and observation. In the probability bounds use a nonempty list, a positive validation size, unit-interval losses and a fresh i.i.d. validation block independent of training.",
+            "assumptions": "A finite nonempty index type and measurable scores constructed from the loss.",
+            "parameters": "Any measurable structure on the index type.",
+            "guarantee": "The minimizing index is measurable.",
+            "evaluation": "Check a binary list whose order depends on training. One validation label determines the returned bit even when the positions change."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The enumeration handles ties deterministically."
+          }
+        },
+        {
+          "label": "Measurable predictor",
+          "pages": "printed 31 / PDF 43",
+          "pdf_page": 43,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=43",
+          "math": "(\\omega,z)\\mapsto X_k(\\omega)",
+          "fallback": "The selected model is jointly measurable.",
+          "plain": "The selected model is jointly measurable.",
+          "relationship": "Partition its preimage by the value of the selector.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "An arbitrary training outcome produces finitely many indexed predictors. The individual training outputs are measurable. The loss is jointly measurable in the model and observation. In the probability bounds use a nonempty list, a positive validation size, unit-interval losses and a fresh i.i.d. validation block independent of training.",
+            "assumptions": "Jointly measurable loss and measurable training outputs.",
+            "parameters": "Any finite nonempty list.",
+            "guarantee": "The selected model is jointly measurable.",
+            "evaluation": "Check a binary list whose order depends on training. One validation label determines the returned bit even when the positions change."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "A finite union of measurable sets suffices."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two bit predictors whose order can change",
+        "intro": "The list contains a bit and its opposite. The loss counts disagreements with the validation label.",
+        "steps": [
+          {
+            "title": "Read training",
+            "detail": "Suppose the first position has the opposite of a true training bit.",
+            "math": "(x_0,x_1)=(0,1)",
+            "fallback": "The order comes from the training outcome."
+          },
+          {
+            "title": "Use one label",
+            "detail": "A false validation label costs one for a true prediction.",
+            "math": "z=(0),\\quad(s_0,s_1)=(0,1)",
+            "fallback": "The first position wins."
+          },
+          {
+            "title": "Reverse the order",
+            "detail": "Reverse the training bit while keeping the same validation data.",
+            "math": "(s_0,s_1)=(1,0),\\quad\\hat x=0",
+            "fallback": "The chosen index changes and the returned bit stays fixed."
+          }
+        ],
+        "takeaway": "A statement about the selected index alone leaves one more step to recover the trained model.",
+        "boundary": "If the validation vector is empty, the library assigns all empirical averages zero. The selection rule still exists. The concentration bound requires a positive sample size."
+      },
+      "proof_bridge": {
+        "title": "Why the output map is measurable",
+        "summary": "The selected index depends on both data blocks. Follow each possible value of the index separately.",
+        "steps": [
+          {
+            "title": "Measure each score",
+            "detail": "Compose joint loss with the trained predictor and validation coordinate maps.",
+            "math": "(\\omega,z)\\mapsto f(X_i(\\omega),z_t)",
+            "fallback": "A finite average stays measurable."
+          },
+          {
+            "title": "Measure the selector",
+            "detail": "Choose a maximum of the negated scores.",
+            "math": "k=\\operatorname{argmax}_i(-s_i)",
+            "fallback": "The shared finite maximizer fixes the enumeration."
+          },
+          {
+            "title": "Recover the output",
+            "detail": "Intersect an index event with a predictor event for each position, then take their union.",
+            "math": "\\{\\hat x\\in A\\}=\\bigcup_i\\{k=i,\\ x_i\\in A\\}",
+            "fallback": "Use the discrete index space internally."
+          }
+        ],
+        "boundary": "The list must be finite and nonempty for the selector. Its entries may share all their training data."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Agnostic learning",
+          "pages": "printed p. 30 / PDF p. 42",
+          "pdf_page": 42,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=42"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Two independent halves",
+          "pages": "printed p. 32 / PDF p. 44",
+          "pdf_page": 44,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=44"
+        }
+      ]
+    },
+    {
+      "slug": "online-validation-sections",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 3.2, finite validation after training",
+        "pages": "printed p. 31 / PDF p. 43",
+        "pdf_page": 43,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=43"
+      },
+      "notation": [
+        {
+          "term": "E",
+          "meaning": "Joint success event."
+        },
+        {
+          "term": "Eω",
+          "meaning": "Validation section at training outcome ω."
+        },
+        {
+          "term": "m",
+          "meaning": "Number of list positions."
+        },
+        {
+          "term": "ε",
+          "meaning": "Permitted excess risk."
+        }
+      ],
+      "algorithm": {
+        "title": "Test all empirical minimizers",
+        "kind": "Validation with training held fixed",
+        "steps": [
+          {
+            "title": "Check a position",
+            "detail": "Compare its validation score with every other score.",
+            "math": "W_i=\\{\\forall j,\\ s_i\\le s_j\\}",
+            "fallback": "A larger score prevents that position from winning."
+          },
+          {
+            "title": "Check its risk",
+            "detail": "Compare its population risk with each candidate risk.",
+            "math": "C_i=\\{\\forall j,\\ F_i\\le F_j+\\varepsilon\\}",
+            "fallback": "This comparison is theoretical and need not be computed by the learner."
+          },
+          {
+            "title": "Require the implication",
+            "detail": "Impose the risk comparison for each winner.",
+            "math": "E=\\bigcap_i(W_i^c\\cup C_i)",
+            "fallback": "Every tie must pass the same test."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineRisk.measurable_validation_success",
+        "BanditRL.OnlineRisk.validation_success_slice"
+      ],
+      "source_theorems": [
+        {
+          "label": "Measurability of all comparisons",
+          "pages": "printed 31 / PDF 43",
+          "pdf_page": 43,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=43",
+          "math": "E=\\bigcap_i(W_i^c\\cup C_i)",
+          "fallback": "The success event is measurable on the product of training outcomes and validation blocks.",
+          "plain": "The success event is measurable on the product of training outcomes and validation blocks.",
+          "relationship": "Integrate loss in the observation variable to measure population risks. Combine the finite comparisons.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "An arbitrary training outcome produces finitely many indexed predictors. The individual training outputs are measurable. The loss is jointly measurable in the model and observation. In the probability bounds use a nonempty list, a positive validation size, unit-interval losses and a fresh i.i.d. validation block independent of training.",
+            "assumptions": "Jointly measurable loss, probability law for observations and measurable training outputs.",
+            "parameters": "Any slack, finite index type and block size.",
+            "guarantee": "The success event is measurable on the product of training outcomes and validation blocks.",
+            "evaluation": "Check repeated positions, an empty index type, a zero-length validation failure and a fixed binary list under a pure label law."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "An implication can be represented by a complement and a union."
+          }
+        },
+        {
+          "label": "Validation at a fixed training outcome",
+          "pages": "printed 31 / PDF 43",
+          "pdf_page": 43,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=43",
+          "math": "\\rho^{\\otimes T}(E_\\omega)\\ge 1-\\delta",
+          "fallback": "Each section has the fixed-list guarantee at radius twice the square root of twice log of 2m over delta divided by T.",
+          "plain": "Each section has the fixed-list guarantee at radius twice the square root of twice log of 2m over delta divided by T.",
+          "relationship": "Use Theorem 3.17 with the loss at each trained position and compare the minimum to each risk.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "An arbitrary training outcome produces finitely many indexed predictors. The individual training outputs are measurable. The loss is jointly measurable in the model and observation. In the probability bounds use a nonempty list, a positive validation size, unit-interval losses and a fresh i.i.d. validation block independent of training.",
+            "assumptions": "A finite nonempty index type and measurable unit-interval loss sections.",
+            "parameters": "Positive validation size and confidence parameter strictly between zero and one.",
+            "guarantee": "Each section has the fixed-list guarantee at radius twice the square root of twice log of 2m over delta divided by T.",
+            "evaluation": "Check repeated positions, an empty index type, a zero-length validation failure and a fixed binary list under a pure label law."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No assumption on the law of training enters this step."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A tie with no data",
+        "intro": "Suppose every population label is true. Two predictors always say true and false respectively.",
+        "steps": [
+          {
+            "title": "Remove the validation data",
+            "detail": "With an empty block the two empirical means are zero by convention.",
+            "math": "s_1=s_2=0",
+            "fallback": "Both positions minimize empirical loss."
+          },
+          {
+            "title": "Compute population risks",
+            "detail": "The false predictor makes an error on every observation.",
+            "math": "F_1=0,\\quad F_2=1",
+            "fallback": "The label law fully distinguishes the predictors."
+          },
+          {
+            "title": "Test zero slack",
+            "detail": "The second position fails the risk comparison.",
+            "math": "1\\not\\le 0+0",
+            "fallback": "The all-winners event fails for this pair."
+          }
+        ],
+        "takeaway": "The positive validation length is essential. If every position repeats the same predictor, the comparison instead holds with zero slack.",
+        "boundary": "An empty list makes the universal event vacuous and supplies no model to return. The probability theorem explicitly requires a nonempty list."
+      },
+      "proof_bridge": {
+        "title": "Freeze the training outcome",
+        "summary": "At a fixed training outcome each candidate defines a fixed loss function of the validation observation.",
+        "steps": [
+          {
+            "title": "Fix the loss sections",
+            "detail": "Index each section by its training position.",
+            "math": "g_i(d)=f(X_i(\\omega),d)",
+            "fallback": "Only the fresh observations remain random."
+          },
+          {
+            "title": "Use Theorem 3.17",
+            "detail": "Apply the finite validation guarantee to all positions.",
+            "math": "\\varepsilon=2\\sqrt{2\\ln(2m/\\delta)/T}",
+            "fallback": "Repeated entries are counted at their positions."
+          },
+          {
+            "title": "Enlarge the event",
+            "detail": "A winner within the radius of the smallest risk also competes with every risk.",
+            "math": "\\rho^{\\otimes T}(E_\\omega)\\ge 1-\\delta",
+            "fallback": "The same bound works at each training outcome."
+          }
+        ],
+        "boundary": "The fixed-outcome estimate only needs measurable sections of loss. Measurability of the joint event uses jointly measurable loss and measurable training outputs."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Agnostic learning",
+          "pages": "printed p. 30 / PDF p. 42",
+          "pdf_page": 42,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=42"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Two independent halves",
+          "pages": "printed p. 32 / PDF p. 44",
+          "pdf_page": 44,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=44"
+        }
+      ]
+    },
+    {
+      "slug": "online-independent-validation",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 3.2, independent validation",
+        "pages": "printed p. 31 / PDF p. 43",
+        "pdf_page": 43,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=43"
+      },
+      "notation": [
+        {
+          "term": "P",
+          "meaning": "Law of the entire training outcome."
+        },
+        {
+          "term": "Q",
+          "meaning": "Fresh validation law."
+        },
+        {
+          "term": "E",
+          "meaning": "Joint event covering all winners."
+        },
+        {
+          "term": "b",
+          "meaning": "Common lower bound on section probabilities."
+        }
+      ],
+      "algorithm": {
+        "title": "Lift a fixed-list estimate",
+        "kind": "From fixed training to joint probability",
+        "steps": [
+          {
+            "title": "Assign a law to training",
+            "detail": "Keep all dependence among the candidates in the same random input.",
+            "math": "\\omega\\sim P",
+            "fallback": "This law may include algorithm randomness."
+          },
+          {
+            "title": "Draw a fresh block",
+            "detail": "Use the same product law for the second input at every training outcome.",
+            "math": "Q=\\rho^{\\otimes T}",
+            "fallback": "Each observation is independent of training."
+          },
+          {
+            "title": "Count successes",
+            "detail": "Evaluate the joint event under the product of the two laws.",
+            "math": "(\\omega,z)\\sim P\\otimes Q",
+            "fallback": "There is one joint probability for the whole procedure."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineRisk.event_from_slices",
+        "BanditRL.OnlineRisk.independent_validation"
+      ],
+      "source_theorems": [
+        {
+          "label": "Integrating sections",
+          "pages": "printed 31 / PDF 43",
+          "pdf_page": 43,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=43",
+          "math": "Q(E_\\omega)\\ge b\\Rightarrow(P\\otimes Q)(E)\\ge b",
+          "fallback": "A common section bound holds for the full event.",
+          "plain": "A common section bound holds for the full event.",
+          "relationship": "Apply the product measure formula and monotonicity under the integral.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "An arbitrary training outcome produces finitely many indexed predictors. The individual training outputs are measurable. The loss is jointly measurable in the model and observation. In the probability bounds use a nonempty list, a positive validation size, unit-interval losses and a fresh i.i.d. validation block independent of training.",
+            "assumptions": "Probability measures and a measurable product event.",
+            "parameters": "A common real bound at every training outcome.",
+            "guarantee": "A common section bound holds for the full event.",
+            "evaluation": "Use a two-position list that changes with training, arbitrary training and label laws, a deterministic validation label and a half-confidence specialization."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "A negative lower bound is allowed and gives a trivial inequality."
+          }
+        },
+        {
+          "label": "Independent validation",
+          "pages": "printed 32 / PDF 44",
+          "pdf_page": 44,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=44",
+          "math": "\\Pr(E)\\ge 1-\\delta",
+          "fallback": "Every empirical winner competes with each training candidate within the finite-list radius on one measurable event.",
+          "plain": "Every empirical winner competes with each training candidate within the finite-list radius on one measurable event.",
+          "relationship": "Combine joint measurability with the fixed-training estimate and integrate.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "An arbitrary training outcome produces finitely many indexed predictors. The individual training outputs are measurable. The loss is jointly measurable in the model and observation. In the probability bounds use a nonempty list, a positive validation size, unit-interval losses and a fresh i.i.d. validation block independent of training.",
+            "assumptions": "A finite nonempty measurable training list, jointly measurable bounded loss in the unit interval and an independent validation block.",
+            "parameters": "Positive length and confidence parameter strictly between zero and one.",
+            "guarantee": "Every empirical winner competes with each training candidate within the finite-list radius on one measurable event.",
+            "evaluation": "Use a two-position list that changes with training, arbitrary training and label laws, a deterministic validation label and a half-confidence specialization."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The confidence parameter is used only once for validation."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two possible training lists",
+        "intro": "Suppose list A occurs with probability one quarter and list B with probability three quarters. Their validation success rates are 90 and 96 percent.",
+        "steps": [
+          {
+            "title": "Weight list A",
+            "detail": "Multiply its probability by its conditional success rate.",
+            "math": "0.25\\cdot0.90=0.225",
+            "fallback": "This is the contribution from the first section."
+          },
+          {
+            "title": "Weight list B",
+            "detail": "Repeat for the other section.",
+            "math": "0.75\\cdot0.96=0.72",
+            "fallback": "These successes occur for the other training outcome."
+          },
+          {
+            "title": "Combine",
+            "detail": "Add the two contributions.",
+            "math": "0.225+0.72=0.945",
+            "fallback": "The common lower bound of 90 percent survives."
+          }
+        ],
+        "takeaway": "The number of possible training outcomes does not enter the validation penalty. The number of positions in each list does.",
+        "boundary": "If the second block is copied from training, its conditional law can concentrate on the observed training data. The fixed-list argument with a fresh sample law then need not apply."
+      },
+      "proof_bridge": {
+        "title": "Integrate the section bound",
+        "summary": "The product measure formula applies because the joint validation event is measurable.",
+        "steps": [
+          {
+            "title": "Write the section probabilities",
+            "detail": "Integrate over all training outcomes.",
+            "math": "(P\\otimes Q)(E)=\\int Q(E_\\omega)\\,dP",
+            "fallback": "This is the product measure formula."
+          },
+          {
+            "title": "Use monotonicity",
+            "detail": "Replace every section probability by its common lower bound.",
+            "math": "\\int Q(E_\\omega)\\,dP\\ge\\int b\\,dP",
+            "fallback": "An outcome with greater success probability only helps."
+          },
+          {
+            "title": "Normalize",
+            "detail": "Training has total mass one.",
+            "math": "\\int b\\,dP=b=1-\\delta",
+            "fallback": "The success probability loses no additional confidence at this step."
+          }
+        ],
+        "boundary": "The product measure expresses independence of the validation block from training. The candidate predictors need no mutual independence."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Agnostic learning",
+          "pages": "printed p. 30 / PDF p. 42",
+          "pdf_page": 42,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=42"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Two independent halves",
+          "pages": "printed p. 32 / PDF p. 44",
+          "pdf_page": 44,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=44"
+        }
+      ]
+    },
+    {
+      "slug": "online-independent-winner",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 3.2, the selected predictor",
+        "pages": "printed p. 31 / PDF p. 43",
+        "pdf_page": 43,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=43"
+      },
+      "notation": [
+        {
+          "term": "k",
+          "meaning": "Chosen position."
+        },
+        {
+          "term": "m",
+          "meaning": "Number of positions."
+        },
+        {
+          "term": "F",
+          "meaning": "Population risk."
+        },
+        {
+          "term": "Eout",
+          "meaning": "Event for the selected predictor."
+        }
+      ],
+      "algorithm": {
+        "title": "Read off the guarantee for a single output",
+        "kind": "Risk of the held-out winner",
+        "steps": [
+          {
+            "title": "Choose the empirical minimum",
+            "detail": "Compute the winner on a new block.",
+            "math": "k\\in\\arg\\min_i \\widehat F_z(x_i)",
+            "fallback": "The choice can depend on all validation observations."
+          },
+          {
+            "title": "Return its model",
+            "detail": "Look up this training position.",
+            "math": "\\hat x=X_k(\\omega)",
+            "fallback": "The selected model is jointly measurable."
+          },
+          {
+            "title": "Compare to the list",
+            "detail": "Use the all-winners event at the selected position.",
+            "math": "\\forall j,\\ F(\\hat x)\\le F(x_j)+\\varepsilon",
+            "fallback": "The same event covers comparison to each entry."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineRisk.on_validation_success",
+        "BanditRL.OnlineRisk.independent_winner"
+      ],
+      "source_theorems": [
+        {
+          "label": "Specialize to the returned predictor",
+          "pages": "printed 32 / PDF 44",
+          "pdf_page": 44,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=44",
+          "math": "F(\\hat x)\\le F(x_j)+\\varepsilon",
+          "fallback": "On the simultaneous event, the selected model competes with every candidate.",
+          "plain": "On the simultaneous event, the selected model competes with every candidate.",
+          "relationship": "Apply the event at the chosen position using its empirical optimality.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "An arbitrary training outcome produces finitely many indexed predictors. The individual training outputs are measurable. The loss is jointly measurable in the model and observation. In the probability bounds use a nonempty list, a positive validation size, unit-interval losses and a fresh i.i.d. validation block independent of training.",
+            "assumptions": "Membership in the all-winners event for a finite nonempty list.",
+            "parameters": "Any comparison index and slack.",
+            "guarantee": "On the simultaneous event, the selected model competes with every candidate.",
+            "evaluation": "Check a pure-label law, a single observation, a possible input outside the success set and the general two-position probability bound."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This step is deterministic."
+          }
+        },
+        {
+          "label": "Risk guarantee for the implemented output",
+          "pages": "printed 32 / PDF 44",
+          "pdf_page": 44,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=44",
+          "math": "\\Pr(E_{\\rm out})\\ge 1-\\delta",
+          "fallback": "The selected predictor satisfies all candidate comparisons at the finite-list radius with the stated probability.",
+          "plain": "The selected predictor satisfies all candidate comparisons at the finite-list radius with the stated probability.",
+          "relationship": "Use measurable risk composition and the inclusion of the all-winners event.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "An arbitrary training outcome produces finitely many indexed predictors. The individual training outputs are measurable. The loss is jointly measurable in the model and observation. In the probability bounds use a nonempty list, a positive validation size, unit-interval losses and a fresh i.i.d. validation block independent of training.",
+            "assumptions": "Measurable candidates and jointly measurable unit-interval loss with independent fresh validation.",
+            "parameters": "Positive validation size and confidence parameter in the open unit interval.",
+            "guarantee": "The selected predictor satisfies all candidate comparisons at the finite-list radius with the stated probability.",
+            "evaluation": "Check a pure-label law, a single observation, a possible input outside the success set and the general two-position probability bound."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Training can create repeated and dependent candidates."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A pure-label population",
+        "intro": "There are two predictors, one for each possible bit. The population always produces a true label.",
+        "steps": [
+          {
+            "title": "Observe a true label",
+            "detail": "One observation gives the true predictor the unique minimum.",
+            "math": "\\widehat F_z(1)=0<1=\\widehat F_z(0)",
+            "fallback": "This happens with probability one."
+          },
+          {
+            "title": "Return the predictor",
+            "detail": "The output predicts the observed bit.",
+            "math": "F(\\hat x)=F(1)=0",
+            "fallback": "The population risk agrees with the empirical risk here."
+          },
+          {
+            "title": "Check a hypothetical false label",
+            "detail": "With this input the empirical winner would have risk one.",
+            "math": "F(0)=1>F(1)",
+            "fallback": "That input has probability zero under this law."
+          }
+        ],
+        "takeaway": "A probability statement can hold even if some input pairs fail the pointwise comparison.",
+        "boundary": "For a small validation sample the radius can exceed one. The comparison remains valid and can be numerically uninformative for losses in the unit interval."
+      },
+      "proof_bridge": {
+        "title": "Include the simultaneous event in the output event",
+        "summary": "Let the tolerance be the same one used for independent validation.",
+        "steps": [
+          {
+            "title": "Fix the tolerance",
+            "detail": "Use the finite-list radius with the validation length.",
+            "math": "\\varepsilon=2\\sqrt{2\\ln(2m/\\delta)/T}",
+            "fallback": "This radius depends on the list length and the sample size."
+          },
+          {
+            "title": "Include the events",
+            "detail": "Empirical optimality makes the selected position one of the covered winners.",
+            "math": "E\\subseteq E_{\\rm out}",
+            "fallback": "The selected-output event may hold even when another tied position fails."
+          },
+          {
+            "title": "Transfer the probability",
+            "detail": "Apply monotonicity to the measurable output event.",
+            "math": "\\Pr(E_{\\rm out})\\ge 1-\\delta",
+            "fallback": "Selecting one winner spends no additional confidence."
+          }
+        ],
+        "boundary": "The bound concerns selection on an independent sample. Training quality enters through the risks of the trained models."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Agnostic learning",
+          "pages": "printed p. 30 / PDF p. 42",
+          "pdf_page": 42,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=42"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Two independent halves",
+          "pages": "printed p. 32 / PDF p. 44",
+          "pdf_page": 44,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=44"
+        }
+      ]
     }
   ]
 }

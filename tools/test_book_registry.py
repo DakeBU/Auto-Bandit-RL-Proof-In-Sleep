@@ -52,6 +52,7 @@ ONLINE_LEARNING_ROUTES = {
     "online-empirical-risk", "online-validation-tails", "online-validation-choice",
     "online-agnostic-pac", "online-empirical-winner", "online-sample-budget", "online-finite-pac",
     "online-square-sample", "online-hinge-sample", "online-logistic-sample", "online-hidden-score",
+    "online-validation-index", "online-validation-sections", "online-independent-validation", "online-independent-winner",
     "online-kt-coordinate", "online-linearization", "online-lipschitz",
     "online-magnitude-direction", "online-kt-counterexample", "online-kt-rate", "online-minorant", "online-mixed", "online-quantile", "online-betting-reduction", "online-kt-advice", "online-paced-betting", "online-paced-oco", "online-ray-reduction", "online-sleeping-reduction", "online-skipping-kt", "online-sleeping-kt", "online-countable-kt", "online-normal-cone", "online-ogd", "online-optimal-step",
     "online-optimality", "online-osd", "online-osd-policy", "online-support-growth", "online-strong-monotonicity", "online-strong-attainment",
@@ -3257,6 +3258,32 @@ class BookRegistryTests(unittest.TestCase):
             ("online-hidden-score", (
                 "hidden_continuous", "hidden_logistic", "hidden_linear",
                 "hiddenScore",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineRisk." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_independent_holdout_and_selector_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-validation-index", (
+                "validate_by_index", "measurable_validation_score", "measurable_validation_index",
+                "measurable_held_out", "validationIndex", "heldOutModel",
+            )),
+            ("online-validation-sections", (
+                "measurable_validation_success", "validation_success_slice", "validationSuccess",
+            )),
+            ("online-independent-validation", (
+                "event_from_slices", "independent_validation",
+            )),
+            ("online-independent-winner", (
+                "on_validation_success", "independent_winner",
             )),
         ):
             chapter = "teaching:" + slug

@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 3.2, independent validation, printed p. 31 / PDF p. 43",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=43"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "An arbitrary training outcome produces finitely many indexed predictors. The individual training outputs are measurable. The loss is jointly measurable in the model and observation. In the probability bounds use a nonempty list, a positive validation size, unit-interval losses and a fresh i.i.d. validation block independent of training.",
+    "Training has an arbitrary probability law. The second block has the same product law in every section."
+  ],
+  "representation": [
+    "The product measure expresses independence of the validation block from training. The candidate predictors need no mutual independence.",
+    "The joint event is represented on the product of a training space and a space of observation vectors of fixed finite length."
+  ],
+  "signatures": {
+    "BanditRL.OnlineRisk.event_from_slices": {
+      "header": "theorem event_from_slices {Ω Y : Type*} [MeasurableSpace Ω] [MeasurableSpace Y]\n    (P : Measure Ω) [IsProbabilityMeasure P] (Q : Measure Y) [IsProbabilityMeasure Q]\n    (E : Set (Ω × Y)) (hm : MeasurableSet E) (b : ℝ)\n    (h : ∀ ω, b ≤ Q.real {z | (ω,z) ∈ E}) :\n    b ≤ (P.prod Q).real E",
+      "sha256": "e4fbb0665adb9fc17a3a81cc269237a9e62d1b6d531d5f43880ddcd709d7b72a"
+    },
+    "BanditRL.OnlineRisk.independent_validation": {
+      "header": "theorem independent_validation {Ω I D V : Type*} [MeasurableSpace Ω] [MeasurableSpace D]\n    [MeasurableSpace V] [Fintype I] [Nonempty I]\n    (P : Measure Ω) [IsProbabilityMeasure P] (ρ : Measure D) [IsProbabilityMeasure ρ]\n    (f : V → D → ℝ) (hf : Measurable (Function.uncurry f))\n    (hb : ∀ v z, f v z ∈ Set.Icc (0:ℝ) 1)\n    (X : I → Ω → V) (hx : ∀ i, Measurable (X i)) (T : ℕ)\n    (ht : 0 < T) (δ : ℝ) (hd : 0 < δ) (hlt : δ < 1) :\n    let E := validationSuccess ρ f X T (2 * Real.sqrt (2 * Real.log (2 * Fintype.card I / δ) / T))\n    MeasurableSet E ∧ 1 - δ ≤ (P.prod (Measure.pi (fun _ : Fin T => ρ))).real E",
+      "sha256": "2bd69c3e63b82933b5483dd83d177900112e8f0d33139be41946c897027d1006"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineIndependentValidation.lean": "71df5611c2c4290646ab8cdf0af9a1bd0cfee46b5c6f2877981c4b7925a61a8f"
+  },
+  "blind_packet_sha256": "d21ceed51e23ed77d2ca421ddae4fa36eefcd997ae6288bd41a8f15dee56caf5",
+  "packet_digests": [
+    "d21ceed51e23ed77d2ca421ddae4fa36eefcd997ae6288bd41a8f15dee56caf5"
+  ],
+  "reviewed_statement": "theorem event_from_slices {Ω Y : Type*} [MeasurableSpace Ω] [MeasurableSpace Y]\n    (P : Measure Ω) [IsProbabilityMeasure P] (Q : Measure Y) [IsProbabilityMeasure Q]\n    (E : Set (Ω × Y)) (hm : MeasurableSet E) (b : ℝ)\n    (h : ∀ ω, b ≤ Q.real {z | (ω,z) ∈ E}) :\n    b ≤ (P.prod Q).real E\n\ntheorem independent_validation {Ω I D V : Type*} [MeasurableSpace Ω] [MeasurableSpace D]\n    [MeasurableSpace V] [Fintype I] [Nonempty I]\n    (P : Measure Ω) [IsProbabilityMeasure P] (ρ : Measure D) [IsProbabilityMeasure ρ]\n    (f : V → D → ℝ) (hf : Measurable (Function.uncurry f))\n    (hb : ∀ v z, f v z ∈ Set.Icc (0:ℝ) 1)\n    (X : I → Ω → V) (hx : ∀ i, Measurable (X i)) (T : ℕ)\n    (ht : 0 < T) (δ : ℝ) (hd : 0 < δ) (hlt : δ < 1) :\n    let E := validationSuccess ρ f X T (2 * Real.sqrt (2 * Real.log (2 * Fintype.card I / δ) / T))\n    MeasurableSet E ∧ 1 - δ ≤ (P.prod (Measure.pi (fun _ : Fin T => ρ))).real E",
+  "correspondence": "The product argument excludes selection data that influenced training."
+}

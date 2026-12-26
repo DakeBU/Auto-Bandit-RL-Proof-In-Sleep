@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 3.2, the selected predictor, printed p. 31 / PDF p. 43",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=43"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "An arbitrary training outcome produces finitely many indexed predictors. The individual training outputs are measurable. The loss is jointly measurable in the model and observation. In the probability bounds use a nonempty list, a positive validation size, unit-interval losses and a fresh i.i.d. validation block independent of training.",
+    "Use a nonempty index type and a fresh validation block for the probability claim."
+  ],
+  "representation": [
+    "The bound concerns selection on an independent sample. Training quality enters through the risks of the trained models.",
+    "The output is a model and the event compares its population risk with each indexed risk."
+  ],
+  "signatures": {
+    "BanditRL.OnlineRisk.on_validation_success": {
+      "header": "theorem on_validation_success {Ω I D V : Type*} [MeasurableSpace D] [Fintype I] [Nonempty I]\n    (ρ : Measure D) (f : V → D → ℝ) (X : I → Ω → V) (T : ℕ) (ε : ℝ)\n    (p : Ω × (Fin T → D)) (hp : p ∈ validationSuccess ρ f X T ε) (i : I) :\n    population ρ f (heldOutModel f X T p) ≤ population ρ f (X i p.1) + ε",
+      "sha256": "231103f50bb80034ca645dc3628800d18f2000249bf58af4b0ac5a13720508e2"
+    },
+    "BanditRL.OnlineRisk.independent_winner": {
+      "header": "theorem independent_winner {Ω I D V : Type*} [MeasurableSpace Ω] [MeasurableSpace D]\n    [MeasurableSpace V] [Fintype I] [Nonempty I]\n    (P : Measure Ω) [IsProbabilityMeasure P] (ρ : Measure D) [IsProbabilityMeasure ρ]\n    (f : V → D → ℝ) (hf : Measurable (Function.uncurry f))\n    (hb : ∀ v z, f v z ∈ Set.Icc (0:ℝ) 1)\n    (X : I → Ω → V) (hx : ∀ i, Measurable (X i)) (T : ℕ)\n    (ht : 0 < T) (δ : ℝ) (hd : 0 < δ) (hlt : δ < 1) :\n    let E := {p : Ω × (Fin T → D) | ∀ i, population ρ f (heldOutModel f X T p) ≤\n      population ρ f (X i p.1) + 2 * Real.sqrt (2 * Real.log (2 * Fintype.card I / δ) / T)}\n    MeasurableSet E ∧ 1 - δ ≤ (P.prod (Measure.pi (fun _ : Fin T => ρ))).real E",
+      "sha256": "a014a42722c6dd97d27402c597d796612d178ab7f72ccc84961da61c54c831e9"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineIndependentWinner.lean": "0fd743076ae3463e94a6e7aab061b6cf4d236ee269b50e34d4ecb1690d11dbfc"
+  },
+  "blind_packet_sha256": "d21ceed51e23ed77d2ca421ddae4fa36eefcd997ae6288bd41a8f15dee56caf5",
+  "packet_digests": [
+    "d21ceed51e23ed77d2ca421ddae4fa36eefcd997ae6288bd41a8f15dee56caf5"
+  ],
+  "reviewed_statement": "theorem on_validation_success {Ω I D V : Type*} [MeasurableSpace D] [Fintype I] [Nonempty I]\n    (ρ : Measure D) (f : V → D → ℝ) (X : I → Ω → V) (T : ℕ) (ε : ℝ)\n    (p : Ω × (Fin T → D)) (hp : p ∈ validationSuccess ρ f X T ε) (i : I) :\n    population ρ f (heldOutModel f X T p) ≤ population ρ f (X i p.1) + ε\n\ntheorem independent_winner {Ω I D V : Type*} [MeasurableSpace Ω] [MeasurableSpace D]\n    [MeasurableSpace V] [Fintype I] [Nonempty I]\n    (P : Measure Ω) [IsProbabilityMeasure P] (ρ : Measure D) [IsProbabilityMeasure ρ]\n    (f : V → D → ℝ) (hf : Measurable (Function.uncurry f))\n    (hb : ∀ v z, f v z ∈ Set.Icc (0:ℝ) 1)\n    (X : I → Ω → V) (hx : ∀ i, Measurable (X i)) (T : ℕ)\n    (ht : 0 < T) (δ : ℝ) (hd : 0 < δ) (hlt : δ < 1) :\n    let E := {p : Ω × (Fin T → D) | ∀ i, population ρ f (heldOutModel f X T p) ≤\n      population ρ f (X i p.1) + 2 * Real.sqrt (2 * Real.log (2 * Fintype.card I / δ) / T)}\n    MeasurableSet E ∧ 1 - δ ≤ (P.prod (Measure.pi (fun _ : Fin T => ρ))).real E",
+  "correspondence": "Independent validation alone makes no assertion about the distance between trained candidates and the best available comparator."
+}

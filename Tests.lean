@@ -670,3 +670,7 @@ import Tests.OnlineSquareSample
 import Tests.OnlineHingeSample
 import Tests.OnlineLogisticSample
 import Tests.OnlineHiddenScore
+import Tests.OnlineValidationIndex
+import Tests.OnlineValidationSections
+import Tests.OnlineIndependentValidation
+import Tests.OnlineIndependentWinner

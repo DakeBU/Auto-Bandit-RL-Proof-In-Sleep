@@ -1283,3 +1283,7 @@ import BanditRLProof.OnlineSquareSample
 import BanditRLProof.OnlineHingeSample
 import BanditRLProof.OnlineLogisticSample
 import BanditRLProof.OnlineHiddenScore
+import BanditRLProof.OnlineValidationIndex
+import BanditRLProof.OnlineValidationSections
+import BanditRLProof.OnlineIndependentValidation
+import BanditRLProof.OnlineIndependentWinner

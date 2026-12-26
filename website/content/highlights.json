@@ -39844,6 +39844,187 @@
       "proof_idea": "Split on the sign of the inner product and simplify both maxima.",
       "lean_notes": "Both hidden biases and the output bias vanish in this construction.",
       "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineRisk.validate_by_index",
+      "title": "An empirical winner",
+      "chapter": "online-validation-index",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The returned model has minimum empirical loss.",
+      "math": "\\widehat F_z(\\hat x)\\le \\widehat F_z(x_i)",
+      "intuition": "Apply the finite empirical minimizer on indices.",
+      "why": "Index the models by their training positions. Evaluate each model on the same fresh block and choose a smallest empirical risk. The chosen index and the returned predictor are measurable functions of both inputs.",
+      "position": "An empirical winner",
+      "proof_idea": "Apply the finite empirical minimizer on indices.",
+      "lean_notes": "The comparison includes repeated entries.",
+      "dependencies": [
+        "BanditRL.OnlineRisk.empirical_minimum"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineRisk.measurable_validation_score",
+      "title": "Measurable scores",
+      "chapter": "online-validation-index",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Each validation score is jointly measurable.",
+      "math": "s_i=\\tfrac1T\\sum_t f(x_i,z_t)",
+      "intuition": "Compose each loss with the corresponding projections and average over the block.",
+      "why": "Index the models by their training positions. Evaluate each model on the same fresh block and choose a smallest empirical risk. The chosen index and the returned predictor are measurable functions of both inputs.",
+      "position": "Measurable scores",
+      "proof_idea": "Compose each loss with the corresponding projections and average over the block.",
+      "lean_notes": "This property does not require bounded loss.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineRisk.measurable_validation_index",
+      "title": "Measurable index",
+      "chapter": "online-validation-index",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The minimizing index is measurable.",
+      "math": "(\\omega,z)\\mapsto k",
+      "intuition": "Apply the shared measurable maximizer to the negated scores.",
+      "why": "Index the models by their training positions. Evaluate each model on the same fresh block and choose a smallest empirical risk. The chosen index and the returned predictor are measurable functions of both inputs.",
+      "position": "Measurable index",
+      "proof_idea": "Apply the shared measurable maximizer to the negated scores.",
+      "lean_notes": "The enumeration handles ties deterministically.",
+      "dependencies": [
+        "BanditRLProof.FiniteRealArgmax.measurable_choose_of_forall_measurable",
+        "BanditRL.OnlineRisk.measurable_validation_score"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineRisk.measurable_held_out",
+      "title": "Measurable predictor",
+      "chapter": "online-validation-index",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The selected model is jointly measurable.",
+      "math": "(\\omega,z)\\mapsto X_k(\\omega)",
+      "intuition": "Partition its preimage by the value of the selector.",
+      "why": "Index the models by their training positions. Evaluate each model on the same fresh block and choose a smallest empirical risk. The chosen index and the returned predictor are measurable functions of both inputs.",
+      "position": "Measurable predictor",
+      "proof_idea": "Partition its preimage by the value of the selector.",
+      "lean_notes": "A finite union of measurable sets suffices.",
+      "dependencies": [
+        "BanditRL.OnlineRisk.measurable_validation_index"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineRisk.measurable_validation_success",
+      "title": "Measurability of all comparisons",
+      "chapter": "online-validation-sections",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The success event is measurable on the product of training outcomes and validation blocks.",
+      "math": "E=\\bigcap_i(W_i^c\\cup C_i)",
+      "intuition": "Integrate loss in the observation variable to measure population risks. Combine the finite comparisons.",
+      "why": "Define one event that compares every empirical winner to every entry of the trained list. For each training outcome its validation section has the finite-list probability bound.",
+      "position": "Measurability of all comparisons",
+      "proof_idea": "Integrate loss in the observation variable to measure population risks. Combine the finite comparisons.",
+      "lean_notes": "An implication can be represented by a complement and a union.",
+      "dependencies": [
+        "BanditRL.OnlineRisk.measurable_validation_score"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineRisk.validation_success_slice",
+      "title": "Validation at a fixed training outcome",
+      "chapter": "online-validation-sections",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Each section has the fixed-list guarantee at radius twice the square root of twice log of 2m over delta divided by T.",
+      "math": "\\rho^{\\otimes T}(E_\\omega)\\ge 1-\\delta",
+      "intuition": "Use Theorem 3.17 with the loss at each trained position and compare the minimum to each risk.",
+      "why": "Define one event that compares every empirical winner to every entry of the trained list. For each training outcome its validation section has the finite-list probability bound.",
+      "position": "Validation at a fixed training outcome",
+      "proof_idea": "Use Theorem 3.17 with the loss at each trained position and compare the minimum to each risk.",
+      "lean_notes": "No assumption on the law of training enters this step.",
+      "dependencies": [
+        "BanditRL.OnlineRisk.validation_product"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineRisk.event_from_slices",
+      "title": "Integrating sections",
+      "chapter": "online-independent-validation",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A common section bound holds for the full event.",
+      "math": "Q(E_\\omega)\\ge b\\Rightarrow(P\\otimes Q)(E)\\ge b",
+      "intuition": "Apply the product measure formula and monotonicity under the integral.",
+      "why": "For every training outcome the validation section succeeds with probability at least one minus delta. Integrating over training preserves that bound. Independence justifies using the same fresh sample law in every section.",
+      "position": "Integrating sections",
+      "proof_idea": "Apply the product measure formula and monotonicity under the integral.",
+      "lean_notes": "A negative lower bound is allowed and gives a trivial inequality.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineRisk.independent_validation",
+      "title": "Independent validation",
+      "chapter": "online-independent-validation",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Every empirical winner competes with each training candidate within the finite-list radius on one measurable event.",
+      "math": "\\Pr(E)\\ge 1-\\delta",
+      "intuition": "Combine joint measurability with the fixed-training estimate and integrate.",
+      "why": "For every training outcome the validation section succeeds with probability at least one minus delta. Integrating over training preserves that bound. Independence justifies using the same fresh sample law in every section.",
+      "position": "Independent validation",
+      "proof_idea": "Combine joint measurability with the fixed-training estimate and integrate.",
+      "lean_notes": "The confidence parameter is used only once for validation.",
+      "dependencies": [
+        "BanditRL.OnlineRisk.measurable_validation_success",
+        "BanditRL.OnlineRisk.event_from_slices",
+        "BanditRL.OnlineRisk.validation_success_slice"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineRisk.on_validation_success",
+      "title": "Specialize to the returned predictor",
+      "chapter": "online-independent-winner",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "On the simultaneous event, the selected model competes with every candidate.",
+      "math": "F(\\hat x)\\le F(x_j)+\\varepsilon",
+      "intuition": "Apply the event at the chosen position using its empirical optimality.",
+      "why": "The implemented selector always returns an empirical minimizer. Its population risk therefore competes with every entry on the simultaneous success event. The event for that output alone is measurable and at least as probable.",
+      "position": "Specialize to the returned predictor",
+      "proof_idea": "Apply the event at the chosen position using its empirical optimality.",
+      "lean_notes": "This step is deterministic.",
+      "dependencies": [
+        "BanditRL.OnlineRisk.validate_by_index"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineRisk.independent_winner",
+      "title": "Risk guarantee for the implemented output",
+      "chapter": "online-independent-winner",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The selected predictor satisfies all candidate comparisons at the finite-list radius with the stated probability.",
+      "math": "\\Pr(E_{\\rm out})\\ge 1-\\delta",
+      "intuition": "Use measurable risk composition and the inclusion of the all-winners event.",
+      "why": "The implemented selector always returns an empirical minimizer. Its population risk therefore competes with every entry on the simultaneous success event. The event for that output alone is measurable and at least as probable.",
+      "position": "Risk guarantee for the implemented output",
+      "proof_idea": "Use measurable risk composition and the inclusion of the all-winners event.",
+      "lean_notes": "Training can create repeated and dependent candidates.",
+      "dependencies": [
+        "BanditRL.OnlineRisk.measurable_held_out",
+        "BanditRL.OnlineRisk.independent_validation",
+        "BanditRL.OnlineRisk.on_validation_success"
+      ]
     }
   ]
 }

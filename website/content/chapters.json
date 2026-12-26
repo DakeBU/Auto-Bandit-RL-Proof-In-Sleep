@@ -11336,6 +11336,90 @@
         "This architecture is a derived instance. No assertion about fitting its parameters is made."
       ],
       "status": "compiled"
+    },
+    {
+      "slug": "online-validation-index",
+      "title": "How do we select a model from a random list?",
+      "short_title": "A measurable validation rule",
+      "summary": "Index the models by their training positions. Evaluate each model on the same fresh block and choose a smallest empirical risk. The chosen index and the returned predictor are measurable functions of both inputs.",
+      "audience": "Readers studying the distinction between choosing a position and returning the predictor at that position.",
+      "completion_definition": "Given the training outcome and a validation vector, write the validation scores and recover the selected model.",
+      "learning_goals": [
+        "Keep the two sources of data separate.",
+        "Describe a concrete rule when validation losses tie.",
+        "Prove measurability of the returned predictor."
+      ],
+      "module_globs": [
+        "BanditRLProof/OnlineValidationIndex.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "A minimum validation score is an empirical statement. A risk comparison still needs the validation law."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "online-validation-sections",
+      "title": "Can one event cover every empirical tie?",
+      "short_title": "Validation with training held fixed",
+      "summary": "Define one event that compares every empirical winner to every entry of the trained list. For each training outcome its validation section has the finite-list probability bound.",
+      "audience": "Readers studying how to use the fixed-list theorem when a list has been produced by training.",
+      "completion_definition": "Explain why deciding how to break ties is unnecessary for the validation probability bound.",
+      "learning_goals": [
+        "Write success as an implication for each position.",
+        "Recognize when a section is just a fixed-list event.",
+        "Keep the finite-list radius even if two positions agree."
+      ],
+      "module_globs": [
+        "BanditRLProof/OnlineValidationSections.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "A section probability for each training outcome must still be integrated over the training law."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "online-independent-validation",
+      "title": "Why does the bound survive random training?",
+      "short_title": "From fixed training to joint probability",
+      "summary": "For every training outcome the validation section succeeds with probability at least one minus delta. Integrating over training preserves that bound. Independence justifies using the same fresh sample law in every section.",
+      "audience": "Readers studying the role of an independent validation block in the application of Theorem 3.17.",
+      "completion_definition": "Explain why sharing training data across predictors is allowed and reusing those data for validation changes the argument.",
+      "learning_goals": [
+        "Identify the two factors in the joint probability.",
+        "Integrate a constant lower bound on sections.",
+        "Locate exactly where the fresh sample assumption enters."
+      ],
+      "module_globs": [
+        "BanditRLProof/OnlineIndependentValidation.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "There is no guarantee here for validation observations that have already influenced the candidate list."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "online-independent-winner",
+      "title": "What can we say about the returned model?",
+      "short_title": "Risk of the held-out winner",
+      "summary": "The implemented selector always returns an empirical minimizer. Its population risk therefore competes with every entry on the simultaneous success event. The event for that output alone is measurable and at least as probable.",
+      "audience": "Readers studying why selecting a particular model preserves the simultaneous comparison.",
+      "completion_definition": "Use empirical optimality to specialize the all-winners comparison to the implemented predictor.",
+      "learning_goals": [
+        "Relate the chosen position to the all-winners event.",
+        "Verify that its output risk is measurable.",
+        "Identify the part of the training guarantee that is still needed."
+      ],
+      "module_globs": [
+        "BanditRLProof/OnlineIndependentWinner.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "This step compares the output with the trained list. A comparison with the full parameter space requires a training bound."
+      ],
+      "status": "compiled"
     }
   ]
 }

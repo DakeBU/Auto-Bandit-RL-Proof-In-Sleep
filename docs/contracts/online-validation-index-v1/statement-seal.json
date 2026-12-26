@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 3.2, choosing among trained predictors, printed p. 31 / PDF p. 43",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=43"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "An arbitrary training outcome produces finitely many indexed predictors. The individual training outputs are measurable. The loss is jointly measurable in the model and observation. In the probability bounds use a nonempty list, a positive validation size, unit-interval losses and a fresh i.i.d. validation block independent of training.",
+    "The empirical comparisons are deterministic. The measurable claims use a jointly measurable loss."
+  ],
+  "representation": [
+    "The list must be finite and nonempty for the selector. Its entries may share all their training data.",
+    "A fixed enumeration of the finite index set implements tie breaking."
+  ],
+  "signatures": {
+    "BanditRL.OnlineRisk.validate_by_index": {
+      "header": "theorem validate_by_index {Ω I D V : Type*} [Fintype I] [Nonempty I]\n    (f : V → D → ℝ) (X : I → Ω → V) (T : ℕ) (p : Ω × (Fin T → D)) (i : I) :\n    sampleRisk f p.2 (heldOutModel f X T p) ≤ sampleRisk f p.2 (X i p.1)",
+      "sha256": "69840a3dacae8f56499c9bd3b95947f375c65c926e25a2fec734f05e03e3e4fb"
+    },
+    "BanditRL.OnlineRisk.measurable_validation_score": {
+      "header": "theorem measurable_validation_score {Ω I D V : Type*} [MeasurableSpace Ω] [MeasurableSpace D]\n    [MeasurableSpace V] [Fintype I]\n    (f : V → D → ℝ) (hf : Measurable (Function.uncurry f))\n    (X : I → Ω → V) (hx : ∀ i, Measurable (X i)) (T : ℕ) (i : I) :\n    Measurable (fun p : Ω × (Fin T → D) => sampleRisk f p.2 (X i p.1))",
+      "sha256": "8510c9430424d39ece9a6b775bf6896f762de82b7c3994d18a63bc8eddd0dd9c"
+    },
+    "BanditRL.OnlineRisk.measurable_validation_index": {
+      "header": "theorem measurable_validation_index {Ω I D V : Type*} [MeasurableSpace Ω] [MeasurableSpace D]\n    [MeasurableSpace V] [Fintype I] [Nonempty I] [MeasurableSpace I]\n    (f : V → D → ℝ) (hf : Measurable (Function.uncurry f))\n    (X : I → Ω → V) (hx : ∀ i, Measurable (X i)) (T : ℕ) :\n    Measurable (validationIndex f X T)",
+      "sha256": "da366c3bdda3af2bcd4d21e3488f33bf74c579501e14001125502796c606f9e9"
+    },
+    "BanditRL.OnlineRisk.measurable_held_out": {
+      "header": "theorem measurable_held_out {Ω I D V : Type*} [MeasurableSpace Ω] [MeasurableSpace D]\n    [MeasurableSpace V] [Fintype I] [Nonempty I]\n    (f : V → D → ℝ) (hf : Measurable (Function.uncurry f))\n    (X : I → Ω → V) (hx : ∀ i, Measurable (X i)) (T : ℕ) :\n    Measurable (heldOutModel f X T)",
+      "sha256": "02ad3973e3c0f947bb6a001be39973c14ac8a8fdf8f437f62cc5f87a70f11ee9"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineValidationIndex.lean": "c3204fd8d44b185062befe2c320799c109dba0b5ea67461699a189b25922cdd9"
+  },
+  "blind_packet_sha256": "d21ceed51e23ed77d2ca421ddae4fa36eefcd997ae6288bd41a8f15dee56caf5",
+  "packet_digests": [
+    "d21ceed51e23ed77d2ca421ddae4fa36eefcd997ae6288bd41a8f15dee56caf5"
+  ],
+  "reviewed_statement": "theorem validate_by_index {Ω I D V : Type*} [Fintype I] [Nonempty I]\n    (f : V → D → ℝ) (X : I → Ω → V) (T : ℕ) (p : Ω × (Fin T → D)) (i : I) :\n    sampleRisk f p.2 (heldOutModel f X T p) ≤ sampleRisk f p.2 (X i p.1)\n\ntheorem measurable_validation_score {Ω I D V : Type*} [MeasurableSpace Ω] [MeasurableSpace D]\n    [MeasurableSpace V] [Fintype I]\n    (f : V → D → ℝ) (hf : Measurable (Function.uncurry f))\n    (X : I → Ω → V) (hx : ∀ i, Measurable (X i)) (T : ℕ) (i : I) :\n    Measurable (fun p : Ω × (Fin T → D) => sampleRisk f p.2 (X i p.1))\n\ntheorem measurable_validation_index {Ω I D V : Type*} [MeasurableSpace Ω] [MeasurableSpace D]\n    [MeasurableSpace V] [Fintype I] [Nonempty I] [MeasurableSpace I]\n    (f : V → D → ℝ) (hf : Measurable (Function.uncurry f))\n    (X : I → Ω → V) (hx : ∀ i, Measurable (X i)) (T : ℕ) :\n    Measurable (validationIndex f X T)\n\ntheorem measurable_held_out {Ω I D V : Type*} [MeasurableSpace Ω] [MeasurableSpace D]\n    [MeasurableSpace V] [Fintype I] [Nonempty I]\n    (f : V → D → ℝ) (hf : Measurable (Function.uncurry f))\n    (X : I → Ω → V) (hx : ∀ i, Measurable (X i)) (T : ℕ) :\n    Measurable (heldOutModel f X T)",
+  "correspondence": "The selection rule has no risk guarantee without assumptions on the validation sample."
+}
