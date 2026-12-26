@@ -1327,3 +1327,7 @@ import BanditRLProof.RL.VisitLower
 import BanditRLProof.RL.LogitUnit
 import BanditRLProof.RL.LogitOccupation
 import BanditRLProof.RL.LogitReturn
+import BanditRLProof.OnlineCurvedStep
+import BanditRLProof.OnlineCurvedRegret
+import BanditRLProof.OnlineHarmonicRegret
+import BanditRLProof.OnlineCurvedDomain

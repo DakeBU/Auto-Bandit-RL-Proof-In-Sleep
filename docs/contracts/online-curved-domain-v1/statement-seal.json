@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Corollary 4.8 and Remark 4.9, printed p. 38 / PDF p. 50",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=50"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A nonempty closed convex Euclidean domain. Losses have common positive curvature and global subgradients on the domain, with a common finite Lipschitz constant on open neighborhoods.",
+    "A finite number of open neighborhoods can be intersected. For boundedness use just one loss and its neighborhood."
+  ],
+  "representation": [
+    "Boundedness is a consequence of combining the assumptions. The variable-modulus theorem on its own needs no bounded carrier.",
+    "Use the metric closed-ball criterion after the pairwise comparison."
+  ],
+  "signatures": {
+    "BanditRL.OnlineSubgradientPolicy.corollary_4_8": {
+      "header": "theorem corollary_4_8 {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (μ : ℝ) (hm : 0 < μ)\n    (loss : ℕ → E → EReal) (x₁ : E) (p : SupportPolicy (E := E))\n    (T : ℕ) (hx : x₁ ∈ V.carrier)\n    (hl : ∀ t < T, BanditRL.OnlineSubgradientDescent.SubdifferentiableOn V (loss t))\n    (hc : ∀ t < T, curvature (loss t) V.carrier μ)\n    (hg : LegalFeedback V (curvedStep (fun _ => μ)) loss x₁ p T)\n    (L : ℝ≥0) (ho : ∀ t < T, ∃ U, IsOpen U ∧ V.carrier ⊆ U ∧ SourceLipschitzOn (loss t) U L)\n    (ht : 0 < T) (u : E) (hu : u ∈ V.carrier) :\n    regret V (curvedStep (fun _ => μ)) loss x₁ p u T ≤\n      (L : ℝ)^2 / (2*μ) * (1 + Real.log T)",
+      "sha256": "44ef912dbd2e2a44d1b4362034200d0899fbbfda0933ed875cddaa4c9ac0a437"
+    },
+    "BanditRL.OnlineSubgradientPolicy.remark_4_9": {
+      "header": "theorem remark_4_9 {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (f : E → EReal)\n    (hf : BanditRL.OnlineSubgradientDescent.SubdifferentiableOn V f) (μ : ℝ) (hm : 0 < μ)\n    (hc : curvature f V.carrier μ) (L : ℝ≥0)\n    (ho : ∃ U, IsOpen U ∧ V.carrier ⊆ U ∧ SourceLipschitzOn f U L) :\n    (∀ x ∈ V.carrier, ∀ y ∈ V.carrier, ‖x-y‖ ≤ 2 * (L : ℝ) / μ) ∧\n      Bornology.IsBounded V.carrier",
+      "sha256": "679b51829601ccab8d95733f023724696aacef7bfb0424036f228ef8bbf770ec"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineCurvedDomain.lean": "7ae0fc51b74155e1a80490ae535e8dfcfa1c2586991ae48d1aee46c3850f5e27"
+  },
+  "blind_packet_sha256": "3227595b19145e7c84c146158891bfdb71e8e873a8bd735dfc6a35f040190ec7",
+  "packet_digests": [
+    "3227595b19145e7c84c146158891bfdb71e8e873a8bd735dfc6a35f040190ec7"
+  ],
+  "reviewed_statement": "theorem corollary_4_8 {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (μ : ℝ) (hm : 0 < μ)\n    (loss : ℕ → E → EReal) (x₁ : E) (p : SupportPolicy (E := E))\n    (T : ℕ) (hx : x₁ ∈ V.carrier)\n    (hl : ∀ t < T, BanditRL.OnlineSubgradientDescent.SubdifferentiableOn V (loss t))\n    (hc : ∀ t < T, curvature (loss t) V.carrier μ)\n    (hg : LegalFeedback V (curvedStep (fun _ => μ)) loss x₁ p T)\n    (L : ℝ≥0) (ho : ∀ t < T, ∃ U, IsOpen U ∧ V.carrier ⊆ U ∧ SourceLipschitzOn (loss t) U L)\n    (ht : 0 < T) (u : E) (hu : u ∈ V.carrier) :\n    regret V (curvedStep (fun _ => μ)) loss x₁ p u T ≤\n      (L : ℝ)^2 / (2*μ) * (1 + Real.log T)\n\ntheorem remark_4_9 {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (f : E → EReal)\n    (hf : BanditRL.OnlineSubgradientDescent.SubdifferentiableOn V f) (μ : ℝ) (hm : 0 < μ)\n    (hc : curvature f V.carrier μ) (L : ℝ≥0)\n    (ho : ∃ U, IsOpen U ∧ V.carrier ⊆ U ∧ SourceLipschitzOn f U L) :\n    (∀ x ∈ V.carrier, ∀ y ∈ V.carrier, ‖x-y‖ ≤ 2 * (L : ℝ) / μ) ∧\n      Bornology.IsBounded V.carrier",
+  "correspondence": "No time horizon appears in the geometric consequence."
+}

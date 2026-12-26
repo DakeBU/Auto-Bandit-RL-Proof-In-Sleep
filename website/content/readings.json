@@ -110120,6 +110120,786 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124"
         }
       ]
+    },
+    {
+      "slug": "online-curved-step",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "The first inequality in the proof of Theorem 4.7",
+        "pages": "printed p. 37 / PDF p. 49",
+        "pdf_page": 49,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=49"
+      },
+      "notation": [
+        {
+          "term": "x, u",
+          "meaning": "Played point and fixed feasible comparator."
+        },
+        {
+          "term": "g",
+          "meaning": "Selected global subgradient."
+        },
+        {
+          "term": "b",
+          "meaning": "Sum of earlier curvature moduli."
+        },
+        {
+          "term": "μ",
+          "meaning": "Current positive modulus."
+        }
+      ],
+      "algorithm": {
+        "title": "Balance one update",
+        "kind": "One projected step with curvature",
+        "steps": [
+          {
+            "title": "Improve the gap",
+            "detail": "Subtract the quadratic correction from the linear estimate.",
+            "math": "\\langle g,x-u\\rangle-\\mu\\|x-u\\|^2/2",
+            "fallback": "Every global support admits this improvement."
+          },
+          {
+            "title": "Project",
+            "detail": "Use a reciprocal step with the current modulus included.",
+            "math": "x'=P_V(x-g/(b+\\mu))",
+            "fallback": "The projection bound gives both distances weight b plus μ."
+          },
+          {
+            "title": "Collect the old distance",
+            "detail": "Remove the current curvature from its coefficient.",
+            "math": "(b+\\mu)/2-\\mu/2=b/2",
+            "fallback": "Only the earlier weight remains."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineSubgradientPolicy.curvature_gap",
+        "BanditRL.OnlineSubgradientPolicy.prefix_positive",
+        "BanditRL.OnlineSubgradientPolicy.constant_step",
+        "BanditRL.OnlineSubgradientPolicy.potential_step"
+      ],
+      "source_theorems": [
+        {
+          "label": "Improved support gap",
+          "pages": "printed 37 / PDF 49",
+          "pdf_page": 49,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=49",
+          "math": "\\Delta\\le\\langle g,x-u\\rangle-\\mu D/2",
+          "fallback": "Here Δ is the loss difference ℓ(x) − ℓ(u) and D is the squared distance between x and u.",
+          "plain": "Here Δ is the loss difference ℓ(x) − ℓ(u) and D is the squared distance between x and u.",
+          "relationship": "Apply support growth with the inner-product functional.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nonempty closed convex subset of a finite-dimensional real inner-product space. The proper extended loss has global supports at all feasible points and positive curvature there.",
+            "assumptions": "Subdifferentiable loss with positive modulus on a closed convex domain.",
+            "parameters": "Any feasible pair and any global support at the first point.",
+            "guarantee": "Here Δ is the loss difference ℓ(x) − ℓ(u) and D is the squared distance between x and u.",
+            "evaluation": "Check global support and exact curvature of the square, equality in the initial gap and projection estimate, a two-round schedule with changing moduli and the constant schedule."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Properness and the supports make the loss values finite."
+          }
+        },
+        {
+          "label": "Positive denominator",
+          "pages": "printed 37 / PDF 49",
+          "pdf_page": 49,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=49",
+          "math": "\\sum_{i=0}^t\\mu_i>0",
+          "fallback": "Every nonempty prefix has positive cumulative weight.",
+          "plain": "Every nonempty prefix has positive cumulative weight.",
+          "relationship": "Sum strictly positive terms on a nonempty range.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nonempty closed convex subset of a finite-dimensional real inner-product space. The proper extended loss has global supports at all feasible points and positive curvature there.",
+            "assumptions": "Positive moduli through t.",
+            "parameters": "Any natural index t.",
+            "guarantee": "Every nonempty prefix has positive cumulative weight.",
+            "evaluation": "Check global support and exact curvature of the square, equality in the initial gap and projection estimate, a two-round schedule with changing moduli and the constant schedule."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The current round belongs to the prefix."
+          }
+        },
+        {
+          "label": "Constant schedule",
+          "pages": "printed 37 / PDF 49",
+          "pdf_page": 49,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=49",
+          "math": "\\eta_t=((t+1)\\mu)^{-1}",
+          "fallback": "With a common modulus the denominator is a count times that modulus.",
+          "plain": "With a common modulus the denominator is a count times that modulus.",
+          "relationship": "Sum a constant over the prefix.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nonempty closed convex subset of a finite-dimensional real inner-product space. The proper extended loss has global supports at all feasible points and positive curvature there.",
+            "assumptions": "The identity is algebraic. The algorithm requires positive moduli.",
+            "parameters": "Any real constant and index.",
+            "guarantee": "With a common modulus the denominator is a count times that modulus.",
+            "evaluation": "Check global support and exact curvature of the square, equality in the initial gap and projection estimate, a two-round schedule with changing moduli and the constant schedule."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Index zero is the first round. Inversion in Lean is total."
+          }
+        },
+        {
+          "label": "The weighted step",
+          "pages": "printed 37 / PDF 49",
+          "pdf_page": 49,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=49",
+          "math": "\\frac{bD-cD'}2+\\frac{\\|g\\|^2}{2c}",
+          "fallback": "The displayed quantity bounds the loss difference, with c = b + μ.",
+          "plain": "The displayed quantity bounds the loss difference, with c = b + μ.",
+          "relationship": "Subtract the curvature term after rescaling the projection inequality.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nonempty closed convex subset of a finite-dimensional real inner-product space. The proper extended loss has global supports at all feasible points and positive curvature there.",
+            "assumptions": "Earlier weight nonnegative and current modulus positive.",
+            "parameters": "All feasible comparators and legal current supports.",
+            "guarantee": "The displayed quantity bounds the loss difference, with c = b + μ.",
+            "evaluation": "Check global support and exact curvature of the square, equality in the initial gap and projection estimate, a two-round schedule with changing moduli and the constant schedule."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "D and D′ are squared distances before and after the step."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "The first step can be exact",
+        "intro": "Take the square on the unit interval. Start at one and compare with zero.",
+        "steps": [
+          {
+            "title": "Compute a support",
+            "detail": "The slope at one is two.",
+            "math": "g=2,\\quad\\mu=2",
+            "fallback": "The difference in losses is one."
+          },
+          {
+            "title": "Project the update",
+            "detail": "The old weight is zero.",
+            "math": "1-2/2=0",
+            "fallback": "The projected point is already the comparator."
+          },
+          {
+            "title": "Charge the gradient",
+            "detail": "Both distance terms now contribute zero.",
+            "math": "2^2/(2\\cdot2)=1",
+            "fallback": "The bound equals the actual gap."
+          }
+        ],
+        "takeaway": "The current curvature removes the entire starting distance term in the first round.",
+        "boundary": "If the first two moduli are two and three, the second step is one fifth. Using one third would omit the earlier curvature."
+      },
+      "proof_bridge": {
+        "title": "Combine support growth and projection",
+        "summary": "Subdifferentiability of a proper loss gives finite values everywhere on the carrier. This justifies real loss differences.",
+        "steps": [
+          {
+            "title": "Represent the support",
+            "detail": "Use the inner product to obtain a continuous linear functional.",
+            "math": "v\\mapsto\\langle g,v\\rangle",
+            "fallback": "The shared quadratic growth theorem applies."
+          },
+          {
+            "title": "Rescale the projection estimate",
+            "detail": "Multiply the inequality by the positive new weight.",
+            "math": "\\eta^{-1}=b+\\mu",
+            "fallback": "Lemma 2.31 applies to this very projection."
+          },
+          {
+            "title": "Keep the next distance",
+            "detail": "Write the two squared distances as D and D′.",
+            "math": "bD/2-(b+\\mu)D'/2",
+            "fallback": "The remaining charge is the squared norm divided by twice the new weight."
+          }
+        ],
+        "boundary": "The single-step calculation uses an actual global subgradient at the played point. A vector chosen without this property could violate the gap estimate."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Strong convexity",
+          "pages": "printed p. 34 / PDF p. 46",
+          "pdf_page": 46,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=46"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Projection inequality",
+          "pages": "printed p. 19 / PDF p. 31",
+          "pdf_page": 31,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=31"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The actual update",
+          "pages": "printed p. 20 / PDF p. 32",
+          "pdf_page": 32,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=32"
+        }
+      ]
+    },
+    {
+      "slug": "online-curved-regret",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem 4.7 and its terminal correction",
+        "pages": "printed p. 37 / PDF p. 49",
+        "pdf_page": 49,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=49"
+      },
+      "notation": [
+        {
+          "term": "Bₜ",
+          "meaning": "Sum of the first t moduli."
+        },
+        {
+          "term": "Dₜ",
+          "meaning": "Squared distance from the t-th played point to the comparator."
+        },
+        {
+          "term": "R",
+          "meaning": "Regret against a fixed feasible comparator."
+        },
+        {
+          "term": "T",
+          "meaning": "Number of updates."
+        }
+      ],
+      "algorithm": {
+        "title": "Follow a prefix",
+        "kind": "Regret with varying curvature",
+        "steps": [
+          {
+            "title": "Play first",
+            "detail": "Output the current feasible point before observing this loss.",
+            "math": "x_t\\in V",
+            "fallback": "The first point is supplied as input."
+          },
+          {
+            "title": "Select feedback",
+            "detail": "Use the current loss and available history to choose a support.",
+            "math": "g_t\\in\\partial\\ell_t(x_t)",
+            "fallback": "Legality is required only on the actual path."
+          },
+          {
+            "title": "Append the next point",
+            "detail": "Project the step with the cumulative weight.",
+            "math": "x_{t+1}=P_V(x_t-g_t/B_t)",
+            "fallback": "The terminal output is the point after T updates."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineSubgradientPolicy.terminal_regret",
+        "BanditRL.OnlineSubgradientPolicy.theorem_4_7"
+      ],
+      "source_theorems": [
+        {
+          "label": "Keep the terminal correction",
+          "pages": "printed 37 / PDF 49",
+          "pdf_page": 49,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=49",
+          "math": "R_T+B_TD_{T+1}/2\\le\\sum_{t=1}^T c_t",
+          "fallback": "The projected final distance can tighten the regret estimate.",
+          "plain": "The projected final distance can tighten the regret estimate.",
+          "relationship": "Induct on the horizon using the projection recurrence.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The original finite-history projected subgradient policy on a nonempty closed convex Euclidean set. The current global support may be any legal one on the realized path.",
+            "assumptions": "Positive moduli and legal realized feedback on the finite prefix.",
+            "parameters": "Every feasible initialization, comparator and horizon.",
+            "guarantee": "The projected final distance can tighten the regret estimate.",
+            "evaluation": "Check legality of a square-loss policy, its first two points and first loss difference, the terminal correction, the printed inequality and an empty run."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The selection rule receives past losses and points plus the current loss."
+          }
+        },
+        {
+          "label": "Theorem 4.7",
+          "pages": "printed 37 / PDF 49",
+          "pdf_page": 49,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=49",
+          "math": "R_T\\le\\frac12\\sum_{t=1}^T\\frac{\\|g_t\\|^2}{B_t}",
+          "fallback": "Reciprocal cumulative curvature gives the stated regret bound.",
+          "plain": "Reciprocal cumulative curvature gives the stated regret bound.",
+          "relationship": "Drop the nonnegative terminal correction.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "The original finite-history projected subgradient policy on a nonempty closed convex Euclidean set. The current global support may be any legal one on the realized path.",
+            "assumptions": "Subdifferentiability and positive curvature at every round on the carrier.",
+            "parameters": "Every legal history policy and every comparator in the carrier.",
+            "guarantee": "Reciprocal cumulative curvature gives the stated regret bound.",
+            "evaluation": "Check legality of a square-loss policy, its first two points and first loss difference, the terminal correction, the printed inequality and an empty run."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No uniform slope bound is needed."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two rounds with different weights",
+        "intro": "Use curvatures two and three and track just the distance terms, leaving the positive gradient charges aside.",
+        "steps": [
+          {
+            "title": "First round",
+            "detail": "The first cumulative weight is two.",
+            "math": "0D_1/2-2D_2/2=-D_2",
+            "fallback": "There is no cost for the initial distance."
+          },
+          {
+            "title": "Second round",
+            "detail": "The new cumulative weight is five.",
+            "math": "2D_2/2-5D_3/2",
+            "fallback": "Its first term exactly cancels the preceding negative term."
+          },
+          {
+            "title": "Add",
+            "detail": "The only remaining distance term is nonpositive.",
+            "math": "-5D_3/2\\le0",
+            "fallback": "Dropping it can only increase the upper bound."
+          }
+        ],
+        "takeaway": "The cancellation works for unequal positive moduli. The step denominator always includes the current one.",
+        "boundary": "With no rounds both sums and the initial weight are zero. With one round there is no intermediate term."
+      },
+      "proof_bridge": {
+        "title": "Preserve a stronger invariant",
+        "summary": "Use the book's one-based notation in the formulas. Lean indexes the first point by zero and the final point by T.",
+        "steps": [
+          {
+            "title": "Name the charge",
+            "detail": "Divide the squared norm by twice the new weight.",
+            "math": "c_t=\\|g_t\\|^2/(2B_t)",
+            "fallback": "The denominator is positive on the prefix."
+          },
+          {
+            "title": "Append one round",
+            "detail": "Add the one-step result to the preceding bound.",
+            "math": "R_T+B_TD_{T+1}/2\\le\\sum_{t=1}^Tc_t",
+            "fallback": "The old terminal weight is exactly the one needed."
+          },
+          {
+            "title": "Conclude",
+            "detail": "Remove a nonnegative term on the left.",
+            "math": "R_T\\le\\sum_{t=1}^Tc_t",
+            "fallback": "The same path works for every feasible comparator."
+          }
+        ],
+        "boundary": "The new point after the last projection is used in the proof. No additional loss is charged there."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Algorithm 2.2",
+          "pages": "printed p. 20 / PDF p. 32",
+          "pdf_page": 32,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=32"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The logarithmic corollary",
+          "pages": "printed p. 38 / PDF p. 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50"
+        }
+      ]
+    },
+    {
+      "slug": "online-harmonic-regret",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "The harmonic estimate behind Corollary 4.8",
+        "pages": "printed p. 38 / PDF p. 50",
+        "pdf_page": 50,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=50"
+      },
+      "notation": [
+        {
+          "term": "L",
+          "meaning": "Nonnegative Lipschitz constant."
+        },
+        {
+          "term": "G",
+          "meaning": "Upper bound for selected support norms."
+        },
+        {
+          "term": "μ",
+          "meaning": "Common positive curvature modulus."
+        },
+        {
+          "term": "H",
+          "meaning": "Harmonic sum."
+        }
+      ],
+      "algorithm": {
+        "title": "Bound the actual charges",
+        "kind": "A ball around the played point",
+        "steps": [
+          {
+            "title": "Simplify the weights",
+            "detail": "The first t moduli are equal.",
+            "math": "B_t=t\\mu",
+            "fallback": "Use book indexing starting at one."
+          },
+          {
+            "title": "Bound the numerator",
+            "detail": "Use the slope selected at the point actually played.",
+            "math": "\\|g_t\\|^2\\le G^2",
+            "fallback": "A common bound on all supports is sufficient."
+          },
+          {
+            "title": "Compare with an integral",
+            "detail": "Sum reciprocal integers.",
+            "math": "H_T\\le1+\\ln T",
+            "fallback": "The logarithm appears through the learning rate."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineSubgradientPolicy.support_open",
+        "BanditRL.OnlineSubgradientPolicy.harmonic_cost",
+        "BanditRL.OnlineSubgradientPolicy.bounded_regret"
+      ],
+      "source_theorems": [
+        {
+          "label": "Support on an open neighborhood",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "\\|g\\|\\le L",
+          "fallback": "Every global support at a feasible point has bounded norm.",
+          "plain": "Every global support at a feasible point has bounded norm.",
+          "relationship": "Find an ambient ball around the point and apply the local estimate.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite-dimensional Euclidean geometry with positive common curvature. For the regret estimate, an upper bound on the norms actually selected suffices.",
+            "assumptions": "Open neighborhood with the stated Lipschitz inequality.",
+            "parameters": "Any global support at any point of the carrier.",
+            "guarantee": "Every global support at a feasible point has bounded norm.",
+            "evaluation": "Use the square loss on an open interval, a flat restriction with a steep boundary support, a single harmonic charge and the direct selected-slope estimate for the square."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The loss is explicitly finite on the neighborhood."
+          }
+        },
+        {
+          "label": "Harmonic charges",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "\\frac12\\sum_{t=1}^T\\frac{c_t^2}{t\\mu}\\le\\frac{G^2(1+\\ln T)}{2\\mu}",
+          "fallback": "Bounding the squared numerators leaves a harmonic sum.",
+          "plain": "Bounding the squared numerators leaves a harmonic sum.",
+          "relationship": "Factor the constant and apply the existing harmonic estimate.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite-dimensional Euclidean geometry with positive common curvature. For the regret estimate, an upper bound on the norms actually selected suffices.",
+            "assumptions": "Positive modulus and prefix bounds on squares.",
+            "parameters": "Any real sequence and any finite horizon.",
+            "guarantee": "Bounding the squared numerators leaves a harmonic sum.",
+            "evaluation": "Use the square loss on an open interval, a flat restriction with a steep boundary support, a single harmonic charge and the direct selected-slope estimate for the square."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The scalar comparison uses squared bounds."
+          }
+        },
+        {
+          "label": "Bounded selected supports",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "R_T\\le G^2(1+\\ln T)/(2\\mu)",
+          "fallback": "A bound along the actual path controls regret.",
+          "plain": "A bound along the actual path controls regret.",
+          "relationship": "Apply the scalar comparison to Theorem 4.7.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite-dimensional Euclidean geometry with positive common curvature. For the regret estimate, an upper bound on the norms actually selected suffices.",
+            "assumptions": "Common positive modulus and a uniform bound on selected norms.",
+            "parameters": "All legal trajectories and feasible comparators.",
+            "guarantee": "A bound along the actual path controls regret.",
+            "evaluation": "Use the square loss on an open interval, a flat restriction with a steep boundary support, a single harmonic charge and the direct selected-slope estimate for the square."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No neighborhood hypothesis occurs in this intermediate result."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A flat restriction can hide a steep slope",
+        "intro": "Consider the real function f(x) equal to the absolute value of x minus x, restricted to the unit interval.",
+        "steps": [
+          {
+            "title": "Inside the interval",
+            "detail": "All values are zero.",
+            "math": "f(x)=0\\quad(0\\le x\\le1)",
+            "fallback": "The restricted function is zero-Lipschitz."
+          },
+          {
+            "title": "At the left endpoint",
+            "detail": "Test the supporting line with slope minus two.",
+            "math": "-2y\\le |y|-y",
+            "fallback": "This is a valid support against every real y."
+          },
+          {
+            "title": "Try an open extension",
+            "detail": "A ball around zero also contains negative inputs.",
+            "math": "f(-r)=2r\\quad(r>0)",
+            "fallback": "Zero cannot be a Lipschitz constant on that ball."
+          }
+        ],
+        "takeaway": "The neighborhood condition controls directions that leave the feasible set. The example isolates the support estimate.",
+        "boundary": "For the square on the unit interval the selected slopes are bounded by two. A larger open interval can use the constant three."
+      },
+      "proof_bridge": {
+        "title": "Keep two routes to the bound",
+        "summary": "For a positive horizon, start with the variable-curvature theorem at a constant modulus.",
+        "steps": [
+          {
+            "title": "Use a small ball",
+            "detail": "Openness supplies a ball of finite Lipschitz values around each point.",
+            "math": "B(x,r)\\subset U",
+            "fallback": "The local support estimate bounds every global subgradient."
+          },
+          {
+            "title": "Separate the scalar sum",
+            "detail": "A bound on squared numerators alone suffices.",
+            "math": "\\sum_{t=1}^T\\frac{G^2}{2t\\mu}=\\frac{G^2 H_T}{2\\mu}",
+            "fallback": "The calculation also works with a directly supplied norm bound."
+          },
+          {
+            "title": "Apply the comparison",
+            "detail": "Convert the harmonic number to a real estimate.",
+            "math": "R_T\\le\\frac{G^2}{2\\mu}(1+\\ln T)",
+            "fallback": "The next step specializes G to the neighborhood constant."
+          }
+        ],
+        "boundary": "The direct finite-sum result includes the empty prefix using Lean's total logarithm. The printed logarithmic corollary uses a positive horizon."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The variable-modulus bound",
+          "pages": "printed p. 37 / PDF p. 49",
+          "pdf_page": 49,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=49"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Lipschitz functions and supports",
+          "pages": "printed p. 19 / PDF p. 31",
+          "pdf_page": 31,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=31"
+        }
+      ]
+    },
+    {
+      "slug": "online-curved-domain",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Corollary 4.8 and Remark 4.9",
+        "pages": "printed p. 38 / PDF p. 50",
+        "pdf_page": 50,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=50"
+      },
+      "notation": [
+        {
+          "term": "L",
+          "meaning": "Common neighborhood Lipschitz constant."
+        },
+        {
+          "term": "μ",
+          "meaning": "Positive modulus."
+        },
+        {
+          "term": "r",
+          "meaning": "Distance between any two feasible points."
+        },
+        {
+          "term": "T",
+          "meaning": "Positive number of rounds for the corollary."
+        }
+      ],
+      "algorithm": {
+        "title": "Use one loss in two directions",
+        "kind": "Logarithmic regret and boundedness",
+        "steps": [
+          {
+            "title": "At the first point",
+            "detail": "Use its global support and the bound L.",
+            "math": "f(x)-f(y)\\le Lr-\\mu r^2/2",
+            "fallback": "Curvature helps for either direction."
+          },
+          {
+            "title": "At the second point",
+            "detail": "Switch the roles of the two points.",
+            "math": "f(y)-f(x)\\le Lr-\\mu r^2/2",
+            "fallback": "The distance stays unchanged."
+          },
+          {
+            "title": "Add the inequalities",
+            "detail": "The loss values cancel.",
+            "math": "\\mu r^2\\le2Lr",
+            "fallback": "When r is positive divide by it."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineSubgradientPolicy.corollary_4_8",
+        "BanditRL.OnlineSubgradientPolicy.remark_4_9"
+      ],
+      "source_theorems": [
+        {
+          "label": "Corollary 4.8",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "R_T\\le\\frac{L^2}{2\\mu}(1+\\ln T)",
+          "fallback": "An open-neighborhood Lipschitz bound gives the printed logarithmic estimate.",
+          "plain": "An open-neighborhood Lipschitz bound gives the printed logarithmic estimate.",
+          "relationship": "Control each selected support and apply the pathwise result.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A nonempty closed convex Euclidean domain. Losses have common positive curvature and global subgradients on the domain, with a common finite Lipschitz constant on open neighborhoods.",
+            "assumptions": "Positive horizon and common positive curvature. Every loss has a Lipschitz neighborhood.",
+            "parameters": "Any legal trajectory and feasible comparator.",
+            "guarantee": "An open-neighborhood Lipschitz bound gives the printed logarithmic estimate.",
+            "evaluation": "Check the logarithmic constant for a square on an open interval, the resulting diameter estimate, boundedness and a zero-diameter singleton at arbitrary positive curvature."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Use finite values and a nonnegative Lipschitz constant."
+          }
+        },
+        {
+          "label": "A diameter bound for Remark 4.9",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "\\|x-y\\|\\le2L/\\mu",
+          "fallback": "The domain is bounded, with an explicit estimate for all distances.",
+          "plain": "The domain is bounded, with an explicit estimate for all distances.",
+          "relationship": "Add both support inequalities and use Cauchy–Schwarz.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nonempty closed convex Euclidean domain. Losses have common positive curvature and global subgradients on the domain, with a common finite Lipschitz constant on open neighborhoods.",
+            "assumptions": "A single subdifferentiable loss with positive curvature and a Lipschitz neighborhood.",
+            "parameters": "All pairs in the nonempty domain.",
+            "guarantee": "The domain is bounded, with an explicit estimate for all distances.",
+            "evaluation": "Check the logarithmic constant for a square on an open interval, the resulting diameter estimate, boundedness and a zero-diameter singleton at arbitrary positive curvature."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "One loss suffices for this implication."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "The unit interval and a singleton",
+        "intro": "Use the square loss on the unit interval. A neighborhood from minus one half to three halves gives Lipschitz constant three.",
+        "steps": [
+          {
+            "title": "Regret coefficient",
+            "detail": "The curvature modulus is two.",
+            "math": "3^2/(2\\cdot2)=9/4",
+            "fallback": "This multiplies one plus the logarithm."
+          },
+          {
+            "title": "Diameter certificate",
+            "detail": "Use the same two constants.",
+            "math": "2\\cdot3/2=3",
+            "fallback": "The actual diameter is one, so the certificate leaves slack."
+          },
+          {
+            "title": "Set the Lipschitz constant to zero",
+            "detail": "For a constant loss on a singleton every positive modulus works.",
+            "math": "2\\cdot0/\\mu=0",
+            "fallback": "The diameter certificate is then exact."
+          }
+        ],
+        "takeaway": "Curvature forces the slopes to separate. Bounded slopes limit how far apart the feasible points can be.",
+        "boundary": "Coincident points have distance zero. Handle that case before dividing by the distance."
+      },
+      "proof_bridge": {
+        "title": "Separate the sequence and single-loss arguments",
+        "summary": "The regret theorem uses a sequence of losses. The geometric consequence uses just one of them.",
+        "steps": [
+          {
+            "title": "Follow the trajectory",
+            "detail": "Each played point lies inside a suitable neighborhood.",
+            "math": "\\|g_t\\|\\le L",
+            "fallback": "The open set may depend on the loss."
+          },
+          {
+            "title": "Sum the charges",
+            "detail": "Use the pathwise harmonic estimate with the common bound.",
+            "math": "R_T\\le L^2(1+\\ln T)/(2\\mu)",
+            "fallback": "This is the printed corollary."
+          },
+          {
+            "title": "Enclose the domain",
+            "detail": "Fix any feasible point and center a closed ball there.",
+            "math": "V\\subseteq\\overline B(x,2L/\\mu)",
+            "fallback": "The pairwise bound gives boundedness."
+          }
+        ],
+        "boundary": "Boundedness is a consequence of combining the assumptions. The variable-modulus theorem on its own needs no bounded carrier."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Theorem 4.7",
+          "pages": "printed p. 37 / PDF p. 49",
+          "pdf_page": 49,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=49"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Growth at a support",
+          "pages": "printed p. 34 / PDF p. 46",
+          "pdf_page": 46,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=46"
+        }
+      ]
     }
   ]
 }

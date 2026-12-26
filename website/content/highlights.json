@@ -41934,6 +41934,206 @@
         "BanditRLProof.PolicyGradient.visit_positive",
         "BanditRLProof.StochasticGradientBandit.softmaxProbability_pos"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSubgradientPolicy.curvature_gap",
+      "title": "Improved support gap",
+      "chapter": "online-curved-step",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Here Δ is the loss difference ℓ(x) − ℓ(u) and D is the squared distance between x and u.",
+      "math": "\\Delta\\le\\langle g,x-u\\rangle-\\mu D/2",
+      "intuition": "Apply support growth with the inner-product functional.",
+      "why": "A global subgradient gives a linear bound on the loss difference. Positive curvature subtracts a multiple of the current squared distance. The reciprocal cumulative step lets this improvement cancel part of the projection bound.",
+      "position": "Improved support gap",
+      "proof_idea": "Apply support growth with the inner-product functional.",
+      "lean_notes": "Properness and the supports make the loss values finite.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.stronglyConvex_support_growth",
+        "BanditRL.OnlineConvex.subgradient_point_finite"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSubgradientPolicy.prefix_positive",
+      "title": "Positive denominator",
+      "chapter": "online-curved-step",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Every nonempty prefix has positive cumulative weight.",
+      "math": "\\sum_{i=0}^t\\mu_i>0",
+      "intuition": "Sum strictly positive terms on a nonempty range.",
+      "why": "A global subgradient gives a linear bound on the loss difference. Positive curvature subtracts a multiple of the current squared distance. The reciprocal cumulative step lets this improvement cancel part of the projection bound.",
+      "position": "Positive denominator",
+      "proof_idea": "Sum strictly positive terms on a nonempty range.",
+      "lean_notes": "The current round belongs to the prefix.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineSubgradientPolicy.constant_step",
+      "title": "Constant schedule",
+      "chapter": "online-curved-step",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "With a common modulus the denominator is a count times that modulus.",
+      "math": "\\eta_t=((t+1)\\mu)^{-1}",
+      "intuition": "Sum a constant over the prefix.",
+      "why": "A global subgradient gives a linear bound on the loss difference. Positive curvature subtracts a multiple of the current squared distance. The reciprocal cumulative step lets this improvement cancel part of the projection bound.",
+      "position": "Constant schedule",
+      "proof_idea": "Sum a constant over the prefix.",
+      "lean_notes": "Index zero is the first round. Inversion in Lean is total.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineSubgradientPolicy.potential_step",
+      "title": "The weighted step",
+      "chapter": "online-curved-step",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The displayed quantity bounds the loss difference, with c = b + μ.",
+      "math": "\\frac{bD-cD'}2+\\frac{\\|g\\|^2}{2c}",
+      "intuition": "Subtract the curvature term after rescaling the projection inequality.",
+      "why": "A global subgradient gives a linear bound on the loss difference. Positive curvature subtracts a multiple of the current squared distance. The reciprocal cumulative step lets this improvement cancel part of the projection bound.",
+      "position": "The weighted step",
+      "proof_idea": "Subtract the curvature term after rescaling the projection inequality.",
+      "lean_notes": "D and D′ are squared distances before and after the step.",
+      "dependencies": [
+        "BanditRL.OnlineSubgradientPolicy.curvature_gap",
+        "BanditRL.OnlineSubgradientDescent.lemma_2_31"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSubgradientPolicy.terminal_regret",
+      "title": "Keep the terminal correction",
+      "chapter": "online-curved-regret",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The projected final distance can tighten the regret estimate.",
+      "math": "R_T+B_TD_{T+1}/2\\le\\sum_{t=1}^T c_t",
+      "intuition": "Induct on the horizon using the projection recurrence.",
+      "why": "Use the reciprocal of cumulative curvature through the current round. In the sum, the positive distance weight at each played point equals the preceding negative one. The initial weight is zero and the final correction helps.",
+      "position": "Keep the terminal correction",
+      "proof_idea": "Induct on the horizon using the projection recurrence.",
+      "lean_notes": "The selection rule receives past losses and points plus the current loss.",
+      "dependencies": [
+        "BanditRL.OnlineSubgradientPolicy.potential_step",
+        "BanditRL.OnlineSubgradientPolicy.output_succ",
+        "BanditRL.OnlineSubgradientPolicy.output_mem"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSubgradientPolicy.theorem_4_7",
+      "title": "Theorem 4.7",
+      "chapter": "online-curved-regret",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "Reciprocal cumulative curvature gives the stated regret bound.",
+      "math": "R_T\\le\\frac12\\sum_{t=1}^T\\frac{\\|g_t\\|^2}{B_t}",
+      "intuition": "Drop the nonnegative terminal correction.",
+      "why": "Use the reciprocal of cumulative curvature through the current round. In the sum, the positive distance weight at each played point equals the preceding negative one. The initial weight is zero and the final correction helps.",
+      "position": "Theorem 4.7",
+      "proof_idea": "Drop the nonnegative terminal correction.",
+      "lean_notes": "No uniform slope bound is needed.",
+      "dependencies": [
+        "BanditRL.OnlineSubgradientPolicy.terminal_regret"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSubgradientPolicy.support_open",
+      "title": "Support on an open neighborhood",
+      "chapter": "online-harmonic-regret",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Every global support at a feasible point has bounded norm.",
+      "math": "\\|g\\|\\le L",
+      "intuition": "Find an ambient ball around the point and apply the local estimate.",
+      "why": "A finite Lipschitz loss on an open neighborhood bounds every global support in the carrier. A bound only on the selected slopes can also yield logarithmic regret. The distinction matters at the boundary.",
+      "position": "Support on an open neighborhood",
+      "proof_idea": "Find an ambient ball around the point and apply the local estimate.",
+      "lean_notes": "The loss is explicitly finite on the neighborhood.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.subgradient_norm_le_lipschitz_ball"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSubgradientPolicy.harmonic_cost",
+      "title": "Harmonic charges",
+      "chapter": "online-harmonic-regret",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Bounding the squared numerators leaves a harmonic sum.",
+      "math": "\\frac12\\sum_{t=1}^T\\frac{c_t^2}{t\\mu}\\le\\frac{G^2(1+\\ln T)}{2\\mu}",
+      "intuition": "Factor the constant and apply the existing harmonic estimate.",
+      "why": "A finite Lipschitz loss on an open neighborhood bounds every global support in the carrier. A bound only on the selected slopes can also yield logarithmic regret. The distinction matters at the boundary.",
+      "position": "Harmonic charges",
+      "proof_idea": "Factor the constant and apply the existing harmonic estimate.",
+      "lean_notes": "The scalar comparison uses squared bounds.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineSubgradientPolicy.bounded_regret",
+      "title": "Bounded selected supports",
+      "chapter": "online-harmonic-regret",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "A bound along the actual path controls regret.",
+      "math": "R_T\\le G^2(1+\\ln T)/(2\\mu)",
+      "intuition": "Apply the scalar comparison to Theorem 4.7.",
+      "why": "A finite Lipschitz loss on an open neighborhood bounds every global support in the carrier. A bound only on the selected slopes can also yield logarithmic regret. The distinction matters at the boundary.",
+      "position": "Bounded selected supports",
+      "proof_idea": "Apply the scalar comparison to Theorem 4.7.",
+      "lean_notes": "No neighborhood hypothesis occurs in this intermediate result.",
+      "dependencies": [
+        "BanditRL.OnlineSubgradientPolicy.theorem_4_7",
+        "BanditRL.OnlineSubgradientPolicy.harmonic_cost"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSubgradientPolicy.corollary_4_8",
+      "title": "Corollary 4.8",
+      "chapter": "online-curved-domain",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "An open-neighborhood Lipschitz bound gives the printed logarithmic estimate.",
+      "math": "R_T\\le\\frac{L^2}{2\\mu}(1+\\ln T)",
+      "intuition": "Control each selected support and apply the pathwise result.",
+      "why": "With common curvature and an open-neighborhood Lipschitz bound, the projected policy has logarithmic regret. A single loss with those geometric properties already puts an upper bound on every distance in the domain.",
+      "position": "Corollary 4.8",
+      "proof_idea": "Control each selected support and apply the pathwise result.",
+      "lean_notes": "Use finite values and a nonnegative Lipschitz constant.",
+      "dependencies": [
+        "BanditRL.OnlineSubgradientPolicy.support_open",
+        "BanditRL.OnlineSubgradientPolicy.bounded_regret",
+        "BanditRL.OnlineSubgradientPolicy.output_mem"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSubgradientPolicy.remark_4_9",
+      "title": "A diameter bound for Remark 4.9",
+      "chapter": "online-curved-domain",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The domain is bounded, with an explicit estimate for all distances.",
+      "math": "\\|x-y\\|\\le2L/\\mu",
+      "intuition": "Add both support inequalities and use Cauchy–Schwarz.",
+      "why": "With common curvature and an open-neighborhood Lipschitz bound, the projected policy has logarithmic regret. A single loss with those geometric properties already puts an upper bound on every distance in the domain.",
+      "position": "A diameter bound for Remark 4.9",
+      "proof_idea": "Add both support inequalities and use Cauchy–Schwarz.",
+      "lean_notes": "One loss suffices for this implication.",
+      "dependencies": [
+        "BanditRL.OnlineSubgradientPolicy.curvature_gap",
+        "BanditRL.OnlineSubgradientPolicy.support_open"
+      ]
     }
   ]
 }

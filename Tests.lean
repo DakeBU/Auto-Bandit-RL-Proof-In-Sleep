@@ -714,3 +714,7 @@ import Tests.VisitLower
 import Tests.LogitUnit
 import Tests.LogitOccupation
 import Tests.LogitReturn
+import Tests.OnlineCurvedStep
+import Tests.OnlineCurvedRegret
+import Tests.OnlineHarmonicRegret
+import Tests.OnlineCurvedDomain
