@@ -658,3 +658,7 @@ import Tests.PolicyIncrement
 import Tests.OccupationContinuity
 import Tests.VanishingIncrement
 import Tests.PolicyDerivative
+import Tests.SupportedScore
+import Tests.ScoreCentering
+import Tests.ScoreOccupation
+import Tests.ScoreReturn

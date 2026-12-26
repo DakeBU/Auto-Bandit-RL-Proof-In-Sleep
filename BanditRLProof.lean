@@ -1271,3 +1271,7 @@ import BanditRLProof.RL.PolicyIncrement
 import BanditRLProof.RL.OccupationContinuity
 import BanditRLProof.RL.VanishingIncrement
 import BanditRLProof.RL.PolicyDerivative
+import BanditRLProof.RL.SupportedScore
+import BanditRLProof.RL.ScoreCentering
+import BanditRLProof.RL.ScoreOccupation
+import BanditRLProof.RL.ScoreReturn

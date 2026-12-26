@@ -11083,6 +11083,91 @@
         "Representing a linear functional by a gradient vector needs an inner product."
       ],
       "status": "compiled"
+    },
+    {
+      "slug": "rl-supported-score",
+      "title": "What score can we use when an action has probability zero?",
+      "short_title": "Scores on the support",
+      "summary": "For positive probabilities the log derivative is the usual score. At an absent action, the probability itself has zero derivative. Extending the score by zero keeps the multiplication identity valid.",
+      "audience": "Readers studying the role of an absent action in the likelihood calculation.",
+      "completion_definition": "Obtain the probability times score identity for every action without differentiating a logarithm at zero.",
+      "learning_goals": [
+        "Identify the log derivative on the positive support.",
+        "Use nonnegativity at a zero probability.",
+        "Recover each probability derivative by multiplication."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/SupportedScore.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "A one-sided derivative at a boundary can be nonzero. The argument uses the full ambient space."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-score-centering",
+      "title": "Why do the action scores average to zero in every state?",
+      "short_title": "Centering one row",
+      "summary": "Every policy row has total probability one at every parameter. Differentiating that finite sum gives zero. Multiplication by the action probabilities turns the individual scores into exactly these derivatives.",
+      "audience": "Readers studying the action average in the proof of Theorem 9.4.",
+      "completion_definition": "Show that the weighted sum of scores is the zero linear functional for each state.",
+      "learning_goals": [
+        "Differentiate a normalized row.",
+        "Use the supported score for absent actions.",
+        "Distinguish the action average from an unconditional path mean."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/ScoreCentering.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "To condition on an arbitrary pre-action history, a separate calculation must identify the conditional action law."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-score-occupation",
+      "title": "How does the policy score turn state weights into pair weights?",
+      "short_title": "The derivative as a pair average",
+      "summary": "Replace each action probability derivative by the corresponding probability times its supported score. The probability combines with normalized state visitation to give the joint mass of the state and action.",
+      "audience": "Readers studying the normalized action-value expression on page 112.",
+      "completion_definition": "Represent the derivative of the actual trajectory expectation as the normalized pair average of action value times supported score, scaled by the reciprocal of one minus the discount.",
+      "learning_goals": [
+        "Identify the two different visitation measures.",
+        "Regroup a single weighted derivative.",
+        "Keep the reciprocal normalization in the final sum."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/ScoreOccupation.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The result is a continuous linear functional. Identifying a gradient vector needs additional structure on the parameter space."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-score-return",
+      "title": "Why can a sampled future replace the action value?",
+      "short_title": "The derivative from sampled returns",
+      "summary": "The discounted action-value path and the sampled future path have the same mean. With the supported action score that mean is the objective derivative. The advantage average gives another representation.",
+      "audience": "Readers studying the Monte Carlo estimator on page 114 and its relationship with Theorem 9.4.",
+      "completion_definition": "Identify the objective derivative with the advantage average and with both path means, including the initial action.",
+      "learning_goals": [
+        "Remove the state baseline from the pair average.",
+        "Convert normalized mass back to a discounted path.",
+        "Use the conditional future to identify the mean of the estimator."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/ScoreReturn.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "These derivatives take values in a continuous dual.",
+        "The estimator uses complete future returns. A common episode cutoff needs a separate error analysis."
+      ],
+      "status": "compiled"
     }
   ]
 }

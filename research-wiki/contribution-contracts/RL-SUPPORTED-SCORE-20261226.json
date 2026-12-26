@@ -1,0 +1,176 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-SUPPORTED-SCORE-20261226",
+  "route": "reinforcement-learning/chapter-9/supported-score",
+  "frontier_cell": "rl-supported-score",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Chapter 9, the action score in Theorem 9.4 and the row calculation on page 113, printed p. 113 / PDF p. 125",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=125"
+  },
+  "target": "Obtain the probability times score identity for every action without differentiating a logarithm at zero.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/SupportedScore.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.PolicyGradient.score_on_support",
+    "BanditRLProof.PolicyGradient.zero_entry_derivative",
+    "BanditRLProof.PolicyGradient.score_recovers_entry"
+  ],
+  "source_assumptions": [
+    "Parameterize a stationary policy on a real normed space. The policy gives a probability measure at every state and parameter. Derivatives are ambient Fréchet derivatives at the chosen parameter.",
+    "The derivative is taken in the ambient domain at a single point. Nonnegative real singleton mass is sufficient."
+  ],
+  "representation": [
+    "In these general auxiliary statements the value of a singleton is its outer mass. The later probability calculations assume measurable action singletons.",
+    "The log derivative is a continuous linear functional. The definition branches explicitly at zero."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Checked the scalar softmax derivative and counterexample to the raw score series. The shared occupation and action-value results give the finite path laws. The remaining argument uses local minima and row centering for a general normed parameter."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.PolicyGradient.supportedScore"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.PolicyGradient.score_on_support",
+      "BanditRLProof.PolicyGradient.zero_entry_derivative",
+      "BanditRLProof.PolicyGradient.score_recovers_entry",
+      "BanditRLProof.PolicyGradient.supportedScore"
+    ],
+    "known_consumers": [
+      "Tests.SupportedScoreCanary.chance_range",
+      "Tests.SupportedScoreCanary.draw_mass",
+      "Tests.SupportedScoreCanary.opening",
+      "Tests.SupportedScoreCanary.absent_score",
+      "Tests.SupportedScoreCanary.later_positive"
+    ],
+    "planned_consumers": [
+      "Differentiate the normalized action row and substitute this identity."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Treat zero probability as a separate minimum case and leave boundary derivatives outside the claim."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-supported-score",
+    "blind_decoder": "Independent neutral_o recovered the support extension, finite action normalization, four continuous linear derivatives and both scales. Packet SHA256 values be6e6494d1dbc1c9bd3e297ce9b0061f097f520277cbbf75f3f9da75ad203985",
+    "source_reviewer": "Independent dual_source verified all eleven declarations and the staged derivative. The early general statements concern singleton outer mass. The later rows and paths have measurable singletons. The extension at an absent action is separate from a log derivative.",
+    "remaining_semantic_delta": "In these general auxiliary statements the value of a singleton is its outer mass. The later probability calculations assume measurable action singletons. The log derivative is a continuous linear functional. The definition branches explicitly at zero."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The action score converts a probability derivative into a pair expectation. Its behavior at zero probability needs to be specified first.",
+    "focus_targets": [
+      "BanditRLProof.PolicyGradient.score_on_support",
+      "BanditRLProof.PolicyGradient.zero_entry_derivative",
+      "BanditRLProof.PolicyGradient.score_recovers_entry"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: What score can we use when an action has probability zero?",
+    "banditrlwiki": "no-change-with-reason: Supported log derivatives convert the finite stationary policy derivative to normalized occupation averages and discounted trajectory expectations.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The support extension says nothing about differentiability of a logarithm at zero.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.SupportedScore",
+      "python -B -m unittest tools.test_book_registry",
+      "Use a policy whose second action is absent at zero but present for every nonzero parameter. Check the derivative at the minimum and the extension of the score."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/SupportedScore.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-supported-score:be6e6494d1dbc1c9bd3e297ce9b0061f097f520277cbbf75f3f9da75ad203985"
+      ],
+      "expected_information_gain": "Obtain the probability times score identity for every action without differentiating a logarithm at zero.",
+      "shared_verified_context_digest": "be6e6494d1dbc1c9bd3e297ce9b0061f097f520277cbbf75f3f9da75ad203985"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Differentiate the logarithm and multiply the result by the positive mass.",
+      "selection_reason": "Treat zero probability as a separate minimum case and leave boundary derivatives outside the claim."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 3,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Chapter 9, the action score in Theorem 9.4 and the row calculation on page 113",
+        "The gradient formulas",
+        "The sampled return"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.PolicyGradient.score_on_support",
+        "BanditRLProof.PolicyGradient.zero_entry_derivative",
+        "BanditRLProof.PolicyGradient.score_recovers_entry"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

@@ -99488,6 +99488,750 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126"
         }
       ]
+    },
+    {
+      "slug": "rl-supported-score",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Chapter 9, the action score in Theorem 9.4 and the row calculation on page 113",
+        "pages": "printed p. 113 / PDF p. 125",
+        "pdf_page": 125,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=125"
+      },
+      "notation": [
+        {
+          "term": "p",
+          "meaning": "The mass of one action at a fixed state."
+        },
+        {
+          "term": "L",
+          "meaning": "Derivative of that mass."
+        },
+        {
+          "term": "H",
+          "meaning": "Log derivative on the support, extended by zero."
+        }
+      ],
+      "algorithm": {
+        "title": "Separate the two cases",
+        "kind": "Scores on the support",
+        "steps": [
+          {
+            "title": "Inspect the mass",
+            "detail": "Every policy entry is nonnegative.",
+            "math": "p(\\theta)\\ge 0",
+            "fallback": "An action may disappear at one parameter value."
+          },
+          {
+            "title": "Use the chain rule",
+            "detail": "For a positive entry, divide its derivative by its mass.",
+            "math": "H=\\frac{1}{p(\\theta)}L",
+            "fallback": "This is the derivative of the log probability."
+          },
+          {
+            "title": "Treat the minimum",
+            "detail": "A zero entry attains a minimum at this point.",
+            "math": "p(\\theta)=0\\ \\Longrightarrow\\ L=0",
+            "fallback": "Set the score to zero there."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.score_on_support",
+        "BanditRLProof.PolicyGradient.zero_entry_derivative",
+        "BanditRLProof.PolicyGradient.score_recovers_entry"
+      ],
+      "source_theorems": [
+        {
+          "label": "The logarithm on positive entries",
+          "pages": "printed 113 / PDF 125",
+          "pdf_page": 125,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=125",
+          "math": "H=D\\log p(\\theta)=p(\\theta)^{-1}L",
+          "fallback": "A positive entry has a log derivative given by the supported score.",
+          "plain": "A positive entry has a log derivative given by the supported score.",
+          "relationship": "Apply the chain rule to the log at a nonzero mass.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Parameterize a stationary policy on a real normed space. The policy gives a probability measure at every state and parameter. Derivatives are ambient Fréchet derivatives at the chosen parameter.",
+            "assumptions": "One differentiable entry in a Markov policy family.",
+            "parameters": "The reference mass is strictly positive.",
+            "guarantee": "A positive entry has a log derivative given by the supported score.",
+            "evaluation": "Use a policy whose second action is absent at zero but present for every nonzero parameter. Check the derivative at the minimum and the extension of the score."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The definition chooses its log branch here."
+          }
+        },
+        {
+          "label": "The derivative of an absent action",
+          "pages": "printed 113 / PDF 125",
+          "pdf_page": 125,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=125",
+          "math": "p(\\theta)=0\\ \\Longrightarrow\\ L=0",
+          "fallback": "An ambient derivative of a nonnegative mass is zero where the mass vanishes.",
+          "plain": "An ambient derivative of a nonnegative mass is zero where the mass vanishes.",
+          "relationship": "Use global nonnegativity to obtain a local minimum.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Parameterize a stationary policy on a real normed space. The policy gives a probability measure at every state and parameter. Derivatives are ambient Fréchet derivatives at the chosen parameter.",
+            "assumptions": "The entry is differentiable on the ambient space at the point.",
+            "parameters": "The reference mass is zero.",
+            "guarantee": "An ambient derivative of a nonnegative mass is zero where the mass vanishes.",
+            "evaluation": "Use a policy whose second action is absent at zero but present for every nonzero parameter. Check the derivative at the minimum and the extension of the score."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The proof needs no fixed support in a neighborhood."
+          }
+        },
+        {
+          "label": "Recover the probability derivative",
+          "pages": "printed 113 / PDF 125",
+          "pdf_page": 125,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=125",
+          "math": "p(\\theta)H=L",
+          "fallback": "The extended score always recovers the entry derivative after multiplication.",
+          "plain": "The extended score always recovers the entry derivative after multiplication.",
+          "relationship": "Split into zero and positive mass and apply the corresponding identity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Parameterize a stationary policy on a real normed space. The policy gives a probability measure at every state and parameter. Derivatives are ambient Fréchet derivatives at the chosen parameter.",
+            "assumptions": "One differentiable entry at the chosen point.",
+            "parameters": "Any state and action.",
+            "guarantee": "The extended score always recovers the entry derivative after multiplication.",
+            "evaluation": "Use a policy whose second action is absent at zero but present for every nonzero parameter. Check the derivative at the minimum and the extension of the score."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No logarithmic derivative at an absent action is asserted."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "An action that appears on either side of zero",
+        "intro": "Give the true action probability proportional to the square of a real parameter and the other action a fixed unnormalized weight of one.",
+        "steps": [
+          {
+            "title": "Normalize the two weights",
+            "detail": "The denominator is always positive.",
+            "math": "p(z)=\\frac{z^2}{1+z^2}",
+            "fallback": "These weights define a valid binary law for all real parameters."
+          },
+          {
+            "title": "Examine zero",
+            "detail": "The true action is absent exactly here.",
+            "math": "p(0)=0,\\quad p'(0)=0",
+            "fallback": "Both sides of zero are allowed."
+          },
+          {
+            "title": "Move away",
+            "detail": "Every nonzero parameter makes the true action possible.",
+            "math": "z\\ne0\\ \\Longrightarrow\\ p(z)>0",
+            "fallback": "The support can change near the reference point."
+          }
+        ],
+        "takeaway": "The score extension handles a changing support without assuming the support is locally fixed.",
+        "boundary": "The constrained probability p(t) equal to t on the unit interval has right derivative one at zero. This example falls outside the ambient derivative argument."
+      },
+      "proof_bridge": {
+        "title": "Why probability times score gives the derivative",
+        "summary": "Consider the two possible values of the mass at the chosen point.",
+        "steps": [
+          {
+            "title": "Positive mass",
+            "detail": "Differentiate the logarithm and multiply the result by the positive mass.",
+            "math": "p(\\theta)D\\log p(\\theta)=L",
+            "fallback": "The two factors cancel."
+          },
+          {
+            "title": "Zero mass",
+            "detail": "Use the derivative at a local minimum.",
+            "math": "p(\\theta)H=0=L",
+            "fallback": "The score is assigned a value only to define a total table."
+          },
+          {
+            "title": "Combine the cases",
+            "detail": "Keep the same identity on the whole row.",
+            "math": "p(\\theta)H=L",
+            "fallback": "It can now be summed over the actions."
+          }
+        ],
+        "boundary": "In these general auxiliary statements the value of a singleton is its outer mass. The later probability calculations assume measurable action singletons."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The gradient formulas",
+          "pages": "printed p. 112 / PDF p. 124",
+          "pdf_page": 124,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The sampled return",
+          "pages": "printed p. 114 / PDF p. 126",
+          "pdf_page": 126,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126"
+        }
+      ]
+    },
+    {
+      "slug": "rl-score-centering",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Chapter 9, the finite action sum on page 113",
+        "pages": "printed p. 113 / PDF p. 125",
+        "pdf_page": 125,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=125"
+      },
+      "notation": [
+        {
+          "term": "s",
+          "meaning": "One fixed state."
+        },
+        {
+          "term": "pₐ",
+          "meaning": "Probability of action a at that state."
+        },
+        {
+          "term": "Dₐ",
+          "meaning": "Derivative of that probability."
+        },
+        {
+          "term": "Hₐ",
+          "meaning": "Supported score of the action."
+        }
+      ],
+      "algorithm": {
+        "title": "Keep the state fixed",
+        "kind": "Centering one row",
+        "steps": [
+          {
+            "title": "Normalize",
+            "detail": "For every parameter the action row sums to one.",
+            "math": "\\sum_a p_a(u)=1",
+            "fallback": "Only the policy changes."
+          },
+          {
+            "title": "Differentiate",
+            "detail": "The derivative of the constant function is zero.",
+            "math": "\\sum_a D_a=0",
+            "fallback": "There are finitely many terms."
+          },
+          {
+            "title": "Use the score",
+            "detail": "Replace each derivative by a probability times a score.",
+            "math": "\\sum_a p_a(\\theta) H_a=0",
+            "fallback": "This is centering in the continuous dual."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.derivative_row",
+        "BanditRLProof.PolicyGradient.supported_center"
+      ],
+      "source_theorems": [
+        {
+          "label": "Derivative of a normalized row",
+          "pages": "printed 113 / PDF 125",
+          "pdf_page": 125,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=125",
+          "math": "\\sum_a D_a=0",
+          "fallback": "The probability derivatives in a row sum to zero.",
+          "plain": "The probability derivatives in a row sum to zero.",
+          "relationship": "Use uniqueness of the derivative for the finite sum equal to the constant one.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Parameterize a stationary policy on a real normed space. The policy gives a probability measure at every state and parameter. Derivatives are ambient Fréchet derivatives at the chosen parameter. Use finitely many actions with measurable singletons. All action probabilities are differentiable at the reference point.",
+            "assumptions": "A finite measurable action row with entrywise derivatives.",
+            "parameters": "Any state and reference parameter.",
+            "guarantee": "The probability derivatives in a row sum to zero.",
+            "evaluation": "Check the centered row of a two-action policy both at a zero entry and when the probabilities are equal. Verify the two opposite scores at the equal row."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The state space need not be finite."
+          }
+        },
+        {
+          "label": "Centered action score",
+          "pages": "printed 113 / PDF 125",
+          "pdf_page": 125,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=125",
+          "math": "\\sum_a p_a H_a=0",
+          "fallback": "The action-probability average of the supported score vanishes.",
+          "plain": "The action-probability average of the supported score vanishes.",
+          "relationship": "Replace each weighted score by its entry derivative and sum.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Parameterize a stationary policy on a real normed space. The policy gives a probability measure at every state and parameter. Derivatives are ambient Fréchet derivatives at the chosen parameter. Use finitely many actions with measurable singletons. All action probabilities are differentiable at the reference point.",
+            "assumptions": "Finite actions and measurable action singletons.",
+            "parameters": "Each state separately.",
+            "guarantee": "The action-probability average of the supported score vanishes.",
+            "evaluation": "Check the centered row of a two-action policy both at a zero entry and when the probabilities are equal. Verify the two opposite scores at the equal row."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The formula holds on rows with zero probabilities."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Equal chances and opposite scores",
+        "intro": "Choose true with probability z squared divided by one plus z squared. Evaluate the row at one.",
+        "steps": [
+          {
+            "title": "Find the probabilities",
+            "detail": "Both actions have equal mass.",
+            "math": "p_1=p_0=\\tfrac12",
+            "fallback": "The complementary probability is one minus the first."
+          },
+          {
+            "title": "Compute the slopes",
+            "detail": "The two derivatives act with opposite signs on a unit displacement.",
+            "math": "D_1[1]=\\tfrac12,\\quad D_0[1]=-\\tfrac12",
+            "fallback": "Their sum is zero."
+          },
+          {
+            "title": "Normalize each slope",
+            "detail": "Divide each slope by its own positive mass.",
+            "math": "H_1[1]=1,\\quad H_0[1]=-1",
+            "fallback": "The weighted mean of these scores vanishes."
+          }
+        ],
+        "takeaway": "A zero mean allows both scores to be large. The cancellation occurs after weighting.",
+        "boundary": "At zero the true action disappears. The extended score gives a valid row identity there too."
+      },
+      "proof_bridge": {
+        "title": "Two derivatives of one constant",
+        "summary": "Compute the derivative of the same real function in two ways.",
+        "steps": [
+          {
+            "title": "Add the derivatives",
+            "detail": "Differentiate the finite sum of probabilities term by term.",
+            "math": "D\\Big(\\sum_a p_a\\Big)=\\sum_a D_a",
+            "fallback": "The conclusion is a sum of linear maps."
+          },
+          {
+            "title": "Identify the function",
+            "detail": "The row sum agrees everywhere with the constant one.",
+            "math": "D(1)=0",
+            "fallback": "Uniqueness identifies the two derivatives."
+          },
+          {
+            "title": "Substitute entry by entry",
+            "detail": "Use the score multiplication lemma, including at zero probabilities.",
+            "math": "\\sum_a p_a H_a=\\sum_a D_a",
+            "fallback": "The right side is zero."
+          }
+        ],
+        "boundary": "The equality is at a fixed state, including states with zero visitation. No state-space sum is needed."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The gradient formulas",
+          "pages": "printed p. 112 / PDF p. 124",
+          "pdf_page": 124,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The sampled return",
+          "pages": "printed p. 114 / PDF p. 126",
+          "pdf_page": 126,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126"
+        }
+      ]
+    },
+    {
+      "slug": "rl-score-occupation",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Chapter 9, the occupation expression in Theorem 9.4",
+        "pages": "printed p. 112 / PDF p. 124",
+        "pdf_page": 124,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124"
+      },
+      "notation": [
+        {
+          "term": "d(s)",
+          "meaning": "Normalized state visitation."
+        },
+        {
+          "term": "d(x)",
+          "meaning": "Normalized pair mass, with x equal to (s,a)."
+        },
+        {
+          "term": "Q(x)",
+          "meaning": "Action value at the reference policy."
+        },
+        {
+          "term": "Hₓ",
+          "meaning": "Supported score of that action in the given state."
+        }
+      ],
+      "algorithm": {
+        "title": "Regroup a single term",
+        "kind": "The derivative as a pair average",
+        "steps": [
+          {
+            "title": "Start from the entry derivative",
+            "detail": "The finite performance comparison gives a state weight times an action value and a derivative.",
+            "math": "d(s)Q(x)D_x",
+            "fallback": "There is no action probability in the weight yet."
+          },
+          {
+            "title": "Recover the probability",
+            "detail": "Use the action score for the same state and action.",
+            "math": "D_x=\\pi(a\\mid s) H_x",
+            "fallback": "An absent action contributes zero."
+          },
+          {
+            "title": "Combine the factors",
+            "detail": "Apply the stationary occupation factorization.",
+            "math": "d(x)=d(s)\\pi(a\\mid s)",
+            "fallback": "The term is now a joint mass times a value and a score."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.change_to_pair",
+        "BanditRLProof.PolicyGradient.score_occupation_derivative"
+      ],
+      "source_theorems": [
+        {
+          "label": "Changing the weight of one pair",
+          "pages": "printed 112 / PDF 124",
+          "pdf_page": 124,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124",
+          "math": "d(s)Q(x)D_x=d(x)Q(x)H_x",
+          "fallback": "The state-weighted entry derivative equals the pair-weighted supported score after multiplication by the same action value.",
+          "plain": "The state-weighted entry derivative equals the pair-weighted supported score after multiplication by the same action value.",
+          "relationship": "Factor the normalized pair mass and use recovery of the entry derivative.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Parameterize a stationary policy on a real normed space. The policy gives a probability measure at every state and parameter. Derivatives are ambient Fréchet derivatives at the chosen parameter. Use finite states and actions with measurable singletons. Fix the initial state distribution, dynamics and a nonnegative discount below one. The objective uses unit-interval rewards and all entries have derivatives at the reference point.",
+            "assumptions": "A finite stationary model with entry derivatives.",
+            "parameters": "Any pair and any real reward table.",
+            "guarantee": "The state-weighted entry derivative equals the pair-weighted supported score after multiplication by the same action value.",
+            "evaluation": "Compute the derivative of a one-state return for every allowed discount using the actual action scores. Check the action-value gap and the normalized pair masses separately."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This algebraic step is independent of reward bounds."
+          }
+        },
+        {
+          "label": "Action-value occupation derivative",
+          "pages": "printed 112 / PDF 124",
+          "pdf_page": 124,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124",
+          "math": "DJ=\\frac{\\sum_x d(x)Q(x)H_x}{1-\\gamma}",
+          "fallback": "The expected discounted path return has the normalized action-value derivative.",
+          "plain": "The expected discounted path return has the normalized action-value derivative.",
+          "relationship": "Substitute the pair identity into the derivative obtained from the performance difference.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Parameterize a stationary policy on a real normed space. The policy gives a probability measure at every state and parameter. Derivatives are ambient Fréchet derivatives at the chosen parameter. Use finite states and actions with measurable singletons. Fix the initial state distribution, dynamics and a nonnegative discount below one. The objective uses unit-interval rewards and all entries have derivatives at the reference point.",
+            "assumptions": "Finite stationary model with unit-interval rewards and entry derivatives.",
+            "parameters": "Any fixed start law and discount in the stated range.",
+            "guarantee": "The expected discounted path return has the normalized action-value derivative.",
+            "evaluation": "Compute the derivative of a one-state return for every allowed discount using the actual action scores. Check the action-value gap and the normalized pair masses separately."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This represents a continuous linear map on parameter displacements."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "One state and two possible rewards",
+        "intro": "Reset to the only state after every action and pay one for true. At parameter one the row is fair with scores plus and minus one on a unit displacement.",
+        "steps": [
+          {
+            "title": "Find the pair masses",
+            "detail": "The state has total normalized mass one.",
+            "math": "d(1)=d(0)=\\tfrac12",
+            "fallback": "Action and pair probabilities coincide in this example."
+          },
+          {
+            "title": "Compare continuation values",
+            "detail": "Both actions have the same continuation.",
+            "math": "Q(1)-Q(0)=1",
+            "fallback": "Only the immediate reward differs."
+          },
+          {
+            "title": "Evaluate the derivative",
+            "detail": "The two weighted terms subtract, leaving half the gap.",
+            "math": "J'(1)=\\frac{1}{2(1-\\gamma)}",
+            "fallback": "Restoring the reciprocal normalization counts future decisions."
+          }
+        ],
+        "takeaway": "The action values include future rewards. The probability weights still sum to one.",
+        "boundary": "At zero discount the first action alone contributes. The derivative is one half in this example."
+      },
+      "proof_bridge": {
+        "title": "Switch weights before summing",
+        "summary": "The derivative from the finite performance identity already includes the moving initial action.",
+        "steps": [
+          {
+            "title": "Recover the two scalars",
+            "detail": "Expand both the entry derivative and the pair mass.",
+            "math": "d(s)D_x=d(x)H_x",
+            "fallback": "Each identity holds even at a zero weight."
+          },
+          {
+            "title": "Keep the action value",
+            "detail": "Multiply both sides by the same scalar.",
+            "math": "d(s)Q(x)D_x=d(x)Q(x)H_x",
+            "fallback": "The one-pair identity itself has no reward bounds."
+          },
+          {
+            "title": "Add all pairs",
+            "detail": "Return to the bounded-reward derivative formula.",
+            "math": "(1-\\gamma)DJ=\\sum_x d(x)Q(x)H_x",
+            "fallback": "The normalization in the occupation table explains the factor on the left."
+          }
+        ],
+        "boundary": "The derivative is evaluated under fixed dynamics and a fixed initial state law. The first action follows the moving policy."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Centering and the path law",
+          "pages": "printed p. 113 / PDF p. 125",
+          "pdf_page": 125,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=125"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Monte Carlo estimation",
+          "pages": "printed p. 114 / PDF p. 126",
+          "pdf_page": 126,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126"
+        }
+      ]
+    },
+    {
+      "slug": "rl-score-return",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Chapter 9, Theorem 9.4 and Lemma 9.5 in the continuous dual",
+        "pages": "printed p. 114 / PDF p. 126",
+        "pdf_page": 126,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126"
+      },
+      "notation": [
+        {
+          "term": "Gₜ",
+          "meaning": "Sampled discounted return from time t, including the reward at t."
+        },
+        {
+          "term": "Hₜ",
+          "meaning": "Supported action score at time t."
+        },
+        {
+          "term": "Qₜ",
+          "meaning": "Value of the pair observed at time t."
+        },
+        {
+          "term": "A",
+          "meaning": "Action value minus state value."
+        }
+      ],
+      "algorithm": {
+        "title": "Follow the discounts",
+        "kind": "The derivative from sampled returns",
+        "steps": [
+          {
+            "title": "Start at the current pair",
+            "detail": "Put weight one on its reward.",
+            "math": "G_t=\\sum_{j\\ge0}\\gamma^j r_{t+j}",
+            "fallback": "The inner discount is relative to time t."
+          },
+          {
+            "title": "Use its score",
+            "detail": "Multiply the future by the action score at that same time.",
+            "math": "Y_t=G_t H_t",
+            "fallback": "The score is known once the pair is given."
+          },
+          {
+            "title": "Return to time zero",
+            "detail": "Discount each such contribution from the beginning of the trajectory.",
+            "math": "Y=\\sum_{t\\ge0}\\gamma^t Y_t",
+            "fallback": "The mean already has the scale of a return derivative."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.score_advantage_derivative",
+        "BanditRLProof.PolicyGradient.score_path_derivative",
+        "BanditRLProof.PolicyGradient.score_return_derivative"
+      ],
+      "source_theorems": [
+        {
+          "label": "Advantage representation",
+          "pages": "printed 112 / PDF 124",
+          "pdf_page": 124,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124",
+          "math": "DJ=\\frac{\\sum_x d(x) A(x)H_x}{1-\\gamma}",
+          "fallback": "Subtracting the state value preserves the occupation derivative.",
+          "plain": "Subtracting the state value preserves the occupation derivative.",
+          "relationship": "Apply row centering to the split of Q into advantage and state value.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Parameterize a stationary policy on a real normed space. The policy gives a probability measure at every state and parameter. Derivatives are ambient Fréchet derivatives at the chosen parameter. Use finite states and actions with measurable singletons. Fix the initial state distribution, dynamics and a nonnegative discount below one. The objective uses unit-interval rewards and all entries have derivatives at the reference point.",
+            "assumptions": "The finite stationary model with entry derivatives.",
+            "parameters": "Any fixed initial law and admissible discount.",
+            "guarantee": "Subtracting the state value preserves the occupation derivative.",
+            "evaluation": "Verify the mean of both discounted paths in a one-state model, compute a concrete value at discount one half and check a zero derivative at a changing support."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The pair mass supplies the action probability in each row."
+          }
+        },
+        {
+          "label": "Discounted action-value path",
+          "pages": "printed 112 / PDF 124",
+          "pdf_page": 124,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124",
+          "math": "DJ=\\mathbb E\\sum_{t\\ge0}\\gamma^t Q_t H_t",
+          "fallback": "The discounted path of action values times supported scores gives the derivative in expectation.",
+          "plain": "The discounted path of action values times supported scores gives the derivative in expectation.",
+          "relationship": "Apply the vector occupation identity to the finite table of weighted action values.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Parameterize a stationary policy on a real normed space. The policy gives a probability measure at every state and parameter. Derivatives are ambient Fréchet derivatives at the chosen parameter. Use finite states and actions with measurable singletons. Fix the initial state distribution, dynamics and a nonnegative discount below one. The objective uses unit-interval rewards and all entries have derivatives at the reference point.",
+            "assumptions": "The finite stationary model with entry derivatives.",
+            "parameters": "The path law is evaluated at the reference policy.",
+            "guarantee": "The discounted path of action values times supported scores gives the derivative in expectation.",
+            "evaluation": "Verify the mean of both discounted paths in a one-state model, compute a concrete value at discount one half and check a zero derivative at a changing support."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The first action is included."
+          }
+        },
+        {
+          "label": "Derivative from sampled futures",
+          "pages": "printed 114 / PDF 126",
+          "pdf_page": 126,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126",
+          "math": "DJ=\\mathbb E\\sum_{t\\ge0}\\gamma^t G_t H_t",
+          "fallback": "Using a sampled future in each summand still gives the derivative in expectation.",
+          "plain": "Using a sampled future in each summand still gives the derivative in expectation.",
+          "relationship": "Use equality of the two integrable path means and the action-value path derivative.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Parameterize a stationary policy on a real normed space. The policy gives a probability measure at every state and parameter. Derivatives are ambient Fréchet derivatives at the chosen parameter. Use finite states and actions with measurable singletons. Fix the initial state distribution, dynamics and a nonnegative discount below one. The objective uses unit-interval rewards and all entries have derivatives at the reference point.",
+            "assumptions": "The finite stationary model with entry derivatives.",
+            "parameters": "Complete future returns starting with the current reward.",
+            "guarantee": "Using a sampled future in each summand still gives the derivative in expectation.",
+            "evaluation": "Verify the mean of both discounted paths in a one-state model, compute a concrete value at discount one half and check a zero derivative at a changing support."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This is a continuous-dual version of the sampling claim."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "The sampled mean at discount one half",
+        "intro": "Use the single-state binary policy from the occupation calculation and evaluate every linear functional on displacement one.",
+        "steps": [
+          {
+            "title": "Read the one-step gap",
+            "detail": "The action values differ by one.",
+            "math": "\\mathbb E[Q_t H_t[1]]=\\tfrac12",
+            "fallback": "The scores have opposite signs at the fair policy."
+          },
+          {
+            "title": "Count discounted choices",
+            "detail": "At discount one half their total weight is two.",
+            "math": "\\sum_{t\\ge0}2^{-t}=2",
+            "fallback": "Each time has the same action distribution."
+          },
+          {
+            "title": "Take the sample mean in expectation",
+            "detail": "The sampled future has the required conditional mean.",
+            "math": "\\mathbb E[Y][1]=1",
+            "fallback": "This is the derivative at parameter one."
+          }
+        ],
+        "takeaway": "A single sampled trajectory may give a different value. Equality is for the mean of the estimator.",
+        "boundary": "At parameter zero, the action with reward one disappears and the probability change has derivative zero."
+      },
+      "proof_bridge": {
+        "title": "Three routes from the same derivative",
+        "summary": "Start with the normalized action-value derivative. The score has zero probability mean in each row.",
+        "steps": [
+          {
+            "title": "Subtract the state value",
+            "detail": "The baseline times the row mean vanishes.",
+            "math": "\\sum_x d(x)V(s)H_x=0",
+            "fallback": "The advantage expression follows."
+          },
+          {
+            "title": "Undo normalization",
+            "detail": "Use the occupation formula with the value times the supported score.",
+            "math": "DJ=\\mathbb E\\sum_t\\gamma^t Q_t H_t",
+            "fallback": "The reciprocal is absorbed by the discounted sum."
+          },
+          {
+            "title": "Use the conditional return",
+            "detail": "The current pair determines the weight and the mean future.",
+            "math": "\\mathbb E[G_t\\mid X_t]=Q_t",
+            "fallback": "The established integrable series comparison replaces all the action values by sampled futures."
+          }
+        ],
+        "boundary": "Finite tables make the supported score bounded at a fixed parameter. No uniform bound over all parameters is needed."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The policy gradient identities",
+          "pages": "printed p. 112 / PDF p. 124",
+          "pdf_page": 124,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Conditioning on a pair",
+          "pages": "printed p. 113 / PDF p. 125",
+          "pdf_page": 125,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=125"
+        }
+      ]
     }
   ]
 }

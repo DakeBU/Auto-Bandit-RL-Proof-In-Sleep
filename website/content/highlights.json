@@ -39284,6 +39284,189 @@
         "BanditRLProof.PolicyGradient.initial_objective",
         "BanditRLProof.PolicyGradient.policy_derivative"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.score_on_support",
+      "title": "The logarithm on positive entries",
+      "chapter": "rl-supported-score",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A positive entry has a log derivative given by the supported score.",
+      "math": "H=D\\log p(\\theta)=p(\\theta)^{-1}L",
+      "intuition": "Apply the chain rule to the log at a nonzero mass.",
+      "why": "For positive probabilities the log derivative is the usual score. At an absent action, the probability itself has zero derivative. Extending the score by zero keeps the multiplication identity valid.",
+      "position": "The logarithm on positive entries",
+      "proof_idea": "Apply the chain rule to the log at a nonzero mass.",
+      "lean_notes": "The definition chooses its log branch here.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.zero_entry_derivative",
+      "title": "The derivative of an absent action",
+      "chapter": "rl-supported-score",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "An ambient derivative of a nonnegative mass is zero where the mass vanishes.",
+      "math": "p(\\theta)=0\\ \\Longrightarrow\\ L=0",
+      "intuition": "Use global nonnegativity to obtain a local minimum.",
+      "why": "For positive probabilities the log derivative is the usual score. At an absent action, the probability itself has zero derivative. Extending the score by zero keeps the multiplication identity valid.",
+      "position": "The derivative of an absent action",
+      "proof_idea": "Use global nonnegativity to obtain a local minimum.",
+      "lean_notes": "The proof needs no fixed support in a neighborhood.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.score_recovers_entry",
+      "title": "Recover the probability derivative",
+      "chapter": "rl-supported-score",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The extended score always recovers the entry derivative after multiplication.",
+      "math": "p(\\theta)H=L",
+      "intuition": "Split into zero and positive mass and apply the corresponding identity.",
+      "why": "For positive probabilities the log derivative is the usual score. At an absent action, the probability itself has zero derivative. Extending the score by zero keeps the multiplication identity valid.",
+      "position": "Recover the probability derivative",
+      "proof_idea": "Split into zero and positive mass and apply the corresponding identity.",
+      "lean_notes": "No logarithmic derivative at an absent action is asserted.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.zero_entry_derivative",
+        "BanditRLProof.PolicyGradient.score_on_support"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.derivative_row",
+      "title": "Derivative of a normalized row",
+      "chapter": "rl-score-centering",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The probability derivatives in a row sum to zero.",
+      "math": "\\sum_a D_a=0",
+      "intuition": "Use uniqueness of the derivative for the finite sum equal to the constant one.",
+      "why": "Every policy row has total probability one at every parameter. Differentiating that finite sum gives zero. Multiplication by the action probabilities turns the individual scores into exactly these derivatives.",
+      "position": "Derivative of a normalized row",
+      "proof_idea": "Use uniqueness of the derivative for the finite sum equal to the constant one.",
+      "lean_notes": "The state space need not be finite.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.supported_center",
+      "title": "Centered action score",
+      "chapter": "rl-score-centering",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The action-probability average of the supported score vanishes.",
+      "math": "\\sum_a p_a H_a=0",
+      "intuition": "Replace each weighted score by its entry derivative and sum.",
+      "why": "Every policy row has total probability one at every parameter. Differentiating that finite sum gives zero. Multiplication by the action probabilities turns the individual scores into exactly these derivatives.",
+      "position": "Centered action score",
+      "proof_idea": "Replace each weighted score by its entry derivative and sum.",
+      "lean_notes": "The formula holds on rows with zero probabilities.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.score_recovers_entry",
+        "BanditRLProof.PolicyGradient.derivative_row"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.change_to_pair",
+      "title": "Changing the weight of one pair",
+      "chapter": "rl-score-occupation",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The state-weighted entry derivative equals the pair-weighted supported score after multiplication by the same action value.",
+      "math": "d(s)Q(x)D_x=d(x)Q(x)H_x",
+      "intuition": "Factor the normalized pair mass and use recovery of the entry derivative.",
+      "why": "Replace each action probability derivative by the corresponding probability times its supported score. The probability combines with normalized state visitation to give the joint mass of the state and action.",
+      "position": "Changing the weight of one pair",
+      "proof_idea": "Factor the normalized pair mass and use recovery of the entry derivative.",
+      "lean_notes": "This algebraic step is independent of reward bounds.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.discounted_factor",
+        "BanditRLProof.PolicyGradient.score_recovers_entry"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.score_occupation_derivative",
+      "title": "Action-value occupation derivative",
+      "chapter": "rl-score-occupation",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The expected discounted path return has the normalized action-value derivative.",
+      "math": "DJ=\\frac{\\sum_x d(x)Q(x)H_x}{1-\\gamma}",
+      "intuition": "Substitute the pair identity into the derivative obtained from the performance difference.",
+      "why": "Replace each action probability derivative by the corresponding probability times its supported score. The probability combines with normalized state visitation to give the joint mass of the state and action.",
+      "position": "Action-value occupation derivative",
+      "proof_idea": "Substitute the pair identity into the derivative obtained from the performance difference.",
+      "lean_notes": "This represents a continuous linear map on parameter displacements.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.trajectory_derivative",
+        "BanditRLProof.PolicyGradient.change_to_pair"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.score_advantage_derivative",
+      "title": "Advantage representation",
+      "chapter": "rl-score-return",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Subtracting the state value preserves the occupation derivative.",
+      "math": "DJ=\\frac{\\sum_x d(x) A(x)H_x}{1-\\gamma}",
+      "intuition": "Apply row centering to the split of Q into advantage and state value.",
+      "why": "The discounted action-value path and the sampled future path have the same mean. With the supported action score that mean is the objective derivative. The advantage average gives another representation.",
+      "position": "Advantage representation",
+      "proof_idea": "Apply row centering to the split of Q into advantage and state value.",
+      "lean_notes": "The pair mass supplies the action probability in each row.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.score_occupation_derivative",
+        "BanditRLProof.PolicyGradient.advantage_shift",
+        "BanditRLProof.PolicyGradient.supported_center"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.score_path_derivative",
+      "title": "Discounted action-value path",
+      "chapter": "rl-score-return",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The discounted path of action values times supported scores gives the derivative in expectation.",
+      "math": "DJ=\\mathbb E\\sum_{t\\ge0}\\gamma^t Q_t H_t",
+      "intuition": "Apply the vector occupation identity to the finite table of weighted action values.",
+      "why": "The discounted action-value path and the sampled future path have the same mean. With the supported action score that mean is the objective derivative. The advantage average gives another representation.",
+      "position": "Discounted action-value path",
+      "proof_idea": "Apply the vector occupation identity to the finite table of weighted action values.",
+      "lean_notes": "The first action is included.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.vector_occupation",
+        "BanditRLProof.PolicyGradient.score_occupation_derivative"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.score_return_derivative",
+      "title": "Derivative from sampled futures",
+      "chapter": "rl-score-return",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Using a sampled future in each summand still gives the derivative in expectation.",
+      "math": "DJ=\\mathbb E\\sum_{t\\ge0}\\gamma^t G_t H_t",
+      "intuition": "Use equality of the two integrable path means and the action-value path derivative.",
+      "why": "The discounted action-value path and the sampled future path have the same mean. With the supported action score that mean is the objective derivative. The advantage average gives another representation.",
+      "position": "Derivative from sampled futures",
+      "proof_idea": "Use equality of the two integrable path means and the action-value path derivative.",
+      "lean_notes": "This is a continuous-dual version of the sampling claim.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.centered_means",
+        "BanditRLProof.PolicyGradient.supported_center",
+        "BanditRLProof.PolicyGradient.score_path_derivative"
+      ]
     }
   ]
 }
