@@ -115206,6 +115206,754 @@
           "sections": "Global support inequalities"
         }
       ]
+    },
+    {
+      "slug": "online-penalty-training",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 38 / PDF p. 50",
+        "pdf_page": 50,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Training with a shared penalty"
+      },
+      "notation": [
+        {
+          "term": "fᵢ",
+          "meaning": "Unregularized data term."
+        },
+        {
+          "term": "Lᵢ",
+          "meaning": "Full regularized component."
+        },
+        {
+          "term": "R",
+          "meaning": "Bound on the original subgradient norms."
+        },
+        {
+          "term": "G",
+          "meaning": "Bound after regularization on the ball."
+        }
+      ],
+      "algorithm": {
+        "title": "Prepare one sampled loss",
+        "kind": "Check the training hypotheses",
+        "steps": [
+          {
+            "title": "Preserve measurability",
+            "detail": "The added term depends continuously on the point.",
+            "math": "L_i(x)=\\lambda\\|x\\|^2/2+f_i(x)",
+            "fallback": "No new randomness enters the penalty."
+          },
+          {
+            "title": "Check curvature",
+            "detail": "All data terms have global supports.",
+            "math": "L_i-q=f_i",
+            "fallback": "The residual is convex."
+          },
+          {
+            "title": "Check the support bound",
+            "detail": "The shift is controlled by the ball.",
+            "math": "G=\\lambda\\sqrt{2/\\lambda}+R",
+            "fallback": "The same G works for every index."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineTraining.penalty_measurable",
+        "BanditRL.OnlineTraining.penalty_training"
+      ],
+      "source_theorems": [
+        {
+          "label": "Joint measurability",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "(x,i)\\mapsto L_i(x)",
+          "fallback": "The sum of a continuous penalty and the given measurable data cost is measurable.",
+          "plain": "The sum of a continuous penalty and the given measurable data cost is measurable.",
+          "relationship": "Compose the norm with projection onto the first coordinate.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nonempty finite training set in a finite-dimensional real inner product space with its Borel structure. Each labeled component contains one quadratic penalty. The coefficient is positive for the risk bounds.",
+            "assumptions": "Jointly measurable data term.",
+            "parameters": "Any nonempty finite family.",
+            "guarantee": "The sum of a continuous penalty and the given measurable data cost is measurable.",
+            "evaluation": "Test a zero data term. Verify that the remaining pure quadratic still has curvature and a nonzero support bound on the unit ball."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The coefficient can be arbitrary."
+          }
+        },
+        {
+          "label": "Admissibility and curvature",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "\\|g\\|\\le\\lambda\\sqrt{2/\\lambda}+R",
+          "fallback": "The model meets the projected estimation hypotheses.",
+          "plain": "The model meets the projected estimation hypotheses.",
+          "relationship": "Use the component geometry and the ball membership test.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nonempty finite training set in a finite-dimensional real inner product space with its Borel structure. Each labeled component contains one quadratic penalty. The coefficient is positive for the risk bounds.",
+            "assumptions": "Positive coefficient, global supports and a common norm cap before regularization.",
+            "parameters": "Every sample and every feasible point.",
+            "guarantee": "The model meets the projected estimation hypotheses.",
+            "evaluation": "Test a zero data term. Verify that the remaining pure quadratic still has curvature and a nonzero support bound on the unit ball."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Each support is tested over the whole ambient space."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Pure quadratic samples",
+        "intro": "Take two copies of zero data loss on the real line and regularize with coefficient two.",
+        "steps": [
+          {
+            "title": "Discard the data contribution",
+            "detail": "The only original support is zero.",
+            "math": "R=0",
+            "fallback": "A zero feature bound is permitted."
+          },
+          {
+            "title": "Keep the penalty",
+            "detail": "The component is the square.",
+            "math": "L_i(x)=x^2",
+            "fallback": "The curvature coefficient is two."
+          },
+          {
+            "title": "Check the endpoint",
+            "detail": "The ball has radius one.",
+            "math": "L_i'(1)=2=G",
+            "fallback": "A zero data bound can lead to a positive regularized bound."
+          }
+        ],
+        "takeaway": "The data term controls the original supports. The projection radius controls the additional quadratic slope.",
+        "boundary": "Measurability survives any real penalty coefficient. The training rule uses a positive coefficient to obtain curvature and finite steps."
+      },
+      "proof_bridge": {
+        "title": "Assemble the conditions component by component",
+        "summary": "The same coefficient is used across a finite data set. It enters the norm calculation before any round weighting.",
+        "steps": [
+          {
+            "title": "Start with a global support",
+            "detail": "The original component is finite at every point.",
+            "math": "b\\in\\partial f_i(x)",
+            "fallback": "The support inequality tests all points."
+          },
+          {
+            "title": "Translate the support set",
+            "detail": "Every new support has the displayed form.",
+            "math": "g=\\lambda x+b",
+            "fallback": "This works at corners as well."
+          },
+          {
+            "title": "Use the domain",
+            "detail": "Projection bounds the norm of x.",
+            "math": "\\|g\\|\\le G",
+            "fallback": "The statistical estimate now has a deterministic constant."
+          }
+        ],
+        "boundary": "This preparation does not yet choose a comparator or average a trajectory."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 24 / PDF p. 36",
+          "pdf_page": 36,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=36",
+          "sections": "The general online-to-batch theorem"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 25 / PDF p. 37",
+          "pdf_page": 37,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=37",
+          "sections": "Uniform training indices"
+        }
+      ]
+    },
+    {
+      "slug": "online-penalty-rates",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 38 / PDF p. 50",
+        "pdf_page": 50,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Two estimates against one optimizer"
+      },
+      "notation": [
+        {
+          "term": "J",
+          "meaning": "Mean regularized objective."
+        },
+        {
+          "term": "u",
+          "meaning": "A fixed feasible global minimizer."
+        },
+        {
+          "term": "G",
+          "meaning": "Common support bound on the ball."
+        },
+        {
+          "term": "T",
+          "meaning": "Positive prediction count."
+        }
+      ],
+      "algorithm": {
+        "title": "Run each schedule from zero",
+        "kind": "Compare to a global optimum",
+        "steps": [
+          {
+            "title": "Fix the optimizer",
+            "detail": "Use the cap at zero and the attainment theorem.",
+            "math": "J(u)=\\inf_x J(x)",
+            "fallback": "The infimum is unrestricted."
+          },
+          {
+            "title": "Train on unweighted losses",
+            "detail": "Step on one full sampled component.",
+            "math": "\\eta_t=1/(\\lambda t)",
+            "fallback": "Average the T predictions equally."
+          },
+          {
+            "title": "Train on scaled losses",
+            "detail": "Scale each full component by t in the second run.",
+            "math": "\\eta_t=2/[\\lambda t(t+1)]",
+            "fallback": "Use increasing weights in the output as well."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineTraining.penalty_rates"
+      ],
+      "source_theorems": [
+        {
+          "label": "Use the same optimizer at all horizons",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "\\exists u\\ \\forall T\\ge1,\\ D_1\\le B_1,\\ D_l\\le B_l",
+          "fallback": "Each expected gap uses a pre-update prediction average and a fixed global optimizer.",
+          "plain": "Each expected gap uses a pre-update prediction average and a fixed global optimizer.",
+          "relationship": "Combine attainment, localization, component geometry and the canonical projected estimates.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nonempty finite training set in a finite-dimensional real inner product space with its Borel structure. Each labeled component contains one quadratic penalty. The coefficient is positive for the risk bounds.",
+            "assumptions": "Positive coefficient, continuous nonnegative data mean, unit origin cap, joint measurability and bounded global supports.",
+            "parameters": "One fixed optimizer, both training schedules and every positive horizon.",
+            "guarantee": "Each expected gap uses a pre-update prediction average and a fixed global optimizer.",
+            "evaluation": "Use a pure square to verify a zero optimizer. Check the dependence of both bounds on the positive horizon."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The bound on the data mean at zero serves both models."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two bounds at a single round",
+        "intro": "Use a pure square and the constants λ equal to two and G equal to two.",
+        "steps": [
+          {
+            "title": "Choose the optimum",
+            "detail": "Both histories start at zero.",
+            "math": "J(0)=0=\\min J",
+            "fallback": "The actual one-round excess is zero."
+          },
+          {
+            "title": "Evaluate the uniform bound",
+            "detail": "The logarithm of one vanishes.",
+            "math": "4/(2\\cdot2)=1",
+            "fallback": "The first harmonic term remains."
+          },
+          {
+            "title": "Evaluate the linear bound",
+            "detail": "The denominator includes T plus one.",
+            "math": "8/(2\\cdot2)=2",
+            "fallback": "Both are valid upper bounds on zero."
+          }
+        ],
+        "takeaway": "The two inequalities can have different slack, even when the returned parameters agree.",
+        "boundary": "A minimizer selected after seeing the full sample path would not be the fixed comparator used by the conversion."
+      },
+      "proof_bridge": {
+        "title": "Use a common minimizer in two inequalities",
+        "summary": "Continuity and nonnegativity give attainment. The origin cap places the chosen minimizer in the projection ball.",
+        "steps": [
+          {
+            "title": "Apply the equal-weight bound",
+            "detail": "Use the canonical legal selector.",
+            "math": "D_1\\le G^2(1+\\ln T)/(2\\lambda T)",
+            "fallback": "The gap is measured at the ordinary center."
+          },
+          {
+            "title": "Apply the linear-weight bound",
+            "detail": "Use the same data and comparator.",
+            "math": "D_l\\le2G^2/[\\lambda(T+1)]",
+            "fallback": "The history generally changes."
+          },
+          {
+            "title": "Replace the comparison value",
+            "detail": "Use global optimality for the same u.",
+            "math": "J(\\bar x)-J(u)=J(\\bar x)-\\min J",
+            "fallback": "Then take expectations over the training indices."
+          }
+        ],
+        "boundary": "For fixed λ and R the second estimate has no logarithm. No pointwise ordering between the two realized excesses is implied."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 24 / PDF p. 36",
+          "pdf_page": 36,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=36",
+          "sections": "The general online-to-batch theorem"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 25 / PDF p. 37",
+          "pdf_page": 37,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=37",
+          "sections": "Uniform training indices"
+        }
+      ]
+    },
+    {
+      "slug": "online-svm-rates",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 38 / PDF p. 50",
+        "pdf_page": 50,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "The support vector machine in Example 4.12"
+      },
+      "notation": [
+        {
+          "term": "aᵢ",
+          "meaning": "Signed margin of one training sample."
+        },
+        {
+          "term": "fᵢ",
+          "meaning": "Positive part of one minus the margin."
+        },
+        {
+          "term": "R",
+          "meaning": "Upper bound on each feature norm."
+        },
+        {
+          "term": "λ",
+          "meaning": "Positive regularization coefficient."
+        }
+      ],
+      "algorithm": {
+        "title": "Check the data conditions",
+        "kind": "Train on labeled hinges",
+        "steps": [
+          {
+            "title": "Evaluate the margin",
+            "detail": "Include the label in the feature direction.",
+            "math": "a_i=y_i\\langle z_i,x\\rangle",
+            "fallback": "At zero all signed margins vanish."
+          },
+          {
+            "title": "Form the hinge",
+            "detail": "Take the maximum with zero.",
+            "math": "f_i(x)=\\max(1-a_i,0)",
+            "fallback": "This ensures nonnegativity and continuity."
+          },
+          {
+            "title": "Add the shared penalty",
+            "detail": "The empirical mean at zero equals one.",
+            "math": "J(0)=1",
+            "fallback": "The common origin cap holds with equality."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineTraining.hinge_zero",
+        "BanditRL.OnlineTraining.hinge_floor",
+        "BanditRL.OnlineTraining.hinge_continuous",
+        "BanditRL.OnlineTraining.svm_rates"
+      ],
+      "source_theorems": [
+        {
+          "label": "Hinge cost at the origin",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "F(0)=1",
+          "fallback": "Every signed margin is zero.",
+          "plain": "Every signed margin is zero.",
+          "relationship": "Average the constant one.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nonempty finite training set in a finite-dimensional real inner product space with its Borel structure. Each labeled component contains one quadratic penalty. The coefficient is positive for the risk bounds.",
+            "assumptions": "Positive sample count.",
+            "parameters": "All features and labels.",
+            "guarantee": "Every signed margin is zero.",
+            "evaluation": "Calculate the exact minimum for two aligned samples, then test opposite labels and a zero feature bound."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The identity holds even for arbitrary real labels."
+          }
+        },
+        {
+          "label": "Nonnegative data risk",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "F(x)\\ge0",
+          "fallback": "Each summand is the maximum of two terms including zero.",
+          "plain": "Each summand is the maximum of two terms including zero.",
+          "relationship": "Average the lower bounds.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nonempty finite training set in a finite-dimensional real inner product space with its Borel structure. Each labeled component contains one quadratic penalty. The coefficient is positive for the risk bounds.",
+            "assumptions": "Positive sample count.",
+            "parameters": "Every point.",
+            "guarantee": "Each summand is the maximum of two terms including zero.",
+            "evaluation": "Calculate the exact minimum for two aligned samples, then test opposite labels and a zero feature bound."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "A single common lower bound suffices."
+          }
+        },
+        {
+          "label": "Continuity through the kink",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "F\\text{ is continuous}",
+          "fallback": "The maximum of two continuous terms is continuous.",
+          "plain": "The maximum of two continuous terms is continuous.",
+          "relationship": "Use stability under finite sums.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nonempty finite training set in a finite-dimensional real inner product space with its Borel structure. Each labeled component contains one quadratic penalty. The coefficient is positive for the risk bounds.",
+            "assumptions": "Finite nonempty data.",
+            "parameters": "Any real labels.",
+            "guarantee": "The maximum of two continuous terms is continuous.",
+            "evaluation": "Calculate the exact minimum for two aligned samples, then test opposite labels and a zero feature bound."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Differentiability is unnecessary."
+          }
+        },
+        {
+          "label": "Both SVM training estimates",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "D_1\\le B_1,\\quad D_l\\le B_l",
+          "fallback": "The canonical projected runs satisfy the two expected gap bounds.",
+          "plain": "The canonical projected runs satisfy the two expected gap bounds.",
+          "relationship": "Apply all hinge checks and the earlier labeled support theorem.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A nonempty finite training set in a finite-dimensional real inner product space with its Borel structure. Each labeled component contains one quadratic penalty. The coefficient is positive for the risk bounds.",
+            "assumptions": "Positive coefficient, binary labels, bounded features and finite data.",
+            "parameters": "One global minimizer and all positive horizons.",
+            "guarantee": "The canonical projected runs satisfy the two expected gap bounds.",
+            "evaluation": "Calculate the exact minimum for two aligned samples, then test opposite labels and a zero feature bound."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The optimum is for the unrestricted regularized objective."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A minimum at the margin",
+        "intro": "Use two identical features equal to two, both labels one, and regularization coefficient two.",
+        "steps": [
+          {
+            "title": "Write the objective",
+            "detail": "Averaging identical components leaves one copy.",
+            "math": "J(x)=x^2+\\max(1-2x,0)",
+            "fallback": "The corner occurs at x equal to one half."
+          },
+          {
+            "title": "Look to the left",
+            "detail": "For x at most one half the hinge is active.",
+            "math": "J(x)=(1-x)^2\\ge1/4",
+            "fallback": "The lower bound is reached at the margin."
+          },
+          {
+            "title": "Look to the right",
+            "detail": "For x at least one half the hinge vanishes.",
+            "math": "J(x)=x^2\\ge1/4",
+            "fallback": "The same point minimizes the entire objective."
+          }
+        ],
+        "takeaway": "The learner can use any legal supporting slope at the corner. The formal estimates instantiate its canonical choice.",
+        "boundary": "If all features vanish, R can be zero. The positive quadratic still gives curvature and defines the two steps."
+      },
+      "proof_bridge": {
+        "title": "Connect the hinge data to both estimates",
+        "summary": "The earlier labeled hinge result supplies measurability and the entire set of possible supports.",
+        "steps": [
+          {
+            "title": "Use the feature bound",
+            "detail": "For binary labels the signed feature has the original norm.",
+            "math": "\\|y_i z_i\\|\\le R",
+            "fallback": "At a corner the slopes interpolate between zero and the negative signed feature."
+          },
+          {
+            "title": "Invoke localization",
+            "detail": "The origin value and nonnegativity control every minimizer.",
+            "math": "\\|u\\|\\le\\sqrt{2/\\lambda}",
+            "fallback": "Continuity supplies existence."
+          },
+          {
+            "title": "Use the common theorem",
+            "detail": "Insert the support bound after translation.",
+            "math": "G=R+\\lambda\\sqrt{2/\\lambda}",
+            "fallback": "Both expected risk estimates now apply."
+          }
+        ],
+        "boundary": "No separability assumption enters the proof. The bound on the regularized hinge objective does not directly measure test classification error."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 24 / PDF p. 36",
+          "pdf_page": 36,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=36",
+          "sections": "The general online-to-batch theorem"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 25 / PDF p. 37",
+          "pdf_page": 37,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=37",
+          "sections": "Uniform training indices"
+        }
+      ]
+    },
+    {
+      "slug": "online-logistic-penalty",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 38 / PDF p. 50",
+        "pdf_page": 50,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Regularized logistic training"
+      },
+      "notation": [
+        {
+          "term": "aᵢ",
+          "meaning": "Signed margin."
+        },
+        {
+          "term": "F",
+          "meaning": "Mean unregularized logistic loss."
+        },
+        {
+          "term": "J",
+          "meaning": "Regularized logistic objective."
+        },
+        {
+          "term": "G",
+          "meaning": "Support bound on the common ball."
+        }
+      ],
+      "algorithm": {
+        "title": "Check the logistic hypotheses",
+        "kind": "Train on logistic losses",
+        "steps": [
+          {
+            "title": "Use the signed margin",
+            "detail": "Evaluate one component.",
+            "math": "f_i(x)=\\ln(1+e^{-a_i})",
+            "fallback": "It is positive and continuous."
+          },
+          {
+            "title": "Set the point to zero",
+            "detail": "All margins are then zero.",
+            "math": "F(0)=\\ln(1+1)=\\ln2",
+            "fallback": "The empirical mean of this constant is unchanged."
+          },
+          {
+            "title": "Compare to the hinge cap",
+            "detail": "Use the tangent bound for the logarithm.",
+            "math": "\\ln2\\le2-1=1",
+            "fallback": "The same ball works."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineTraining.logistic_at_zero_parameter",
+        "BanditRL.OnlineTraining.logistic_zero_cap",
+        "BanditRL.OnlineTraining.logistic_penalty_rates"
+      ],
+      "source_theorems": [
+        {
+          "label": "The logistic cost at zero",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "F(0)=\\ln2",
+          "fallback": "The exponential of a zero margin is one.",
+          "plain": "The exponential of a zero margin is one.",
+          "relationship": "Average the same constant across all indices.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nonempty finite training set in a finite-dimensional real inner product space with its Borel structure. Each labeled component contains one quadratic penalty. The coefficient is positive for the risk bounds.",
+            "assumptions": "Nonempty data set.",
+            "parameters": "Any features and real labels.",
+            "guarantee": "The exponential of a zero margin is one.",
+            "evaluation": "Calculate the zero-feature objective, verify the origin cost and check two opposite labels with nonzero features."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No restriction on labels is needed for this step."
+          }
+        },
+        {
+          "label": "Meet the unit cap",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "F(0)\\le1",
+          "fallback": "Compare log two to its upper tangent at one.",
+          "plain": "Compare log two to its upper tangent at one.",
+          "relationship": "Use the standard logarithm inequality.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nonempty finite training set in a finite-dimensional real inner product space with its Borel structure. Each labeled component contains one quadratic penalty. The coefficient is positive for the risk bounds.",
+            "assumptions": "Nonempty data set.",
+            "parameters": "Any real labels.",
+            "guarantee": "Compare log two to its upper tangent at one.",
+            "evaluation": "Calculate the zero-feature objective, verify the origin cost and check two opposite labels with nonzero features."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "A smaller radius could also suffice for this model."
+          }
+        },
+        {
+          "label": "Both logistic training estimates",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "D_1\\le B_1,\\quad D_l\\le B_l",
+          "fallback": "The two projected averages satisfy the explicit expected regularized risk bounds.",
+          "plain": "The two projected averages satisfy the explicit expected regularized risk bounds.",
+          "relationship": "Apply the stated data estimates with the logarithmic origin cap.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A nonempty finite training set in a finite-dimensional real inner product space with its Borel structure. Each labeled component contains one quadratic penalty. The coefficient is positive for the risk bounds.",
+            "assumptions": "Binary labels, bounded features, positive regularization and nonempty finite data.",
+            "parameters": "One optimizer and all positive horizons.",
+            "guarantee": "The two projected averages satisfy the explicit expected regularized risk bounds.",
+            "evaluation": "Calculate the zero-feature objective, verify the origin cost and check two opposite labels with nonzero features."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The bound G depends on R and the penalty coefficient."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Zero features with opposite labels",
+        "intro": "Set every feature to zero, keep one label of each sign and take λ equal to two.",
+        "steps": [
+          {
+            "title": "Compute the margin",
+            "detail": "The feature wipes out every inner product.",
+            "math": "a_i(x)=0",
+            "fallback": "The labels may differ."
+          },
+          {
+            "title": "Write the objective",
+            "detail": "The data term is constant.",
+            "math": "J(x)=x^2+\\ln2",
+            "fallback": "The regularizer determines the minimizer."
+          },
+          {
+            "title": "Find the optimizer",
+            "detail": "The square vanishes at the origin.",
+            "math": "J(0)=\\ln2",
+            "fallback": "The minimum is attained even with R equal to zero."
+          }
+        ],
+        "takeaway": "Positive regularization supplies an attained minimum in both models. The same projection and feedback bounds are sufficient.",
+        "boundary": "For unregularized separable logistic data, an infimum may fail to be attained. The present guarantee assumes a positive quadratic coefficient."
+      },
+      "proof_bridge": {
+        "title": "Use the two schedules",
+        "summary": "The shared logistic data result supplies positivity, continuity, measurability and the norm bound on all original supports.",
+        "steps": [
+          {
+            "title": "Locate an optimum",
+            "detail": "Use the origin cap and continuous nonnegative loss.",
+            "math": "\\|u\\|\\le\\sqrt{2/\\lambda}",
+            "fallback": "This same optimizer works at every horizon."
+          },
+          {
+            "title": "Average equally",
+            "detail": "Combine the uniform procedure with the common estimate.",
+            "math": "D_1\\le G^2(1+\\ln T)/(2\\lambda T)",
+            "fallback": "Use the first T predictions."
+          },
+          {
+            "title": "Weight by round number",
+            "detail": "Apply the weighted procedure to both terms in each sample.",
+            "math": "D_l\\le2G^2/[\\lambda(T+1)]",
+            "fallback": "The loss and output weights agree."
+          }
+        ],
+        "boundary": "The bounds control expected regularized training loss. They provide no guarantee on an unseen sample or a matching minimax lower bound."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 24 / PDF p. 36",
+          "pdf_page": 36,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=36",
+          "sections": "The general online-to-batch theorem"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 25 / PDF p. 37",
+          "pdf_page": 37,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=37",
+          "sections": "Uniform training indices"
+        }
+      ]
     }
   ]
 }

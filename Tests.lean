@@ -740,3 +740,7 @@ import Tests.OnlinePenaltySupport
 import Tests.OnlinePenaltyCurvature
 import Tests.OnlinePenaltyImage
 import Tests.OnlinePenaltyBound
+import Tests.OnlinePenaltyTraining
+import Tests.OnlinePenaltyRates
+import Tests.OnlineSVMRates
+import Tests.OnlineLogisticPenalty

@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "The support vector machine in Example 4.12, printed p. 38 / PDF p. 50",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=50"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A nonempty finite training set in a finite-dimensional real inner product space with its Borel structure. Each labeled component contains one quadratic penalty. The coefficient is positive for the risk bounds.",
+    "Use binary labels to bound signed features and check all choices at the hinge."
+  ],
+  "representation": [
+    "No separability assumption enters the proof. The bound on the regularized hinge objective does not directly measure test classification error.",
+    "The earlier labeled hinge definition is retained exactly."
+  ],
+  "signatures": {
+    "BanditRL.OnlineTraining.hinge_zero": {
+      "header": "theorem hinge_zero {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    {N : ℕ} [NeZero N] (z : Fin N → E) (y : Fin N → ℝ) :\n    empirical (labeledHinge z y) 0 = 1",
+      "sha256": "7ab1e0d28124c2c1365f78b9c355ee88ddfadfd14d758a406b28728a30bc9da9"
+    },
+    "BanditRL.OnlineTraining.hinge_floor": {
+      "header": "theorem hinge_floor {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    {N : ℕ} [NeZero N] (z : Fin N → E) (y : Fin N → ℝ) (x : E) :\n    0 ≤ empirical (labeledHinge z y) x",
+      "sha256": "1129aed1c63f035bb18801f2ee3cb78b0895a40cae99d6191e515a62904837cc"
+    },
+    "BanditRL.OnlineTraining.hinge_continuous": {
+      "header": "theorem hinge_continuous {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    {N : ℕ} [NeZero N] (z : Fin N → E) (y : Fin N → ℝ) :\n    Continuous (empirical (labeledHinge z y))",
+      "sha256": "16b6ade1e7a123c52de315303229d6e2ef52e5ec55fd9c114b2113bda75713b1"
+    },
+    "BanditRL.OnlineTraining.svm_rates": {
+      "header": "theorem svm_rates {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]\n    (μ : ℝ) (hm : 0 < μ) {N : ℕ} [NeZero N] (z : Fin N → E) (y : Fin N → ℝ)\n    (hy : ∀ i, y i = -1 ∨ y i = 1) (R : ℝ) (hz : ∀ i, ‖z i‖ ≤ R) :\n    penaltyGuarantee μ R (labeledHinge z y)",
+      "sha256": "a1c22162e6ad21b42d2d6702b8dabd61b33f9ce83fa1816400c79a98f5c9762c"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineSVMRates.lean": "74fd25db1b683856c82ef9850b45968900a284244f07b02f8837ad18912c0b5b"
+  },
+  "blind_packet_sha256": "f8dc03e81683c3cea3072cb71f9bf9246eb5c41b9918afc8260c774ca759d128",
+  "packet_digests": [
+    "f8dc03e81683c3cea3072cb71f9bf9246eb5c41b9918afc8260c774ca759d128"
+  ],
+  "reviewed_statement": "theorem hinge_zero {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    {N : ℕ} [NeZero N] (z : Fin N → E) (y : Fin N → ℝ) :\n    empirical (labeledHinge z y) 0 = 1\n\ntheorem hinge_floor {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    {N : ℕ} [NeZero N] (z : Fin N → E) (y : Fin N → ℝ) (x : E) :\n    0 ≤ empirical (labeledHinge z y) x\n\ntheorem hinge_continuous {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    {N : ℕ} [NeZero N] (z : Fin N → E) (y : Fin N → ℝ) :\n    Continuous (empirical (labeledHinge z y))\n\ntheorem svm_rates {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]\n    (μ : ℝ) (hm : 0 < μ) {N : ℕ} [NeZero N] (z : Fin N → E) (y : Fin N → ℝ)\n    (hy : ∀ i, y i = -1 ∨ y i = 1) (R : ℝ) (hz : ∀ i, ‖z i‖ ≤ R) :\n    penaltyGuarantee μ R (labeledHinge z y)",
+  "correspondence": "The bounds concern the regularized empirical objective."
+}

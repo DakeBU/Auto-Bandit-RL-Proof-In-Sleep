@@ -1353,3 +1353,7 @@ import BanditRLProof.OnlinePenaltySupport
 import BanditRLProof.OnlinePenaltyCurvature
 import BanditRLProof.OnlinePenaltyImage
 import BanditRLProof.OnlinePenaltyBound
+import BanditRLProof.OnlinePenaltyTraining
+import BanditRLProof.OnlinePenaltyRates
+import BanditRLProof.OnlineSVMRates
+import BanditRLProof.OnlineLogisticPenalty

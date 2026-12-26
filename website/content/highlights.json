@@ -43291,6 +43291,203 @@
         "BanditRL.OnlineTraining.penalty_bound",
         "BanditRL.OnlineConvex.theorem_2_21"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.penalty_measurable",
+      "title": "Joint measurability",
+      "chapter": "online-penalty-training",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The sum of a continuous penalty and the given measurable data cost is measurable.",
+      "math": "(x,i)\\mapsto L_i(x)",
+      "intuition": "Compose the norm with projection onto the first coordinate.",
+      "why": "The projected training argument uses measurable sample costs, global supports, curvature on the chosen domain and a norm bound there. The same quadratic construction supplies these properties for both models.",
+      "position": "Joint measurability",
+      "proof_idea": "Compose the norm with projection onto the first coordinate.",
+      "lean_notes": "The coefficient can be arbitrary.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.penaltySample"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.penalty_training",
+      "title": "Admissibility and curvature",
+      "chapter": "online-penalty-training",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The model meets the projected estimation hypotheses.",
+      "math": "\\|g\\|\\le\\lambda\\sqrt{2/\\lambda}+R",
+      "intuition": "Use the component geometry and the ball membership test.",
+      "why": "The projected training argument uses measurable sample costs, global supports, curvature on the chosen domain and a norm bound there. The same quadratic construction supplies these properties for both models.",
+      "position": "Admissibility and curvature",
+      "proof_idea": "Use the component geometry and the ball membership test.",
+      "lean_notes": "Each support is tested over the whole ambient space.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.penalty_global",
+        "BanditRL.OnlineTraining.penalty_curvature",
+        "BanditRL.OnlineTraining.penalty_radius_bound",
+        "BanditRL.OnlineTraining.penalty_membership"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.penalty_rates",
+      "title": "Use the same optimizer at all horizons",
+      "chapter": "online-penalty-rates",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Each expected gap uses a pre-update prediction average and a fixed global optimizer.",
+      "math": "\\exists u\\ \\forall T\\ge1,\\ D_1\\le B_1,\\ D_l\\le B_l",
+      "intuition": "Combine attainment, localization, component geometry and the canonical projected estimates.",
+      "why": "Choose a global minimizer on the basis of the fixed data and coefficient. The radius bound places it in the domain of both projected runs. The two estimates then hold at every positive horizon.",
+      "position": "Use the same optimizer at all horizons",
+      "proof_idea": "Combine attainment, localization, component geometry and the canonical projected estimates.",
+      "lean_notes": "The bound on the data mean at zero serves both models.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.penalty_minimum",
+        "BanditRL.OnlineTraining.penalty_training",
+        "BanditRL.OnlineTraining.penalty_measurable",
+        "BanditRL.OnlineTraining.penalty_start",
+        "BanditRL.OnlineTraining.projected_rates"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.hinge_zero",
+      "title": "Hinge cost at the origin",
+      "chapter": "online-svm-rates",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Every signed margin is zero.",
+      "math": "F(0)=1",
+      "intuition": "Average the constant one.",
+      "why": "The hinge risk is nonnegative, continuous and equal to one at zero. A feature norm bound controls every global subgradient, including all choices at the margin. Both estimates therefore apply to the regularized support vector machine.",
+      "position": "Hinge cost at the origin",
+      "proof_idea": "Average the constant one.",
+      "lean_notes": "The identity holds even for arbitrary real labels.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.labeledHinge",
+        "BanditRL.OnlineTraining.empirical"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.hinge_floor",
+      "title": "Nonnegative data risk",
+      "chapter": "online-svm-rates",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Each summand is the maximum of two terms including zero.",
+      "math": "F(x)\\ge0",
+      "intuition": "Average the lower bounds.",
+      "why": "The hinge risk is nonnegative, continuous and equal to one at zero. A feature norm bound controls every global subgradient, including all choices at the margin. Both estimates therefore apply to the regularized support vector machine.",
+      "position": "Nonnegative data risk",
+      "proof_idea": "Average the lower bounds.",
+      "lean_notes": "A single common lower bound suffices.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.labeledHinge",
+        "BanditRL.OnlineTraining.empirical"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.hinge_continuous",
+      "title": "Continuity through the kink",
+      "chapter": "online-svm-rates",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The maximum of two continuous terms is continuous.",
+      "math": "F\\text{ is continuous}",
+      "intuition": "Use stability under finite sums.",
+      "why": "The hinge risk is nonnegative, continuous and equal to one at zero. A feature norm bound controls every global subgradient, including all choices at the margin. Both estimates therefore apply to the regularized support vector machine.",
+      "position": "Continuity through the kink",
+      "proof_idea": "Use stability under finite sums.",
+      "lean_notes": "Differentiability is unnecessary.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.labeledHinge",
+        "BanditRL.OnlineTraining.empirical"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.svm_rates",
+      "title": "Both SVM training estimates",
+      "chapter": "online-svm-rates",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "closest-source",
+      "plain": "The canonical projected runs satisfy the two expected gap bounds.",
+      "math": "D_1\\le B_1,\\quad D_l\\le B_l",
+      "intuition": "Apply all hinge checks and the earlier labeled support theorem.",
+      "why": "The hinge risk is nonnegative, continuous and equal to one at zero. A feature norm bound controls every global subgradient, including all choices at the margin. Both estimates therefore apply to the regularized support vector machine.",
+      "position": "Both SVM training estimates",
+      "proof_idea": "Apply all hinge checks and the earlier labeled support theorem.",
+      "lean_notes": "The optimum is for the unrestricted regularized objective.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.hinge_training_data",
+        "BanditRL.OnlineTraining.hinge_continuous",
+        "BanditRL.OnlineTraining.hinge_floor",
+        "BanditRL.OnlineTraining.hinge_zero",
+        "BanditRL.OnlineTraining.penalty_rates"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.logistic_at_zero_parameter",
+      "title": "The logistic cost at zero",
+      "chapter": "online-logistic-penalty",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The exponential of a zero margin is one.",
+      "math": "F(0)=\\ln2",
+      "intuition": "Average the same constant across all indices.",
+      "why": "At the origin each logistic sample costs the natural logarithm of two. This fits the same unit cap as the hinge. The positive quadratic then supplies a global optimizer in the common ball and the curvature used in the two schedules.",
+      "position": "The logistic cost at zero",
+      "proof_idea": "Average the same constant across all indices.",
+      "lean_notes": "No restriction on labels is needed for this step.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.logisticLoss",
+        "BanditRL.OnlineTraining.empirical"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.logistic_zero_cap",
+      "title": "Meet the unit cap",
+      "chapter": "online-logistic-penalty",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Compare log two to its upper tangent at one.",
+      "math": "F(0)\\le1",
+      "intuition": "Use the standard logarithm inequality.",
+      "why": "At the origin each logistic sample costs the natural logarithm of two. This fits the same unit cap as the hinge. The positive quadratic then supplies a global optimizer in the common ball and the curvature used in the two schedules.",
+      "position": "Meet the unit cap",
+      "proof_idea": "Use the standard logarithm inequality.",
+      "lean_notes": "A smaller radius could also suffice for this model.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.logistic_at_zero_parameter"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.logistic_penalty_rates",
+      "title": "Both logistic training estimates",
+      "chapter": "online-logistic-penalty",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "The two projected averages satisfy the explicit expected regularized risk bounds.",
+      "math": "D_1\\le B_1,\\quad D_l\\le B_l",
+      "intuition": "Apply the stated data estimates with the logarithmic origin cap.",
+      "why": "At the origin each logistic sample costs the natural logarithm of two. This fits the same unit cap as the hinge. The positive quadratic then supplies a global optimizer in the common ball and the curvature used in the two schedules.",
+      "position": "Both logistic training estimates",
+      "proof_idea": "Apply the stated data estimates with the logarithmic origin cap.",
+      "lean_notes": "The bound G depends on R and the penalty coefficient.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.logistic_data",
+        "BanditRL.OnlineTraining.logistic_zero_cap",
+        "BanditRL.OnlineTraining.penalty_rates"
+      ]
     }
   ]
 }

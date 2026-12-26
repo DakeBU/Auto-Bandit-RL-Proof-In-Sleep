@@ -1,0 +1,187 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-SVM-RATES-20261227",
+  "route": "online-learning/chapter-4/svm-rates",
+  "frontier_cell": "online-svm-rates",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "The support vector machine in Example 4.12, printed p. 38 / PDF p. 50",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=50"
+  },
+  "target": "Explain why the result covers supports chosen at the hinge corner.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineSVMRates.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineTraining.hinge_zero",
+    "BanditRL.OnlineTraining.hinge_floor",
+    "BanditRL.OnlineTraining.hinge_continuous",
+    "BanditRL.OnlineTraining.svm_rates"
+  ],
+  "source_assumptions": [
+    "A nonempty finite training set in a finite-dimensional real inner product space with its Borel structure. Each labeled component contains one quadratic penalty. The coefficient is positive for the risk bounds.",
+    "Use binary labels to bound signed features and check all choices at the hinge."
+  ],
+  "representation": [
+    "No separability assumption enters the proof. The bound on the regularized hinge objective does not directly measure test classification error.",
+    "The earlier labeled hinge definition is retained exactly."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Connect the existing labeled hinge and logistic data results to the projected estimates through the common quadratic translation and localization lemmas."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineTraining.hinge_training_data",
+      "BanditRL.OnlineTraining.hinge_continuous",
+      "BanditRL.OnlineTraining.penalty_rates"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineTraining.hinge_zero",
+      "BanditRL.OnlineTraining.hinge_floor",
+      "BanditRL.OnlineTraining.hinge_continuous",
+      "BanditRL.OnlineTraining.svm_rates"
+    ],
+    "known_consumers": [
+      "Tests.OnlineSVMRatesCanary.signs",
+      "Tests.OnlineSVMRatesCanary.feature_bound",
+      "Tests.OnlineSVMRatesCanary.hinge_initial",
+      "Tests.OnlineSVMRatesCanary.hinge_nonnegative",
+      "Tests.OnlineSVMRatesCanary.continuous_hinge_mean",
+      "Tests.OnlineSVMRatesCanary.two_signs_svm",
+      "Tests.OnlineSVMRatesCanary.aligned_svm",
+      "Tests.OnlineSVMRatesCanary.at_margin",
+      "Tests.OnlineSVMRatesCanary.zero_feature_svm",
+      "Tests.OnlineSVMRatesCanary.aligned_objective",
+      "Tests.OnlineSVMRatesCanary.best_at_margin"
+    ],
+    "planned_consumers": [
+      "Use the same argument with a different cost at zero in logistic regression."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Separate continuity from smoothness at a margin."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-svm-rates",
+    "blind_decoder": "Independent neutral_o identified one horizon-independent minimizing comparator, the whole regularized objective and both weighted trajectories. Zero feature bounds are allowed. Packet SHA256 values f8dc03e81683c3cea3072cb71f9bf9246eb5c41b9918afc8260c774ca759d128",
+    "source_reviewer": "Independent repair_source checked the displayed components, zero-parameter lemma and compatibility with the existing zero-feature theorem. The fixed-parameter estimates do not include minimax optimality or population performance.",
+    "remaining_semantic_delta": "No separability assumption enters the proof. The bound on the regularized hinge objective does not directly measure test classification error. The earlier labeled hinge definition is retained exactly."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "A pathwise budget is only part of Example 4.12. Both actual sampled objectives need a feasible global comparator, individual support bounds, the correct steps and the two matching averages.",
+    "focus_targets": [
+      "BanditRL.OnlineTraining.hinge_zero",
+      "BanditRL.OnlineTraining.hinge_floor",
+      "BanditRL.OnlineTraining.hinge_continuous",
+      "BanditRL.OnlineTraining.svm_rates"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: What happens when the optimum is a hinge corner?",
+    "banditrlwiki": "no-change-with-reason: For the SVM and regularized logistic objectives in Example 4.12, both expected empirical rates use a single global optimizer and zero initialization. The projection radius and support bounds follow from the data assumptions.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The bounds concern the regularized empirical objective.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineSVMRates",
+      "python -B -m unittest tools.test_book_registry",
+      "Calculate the exact minimum for two aligned samples, then test opposite labels and a zero feature bound."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineSVMRates.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-svm-rates:f8dc03e81683c3cea3072cb71f9bf9246eb5c41b9918afc8260c774ca759d128"
+      ],
+      "expected_information_gain": "Explain why the result covers supports chosen at the hinge corner.",
+      "shared_verified_context_digest": "f8dc03e81683c3cea3072cb71f9bf9246eb5c41b9918afc8260c774ca759d128"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "For binary labels the signed feature has the original norm.",
+      "selection_reason": "Separate continuity from smoothness at a margin."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 4,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "The support vector machine in Example 4.12",
+        "The general online-to-batch theorem",
+        "Uniform training indices"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineTraining.hinge_zero",
+        "BanditRL.OnlineTraining.hinge_floor",
+        "BanditRL.OnlineTraining.hinge_continuous",
+        "BanditRL.OnlineTraining.svm_rates"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}
