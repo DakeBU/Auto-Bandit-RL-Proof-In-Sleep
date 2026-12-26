@@ -678,3 +678,7 @@ import Tests.OnlineTrainingEvent
 import Tests.OnlineSplitEvents
 import Tests.OnlineEqualSplit
 import Tests.OnlineSplitWinner
+import Tests.SoftmaxKernel
+import Tests.TwoMoveValue
+import Tests.TwoMoveLogits
+import Tests.NonconcaveSoftmax

@@ -1291,3 +1291,7 @@ import BanditRLProof.OnlineTrainingEvent
 import BanditRLProof.OnlineSplitEvents
 import BanditRLProof.OnlineEqualSplit
 import BanditRLProof.OnlineSplitWinner
+import BanditRLProof.RL.SoftmaxKernel
+import BanditRLProof.RL.TwoMoveValue
+import BanditRLProof.RL.TwoMoveLogits
+import BanditRLProof.RL.NonconcaveSoftmax

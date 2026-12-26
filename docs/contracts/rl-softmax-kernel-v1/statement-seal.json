@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 9.3, the tabular action law, printed p. 111 / PDF p. 123",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=123"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A countable measurable state space with measurable singletons and a finite nonempty action set. Each state has a real logit for each action. Singleton probabilities and expectations also use measurable action singletons.",
+    "Markov normalization does not require measurable action singletons. The singleton and expectation formulas use them."
+  ],
+  "representation": [
+    "The measurable state structure supports the kernel. Measurable action singletons enter the separate mass and integration formulas.",
+    "The action measure is a finite sum of weighted points formed from the shared probability formula."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.softmax_table_markov": {
+      "header": "theorem softmax_table_markov {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [Countable S]\n    [MeasurableSingletonClass S] [Fintype A] [Nonempty A] (θ : S → A → ℝ) :\n    IsMarkovKernel (softmaxTable θ)",
+      "sha256": "597ff09e957468821786edaaed272337806577816a0ac9ddad502f95853a5d9f"
+    },
+    "BanditRLProof.PolicyGradient.softmax_table_mass": {
+      "header": "theorem softmax_table_mass {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [Countable S]\n    [MeasurableSingletonClass S] [Fintype A] [Nonempty A] (θ : S → A → ℝ)\n    [MeasurableSingletonClass A] (s : S) (a : A) :\n    (softmaxTable θ s).real {a} = softmaxProbability (θ s) a",
+      "sha256": "ce1163b393c57ca8807a479e6e4bdc6ee8f815cb3bc59e4c1a5216916bf7cb79"
+    },
+    "BanditRLProof.PolicyGradient.softmax_table_integral": {
+      "header": "theorem softmax_table_integral {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [Countable S]\n    [MeasurableSingletonClass S] [Fintype A] [Nonempty A] (θ : S → A → ℝ)\n    [MeasurableSingletonClass A] (s : S) (g : A → ℝ) :\n    (∫ a, g a ∂(softmaxTable θ s)) = ∑ a, softmaxProbability (θ s) a * g a",
+      "sha256": "c0e784d71e0803ed79af39ac463cfdb2978cefd9f9839ac3f946b8de3c7d93b9"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/SoftmaxKernel.lean": "80512fb72bd18b4283a9d8875643d8e10cd1abb1aefa57ede0e856187a55fb98"
+  },
+  "blind_packet_sha256": "021e9868e3582974a10cd1998b5126951edd871b1b0329e6299f9b97a26a51c0",
+  "packet_digests": [
+    "021e9868e3582974a10cd1998b5126951edd871b1b0329e6299f9b97a26a51c0"
+  ],
+  "reviewed_statement": "theorem softmax_table_markov {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [Countable S]\n    [MeasurableSingletonClass S] [Fintype A] [Nonempty A] (θ : S → A → ℝ) :\n    IsMarkovKernel (softmaxTable θ)\n\ntheorem softmax_table_mass {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [Countable S]\n    [MeasurableSingletonClass S] [Fintype A] [Nonempty A] (θ : S → A → ℝ)\n    [MeasurableSingletonClass A] (s : S) (a : A) :\n    (softmaxTable θ s).real {a} = softmaxProbability (θ s) a\n\ntheorem softmax_table_integral {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [Countable S]\n    [MeasurableSingletonClass S] [Fintype A] [Nonempty A] (θ : S → A → ℝ)\n    [MeasurableSingletonClass A] (s : S) (g : A → ℝ) :\n    (∫ a, g a ∂(softmaxTable θ s)) = ∑ a, softmaxProbability (θ s) a * g a",
+  "correspondence": "The result constructs a policy. Curvature depends on the objective and the dynamics."
+}

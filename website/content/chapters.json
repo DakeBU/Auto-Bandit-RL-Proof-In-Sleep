@@ -11504,6 +11504,90 @@
         "Training must finish before the validation block affects any choice. No sample complexity guarantee for a particular regret growth rate is inferred here."
       ],
       "status": "compiled"
+    },
+    {
+      "slug": "rl-softmax-kernel",
+      "title": "How does a row of logits become an action law?",
+      "short_title": "Tabular softmax as a Markov kernel",
+      "summary": "Use the existing softmax probabilities as the weights of point masses at the actions. This supplies a stationary Markov kernel that can be used directly by the shared trajectory-value definition.",
+      "audience": "Readers studying the link between normalized exponentials and a policy in the trajectory model.",
+      "completion_definition": "Given a state and its logits, compute the probability of each action and the expected payoff.",
+      "learning_goals": [
+        "Identify the action measure at one state.",
+        "Distinguish total mass from the mass of a singleton.",
+        "Integrate a real payoff against the kernel."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/SoftmaxKernel.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The computation uses a finite nonempty action type."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-two-move-value",
+      "title": "When is the reward in the five-state example paid?",
+      "short_title": "Discounting the second move",
+      "summary": "The only rewarding path goes right from the first state and up from the second. Compute its probability and use the Bellman equations to locate the discount on its reward.",
+      "audience": "Readers studying the difference between the two-move calculation on page 115 and the discounted trajectory value.",
+      "completion_definition": "Compute the start value for arbitrary probabilities of moving right and then up.",
+      "learning_goals": [
+        "Trace the only paying route.",
+        "Compute the terminal values and work backward.",
+        "Identify the discount on a reward received after one transition."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/TwoMoveValue.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The arrow reward belongs to its originating state and action. A payoff convention at the destination would require a different check."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-two-move-logits",
+      "title": "Why do the two endpoint probabilities match?",
+      "short_title": "Three logit tables and their two-move rewards",
+      "summary": "Increase the logit of right at the first state and up at the second by the same amount. Both probabilities are identical functions of that amount. Compute the unweighted expected reward at the two printed endpoints and at their midpoint.",
+      "audience": "Readers studying the probability and reward calculations in the midpoint example.",
+      "completion_definition": "Write the three pairs of probabilities together with their unweighted expected rewards.",
+      "learning_goals": [
+        "Order the action logits as up and right in both states.",
+        "Compute the action probabilities at plus and minus log three.",
+        "Identify the midpoint in the space of parameters."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/TwoMoveLogits.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "This two-action sum gives the unweighted expectation. The value used in the MDP includes the discount."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-nonconcave-softmax",
+      "title": "Why is the softmax value nonconcave?",
+      "short_title": "A strict midpoint violation",
+      "summary": "Compare the mean value at the two endpoint tables with the value at the average table. The mean is larger by gamma times the reward divided by sixteen. A single such pair disproves concavity on the full logit space.",
+      "audience": "Readers studying how an explicit pair of policy parameters can disprove concavity.",
+      "completion_definition": "Exhibit two tables and verify that their midpoint violates the defining inequality for concavity.",
+      "learning_goals": [
+        "State which way the concavity inequality goes.",
+        "Compute the exact difference between the two sides.",
+        "Connect the finite calculation to the shared MDP value."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/NonconcaveSoftmax.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The example does not determine the behavior of a particular optimization algorithm."
+      ],
+      "status": "compiled"
     }
   ]
 }

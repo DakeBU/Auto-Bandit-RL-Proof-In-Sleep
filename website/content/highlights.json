@@ -40205,6 +40205,261 @@
         "BanditRL.OnlineRisk.split_model_measurable",
         "BanditRL.OnlineRisk.validate_by_index"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.softmax_table_markov",
+      "title": "A Markov action kernel",
+      "chapter": "rl-softmax-kernel",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The softmax table defines a probability kernel.",
+      "math": "\\pi_s(A)=1",
+      "intuition": "Use positivity and normalization of the shared finite action probabilities.",
+      "why": "Use the existing softmax probabilities as the weights of point masses at the actions. This supplies a stationary Markov kernel that can be used directly by the shared trajectory-value definition.",
+      "position": "A Markov action kernel",
+      "proof_idea": "Use positivity and normalization of the shared finite action probabilities.",
+      "lean_notes": "No choice of optimization objective is needed.",
+      "dependencies": [
+        "BanditRLProof.StochasticGradientBandit.softmaxProbability_pos",
+        "BanditRLProof.StochasticGradientBandit.softmaxProbability_sum"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.softmax_table_mass",
+      "title": "Action probabilities",
+      "chapter": "rl-softmax-kernel",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Each singleton has its normalized exponential weight.",
+      "math": "\\pi_s(\\{a\\})=p_a",
+      "intuition": "Keep only the matching point mass in the finite sum.",
+      "why": "Use the existing softmax probabilities as the weights of point masses at the actions. This supplies a stationary Markov kernel that can be used directly by the shared trajectory-value definition.",
+      "position": "Action probabilities",
+      "proof_idea": "Keep only the matching point mass in the finite sum.",
+      "lean_notes": "Action singletons are measurable.",
+      "dependencies": [
+        "BanditRLProof.StochasticGradientBandit.softmaxProbability_pos"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.softmax_table_integral",
+      "title": "Row expectations",
+      "chapter": "rl-softmax-kernel",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The kernel expectation is the finite softmax average.",
+      "math": "\\int g\\,d\\pi_s=\\sum_a p_ag(a)",
+      "intuition": "Expand the finite integral and substitute the singleton masses.",
+      "why": "Use the existing softmax probabilities as the weights of point masses at the actions. This supplies a stationary Markov kernel that can be used directly by the shared trajectory-value definition.",
+      "position": "Row expectations",
+      "proof_idea": "Expand the finite integral and substitute the singleton masses.",
+      "lean_notes": "Every real payoff is integrable on this finite probability space.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.softmax_table_markov",
+        "BanditRLProof.PolicyGradient.softmax_table_mass"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.fork_rewards",
+      "title": "Unit reward range",
+      "chapter": "rl-two-move-value",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Only the designated state-action pair can have nonzero reward.",
+      "math": "0\\le r(s,a)\\le1",
+      "intuition": "Check the single paying pair and all remaining pairs.",
+      "why": "The only rewarding path goes right from the first state and up from the second. Compute its probability and use the Bellman equations to locate the discount on its reward.",
+      "position": "Unit reward range",
+      "proof_idea": "Check the single paying pair and all remaining pairs.",
+      "lean_notes": "The reward may be zero.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.fork_absorbs",
+      "title": "Absorbing states",
+      "chapter": "rl-two-move-value",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "All three terminal states have zero discounted value.",
+      "math": "V(s_3)=V(s_4)=V(s_5)=0",
+      "intuition": "Each policy action gives zero reward and the same successor. Solve the resulting scalar fixed point.",
+      "why": "The only rewarding path goes right from the first state and up from the second. Compute its probability and use the Bellman equations to locate the discount on its reward.",
+      "position": "Absorbing states",
+      "proof_idea": "Each policy action gives zero reward and the same successor. Solve the resulting scalar fixed point.",
+      "lean_notes": "The stationary policy can randomize freely.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.stationary_consistency",
+        "BanditRLProof.PolicyGradient.fork_rewards"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.fork_value",
+      "title": "Value of the only paying route",
+      "chapter": "rl-two-move-value",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The discounted initial-state value is the product of the two action probabilities, the reward and one discount.",
+      "math": "V(s_1)=\\gamma pqr",
+      "intuition": "Use the two-action Bellman formula first at the second state and then at the initial state.",
+      "why": "The only rewarding path goes right from the first state and up from the second. Compute its probability and use the Bellman equations to locate the discount on its reward.",
+      "position": "Value of the only paying route",
+      "proof_idea": "Use the two-action Bellman formula first at the second state and then at the initial state.",
+      "lean_notes": "The product printed without gamma counts the unweighted reward.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.stationary_consistency",
+        "BanditRLProof.PolicyGradient.fork_rewards",
+        "BanditRLProof.PolicyGradient.fork_absorbs"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.two_move_mean",
+      "title": "The two-move expectation",
+      "chapter": "rl-two-move-logits",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Summing over both actions at both times leaves the single paying path.",
+      "math": "F(\\theta)=pqr",
+      "intuition": "Expand both finite sums and evaluate each deterministic successor.",
+      "why": "Increase the logit of right at the first state and up at the second by the same amount. Both probabilities are identical functions of that amount. Compute the unweighted expected reward at the two printed endpoints and at their midpoint.",
+      "position": "The two-move expectation",
+      "proof_idea": "Expand both finite sums and evaluate each deterministic successor.",
+      "lean_notes": "No discount appears in this finite expectation.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.fork_row_probabilities",
+      "title": "Probabilities at the three tables",
+      "chapter": "rl-two-move-logits",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The active probabilities at log three, minus log three and zero have the three stated values in order.",
+      "math": "p=q\\in\\{3/4,1/4,1/2\\}",
+      "intuition": "Use exponentials of the signed logarithms in each row.",
+      "why": "Increase the logit of right at the first state and up at the second by the same amount. Both probabilities are identical functions of that amount. Compute the unweighted expected reward at the two printed endpoints and at their midpoint.",
+      "position": "Probabilities at the three tables",
+      "proof_idea": "Use exponentials of the signed logarithms in each row.",
+      "lean_notes": "The two active columns have opposite action labels.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.fork_midpoint",
+      "title": "Midpoint of the logits",
+      "chapter": "rl-two-move-logits",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "The parameter midpoint is the zero-logit table.",
+      "math": "\\tfrac12\\theta_++\\tfrac12\\theta_-=\\theta(0)",
+      "intuition": "Check every state-action coordinate.",
+      "why": "Increase the logit of right at the first state and up at the second by the same amount. Both probabilities are identical functions of that amount. Compute the unweighted expected reward at the two printed endpoints and at their midpoint.",
+      "position": "Midpoint of the logits",
+      "proof_idea": "Check every state-action coordinate.",
+      "lean_notes": "Concavity uses a midpoint of parameters.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.fork_endpoints",
+      "title": "Unweighted reward fractions",
+      "chapter": "rl-two-move-logits",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The unweighted two-move expectation recovers the three printed fractions.",
+      "math": "F_+=9r/16,\\ F_-=r/16,\\ F_0=r/4",
+      "intuition": "Multiply the two row probabilities by the prize.",
+      "why": "Increase the logit of right at the first state and up at the second by the same amount. Both probabilities are identical functions of that amount. Compute the unweighted expected reward at the two printed endpoints and at their midpoint.",
+      "position": "Unweighted reward fractions",
+      "proof_idea": "Multiply the two row probabilities by the prize.",
+      "lean_notes": "The stationary discounted value has an extra factor.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.two_move_mean",
+        "BanditRLProof.PolicyGradient.fork_row_probabilities"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.fork_gap",
+      "title": "Exact midpoint difference",
+      "chapter": "rl-nonconcave-softmax",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The endpoint average minus the midpoint of the scaled objective is exactly this amount.",
+      "math": "\\Delta_c=cr/16",
+      "intuition": "Substitute the three unweighted reward values and simplify.",
+      "why": "Compare the mean value at the two endpoint tables with the value at the average table. The mean is larger by gamma times the reward divided by sixteen. A single such pair disproves concavity on the full logit space.",
+      "position": "Exact midpoint difference",
+      "proof_idea": "Substitute the three unweighted reward values and simplify.",
+      "lean_notes": "Any real scale is allowed at this stage.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.fork_endpoints"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.positive_fork_gap",
+      "title": "Positive scaling",
+      "chapter": "rl-nonconcave-softmax",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "For positive reward and positive scale the scaled objective fails concavity on the full table space.",
+      "math": "c,r>0\\ \\Longrightarrow\\ \\Delta_c>0",
+      "intuition": "Apply the concavity inequality at equal weights and compare signs.",
+      "why": "Compare the mean value at the two endpoint tables with the value at the average table. The mean is larger by gamma times the reward divided by sixteen. A single such pair disproves concavity on the full logit space.",
+      "position": "Positive scaling",
+      "proof_idea": "Apply the concavity inequality at equal weights and compare signs.",
+      "lean_notes": "The proof uses two positive parameters.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.fork_midpoint",
+        "BanditRLProof.PolicyGradient.fork_gap"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.fork_discounted",
+      "title": "Relating the two objectives",
+      "chapter": "rl-nonconcave-softmax",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The discounted path value is the scaled two-move expectation.",
+      "math": "V^{\\pi_\\theta}(s_1)=\\gamma F(\\theta)",
+      "intuition": "Substitute the two action masses into the value formula.",
+      "why": "Compare the mean value at the two endpoint tables with the value at the average table. The mean is larger by gamma times the reward divided by sixteen. A single such pair disproves concavity on the full logit space.",
+      "position": "Relating the two objectives",
+      "proof_idea": "Substitute the two action masses into the value formula.",
+      "lean_notes": "The scale follows from the time of payment.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.fork_value",
+        "BanditRLProof.PolicyGradient.softmax_table_mass",
+        "BanditRLProof.PolicyGradient.two_move_mean"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.proposition_9_7",
+      "title": "Proposition 9.7",
+      "chapter": "rl-nonconcave-softmax",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "closest-source",
+      "plain": "The five-state discounted MDP supplies a tabular softmax objective that is nonconcave.",
+      "math": "V_{\\rm mid}<\\tfrac12(V_1+V_2)",
+      "intuition": "Construct the Markov policy at every logit table and transfer the scaled objective's violation.",
+      "why": "Compare the mean value at the two endpoint tables with the value at the average table. The mean is larger by gamma times the reward divided by sixteen. A single such pair disproves concavity on the full logit space.",
+      "position": "Proposition 9.7",
+      "proof_idea": "Construct the Markov policy at every logit table and transfer the scaled objective's violation.",
+      "lean_notes": "The printed unweighted fractions were checked separately.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.softmax_table_markov",
+        "BanditRLProof.PolicyGradient.fork_discounted",
+        "BanditRLProof.PolicyGradient.positive_fork_gap"
+      ]
     }
   ]
 }

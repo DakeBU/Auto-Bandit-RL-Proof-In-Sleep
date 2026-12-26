@@ -103272,6 +103272,850 @@
           "url": "https://arxiv.org/pdf/1912.13213v10#page=43"
         }
       ]
+    },
+    {
+      "slug": "rl-softmax-kernel",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section 9.3, the tabular action law",
+        "pages": "printed p. 111 / PDF p. 123",
+        "pdf_page": 123,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=123"
+      },
+      "notation": [
+        {
+          "term": "θ",
+          "meaning": "Table of real logits."
+        },
+        {
+          "term": "Z",
+          "meaning": "Sum of exponentials in one row."
+        },
+        {
+          "term": "p",
+          "meaning": "Normalized probability of an action."
+        },
+        {
+          "term": "π",
+          "meaning": "Stationary kernel of action laws."
+        }
+      ],
+      "algorithm": {
+        "title": "Build the probability measure in a single row",
+        "kind": "Tabular softmax as a Markov kernel",
+        "steps": [
+          {
+            "title": "Exponentiate",
+            "detail": "Apply exp to each action logit.",
+            "math": "w_a=\\exp(\\theta_{s,a})",
+            "fallback": "All weights are positive."
+          },
+          {
+            "title": "Normalize",
+            "detail": "Divide by the total weight.",
+            "math": "p_a=w_a/\\sum_b w_b",
+            "fallback": "A finite nonempty row has a positive denominator."
+          },
+          {
+            "title": "Assign masses",
+            "detail": "Place each weight on its action.",
+            "math": "\\pi_s=\\sum_a p_a\\delta_a",
+            "fallback": "The resulting law is the action rule at state s."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.softmax_table_markov",
+        "BanditRLProof.PolicyGradient.softmax_table_mass",
+        "BanditRLProof.PolicyGradient.softmax_table_integral"
+      ],
+      "source_theorems": [
+        {
+          "label": "A Markov action kernel",
+          "pages": "printed 111 / PDF 123",
+          "pdf_page": 123,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=123",
+          "math": "\\pi_s(A)=1",
+          "fallback": "The softmax table defines a probability kernel.",
+          "plain": "The softmax table defines a probability kernel.",
+          "relationship": "Use positivity and normalization of the shared finite action probabilities.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A countable measurable state space with measurable singletons and a finite nonempty action set. Each state has a real logit for each action. Singleton probabilities and expectations also use measurable action singletons.",
+            "assumptions": "Countable states with measurable singletons and finite nonempty actions.",
+            "parameters": "Any real table.",
+            "guarantee": "The softmax table defines a probability kernel.",
+            "evaluation": "Check equal logits, countably many rows, a two-action payoff, a singleton action type and the sum of two row masses."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No choice of optimization objective is needed."
+          }
+        },
+        {
+          "label": "Action probabilities",
+          "pages": "printed 111 / PDF 123",
+          "pdf_page": 123,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=123",
+          "math": "\\pi_s(\\{a\\})=p_a",
+          "fallback": "Each singleton has its normalized exponential weight.",
+          "plain": "Each singleton has its normalized exponential weight.",
+          "relationship": "Keep only the matching point mass in the finite sum.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A countable measurable state space with measurable singletons and a finite nonempty action set. Each state has a real logit for each action. Singleton probabilities and expectations also use measurable action singletons.",
+            "assumptions": "The kernel assumptions and measurable action singletons.",
+            "parameters": "Every state and action.",
+            "guarantee": "Each singleton has its normalized exponential weight.",
+            "evaluation": "Check equal logits, countably many rows, a two-action payoff, a singleton action type and the sum of two row masses."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Action singletons are measurable."
+          }
+        },
+        {
+          "label": "Row expectations",
+          "pages": "printed 111 / PDF 123",
+          "pdf_page": 123,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=123",
+          "math": "\\int g\\,d\\pi_s=\\sum_a p_ag(a)",
+          "fallback": "The kernel expectation is the finite softmax average.",
+          "plain": "The kernel expectation is the finite softmax average.",
+          "relationship": "Expand the finite integral and substitute the singleton masses.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A countable measurable state space with measurable singletons and a finite nonempty action set. Each state has a real logit for each action. Singleton probabilities and expectations also use measurable action singletons.",
+            "assumptions": "The kernel assumptions and measurable action singletons.",
+            "parameters": "Any state and real payoff.",
+            "guarantee": "The kernel expectation is the finite softmax average.",
+            "evaluation": "Check equal logits, countably many rows, a two-action payoff, a singleton action type and the sum of two row masses."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Every real payoff is integrable on this finite probability space."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Equal logits and unequal payoffs",
+        "intro": "At one state both logits are two. The two possible action payoffs are two and four.",
+        "steps": [
+          {
+            "title": "Check weights",
+            "detail": "These logits give identical weights.",
+            "math": "w_1=w_2=e^2",
+            "fallback": "Their common value cancels when probabilities are computed."
+          },
+          {
+            "title": "Read the probabilities",
+            "detail": "Each action receives half the mass.",
+            "math": "p_1=p_2=1/2",
+            "fallback": "The row has total mass one."
+          },
+          {
+            "title": "Average the payoffs",
+            "detail": "Weight each payoff by its probability.",
+            "math": "\\tfrac12\\cdot2+\\tfrac12\\cdot4=3",
+            "fallback": "This is also the integral against the action measure."
+          }
+        ],
+        "takeaway": "The finite weighted average used for calculation agrees with the measure used to generate trajectories.",
+        "boundary": "With just one action, its probability is one regardless of the logit."
+      },
+      "proof_bridge": {
+        "title": "Read the kernel back as a table",
+        "summary": "The normalized softmax weights already satisfy the finite probability identities.",
+        "steps": [
+          {
+            "title": "Normalize the kernel",
+            "detail": "Sum the masses over all actions.",
+            "math": "\\pi_s(A)=\\sum_a p_a=1",
+            "fallback": "The state measurability follows from countability and measurable singletons."
+          },
+          {
+            "title": "Evaluate a singleton",
+            "detail": "All the other point masses vanish.",
+            "math": "\\pi_s(\\{a\\})=p_a",
+            "fallback": "Here the singleton must be measurable."
+          },
+          {
+            "title": "Integrate a payoff",
+            "detail": "Use the finite-space integral formula.",
+            "math": "\\int g\\,d\\pi_s=\\sum_a p_ag(a)",
+            "fallback": "This is the row calculation used in a Bellman equation."
+          }
+        ],
+        "boundary": "The measurable state structure supports the kernel. Measurable action singletons enter the separate mass and integration formulas."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The five-state witness",
+          "pages": "printed p. 115 / PDF p. 127",
+          "pdf_page": 127,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=127"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Midpoint in logit space",
+          "pages": "printed p. 116 / PDF p. 128",
+          "pdf_page": 128,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=128"
+        }
+      ]
+    },
+    {
+      "slug": "rl-two-move-value",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section 9.3, Figure 9.1",
+        "pages": "printed p. 115 / PDF p. 127",
+        "pdf_page": 127,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=127"
+      },
+      "notation": [
+        {
+          "term": "p",
+          "meaning": "Probability of right at the first state."
+        },
+        {
+          "term": "q",
+          "meaning": "Probability of up at the second state."
+        },
+        {
+          "term": "r",
+          "meaning": "Reward on the up move from the second state."
+        },
+        {
+          "term": "γ",
+          "meaning": "Discount between successive moves."
+        }
+      ],
+      "algorithm": {
+        "title": "Trace the paying route in Figure 9.1",
+        "kind": "Discounting the second move",
+        "steps": [
+          {
+            "title": "Make the first move",
+            "detail": "Right leads to the second state. Up leads to a zero-reward loop.",
+            "math": "s_1\\xrightarrow{\\,p\\,} s_2",
+            "fallback": "Neither first action pays anything."
+          },
+          {
+            "title": "Make the second move",
+            "detail": "Up at the second state pays r and leads to the fourth state.",
+            "math": "s_2\\xrightarrow{\\,q\\,}s_4",
+            "fallback": "Right from here leads to the fifth state without reward."
+          },
+          {
+            "title": "Account for time",
+            "detail": "Multiply the route probability by the discounted reward.",
+            "math": "V(s_1)=pq\\gamma r",
+            "fallback": "The only nonzero reward occurs at time one."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.fork_rewards",
+        "BanditRLProof.PolicyGradient.fork_absorbs",
+        "BanditRLProof.PolicyGradient.fork_value"
+      ],
+      "source_theorems": [
+        {
+          "label": "Unit reward range",
+          "pages": "printed 115 / PDF 127",
+          "pdf_page": 127,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=127",
+          "math": "0\\le r(s,a)\\le1",
+          "fallback": "Only the designated state-action pair can have nonzero reward.",
+          "plain": "Only the designated state-action pair can have nonzero reward.",
+          "relationship": "Check the single paying pair and all remaining pairs.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Figure 9.1 has five states and two actions, up and right. Only right then up pays, with reward r on the second action. Terminal choices repeat the zero-reward self-loop. Use the full real logit table and the stationary discounted value from the first chapter.",
+            "assumptions": "A reward in the closed unit interval.",
+            "parameters": "Every state and action of the example.",
+            "guarantee": "Only the designated state-action pair can have nonzero reward.",
+            "evaluation": "Check all four arrows, three absorbing loops, the paying state and action, zero reward and zero discount."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The reward may be zero."
+          }
+        },
+        {
+          "label": "Absorbing states",
+          "pages": "printed 115 / PDF 127",
+          "pdf_page": 127,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=127",
+          "math": "V(s_3)=V(s_4)=V(s_5)=0",
+          "fallback": "All three terminal states have zero discounted value.",
+          "plain": "All three terminal states have zero discounted value.",
+          "relationship": "Each policy action gives zero reward and the same successor. Solve the resulting scalar fixed point.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Figure 9.1 has five states and two actions, up and right. Only right then up pays, with reward r on the second action. Terminal choices repeat the zero-reward self-loop. Use the full real logit table and the stationary discounted value from the first chapter.",
+            "assumptions": "Unit reward range and a nonnegative discount below one.",
+            "parameters": "Any terminal state and stationary policy.",
+            "guarantee": "All three terminal states have zero discounted value.",
+            "evaluation": "Check all four arrows, three absorbing loops, the paying state and action, zero reward and zero discount."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The stationary policy can randomize freely."
+          }
+        },
+        {
+          "label": "Value of the only paying route",
+          "pages": "printed 115 / PDF 127",
+          "pdf_page": 127,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=127",
+          "math": "V(s_1)=\\gamma pqr",
+          "fallback": "The discounted initial-state value is the product of the two action probabilities, the reward and one discount.",
+          "plain": "The discounted initial-state value is the product of the two action probabilities, the reward and one discount.",
+          "relationship": "Use the two-action Bellman formula first at the second state and then at the initial state.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Figure 9.1 has five states and two actions, up and right. Only right then up pays, with reward r on the second action. Terminal choices repeat the zero-reward self-loop. Use the full real logit table and the stationary discounted value from the first chapter.",
+            "assumptions": "A stationary action kernel, unit reward range and a nonnegative discount below one.",
+            "parameters": "The initial state in Figure 9.1.",
+            "guarantee": "The discounted initial-state value is the product of the two action probabilities, the reward and one discount.",
+            "evaluation": "Check all four arrows, three absorbing loops, the paying state and action, zero reward and zero discount."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The product printed without gamma counts the unweighted reward."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two fair action choices",
+        "intro": "Take both route probabilities to be one half, the reward to be one and the discount to be one half.",
+        "steps": [
+          {
+            "title": "Reach the second state",
+            "detail": "The first draw must choose right.",
+            "math": "p=1/2",
+            "fallback": "The immediate reward is zero."
+          },
+          {
+            "title": "Collect the reward",
+            "detail": "The conditional chance of up is also one half.",
+            "math": "pq=1/4",
+            "fallback": "The unweighted expected reward is one quarter."
+          },
+          {
+            "title": "Discount once",
+            "detail": "Account for the one elapsed step.",
+            "math": "\\gamma pq r=1/8",
+            "fallback": "The discounted start value is one eighth."
+          }
+        ],
+        "takeaway": "The page 115 product gives the expected unweighted two-move reward. The chapter's discounted start value includes one factor of gamma.",
+        "boundary": "At zero discount, future rewards do not contribute. The value at the starting state is then zero for every policy."
+      },
+      "proof_bridge": {
+        "title": "Work backward with Bellman consistency",
+        "summary": "The shared state value is an expectation on full trajectories. Bellman consistency reduces this example to three calculations.",
+        "steps": [
+          {
+            "title": "Solve the loops",
+            "detail": "Both actions at every terminal state pay zero and stay there.",
+            "math": "v=\\gamma v\\ \\Longrightarrow\\ v=0",
+            "fallback": "The discount is strictly below one."
+          },
+          {
+            "title": "Evaluate the second state",
+            "detail": "Only up pays, and both successors have value zero.",
+            "math": "V(s_2)=qr",
+            "fallback": "The reward is immediate from the second state's perspective."
+          },
+          {
+            "title": "Evaluate the first state",
+            "detail": "The zero-paying first action reaches the second state with probability p.",
+            "math": "V(s_1)=\\gamma pV(s_2)=\\gamma pqr",
+            "fallback": "The remaining branch has zero value."
+          }
+        ],
+        "boundary": "All values here use a stationary Markov policy, the source's unit reward range and a discount in the half-open unit interval."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Definition of state value",
+          "pages": "printed p. 4 / PDF p. 16",
+          "pdf_page": 16,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=16"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The midpoint calculation",
+          "pages": "printed p. 116 / PDF p. 128",
+          "pdf_page": 128,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=128"
+        }
+      ]
+    },
+    {
+      "slug": "rl-two-move-logits",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section 9.3, the parameter tables in Proposition 9.7",
+        "pages": "printed p. 115 / PDF p. 127",
+        "pdf_page": 127,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=127"
+      },
+      "notation": [
+        {
+          "term": "z",
+          "meaning": "Logit of the two actions on the paying route."
+        },
+        {
+          "term": "p",
+          "meaning": "Right probability at the first state."
+        },
+        {
+          "term": "q",
+          "meaning": "Up probability at the second state."
+        },
+        {
+          "term": "F",
+          "meaning": "Unweighted expected reward of the two moves."
+        }
+      ],
+      "algorithm": {
+        "title": "Vary the two relevant logits together",
+        "kind": "Three logit tables and their two-move rewards",
+        "steps": [
+          {
+            "title": "Place the coordinates",
+            "detail": "Order up then right in each of the two active states.",
+            "math": "\\theta(z)=(0,z,z,0)",
+            "fallback": "Every terminal coordinate stays zero."
+          },
+          {
+            "title": "Read the route probabilities",
+            "detail": "In either row the action of interest has logit z and its competitor has logit zero.",
+            "math": "p=q=\\frac{e^z}{1+e^z}",
+            "fallback": "The two rows exchange the action roles."
+          },
+          {
+            "title": "Compute the expected reward",
+            "detail": "The paying route needs both choices.",
+            "math": "F(\\theta)=pqr",
+            "fallback": "This quantity weights both moves equally."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.two_move_mean",
+        "BanditRLProof.PolicyGradient.fork_row_probabilities",
+        "BanditRLProof.PolicyGradient.fork_midpoint",
+        "BanditRLProof.PolicyGradient.fork_endpoints"
+      ],
+      "source_theorems": [
+        {
+          "label": "The two-move expectation",
+          "pages": "printed 115 / PDF 127",
+          "pdf_page": 127,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=127",
+          "math": "F(\\theta)=pqr",
+          "fallback": "Summing over both actions at both times leaves the single paying path.",
+          "plain": "Summing over both actions at both times leaves the single paying path.",
+          "relationship": "Expand both finite sums and evaluate each deterministic successor.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Figure 9.1 has five states and two actions, up and right. Only right then up pays, with reward r on the second action. Terminal choices repeat the zero-reward self-loop. Use the full real logit table and the stationary discounted value from the first chapter.",
+            "assumptions": "The specified transition table and tabular action probabilities.",
+            "parameters": "Any real prize and any table.",
+            "guarantee": "Summing over both actions at both times leaves the single paying path.",
+            "evaluation": "Check the four active coordinates, zero terminal logits, both signed choices of log three and all three expected rewards at unit prize."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No discount appears in this finite expectation."
+          }
+        },
+        {
+          "label": "Probabilities at the three tables",
+          "pages": "printed 115 / PDF 127",
+          "pdf_page": 127,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=127",
+          "math": "p=q\\in\\{3/4,1/4,1/2\\}",
+          "fallback": "The active probabilities at log three, minus log three and zero have the three stated values in order.",
+          "plain": "The active probabilities at log three, minus log three and zero have the three stated values in order.",
+          "relationship": "Use exponentials of the signed logarithms in each row.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Figure 9.1 has five states and two actions, up and right. Only right then up pays, with reward r on the second action. Terminal choices repeat the zero-reward self-loop. Use the full real logit table and the stationary discounted value from the first chapter.",
+            "assumptions": "The tabular logits of Figure 9.1.",
+            "parameters": "Both relevant action entries at all three tables.",
+            "guarantee": "The active probabilities at log three, minus log three and zero have the three stated values in order.",
+            "evaluation": "Check the four active coordinates, zero terminal logits, both signed choices of log three and all three expected rewards at unit prize."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The two active columns have opposite action labels."
+          }
+        },
+        {
+          "label": "Midpoint of the logits",
+          "pages": "printed 115 / PDF 127",
+          "pdf_page": 127,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=127",
+          "math": "\\tfrac12\\theta_++\\tfrac12\\theta_-=\\theta(0)",
+          "fallback": "The parameter midpoint is the zero-logit table.",
+          "plain": "The parameter midpoint is the zero-logit table.",
+          "relationship": "Check every state-action coordinate.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Figure 9.1 has five states and two actions, up and right. Only right then up pays, with reward r on the second action. Terminal choices repeat the zero-reward self-loop. Use the full real logit table and the stationary discounted value from the first chapter.",
+            "assumptions": "The two endpoint tables.",
+            "parameters": "The equal mixture of parameter vectors.",
+            "guarantee": "The parameter midpoint is the zero-logit table.",
+            "evaluation": "Check the four active coordinates, zero terminal logits, both signed choices of log three and all three expected rewards at unit prize."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Concavity uses a midpoint of parameters."
+          }
+        },
+        {
+          "label": "Unweighted reward fractions",
+          "pages": "printed 116 / PDF 128",
+          "pdf_page": 128,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=128",
+          "math": "F_+=9r/16,\\ F_-=r/16,\\ F_0=r/4",
+          "fallback": "The unweighted two-move expectation recovers the three printed fractions.",
+          "plain": "The unweighted two-move expectation recovers the three printed fractions.",
+          "relationship": "Multiply the two row probabilities by the prize.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Figure 9.1 has five states and two actions, up and right. Only right then up pays, with reward r on the second action. Terminal choices repeat the zero-reward self-loop. Use the full real logit table and the stationary discounted value from the first chapter.",
+            "assumptions": "The finite two-move reward sum.",
+            "parameters": "Any real prize.",
+            "guarantee": "The unweighted two-move expectation recovers the three printed fractions.",
+            "evaluation": "Check the four active coordinates, zero terminal logits, both signed choices of log three and all three expected rewards at unit prize."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The stationary discounted value has an extra factor."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Why log three gives simple fractions",
+        "intro": "Take unit reward and evaluate the two tables from the book together with their axis midpoint.",
+        "steps": [
+          {
+            "title": "Positive logit",
+            "detail": "Exponentiating log three gives three.",
+            "math": "p=q=3/4,\\quad F=9/16",
+            "fallback": "Each probability contributes one factor of three quarters."
+          },
+          {
+            "title": "Negative logit",
+            "detail": "Exponentiating minus log three gives one third.",
+            "math": "p=q=1/4,\\quad F=1/16",
+            "fallback": "Each route action is now less likely than its alternative."
+          },
+          {
+            "title": "Midpoint",
+            "detail": "All logits vanish in the average table.",
+            "math": "p=q=1/2,\\quad F=1/4",
+            "fallback": "Each route action is equally likely as its alternative."
+          }
+        ],
+        "takeaway": "The mean endpoint reward is five sixteenths. The reward at the midpoint table is only four sixteenths.",
+        "boundary": "The terminal logits can be fixed at zero since the two outgoing actions at any terminal state have the same effect."
+      },
+      "proof_bridge": {
+        "title": "Evaluate the finite sum before testing curvature",
+        "summary": "The two-move formula explicitly sums over the first action and the action at its successor.",
+        "steps": [
+          {
+            "title": "Expand four possibilities",
+            "detail": "Only the right-then-up route pays.",
+            "math": "F(\\theta)=\\pi_1(R)\\pi_2(U)r",
+            "fallback": "All first rewards and the three other second rewards vanish."
+          },
+          {
+            "title": "Take the logit midpoint",
+            "detail": "The two nonzero entries of the endpoint tables have opposite signs.",
+            "math": "(\\theta_++\\theta_-)/2=\\theta(0)",
+            "fallback": "The equality holds in the entire five-by-two table."
+          },
+          {
+            "title": "Substitute the probabilities",
+            "detail": "Square the common probability for each table.",
+            "math": "F_+=9r/16,\\ F_-=r/16,\\ F_0=r/4",
+            "fallback": "These are the three quantities in the unweighted calculation."
+          }
+        ],
+        "boundary": "The unweighted arithmetic identities allow any real r. The discounted MDP witness uses a positive r at most one."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Definition of state value",
+          "pages": "printed p. 4 / PDF p. 16",
+          "pdf_page": 16,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=16"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The midpoint calculation",
+          "pages": "printed p. 116 / PDF p. 128",
+          "pdf_page": 128,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=128"
+        }
+      ]
+    },
+    {
+      "slug": "rl-nonconcave-softmax",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section 9.3, Proposition 9.7",
+        "pages": "printed p. 116 / PDF p. 128",
+        "pdf_page": 128,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=128"
+      },
+      "notation": [
+        {
+          "term": "F",
+          "meaning": "Unweighted two-move expected reward."
+        },
+        {
+          "term": "c",
+          "meaning": "Scale multiplying the unweighted expectation."
+        },
+        {
+          "term": "V",
+          "meaning": "Actual discounted start value."
+        },
+        {
+          "term": "Δ",
+          "meaning": "Mean of endpoint values minus the midpoint value."
+        }
+      ],
+      "algorithm": {
+        "title": "Test one pair of logit tables",
+        "kind": "A strict midpoint violation",
+        "steps": [
+          {
+            "title": "Average the endpoint values",
+            "detail": "The high and low expected rewards have weights nine and one in sixteenths.",
+            "math": "(V_++V_-)/2=5\\gamma r/16",
+            "fallback": "Both include the one-step discount."
+          },
+          {
+            "title": "Evaluate the midpoint table",
+            "detail": "The zero logits make both route choices fair.",
+            "math": "V_0=\\gamma r/4",
+            "fallback": "The midpoint value is four sixteenths of the discounted reward."
+          },
+          {
+            "title": "Compare",
+            "detail": "Subtract the midpoint from the endpoint average.",
+            "math": "\\Delta=\\gamma r/16>0",
+            "fallback": "Concavity would require this difference to be nonpositive."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.fork_gap",
+        "BanditRLProof.PolicyGradient.positive_fork_gap",
+        "BanditRLProof.PolicyGradient.fork_discounted",
+        "BanditRLProof.PolicyGradient.proposition_9_7"
+      ],
+      "source_theorems": [
+        {
+          "label": "Exact midpoint difference",
+          "pages": "printed 116 / PDF 128",
+          "pdf_page": 128,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=128",
+          "math": "\\Delta_c=cr/16",
+          "fallback": "The endpoint average minus the midpoint of the scaled objective is exactly this amount.",
+          "plain": "The endpoint average minus the midpoint of the scaled objective is exactly this amount.",
+          "relationship": "Substitute the three unweighted reward values and simplify.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Figure 9.1 has five states and two actions, up and right. Only right then up pays, with reward r on the second action. Terminal choices repeat the zero-reward self-loop. Use the full real logit table and the stationary discounted value from the first chapter.",
+            "assumptions": "The signed logit tables and their midpoint.",
+            "parameters": "Any real reward and scale.",
+            "guarantee": "The endpoint average minus the midpoint of the scaled objective is exactly this amount.",
+            "evaluation": "Check the gap at one half discount, the unweighted objective, two actual discounted values, the discount correction and a concrete nonconcavity witness."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Any real scale is allowed at this stage."
+          }
+        },
+        {
+          "label": "Positive scaling",
+          "pages": "printed 116 / PDF 128",
+          "pdf_page": 128,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=128",
+          "math": "c,r>0\\ \\Longrightarrow\\ \\Delta_c>0",
+          "fallback": "For positive reward and positive scale the scaled objective fails concavity on the full table space.",
+          "plain": "For positive reward and positive scale the scaled objective fails concavity on the full table space.",
+          "relationship": "Apply the concavity inequality at equal weights and compare signs.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Figure 9.1 has five states and two actions, up and right. Only right then up pays, with reward r on the second action. Terminal choices repeat the zero-reward self-loop. Use the full real logit table and the stationary discounted value from the first chapter.",
+            "assumptions": "Both scale and reward strictly positive.",
+            "parameters": "The full logit space.",
+            "guarantee": "For positive reward and positive scale the scaled objective fails concavity on the full table space.",
+            "evaluation": "Check the gap at one half discount, the unweighted objective, two actual discounted values, the discount correction and a concrete nonconcavity witness."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The proof uses two positive parameters."
+          }
+        },
+        {
+          "label": "Relating the two objectives",
+          "pages": "printed 115 / PDF 127",
+          "pdf_page": 127,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=127",
+          "math": "V^{\\pi_\\theta}(s_1)=\\gamma F(\\theta)",
+          "fallback": "The discounted path value is the scaled two-move expectation.",
+          "plain": "The discounted path value is the scaled two-move expectation.",
+          "relationship": "Substitute the two action masses into the value formula.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Figure 9.1 has five states and two actions, up and right. Only right then up pays, with reward r on the second action. Terminal choices repeat the zero-reward self-loop. Use the full real logit table and the stationary discounted value from the first chapter.",
+            "assumptions": "A Markov softmax kernel, unit reward range and discount below one and nonnegative.",
+            "parameters": "Any real table.",
+            "guarantee": "The discounted path value is the scaled two-move expectation.",
+            "evaluation": "Check the gap at one half discount, the unweighted objective, two actual discounted values, the discount correction and a concrete nonconcavity witness."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The scale follows from the time of payment."
+          }
+        },
+        {
+          "label": "Proposition 9.7",
+          "pages": "printed 116 / PDF 128",
+          "pdf_page": 128,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=128",
+          "math": "V_{\\rm mid}<\\tfrac12(V_1+V_2)",
+          "fallback": "The five-state discounted MDP supplies a tabular softmax objective that is nonconcave.",
+          "plain": "The five-state discounted MDP supplies a tabular softmax objective that is nonconcave.",
+          "relationship": "Construct the Markov policy at every logit table and transfer the scaled objective's violation.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Figure 9.1 has five states and two actions, up and right. Only right then up pays, with reward r on the second action. Terminal choices repeat the zero-reward self-loop. Use the full real logit table and the stationary discounted value from the first chapter.",
+            "assumptions": "Positive reward at most one and a discount strictly between zero and one.",
+            "parameters": "All real five-state, two-action logit tables.",
+            "guarantee": "The five-state discounted MDP supplies a tabular softmax objective that is nonconcave.",
+            "evaluation": "Check the gap at one half discount, the unweighted objective, two actual discounted values, the discount correction and a concrete nonconcavity witness."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The printed unweighted fractions were checked separately."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A strict gap at half discount",
+        "intro": "Use unit reward and discount one half. Only the second action can pay.",
+        "steps": [
+          {
+            "title": "Discount the endpoints",
+            "detail": "The original fractions are halved.",
+            "math": "V_+=9/32,\\quad V_-=1/32",
+            "fallback": "Their average is five thirty-seconds."
+          },
+          {
+            "title": "Discount the midpoint",
+            "detail": "The original quarter is also halved.",
+            "math": "V_0=1/8=4/32",
+            "fallback": "The gap comes from the two probabilities being multiplied."
+          },
+          {
+            "title": "Compare the fractions",
+            "detail": "The endpoint average is strictly larger.",
+            "math": "5/32-4/32=1/32",
+            "fallback": "These particular parameters violate concavity."
+          }
+        ],
+        "takeaway": "A positive common scale preserves the direction of the strict inequality. This is why restoring the discount keeps the existential conclusion valid.",
+        "boundary": "At zero discount or zero reward the midpoint gap vanishes and this example is flat at the start."
+      },
+      "proof_bridge": {
+        "title": "Use the full trajectory objective",
+        "summary": "A concave function on the entire parameter space would satisfy the midpoint inequality for every pair.",
+        "steps": [
+          {
+            "title": "Compute a scaled difference",
+            "detail": "First multiply the two-move expression by any common scale c.",
+            "math": "\\Delta_c=cr/16",
+            "fallback": "The arithmetic identity holds for every real scale."
+          },
+          {
+            "title": "Test concavity",
+            "detail": "Use the pair of signed logit tables and the exact midpoint identity.",
+            "math": "c>0,\\ r>0\\Longrightarrow\\Delta_c>0",
+            "fallback": "The resulting sign contradicts the defining inequality."
+          },
+          {
+            "title": "Identify the path value",
+            "detail": "Use the kernel masses in the Bellman formula.",
+            "math": "V^{\\pi_\\theta}(s_1)=\\gamma F(\\theta)",
+            "fallback": "Choose the positive scale to be the actual discount."
+          }
+        ],
+        "boundary": "The proposition gives a concrete witness on the full real parameter table. It does not require an optimizing parameter to exist."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The five-state diagram",
+          "pages": "printed p. 115 / PDF p. 127",
+          "pdf_page": 127,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=127"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The discounted state value",
+          "pages": "printed p. 4 / PDF p. 16",
+          "pdf_page": 16,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=16"
+        }
+      ]
     }
   ]
 }
