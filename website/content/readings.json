@@ -100980,6 +100980,802 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=125"
         }
       ]
+    },
+    {
+      "slug": "online-square-sample",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 3.2, Example 3.12, linear regression",
+        "pages": "printed p. 29 / PDF p. 41",
+        "pdf_page": 41,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=41"
+      },
+      "notation": [
+        {
+          "term": "z",
+          "meaning": "Feature vector."
+        },
+        {
+          "term": "x",
+          "meaning": "Fixed regression weight."
+        },
+        {
+          "term": "y",
+          "meaning": "Real response."
+        },
+        {
+          "term": "p",
+          "meaning": "Scalar prediction."
+        }
+      ],
+      "algorithm": {
+        "title": "Compute one sample loss",
+        "kind": "Linear regression on a labeled pair",
+        "steps": [
+          {
+            "title": "Predict",
+            "detail": "Take the feature against the fixed weight.",
+            "math": "p=\\langle z,x\\rangle",
+            "fallback": "This is a real number."
+          },
+          {
+            "title": "Form the residual",
+            "detail": "Subtract the observed response.",
+            "math": "e=p-y",
+            "fallback": "A negative residual means the prediction was too small."
+          },
+          {
+            "title": "Score the error",
+            "detail": "Square the residual without further scaling.",
+            "math": "L_x(z,y)=e^2",
+            "fallback": "Either sign of the same error has the same loss."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineRisk.example_3_12",
+        "BanditRL.OnlineRisk.square_fit",
+        "BanditRL.OnlineRisk.opposite_targets"
+      ],
+      "source_theorems": [
+        {
+          "label": "Example 3.12, the sample loss",
+          "pages": "printed 29 / PDF 41",
+          "pdf_page": 41,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=41",
+          "math": "L_x(z,y)=(\\langle z,x\\rangle-y)^2",
+          "fallback": "The unscaled square loss is measurable in the labeled pair at a fixed weight.",
+          "plain": "The unscaled square loss is measurable in the labeled pair at a fixed weight.",
+          "relationship": "Compose the coordinate projections with the continuous predictor, subtraction and square.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Use a finite-dimensional real inner product space of features with its Borel sets. The response is a real number. Fix the weight vector before considering the observation.",
+            "assumptions": "A finite-dimensional real inner product feature space with Borel sets.",
+            "parameters": "Every fixed weight.",
+            "guarantee": "The unscaled square loss is measurable in the labeled pair at a fixed weight.",
+            "evaluation": "Check a perfect prediction, a residual of two, a zero-dimensional feature, opposite targets and arbitrarily large residuals."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The label is any real response."
+          }
+        },
+        {
+          "label": "Exact fit and nonnegativity",
+          "pages": "printed 29 / PDF 41",
+          "pdf_page": 41,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=41",
+          "math": "L_x\\ge0,\\quad L_x=0\\iff p=y",
+          "fallback": "Zero loss means an exact prediction.",
+          "plain": "Zero loss means an exact prediction.",
+          "relationship": "Apply nonnegativity and the zero criterion for a real square.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a finite-dimensional real inner product space of features with its Borel sets. The response is a real number. Fix the weight vector before considering the observation.",
+            "assumptions": "A real inner product feature space.",
+            "parameters": "Any weight, feature and real label.",
+            "guarantee": "Zero loss means an exact prediction.",
+            "evaluation": "Check a perfect prediction, a residual of two, a zero-dimensional feature, opposite targets and arbitrarily large residuals."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "There is no restriction on the size of a residual."
+          }
+        },
+        {
+          "label": "Opposite targets",
+          "pages": "printed 29 / PDF 41",
+          "pdf_page": 41,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=41",
+          "math": "\\tfrac12(L_x(z,1)+L_x(z,-1))=p^2+1",
+          "fallback": "Two opposite responses at the same feature have average loss equal to one plus the squared prediction.",
+          "plain": "Two opposite responses at the same feature have average loss equal to one plus the squared prediction.",
+          "relationship": "Expand the squares so the cross terms cancel.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a finite-dimensional real inner product space of features with its Borel sets. The response is a real number. Fix the weight vector before considering the observation.",
+            "assumptions": "A common weight and feature.",
+            "parameters": "The two responses are plus and minus one.",
+            "guarantee": "Two opposite responses at the same feature have average loss equal to one plus the squared prediction.",
+            "evaluation": "Check a perfect prediction, a residual of two, a zero-dimensional feature, opposite targets and arbitrarily large residuals."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This calculation is an illustration of an irreducible loss."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Identical features with opposite responses",
+        "intro": "Present the same feature twice, with responses one and minus one. The learner must give both observations the same prediction.",
+        "steps": [
+          {
+            "title": "Write the two errors",
+            "detail": "A single prediction has two different residuals.",
+            "math": "p-1,\\quad p+1",
+            "fallback": "Neither choice of label can be ignored."
+          },
+          {
+            "title": "Average their squares",
+            "detail": "The linear terms cancel.",
+            "math": "\\tfrac12((p-1)^2+(p+1)^2)=p^2+1",
+            "fallback": "The remaining square is nonnegative."
+          },
+          {
+            "title": "Minimize",
+            "detail": "Choose the zero prediction.",
+            "math": "\\min_p (p^2+1)=1",
+            "fallback": "A zero weight realizes that prediction."
+          }
+        ],
+        "takeaway": "The minimum average loss is positive even when the optimizer is known exactly.",
+        "boundary": "With no feature coordinates the prediction is zero. The loss is the square of the response."
+      },
+      "proof_bridge": {
+        "title": "Check the observation map",
+        "summary": "Only the labeled pair moves in this measurability claim.",
+        "steps": [
+          {
+            "title": "Project the observation",
+            "detail": "Read the feature and real response separately.",
+            "math": "\\xi\\mapsto (z,y)",
+            "fallback": "The coordinate projections are measurable."
+          },
+          {
+            "title": "Use the continuous operations",
+            "detail": "Inner product against a fixed vector, subtraction and squaring preserve measurability.",
+            "math": "\\xi\\mapsto(\\langle z,x\\rangle-y)^2",
+            "fallback": "This supplies the loss section in the learning problem."
+          },
+          {
+            "title": "Locate the zeros",
+            "detail": "A square vanishes exactly when its base vanishes.",
+            "math": "L_x(z,y)=0\\iff p=y",
+            "fallback": "The prediction must equal the observed label."
+          }
+        ],
+        "boundary": "Measurability in the observation allows the expected loss to be studied. Moment bounds are a separate question."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The binary loss examples",
+          "pages": "printed p. 30 / PDF p. 42",
+          "pdf_page": 42,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=42"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Empirical risk",
+          "pages": "printed p. 31 / PDF p. 43",
+          "pdf_page": 43,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=43"
+        }
+      ]
+    },
+    {
+      "slug": "online-hinge-sample",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 3.2, Example 3.13, binary hinge loss",
+        "pages": "printed p. 30 / PDF p. 42",
+        "pdf_page": 42,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=42"
+      },
+      "notation": [
+        {
+          "term": "z",
+          "meaning": "Feature vector."
+        },
+        {
+          "term": "y",
+          "meaning": "Observed sign."
+        },
+        {
+          "term": "p",
+          "meaning": "Linear prediction."
+        },
+        {
+          "term": "m",
+          "meaning": "Signed margin."
+        }
+      ],
+      "algorithm": {
+        "title": "Form a signed prediction",
+        "kind": "Hinge loss and signed labels",
+        "steps": [
+          {
+            "title": "Read the sign",
+            "detail": "The two labels are encoded by a bit.",
+            "math": "y\\in\\{-1,1\\}",
+            "fallback": "A false bit represents minus one."
+          },
+          {
+            "title": "Take the margin",
+            "detail": "Use a positive margin for agreement.",
+            "math": "m=y\\langle z,x\\rangle",
+            "fallback": "A confidently wrong prediction gives a large negative margin."
+          },
+          {
+            "title": "Measure the shortfall",
+            "detail": "Clipping the shortfall at zero creates a flat region.",
+            "math": "H=\\max(1-m,0)",
+            "fallback": "Margins above one incur no loss."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineRisk.example_3_13",
+        "BanditRL.OnlineRisk.hinge_training_sample",
+        "BanditRL.OnlineRisk.hinge_thresholds"
+      ],
+      "source_theorems": [
+        {
+          "label": "Example 3.13, hinge on a sample",
+          "pages": "printed 30 / PDF 42",
+          "pdf_page": 42,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=42",
+          "math": "H_x(z,y)=\\max(1-y\\langle z,x\\rangle,0)",
+          "fallback": "The signed hinge is measurable in a labeled observation.",
+          "plain": "The signed hinge is measurable in a labeled observation.",
+          "relationship": "Move the sign into the feature and take the real value of the existing hinge.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A prediction rule takes a feature vector to a real number. Keep the weight fixed when checking measurability in a labeled observation. True and false encode labels plus one and minus one. The features are in a finite-dimensional real inner product space with Borel sets.",
+            "assumptions": "A finite-dimensional real Borel inner product space with binary labels.",
+            "parameters": "Every fixed weight.",
+            "guarantee": "The signed hinge is measurable in a labeled observation.",
+            "evaluation": "Check a zero feature for either label, the exact unit margin, a wrong label with loss three, simultaneous sign reversal and the indexed training loss."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The two sign labels are represented by a Boolean value."
+          }
+        },
+        {
+          "label": "The indexed training value",
+          "pages": "printed 30 / PDF 42",
+          "pdf_page": 42,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=42",
+          "math": "H_x(z_i,y_i)=H_i(x)",
+          "fallback": "Selecting an example and then taking the loss gives the indexed training hinge.",
+          "plain": "Selecting an example and then taking the loss gives the indexed training hinge.",
+          "relationship": "Unfold the two definitions with the shared sign convention.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A prediction rule takes a feature vector to a real number. Keep the weight fixed when checking measurability in a labeled observation. True and false encode labels plus one and minus one. The features are in a finite-dimensional real inner product space with Borel sets.",
+            "assumptions": "A finite array of features and Boolean labels.",
+            "parameters": "Any available index and weight.",
+            "guarantee": "Selecting an example and then taking the loss gives the indexed training hinge.",
+            "evaluation": "Check a zero feature for either label, the exact unit margin, a wrong label with loss three, simultaneous sign reversal and the indexed training loss."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This is an identity for every training index."
+          }
+        },
+        {
+          "label": "Both inclusive thresholds",
+          "pages": "printed 30 / PDF 42",
+          "pdf_page": 42,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=42",
+          "math": "\\begin{gathered}H=0\\iff m\\ge1\\\\H\\ge1\\iff m\\le0\\end{gathered}",
+          "fallback": "Loss vanishes from margin one onward and reaches at least one at every nonpositive margin.",
+          "plain": "Loss vanishes from margin one onward and reaches at least one at every nonpositive margin.",
+          "relationship": "Use the maximum formula and compare its two branches.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A prediction rule takes a feature vector to a real number. Keep the weight fixed when checking measurability in a labeled observation. True and false encode labels plus one and minus one. The features are in a finite-dimensional real inner product space with Borel sets.",
+            "assumptions": "A real inner product predictor and a sign label.",
+            "parameters": "Any feature and weight.",
+            "guarantee": "Loss vanishes from margin one onward and reaches at least one at every nonpositive margin.",
+            "evaluation": "Check a zero feature for either label, the exact unit margin, a wrong label with loss three, simultaneous sign reversal and the indexed training loss."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Both equalities at the thresholds are included."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "One prediction and two labels",
+        "intro": "Take one real feature equal to one and a weight equal to two.",
+        "steps": [
+          {
+            "title": "Use the positive label",
+            "detail": "The prediction has the correct sign with room to spare.",
+            "math": "m=2,\\quad H=0",
+            "fallback": "The margin is above one."
+          },
+          {
+            "title": "Change only the label",
+            "detail": "The prediction is now on the wrong side.",
+            "math": "m=-2,\\quad H=3",
+            "fallback": "The shortfall is three."
+          },
+          {
+            "title": "Reverse the feature too",
+            "detail": "Changing both signs preserves the original margin.",
+            "math": "(-1)(-2)=2",
+            "fallback": "The loss is zero again."
+          }
+        ],
+        "takeaway": "Only the signed margin enters the loss.",
+        "boundary": "At the decision boundary the margin is zero and the loss is one. At margin one the loss is zero."
+      },
+      "proof_bridge": {
+        "title": "Relate the sample to the indexed loss",
+        "summary": "The earlier training problem stored features and labels in separate finite arrays.",
+        "steps": [
+          {
+            "title": "Move the sign",
+            "detail": "Use real linearity of the inner product.",
+            "math": "\\langle yz,x\\rangle=y\\langle z,x\\rangle",
+            "fallback": "The sign can be placed on the feature."
+          },
+          {
+            "title": "Reuse the training definition",
+            "detail": "Select the feature and sign at the same index.",
+            "math": "H_x(z_i,y_i)=H_i(x)",
+            "fallback": "The labeled sample gives exactly the indexed value."
+          },
+          {
+            "title": "Read both thresholds",
+            "detail": "Examine the maximum of zero and the signed shortfall.",
+            "math": "H=0\\iff m\\ge1",
+            "fallback": "The same maximum is at least one precisely for a nonpositive margin."
+          }
+        ],
+        "boundary": "The measurability statement is about the data with the predictor held fixed. The threshold identities are pointwise."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Learning from labeled pairs",
+          "pages": "printed p. 29 / PDF p. 41",
+          "pdf_page": 41,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=41"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Validation with losses in the unit interval",
+          "pages": "printed p. 31 / PDF p. 43",
+          "pdf_page": 43,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=43"
+        }
+      ]
+    },
+    {
+      "slug": "online-logistic-sample",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 3.2, Example 3.14, logistic loss of a network score",
+        "pages": "printed p. 30 / PDF p. 42",
+        "pdf_page": 42,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=42"
+      },
+      "notation": [
+        {
+          "term": "w",
+          "meaning": "Fixed predictor weights."
+        },
+        {
+          "term": "φ",
+          "meaning": "A real-valued score function."
+        },
+        {
+          "term": "m",
+          "meaning": "The label times the score."
+        },
+        {
+          "term": "L",
+          "meaning": "The natural logistic loss."
+        }
+      ],
+      "algorithm": {
+        "title": "Compute the logarithmic penalty",
+        "kind": "A measurable logistic loss",
+        "steps": [
+          {
+            "title": "Take the score",
+            "detail": "The network produces a real value.",
+            "math": "p=\\phi_w(z)",
+            "fallback": "It need not be a probability."
+          },
+          {
+            "title": "Apply the observed label",
+            "detail": "Multiply by the sign and negate the resulting margin.",
+            "math": "-m=-yp",
+            "fallback": "A positive margin gives a negative exponent."
+          },
+          {
+            "title": "Take the natural logarithm",
+            "detail": "Add one before applying the logarithm.",
+            "math": "L=\\log(1+\\exp(-m))",
+            "fallback": "Its argument is always greater than one."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineRisk.example_3_14",
+        "BanditRL.OnlineRisk.logistic_training_sample",
+        "BanditRL.OnlineRisk.logistic_threshold"
+      ],
+      "source_theorems": [
+        {
+          "label": "Example 3.14, logistic sample loss",
+          "pages": "printed 30 / PDF 42",
+          "pdf_page": 42,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=42",
+          "math": "L=\\log(1+\\exp(-y\\phi_w(z)))",
+          "fallback": "A measurable score section at a fixed weight gives this measurable loss on a labeled observation.",
+          "plain": "A measurable score section at a fixed weight gives this measurable loss on a labeled observation.",
+          "relationship": "Compose the score and sign maps with the real exponential and logarithm.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A prediction rule takes a feature vector to a real number. Keep the weight fixed when checking measurability in a labeled observation. True and false encode labels plus one and minus one. The score can be any measurable function of the feature at the chosen weight.",
+            "assumptions": "Any measurable feature space and a real score measurable at the chosen weight.",
+            "parameters": "Boolean sign label and fixed weight.",
+            "guarantee": "A measurable score section at a fixed weight gives this measurable loss on a labeled observation.",
+            "evaluation": "Use a constant score, either sign at a tie, a positive margin and arbitrarily large adverse margins. Check the earlier indexed logistic formula for a linear predictor."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The source leaves the network architecture open."
+          }
+        },
+        {
+          "label": "Linear logistic specialization",
+          "pages": "printed 30 / PDF 42",
+          "pdf_page": 42,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=42",
+          "math": "L_x(z_i,y_i)=L_i(x)",
+          "fallback": "A linear score gives the indexed logistic training loss after encoding the signs.",
+          "plain": "A linear score gives the indexed logistic training loss after encoding the signs.",
+          "relationship": "Substitute the inner product in the score position.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A prediction rule takes a feature vector to a real number. Keep the weight fixed when checking measurability in a labeled observation. True and false encode labels plus one and minus one. The score can be any measurable function of the feature at the chosen weight.",
+            "assumptions": "A real inner product space and a finite labeled sample.",
+            "parameters": "Any valid training index and parameter.",
+            "guarantee": "A linear score gives the indexed logistic training loss after encoding the signs.",
+            "evaluation": "Use a constant score, either sign at a tie, a positive margin and arbitrarily large adverse margins. Check the earlier indexed logistic formula for a linear predictor."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The sample and the training array use the same feature and sign."
+          }
+        },
+        {
+          "label": "Positive loss and the tie threshold",
+          "pages": "printed 30 / PDF 42",
+          "pdf_page": 42,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=42",
+          "math": "\\begin{gathered}L>0\\\\L\\ge\\log 2\\iff m\\le0\\end{gathered}",
+          "fallback": "The loss is positive and reaches or exceeds log two exactly for nonpositive margins.",
+          "plain": "The loss is positive and reaches or exceeds log two exactly for nonpositive margins.",
+          "relationship": "Use positivity of the exponential and compare the logarithm arguments.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A prediction rule takes a feature vector to a real number. Keep the weight fixed when checking measurability in a labeled observation. True and false encode labels plus one and minus one. The score can be any measurable function of the feature at the chosen weight.",
+            "assumptions": "An arbitrary real scoring rule.",
+            "parameters": "Any feature, label and weight.",
+            "guarantee": "The loss is positive and reaches or exceeds log two exactly for nonpositive margins.",
+            "evaluation": "Use a constant score, either sign at a tie, a positive margin and arbitrarily large adverse margins. Check the earlier indexed logistic formula for a linear predictor."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "All comparisons are pointwise for a real score."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A constant score",
+        "intro": "Choose a model that always returns the same real value. Changing the score or label isolates the effect of the sign.",
+        "steps": [
+          {
+            "title": "Predict zero",
+            "detail": "Either label gives zero margin.",
+            "math": "L=\\log 2",
+            "fallback": "The exponential equals one."
+          },
+          {
+            "title": "Predict two for a positive label",
+            "detail": "The margin is now positive.",
+            "math": "\\log(1+e^{-2})<\\log 2",
+            "fallback": "The loss decreases but stays positive."
+          },
+          {
+            "title": "Predict a large value for a negative label",
+            "detail": "The exponent is the positive score itself.",
+            "math": "\\log(1+e^M)>M",
+            "fallback": "There is no global upper bound of one."
+          }
+        ],
+        "takeaway": "A large score can help one label and penalize the other without limit.",
+        "boundary": "For every finite real score this loss remains strictly positive."
+      },
+      "proof_bridge": {
+        "title": "Use monotonicity and measurability",
+        "summary": "The score section and sign are measurable in their respective input coordinates.",
+        "steps": [
+          {
+            "title": "Compose the operations",
+            "detail": "Real multiplication, exponential and the logarithm on positive inputs preserve measurability.",
+            "math": "(z,y)\\mapsto\\log(1+e^{-y\\phi_w(z)})",
+            "fallback": "No distribution enters the calculation."
+          },
+          {
+            "title": "Check the linear case",
+            "detail": "Insert a scalar inner product for the score.",
+            "math": "\\phi_x(z)=\\langle z,x\\rangle",
+            "fallback": "The formula coincides with the indexed training loss."
+          },
+          {
+            "title": "Compare with a tie",
+            "detail": "Use strict monotonicity of the logarithm and exponential.",
+            "math": "\\log 2\\le L\\iff m\\le0",
+            "fallback": "This includes the zero margin."
+          }
+        ],
+        "boundary": "The logistic loss is a measurable section for every weight whose score is measurable. A concrete network supplies such a score on the next page of this route."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Learning from labeled pairs",
+          "pages": "printed p. 29 / PDF p. 41",
+          "pdf_page": 41,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=41"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Validation with losses in the unit interval",
+          "pages": "printed p. 31 / PDF p. 43",
+          "pdf_page": 43,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=43"
+        }
+      ]
+    },
+    {
+      "slug": "online-hidden-score",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 3.2, a finite network for Example 3.14",
+        "pages": "printed p. 30 / PDF p. 42",
+        "pdf_page": 42,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=42"
+      },
+      "notation": [
+        {
+          "term": "uᵢ",
+          "meaning": "Weight vector of a hidden unit."
+        },
+        {
+          "term": "bᵢ",
+          "meaning": "Hidden bias."
+        },
+        {
+          "term": "cᵢ",
+          "meaning": "Output coefficient."
+        },
+        {
+          "term": "b₀",
+          "meaning": "Output bias."
+        }
+      ],
+      "algorithm": {
+        "title": "Evaluate a hidden layer",
+        "kind": "A finite ReLU network",
+        "steps": [
+          {
+            "title": "Take affine scores",
+            "detail": "Use a separate weight vector and bias in each unit.",
+            "math": "q_i=\\langle z,u_i\\rangle+b_i",
+            "fallback": "The feature is common to all units."
+          },
+          {
+            "title": "Apply ReLU",
+            "detail": "Clip every negative value at zero.",
+            "math": "a_i=\\max(q_i,0)",
+            "fallback": "The bend preserves continuity."
+          },
+          {
+            "title": "Form one output",
+            "detail": "Weight the activations and add the output bias.",
+            "math": "\\phi_w(z)=b_0+\\sum_i c_i a_i",
+            "fallback": "This real score can be used in the logistic loss."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineRisk.hidden_continuous",
+        "BanditRL.OnlineRisk.hidden_logistic",
+        "BanditRL.OnlineRisk.hidden_linear"
+      ],
+      "source_theorems": [
+        {
+          "label": "Continuous finite network",
+          "pages": "printed 30 / PDF 42",
+          "pdf_page": 42,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=42",
+          "math": "\\phi_w(z)=b_0+\\sum_i c_i\\max(q_i,0)",
+          "fallback": "A finite hidden ReLU layer with biases is continuous in the input.",
+          "plain": "A finite hidden ReLU layer with biases is continuous in the input.",
+          "relationship": "Compose the inner product and maximum with a finite sum.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take finitely many hidden units with a real input vector, a hidden bias and an output coefficient for each unit. Include a separate real output bias. The measurable statement uses finite-dimensional Borel features and sign labels.",
+            "assumptions": "A real inner product space and a finite collection of hidden units.",
+            "parameters": "Any fixed real network weights and biases.",
+            "guarantee": "A finite hidden ReLU layer with biases is continuous in the input.",
+            "evaluation": "Check a hidden unit below, at and above its bend. Verify that it need not be affine, that an empty layer returns the output bias and that two opposite units reproduce the linear loss."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The width can be zero."
+          }
+        },
+        {
+          "label": "A measurable network loss",
+          "pages": "printed 30 / PDF 42",
+          "pdf_page": 42,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=42",
+          "math": "L_w(z,y)=\\log(1+e^{-y\\phi_w(z)})",
+          "fallback": "The network supplies a measurable section of the logistic loss with its exact substituted score.",
+          "plain": "The network supplies a measurable section of the logistic loss with its exact substituted score.",
+          "relationship": "Use continuity of the score and apply the general loss example.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take finitely many hidden units with a real input vector, a hidden bias and an output coefficient for each unit. Include a separate real output bias. The measurable statement uses finite-dimensional Borel features and sign labels.",
+            "assumptions": "Finite-dimensional real Borel features with binary sign labels.",
+            "parameters": "Any finite width and fixed weight tuple.",
+            "guarantee": "The network supplies a measurable section of the logistic loss with its exact substituted score.",
+            "evaluation": "Check a hidden unit below, at and above its bend. Verify that it need not be affine, that an empty layer returns the output bias and that two opposite units reproduce the linear loss."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The input to the network is the feature, while the loss also sees the label."
+          }
+        },
+        {
+          "label": "Two units give a linear score",
+          "pages": "printed 30 / PDF 42",
+          "pdf_page": 42,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=42",
+          "math": "\\max(p,0)-\\max(-p,0)=p",
+          "fallback": "A hidden pair with opposite input weights and opposite output coefficients gives the original linear prediction.",
+          "plain": "A hidden pair with opposite input weights and opposite output coefficients gives the original linear prediction.",
+          "relationship": "Split on the sign of the inner product and simplify both maxima.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take finitely many hidden units with a real input vector, a hidden bias and an output coefficient for each unit. Include a separate real output bias. The measurable statement uses finite-dimensional Borel features and sign labels.",
+            "assumptions": "A real inner product space.",
+            "parameters": "Any weight vector and feature.",
+            "guarantee": "A hidden pair with opposite input weights and opposite output coefficients gives the original linear prediction.",
+            "evaluation": "Check a hidden unit below, at and above its bend. Verify that it need not be affine, that an empty layer returns the output bias and that two opposite units reproduce the linear loss."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Both hidden biases and the output bias vanish in this construction."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "One unit with a bend",
+        "intro": "Use a scalar feature and the score given by minus two plus three times the positive part of twice the input minus one.",
+        "steps": [
+          {
+            "title": "Before the bend",
+            "detail": "At zero the hidden preactivation is negative.",
+            "math": "\\phi(0)=-2",
+            "fallback": "Only the output bias remains."
+          },
+          {
+            "title": "At the bend",
+            "detail": "The hidden preactivation just reaches zero.",
+            "math": "\\phi(1/2)=-2",
+            "fallback": "The output is continuous here."
+          },
+          {
+            "title": "Beyond the bend",
+            "detail": "At one the hidden unit is active.",
+            "math": "\\phi(1)=-2+3=1",
+            "fallback": "The midpoint value differs from the average of the two endpoint values."
+          }
+        ],
+        "takeaway": "A nonlinear score can still be continuous and measurable.",
+        "boundary": "An empty hidden layer leaves exactly the output bias."
+      },
+      "proof_bridge": {
+        "title": "Recover a linear score exactly",
+        "summary": "A pair of units can carry the positive and negative parts of one prediction.",
+        "steps": [
+          {
+            "title": "Choose opposing directions",
+            "detail": "Let the underlying score be p and set both biases to zero.",
+            "math": "q_+=p,\\quad q_-=-p",
+            "fallback": "The two weight vectors are opposites."
+          },
+          {
+            "title": "Subtract the activations",
+            "detail": "Choose output coefficients plus one and minus one.",
+            "math": "\\max(p,0)-\\max(-p,0)=p",
+            "fallback": "Either sign of p gives the same identity."
+          },
+          {
+            "title": "Substitute the recovered score",
+            "detail": "Use the network score in the logistic sample loss.",
+            "math": "L=\\log(1+e^{-yp})",
+            "fallback": "The network and linear expressions now coincide on every labeled sample."
+          }
+        ],
+        "boundary": "The entire tuple of weights and biases is a parameter. Continuity and measurability here concern the feature after fixing that tuple."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Learning from labeled pairs",
+          "pages": "printed p. 29 / PDF p. 41",
+          "pdf_page": 41,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=41"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Validation with losses in the unit interval",
+          "pages": "printed p. 31 / PDF p. 43",
+          "pdf_page": 43,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=43"
+        }
+      ]
     }
   ]
 }

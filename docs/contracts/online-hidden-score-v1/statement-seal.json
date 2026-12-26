@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 3.2, a finite network for Example 3.14, printed p. 30 / PDF p. 42",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=42"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Take finitely many hidden units with a real input vector, a hidden bias and an output coefficient for each unit. Include a separate real output bias. The measurable statement uses finite-dimensional Borel features and sign labels.",
+    "Each hidden and output coefficient is real. Only the feature varies in the continuity result."
+  ],
+  "representation": [
+    "The entire tuple of weights and biases is a parameter. Continuity and measurability here concern the feature after fixing that tuple.",
+    "The parameter tuple contains the hidden weight family, hidden biases, output weights and the output intercept."
+  ],
+  "signatures": {
+    "BanditRL.OnlineRisk.hidden_continuous": {
+      "header": "theorem hidden_continuous {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    {I : Type*} [Fintype I] (u : I → E) (b c : I → ℝ) (b₀ : ℝ) :\n    Continuous (hiddenScore (u,b,c,b₀))",
+      "sha256": "728a6cc31c39ad87a264a50ded6c7c3b396c298c2e5a89bbf5f38d67c677601c"
+    },
+    "BanditRL.OnlineRisk.hidden_logistic": {
+      "header": "theorem hidden_logistic {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]\n    {I : Type*} [Fintype I] (u : I → E) (b c : I → ℝ) (b₀ : ℝ) :\n    Measurable (logisticSample hiddenScore (u,b,c,b₀)) ∧\n      ∀ z y, logisticSample hiddenScore (u,b,c,b₀) (z,y) =\n        Real.log (1 + Real.exp (-(signedOutcome y * (b₀ + ∑ i, c i * max (inner ℝ z (u i) + b i) 0))))",
+      "sha256": "ad29c7cb4371190dbf9328d82993059297c7e2e1d820ffe18b44f3ec5b4ae34d"
+    },
+    "BanditRL.OnlineRisk.hidden_linear": {
+      "header": "theorem hidden_linear {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (x z : E) :\n    hiddenScore ((fun i : Bool => signedOutcome i • x), (fun _ => 0), signedOutcome, 0) z =\n      inner ℝ z x",
+      "sha256": "a94f8793d81b276a4b0938a497ad68ea4febaf74944bce044bd9edd183fd988b"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineHiddenScore.lean": "237b9bfc077b418ff987b7c7a3c40dcb5d9375806de19bfcf9c9b6265758fce6"
+  },
+  "blind_packet_sha256": "47c9526a8b60921ac95a9fa38ae49083c1e897341d25135095b7bb4c7d977407",
+  "packet_digests": [
+    "47c9526a8b60921ac95a9fa38ae49083c1e897341d25135095b7bb4c7d977407"
+  ],
+  "reviewed_statement": "theorem hidden_continuous {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    {I : Type*} [Fintype I] (u : I → E) (b c : I → ℝ) (b₀ : ℝ) :\n    Continuous (hiddenScore (u,b,c,b₀))\n\ntheorem hidden_logistic {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]\n    {I : Type*} [Fintype I] (u : I → E) (b c : I → ℝ) (b₀ : ℝ) :\n    Measurable (logisticSample hiddenScore (u,b,c,b₀)) ∧\n      ∀ z y, logisticSample hiddenScore (u,b,c,b₀) (z,y) =\n        Real.log (1 + Real.exp (-(signedOutcome y * (b₀ + ∑ i, c i * max (inner ℝ z (u i) + b i) 0))))\n\ntheorem hidden_linear {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (x z : E) :\n    hiddenScore ((fun i : Bool => signedOutcome i • x), (fun _ => 0), signedOutcome, 0) z =\n      inner ℝ z x",
+  "correspondence": "No specific activation is required by Example 3.14. This construction demonstrates one choice."
+}

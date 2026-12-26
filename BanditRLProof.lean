@@ -1279,3 +1279,7 @@ import BanditRLProof.RL.GradientScore
 import BanditRLProof.RL.GradientOccupation
 import BanditRLProof.RL.GradientPath
 import BanditRLProof.RL.SampleGradient
+import BanditRLProof.OnlineSquareSample
+import BanditRLProof.OnlineHingeSample
+import BanditRLProof.OnlineLogisticSample
+import BanditRLProof.OnlineHiddenScore

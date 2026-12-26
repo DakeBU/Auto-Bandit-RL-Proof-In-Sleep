@@ -666,3 +666,7 @@ import Tests.GradientScore
 import Tests.GradientOccupation
 import Tests.GradientPath
 import Tests.SampleGradient
+import Tests.OnlineSquareSample
+import Tests.OnlineHingeSample
+import Tests.OnlineLogisticSample
+import Tests.OnlineHiddenScore

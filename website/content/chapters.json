@@ -11252,6 +11252,90 @@
         "A finite episode cuts the future return inside each retained term. The outer limit alone gives no error estimate for that procedure."
       ],
       "status": "compiled"
+    },
+    {
+      "slug": "online-square-sample",
+      "title": "How does a prediction become a squared loss?",
+      "short_title": "Linear regression on a labeled pair",
+      "summary": "Take the inner product with the feature, subtract the response and square. The resulting function is measurable in the labeled pair. Two conflicting labels show why the best achievable average loss can be positive.",
+      "audience": "Readers studying the transition from a prediction rule to the loss function in Example 3.12.",
+      "completion_definition": "Express the square loss on a labeled input and identify the predictions for which it vanishes.",
+      "learning_goals": [
+        "Keep features and labels in one observation.",
+        "Check the absence of a factor of one half in this loss.",
+        "Find the risk floor for opposite labels."
+      ],
+      "module_globs": [
+        "BanditRLProof/OnlineSquareSample.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "A measurable square loss need not have a finite expectation under every data distribution."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "online-hinge-sample",
+      "title": "Which margin makes the hinge loss vanish?",
+      "short_title": "Hinge loss and signed labels",
+      "summary": "Multiply the linear prediction by the observed sign. The loss reaches zero at margin one. A zero or negative margin costs at least one.",
+      "audience": "Readers studying the binary classification loss in Example 3.13 and its indexed training version.",
+      "completion_definition": "Obtain the measurable hinge loss and verify both margin thresholds including the equality cases.",
+      "learning_goals": [
+        "Encode both signs exactly.",
+        "Match the sample loss to the training loss.",
+        "Distinguish zero margin from zero loss."
+      ],
+      "module_globs": [
+        "BanditRLProof/OnlineHingeSample.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The hinge can be larger than one for a misclassified point."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "online-logistic-sample",
+      "title": "What does a zero score cost under logistic loss?",
+      "short_title": "A measurable logistic loss",
+      "summary": "For a binary label, put the negative signed score inside the exponential. The loss is always positive. It equals the natural log of two at a tie and exceeds it for a negative margin.",
+      "audience": "Readers studying the composition of a neural prediction and a binary loss in Example 3.14.",
+      "completion_definition": "Recover the logistic sample formula, its linear specialization and the exact log-two threshold.",
+      "learning_goals": [
+        "Locate the negative sign in the exponent.",
+        "Check measurability for a fixed weight.",
+        "Identify the threshold for a nonpositive margin."
+      ],
+      "module_globs": [
+        "BanditRLProof/OnlineLogisticSample.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "Section measurability alone does not supply an integrable upper bound or any optimization guarantee."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "online-hidden-score",
+      "title": "Which network scores satisfy the measurability condition?",
+      "short_title": "A finite ReLU network",
+      "summary": "Each hidden unit clips an affine score at zero. A finite weighted sum plus a bias is continuous in the feature. This gives a measurable logistic loss for every fixed set of weights, and two opposite units recover a linear predictor.",
+      "audience": "Readers studying a concrete network for the general logistic example.",
+      "completion_definition": "Give a finite neural predictor satisfying the fixed-weight score condition of the logistic example.",
+      "learning_goals": [
+        "Track the roles of the two biases.",
+        "Build a measurable network score from continuous units.",
+        "Recover the linear score with two units."
+      ],
+      "module_globs": [
+        "BanditRLProof/OnlineHiddenScore.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "This architecture is a derived instance. No assertion about fitting its parameters is made."
+      ],
+      "status": "compiled"
     }
   ]
 }

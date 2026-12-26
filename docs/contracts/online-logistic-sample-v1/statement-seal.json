@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 3.2, Example 3.14, logistic loss of a network score, printed p. 30 / PDF p. 42",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=42"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A prediction rule takes a feature vector to a real number. Keep the weight fixed when checking measurability in a labeled observation. True and false encode labels plus one and minus one. The score can be any measurable function of the feature at the chosen weight.",
+    "Only the fixed score section is assumed measurable in the first result. The threshold is purely algebraic."
+  ],
+  "representation": [
+    "The logistic loss is a measurable section for every weight whose score is measurable. A concrete network supplies such a score on the next page of this route.",
+    "The score maps features to reals. The label type has the two signed outcomes."
+  ],
+  "signatures": {
+    "BanditRL.OnlineRisk.example_3_14": {
+      "header": "theorem example_3_14 {E W : Type*} [MeasurableSpace E]\n    (φ : W → E → ℝ) (w : W) (hm : Measurable (φ w)) :\n    Measurable (logisticSample φ w) ∧\n      ∀ z y, logisticSample φ w (z,y) = Real.log (1 + Real.exp (-(signedOutcome y * φ w z)))",
+      "sha256": "6b94ac28226d67472820b063c350e1659280e6d97d3da3fe6ed9cb33f36d25e8"
+    },
+    "BanditRL.OnlineRisk.logistic_training_sample": {
+      "header": "theorem logistic_training_sample {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    {N : ℕ} (z : Fin N → E) (y : Fin N → Bool) (x : E) (i : Fin N) :\n    logisticSample (fun v z => inner ℝ z v) x (z i,y i) =\n      logisticLoss z (signedOutcome ∘ y) x i",
+      "sha256": "a7ec388c9f9f8b251e47264222ce5f7c792b7751f0dd7b0b8ee3c95aaf6ef8c9"
+    },
+    "BanditRL.OnlineRisk.logistic_threshold": {
+      "header": "theorem logistic_threshold {E W : Type*} (φ : W → E → ℝ) (w : W) (z : E) (y : Bool) :\n    0 < logisticSample φ w (z,y) ∧\n      (Real.log 2 ≤ logisticSample φ w (z,y) ↔ signedOutcome y * φ w z ≤ 0)",
+      "sha256": "37f468456b6fc46cf2c5d7c132a9c0882b8be3586119c13711c31b1d7559360f"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineLogisticSample.lean": "0e51fd8fd6cfc455bbf6d4f7e0386ec85650640323378f0a3c3a3a8835996a12"
+  },
+  "blind_packet_sha256": "47c9526a8b60921ac95a9fa38ae49083c1e897341d25135095b7bb4c7d977407",
+  "packet_digests": [
+    "47c9526a8b60921ac95a9fa38ae49083c1e897341d25135095b7bb4c7d977407"
+  ],
+  "reviewed_statement": "theorem example_3_14 {E W : Type*} [MeasurableSpace E]\n    (φ : W → E → ℝ) (w : W) (hm : Measurable (φ w)) :\n    Measurable (logisticSample φ w) ∧\n      ∀ z y, logisticSample φ w (z,y) = Real.log (1 + Real.exp (-(signedOutcome y * φ w z)))\n\ntheorem logistic_training_sample {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    {N : ℕ} (z : Fin N → E) (y : Fin N → Bool) (x : E) (i : Fin N) :\n    logisticSample (fun v z => inner ℝ z v) x (z i,y i) =\n      logisticLoss z (signedOutcome ∘ y) x i\n\ntheorem logistic_threshold {E W : Type*} (φ : W → E → ℝ) (w : W) (z : E) (y : Bool) :\n    0 < logisticSample φ w (z,y) ∧\n      (Real.log 2 ≤ logisticSample φ w (z,y) ↔ signedOutcome y * φ w z ≤ 0)",
+  "correspondence": "No global boundedness, integrability or success guarantee is implicit in this example."
+}
