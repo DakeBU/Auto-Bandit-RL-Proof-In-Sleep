@@ -622,3 +622,6 @@ import Tests.OnlineMartingaleTails
 import Tests.OnlineConditionalRisk
 import Tests.OnlineRiskDeviation
 import Tests.OnlineRiskConversion
+import Tests.OnlineDecisionAverage
+import Tests.OnlineRiskEvent
+import Tests.OnlineSingleDecision

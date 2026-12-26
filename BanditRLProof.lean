@@ -1235,3 +1235,6 @@ import BanditRLProof.OnlineMartingaleTails
 import BanditRLProof.OnlineConditionalRisk
 import BanditRLProof.OnlineRiskDeviation
 import BanditRLProof.OnlineRiskConversion
+import BanditRLProof.OnlineDecisionAverage
+import BanditRLProof.OnlineRiskEvent
+import BanditRLProof.OnlineSingleDecision

@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 3.1.2, unnumbered consequence after Theorem 3.10, printed p. 29 / PDF p. 41",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=41"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "The first T decisions lie in a convex domain. Their population risk is convex on that domain.",
+    "Each prediction is measurable and takes values in the feasible set. The loss is jointly measurable with values in the closed unit interval."
+  ],
+  "representation": [
+    "No independence assumption is needed to compare the events. The sampling assumptions enter earlier through the mean-risk guarantee.",
+    "The ambient risk agrees with the integral on the feasible domain. No condition is imposed on values elsewhere."
+  ],
+  "signatures": {
+    "BanditRL.OnlineRisk.measurable_risk_at": {
+      "header": "theorem measurable_risk_at {Ω D V : Type*} [MeasurableSpace Ω] [MeasurableSpace D] [MeasurableSpace V]\n    (ρ : Measure D) [IsProbabilityMeasure ρ]\n    (f : V → D → ℝ) (hf : Measurable (Function.uncurry f))\n    (hb : ∀ v z, f v z ∈ Set.Icc (0 : ℝ) 1)\n    (A : Ω → V) (ha : Measurable A) :\n    Measurable (fun ω => population ρ f (A ω)) ∧ ∀ v, Integrable (f v) ρ",
+      "sha256": "832c3fcca3167d7baa4046b85ca59f9059aaa889f35c7071ba33f9a1a21548d6"
+    },
+    "BanditRL.OnlineRisk.decision_event": {
+      "header": "theorem decision_event {Ω D E : Type*} [MeasurableSpace Ω] [MeasurableSpace D] [NormedAddCommGroup E]\n    [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E]\n    (P : Measure Ω) [IsProbabilityMeasure P] (ρ : Measure D) [IsProbabilityMeasure ρ]\n    (V : Set E) (F : E → ℝ) (hc : ConvexOn ℝ V F)\n    (f : V → D → ℝ) (hf : Measurable (Function.uncurry f))\n    (hb : ∀ v z, f v z ∈ Set.Icc (0 : ℝ) 1) (hF : ∀ v : V, F v = population ρ f v)\n    (X : ℕ → Ω → V) (T : ℕ) (hT : 0 < T)\n    (hx : ∀ t < T, Measurable (X t)) (b : ℝ) :\n    ∃ A : Ω → V, Measurable A ∧ (∀ ω, (A ω : E) = (T : ℝ)⁻¹ • ∑ t ∈ range T, (X t ω : E)) ∧\n      MeasurableSet {ω | population ρ f (A ω) ≤ b} ∧\n      P.real {ω | (∑ t ∈ range T, population ρ f (X t ω)) / (T : ℝ) ≤ b} ≤\n        P.real {ω | population ρ f (A ω) ≤ b}",
+      "sha256": "605b22714df8d87890cc0904c4db35cb19467fc8e8efba969bf146c9f082558c"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineRiskEvent.lean": "755d3519081d7b19d8623d06d8cbcc345512dea634aa57482ccb2cc64f2d3248"
+  },
+  "blind_packet_sha256": "69bd001266385572db77f6a451aa12f5c8c764a3e576d8d6ac3f00f497b0610f",
+  "packet_digests": [
+    "69bd001266385572db77f6a451aa12f5c8c764a3e576d8d6ac3f00f497b0610f"
+  ],
+  "reviewed_statement": "theorem measurable_risk_at {Ω D V : Type*} [MeasurableSpace Ω] [MeasurableSpace D] [MeasurableSpace V]\n    (ρ : Measure D) [IsProbabilityMeasure ρ]\n    (f : V → D → ℝ) (hf : Measurable (Function.uncurry f))\n    (hb : ∀ v z, f v z ∈ Set.Icc (0 : ℝ) 1)\n    (A : Ω → V) (ha : Measurable A) :\n    Measurable (fun ω => population ρ f (A ω)) ∧ ∀ v, Integrable (f v) ρ\n\ntheorem decision_event {Ω D E : Type*} [MeasurableSpace Ω] [MeasurableSpace D] [NormedAddCommGroup E]\n    [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E]\n    (P : Measure Ω) [IsProbabilityMeasure P] (ρ : Measure D) [IsProbabilityMeasure ρ]\n    (V : Set E) (F : E → ℝ) (hc : ConvexOn ℝ V F)\n    (f : V → D → ℝ) (hf : Measurable (Function.uncurry f))\n    (hb : ∀ v z, f v z ∈ Set.Icc (0 : ℝ) 1) (hF : ∀ v : V, F v = population ρ f v)\n    (X : ℕ → Ω → V) (T : ℕ) (hT : 0 < T)\n    (hx : ∀ t < T, Measurable (X t)) (b : ℝ) :\n    ∃ A : Ω → V, Measurable A ∧ (∀ ω, (A ω : E) = (T : ℝ)⁻¹ • ∑ t ∈ range T, (X t ω : E)) ∧\n      MeasurableSet {ω | population ρ f (A ω) ≤ b} ∧\n      P.real {ω | (∑ t ∈ range T, population ρ f (X t ω)) / (T : ℝ) ≤ b} ≤\n        P.real {ω | population ρ f (A ω) ≤ b}",
+  "correspondence": "The risk of the average succeeds at least as often as the average risk at the same threshold. No sampling assumption is needed for this step."
+}

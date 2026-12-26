@@ -92868,6 +92868,555 @@
           "url": "https://arxiv.org/pdf/1912.13213v10#page=41"
         }
       ]
+    },
+    {
+      "slug": "online-decision-average",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 3.1.2, unnumbered consequence after Theorem 3.10",
+        "pages": "printed p. 29 / PDF p. 41",
+        "pdf_page": 41,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=41"
+      },
+      "notation": [
+        {
+          "term": "V",
+          "meaning": "Feasible convex set."
+        },
+        {
+          "term": "F",
+          "meaning": "Population risk on V."
+        },
+        {
+          "term": "T",
+          "meaning": "Positive number of decisions."
+        },
+        {
+          "term": "A",
+          "meaning": "Arithmetic mean of the T decisions."
+        }
+      ],
+      "algorithm": {
+        "title": "Give the decisions equal weight",
+        "kind": "Averaging decisions",
+        "steps": [
+          {
+            "title": "Use a finite prefix",
+            "detail": "Each round contributes once.",
+            "math": "x_0,\\ldots,x_{T-1}\\in V",
+            "fallback": "There are T terms."
+          },
+          {
+            "title": "Assign weights",
+            "detail": "The horizon is strictly positive.",
+            "math": "\\sum_{t<T}1/T=1",
+            "fallback": "The weights form a convex combination."
+          },
+          {
+            "title": "Return one point",
+            "detail": "Convexity keeps the point in the domain.",
+            "math": "A=T^{-1}\\sum_{t<T}x_t\\in V",
+            "fallback": "The decision has the same type as each input."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineRisk.decision_jensen",
+        "BanditRL.OnlineRisk.decision_average"
+      ],
+      "source_theorems": [
+        {
+          "label": "Feasible mean and Jensen comparison",
+          "pages": "printed 29 / PDF 41",
+          "pdf_page": 41,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=41",
+          "math": "\\begin{aligned}A&=T^{-1}\\sum_{t<T}x_t\\in V\\\\ F(A)&\\le T^{-1}\\sum_{t<T}F(x_t)\\end{aligned}",
+          "fallback": "The arithmetic mean is feasible and its population risk is at most the average of the individual risks.",
+          "plain": "The arithmetic mean is feasible and its population risk is at most the average of the individual risks.",
+          "relationship": "Apply the center-of-mass inequalities to weights equal to one.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "The first T decisions lie in a convex domain. Their population risk is convex on that domain.",
+            "assumptions": "The risk is convex on a convex set and the first T points lie in the set.",
+            "parameters": "Positive finite horizon and a real vector space.",
+            "guarantee": "The arithmetic mean is feasible and its population risk is at most the average of the individual risks.",
+            "evaluation": "Average the endpoints of an interval and compare the two sides for squared risk."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The display uses zero-based indexing. No probability or topology is needed here."
+          }
+        },
+        {
+          "label": "Measurable feasible decision",
+          "pages": "printed 29 / PDF 41",
+          "pdf_page": 41,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=41",
+          "math": "A(\\omega)=T^{-1}\\sum_{t<T}X_t(\\omega)",
+          "fallback": "A measurable decision in the feasible set equals the arithmetic mean on every path.",
+          "plain": "A measurable decision in the feasible set equals the arithmetic mean on every path.",
+          "relationship": "Use a measurable sum in the ambient space and the feasible-set inclusion.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The first T decisions lie in a convex domain. Their population risk is convex on that domain.",
+            "assumptions": "The prediction maps are measurable and take values in a convex set.",
+            "parameters": "Positive horizon and a second countable normed real space with its Borel structure.",
+            "guarantee": "A measurable decision in the feasible set equals the arithmetic mean on every path.",
+            "evaluation": "Average the endpoints of an interval and compare the two sides for squared risk."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The domain carries the trace sigma algebra. No closedness is assumed."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Strict improvement at the midpoint",
+        "intro": "Use squared risk on the interval from minus one to one.",
+        "steps": [
+          {
+            "title": "Visit both ends",
+            "detail": "Each individual decision has risk one.",
+            "math": "F(-1)=F(1)=1",
+            "fallback": "The mean of the risks is one."
+          },
+          {
+            "title": "Average first",
+            "detail": "The two actions cancel.",
+            "math": "A=(-1+1)/2=0",
+            "fallback": "Zero belongs to the interval."
+          },
+          {
+            "title": "Evaluate the new decision",
+            "detail": "Its risk is zero.",
+            "math": "F(A)=0<1",
+            "fallback": "Jensen can be strict."
+          }
+        ],
+        "takeaway": "An average of risks can overestimate the risk of the single returned decision.",
+        "boundary": "A finite convex combination also works in an open interval. Taking a limit of those averages is a different question."
+      },
+      "proof_bridge": {
+        "title": "Make the average measurable",
+        "summary": "For random inputs use the trace sigma algebra on the feasible set.",
+        "steps": [
+          {
+            "title": "Read ambient vectors",
+            "detail": "The subtype inclusion is measurable.",
+            "math": "X_t\\colon\\Omega\\to V\\subseteq E",
+            "fallback": "The ambient vector space supplies addition."
+          },
+          {
+            "title": "Sum finitely many vectors",
+            "detail": "Borel measurability is preserved by finite sums and constant scaling.",
+            "math": "A(\\omega)=T^{-1}\\sum_{t<T}X_t(\\omega)",
+            "fallback": "The value is measurable as an ambient vector."
+          },
+          {
+            "title": "Use feasibility",
+            "detail": "Every path gives a point of the convex set.",
+            "math": "A(\\omega)\\in V",
+            "fallback": "The measurable vector takes values in the desired subtype."
+          }
+        ],
+        "boundary": "The deterministic comparison uses a real vector space. The measurable construction uses a second countable normed space with the Borel measurable structure. The feasible set may be open."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Mean risk guarantee",
+          "pages": "printed p. 27 / PDF p. 39",
+          "pdf_page": 39,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=39"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Two martingales in Theorem 3.10",
+          "pages": "printed p. 28 / PDF p. 40",
+          "pdf_page": 40,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=40"
+        }
+      ]
+    },
+    {
+      "slug": "online-risk-event",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 3.1.2, unnumbered consequence after Theorem 3.10",
+        "pages": "printed p. 29 / PDF p. 41",
+        "pdf_page": 41,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=41"
+      },
+      "notation": [
+        {
+          "term": "f",
+          "meaning": "Jointly measurable loss taking values between zero and one."
+        },
+        {
+          "term": "F",
+          "meaning": "Population risk obtained by integrating the sample coordinate."
+        },
+        {
+          "term": "b",
+          "meaning": "One deterministic risk threshold."
+        },
+        {
+          "term": "A",
+          "meaning": "Average of the predictions."
+        }
+      ],
+      "algorithm": {
+        "title": "Compare two events",
+        "kind": "Risk events",
+        "steps": [
+          {
+            "title": "Fix a threshold",
+            "detail": "Use the same number on both sides.",
+            "math": "b\\in\\mathbb R",
+            "fallback": "No sampling assumption is used for this comparison."
+          },
+          {
+            "title": "Suppose the old guarantee holds",
+            "detail": "The mean of the risks is small.",
+            "math": "T^{-1}\\sum_{t<T}F(X_t)\\le b",
+            "fallback": "This is the original success event."
+          },
+          {
+            "title": "Apply Jensen on this path",
+            "detail": "The single returned decision also succeeds.",
+            "math": "F(A)\\le b",
+            "fallback": "The new event contains the old one."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineRisk.measurable_risk_at",
+        "BanditRL.OnlineRisk.decision_event"
+      ],
+      "source_theorems": [
+        {
+          "label": "Measure risk at a random input",
+          "pages": "printed 29 / PDF 41",
+          "pdf_page": 41,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=41",
+          "math": "F(A(\\omega))=\\int f(A(\\omega),z)\\,d\\rho(z)",
+          "fallback": "The displayed random risk is measurable and every fixed loss section is integrable.",
+          "plain": "The displayed random risk is measurable and every fixed loss section is integrable.",
+          "relationship": "Integrate a jointly measurable function in its second variable, then compose with the decision.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The first T decisions lie in a convex domain. Their population risk is convex on that domain.",
+            "assumptions": "A measurable random decision and a jointly measurable loss in the closed unit interval.",
+            "parameters": "A probability law for the sample.",
+            "guarantee": "The displayed random risk is measurable and every fixed loss section is integrable.",
+            "evaluation": "Compare success at one threshold and verify a measurable loss whose average is convex even though a sample loss is not."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The decision space may here be any measurable space."
+          }
+        },
+        {
+          "label": "Transfer a common threshold",
+          "pages": "printed 29 / PDF 41",
+          "pdf_page": 41,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=41",
+          "math": "\\begin{aligned}\\Pr\\!\\left(\\frac1T\\sum_{t<T}F(X_t)\\le b\\right)\\\\ \\le\\Pr(F(A)\\le b)\\end{aligned}",
+          "fallback": "The probability of meeting the threshold at the average decision is at least the success probability for the mean of the risks.",
+          "plain": "The probability of meeting the threshold at the average decision is at least the success probability for the mean of the risks.",
+          "relationship": "The Jensen inequality holds pointwise on the original event.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The first T decisions lie in a convex domain. Their population risk is convex on that domain.",
+            "assumptions": "Measurable feasible predictions and a jointly measurable unit loss with convex population risk.",
+            "parameters": "Positive horizon, real threshold and a second countable normed real space with its Borel structure.",
+            "guarantee": "The probability of meeting the threshold at the average decision is at least the success probability for the mean of the risks.",
+            "evaluation": "Compare success at one threshold and verify a measurable loss whose average is convex even though a sample loss is not."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The average is a measurable feasible point. The risk agrees with F on the domain."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A fair bit chooses the loss",
+        "intro": "For each point in the interval from minus one to one, the two possible losses add to one.",
+        "steps": [
+          {
+            "title": "Draw a one",
+            "detail": "Use the convex sample loss.",
+            "math": "f(x,1)=x^2",
+            "fallback": "It takes values between zero and one."
+          },
+          {
+            "title": "Draw a zero",
+            "detail": "The other sample loss has the reverse midpoint inequality.",
+            "math": "f(x,0)=1-x^2",
+            "fallback": "It costs more at zero than at either endpoint."
+          },
+          {
+            "title": "Integrate over the bit",
+            "detail": "The two values have equal weight.",
+            "math": "F(x)=(x^2+1-x^2)/2=1/2",
+            "fallback": "The risk is constant and convex."
+          }
+        ],
+        "takeaway": "Convexity of the population risk suffices for Jensen even when one sample loss fails the convexity test.",
+        "boundary": "The example has equal risks for all decisions. The event inclusion can be strict for other losses."
+      },
+      "proof_bridge": {
+        "title": "Define the event for a random decision",
+        "summary": "Integrate the loss with respect to the data law before composing it with the random decision.",
+        "steps": [
+          {
+            "title": "Bound the sample sections",
+            "detail": "The loss is bounded by one in absolute value.",
+            "math": "\\int |f(v,z)|\\,d\\rho(z)\\le1",
+            "fallback": "Each fixed decision has a finite risk."
+          },
+          {
+            "title": "Compose measurable functions",
+            "detail": "Joint measurability gives a measurable integral as a function of v.",
+            "math": "\\omega\\mapsto F(A(\\omega))",
+            "fallback": "The risk at the random decision is measurable."
+          },
+          {
+            "title": "Take the sublevel set",
+            "detail": "A closed ray gives a measurable preimage.",
+            "math": "\\{\\omega:F(A(\\omega))\\le b\\}",
+            "fallback": "Monotonicity of probability applies to the inclusion."
+          }
+        ],
+        "boundary": "No independence assumption is needed to compare the events. The sampling assumptions enter earlier through the mean-risk guarantee."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Mean risk guarantee",
+          "pages": "printed p. 27 / PDF p. 39",
+          "pdf_page": 39,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=39"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Two martingales in Theorem 3.10",
+          "pages": "printed p. 28 / PDF p. 40",
+          "pdf_page": 40,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=40"
+        }
+      ]
+    },
+    {
+      "slug": "online-single-decision",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 3.1.2, unnumbered consequence after Theorem 3.10",
+        "pages": "printed p. 29 / PDF p. 41",
+        "pdf_page": 41,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=41"
+      },
+      "notation": [
+        {
+          "term": "u",
+          "meaning": "A fixed minimizer of penalized population risk."
+        },
+        {
+          "term": "A",
+          "meaning": "Arithmetic mean of the first T predictions."
+        },
+        {
+          "term": "R(u,T)",
+          "meaning": "Regret budget for the comparator u."
+        },
+        {
+          "term": "q",
+          "meaning": "Square root of twice the logarithm of two over delta divided by T, with the division inside the root."
+        }
+      ],
+      "algorithm": {
+        "title": "Use the bound without a new tail estimate",
+        "kind": "One returned decision",
+        "steps": [
+          {
+            "title": "Choose a comparator",
+            "detail": "Fix a minimizer before observing the data.",
+            "math": "u\\in\\operatorname{argmin}_v\\{F(v)+R(v,T)/T\\}",
+            "fallback": "The comparator is deterministic."
+          },
+          {
+            "title": "Apply the original guarantee",
+            "detail": "Use the threshold from Theorem 3.10.",
+            "math": "b=F(u)+R(u,T)/T+2q",
+            "fallback": "The mean risk is at most b with the required confidence."
+          },
+          {
+            "title": "Return the average",
+            "detail": "Every successful path still succeeds.",
+            "math": "\\Pr(F(A)\\le b)\\ge 1-\\delta",
+            "fallback": "No additional failure budget is spent."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineRisk.single_decision",
+        "BanditRL.OnlineRisk.midpoint_infeasible",
+        "BanditRL.OnlineRisk.midpoint_higher_risk"
+      ],
+      "source_theorems": [
+        {
+          "label": "One feasible decision at the same confidence",
+          "pages": "printed 29 / PDF 41",
+          "pdf_page": 41,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=41",
+          "math": "\\begin{aligned}F(A)&\\le\\min_u\\{F(u)+R(u,T)/T\\}\\\\ &\\quad+2\\sqrt{2\\log(2/\\delta)/T}\\end{aligned}",
+          "fallback": "With probability at least one minus delta, the risk of the measurable average satisfies the displayed bound.",
+          "plain": "With probability at least one minus delta, the risk of the measurable average satisfies the displayed bound.",
+          "relationship": "Apply Theorem 3.10 and include its success event in the averaged-decision event.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The first T decisions lie in a convex domain. Their population risk is convex on that domain.",
+            "assumptions": "Independent observations of the same law, jointly measurable unit loss, convex domain and risk, pathwise regret and attainment of the penalized minimum.",
+            "parameters": "Positive horizon, delta strictly between zero and one and a second countable normed real space with its Borel structure.",
+            "guarantee": "With probability at least one minus delta, the risk of the measurable average satisfies the displayed bound.",
+            "evaluation": "Check the inherited confidence term, then test feasibility and the risk inequality with two different midpoint examples."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The minimizer is fixed outside the probability event. Predictions are measurable maps of strict histories."
+          }
+        },
+        {
+          "label": "A mean outside the domain",
+          "pages": "printed 29 / PDF 41",
+          "pdf_page": 41,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=41",
+          "math": "(-1+1)/2\\notin\\{-1,1\\}",
+          "fallback": "Individually feasible points may have an infeasible average.",
+          "plain": "Individually feasible points may have an infeasible average.",
+          "relationship": "Evaluate the only two distinct points in this set.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The first T decisions lie in a convex domain. Their population risk is convex on that domain.",
+            "assumptions": "The domain consists of exactly minus one and one.",
+            "parameters": "Two real decisions.",
+            "guarantee": "Individually feasible points may have an infeasible average.",
+            "evaluation": "Check the inherited confidence term, then test feasibility and the risk inequality with two different midpoint examples."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This is a domain witness."
+          }
+        },
+        {
+          "label": "The reverse midpoint inequality",
+          "pages": "printed 29 / PDF 41",
+          "pdf_page": 41,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=41",
+          "math": "\\tfrac12(F(-1)+F(1))<F(0)",
+          "fallback": "A bounded risk on a convex domain can cost more at the midpoint than at both endpoints.",
+          "plain": "A bounded risk on a convex domain can cost more at the midpoint than at both endpoints.",
+          "relationship": "The function one minus the square is zero at the endpoints and one at the origin.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The first T decisions lie in a convex domain. Their population risk is convex on that domain.",
+            "assumptions": "The domain is the interval from minus one to one.",
+            "parameters": "Population risk given by one minus the square.",
+            "guarantee": "A bounded risk on a convex domain can cost more at the midpoint than at both endpoints.",
+            "evaluation": "Check the inherited confidence term, then test feasibility and the risk inequality with two different midpoint examples."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This is a witness for the failure of Jensen without risk convexity."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A check at one thousand rounds",
+        "intro": "Use a fair bit to choose squared loss or one minus squared loss on the interval from minus one to one. Select endpoints using only earlier bits.",
+        "steps": [
+          {
+            "title": "Compare any endpoint to u",
+            "detail": "The excess loss on each draw is either sign of the same magnitude.",
+            "math": "R(u,T)=T(1-u^2)",
+            "fallback": "This is an upper bound on regret for every path."
+          },
+          {
+            "title": "Use an endpoint comparator",
+            "detail": "Every point has population risk one half.",
+            "math": "\\min_u(F(u)+R(u,T)/T)=1/2",
+            "fallback": "At either endpoint the budget is zero."
+          },
+          {
+            "title": "Take delta equal to one half",
+            "detail": "Use the confidence term for a thousand predictions.",
+            "math": "1/2+2\\sqrt{2\\log(4)/1000}\\le 7/10",
+            "fallback": "The guarantee holds with probability at least one half."
+          }
+        ],
+        "takeaway": "The true risk in the example is one half. The larger certified threshold tests the complete argument from regret to one measurable decision.",
+        "boundary": "The endpoint learner may depend on the first observed bit only after that bit has been revealed."
+      },
+      "proof_bridge": {
+        "title": "Two ways the midpoint argument can fail",
+        "summary": "The witnesses concern different steps of the pathwise proof.",
+        "steps": [
+          {
+            "title": "Remove convexity of the domain",
+            "detail": "Allow exactly two feasible points.",
+            "math": "0\\notin\\{-1,1\\}",
+            "fallback": "Their midpoint is infeasible."
+          },
+          {
+            "title": "Keep the interval",
+            "detail": "Choose a bounded risk which is high in the center.",
+            "math": "F(x)=1-x^2,\\quad |x|\\le1",
+            "fallback": "The midpoint now belongs to the domain."
+          },
+          {
+            "title": "Compare the risks",
+            "detail": "Both endpoints have zero risk.",
+            "math": "F(0)=1>(F(-1)+F(1))/2",
+            "fallback": "The Jensen comparison fails."
+          }
+        ],
+        "boundary": "These examples locate failures of specific geometric steps. They make no claim about sharpness of the confidence penalty."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Mean risk guarantee",
+          "pages": "printed p. 27 / PDF p. 39",
+          "pdf_page": 39,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=39"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Two martingales in Theorem 3.10",
+          "pages": "printed p. 28 / PDF p. 40",
+          "pdf_page": 40,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=40"
+        }
+      ]
     }
   ]
 }
