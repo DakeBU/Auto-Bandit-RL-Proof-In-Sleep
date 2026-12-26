@@ -43670,6 +43670,178 @@
       "dependencies": [
         "BanditRLProof.PolicyGradient.no_persistent_gain"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.start_at_point",
+      "title": "Evaluate a point start",
+      "chapter": "rl-state-envelope",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The start-weighted value is the selected coordinate.",
+      "math": "\\sum_u\\delta_s(u)v(u)=v(s)",
+      "intuition": "Simplify singleton masses.",
+      "why": "A point start recovers the value at a single state. Action and state values lie in the same interval, so their difference is at most the length of that interval in absolute value.",
+      "position": "Evaluate a point start",
+      "proof_idea": "Simplify singleton masses.",
+      "lean_notes": "Use measurable singletons.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.primalCost"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.state_interval",
+      "title": "State value range",
+      "chapter": "rl-state-envelope",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "A state value obeys the same range as its action values.",
+      "math": "0\\le V^\\pi(s)\\le(1-\\gamma)^{-1}",
+      "intuition": "Integrate the constant upper bound.",
+      "why": "A point start recovers the value at a single state. Action and state values lie in the same interval, so their difference is at most the length of that interval in absolute value.",
+      "position": "State value range",
+      "proof_idea": "Integrate the constant upper bound.",
+      "lean_notes": "The policy row has total mass one.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.stationary_consistency",
+        "BanditRLProof.DiscountedRL.actionValue_bounds"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.advantage_bound",
+      "title": "Uniform advantage bound",
+      "chapter": "rl-state-envelope",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The advantage is bounded on both sides.",
+      "math": "|A^\\pi(x)|\\le(1-\\gamma)^{-1}",
+      "intuition": "Pair the lower and upper endpoints.",
+      "why": "A point start recovers the value at a single state. Action and state values lie in the same interval, so their difference is at most the length of that interval in absolute value.",
+      "position": "Uniform advantage bound",
+      "proof_idea": "Pair the lower and upper endpoints.",
+      "lean_notes": "Express the absolute bound as two inequalities.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.state_interval",
+        "BanditRLProof.DiscountedRL.actionValue_bounds"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.state_gain",
+      "title": "Statewise improvement",
+      "chapter": "rl-policy-improvement",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Nonnegative gains in all rows improve every start.",
+      "math": "\\forall u,\\ g(u)\\ge0\\Rightarrow V^\\pi(s)\\le V^\\sigma(s)",
+      "intuition": "Apply the stationary difference to a point start.",
+      "why": "Compare the new and old policy from a single chosen start. The performance difference weighs the old advantage with the new joint occupancy. Nonnegative average gains in each new row make every state value increase weakly.",
+      "position": "Statewise improvement",
+      "proof_idea": "Apply the stationary difference to a point start.",
+      "lean_notes": "Factor occupancy and use nonnegative visit weights.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.start_at_point",
+        "BanditRLProof.DiscountedRL.stationary_difference",
+        "BanditRLProof.PolicyGradient.discounted_factor",
+        "BanditRLProof.PolicyGradient.visit_interval"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.state_ceiling",
+      "title": "Unrestricted ceiling",
+      "chapter": "rl-policy-improvement",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The unrestricted optimum bounds each stationary value.",
+      "math": "V^\\pi(s)\\le V^*(s)",
+      "intuition": "Use the planning inequality at this point start.",
+      "why": "Compare the new and old policy from a single chosen start. The performance difference weighs the old advantage with the new joint occupancy. Nonnegative average gains in each new row make every state value increase weakly.",
+      "position": "Unrestricted ceiling",
+      "proof_idea": "Use the planning inequality at this point start.",
+      "lean_notes": "The stationary occupancy is feasible.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.start_at_point",
+        "BanditRLProof.DiscountedRL.average_flow",
+        "BanditRLProof.DiscountedRL.dual_bound"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.state_limit",
+      "title": "State value limit",
+      "chapter": "rl-advantage-limit",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A common function records all statewise limits.",
+      "math": "V_t(s)\\to v(s)",
+      "intuition": "Take a bounded monotone supremum.",
+      "why": "Statewise monotonicity and a common upper bound give a limit for each state's value. The Bellman equation expresses the action advantage through these values and a fixed transition kernel.",
+      "position": "State value limit",
+      "proof_idea": "Take a bounded monotone supremum.",
+      "lean_notes": "Use the return interval at each iteration.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.state_interval"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.advantage_limit",
+      "title": "Advantage limit",
+      "chapter": "rl-advantage-limit",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Each advantage converges to its Bellman expression at the value limit.",
+      "math": "A_t(x)\\to r(x)+\\gamma(Pv)(x)-v(s)",
+      "intuition": "Expand the action value first.",
+      "why": "Statewise monotonicity and a common upper bound give a limit for each state's value. The Bellman equation expresses the action advantage through these values and a fixed transition kernel.",
+      "position": "Advantage limit",
+      "proof_idea": "Expand the action value first.",
+      "lean_notes": "Use finite integrals with a fixed state transition.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.stationary_consistency"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.limiting_difference",
+      "title": "Performance difference at the limit",
+      "chapter": "rl-limit-comparison",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Compare the limiting value to any fixed stationary policy.",
+      "math": "V^\\sigma(s)-v(s)=\\frac{\\sum_xd(x)b(x)}{1-\\gamma}",
+      "intuition": "Take limits in the stationary performance difference.",
+      "why": "Compare each iterate to the same stationary policy. Its occupancy stays fixed as the advantages converge. A nonpositive limiting advantage then bounds the comparator's value by the limiting value.",
+      "position": "Performance difference at the limit",
+      "proof_idea": "Take limits in the stationary performance difference.",
+      "lean_notes": "Use uniqueness of limits on each side.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.start_at_point",
+        "BanditRLProof.DiscountedRL.stationary_difference"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.limiting_optimality",
+      "title": "Optimality of the value limit",
+      "chapter": "rl-limit-comparison",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Nonpositive limiting advantages certify optimality.",
+      "math": "b\\le0\\Rightarrow v=V^*",
+      "intuition": "Choose a simultaneous stationary optimizer and use the ceiling.",
+      "why": "Compare each iterate to the same stationary policy. Its occupancy stays fixed as the advantages converge. A nonpositive limiting advantage then bounds the comparator's value by the limiting value.",
+      "position": "Optimality of the value limit",
+      "proof_idea": "Choose a simultaneous stationary optimizer and use the ceiling.",
+      "lean_notes": "Use nonnegative normalized mass and the positive discount correction.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.limiting_difference",
+        "BanditRLProof.PolicyGradient.state_ceiling",
+        "BanditRLProof.DiscountedRL.simultaneous"
+      ]
     }
   ]
 }

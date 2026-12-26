@@ -1361,3 +1361,7 @@ import BanditRLProof.RL.AscentRow
 import BanditRLProof.RL.AscentReciprocal
 import BanditRLProof.RL.AscentDenominator
 import BanditRLProof.RL.AscentLimit
+import BanditRLProof.RL.StateEnvelope
+import BanditRLProof.RL.PolicyImprovement
+import BanditRLProof.RL.AdvantageLimit
+import BanditRLProof.RL.LimitComparison

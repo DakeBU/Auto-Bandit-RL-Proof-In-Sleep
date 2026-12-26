@@ -748,3 +748,7 @@ import Tests.AscentRow
 import Tests.AscentReciprocal
 import Tests.AscentDenominator
 import Tests.AscentLimit
+import Tests.StateEnvelope
+import Tests.PolicyImprovement
+import Tests.AdvantageLimit
+import Tests.LimitComparison

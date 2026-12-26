@@ -116702,6 +116702,762 @@
           "sections": "Initial state coverage"
         }
       ]
+    },
+    {
+      "slug": "rl-state-envelope",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 121 / PDF p. 133",
+        "pdf_page": 133,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Value bounds used in the proof of Theorem 10.3"
+      },
+      "notation": [
+        {
+          "term": "V",
+          "meaning": "Expected discounted return starting from a state."
+        },
+        {
+          "term": "Q",
+          "meaning": "Expected return from a fixed first pair."
+        },
+        {
+          "term": "A",
+          "meaning": "Action value minus state value."
+        },
+        {
+          "term": "γ",
+          "meaning": "Discount factor."
+        }
+      ],
+      "algorithm": {
+        "title": "Keep both ends of the interval",
+        "kind": "Bounds for state values and advantages",
+        "steps": [
+          {
+            "title": "Select the state",
+            "detail": "Choose a point mass as the start.",
+            "math": "\\mu=\\delta_s",
+            "fallback": "Only the chosen coordinate remains."
+          },
+          {
+            "title": "Average action values",
+            "detail": "The policy row is a probability distribution.",
+            "math": "V(s)=\\sum_a\\pi(a\\mid s)Q(s,a)",
+            "fallback": "It preserves the whole range."
+          },
+          {
+            "title": "Subtract",
+            "detail": "The largest possible separation is the interval length.",
+            "math": "|Q(s,a)-V(s)|\\le(1-\\gamma)^{-1}",
+            "fallback": "No extra factor of two is needed."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.start_at_point",
+        "BanditRLProof.PolicyGradient.state_interval",
+        "BanditRLProof.PolicyGradient.advantage_bound"
+      ],
+      "source_theorems": [
+        {
+          "label": "Evaluate a point start",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+          "math": "\\sum_u\\delta_s(u)v(u)=v(s)",
+          "fallback": "The start-weighted value is the selected coordinate.",
+          "plain": "The start-weighted value is the selected coordinate.",
+          "relationship": "Simplify singleton masses.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite discounted Markov decision process with stationary policies, a common transition kernel, unit-interval rewards and a discount from zero up to but excluding one.",
+            "assumptions": "Finite measurable state space.",
+            "parameters": "Any real table.",
+            "guarantee": "The start-weighted value is the selected coordinate.",
+            "evaluation": "Check a point evaluation, the interval at half discount, immediate values and the sharp unit bound at zero discount."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Use measurable singletons."
+          }
+        },
+        {
+          "label": "State value range",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+          "math": "0\\le V^\\pi(s)\\le(1-\\gamma)^{-1}",
+          "fallback": "A state value obeys the same range as its action values.",
+          "plain": "A state value obeys the same range as its action values.",
+          "relationship": "Integrate the constant upper bound.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite discounted Markov decision process with stationary policies, a common transition kernel, unit-interval rewards and a discount from zero up to but excluding one.",
+            "assumptions": "Unit rewards and a valid discount.",
+            "parameters": "Any stationary policy.",
+            "guarantee": "A state value obeys the same range as its action values.",
+            "evaluation": "Check a point evaluation, the interval at half discount, immediate values and the sharp unit bound at zero discount."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The policy row has total mass one."
+          }
+        },
+        {
+          "label": "Uniform advantage bound",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+          "math": "|A^\\pi(x)|\\le(1-\\gamma)^{-1}",
+          "fallback": "The advantage is bounded on both sides.",
+          "plain": "The advantage is bounded on both sides.",
+          "relationship": "Pair the lower and upper endpoints.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite discounted Markov decision process with stationary policies, a common transition kernel, unit-interval rewards and a discount from zero up to but excluding one.",
+            "assumptions": "The same reward and discount.",
+            "parameters": "Any state and action.",
+            "guarantee": "The advantage is bounded on both sides.",
+            "evaluation": "Check a point evaluation, the interval at half discount, immediate values and the sharp unit bound at zero discount."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Express the absolute bound as two inequalities."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "One state and two rewards",
+        "intro": "At discount zero the only reward comes from the first action. The actions pay zero and one.",
+        "steps": [
+          {
+            "title": "Choose the lower action",
+            "detail": "The policy always receives zero.",
+            "math": "V(s)=0",
+            "fallback": "The high action is still available."
+          },
+          {
+            "title": "Test the other action",
+            "detail": "Its first reward is one.",
+            "math": "Q(s,1)=1",
+            "fallback": "The advantage is exactly one."
+          },
+          {
+            "title": "Reverse the policy",
+            "detail": "The low action now falls short by one.",
+            "math": "A(s,0)=-1",
+            "fallback": "Both endpoints are attained."
+          }
+        ],
+        "takeaway": "The return range controls positive and negative advantages.",
+        "boundary": "When the discount approaches one the range bound grows without limit."
+      },
+      "proof_bridge": {
+        "title": "An interval is closed under averaging",
+        "summary": "Start from the existing bounds on action values.",
+        "steps": [
+          {
+            "title": "Use consistency",
+            "detail": "Replace the state value by its integral under the policy.",
+            "math": "V=\\mathbb E_\\pi Q",
+            "fallback": "The policy kernel is Markov."
+          },
+          {
+            "title": "Compare with constants",
+            "detail": "Integrate lower and upper constant functions.",
+            "math": "0\\le V\\le B",
+            "fallback": "Here B is the return bound."
+          },
+          {
+            "title": "Pair opposite endpoints",
+            "detail": "Use the upper bound on one term and zero on the other.",
+            "math": "-B\\le Q-V\\le B",
+            "fallback": "This yields the absolute bound."
+          }
+        ],
+        "boundary": "The range uses rewards between zero and one. Other reward scales need their own endpoints."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 5 / PDF p. 17",
+          "pdf_page": 17,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=17",
+          "sections": "Stationary values"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 6 / PDF p. 18",
+          "pdf_page": 18,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=18",
+          "sections": "Optimal values"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 19 / PDF p. 31",
+          "pdf_page": 31,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=31",
+          "sections": "Performance difference"
+        }
+      ]
+    },
+    {
+      "slug": "rl-policy-improvement",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 121 / PDF p. 133",
+        "pdf_page": 133,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Policy improvement used in Theorem 10.3"
+      },
+      "notation": [
+        {
+          "term": "V",
+          "meaning": "Expected discounted return starting from a state."
+        },
+        {
+          "term": "Q",
+          "meaning": "Expected return from a fixed first pair."
+        },
+        {
+          "term": "A",
+          "meaning": "Action value minus state value."
+        },
+        {
+          "term": "γ",
+          "meaning": "Discount factor."
+        }
+      ],
+      "algorithm": {
+        "title": "Compare the new policy to the old",
+        "kind": "Improvement from row gains",
+        "steps": [
+          {
+            "title": "Choose a start",
+            "detail": "Use a point mass for evaluation.",
+            "math": "\\mu=\\delta_s",
+            "fallback": "The training distribution can be different."
+          },
+          {
+            "title": "Collect the row gain",
+            "detail": "Use new probabilities and the old advantage.",
+            "math": "g(u)=\\sum_a\\sigma(a\\mid u)A^\\pi(u,a)",
+            "fallback": "Assume each row gain is nonnegative."
+          },
+          {
+            "title": "Weight the rows",
+            "detail": "Average with the new state masses.",
+            "math": "\\sum_u d^\\sigma_\\mu(u)g(u)\\ge0",
+            "fallback": "The discount correction preserves the sign."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.state_gain",
+        "BanditRLProof.PolicyGradient.state_ceiling"
+      ],
+      "source_theorems": [
+        {
+          "label": "Statewise improvement",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+          "math": "\\forall u,\\ g(u)\\ge0\\Rightarrow V^\\pi(s)\\le V^\\sigma(s)",
+          "fallback": "Nonnegative gains in all rows improve every start.",
+          "plain": "Nonnegative gains in all rows improve every start.",
+          "relationship": "Apply the stationary difference to a point start.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite discounted Markov decision process with stationary policies, a common transition kernel, unit-interval rewards and a discount from zero up to but excluding one.",
+            "assumptions": "Every new row has nonnegative mean old advantage.",
+            "parameters": "Stationary policies and any initial state.",
+            "guarantee": "Nonnegative gains in all rows improve every start.",
+            "evaluation": "Verify improvement for two constant policies, strict improvement between distinct actions and a lower bound on the unrestricted optimum."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Factor occupancy and use nonnegative visit weights."
+          }
+        },
+        {
+          "label": "Unrestricted ceiling",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+          "math": "V^\\pi(s)\\le V^*(s)",
+          "fallback": "The unrestricted optimum bounds each stationary value.",
+          "plain": "The unrestricted optimum bounds each stationary value.",
+          "relationship": "Use the planning inequality at this point start.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite discounted Markov decision process with stationary policies, a common transition kernel, unit-interval rewards and a discount from zero up to but excluding one.",
+            "assumptions": "Actions are nonempty.",
+            "parameters": "Any stationary policy and state.",
+            "guarantee": "The unrestricted optimum bounds each stationary value.",
+            "evaluation": "Verify improvement for two constant policies, strict improvement between distinct actions and a lower bound on the unrestricted optimum."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The stationary occupancy is feasible."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A deterministic improvement",
+        "intro": "At one state the first action pays zero and the second pays one. Use discount zero.",
+        "steps": [
+          {
+            "title": "Old policy",
+            "detail": "Always select the first action.",
+            "math": "V^\\pi=0",
+            "fallback": "The second action has advantage one."
+          },
+          {
+            "title": "New policy",
+            "detail": "Always select the second action.",
+            "math": "g=1",
+            "fallback": "The new row puts all mass on that action."
+          },
+          {
+            "title": "Evaluate",
+            "detail": "The performance difference is exactly the gain.",
+            "math": "V^\\sigma-V^\\pi=1",
+            "fallback": "Keeping the old policy would give equality."
+          }
+        ],
+        "takeaway": "Average the old advantage with the proposed policy before using the occupancy identity.",
+        "boundary": "A state with zero mass for one start contributes nothing for that start. Repeat the argument at each point start."
+      },
+      "proof_bridge": {
+        "title": "Separate the two comparisons",
+        "summary": "Improvement and the ceiling on values use different arguments.",
+        "steps": [
+          {
+            "title": "Use the performance difference",
+            "detail": "Keep the new occupancy fixed for the selected start.",
+            "math": "(1-\\gamma)(V^\\sigma-V^\\pi)=\\mathbb E_{d^\\sigma}A^\\pi",
+            "fallback": "The difference is new minus old."
+          },
+          {
+            "title": "Factor the joint mass",
+            "detail": "Condition on the visited state.",
+            "math": "d^\\sigma(u,a)=d^\\sigma(u)\\sigma(a\\mid u)",
+            "fallback": "Every term is a nonnegative weight times a row gain."
+          },
+          {
+            "title": "Bound the new value",
+            "detail": "Test the planning bound on its feasible occupancy.",
+            "math": "V^\\sigma(s)\\le V^*(s)",
+            "fallback": "The benchmark allows full histories."
+          }
+        ],
+        "boundary": "Nonnegative gains are sufficient for weak improvement. This result gives no speed of convergence."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 5 / PDF p. 17",
+          "pdf_page": 17,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=17",
+          "sections": "Stationary values"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 6 / PDF p. 18",
+          "pdf_page": 18,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=18",
+          "sections": "Optimal values"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 19 / PDF p. 31",
+          "pdf_page": 31,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=31",
+          "sections": "Performance difference"
+        }
+      ]
+    },
+    {
+      "slug": "rl-advantage-limit",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 121 / PDF p. 133",
+        "pdf_page": 133,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Pointwise limits in the proof of Theorem 10.3"
+      },
+      "notation": [
+        {
+          "term": "V",
+          "meaning": "Expected discounted return starting from a state."
+        },
+        {
+          "term": "Q",
+          "meaning": "Expected return from a fixed first pair."
+        },
+        {
+          "term": "A",
+          "meaning": "Action value minus state value."
+        },
+        {
+          "term": "γ",
+          "meaning": "Discount factor."
+        }
+      ],
+      "algorithm": {
+        "title": "Use a fixed first action",
+        "kind": "From value limits to advantage limits",
+        "steps": [
+          {
+            "title": "Order the values",
+            "detail": "Assume weak improvement at every step.",
+            "math": "V_t(s)\\le V_{t+1}(s)",
+            "fallback": "Here t indexes optimization steps."
+          },
+          {
+            "title": "Use the common ceiling",
+            "detail": "Take a supremum separately for each state.",
+            "math": "v(s)=\\sup_t V_t(s)",
+            "fallback": "All suprema are finite."
+          },
+          {
+            "title": "Evaluate the next state",
+            "detail": "Hold the transition law fixed.",
+            "math": "Q_t(x)=r(x)+\\gamma\\sum_u P(u\\mid x)V_t(u)",
+            "fallback": "Only finitely many value coordinates move."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.state_limit",
+        "BanditRLProof.PolicyGradient.advantage_limit"
+      ],
+      "source_theorems": [
+        {
+          "label": "State value limit",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+          "math": "V_t(s)\\to v(s)",
+          "fallback": "A common function records all statewise limits.",
+          "plain": "A common function records all statewise limits.",
+          "relationship": "Take a bounded monotone supremum.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite discounted Markov decision process with stationary policies, a common transition kernel, unit-interval rewards and a discount from zero up to but excluding one.",
+            "assumptions": "Statewise monotonicity.",
+            "parameters": "Any stationary policy sequence.",
+            "guarantee": "A common function records all statewise limits.",
+            "evaluation": "Check constant policies, the value limit, the advantage limit and an example with a positive limiting gain."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Use the return interval at each iteration."
+          }
+        },
+        {
+          "label": "Advantage limit",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+          "math": "A_t(x)\\to r(x)+\\gamma(Pv)(x)-v(s)",
+          "fallback": "Each advantage converges to its Bellman expression at the value limit.",
+          "plain": "Each advantage converges to its Bellman expression at the value limit.",
+          "relationship": "Expand the action value first.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite discounted Markov decision process with stationary policies, a common transition kernel, unit-interval rewards and a discount from zero up to but excluding one.",
+            "assumptions": "Pointwise value convergence.",
+            "parameters": "Any fixed first pair.",
+            "guarantee": "Each advantage converges to its Bellman expression at the value limit.",
+            "evaluation": "Check constant policies, the value limit, the advantage limit and an example with a positive limiting gain."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Use finite integrals with a fixed state transition."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Convergence alone cannot give optimality",
+        "intro": "With discount zero, hold the policy at the action paying zero while the other action pays one.",
+        "steps": [
+          {
+            "title": "Values stay flat",
+            "detail": "All state values are zero.",
+            "math": "V_t(s)=0",
+            "fallback": "The sequence is nondecreasing."
+          },
+          {
+            "title": "Other action",
+            "detail": "Its reward is independent of the policy.",
+            "math": "Q_t(s,1)=1",
+            "fallback": "The next state has no weight."
+          },
+          {
+            "title": "Compute the limit",
+            "detail": "The unused action retains its advantage.",
+            "math": "\\lim_t A_t(s,1)=1",
+            "fallback": "The limit is positive."
+          }
+        ],
+        "takeaway": "A separate property of gradient updates must rule out positive limiting advantages.",
+        "boundary": "The trajectory time used inside a discounted return and the optimization index t play different roles."
+      },
+      "proof_bridge": {
+        "title": "Two successive limits",
+        "summary": "Each passage uses only properties of finite real sums or monotone sequences.",
+        "steps": [
+          {
+            "title": "Use completeness",
+            "detail": "A nondecreasing bounded real sequence converges to its supremum.",
+            "math": "V_t(s)\\to v(s)",
+            "fallback": "Run the argument for each state."
+          },
+          {
+            "title": "Take the finite sum",
+            "detail": "Hold all transition weights fixed.",
+            "math": "\\sum_u P(u\\mid x)V_t(u)\\to\\sum_u P(u\\mid x)v(u)",
+            "fallback": "No random policy appears in these coefficients."
+          },
+          {
+            "title": "Subtract the state value",
+            "detail": "Take the difference of the two limits.",
+            "math": "b(x)=r(x)+\\gamma(Pv)(x)-v(s)",
+            "fallback": "This is the limiting advantage."
+          }
+        ],
+        "boundary": "These limits do not give convergence of logits or a sign for the limiting advantage."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 5 / PDF p. 17",
+          "pdf_page": 17,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=17",
+          "sections": "Stationary values"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 6 / PDF p. 18",
+          "pdf_page": 18,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=18",
+          "sections": "Optimal values"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 19 / PDF p. 31",
+          "pdf_page": 31,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=31",
+          "sections": "Performance difference"
+        }
+      ]
+    },
+    {
+      "slug": "rl-limit-comparison",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 121 / PDF p. 133",
+        "pdf_page": 133,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Optimality in the proof of Theorem 10.3"
+      },
+      "notation": [
+        {
+          "term": "V",
+          "meaning": "Expected discounted return starting from a state."
+        },
+        {
+          "term": "Q",
+          "meaning": "Expected return from a fixed first pair."
+        },
+        {
+          "term": "A",
+          "meaning": "Action value minus state value."
+        },
+        {
+          "term": "γ",
+          "meaning": "Discount factor."
+        }
+      ],
+      "algorithm": {
+        "title": "Freeze the comparison policy",
+        "kind": "Compare against a fixed optimizer",
+        "steps": [
+          {
+            "title": "Choose the start",
+            "detail": "Evaluate one state at a time.",
+            "math": "\\mu=\\delta_s",
+            "fallback": "No training law enters the identity."
+          },
+          {
+            "title": "Fix the policy",
+            "detail": "Use a stationary comparator at every iteration.",
+            "math": "d=d^\\sigma_{\\delta_s}",
+            "fallback": "The weights no longer vary with time."
+          },
+          {
+            "title": "Pass to limits",
+            "detail": "The current advantages converge to b.",
+            "math": "V^\\sigma(s)-v(s)=\\sum_x d(x)b(x)/(1-\\gamma)",
+            "fallback": "A finite weighted sum passes to the limit."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.limiting_difference",
+        "BanditRLProof.PolicyGradient.limiting_optimality"
+      ],
+      "source_theorems": [
+        {
+          "label": "Performance difference at the limit",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+          "math": "V^\\sigma(s)-v(s)=\\frac{\\sum_xd(x)b(x)}{1-\\gamma}",
+          "fallback": "Compare the limiting value to any fixed stationary policy.",
+          "plain": "Compare the limiting value to any fixed stationary policy.",
+          "relationship": "Take limits in the stationary performance difference.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite discounted Markov decision process with stationary policies, a common transition kernel, unit-interval rewards and a discount from zero up to but excluding one.",
+            "assumptions": "Pointwise convergence of values and advantages.",
+            "parameters": "A fixed comparator and state.",
+            "guarantee": "Compare the limiting value to any fixed stationary policy.",
+            "evaluation": "Compute a comparator advantage sum, prove a constant policy attains the optimum, and show the low-paying policy misses it."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Use uniqueness of limits on each side."
+          }
+        },
+        {
+          "label": "Optimality of the value limit",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+          "math": "b\\le0\\Rightarrow v=V^*",
+          "fallback": "Nonpositive limiting advantages certify optimality.",
+          "plain": "Nonpositive limiting advantages certify optimality.",
+          "relationship": "Choose a simultaneous stationary optimizer and use the ceiling.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite discounted Markov decision process with stationary policies, a common transition kernel, unit-interval rewards and a discount from zero up to but excluding one.",
+            "assumptions": "Both limits and nonpositive limiting advantages.",
+            "parameters": "Nonempty action space.",
+            "guarantee": "Nonpositive limiting advantages certify optimality.",
+            "evaluation": "Compute a comparator advantage sum, prove a constant policy attains the optimum, and show the low-paying policy misses it."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Use nonnegative normalized mass and the positive discount correction."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A two-action certificate",
+        "intro": "At zero discount consider the constant policy choosing the action paying one.",
+        "steps": [
+          {
+            "title": "Value",
+            "detail": "It always receives one.",
+            "math": "v(s)=1",
+            "fallback": "This is the maximal available reward."
+          },
+          {
+            "title": "Compare both actions",
+            "detail": "The low action loses one and the chosen action ties.",
+            "math": "b=(-1,0)",
+            "fallback": "Neither coordinate is positive."
+          },
+          {
+            "title": "Check the optimum",
+            "detail": "Every comparator has a nonpositive weighted average.",
+            "math": "V^*(s)\\le1",
+            "fallback": "The constant policy attains one."
+          }
+        ],
+        "takeaway": "A stationary optimizer exists even though the benchmark allows arbitrary histories.",
+        "boundary": "A fixed suboptimal policy can have convergent values. A positive limiting advantage then prevents the final sign comparison."
+      },
+      "proof_bridge": {
+        "title": "Use the same comparison in every iteration",
+        "summary": "Keep the comparison orientation consistent while passing to the limit.",
+        "steps": [
+          {
+            "title": "Take the difference",
+            "detail": "Use the fixed policy as the first argument.",
+            "math": "(1-\\gamma)(V^\\sigma-V_t)=\\sum_x d(x)A_t(x)",
+            "fallback": "All occupancy factors are fixed."
+          },
+          {
+            "title": "Choose an optimizer",
+            "detail": "A stationary deterministic rule attains every optimal value.",
+            "math": "V^*(s)-v(s)\\le0",
+            "fallback": "Nonpositive limits make the weighted sum nonpositive."
+          },
+          {
+            "title": "Use the ceiling",
+            "detail": "Every iterate was below the optimum.",
+            "math": "v(s)\\le V^*(s)",
+            "fallback": "Both inequalities force equality."
+          }
+        ],
+        "boundary": "The sign of every limiting advantage is a premise here. Its proof for gradient updates uses the row dynamics."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 5 / PDF p. 17",
+          "pdf_page": 17,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=17",
+          "sections": "Stationary values"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 6 / PDF p. 18",
+          "pdf_page": 18,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=18",
+          "sections": "Optimal values"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 19 / PDF p. 31",
+          "pdf_page": 31,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=31",
+          "sections": "Performance difference"
+        }
+      ]
     }
   ]
 }
