@@ -707,3 +707,6 @@ import Tests.OnlineNormCurvature
 import Tests.OnlineHessianLower
 import Tests.OnlineHessianCurvature
 import Tests.OnlineCurvatureSum
+import Tests.OnlineHalfSquare
+import Tests.OnlineKinkCurvature
+import Tests.OnlineKinkSupports

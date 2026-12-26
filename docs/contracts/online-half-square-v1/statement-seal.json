@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Example 4.4 and the Euclidean half square, printed p. 36 / PDF p. 48",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=48"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A finite-dimensional real inner product space with the Euclidean norm. The upper bound on admissible moduli uses a nonzero vector.",
+    "Use the Euclidean norm in the formula and in the curvature test. Assume nontriviality only for the upper bound."
+  ],
+  "representation": [
+    "Sharpness is an additional comparison. The printed example asserts that modulus one works.",
+    "Embed the finite half square into the extended objective."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.half_square_gradient": {
+      "header": "theorem half_square_gradient {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] :\n    gradient (fun z : E => ‖z‖^2 / 2) = id",
+      "sha256": "7661ceba86c384d29730542ee8f1629fd91c829f67c5d3a96d114654f508e923"
+    },
+    "BanditRL.OnlineConvex.half_square_hessian": {
+      "header": "theorem half_square_hessian {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] (x d : E) :\n    inner ℝ (fderiv ℝ (gradient (fun z : E => ‖z‖^2 / 2)) x d) d = ‖d‖^2",
+      "sha256": "30465f751e4fea11d40a5d55ed0ce2be36d97a0ba189afc818a9454b55831aff"
+    },
+    "BanditRL.OnlineConvex.example_4_4": {
+      "header": "theorem example_4_4 {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] :\n    normCurvature (fun z : E => ‖z‖) (fun z => ((‖z‖^2 / 2 : ℝ) : EReal)) univ 1",
+      "sha256": "fd27bebbc70e89b3dc2eac7735b150c5a64126725ba99182ca3fb96e56ba459f"
+    },
+    "BanditRL.OnlineConvex.half_square_limit": {
+      "header": "theorem half_square_limit {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] [Nontrivial E] {μ : ℝ}\n    (h : normCurvature (fun z : E => ‖z‖) (fun z => ((‖z‖^2 / 2 : ℝ) : EReal)) univ μ) :\n    μ ≤ 1",
+      "sha256": "768c3154104821c519747e54691e46a82599fed33cb31ecc06d77d62b4dd43fb"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineHalfSquare.lean": "a74bbf3cc1ecd1cd2b35937e9866ce7023c4087ee00630611d6930249347b608"
+  },
+  "blind_packet_sha256": "8eb0b22331c8165c04a2df3dcb35b7f9409c75dfd1661eba15c389f050f76935",
+  "packet_digests": [
+    "8eb0b22331c8165c04a2df3dcb35b7f9409c75dfd1661eba15c389f050f76935"
+  ],
+  "reviewed_statement": "theorem half_square_gradient {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] :\n    gradient (fun z : E => ‖z‖^2 / 2) = id\n\ntheorem half_square_hessian {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] (x d : E) :\n    inner ℝ (fderiv ℝ (gradient (fun z : E => ‖z‖^2 / 2)) x d) d = ‖d‖^2\n\ntheorem example_4_4 {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] :\n    normCurvature (fun z : E => ‖z‖) (fun z => ((‖z‖^2 / 2 : ℝ) : EReal)) univ 1\n\ntheorem half_square_limit {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] [Nontrivial E] {μ : ℝ}\n    (h : normCurvature (fun z : E => ‖z‖) (fun z => ((‖z‖^2 / 2 : ℝ) : EReal)) univ μ) :\n    μ ≤ 1",
+  "correspondence": "The sharp upper bound has a separate nontriviality hypothesis."
+}

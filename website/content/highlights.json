@@ -41561,6 +41561,191 @@
         "BanditRL.OnlineConvex.theorem_4_6",
         "BanditRL.OnlineConvex.curvature_real_iff"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.half_square_gradient",
+      "title": "Gradient of the half square",
+      "chapter": "online-half-square",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The gradient returns the input vector.",
+      "math": "\\nabla q(x)=x",
+      "intuition": "Scale the derivative of the squared norm and identify its representing vector.",
+      "why": "The gradient of the Euclidean half square returns the input. Its derivative therefore acts as the identity on every displacement. The Hessian criterion gives modulus one.",
+      "position": "Gradient of the half square",
+      "proof_idea": "Scale the derivative of the squared norm and identify its representing vector.",
+      "lean_notes": "The Euclidean inner product fixes this representation.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.half_square_hessian",
+      "title": "Directional Hessian",
+      "chapter": "online-half-square",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The Hessian has the Euclidean quadratic form in every direction.",
+      "math": "\\langle H(x)d,d\\rangle=\\|d\\|^2",
+      "intuition": "Differentiate the identity.",
+      "why": "The gradient of the Euclidean half square returns the input. Its derivative therefore acts as the identity on every displacement. The Hessian criterion gives modulus one.",
+      "position": "Directional Hessian",
+      "proof_idea": "Differentiate the identity.",
+      "lean_notes": "Includes the zero direction.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.half_square_gradient"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.example_4_4",
+      "title": "Example 4.4",
+      "chapter": "online-half-square",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "The Euclidean half square is strongly convex with modulus one.",
+      "math": "\\mu=1",
+      "intuition": "Verify convexity and twice continuous differentiability and apply the segment criterion.",
+      "why": "The gradient of the Euclidean half square returns the input. Its derivative therefore acts as the identity on every displacement. The Hessian criterion gives modulus one.",
+      "position": "Example 4.4",
+      "proof_idea": "Verify convexity and twice continuous differentiability and apply the segment criterion.",
+      "lean_notes": "This includes dimension zero.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.half_square_hessian",
+        "BanditRL.OnlineConvex.theorem_4_3_hessian",
+        "BanditRL.OnlineConvex.convexExtended_iff_toReal"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.half_square_limit",
+      "title": "Largest possible modulus",
+      "chapter": "online-half-square",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "No larger modulus works on a nontrivial space.",
+      "math": "\\mu\\le1",
+      "intuition": "Test a chord from zero to a nonzero point.",
+      "why": "The gradient of the Euclidean half square returns the input. Its derivative therefore acts as the identity on every displacement. The Hessian criterion gives modulus one.",
+      "position": "Largest possible modulus",
+      "proof_idea": "Test a chord from zero to a nonzero point.",
+      "lean_notes": "This additional upper bound needs a nonzero vector.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.curvature_real_iff"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.absolute_curvature",
+      "title": "Zero modulus for absolute value",
+      "chapter": "online-kink-curvature",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Absolute value satisfies the chord predicate with zero modulus.",
+      "math": "\\mu=0",
+      "intuition": "Apply its convexity after converting the finite objective.",
+      "why": "Add the absolute value to the square. The square supplies positive curvature. The absolute value keeps a corner at zero, so a condition that requires two derivatives cannot describe every strongly convex function.",
+      "position": "Zero modulus for absolute value",
+      "proof_idea": "Apply its convexity after converting the finite objective.",
+      "lean_notes": "A positive modulus fails on a linear interval.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.curvature_real_iff",
+        "BanditRL.OnlineConvex.shifted_absolute_convex_differentiable_iff"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.example_4_5",
+      "title": "Example 4.5",
+      "chapter": "online-kink-curvature",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The sum admits modulus two.",
+      "math": "F(x)=|x|+x^2,\\quad\\mu=2",
+      "intuition": "Add two half squares and the convex absolute value.",
+      "why": "Add the absolute value to the square. The square supplies positive curvature. The absolute value keeps a corner at zero, so a condition that requires two derivatives cannot describe every strongly convex function.",
+      "position": "Example 4.5",
+      "proof_idea": "Add two half squares and the convex absolute value.",
+      "lean_notes": "The printed assertion is strong convexity. The calculation supplies a modulus.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.example_4_4",
+        "BanditRL.OnlineConvex.absolute_curvature",
+        "BanditRL.OnlineConvex.theorem_4_6"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.kink_exact",
+      "title": "Differentiability at the kink",
+      "chapter": "online-kink-curvature",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The origin is the only point without a derivative.",
+      "math": "F'(x)\\text{ exists}\\iff x\\ne0",
+      "intuition": "Add or subtract the smooth square.",
+      "why": "Add the absolute value to the square. The square supplies positive curvature. The absolute value keeps a corner at zero, so a condition that requires two derivatives cannot describe every strongly convex function.",
+      "position": "Differentiability at the kink",
+      "proof_idea": "Add or subtract the smooth square.",
+      "lean_notes": "The chord criterion still holds there.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.shifted_absolute_convex_differentiable_iff"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.kink_lower_iff",
+      "title": "Allowed quadratic slopes",
+      "chapter": "online-kink-supports",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The inequality holds for all inputs precisely for the stated slopes.",
+      "math": "L_g\\le F\\iff g\\in[-1,1]",
+      "intuition": "Cancel the square and use the earlier absolute-value subgradient formula.",
+      "why": "The dotted and dashed curves in the figure use slopes zero and one half. Every slope between minus one and one also produces a global quadratic lower bound touching the function at the origin.",
+      "position": "Allowed quadratic slopes",
+      "proof_idea": "Cancel the square and use the earlier absolute-value subgradient formula.",
+      "lean_notes": "All comparisons are global.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.abs_subgradient_zero"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.kink_slopes",
+      "title": "Every supporting slope",
+      "chapter": "online-kink-supports",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The interval of quadratic slopes also gives the full subdifferential at zero.",
+      "math": "\\partial F(0)=[-1,1]",
+      "intuition": "Use the strong convexity support inequality in one direction and drop the square in the other.",
+      "why": "The dotted and dashed curves in the figure use slopes zero and one half. Every slope between minus one and one also produces a global quadratic lower bound touching the function at the origin.",
+      "position": "Every supporting slope",
+      "proof_idea": "Use the strong convexity support inequality in one direction and drop the square in the other.",
+      "lean_notes": "This identifies every possible supporting line at zero.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.example_4_5",
+        "BanditRL.OnlineConvex.stronglyConvex_support_growth",
+        "BanditRL.OnlineConvex.kink_lower_iff"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.figure_4_1",
+      "title": "Figure 4.1",
+      "chapter": "online-kink-supports",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "The two distinct lower functions in the figure are both valid globally.",
+      "math": "x^2,\\quad x^2+x/2\\le F(x)",
+      "intuition": "Use slopes zero and one half and compare at one.",
+      "why": "The dotted and dashed curves in the figure use slopes zero and one half. Every slope between minus one and one also produces a global quadratic lower bound touching the function at the origin.",
+      "position": "Figure 4.1",
+      "proof_idea": "Use slopes zero and one half and compare at one.",
+      "lean_notes": "They touch at the origin and exchange order across it.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.kink_lower_iff"
+      ]
     }
   ]
 }

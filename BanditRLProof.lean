@@ -1320,3 +1320,6 @@ import BanditRLProof.OnlineNormCurvature
 import BanditRLProof.OnlineHessianLower
 import BanditRLProof.OnlineHessianCurvature
 import BanditRLProof.OnlineCurvatureSum
+import BanditRLProof.OnlineHalfSquare
+import BanditRLProof.OnlineKinkCurvature
+import BanditRLProof.OnlineKinkSupports
