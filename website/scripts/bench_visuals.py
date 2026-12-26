@@ -25,6 +25,8 @@ def landing():
             '<h1>Knowledge.<br>Reasoning.<br><em>Verified action.</em></h1><p>Evaluate AI on sequential-learning mathematics, with and without Lean.</p>'
             '<p class="bench-edition">Development edition · 4 cores · 2 Lean warmups · Agentic suite under construction</p></section>'
             '<div class="bench-graph-doors">'+graphs+'</div><div class="bench-paths">'+cards+'</div>'
+            '<nav class="bench-actions" aria-label="Proof retrieval"><a class="button" href="../proof-finder/index.html">Find a proof by question →</a>'
+            '<a class="button" href="retrieval/index.html">Test proof retrieval · Six drafts →</a></nav>'
             '<nav class="bench-actions" aria-label="Get started"><a class="button primary" href="run/index.html">Run & train →</a><a class="button" href="review/index.html">Review & contribute →</a><a class="button" href="protocol/index.html">Task protocol →</a></nav>'
             '<details class="reader-depth"><summary>Release scope, data and evidence</summary><p>Four public dev cores; two library-application Lean companions. These are warmups, not a released agentic suite. Independent gold admission, held-out tests and model scores remain pending.</p>'
             '<p><a href="non-lean-prompts.jsonl">NL prompts</a> · <a href="lean-prompts.jsonl">Lean prompts</a> · <a href="graph-locations.json">Graph locations</a></p><p><a href="cores.json">Public solutions and rubrics</a> · <a href="Reference.lean">Reference proofs</a> · <a href="reference-replay.json">Compilation evidence</a></p></details>')

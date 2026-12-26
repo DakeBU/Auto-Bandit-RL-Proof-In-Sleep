@@ -53,6 +53,11 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
         pass
 
 
+class ReaderServer(http.server.ThreadingHTTPServer):
+    # A single page can request more concurrent local assets than the default backlog.
+    request_queue_size = 64
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, required=True)
@@ -78,7 +83,7 @@ def main():
     if not pages:
         raise AssertionError('No mathematical pages found')
 
-    server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(QuietHandler, directory=str(root)))
+    server = ReaderServer(('127.0.0.1', 0), functools.partial(QuietHandler, directory=str(root)))
     threading.Thread(target=server.serve_forever, daemon=True).start()
     base = f'http://127.0.0.1:{server.server_port}'
     failures = []
@@ -168,6 +173,40 @@ def main():
                 const rect = document.querySelector('[data-graph-detail]').getBoundingClientRect();
                 return rect.top >= 70 && rect.top < innerHeight;
             }''')
+            page.locator('[data-graph-detail] a[href$="#pathwise"]').click()
+            page.locator('#pathwise:visible').wait_for()
+            assert 'Group by arm' in page.locator('.pf-node[aria-current]').inner_text()
+            for width in (1280, 390):
+                page.set_viewport_size({'width': width, 'height': 900})
+                for query, key in [('expected regret', 'expectation'), ('union bound', 'union'),
+                                   ('bellman monotonicity', 'monotone')]:
+                    page.fill('#pf-input', query)
+                    page.press('#pf-input', 'Enter')
+                    page.locator(f'#{key} .math-statement mjx-container').first.wait_for()
+                    assert page.url.endswith('#' + key)
+                    assert page.locator('[data-map]:visible .pf-canvas path').count()
+                    assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
+                page.fill('#pf-input', 'nonexistent123')
+                assert 'full Lean Graph' in page.locator('#pf-results').inner_text()
+                page.fill('#pf-input', '')
+                page.locator('[data-topic="regret"]').click()
+                page.locator('.pf-node[href="#integral"]').click()
+                page.locator('#integral .pf-call summary').click()
+                assert 'integral_univ_sum mu term hterm' in page.locator('#integral .pf-call pre').inner_text()
+                page.locator('#integral .pf-proof summary').click()
+                assert 'integral_finset_sum' in page.locator('#integral .pf-proof pre').inner_text()
+                assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
+                page.reload(wait_until='domcontentloaded')
+                page.locator('#integral:visible').wait_for()
+            page.set_viewport_size({'width': 1280, 'height': 900})
+            page.locator('#integral [data-exact-node]').click()
+            page.locator('.lean-graph-node.is-selected[data-node-id="declaration:BanditRLProof.ExpectationBochnerSums.integral_univ_sum"]').wait_for()
+            page.goto(base + '/banditrlbench/retrieval/index.html', wait_until='domcontentloaded')
+            assert page.locator('.task-browser').count() == 6
+            page.locator('.task-browser > summary').first.click()
+            page.locator('.task-browser[open] .bench-task summary').click()
+            page.locator('.task-browser[open] a[href$="#count"]').click()
+            page.locator('#count:visible').wait_for()
             page.goto(base + '/lean-graph/index.html?node=declaration:DOES_NOT_EXIST', wait_until='domcontentloaded')
             page.wait_for_function('document.querySelector("[data-graph-count]")?.textContent.includes("absent")')
 
