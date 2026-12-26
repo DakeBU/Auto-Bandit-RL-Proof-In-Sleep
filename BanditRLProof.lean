@@ -1309,3 +1309,6 @@ import BanditRLProof.OnlineLogisticComparator
 import BanditRLProof.OnlineLogisticProtocol
 import BanditRLProof.OnlineLogisticSpecialCases
 import BanditRLProof.OnlineLogisticConvergence
+import BanditRLProof.RL.NoiseSquare
+import BanditRLProof.RL.ConditionalAlignment
+import BanditRLProof.RL.OracleEnergy

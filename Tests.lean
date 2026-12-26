@@ -696,3 +696,6 @@ import Tests.OnlineLogisticComparator
 import Tests.OnlineLogisticProtocol
 import Tests.OnlineLogisticSpecialCases
 import Tests.OnlineLogisticConvergence
+import Tests.NoiseSquare
+import Tests.ConditionalAlignment
+import Tests.OracleEnergy

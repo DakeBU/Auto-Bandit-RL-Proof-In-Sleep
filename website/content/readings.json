@@ -106782,6 +106782,579 @@
           "url": "https://arxiv.org/pdf/1912.13213v10#page=36"
         }
       ]
+    },
+    {
+      "slug": "rl-noise-square",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Lemma 9.9 and the conditional noise assumption",
+        "pages": "printed p. 117 / PDF p. 129",
+        "pdf_page": 129,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=129"
+      },
+      "notation": [
+        {
+          "term": "m",
+          "meaning": "Information available before an update."
+        },
+        {
+          "term": "e",
+          "meaning": "Random error."
+        },
+        {
+          "term": "Z",
+          "meaning": "Squared length of the error."
+        },
+        {
+          "term": "σ",
+          "meaning": "Scale entering through its square."
+        }
+      ],
+      "algorithm": {
+        "title": "Check integrability before conversion",
+        "kind": "From a conditional cap to a finite moment",
+        "steps": [
+          {
+            "title": "Measure size",
+            "detail": "Take the square before conditioning.",
+            "math": "Z=\\|e\\|^2",
+            "fallback": "The value is nonnegative."
+          },
+          {
+            "title": "Use the cap",
+            "detail": "Allow infinity during this first comparison.",
+            "math": "\\mathbb E^+[Z\\mid m]\\le\\sigma^2",
+            "fallback": "The right side is finite."
+          },
+          {
+            "title": "Integrate",
+            "detail": "The total mass is one.",
+            "math": "\\mathbb E^+ Z\\le\\sigma^2",
+            "fallback": "The error therefore has a finite second moment."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.noise_square",
+        "BanditRLProof.PolicyGradient.noise_energy"
+      ],
+      "source_theorems": [
+        {
+          "label": "A finite conditional square",
+          "pages": "printed 117 / PDF 129",
+          "pdf_page": 129,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=129",
+          "math": "e\\in L^2,\\ \\mathbb E[Z\\mid m]\\le\\sigma^2",
+          "fallback": "A finite extended cap implies a finite second moment and the real conditional bound.",
+          "plain": "A finite extended cap implies a finite second moment and the real conditional bound.",
+          "relationship": "Integrate the cap and then convert the conditional expectation to real numbers.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A probability space, a smaller information set and a random error in a normed additive group. The error can use the full information.",
+            "assumptions": "Nested information sets, probability measure, ambient a.e. strong measurability and the nonnegative conditional cap.",
+            "parameters": "Normed group error and any real scale.",
+            "guarantee": "A finite extended cap implies a finite second moment and the real conditional bound.",
+            "evaluation": "Check a unit error, a zero error and opposite signs of the same scale."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The error need only be measurable up to null sets on the full space."
+          }
+        },
+        {
+          "label": "Unconditional error bound",
+          "pages": "printed 117 / PDF 129",
+          "pdf_page": 129,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=129",
+          "math": "\\mathbb E Z\\le\\sigma^2",
+          "fallback": "The same cap holds in expectation.",
+          "plain": "The same cap holds in expectation.",
+          "relationship": "Integrate the real conditional bound.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A probability space, a smaller information set and a random error in a normed additive group. The error can use the full information.",
+            "assumptions": "The same noise assumption on a probability space.",
+            "parameters": "Any fixed conditioning information and scale.",
+            "guarantee": "The same cap holds in expectation.",
+            "evaluation": "Check a unit error, a zero error and opposite signs of the same scale."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "There is no assumption on the mean of the error."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two errors with a common size",
+        "intro": "Suppose a direction is equally likely to be one or three and the reference value is two.",
+        "steps": [
+          {
+            "title": "Subtract the reference",
+            "detail": "Only the sign varies.",
+            "math": "e\\in\\{-1,1\\}",
+            "fallback": "At this stage the current information need not reveal the sign."
+          },
+          {
+            "title": "Square it",
+            "detail": "Both outcomes give the same squared length.",
+            "math": "Z=1",
+            "fallback": "The cap holds for scale one."
+          },
+          {
+            "title": "Take the mean",
+            "detail": "A constant passes through conditioning.",
+            "math": "\\mathbb E Z=1",
+            "fallback": "The unconditional bound is tight."
+          }
+        ],
+        "takeaway": "Square integrability follows from controlling the squared magnitude, even when the next sign remains unknown.",
+        "boundary": "Scale zero forces the nonnegative square to vanish almost surely. A negative scale gives the same bound as its absolute value."
+      },
+      "proof_bridge": {
+        "title": "When can we use real conditional expectations?",
+        "summary": "The nonnegative integral can be compared with a finite constant before any conversion to real numbers.",
+        "steps": [
+          {
+            "title": "Preserve the integral",
+            "detail": "Integrate the conditional mean.",
+            "math": "\\int\\mathbb E^+[Z\\mid m]=\\int Z",
+            "fallback": "Both integrals here allow infinity."
+          },
+          {
+            "title": "Exclude infinity",
+            "detail": "Use the probability mass of the whole space.",
+            "math": "\\int Z\\le\\sigma^2<\\infty",
+            "fallback": "This supplies the finiteness hypothesis of the conversion."
+          },
+          {
+            "title": "Change representation",
+            "detail": "Convert the conditional expectation of the nonnegative variable.",
+            "math": "\\mathbb E[Z\\mid m]\\le\\sigma^2",
+            "fallback": "The resulting real inequality holds almost surely."
+          }
+        ],
+        "boundary": "Without the initial finiteness argument, totalized real integration could conceal a divergent second moment."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The variance assumption",
+          "pages": "printed p. 116 / PDF p. 128",
+          "pdf_page": 128,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=128"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The trajectory estimate",
+          "pages": "printed p. 114 / PDF p. 126",
+          "pdf_page": 126,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126"
+        }
+      ]
+    },
+    {
+      "slug": "rl-conditional-alignment",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Lemma 9.9 and the conditional square identity",
+        "pages": "printed p. 117 / PDF p. 129",
+        "pdf_page": 129,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=129"
+      },
+      "notation": [
+        {
+          "term": "v",
+          "meaning": "Vector known from the current information m."
+        },
+        {
+          "term": "g",
+          "meaning": "Random direction."
+        },
+        {
+          "term": "C",
+          "meaning": "Conditional expectation given m."
+        },
+        {
+          "term": "Q",
+          "meaning": "Squared length."
+        }
+      ],
+      "algorithm": {
+        "title": "Expand the square at the known vector",
+        "kind": "The conditional inner product",
+        "steps": [
+          {
+            "title": "Keep the known input",
+            "detail": "Take the conditional mean in the second slot.",
+            "math": "C\\langle v,g\\rangle=\\langle v,Cg\\rangle",
+            "fallback": "The current vector is measurable at this level."
+          },
+          {
+            "title": "Use the mean",
+            "detail": "The conditional mean is v.",
+            "math": "\\langle v,Cg\\rangle=Q(v)",
+            "fallback": "The mixed term is a known square."
+          },
+          {
+            "title": "Collect terms",
+            "detail": "Subtract the known square from the conditional raw moment.",
+            "math": "C Q(g-v)=C Q(g)-Q(v)",
+            "fallback": "The difference is the conditional mean squared error."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.conditional_alignment",
+        "BanditRLProof.PolicyGradient.conditional_second_moment",
+        "BanditRLProof.PolicyGradient.mean_square_split"
+      ],
+      "source_theorems": [
+        {
+          "label": "Conditional alignment",
+          "pages": "printed 117 / PDF 129",
+          "pdf_page": 129,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=129",
+          "math": "C\\langle v,g\\rangle=Q(v)",
+          "fallback": "The conditional mean of the inner product is the squared length of the current vector.",
+          "plain": "The conditional mean of the inner product is the squared length of the current vector.",
+          "relationship": "Pull the measurable input through the bilinear map.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Two square integrable vectors in a real Hilbert space. The current vector is visible under the chosen information and equals the conditional mean of the other vector.",
+            "assumptions": "Probability space, square integrability, known v and conditional mean v.",
+            "parameters": "Real Hilbert vectors v and g.",
+            "guarantee": "The conditional mean of the inner product is the squared length of the current vector.",
+            "evaluation": "Compute alignment and the raw second moment for a two-point direction. Check the case in which the conditioning information reveals the direction."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The other input can retain randomness."
+          }
+        },
+        {
+          "label": "The conditional second moment",
+          "pages": "printed 117 / PDF 129",
+          "pdf_page": 129,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=129",
+          "math": "C Q(g)=Q(v)+C Q(g-v)",
+          "fallback": "The raw second moment is the sum of the known square and the conditional mean squared error.",
+          "plain": "The raw second moment is the sum of the known square and the conditional mean squared error.",
+          "relationship": "Expand the squared distance and use alignment.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Two square integrable vectors in a real Hilbert space. The current vector is visible under the chosen information and equals the conditional mean of the other vector.",
+            "assumptions": "Both vectors square integrable, v visible and conditional mean of g equal to v.",
+            "parameters": "Condition on the chosen information m.",
+            "guarantee": "The raw second moment is the sum of the known square and the conditional mean squared error.",
+            "evaluation": "Compute alignment and the raw second moment for a two-point direction. Check the case in which the conditioning information reveals the direction."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The assertion holds almost surely."
+          }
+        },
+        {
+          "label": "The integrated split",
+          "pages": "printed 117 / PDF 129",
+          "pdf_page": 129,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=129",
+          "math": "\\mathbb E Q(g)=\\mathbb E Q(v)+\\mathbb E Q(g-v)",
+          "fallback": "The same identity holds after averaging over the current vector.",
+          "plain": "The same identity holds after averaging over the current vector.",
+          "relationship": "Integrate the conditional identity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Two square integrable vectors in a real Hilbert space. The current vector is visible under the chosen information and equals the conditional mean of the other vector.",
+            "assumptions": "The same conditional mean and second moments.",
+            "parameters": "Average over the whole probability space.",
+            "guarantee": "The same identity holds after averaging over the current vector.",
+            "evaluation": "Compute alignment and the raw second moment for a two-point direction. Check the case in which the conditioning information reveals the direction."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The mean of the squared current vector remains inside an expectation."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Compare the two notions of energy",
+        "intro": "With no sign information, let the direction take the values one and three with equal probabilities.",
+        "steps": [
+          {
+            "title": "Find the mean",
+            "detail": "The reference vector is constant.",
+            "math": "v=(1+3)/2=2",
+            "fallback": "The current information is trivial."
+          },
+          {
+            "title": "Compute the product",
+            "detail": "Multiply each outcome by the known vector.",
+            "math": "(2+6)/2=4",
+            "fallback": "This equals the square of the mean."
+          },
+          {
+            "title": "Compute the square",
+            "detail": "Square each outcome before averaging.",
+            "math": "(1+9)/2=5",
+            "fallback": "The extra unit comes from noise."
+          }
+        ],
+        "takeaway": "The average square and the square of the average differ by the mean squared error.",
+        "boundary": "If the current information already reveals the draw, its conditional mean is the draw itself. In that case the error vanishes."
+      },
+      "proof_bridge": {
+        "title": "Pass through the inner product",
+        "summary": "The conditional integral of a bilinear map needs an integrable product.",
+        "steps": [
+          {
+            "title": "Bound the integrand",
+            "detail": "Apply the norm inequality for the inner product.",
+            "math": "|\\langle v,g\\rangle|\\le\\|v\\|\\|g\\|",
+            "fallback": "Two square integrable factors have integrable product."
+          },
+          {
+            "title": "Expand and condition",
+            "detail": "The mixed term contributes two copies of the known square.",
+            "math": "C Q(g-v)=C Q(g)+Q(v)-2Q(v)",
+            "fallback": "Linearity is justified term by term."
+          },
+          {
+            "title": "Integrate",
+            "detail": "Taking total expectations removes the conditioning.",
+            "math": "\\mathbb E Q(g)=\\mathbb E Q(v)+\\mathbb E Q(g-v)",
+            "fallback": "The current vector may vary across outcomes."
+          }
+        ],
+        "boundary": "A zero unconditional bias alone does not justify moving the current vector through an unconditional mean."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The variance assumption",
+          "pages": "printed p. 116 / PDF p. 128",
+          "pdf_page": 128,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=128"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The trajectory estimate",
+          "pages": "printed p. 114 / PDF p. 126",
+          "pdf_page": 126,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126"
+        }
+      ]
+    },
+    {
+      "slug": "rl-oracle-energy",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Lemma 9.9 and the direction bound",
+        "pages": "printed p. 117 / PDF p. 129",
+        "pdf_page": 129,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=129"
+      },
+      "notation": [
+        {
+          "term": "v",
+          "meaning": "Current gradient."
+        },
+        {
+          "term": "g",
+          "meaning": "Random direction."
+        },
+        {
+          "term": "Q",
+          "meaning": "Squared norm."
+        },
+        {
+          "term": "C",
+          "meaning": "Conditional mean given the current information."
+        }
+      ],
+      "algorithm": {
+        "title": "Transfer the noise cap",
+        "kind": "From error to direction",
+        "steps": [
+          {
+            "title": "Recover the direction",
+            "detail": "Add the error to the known vector.",
+            "math": "g=v+(g-v)",
+            "fallback": "Both terms now have finite second moments."
+          },
+          {
+            "title": "Use conditional alignment",
+            "detail": "Apply the identity for the known conditional mean.",
+            "math": "C Q(g)=Q(v)+C Q(g-v)",
+            "fallback": "The equality is exact."
+          },
+          {
+            "title": "Insert the cap",
+            "detail": "Only the error term needs a bound.",
+            "math": "C Q(g)\\le Q(v)+\\sigma^2",
+            "fallback": "The stochastic step uses this inequality before averaging."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.oracle_square",
+        "BanditRLProof.PolicyGradient.conditional_oracle",
+        "BanditRLProof.PolicyGradient.oracle_energy"
+      ],
+      "source_theorems": [
+        {
+          "label": "Square integrability of the direction",
+          "pages": "printed 117 / PDF 129",
+          "pdf_page": 129,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=129",
+          "math": "g\\in L^2",
+          "fallback": "A finite conditional cap and a square integrable reference give a square integrable draw.",
+          "plain": "A finite conditional cap and a square integrable reference give a square integrable draw.",
+          "relationship": "Add the square integrable error back to the current vector.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The current vector is square integrable on the full space and known at the conditioning level. The draw is measurable up to null sets on the full space and its squared error has a conditional cap.",
+            "assumptions": "Ambient a.e. strong measurability, known square integrable reference and conditional cap.",
+            "parameters": "Any real scale in a probability model.",
+            "guarantee": "A finite conditional cap and a square integrable reference give a square integrable draw.",
+            "evaluation": "Check a sharp two-point example, a constant biased direction and a fully revealed draw."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This step allows a biased direction."
+          }
+        },
+        {
+          "label": "The two conditional moments",
+          "pages": "printed 117 / PDF 129",
+          "pdf_page": 129,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=129",
+          "math": "C Q(g)\\le Q(v)+\\sigma^2",
+          "fallback": "The mixed term has conditional mean Q(v), and the raw second moment exceeds it by at most the noise allowance.",
+          "plain": "The mixed term has conditional mean Q(v), and the raw second moment exceeds it by at most the noise allowance.",
+          "relationship": "Use alignment and bound the conditional error in the square decomposition.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The current vector is square integrable on the full space and known at the conditioning level. The draw is measurable up to null sets on the full space and its squared error has a conditional cap.",
+            "assumptions": "The cap, a known square integrable reference, ambient a.e. strong measurability and conditional mean v.",
+            "parameters": "One direction given the current information.",
+            "guarantee": "The mixed term has conditional mean Q(v), and the raw second moment exceeds it by at most the noise allowance.",
+            "evaluation": "Check a sharp two-point example, a constant biased direction and a fully revealed draw."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The conclusion also includes square integrability."
+          }
+        },
+        {
+          "label": "The integrated direction bound",
+          "pages": "printed 117 / PDF 129",
+          "pdf_page": 129,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=129",
+          "math": "\\mathbb E Q(g)\\le\\mathbb E Q(v)+\\sigma^2",
+          "fallback": "The same allowance bounds the excess of the integrated second moment.",
+          "plain": "The same allowance bounds the excess of the integrated second moment.",
+          "relationship": "Combine the integrated split and the unconditional noise bound.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The current vector is square integrable on the full space and known at the conditioning level. The draw is measurable up to null sets on the full space and its squared error has a conditional cap.",
+            "assumptions": "The same conditional assumptions with a probability measure.",
+            "parameters": "Total expectations over the whole space.",
+            "guarantee": "The same allowance bounds the excess of the integrated second moment.",
+            "evaluation": "Check a sharp two-point example, a constant biased direction and a fully revealed draw."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Randomness in the reference is retained."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A unit error can still be biased",
+        "intro": "Take a current gradient equal to two. Compare the fair draw from one and three with a draw always equal to three.",
+        "steps": [
+          {
+            "title": "Check the error",
+            "detail": "Both rules have the same squared error.",
+            "math": "Q(g-2)=1",
+            "fallback": "The finite conditional cap holds for either rule."
+          },
+          {
+            "title": "Check the fair rule",
+            "detail": "The mean is two.",
+            "math": "(1^2+3^2)/2=4+1",
+            "fallback": "The raw second moment reaches the bound."
+          },
+          {
+            "title": "Check the biased rule",
+            "detail": "The mean is now three.",
+            "math": "3^2>4+1",
+            "fallback": "The same raw moment bound fails."
+          }
+        ],
+        "takeaway": "The error cap justifies square integrability. The conditional mean determines whether the sharp comparison applies.",
+        "boundary": "Revealing a nonconstant direction changes its conditional mean. The reference vector must be updated accordingly."
+      },
+      "proof_bridge": {
+        "title": "Separate finiteness from cancellation",
+        "summary": "The first argument uses only a norm bound. The second uses the mean condition.",
+        "steps": [
+          {
+            "title": "Establish finiteness",
+            "detail": "Subtract the known vector, use the cap and add it back.",
+            "math": "v,g-v\\in L^2\\Rightarrow g\\in L^2",
+            "fallback": "This argument also covers biased draws."
+          },
+          {
+            "title": "Keep both terms",
+            "detail": "The mean condition fixes the linear and quadratic contributions.",
+            "math": "C\\langle v,g\\rangle=Q(v)",
+            "fallback": "The quadratic term adds at most the squared scale."
+          },
+          {
+            "title": "Average again",
+            "detail": "Integrate the second moment identity and the error cap.",
+            "math": "\\mathbb E Q(g)\\le\\mathbb E Q(v)+\\sigma^2",
+            "fallback": "The current vector need not be constant."
+          }
+        ],
+        "boundary": "The assumptions here have to be verified for any particular gradient estimator."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The variance assumption",
+          "pages": "printed p. 116 / PDF p. 128",
+          "pdf_page": 128,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=128"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The trajectory estimate",
+          "pages": "printed p. 114 / PDF p. 126",
+          "pdf_page": 126,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126"
+        }
+      ]
     }
   ]
 }

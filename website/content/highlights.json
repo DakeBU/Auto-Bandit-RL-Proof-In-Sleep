@@ -41123,6 +41123,151 @@
         "BanditRL.OnlineTraining.log_squared_over_root",
         "BanditRL.OnlineTraining.risk_infimum"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.noise_square",
+      "title": "A finite conditional square",
+      "chapter": "rl-noise-square",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A finite extended cap implies a finite second moment and the real conditional bound.",
+      "math": "e\\in L^2,\\ \\mathbb E[Z\\mid m]\\le\\sigma^2",
+      "intuition": "Integrate the cap and then convert the conditional expectation to real numbers.",
+      "why": "Begin with the nonnegative square of the error. Its conditional mean makes sense even before integrability has been proved. A finite uniform bound makes its total mean finite, so ordinary real conditional expectations now apply.",
+      "position": "A finite conditional square",
+      "proof_idea": "Integrate the cap and then convert the conditional expectation to real numbers.",
+      "lean_notes": "The error need only be measurable up to null sets on the full space.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.noise_energy",
+      "title": "Unconditional error bound",
+      "chapter": "rl-noise-square",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The same cap holds in expectation.",
+      "math": "\\mathbb E Z\\le\\sigma^2",
+      "intuition": "Integrate the real conditional bound.",
+      "why": "Begin with the nonnegative square of the error. Its conditional mean makes sense even before integrability has been proved. A finite uniform bound makes its total mean finite, so ordinary real conditional expectations now apply.",
+      "position": "Unconditional error bound",
+      "proof_idea": "Integrate the real conditional bound.",
+      "lean_notes": "There is no assumption on the mean of the error.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.noise_square"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.conditional_alignment",
+      "title": "Conditional alignment",
+      "chapter": "rl-conditional-alignment",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The conditional mean of the inner product is the squared length of the current vector.",
+      "math": "C\\langle v,g\\rangle=Q(v)",
+      "intuition": "Pull the measurable input through the bilinear map.",
+      "why": "An inner product with the current gradient is linear in the random direction. Its conditional mean is the squared length of the gradient. This one equality separates the energy of the random direction into the squared gradient and the squared error.",
+      "position": "Conditional alignment",
+      "proof_idea": "Pull the measurable input through the bilinear map.",
+      "lean_notes": "The other input can retain randomness.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.conditional_second_moment",
+      "title": "The conditional second moment",
+      "chapter": "rl-conditional-alignment",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The raw second moment is the sum of the known square and the conditional mean squared error.",
+      "math": "C Q(g)=Q(v)+C Q(g-v)",
+      "intuition": "Expand the squared distance and use alignment.",
+      "why": "An inner product with the current gradient is linear in the random direction. Its conditional mean is the squared length of the gradient. This one equality separates the energy of the random direction into the squared gradient and the squared error.",
+      "position": "The conditional second moment",
+      "proof_idea": "Expand the squared distance and use alignment.",
+      "lean_notes": "The assertion holds almost surely.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.conditional_alignment"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.mean_square_split",
+      "title": "The integrated split",
+      "chapter": "rl-conditional-alignment",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The same identity holds after averaging over the current vector.",
+      "math": "\\mathbb E Q(g)=\\mathbb E Q(v)+\\mathbb E Q(g-v)",
+      "intuition": "Integrate the conditional identity.",
+      "why": "An inner product with the current gradient is linear in the random direction. Its conditional mean is the squared length of the gradient. This one equality separates the energy of the random direction into the squared gradient and the squared error.",
+      "position": "The integrated split",
+      "proof_idea": "Integrate the conditional identity.",
+      "lean_notes": "The mean of the squared current vector remains inside an expectation.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.conditional_second_moment"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.oracle_square",
+      "title": "Square integrability of the direction",
+      "chapter": "rl-oracle-energy",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A finite conditional cap and a square integrable reference give a square integrable draw.",
+      "math": "g\\in L^2",
+      "intuition": "Add the square integrable error back to the current vector.",
+      "why": "A finite error cap makes the random direction square integrable once the current vector has a finite second moment. Conditional unbiasedness then bounds the extra mean square by exactly the noise allowance.",
+      "position": "Square integrability of the direction",
+      "proof_idea": "Add the square integrable error back to the current vector.",
+      "lean_notes": "This step allows a biased direction.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.noise_square"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.conditional_oracle",
+      "title": "The two conditional moments",
+      "chapter": "rl-oracle-energy",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The mixed term has conditional mean Q(v), and the raw second moment exceeds it by at most the noise allowance.",
+      "math": "C Q(g)\\le Q(v)+\\sigma^2",
+      "intuition": "Use alignment and bound the conditional error in the square decomposition.",
+      "why": "A finite error cap makes the random direction square integrable once the current vector has a finite second moment. Conditional unbiasedness then bounds the extra mean square by exactly the noise allowance.",
+      "position": "The two conditional moments",
+      "proof_idea": "Use alignment and bound the conditional error in the square decomposition.",
+      "lean_notes": "The conclusion also includes square integrability.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.oracle_square",
+        "BanditRLProof.PolicyGradient.noise_square",
+        "BanditRLProof.PolicyGradient.conditional_alignment",
+        "BanditRLProof.PolicyGradient.conditional_second_moment"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.oracle_energy",
+      "title": "The integrated direction bound",
+      "chapter": "rl-oracle-energy",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The same allowance bounds the excess of the integrated second moment.",
+      "math": "\\mathbb E Q(g)\\le\\mathbb E Q(v)+\\sigma^2",
+      "intuition": "Combine the integrated split and the unconditional noise bound.",
+      "why": "A finite error cap makes the random direction square integrable once the current vector has a finite second moment. Conditional unbiasedness then bounds the extra mean square by exactly the noise allowance.",
+      "position": "The integrated direction bound",
+      "proof_idea": "Combine the integrated split and the unconditional noise bound.",
+      "lean_notes": "Randomness in the reference is retained.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.oracle_square",
+        "BanditRLProof.PolicyGradient.mean_square_split",
+        "BanditRLProof.PolicyGradient.noise_energy"
+      ]
     }
   ]
 }
