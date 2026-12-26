@@ -108031,6 +108031,730 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126"
         }
       ]
+    },
+    {
+      "slug": "online-norm-curvature",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Definition 4.1 on an explicit comparison set",
+        "pages": "printed p. 34 / PDF p. 46",
+        "pdf_page": 46,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=46"
+      },
+      "notation": [
+        {
+          "term": "p",
+          "meaning": "Chosen norm."
+        },
+        {
+          "term": "μ",
+          "meaning": "Nonnegative modulus."
+        },
+        {
+          "term": "a, w",
+          "meaning": "Interior weight and the resulting weighted point."
+        },
+        {
+          "term": "G",
+          "meaning": "Chord height minus the function value."
+        }
+      ],
+      "algorithm": {
+        "title": "Test an interior point",
+        "kind": "Strong convexity with a specified norm",
+        "steps": [
+          {
+            "title": "Choose endpoints",
+            "detail": "Take both endpoints in V.",
+            "math": "w=ax+(1-a)y",
+            "fallback": "Convexity keeps the interpolation in V."
+          },
+          {
+            "title": "Measure the gap",
+            "detail": "Compare the chord with the value there.",
+            "math": "G=af(x)+(1-a)f(y)-f(w)",
+            "fallback": "All three values are finite."
+          },
+          {
+            "title": "Apply the norm",
+            "detail": "Use the same norm at every pair.",
+            "math": "G\\ge\\tfrac\\mu2a(1-a)p(x-y)^2",
+            "fallback": "Zero modulus yields ordinary convexity."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.curvature_real_iff",
+        "BanditRL.OnlineConvex.curvature_ambient_iff",
+        "BanditRL.OnlineConvex.curvature_supported_iff"
+      ],
+      "source_theorems": [
+        {
+          "label": "Finite real chord test",
+          "pages": "printed 34 / PDF 46",
+          "pdf_page": 46,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=46",
+          "math": "G\\ge\\tfrac\\mu2a(1-a)p(x-y)^2",
+          "fallback": "The extended and real versions of the chord inequality agree on the stated carrier.",
+          "plain": "The extended and real versions of the chord inequality agree on the stated carrier.",
+          "relationship": "Use finiteness at both endpoints and the interpolation.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A proper extended-real objective, a specified norm p and a nonnegative modulus on a convex subset V of the effective domain.",
+            "assumptions": "Norm, proper objective, nonnegative modulus and convex subset of finite points.",
+            "parameters": "All interior chord weights.",
+            "guarantee": "The extended and real versions of the chord inequality agree on the stated carrier.",
+            "evaluation": "Check a skew norm on two coordinates, the empty set, a negative modulus and the earlier nonconvex support domain."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Outside the carrier the value may be infinite."
+          }
+        },
+        {
+          "label": "The ambient norm convention",
+          "pages": "printed 34 / PDF 46",
+          "pdf_page": 46,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=46",
+          "math": "p=\\|\\cdot\\|",
+          "fallback": "The ambient version becomes the full predicate once properness, inclusion and nonnegative modulus are supplied.",
+          "plain": "The ambient version becomes the full predicate once properness, inclusion and nonnegative modulus are supplied.",
+          "relationship": "Use the norm axioms of the ambient space.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A proper extended-real objective, a specified norm p and a nonnegative modulus on a convex subset V of the effective domain.",
+            "assumptions": "A real normed space.",
+            "parameters": "Any extended objective and comparison set.",
+            "guarantee": "The ambient version becomes the full predicate once properness, inclusion and nonnegative modulus are supplied.",
+            "evaluation": "Check a skew norm on two coordinates, the empty set, a negative modulus and the earlier nonconvex support domain."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This is the convention in the earlier attainment result."
+          }
+        },
+        {
+          "label": "The supported points",
+          "pages": "printed 35 / PDF 47",
+          "pdf_page": 47,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=47",
+          "math": "V=\\operatorname{dom}\\partial f",
+          "fallback": "On the support domain the predicate matches the earlier criterion including carrier convexity.",
+          "plain": "On the support domain the predicate matches the earlier criterion including carrier convexity.",
+          "relationship": "Use one subgradient to prove finiteness at each supported point.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A proper extended-real objective, a specified norm p and a nonnegative modulus on a convex subset V of the effective domain.",
+            "assumptions": "Proper objective, norm and nonnegative modulus.",
+            "parameters": "All supported points in a real inner product space.",
+            "guarantee": "On the support domain the predicate matches the earlier criterion including carrier convexity.",
+            "evaluation": "Check a skew norm on two coordinates, the empty set, a negative modulus and the earlier nonconvex support domain."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "There is no assertion of automatic convexity of that domain."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "What can go wrong at a boundary?",
+        "intro": "The earlier two-dimensional example has the value one at both supported endpoints and at their midpoint.",
+        "steps": [
+          {
+            "title": "Join the endpoints",
+            "detail": "Their distance is two.",
+            "math": "p(x-y)^2=4",
+            "fallback": "The lower edge has a raised middle interval."
+          },
+          {
+            "title": "Take the midpoint",
+            "detail": "Give each endpoint weight one half.",
+            "math": "G=1-1=0",
+            "fallback": "The midpoint has no supporting slope."
+          },
+          {
+            "title": "Try modulus two",
+            "detail": "The required gap would be one.",
+            "math": "0<1",
+            "fallback": "Strong monotonicity on supported pairs alone misses this comparison."
+          }
+        ],
+        "takeaway": "The counterexample to the first part of Theorem 4.3 explains why convexity of a comparison set matters.",
+        "boundary": "On an empty comparison set the chord test is vacuous. Properness of the objective still requires a finite value somewhere."
+      },
+      "proof_bridge": {
+        "title": "Move between the existing formulations",
+        "summary": "The same chord inequality occurs in several parts of the library.",
+        "steps": [
+          {
+            "title": "Convert finite values",
+            "detail": "Use the domain inclusion and the absence of negative infinity.",
+            "math": "f(x)\\in\\mathbb R\\quad(x\\in V)",
+            "fallback": "Take real coordinates only on V."
+          },
+          {
+            "title": "Use the ambient norm",
+            "detail": "Recover the earlier carrier statement.",
+            "math": "p(x)=\\|x\\|",
+            "fallback": "Properness, inclusion and the sign of the modulus stay explicit."
+          },
+          {
+            "title": "Choose the support domain",
+            "detail": "Existence of a subgradient forces a finite value for a proper objective.",
+            "math": "V=\\{x:\\partial f(x)\\ne\\varnothing\\}",
+            "fallback": "The chord predicate still includes convexity of this set."
+          }
+        ],
+        "boundary": "Calling a function strongly convex without specifying its modulus requires some positive modulus. The zero case is useful for addition."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The support-domain issue",
+          "pages": "printed p. 35 / PDF p. 47",
+          "pdf_page": 47,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=47"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The sum rule",
+          "pages": "printed p. 36 / PDF p. 48",
+          "pdf_page": 48,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=48"
+        }
+      ]
+    },
+    {
+      "slug": "online-hessian-lower",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem 4.3, second assertion and equation (4.2)",
+        "pages": "printed p. 35 / PDF p. 47",
+        "pdf_page": 47,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=47"
+      },
+      "notation": [
+        {
+          "term": "d",
+          "meaning": "Displacement x minus y."
+        },
+        {
+          "term": "g",
+          "meaning": "Gradient of F."
+        },
+        {
+          "term": "H",
+          "meaning": "Derivative of the gradient."
+        },
+        {
+          "term": "R",
+          "meaning": "Value at x minus its linear prediction from y."
+        }
+      ],
+      "algorithm": {
+        "title": "Restrict to a line",
+        "kind": "A lower bound along one segment",
+        "steps": [
+          {
+            "title": "Set the direction",
+            "detail": "Start at y and end at x.",
+            "math": "z_a=y+a d",
+            "fallback": "Use the closed interval from zero to one."
+          },
+          {
+            "title": "Measure the second derivative",
+            "detail": "Use the same vector in both slots.",
+            "math": "h''(a)=\\langle H(z_a)d,d\\rangle",
+            "fallback": "The one-dimensional restriction is h."
+          },
+          {
+            "title": "Apply the lower test",
+            "detail": "Check the directional expression on this segment.",
+            "math": "h''(a)\\ge\\mu p(d)^2",
+            "fallback": "This is equation (4.2)."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.gradient_on_open",
+        "BanditRL.OnlineConvex.hessian_lower"
+      ],
+      "source_theorems": [
+        {
+          "label": "A differentiable gradient",
+          "pages": "printed 35 / PDF 47",
+          "pdf_page": 47,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=47",
+          "math": "Dg(z)\\text{ exists}",
+          "fallback": "The gradient of the smooth real function is differentiable on the open set.",
+          "plain": "The gradient of the smooth real function is differentiable on the open set.",
+          "relationship": "Use the derivative of a twice continuously differentiable function and the inverse Riesz map.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A real function twice continuously differentiable on an open neighborhood of a closed segment in finite-dimensional real inner product space.",
+            "assumptions": "Twice continuous differentiability on an open set.",
+            "parameters": "Finite-dimensional real inner product space.",
+            "guarantee": "The gradient of the smooth real function is differentiable on the open set.",
+            "evaluation": "Check the scalar square at arbitrary endpoints and recover equality including coincident endpoints."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The ambient derivative is available throughout the open set."
+          }
+        },
+        {
+          "label": "The segment inequality",
+          "pages": "printed 35 / PDF 47",
+          "pdf_page": 47,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=47",
+          "math": "R\\ge\\mu p(d)^2/2",
+          "fallback": "The value at x exceeds the linear prediction from y by at least the stated correction.",
+          "plain": "The value at x exceeds the linear prediction from y by at least the stated correction.",
+          "relationship": "Evaluate the directional bound at the Taylor witness.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A real function twice continuously differentiable on an open neighborhood of a closed segment in finite-dimensional real inner product space.",
+            "assumptions": "A twice continuously differentiable function on an open set containing the segment, and the stated Hessian lower bound.",
+            "parameters": "One ordered pair of points.",
+            "guarantee": "The value at x exceeds the linear prediction from y by at least the stated correction.",
+            "evaluation": "Check the scalar square at arbitrary endpoints and recover equality including coincident endpoints."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "For this single comparison the proof also works for a real-valued size function and a signed parameter."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "An exact Taylor remainder",
+        "intro": "Consider the scalar square, starting at two and ending at five.",
+        "steps": [
+          {
+            "title": "Take the difference",
+            "detail": "Move three units.",
+            "math": "d=5-2=3",
+            "fallback": "The derivative at two is four."
+          },
+          {
+            "title": "Predict linearly",
+            "detail": "Use the value and slope at the start.",
+            "math": "4+4\\cdot3=16",
+            "fallback": "The actual value is twenty-five."
+          },
+          {
+            "title": "Recover the gap",
+            "detail": "The second derivative is two.",
+            "math": "25-16=2\\cdot3^2/2",
+            "fallback": "The lower estimate is exact."
+          }
+        ],
+        "takeaway": "A lower bound tested in the displacement direction gives a lower bound on the error of the linear prediction.",
+        "boundary": "For coincident endpoints the displacement vanishes. With a norm, the quadratic correction vanishes too."
+      },
+      "proof_bridge": {
+        "title": "Use the shared Taylor witness",
+        "summary": "The existing segment result requires differentiability of the gradient and continuity at the far endpoint.",
+        "steps": [
+          {
+            "title": "Check the derivative",
+            "detail": "Differentiate the first derivative on the open set.",
+            "math": "F\\in C^2\\Rightarrow g\\in C^1",
+            "fallback": "The Riesz map identifies a functional with its vector."
+          },
+          {
+            "title": "Choose a witness",
+            "detail": "Taylor gives some intermediate point z.",
+            "math": "R=\\langle d,H(z)d\\rangle/2",
+            "fallback": "The previously proved divergence formula supplies the linear prediction."
+          },
+          {
+            "title": "Compare at z",
+            "detail": "Use symmetry of the real inner product.",
+            "math": "R\\ge\\mu p(d)^2/2",
+            "fallback": "The test was assumed on the entire segment."
+          }
+        ],
+        "boundary": "The directional comparison is sufficient. No converse involving the Hessian is needed here."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The chord definition",
+          "pages": "printed p. 34 / PDF p. 46",
+          "pdf_page": 46,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=46"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The Taylor witness",
+          "pages": "printed p. 36 / PDF p. 48",
+          "pdf_page": 48,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=48"
+        }
+      ]
+    },
+    {
+      "slug": "online-hessian-curvature",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem 4.3 and the global Hessian criterion",
+        "pages": "printed p. 35 / PDF p. 47",
+        "pdf_page": 47,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=47"
+      },
+      "notation": [
+        {
+          "term": "a, b",
+          "meaning": "First weight and complementary weight."
+        },
+        {
+          "term": "d",
+          "meaning": "Vector x minus y."
+        },
+        {
+          "term": "w, g",
+          "meaning": "Weighted point ax plus by and a supporting slope there."
+        },
+        {
+          "term": "G",
+          "meaning": "Gap between chord and function at w."
+        }
+      ],
+      "algorithm": {
+        "title": "Evaluate one plane twice",
+        "kind": "From each base point to the whole domain",
+        "steps": [
+          {
+            "title": "Use convexity",
+            "detail": "Choose the weighted point in the comparison set.",
+            "math": "w=ax+by,\\quad b=1-a",
+            "fallback": "A lower plane at w applies to both endpoints."
+          },
+          {
+            "title": "Compare displacements",
+            "detail": "They point in opposite directions.",
+            "math": "x-w=bd,\\quad y-w=-ad",
+            "fallback": "They use the same chord direction."
+          },
+          {
+            "title": "Weight the two tests",
+            "detail": "Take coefficients a and b.",
+            "math": "a(x-w)+b(y-w)=0",
+            "fallback": "The linear contribution is zero."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.curvature_of_quadratic_planes",
+        "BanditRL.OnlineConvex.theorem_4_3_hessian"
+      ],
+      "source_theorems": [
+        {
+          "label": "One quadratic plane per point",
+          "pages": "printed 36 / PDF 48",
+          "pdf_page": 48,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=48",
+          "math": "G\\ge(\\mu/2)ab\\,p(d)^2",
+          "fallback": "A quadratic lower plane at every base point yields strong convexity on the chosen set.",
+          "plain": "A quadratic lower plane at every base point yields strong convexity on the chosen set.",
+          "relationship": "Apply the same plane twice and weight both inequalities.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A proper convex objective that may take positive infinity, with a nonnegative modulus and a specified norm. Each ordered pair of finite points has a suitable open neighborhood.",
+            "assumptions": "Norm, proper objective, nonnegative modulus and a convex set of finite values with the stated lower planes.",
+            "parameters": "Each base point has one vector valid at every comparison point.",
+            "guarantee": "A quadratic lower plane at every base point yields strong convexity on the chosen set.",
+            "evaluation": "Check the scalar square on its full finite domain and on the closed unit interval."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No smoothness is required for the plane argument."
+          }
+        },
+        {
+          "label": "Theorem 4.3, global Hessian implication",
+          "pages": "printed 35 / PDF 47",
+          "pdf_page": 47,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=47",
+          "math": "G\\ge(\\mu/2)ab\\,p(d)^2",
+          "fallback": "The directional Hessian condition for every pair gives strong convexity on the finite domain.",
+          "plain": "The directional Hessian condition for every pair gives strong convexity on the finite domain.",
+          "relationship": "Take the real gradient at each base point and use the segment bound.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A proper convex objective that may take positive infinity, with a nonnegative modulus and a specified norm. Each ordered pair of finite points has a suitable open neighborhood.",
+            "assumptions": "Proper convex extended objective, specified norm, nonnegative modulus and twice continuous differentiability on the stated finite neighborhoods with equation (4.2).",
+            "parameters": "All ordered pairs of finite points.",
+            "guarantee": "The directional Hessian condition for every pair gives strong convexity on the finite domain.",
+            "evaluation": "Check the scalar square on its full finite domain and on the closed unit interval."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Each neighborhood lies inside the finite domain."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A chord of the scalar square",
+        "intro": "Take x equal to one, y equal to zero and first weight one third.",
+        "steps": [
+          {
+            "title": "Evaluate at w",
+            "detail": "The weighted point is one third.",
+            "math": "F(w)=1/9",
+            "fallback": "The chord height is one third."
+          },
+          {
+            "title": "Compute the gap",
+            "detail": "Subtract the value from the chord.",
+            "math": "G=1/3-1/9=2/9",
+            "fallback": "The norm of the displacement is one."
+          },
+          {
+            "title": "Read the coefficient",
+            "detail": "Use modulus two.",
+            "math": "(\\mu/2)ab=2/9",
+            "fallback": "The estimate is attained on this chord."
+          }
+        ],
+        "takeaway": "One slope valid at both endpoints is enough. An arbitrary independent choice of slope for each endpoint need not cancel.",
+        "boundary": "The open set may depend on the pair of points. The slope at the base point remains the gradient of the same real projection."
+      },
+      "proof_bridge": {
+        "title": "Pass from local estimates to global curvature",
+        "summary": "The finite domain of a proper convex extended objective is convex.",
+        "steps": [
+          {
+            "title": "Use finite neighborhoods",
+            "detail": "Keep the segment inside an open subset of the finite domain.",
+            "math": "[y,x]\\subseteq U\\subseteq D_f",
+            "fallback": "On U the real projection gives the actual values."
+          },
+          {
+            "title": "Choose the gradient",
+            "detail": "Fix the base point and vary the comparison point.",
+            "math": "g_y=\\nabla F(y)",
+            "fallback": "The Hessian test gives the plane inequality for every comparison."
+          },
+          {
+            "title": "Combine the squares",
+            "detail": "Use homogeneity of the specified norm.",
+            "math": "ab^2+ba^2=ab",
+            "fallback": "This is the factor multiplying half the modulus."
+          }
+        ],
+        "boundary": "The first assertion of Theorem 4.3 concerns a different set, the domain of subgradients. The earlier counterexample and its separate repair remain relevant."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The chord definition",
+          "pages": "printed p. 34 / PDF p. 46",
+          "pdf_page": 46,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=46"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The Taylor witness",
+          "pages": "printed p. 36 / PDF p. 48",
+          "pdf_page": 48,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=48"
+        }
+      ]
+    },
+    {
+      "slug": "online-curvature-sum",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem 4.6 and finite sums",
+        "pages": "printed p. 36 / PDF p. 48",
+        "pdf_page": 48,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=48"
+      },
+      "notation": [
+        {
+          "term": "Gᶠ",
+          "meaning": "Chord gap for f."
+        },
+        {
+          "term": "Gᵍ",
+          "meaning": "Chord gap for g."
+        },
+        {
+          "term": "Q",
+          "meaning": "Half the product of the weights and the squared norm of the displacement."
+        },
+        {
+          "term": "μ, ν",
+          "meaning": "Two nonnegative moduli."
+        }
+      ],
+      "algorithm": {
+        "title": "Compare the two summands",
+        "kind": "Adding the chord inequalities",
+        "steps": [
+          {
+            "title": "Fix a chord",
+            "detail": "Choose both endpoints in the common set.",
+            "math": "Q=a(1-a)p(x-y)^2/2",
+            "fallback": "This coefficient is common to both tests."
+          },
+          {
+            "title": "Test each function",
+            "detail": "Apply the two lower bounds.",
+            "math": "G^f\\ge\\mu Q,\\quad G^g\\ge\\nu Q",
+            "fallback": "One modulus can vanish."
+          },
+          {
+            "title": "Add",
+            "detail": "The gap of the sum is the sum of the gaps.",
+            "math": "G^{f+g}\\ge(\\mu+\\nu)Q",
+            "fallback": "This gives the claimed modulus."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.theorem_4_6",
+        "BanditRL.OnlineConvex.finite_sum_curvature"
+      ],
+      "source_theorems": [
+        {
+          "label": "Theorem 4.6",
+          "pages": "printed 36 / PDF 48",
+          "pdf_page": 48,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=48",
+          "math": "G^{f+g}\\ge(\\mu+\\nu)Q",
+          "fallback": "The sum has the sum of the two moduli on the same set.",
+          "plain": "The sum has the sum of the two moduli on the same set.",
+          "relationship": "First show properness and then add the real chord inequalities.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Proper extended-real functions on the same real normed space. A common nonempty convex set consists of finite points of every summand. All moduli use one specified norm.",
+            "assumptions": "Both functions have the stated curvature on the same nonempty convex set with the same norm.",
+            "parameters": "Two proper extended-real objectives.",
+            "guarantee": "The sum has the sum of the two moduli on the same set.",
+            "evaluation": "Add two and three copies of the scalar square, test a singleton and take the sum over an empty family."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The common set is nonempty."
+          }
+        },
+        {
+          "label": "Finite families",
+          "pages": "printed 36 / PDF 48",
+          "pdf_page": 48,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=48",
+          "math": "\\mu_S=\\sum_{i\\in S}\\mu_i",
+          "fallback": "A finite sum has the sum of its assigned moduli.",
+          "plain": "A finite sum has the sum of its assigned moduli.",
+          "relationship": "Start with the zero objective and apply the two-function theorem at each insertion.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Proper extended-real functions on the same real normed space. A common nonempty convex set consists of finite points of every summand. All moduli use one specified norm.",
+            "assumptions": "Common specified norm, nonempty convex carrier and the claimed curvature for each indexed function.",
+            "parameters": "Any finite index set.",
+            "guarantee": "A finite sum has the sum of its assigned moduli.",
+            "evaluation": "Add two and three copies of the scalar square, test a singleton and take the sum over an empty family."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The comparison set remains nonempty even for an empty index set."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Several copies of the square",
+        "intro": "A scalar square has modulus two on the entire line.",
+        "steps": [
+          {
+            "title": "Take two copies",
+            "detail": "Use the same input in each term.",
+            "math": "2+2=4",
+            "fallback": "The sum has modulus four."
+          },
+          {
+            "title": "Take one more",
+            "detail": "Apply the binary rule again.",
+            "math": "4+2=6",
+            "fallback": "Three copies have modulus six."
+          },
+          {
+            "title": "Use no copies",
+            "detail": "Start induction with zero.",
+            "math": "\\sum_{i\\in\\varnothing}\\mu_i=0",
+            "fallback": "The empty sum is the zero function."
+          }
+        ],
+        "takeaway": "The sum has at least the stated curvature. The argument need not determine its largest admissible modulus.",
+        "boundary": "Separate proper functions can have disjoint finite domains. A point in the common set guarantees the sum is finite somewhere."
+      },
+      "proof_bridge": {
+        "title": "Justify the extended-value arithmetic",
+        "summary": "At every point of the comparison set, finite real representatives can be added before embedding the sum.",
+        "steps": [
+          {
+            "title": "Check properness",
+            "detail": "Neither function takes negative infinity.",
+            "math": "f(z)+g(z)>-\\infty",
+            "fallback": "At a common point the sum is finite."
+          },
+          {
+            "title": "Convert the values",
+            "detail": "Use the three finite points of the chord.",
+            "math": "(f+g)(w)=f(w)+g(w)",
+            "fallback": "The subtraction in the gap now uses real arithmetic."
+          },
+          {
+            "title": "Induct on the index set",
+            "detail": "Insert one summand and apply the binary law.",
+            "math": "\\mu_{S\\cup\\{i\\}}=\\mu_S+\\mu_i",
+            "fallback": "Use this equation for an index outside S."
+          }
+        ],
+        "boundary": "The finite-sum extension adds no assertion for an infinite family."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The chord definition",
+          "pages": "printed p. 34 / PDF p. 46",
+          "pdf_page": 46,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=46"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The segment criterion",
+          "pages": "printed p. 35 / PDF p. 47",
+          "pdf_page": 47,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=47"
+        }
+      ]
     }
   ]
 }

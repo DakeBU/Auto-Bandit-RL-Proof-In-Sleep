@@ -1316,3 +1316,7 @@ import BanditRLProof.RL.SmoothMoments
 import BanditRLProof.RL.StochasticGain
 import BanditRLProof.RL.StochasticBudget
 import BanditRLProof.RL.StochasticAscent
+import BanditRLProof.OnlineNormCurvature
+import BanditRLProof.OnlineHessianLower
+import BanditRLProof.OnlineHessianCurvature
+import BanditRLProof.OnlineCurvatureSum

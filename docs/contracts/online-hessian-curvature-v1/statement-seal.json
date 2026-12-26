@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Theorem 4.3 and the global Hessian criterion, printed p. 35 / PDF p. 47",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=47"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A proper convex objective that may take positive infinity, with a nonnegative modulus and a specified norm. Each ordered pair of finite points has a suitable open neighborhood.",
+    "Use the open-set condition and Hessian comparison for every pair of points in the finite domain."
+  ],
+  "representation": [
+    "The first assertion of Theorem 4.3 concerns a different set, the domain of subgradients. The earlier counterexample and its separate repair remain relevant.",
+    "Evaluate the real projection only where the extended objective is finite."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.curvature_of_quadratic_planes": {
+      "header": "theorem curvature_of_quadratic_planes {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    {p : E → ℝ} {f : E → EReal} {V : Set E} {μ : ℝ}\n    (hp : normLaw p) (hf : SourceProper f) (hm : 0 ≤ μ)\n    (hd : V ⊆ effectiveDomain f) (hv : Convex ℝ V)\n    (hq : ∀ y ∈ V, ∃ g : E, ∀ x ∈ V,\n      (f y).toReal + inner ℝ g (x-y) + μ/2 * p (x-y)^2 ≤ (f x).toReal) :\n    normCurvature p f V μ",
+      "sha256": "8b15b3b77e23f2b0cae934ed47a62eb42f0519eadfae1fd0f947d45334ddfd8f"
+    },
+    "BanditRL.OnlineConvex.theorem_4_3_hessian": {
+      "header": "theorem theorem_4_3_hessian {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E]\n    {p : E → ℝ} {f : E → EReal} {μ : ℝ}\n    (hp : normLaw p) (hf : SourceProper f) (hv : IsConvexExtended f) (hm : 0 ≤ μ)\n    (hs : ∀ x ∈ effectiveDomain f, ∀ y ∈ effectiveDomain f, ∃ U : Set E,\n      IsOpen U ∧ segment ℝ y x ⊆ U ∧ U ⊆ effectiveDomain f ∧\n      ContDiffOn ℝ 2 (fun z => (f z).toReal) U ∧\n      ∀ a ∈ Icc (0 : ℝ) 1, μ * p (x-y)^2 ≤ inner ℝ\n        (fderiv ℝ (gradient (fun z => (f z).toReal)) (y + a • (x-y)) (x-y)) (x-y)) :\n    normCurvature p f (effectiveDomain f) μ",
+      "sha256": "45d08336826d62a69dbb1083144d2233925055c8f4ace347056bc6ad6dce494b"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineHessianCurvature.lean": "731b03726f2a34af9c5ecf0768ee6d797054707e7ea9881fe8b623f405f55efa"
+  },
+  "blind_packet_sha256": "3f893c938b320c15059118c934c6037b47a44db073f22089154333144d11efb7",
+  "packet_digests": [
+    "3f893c938b320c15059118c934c6037b47a44db073f22089154333144d11efb7"
+  ],
+  "reviewed_statement": "theorem curvature_of_quadratic_planes {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    {p : E → ℝ} {f : E → EReal} {V : Set E} {μ : ℝ}\n    (hp : normLaw p) (hf : SourceProper f) (hm : 0 ≤ μ)\n    (hd : V ⊆ effectiveDomain f) (hv : Convex ℝ V)\n    (hq : ∀ y ∈ V, ∃ g : E, ∀ x ∈ V,\n      (f y).toReal + inner ℝ g (x-y) + μ/2 * p (x-y)^2 ≤ (f x).toReal) :\n    normCurvature p f V μ\n\ntheorem theorem_4_3_hessian {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E]\n    {p : E → ℝ} {f : E → EReal} {μ : ℝ}\n    (hp : normLaw p) (hf : SourceProper f) (hv : IsConvexExtended f) (hm : 0 ≤ μ)\n    (hs : ∀ x ∈ effectiveDomain f, ∀ y ∈ effectiveDomain f, ∃ U : Set E,\n      IsOpen U ∧ segment ℝ y x ⊆ U ∧ U ⊆ effectiveDomain f ∧\n      ContDiffOn ℝ 2 (fun z => (f z).toReal) U ∧\n      ∀ a ∈ Icc (0 : ℝ) 1, μ * p (x-y)^2 ≤ inner ℝ\n        (fderiv ℝ (gradient (fun z => (f z).toReal)) (y + a • (x-y)) (x-y)) (x-y)) :\n    normCurvature p f (effectiveDomain f) μ",
+  "correspondence": "The support-domain converse in the first assertion still needs its own convex carrier condition."
+}

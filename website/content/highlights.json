@@ -41400,6 +41400,167 @@
         "BanditRLProof.PolicyGradient.lemma_9_9",
         "BanditRLProof.PolicyGradient.least_le_mean"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.curvature_real_iff",
+      "title": "Finite real chord test",
+      "chapter": "online-norm-curvature",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The extended and real versions of the chord inequality agree on the stated carrier.",
+      "math": "G\\ge\\tfrac\\mu2a(1-a)p(x-y)^2",
+      "intuition": "Use finiteness at both endpoints and the interpolation.",
+      "why": "A strongly convex function lies below its chords by a prescribed quadratic gap. The gap is measured with a chosen norm. The comparison set must contain the points between its endpoints, and all those values must be finite.",
+      "position": "Finite real chord test",
+      "proof_idea": "Use finiteness at both endpoints and the interpolation.",
+      "lean_notes": "Outside the carrier the value may be infinite.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.curvature_ambient_iff",
+      "title": "The ambient norm convention",
+      "chapter": "online-norm-curvature",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The ambient version becomes the full predicate once properness, inclusion and nonnegative modulus are supplied.",
+      "math": "p=\\|\\cdot\\|",
+      "intuition": "Use the norm axioms of the ambient space.",
+      "why": "A strongly convex function lies below its chords by a prescribed quadratic gap. The gap is measured with a chosen norm. The comparison set must contain the points between its endpoints, and all those values must be finite.",
+      "position": "The ambient norm convention",
+      "proof_idea": "Use the norm axioms of the ambient space.",
+      "lean_notes": "This is the convention in the earlier attainment result.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.curvature_supported_iff",
+      "title": "The supported points",
+      "chapter": "online-norm-curvature",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "On the support domain the predicate matches the earlier criterion including carrier convexity.",
+      "math": "V=\\operatorname{dom}\\partial f",
+      "intuition": "Use one subgradient to prove finiteness at each supported point.",
+      "why": "A strongly convex function lies below its chords by a prescribed quadratic gap. The gap is measured with a chosen norm. The comparison set must contain the points between its endpoints, and all those values must be finite.",
+      "position": "The supported points",
+      "proof_idea": "Use one subgradient to prove finiteness at each supported point.",
+      "lean_notes": "There is no assertion of automatic convexity of that domain.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.subgradient_point_finite"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.gradient_on_open",
+      "title": "A differentiable gradient",
+      "chapter": "online-hessian-lower",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The gradient of the smooth real function is differentiable on the open set.",
+      "math": "Dg(z)\\text{ exists}",
+      "intuition": "Use the derivative of a twice continuously differentiable function and the inverse Riesz map.",
+      "why": "To compare two values, test the Hessian only in the direction from the base point to the endpoint. A Taylor remainder at an intermediate point gives the entire correction to the linear prediction.",
+      "position": "A differentiable gradient",
+      "proof_idea": "Use the derivative of a twice continuously differentiable function and the inverse Riesz map.",
+      "lean_notes": "The ambient derivative is available throughout the open set.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.hessian_lower",
+      "title": "The segment inequality",
+      "chapter": "online-hessian-lower",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The value at x exceeds the linear prediction from y by at least the stated correction.",
+      "math": "R\\ge\\mu p(d)^2/2",
+      "intuition": "Evaluate the directional bound at the Taylor witness.",
+      "why": "To compare two values, test the Hessian only in the direction from the base point to the endpoint. A Taylor remainder at an intermediate point gives the entire correction to the linear prediction.",
+      "position": "The segment inequality",
+      "proof_idea": "Evaluate the directional bound at the Taylor witness.",
+      "lean_notes": "For this single comparison the proof also works for a real-valued size function and a signed parameter.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.gradient_on_open",
+        "BanditRL.OnlineConvex.segment_remainder_on",
+        "BanditRL.OnlineBregman.divergence_eq_gradient"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.curvature_of_quadratic_planes",
+      "title": "One quadratic plane per point",
+      "chapter": "online-hessian-curvature",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A quadratic lower plane at every base point yields strong convexity on the chosen set.",
+      "math": "G\\ge(\\mu/2)ab\\,p(d)^2",
+      "intuition": "Apply the same plane twice and weight both inequalities.",
+      "why": "At a weighted point use the same quadratic lower plane to estimate both endpoint values. The linear terms cancel. The two quadratic terms retain precisely the weight in the definition of strong convexity.",
+      "position": "One quadratic plane per point",
+      "proof_idea": "Apply the same plane twice and weight both inequalities.",
+      "lean_notes": "No smoothness is required for the plane argument.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.curvature_real_iff"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.theorem_4_3_hessian",
+      "title": "Theorem 4.3, global Hessian implication",
+      "chapter": "online-hessian-curvature",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The directional Hessian condition for every pair gives strong convexity on the finite domain.",
+      "math": "G\\ge(\\mu/2)ab\\,p(d)^2",
+      "intuition": "Take the real gradient at each base point and use the segment bound.",
+      "why": "At a weighted point use the same quadratic lower plane to estimate both endpoint values. The linear terms cancel. The two quadratic terms retain precisely the weight in the definition of strong convexity.",
+      "position": "Theorem 4.3, global Hessian implication",
+      "proof_idea": "Take the real gradient at each base point and use the segment bound.",
+      "lean_notes": "Each neighborhood lies inside the finite domain.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.curvature_of_quadratic_planes",
+        "BanditRL.OnlineConvex.hessian_lower",
+        "BanditRL.OnlineConvex.convex_effectiveDomain"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.theorem_4_6",
+      "title": "Theorem 4.6",
+      "chapter": "online-curvature-sum",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "The sum has the sum of the two moduli on the same set.",
+      "math": "G^{f+g}\\ge(\\mu+\\nu)Q",
+      "intuition": "First show properness and then add the real chord inequalities.",
+      "why": "Test each summand on the same chord. The two gaps add, so the two modulus coefficients add as well. A common finite point makes the sum proper.",
+      "position": "Theorem 4.6",
+      "proof_idea": "First show properness and then add the real chord inequalities.",
+      "lean_notes": "The common set is nonempty.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.curvature_real_iff"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.finite_sum_curvature",
+      "title": "Finite families",
+      "chapter": "online-curvature-sum",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "A finite sum has the sum of its assigned moduli.",
+      "math": "\\mu_S=\\sum_{i\\in S}\\mu_i",
+      "intuition": "Start with the zero objective and apply the two-function theorem at each insertion.",
+      "why": "Test each summand on the same chord. The two gaps add, so the two modulus coefficients add as well. A common finite point makes the sum proper.",
+      "position": "Finite families",
+      "proof_idea": "Start with the zero objective and apply the two-function theorem at each insertion.",
+      "lean_notes": "The comparison set remains nonempty even for an empty index set.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.theorem_4_6",
+        "BanditRL.OnlineConvex.curvature_real_iff"
+      ]
     }
   ]
 }

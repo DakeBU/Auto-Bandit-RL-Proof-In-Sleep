@@ -703,3 +703,7 @@ import Tests.SmoothMoments
 import Tests.StochasticGain
 import Tests.StochasticBudget
 import Tests.StochasticAscent
+import Tests.OnlineNormCurvature
+import Tests.OnlineHessianLower
+import Tests.OnlineHessianCurvature
+import Tests.OnlineCurvatureSum
