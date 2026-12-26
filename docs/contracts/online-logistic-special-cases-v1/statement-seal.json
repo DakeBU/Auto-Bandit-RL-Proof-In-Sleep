@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Problem 3.1, two special choices of comparator, printed p. 33 / PDF p. 45",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=45"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Binary logistic training with a positive feature norm bound R, a positive horizon T and the legal subgradient protocol of Example 3.5. In the two refinements a minimizer or a unit-margin separator is provided explicitly.",
+    "The first refinement needs attainment, and the second needs a separator with a specified margin."
+  ],
+  "representation": [
+    "Only the unit-margin case gives this particular constant. A finite minimizer instead supplies its own squared norm.",
+    "Substitute the comparator into the attained penalized minimum. The original unregularized minimum may fail to exist."
+  ],
+  "signatures": {
+    "BanditRL.OnlineTraining.logistic_competitor": {
+      "header": "theorem logistic_competitor {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]\n    {N : ℕ} [NeZero N] (z : Fin N → E) (y : Fin N → ℝ)\n    (hy : ∀ i, y i = -1 ∨ y i = 1) (R : ℝ) (hz : ∀ i, ‖z i‖ ≤ R) (hr : 0 < R)\n    (T : ℕ) (ht : 0 < T) (p : SupportPolicy (E := E))\n    (hp : ∀ ω : Fin T → Fin N, LegalFeedback fullSpace (fun _ => 1 / (R * Real.sqrt (T : ℝ)))\n      (tapeLoss (logisticLoss z y) (fun _ => 1) ω) 0 p T) (u : E) :\n    trainedLogisticRisk z y R p T ≤ empirical (logisticLoss z y) u +\n      R * (1 + ‖u‖^2) / (2 * Real.sqrt (T : ℝ))",
+      "sha256": "09e7cbf42c3ccf86701802495f79378bde77de0fe83e2df649b8c48d3c5b8e60"
+    },
+    "BanditRL.OnlineTraining.attained_logistic_rate": {
+      "header": "theorem attained_logistic_rate {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]\n    {N : ℕ} [NeZero N] (z : Fin N → E) (y : Fin N → ℝ)\n    (hy : ∀ i, y i = -1 ∨ y i = 1) (R : ℝ) (hz : ∀ i, ‖z i‖ ≤ R) (hr : 0 < R)\n    (T : ℕ) (ht : 0 < T) (p : SupportPolicy (E := E))\n    (hp : ∀ ω : Fin T → Fin N, LegalFeedback fullSpace (fun _ => 1 / (R * Real.sqrt (T : ℝ)))\n      (tapeLoss (logisticLoss z y) (fun _ => 1) ω) 0 p T)\n    (u : E) (hu : ∀ x, empirical (logisticLoss z y) u ≤ empirical (logisticLoss z y) x) :\n    trainedLogisticRisk z y R p T - sInf (Set.range (empirical (logisticLoss z y))) ≤\n      R * (1 + ‖u‖^2) / (2 * Real.sqrt (T : ℝ))",
+      "sha256": "d5ec2ac439e1e5f6537e5b2399e199edc4e6b85b4e101a4008602a869ce03bf8"
+    },
+    "BanditRL.OnlineTraining.unit_margin_loss": {
+      "header": "theorem unit_margin_loss {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    {N : ℕ} [NeZero N] (z : Fin N → E) (y : Fin N → ℝ)\n    (w : E) (hw : ∀ i, 1 ≤ y i * inner ℝ (z i) w) (t : ℝ) (ht : 0 ≤ t) :\n    empirical (logisticLoss z y) (t • w) ≤ Real.exp (-t)",
+      "sha256": "d6483a6fc6f8b49ad0f9d4cf6c16ef4c01df11e1b1f95b99d77f104502a2231a"
+    },
+    "BanditRL.OnlineTraining.separated_logistic_rate": {
+      "header": "theorem separated_logistic_rate {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]\n    {N : ℕ} [NeZero N] (z : Fin N → E) (y : Fin N → ℝ)\n    (hy : ∀ i, y i = -1 ∨ y i = 1) (R : ℝ) (hz : ∀ i, ‖z i‖ ≤ R) (hr : 0 < R)\n    (T : ℕ) (ht : 0 < T) (p : SupportPolicy (E := E))\n    (hp : ∀ ω : Fin T → Fin N, LegalFeedback fullSpace (fun _ => 1 / (R * Real.sqrt (T : ℝ)))\n      (tapeLoss (logisticLoss z y) (fun _ => 1) ω) 0 p T)\n    (w : E) (hw : ∀ i, 1 ≤ y i * inner ℝ (z i) w) :\n    trainedLogisticRisk z y R p T ≤\n      (1 + R / 2 + R / 8 * ‖w‖^2 * Real.log (T : ℝ)^2) / Real.sqrt (T : ℝ)",
+      "sha256": "e84d2fdd38514b5f92fafac053b5a13029d47d417a30b5bbeb0437c6a58e2f64"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineLogisticSpecialCases.lean": "933e4e22ab0c0f3a3989f5ea3d663bc1c4fcd35684e7003d1b7292b6abb32e5c"
+  },
+  "blind_packet_sha256": "f79988f3970ce99ec6f72d0ff1973c7dd3175dd69a57ddaca2bb630380b728a4",
+  "packet_digests": [
+    "f79988f3970ce99ec6f72d0ff1973c7dd3175dd69a57ddaca2bb630380b728a4"
+  ],
+  "reviewed_statement": "theorem logistic_competitor {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]\n    {N : ℕ} [NeZero N] (z : Fin N → E) (y : Fin N → ℝ)\n    (hy : ∀ i, y i = -1 ∨ y i = 1) (R : ℝ) (hz : ∀ i, ‖z i‖ ≤ R) (hr : 0 < R)\n    (T : ℕ) (ht : 0 < T) (p : SupportPolicy (E := E))\n    (hp : ∀ ω : Fin T → Fin N, LegalFeedback fullSpace (fun _ => 1 / (R * Real.sqrt (T : ℝ)))\n      (tapeLoss (logisticLoss z y) (fun _ => 1) ω) 0 p T) (u : E) :\n    trainedLogisticRisk z y R p T ≤ empirical (logisticLoss z y) u +\n      R * (1 + ‖u‖^2) / (2 * Real.sqrt (T : ℝ))\n\ntheorem attained_logistic_rate {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]\n    {N : ℕ} [NeZero N] (z : Fin N → E) (y : Fin N → ℝ)\n    (hy : ∀ i, y i = -1 ∨ y i = 1) (R : ℝ) (hz : ∀ i, ‖z i‖ ≤ R) (hr : 0 < R)\n    (T : ℕ) (ht : 0 < T) (p : SupportPolicy (E := E))\n    (hp : ∀ ω : Fin T → Fin N, LegalFeedback fullSpace (fun _ => 1 / (R * Real.sqrt (T : ℝ)))\n      (tapeLoss (logisticLoss z y) (fun _ => 1) ω) 0 p T)\n    (u : E) (hu : ∀ x, empirical (logisticLoss z y) u ≤ empirical (logisticLoss z y) x) :\n    trainedLogisticRisk z y R p T - sInf (Set.range (empirical (logisticLoss z y))) ≤\n      R * (1 + ‖u‖^2) / (2 * Real.sqrt (T : ℝ))\n\ntheorem unit_margin_loss {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    {N : ℕ} [NeZero N] (z : Fin N → E) (y : Fin N → ℝ)\n    (w : E) (hw : ∀ i, 1 ≤ y i * inner ℝ (z i) w) (t : ℝ) (ht : 0 ≤ t) :\n    empirical (logisticLoss z y) (t • w) ≤ Real.exp (-t)\n\ntheorem separated_logistic_rate {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]\n    {N : ℕ} [NeZero N] (z : Fin N → E) (y : Fin N → ℝ)\n    (hy : ∀ i, y i = -1 ∨ y i = 1) (R : ℝ) (hz : ∀ i, ‖z i‖ ≤ R) (hr : 0 < R)\n    (T : ℕ) (ht : 0 < T) (p : SupportPolicy (E := E))\n    (hp : ∀ ω : Fin T → Fin N, LegalFeedback fullSpace (fun _ => 1 / (R * Real.sqrt (T : ℝ)))\n      (tapeLoss (logisticLoss z y) (fun _ => 1) ω) 0 p T)\n    (w : E) (hw : ∀ i, 1 ≤ y i * inner ℝ (z i) w) :\n    trainedLogisticRisk z y R p T ≤\n      (1 + R / 2 + R / 8 * ‖w‖^2 * Real.log (T : ℝ)^2) / Real.sqrt (T : ℝ)",
+  "correspondence": "Neither special-case premise is required for the general expected-risk estimate."
+}

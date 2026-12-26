@@ -1306,3 +1306,6 @@ import BanditRLProof.OnlineMarginSplit
 import BanditRLProof.OnlineMarginSublevel
 import BanditRLProof.OnlineLogisticRay
 import BanditRLProof.OnlineLogisticComparator
+import BanditRLProof.OnlineLogisticProtocol
+import BanditRLProof.OnlineLogisticSpecialCases
+import BanditRLProof.OnlineLogisticConvergence

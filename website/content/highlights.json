@@ -40959,6 +40959,170 @@
         "BanditRL.OnlineTraining.logistic_ray",
         "BanditRL.OnlineTraining.log_ray_budget"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.logistic_feedback",
+      "title": "Canonical subgradient selection",
+      "chapter": "online-logistic-protocol",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Canonical feedback is legal on every sample path for every step schedule.",
+      "math": "g_t\\in\\partial f_{\\omega_t}(x_t)",
+      "intuition": "Apply the existing oracle law to the explicit logistic support.",
+      "why": "Each round first plays a parameter and only then uses the sampled loss to update it. Evaluate the full training loss at the average of the played parameters and take the expectation over the index sequences.",
+      "position": "Canonical subgradient selection",
+      "proof_idea": "Apply the existing oracle law to the explicit logistic support.",
+      "lean_notes": "Only the currently observed loss is used at a played point.",
+      "dependencies": [
+        "BanditRL.OnlineSubgradientPolicy.oracle_feedback",
+        "BanditRL.OnlineSubgradientPolicy.canonicalPolicy_legal",
+        "BanditRL.OnlineTraining.logistic_support"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.risk_infimum",
+      "title": "A lower bound for expected training risk",
+      "chapter": "online-logistic-protocol",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Expected training risk is bounded below by the infimum.",
+      "math": "\\inf F\\le J_T",
+      "intuition": "Integrate the comparison for each realized average.",
+      "why": "Each round first plays a parameter and only then uses the sampled loss to update it. Evaluate the full training loss at the average of the played parameters and take the expectation over the index sequences.",
+      "position": "A lower bound for expected training risk",
+      "proof_idea": "Integrate the comparison for each realized average.",
+      "lean_notes": "Finite support of the draw law ensures integrability.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.logistic_competitor",
+      "title": "Arbitrary comparator",
+      "chapter": "online-logistic-special-cases",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The expected loss is at most the comparator loss plus the two norm-independent and norm-dependent costs.",
+      "math": "J_T\\le F(u)+c(1+\\|u\\|^2)",
+      "intuition": "Evaluate the minimum from Example 3.5 at u.",
+      "why": "Choosing a finite minimizer gives an inverse square-root excess bound. A unit-margin separator gives an absolute training risk bound even when the infimum is unattained. Both follow by evaluating the same penalized objective.",
+      "position": "Arbitrary comparator",
+      "proof_idea": "Evaluate the minimum from Example 3.5 at u.",
+      "lean_notes": "The comparator need not minimize F.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.example_3_5"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.attained_logistic_rate",
+      "title": "An attained minimum",
+      "chapter": "online-logistic-special-cases",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "A fixed minimizing parameter yields an inverse square-root excess bound.",
+      "math": "J_T-\\inf F\\le c(1+\\|u\\|^2)",
+      "intuition": "Identify its loss with the infimum.",
+      "why": "Choosing a finite minimizer gives an inverse square-root excess bound. A unit-margin separator gives an absolute training risk bound even when the infimum is unattained. Both follow by evaluating the same penalized objective.",
+      "position": "An attained minimum",
+      "proof_idea": "Identify its loss with the infimum.",
+      "lean_notes": "No uniqueness is required.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.logistic_competitor"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.unit_margin_loss",
+      "title": "Loss at a scaled separator",
+      "chapter": "online-logistic-special-cases",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "All unit-margin examples have loss at most the same exponential at the scaled separator.",
+      "math": "F(tw)\\le e^{-t}",
+      "intuition": "Use the logarithmic upper bound and average over the finite training set.",
+      "why": "Choosing a finite minimizer gives an inverse square-root excess bound. A unit-margin separator gives an absolute training risk bound even when the infimum is unattained. Both follow by evaluating the same penalized objective.",
+      "position": "Loss at a scaled separator",
+      "proof_idea": "Use the logarithmic upper bound and average over the finite training set.",
+      "lean_notes": "The deterministic result needs no training procedure.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.separated_logistic_rate",
+      "title": "The unit-margin rate",
+      "chapter": "online-logistic-special-cases",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "Here B equals R times the squared norm of w divided by eight.",
+      "math": "J_T\\le\\tfrac{1+R/2+B\\log^2 T}{\\sqrt T}",
+      "intuition": "Use the logarithmic comparator and the exponential loss bound.",
+      "why": "Choosing a finite minimizer gives an inverse square-root excess bound. A unit-margin separator gives an absolute training risk bound even when the infimum is unattained. Both follow by evaluating the same penalized objective.",
+      "position": "The unit-margin rate",
+      "proof_idea": "Use the logarithmic comparator and the exponential loss bound.",
+      "lean_notes": "The result bounds expected loss itself.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.logistic_competitor",
+        "BanditRL.OnlineTraining.unit_margin_loss"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.problem_3_1",
+      "title": "Problem 3.1, general data",
+      "chapter": "online-logistic-convergence",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Expected excess training loss lies between zero and this bound for every legal rule.",
+      "math": "J_T-F^\\star\\le\\tfrac{R/2+a+b\\log^2 T}{\\sqrt T}",
+      "intuition": "Insert the finite-data comparison point into the regularized minimum in Example 3.5.",
+      "why": "The best attainable comparison may depend on the horizon. Choose the data-dependent constants first, then use the corresponding comparison point under the regularized minimum. The expected training risk of the averaged output approaches the infimum.",
+      "position": "Problem 3.1, general data",
+      "proof_idea": "Insert the finite-data comparison point into the regularized minimum in Example 3.5.",
+      "lean_notes": "The exercise requests a derivation. This is the library solution.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.logistic_comparator",
+        "BanditRL.OnlineTraining.example_3_5",
+        "BanditRL.OnlineTraining.risk_infimum"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.log_squared_over_root",
+      "title": "The rate goes to zero",
+      "chapter": "online-logistic-convergence",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "A squared logarithm divided by the square root vanishes.",
+      "math": "\\tfrac{a+b\\log^2 T}{\\sqrt T}\\to0",
+      "intuition": "Compare real powers of the logarithm with a positive real power and restrict to natural horizons.",
+      "why": "The best attainable comparison may depend on the horizon. Choose the data-dependent constants first, then use the corresponding comparison point under the regularized minimum. The expected training risk of the averaged output approaches the infimum.",
+      "position": "The rate goes to zero",
+      "proof_idea": "Compare real powers of the logarithm with a positive real power and restrict to natural horizons.",
+      "lean_notes": "The constants in this auxiliary limit can have either sign.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.logistic_training_limit",
+      "title": "Canonical training-risk convergence",
+      "chapter": "online-logistic-convergence",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The canonical rule attains the best empirical risk in expectation in the limit.",
+      "math": "J_T\\longrightarrow F^\\star",
+      "intuition": "Use the lower bound, legal feedback and the decay of the uniform upper bound.",
+      "why": "The best attainable comparison may depend on the horizon. Choose the data-dependent constants first, then use the corresponding comparison point under the regularized minimum. The expected training risk of the averaged output approaches the infimum.",
+      "position": "Canonical training-risk convergence",
+      "proof_idea": "Use the lower bound, legal feedback and the decay of the uniform upper bound.",
+      "lean_notes": "There is no assumption of an attained minimum.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.problem_3_1",
+        "BanditRL.OnlineTraining.logistic_feedback",
+        "BanditRL.OnlineTraining.log_squared_over_root",
+        "BanditRL.OnlineTraining.risk_infimum"
+      ]
     }
   ]
 }

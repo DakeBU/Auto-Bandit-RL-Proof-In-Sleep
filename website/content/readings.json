@@ -106185,6 +106185,603 @@
           "url": "https://arxiv.org/pdf/1912.13213v10#page=37"
         }
       ]
+    },
+    {
+      "slug": "online-logistic-protocol",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Example 3.5, the training protocol",
+        "pages": "printed p. 26 / PDF p. 38",
+        "pdf_page": 38,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=38"
+      },
+      "notation": [
+        {
+          "term": "ωₜ",
+          "meaning": "Training index drawn on round t."
+        },
+        {
+          "term": "xₜ",
+          "meaning": "Played point in zero-based library notation."
+        },
+        {
+          "term": "F",
+          "meaning": "Mean logistic loss of all training examples."
+        },
+        {
+          "term": "J_T",
+          "meaning": "Expectation of F at the average parameter."
+        }
+      ],
+      "algorithm": {
+        "title": "One sampled training run",
+        "kind": "Expected logistic training risk",
+        "steps": [
+          {
+            "title": "Play",
+            "detail": "Use the point computed from earlier observations.",
+            "math": "x_0=0",
+            "fallback": "The point indexed zero in Lean is the first point in the book."
+          },
+          {
+            "title": "Observe and update",
+            "detail": "Draw a uniform training index and take one subgradient step.",
+            "math": "x_{t+1}=x_t-\\frac{g_t}{R\\sqrt T}",
+            "fallback": "The deterministic selector sees the current loss after the point is fixed."
+          },
+          {
+            "title": "Average the played points",
+            "detail": "Use indices zero through T minus one.",
+            "math": "\\bar x_T=T^{-1}\\sum_{t<T}x_t",
+            "fallback": "The risk is evaluated after averaging the points."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineTraining.logistic_feedback",
+        "BanditRL.OnlineTraining.risk_infimum"
+      ],
+      "source_theorems": [
+        {
+          "label": "Canonical subgradient selection",
+          "pages": "printed 26 / PDF 38",
+          "pdf_page": 38,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=38",
+          "math": "g_t\\in\\partial f_{\\omega_t}(x_t)",
+          "fallback": "Canonical feedback is legal on every sample path for every step schedule.",
+          "plain": "Canonical feedback is legal on every sample path for every step schedule.",
+          "relationship": "Apply the existing oracle law to the explicit logistic support.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nonempty finite logistic training set in a finite-dimensional real inner product space. A deterministic rule processes each history and chooses a subgradient of the current loss. The T training indices are independent and uniform with replacement.",
+            "assumptions": "A finite nonempty dataset in finite dimension.",
+            "parameters": "Real labels, any horizon and schedule.",
+            "guarantee": "Canonical feedback is legal on every sample path for every step schedule.",
+            "evaluation": "Check a one-observation run, a nonbinary support calculation, zero features and the exact training loss of the initial parameter."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Only the currently observed loss is used at a played point."
+          }
+        },
+        {
+          "label": "A lower bound for expected training risk",
+          "pages": "printed 26 / PDF 38",
+          "pdf_page": 38,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=38",
+          "math": "\\inf F\\le J_T",
+          "fallback": "Expected training risk is bounded below by the infimum.",
+          "plain": "Expected training risk is bounded below by the infimum.",
+          "relationship": "Integrate the comparison for each realized average.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nonempty finite logistic training set in a finite-dimensional real inner product space. A deterministic rule processes each history and chooses a subgradient of the current loss. The T training indices are independent and uniform with replacement.",
+            "assumptions": "A nonempty finite training set.",
+            "parameters": "Any policy, scale and horizon for this lower bound.",
+            "guarantee": "Expected training risk is bounded below by the infimum.",
+            "evaluation": "Check a one-observation run, a nonbinary support calculation, zero features and the exact training loss of the initial parameter."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Finite support of the draw law ensures integrability."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A single observation",
+        "intro": "Use one positive label with a unit feature. The sample size and horizon are both one.",
+        "steps": [
+          {
+            "title": "Initialize",
+            "detail": "The first played point is fixed.",
+            "math": "x_0=0",
+            "fallback": "The chosen feature cannot affect this prediction."
+          },
+          {
+            "title": "Form the output",
+            "detail": "Only one point enters the average.",
+            "math": "\\bar x_1=x_0",
+            "fallback": "The move to the next point does not enter."
+          },
+          {
+            "title": "Evaluate",
+            "detail": "The signed score is zero.",
+            "math": "J_1=\\log(1+e^0)=\\log 2",
+            "fallback": "This calculation is independent of the subgradient chosen."
+          }
+        ],
+        "takeaway": "Including the point reached after the last update would change the problem even at horizon one.",
+        "boundary": "Zero features give log two for every sample and every output. A positive feature bound can still be used to define the learning rate."
+      },
+      "proof_bridge": {
+        "title": "Verify the protocol before using a rate",
+        "summary": "Legality concerns each visited point. A lower bound on the resulting risk needs even less structure.",
+        "steps": [
+          {
+            "title": "Use a logistic support",
+            "detail": "The one-example loss has a subgradient at every point.",
+            "math": "\\partial f_i(x)\\ne\\varnothing",
+            "fallback": "The canonical choice therefore returns a legal vector at every observed point."
+          },
+          {
+            "title": "Compare pathwise",
+            "detail": "Every averaged point is a feasible parameter.",
+            "math": "F(\\bar x_T)\\ge\\inf_x F(x)",
+            "fallback": "Unattained infima are allowed."
+          },
+          {
+            "title": "Average over draws",
+            "detail": "The finite sample space carries the product probability.",
+            "math": "J_T=\\mathbb E F(\\bar x_T)",
+            "fallback": "Integrate the pointwise lower bound on this space."
+          }
+        ],
+        "boundary": "The lower bound applies to arbitrary feedback and even the totalized zero-horizon expression. Rates use legal feedback and a positive horizon."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The independent sample in Theorem 3.1",
+          "pages": "printed p. 24 / PDF p. 36",
+          "pdf_page": 36,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=36"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Problem 3.1",
+          "pages": "printed p. 33 / PDF p. 45",
+          "pdf_page": 45,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=45"
+        }
+      ]
+    },
+    {
+      "slug": "online-logistic-special-cases",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Problem 3.1, two special choices of comparator",
+        "pages": "printed p. 33 / PDF p. 45",
+        "pdf_page": 45,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=45"
+      },
+      "notation": [
+        {
+          "term": "c",
+          "meaning": "The quantity R divided by twice the square root of T."
+        },
+        {
+          "term": "J_T",
+          "meaning": "Expected training risk at the averaged output."
+        },
+        {
+          "term": "u",
+          "meaning": "Comparison parameter."
+        },
+        {
+          "term": "w",
+          "meaning": "Vector whose signed margins are at least one."
+        }
+      ],
+      "algorithm": {
+        "title": "Evaluate the regularized minimum",
+        "kind": "Minimizers and separators",
+        "steps": [
+          {
+            "title": "Compare",
+            "detail": "Choose any finite comparator u.",
+            "math": "J_T\\le F(u)+c(1+\\|u\\|^2)",
+            "fallback": "The constant one corresponds to the leading cost outside the minimum."
+          },
+          {
+            "title": "If the minimum exists",
+            "detail": "Use a parameter u that minimizes F.",
+            "math": "J_T-\\inf F\\le c(1+\\|u\\|^2)",
+            "fallback": "The same u can be used for all horizons."
+          },
+          {
+            "title": "If there is a separator",
+            "detail": "Move a logarithmic distance along w.",
+            "math": "u=(\\log\\sqrt T)w",
+            "fallback": "This makes every signed score at least the logarithm of the square root."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineTraining.logistic_competitor",
+        "BanditRL.OnlineTraining.attained_logistic_rate",
+        "BanditRL.OnlineTraining.unit_margin_loss",
+        "BanditRL.OnlineTraining.separated_logistic_rate"
+      ],
+      "source_theorems": [
+        {
+          "label": "Arbitrary comparator",
+          "pages": "printed 33 / PDF 45",
+          "pdf_page": 45,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=45",
+          "math": "J_T\\le F(u)+c(1+\\|u\\|^2)",
+          "fallback": "The expected loss is at most the comparator loss plus the two norm-independent and norm-dependent costs.",
+          "plain": "The expected loss is at most the comparator loss plus the two norm-independent and norm-dependent costs.",
+          "relationship": "Evaluate the minimum from Example 3.5 at u.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Binary logistic training with a positive feature norm bound R, a positive horizon T and the legal subgradient protocol of Example 3.5. In the two refinements a minimizer or a unit-margin separator is provided explicitly.",
+            "assumptions": "Binary data, positive scale and horizon, legal updates.",
+            "parameters": "Any parameter u.",
+            "guarantee": "The expected loss is at most the comparator loss plus the two norm-independent and norm-dependent costs.",
+            "evaluation": "Check a zero comparator, zero features, failure of attainment for a positive unit feature, explicit loss on its ray and the unit-margin coefficient."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The comparator need not minimize F."
+          }
+        },
+        {
+          "label": "An attained minimum",
+          "pages": "printed 33 / PDF 45",
+          "pdf_page": 45,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=45",
+          "math": "J_T-\\inf F\\le c(1+\\|u\\|^2)",
+          "fallback": "A fixed minimizing parameter yields an inverse square-root excess bound.",
+          "plain": "A fixed minimizing parameter yields an inverse square-root excess bound.",
+          "relationship": "Identify its loss with the infimum.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Binary logistic training with a positive feature norm bound R, a positive horizon T and the legal subgradient protocol of Example 3.5. In the two refinements a minimizer or a unit-margin separator is provided explicitly.",
+            "assumptions": "The training assumptions and an actual minimizer.",
+            "parameters": "Every minimizing parameter u.",
+            "guarantee": "A fixed minimizing parameter yields an inverse square-root excess bound.",
+            "evaluation": "Check a zero comparator, zero features, failure of attainment for a positive unit feature, explicit loss on its ray and the unit-margin coefficient."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No uniqueness is required."
+          }
+        },
+        {
+          "label": "Loss at a scaled separator",
+          "pages": "printed 33 / PDF 45",
+          "pdf_page": 45,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=45",
+          "math": "F(tw)\\le e^{-t}",
+          "fallback": "All unit-margin examples have loss at most the same exponential at the scaled separator.",
+          "plain": "All unit-margin examples have loss at most the same exponential at the scaled separator.",
+          "relationship": "Use the logarithmic upper bound and average over the finite training set.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Binary logistic training with a positive feature norm bound R, a positive horizon T and the legal subgradient protocol of Example 3.5. In the two refinements a minimizer or a unit-margin separator is provided explicitly.",
+            "assumptions": "Nonempty data with signed margins at least one.",
+            "parameters": "Every nonnegative real t.",
+            "guarantee": "All unit-margin examples have loss at most the same exponential at the scaled separator.",
+            "evaluation": "Check a zero comparator, zero features, failure of attainment for a positive unit feature, explicit loss on its ray and the unit-margin coefficient."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The deterministic result needs no training procedure."
+          }
+        },
+        {
+          "label": "The unit-margin rate",
+          "pages": "printed 33 / PDF 45",
+          "pdf_page": 45,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=45",
+          "math": "J_T\\le\\tfrac{1+R/2+B\\log^2 T}{\\sqrt T}",
+          "fallback": "Here B equals R times the squared norm of w divided by eight.",
+          "plain": "Here B equals R times the squared norm of w divided by eight.",
+          "relationship": "Use the logarithmic comparator and the exponential loss bound.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Binary logistic training with a positive feature norm bound R, a positive horizon T and the legal subgradient protocol of Example 3.5. In the two refinements a minimizer or a unit-margin separator is provided explicitly.",
+            "assumptions": "The training assumptions and a separator of unit margin.",
+            "parameters": "Every admissible training horizon.",
+            "guarantee": "Here B equals R times the squared norm of w divided by eight.",
+            "evaluation": "Check a zero comparator, zero features, failure of attainment for a positive unit feature, explicit loss on its ray and the unit-margin coefficient."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The result bounds expected loss itself."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A separating scalar",
+        "intro": "A positive unit feature with a positive label admits the scalar separator one.",
+        "steps": [
+          {
+            "title": "Check the margin",
+            "detail": "The signed score at the separator is exactly one.",
+            "math": "y\\langle z,w\\rangle=1",
+            "fallback": "The loss at every finite point is positive."
+          },
+          {
+            "title": "Move along the ray",
+            "detail": "At a horizon of four take the logarithm of two.",
+            "math": "F(\\log2)=\\log(3/2)\\le1/2",
+            "fallback": "The risk tends to zero along the ray."
+          },
+          {
+            "title": "Add the two costs",
+            "detail": "With R equal to one, both the leading cost and regularizer enter.",
+            "math": "J_4\\le\\tfrac12+\\tfrac14(1+\\log^2 2)",
+            "fallback": "No finite parameter attains the infimum zero here."
+          }
+        ],
+        "takeaway": "A sequence of finite comparators suffices to obtain a rate in the separable case.",
+        "boundary": "When the optimum is attained, the constant comparator avoids the squared logarithm entirely."
+      },
+      "proof_bridge": {
+        "title": "Why the coefficient is one eighth",
+        "summary": "Write t for the logarithm of the square root of T.",
+        "steps": [
+          {
+            "title": "Use the margin",
+            "detail": "Bound each logistic loss by the exponential of its negative score.",
+            "math": "F(tw)\\le e^{-t}=T^{-1/2}",
+            "fallback": "This pointwise estimate also permits real labels under the stated margin assumption."
+          },
+          {
+            "title": "Scale the penalty",
+            "detail": "Squaring the displacement contributes a quarter.",
+            "math": "t^2=\\tfrac14\\log^2 T",
+            "fallback": "The regularizer contributes a further factor of one half."
+          },
+          {
+            "title": "Collect the terms",
+            "detail": "Multiply the bound by the square root of T.",
+            "math": "\\sqrt T J_T\\le1+\\tfrac R2+\\tfrac R8\\|w\\|^2\\log^2 T",
+            "fallback": "The leading term stays in the numerator."
+          }
+        ],
+        "boundary": "Only the unit-margin case gives this particular constant. A finite minimizer instead supplies its own squared norm."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The penalized minimum in Example 3.5",
+          "pages": "printed p. 26 / PDF p. 38",
+          "pdf_page": 38,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=38"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Uniform averaging",
+          "pages": "printed p. 25 / PDF p. 37",
+          "pdf_page": 37,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=37"
+        }
+      ]
+    },
+    {
+      "slug": "online-logistic-convergence",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Problem 3.1, the general expected training-risk bound",
+        "pages": "printed p. 33 / PDF p. 45",
+        "pdf_page": 45,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=45"
+      },
+      "notation": [
+        {
+          "term": "F⋆",
+          "meaning": "Infimum of the empirical training risk."
+        },
+        {
+          "term": "J_T",
+          "meaning": "Expected empirical risk of the averaged iterate."
+        },
+        {
+          "term": "G_T",
+          "meaning": "Training risk plus the quadratic penalty in the example."
+        },
+        {
+          "term": "a, b",
+          "meaning": "Nonnegative numbers fixed by the data and R."
+        }
+      ],
+      "algorithm": {
+        "title": "Insert the comparison point",
+        "kind": "Example 3.5 with an explicit rate",
+        "steps": [
+          {
+            "title": "Keep the first cost",
+            "detail": "Write the bound exactly as in Example 3.5.",
+            "math": "J_T\\le\\tfrac R{2\\sqrt T}+\\min G_T",
+            "fallback": "The first term survives any comparison under the minimum."
+          },
+          {
+            "title": "Choose the comparator",
+            "detail": "Use the finite-data construction at this horizon.",
+            "math": "G_T(u_T)\\le F^\\star+\\tfrac{a+b\\log^2 T}{\\sqrt T}",
+            "fallback": "The point varies with T while a and b stay fixed."
+          },
+          {
+            "title": "Assemble the numerator",
+            "detail": "Group the two fixed costs into A.",
+            "math": "A=R/2+a",
+            "fallback": "The excess is bounded by A plus b times the squared logarithm, all over the square root."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineTraining.problem_3_1",
+        "BanditRL.OnlineTraining.log_squared_over_root",
+        "BanditRL.OnlineTraining.logistic_training_limit"
+      ],
+      "source_theorems": [
+        {
+          "label": "Problem 3.1, general data",
+          "pages": "printed 33 / PDF 45",
+          "pdf_page": 45,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=45",
+          "math": "J_T-F^\\star\\le\\tfrac{R/2+a+b\\log^2 T}{\\sqrt T}",
+          "fallback": "Expected excess training loss lies between zero and this bound for every legal rule.",
+          "plain": "Expected excess training loss lies between zero and this bound for every legal rule.",
+          "relationship": "Insert the finite-data comparison point into the regularized minimum in Example 3.5.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nonempty finite training set with binary labels in a finite-dimensional real inner product space with its Borel structure. R is a positive bound on all feature norms. The online rule selects legal subgradients on every sequence of independent uniform draws.",
+            "assumptions": "Nonempty finite binary data, positive norm bound and legal training protocol.",
+            "parameters": "Fixed a and b before all positive horizons and choices of policy.",
+            "guarantee": "Expected excess training loss lies between zero and this bound for every legal rule.",
+            "evaluation": "Check a general bound with opposite labels, a separable training risk tending to zero without a minimizer and the decay of the scalar rate with signed constants."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The exercise requests a derivation. This is the library solution."
+          }
+        },
+        {
+          "label": "The rate goes to zero",
+          "pages": "printed 33 / PDF 45",
+          "pdf_page": 45,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=45",
+          "math": "\\tfrac{a+b\\log^2 T}{\\sqrt T}\\to0",
+          "fallback": "A squared logarithm divided by the square root vanishes.",
+          "plain": "A squared logarithm divided by the square root vanishes.",
+          "relationship": "Compare real powers of the logarithm with a positive real power and restrict to natural horizons.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nonempty finite training set with binary labels in a finite-dimensional real inner product space with its Borel structure. R is a positive bound on all feature norms. The online rule selects legal subgradients on every sequence of independent uniform draws.",
+            "assumptions": "Any two real constants.",
+            "parameters": "Natural T tending to infinity.",
+            "guarantee": "A squared logarithm divided by the square root vanishes.",
+            "evaluation": "Check a general bound with opposite labels, a separable training risk tending to zero without a minimizer and the decay of the scalar rate with signed constants."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The constants in this auxiliary limit can have either sign."
+          }
+        },
+        {
+          "label": "Canonical training-risk convergence",
+          "pages": "printed 33 / PDF 45",
+          "pdf_page": 45,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=45",
+          "math": "J_T\\longrightarrow F^\\star",
+          "fallback": "The canonical rule attains the best empirical risk in expectation in the limit.",
+          "plain": "The canonical rule attains the best empirical risk in expectation in the limit.",
+          "relationship": "Use the lower bound, legal feedback and the decay of the uniform upper bound.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nonempty finite training set with binary labels in a finite-dimensional real inner product space with its Borel structure. R is a positive bound on all feature norms. The online rule selects legal subgradients on every sequence of independent uniform draws.",
+            "assumptions": "The finite binary sample and positive feature bound of Example 3.5.",
+            "parameters": "Canonical rule at every horizon.",
+            "guarantee": "The canonical rule attains the best empirical risk in expectation in the limit.",
+            "evaluation": "Check a general bound with opposite labels, a separable training risk tending to zero without a minimizer and the decay of the scalar rate with signed constants."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "There is no assumption of an attained minimum."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Positive and negative labels on the same feature",
+        "intro": "Use two examples with a common unit feature and opposite signs.",
+        "steps": [
+          {
+            "title": "List the margins",
+            "detail": "Every weight x yields opposite signed scores.",
+            "math": "q=(x,-x)",
+            "fallback": "Increasing one margin decreases the other."
+          },
+          {
+            "title": "Compute the best risk",
+            "detail": "The exponential factors multiply to a number at least four.",
+            "math": "F(x)=\\tfrac12\\log(2+e^x+e^{-x})",
+            "fallback": "The best training risk is log two, realized at zero."
+          },
+          {
+            "title": "Apply convergence",
+            "detail": "The expected risk tends to the best value for these data.",
+            "math": "J_T\\longrightarrow\\log2",
+            "fallback": "A positive limiting loss is compatible with vanishing excess."
+          }
+        ],
+        "takeaway": "The target is the dataset's infimum. A positive value is possible even with a perfectly valid optimization guarantee.",
+        "boundary": "With a single positive unit example the infimum is zero but is never achieved at a finite weight. The same theorem still applies."
+      },
+      "proof_bridge": {
+        "title": "Squeeze the expectation",
+        "summary": "Let A equal R divided by two plus a. Let B equal b.",
+        "steps": [
+          {
+            "title": "Establish both sides",
+            "detail": "Combine the infimum lower bound with the stochastic comparison.",
+            "math": "0\\le J_T-F^\\star\\le\\tfrac{A+B\\log^2 T}{\\sqrt T}",
+            "fallback": "The constants are chosen before the horizon and the legal policy."
+          },
+          {
+            "title": "Use logarithmic growth",
+            "detail": "Apply the asymptotic estimate for logarithms against a positive power.",
+            "math": "\\log^2 T=o(\\sqrt T)",
+            "fallback": "The remaining constant divided by the square root also vanishes."
+          },
+          {
+            "title": "Supply a legal policy",
+            "detail": "Use the canonical chooser at every horizon.",
+            "math": "J_T\\longrightarrow F^\\star",
+            "fallback": "The limit follows by squeezing the excess to zero."
+          }
+        ],
+        "boundary": "The limit concerns the expectation as training runs are repeated at each horizon with its prescribed constant step."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Example 3.5",
+          "pages": "printed p. 26 / PDF p. 38",
+          "pdf_page": 38,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=38"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "The conversion theorem",
+          "pages": "printed p. 24 / PDF p. 36",
+          "pdf_page": 36,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=36"
+        }
+      ]
     }
   ]
 }

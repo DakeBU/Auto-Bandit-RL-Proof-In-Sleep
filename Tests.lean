@@ -693,3 +693,6 @@ import Tests.OnlineMarginSplit
 import Tests.OnlineMarginSublevel
 import Tests.OnlineLogisticRay
 import Tests.OnlineLogisticComparator
+import Tests.OnlineLogisticProtocol
+import Tests.OnlineLogisticSpecialCases
+import Tests.OnlineLogisticConvergence
