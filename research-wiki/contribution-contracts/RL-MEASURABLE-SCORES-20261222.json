@@ -1,0 +1,167 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-MEASURABLE-SCORES-20261222",
+  "route": "reinforcement-learning/chapter-8/measurable-scores",
+  "frontier_cell": "rl-measurable-scores",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Corollary 8.8, measurability of the pair losses, printed p. 101 / PDF p. 113",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=113"
+  },
+  "target": "The loss is measurable for all weight pairs.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/MeasurableScores.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.BellmanRank.measurable_scores"
+  ],
+  "source_assumptions": [
+    "Take measurable state-action features and the model reward at a fixed date. The score envelope is assumed measurable for every weight.",
+    "Measurable feature map and a bounded-backup contract supplying measurable envelopes."
+  ],
+  "representation": [
+    "The separate convergence application will restrict both weights to their admissible set.",
+    "Use the model reward and the envelope measurability provided by the bounded backup contract, for arbitrary current and next weights."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Look up the shared linear backup and uniform loss modules before adding the transfer steps. Express the table through its inner product and use measurable projections for all three fields."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.RL.BellmanRank.table_inner",
+      "BanditRLProof.RL.BellmanRank.boundedBackups",
+      "BanditRLProof.RL.UniformLoss.qLoss"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.BellmanRank.measurable_scores"
+    ],
+    "known_consumers": [
+      "Tests.MeasurableScoresCanary.after_horizon",
+      "Tests.MeasurableScoresCanary.arbitrary_weights",
+      "BanditRLProof.RL.BellmanRank.linear_approximation"
+    ],
+    "planned_consumers": [
+      "Supply the loss premise of the simultaneous pair theorem."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Read envelope measurability at every weight directly from the contract."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-measurable-scores",
+    "blind_decoder": "A blind reconstruction of the frozen signatures identified the following statement. Measurable features and the supplied envelope condition imply measurability of each linear loss on triples. Packet SHA256 values fefd6fe89b8c278832d198a565dcbcc5fb11e0801f53c77fee23774cb7f602ae",
+    "source_reviewer": "Comparison against the pinned chapter and appendix pages separated the corrected estimate from the original application. Accepted even for weights outside the score and norm caps.",
+    "remaining_semantic_delta": "The separate convergence application will restrict both weights to their admissible set. Use the model reward and the envelope measurability provided by the bounded backup contract, for arbitrary current and next weights."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The linear Q application needs both explicit factors and a measurable estimation event on the algorithm's observation space.",
+    "focus_targets": [
+      "BanditRLProof.RL.BellmanRank.measurable_scores"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Which part of a linear loss needs a measurability check?",
+    "banditrlwiki": "no-change-with-reason: the stage model and the two average Bellman errors refer to the same measurable control problem.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "There is no claim of automatic measurability of an arbitrary supremum.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.MeasurableScores",
+      "python -B -m unittest tools.test_book_registry",
+      "Test an index beyond the horizon and unrestricted weights on a countable action type."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/MeasurableScores.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-measurable-scores:fefd6fe89b8c278832d198a565dcbcc5fb11e0801f53c77fee23774cb7f602ae"
+      ],
+      "expected_information_gain": "The loss is measurable for all weight pairs.",
+      "shared_verified_context_digest": "fefd6fe89b8c278832d198a565dcbcc5fb11e0801f53c77fee23774cb7f602ae"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Select the first state and action.",
+      "selection_reason": "Read envelope measurability at every weight directly from the contract."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 1,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Corollary 8.8, measurability of the pair losses",
+        "The completeness contract",
+        "The loss on triples"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.BellmanRank.measurable_scores"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

@@ -1191,3 +1191,10 @@ import BanditRLProof.RL.SupportCost
 import BanditRLProof.RL.SupportSchedule
 import BanditRLProof.RL.SupportGuarantee
 import BanditRLProof.RL.SparseGuarantee
+import BanditRLProof.RL.DeviationSize
+import BanditRLProof.RL.DoubleDeviation
+import BanditRLProof.RL.LinearEvent
+import BanditRLProof.RL.PullEvent
+import BanditRLProof.RL.MeasurableScores
+import BanditRLProof.RL.LinearApproximation
+import BanditRLProof.RL.CompleteApproximation

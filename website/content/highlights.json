@@ -36333,6 +36333,146 @@
         "BanditRLProof.RL.BellmanRank.support_cost",
         "BanditRLProof.RL.BellmanRank.supportBatch"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.deviation_size",
+      "title": "Every deterministic deviation is bounded",
+      "chapter": "rl-deviation-size",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "For an integrable bounded function and a positive sample size the absolute empirical deviation is at most twice the pointwise bound.",
+      "math": "\\lvert L\\rvert\\le B\\quad\\Longrightarrow\\quad\\Delta_\\nu(L,D)\\le2B",
+      "intuition": "Apply deviation transfer with the zero reference function.",
+      "why": "A common absolute bound on a loss controls both averages and their difference. This remains true for a sample chosen without any randomness.",
+      "position": "Every deterministic deviation is bounded",
+      "proof_idea": "Apply deviation transfer with the zero reference function.",
+      "lean_notes": "The sample is arbitrary.",
+      "dependencies": [
+        "BanditRLProof.RL.UniformLoss.deviation_transfer"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.double_deviation",
+      "title": "Each loss pair is controlled",
+      "chapter": "rl-double-deviation",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Each empirical deviation is bounded by the double supremum even when no maximizing pair exists.",
+      "math": "\\Delta_{ij}\\le\\sup_u\\sup_v\\Delta_{uv}",
+      "intuition": "Bound the inner and outer ranges by twice the common envelope before using their least-upper-bound properties.",
+      "why": "An estimate on a nested real supremum can be applied to any pair once both sets of values are bounded above. The loss envelope supplies these bounds.",
+      "position": "Each loss pair is controlled",
+      "proof_idea": "Bound the inner and outer ranges by twice the common envelope before using their least-upper-bound properties.",
+      "lean_notes": "Both index types are arbitrary.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.deviation_size"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.linear_event",
+      "title": "A corrected simultaneous pair estimate",
+      "chapter": "rl-linear-event",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "All indexed pair losses are integrable and satisfy the corrected bound on one measurable event of mass at least one minus p.",
+      "math": "\\begin{gathered}a=2d\\log(1+4Wm)+\\log(2/p)\\\\\\rho=3H\\sqrt{2a/m}+2/m\\\\\\forall g,\\quad\\Delta_{u_g,v_g}\\le\\rho\\end{gathered}",
+      "intuition": "Use the appendix estimate over the entire admissible pair class and bound each fixed entry by its double supremum.",
+      "why": "Each candidate selects two legal weights. The uniform bound over the full pair of weight balls controls these choices on one measurable event.",
+      "position": "A corrected simultaneous pair estimate",
+      "proof_idea": "Use the appendix estimate over the entire admissible pair class and bound each fixed entry by its double supremum.",
+      "lean_notes": "The displayed estimate uses a two-sided bound and retains the two approximation errors.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.double_deviation",
+        "BanditRLProof.RL.UniformLoss.q_uniform",
+        "BanditRLProof.RL.UniformLoss.loss_stability",
+        "BanditRLProof.RL.BellmanRank.uniformEvent"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.pull_event",
+      "title": "Transfer a uniform event through a measurable map",
+      "chapter": "rl-pull-event",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The uniform event for a family under the image law gives one for the composed losses under the original law with identical parameters.",
+      "math": "\\begin{gathered}\\eta=f_\\#\\nu,\\quad V=T^{-1}(E)\\\\\\nu^{\\otimes m}(V)=\\eta^{\\otimes m}(E)\\end{gathered}",
+      "intuition": "Use the image of the product measure, the preimage of the event and the integral map identity.",
+      "why": "Apply a measurable conversion to each observation and use the corresponding image law. The original observations then inherit the statistical event at exactly the same radius.",
+      "position": "Transfer a uniform event through a measurable map",
+      "proof_idea": "Use the image of the product measure, the preimage of the event and the integral map identity.",
+      "lean_notes": "The single-record map only needs to be measurable.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.uniformEvent",
+        "BanditRLProof.RL.BellmanRank.batchMean"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.measurable_scores",
+      "title": "Every linear pair loss is measurable",
+      "chapter": "rl-measurable-scores",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The model and the supplied feature and envelope measurability make every current and successor weight pair define a measurable loss on triples.",
+      "math": "\\begin{gathered}L_{u,v}=Q_u-r_h-V_v\\\\L_{u,v}\\ \\text{is measurable}\\end{gathered}",
+      "intuition": "Use the fixed inner-product expression and compose the current and successor terms with the appropriate projections.",
+      "why": "A fixed linear pairing is continuous in its feature argument. Evaluating a maximum over actions requires a separate measurable envelope premise, supplied here by the completeness contract.",
+      "position": "Every linear pair loss is measurable",
+      "proof_idea": "Use the fixed inner-product expression and compose the current and successor terms with the appropriate projections.",
+      "lean_notes": "This step uses the measurable-envelope part of the completeness contract.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.boundedBackups",
+        "BanditRLProof.RL.BellmanRank.table_inner",
+        "BanditRLProof.RL.UniformLoss.qLoss"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.linear_approximation",
+      "title": "Uniform estimation on the actual Q triples",
+      "chapter": "rl-linear-approximation",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "For any active date and any single-record law the entire stagewise family admits a uniform event at the corrected Q radius.",
+      "math": "\\begin{gathered}u_g=w_{g,h},\\quad v_g=w_{g,h+1}\\\\\\forall g,\\quad\\Delta(\\ell_{h,g})\\le\\rho(d,m,R,H,p)\\end{gathered}",
+      "intuition": "Check both weights, prove the loss identity including the last stage and pull the event back to the algorithm's sample space.",
+      "why": "At each active date take the candidate's current and next weights. A zero terminal weight implements the final prediction convention. Reassociating the data records then gives a uniform rate directly for the algorithm.",
+      "position": "Uniform estimation on the actual Q triples",
+      "proof_idea": "Check both weights, prove the loss identity including the last stage and pull the event back to the algorithm's sample space.",
+      "lean_notes": "A horizon of zero has no active dates.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.linear_event",
+        "BanditRLProof.RL.BellmanRank.measurable_scores",
+        "BanditRLProof.RL.BellmanRank.terminal_envelope",
+        "BanditRLProof.RL.BellmanRank.pull_event",
+        "BanditRLProof.RL.BellmanRank.scoreFamily",
+        "BanditRLProof.RL.BellmanRank.uniformRate"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.complete_approximation",
+      "title": "Q factors and a sufficient linear estimate",
+      "chapter": "rl-complete-approximation",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The Q rank is at most d with explicit factors, and the actual sampled score family admits the corrected Q rate.",
+      "math": "\\begin{gathered}\\operatorname{rank}_Q\\le d\\\\ B_x=1,\\quad B_y=\\max(1,2R)\\\\ \\Delta_{h,g}\\le\\rho(d,m,R,H,p)\\end{gathered}",
+      "intuition": "Combine the linear completeness factorization and the transferred uniform estimate with the identical score table.",
+      "why": "The expected Bellman error factors through d coordinates. For the very same family of candidates, the corrected uniform estimate controls the sampled loss.",
+      "position": "Q factors and a sufficient linear estimate",
+      "proof_idea": "Combine the linear completeness factorization and the transferred uniform estimate with the identical score table.",
+      "lean_notes": "The probability statement applies for each specified law and date. No optimal candidate is needed here.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.complete_rank",
+        "BanditRLProof.RL.BellmanRank.linear_approximation",
+        "BanditRLProof.RL.BellmanRank.qRank",
+        "BanditRLProof.RL.BellmanRank.uniformRate"
+      ]
     }
   ]
 }

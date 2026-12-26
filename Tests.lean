@@ -578,3 +578,10 @@ import Tests.SupportCost
 import Tests.SupportSchedule
 import Tests.SupportGuarantee
 import Tests.SparseGuarantee
+import Tests.DeviationSize
+import Tests.DoubleDeviation
+import Tests.LinearEvent
+import Tests.PullEvent
+import Tests.MeasurableScores
+import Tests.LinearApproximation
+import Tests.CompleteApproximation

@@ -2674,6 +2674,40 @@ class BookRegistryTests(unittest.TestCase):
                 self.assertEqual([chapter], nodes[key]["chapters"])
                 self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
 
+    def test_complete_linear_class_q_rate_transfer(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-deviation-size", (
+                "deviation_size",
+            )),
+            ("rl-double-deviation", (
+                "double_deviation",
+            )),
+            ("rl-linear-event", (
+                "linear_event",
+            )),
+            ("rl-pull-event", (
+                "pull_event",
+            )),
+            ("rl-measurable-scores", (
+                "measurable_scores",
+            )),
+            ("rl-linear-approximation", (
+                "linear_approximation",
+            )),
+            ("rl-complete-approximation", (
+                "complete_approximation",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.RL.BellmanRank." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
     def test_sleeping_kt_and_policy_comparisons_have_distinct_owners(self):
         registry = self.registry(verified=True)
         nodes = membership_index(registry)
