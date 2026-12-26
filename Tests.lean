@@ -729,3 +729,7 @@ import Tests.OnlineWeightedSupport
 import Tests.OnlineWeightedPath
 import Tests.OnlineIndexWeight
 import Tests.OnlineIndexBudget
+import Tests.OnlineProjectedSampling
+import Tests.OnlineProjectedConversion
+import Tests.OnlineProjectedCenters
+import Tests.OnlineProjectedRates

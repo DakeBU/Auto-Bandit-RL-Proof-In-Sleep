@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "From weighted regret to risk, printed p. 38 / PDF p. 50",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=50"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A fixed nonempty finite training set, a nonempty closed convex set in a finite-dimensional real inner product space, and deterministic steps and support choices. At each round the learner draws a uniform training index independently with replacement.",
+    "Use independent uniform draws, a fixed comparator and a deterministic history policy."
+  ],
+  "representation": [
+    "The expectation concerns index sampling on fixed data. A statement about new observations from an unknown distribution would require a separate argument.",
+    "The product space consists of finite lists of indices. The prediction is measurable in the strict past."
+  ],
+  "signatures": {
+    "BanditRL.OnlineTraining.projected_conversion": {
+      "header": "theorem projected_conversion {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]\n    (V : Domain (E := E)) {N T : ℕ} [NeZero N] (f : E → Fin N → ℝ)\n    (hs : ∀ i, SubdifferentiableOn fullSpace (fun x => (f x i : EReal)))\n    (hf : Measurable (fun r : E × Fin N => f r.1 r.2)) (ht : 0 < T)\n    (α : ℕ → ℝ) (ha : ∀ t < T, 0 < α t) (η : ℕ → ℝ)\n    (x₁ : E) (hx : x₁ ∈ V.carrier) (p : SupportPolicy (E := E)) (u : E) (hu : u ∈ V.carrier) :\n    projectedGap V f α η x₁ p T u ≤\n      (∫ ω : Fin T → Fin N, regret V η (tapeLoss f α ω) x₁ p u T\n        ∂Measure.pi (fun _ : Fin T => (PMF.uniformOfFintype (Fin N)).toMeasure)) /\n        (∑ t ∈ range T, α t)",
+      "sha256": "4d7b0ffbe074a5a3c02249a4fb26eba513bbc6fb864cbd8d0c477ca9e17ae5a9"
+    },
+    "BanditRL.OnlineTraining.projected_weighted": {
+      "header": "theorem projected_weighted {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]\n    (V : Domain (E := E)) {N T : ℕ} [NeZero N] (f : E → Fin N → ℝ)\n    (hs : ∀ i, SubdifferentiableOn fullSpace (fun x => (f x i : EReal)))\n    (hf : Measurable (fun r : E × Fin N => f r.1 r.2)) (ht : 0 < T)\n    (μ : ℝ) (hm : 0 < μ) (hc : ∀ i, curvature (fun x => (f x i : EReal)) V.carrier μ)\n    (G : ℝ) (hb : ∀ i, ∀ x ∈ V.carrier,\n      ∀ g ∈ SourceSubdifferential (fun z => (f z i : EReal)) x, ‖g‖ ≤ G)\n    (α : ℕ → ℝ) (ha : ∀ t < T, 0 < α t)\n    (p : SupportPolicy (E := E)) (hp : OracleLaw V p)\n    (x₁ : E) (hx : x₁ ∈ V.carrier) (u : E) (hu : u ∈ V.carrier) :\n    projectedGap V f α (curvedStep (fun i => α i * μ)) x₁ p T u ≤\n      ((∑ t ∈ range T, (α t * G)^2 / (∑ i ∈ range (t+1), α i * μ)) / 2) /\n        (∑ t ∈ range T, α t)",
+      "sha256": "d0beb6b51a338562e1e2933e5bc8a30d7e7843dd89448c15811b295dab1a191a"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineProjectedConversion.lean": "e85991da38326c5aebf5192cd928c1980c2f858a1fcd05d3512a0241f5bbaad9"
+  },
+  "blind_packet_sha256": "b1466af5b87cb025df53e30347098bb7ee53a82bb7750ac04501a2607103bb6f",
+  "packet_digests": [
+    "b1466af5b87cb025df53e30347098bb7ee53a82bb7750ac04501a2607103bb6f"
+  ],
+  "reviewed_statement": "theorem projected_conversion {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]\n    (V : Domain (E := E)) {N T : ℕ} [NeZero N] (f : E → Fin N → ℝ)\n    (hs : ∀ i, SubdifferentiableOn fullSpace (fun x => (f x i : EReal)))\n    (hf : Measurable (fun r : E × Fin N => f r.1 r.2)) (ht : 0 < T)\n    (α : ℕ → ℝ) (ha : ∀ t < T, 0 < α t) (η : ℕ → ℝ)\n    (x₁ : E) (hx : x₁ ∈ V.carrier) (p : SupportPolicy (E := E)) (u : E) (hu : u ∈ V.carrier) :\n    projectedGap V f α η x₁ p T u ≤\n      (∫ ω : Fin T → Fin N, regret V η (tapeLoss f α ω) x₁ p u T\n        ∂Measure.pi (fun _ : Fin T => (PMF.uniformOfFintype (Fin N)).toMeasure)) /\n        (∑ t ∈ range T, α t)\n\ntheorem projected_weighted {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]\n    (V : Domain (E := E)) {N T : ℕ} [NeZero N] (f : E → Fin N → ℝ)\n    (hs : ∀ i, SubdifferentiableOn fullSpace (fun x => (f x i : EReal)))\n    (hf : Measurable (fun r : E × Fin N => f r.1 r.2)) (ht : 0 < T)\n    (μ : ℝ) (hm : 0 < μ) (hc : ∀ i, curvature (fun x => (f x i : EReal)) V.carrier μ)\n    (G : ℝ) (hb : ∀ i, ∀ x ∈ V.carrier,\n      ∀ g ∈ SourceSubdifferential (fun z => (f z i : EReal)) x, ‖g‖ ≤ G)\n    (α : ℕ → ℝ) (ha : ∀ t < T, 0 < α t)\n    (p : SupportPolicy (E := E)) (hp : OracleLaw V p)\n    (x₁ : E) (hx : x₁ ∈ V.carrier) (u : E) (hu : u ∈ V.carrier) :\n    projectedGap V f α (curvedStep (fun i => α i * μ)) x₁ p T u ≤\n      ((∑ t ∈ range T, (α t * G)^2 / (∑ i ∈ range (t+1), α i * μ)) / 2) /\n        (∑ t ∈ range T, α t)",
+  "correspondence": "No claim is made for arbitrary dependent draws."
+}

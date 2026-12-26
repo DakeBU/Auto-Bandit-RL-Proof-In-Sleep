@@ -1342,3 +1342,7 @@ import BanditRLProof.OnlineWeightedSupport
 import BanditRLProof.OnlineWeightedPath
 import BanditRLProof.OnlineIndexWeight
 import BanditRLProof.OnlineIndexBudget
+import BanditRLProof.OnlineProjectedSampling
+import BanditRLProof.OnlineProjectedConversion
+import BanditRLProof.OnlineProjectedCenters
+import BanditRLProof.OnlineProjectedRates

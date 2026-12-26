@@ -42772,6 +42772,195 @@
         "BanditRL.OnlineTraining.index_charge",
         "BanditRL.OnlineTraining.index_mass"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.projected_full",
+      "title": "Recover the old training gap",
+      "chapter": "online-projected-sampling",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Whole-space training is the zero-start constant-step special case.",
+      "math": "D_{\\rm proj}=D_{\\rm train}",
+      "intuition": "Expand both expectation formulas.",
+      "why": "The prediction at each round depends on earlier sample indices. Projection keeps the iterates feasible, so any positive weighted center of the predictions belongs to the domain.",
+      "position": "Recover the old training gap",
+      "proof_idea": "Expand both expectation formulas.",
+      "lean_notes": "The loss and averaging weights coincide.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.trainingGap"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.projected_prefix",
+      "title": "Fix the prediction from the prefix",
+      "chapter": "online-projected-sampling",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The current draw cannot change the current prediction.",
+      "math": "x_t=x'_t",
+      "intuition": "Use equality of earlier loss functions.",
+      "why": "The prediction at each round depends on earlier sample indices. Projection keeps the iterates feasible, so any positive weighted center of the predictions belongs to the domain.",
+      "position": "Fix the prediction from the prefix",
+      "proof_idea": "Use equality of earlier loss functions.",
+      "lean_notes": "The result applies up to and including the terminal point.",
+      "dependencies": [
+        "BanditRL.OnlineSubgradientPolicy.output_prefix"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.projected_feasible",
+      "title": "Keep the average in the set",
+      "chapter": "online-projected-sampling",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "A center of feasible predictions is feasible.",
+      "math": "\\bar x\\in V",
+      "intuition": "Normalize positive weights and use convexity.",
+      "why": "The prediction at each round depends on earlier sample indices. Projection keeps the iterates feasible, so any positive weighted center of the predictions belongs to the domain.",
+      "position": "Keep the average in the set",
+      "proof_idea": "Normalize positive weights and use convexity.",
+      "lean_notes": "The last update has weight zero in this average.",
+      "dependencies": [
+        "BanditRL.OnlineSubgradientPolicy.output_mem"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.projected_conversion",
+      "title": "Convert regret at the center",
+      "chapter": "online-projected-conversion",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Use the earlier conversion with a constant learner seed and independent index draws.",
+      "math": "D\\le\\mathbb E R/S",
+      "intuition": "Extend each observed prefix to a complete index list.",
+      "why": "At a point fixed by earlier observations, a fresh uniform draw evaluates the empirical mean in expectation. Convexity turns the weighted mean of these risks into a bound for the risk at the weighted prediction center.",
+      "position": "Convert regret at the center",
+      "proof_idea": "Extend each observed prefix to a complete index list.",
+      "lean_notes": "The pointwise empirical mean is the uniform sample expectation.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.projected_prefix",
+        "BanditRL.OnlineTraining.uniform_mean",
+        "BanditRL.OnlineToBatch.theorem_3_1",
+        "BanditRL.OnlineSubgradientPolicy.output_mem"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.projected_weighted",
+      "title": "Insert the pathwise bound",
+      "chapter": "online-projected-conversion",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Average an estimate that holds for every index list.",
+      "math": "D\\le\\frac{1}{2S}\\sum_t\\alpha_t^2G^2/M_t",
+      "intuition": "Apply the projected conversion and monotonicity of expectation.",
+      "why": "At a point fixed by earlier observations, a fresh uniform draw evaluates the empirical mean in expectation. Convexity turns the weighted mean of these risks into a bound for the risk at the weighted prediction center.",
+      "position": "Insert the pathwise bound",
+      "proof_idea": "Apply the projected conversion and monotonicity of expectation.",
+      "lean_notes": "The support rule must be legal on every admissible input.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.projected_conversion",
+        "BanditRL.OnlineTraining.weighted_regret"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.uniform_center",
+      "title": "Equal weights",
+      "chapter": "online-projected-centers",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The normalized center is the arithmetic mean.",
+      "math": "\\bar x=T^{-1}\\sum_t x_t",
+      "intuition": "Expand the total mass of the constant weights.",
+      "why": "The uniform center returns the arithmetic mean of the T predictions. The linear center gives round t weight t. The uniform schedule yields an explicit logarithmic numerator for the expected training gap.",
+      "position": "Equal weights",
+      "proof_idea": "Expand the total mass of the constant weights.",
+      "lean_notes": "The formal identity also holds on an empty index set.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.weighted_center",
+      "title": "Increasing weights",
+      "chapter": "online-projected-centers",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The linear center uses the triangular normalization.",
+      "math": "\\tilde x=2\\sum_t t x_t/[T(T+1)]",
+      "intuition": "Use the sum of the positive round numbers.",
+      "why": "The uniform center returns the arithmetic mean of the T predictions. The linear center gives round t weight t. The uniform schedule yields an explicit logarithmic numerator for the expected training gap.",
+      "position": "Increasing weights",
+      "proof_idea": "Use the sum of the positive round numbers.",
+      "lean_notes": "The formal round index starts at zero.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.index_mass"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.uniform_expected",
+      "title": "Uniform expected training error",
+      "chapter": "online-projected-centers",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Averaging the unweighted predictions introduces a factor of one over T.",
+      "math": "D_1\\le G^2(1+\\ln T)/(2\\mu T)",
+      "intuition": "Apply the uniform budget to the general conversion.",
+      "why": "The uniform center returns the arithmetic mean of the T predictions. The linear center gives round t weight t. The uniform schedule yields an explicit logarithmic numerator for the expected training gap.",
+      "position": "Uniform expected training error",
+      "proof_idea": "Apply the uniform budget to the general conversion.",
+      "lean_notes": "The step uses the same modulus in every round.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.projected_weighted",
+        "BanditRL.OnlineSubgradientPolicy.constant_step",
+        "BanditRL.OnlineTraining.uniform_budget"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.linear_expected",
+      "title": "The linear expected gap",
+      "chapter": "online-projected-rates",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Use linearly weighted samples and predictions.",
+      "math": "D_l\\le 2G^2/[\\mu(T+1)]",
+      "intuition": "Write the reciprocal step and use the bound for the triangular schedule.",
+      "why": "Scale the full sample by the round number. Cumulative curvature now grows quadratically. Each regret charge stays bounded, and the triangular denominator gives a rate proportional to one over the horizon.",
+      "position": "The linear expected gap",
+      "proof_idea": "Write the reciprocal step and use the bound for the triangular schedule.",
+      "lean_notes": "The support rule may depend on earlier losses and predictions.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.projected_weighted",
+        "BanditRL.OnlineTraining.index_positive",
+        "BanditRL.OnlineTraining.index_step",
+        "BanditRL.OnlineTraining.index_budget"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.projected_rates",
+      "title": "Apply both estimates to the default rule",
+      "chapter": "online-projected-rates",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The canonical selector satisfies both legality requirements.",
+      "math": "D_1\\le B_1,\\quad D_l\\le B_l",
+      "intuition": "Apply the two expected bounds to the corresponding histories.",
+      "why": "Scale the full sample by the round number. Cumulative curvature now grows quadratically. Each regret charge stays bounded, and the triangular denominator gives a rate proportional to one over the horizon.",
+      "position": "Apply both estimates to the default rule",
+      "proof_idea": "Apply the two expected bounds to the corresponding histories.",
+      "lean_notes": "The same policy can return different supports for the two losses.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.uniform_expected",
+        "BanditRL.OnlineTraining.linear_expected",
+        "BanditRL.OnlineSubgradientPolicy.canonicalPolicy_legal"
+      ]
     }
   ]
 }

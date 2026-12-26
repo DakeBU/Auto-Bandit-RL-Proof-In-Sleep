@@ -62,6 +62,7 @@ ONLINE_LEARNING_ROUTES = {
     "online-square-feedback", "online-guessing-path", "online-guessing-logarithm",
     "online-root-schedule", "online-estimate-order", "online-guessing-estimates", "online-regret-ordering",
     "online-weighted-support", "online-weighted-path", "online-index-weight", "online-index-budget",
+    "online-projected-sampling", "online-projected-conversion", "online-projected-centers", "online-projected-rates",
     "online-kt-coordinate", "online-linearization", "online-lipschitz",
     "online-magnitude-direction", "online-kt-counterexample", "online-kt-rate", "online-minorant", "online-mixed", "online-quantile", "online-betting-reduction", "online-kt-advice", "online-paced-betting", "online-paced-oco", "online-ray-reduction", "online-sleeping-reduction", "online-skipping-kt", "online-sleeping-kt", "online-countable-kt", "online-normal-cone", "online-ogd", "online-optimal-step",
     "online-optimality", "online-osd", "online-osd-policy", "online-support-growth", "online-strong-monotonicity", "online-strong-attainment",
@@ -3671,6 +3672,32 @@ class BookRegistryTests(unittest.TestCase):
             )),
             ("online-index-budget", (
                 "index_charge", "index_budget",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineTraining." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_projected_sampling_and_averaging_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-projected-sampling", (
+                "projected_full", "projected_prefix", "projected_feasible",
+                "projectedGap",
+            )),
+            ("online-projected-conversion", (
+                "projected_conversion", "projected_weighted",
+            )),
+            ("online-projected-centers", (
+                "uniform_center", "weighted_center", "uniform_expected",
+            )),
+            ("online-projected-rates", (
+                "linear_expected", "projected_rates",
             )),
         ):
             chapter = "teaching:" + slug

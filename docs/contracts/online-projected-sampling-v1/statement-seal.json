@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Sampled projected training, printed p. 38 / PDF p. 50",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=50"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A fixed nonempty finite training set, a nonempty closed convex set in a finite-dimensional real inner product space, and deterministic steps and support choices. At each round the learner draws a uniform training index independently with replacement.",
+    "Use the same deterministic policy on two sample lists. Feasibility uses positive weights."
+  ],
+  "representation": [
+    "These claims use the deterministic history interface. An external random selector would need its own probability model.",
+    "The loss list includes a default value past the horizon, which has no effect on the center."
+  ],
+  "signatures": {
+    "BanditRL.OnlineTraining.projected_full": {
+      "header": "theorem projected_full {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {N : ℕ} [NeZero N] (f : E → Fin N → ℝ) (α : ℕ → ℝ) (η : ℝ)\n    (p : SupportPolicy (E := E)) (T : ℕ) (u : E) :\n    projectedGap fullSpace f α (fun _ => η) 0 p T u = trainingGap f α α η p T u",
+      "sha256": "6a44d4fd933820a1caf47bc16dea51d8fa0a7f71dfe62ee2f1c7a6a6d3bec99c"
+    },
+    "BanditRL.OnlineTraining.projected_prefix": {
+      "header": "theorem projected_prefix {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) {N : ℕ} [NeZero N] (f : E → Fin N → ℝ) {T : ℕ}\n    (α η : ℕ → ℝ) (x₁ : E) (p : SupportPolicy (E := E)) (t : ℕ) (ht : t ≤ T)\n    (ω ω' : Fin T → Fin N) (heq : ∀ i : Fin T, i.val < t → ω i = ω' i) :\n    output V η (tapeLoss f α ω) x₁ p t = output V η (tapeLoss f α ω') x₁ p t",
+      "sha256": "d8f30154ed81c41a41aa2c7308b6b961fc1984278322c038df67c36a2f599d69"
+    },
+    "BanditRL.OnlineTraining.projected_feasible": {
+      "header": "theorem projected_feasible {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) {N : ℕ} [NeZero N] (f : E → Fin N → ℝ) {T : ℕ} (ht : 0 < T)\n    (α : ℕ → ℝ) (ha : ∀ t < T, 0 < α t) (η : ℕ → ℝ) (x₁ : E) (hx : x₁ ∈ V.carrier) (p : SupportPolicy (E := E))\n    (ω : Fin T → Fin N) :\n    (range T).centerMass α (output V η (tapeLoss f α ω) x₁ p) ∈ V.carrier",
+      "sha256": "a4993613a7a9c8d0a301f4ef9240dfb868cc01218f98dd4f31332323c4870889"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineProjectedSampling.lean": "93cd0d53e32038bb9011ac38dd51400bc03d988e6bdad4cde2f662107fc186e9"
+  },
+  "blind_packet_sha256": "b1466af5b87cb025df53e30347098bb7ee53a82bb7750ac04501a2607103bb6f",
+  "packet_digests": [
+    "b1466af5b87cb025df53e30347098bb7ee53a82bb7750ac04501a2607103bb6f"
+  ],
+  "reviewed_statement": "theorem projected_full {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {N : ℕ} [NeZero N] (f : E → Fin N → ℝ) (α : ℕ → ℝ) (η : ℝ)\n    (p : SupportPolicy (E := E)) (T : ℕ) (u : E) :\n    projectedGap fullSpace f α (fun _ => η) 0 p T u = trainingGap f α α η p T u\n\ntheorem projected_prefix {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) {N : ℕ} [NeZero N] (f : E → Fin N → ℝ) {T : ℕ}\n    (α η : ℕ → ℝ) (x₁ : E) (p : SupportPolicy (E := E)) (t : ℕ) (ht : t ≤ T)\n    (ω ω' : Fin T → Fin N) (heq : ∀ i : Fin T, i.val < t → ω i = ω' i) :\n    output V η (tapeLoss f α ω) x₁ p t = output V η (tapeLoss f α ω') x₁ p t\n\ntheorem projected_feasible {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) {N : ℕ} [NeZero N] (f : E → Fin N → ℝ) {T : ℕ} (ht : 0 < T)\n    (α : ℕ → ℝ) (ha : ∀ t < T, 0 < α t) (η : ℕ → ℝ) (x₁ : E) (hx : x₁ ∈ V.carrier) (p : SupportPolicy (E := E))\n    (ω : Fin T → Fin N) :\n    (range T).centerMass α (output V η (tapeLoss f α ω) x₁ p) ∈ V.carrier",
+  "correspondence": "Feasibility alone gives no risk estimate."
+}

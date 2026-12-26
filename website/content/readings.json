@@ -113137,6 +113137,754 @@
           "sections": "The weighted average"
         }
       ]
+    },
+    {
+      "slug": "online-projected-sampling",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 38 / PDF p. 50",
+        "pdf_page": 50,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Sampled projected training"
+      },
+      "notation": [
+        {
+          "term": "V",
+          "meaning": "Closed convex feasible set."
+        },
+        {
+          "term": "F",
+          "meaning": "Mean over all training samples."
+        },
+        {
+          "term": "xₜ",
+          "meaning": "Point chosen before sample t."
+        },
+        {
+          "term": "αₜ",
+          "meaning": "Positive weight for the sample and its prediction."
+        }
+      ],
+      "algorithm": {
+        "title": "Record before updating",
+        "kind": "Read the strict past",
+        "steps": [
+          {
+            "title": "Choose a point",
+            "detail": "The point uses the indices already revealed.",
+            "math": "x_t=x_t(i_1,\\ldots,i_{t-1})",
+            "fallback": "The first point is given."
+          },
+          {
+            "title": "Read the index",
+            "detail": "The full sample loss receives the round weight.",
+            "math": "\\ell_t=\\alpha_t f_{i_t}",
+            "fallback": "The selector may now use this loss."
+          },
+          {
+            "title": "Update and project",
+            "detail": "Move and return to the domain.",
+            "math": "x_{t+1}=P_V(x_t-\\eta_t g_t)",
+            "fallback": "This point may enter the next round."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineTraining.projected_full",
+        "BanditRL.OnlineTraining.projected_prefix",
+        "BanditRL.OnlineTraining.projected_feasible"
+      ],
+      "source_theorems": [
+        {
+          "label": "Recover the old training gap",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "D_{\\rm proj}=D_{\\rm train}",
+          "fallback": "Whole-space training is the zero-start constant-step special case.",
+          "plain": "Whole-space training is the zero-start constant-step special case.",
+          "relationship": "Expand both expectation formulas.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A fixed nonempty finite training set, a nonempty closed convex set in a finite-dimensional real inner product space, and deterministic steps and support choices. At each round the learner draws a uniform training index independently with replacement.",
+            "assumptions": "Choose the full space and a constant step.",
+            "parameters": "Any horizon, matching weights and comparator.",
+            "guarantee": "Whole-space training is the zero-start constant-step special case.",
+            "evaluation": "Compare two lists with a common first index and different second indices. Check the risk on a one-round run."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The loss and averaging weights coincide."
+          }
+        },
+        {
+          "label": "Fix the prediction from the prefix",
+          "pages": "printed 24 / PDF 36",
+          "pdf_page": 36,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=36",
+          "math": "x_t=x'_t",
+          "fallback": "The current draw cannot change the current prediction.",
+          "plain": "The current draw cannot change the current prediction.",
+          "relationship": "Use equality of earlier loss functions.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A fixed nonempty finite training set, a nonempty closed convex set in a finite-dimensional real inner product space, and deterministic steps and support choices. At each round the learner draws a uniform training index independently with replacement.",
+            "assumptions": "Two lists agree strictly before the time in question.",
+            "parameters": "Fixed domain, steps, policy and initialization.",
+            "guarantee": "The current draw cannot change the current prediction.",
+            "evaluation": "Compare two lists with a common first index and different second indices. Check the risk on a one-round run."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The result applies up to and including the terminal point."
+          }
+        },
+        {
+          "label": "Keep the average in the set",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "\\bar x\\in V",
+          "fallback": "A center of feasible predictions is feasible.",
+          "plain": "A center of feasible predictions is feasible.",
+          "relationship": "Normalize positive weights and use convexity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A fixed nonempty finite training set, a nonempty closed convex set in a finite-dimensional real inner product space, and deterministic steps and support choices. At each round the learner draws a uniform training index independently with replacement.",
+            "assumptions": "Positive horizon and weights, feasible start.",
+            "parameters": "Every sample sequence and step schedule.",
+            "guarantee": "A center of feasible predictions is feasible.",
+            "evaluation": "Compare two lists with a common first index and different second indices. Check the risk on a one-round run."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The last update has weight zero in this average."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A single prediction",
+        "intro": "Take two sample losses on the unit interval and start at zero.",
+        "steps": [
+          {
+            "title": "Write the full average",
+            "detail": "The two samples have different preferred points.",
+            "math": "F(x)=(x^2+(x-1)^2)/2",
+            "fallback": "Each index receives probability one half."
+          },
+          {
+            "title": "Make one prediction",
+            "detail": "After a single round the center is the initial point.",
+            "math": "\\bar x=0",
+            "fallback": "The step size affects only the next point."
+          },
+          {
+            "title": "Compare to the midpoint",
+            "detail": "Subtract the risk of one half.",
+            "math": "F(0)-F(1/2)=1/4",
+            "fallback": "The result holds for either draw."
+          }
+        ],
+        "takeaway": "Using the newly updated point would allow the current observation to influence its own prediction.",
+        "boundary": "The path comparison includes the time just after the last observation. The center uses only the preceding T points."
+      },
+      "proof_bridge": {
+        "title": "Keep the past fixed",
+        "summary": "Two sample lists that agree through the preceding round induce the same earlier weighted loss functions.",
+        "steps": [
+          {
+            "title": "Match past losses",
+            "detail": "Hold the weights fixed on both paths.",
+            "math": "i_s=i'_s\\quad(s<t)",
+            "fallback": "Each pair of earlier losses agrees everywhere."
+          },
+          {
+            "title": "Apply the history result",
+            "detail": "The same selector and steps see equal histories.",
+            "math": "x_t=x'_t",
+            "fallback": "The current indices may differ."
+          },
+          {
+            "title": "Form a convex combination",
+            "detail": "Projected points belong to the carrier.",
+            "math": "\\bar x=\\sum_t\\alpha_t x_t/\\sum_t\\alpha_t",
+            "fallback": "All normalized coefficients are positive."
+          }
+        ],
+        "boundary": "These claims use the deterministic history interface. An external random selector would need its own probability model."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 24 / PDF p. 36",
+          "pdf_page": 36,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=36",
+          "sections": "Weighted conversion"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 37 / PDF p. 49",
+          "pdf_page": 49,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=49",
+          "sections": "The two step sizes"
+        }
+      ]
+    },
+    {
+      "slug": "online-projected-conversion",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 38 / PDF p. 50",
+        "pdf_page": 50,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "From weighted regret to risk"
+      },
+      "notation": [
+        {
+          "term": "S",
+          "meaning": "Sum of the positive weights."
+        },
+        {
+          "term": "R",
+          "meaning": "Regret against a fixed comparator."
+        },
+        {
+          "term": "D",
+          "meaning": "Expected empirical gap at the weighted center."
+        },
+        {
+          "term": "G",
+          "meaning": "Bound on all component subgradient norms at feasible points."
+        }
+      ],
+      "algorithm": {
+        "title": "Convert the pathwise guarantee",
+        "kind": "Take expectations over draws",
+        "steps": [
+          {
+            "title": "Evaluate the current point",
+            "detail": "Use independence from the current index.",
+            "math": "\\mathbb E f_{i_t}(x_t)=\\mathbb E F(x_t)",
+            "fallback": "The fixed comparator has the same property."
+          },
+          {
+            "title": "Normalize by mass",
+            "detail": "The two sides use the same weights.",
+            "math": "S=\\sum_t\\alpha_t",
+            "fallback": "Take expectations of the weighted regret."
+          },
+          {
+            "title": "Use convexity",
+            "detail": "Average points with the normalized coefficients.",
+            "math": "D\\le\\mathbb E R/S",
+            "fallback": "One may now insert a uniform bound on R."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineTraining.projected_conversion",
+        "BanditRL.OnlineTraining.projected_weighted"
+      ],
+      "source_theorems": [
+        {
+          "label": "Convert regret at the center",
+          "pages": "printed 24 / PDF 36",
+          "pdf_page": 36,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=36",
+          "math": "D\\le\\mathbb E R/S",
+          "fallback": "Use the earlier conversion with a constant learner seed and independent index draws.",
+          "plain": "Use the earlier conversion with a constant learner seed and independent index draws.",
+          "relationship": "Extend each observed prefix to a complete index list.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A fixed nonempty finite training set, a nonempty closed convex set in a finite-dimensional real inner product space, and deterministic steps and support choices. At each round the learner draws a uniform training index independently with replacement.",
+            "assumptions": "Positive weights and horizon, measurable real samples with global supports.",
+            "parameters": "Feasible initial point and fixed feasible comparator, arbitrary steps.",
+            "guarantee": "Use the earlier conversion with a constant learner seed and independent index draws.",
+            "evaluation": "Calculate the expected sampled cost at zero and the total mass for two rounds. Check a singleton domain with zero excess."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The pointwise empirical mean is the uniform sample expectation."
+          }
+        },
+        {
+          "label": "Insert the pathwise bound",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "D\\le\\frac{1}{2S}\\sum_t\\alpha_t^2G^2/M_t",
+          "fallback": "Average an estimate that holds for every index list.",
+          "plain": "Average an estimate that holds for every index list.",
+          "relationship": "Apply the projected conversion and monotonicity of expectation.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A fixed nonempty finite training set, a nonempty closed convex set in a finite-dimensional real inner product space, and deterministic steps and support choices. At each round the learner draws a uniform training index independently with replacement.",
+            "assumptions": "Positive common curvature and bounded supports on the feasible set.",
+            "parameters": "Reciprocal cumulative curvature steps and positive weights.",
+            "guarantee": "Average an estimate that holds for every index list.",
+            "evaluation": "Calculate the expected sampled cost at zero and the total mass for two rounds. Check a singleton domain with zero excess."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The support rule must be legal on every admissible input."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two draws with replacement",
+        "intro": "Suppose the costs at the starting point are zero and one. Use weights one and two.",
+        "steps": [
+          {
+            "title": "Draw at the start",
+            "detail": "Both indices have equal probability.",
+            "math": "F(0)=(0+1)/2=1/2",
+            "fallback": "A single observation has this mean."
+          },
+          {
+            "title": "Read a second index",
+            "detail": "Each ordered pair has the same probability.",
+            "math": "\\Pr(i_1=i_2)=1/2",
+            "fallback": "Repetitions occur."
+          },
+          {
+            "title": "Normalize",
+            "detail": "The sum of the weights is three.",
+            "math": "S=1+2=3",
+            "fallback": "Divide expected weighted regret by three."
+          }
+        ],
+        "takeaway": "The proof needs a fresh observation for the point just predicted, even though the point may depend on the entire past.",
+        "boundary": "On a singleton with constant zero samples the predictions and comparator coincide. The actual gap and the bound with G equal to zero both vanish."
+      },
+      "proof_bridge": {
+        "title": "Separate the two inequalities",
+        "summary": "The conversion works for arbitrary step schedules. A particular schedule provides the regret estimate.",
+        "steps": [
+          {
+            "title": "Expose the prefix",
+            "detail": "Use a deterministic function of earlier draws.",
+            "math": "x_t=A_t(i_1,\\ldots,i_{t-1})",
+            "fallback": "Finite index lists give measurable maps."
+          },
+          {
+            "title": "Sum the curvatures",
+            "detail": "For positive common modulus μ, use reciprocal cumulative curvature.",
+            "math": "M_t=\\mu\\sum_{j\\le t}\\alpha_j",
+            "fallback": "The step on scaled feedback is one over this sum."
+          },
+          {
+            "title": "Integrate the bound",
+            "detail": "Every list has the same upper bound.",
+            "math": "D\\le\\frac{1}{2S}\\sum_t\\frac{\\alpha_t^2G^2}{M_t}",
+            "fallback": "The comparator stays fixed."
+          }
+        ],
+        "boundary": "The expectation concerns index sampling on fixed data. A statement about new observations from an unknown distribution would require a separate argument."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 24 / PDF p. 36",
+          "pdf_page": 36,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=36",
+          "sections": "Weighted conversion"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 37 / PDF p. 49",
+          "pdf_page": 49,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=49",
+          "sections": "The two step sizes"
+        }
+      ]
+    },
+    {
+      "slug": "online-projected-centers",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 38 / PDF p. 50",
+        "pdf_page": 50,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Uniform and linear prediction averages"
+      },
+      "notation": [
+        {
+          "term": "T",
+          "meaning": "Number of predictions."
+        },
+        {
+          "term": "μ",
+          "meaning": "Positive common curvature."
+        },
+        {
+          "term": "G",
+          "meaning": "Bound on sample subgradient norms inside the domain."
+        },
+        {
+          "term": "D₁",
+          "meaning": "Expected gap with uniform weights."
+        }
+      ],
+      "algorithm": {
+        "title": "Compute the two centers",
+        "kind": "Compare the centers",
+        "steps": [
+          {
+            "title": "List the points",
+            "detail": "Start with the initial point.",
+            "math": "x_1,\\ldots,x_T",
+            "fallback": "The update after round T is excluded."
+          },
+          {
+            "title": "Use equal coefficients",
+            "detail": "Divide by the number of points.",
+            "math": "\\bar x=\\frac1T\\sum_t x_t",
+            "fallback": "Every round has the same influence."
+          },
+          {
+            "title": "Use increasing coefficients",
+            "detail": "The total weight is triangular.",
+            "math": "\\tilde x=\\frac{2\\sum_t t x_t}{T(T+1)}",
+            "fallback": "Later rounds carry more weight."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineTraining.uniform_center",
+        "BanditRL.OnlineTraining.weighted_center",
+        "BanditRL.OnlineTraining.uniform_expected"
+      ],
+      "source_theorems": [
+        {
+          "label": "Equal weights",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "\\bar x=T^{-1}\\sum_t x_t",
+          "fallback": "The normalized center is the arithmetic mean.",
+          "plain": "The normalized center is the arithmetic mean.",
+          "relationship": "Expand the total mass of the constant weights.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A fixed nonempty finite training set, a nonempty closed convex set in a finite-dimensional real inner product space, and deterministic steps and support choices. At each round the learner draws a uniform training index independently with replacement.",
+            "assumptions": "Real inner product space.",
+            "parameters": "Any horizon and point sequence.",
+            "guarantee": "The normalized center is the arithmetic mean.",
+            "evaluation": "Compute the two centers of zero and one, then evaluate the uniform bound for a single prediction."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The formal identity also holds on an empty index set."
+          }
+        },
+        {
+          "label": "Increasing weights",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "\\tilde x=2\\sum_t t x_t/[T(T+1)]",
+          "fallback": "The linear center uses the triangular normalization.",
+          "plain": "The linear center uses the triangular normalization.",
+          "relationship": "Use the sum of the positive round numbers.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A fixed nonempty finite training set, a nonempty closed convex set in a finite-dimensional real inner product space, and deterministic steps and support choices. At each round the learner draws a uniform training index independently with replacement.",
+            "assumptions": "Real inner product space.",
+            "parameters": "Any horizon and point sequence.",
+            "guarantee": "The linear center uses the triangular normalization.",
+            "evaluation": "Compute the two centers of zero and one, then evaluate the uniform bound for a single prediction."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The formal round index starts at zero."
+          }
+        },
+        {
+          "label": "Uniform expected training error",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "D_1\\le G^2(1+\\ln T)/(2\\mu T)",
+          "fallback": "Averaging the unweighted predictions introduces a factor of one over T.",
+          "plain": "Averaging the unweighted predictions introduces a factor of one over T.",
+          "relationship": "Apply the uniform budget to the general conversion.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A fixed nonempty finite training set, a nonempty closed convex set in a finite-dimensional real inner product space, and deterministic steps and support choices. At each round the learner draws a uniform training index independently with replacement.",
+            "assumptions": "Positive horizon and curvature, measurable admissible samples and bounded feasible supports.",
+            "parameters": "Any universally legal selector and fixed feasible comparator.",
+            "guarantee": "Averaging the unweighted predictions introduces a factor of one over T.",
+            "evaluation": "Compute the two centers of zero and one, then evaluate the uniform bound for a single prediction."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The step uses the same modulus in every round."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "The same two predictions",
+        "intro": "To isolate the effect of averaging, use the numbers zero and one for both calculations.",
+        "steps": [
+          {
+            "title": "Uniform sum",
+            "detail": "Add the points and divide by two.",
+            "math": "(0+1)/2=1/2",
+            "fallback": "The two coefficients are equal."
+          },
+          {
+            "title": "Linear sum",
+            "detail": "Double the second point.",
+            "math": "(0+2)/3=2/3",
+            "fallback": "The denominator is the sum of one and two."
+          },
+          {
+            "title": "Compare",
+            "detail": "Subtract the two centers.",
+            "math": "2/3-1/2=1/6",
+            "fallback": "The change depends on the ordering of the points."
+          }
+        ],
+        "takeaway": "The algebra describes a center on any sequence. The risk estimate uses the sequence trained with the corresponding weights.",
+        "boundary": "The formal center of an empty family evaluates to zero. Both statistical bounds require at least one prediction."
+      },
+      "proof_bridge": {
+        "title": "Use the uniform schedule",
+        "summary": "A component contributes the same curvature at every round when its weight is one.",
+        "steps": [
+          {
+            "title": "Sum the curvature",
+            "detail": "Round t has cumulative curvature μt.",
+            "math": "\\eta_t=1/(\\mu t)",
+            "fallback": "Use this step on an unweighted subgradient."
+          },
+          {
+            "title": "Sum the costs",
+            "detail": "Estimate the harmonic sum.",
+            "math": "\\sum_{t=1}^T 1/t\\le1+\\ln T",
+            "fallback": "The first term is kept separately."
+          },
+          {
+            "title": "Divide by the horizon",
+            "detail": "Use the mean of the T predictions.",
+            "math": "D_1\\le G^2(1+\\ln T)/(2\\mu T)",
+            "fallback": "The extra one matters at T equal to one."
+          }
+        ],
+        "boundary": "For one round the uniform bound is G squared divided by twice the curvature. An asymptotic expression containing only log T would vanish at this horizon."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 24 / PDF p. 36",
+          "pdf_page": 36,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=36",
+          "sections": "Weighted conversion"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 37 / PDF p. 49",
+          "pdf_page": 49,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=49",
+          "sections": "The two step sizes"
+        }
+      ]
+    },
+    {
+      "slug": "online-projected-rates",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 38 / PDF p. 50",
+        "pdf_page": 50,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Linear weighting in Example 4.12"
+      },
+      "notation": [
+        {
+          "term": "μ",
+          "meaning": "Positive common modulus before weighting."
+        },
+        {
+          "term": "G",
+          "meaning": "Component support norm bound on the feasible set."
+        },
+        {
+          "term": "t",
+          "meaning": "Round number starting at one."
+        },
+        {
+          "term": "Dₗ",
+          "meaning": "Expected gap for the linear center."
+        }
+      ],
+      "algorithm": {
+        "title": "Scale the complete sample",
+        "kind": "Bound the linear center",
+        "steps": [
+          {
+            "title": "Form the weighted loss",
+            "detail": "Include the data term and any penalty.",
+            "math": "\\ell_t=t f_{i_t}",
+            "fallback": "A support has norm at most tG."
+          },
+          {
+            "title": "Choose the reciprocal step",
+            "detail": "Sum the curvatures through this round.",
+            "math": "\\eta_t=2/[\\mu t(t+1)]",
+            "fallback": "The step acts on the weighted support."
+          },
+          {
+            "title": "Report the matching center",
+            "detail": "Use the same coefficients in the output.",
+            "math": "\\tilde x=2\\sum_t t x_t/[T(T+1)]",
+            "fallback": "Expectation is over the sample paths."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineTraining.linear_expected",
+        "BanditRL.OnlineTraining.projected_rates"
+      ],
+      "source_theorems": [
+        {
+          "label": "The linear expected gap",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "D_l\\le 2G^2/[\\mu(T+1)]",
+          "fallback": "Use linearly weighted samples and predictions.",
+          "plain": "Use linearly weighted samples and predictions.",
+          "relationship": "Write the reciprocal step and use the bound for the triangular schedule.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A fixed nonempty finite training set, a nonempty closed convex set in a finite-dimensional real inner product space, and deterministic steps and support choices. At each round the learner draws a uniform training index independently with replacement.",
+            "assumptions": "Measurable admissible samples, bounded feasible supports, positive curvature and horizon.",
+            "parameters": "Universally legal policy, fixed feasible start and comparator.",
+            "guarantee": "Use linearly weighted samples and predictions.",
+            "evaluation": "Check both schedules at one and two rounds. Distinguish the coefficient on the full weighted loss from the effective coefficient on the original sample."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The support rule may depend on earlier losses and predictions."
+          }
+        },
+        {
+          "label": "Apply both estimates to the default rule",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "D_1\\le B_1,\\quad D_l\\le B_l",
+          "fallback": "The canonical selector satisfies both legality requirements.",
+          "plain": "The canonical selector satisfies both legality requirements.",
+          "relationship": "Apply the two expected bounds to the corresponding histories.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A fixed nonempty finite training set, a nonempty closed convex set in a finite-dimensional real inner product space, and deterministic steps and support choices. At each round the learner draws a uniform training index independently with replacement.",
+            "assumptions": "The common loss and domain assumptions for both estimates.",
+            "parameters": "Any fixed feasible start and comparator.",
+            "guarantee": "The canonical selector satisfies both legality requirements.",
+            "evaluation": "Check both schedules at one and two rounds. Distinguish the coefficient on the full weighted loss from the effective coefficient on the original sample."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The same policy can return different supports for the two losses."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "The second round",
+        "intro": "Take a unit curvature modulus. Track the coefficient of the original, unscaled support.",
+        "steps": [
+          {
+            "title": "In the first round",
+            "detail": "Both weights equal one.",
+            "math": "\\eta_1=1",
+            "fallback": "The two rules begin with the same coefficient."
+          },
+          {
+            "title": "With equal weights",
+            "detail": "The cumulative curvature after two rounds is two.",
+            "math": "\\eta_2=1/2",
+            "fallback": "The original sample appears once."
+          },
+          {
+            "title": "With linear weights",
+            "detail": "Use the step one third on double feedback.",
+            "math": "2\\eta_2=2/3",
+            "fallback": "The projection receives this multiple of the original support."
+          }
+        ],
+        "takeaway": "Each round contributes a bounded charge instead of a harmonic term. The larger normalizing mass more than compensates for the sum of those charges.",
+        "boundary": "When T is one, both centers return the initial point. Different upper bounds at that horizon do not imply different actual risks."
+      },
+      "proof_bridge": {
+        "title": "Keep the factor of one half",
+        "summary": "Track the accumulated curvature, the squared support size and the final normalization separately.",
+        "steps": [
+          {
+            "title": "Sum through t",
+            "detail": "The total curvature is triangular.",
+            "math": "M_t=\\mu t(t+1)/2",
+            "fallback": "All terms are positive."
+          },
+          {
+            "title": "Bound the charge",
+            "detail": "Include the one half from the regret theorem.",
+            "math": "t^2G^2/(2M_t)\\le G^2/\\mu",
+            "fallback": "There are T such terms."
+          },
+          {
+            "title": "Divide by total weight",
+            "detail": "Cancel T in the numerator.",
+            "math": "D_l\\le2G^2/[\\mu(T+1)]",
+            "fallback": "The resulting estimate has no logarithm."
+          }
+        ],
+        "boundary": "Each schedule trains its own trajectory. This comparison concerns the guarantees and gives no ordering of the realized losses."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 24 / PDF p. 36",
+          "pdf_page": 36,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=36",
+          "sections": "Weighted conversion"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 37 / PDF p. 49",
+          "pdf_page": 49,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=49",
+          "sections": "The two step sizes"
+        }
+      ]
     }
   ]
 }
