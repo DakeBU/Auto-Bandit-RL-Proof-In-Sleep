@@ -736,3 +736,7 @@ import Tests.OnlineProjectedRates
 import Tests.OnlinePenaltyMean
 import Tests.OnlinePenaltyBall
 import Tests.OnlinePenaltyMinimum
+import Tests.OnlinePenaltySupport
+import Tests.OnlinePenaltyCurvature
+import Tests.OnlinePenaltyImage
+import Tests.OnlinePenaltyBound

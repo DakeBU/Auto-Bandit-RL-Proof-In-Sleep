@@ -64,6 +64,7 @@ ONLINE_LEARNING_ROUTES = {
     "online-weighted-support", "online-weighted-path", "online-index-weight", "online-index-budget",
     "online-projected-sampling", "online-projected-conversion", "online-projected-centers", "online-projected-rates",
     "online-penalty-mean", "online-penalty-ball", "online-penalty-minimum",
+    "online-penalty-support", "online-penalty-curvature", "online-penalty-image", "online-penalty-bound",
     "online-kt-coordinate", "online-linearization", "online-lipschitz",
     "online-magnitude-direction", "online-kt-counterexample", "online-kt-rate", "online-minorant", "online-mixed", "online-quantile", "online-betting-reduction", "online-kt-advice", "online-paced-betting", "online-paced-oco", "online-ray-reduction", "online-sleeping-reduction", "online-skipping-kt", "online-sleeping-kt", "online-countable-kt", "online-normal-cone", "online-ogd", "online-optimal-step",
     "online-optimality", "online-osd", "online-osd-policy", "online-support-growth", "online-strong-monotonicity", "online-strong-attainment",
@@ -3723,6 +3724,31 @@ class BookRegistryTests(unittest.TestCase):
             )),
             ("online-penalty-minimum", (
                 "penalty_exists", "penalty_every_minimum", "penalty_minimum",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineTraining." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_regularized_support_image_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-penalty-support", (
+                "penalty_expansion", "penalty_push", "penalty_global",
+            )),
+            ("online-penalty-curvature", (
+                "penalty_chord", "penalty_curvature",
+            )),
+            ("online-penalty-image", (
+                "penalty_pull", "penalty_image",
+            )),
+            ("online-penalty-bound", (
+                "penalty_bound", "penalty_radius_bound",
             )),
         ):
             chapter = "teaching:" + slug

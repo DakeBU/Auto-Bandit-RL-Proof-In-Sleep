@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Adding a quadratic to one component, printed p. 38 / PDF p. 50",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=50"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A real component f on a real inner product space. Write L for the sum of f and a quadratic penalty. A support at x tests all points in the ambient space. The optimization statements use a positive coefficient.",
+    "Use a finite real data term and keep the support inequality global."
+  ],
+  "representation": [
+    "The resulting supports are global even though the algorithm only visits a closed ball.",
+    "The support predicate embeds the data and regularized losses as finite extended-real values."
+  ],
+  "signatures": {
+    "BanditRL.OnlineTraining.penalty_expansion": {
+      "header": "theorem penalty_expansion {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (μ : ℝ) (x y : E) :\n    μ / 2 * ‖y‖^2 = μ / 2 * ‖x‖^2 + inner ℝ (μ • x) (y-x) + μ / 2 * ‖y-x‖^2",
+      "sha256": "953d5a050c56842d9a244b942ecafee59e35b3f42b84ef2a8f345231fe2c69f5"
+    },
+    "BanditRL.OnlineTraining.penalty_push": {
+      "header": "theorem penalty_push {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (μ : ℝ) (hm : 0 < μ) (f : E → ℝ) (x b : E)\n    (hb : b ∈ SourceSubdifferential (fun z => (f z : EReal)) x) :\n    μ • x + b ∈ SourceSubdifferential (fun z => ((μ / 2 * ‖z‖^2 + f z : ℝ) : EReal)) x",
+      "sha256": "3ae624d17cad49d03de9537a1c7810b335757f7b50adf10309b3f0b60bd9a2bb"
+    },
+    "BanditRL.OnlineTraining.penalty_global": {
+      "header": "theorem penalty_global {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (μ : ℝ) (hm : 0 < μ) (f : E → ℝ) (hs : SubdifferentiableOn fullSpace (fun z => (f z : EReal))) :\n    SubdifferentiableOn fullSpace (fun z => ((μ / 2 * ‖z‖^2 + f z : ℝ) : EReal))",
+      "sha256": "62a4040b47bd531c14fc87594b3d8e54bb30df87b433ba0ad35ab2b4468a55a2"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlinePenaltySupport.lean": "fe5c5eae88d7969a35e518d4950059eb80567e40c6420d084b4543a68d428d4b"
+  },
+  "blind_packet_sha256": "9c5ecb2dcc5001c1f75d638f0f713b983f0862bd7d3b9eb2388eeb4fe1a11f9d",
+  "packet_digests": [
+    "9c5ecb2dcc5001c1f75d638f0f713b983f0862bd7d3b9eb2388eeb4fe1a11f9d"
+  ],
+  "reviewed_statement": "theorem penalty_expansion {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (μ : ℝ) (x y : E) :\n    μ / 2 * ‖y‖^2 = μ / 2 * ‖x‖^2 + inner ℝ (μ • x) (y-x) + μ / 2 * ‖y-x‖^2\n\ntheorem penalty_push {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (μ : ℝ) (hm : 0 < μ) (f : E → ℝ) (x b : E)\n    (hb : b ∈ SourceSubdifferential (fun z => (f z : EReal)) x) :\n    μ • x + b ∈ SourceSubdifferential (fun z => ((μ / 2 * ‖z‖^2 + f z : ℝ) : EReal)) x\n\ntheorem penalty_global {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (μ : ℝ) (hm : 0 < μ) (f : E → ℝ) (hs : SubdifferentiableOn fullSpace (fun z => (f z : EReal))) :\n    SubdifferentiableOn fullSpace (fun z => ((μ / 2 * ‖z‖^2 + f z : ℝ) : EReal))",
+  "correspondence": "One translated support need not bound every possible choice without a converse."
+}

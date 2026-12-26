@@ -43128,6 +43128,169 @@
         "BanditRL.OnlineTraining.penalty_exists",
         "BanditRL.OnlineTraining.penalty_every_minimum"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.penalty_expansion",
+      "title": "Expand the penalty",
+      "chapter": "online-penalty-support",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A real inner product expansion isolates the linear term.",
+      "math": "q(y)=q(x)+\\langle\\lambda x,d\\rangle+q(d)",
+      "intuition": "Expand the squared distance.",
+      "why": "Expanding a squared norm gives a linear term and a nonnegative remainder. The linear term tells us how to translate an existing global subgradient of the data loss.",
+      "position": "Expand the penalty",
+      "proof_idea": "Expand the squared distance.",
+      "lean_notes": "The identity permits arbitrary real coefficients.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.penalty_push",
+      "title": "Translate a support",
+      "chapter": "online-penalty-support",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "A support of the data loss gives one for the regularized component.",
+      "math": "\\lambda x+b\\in\\partial L(x)",
+      "intuition": "Add the expansion to the supporting inequality.",
+      "why": "Expanding a squared norm gives a linear term and a nonnegative remainder. The linear term tells us how to translate an existing global subgradient of the data loss.",
+      "position": "Translate a support",
+      "proof_idea": "Add the expansion to the supporting inequality.",
+      "lean_notes": "This direction needs no global convexity assumption.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.penalty_expansion"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.penalty_global",
+      "title": "Preserve admissibility",
+      "chapter": "online-penalty-support",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Each point has a translated support and a finite loss value.",
+      "math": "\\forall x,\\ \\partial L(x)\\ne\\varnothing",
+      "intuition": "Use global admissibility point by point.",
+      "why": "Expanding a squared norm gives a linear term and a nonnegative remainder. The linear term tells us how to translate an existing global subgradient of the data loss.",
+      "position": "Preserve admissibility",
+      "proof_idea": "Use global admissibility point by point.",
+      "lean_notes": "The finite-dimensional interface agrees with the training library.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.penalty_push"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.penalty_chord",
+      "title": "Curvature from convexity",
+      "chapter": "online-penalty-curvature",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The residual after removing the quadratic is convex.",
+      "math": "L(z)\\le aL(x)+(1-a)L(y)-c",
+      "intuition": "Use the squared-norm characterization.",
+      "why": "Subtracting the quadratic from the regularized loss recovers the convex data term. The resulting chord inequality has the desired coefficient on every convex feasible set.",
+      "position": "Curvature from convexity",
+      "proof_idea": "Use the squared-norm characterization.",
+      "lean_notes": "For negative coefficients this remains only an algebraic chord bound.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.penalty_curvature",
+      "title": "Curvature from global supports",
+      "chapter": "online-penalty-curvature",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Support at every ambient point yields the same chord estimate.",
+      "math": "(\\forall x,\\ \\partial f(x)\\ne\\varnothing)\\Rightarrow f\\text{ convex}",
+      "intuition": "Apply the earlier support theorem on the full space.",
+      "why": "Subtracting the quadratic from the regularized loss recovers the convex data term. The resulting chord inequality has the desired coefficient on every convex feasible set.",
+      "position": "Curvature from global supports",
+      "proof_idea": "Apply the earlier support theorem on the full space.",
+      "lean_notes": "The conclusion restricts the chord endpoints only.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.penalty_chord",
+        "BanditRL.OnlineConvex.theorem_2_21"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.penalty_pull",
+      "title": "Subtract the penalty slope",
+      "chapter": "online-penalty-image",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Every regularized support yields an original support.",
+      "math": "g-\\lambda x\\in\\partial f(x)",
+      "intuition": "Cancel equal quadratic remainder terms.",
+      "why": "The strong supporting inequality gives precisely the quadratic remainder needed to recover an original subgradient. This establishes a one-to-one translation of the full support set.",
+      "position": "Subtract the penalty slope",
+      "proof_idea": "Cancel equal quadratic remainder terms.",
+      "lean_notes": "Use the strong growth theorem on the whole space.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.penalty_chord",
+        "BanditRL.OnlineTraining.penalty_expansion",
+        "BanditRL.OnlineConvex.stronglyConvex_support_growth"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.penalty_image",
+      "title": "Translate the entire set",
+      "chapter": "online-penalty-image",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Both inclusions hold for the same translation.",
+      "math": "\\partial L(x)=\\lambda x+\\partial f(x)",
+      "intuition": "Use the inverse map for the reverse inclusion.",
+      "why": "The strong supporting inequality gives precisely the quadratic remainder needed to recover an original subgradient. This establishes a one-to-one translation of the full support set.",
+      "position": "Translate the entire set",
+      "proof_idea": "Use the inverse map for the reverse inclusion.",
+      "lean_notes": "The equality includes all slopes at a corner.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.penalty_pull",
+        "BanditRL.OnlineTraining.penalty_push"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.penalty_bound",
+      "title": "Bound at a given location",
+      "chapter": "online-penalty-bound",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Control each translated vector with the triangle inequality.",
+      "math": "\\|g\\|\\le\\lambda B+R",
+      "intuition": "Apply the exact image description at x.",
+      "why": "On a ball of radius B, a component with original support norms at most R has regularized support norms at most λB plus R. The estimate follows from the exact image identity and the triangle inequality.",
+      "position": "Bound at a given location",
+      "proof_idea": "Apply the exact image description at x.",
+      "lean_notes": "The original bound is needed at this location only.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.penalty_image"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.penalty_radius_bound",
+      "title": "Bound on the common ball",
+      "chapter": "online-penalty-bound",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Use the projection radius and a globally admissible component.",
+      "math": "G=\\lambda\\sqrt{2/\\lambda}+R",
+      "intuition": "Obtain convexity from the supporting hyperplanes first.",
+      "why": "On a ball of radius B, a component with original support norms at most R has regularized support norms at most λB plus R. The estimate follows from the exact image identity and the triangle inequality.",
+      "position": "Bound on the common ball",
+      "proof_idea": "Obtain convexity from the supporting hyperplanes first.",
+      "lean_notes": "This gives a finite bound for every permitted choice.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.penalty_bound",
+        "BanditRL.OnlineConvex.theorem_2_21"
+      ]
     }
   ]
 }

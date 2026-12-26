@@ -1349,3 +1349,7 @@ import BanditRLProof.OnlineProjectedRates
 import BanditRLProof.OnlinePenaltyMean
 import BanditRLProof.OnlinePenaltyBall
 import BanditRLProof.OnlinePenaltyMinimum
+import BanditRLProof.OnlinePenaltySupport
+import BanditRLProof.OnlinePenaltyCurvature
+import BanditRLProof.OnlinePenaltyImage
+import BanditRLProof.OnlinePenaltyBound
