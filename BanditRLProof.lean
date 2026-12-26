@@ -1365,3 +1365,7 @@ import BanditRLProof.RL.StateEnvelope
 import BanditRLProof.RL.PolicyImprovement
 import BanditRLProof.RL.AdvantageLimit
 import BanditRLProof.RL.LimitComparison
+import BanditRLProof.RL.TableGradient
+import BanditRLProof.RL.GradientTrajectory
+import BanditRLProof.RL.PayingRow
+import BanditRLProof.RL.ZeroAscent

@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "The exact trajectory in (10.3), printed p. 121 / PDF p. 133",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Finite discounted control with Markov dynamics, probability start, unit-interval rewards, discount below one and a finite real logit table.",
+    "The real step is unrestricted for the identity."
+  ],
+  "representation": [
+    "An identity for every real step entails no convergence or improvement for arbitrary steps.",
+    "A recursion uses the gradient of the actual return at the preceding iterate."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.return_pairing": {
+      "header": "theorem return_pairing {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A] [Nonempty A]\n    [DecidableEq S] [DecidableEq A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (μ : Measure S) [IsProbabilityMeasure μ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (θ : S → A → ℝ) :\n    ∃ L : (S → A → ℝ) →L[ℝ] ℝ, HasFDerivAt (logitReturn P μ γ r) L θ ∧\n      ∀ v, L v = ∑ s, ∑ a, tableGradient (logitReturn P μ γ r) θ s a * v s a",
+      "sha256": "05bb7e75a4b58d97d69819318d2ede4a09a048e8651515808b5d886e63ab37f8"
+    },
+    "BanditRLProof.PolicyGradient.gradient_trajectory_entry": {
+      "header": "theorem gradient_trajectory_entry {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A] [Nonempty A]\n    [DecidableEq S] [DecidableEq A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (μ : Measure S) [IsProbabilityMeasure μ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (η : ℝ) (θ : S → A → ℝ) (t : ℕ) (s : S) (a : A) :\n    let z := gradientTrajectory (logitReturn P μ γ r) η θ\n    letI := softmax_table_markov (z t)\n    z (t+1) s a = z t s a + (η * (1-γ)⁻¹ * visits (planMass P γ μ (softmaxTable (z t))) s) *\n      (softmaxProbability (z t s) a * advantage P r γ (softmaxTable (z t)) (s,a))",
+      "sha256": "8f88970b9c50b40fbe0d6a9b5228e9d9ec099bd8de3e18e0ccce90d08c381b98"
+    },
+    "BanditRLProof.PolicyGradient.zero_trajectory": {
+      "header": "theorem zero_trajectory {S A : Type*} [DecidableEq S] [DecidableEq A]\n    (J : (S → A → ℝ) → ℝ) (θ : S → A → ℝ) (t : ℕ) :\n    gradientTrajectory J 0 θ t = θ",
+      "sha256": "583dff9479c418b48b276060f71cb9360ad8751e9d78d10490b802746dee281b"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/GradientTrajectory.lean": "e77e0cc0118896bb1f8276cd57cd594666210a6adf77da107c5b33ff45134281"
+  },
+  "blind_packet_sha256": "b55bee5f1b0c53780abe1625d71aee5e8f1df15adfa1c0b463b104f634e21ab0",
+  "packet_digests": [
+    "b55bee5f1b0c53780abe1625d71aee5e8f1df15adfa1c0b463b104f634e21ab0"
+  ],
+  "reviewed_statement": "theorem return_pairing {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A] [Nonempty A]\n    [DecidableEq S] [DecidableEq A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (μ : Measure S) [IsProbabilityMeasure μ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (θ : S → A → ℝ) :\n    ∃ L : (S → A → ℝ) →L[ℝ] ℝ, HasFDerivAt (logitReturn P μ γ r) L θ ∧\n      ∀ v, L v = ∑ s, ∑ a, tableGradient (logitReturn P μ γ r) θ s a * v s a\n\ntheorem gradient_trajectory_entry {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A] [Nonempty A]\n    [DecidableEq S] [DecidableEq A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (μ : Measure S) [IsProbabilityMeasure μ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (η : ℝ) (θ : S → A → ℝ) (t : ℕ) (s : S) (a : A) :\n    let z := gradientTrajectory (logitReturn P μ γ r) η θ\n    letI := softmax_table_markov (z t)\n    z (t+1) s a = z t s a + (η * (1-γ)⁻¹ * visits (planMass P γ μ (softmaxTable (z t))) s) *\n      (softmaxProbability (z t s) a * advantage P r γ (softmaxTable (z t)) (s,a))\n\ntheorem zero_trajectory {S A : Type*} [DecidableEq S] [DecidableEq A]\n    (J : (S → A → ℝ) → ℝ) (θ : S → A → ℝ) (t : ℕ) :\n    gradientTrajectory J 0 θ t = θ",
+  "correspondence": "Positive-step assumptions belong to convergence."
+}

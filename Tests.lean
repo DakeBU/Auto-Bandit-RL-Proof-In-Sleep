@@ -752,3 +752,7 @@ import Tests.StateEnvelope
 import Tests.PolicyImprovement
 import Tests.AdvantageLimit
 import Tests.LimitComparison
+import Tests.TableGradient
+import Tests.GradientTrajectory
+import Tests.PayingRow
+import Tests.ZeroAscent

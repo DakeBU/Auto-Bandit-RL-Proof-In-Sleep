@@ -43842,6 +43842,215 @@
         "BanditRLProof.PolicyGradient.state_ceiling",
         "BanditRLProof.DiscountedRL.simultaneous"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.table_expansion",
+      "title": "Expand the direction",
+      "chapter": "rl-table-gradient",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Every table can be rebuilt from its entries.",
+      "math": "\\sum_{s,a}v_{sa}E_{sa}=v",
+      "intuition": "Evaluate the double sum at one index.",
+      "why": "Coordinate lines read the entries. A basis expansion then evaluates the same derivative on any table direction.",
+      "position": "Expand the direction",
+      "proof_idea": "Evaluate the double sum at one index.",
+      "lean_notes": "Use only the matching indicators.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.logitUnit"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.coordinate_differential",
+      "title": "Differentiate one entry",
+      "chapter": "rl-table-gradient",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The coordinate derivative reads the same linear map.",
+      "math": "G_{sa}=L(E_{sa})",
+      "intuition": "Compose along the line at zero.",
+      "why": "Coordinate lines read the entries. A basis expansion then evaluates the same derivative on any table direction.",
+      "position": "Differentiate one entry",
+      "proof_idea": "Compose along the line at zero.",
+      "lean_notes": "The derivative of the line is its direction.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.tableGradient",
+        "BanditRLProof.PolicyGradient.logitUnit"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.table_pairing",
+      "title": "Pair with any direction",
+      "chapter": "rl-table-gradient",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Entrywise multiplication gives the full derivative.",
+      "math": "L(v)=\\sum_{s,a}G_{sa}v_{sa}",
+      "intuition": "Apply linearity after the basis expansion.",
+      "why": "Coordinate lines read the entries. A basis expansion then evaluates the same derivative on any table direction.",
+      "position": "Pair with any direction",
+      "proof_idea": "Apply linearity after the basis expansion.",
+      "lean_notes": "Use the same derivative in every summand.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.table_expansion",
+        "BanditRLProof.PolicyGradient.coordinate_differential"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.return_pairing",
+      "title": "Pair the return derivative",
+      "chapter": "rl-gradient-trajectory",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The expected return supplies the linear derivative.",
+      "math": "D J(z)[v]=\\sum_{s,a}G_{sa}v_{sa}",
+      "intuition": "Instantiate the score theorem.",
+      "why": "The return has a derivative on arbitrary tables. Evaluate the coordinate formula at the current iterate to get a complete recurrence.",
+      "position": "Pair the return derivative",
+      "proof_idea": "Instantiate the score theorem.",
+      "lean_notes": "Evaluate the resulting map on any table.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.score_advantage_derivative",
+        "BanditRLProof.PolicyGradient.logit_entry",
+        "BanditRLProof.PolicyGradient.table_pairing"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.gradient_trajectory_entry",
+      "title": "Evaluate the iteration",
+      "chapter": "rl-gradient-trajectory",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "Each entry uses the same old policy.",
+      "math": "z^+_{sa}=z_{sa}+\\eta d_s\\pi(a\\mid s)A_{sa}/(1-\\gamma)",
+      "intuition": "Expand the recursive step.",
+      "why": "The return has a derivative on arbitrary tables. Evaluate the coordinate formula at the current iterate to get a complete recurrence.",
+      "position": "Evaluate the iteration",
+      "proof_idea": "Expand the recursive step.",
+      "lean_notes": "Insert the derivative on a coordinate line.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.gradientTrajectory",
+        "BanditRLProof.PolicyGradient.lemma_10_2"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.zero_trajectory",
+      "title": "Step zero",
+      "chapter": "rl-gradient-trajectory",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The trajectory stays at its starting point.",
+      "math": "z_t=z_0\\quad(\\eta=0)",
+      "intuition": "Induct on the iteration.",
+      "why": "The return has a derivative on arbitrary tables. Evaluate the coordinate formula at the current iterate to get a complete recurrence.",
+      "position": "Step zero",
+      "proof_idea": "Induct on the iteration.",
+      "lean_notes": "Multiplication by zero kills the increment.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.gradientTrajectory"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.paying_range",
+      "title": "Reward range",
+      "chapter": "rl-paying-row",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Both actions have legal rewards.",
+      "math": "0\\le r(x)\\le1",
+      "intuition": "Split the Boolean condition.",
+      "why": "At the only state, a stationary coin collecting the reward with probability p has value twice p. A uniform row is worth one.",
+      "position": "Reward range",
+      "proof_idea": "Split the Boolean condition.",
+      "lean_notes": "Check both endpoints.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.payingReward"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.paying_row_value",
+      "title": "Solve the stationary equation",
+      "chapter": "rl-paying-row",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "A stationary policy is worth twice its paying probability.",
+      "math": "V=2\\pi(\\mathrm{true})",
+      "intuition": "Reduce the integral to two terms.",
+      "why": "At the only state, a stationary coin collecting the reward with probability p has value twice p. A uniform row is worth one.",
+      "position": "Solve the stationary equation",
+      "proof_idea": "Reduce the integral to two terms.",
+      "lean_notes": "Every next state is the only state.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.paying_range",
+        "BanditRLProof.DiscountedRL.stationary_consistency"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.uniform_paying_value",
+      "title": "Evaluate the uniform row",
+      "chapter": "rl-paying-row",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Zero logits give a value of one.",
+      "math": "V(0)=1",
+      "intuition": "Use the softmax mass formula.",
+      "why": "At the only state, a stationary coin collecting the reward with probability p has value twice p. A uniform row is worth one.",
+      "position": "Evaluate the uniform row",
+      "proof_idea": "Use the softmax mass formula.",
+      "lean_notes": "The row has exactly two entries.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.paying_row_value",
+        "BanditRLProof.PolicyGradient.softmax_table_mass"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.better_paying_action",
+      "title": "A better comparator",
+      "chapter": "rl-zero-ascent",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Always taking the paying action yields two.",
+      "math": "2\\le V^*",
+      "intuition": "Use the occupation of the deterministic row.",
+      "why": "The displayed upper bound admits zero when read alone. The resulting sequence has value one forever and an available comparator has value two.",
+      "position": "A better comparator",
+      "proof_idea": "Use the occupation of the deterministic row.",
+      "lean_notes": "Apply the planning upper bound to its feasible score.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.paying_row_value",
+        "BanditRLProof.DiscountedRL.average_flow",
+        "BanditRLProof.DiscountedRL.dual_bound"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.zero_step_failure",
+      "title": "Failure at zero",
+      "chapter": "rl-zero-ascent",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "A fully supported start and the ceiling alone allow failure.",
+      "math": "\\eta=0,\\quad V_t=1,\\quad V_t\\not\\longrightarrow V^*",
+      "intuition": "Keep the zero table and calculate its return.",
+      "why": "The displayed upper bound admits zero when read alone. The resulting sequence has value one forever and an available comparator has value two.",
+      "position": "Failure at zero",
+      "proof_idea": "Keep the zero table and calculate its return.",
+      "lean_notes": "Compare the unique limit with the better comparator.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.zero_trajectory",
+        "BanditRLProof.PolicyGradient.uniform_paying_value",
+        "BanditRLProof.PolicyGradient.better_paying_action"
+      ]
     }
   ]
 }

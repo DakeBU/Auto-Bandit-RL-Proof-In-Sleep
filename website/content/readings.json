@@ -117458,6 +117458,766 @@
           "sections": "Performance difference"
         }
       ]
+    },
+    {
+      "slug": "rl-table-gradient",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 121 / PDF p. 133",
+        "pdf_page": 133,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Identifying the coordinates used in (10.3)"
+      },
+      "notation": [
+        {
+          "term": "E",
+          "meaning": "A single-entry table unit."
+        },
+        {
+          "term": "L",
+          "meaning": "The Fréchet derivative at the current table."
+        },
+        {
+          "term": "v",
+          "meaning": "A table of direction coefficients."
+        }
+      ],
+      "algorithm": {
+        "title": "Read each coordinate once",
+        "kind": "Gradient coordinates from a differential",
+        "steps": [
+          {
+            "title": "Perturb one entry",
+            "detail": "Follow the line through the current table.",
+            "math": "\\theta+tE_{sa}",
+            "fallback": "Its tangent is the table unit."
+          },
+          {
+            "title": "Read a number",
+            "detail": "Differentiate the objective along this line.",
+            "math": "G_{sa}=L(E_{sa})",
+            "fallback": "This is the partial derivative."
+          },
+          {
+            "title": "Combine entries",
+            "detail": "Weight by a direction table.",
+            "math": "L(v)=\\sum_{s,a}G_{sa}v_{sa}",
+            "fallback": "Each coordinate occurs once."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.table_expansion",
+        "BanditRLProof.PolicyGradient.coordinate_differential",
+        "BanditRLProof.PolicyGradient.table_pairing"
+      ],
+      "source_theorems": [
+        {
+          "label": "Expand the direction",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+          "math": "\\sum_{s,a}v_{sa}E_{sa}=v",
+          "fallback": "Every table can be rebuilt from its entries.",
+          "plain": "Every table can be rebuilt from its entries.",
+          "relationship": "Evaluate the double sum at one index.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A real objective on a finite table. A Fréchet derivative at the table is supplied for the pairing statements.",
+            "assumptions": "Finite indices with decidable equality.",
+            "parameters": "Any real direction.",
+            "guarantee": "Every table can be rebuilt from its entries.",
+            "evaluation": "Read one coordinate of a two-entry table. Perturb that coordinate and its neighbor separately. Check a singleton and a constant objective."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Use only the matching indicators."
+          }
+        },
+        {
+          "label": "Differentiate one entry",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+          "math": "G_{sa}=L(E_{sa})",
+          "fallback": "The coordinate derivative reads the same linear map.",
+          "plain": "The coordinate derivative reads the same linear map.",
+          "relationship": "Compose along the line at zero.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A real objective on a finite table. A Fréchet derivative at the table is supplied for the pairing statements.",
+            "assumptions": "A supplied Fréchet derivative.",
+            "parameters": "Every pair of indices.",
+            "guarantee": "The coordinate derivative reads the same linear map.",
+            "evaluation": "Read one coordinate of a two-entry table. Perturb that coordinate and its neighbor separately. Check a singleton and a constant objective."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The derivative of the line is its direction."
+          }
+        },
+        {
+          "label": "Pair with any direction",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+          "math": "L(v)=\\sum_{s,a}G_{sa}v_{sa}",
+          "fallback": "Entrywise multiplication gives the full derivative.",
+          "plain": "Entrywise multiplication gives the full derivative.",
+          "relationship": "Apply linearity after the basis expansion.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A real objective on a finite table. A Fréchet derivative at the table is supplied for the pairing statements.",
+            "assumptions": "Finite tables and differentiability.",
+            "parameters": "Any perturbation.",
+            "guarantee": "Entrywise multiplication gives the full derivative.",
+            "evaluation": "Read one coordinate of a two-entry table. Perturb that coordinate and its neighbor separately. Check a singleton and a constant objective."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Use the same derivative in every summand."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "One row with two entries",
+        "intro": "Take the objective that returns the second entry.",
+        "steps": [
+          {
+            "title": "Change only the first",
+            "detail": "The observed coordinate stays fixed.",
+            "math": "G_1=0",
+            "fallback": "No response appears."
+          },
+          {
+            "title": "Change only the second",
+            "detail": "A unit change adds one.",
+            "math": "G_2=1",
+            "fallback": "The objective reads that entry directly."
+          },
+          {
+            "title": "Move both",
+            "detail": "Choose a direction with entries minus three and two.",
+            "math": "L(-3,2)=0(-3)+1(2)=2",
+            "fallback": "The second entry alone sets the derivative."
+          }
+        ],
+        "takeaway": "Coordinates of a linear functional determine its action on every table.",
+        "boundary": "Partial derivatives on their own do not establish differentiability."
+      },
+      "proof_bridge": {
+        "title": "From lines back to tables",
+        "summary": "Use the same linear derivative for all coordinate lines.",
+        "steps": [
+          {
+            "title": "Expand the direction",
+            "detail": "Compare both sides at an arbitrary entry.",
+            "math": "v=\\sum_{s,a}v_{sa}E_{sa}",
+            "fallback": "Only the matching term survives."
+          },
+          {
+            "title": "Compose derivatives",
+            "detail": "Apply the chain rule along the line.",
+            "math": "(J\\circ\\ell_{sa})'(0)=L(E_{sa})",
+            "fallback": "The evaluation point is the starting table."
+          },
+          {
+            "title": "Use linearity",
+            "detail": "Distribute the derivative over the finite sum.",
+            "math": "L(v)=\\sum_{s,a}v_{sa}L(E_{sa})",
+            "fallback": "This yields Euclidean coordinates."
+          }
+        ],
+        "boundary": "The function-space norm in Lean is the sup norm. The formula is a coordinate pairing, with no identification of that norm with the Euclidean norm."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 120 / PDF p. 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "sections": "The free policy parameters"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 121 / PDF p. 133",
+          "pdf_page": 133,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+          "sections": "The coordinate derivative"
+        }
+      ]
+    },
+    {
+      "slug": "rl-gradient-trajectory",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 121 / PDF p. 133",
+        "pdf_page": 133,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "The exact trajectory in (10.3)"
+      },
+      "notation": [
+        {
+          "term": "J",
+          "meaning": "Discounted return under the training start."
+        },
+        {
+          "term": "d",
+          "meaning": "Normalized discounted state visits."
+        },
+        {
+          "term": "η",
+          "meaning": "One fixed real step."
+        },
+        {
+          "term": "A",
+          "meaning": "The current advantage."
+        }
+      ],
+      "algorithm": {
+        "title": "Evaluate at the current iterate",
+        "kind": "The true return and its exact updates",
+        "steps": [
+          {
+            "title": "Start with logits",
+            "detail": "All initial coordinates are real.",
+            "math": "z_0=\\theta",
+            "fallback": "Every row defines a policy."
+          },
+          {
+            "title": "Differentiate",
+            "detail": "Determine the entries of the derivative of J.",
+            "math": "G_{sa}=d_s\\pi(a\\mid s)A_{sa}/(1-\\gamma)",
+            "fallback": "All factors use the current policy."
+          },
+          {
+            "title": "Update together",
+            "detail": "Use a single pre-update table.",
+            "math": "z_{t+1}=z_t+\\eta G_t",
+            "fallback": "The iteration is simultaneous."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.return_pairing",
+        "BanditRLProof.PolicyGradient.gradient_trajectory_entry",
+        "BanditRLProof.PolicyGradient.zero_trajectory"
+      ],
+      "source_theorems": [
+        {
+          "label": "Pair the return derivative",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+          "math": "D J(z)[v]=\\sum_{s,a}G_{sa}v_{sa}",
+          "fallback": "The expected return supplies the linear derivative.",
+          "plain": "The expected return supplies the linear derivative.",
+          "relationship": "Instantiate the score theorem.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite discounted control with Markov dynamics, probability start, unit-interval rewards, discount below one and a finite real logit table.",
+            "assumptions": "Finite discounted setting.",
+            "parameters": "Every direction at each table.",
+            "guarantee": "The expected return supplies the linear derivative.",
+            "evaluation": "Check the first two coordinates of a linear objective, a negative step, a constant objective and zero-step trajectories."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Evaluate the resulting map on any table."
+          }
+        },
+        {
+          "label": "Evaluate the iteration",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+          "math": "z^+_{sa}=z_{sa}+\\eta d_s\\pi(a\\mid s)A_{sa}/(1-\\gamma)",
+          "fallback": "Each entry uses the same old policy.",
+          "plain": "Each entry uses the same old policy.",
+          "relationship": "Expand the recursive step.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Finite discounted control with Markov dynamics, probability start, unit-interval rewards, discount below one and a finite real logit table.",
+            "assumptions": "Any constant real step.",
+            "parameters": "All times and entries.",
+            "guarantee": "Each entry uses the same old policy.",
+            "evaluation": "Check the first two coordinates of a linear objective, a negative step, a constant objective and zero-step trajectories."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Insert the derivative on a coordinate line."
+          }
+        },
+        {
+          "label": "Step zero",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+          "math": "z_t=z_0\\quad(\\eta=0)",
+          "fallback": "The trajectory stays at its starting point.",
+          "plain": "The trajectory stays at its starting point.",
+          "relationship": "Induct on the iteration.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite discounted control with Markov dynamics, probability start, unit-interval rewards, discount below one and a finite real logit table.",
+            "assumptions": "Any objective.",
+            "parameters": "Any initial table.",
+            "guarantee": "The trajectory stays at its starting point.",
+            "evaluation": "Check the first two coordinates of a linear objective, a negative step, a constant objective and zero-step trajectories."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Multiplication by zero kills the increment."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Separate the step from the slope",
+        "intro": "Choose a normalized visit mass of one and discount one half. A two-action row is uniform and the paying action has advantage one half.",
+        "steps": [
+          {
+            "title": "Collect the factors",
+            "detail": "Multiply visit mass, probability and advantage.",
+            "math": "1\\cdot\\tfrac12\\cdot\\tfrac12=\\tfrac14",
+            "fallback": "This is the normalized contribution."
+          },
+          {
+            "title": "Restore the scale",
+            "detail": "The objective sums discounted rewards.",
+            "math": "G=(1/4)/(1/2)=1/2",
+            "fallback": "A single inverse gap is needed."
+          },
+          {
+            "title": "Pick a step",
+            "detail": "Use the step one sixty-fourth.",
+            "math": "\\Delta z=(1/64)(1/2)=1/128",
+            "fallback": "A zero step would leave this entry unchanged."
+          }
+        ],
+        "takeaway": "A nonzero derivative moves a coordinate only when the step is nonzero.",
+        "boundary": "A real step defines a trajectory even when the hypotheses for convergence fail."
+      },
+      "proof_bridge": {
+        "title": "The return supports the coordinate pairing",
+        "summary": "The return derivative comes from the policy score theorem.",
+        "steps": [
+          {
+            "title": "Supply a real derivative",
+            "detail": "Differentiate the softmax probabilities.",
+            "math": "D J(z)=L",
+            "fallback": "No derivative hypothesis remains for this return."
+          },
+          {
+            "title": "Evaluate a coordinate",
+            "detail": "Use Lemma 10.2 at the current table.",
+            "math": "G_{t,sa}=L_t(E_{sa})",
+            "fallback": "This is the component used by the recursion."
+          },
+          {
+            "title": "Factor the row",
+            "detail": "Collect terms independent of the action.",
+            "math": "c_s=\\eta d_s/(1-\\gamma)",
+            "fallback": "The rest is probability times advantage."
+          }
+        ],
+        "boundary": "An identity for every real step entails no convergence or improvement for arbitrary steps."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 119 / PDF p. 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+          "sections": "Training distribution"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 120 / PDF p. 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "sections": "Free logits"
+        }
+      ]
+    },
+    {
+      "slug": "rl-paying-row",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 121 / PDF p. 133",
+        "pdf_page": 133,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "A derived one-state check for Theorem 10.3"
+      },
+      "notation": [
+        {
+          "term": "p",
+          "meaning": "Probability of the paying action."
+        },
+        {
+          "term": "V",
+          "meaning": "Value from the sole state."
+        },
+        {
+          "term": "γ",
+          "meaning": "Discount fixed at one half."
+        }
+      ],
+      "algorithm": {
+        "title": "Return to the same state",
+        "kind": "A single state with one paying action",
+        "steps": [
+          {
+            "title": "Sample the action",
+            "detail": "The two rewards are zero and one.",
+            "math": "\\mathbb E[r]=p",
+            "fallback": "Only true pays."
+          },
+          {
+            "title": "Account for the future",
+            "detail": "Every transition returns here.",
+            "math": "V=p+V/2",
+            "fallback": "The same value reappears."
+          },
+          {
+            "title": "Solve",
+            "detail": "Move half of the value to the left.",
+            "math": "V=2p",
+            "fallback": "Only the row probability matters."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.paying_range",
+        "BanditRLProof.PolicyGradient.paying_row_value",
+        "BanditRLProof.PolicyGradient.uniform_paying_value"
+      ],
+      "source_theorems": [
+        {
+          "label": "Reward range",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+          "math": "0\\le r(x)\\le1",
+          "fallback": "Both actions have legal rewards.",
+          "plain": "Both actions have legal rewards.",
+          "relationship": "Split the Boolean condition.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A single state, two actions, reward one on true and zero on false, discount one half and any Markov transition on the singleton.",
+            "assumptions": "A singleton and two actions.",
+            "parameters": "Every state-action pair.",
+            "guarantee": "Both actions have legal rewards.",
+            "evaluation": "Check the two deterministic rows, full support of the only start, and the value gap."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Check both endpoints."
+          }
+        },
+        {
+          "label": "Solve the stationary equation",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+          "math": "V=2\\pi(\\mathrm{true})",
+          "fallback": "A stationary policy is worth twice its paying probability.",
+          "plain": "A stationary policy is worth twice its paying probability.",
+          "relationship": "Reduce the integral to two terms.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A single state, two actions, reward one on true and zero on false, discount one half and any Markov transition on the singleton.",
+            "assumptions": "Any stationary row.",
+            "parameters": "Any singleton dynamics.",
+            "guarantee": "A stationary policy is worth twice its paying probability.",
+            "evaluation": "Check the two deterministic rows, full support of the only start, and the value gap."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Every next state is the only state."
+          }
+        },
+        {
+          "label": "Evaluate the uniform row",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+          "math": "V(0)=1",
+          "fallback": "Zero logits give a value of one.",
+          "plain": "Zero logits give a value of one.",
+          "relationship": "Use the softmax mass formula.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A single state, two actions, reward one on true and zero on false, discount one half and any Markov transition on the singleton.",
+            "assumptions": "Zero logits.",
+            "parameters": "The same discounted model.",
+            "guarantee": "Zero logits give a value of one.",
+            "evaluation": "Check the two deterministic rows, full support of the only start, and the value gap."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The row has exactly two entries."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Three rows",
+        "intro": "Use the same process throughout.",
+        "steps": [
+          {
+            "title": "Always false",
+            "detail": "Every reward vanishes.",
+            "math": "p=0,\\ V=0",
+            "fallback": "This is the low endpoint."
+          },
+          {
+            "title": "Uniform",
+            "detail": "Equal logits give equal probabilities.",
+            "math": "p=1/2,\\ V=1",
+            "fallback": "This is a finite softmax policy."
+          },
+          {
+            "title": "Always true",
+            "detail": "Every reward equals one.",
+            "math": "p=1,\\ V=2",
+            "fallback": "This is a valid deterministic comparator."
+          }
+        ],
+        "takeaway": "The same state is visited at every time, yet its policy still matters.",
+        "boundary": "The deterministic paying row belongs to the comparator class. Finite softmax logits cannot realize that row exactly."
+      },
+      "proof_bridge": {
+        "title": "Compute with the two singleton masses",
+        "summary": "Apply the two stationary consistency equations.",
+        "steps": [
+          {
+            "title": "Resolve the transition",
+            "detail": "An integral over the one-point space returns the value there.",
+            "math": "Q(a)=r(a)+V/2",
+            "fallback": "The transition is arbitrary on this space."
+          },
+          {
+            "title": "Sum the actions",
+            "detail": "Their probabilities sum to one.",
+            "math": "V=p(1+V/2)+(1-p)V/2",
+            "fallback": "There is a single continuation term."
+          },
+          {
+            "title": "Use equal logits",
+            "detail": "Normalize the two exponential weights.",
+            "math": "V=2/(1+1)=1",
+            "fallback": "This identifies the zero-logit start."
+          }
+        ],
+        "boundary": "This calculation is a derived example with a particular discount and reward."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 5 / PDF p. 17",
+          "pdf_page": 17,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=17",
+          "sections": "Stationary consistency"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 121 / PDF p. 133",
+          "pdf_page": 133,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+          "sections": "The step condition"
+        }
+      ]
+    },
+    {
+      "slug": "rl-zero-ascent",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 121 / PDF p. 133",
+        "pdf_page": 133,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "The zero endpoint of the displayed step bound in Theorem 10.3"
+      },
+      "notation": [
+        {
+          "term": "η",
+          "meaning": "Step used at every iteration."
+        },
+        {
+          "term": "μ",
+          "meaning": "Point mass on the single state."
+        },
+        {
+          "term": "V*",
+          "meaning": "Supremum over randomized history-dependent policies."
+        }
+      ],
+      "algorithm": {
+        "title": "Test a boundary case",
+        "kind": "The endpoint at zero",
+        "steps": [
+          {
+            "title": "Check coverage",
+            "detail": "The only state is seen at the start.",
+            "math": "\\mu(s)=1",
+            "fallback": "The support condition holds."
+          },
+          {
+            "title": "Check the upper bound",
+            "detail": "Compute it at discount one half.",
+            "math": "0\\le (1-1/2)^3/8=1/64",
+            "fallback": "Zero satisfies the upper bound."
+          },
+          {
+            "title": "Hold the table fixed",
+            "detail": "Every increment is zero.",
+            "math": "V_t(s)=1",
+            "fallback": "The value sequence is constant."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.better_paying_action",
+        "BanditRLProof.PolicyGradient.zero_step_failure"
+      ],
+      "source_theorems": [
+        {
+          "label": "A better comparator",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+          "math": "2\\le V^*",
+          "fallback": "Always taking the paying action yields two.",
+          "plain": "Always taking the paying action yields two.",
+          "relationship": "Use the occupation of the deterministic row.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The one-state process with one paying action, initial mass one, discount one half, zero initial logits and step size zero.",
+            "assumptions": "One state with unit-interval rewards.",
+            "parameters": "The unrestricted optimal benchmark.",
+            "guarantee": "Always taking the paying action yields two.",
+            "evaluation": "Check a positive first update, a constant zero-step run, the exact ceiling and a strict value gap."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Apply the planning upper bound to its feasible score."
+          }
+        },
+        {
+          "label": "Failure at zero",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+          "math": "\\eta=0,\\quad V_t=1,\\quad V_t\\not\\longrightarrow V^*",
+          "fallback": "A fully supported start and the ceiling alone allow failure.",
+          "plain": "A fully supported start and the ceiling alone allow failure.",
+          "relationship": "Keep the zero table and calculate its return.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The one-state process with one paying action, initial mass one, discount one half, zero initial logits and step size zero.",
+            "assumptions": "Zero initial logits and step.",
+            "parameters": "Only the inclusive-zero reading.",
+            "guarantee": "A fully supported start and the ceiling alone allow failure.",
+            "evaluation": "Check a positive first update, a constant zero-step run, the exact ceiling and a strict value gap."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Compare the unique limit with the better comparator."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A policy that does better",
+        "intro": "Allow the comparator to select the paying action with certainty.",
+        "steps": [
+          {
+            "title": "Uniform row",
+            "detail": "At the initial logits each action has mass one half.",
+            "math": "V_0=1",
+            "fallback": "Both actions have positive initial probability."
+          },
+          {
+            "title": "Deterministic comparator",
+            "detail": "Selecting true always pays one.",
+            "math": "V_{\\rm true}=2",
+            "fallback": "The unrestricted benchmark dominates it."
+          },
+          {
+            "title": "Compare limits",
+            "detail": "Every iterate is still uniform.",
+            "math": "\\lim_t V_t=1<2\\le V^*",
+            "fallback": "The value cannot converge to the optimum."
+          }
+        ],
+        "takeaway": "Full support and a step ceiling still allow the policy to stand still unless zero is excluded.",
+        "boundary": "The conventional positive-step interpretation excludes this example."
+      },
+      "proof_bridge": {
+        "title": "A lower bound suffices",
+        "summary": "Use a deterministic row to compare against the optimal value.",
+        "steps": [
+          {
+            "title": "Use the feasible occupation",
+            "detail": "Take the discounted law of the paying row.",
+            "math": "V_{\\rm true}\\le V^*",
+            "fallback": "The planning bound covers the history-dependent optimum."
+          },
+          {
+            "title": "Compute the constant limit",
+            "detail": "Apply the zero-step identity at every time.",
+            "math": "V_t=1\\ \\text{for all }t",
+            "fallback": "The value tends to one."
+          },
+          {
+            "title": "Invoke uniqueness",
+            "detail": "A real sequence has at most one limit.",
+            "math": "1\\ne V^*",
+            "fallback": "A lower bound of two already gives the contradiction."
+          }
+        ],
+        "boundary": "Only the interpretation admitting zero is refuted. The positive-step result is a separate statement."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 6 / PDF p. 18",
+          "pdf_page": 18,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=18",
+          "sections": "The full-history optimum"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 121 / PDF p. 133",
+          "pdf_page": 133,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+          "sections": "Displayed step bound"
+        }
+      ]
     }
   ]
 }

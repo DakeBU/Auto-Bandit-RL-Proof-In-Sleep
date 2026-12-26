@@ -1,0 +1,173 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-ZERO-ASCENT-20261227",
+  "route": "reinforcement-learning/chapter-10/zero-ascent",
+  "frontier_cell": "rl-zero-ascent",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "The zero endpoint of the displayed step bound in Theorem 10.3, printed p. 121 / PDF p. 133",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133"
+  },
+  "target": "Rule out optimal-value convergence when zero is admitted.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/ZeroAscent.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.PolicyGradient.better_paying_action",
+    "BanditRLProof.PolicyGradient.zero_step_failure"
+  ],
+  "source_assumptions": [
+    "The one-state process with one paying action, initial mass one, discount one half, zero initial logits and step size zero.",
+    "The step has only the printed upper bound in this endpoint test."
+  ],
+  "representation": [
+    "Only the interpretation admitting zero is refuted. The positive-step result is a separate statement.",
+    "Use a full-support singleton and the real objective trajectory."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Use score_advantage_derivative, logit_entry, lemma_10_2, stationary_consistency, softmax_table_mass, average_flow and dual_bound."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.PolicyGradient.zero_trajectory",
+      "BanditRLProof.PolicyGradient.average_flow",
+      "BanditRLProof.PolicyGradient.dual_bound"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.PolicyGradient.better_paying_action",
+      "BanditRLProof.PolicyGradient.zero_step_failure"
+    ],
+    "known_consumers": [
+      "Tests.ZeroAscentCanary.gain_at_zero",
+      "Tests.ZeroAscentCanary.climbs",
+      "Tests.ZeroAscentCanary.stops",
+      "Tests.ZeroAscentCanary.ceiling",
+      "Tests.ZeroAscentCanary.strict_gap"
+    ],
+    "planned_consumers": [
+      "State the positive-step theorem separately."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "A lower bound suffices to prove failure at zero."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-zero-ascent",
+    "blind_decoder": "Independent reader neutral_o recovered the coordinate pairing, signed updates, one-state costs, full support and the zero-step obstruction from the anonymized statements. Packet SHA256 values b55bee5f1b0c53780abe1625d71aee5e8f1df15adfa1c0b463b104f634e21ab0",
+    "source_reviewer": "Independent reviewers dual_source and repair_source checked the pinned source, 22 modules and the 14 frozen definitions and statements. The endpoint interpretation is separate from the positive-step claim.",
+    "remaining_semantic_delta": "Only the interpretation admitting zero is refuted. The positive-step result is a separate statement. Use a full-support singleton and the real objective trajectory."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The Euclidean gradient entries follow from a differential on arbitrary directions. At a zero step a one-state policy stays uniform despite a strictly better deterministic row.",
+    "focus_targets": [
+      "BanditRLProof.PolicyGradient.better_paying_action",
+      "BanditRLProof.PolicyGradient.zero_step_failure"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Does an upper bound alone make a gradient step move?",
+    "banditrlwiki": "no-change-with-reason: The pairing identifies the coordinate gradient of the return. With a zero step the single-state uniform row stays at value one although always choosing the paying action yields two.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The example leaves the usual positive-step convention intact.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.ZeroAscent",
+      "python -B -m unittest tools.test_book_registry",
+      "Check a positive first update, a constant zero-step run, the exact ceiling and a strict value gap."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/ZeroAscent.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-zero-ascent:b55bee5f1b0c53780abe1625d71aee5e8f1df15adfa1c0b463b104f634e21ab0"
+      ],
+      "expected_information_gain": "Rule out optimal-value convergence when zero is admitted.",
+      "shared_verified_context_digest": "b55bee5f1b0c53780abe1625d71aee5e8f1df15adfa1c0b463b104f634e21ab0"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Take the discounted law of the paying row.",
+      "selection_reason": "A lower bound suffices to prove failure at zero."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 2,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "The zero endpoint of the displayed step bound in Theorem 10.3",
+        "The full-history optimum",
+        "Displayed step bound"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.PolicyGradient.better_paying_action",
+        "BanditRLProof.PolicyGradient.zero_step_failure"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}
