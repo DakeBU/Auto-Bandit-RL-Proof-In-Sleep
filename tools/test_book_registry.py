@@ -2572,6 +2572,40 @@ class BookRegistryTests(unittest.TestCase):
                 self.assertEqual([chapter], nodes[key]["chapters"])
                 self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
 
+    def test_finite_occupancies_and_uniform_rank_bounds(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-occupancy-coordinates", (
+                "occupancy_coordinates", "representsLaw",
+            )),
+            ("rl-occupancy-columns", (
+                "occupancy_sum", "occupancy_columns",
+            )),
+            ("rl-bounded-step-mean", (
+                "bounded_step_mean",
+            )),
+            ("rl-pair-occupancy-rank", (
+                "pair_occupancy_rank",
+            )),
+            ("rl-state-occupancy-rank", (
+                "state_occupancy_rank",
+            )),
+            ("rl-unbounded-scores", (
+                "unbounded_scores",
+            )),
+            ("rl-occupancy-obstruction", (
+                "unbounded_entries", "occupancy_obstruction",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.RL.BellmanRank." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
     def test_sleeping_kt_and_policy_comparisons_have_distinct_owners(self):
         registry = self.registry(verified=True)
         nodes = membership_index(registry)

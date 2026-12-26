@@ -82261,6 +82261,1139 @@
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=113"
         }
       ]
+    },
+    {
+      "slug": "rl-occupancy-coordinates",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Propositions 8.10 and 8.11, a bound on the row coordinates",
+        "pages": "printed p. 102 / PDF p. 114",
+        "pdf_page": 114,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=114"
+      },
+      "notation": [
+        {
+          "term": "X",
+          "meaning": "Finite occupied space."
+        },
+        {
+          "term": "ψ",
+          "meaning": "Feature assigned to each occupied point."
+        },
+        {
+          "term": "L",
+          "meaning": "Linear map giving all singleton evaluations."
+        },
+        {
+          "term": "R",
+          "meaning": "Linear right inverse on the range of L."
+        }
+      ],
+      "algorithm": {
+        "title": "View probabilities as a vector",
+        "kind": "Bounded representatives",
+        "steps": [
+          {
+            "title": "Evaluate a coordinate",
+            "detail": "Take a pairing at each point.",
+            "math": "L(u)_x=\\langle u,\\psi_x\\rangle",
+            "fallback": "This map is linear."
+          },
+          {
+            "title": "Collect the evaluations",
+            "detail": "The given probabilities form a vector in the range.",
+            "math": "p_f=L(\\beta_f)",
+            "fallback": "Every coordinate is at most one in absolute value."
+          },
+          {
+            "title": "Reconstruct",
+            "detail": "Select a single linear right inverse on the range.",
+            "math": "u_f=R(p_f)",
+            "fallback": "This preserves all the pairings."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.occupancy_coordinates"
+      ],
+      "source_theorems": [
+        {
+          "label": "Uniformly bounded coordinates exist",
+          "pages": "printed 102 / PDF 114",
+          "pdf_page": 114,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=114",
+          "math": "\\begin{gathered}p_f=L(\\beta_f)\\\\\\exists B\\ge1,\\ \\exists u,\\quad\\forall f,\\\\L(u_f)=p_f,\\quad\\lVert u_f\\rVert\\le B\\end{gathered}",
+          "fallback": "There is a single real budget at least one and a family of representative vectors of norm at most that budget giving the same singleton evaluations.",
+          "plain": "There is a single real budget at least one and a family of representative vectors of norm at most that budget giving the same singleton evaluations.",
+          "relationship": "Restrict the measurement map to its image, choose a linear right inverse there and apply its continuity bound to the probability vectors.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a finite occupied space and a family of probability laws whose singleton evaluations are linear in supplied coordinates.",
+            "assumptions": "Finite occupied space and probability laws with the supplied singleton representations.",
+            "parameters": "Any index type and finite feature dimension.",
+            "guarantee": "There is a single real budget at least one and a family of representative vectors of norm at most that budget giving the same singleton evaluations.",
+            "evaluation": "Replace the coordinates by uniformly bounded vectors with the same evaluations."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Only the budget is constrained to be at least one. Original coordinates can be unbounded."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "An unused coordinate",
+        "intro": "Use a one-point space with a feature in two dimensions.",
+        "steps": [
+          {
+            "title": "Fix the feature",
+            "detail": "It only reads the first coordinate.",
+            "math": "\\psi=(1,0)",
+            "fallback": "There is a direction invisible to the measurements."
+          },
+          {
+            "title": "Allow a large index",
+            "detail": "The second coordinate can be arbitrarily large.",
+            "math": "\\beta_n=(1,n)",
+            "fallback": "The probability is always one."
+          },
+          {
+            "title": "Choose another representative",
+            "detail": "Keep the probability and set the other coordinate to zero.",
+            "math": "u_n=(1,0)",
+            "fallback": "This gives a uniform norm bound."
+          }
+        ],
+        "takeaway": "One cannot infer a bound on the original coordinate vectors from the probabilities.",
+        "boundary": "The result asserts existence of a bounded choice. It does not prescribe a unique inverse."
+      },
+      "proof_bridge": {
+        "title": "Use the norm on the range",
+        "summary": "The finite probability vector uses the maximum of the absolute coordinates.",
+        "steps": [
+          {
+            "title": "Bound the input",
+            "detail": "Every singleton evaluation lies in the unit interval.",
+            "math": "\\lVert p_f\\rVert_\\infty\\le1",
+            "fallback": "Only this inequality is needed."
+          },
+          {
+            "title": "Bound the output",
+            "detail": "A linear map from a finite-dimensional normed space is continuous.",
+            "math": "\\lVert R(p_f)\\rVert\\le c\\lVert p_f\\rVert_\\infty",
+            "fallback": "The same constant works across all indices."
+          },
+          {
+            "title": "Match the convention",
+            "detail": "Enlarge the resulting bound if necessary.",
+            "math": "B=\\max(1,c)",
+            "fallback": "The row vectors have the original dimension."
+          }
+        ],
+        "boundary": "This first algebraic statement preserves singleton evaluations. Later integral identities explicitly assume measurable singletons."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Uniform factor budgets",
+          "pages": "printed p. 96 / PDF p. 108",
+          "pdf_page": 108,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=108"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "State-action rank",
+          "pages": "printed p. 97 / PDF p. 109",
+          "pdf_page": 109,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=109"
+        }
+      ]
+    },
+    {
+      "slug": "rl-occupancy-columns",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Propositions 8.10 and 8.11, finite occupancy sums",
+        "pages": "printed p. 102 / PDF p. 114",
+        "pdf_page": 114,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=114"
+      },
+      "notation": [
+        {
+          "term": "ν",
+          "meaning": "Law of the occupied point for a fixed row."
+        },
+        {
+          "term": "r",
+          "meaning": "Candidate integrand."
+        },
+        {
+          "term": "ψ",
+          "meaning": "Feature of an occupied point."
+        },
+        {
+          "term": "C",
+          "meaning": "Common bound on the absolute integrands."
+        }
+      ],
+      "algorithm": {
+        "title": "Expand one entry",
+        "kind": "The occupancy column",
+        "steps": [
+          {
+            "title": "Use singleton probabilities",
+            "detail": "Finite additivity turns the integral into a sum.",
+            "math": "E(f,g)=\\sum_x\\nu_f(\\{x\\})r_g(x)",
+            "fallback": "Each point is measurable."
+          },
+          {
+            "title": "Use the coordinates",
+            "detail": "Insert the given representation.",
+            "math": "\\nu_f(\\{x\\})=\\langle\\beta_f,\\psi_x\\rangle",
+            "fallback": "Only the first index enters the coordinate."
+          },
+          {
+            "title": "Collect the column",
+            "detail": "Sum the weighted vectors before pairing.",
+            "math": "W_g=\\sum_x r_g(x)\\psi_x",
+            "fallback": "The column depends only on g."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.occupancy_sum",
+        "BanditRLProof.RL.BellmanRank.occupancy_columns"
+      ],
+      "source_theorems": [
+        {
+          "label": "The original finite sum identity",
+          "pages": "printed 102 / PDF 114",
+          "pdf_page": 114,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=114",
+          "math": "\\begin{gathered}W_g=\\sum_x r_g(x)\\psi_x\\\\\\int r_g\\,d\\nu_f=\\langle\\beta_f,W_g\\rangle\\end{gathered}",
+          "fallback": "The inner product with the given occupancy coordinates equals the actual integral for each pair of indices.",
+          "plain": "The inner product with the given occupancy coordinates equals the actual integral for each pair of indices.",
+          "relationship": "Use the finite integral formula and linearity of the inner product in the column.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Use a finite occupied space with measurable singletons. Let the law depend on the roll-in index and the integrand on the candidate index.",
+            "assumptions": "Finite occupied space with measurable singletons and the given probability representations.",
+            "parameters": "Arbitrary family of real functions.",
+            "guarantee": "The inner product with the given occupancy coordinates equals the actual integral for each pair of indices.",
+            "evaluation": "Prove the exact finite sum formula and obtain a bounded factorization under a uniform integrand bound."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "There is no common integrand bound in this identity."
+          }
+        },
+        {
+          "label": "Uniform budgets from bounded integrands",
+          "pages": "printed 102 / PDF 114",
+          "pdf_page": 114,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=114",
+          "math": "\\begin{gathered}\\lvert r_g(x)\\rvert\\le C\\\\\\lVert W_g\\rVert\\le\\max(1,\\sum_x C\\lVert\\psi_x\\rVert)\\end{gathered}",
+          "fallback": "The original algebraic identity holds. With a common bound on the integrands there is a bounded factorization using the same column.",
+          "plain": "The original algebraic identity holds. With a common bound on the integrands there is a bounded factorization using the same column.",
+          "relationship": "Apply the norm bound to the finite sum and use the bounded row representatives in the same identity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a finite occupied space with measurable singletons. Let the law depend on the roll-in index and the integrand on the candidate index.",
+            "assumptions": "Finite space with measurable singletons and a probability family represented by a common feature map.",
+            "parameters": "Any common bound on the absolute integrands for the second conclusion.",
+            "guarantee": "The original algebraic identity holds. With a common bound on the integrands there is a bounded factorization using the same column.",
+            "evaluation": "Prove the exact finite sum formula and obtain a bounded factorization under a uniform integrand bound."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The row can change when enforcing a uniform budget."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A one-point signed example",
+        "intro": "Choose the unit feature and unit coordinate.",
+        "steps": [
+          {
+            "title": "Use a negative value",
+            "detail": "Let the integrand at the sole point equal minus n.",
+            "math": "r_n=-n",
+            "fallback": "This has a finite integral for each n."
+          },
+          {
+            "title": "Form the column",
+            "detail": "There is exactly one term in the sum.",
+            "math": "W_n=-n",
+            "fallback": "The sign is retained."
+          },
+          {
+            "title": "Pair with the row",
+            "detail": "The original integral is recovered.",
+            "math": "E(f,n)=1\\cdot(-n)",
+            "fallback": "The size grows with n."
+          }
+        ],
+        "takeaway": "Finite summation is enough for the product identity but cannot bound all columns by itself.",
+        "boundary": "A shared absolute bound is one way to control all the weighted sums."
+      },
+      "proof_bridge": {
+        "title": "Check the two budgets",
+        "summary": "Keep the original feature map when replacing the row.",
+        "steps": [
+          {
+            "title": "Bound the column",
+            "detail": "Use the triangle inequality on the sum.",
+            "math": "\\lVert W_g\\rVert\\le\\sum_x C\\lVert\\psi_x\\rVert",
+            "fallback": "The right side is independent of g."
+          },
+          {
+            "title": "Replace the coordinate",
+            "detail": "Choose a bounded representative of each probability vector.",
+            "math": "L(u_f)=L(\\beta_f)",
+            "fallback": "This leaves every singleton probability unchanged."
+          },
+          {
+            "title": "Reapply the identity",
+            "detail": "Use those representatives for the rows.",
+            "math": "E(f,g)=\\langle u_f,W_g\\rangle",
+            "fallback": "Both budgets can be enlarged to at least one."
+          }
+        ],
+        "boundary": "There is no dimension-only numerical bound on the row budget in this argument."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "V factor budgets",
+          "pages": "printed p. 96 / PDF p. 108",
+          "pdf_page": 108,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=108"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Q factor budgets",
+          "pages": "printed p. 97 / PDF p. 109",
+          "pdf_page": 109,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=109"
+        }
+      ]
+    },
+    {
+      "slug": "rl-bounded-step-mean",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Propositions 8.10 and 8.11, controlling the integrands",
+        "pages": "printed p. 102 / PDF p. 114",
+        "pdf_page": 114,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=114"
+      },
+      "notation": [
+        {
+          "term": "q",
+          "meaning": "Score at an active date."
+        },
+        {
+          "term": "B",
+          "meaning": "Common absolute score bound."
+        },
+        {
+          "term": "r",
+          "meaning": "Reward in the unit interval."
+        },
+        {
+          "term": "m",
+          "meaning": "Mean residual at the given pair."
+        }
+      ],
+      "algorithm": {
+        "title": "Inspect the residual",
+        "kind": "Bounding a conditional mean",
+        "steps": [
+          {
+            "title": "Read the current score",
+            "detail": "Apply the hypothesis at the current stage.",
+            "math": "\\lvert q_h(s,a)\\rvert\\le B",
+            "fallback": "The stage is active."
+          },
+          {
+            "title": "Evaluate the successor",
+            "detail": "At a later active date use the greedy action. At the terminal boundary the prediction is zero.",
+            "math": "\\lvert V_{h+1}(s')\\rvert\\le B",
+            "fallback": "The score bound also bounds any greedy value."
+          },
+          {
+            "title": "Combine the terms",
+            "detail": "Use the triangle inequality on the three terms.",
+            "math": "\\lvert q_h-r_h-V_{h+1}\\rvert\\le 2B+1",
+            "fallback": "The reward contributes at most one."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.bounded_step_mean"
+      ],
+      "source_theorems": [
+        {
+          "label": "A bound for every conditional residual mean",
+          "pages": "printed 102 / PDF 114",
+          "pdf_page": 114,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=114",
+          "math": "\\begin{gathered}\\lvert q_i(x)\\rvert\\le B\\quad(i<H)\\\\\\Longrightarrow\\quad\\lvert m_h(x)\\rvert\\le 2B+1\\end{gathered}",
+          "fallback": "A consistent candidate with preterminal scores bounded in absolute value by B has uniformly bounded conditional means at any active date.",
+          "plain": "A consistent candidate with preterminal scores bounded in absolute value by B has uniformly bounded conditional means at any active date.",
+          "relationship": "Use the pointwise part of the bounded residual theorem and integrate with the transition probability at the starting pair.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix an active stage, a consistent score and a common absolute bound on the preterminal scores.",
+            "assumptions": "Measurable spaces, nonempty action space, a consistent score and its preterminal bound.",
+            "parameters": "A real score bound and an active stage h below H.",
+            "guarantee": "A consistent candidate with preterminal scores bounded in absolute value by B has uniformly bounded conditional means at any active date.",
+            "evaluation": "Control the conditional mean given any state and action."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The class applications take a common B for all candidates."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "One reward left",
+        "intro": "Take a horizon of one and a score of zero.",
+        "steps": [
+          {
+            "title": "Current value",
+            "detail": "There is no score contribution.",
+            "math": "q_0(s,a)=0",
+            "fallback": "Take B equal to zero."
+          },
+          {
+            "title": "Terminal value",
+            "detail": "Future scores are ignored.",
+            "math": "V_1(s')=0",
+            "fallback": "The residual no longer depends on the successor."
+          },
+          {
+            "title": "Average",
+            "detail": "The only remaining term is the negative reward.",
+            "math": "m_0(s,a)=-r_0(s,a)",
+            "fallback": "Its absolute value can reach one."
+          }
+        ],
+        "takeaway": "Even a zero score budget must allow for rewards.",
+        "boundary": "Here the score bound is imposed on the candidate being evaluated. Apply it with the same B for every candidate to get a class bound."
+      },
+      "proof_bridge": {
+        "title": "Average the pointwise estimate",
+        "summary": "The transition kernel at a fixed pair is a probability measure.",
+        "steps": [
+          {
+            "title": "Obtain a bound",
+            "detail": "Invoke the established one-step residual lemma.",
+            "math": "\\lvert D(s')\\rvert\\le 2B+1",
+            "fallback": "This is uniform over successors."
+          },
+          {
+            "title": "Integrate",
+            "detail": "The norm of an integral is bounded by the constant on a probability space.",
+            "math": "\\left\\lvert\\int D\\,dP\\right\\rvert\\le 2B+1",
+            "fallback": "There is no cardinality multiplier."
+          },
+          {
+            "title": "Identify the mean",
+            "detail": "Unfold the step mean at the pair.",
+            "math": "\\lvert m_h(s,a)\\rvert\\le 2B+1",
+            "fallback": "The bound is independent of the pair."
+          }
+        ],
+        "boundary": "The stage must precede the horizon. This lemma does not obtain a score budget from the reward range."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Scores and greedy policies",
+          "pages": "printed p. 95 / PDF p. 107",
+          "pdf_page": 107,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=107"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "One-step errors",
+          "pages": "printed p. 96 / PDF p. 108",
+          "pdf_page": 108,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=108"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "A bounded class in the chapter",
+          "pages": "printed p. 100 / PDF p. 112",
+          "pdf_page": 112,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112"
+        }
+      ]
+    },
+    {
+      "slug": "rl-pair-occupancy-rank",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Proposition 8.10, a sufficient finite-space repair",
+        "pages": "printed p. 102 / PDF p. 114",
+        "pdf_page": 114,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=114"
+      },
+      "notation": [
+        {
+          "term": "f",
+          "meaning": "Index selecting the roll-in policy."
+        },
+        {
+          "term": "g",
+          "meaning": "Index of the tested score."
+        },
+        {
+          "term": "ν",
+          "meaning": "Law of the state and current roll-in action."
+        },
+        {
+          "term": "ψ",
+          "meaning": "Feature of a state-action pair."
+        }
+      ],
+      "algorithm": {
+        "title": "Separate the indices",
+        "kind": "From pair occupancy to Q rank",
+        "steps": [
+          {
+            "title": "Roll in",
+            "detail": "Use the policy indexed by f through the current action.",
+            "math": "a_h=\\pi_{f,h}(s_h)",
+            "fallback": "This action enters the pair distribution."
+          },
+          {
+            "title": "Test the score",
+            "detail": "Evaluate the conditional mean for g at the actual pair.",
+            "math": "r_g(s,a)=m_{g,h}(s,a)",
+            "fallback": "The next greedy value belongs to g."
+          },
+          {
+            "title": "Average over pairs",
+            "detail": "Integrate with the distribution determined by f.",
+            "math": "E_Q(f,g)=\\int r_g\\,d\\nu_f",
+            "fallback": "Only the measure depends on f."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.pair_occupancy_rank"
+      ],
+      "source_theorems": [
+        {
+          "label": "A sufficient condition for bounded Q rank",
+          "pages": "printed 102 / PDF 114",
+          "pdf_page": 114,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=114",
+          "math": "\\begin{gathered}\\nu_{f,h}(x)=\\langle\\beta_{f,h},\\psi_h(x)\\rangle\\\\\\lvert q_{g,h}(x)\\rvert\\le B\\\\\\Longrightarrow\\quad\\mathrm{rank}_Q\\le d\\end{gathered}",
+          "fallback": "With a uniform preterminal score bound, linear pair occupancies in dimension d give Q rank at most d at all active dates on a finite pair space.",
+          "plain": "With a uniform preterminal score bound, linear pair occupancies in dimension d give Q rank at most d at all active dates on a finite pair space.",
+          "relationship": "Check triple-law integrability, then apply the bounded occupancy factorization to the pair distribution and conditional mean.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use finite state and action spaces with measurable singletons. At each active date the pair laws have a shared linear representation.",
+            "assumptions": "Finite states and finite nonempty actions with measurable singletons, an initial probability, consistent candidates and a common preterminal bound.",
+            "parameters": "Arbitrary candidate family, horizon H and feature dimension d.",
+            "guarantee": "With a uniform preterminal score bound, linear pair occupancies in dimension d give Q rank at most d at all active dates on a finite pair space.",
+            "evaluation": "Construct the bounded factors and check integrability for the Q definition."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The representation covers the policies in the indexed class. Original coordinates need no norm bound."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "One state and two actions",
+        "intro": "Consider a one-step model with zero rewards and two possible actions.",
+        "steps": [
+          {
+            "title": "Choose a roll-in action",
+            "detail": "Suppose the first policy picks left.",
+            "math": "\\nu_f(s,L)=1",
+            "fallback": "The other action receives zero mass."
+          },
+          {
+            "title": "Supply the tested scores",
+            "detail": "The second policy would pick right.",
+            "math": "q_g(s,L)=0,\\quad q_g(s,R)=2",
+            "fallback": "There is no successor prediction."
+          },
+          {
+            "title": "Compute the Q error",
+            "detail": "Read the score at the occupied pair.",
+            "math": "E_Q(f,g)=0",
+            "fallback": "A choice of right at this stage would give two."
+          }
+        ],
+        "takeaway": "The tested policy can prefer a different action from the one present in the Q error.",
+        "boundary": "This sufficient statement allows infinitely many candidate indices even on a finite pair space."
+      },
+      "proof_bridge": {
+        "title": "Verify every rank condition",
+        "summary": "The rank contract includes integrability of the actual observation loss.",
+        "steps": [
+          {
+            "title": "Check the observed triples",
+            "detail": "Use the probability law with f in both policy positions.",
+            "math": "D_g\\in L^1(P_{f,f})",
+            "fallback": "The common score cap is enough."
+          },
+          {
+            "title": "Bound the integrand",
+            "detail": "Use the mean residual lemma for g.",
+            "math": "\\lvert r_g(s,a)\\rvert\\le 2B+1",
+            "fallback": "The same bound works for every g."
+          },
+          {
+            "title": "Choose the two factors",
+            "detail": "Use the finite sum identity with bounded coordinates.",
+            "math": "E_Q(f,g)=\\langle X_f,W_g\\rangle",
+            "fallback": "Each date admits common norm budgets."
+          }
+        ],
+        "boundary": "The dimension is an upper bound. These assumptions neither identify the smallest dimension nor give prescribed numerical budgets."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Definition 8.2, action-based rank",
+          "pages": "printed p. 97 / PDF p. 109",
+          "pdf_page": 109,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=109"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "A bounded score class",
+          "pages": "printed p. 100 / PDF p. 112",
+          "pdf_page": 112,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112"
+        }
+      ]
+    },
+    {
+      "slug": "rl-state-occupancy-rank",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Proposition 8.11, a sufficient finite-state repair",
+        "pages": "printed p. 102 / PDF p. 114",
+        "pdf_page": 114,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=114"
+      },
+      "notation": [
+        {
+          "term": "f",
+          "meaning": "Policy controlling the roll-in."
+        },
+        {
+          "term": "g",
+          "meaning": "Candidate controlling the current action."
+        },
+        {
+          "term": "ν",
+          "meaning": "State distribution at the test date."
+        },
+        {
+          "term": "ψ",
+          "meaning": "Feature of a state."
+        }
+      ],
+      "algorithm": {
+        "title": "Move the action inside the column",
+        "kind": "From state occupancy to V rank",
+        "steps": [
+          {
+            "title": "Sample the state",
+            "detail": "Follow f until the state is reached.",
+            "math": "s_h\\sim\\nu_{f,h}",
+            "fallback": "There is no current action in the row."
+          },
+          {
+            "title": "Choose the action",
+            "detail": "Apply the tested greedy policy at that state.",
+            "math": "a_h=\\pi_{g,h}(s_h)",
+            "fallback": "The action is now indexed by g."
+          },
+          {
+            "title": "Form the integrand",
+            "detail": "Compose the conditional mean with that policy.",
+            "math": "r_g(s)=m_{g,h}(s,\\pi_{g,h}(s))",
+            "fallback": "The integral only needs the state distribution."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.state_occupancy_rank"
+      ],
+      "source_theorems": [
+        {
+          "label": "A sufficient condition for bounded V rank",
+          "pages": "printed 102 / PDF 114",
+          "pdf_page": 114,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=114",
+          "math": "\\begin{gathered}\\nu_{f,h}(s)=\\langle\\beta_{f,h},\\psi_h(s)\\rangle\\\\\\lvert q_{g,h}(s,a)\\rvert\\le B\\\\\\Longrightarrow\\quad\\mathrm{rank}_V\\le d\\end{gathered}",
+          "fallback": "With a common preterminal score bound, a d-dimensional representation of the state occupancies gives V rank at most d on finite states.",
+          "plain": "With a common preterminal score bound, a d-dimensional representation of the state occupancies gives V rank at most d on finite states.",
+          "relationship": "Compose the conditional mean with the tested greedy action and apply the bounded occupancy theorem to the state law.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use finite states with measurable singletons and any nonempty measurable action space. Assume a common score bound and linear state occupancies.",
+            "assumptions": "Finite states with measurable singletons, nonempty measurable actions, an initial probability, consistent candidates and a common preterminal bound.",
+            "parameters": "Any index family, horizon H and dimension d.",
+            "guarantee": "With a common preterminal score bound, a d-dimensional representation of the state occupancies gives V rank at most d on finite states.",
+            "evaluation": "Build bounded V factors in the state feature dimension."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The observed triple uses the roll-in policy for the state and the tested policy for the action."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "One state with countably many actions",
+        "intro": "Use zero reward, one step and the natural numbers as actions.",
+        "steps": [
+          {
+            "title": "Specify a class",
+            "detail": "Each g has a single preferred action.",
+            "math": "q_g(s,a)=2\\,\\mathbf{1}_{a=g}",
+            "fallback": "The scores have a common bound."
+          },
+          {
+            "title": "Evaluate the tested policy",
+            "detail": "The greedy action equals the index.",
+            "math": "\\pi_g(s)=g",
+            "fallback": "This action is available for every g."
+          },
+          {
+            "title": "Average over the state",
+            "detail": "The conditional mean always equals two at that action.",
+            "math": "E_V(f,g)=2",
+            "fallback": "One scalar state feature suffices here."
+          }
+        ],
+        "takeaway": "The column can evaluate many different actions while summing over just one state.",
+        "boundary": "A finite-action average or a uniform distribution on actions is unnecessary for this rank result."
+      },
+      "proof_bridge": {
+        "title": "Check the switched observation",
+        "summary": "Use the state law of f and the current action drawn from g throughout the proof.",
+        "steps": [
+          {
+            "title": "Verify integrability",
+            "detail": "The observed triples use the two policies in different positions.",
+            "math": "D_g\\in L^1(P_{f,g})",
+            "fallback": "Consistency provides measurability."
+          },
+          {
+            "title": "Bound every summand",
+            "detail": "The conditional bound holds also at the greedy action.",
+            "math": "\\lvert r_g(s)\\rvert\\le 2B+1",
+            "fallback": "There is no factor for the number of actions."
+          },
+          {
+            "title": "Apply the finite formula",
+            "detail": "Combine the state coordinates with the tested integrands.",
+            "math": "W_g=\\sum_s r_g(s)\\psi(s)",
+            "fallback": "The finite sum and the bounded rows give the rank budgets."
+          }
+        ],
+        "boundary": "This is a sufficient rank claim and does not construct a sampling procedure on infinite action spaces."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Definition 8.1, value-based rank",
+          "pages": "printed p. 96 / PDF p. 108",
+          "pdf_page": 108,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=108"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "A bounded score class",
+          "pages": "printed p. 100 / PDF p. 112",
+          "pdf_page": 112,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112"
+        }
+      ]
+    },
+    {
+      "slug": "rl-unbounded-scores",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Propositions 8.10 and 8.11, testing the unrestricted hypotheses",
+        "pages": "printed p. 102 / PDF p. 114",
+        "pdf_page": 114,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=114"
+      },
+      "notation": [
+        {
+          "term": "g",
+          "meaning": "Natural number indexing the score."
+        },
+        {
+          "term": "u",
+          "meaning": "Scalar unit coordinate and feature."
+        },
+        {
+          "term": "f",
+          "meaning": "Index selecting the roll-in policy."
+        }
+      ],
+      "algorithm": {
+        "title": "Construct a realizable family",
+        "kind": "One law and many scores",
+        "steps": [
+          {
+            "title": "Choose the model",
+            "detail": "The sole action receives zero reward.",
+            "math": "r=0,\\quad H=1",
+            "fallback": "There is no future return."
+          },
+          {
+            "title": "Choose the candidates",
+            "detail": "Assign a constant to every score.",
+            "math": "q_g(s,a)=g",
+            "fallback": "Candidate zero realizes the optimal score."
+          },
+          {
+            "title": "Select the policies",
+            "detail": "Only one action is available.",
+            "math": "\\pi_{g,0}(s)=a",
+            "fallback": "Each policy is greedy for its own score."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.unbounded_scores"
+      ],
+      "source_theorems": [
+        {
+          "label": "A realizable family with unbounded mean errors",
+          "pages": "printed 102 / PDF 114",
+          "pdf_page": 114,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=114",
+          "math": "\\begin{gathered}q_g=g,\\quad q_0=Q^\\star\\\\\\nu^S_f(s)=\\nu^{SA}_f(s,a)=1\\\\E_Q(f,g)=E_V(f,g)=g\\end{gathered}",
+          "fallback": "All the candidates are consistent, the zero candidate realizes the model, both occupancies have the same unit representation, and both error matrices have entries g.",
+          "plain": "All the candidates are consistent, the zero candidate realizes the model, both occupancies have the same unit representation, and both error matrices have entries g.",
+          "relationship": "Use the probability laws on singleton spaces and evaluate the one-stage residual at the sole pair.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use one state, one action, one stage and zero reward. Give candidate g the constant score g for every natural number g.",
+            "assumptions": "The specified zero-reward one-stage model and its singleton initial law.",
+            "parameters": "All natural row and column indices.",
+            "guarantee": "All the candidates are consistent, the zero candidate realizes the model, both occupancies have the same unit representation, and both error matrices have entries g.",
+            "evaluation": "Exhibit realization, scalar occupancies and exact error entries in both modes."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The hypotheses do not impose a common absolute bound on all the predictions."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Compare two rows",
+        "intro": "Use columns zero, one and nineteen and any two roll-in indices.",
+        "steps": [
+          {
+            "title": "State probability",
+            "detail": "The state space consists of one point.",
+            "math": "\\Pr_f(s)=\\langle 1,1\\rangle=1",
+            "fallback": "Every row uses the same coordinate."
+          },
+          {
+            "title": "Pair probability",
+            "detail": "The action is also fixed.",
+            "math": "\\Pr_f(s,a)=\\langle 1,1\\rangle=1",
+            "fallback": "The pair representation is scalar too."
+          },
+          {
+            "title": "Evaluate the errors",
+            "detail": "Both modes give the same table.",
+            "math": "E=\\begin{pmatrix}0&1&19\\\\0&1&19\\end{pmatrix}",
+            "fallback": "Any finite set of displayed columns has a finite maximum."
+          }
+        ],
+        "takeaway": "Adding further indices keeps the same scalar occupancies and creates arbitrarily large entries.",
+        "boundary": "Nineteen is just a test value. The proof quantifies over every natural index."
+      },
+      "proof_bridge": {
+        "title": "Compute the one-step errors",
+        "summary": "There is no difference between the tested and roll-in actions in this example.",
+        "steps": [
+          {
+            "title": "Evaluate the residual",
+            "detail": "Subtract zero reward and zero successor prediction.",
+            "math": "D_g=g-0-0",
+            "fallback": "The residual is constant."
+          },
+          {
+            "title": "Average over pairs",
+            "detail": "The pair law has total mass one.",
+            "math": "E_Q(f,g)=g",
+            "fallback": "This is independent of f."
+          },
+          {
+            "title": "Average over states",
+            "detail": "The state law also has total mass one.",
+            "math": "E_V(f,g)=g",
+            "fallback": "This holds for any f and g."
+          }
+        ],
+        "boundary": "This first computation provides the error table. A separate theorem rules out alternative bounded representations."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Realization",
+          "pages": "printed p. 95 / PDF p. 107",
+          "pdf_page": 107,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=107"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "State-based error",
+          "pages": "printed p. 96 / PDF p. 108",
+          "pdf_page": 108,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=108"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Action-based error",
+          "pages": "printed p. 97 / PDF p. 109",
+          "pdf_page": 109,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=109"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Bounds in a specific example",
+          "pages": "printed p. 100 / PDF p. 112",
+          "pdf_page": 112,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112"
+        }
+      ]
+    },
+    {
+      "slug": "rl-occupancy-obstruction",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Propositions 8.10 and 8.11, the obstruction to uniform factors",
+        "pages": "printed p. 102 / PDF p. 114",
+        "pdf_page": 114,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=114"
+      },
+      "notation": [
+        {
+          "term": "E",
+          "meaning": "Expected error matrix."
+        },
+        {
+          "term": "B",
+          "meaning": "Uniform row budget."
+        },
+        {
+          "term": "C",
+          "meaning": "Uniform column budget."
+        },
+        {
+          "term": "n",
+          "meaning": "Column index chosen after the budgets."
+        }
+      ],
+      "algorithm": {
+        "title": "Test a proposed factorization",
+        "kind": "The obstruction to bounded factors",
+        "steps": [
+          {
+            "title": "Assume a representation",
+            "detail": "Allow any finite dimension and any two factors.",
+            "math": "E(f,g)=\\langle X_f,W_g\\rangle",
+            "fallback": "A different coordinate system is allowed."
+          },
+          {
+            "title": "Apply Cauchy–Schwarz",
+            "detail": "Use both norm bounds.",
+            "math": "\\lvert E(f,g)\\rvert\\le BC",
+            "fallback": "This must hold for all pairs."
+          },
+          {
+            "title": "Choose a column",
+            "detail": "Find a natural number larger than the fixed real product.",
+            "math": "n>BC",
+            "fallback": "The entry in row zero equals n."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.BellmanRank.unbounded_entries",
+        "BanditRLProof.RL.BellmanRank.occupancy_obstruction"
+      ],
+      "source_theorems": [
+        {
+          "label": "An entrywise test for any dimension",
+          "pages": "printed 102 / PDF 114",
+          "pdf_page": 114,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=114",
+          "math": "\\begin{gathered}E(f,g)=g\\quad(f,g\\in\\mathbb N)\\\\\\nexists\\,X,W,B,C\\\\\\mathrm{Factors}(E,X,W,B,C)\\end{gathered}",
+          "fallback": "This matrix admits no factors with two fixed real norm budgets in any finite Euclidean dimension.",
+          "plain": "This matrix admits no factors with two fixed real norm budgets in any finite Euclidean dimension.",
+          "relationship": "Apply the entry estimate at a natural column above the proposed budget product.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the singleton model with constant natural scores, scalar occupancies and a zero candidate realizing the truth.",
+            "assumptions": "A real matrix on the natural numbers with entries given by the column index.",
+            "parameters": "Any finite factor dimension.",
+            "guarantee": "This matrix admits no factors with two fixed real norm budgets in any finite Euclidean dimension.",
+            "evaluation": "Exclude every pair of finite budgets, including those obtained after changing coordinates or dimension."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The contradiction permits any choice of factors."
+          }
+        },
+        {
+          "label": "Scalar occupancies do not guarantee bounded rank",
+          "pages": "printed 102 / PDF 114",
+          "pdf_page": 114,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=114",
+          "math": "\\begin{gathered}d_{\\rm occ}=1,\\quad q_g=g\\\\\\forall d,\\quad\\neg Q_d\\ \\land\\ \\neg V_d\\end{gathered}",
+          "fallback": "The consistent realizable family has scalar state and pair representations and all required integrability, yet fails both bounded rank predicates for every dimension.",
+          "plain": "The consistent realizable family has scalar state and pair representations and all required integrability, yet fails both bounded rank predicates for every dimension.",
+          "relationship": "Use the explicit error computation, verify integrability separately for each score and test the alleged factors at date zero.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the singleton model with constant natural scores, scalar occupancies and a zero candidate realizing the truth.",
+            "assumptions": "The one-stage singleton model with zero rewards, unit initial mass and constant natural scores.",
+            "parameters": "Any proposed finite dimension d.",
+            "guarantee": "The consistent realizable family has scalar state and pair representations and all required integrability, yet fails both bounded rank predicates for every dimension.",
+            "evaluation": "Exclude every pair of finite budgets, including those obtained after changing coordinates or dimension."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Q and V here mean the bounded rank predicates. Ordinary algebraic rank one still holds."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Test two numerical budgets",
+        "intro": "Allow a row bound of three and a column bound of six.",
+        "steps": [
+          {
+            "title": "Compute the ceiling on entries",
+            "detail": "The product is finite.",
+            "math": "3\\cdot6=18",
+            "fallback": "The estimate uses no dimension factor."
+          },
+          {
+            "title": "Inspect one column",
+            "detail": "Evaluate at column nineteen.",
+            "math": "E(0,19)=19",
+            "fallback": "The two budgets cannot work."
+          },
+          {
+            "title": "Change the budgets",
+            "detail": "A new pair changes which column is decisive.",
+            "math": "n=\\lfloor BC\\rfloor+1",
+            "fallback": "Natural columns never run out."
+          }
+        ],
+        "takeaway": "Allowing a larger finite dimension cannot remove an entrywise obstruction.",
+        "boundary": "With a finite initial segment of columns this particular obstruction disappears."
+      },
+      "proof_bridge": {
+        "title": "Check the other hypotheses",
+        "summary": "Each observation law is a probability law and each fixed candidate has a finite constant score.",
+        "steps": [
+          {
+            "title": "Exhibit realization",
+            "detail": "Use the zero column and the scalar occupancy identities.",
+            "math": "q_0=Q^\\star",
+            "fallback": "Both state and pair assumptions hold."
+          },
+          {
+            "title": "Check integrability",
+            "detail": "For a fixed g one can use its own score bound.",
+            "math": "D_g\\in L^1(P_{f,f})\\cap L^1(P_{f,g})",
+            "fallback": "No shared bound is needed for this check."
+          },
+          {
+            "title": "Rule out both ranks",
+            "detail": "Either definition supplies bounded factors at date zero.",
+            "math": "E_Q(f,g)=E_V(f,g)=g",
+            "fallback": "The same contradiction applies to each."
+          }
+        ],
+        "boundary": "This counterexample leaves room for sufficient assumptions such as a uniform score cap on finite occupied spaces."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Bounded V factors",
+          "pages": "printed p. 96 / PDF p. 108",
+          "pdf_page": 108,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=108"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Bounded Q factors",
+          "pages": "printed p. 97 / PDF p. 109",
+          "pdf_page": 109,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=109"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "A separate bounded example",
+          "pages": "printed p. 100 / PDF p. 112",
+          "pdf_page": 112,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112"
+        }
+      ]
     }
   ]
 }

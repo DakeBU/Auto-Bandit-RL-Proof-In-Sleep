@@ -1170,3 +1170,10 @@ import BanditRLProof.RL.PairedResidual
 import BanditRLProof.RL.PairedError
 import BanditRLProof.RL.PairedRank
 import BanditRLProof.RL.ContinuationSign
+import BanditRLProof.RL.OccupancyCoordinates
+import BanditRLProof.RL.OccupancyColumns
+import BanditRLProof.RL.BoundedStepMean
+import BanditRLProof.RL.PairOccupancyRank
+import BanditRLProof.RL.StateOccupancyRank
+import BanditRLProof.RL.UnboundedScores
+import BanditRLProof.RL.OccupancyObstruction

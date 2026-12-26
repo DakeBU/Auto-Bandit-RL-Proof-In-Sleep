@@ -1,0 +1,169 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-OCCUPANCY-COORDINATES-20261222",
+  "route": "reinforcement-learning/chapter-8/occupancy-coordinates",
+  "frontier_cell": "rl-occupancy-coordinates",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Propositions 8.10 and 8.11, a bound on the row coordinates, printed p. 102 / PDF p. 114",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=114"
+  },
+  "target": "A finite row budget exists, independently of the index.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/OccupancyCoordinates.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.BellmanRank.occupancy_coordinates"
+  ],
+  "source_assumptions": [
+    "Use a finite occupied space and a family of probability laws whose singleton evaluations are linear in supplied coordinates.",
+    "Finite occupied space and probability laws with the supplied singleton representations."
+  ],
+  "representation": [
+    "This first algebraic statement preserves singleton evaluations. Later integral identities explicitly assume measurable singletons.",
+    "Use the measurement map into the finite vector of singleton weights. A continuous right inverse on the image supplies a bounded choice, without a measurability assumption on singletons at this step."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Checked the Q and V definitions, realization and occupancy laws, observation integrability, linear algebra on finite-dimensional ranges and finite integrals. Use the inverse on the range, the finite-dimensional continuity lemma and the maximum norm of a vector of probabilities."
+    ],
+    "reused_declarations": [
+      "LinearMap.exists_rightInverse_of_surjective",
+      "LinearMap.toContinuousLinearMap",
+      "ContinuousLinearMap.bound",
+      "measureReal_le_one"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.BellmanRank.occupancy_coordinates",
+      "BanditRLProof.RL.BellmanRank.representsLaw"
+    ],
+    "known_consumers": [
+      "Tests.OccupancyCoordinatesCanary.discard_unused",
+      "Tests.OccupancyCoordinatesCanary.unbounded_raw",
+      "BanditRLProof.RL.BellmanRank.occupancy_columns"
+    ],
+    "planned_consumers": [
+      "Apply the bounded representatives to finite state and state-action laws."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Keep all singleton values fixed and allow the representing coordinates to change."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-occupancy-coordinates",
+    "blind_decoder": "Independent neutral_o verified the BI52 digest and reconstructed the seven statements from the packet alone. The same feature system and dimension admit representatives with a single budget at least one for every index. Packet SHA256 values 86c8f951d217e3b77091e30012e7d73af0eb89d164d01a707ecdcb226f1722a5",
+    "source_reviewer": "Independent dual_source read pp. 95 to 97, 100 and 102 before comparing the packet and reconstruction. Independent repair_source checked the unrestricted claims and the proposed sufficient conditions. Accepted. A uniform norm bound on the supplied coordinates is unnecessary.",
+    "remaining_semantic_delta": "This first algebraic statement preserves singleton evaluations. Later integral identities explicitly assume measurable singletons. Use the measurement map into the finite vector of singleton weights. A continuous right inverse on the image supplies a bounded choice, without a measurability assumption on singletons at this step."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "Separate the finite algebraic identities from the two bounded rank conclusions. Supply a sufficient uniform score bound and check an unrestricted realizable counterexample.",
+    "focus_targets": [
+      "BanditRLProof.RL.BellmanRank.occupancy_coordinates"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Can large coordinates describe a bounded probability vector?",
+    "banditrlwiki": "no-change-with-reason: the stage model and the two average Bellman errors refer to the same measurable control problem.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "This preserves singleton values. General measures need not be determined by such values.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OccupancyCoordinates",
+      "python -B -m unittest tools.test_book_registry",
+      "A one-point probability law in dimension two admits raw coordinates (1,n) with unbounded norm. The bounded representative theorem applies to these same inputs."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OccupancyCoordinates.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-occupancy-coordinates:86c8f951d217e3b77091e30012e7d73af0eb89d164d01a707ecdcb226f1722a5"
+      ],
+      "expected_information_gain": "A finite row budget exists, independently of the index.",
+      "shared_verified_context_digest": "86c8f951d217e3b77091e30012e7d73af0eb89d164d01a707ecdcb226f1722a5"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Every singleton evaluation lies in the unit interval.",
+      "selection_reason": "Keep all singleton values fixed and allow the representing coordinates to change."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 1,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Propositions 8.10 and 8.11, a bound on the row coordinates",
+        "Uniform factor budgets",
+        "State-action rank"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.BellmanRank.occupancy_coordinates"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

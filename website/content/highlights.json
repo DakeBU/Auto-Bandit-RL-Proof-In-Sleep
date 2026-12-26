@@ -35861,6 +35861,192 @@
         "BanditRLProof.RL.BellmanRank.blocks_inner",
         "BanditRLProof.RL.BellmanRank.qError"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.occupancy_coordinates",
+      "title": "Uniformly bounded coordinates exist",
+      "chapter": "rl-occupancy-coordinates",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "There is a single real budget at least one and a family of representative vectors of norm at most that budget giving the same singleton evaluations.",
+      "math": "\\begin{gathered}p_f=L(\\beta_f)\\\\\\exists B\\ge1,\\ \\exists u,\\quad\\forall f,\\\\L(u_f)=p_f,\\quad\\lVert u_f\\rVert\\le B\\end{gathered}",
+      "intuition": "Restrict the measurement map to its image, choose a linear right inverse there and apply its continuity bound to the probability vectors.",
+      "why": "Different vectors can give the same singleton probabilities. A linear inverse defined on the range of the measurement map lets us choose bounded representatives without changing the features or dimension.",
+      "position": "Uniformly bounded coordinates exist",
+      "proof_idea": "Restrict the measurement map to its image, choose a linear right inverse there and apply its continuity bound to the probability vectors.",
+      "lean_notes": "Only the budget is constrained to be at least one. Original coordinates can be unbounded.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.representsLaw"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.occupancy_sum",
+      "title": "The original finite sum identity",
+      "chapter": "rl-occupancy-columns",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "The inner product with the given occupancy coordinates equals the actual integral for each pair of indices.",
+      "math": "\\begin{gathered}W_g=\\sum_x r_g(x)\\psi_x\\\\\\int r_g\\,d\\nu_f=\\langle\\beta_f,W_g\\rangle\\end{gathered}",
+      "intuition": "Use the finite integral formula and linearity of the inner product in the column.",
+      "why": "A finite integral can be written as an inner product between the original occupancy coordinates and a weighted feature sum. A common bound on those weights also controls the column norm.",
+      "position": "The original finite sum identity",
+      "proof_idea": "Use the finite integral formula and linearity of the inner product in the column.",
+      "lean_notes": "There is no common integrand bound in this identity.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.representsLaw"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.occupancy_columns",
+      "title": "Uniform budgets from bounded integrands",
+      "chapter": "rl-occupancy-columns",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The original algebraic identity holds. With a common bound on the integrands there is a bounded factorization using the same column.",
+      "math": "\\begin{gathered}\\lvert r_g(x)\\rvert\\le C\\\\\\lVert W_g\\rVert\\le\\max(1,\\sum_x C\\lVert\\psi_x\\rVert)\\end{gathered}",
+      "intuition": "Apply the norm bound to the finite sum and use the bounded row representatives in the same identity.",
+      "why": "A finite integral can be written as an inner product between the original occupancy coordinates and a weighted feature sum. A common bound on those weights also controls the column norm.",
+      "position": "Uniform budgets from bounded integrands",
+      "proof_idea": "Apply the norm bound to the finite sum and use the bounded row representatives in the same identity.",
+      "lean_notes": "The row can change when enforcing a uniform budget.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.occupancy_sum",
+        "BanditRLProof.RL.BellmanRank.occupancy_coordinates",
+        "BanditRLProof.RL.BellmanRank.factors"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.bounded_step_mean",
+      "title": "A bound for every conditional residual mean",
+      "chapter": "rl-bounded-step-mean",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A consistent candidate with preterminal scores bounded in absolute value by B has uniformly bounded conditional means at any active date.",
+      "math": "\\begin{gathered}\\lvert q_i(x)\\rvert\\le B\\quad(i<H)\\\\\\Longrightarrow\\quad\\lvert m_h(x)\\rvert\\le 2B+1\\end{gathered}",
+      "intuition": "Use the pointwise part of the bounded residual theorem and integrate with the transition probability at the starting pair.",
+      "why": "A single score budget controls the whole family of one-step residuals. Averaging over the next state preserves that bound for each starting pair.",
+      "position": "A bound for every conditional residual mean",
+      "proof_idea": "Use the pointwise part of the bounded residual theorem and integrate with the transition probability at the starting pair.",
+      "lean_notes": "The class applications take a common B for all candidates.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.loss_integrable",
+        "BanditRLProof.RL.BellmanRank.stepMean"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.pair_occupancy_rank",
+      "title": "A sufficient condition for bounded Q rank",
+      "chapter": "rl-pair-occupancy-rank",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "With a uniform preterminal score bound, linear pair occupancies in dimension d give Q rank at most d at all active dates on a finite pair space.",
+      "math": "\\begin{gathered}\\nu_{f,h}(x)=\\langle\\beta_{f,h},\\psi_h(x)\\rangle\\\\\\lvert q_{g,h}(x)\\rvert\\le B\\\\\\Longrightarrow\\quad\\mathrm{rank}_Q\\le d\\end{gathered}",
+      "intuition": "Check triple-law integrability, then apply the bounded occupancy factorization to the pair distribution and conditional mean.",
+      "why": "The roll-in policy chooses both the state distribution and the current action. The tested candidate supplies a conditional residual at each occupied pair. Separating these two indices gives a factorization in the given feature dimension.",
+      "position": "A sufficient condition for bounded Q rank",
+      "proof_idea": "Check triple-law integrability, then apply the bounded occupancy factorization to the pair distribution and conditional mean.",
+      "lean_notes": "The representation covers the policies in the indexed class. Original coordinates need no norm bound.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.qRank",
+        "BanditRLProof.RL.BellmanRank.occupancy_columns",
+        "BanditRLProof.RL.BellmanRank.bounded_step_mean",
+        "BanditRLProof.RL.BellmanRank.loss_integrable",
+        "BanditRLProof.RL.BellmanRank.observation_probability",
+        "BanditRLProof.RL.BellmanRank.occupancy_laws"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.state_occupancy_rank",
+      "title": "A sufficient condition for bounded V rank",
+      "chapter": "rl-state-occupancy-rank",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "With a common preterminal score bound, a d-dimensional representation of the state occupancies gives V rank at most d on finite states.",
+      "math": "\\begin{gathered}\\nu_{f,h}(s)=\\langle\\beta_{f,h},\\psi_h(s)\\rangle\\\\\\lvert q_{g,h}(s,a)\\rvert\\le B\\\\\\Longrightarrow\\quad\\mathrm{rank}_V\\le d\\end{gathered}",
+      "intuition": "Compose the conditional mean with the tested greedy action and apply the bounded occupancy theorem to the state law.",
+      "why": "The roll-in policy supplies the state. The tested candidate chooses the current action, so the conditional mean becomes a function of the state indexed by that candidate.",
+      "position": "A sufficient condition for bounded V rank",
+      "proof_idea": "Compose the conditional mean with the tested greedy action and apply the bounded occupancy theorem to the state law.",
+      "lean_notes": "The observed triple uses the roll-in policy for the state and the tested policy for the action.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.vRank",
+        "BanditRLProof.RL.BellmanRank.occupancy_columns",
+        "BanditRLProof.RL.BellmanRank.bounded_step_mean",
+        "BanditRLProof.RL.BellmanRank.loss_integrable",
+        "BanditRLProof.RL.BellmanRank.observation_probability",
+        "BanditRLProof.RL.BellmanRank.occupancy_laws"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.unbounded_scores",
+      "title": "A realizable family with unbounded mean errors",
+      "chapter": "rl-unbounded-scores",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "All the candidates are consistent, the zero candidate realizes the model, both occupancies have the same unit representation, and both error matrices have entries g.",
+      "math": "\\begin{gathered}q_g=g,\\quad q_0=Q^\\star\\\\\\nu^S_f(s)=\\nu^{SA}_f(s,a)=1\\\\E_Q(f,g)=E_V(f,g)=g\\end{gathered}",
+      "intuition": "Use the probability laws on singleton spaces and evaluate the one-stage residual at the sole pair.",
+      "why": "A class can contain the true score and arbitrarily large alternatives on the same point. All its occupancy coordinates can equal one.",
+      "position": "A realizable family with unbounded mean errors",
+      "proof_idea": "Use the probability laws on singleton spaces and evaluate the one-stage residual at the sole pair.",
+      "lean_notes": "The hypotheses do not impose a common absolute bound on all the predictions.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.zeroStage",
+        "BanditRLProof.RL.BellmanRank.representsLaw",
+        "BanditRLProof.RL.BellmanRank.occupancy_laws",
+        "BanditRLProof.RL.BellmanRank.qError",
+        "BanditRLProof.RL.BellmanRank.vError",
+        "BanditRLProof.StageControl.switch_seed"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.unbounded_entries",
+      "title": "An entrywise test for any dimension",
+      "chapter": "rl-occupancy-obstruction",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "This matrix admits no factors with two fixed real norm budgets in any finite Euclidean dimension.",
+      "math": "\\begin{gathered}E(f,g)=g\\quad(f,g\\in\\mathbb N)\\\\\\nexists\\,X,W,B,C\\\\\\mathrm{Factors}(E,X,W,B,C)\\end{gathered}",
+      "intuition": "Apply the entry estimate at a natural column above the proposed budget product.",
+      "why": "If the factors have fixed finite norm budgets, every entry is bounded by their product. The realizable one-stage family violates this necessary condition in every dimension.",
+      "position": "An entrywise test for any dimension",
+      "proof_idea": "Apply the entry estimate at a natural column above the proposed budget product.",
+      "lean_notes": "The contradiction permits any choice of factors.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.error_size",
+        "BanditRLProof.RL.BellmanRank.factors"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.BellmanRank.occupancy_obstruction",
+      "title": "Scalar occupancies do not guarantee bounded rank",
+      "chapter": "rl-occupancy-obstruction",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The consistent realizable family has scalar state and pair representations and all required integrability, yet fails both bounded rank predicates for every dimension.",
+      "math": "\\begin{gathered}d_{\\rm occ}=1,\\quad q_g=g\\\\\\forall d,\\quad\\neg Q_d\\ \\land\\ \\neg V_d\\end{gathered}",
+      "intuition": "Use the explicit error computation, verify integrability separately for each score and test the alleged factors at date zero.",
+      "why": "If the factors have fixed finite norm budgets, every entry is bounded by their product. The realizable one-stage family violates this necessary condition in every dimension.",
+      "position": "Scalar occupancies do not guarantee bounded rank",
+      "proof_idea": "Use the explicit error computation, verify integrability separately for each score and test the alleged factors at date zero.",
+      "lean_notes": "Q and V here mean the bounded rank predicates. Ordinary algebraic rank one still holds.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.unbounded_entries",
+        "BanditRLProof.RL.BellmanRank.unbounded_scores",
+        "BanditRLProof.RL.BellmanRank.loss_integrable",
+        "BanditRLProof.RL.BellmanRank.observation_probability",
+        "BanditRLProof.RL.BellmanRank.qRank",
+        "BanditRLProof.RL.BellmanRank.vRank"
+      ]
     }
   ]
 }

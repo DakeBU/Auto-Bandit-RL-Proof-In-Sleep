@@ -557,3 +557,10 @@ import Tests.PairedResidual
 import Tests.PairedError
 import Tests.PairedRank
 import Tests.ContinuationSign
+import Tests.OccupancyCoordinates
+import Tests.OccupancyColumns
+import Tests.BoundedStepMean
+import Tests.PairOccupancyRank
+import Tests.StateOccupancyRank
+import Tests.UnboundedScores
+import Tests.OccupancyObstruction

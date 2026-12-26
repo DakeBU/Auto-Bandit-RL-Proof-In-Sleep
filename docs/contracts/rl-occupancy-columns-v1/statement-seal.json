@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Propositions 8.10 and 8.11, finite occupancy sums, printed p. 102 / PDF p. 114",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=114"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use a finite occupied space with measurable singletons. Let the law depend on the roll-in index and the integrand on the candidate index.",
+    "Finite occupied space with measurable singletons and the given probability representations.",
+    "Finite space with measurable singletons and a probability family represented by a common feature map."
+  ],
+  "representation": [
+    "There is no dimension-only numerical bound on the row budget in this argument.",
+    "Use the integral over a finite measurable space with measurable singletons. The identity for the original rows precedes any uniform budget assumption."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.occupancy_sum": {
+      "header": "theorem occupancy_sum {F X : Type*} [MeasurableSpace X] [MeasurableSingletonClass X]\n    [Fintype X] {d : ℕ} (ν : F → Measure X) (β : F → EuclideanSpace ℝ (Fin d))\n    (ψ : X → EuclideanSpace ℝ (Fin d)) (r : F → X → ℝ)\n    (hp : ∀ f, IsProbabilityMeasure (ν f)) (hr : representsLaw ν β ψ) (f g : F) :\n    (∫ x, r g x ∂ν f) = ⟪β f,∑ x, r g x • ψ x⟫",
+      "sha256": "44af3bffca5a30f54d992a6056523c62a81eda3562021682774fbf618810dcf4"
+    },
+    "BanditRLProof.RL.BellmanRank.occupancy_columns": {
+      "header": "theorem occupancy_columns :\n  ∀ {F X : Type*} [MeasurableSpace X] [MeasurableSingletonClass X] [Fintype X] {d : ℕ}\n    (ν : F → Measure X) (β : F → EuclideanSpace ℝ (Fin d))\n    (ψ : X → EuclideanSpace ℝ (Fin d)) (r : F → X → ℝ) (C : ℝ),\n    (∀ f, IsProbabilityMeasure (ν f)) → representsLaw ν β ψ →\n    let E := fun f g => ∫ x, r g x ∂ν f\n    let W := fun g => ∑ x, r g x • ψ x\n    (∀ f g, E f g = ⟪β f,W g⟫) ∧\n    ((∀ g x, |r g x| ≤ C) →\n      ∃ (u : F → EuclideanSpace ℝ (Fin d)) (B : ℝ),\n        factors E u W B (max 1 (∑ x, C * ‖ψ x‖)))",
+      "sha256": "ae205a88d67c9d3ec17cb1b6f938c0a43223c9569743ffd14b04ffe65580a401"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/OccupancyColumns.lean": "cd6cedebe34335bfd0ebbb2c3ee52b1c0a479fba8360e9077f277cba2dac3618"
+  },
+  "blind_packet_sha256": "86c8f951d217e3b77091e30012e7d73af0eb89d164d01a707ecdcb226f1722a5",
+  "packet_digests": [
+    "86c8f951d217e3b77091e30012e7d73af0eb89d164d01a707ecdcb226f1722a5"
+  ],
+  "reviewed_statement": "def occupancyColumnsTarget : Prop :=\n  ∀ {F X : Type*} [MeasurableSpace X] [MeasurableSingletonClass X] [Fintype X] {d : ℕ}\n    (ν : F → Measure X) (β : F → EuclideanSpace ℝ (Fin d))\n    (ψ : X → EuclideanSpace ℝ (Fin d)) (r : F → X → ℝ) (C : ℝ),\n    (∀ f, IsProbabilityMeasure (ν f)) → representsLaw ν β ψ →\n    let E := fun f g => ∫ x, r g x ∂ν f\n    let W := fun g => ∑ x, r g x • ψ x\n    (∀ f g, E f g = ⟪β f,W g⟫) ∧\n    ((∀ g x, |r g x| ≤ C) →\n      ∃ (u : F → EuclideanSpace ℝ (Fin d)) (B : ℝ),\n        factors E u W B (max 1 (∑ x, C * ‖ψ x‖)))",
+  "correspondence": "An arbitrary integrable family does not automatically satisfy the common bound."
+}
