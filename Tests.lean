@@ -616,3 +616,6 @@ import Tests.OnlineMartingaleSteps
 import Tests.OnlineFairSign
 import Tests.OnlineSignedStakes
 import Tests.OnlineBettingGain
+import Tests.OnlineExponentialChord
+import Tests.OnlineMartingaleMoments
+import Tests.OnlineMartingaleTails

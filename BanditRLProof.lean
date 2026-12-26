@@ -1229,3 +1229,6 @@ import BanditRLProof.OnlineMartingaleSteps
 import BanditRLProof.OnlineFairSign
 import BanditRLProof.OnlineSignedStakes
 import BanditRLProof.OnlineBettingGain
+import BanditRLProof.OnlineExponentialChord
+import BanditRLProof.OnlineMartingaleMoments
+import BanditRLProof.OnlineMartingaleTails

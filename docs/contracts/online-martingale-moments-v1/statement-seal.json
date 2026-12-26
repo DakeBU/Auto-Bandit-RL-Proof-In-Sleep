@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 3.1.1, Theorem 3.9, printed p. 27 / PDF p. 39",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=39"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A real martingale indexed by dates zero through T on a filtered probability space. The initial value may be random. At each step the absolute difference is at most B almost surely.",
+    "An increment has conditional mean zero and absolute value at most B almost surely. The previous value is measurable at the earlier date."
+  ],
+  "representation": [
+    "The argument uses ordinary conditional expectations. It does not require a conditional probability kernel or any standard Borel assumption.",
+    "Use the unconditional subgaussian moment predicate with proxy c plus B squared at the next step.",
+    "Date n subtracts the actual initial value, which may depend on the outcome. Dates range from zero through T."
+  ],
+  "signatures": {
+    "BanditRL.OnlineDeviation.bounded_mgf_step": {
+      "header": "theorem bounded_mgf_step (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (m : MeasurableSpace Ω) (hm : m ≤ mΩ) (U X : Ω → ℝ)\n    (hu : Measurable[m] U) (c B : ℝ≥0) (hB : 0 < B) (hg : HasSubgaussianMGF U c μ)\n    (hi : Integrable X μ) (hc : μ[X | m] =ᵐ[μ] (fun _ => 0))\n    (hb : ∀ᵐ ω ∂μ, |X ω| ≤ (B : ℝ)) :\n    HasSubgaussianMGF (U + X) (c + B^2) μ",
+      "sha256": "d9a3a6d44fc8c18da4c81e26eb957e4db01f6279965939b7aae2b5540ec6782d"
+    },
+    "BanditRL.OnlineDeviation.prefix_mgf": {
+      "header": "theorem prefix_mgf (μ : Measure Ω) [IsProbabilityMeasure μ]\n    {T : ℕ} (F : Filtration (Fin (T+1)) mΩ) (Z : Fin (T+1) → Ω → ℝ)\n    (hz : Martingale Z F μ) (B : ℝ≥0) (hB : 0 < B)\n    (hd : ∀ i : Fin T, ∀ᵐ ω ∂μ, |Z i.succ ω - Z i.castSucc ω| ≤ (B : ℝ))\n    (n : ℕ) (hn : n ≤ T) :\n    HasSubgaussianMGF (Z ⟨n, Nat.lt_succ_of_le hn⟩ - Z 0) ((n : ℝ≥0) * B^2) μ",
+      "sha256": "6cf2276ee61b76eff7496184a5bb1d9b7a773657d383be6a42a998f039841152"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineMartingaleMoments.lean": "228c16160db86c55bfc4a9bd55bbbf93246178216ab0e711f2172dec6a8ce68c"
+  },
+  "blind_packet_sha256": "6ee944cbe6ea7eebe2b1a9617dd3b1862ccbd9ab1c22a202b2204912382b3e1a",
+  "packet_digests": [
+    "6ee944cbe6ea7eebe2b1a9617dd3b1862ccbd9ab1c22a202b2204912382b3e1a"
+  ],
+  "reviewed_statement": "theorem bounded_mgf_step (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (m : MeasurableSpace Ω) (hm : m ≤ mΩ) (U X : Ω → ℝ)\n    (hu : Measurable[m] U) (c B : ℝ≥0) (hB : 0 < B) (hg : HasSubgaussianMGF U c μ)\n    (hi : Integrable X μ) (hc : μ[X | m] =ᵐ[μ] (fun _ => 0))\n    (hb : ∀ᵐ ω ∂μ, |X ω| ≤ (B : ℝ)) :\n    HasSubgaussianMGF (U + X) (c + B^2) μ\n\ntheorem prefix_mgf (μ : Measure Ω) [IsProbabilityMeasure μ]\n    {T : ℕ} (F : Filtration (Fin (T+1)) mΩ) (Z : Fin (T+1) → Ω → ℝ)\n    (hz : Martingale Z F μ) (B : ℝ≥0) (hB : 0 < B)\n    (hd : ∀ i : Fin T, ∀ᵐ ω ∂μ, |Z i.succ ω - Z i.castSucc ω| ≤ (B : ℝ))\n    (n : ℕ) (hn : n ≤ T) :\n    HasSubgaussianMGF (Z ⟨n, Nat.lt_succ_of_le hn⟩ - Z 0) ((n : ℝ≥0) * B^2) μ",
+  "correspondence": "Derived prefix theorem for finite filtered spaces of time on arbitrary probability spaces. The proxy at date n is n times the squared radius, including the empty prefix."
+}

@@ -45,6 +45,7 @@ ONLINE_LEARNING_ROUTES = {
     "online-training-sample", "online-training-transfer", "online-hinge-training", "online-training-averages", "online-training-weights", "online-training-schedules",
     "online-logistic-support", "online-logistic-minimum", "online-logistic-separation", "online-logistic-training",
     "online-martingale-steps", "online-fair-sign", "online-signed-stakes", "online-betting-gain",
+    "online-exponential-chord", "online-martingale-moments", "online-martingale-tails",
     "online-kt-coordinate", "online-linearization", "online-lipschitz",
     "online-magnitude-direction", "online-kt-counterexample", "online-kt-rate", "online-minorant", "online-mixed", "online-quantile", "online-betting-reduction", "online-kt-advice", "online-paced-betting", "online-paced-oco", "online-ray-reduction", "online-sleeping-reduction", "online-skipping-kt", "online-sleeping-kt", "online-countable-kt", "online-normal-cone", "online-ogd", "online-optimal-step",
     "online-optimality", "online-osd", "online-osd-policy", "online-support-growth", "online-strong-monotonicity", "online-strong-attainment",
@@ -2882,6 +2883,28 @@ class BookRegistryTests(unittest.TestCase):
             chapter = "teaching:" + slug
             for name in names:
                 key = "declaration:BanditRL.OnlineBetting." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_martingale_tails_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-exponential-chord", (
+                "exp_chord", "bounded_multiplier", "centered_weight",
+            )),
+            ("online-martingale-moments", (
+                "bounded_mgf_step", "prefix_mgf",
+            )),
+            ("online-martingale-tails", (
+                "theorem_3_9", "zero_differences", "negative_threshold",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineDeviation." + name
                 self.assertIn(key, by_id[chapter])
                 self.assertEqual([chapter], nodes[key]["chapters"])
                 self.assertEqual(["online-learning"], nodes[key]["books"])

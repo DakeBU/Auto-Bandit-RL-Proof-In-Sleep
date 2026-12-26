@@ -91750,6 +91750,575 @@
           "url": "https://arxiv.org/pdf/1912.13213v10#page=40"
         }
       ]
+    },
+    {
+      "slug": "online-exponential-chord",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 3.1.1, Theorem 3.9",
+        "pages": "printed p. 27 / PDF p. 39",
+        "pdf_page": 39,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=39"
+      },
+      "notation": [
+        {
+          "term": "B",
+          "meaning": "Positive bound on the absolute increment."
+        },
+        {
+          "term": "t",
+          "meaning": "Real exponential parameter of either sign."
+        },
+        {
+          "term": "W",
+          "meaning": "Weight observable before the new increment."
+        },
+        {
+          "term": "X",
+          "meaning": "New conditionally centered increment."
+        }
+      ],
+      "algorithm": {
+        "title": "Interpolate between the endpoints",
+        "kind": "Exponential chord",
+        "steps": [
+          {
+            "title": "Set the weights",
+            "detail": "The point x is between negative B and B.",
+            "math": "a=\\frac{B+x}{2B},\\quad b=\\frac{B-x}{2B}",
+            "fallback": "Both weights are nonnegative and they sum to one."
+          },
+          {
+            "title": "Recover the exponent",
+            "detail": "Mix the two endpoint exponents using these weights.",
+            "math": "a(tB)+b(-tB)=tx",
+            "fallback": "This identity also holds for negative t."
+          },
+          {
+            "title": "Apply convexity",
+            "detail": "The exponential of an average is at most the average of the exponentials.",
+            "math": "e^{tx}\\le a e^{tB}+b e^{-tB}",
+            "fallback": "The chord is an upper bound at every point of the interval."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineDeviation.exp_chord",
+        "BanditRL.OnlineDeviation.bounded_multiplier",
+        "BanditRL.OnlineDeviation.centered_weight"
+      ],
+      "source_theorems": [
+        {
+          "label": "Endpoint comparison for the exponential",
+          "pages": "printed 27 / PDF 39",
+          "pdf_page": 39,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=39",
+          "math": "e^{tx}\\le\\cosh(tB)+\\frac{\\sinh(tB)}B x",
+          "fallback": "The exponential at a point of the interval is at most its affine chord.",
+          "plain": "The exponential at a point of the interval is at most its affine chord.",
+          "relationship": "Expand the convex combination of the two endpoint values into constant and linear parts.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A bounded real increment with mean zero conditional on an earlier sigma algebra. The weighting variable is observable at that earlier date.",
+            "assumptions": "The absolute value of x is at most B.",
+            "parameters": "Any positive B and any real t.",
+            "guarantee": "The exponential at a point of the interval is at most its affine chord.",
+            "evaluation": "Check both endpoints, the interior of the interval and the integral identity with an earlier measurable weight."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The point may be either endpoint."
+          }
+        },
+        {
+          "label": "Integrate a bounded multiplier",
+          "pages": "printed 27 / PDF 39",
+          "pdf_page": 39,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=39",
+          "math": "\\begin{gathered}W\\in L^1,\\quad |X|\\le C\\\\\\Longrightarrow WX\\in L^1\\end{gathered}",
+          "fallback": "An integrable weight times an almost everywhere bounded, almost everywhere strongly measurable multiplier is integrable.",
+          "plain": "An integrable weight times an almost everywhere bounded, almost everywhere strongly measurable multiplier is integrable.",
+          "relationship": "Use the pointwise norm comparison to dominate the product.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A bounded real increment with mean zero conditional on an earlier sigma algebra. The weighting variable is observable at that earlier date.",
+            "assumptions": "W is integrable and X is almost everywhere strongly measurable.",
+            "parameters": "A real C bounds the absolute value of X almost everywhere.",
+            "guarantee": "An integrable weight times an almost everywhere bounded, almost everywhere strongly measurable multiplier is integrable.",
+            "evaluation": "Check both endpoints, the interior of the interval and the integral identity with an earlier measurable weight."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "An arbitrary measure suffices for this step."
+          }
+        },
+        {
+          "label": "Weight a centered increment",
+          "pages": "printed 27 / PDF 39",
+          "pdf_page": 39,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=39",
+          "math": "\\mathbb E[WX]=0",
+          "fallback": "An observable weight preserves a zero mean for the new increment.",
+          "plain": "An observable weight preserves a zero mean for the new increment.",
+          "relationship": "Pull out the earlier measurable weight inside the conditional expectation.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A bounded real increment with mean zero conditional on an earlier sigma algebra. The weighting variable is observable at that earlier date.",
+            "assumptions": "The variable X has zero conditional mean. X and WX are integrable.",
+            "parameters": "A probability measure and a real weight measurable for the conditioning sigma algebra.",
+            "guarantee": "An observable weight preserves a zero mean for the new increment.",
+            "evaluation": "Check both endpoints, the interior of the interval and the integral identity with an earlier measurable weight."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No independence assumption is used."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "An exact check at the endpoints",
+        "intro": "Let B equal two. At the right and left endpoints only one weight remains.",
+        "steps": [
+          {
+            "title": "Evaluate at two",
+            "detail": "The weight a is one.",
+            "math": "\\cosh(2t)+\\sinh(2t)=e^{2t}",
+            "fallback": "The upper bound is exact."
+          },
+          {
+            "title": "Evaluate at negative two",
+            "detail": "The weight b is one.",
+            "math": "\\cosh(2t)-\\sinh(2t)=e^{-2t}",
+            "fallback": "The lower endpoint gives equality as well."
+          },
+          {
+            "title": "Move inside",
+            "detail": "Take x equal to one half.",
+            "math": "a=5/8,\\quad b=3/8",
+            "fallback": "Both endpoints now contribute."
+          }
+        ],
+        "takeaway": "The two coefficients make the chord affine in the new increment.",
+        "boundary": "The scalar inequality holds for either sign of t. A one-sided probability bound will later impose a nonnegative threshold."
+      },
+      "proof_bridge": {
+        "title": "Cancel the linear part",
+        "summary": "Let the sigma algebra m describe what is observable before X arrives.",
+        "steps": [
+          {
+            "title": "Make the product integrable",
+            "detail": "The increment is bounded and the weight is integrable.",
+            "math": "|WX|\\le B|W|",
+            "fallback": "This is sufficient for integrability of the product."
+          },
+          {
+            "title": "Pull out the weight",
+            "detail": "The weight is measurable with respect to m.",
+            "math": "\\mathbb E[WX\\mid m]=W\\mathbb E[X\\mid m]",
+            "fallback": "This uses integrability of X and its weighted product."
+          },
+          {
+            "title": "Apply conditional centering",
+            "detail": "Take the unconditional expectation.",
+            "math": "\\mathbb E[WX]=0",
+            "fallback": "The chord contribution proportional to X drops out."
+          }
+        ],
+        "boundary": "In the centering identity it suffices to assume that X and WX are integrable. A separate bound on W is unnecessary."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Filtrations and adaptedness",
+          "pages": "printed p. 26 / PDF p. 38",
+          "pdf_page": 38,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=38"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Application to prediction errors",
+          "pages": "printed p. 28 / PDF p. 40",
+          "pdf_page": 40,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=40"
+        }
+      ]
+    },
+    {
+      "slug": "online-martingale-moments",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 3.1.1, Theorem 3.9",
+        "pages": "printed p. 27 / PDF p. 39",
+        "pdf_page": 39,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=39"
+      },
+      "notation": [
+        {
+          "term": "U_i",
+          "meaning": "Current value minus the initial value."
+        },
+        {
+          "term": "X_i",
+          "meaning": "Increment from i to i plus one."
+        },
+        {
+          "term": "W",
+          "meaning": "Exponential of the centered value times the real parameter t."
+        }
+      ],
+      "algorithm": {
+        "title": "Advance the exponential moment",
+        "kind": "Martingale moments",
+        "steps": [
+          {
+            "title": "Begin at zero",
+            "detail": "The initial centered value vanishes pointwise.",
+            "math": "U_0=Z_0-Z_0=0",
+            "fallback": "The initial exponential is one."
+          },
+          {
+            "title": "Use the conditional equality",
+            "detail": "The earlier value is observable and the next increment is centered.",
+            "math": "\\mathbb E[X_i\\mid\\mathcal F_i]=0",
+            "fallback": "No independence of increments is needed."
+          },
+          {
+            "title": "Add the squared radius",
+            "detail": "The upper bound changes by the same amount at each step.",
+            "math": "c_{i+1}=c_i+B^2",
+            "fallback": "The next proxy is the previous proxy plus the squared bound."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineDeviation.bounded_mgf_step",
+        "BanditRL.OnlineDeviation.prefix_mgf"
+      ],
+      "source_theorems": [
+        {
+          "label": "One bounded increment",
+          "pages": "printed 27 / PDF 39",
+          "pdf_page": 39,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=39",
+          "math": "\\mathbb E e^{t(U+X)}\\le e^{(c+B^2)t^2/2}",
+          "fallback": "The exponential moments of the updated value have variance proxy c plus the squared increment bound.",
+          "plain": "The exponential moments of the updated value have variance proxy c plus the squared increment bound.",
+          "relationship": "Multiply the chord by the earlier exponential and use conditional centering.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A real martingale indexed by dates zero through T on a filtered probability space. The initial value may be random. At each step the absolute difference is at most B almost surely.",
+            "assumptions": "U is observable with subgaussian proxy c. X is integrable with conditional mean zero and absolute value at most B almost surely.",
+            "parameters": "A nonnegative c, positive B and any real t.",
+            "guarantee": "The exponential moments of the updated value have variance proxy c plus the squared increment bound.",
+            "evaluation": "Prove the exponential moment estimate for every prefix, including the initial date."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "All real transform parameters are allowed."
+          }
+        },
+        {
+          "label": "Moments at each finite date",
+          "pages": "printed 27 / PDF 39",
+          "pdf_page": 39,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=39",
+          "math": "\\mathbb E e^{t(Z_n-Z_0)}\\le e^{nB^2 t^2/2}",
+          "fallback": "Every centered value at date n has exponential moments with variance proxy n times the squared increment bound.",
+          "plain": "Every centered value at date n has exponential moments with variance proxy n times the squared increment bound.",
+          "relationship": "Start with the pointwise zero difference and apply the one-step estimate to each adjacent pair.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A real martingale indexed by dates zero through T on a filtered probability space. The initial value may be random. At each step the absolute difference is at most B almost surely.",
+            "assumptions": "A real martingale with differences bounded in absolute value by B almost surely at each step.",
+            "parameters": "Positive B and any n from zero through T, including a zero horizon.",
+            "guarantee": "Every centered value at date n has exponential moments with variance proxy n times the squared increment bound.",
+            "evaluation": "Prove the exponential moment estimate for every prefix, including the initial date."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No extension beyond the last date is required."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A random starting point",
+        "intro": "At time zero reveal a number equal to either one or three. Keep the process constant afterward.",
+        "steps": [
+          {
+            "title": "Check the martingale",
+            "detail": "Future values equal the known initial value.",
+            "math": "\\mathbb E[Z_1\\mid\\mathcal F_0]=Z_0",
+            "fallback": "The process is adapted and integrable."
+          },
+          {
+            "title": "Subtract the initial value",
+            "detail": "It varies across outcomes but is fixed along each path.",
+            "math": "Z_1-Z_0=0",
+            "fallback": "The centered value is exactly zero."
+          },
+          {
+            "title": "Use a valid unit increment bound",
+            "detail": "The resulting proxy can exceed the actual variance.",
+            "math": "1\\le e^{t^2/2}",
+            "fallback": "The true exponential moment is one."
+          }
+        ],
+        "takeaway": "A deterministic or zero initial value would be an unnecessary restriction.",
+        "boundary": "Centering at the random initial value differs from centering at its unconditional expectation."
+      },
+      "proof_bridge": {
+        "title": "Multiply by the earlier exponential",
+        "summary": "At a fixed i let W be the exponential of t times the current centered value.",
+        "steps": [
+          {
+            "title": "Bound the next exponential",
+            "detail": "The product is integrable because the new factor is bounded.",
+            "math": "e^{tX_i}\\le e^{|t|B}",
+            "fallback": "Only a finite constant multiplies the earlier exponential."
+          },
+          {
+            "title": "Average the chord",
+            "detail": "The weighted linear term has mean zero.",
+            "math": "\\mathbb E[We^{tX_i}]\\le\\mathbb E[W]\\cosh(tB)",
+            "fallback": "The remaining factor is deterministic."
+          },
+          {
+            "title": "Use a Gaussian estimate",
+            "detail": "Bound the hyperbolic cosine and iterate.",
+            "math": "\\cosh(tB)\\le e^{t^2B^2/2}",
+            "fallback": "After n rounds the proxy is n times the squared radius."
+          }
+        ],
+        "boundary": "The argument uses ordinary conditional expectations. It does not require a conditional probability kernel or any standard Borel assumption."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Filtrations and adaptedness",
+          "pages": "printed p. 26 / PDF p. 38",
+          "pdf_page": 38,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=38"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Application to prediction errors",
+          "pages": "printed p. 28 / PDF p. 40",
+          "pdf_page": 40,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=40"
+        }
+      ]
+    },
+    {
+      "slug": "online-martingale-tails",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 3.1.1, Theorem 3.9",
+        "pages": "printed p. 27 / PDF p. 39",
+        "pdf_page": 39,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=39"
+      },
+      "notation": [
+        {
+          "term": "T",
+          "meaning": "Positive number of increments in the tail formula."
+        },
+        {
+          "term": "B",
+          "meaning": "Positive upper bound on the absolute increments."
+        },
+        {
+          "term": "D",
+          "meaning": "Terminal value minus initial value."
+        },
+        {
+          "term": "ε",
+          "meaning": "Nonnegative threshold for each one-sided tail."
+        }
+      ],
+      "algorithm": {
+        "title": "Read the two events separately",
+        "kind": "Two martingale tails",
+        "steps": [
+          {
+            "title": "Center the endpoint",
+            "detail": "Subtract the initial value on the same path.",
+            "math": "D=Z_T-Z_0",
+            "fallback": "The initial value need not be a constant."
+          },
+          {
+            "title": "Bound the upper event",
+            "detail": "Use the proxy for T increments.",
+            "math": "\\Pr(D\\ge\\epsilon)\\le e^{-\\epsilon^2/(2B^2T)}",
+            "fallback": "An outcome exactly at the threshold is included."
+          },
+          {
+            "title": "Apply the same argument after negation",
+            "detail": "The sign reverses and the variance proxy stays fixed.",
+            "math": "\\Pr(-D\\ge\\epsilon)\\le e^{-\\epsilon^2/(2B^2T)}",
+            "fallback": "This is the other one-sided event."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineDeviation.theorem_3_9",
+        "BanditRL.OnlineDeviation.zero_differences",
+        "BanditRL.OnlineDeviation.negative_threshold"
+      ],
+      "source_theorems": [
+        {
+          "label": "Theorem 3.9 with a nonnegative threshold",
+          "pages": "printed 27 / PDF 39",
+          "pdf_page": 39,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=39",
+          "math": "\\begin{gathered}q=e^{-\\epsilon^2/(2B^2T)}\\\\\\Pr(D\\ge\\epsilon)\\le q\\\\\\Pr(-D\\ge\\epsilon)\\le q\\end{gathered}",
+          "fallback": "Each closed one-sided event at the final date has probability at most q.",
+          "plain": "Each closed one-sided event at the final date has probability at most q.",
+          "relationship": "Apply the library tail estimate to the centered endpoint and to its negative.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A real martingale indexed by dates zero through T on a filtered probability space. The initial value may be random. At each step the absolute difference is at most B almost surely.",
+            "assumptions": "A finite real martingale with absolute differences at most B almost surely at each step.",
+            "parameters": "Positive T and B and a nonnegative threshold. The denominator is twice the squared radius times T.",
+            "guarantee": "Each closed one-sided event at the final date has probability at most q.",
+            "evaluation": "Check both closed tail probabilities with their exact coefficient. Test the threshold and the zero-radius boundary."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The threshold restriction is explicit here. The result has no extra factor in either individual tail."
+          }
+        },
+        {
+          "label": "Zero difference bound",
+          "pages": "printed 27 / PDF 39",
+          "pdf_page": 39,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=39",
+          "math": "|Z_{i+1}-Z_i|\\le0\\implies Z_T=Z_0",
+          "fallback": "If every absolute increment is at most zero almost everywhere then the endpoint values agree almost everywhere.",
+          "plain": "If every absolute increment is at most zero almost everywhere then the endpoint values agree almost everywhere.",
+          "relationship": "Combine equality at successive dates over the finite horizon.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A real martingale indexed by dates zero through T on a filtered probability space. The initial value may be random. At each step the absolute difference is at most B almost surely.",
+            "assumptions": "Each successive difference vanishes almost everywhere. The process can be arbitrary.",
+            "parameters": "Any measure and any natural horizon including zero.",
+            "guarantee": "If every absolute increment is at most zero almost everywhere then the endpoint values agree almost everywhere.",
+            "evaluation": "Check both closed tail probabilities with their exact coefficient. Test the threshold and the zero-radius boundary."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No quotient with zero denominator is evaluated."
+          }
+        },
+        {
+          "label": "A negative threshold fails",
+          "pages": "printed 27 / PDF 39",
+          "pdf_page": 39,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=39",
+          "math": "e^{-1/2}<\\Pr(0\\ge-1)=1",
+          "fallback": "The constant zero process violates the unrestricted real-threshold version of the upper bound.",
+          "plain": "The constant zero process violates the unrestricted real-threshold version of the upper bound.",
+          "relationship": "The event is certain and the exponential is strictly less than one.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A real martingale indexed by dates zero through T on a filtered probability space. The initial value may be random. At each step the absolute difference is at most B almost surely.",
+            "assumptions": "Any probability measure and any filtration on two ordered dates.",
+            "parameters": "Unit horizon, unit increment bound and threshold negative one.",
+            "guarantee": "The constant zero process violates the unrestricted real-threshold version of the upper bound.",
+            "evaluation": "Check both closed tail probabilities with their exact coefficient. Test the threshold and the zero-radius boundary."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This tests the unrestricted reading of the display. The nonnegative-threshold theorem is unaffected."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two closed events can cover the whole space",
+        "intro": "Let the initial value be two. After one fair toss let the final value be three or one. Take B and the threshold both equal to one.",
+        "steps": [
+          {
+            "title": "Count the upper event",
+            "detail": "The outcome three qualifies by equality.",
+            "math": "\\Pr(D\\ge1)=1/2",
+            "fallback": "The positive increment is exactly one."
+          },
+          {
+            "title": "Count the lower event",
+            "detail": "The outcome one also qualifies by equality in the other direction.",
+            "math": "\\Pr(-D\\ge1)=1/2",
+            "fallback": "The negative increment is exactly minus one."
+          },
+          {
+            "title": "Inspect the absolute difference",
+            "detail": "Every outcome has magnitude one.",
+            "math": "\\Pr(|D|\\ge1)=1>e^{-1/2}",
+            "fallback": "A single copy of the upper bound fails for this event."
+          }
+        ],
+        "takeaway": "Adding the two estimates gives a valid union bound with a factor of two.",
+        "boundary": "The example concerns the endpoint at a fixed horizon. It does not involve a stopping rule."
+      },
+      "proof_bridge": {
+        "title": "Check the domain of the formula",
+        "summary": "The printed display leaves the threshold range implicit. The following checks distinguish its intended range from a literal extension.",
+        "steps": [
+          {
+            "title": "At threshold zero",
+            "detail": "With a positive denominator the right side equals one.",
+            "math": "e^0=1",
+            "fallback": "Both one-sided estimates are valid."
+          },
+          {
+            "title": "At a negative threshold",
+            "detail": "Use a zero martingale with unit horizon and unit increment bound.",
+            "math": "\\Pr(0\\ge -1)=1>e^{-1/2}",
+            "fallback": "An arbitrary real threshold would invalidate the formula."
+          },
+          {
+            "title": "At a zero difference bound",
+            "detail": "Every successive pair agrees almost surely.",
+            "math": "Z_T=Z_0\\quad\\text{a.s.}",
+            "fallback": "Use equality of endpoints directly."
+          }
+        ],
+        "boundary": "For the exponential bound we require B and T positive and epsilon nonnegative. At zero horizon the endpoints already coincide."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Filtrations and adaptedness",
+          "pages": "printed p. 26 / PDF p. 38",
+          "pdf_page": 38,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=38"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "sections": "Application to prediction errors",
+          "pages": "printed p. 28 / PDF p. 40",
+          "pdf_page": 40,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=40"
+        }
+      ]
     }
   ]
 }
