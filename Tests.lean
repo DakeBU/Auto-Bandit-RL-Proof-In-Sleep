@@ -710,3 +710,7 @@ import Tests.OnlineCurvatureSum
 import Tests.OnlineHalfSquare
 import Tests.OnlineKinkCurvature
 import Tests.OnlineKinkSupports
+import Tests.VisitLower
+import Tests.LogitUnit
+import Tests.LogitOccupation
+import Tests.LogitReturn

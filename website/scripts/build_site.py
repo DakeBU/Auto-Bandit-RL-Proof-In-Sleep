@@ -350,11 +350,14 @@ def compact_statement(lines: list[str], start: int) -> str:
                 delimiter_depth += 1
             elif char in ")]}":
                 delimiter_depth = max(0, delimiter_depth - 1)
-            elif delimiter_depth == 0 and raw.startswith("let", index) and raw[index + 3:index + 4].isspace():
+            elif delimiter_depth == 0 and (
+                (raw.startswith("let", index) and raw[index + 3:index + 4].isspace())
+                or (raw.startswith("letI", index) and raw[index + 4:].lstrip().startswith(":="))
+            ):
                 # A quantified result can introduce a local binding on the same
                 # line as its binders. Only the binding's own := belongs to it.
                 prefix = raw[:index].rstrip()
-                if not prefix or prefix.endswith(","):
+                if not prefix or prefix.endswith(",") or (prefix.endswith(":") and raw.startswith("letI", index)):
                     pending_let = True
             elif delimiter_depth == 0 and raw.startswith(":=", index):
                 if pending_let:

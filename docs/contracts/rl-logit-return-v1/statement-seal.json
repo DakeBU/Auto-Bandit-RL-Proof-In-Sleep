@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Lemma 10.2 and equation (10.2), printed p. 121 / PDF p. 133",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Finite state and action sets, a fixed starting law and transition kernel, rewards in the unit interval, real logits and a discount in [0,1).",
+    "The line changes a single unconstrained real logit. The criterion assumes positive initial mass at that state."
+  ],
+  "representation": [
+    "The formula applies without full state coverage. The zero criterion here is a local consequence at a covered state.",
+    "Apply the existing derivative to the objective with policy-dependent action choice from time zero."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.lemma_10_2": {
+      "header": "theorem lemma_10_2 {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A] [Nonempty A]\n    [DecidableEq S] [DecidableEq A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (μ : Measure S) [IsProbabilityMeasure μ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (θ : S → A → ℝ) (s : S) (a : A) :\n    letI := softmax_table_markov θ\n    HasDerivAt (fun t : ℝ => logitReturn P μ γ r (θ + t • logitUnit s a))\n      ((1-γ)⁻¹ * (visits (planMass P γ μ (softmaxTable θ)) s *\n        softmaxProbability (θ s) a * advantage P r γ (softmaxTable θ) (s,a))) 0",
+      "sha256": "3d36ecac1628cd064e7dab7d25b3d224ee29b5c7ac75275906af63e5d825da4a"
+    },
+    "BanditRLProof.PolicyGradient.covered_logit_zero": {
+      "header": "theorem covered_logit_zero {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A] [Nonempty A]\n    [DecidableEq S] [DecidableEq A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (μ : Measure S) [IsProbabilityMeasure μ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (θ : S → A → ℝ) (s : S) (a : A) (hs : 0 < μ.real {s}) :\n    letI := softmax_table_markov θ\n    deriv (fun t : ℝ => logitReturn P μ γ r (θ + t • logitUnit s a)) 0 = 0 ↔\n      advantage P r γ (softmaxTable θ) (s,a) = 0",
+      "sha256": "40a3775770ca6cb4d8eb049f20b1637783b28e0ed26cae2d81417fb2e0bd9dc6"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/LogitReturn.lean": "3bf11c0a8926e9d331d4b36869838d5903cd8a3c983eed876449e1246a501668"
+  },
+  "blind_packet_sha256": "e776923f7731b928201a77ebf734a00d13ef4c84cb12a000bd42080e8698094f",
+  "packet_digests": [
+    "e776923f7731b928201a77ebf734a00d13ef4c84cb12a000bd42080e8698094f"
+  ],
+  "reviewed_statement": "theorem lemma_10_2 {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A] [Nonempty A]\n    [DecidableEq S] [DecidableEq A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (μ : Measure S) [IsProbabilityMeasure μ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (θ : S → A → ℝ) (s : S) (a : A) :\n    letI := softmax_table_markov θ\n    HasDerivAt (fun t : ℝ => logitReturn P μ γ r (θ + t • logitUnit s a))\n      ((1-γ)⁻¹ * (visits (planMass P γ μ (softmaxTable θ)) s *\n        softmaxProbability (θ s) a * advantage P r γ (softmaxTable θ) (s,a))) 0\n\ntheorem covered_logit_zero {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A] [Nonempty A]\n    [DecidableEq S] [DecidableEq A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (μ : Measure S) [IsProbabilityMeasure μ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (θ : S → A → ℝ) (s : S) (a : A) (hs : 0 < μ.real {s}) :\n    letI := softmax_table_markov θ\n    deriv (fun t : ℝ => logitReturn P μ γ r (θ + t • logitUnit s a)) 0 = 0 ↔\n      advantage P r γ (softmaxTable θ) (s,a) = 0",
+  "correspondence": "No rare-chain bound, parameter update or global convergence result is claimed."
+}

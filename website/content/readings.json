@@ -109372,6 +109372,754 @@
           "url": "https://arxiv.org/pdf/1912.13213v10#page=46"
         }
       ]
+    },
+    {
+      "slug": "rl-visit-lower",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "State coverage in equation (10.1)",
+        "pages": "printed p. 119 / PDF p. 131",
+        "pdf_page": 131,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131"
+      },
+      "notation": [
+        {
+          "term": "μ",
+          "meaning": "Initial probability."
+        },
+        {
+          "term": "d",
+          "meaning": "Normalized discounted state distribution."
+        },
+        {
+          "term": "q",
+          "meaning": "Normalized state and action distribution."
+        },
+        {
+          "term": "A",
+          "meaning": "Action value minus state value."
+        }
+      ],
+      "algorithm": {
+        "title": "Account for incoming mass",
+        "kind": "Coverage and centered advantage",
+        "steps": [
+          {
+            "title": "At time zero",
+            "detail": "Count the start probability in the normalized distribution.",
+            "math": "(1-\\gamma)\\mu(s)",
+            "fallback": "Its coefficient is positive."
+          },
+          {
+            "title": "From older visits",
+            "detail": "Sum transitions into the state.",
+            "math": "I(s)=\\sum_x q(x)P(s\\mid x)",
+            "fallback": "Each term is nonnegative."
+          },
+          {
+            "title": "Keep the first term",
+            "detail": "Discount the incoming sum and add the start mass.",
+            "math": "d(s)\\ge(1-\\gamma)\\mu(s)",
+            "fallback": "A positive start gives a positive visit weight."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.visit_lower",
+        "BanditRLProof.PolicyGradient.visit_positive",
+        "BanditRLProof.PolicyGradient.advantage_center"
+      ],
+      "source_theorems": [
+        {
+          "label": "Initial mass lower bound",
+          "pages": "printed 119 / PDF 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+          "math": "(1-\\gamma)\\mu(s)\\le d(s)",
+          "fallback": "Each state retains at least its initial contribution.",
+          "plain": "Each state retains at least its initial contribution.",
+          "relationship": "Use the flow equation and nonnegative transition masses.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A finite discounted Markov decision process with a stationary policy and a probability law for the initial state. The discount lies in [0,1).",
+            "assumptions": "Markov kernels, probability start and discount in [0,1).",
+            "parameters": "Any state.",
+            "guarantee": "Each state retains at least its initial contribution.",
+            "evaluation": "Check the exact weights of a reachable and an unreachable state, the visit inequality and the advantage of a paying action at both states."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The joint law is normalized."
+          }
+        },
+        {
+          "label": "Positive visits",
+          "pages": "printed 119 / PDF 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+          "math": "\\mu(s)>0\\Rightarrow d(s)>0",
+          "fallback": "Starting in the selected state with positive probability gives positive visits.",
+          "plain": "Starting in the selected state with positive probability gives positive visits.",
+          "relationship": "Compare to the positive initial term.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite discounted Markov decision process with a stationary policy and a probability law for the initial state. The discount lies in [0,1).",
+            "assumptions": "Positive start probability at the chosen state.",
+            "parameters": "One state and one start law.",
+            "guarantee": "Starting in the selected state with positive probability gives positive visits.",
+            "evaluation": "Check the exact weights of a reachable and an unreachable state, the visit inequality and the advantage of a paying action at both states."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The premise is local."
+          }
+        },
+        {
+          "label": "Mean advantage",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+          "math": "\\sum_a\\pi(a\\mid s)A(s,a)=0",
+          "fallback": "The action average is centered under the evaluating policy.",
+          "plain": "The action average is centered under the evaluating policy.",
+          "relationship": "Use the same policy twice in the row difference formula.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite discounted Markov decision process with a stationary policy and a probability law for the initial state. The discount lies in [0,1).",
+            "assumptions": "Rewards in the unit interval and discount in [0,1).",
+            "parameters": "Arbitrary state and stationary policy.",
+            "guarantee": "The action average is centered under the evaluating policy.",
+            "evaluation": "Check the exact weights of a reachable and an unreachable state, the visit inequality and the advantage of a paying action at both states."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No initial distribution enters."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A state beyond reach",
+        "intro": "Start in state zero. Both actions from either state always lead to zero.",
+        "steps": [
+          {
+            "title": "Initial mass",
+            "detail": "All probability starts in one state.",
+            "math": "\\mu(0)=1",
+            "fallback": "State one has no initial mass."
+          },
+          {
+            "title": "Incoming mass",
+            "detail": "No transition points to state one.",
+            "math": "I(1)=0",
+            "fallback": "Its normalized weight is zero."
+          },
+          {
+            "title": "Normalize",
+            "detail": "Every observation is in state zero.",
+            "math": "d(0)=1",
+            "fallback": "Changing the discount preserves the two weights."
+          }
+        ],
+        "takeaway": "A state can have a well-defined action advantage even if the chosen start law never visits it.",
+        "boundary": "At discount zero only the initial probability contributes."
+      },
+      "proof_bridge": {
+        "title": "Two identities with different roles",
+        "summary": "Use the occupation equation for state weights and the Bellman equation for relative action values.",
+        "steps": [
+          {
+            "title": "State weight",
+            "detail": "Drop the nonnegative incoming term.",
+            "math": "d(s)=(1-\\gamma)\\mu(s)+\\gamma I(s)",
+            "fallback": "This gives the printed inequality."
+          },
+          {
+            "title": "Action value",
+            "detail": "Use the same policy for evaluation and action selection.",
+            "math": "V(s)=\\sum_a\\pi(a\\mid s)Q(s,a)",
+            "fallback": "The row sums to one."
+          },
+          {
+            "title": "Subtract the mean",
+            "detail": "Average the difference between action and state value.",
+            "math": "\\sum_a\\pi(a\\mid s)A(s,a)=0",
+            "fallback": "The cancellation holds at every state."
+          }
+        ],
+        "boundary": "Positive start mass suffices for coverage. A transition may also bring mass to a state with zero start probability."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The coordinate formula",
+          "pages": "printed p. 121 / PDF p. 133",
+          "pdf_page": 133,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Advantage in the policy gradient",
+          "pages": "printed p. 112 / PDF p. 124",
+          "pdf_page": 124,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124"
+        }
+      ]
+    },
+    {
+      "slug": "rl-logit-unit",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "The log derivative before Lemma 10.2",
+        "pages": "printed p. 120 / PDF p. 132",
+        "pdf_page": 132,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132"
+      },
+      "notation": [
+        {
+          "term": "e",
+          "meaning": "A table with a single one at the selected coordinate."
+        },
+        {
+          "term": "p",
+          "meaning": "Action distribution in the selected row."
+        },
+        {
+          "term": "b",
+          "meaning": "Action whose probability is observed."
+        },
+        {
+          "term": "a",
+          "meaning": "Action whose logit changes."
+        }
+      ],
+      "algorithm": {
+        "title": "Move the logit for a",
+        "kind": "Perturbing one logit",
+        "steps": [
+          {
+            "title": "Set the direction",
+            "detail": "Add a real amount to a single entry.",
+            "math": "\\theta(t)=\\theta+t e_{sa}",
+            "fallback": "This selects one row and column."
+          },
+          {
+            "title": "Take logarithms",
+            "detail": "In the selected row every log probability contains the same log sum.",
+            "math": "\\log p_b=\\theta_b-\\log Z",
+            "fallback": "The numerator contributes a linear term."
+          },
+          {
+            "title": "Differentiate",
+            "detail": "The log sum contributes the probability of a.",
+            "math": "D\\log p_b=\\mathbf{1}_{b=a}-p_a",
+            "fallback": "All other rows have derivative zero."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.logit_log_derivative",
+        "BanditRLProof.PolicyGradient.logit_entry",
+        "BanditRLProof.PolicyGradient.logit_score"
+      ],
+      "source_theorems": [
+        {
+          "label": "Log probability on the coordinate line",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "\\mathbf{1}_{u=s}(\\mathbf{1}_{b=a}-p_a)",
+          "fallback": "Only the selected row contributes to the derivative.",
+          "plain": "Only the selected row contributes to the derivative.",
+          "relationship": "Apply the general softmax path formula to a basis perturbation.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A finite table of real logits with a nonempty action set. One coordinate changes along a real line through the current table.",
+            "assumptions": "Finite nonempty action set and finite states.",
+            "parameters": "Every observed row and action.",
+            "guarantee": "Only the selected row contributes to the derivative.",
+            "evaluation": "Test the changed coordinate, another action in its row, an untouched row, a one-action policy and a row with odds three to one."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The probability in the correction is that of the perturbed action."
+          }
+        },
+        {
+          "label": "Differentiable entries",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "D\\pi_\\theta(b\\mid u)",
+          "fallback": "Every probability entry has its Fréchet derivative.",
+          "plain": "Every probability entry has its Fréchet derivative.",
+          "relationship": "Project the differentiable table onto two coordinates.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite table of real logits with a nonempty action set. One coordinate changes along a real line through the current table.",
+            "assumptions": "Finite measurable spaces with measurable singletons.",
+            "parameters": "All real tables and observed entries.",
+            "guarantee": "Every probability entry has its Fréchet derivative.",
+            "evaluation": "Test the changed coordinate, another action in its row, an untouched row, a one-action policy and a row with odds three to one."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The kernel stores singleton probabilities."
+          }
+        },
+        {
+          "label": "Evaluating the score",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "S_{ub}(e_{sa})=D\\log\\pi_{ub}[e_{sa}]",
+          "fallback": "The existing supported score gives the same derivative along the chosen line.",
+          "plain": "The existing supported score gives the same derivative along the chosen line.",
+          "relationship": "Compare two derivatives of one real path.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite table of real logits with a nonempty action set. One coordinate changes along a real line through the current table.",
+            "assumptions": "The tabular softmax has nonempty action set.",
+            "parameters": "All table entries and all coordinate directions.",
+            "guarantee": "The existing supported score gives the same derivative along the chosen line.",
+            "evaluation": "Test the changed coordinate, another action in its row, an untouched row, a one-action policy and a row with odds three to one."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Every finite logit yields positive probability."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "One binary row",
+        "intro": "Begin with equal logits. Increase the logit of the second action.",
+        "steps": [
+          {
+            "title": "Own log probability",
+            "detail": "The numerator and denominator both change.",
+            "math": "1-1/2=1/2",
+            "fallback": "The resulting log probability increases."
+          },
+          {
+            "title": "Other log probability",
+            "detail": "Only the denominator changes.",
+            "math": "0-1/2=-1/2",
+            "fallback": "The other log probability decreases."
+          },
+          {
+            "title": "Tilt the row",
+            "detail": "Start instead with three to one odds for the chosen action.",
+            "math": "1-3/4=1/4",
+            "fallback": "The larger starting probability leaves less room for change."
+          }
+        ],
+        "takeaway": "The denominator gives the same negative correction to every action in the row.",
+        "boundary": "With one action the numerator and denominator changes cancel exactly."
+      },
+      "proof_bridge": {
+        "title": "From the line to the continuous score",
+        "summary": "The general policy derivative is a linear map on table perturbations. Evaluate it on the single-entry direction.",
+        "steps": [
+          {
+            "title": "Differentiate entries",
+            "detail": "Select a row and action of the smooth softmax table.",
+            "math": "\\theta\\mapsto\\pi_\\theta(b\\mid u)",
+            "fallback": "Each probability has a Fréchet derivative."
+          },
+          {
+            "title": "Use support",
+            "detail": "The selected probability is positive for finite logits.",
+            "math": "\\pi_\\theta(b\\mid u)>0",
+            "fallback": "The existing score agrees with the log derivative."
+          },
+          {
+            "title": "Compare the two slopes",
+            "detail": "Apply the chain rule on the line through the table.",
+            "math": "D\\log\\pi[e_{sa}]",
+            "fallback": "Uniqueness of the real derivative gives the coordinate formula."
+          }
+        ],
+        "boundary": "These are derivatives of log probabilities. Visitation and advantage enter only in the objective derivative."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The softmax policy",
+          "pages": "printed p. 111 / PDF p. 123",
+          "pdf_page": 123,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=123"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The return derivative",
+          "pages": "printed p. 121 / PDF p. 133",
+          "pdf_page": 133,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133"
+        }
+      ]
+    },
+    {
+      "slug": "rl-logit-occupation",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Cancellation in the proof of Lemma 10.2",
+        "pages": "printed p. 121 / PDF p. 133",
+        "pdf_page": 133,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133"
+      },
+      "notation": [
+        {
+          "term": "q",
+          "meaning": "Joint state and action weight."
+        },
+        {
+          "term": "d",
+          "meaning": "State weight."
+        },
+        {
+          "term": "p",
+          "meaning": "Policy in one row."
+        },
+        {
+          "term": "f",
+          "meaning": "A centered quantity indexed by actions."
+        }
+      ],
+      "algorithm": {
+        "title": "Evaluate the weighted score",
+        "kind": "A centered score sum",
+        "steps": [
+          {
+            "title": "Discard other states",
+            "detail": "The direction at s changes no other row.",
+            "math": "u\\ne s\\Rightarrow S_{ub}(e_{sa})=0",
+            "fallback": "Their weighted terms vanish."
+          },
+          {
+            "title": "Separate visits",
+            "detail": "Use the factorization of the joint law.",
+            "math": "q(s,b)=d(s)p_b",
+            "fallback": "This factorization holds at zero mass."
+          },
+          {
+            "title": "Center the row",
+            "detail": "Use the mean-zero identity for advantage.",
+            "math": "\\sum_b p_b A(s,b)=0",
+            "fallback": "The denominator correction disappears."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.centered_indicator",
+        "BanditRLProof.PolicyGradient.logit_occupation"
+      ],
+      "source_theorems": [
+        {
+          "label": "Centered indicator",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+          "math": "\\sum_b p_b f_b(\\mathbf{1}_{b=a}-p_a)=p_a f_a",
+          "fallback": "A weighted zero mean removes the common correction.",
+          "plain": "A weighted zero mean removes the common correction.",
+          "relationship": "Expand the finite sum and select one index.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The same finite Markov decision process with bounded rewards and a softmax policy. Joint discounted occupation is normalized.",
+            "assumptions": "The weighted sum of the values vanishes.",
+            "parameters": "A finite action set and one selected action.",
+            "guarantee": "A weighted zero mean removes the common correction.",
+            "evaluation": "Compare centered and constant action values. Check the normalized contribution at the visited state and an advantage at an unreachable state."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The identity works for arbitrary real weights."
+          }
+        },
+        {
+          "label": "Occupation applied to a coordinate",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+          "math": "d(s)\\pi(a\\mid s)A(s,a)",
+          "fallback": "This is the expectation of advantage times the coordinate score.",
+          "plain": "This is the expectation of advantage times the coordinate score.",
+          "relationship": "Remove other rows, factor the joint mass and center the advantage.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The same finite Markov decision process with bounded rewards and a softmax policy. Joint discounted occupation is normalized.",
+            "assumptions": "Finite MDP, unit-interval rewards and real logits.",
+            "parameters": "Any start law and any selected entry.",
+            "guarantee": "This is the expectation of advantage times the coordinate score.",
+            "evaluation": "Compare centered and constant action values. Check the normalized contribution at the visited state and an advantage at an unreachable state."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "There is no division by state mass."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two ways to weight a fair coin",
+        "intro": "Give the first action value minus two and the second value two. Select the second logit.",
+        "steps": [
+          {
+            "title": "Compute the mean",
+            "detail": "Average under the fair law.",
+            "math": "(-2+2)/2=0",
+            "fallback": "This pair is centered."
+          },
+          {
+            "title": "Weight by score",
+            "detail": "The two contributions have the same sign.",
+            "math": "(-2)(-1/2)/2+2(1/2)/2=1",
+            "fallback": "This equals the selected value times its probability."
+          },
+          {
+            "title": "Replace both values by one",
+            "detail": "The mean is now one.",
+            "math": "(-1/2+1/2)/2=0",
+            "fallback": "Keeping the selected term alone would give one half."
+          }
+        ],
+        "takeaway": "Subtracting a baseline centers the action values. That is precisely the hypothesis needed for the shorter sum.",
+        "boundary": "When the row has zero weight, its entire contribution vanishes before any averaging is needed."
+      },
+      "proof_bridge": {
+        "title": "Use a finite sum before returning to the MDP",
+        "summary": "Isolate an algebraic statement that only requires the weighted mean to vanish.",
+        "steps": [
+          {
+            "title": "Indicator term",
+            "detail": "The indicator retains one index.",
+            "math": "\\sum_b p_b f_b\\mathbf{1}_{b=a}=p_a f_a",
+            "fallback": "Only the selected action survives."
+          },
+          {
+            "title": "Correction",
+            "detail": "Factor the probability of the selected action out of the sum.",
+            "math": "p_a\\sum_b p_b f_b=0",
+            "fallback": "The mean condition is sufficient."
+          },
+          {
+            "title": "Restore state mass",
+            "detail": "Multiply the centered result by the weight of the selected state.",
+            "math": "d(s)p_a A(s,a)",
+            "fallback": "This quantity still uses normalized visits."
+          }
+        ],
+        "boundary": "The displayed sum omits the return normalization factor. The next step restores it."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The score in a row",
+          "pages": "printed p. 120 / PDF p. 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The policy gradient identity",
+          "pages": "printed p. 112 / PDF p. 124",
+          "pdf_page": 124,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124"
+        }
+      ]
+    },
+    {
+      "slug": "rl-logit-return",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Lemma 10.2 and equation (10.2)",
+        "pages": "printed p. 121 / PDF p. 133",
+        "pdf_page": 133,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133"
+      },
+      "notation": [
+        {
+          "term": "J",
+          "meaning": "Expected discounted sum of rewards."
+        },
+        {
+          "term": "θ",
+          "meaning": "Table of free logits."
+        },
+        {
+          "term": "d",
+          "meaning": "Normalized state visits under this table."
+        },
+        {
+          "term": "A",
+          "meaning": "Advantage under this policy."
+        }
+      ],
+      "algorithm": {
+        "title": "Read the factors",
+        "kind": "The coordinate derivative of return",
+        "steps": [
+          {
+            "title": "Select a state",
+            "detail": "Look up its normalized visit weight.",
+            "math": "d(s)",
+            "fallback": "Zero visits remove sensitivity to this coordinate."
+          },
+          {
+            "title": "Select an action",
+            "detail": "Multiply its probability by its advantage.",
+            "math": "p_a A(s,a)",
+            "fallback": "A finite logit gives positive probability."
+          },
+          {
+            "title": "Convert to return",
+            "detail": "Undo the normalization of the discounted law.",
+            "math": "\\partial_{sa}J=\\frac{d(s)p_a A(s,a)}{1-\\gamma}",
+            "fallback": "Discounting gives the last factor."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.lemma_10_2",
+        "BanditRLProof.PolicyGradient.covered_logit_zero"
+      ],
+      "source_theorems": [
+        {
+          "label": "Coordinate derivative of expected return",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+          "math": "\\partial_{sa}J=\\frac{d(s)p_a A(s,a)}{1-\\gamma}",
+          "fallback": "The derivative along the logit line has exactly the coefficient in (10.2).",
+          "plain": "The derivative along the logit line has exactly the coefficient in (10.2).",
+          "relationship": "Compose the general policy derivative with the line and evaluate its action.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Finite state and action sets, a fixed starting law and transition kernel, rewards in the unit interval, real logits and a discount in [0,1).",
+            "assumptions": "Finite discounted model with unit-interval rewards and a softmax kernel.",
+            "parameters": "Arbitrary start distribution and arbitrary entry.",
+            "guarantee": "The derivative along the logit line has exactly the coefficient in (10.2).",
+            "evaluation": "Check a positive derivative at discount zero and one half. Exhibit a zero derivative with nonzero advantage at an unreachable state."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The state distribution is normalized and the objective is an unnormalized discounted sum."
+          }
+        },
+        {
+          "label": "Zero derivative at a covered state",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+          "math": "\\partial_{sa}J=0\\iff A(s,a)=0",
+          "fallback": "At this state a zero derivative and a zero advantage are equivalent.",
+          "plain": "At this state a zero derivative and a zero advantage are equivalent.",
+          "relationship": "Eliminate every positive factor from the product.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite state and action sets, a fixed starting law and transition kernel, rewards in the unit interval, real logits and a discount in [0,1).",
+            "assumptions": "Positive initial probability at the selected state.",
+            "parameters": "Any action at the selected state.",
+            "guarantee": "At this state a zero derivative and a zero advantage are equivalent.",
+            "evaluation": "Check a positive derivative at discount zero and one half. Exhibit a zero derivative with nonzero advantage at an unreachable state."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Only this state's initial probability needs to be positive."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Same advantage, different slopes",
+        "intro": "Start at zero and always return there. A fair binary action pays one on the second action and zero on the first. The second action has advantage one half at both states.",
+        "steps": [
+          {
+            "title": "Visited state",
+            "detail": "With discount one half the state weight is one.",
+            "math": "1\\cdot(1/2)(1/2)/(1/2)=1/2",
+            "fallback": "The coordinate changes the expected return."
+          },
+          {
+            "title": "Unreachable state",
+            "detail": "The state weight is zero.",
+            "math": "0\\cdot(1/2)(1/2)/(1/2)=0",
+            "fallback": "The same advantage now gives a zero derivative."
+          },
+          {
+            "title": "No discount",
+            "detail": "Only the first action contributes at state zero.",
+            "math": "(1/2)(1/2)=1/4",
+            "fallback": "This checks the normalization factor."
+          }
+        ],
+        "takeaway": "A positive start probability at the chosen state lets a zero coordinate derivative certify zero advantage there.",
+        "boundary": "The converse can fail at an unreachable state even with positive action probabilities."
+      },
+      "proof_bridge": {
+        "title": "Differentiate the objective along a coordinate",
+        "summary": "Start with the policy-gradient theorem for the expected discounted sum. This includes the action at the initial state.",
+        "steps": [
+          {
+            "title": "Choose the curve",
+            "detail": "Perturb a single entry through the given table.",
+            "math": "t\\mapsto J(\\theta+t e_{sa})",
+            "fallback": "Its real derivative at zero is the partial derivative."
+          },
+          {
+            "title": "Apply the existing derivative",
+            "detail": "Use the chain rule on the expectation formula.",
+            "math": "D J(\\theta)[e_{sa}]",
+            "fallback": "The centered occupation sum computes this evaluation after scaling."
+          },
+          {
+            "title": "Use positivity",
+            "detail": "A positive initial mass forces a positive coefficient.",
+            "math": "\\mu(s)>0\\Rightarrow d(s)p_a>0",
+            "fallback": "Only the advantage can vanish in that product."
+          }
+        ],
+        "boundary": "The formula applies without full state coverage. The zero criterion here is a local consequence at a covered state."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "Coverage of states",
+          "pages": "printed p. 119 / PDF p. 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "sections": "The general policy gradient",
+          "pages": "printed p. 112 / PDF p. 124",
+          "pdf_page": 124,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124"
+        }
+      ]
     }
   ]
 }

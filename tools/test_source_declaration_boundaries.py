@@ -60,6 +60,22 @@ class SourceDeclarationBoundaryTests(unittest.TestCase):
         self.assertEqual({k: v for k, v in after[0].items() if k != "statement"},
                          {k: v for k, v in before[0].items() if k != "statement"})
 
+    def test_anonymous_local_instance_preserves_the_proposition(self):
+        lines = [
+            "theorem policy (x : X) :",
+            "    letI := markov x",
+            "    letI := measurable x",
+            "    value x = 1 := by",
+            "  exact proof x",
+        ]
+        self.assertEqual(
+            site.compact_statement(lines, 0),
+            "theorem policy (x : X) : letI := markov x letI := measurable x value x = 1",
+        )
+        inline = "theorem policy : letI := markov x; value x = 1"
+        self.assertEqual(site.compact_statement([inline + " := by exact proof x"], 0), inline)
+        self.assertEqual(site.compact_statement(["def outletI := 1"], 0), "def outletI")
+
     def test_stale_file_and_block_pins_fail_closed(self):
         for key in ("file_sha256", "block_LF_sha256"):
             with self.subTest(key=key):

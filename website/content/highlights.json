@@ -41746,6 +41746,194 @@
       "dependencies": [
         "BanditRL.OnlineConvex.kink_lower_iff"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.visit_lower",
+      "title": "Initial mass lower bound",
+      "chapter": "rl-visit-lower",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "Each state retains at least its initial contribution.",
+      "math": "(1-\\gamma)\\mu(s)\\le d(s)",
+      "intuition": "Use the flow equation and nonnegative transition masses.",
+      "why": "The initial state contributes a known amount to the discounted state distribution. Later transitions can only add mass. Separately, at each state the policy averages its own advantage to zero.",
+      "position": "Initial mass lower bound",
+      "proof_idea": "Use the flow equation and nonnegative transition masses.",
+      "lean_notes": "The joint law is normalized.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.average_flow"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.visit_positive",
+      "title": "Positive visits",
+      "chapter": "rl-visit-lower",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Starting in the selected state with positive probability gives positive visits.",
+      "math": "\\mu(s)>0\\Rightarrow d(s)>0",
+      "intuition": "Compare to the positive initial term.",
+      "why": "The initial state contributes a known amount to the discounted state distribution. Later transitions can only add mass. Separately, at each state the policy averages its own advantage to zero.",
+      "position": "Positive visits",
+      "proof_idea": "Compare to the positive initial term.",
+      "lean_notes": "The premise is local.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.visit_lower"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.advantage_center",
+      "title": "Mean advantage",
+      "chapter": "rl-visit-lower",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The action average is centered under the evaluating policy.",
+      "math": "\\sum_a\\pi(a\\mid s)A(s,a)=0",
+      "intuition": "Use the same policy twice in the row difference formula.",
+      "why": "The initial state contributes a known amount to the discounted state distribution. Later transitions can only add mass. Separately, at each state the policy averages its own advantage to zero.",
+      "position": "Mean advantage",
+      "proof_idea": "Use the same policy twice in the row difference formula.",
+      "lean_notes": "No initial distribution enters.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.row_difference"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.logit_log_derivative",
+      "title": "Log probability on the coordinate line",
+      "chapter": "rl-logit-unit",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "Only the selected row contributes to the derivative.",
+      "math": "\\mathbf{1}_{u=s}(\\mathbf{1}_{b=a}-p_a)",
+      "intuition": "Apply the general softmax path formula to a basis perturbation.",
+      "why": "The numerator changes only in the selected entry. The shared denominator changes every log probability in the same row. Other rows stay fixed.",
+      "position": "Log probability on the coordinate line",
+      "proof_idea": "Apply the general softmax path formula to a basis perturbation.",
+      "lean_notes": "The probability in the correction is that of the perturbed action.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.log_derivative"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.logit_entry",
+      "title": "Differentiable entries",
+      "chapter": "rl-logit-unit",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Every probability entry has its Fréchet derivative.",
+      "math": "D\\pi_\\theta(b\\mid u)",
+      "intuition": "Project the differentiable table onto two coordinates.",
+      "why": "The numerator changes only in the selected entry. The shared denominator changes every log probability in the same row. Other rows stay fixed.",
+      "position": "Differentiable entries",
+      "proof_idea": "Project the differentiable table onto two coordinates.",
+      "lean_notes": "The kernel stores singleton probabilities.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.tabular_policy",
+        "BanditRLProof.PolicyGradient.softmax_table_mass"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.logit_score",
+      "title": "Evaluating the score",
+      "chapter": "rl-logit-unit",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The existing supported score gives the same derivative along the chosen line.",
+      "math": "S_{ub}(e_{sa})=D\\log\\pi_{ub}[e_{sa}]",
+      "intuition": "Compare two derivatives of one real path.",
+      "why": "The numerator changes only in the selected entry. The shared denominator changes every log probability in the same row. Other rows stay fixed.",
+      "position": "Evaluating the score",
+      "proof_idea": "Compare two derivatives of one real path.",
+      "lean_notes": "Every finite logit yields positive probability.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.logit_entry",
+        "BanditRLProof.PolicyGradient.logit_log_derivative",
+        "BanditRLProof.PolicyGradient.score_on_support"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.centered_indicator",
+      "title": "Centered indicator",
+      "chapter": "rl-logit-occupation",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A weighted zero mean removes the common correction.",
+      "math": "\\sum_b p_b f_b(\\mathbf{1}_{b=a}-p_a)=p_a f_a",
+      "intuition": "Expand the finite sum and select one index.",
+      "why": "The score selects one state. Inside its row, the denominator correction multiplies the mean advantage. This mean is zero, so only one action contributes to the final expression.",
+      "position": "Centered indicator",
+      "proof_idea": "Expand the finite sum and select one index.",
+      "lean_notes": "The identity works for arbitrary real weights.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.logit_occupation",
+      "title": "Occupation applied to a coordinate",
+      "chapter": "rl-logit-occupation",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "This is the expectation of advantage times the coordinate score.",
+      "math": "d(s)\\pi(a\\mid s)A(s,a)",
+      "intuition": "Remove other rows, factor the joint mass and center the advantage.",
+      "why": "The score selects one state. Inside its row, the denominator correction multiplies the mean advantage. This mean is zero, so only one action contributes to the final expression.",
+      "position": "Occupation applied to a coordinate",
+      "proof_idea": "Remove other rows, factor the joint mass and center the advantage.",
+      "lean_notes": "There is no division by state mass.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.logit_score",
+        "BanditRLProof.PolicyGradient.advantage_center",
+        "BanditRLProof.PolicyGradient.discounted_factor",
+        "BanditRLProof.PolicyGradient.centered_indicator"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.lemma_10_2",
+      "title": "Coordinate derivative of expected return",
+      "chapter": "rl-logit-return",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "The derivative along the logit line has exactly the coefficient in (10.2).",
+      "math": "\\partial_{sa}J=\\frac{d(s)p_a A(s,a)}{1-\\gamma}",
+      "intuition": "Compose the general policy derivative with the line and evaluate its action.",
+      "why": "The derivative of expected discounted return with respect to one logit is the product of a visit weight, a policy probability and the advantage, divided by one minus the discount. Coverage determines when a zero slope forces zero advantage.",
+      "position": "Coordinate derivative of expected return",
+      "proof_idea": "Compose the general policy derivative with the line and evaluate its action.",
+      "lean_notes": "The state distribution is normalized and the objective is an unnormalized discounted sum.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.score_advantage_derivative",
+        "BanditRLProof.PolicyGradient.logit_entry",
+        "BanditRLProof.PolicyGradient.logit_occupation"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.covered_logit_zero",
+      "title": "Zero derivative at a covered state",
+      "chapter": "rl-logit-return",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "At this state a zero derivative and a zero advantage are equivalent.",
+      "math": "\\partial_{sa}J=0\\iff A(s,a)=0",
+      "intuition": "Eliminate every positive factor from the product.",
+      "why": "The derivative of expected discounted return with respect to one logit is the product of a visit weight, a policy probability and the advantage, divided by one minus the discount. Coverage determines when a zero slope forces zero advantage.",
+      "position": "Zero derivative at a covered state",
+      "proof_idea": "Eliminate every positive factor from the product.",
+      "lean_notes": "Only this state's initial probability needs to be positive.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.lemma_10_2",
+        "BanditRLProof.PolicyGradient.visit_positive",
+        "BanditRLProof.StochasticGradientBandit.softmaxProbability_pos"
+      ]
     }
   ]
 }

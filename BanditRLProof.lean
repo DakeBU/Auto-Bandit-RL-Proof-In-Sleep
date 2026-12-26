@@ -1323,3 +1323,7 @@ import BanditRLProof.OnlineCurvatureSum
 import BanditRLProof.OnlineHalfSquare
 import BanditRLProof.OnlineKinkCurvature
 import BanditRLProof.OnlineKinkSupports
+import BanditRLProof.RL.VisitLower
+import BanditRLProof.RL.LogitUnit
+import BanditRLProof.RL.LogitOccupation
+import BanditRLProof.RL.LogitReturn
