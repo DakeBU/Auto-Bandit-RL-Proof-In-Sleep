@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Supporting derivative estimates for Proposition 10.1, printed p. 120 / PDF p. 132",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use a finite Euclidean table with coordinate projection Pᵢ. Fix x in an open set U where the real continuation function f is smooth. Write Fⱼ for the operator norm of its jth derivative at x and F₀ for its absolute value.",
+    "Use a finite Euclidean parameter space and a selected entry."
+  ],
+  "representation": [
+    "Each estimate is for one product. Bounding a full derivative of the chain value still requires controlling the recurrence.",
+    "The complement has offset one and slope equal to minus the projection."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.coordinate_iter_bound": {
+      "header": "theorem coordinate_iter_bound {I : Type*} [Fintype I] (i : I) :\n    ‖(EuclideanSpace.proj i : EuclideanSpace ℝ I →L[ℝ] ℝ)‖ ≤ 1",
+      "sha256": "afd649ca806cd8aeca2133a49057a83e84918bf19f8ebcc427c8029089f3b992"
+    },
+    "BanditRLProof.PolicyGradient.coordinate_iter_product": {
+      "header": "theorem coordinate_iter_product {I : Type*} [Fintype I] (i : I)\n    {U : Set (EuclideanSpace ℝ I)} (hU : IsOpen U) (x : EuclideanSpace ℝ I) (hx : x ∈ U)\n    (f : EuclideanSpace ℝ I → ℝ) (hf : ContDiffOn ℝ ∞ f U) (n : ℕ) :\n    ‖iteratedFDeriv ℝ (n+1) (fun y : EuclideanSpace ℝ I => y i * f y) x‖ ≤\n      |x i| * ‖iteratedFDeriv ℝ (n+1) f x‖ + ((n:ℝ)+1) * ‖iteratedFDeriv ℝ n f x‖",
+      "sha256": "8982f0149cf7c57b34a505ab96cb6806e0f13a63c60628ed4a17a1c5f53cc57b"
+    },
+    "BanditRLProof.PolicyGradient.complementary_iter_product": {
+      "header": "theorem complementary_iter_product {I : Type*} [Fintype I] (i : I)\n    {U : Set (EuclideanSpace ℝ I)} (hU : IsOpen U) (x : EuclideanSpace ℝ I) (hx : x ∈ U)\n    (f : EuclideanSpace ℝ I → ℝ) (hf : ContDiffOn ℝ ∞ f U) (n : ℕ) :\n    ‖iteratedFDeriv ℝ (n+1) (fun y : EuclideanSpace ℝ I => (1-y i) * f y) x‖ ≤\n      |1-x i| * ‖iteratedFDeriv ℝ (n+1) f x‖ + ((n:ℝ)+1) * ‖iteratedFDeriv ℝ n f x‖",
+      "sha256": "ded4499a4713728e8e01778c070e0acf33197042781f1e2213b7ca53e8c8faf7"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ChainLeibniz.lean": "c9e676d7d87ef7c4bf13c2b72c2c9c4814318e334d3317692d6969947dfd4841"
+  },
+  "blind_packet_sha256": "4a5683ba42d3b5b71516725da359036768cd1d66c1dd410cfb3c5a7858cfe3d6",
+  "packet_digests": [
+    "4a5683ba42d3b5b71516725da359036768cd1d66c1dd410cfb3c5a7858cfe3d6"
+  ],
+  "reviewed_statement": "theorem coordinate_iter_bound {I : Type*} [Fintype I] (i : I) :\n    ‖(EuclideanSpace.proj i : EuclideanSpace ℝ I →L[ℝ] ℝ)‖ ≤ 1\n\ntheorem coordinate_iter_product {I : Type*} [Fintype I] (i : I)\n    {U : Set (EuclideanSpace ℝ I)} (hU : IsOpen U) (x : EuclideanSpace ℝ I) (hx : x ∈ U)\n    (f : EuclideanSpace ℝ I → ℝ) (hf : ContDiffOn ℝ ∞ f U) (n : ℕ) :\n    ‖iteratedFDeriv ℝ (n+1) (fun y : EuclideanSpace ℝ I => y i * f y) x‖ ≤\n      |x i| * ‖iteratedFDeriv ℝ (n+1) f x‖ + ((n:ℝ)+1) * ‖iteratedFDeriv ℝ n f x‖\n\ntheorem complementary_iter_product {I : Type*} [Fintype I] (i : I)\n    {U : Set (EuclideanSpace ℝ I)} (hU : IsOpen U) (x : EuclideanSpace ℝ I) (hx : x ∈ U)\n    (f : EuclideanSpace ℝ I → ℝ) (hf : ContDiffOn ℝ ∞ f U) (n : ℕ) :\n    ‖iteratedFDeriv ℝ (n+1) (fun y : EuclideanSpace ℝ I => (1-y i) * f y) x‖ ≤\n      |1-x i| * ‖iteratedFDeriv ℝ (n+1) f x‖ + ((n:ℝ)+1) * ‖iteratedFDeriv ℝ n f x‖",
+  "correspondence": "Each bound concerns the operator norm of one product on a specified open set."
+}

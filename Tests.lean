@@ -885,3 +885,6 @@ import Tests.ChainValueClause
 import Tests.ChainStrip
 import Tests.ChainInterpolation
 import Tests.ChainExtension
+import Tests.AffineFactor
+import Tests.AffineProduct
+import Tests.ChainLeibniz

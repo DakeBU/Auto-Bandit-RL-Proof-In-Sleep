@@ -143057,6 +143057,555 @@
           "sections": "Policy parameters and starting state"
         }
       ]
+    },
+    {
+      "slug": "rl-affine-factor",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 120 / PDF p. 132",
+        "pdf_page": 132,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Supporting derivative estimates for Proposition 10.1"
+      },
+      "notation": [
+        {
+          "term": "g",
+          "meaning": "The affine weight."
+        },
+        {
+          "term": "a",
+          "meaning": "The continuous linear part."
+        },
+        {
+          "term": "b",
+          "meaning": "The constant part."
+        },
+        {
+          "term": "Dᵏ",
+          "meaning": "The derivative of order k."
+        }
+      ],
+      "algorithm": {
+        "title": "Separate the three cases",
+        "kind": "Differentiate an affine weight",
+        "steps": [
+          {
+            "title": "Read the weight",
+            "detail": "At order zero use the function value.",
+            "math": "g(x)=b+a(x)",
+            "fallback": "The offset still matters."
+          },
+          {
+            "title": "Take one derivative",
+            "detail": "The offset disappears.",
+            "math": "Dg(x)=a",
+            "fallback": "The derivative is the same at every point."
+          },
+          {
+            "title": "Differentiate again",
+            "detail": "A constant derivative has no variation.",
+            "math": "D^2g(x)=0",
+            "fallback": "Every subsequent derivative is also zero."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.affine_iter_first",
+        "BanditRLProof.PolicyGradient.affine_iter_higher",
+        "BanditRLProof.PolicyGradient.affine_iter_budget"
+      ],
+      "source_theorems": [
+        {
+          "label": "First derivative",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "\\|Dg(x)\\|=\\|a\\|",
+          "fallback": "The derivative norm equals the slope norm.",
+          "plain": "The derivative norm equals the slope norm.",
+          "relationship": "Differentiate the constant plus the continuous linear map.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let E be a real normed space. The weight g is a constant b plus a continuous real-valued linear map a on E. Use the operator norm of each iterated Fréchet derivative.",
+            "assumptions": "An affine real-valued weight.",
+            "parameters": "Any input x and constant b.",
+            "guarantee": "The derivative norm equals the slope norm.",
+            "evaluation": "Which part of an affine weight controls its first derivative?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The norm is unchanged by identifying the first multilinear derivative with the linear one."
+          }
+        },
+        {
+          "label": "Higher derivatives",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "\\|D^i g(x)\\|=0",
+          "fallback": "Every derivative from order two onward vanishes.",
+          "plain": "Every derivative from order two onward vanishes.",
+          "relationship": "Differentiate the constant derivative map.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let E be a real normed space. The weight g is a constant b plus a continuous real-valued linear map a on E. Use the operator norm of each iterated Fréchet derivative.",
+            "assumptions": "An affine weight and i at least two.",
+            "parameters": "Any input x.",
+            "guarantee": "Every derivative from order two onward vanishes.",
+            "evaluation": "Which part of an affine weight controls its first derivative?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The assertion starts at order two."
+          }
+        },
+        {
+          "label": "Unit slope",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "\\|D^{n+1}g(x)\\|\\le 1",
+          "fallback": "All positive derivative orders have norm at most one.",
+          "plain": "All positive derivative orders have norm at most one.",
+          "relationship": "Combine the first and higher orders.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let E be a real normed space. The weight g is a constant b plus a continuous real-valued linear map a on E. Use the operator norm of each iterated Fréchet derivative.",
+            "assumptions": "The slope has operator norm at most one.",
+            "parameters": "Any input x and natural n.",
+            "guarantee": "All positive derivative orders have norm at most one.",
+            "evaluation": "Which part of an affine weight controls its first derivative?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This says nothing about the size of the weight itself."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "First probability and remaining mass",
+        "intro": "Compare the functions t and 1−t at t equal to one fifth.",
+        "steps": [
+          {
+            "title": "Evaluate",
+            "detail": "At this point the two values differ.",
+            "math": "(g_1,g_2)=(1/5,4/5)",
+            "fallback": "The weights add up to one."
+          },
+          {
+            "title": "Compare slopes",
+            "detail": "The slopes have opposite signs.",
+            "math": "(Dg_1,Dg_2)=(1,-1)",
+            "fallback": "Both slopes have norm one."
+          },
+          {
+            "title": "Check second order",
+            "detail": "Both slopes are constant.",
+            "math": "D^2g_1=D^2g_2=0",
+            "fallback": "No second derivative of either weight survives."
+          }
+        ],
+        "takeaway": "The sign affects the derivative but disappears from its norm.",
+        "boundary": "The derivative calculation works at any real input. A probability interpretation imposes additional constraints."
+      },
+      "proof_bridge": {
+        "title": "Pass from the linear part to all positive orders",
+        "summary": "Treat the first order separately before using the zero derivative of a constant.",
+        "steps": [
+          {
+            "title": "Identify the map",
+            "detail": "The increment is exactly the linear part applied to the step.",
+            "math": "g(x+h)-g(x)=a(h)",
+            "fallback": "The first derivative has no remainder."
+          },
+          {
+            "title": "Use a constant map",
+            "detail": "The derivative does not depend on x.",
+            "math": "Dg(x+h)-Dg(x)=0",
+            "fallback": "Differentiation now gives zero."
+          },
+          {
+            "title": "Bound the orders",
+            "detail": "Assume the slope norm is at most one.",
+            "math": "\\|D^{n+1}g(x)\\|\\le 1",
+            "fallback": "The first order uses the assumption. Later orders vanish."
+          }
+        ],
+        "boundary": "For a general linear map the slope norm can depend on the dimension. A unit bound requires a separate hypothesis."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 119 / PDF p. 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+          "sections": "Three free coordinates per policy row"
+        }
+      ]
+    },
+    {
+      "slug": "rl-affine-product",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 120 / PDF p. 132",
+        "pdf_page": 132,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Supporting derivative estimates for Proposition 10.1"
+      },
+      "notation": [
+        {
+          "term": "k",
+          "meaning": "A positive derivative order."
+        },
+        {
+          "term": "Fⱼ",
+          "meaning": "Norm of the continuation derivative of order j at x."
+        },
+        {
+          "term": "A",
+          "meaning": "Operator norm of the linear part of g."
+        },
+        {
+          "term": "G",
+          "meaning": "Absolute value of g at x."
+        }
+      ],
+      "algorithm": {
+        "title": "Count hits on the affine factor",
+        "kind": "Apply the iterated product rule",
+        "steps": [
+          {
+            "title": "No hit",
+            "detail": "All k derivatives act on f.",
+            "math": "G F_k",
+            "fallback": "Keep the absolute weight."
+          },
+          {
+            "title": "One hit",
+            "detail": "There are k places for the derivative of g.",
+            "math": "k A F_{k-1}",
+            "fallback": "The remaining order is one lower."
+          },
+          {
+            "title": "Two or more hits",
+            "detail": "Every higher derivative of the weight is zero.",
+            "math": "D^j g=0\\quad(j\\ge2)",
+            "fallback": "These terms drop out."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.affine_iter_product",
+        "BanditRLProof.PolicyGradient.affine_iter_unit"
+      ],
+      "source_theorems": [
+        {
+          "label": "General product",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "\\|D^k(gf)(x)\\|\\le G F_k+k A F_{k-1}",
+          "fallback": "The product derivative costs at most the unchanged weight term plus k first-order weight terms.",
+          "plain": "The product derivative costs at most the unchanged weight term plus k first-order weight terms.",
+          "relationship": "Use the product estimate and remove every higher-order affine derivative.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix x in an open subset U of a real normed space. Let f be smooth on U and let g be the affine map b+a. Use Fⱼ for the norm of the jth derivative of f at x, with F₀ equal to the absolute function value.",
+            "assumptions": "A smooth second factor on an open neighborhood.",
+            "parameters": "Any positive order k and affine factor g.",
+            "guarantee": "The product derivative costs at most the unchanged weight term plus k first-order weight terms.",
+            "evaluation": "If g vanishes at x, can the derivative of the product remain nonzero?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The slope can be large."
+          }
+        },
+        {
+          "label": "Unit slope product",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "\\|D^k(gf)(x)\\|\\le G F_k+k F_{k-1}",
+          "fallback": "A slope of norm at most one bounds the coefficient of the lower-order norm by k.",
+          "plain": "A slope of norm at most one bounds the coefficient of the lower-order norm by k.",
+          "relationship": "Use the nonnegativity of the remaining factors.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix x in an open subset U of a real normed space. Let f be smooth on U and let g be the affine map b+a. Use Fⱼ for the norm of the jth derivative of f at x, with F₀ equal to the absolute function value.",
+            "assumptions": "Smoothness on U, x in U and A at most one.",
+            "parameters": "A positive order k.",
+            "guarantee": "A slope of norm at most one bounds the coefficient of the lower-order norm by k.",
+            "evaluation": "If g vanishes at x, can the derivative of the product remain nonzero?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The unchanged weight is not replaced by one."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Multiplication by the real variable",
+        "intro": "At the origin let g(t)=t and f(t)=3+2t.",
+        "steps": [
+          {
+            "title": "Multiply",
+            "detail": "Write out the product before differentiating.",
+            "math": "g(t)f(t)=3t+2t^2",
+            "fallback": "The product vanishes at zero."
+          },
+          {
+            "title": "Differentiate once",
+            "detail": "At zero the unchanged weight contributes nothing.",
+            "math": "D(gf)(0)=3",
+            "fallback": "The derivative is f evaluated at zero."
+          },
+          {
+            "title": "Differentiate twice",
+            "detail": "The coefficient two appears in the second derivative.",
+            "math": "D^2(gf)(0)=4",
+            "fallback": "Twice the first derivative of f has magnitude four."
+          }
+        ],
+        "takeaway": "Removing the term where the derivative hits the weight would give the wrong bound at the origin.",
+        "boundary": "This example uses a single real variable. For a vector coordinate the derivative is a scaled projection."
+      },
+      "proof_bridge": {
+        "title": "Use smoothness only where it is available",
+        "summary": "The general product estimate is first applied on the open set containing the point.",
+        "steps": [
+          {
+            "title": "Localize",
+            "detail": "An open set containing x is a neighborhood of x.",
+            "math": "x\\in U",
+            "fallback": "Derivatives within U agree with ordinary derivatives there."
+          },
+          {
+            "title": "Remove higher weight orders",
+            "detail": "The only coefficients left are one and k.",
+            "math": "\\binom{k}{0}=1,\\quad\\binom{k}{1}=k",
+            "fallback": "Only the first two summands can remain."
+          },
+          {
+            "title": "Use a slope bound",
+            "detail": "If the slope norm is at most one, bound the second term.",
+            "math": "k A F_{k-1}\\le k F_{k-1}",
+            "fallback": "No separate dimension factor enters."
+          }
+        ],
+        "boundary": "This is a norm inequality. Terms in the derivative of a particular product can cancel."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 119 / PDF p. 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+          "sections": "Three free coordinates per policy row"
+        }
+      ]
+    },
+    {
+      "slug": "rl-chain-leibniz",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 120 / PDF p. 132",
+        "pdf_page": 132,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Supporting derivative estimates for Proposition 10.1"
+      },
+      "notation": [
+        {
+          "term": "Pᵢ",
+          "meaning": "Projection onto one Euclidean table entry."
+        },
+        {
+          "term": "p",
+          "meaning": "The selected entry of x."
+        },
+        {
+          "term": "Fⱼ",
+          "meaning": "The jth derivative norm of f at x."
+        },
+        {
+          "term": "k",
+          "meaning": "A positive order."
+        }
+      ],
+      "algorithm": {
+        "title": "Check the two linear parts",
+        "kind": "Bound both transition weights",
+        "steps": [
+          {
+            "title": "Select an entry",
+            "detail": "Its absolute value is at most the length of the full vector.",
+            "math": "|P_i h|\\le \\|h\\|",
+            "fallback": "A unit input gives an output of magnitude at most one."
+          },
+          {
+            "title": "Change sign",
+            "detail": "The linear part of one minus the entry is the negative projection.",
+            "math": "\\|-P_i\\|=\\|P_i\\|",
+            "fallback": "Both slopes satisfy the same bound."
+          },
+          {
+            "title": "Keep the value",
+            "detail": "Use the two different unchanged factors.",
+            "math": "|p|,\\quad |1-p|",
+            "fallback": "Only the first coefficients differ."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.coordinate_iter_bound",
+        "BanditRLProof.PolicyGradient.coordinate_iter_product",
+        "BanditRLProof.PolicyGradient.complementary_iter_product"
+      ],
+      "source_theorems": [
+        {
+          "label": "Projection norm",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "\\|P_i\\|\\le 1",
+          "fallback": "The coordinate projection has norm at most one.",
+          "plain": "The coordinate projection has norm at most one.",
+          "relationship": "Bound the entry by the length of the table.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a finite Euclidean table with coordinate projection Pᵢ. Fix x in an open set U where the real continuation function f is smooth. Write Fⱼ for the operator norm of its jth derivative at x and F₀ for its absolute value.",
+            "assumptions": "A finite Euclidean table.",
+            "parameters": "Any valid coordinate i.",
+            "guarantee": "The coordinate projection has norm at most one.",
+            "evaluation": "Which coefficient changes when a probability is replaced by its complement?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The index selects one scalar component."
+          }
+        },
+        {
+          "label": "Coordinate factor",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "\\|D^k(P_i f)\\|\\le |p|F_k+kF_{k-1}",
+          "fallback": "A coordinate weight contributes the absolute coordinate and k lower-order terms.",
+          "plain": "A coordinate weight contributes the absolute coordinate and k lower-order terms.",
+          "relationship": "Choose the coordinate projection as the slope.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a finite Euclidean table with coordinate projection Pᵢ. Fix x in an open set U where the real continuation function f is smooth. Write Fⱼ for the operator norm of its jth derivative at x and F₀ for its absolute value.",
+            "assumptions": "The continuation is smooth on an open set containing x.",
+            "parameters": "Any positive order k and coordinate i.",
+            "guarantee": "A coordinate weight contributes the absolute coordinate and k lower-order terms.",
+            "evaluation": "Which coefficient changes when a probability is replaced by its complement?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The norm is evaluated at x."
+          }
+        },
+        {
+          "label": "Complement factor",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "\\|D^k((1-P_i)f)\\|\\!\\le\\! |1-p|F_k+kF_{k-1}",
+          "fallback": "The complementary weight uses the absolute complement and the same lower-order coefficient.",
+          "plain": "The complementary weight uses the absolute complement and the same lower-order coefficient.",
+          "relationship": "Negate the projection and set the offset to one.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a finite Euclidean table with coordinate projection Pᵢ. Fix x in an open set U where the real continuation function f is smooth. Write Fⱼ for the operator norm of its jth derivative at x and F₀ for its absolute value.",
+            "assumptions": "The continuation is smooth on an open set containing x.",
+            "parameters": "Any positive order k and coordinate i.",
+            "guarantee": "The complementary weight uses the absolute complement and the same lower-order coefficient.",
+            "evaluation": "Which coefficient changes when a probability is replaced by its complement?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The norm bound uses absolute values even outside the probability interval."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A vector derivative at zero",
+        "intro": "Consider a table of six rows with three entries per row. Use the coordinate in the third row and first column. Suppose f is smooth with value three at the origin.",
+        "steps": [
+          {
+            "title": "Evaluate the product",
+            "detail": "The selected coordinate vanishes.",
+            "math": "P_i(0)f(0)=0",
+            "fallback": "The product at zero is zero."
+          },
+          {
+            "title": "Apply a direction",
+            "detail": "The derivative acts on the step by projection.",
+            "math": "D(P_i f)(0)[h]=3P_i h",
+            "fallback": "The derivative is a functional."
+          },
+          {
+            "title": "Take the norm",
+            "detail": "Control the result on all unit inputs.",
+            "math": "\\|D(P_i f)(0)\\|\\le3",
+            "fallback": "The bound has no factor of eighteen."
+          }
+        ],
+        "takeaway": "The derivative can be nonzero even at a zero coordinate.",
+        "boundary": "The example evaluates a smooth product on the ambient table. It imposes no policy feasibility at zero."
+      },
+      "proof_bridge": {
+        "title": "Use one bound with two signs",
+        "summary": "The general estimate retains both the weight value and the slope norm.",
+        "steps": [
+          {
+            "title": "Right branch",
+            "detail": "Set the affine offset to zero and slope to the projection.",
+            "math": "g(x)=p",
+            "fallback": "Use the selected coordinate."
+          },
+          {
+            "title": "Left branch",
+            "detail": "Set the offset to one and slope to the negative projection.",
+            "math": "g(x)=1-p",
+            "fallback": "Use the sum of the other probabilities when the row is legal."
+          },
+          {
+            "title": "Compare the costs",
+            "detail": "Each differentiated weight costs at most one per location.",
+            "math": "k F_{k-1}",
+            "fallback": "A continuation of one lower derivative order remains."
+          }
+        ],
+        "boundary": "Each estimate is for one product. Bounding a full derivative of the chain value still requires controlling the recurrence."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 119 / PDF p. 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+          "sections": "Three free coordinates per policy row"
+        }
+      ]
     }
   ]
 }

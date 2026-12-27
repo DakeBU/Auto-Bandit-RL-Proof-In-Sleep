@@ -50784,6 +50784,150 @@
         "BanditRLProof.PolicyGradient.chain_interior_step",
         "BanditRLProof.PolicyGradient.chain_action_stream"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.affine_iter_first",
+      "title": "First derivative",
+      "chapter": "rl-affine-factor",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The derivative norm equals the slope norm.",
+      "math": "\\|Dg(x)\\|=\\|a\\|",
+      "intuition": "Differentiate the constant plus the continuous linear map.",
+      "why": "In the direct parameterization both a single action coordinate and its complement are affine. Their first derivatives are constant, so any term differentiating the same weight twice vanishes.",
+      "position": "First derivative",
+      "proof_idea": "Differentiate the constant plus the continuous linear map.",
+      "lean_notes": "The norm is unchanged by identifying the first multilinear derivative with the linear one.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.affine_iter_higher",
+      "title": "Higher derivatives",
+      "chapter": "rl-affine-factor",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Every derivative from order two onward vanishes.",
+      "math": "\\|D^i g(x)\\|=0",
+      "intuition": "Differentiate the constant derivative map.",
+      "why": "In the direct parameterization both a single action coordinate and its complement are affine. Their first derivatives are constant, so any term differentiating the same weight twice vanishes.",
+      "position": "Higher derivatives",
+      "proof_idea": "Differentiate the constant derivative map.",
+      "lean_notes": "The assertion starts at order two.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.affine_iter_first"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.affine_iter_budget",
+      "title": "Unit slope",
+      "chapter": "rl-affine-factor",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "All positive derivative orders have norm at most one.",
+      "math": "\\|D^{n+1}g(x)\\|\\le 1",
+      "intuition": "Combine the first and higher orders.",
+      "why": "In the direct parameterization both a single action coordinate and its complement are affine. Their first derivatives are constant, so any term differentiating the same weight twice vanishes.",
+      "position": "Unit slope",
+      "proof_idea": "Combine the first and higher orders.",
+      "lean_notes": "This says nothing about the size of the weight itself.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.affine_iter_first",
+        "BanditRLProof.PolicyGradient.affine_iter_higher"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.affine_iter_product",
+      "title": "General product",
+      "chapter": "rl-affine-product",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The product derivative costs at most the unchanged weight term plus k first-order weight terms.",
+      "math": "\\|D^k(gf)(x)\\|\\le G F_k+k A F_{k-1}",
+      "intuition": "Use the product estimate and remove every higher-order affine derivative.",
+      "why": "In a product of a weight and a continuation value, all k derivatives can hit the continuation. Exactly one may instead hit the weight, with k choices of which derivative does so.",
+      "position": "General product",
+      "proof_idea": "Use the product estimate and remove every higher-order affine derivative.",
+      "lean_notes": "The slope can be large.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.affine_iter_first",
+        "BanditRLProof.PolicyGradient.affine_iter_higher"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.affine_iter_unit",
+      "title": "Unit slope product",
+      "chapter": "rl-affine-product",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "A slope of norm at most one bounds the coefficient of the lower-order norm by k.",
+      "math": "\\|D^k(gf)(x)\\|\\le G F_k+k F_{k-1}",
+      "intuition": "Use the nonnegativity of the remaining factors.",
+      "why": "In a product of a weight and a continuation value, all k derivatives can hit the continuation. Exactly one may instead hit the weight, with k choices of which derivative does so.",
+      "position": "Unit slope product",
+      "proof_idea": "Use the nonnegativity of the remaining factors.",
+      "lean_notes": "The unchanged weight is not replaced by one.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.affine_iter_product"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.coordinate_iter_bound",
+      "title": "Projection norm",
+      "chapter": "rl-chain-leibniz",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The coordinate projection has norm at most one.",
+      "math": "\\|P_i\\|\\le 1",
+      "intuition": "Bound the entry by the length of the table.",
+      "why": "Moving right uses the first coordinate. Moving left uses its complement. Their linear parts have opposite signs and the same unit norm bound, so the lower-order terms have the same coefficient.",
+      "position": "Projection norm",
+      "proof_idea": "Bound the entry by the length of the table.",
+      "lean_notes": "The index selects one scalar component.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.coordinate_iter_product",
+      "title": "Coordinate factor",
+      "chapter": "rl-chain-leibniz",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "A coordinate weight contributes the absolute coordinate and k lower-order terms.",
+      "math": "\\|D^k(P_i f)\\|\\le |p|F_k+kF_{k-1}",
+      "intuition": "Choose the coordinate projection as the slope.",
+      "why": "Moving right uses the first coordinate. Moving left uses its complement. Their linear parts have opposite signs and the same unit norm bound, so the lower-order terms have the same coefficient.",
+      "position": "Coordinate factor",
+      "proof_idea": "Choose the coordinate projection as the slope.",
+      "lean_notes": "The norm is evaluated at x.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.affine_iter_unit",
+        "BanditRLProof.PolicyGradient.coordinate_iter_bound"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.complementary_iter_product",
+      "title": "Complement factor",
+      "chapter": "rl-chain-leibniz",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The complementary weight uses the absolute complement and the same lower-order coefficient.",
+      "math": "\\|D^k((1-P_i)f)\\|\\!\\le\\! |1-p|F_k+kF_{k-1}",
+      "intuition": "Negate the projection and set the offset to one.",
+      "why": "Moving right uses the first coordinate. Moving left uses its complement. Their linear parts have opposite signs and the same unit norm bound, so the lower-order terms have the same coefficient.",
+      "position": "Complement factor",
+      "proof_idea": "Negate the projection and set the offset to one.",
+      "lean_notes": "The norm bound uses absolute values even outside the probability interval.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.affine_iter_unit",
+        "BanditRLProof.PolicyGradient.coordinate_iter_bound"
+      ]
     }
   ]
 }

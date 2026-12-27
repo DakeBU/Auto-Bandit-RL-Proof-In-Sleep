@@ -1498,3 +1498,6 @@ import BanditRLProof.RL.ChainValueClause
 import BanditRLProof.RL.ChainStrip
 import BanditRLProof.RL.ChainInterpolation
 import BanditRLProof.RL.ChainExtension
+import BanditRLProof.RL.AffineFactor
+import BanditRLProof.RL.AffineProduct
+import BanditRLProof.RL.ChainLeibniz
