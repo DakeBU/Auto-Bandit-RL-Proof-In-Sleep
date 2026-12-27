@@ -815,3 +815,6 @@ import Tests.OnlineBallDiameter
 import Tests.OnlineMatrixNorm
 import Tests.OnlineMatrixScores
 import Tests.OnlineMatrixDual
+import Tests.PenrosePair
+import Tests.PenroseMinimum
+import Tests.PenroseExistence

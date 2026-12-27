@@ -46826,6 +46826,129 @@
         "BanditRL.OnlineConvex.dual_bounds",
         "BanditRL.OnlineConvex.example4_19"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.penrose_residual",
+      "title": "Unattainable data",
+      "chapter": "rl-penrose-pair",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The residual is perpendicular to every attainable output.",
+      "math": "\\langle y-FGy,Fz\\rangle=0",
+      "intuition": "Move the symmetric product onto the forward image.",
+      "why": "The attainable part of a target and the visible part of a parameter answer different questions. The two products of a map and its pseudoinverse separate them.",
+      "position": "Unattainable data",
+      "proof_idea": "Move the symmetric product onto the forward image.",
+      "lean_notes": "The datum can lie outside the image.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.penrose_kernel",
+      "title": "Invisible parameters",
+      "chapter": "rl-penrose-pair",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The selected solution has no component in any kernel direction.",
+      "math": "Fz=0\\implies\\langle Gy,z\\rangle=0",
+      "intuition": "Insert the second sandwich identity before using symmetry.",
+      "why": "The attainable part of a target and the visible part of a parameter answer different questions. The two products of a map and its pseudoinverse separate them.",
+      "position": "Invisible parameters",
+      "proof_idea": "Insert the second sandwich identity before using symmetry.",
+      "lean_notes": "The test vector must lie in the kernel.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.penrose_solution",
+      "title": "Exact fit and squared excess",
+      "chapter": "rl-penrose-minimum",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The inverse fits the datum and the excess has a known squared length.",
+      "math": "\\begin{gathered}FGy=y\\\\ \\|x\\|^2=\\|Gy\\|^2+\\|x-Gy\\|^2\\end{gathered}",
+      "intuition": "Split x into the chosen point and a kernel vector.",
+      "why": "Any other exact solution differs by a vector that the forward map kills. Its squared length increases by precisely the squared length of that difference.",
+      "position": "Exact fit and squared excess",
+      "proof_idea": "Split x into the chosen point and a kernel vector.",
+      "lean_notes": "The premise supplies an exact solution.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.penrose_kernel"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.penrose_minimum",
+      "title": "Unique minimum",
+      "chapter": "rl-penrose-minimum",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Equality holds exactly when x equals Gy.",
+      "math": "\\|Gy\\|\\le\\|x\\|",
+      "intuition": "A zero squared excess can only come from the zero vector.",
+      "why": "Any other exact solution differs by a vector that the forward map kills. Its squared length increases by precisely the squared length of that difference.",
+      "position": "Unique minimum",
+      "proof_idea": "A zero squared excess can only come from the zero vector.",
+      "lean_notes": "No lower bound on a singular value enters.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.penrose_solution"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.penrose_fit",
+      "title": "The same fit",
+      "chapter": "rl-penrose-existence",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Both candidates recover the same attainable part of every target.",
+      "math": "FGy=FHy",
+      "intuition": "Test both residuals against the difference of the two fits.",
+      "why": "Two candidate inverses first give the same fitted data and then the same parameters. In finite dimension there is always such an inverse.",
+      "position": "The same fit",
+      "proof_idea": "Test both residuals against the difference of the two fits.",
+      "lean_notes": "This conclusion also covers inconsistent data.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.penrose_residual"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.penrose_unique",
+      "title": "The same inverse",
+      "chapter": "rl-penrose-existence",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The remaining difference is a kernel vector perpendicular to itself.",
+      "math": "G=H",
+      "intuition": "Use the common fit before testing kernel orthogonality.",
+      "why": "Two candidate inverses first give the same fitted data and then the same parameters. In finite dimension there is always such an inverse.",
+      "position": "The same inverse",
+      "proof_idea": "Use the common fit before testing kernel orthogonality.",
+      "lean_notes": "Uniqueness needs no dimension bound.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.penrose_fit",
+        "BanditRLProof.PolicyGradient.penrose_kernel"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.penrose_exists",
+      "title": "Existence in finite dimension",
+      "chapter": "rl-penrose-existence",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Every finite-dimensional real endomorphism has a unique inverse satisfying all four Penrose equations.",
+      "math": "\\exists!\\,G\\;\\text{ satisfying the four equations}",
+      "intuition": "Lift a projected target and subtract the kernel projection.",
+      "why": "Two candidate inverses first give the same fitted data and then the same parameters. In finite dimension there is always such an inverse.",
+      "position": "Existence in finite dimension",
+      "proof_idea": "Lift a projected target and subtract the kernel projection.",
+      "lean_notes": "Zero rank and dimension zero are included.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.penrose_unique"
+      ]
     }
   ]
 }

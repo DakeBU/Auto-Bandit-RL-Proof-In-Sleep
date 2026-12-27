@@ -1428,3 +1428,6 @@ import BanditRLProof.OnlineBallDiameter
 import BanditRLProof.OnlineMatrixNorm
 import BanditRLProof.OnlineMatrixScores
 import BanditRLProof.OnlineMatrixDual
+import BanditRLProof.RL.PenrosePair
+import BanditRLProof.RL.PenroseMinimum
+import BanditRLProof.RL.PenroseExistence

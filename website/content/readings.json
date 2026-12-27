@@ -129383,6 +129383,519 @@
           "sections": "The next dual estimate"
         }
       ]
+    },
+    {
+      "slug": "rl-penrose-pair",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 125 / PDF p. 137",
+        "pdf_page": 137,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=137",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "A singular update"
+      },
+      "notation": [
+        {
+          "term": "F",
+          "meaning": "The forward linear map."
+        },
+        {
+          "term": "G",
+          "meaning": "A map satisfying all four Penrose equations."
+        },
+        {
+          "term": "y",
+          "meaning": "The requested output."
+        }
+      ],
+      "algorithm": {
+        "title": "Read the equations in pairs",
+        "kind": "Two orthogonality tests for the pseudoinverse.",
+        "steps": [
+          {
+            "title": "Preserve attainable data",
+            "detail": "Applying the forward map after the inverse leaves any forward image fixed.",
+            "math": "FGF=F",
+            "fallback": "Forward, inverse and forward give the same data as forward alone."
+          },
+          {
+            "title": "Preserve selected parameters",
+            "detail": "An inverse output survives another forward and inverse pass.",
+            "math": "GFG=G",
+            "fallback": "Going around again leaves a selected parameter unchanged."
+          },
+          {
+            "title": "Check symmetry",
+            "detail": "An inner product lets each of the two products pass to the other slot.",
+            "math": "(FG)^*=FG,\\quad (GF)^*=GF",
+            "fallback": "Both products are self-adjoint."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.penrose_residual",
+        "BanditRLProof.PolicyGradient.penrose_kernel"
+      ],
+      "source_theorems": [
+        {
+          "label": "Unattainable data",
+          "pages": "printed 125 / PDF 137",
+          "pdf_page": 137,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=137",
+          "math": "\\langle y-FGy,Fz\\rangle=0",
+          "fallback": "The residual is perpendicular to every attainable output.",
+          "plain": "The residual is perpendicular to every attainable output.",
+          "relationship": "Move the symmetric product onto the forward image.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "F and G are linear maps on the same real inner-product space. Both products FG and GF are self-adjoint. The two sandwich identities specify what each product preserves.",
+            "assumptions": "The four Penrose equations hold.",
+            "parameters": "The data and test vector are arbitrary.",
+            "guarantee": "The residual is perpendicular to every attainable output.",
+            "evaluation": "Must a pseudoinverse reproduce every target?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The datum can lie outside the image."
+          }
+        },
+        {
+          "label": "Invisible parameters",
+          "pages": "printed 125 / PDF 137",
+          "pdf_page": 137,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=137",
+          "math": "Fz=0\\implies\\langle Gy,z\\rangle=0",
+          "fallback": "The selected solution has no component in any kernel direction.",
+          "plain": "The selected solution has no component in any kernel direction.",
+          "relationship": "Insert the second sandwich identity before using symmetry.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "F and G are linear maps on the same real inner-product space. Both products FG and GF are self-adjoint. The two sandwich identities specify what each product preserves.",
+            "assumptions": "G obeys the four equations.",
+            "parameters": "The datum is arbitrary.",
+            "guarantee": "The selected solution has no component in any kernel direction.",
+            "evaluation": "Must a pseudoinverse reproduce every target?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The test vector must lie in the kernel."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A shift that forgets one coordinate",
+        "intro": "Use a forward map that places the first input in the second output.",
+        "steps": [
+          {
+            "title": "Send the point",
+            "detail": "The second input never reaches the output.",
+            "math": "F(a,b)=(0,a)",
+            "fallback": "Only the first input survives."
+          },
+          {
+            "title": "Choose the inverse",
+            "detail": "Return the second output to the first input and fill the other slot with zero.",
+            "math": "G(7,3)=(3,0)",
+            "fallback": "The inverse discards the seven."
+          },
+          {
+            "title": "Compare with the request",
+            "detail": "The missing part lies perpendicular to the attainable line.",
+            "math": "(7,3)-(0,3)=(7,0)",
+            "fallback": "The residual points horizontally."
+          }
+        ],
+        "takeaway": "The residual belongs to the data space. The free component of a solution belongs to the kernel.",
+        "boundary": "A target can have a nonzero residual even when the inverse satisfies every required identity."
+      },
+      "proof_bridge": {
+        "title": "Move a product through an inner product",
+        "summary": "The same symmetry calculation works on both sides of the map.",
+        "steps": [
+          {
+            "title": "Test the residual",
+            "detail": "Move FG onto a forward image and simplify.",
+            "math": "\\langle FGy,Fz\\rangle=\\langle y,Fz\\rangle",
+            "fallback": "Subtracting these products gives zero."
+          },
+          {
+            "title": "Test an invisible direction",
+            "detail": "If F kills z, the product GF also kills it.",
+            "math": "Fz=0\\implies GFz=0",
+            "fallback": "The kernel stays invisible after applying G."
+          },
+          {
+            "title": "Use the second symmetry",
+            "detail": "Insert GF before the chosen parameter and move it to the other slot.",
+            "math": "\\langle Gy,z\\rangle=\\langle Gy,GFz\\rangle",
+            "fallback": "Every selected parameter is orthogonal to the kernel."
+          }
+        ],
+        "boundary": "Exact reproduction requires a target in the range."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 126 / PDF p. 138",
+          "pdf_page": 138,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138",
+          "sections": "The shortest solution"
+        }
+      ]
+    },
+    {
+      "slug": "rl-penrose-minimum",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 126 / PDF p. 138",
+        "pdf_page": 138,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "The chosen solution"
+      },
+      "notation": [
+        {
+          "term": "x",
+          "meaning": "An exact solution."
+        },
+        {
+          "term": "Gy",
+          "meaning": "The selected solution."
+        },
+        {
+          "term": "z",
+          "meaning": "The difference between them."
+        }
+      ],
+      "algorithm": {
+        "title": "Compare two preimages",
+        "kind": "Pythagoras identifies the only minimizer.",
+        "steps": [
+          {
+            "title": "Recover the data",
+            "detail": "Write the datum as the image of x.",
+            "math": "FGy=FGFx=Fx=y",
+            "fallback": "The selected solution also fits."
+          },
+          {
+            "title": "Subtract the solutions",
+            "detail": "The difference has no effect on the data.",
+            "math": "F(x-Gy)=0",
+            "fallback": "The excess lies in the kernel."
+          },
+          {
+            "title": "Compare lengths",
+            "detail": "The two components are orthogonal.",
+            "math": "\\|x\\|^2=\\|Gy\\|^2+\\|x-Gy\\|^2",
+            "fallback": "Squared lengths add."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.penrose_solution",
+        "BanditRLProof.PolicyGradient.penrose_minimum"
+      ],
+      "source_theorems": [
+        {
+          "label": "Exact fit and squared excess",
+          "pages": "printed 126 / PDF 138",
+          "pdf_page": 138,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138",
+          "math": "\\begin{gathered}FGy=y\\\\ \\|x\\|^2=\\|Gy\\|^2+\\|x-Gy\\|^2\\end{gathered}",
+          "fallback": "The inverse fits the datum and the excess has a known squared length.",
+          "plain": "The inverse fits the datum and the excess has a known squared length.",
+          "relationship": "Split x into the chosen point and a kernel vector.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take an exact solution x of Fx = y and an inverse G satisfying the four Penrose equations. Compare every such solution with Gy.",
+            "assumptions": "Fx equals y and both products are symmetric under the Penrose conditions.",
+            "parameters": "Any competing solution x.",
+            "guarantee": "The inverse fits the datum and the excess has a known squared length.",
+            "evaluation": "What makes the selected solution strictly shorter than a different exact solution?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The premise supplies an exact solution."
+          }
+        },
+        {
+          "label": "Unique minimum",
+          "pages": "printed 126 / PDF 138",
+          "pdf_page": 138,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138",
+          "math": "\\|Gy\\|\\le\\|x\\|",
+          "fallback": "Equality holds exactly when x equals Gy.",
+          "plain": "Equality holds exactly when x equals Gy.",
+          "relationship": "A zero squared excess can only come from the zero vector.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take an exact solution x of Fx = y and an inverse G satisfying the four Penrose equations. Compare every such solution with Gy.",
+            "assumptions": "G is a Moore–Penrose inverse and Fx equals y.",
+            "parameters": "The comparison uses the ordinary norm.",
+            "guarantee": "Equality holds exactly when x equals Gy.",
+            "evaluation": "What makes the selected solution strictly shorter than a different exact solution?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No lower bound on a singular value enters."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "The three-four-five triangle",
+        "intro": "Take the map that sends (a,b) to (0,a). Use a target on its image line.",
+        "steps": [
+          {
+            "title": "Choose an exact solution",
+            "detail": "The second coordinate can be anything.",
+            "math": "F(3,4)=(0,3)",
+            "fallback": "The point with coordinates three and four fits."
+          },
+          {
+            "title": "Select the shortest one",
+            "detail": "The inverse discards the unnecessary component.",
+            "math": "G(0,3)=(3,0)",
+            "fallback": "The selected solution has length three."
+          },
+          {
+            "title": "Measure the difference",
+            "detail": "The added coordinate contributes sixteen to squared length.",
+            "math": "25=9+16",
+            "fallback": "The alternative has length five."
+          }
+        ],
+        "takeaway": "A different solution always carries a strictly positive cost in squared length.",
+        "boundary": "The same argument permits y equal to zero and a nontrivial kernel."
+      },
+      "proof_bridge": {
+        "title": "Read equality from the missing term",
+        "summary": "The orthogonality of Gy to the kernel turns minimization into a length calculation.",
+        "steps": [
+          {
+            "title": "Apply orthogonality",
+            "detail": "The difference of two fits is invisible.",
+            "math": "\\langle Gy,x-Gy\\rangle=0",
+            "fallback": "The cross term vanishes."
+          },
+          {
+            "title": "Drop a nonnegative term",
+            "detail": "Taking square roots preserves the ordering.",
+            "math": "\\|Gy\\|\\le\\|x\\|",
+            "fallback": "The selected length is a lower bound."
+          },
+          {
+            "title": "Check equality",
+            "detail": "An excess of zero forces a zero difference.",
+            "math": "\\|x-Gy\\|^2=0\\iff x=Gy",
+            "fallback": "Only the selected point attains equality."
+          }
+        ],
+        "boundary": "The exact-solution hypothesis must be established in the application."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 125 / PDF p. 137",
+          "pdf_page": 137,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=137",
+          "sections": "The matrix in the update"
+        }
+      ]
+    },
+    {
+      "slug": "rl-penrose-existence",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 126 / PDF p. 138",
+        "pdf_page": 138,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Existence and uniqueness"
+      },
+      "notation": [
+        {
+          "term": "U",
+          "meaning": "Kernel of the forward map."
+        },
+        {
+          "term": "V",
+          "meaning": "Range of the forward map."
+        },
+        {
+          "term": "B",
+          "meaning": "A linear lift from the range."
+        }
+      ],
+      "algorithm": {
+        "title": "Build the inverse",
+        "kind": "Orthogonal projections remove both ambiguities.",
+        "steps": [
+          {
+            "title": "Project the data",
+            "detail": "Only the component in the range can be fitted.",
+            "math": "v=P_V y",
+            "fallback": "Project y onto the attainable subspace."
+          },
+          {
+            "title": "Lift once",
+            "detail": "A right inverse on the range gives a parameter with the desired image.",
+            "math": "FBv=v",
+            "fallback": "The lift reproduces every range vector."
+          },
+          {
+            "title": "Remove the free component",
+            "detail": "Subtract the orthogonal projection of the parameter onto the kernel.",
+            "math": "Gy=(I-P_U)B P_Vy",
+            "fallback": "The result is perpendicular to the kernel."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.penrose_fit",
+        "BanditRLProof.PolicyGradient.penrose_unique",
+        "BanditRLProof.PolicyGradient.penrose_exists"
+      ],
+      "source_theorems": [
+        {
+          "label": "The same fit",
+          "pages": "printed 126 / PDF 138",
+          "pdf_page": 138,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138",
+          "math": "FGy=FHy",
+          "fallback": "Both candidates recover the same attainable part of every target.",
+          "plain": "Both candidates recover the same attainable part of every target.",
+          "relationship": "Test both residuals against the difference of the two fits.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A real linear endomorphism can lose directions. Project the requested data into its range and remove the kernel component after lifting them back.",
+            "assumptions": "Both candidates obey all four equations.",
+            "parameters": "The two fits are compared at the same datum.",
+            "guarantee": "Both candidates recover the same attainable part of every target.",
+            "evaluation": "Why does a projection after the lift remove all dependence on its choice?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This conclusion also covers inconsistent data."
+          }
+        },
+        {
+          "label": "The same inverse",
+          "pages": "printed 126 / PDF 138",
+          "pdf_page": 138,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138",
+          "math": "G=H",
+          "fallback": "The remaining difference is a kernel vector perpendicular to itself.",
+          "plain": "The remaining difference is a kernel vector perpendicular to itself.",
+          "relationship": "Use the common fit before testing kernel orthogonality.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A real linear endomorphism can lose directions. Project the requested data into its range and remove the kernel component after lifting them back.",
+            "assumptions": "Two Moore–Penrose pairs share F.",
+            "parameters": "The equality holds as linear maps.",
+            "guarantee": "The remaining difference is a kernel vector perpendicular to itself.",
+            "evaluation": "Why does a projection after the lift remove all dependence on its choice?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Uniqueness needs no dimension bound."
+          }
+        },
+        {
+          "label": "Existence in finite dimension",
+          "pages": "printed 126 / PDF 138",
+          "pdf_page": 138,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138",
+          "math": "\\exists!\\,G\\;\\text{ satisfying the four equations}",
+          "fallback": "Every finite-dimensional real endomorphism has a unique inverse satisfying all four Penrose equations.",
+          "plain": "Every finite-dimensional real endomorphism has a unique inverse satisfying all four Penrose equations.",
+          "relationship": "Lift a projected target and subtract the kernel projection.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A real linear endomorphism can lose directions. Project the requested data into its range and remove the kernel component after lifting them back.",
+            "assumptions": "The space is finite-dimensional over the reals.",
+            "parameters": "F is an arbitrary linear endomorphism.",
+            "guarantee": "Every finite-dimensional real endomorphism has a unique inverse satisfying all four Penrose equations.",
+            "evaluation": "Why does a projection after the lift remove all dependence on its choice?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Zero rank and dimension zero are included."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two lifts of the same point",
+        "intro": "Use the forward map that takes (a,b) to (0,a).",
+        "steps": [
+          {
+            "title": "Lift along one line",
+            "detail": "Choose a point with equal coordinates.",
+            "math": "B_1(0,t)=(t,t)",
+            "fallback": "Both coordinates equal the fitted value."
+          },
+          {
+            "title": "Lift along another line",
+            "detail": "The second coordinate can also have the opposite sign.",
+            "math": "B_2(0,t)=(t,-t)",
+            "fallback": "The image is unchanged."
+          },
+          {
+            "title": "Discard the kernel",
+            "detail": "The vertical component disappears from both answers.",
+            "math": "(I-P_U)B_j(0,t)=(t,0)",
+            "fallback": "Both choices give the same inverse."
+          }
+        ],
+        "takeaway": "The intermediate lift is arbitrary. The final linear map is uniquely determined.",
+        "boundary": "For the zero map both the fitted data and the returned parameter are zero."
+      },
+      "proof_bridge": {
+        "title": "Check the two products",
+        "summary": "The output projection and the input projection determine all four identities.",
+        "steps": [
+          {
+            "title": "Return to the data",
+            "detail": "The removed component lies in the kernel.",
+            "math": "FG=P_V",
+            "fallback": "The output product projects onto the range."
+          },
+          {
+            "title": "Begin with an image",
+            "detail": "Lifting the image of x can change x only by a kernel vector.",
+            "math": "GF=I-P_U",
+            "fallback": "The input product removes exactly the kernel component."
+          },
+          {
+            "title": "Compare two candidates",
+            "detail": "The fitted difference is in the range and orthogonal to it. The remaining parameter difference is in the kernel and orthogonal to it.",
+            "math": "FG=FH\\implies G=H",
+            "fallback": "The implication uses the four equations for each candidate."
+          }
+        ],
+        "boundary": "The existence theorem uses finite dimension. The uniqueness proof works whenever the four equations hold."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 125 / PDF p. 137",
+          "pdf_page": 137,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=137",
+          "sections": "The natural update"
+        }
+      ]
     }
   ]
 }
