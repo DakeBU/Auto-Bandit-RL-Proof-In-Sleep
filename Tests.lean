@@ -775,3 +775,6 @@ import Tests.BarrierStationarity
 import Tests.BarrierCoverage
 import Tests.StateMismatch
 import Tests.BarrierOptimality
+import Tests.OnlineKinkTranslation
+import Tests.OnlineKinkEnergy
+import Tests.OnlineKinkSelfBound

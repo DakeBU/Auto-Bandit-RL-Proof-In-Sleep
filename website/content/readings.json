@@ -121627,6 +121627,547 @@
           "sections": "History-dependent optimal value"
         }
       ]
+    },
+    {
+      "slug": "online-kink-translation",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 44 / PDF p. 56",
+        "pdf_page": 56,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=56",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Example 4.28, all supporting slopes"
+      },
+      "notation": [
+        {
+          "term": "c",
+          "meaning": "Horizontal shift."
+        },
+        {
+          "term": "g",
+          "meaning": "Global supporting slope."
+        },
+        {
+          "term": "f",
+          "meaning": "Sum of the two terms."
+        },
+        {
+          "term": "h_c",
+          "meaning": "Absolute distance to c."
+        }
+      ],
+      "algorithm": {
+        "title": "Move an existing supporting line",
+        "kind": "Move the kink",
+        "steps": [
+          {
+            "title": "Shift both coordinates",
+            "detail": "Translate the base point and the point used to test the support.",
+            "math": "(y-c)-(x-c)=y-x",
+            "fallback": "Horizontal differences stay the same."
+          },
+          {
+            "title": "Classify the absolute value",
+            "detail": "The slope is minus one on the left and one on the right.",
+            "math": "b\\in[-1,1]\\ (x=c)",
+            "fallback": "Every slope between the two is possible at zero."
+          },
+          {
+            "title": "Add the square",
+            "detail": "Add the derivative x of the quadratic to each available slope.",
+            "math": "g=x+b",
+            "fallback": "The shift in slope depends on the base point."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineSmallLoss.abs_shift_support",
+        "BanditRL.OnlineSmallLoss.shifted_support"
+      ],
+      "source_theorems": [
+        {
+          "label": "Horizontal translation",
+          "pages": "printed 44 / PDF 56",
+          "pdf_page": 56,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=56",
+          "math": "\\partial h_c(x)=\\partial h_0(x-c)",
+          "fallback": "Translating the argument preserves the set of slopes at the matching point.",
+          "plain": "Translating the argument preserves the set of slopes at the matching point.",
+          "relationship": "Translate the two coordinates of the support inequality.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the usual norm on the real line and f(x) = x²/2 + |x − 2|. Test every global supporting slope.",
+            "assumptions": "Global affine support on the real line.",
+            "parameters": "Every shift and base point.",
+            "guarantee": "Translating the argument preserves the set of slopes at the matching point.",
+            "evaluation": "Test both rays, the translation by three and an interior slope at the corner."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Both implications use arbitrary test points."
+          }
+        },
+        {
+          "label": "Slopes at the corner",
+          "pages": "printed 44 / PDF 56",
+          "pdf_page": 56,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=56",
+          "math": "\\partial f(2)=[1,3]",
+          "fallback": "The slopes are x minus one on the left and x plus one on the right. All values from one to three occur at the corner.",
+          "plain": "The slopes are x minus one on the left and x plus one on the right. All values from one to three occur at the corner.",
+          "relationship": "Add the quadratic derivative to each absolute value slope.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the usual norm on the real line and f(x) = x²/2 + |x − 2|. Test every global supporting slope.",
+            "assumptions": "The stated loss on the whole line.",
+            "parameters": "Every real input.",
+            "guarantee": "The slopes are x minus one on the left and x plus one on the right. All values from one to three occur at the corner.",
+            "evaluation": "Test both rays, the translation by three and an interior slope at the corner."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The equality includes both endpoints."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Inside the interval",
+        "intro": "At x = 2 the absolute term has its corner.",
+        "steps": [
+          {
+            "title": "Choose a centered slope",
+            "detail": "Zero is a supporting slope of the absolute term at the corner.",
+            "math": "b=0",
+            "fallback": "There are other legal choices."
+          },
+          {
+            "title": "Translate the slope",
+            "detail": "The quadratic derivative at this point is two.",
+            "math": "g=2+0=2",
+            "fallback": "The middle slope becomes two."
+          },
+          {
+            "title": "Read both endpoints",
+            "detail": "Repeat the shift for the two limiting slopes.",
+            "math": "2+[-1,1]=[1,3]",
+            "fallback": "The endpoints remain available."
+          }
+        ],
+        "takeaway": "Every point in the shifted interval is a valid slope.",
+        "boundary": "The middle slope alone does not determine the worst possible energy."
+      },
+      "proof_bridge": {
+        "title": "Why translation is exact",
+        "summary": "Every point can serve as an ambient test point after translation.",
+        "steps": [
+          {
+            "title": "Push forward",
+            "detail": "Write the test point as a shifted coordinate plus c.",
+            "math": "y=z+c",
+            "fallback": "Every z is possible."
+          },
+          {
+            "title": "Pull back",
+            "detail": "For a fixed test point subtract the same shift.",
+            "math": "z=y-c",
+            "fallback": "No restriction is introduced."
+          },
+          {
+            "title": "Transfer all supports",
+            "detail": "Apply the full quadratic translation, including its converse.",
+            "math": "\\partial f(2)=[1,3]",
+            "fallback": "Both inclusions hold."
+          }
+        ],
+        "boundary": "Translation alone does not determine the self-bound."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 43 / PDF p. 55",
+          "pdf_page": 55,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=55",
+          "sections": "Self-bounded losses"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 16 / PDF p. 28",
+          "pdf_page": 28,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=28",
+          "sections": "The support convention"
+        }
+      ]
+    },
+    {
+      "slug": "online-kink-energy",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 44 / PDF p. 56",
+        "pdf_page": 56,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=56",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Example 4.28, comparing squared slopes and gaps"
+      },
+      "notation": [
+        {
+          "term": "m",
+          "meaning": "Global infimum."
+        },
+        {
+          "term": "G",
+          "meaning": "Twice the gap f(x) − m."
+        },
+        {
+          "term": "g",
+          "meaning": "A supporting slope."
+        }
+      ],
+      "algorithm": {
+        "title": "Compare the three regions",
+        "kind": "The exact gap",
+        "steps": [
+          {
+            "title": "Complete the square",
+            "detail": "For x below two, subtract the minimum and double the difference.",
+            "math": "G=(x-1)^2",
+            "fallback": "The left slope squared equals G."
+          },
+          {
+            "title": "Inspect the corner",
+            "detail": "The value at two is two, so the doubled gap is one.",
+            "math": "g^2\\le9",
+            "fallback": "The endpoint three gives equality."
+          },
+          {
+            "title": "Inspect the right ray",
+            "detail": "For x above two set q equal to the squared slope.",
+            "math": "G=(x+1)^2-8",
+            "fallback": "The squared slope is at least nine."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineSmallLoss.shifted_floor",
+        "BanditRL.OnlineSmallLoss.shifted_energy"
+      ],
+      "source_theorems": [
+        {
+          "label": "An attained minimum",
+          "pages": "printed 44 / PDF 56",
+          "pdf_page": 56,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=56",
+          "math": "\\inf_x f(x)=3/2",
+          "fallback": "The extended infimum equals three halves.",
+          "plain": "The extended infimum equals three halves.",
+          "relationship": "A lower quadratic touches the function at one.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the usual norm on the real line and f(x) = x²/2 + |x − 2|. Test every global supporting slope.",
+            "assumptions": "Half the square plus distance to two.",
+            "parameters": "Whole real line.",
+            "guarantee": "The extended infimum equals three halves.",
+            "evaluation": "Check the minimum at one, strict slack on the right and equality at the upper endpoint of the corner."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Attainment supplies a finite witness."
+          }
+        },
+        {
+          "label": "A bound for all slopes",
+          "pages": "printed 44 / PDF 56",
+          "pdf_page": 56,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=56",
+          "math": "g^2\\le18(f(x)-3/2)",
+          "fallback": "Every supporting slope obeys the same energy estimate.",
+          "plain": "Every supporting slope obeys the same energy estimate.",
+          "relationship": "Use the slope classification on each ray and the interval at two.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the usual norm on the real line and f(x) = x²/2 + |x − 2|. Test every global supporting slope.",
+            "assumptions": "A global support at x.",
+            "parameters": "Every real x and every legal g.",
+            "guarantee": "Every supporting slope obeys the same energy estimate.",
+            "evaluation": "Check the minimum at one, strict slack on the right and equality at the upper endpoint of the corner."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "There is no division by the gap."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Test the right ray",
+        "intro": "Take x equal to three.",
+        "steps": [
+          {
+            "title": "Compute the value",
+            "detail": "Add one to half of nine.",
+            "math": "f(3)=11/2",
+            "fallback": "The minimum is three halves."
+          },
+          {
+            "title": "Measure the gap",
+            "detail": "Subtract the minimum and multiply by two.",
+            "math": "G=8",
+            "fallback": "The allowed squared slope is seventy-two."
+          },
+          {
+            "title": "Compare",
+            "detail": "The only supporting slope here is four.",
+            "math": "16<9\\cdot8",
+            "fallback": "The bound has slack away from the corner."
+          }
+        ],
+        "takeaway": "The right endpoint of the corner is more demanding than this point.",
+        "boundary": "A check on one ray cannot certify all slopes."
+      },
+      "proof_bridge": {
+        "title": "Control the ratio without dividing",
+        "summary": "Working directly with the inequality keeps the zero gap at one.",
+        "steps": [
+          {
+            "title": "Find the global floor",
+            "detail": "Absolute distance to two dominates two minus x at every x.",
+            "math": "f(x)\\ge3/2+(x-1)^2/2",
+            "fallback": "The point one attains the floor."
+          },
+          {
+            "title": "Reduce the right side",
+            "detail": "For x above two, the needed comparison uses q at least nine.",
+            "math": "q\\le9(q-8)",
+            "fallback": "The slack equals 8(q − 9)."
+          },
+          {
+            "title": "Include the corner",
+            "detail": "Every legal g between one and three has square at most nine.",
+            "math": "g^2\\le9G",
+            "fallback": "No positive lower bound on G is needed."
+          }
+        ],
+        "boundary": "The infimum is taken over the whole real line."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 43 / PDF p. 55",
+          "pdf_page": 55,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=55",
+          "sections": "Self-bounded losses"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 16 / PDF p. 28",
+          "pdf_page": 28,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=28",
+          "sections": "The support convention"
+        }
+      ]
+    },
+    {
+      "slug": "online-kink-self-bound",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 44 / PDF p. 56",
+        "pdf_page": 56,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=56",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Example 4.28, a nonsmooth self-bounded function"
+      },
+      "notation": [
+        {
+          "term": "s",
+          "meaning": "Candidate self-bound coefficient."
+        },
+        {
+          "term": "g",
+          "meaning": "Supporting slope."
+        },
+        {
+          "term": "m",
+          "meaning": "Global minimum."
+        }
+      ],
+      "algorithm": {
+        "title": "Separate slope size from continuity",
+        "kind": "A sharp coefficient",
+        "steps": [
+          {
+            "title": "Compare one-sided slopes",
+            "detail": "The quadratic part adds two to each slope at the corner.",
+            "math": "1\\ne3",
+            "fallback": "The left and right derivatives differ."
+          },
+          {
+            "title": "Use the exact energy",
+            "detail": "The dual norm of a real slope is its absolute value.",
+            "math": "|g|^2\\le18(f(x)-m)",
+            "fallback": "The bound is uniform in the chosen support."
+          },
+          {
+            "title": "Read the coefficient",
+            "detail": "The convention includes a factor of two.",
+            "math": "2s=18",
+            "fallback": "Nine is sufficient."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineSmallLoss.shifted_nondifferentiable",
+        "BanditRL.OnlineSmallLoss.example_4_28",
+        "BanditRL.OnlineSmallLoss.shifted_sharp"
+      ],
+      "source_theorems": [
+        {
+          "label": "Failure of differentiability",
+          "pages": "printed 44 / PDF 56",
+          "pdf_page": 56,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=56",
+          "math": "f'(2)\\ \\text{does not exist}",
+          "fallback": "The loss is not differentiable at two.",
+          "plain": "The loss is not differentiable at two.",
+          "relationship": "A derivative would imply differentiability of absolute value at zero.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Use the usual norm on the real line and f(x) = x²/2 + |x − 2|. Test every global supporting slope.",
+            "assumptions": "The stated real loss.",
+            "parameters": "At the corner two.",
+            "guarantee": "The loss is not differentiable at two.",
+            "evaluation": "Rule out a derivative and every coefficient below nine, then check a larger coefficient."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "There is no smoothness conclusion."
+          }
+        },
+        {
+          "label": "All supports are controlled",
+          "pages": "printed 44 / PDF 56",
+          "pdf_page": 56,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=56",
+          "math": "|g|^2\\le18(f(x)-m)",
+          "fallback": "The loss is 9-self-bounded on the whole line.",
+          "plain": "The loss is 9-self-bounded on the whole line.",
+          "relationship": "Combine the global floor, nonempty support sets and energy comparison.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Use the usual norm on the real line and f(x) = x²/2 + |x − 2|. Test every global supporting slope.",
+            "assumptions": "Every ambient supporting slope of the stated loss.",
+            "parameters": "All real points.",
+            "guarantee": "The loss is 9-self-bounded on the whole line.",
+            "evaluation": "Rule out a derivative and every coefficient below nine, then check a larger coefficient."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The norm is the usual absolute value."
+          }
+        },
+        {
+          "label": "No smaller coefficient",
+          "pages": "printed 44 / PDF 56",
+          "pdf_page": 56,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=56",
+          "math": "s\\ge9",
+          "fallback": "Any coefficient that works on the whole line is at least nine.",
+          "plain": "Any coefficient that works on the whole line is at least nine.",
+          "relationship": "Test the largest slope at two.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the usual norm on the real line and f(x) = x²/2 + |x − 2|. Test every global supporting slope.",
+            "assumptions": "The self-bound holds at coefficient s.",
+            "parameters": "Any real coefficient.",
+            "guarantee": "Any coefficient that works on the whole line is at least nine.",
+            "evaluation": "Rule out a derivative and every coefficient below nine, then check a larger coefficient."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Sharpness is an additional consequence."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Why eight fails",
+        "intro": "Test the largest legal slope at the corner.",
+        "steps": [
+          {
+            "title": "Evaluate the gap",
+            "detail": "At two the value is two and the minimum is three halves.",
+            "math": "f(2)-m=1/2",
+            "fallback": "The doubled gap is one."
+          },
+          {
+            "title": "Choose the endpoint",
+            "detail": "Three is allowed even though the derivative does not exist.",
+            "math": "g^2=9",
+            "fallback": "This is the largest square at two."
+          },
+          {
+            "title": "Try eight",
+            "detail": "The proposed cap would be eight.",
+            "math": "9>2\\cdot8\\cdot(1/2)",
+            "fallback": "The single support violates the proposal."
+          }
+        ],
+        "takeaway": "The least coefficient equals nine for the usual norm.",
+        "boundary": "Rescaling the norm changes the dual size of a fixed slope."
+      },
+      "proof_bridge": {
+        "title": "Why the two conclusions coexist",
+        "summary": "Nondifferentiability and bounded energy ask different questions at the corner.",
+        "steps": [
+          {
+            "title": "Remove the quadratic",
+            "detail": "If a derivative existed, subtract half the square and shift the input.",
+            "math": "f(t+2)-(t+2)^2/2=|t|",
+            "fallback": "This would differentiate absolute value at zero."
+          },
+          {
+            "title": "Check all prerequisites",
+            "detail": "The loss is finite, has a global lower bound and admits slopes at every point.",
+            "math": "\\partial f(x)\\ne\\varnothing",
+            "fallback": "The energy inequality applies to every one of them."
+          },
+          {
+            "title": "Test necessity",
+            "detail": "Evaluate any proposed coefficient at two using slope three.",
+            "math": "9\\le s",
+            "fallback": "This last argument is an additional result."
+          }
+        ],
+        "boundary": "The lower bound on all possible coefficients is derived here. The example itself asserts that nine works."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 43 / PDF p. 55",
+          "pdf_page": 55,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=55",
+          "sections": "Self-bounded losses"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 16 / PDF p. 28",
+          "pdf_page": 28,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=28",
+          "sections": "The support convention"
+        }
+      ]
     }
   ]
 }

@@ -1388,3 +1388,6 @@ import BanditRLProof.RL.BarrierStationarity
 import BanditRLProof.RL.BarrierCoverage
 import BanditRLProof.RL.StateMismatch
 import BanditRLProof.RL.BarrierOptimality
+import BanditRLProof.OnlineKinkTranslation
+import BanditRLProof.OnlineKinkEnergy
+import BanditRLProof.OnlineKinkSelfBound
