@@ -1409,3 +1409,6 @@ import BanditRLProof.RL.BarrierTuning
 import BanditRLProof.RL.BarrierReturnCeiling
 import BanditRLProof.RL.BarrierPrefix
 import BanditRLProof.RL.BarrierRate
+import BanditRLProof.RL.PayingDiscount
+import BanditRLProof.RL.PayingProbe
+import BanditRLProof.RL.BarrierCapTest

@@ -125614,6 +125614,627 @@
           "sections": "Ascent estimate"
         }
       ]
+    },
+    {
+      "slug": "rl-paying-discount",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 123 / PDF p. 135",
+        "pdf_page": 135,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=135",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "A one-state check on the assumptions"
+      },
+      "notation": [
+        {
+          "term": "p",
+          "meaning": "Probability of the paying action."
+        },
+        {
+          "term": "γ",
+          "meaning": "Discount factor."
+        },
+        {
+          "term": "M",
+          "meaning": "Maximum state mismatch."
+        },
+        {
+          "term": "μ",
+          "meaning": "Point mass on the only state."
+        }
+      ],
+      "algorithm": {
+        "title": "Reduce the setting to one probability",
+        "kind": "Two policies can have opposite payoffs and identical state occupancy.",
+        "steps": [
+          {
+            "title": "Identify the expected reward",
+            "detail": "At the sole state only true pays one. The expected immediate reward is its probability.",
+            "math": "r_\\pi=p",
+            "fallback": "One-step expected reward equals p."
+          },
+          {
+            "title": "Sum future rewards",
+            "detail": "The next state is fixed. Solve the scalar value equation.",
+            "math": "V=p+\\gamma V",
+            "fallback": "Future value is discounted and added to the immediate expectation."
+          },
+          {
+            "title": "Sum visits by state",
+            "detail": "The normalized state distribution and the initial law both give the state unit mass.",
+            "math": "M=1",
+            "fallback": "The only nonzero ratio is one."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.paying_value_discount",
+        "BanditRLProof.PolicyGradient.paying_return_discount",
+        "BanditRLProof.PolicyGradient.singleton_state_mismatch"
+      ],
+      "source_theorems": [
+        {
+          "label": "A discounted paying action",
+          "pages": "printed 123 / PDF 135",
+          "pdf_page": 135,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=135",
+          "math": "V^\\pi=p/(1-\\gamma)",
+          "fallback": "The paying probability determines every stationary value.",
+          "plain": "The paying probability determines every stationary value.",
+          "relationship": "Use stationary consistency and sum the two action probabilities.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "There is one state and the two actions are true and false. Only true pays one. Every transition stays in the same state. The discount is nonnegative and strictly below one.",
+            "assumptions": "A stationary policy on a single state.",
+            "parameters": "The discount lies in the half-open unit interval.",
+            "guarantee": "The paying probability determines every stationary value.",
+            "evaluation": "Does choosing a different action alter the state mismatch here?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The formula holds for any Markov transition on this state space."
+          }
+        },
+        {
+          "label": "The actual logit return",
+          "pages": "printed 123 / PDF 135",
+          "pdf_page": 135,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=135",
+          "math": "J_0(\\theta)=p_\\theta/(1-\\gamma)",
+          "fallback": "The unpenalized training return has this same closed form.",
+          "plain": "The unpenalized training return has this same closed form.",
+          "relationship": "Evaluate the original initial distribution at the only state.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "There is one state and the two actions are true and false. Only true pays one. Every transition stays in the same state. The discount is nonnegative and strictly below one.",
+            "assumptions": "The training distribution is the point mass.",
+            "parameters": "The paying probability comes from the softmax row.",
+            "guarantee": "The unpenalized training return has this same closed form.",
+            "evaluation": "Does choosing a different action alter the state mismatch here?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Both logits remain free."
+          }
+        },
+        {
+          "label": "Mismatch under any comparator",
+          "pages": "printed 123 / PDF 135",
+          "pdf_page": 135,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=135",
+          "math": "M(\\sigma)=1",
+          "fallback": "Every stationary comparator has state mismatch one.",
+          "plain": "Every stationary comparator has state mismatch one.",
+          "relationship": "Sum its normalized occupancy and evaluate the unique ratio.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "There is one state and the two actions are true and false. Only true pays one. Every transition stays in the same state. The discount is nonnegative and strictly below one.",
+            "assumptions": "There is a single state and two actions.",
+            "parameters": "The two initial laws coincide with the point mass.",
+            "guarantee": "Every stationary comparator has state mismatch one.",
+            "evaluation": "Does choosing a different action alter the state mismatch here?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No action coverage condition is used."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Opposite rewards and identical coverage",
+        "intro": "Take discount one over one thousand.",
+        "steps": [
+          {
+            "title": "Choose true every time",
+            "detail": "Every round pays one.",
+            "math": "V^+=1000/999",
+            "fallback": "The value of always taking true is one thousand over 999."
+          },
+          {
+            "title": "Choose false every time",
+            "detail": "The state is unchanged and every reward vanishes.",
+            "math": "V^-=0",
+            "fallback": "The value of always taking false is zero."
+          },
+          {
+            "title": "Choose actions uniformly",
+            "detail": "The expected reward is half the maximum at each visit.",
+            "math": "V^0=500/999",
+            "fallback": "The uniform policy has half the optimal return."
+          }
+        ],
+        "takeaway": "All three policies visit the sole state at every time.",
+        "boundary": "A ratio based on state-action visitation could behave very differently."
+      },
+      "proof_bridge": {
+        "title": "From the kernel to the scalar formula",
+        "summary": "The ordinary return and mismatch keep their original meanings.",
+        "steps": [
+          {
+            "title": "Apply consistency",
+            "detail": "The next-state value is a constant inside each transition integral.",
+            "math": "(1-\\gamma)V=p",
+            "fallback": "The discount gap times value is the paying probability."
+          },
+          {
+            "title": "Evaluate from the point mass",
+            "detail": "The initial expectation selects the only state.",
+            "math": "V^\\theta=\\frac{p_\\theta}{1-\\gamma}",
+            "fallback": "Softmax returns give a probability divided by the discount gap."
+          },
+          {
+            "title": "Normalize the visitation",
+            "detail": "Summing the two action masses gives total mass one.",
+            "math": "\\sum_a d(s,a)=1",
+            "fallback": "The normalized occupancy has a single state marginal equal to one."
+          }
+        ],
+        "boundary": "The one-state reduction tests only this family of processes."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 122 / PDF p. 134",
+          "pdf_page": 134,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=134",
+          "sections": "Comparing stationary and optimal policies"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 124 / PDF p. 136",
+          "pdf_page": 136,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=136",
+          "sections": "Using the mismatch in tuning"
+        }
+      ]
+    },
+    {
+      "slug": "rl-paying-probe",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 123 / PDF p. 135",
+        "pdf_page": 135,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=135",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Two finite parameter tables"
+      },
+      "notation": [
+        {
+          "term": "p",
+          "meaning": "Paying probability."
+        },
+        {
+          "term": "κ",
+          "meaning": "Barrier weight."
+        },
+        {
+          "term": "D",
+          "meaning": "Derivative along the paying coordinate."
+        },
+        {
+          "term": "v",
+          "meaning": "Table with only the paying entry shifted."
+        }
+      ],
+      "algorithm": {
+        "title": "Construct a comparison",
+        "kind": "A lower bound on the change in one coordinate gives a necessary test for a smoothness coefficient.",
+        "steps": [
+          {
+            "title": "Differentiate the return",
+            "detail": "The derivative of the paying probability along its own logit is p times one minus p.",
+            "math": "D_0=p(1-p)/(1-\\gamma)",
+            "fallback": "Divide the probability derivative by the discount gap."
+          },
+          {
+            "title": "Add the log barrier",
+            "detail": "The uniform target for two actions is one half. The barrier derivative pulls the paying probability toward it.",
+            "math": "D=D_0+\\kappa(1/2-p)",
+            "fallback": "The correction vanishes at the uniform row."
+          },
+          {
+            "title": "Test one coordinate",
+            "detail": "Its absolute change is bounded by the magnitude of the entire gradient difference.",
+            "math": "|D(x)-D(y)|\\le\\beta\\|x-y\\|_2",
+            "fallback": "A valid coefficient controls every component."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.paying_barrier_coordinate",
+        "BanditRLProof.PolicyGradient.smooth_table_coordinate",
+        "BanditRLProof.PolicyGradient.paying_probe_probabilities",
+        "BanditRLProof.PolicyGradient.paying_probe_distance"
+      ],
+      "source_theorems": [
+        {
+          "label": "Paying derivative",
+          "pages": "printed 123 / PDF 135",
+          "pdf_page": 135,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=135",
+          "math": "D=\\frac{p(1-p)}{1-\\gamma}+\\kappa(1/2-p)",
+          "fallback": "The derivative has a return term and a uniform-barrier correction.",
+          "plain": "The derivative has a return term and a uniform-barrier correction.",
+          "relationship": "Exponentiate the known log-probability derivative and use the exact return.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Start with the single-state paying example. Work in the Euclidean norm on all logit coordinates. Any smoothness certificate must control each coordinate separately.",
+            "assumptions": "The policy is the two-action softmax at the sole state.",
+            "parameters": "Differentiate in the true action coordinate.",
+            "guarantee": "The derivative has a return term and a uniform-barrier correction.",
+            "evaluation": "Why can one coordinate rule out a bound on the full gradient?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The identity itself allows any real weight."
+          }
+        },
+        {
+          "label": "One coordinate of any smooth objective",
+          "pages": "printed 123 / PDF 135",
+          "pdf_page": 135,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=135",
+          "math": "|D_i(x)-D_i(y)|\\le\\beta\\|x-y\\|_2",
+          "fallback": "Each component inherits the whole smoothness estimate.",
+          "plain": "Each component inherits the whole smoothness estimate.",
+          "relationship": "Use the Euclidean gradient correspondence and the coordinate inequality.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Start with the single-state paying example. Work in the Euclidean norm on all logit coordinates. Any smoothness certificate must control each coordinate separately.",
+            "assumptions": "Assume Euclidean gradient smoothness for the pulled-back objective.",
+            "parameters": "Both tables are measured in the same norm.",
+            "guarantee": "Each component inherits the whole smoothness estimate.",
+            "evaluation": "Why can one coordinate rule out a bound on the full gradient?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This lemma applies to arbitrary finite tables."
+          }
+        },
+        {
+          "label": "Exact test probabilities",
+          "pages": "printed 123 / PDF 135",
+          "pdf_page": 135,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=135",
+          "math": "(p_0,p_v)=(1/2,4/5)",
+          "fallback": "The test policies have explicit paying probabilities.",
+          "plain": "The test policies have explicit paying probabilities.",
+          "relationship": "Evaluate the two exponential sums.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Start with the single-state paying example. Work in the Euclidean norm on all logit coordinates. Any smoothness certificate must control each coordinate separately.",
+            "assumptions": "Only the paying entry changes.",
+            "parameters": "The shift is log four.",
+            "guarantee": "The test policies have explicit paying probabilities.",
+            "evaluation": "Why can one coordinate rule out a bound on the full gradient?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Neither probability is zero or one."
+          }
+        },
+        {
+          "label": "A sufficient distance estimate",
+          "pages": "printed 123 / PDF 135",
+          "pdf_page": 135,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=135",
+          "math": "\\|0-v\\|_2\\le3",
+          "fallback": "The distance between the chosen tables is at most three.",
+          "plain": "The distance between the chosen tables is at most three.",
+          "relationship": "Reduce the squared norm to one term and use the logarithm inequality.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Start with the single-state paying example. Work in the Euclidean norm on all logit coordinates. Any smoothness certificate must control each coordinate separately.",
+            "assumptions": "The comparison starts at zero.",
+            "parameters": "The other action stays at zero.",
+            "guarantee": "The distance between the chosen tables is at most three.",
+            "evaluation": "Why can one coordinate rule out a bound on the full gradient?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "A tight bound is unnecessary."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A shift in the paying logit",
+        "intro": "Leave the nonpaying logit equal to zero throughout.",
+        "steps": [
+          {
+            "title": "At the origin",
+            "detail": "Both exponentials are one.",
+            "math": "p_0=1/2",
+            "fallback": "The paying action has probability one half."
+          },
+          {
+            "title": "At the shifted table",
+            "detail": "Its paying exponential is four and the other is one.",
+            "math": "p_v=4/(4+1)=4/5",
+            "fallback": "The paying action now has probability four fifths."
+          },
+          {
+            "title": "Bound the distance",
+            "detail": "Only one coordinate changed. Use the logarithm bound at four.",
+            "math": "\\|v-0\\|_2=\\log4\\le3",
+            "fallback": "The Euclidean distance is at most three."
+          }
+        ],
+        "takeaway": "The loose distance bound suffices for the comparison.",
+        "boundary": "Neither table is a boundary policy and no limiting logits are needed."
+      },
+      "proof_bridge": {
+        "title": "Connect directional derivatives to the norm",
+        "summary": "The gradient used by the hypothesis is the full Euclidean gradient.",
+        "steps": [
+          {
+            "title": "Start with a component",
+            "detail": "A single squared component cannot exceed a sum of squares.",
+            "math": "|w_i|\\le\\|w\\|_2",
+            "fallback": "A component is bounded by the norm."
+          },
+          {
+            "title": "Identify both gradients",
+            "detail": "The entries of the derivative table coincide with the vector gradient in the same coordinates.",
+            "math": "G_i(\\theta)=D_i(\\theta)",
+            "fallback": "The vector component equals the tabular derivative."
+          },
+          {
+            "title": "Use both points",
+            "detail": "Smoothness applies between any two finite tables, even if an update never connects them.",
+            "math": "\\|G(x)-G(y)\\|_2\\le\\beta\\|x-y\\|_2",
+            "fallback": "The gradient difference obeys a distance bound."
+          }
+        ],
+        "boundary": "A coordinate test can reject a proposed coefficient. Passing one test cannot establish global smoothness."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 122 / PDF p. 134",
+          "pdf_page": 134,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=134",
+          "sections": "Barrier coordinate formula"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 124 / PDF p. 136",
+          "pdf_page": 136,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=136",
+          "sections": "Role of the smoothness coefficient"
+        }
+      ]
+    },
+    {
+      "slug": "rl-barrier-cap-test",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 123 / PDF p. 135",
+        "pdf_page": 135,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=135",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Applicability of Corollary 10.5"
+      },
+      "notation": [
+        {
+          "term": "β",
+          "meaning": "Proposed gradient Lipschitz constant."
+        },
+        {
+          "term": "C",
+          "meaning": "Numerical cap in the premise."
+        },
+        {
+          "term": "D",
+          "meaning": "Derivative with respect to the paying logit."
+        },
+        {
+          "term": "v",
+          "meaning": "Finite shifted table."
+        }
+      ],
+      "algorithm": {
+        "title": "Compare the two requirements",
+        "kind": "A positive-discount example separates the needed gradient bound from the proposed cap.",
+        "steps": [
+          {
+            "title": "Tune the actual weight",
+            "detail": "Use the evaluation law and a stationary optimum. The occupancy ratio is one.",
+            "math": "\\kappa=\\frac{20}{999}\\frac{999}{2000}=\\frac1{100}",
+            "fallback": "The prescribed weight is one hundredth."
+          },
+          {
+            "title": "Find a necessary coefficient",
+            "detail": "The component changes by more than nine hundredths over a distance no larger than three.",
+            "math": "3\\beta>9/100",
+            "fallback": "Any valid positive coefficient must exceed three hundredths."
+          },
+          {
+            "title": "Compute the cap",
+            "detail": "There is one state, so the contribution from the barrier to the cap is twice its weight.",
+            "math": "C=8\\gamma/(1-\\gamma)^3+2\\kappa",
+            "fallback": "The numerical cap is less than three hundredths."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.paying_probe_separation",
+        "BanditRLProof.PolicyGradient.paying_smooth_floor",
+        "BanditRLProof.PolicyGradient.paying_cap_failure"
+      ],
+      "source_theorems": [
+        {
+          "label": "Coordinate separation",
+          "pages": "printed 123 / PDF 135",
+          "pdf_page": 135,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=135",
+          "math": "|D(0)-D(v)|>9/100",
+          "fallback": "The actual gradient changes by more than nine hundredths along a single coordinate.",
+          "plain": "The actual gradient changes by more than nine hundredths along a single coordinate.",
+          "relationship": "Insert the exact test probabilities in the derivative formula.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The discount is 1/1000 and the accuracy is 20/999. Both laws are concentrated on the only state. The optimal occupancy has mismatch one. The prescribed barrier weight is 1/100.",
+            "assumptions": "The paying action yields one and the other yields zero.",
+            "parameters": "Use discount one thousandth and weight one hundredth.",
+            "guarantee": "The actual gradient changes by more than nine hundredths along a single coordinate.",
+            "evaluation": "Does the existence of a finite optimal policy with full state coverage guarantee this cap?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The discount is strictly positive."
+          }
+        },
+        {
+          "label": "Necessary smoothness size",
+          "pages": "printed 123 / PDF 135",
+          "pdf_page": 135,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=135",
+          "math": "\\beta>3/100",
+          "fallback": "Any positive coefficient certifying smoothness exceeds three hundredths.",
+          "plain": "Any positive coefficient certifying smoothness exceeds three hundredths.",
+          "relationship": "Divide the separation estimate by the upper bound on distance.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The discount is 1/1000 and the accuracy is 20/999. Both laws are concentrated on the only state. The optimal occupancy has mismatch one. The prescribed barrier weight is 1/100.",
+            "assumptions": "Use the full Euclidean gradient of this penalized return.",
+            "parameters": "The distance is at most three.",
+            "guarantee": "Any positive coefficient certifying smoothness exceeds three hundredths.",
+            "evaluation": "Does the existence of a finite optimal policy with full state coverage guarantee this cap?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The bound is only necessary."
+          }
+        },
+        {
+          "label": "No positive coefficient fits the cap",
+          "pages": "printed 123 / PDF 135",
+          "pdf_page": 135,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=135",
+          "math": "C<3/100<\\beta",
+          "fallback": "The two hypotheses cannot hold together for this tuned example.",
+          "plain": "The two hypotheses cannot hold together for this tuned example.",
+          "relationship": "Select a simultaneous optimum and simplify its mismatch and weight before comparing bounds.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The discount is 1/1000 and the accuracy is 20/999. Both laws are concentrated on the only state. The optimal occupancy has mismatch one. The prescribed barrier weight is 1/100.",
+            "assumptions": "The initial training and evaluation laws are both point masses.",
+            "parameters": "The prescribed tolerance is inside the return range.",
+            "guarantee": "The two hypotheses cannot hold together for this tuned example.",
+            "evaluation": "Does the existence of a finite optimal policy with full state coverage guarantee this cap?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The conditional corollary remains valid."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two evaluations suffice",
+        "intro": "The true-coordinate derivative is the discounted probability derivative plus the barrier correction.",
+        "steps": [
+          {
+            "title": "At the uniform policy",
+            "detail": "The barrier correction vanishes at probability one half.",
+            "math": "D(0)=250/999",
+            "fallback": "The derivative is 250 divided by 999."
+          },
+          {
+            "title": "At the shifted policy",
+            "detail": "The probability is four fifths and the correction is negative.",
+            "math": "D(v)=157003/999000",
+            "fallback": "The derivative is 157003 divided by 999000."
+          },
+          {
+            "title": "Subtract exactly",
+            "detail": "The signed difference is already positive.",
+            "math": "D(0)-D(v)=10333/111000",
+            "fallback": "The difference is strictly greater than 0.09."
+          }
+        ],
+        "takeaway": "The comparison uses rational arithmetic after the probabilities have been evaluated.",
+        "boundary": "Larger smoothness constants remain possible. No claim is made about how an optimizer behaves."
+      },
+      "proof_bridge": {
+        "title": "A check on the premise",
+        "summary": "Suppose one positive coefficient met both requirements for this tuned problem.",
+        "steps": [
+          {
+            "title": "Apply the coordinate test",
+            "detail": "Smoothness must hold even between the two test tables.",
+            "math": "|D(0)-D(v)|\\le3\\beta",
+            "fallback": "The component change is at most three times the coefficient."
+          },
+          {
+            "title": "Locate the two bounds",
+            "detail": "The necessary coefficient and the prescribed cap are separated by a strict rational inequality.",
+            "math": "C<3/100<\\beta",
+            "fallback": "The cap and any valid positive coefficient lie on opposite sides of 0.03."
+          },
+          {
+            "title": "Read the implication",
+            "detail": "No positive coefficient satisfying the required smoothness is at most the cap.",
+            "math": "\\beta>C",
+            "fallback": "That premise cannot be met here."
+          }
+        ],
+        "boundary": "This is a derived feasibility test. It gives no alternative rate or conclusion about divergence."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 122 / PDF p. 134",
+          "pdf_page": 134,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=134",
+          "sections": "The actual penalty"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 124 / PDF p. 136",
+          "pdf_page": 136,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=136",
+          "sections": "The prescribed weight"
+        }
+      ]
     }
   ]
 }

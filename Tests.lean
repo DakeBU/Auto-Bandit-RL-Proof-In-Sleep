@@ -796,3 +796,6 @@ import Tests.BarrierTuning
 import Tests.BarrierReturnCeiling
 import Tests.BarrierPrefix
 import Tests.BarrierRate
+import Tests.PayingDiscount
+import Tests.PayingProbe
+import Tests.BarrierCapTest

@@ -45787,6 +45787,193 @@
         "BanditRLProof.PolicyGradient.zero_table_uniform",
         "BanditRLProof.DiscountedRL.simultaneous"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.paying_value_discount",
+      "title": "A discounted paying action",
+      "chapter": "rl-paying-discount",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The paying probability determines every stationary value.",
+      "math": "V^\\pi=p/(1-\\gamma)",
+      "intuition": "Use stationary consistency and sum the two action probabilities.",
+      "why": "The paying action provides a simple way to test the smoothness hypothesis. The whole unpenalized return depends on a single probability and the mismatch ratio is fixed at one.",
+      "position": "A discounted paying action",
+      "proof_idea": "Use stationary consistency and sum the two action probabilities.",
+      "lean_notes": "The formula holds for any Markov transition on this state space.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.stationary_consistency",
+        "BanditRLProof.PolicyGradient.paying_range"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.paying_return_discount",
+      "title": "The actual logit return",
+      "chapter": "rl-paying-discount",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The unpenalized training return has this same closed form.",
+      "math": "J_0(\\theta)=p_\\theta/(1-\\gamma)",
+      "intuition": "Evaluate the original initial distribution at the only state.",
+      "why": "The paying action provides a simple way to test the smoothness hypothesis. The whole unpenalized return depends on a single probability and the mismatch ratio is fixed at one.",
+      "position": "The actual logit return",
+      "proof_idea": "Evaluate the original initial distribution at the only state.",
+      "lean_notes": "Both logits remain free.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.paying_value_discount",
+        "BanditRLProof.PolicyGradient.initial_objective"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.singleton_state_mismatch",
+      "title": "Mismatch under any comparator",
+      "chapter": "rl-paying-discount",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Every stationary comparator has state mismatch one.",
+      "math": "M(\\sigma)=1",
+      "intuition": "Sum its normalized occupancy and evaluate the unique ratio.",
+      "why": "The paying action provides a simple way to test the smoothness hypothesis. The whole unpenalized return depends on a single probability and the mismatch ratio is fixed at one.",
+      "position": "Mismatch under any comparator",
+      "proof_idea": "Sum its normalized occupancy and evaluate the unique ratio.",
+      "lean_notes": "No action coverage condition is used.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.average_flow"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.paying_barrier_coordinate",
+      "title": "Paying derivative",
+      "chapter": "rl-paying-probe",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The derivative has a return term and a uniform-barrier correction.",
+      "math": "D=\\frac{p(1-p)}{1-\\gamma}+\\kappa(1/2-p)",
+      "intuition": "Exponentiate the known log-probability derivative and use the exact return.",
+      "why": "Compare the zero table with one whose paying coordinate is log four. Both policies have full support. The derivative of a single component can be calculated without a Hessian.",
+      "position": "Paying derivative",
+      "proof_idea": "Exponentiate the known log-probability derivative and use the exact return.",
+      "lean_notes": "The identity itself allows any real weight.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.paying_return_discount",
+        "BanditRLProof.PolicyGradient.logit_log_derivative",
+        "BanditRLProof.PolicyGradient.barrier_gradient"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.smooth_table_coordinate",
+      "title": "One coordinate of any smooth objective",
+      "chapter": "rl-paying-probe",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Each component inherits the whole smoothness estimate.",
+      "math": "|D_i(x)-D_i(y)|\\le\\beta\\|x-y\\|_2",
+      "intuition": "Use the Euclidean gradient correspondence and the coordinate inequality.",
+      "why": "Compare the zero table with one whose paying coordinate is log four. Both policies have full support. The derivative of a single component can be calculated without a Hessian.",
+      "position": "One coordinate of any smooth objective",
+      "proof_idea": "Use the Euclidean gradient correspondence and the coordinate inequality.",
+      "lean_notes": "This lemma applies to arbitrary finite tables.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.table_coordinate_le",
+        "BanditRLProof.PolicyGradient.gradient_table_vector",
+        "BanditRLProof.PolicyGradient.table_vector_norm"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.paying_probe_probabilities",
+      "title": "Exact test probabilities",
+      "chapter": "rl-paying-probe",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The test policies have explicit paying probabilities.",
+      "math": "(p_0,p_v)=(1/2,4/5)",
+      "intuition": "Evaluate the two exponential sums.",
+      "why": "Compare the zero table with one whose paying coordinate is log four. Both policies have full support. The derivative of a single component can be calculated without a Hessian.",
+      "position": "Exact test probabilities",
+      "proof_idea": "Evaluate the two exponential sums.",
+      "lean_notes": "Neither probability is zero or one.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.paying_probe_distance",
+      "title": "A sufficient distance estimate",
+      "chapter": "rl-paying-probe",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The distance between the chosen tables is at most three.",
+      "math": "\\|0-v\\|_2\\le3",
+      "intuition": "Reduce the squared norm to one term and use the logarithm inequality.",
+      "why": "Compare the zero table with one whose paying coordinate is log four. Both policies have full support. The derivative of a single component can be calculated without a Hessian.",
+      "position": "A sufficient distance estimate",
+      "proof_idea": "Reduce the squared norm to one term and use the logarithm inequality.",
+      "lean_notes": "A tight bound is unnecessary.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.paying_probe_separation",
+      "title": "Coordinate separation",
+      "chapter": "rl-barrier-cap-test",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The actual gradient changes by more than nine hundredths along a single coordinate.",
+      "math": "|D(0)-D(v)|>9/100",
+      "intuition": "Insert the exact test probabilities in the derivative formula.",
+      "why": "In this instance each positive Euclidean gradient Lipschitz constant must exceed 0.03. The cap in the premise is below 0.03. The example identifies a case outside the scope of the conditional rate.",
+      "position": "Coordinate separation",
+      "proof_idea": "Insert the exact test probabilities in the derivative formula.",
+      "lean_notes": "The discount is strictly positive.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.paying_barrier_coordinate",
+        "BanditRLProof.PolicyGradient.paying_probe_probabilities"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.paying_smooth_floor",
+      "title": "Necessary smoothness size",
+      "chapter": "rl-barrier-cap-test",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Any positive coefficient certifying smoothness exceeds three hundredths.",
+      "math": "\\beta>3/100",
+      "intuition": "Divide the separation estimate by the upper bound on distance.",
+      "why": "In this instance each positive Euclidean gradient Lipschitz constant must exceed 0.03. The cap in the premise is below 0.03. The example identifies a case outside the scope of the conditional rate.",
+      "position": "Necessary smoothness size",
+      "proof_idea": "Divide the separation estimate by the upper bound on distance.",
+      "lean_notes": "The bound is only necessary.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.paying_probe_separation",
+        "BanditRLProof.PolicyGradient.smooth_table_coordinate",
+        "BanditRLProof.PolicyGradient.paying_probe_distance"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.paying_cap_failure",
+      "title": "No positive coefficient fits the cap",
+      "chapter": "rl-barrier-cap-test",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The two hypotheses cannot hold together for this tuned example.",
+      "math": "C<3/100<\\beta",
+      "intuition": "Select a simultaneous optimum and simplify its mismatch and weight before comparing bounds.",
+      "why": "In this instance each positive Euclidean gradient Lipschitz constant must exceed 0.03. The cap in the premise is below 0.03. The example identifies a case outside the scope of the conditional rate.",
+      "position": "No positive coefficient fits the cap",
+      "proof_idea": "Select a simultaneous optimum and simplify its mismatch and weight before comparing bounds.",
+      "lean_notes": "The conditional corollary remains valid.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.paying_smooth_floor",
+        "BanditRLProof.PolicyGradient.singleton_state_mismatch",
+        "BanditRLProof.DiscountedRL.simultaneous"
+      ]
     }
   ]
 }

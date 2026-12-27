@@ -4141,6 +4141,29 @@ class BookRegistryTests(unittest.TestCase):
                 self.assertEqual([chapter], nodes[key]["chapters"])
                 self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
 
+    def test_positive_discount_smoothness_applicability_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-paying-discount", (
+                "paying_value_discount", "paying_return_discount", "singleton_state_mismatch",
+            )),
+            ("rl-paying-probe", (
+                "paying_barrier_coordinate", "smooth_table_coordinate", "paying_probe_probabilities",
+                "paying_probe_distance", "probeLogits",
+            )),
+            ("rl-barrier-cap-test", (
+                "paying_probe_separation", "paying_smooth_floor", "paying_cap_failure",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.PolicyGradient." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
     def test_sleeping_kt_and_policy_comparisons_have_distinct_owners(self):
         registry = self.registry(verified=True)
         nodes = membership_index(registry)
