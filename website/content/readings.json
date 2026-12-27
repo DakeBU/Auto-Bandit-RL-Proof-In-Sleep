@@ -144700,6 +144700,547 @@
           "sections": "Three free coordinates per policy row"
         }
       ]
+    },
+    {
+      "slug": "rl-chain-log-budget",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 120 / PDF p. 132",
+        "pdf_page": 132,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Supporting derivative estimates for Proposition 10.1"
+      },
+      "notation": [
+        {
+          "term": "H",
+          "meaning": "Positive integer determining the length."
+        },
+        {
+          "term": "k",
+          "meaning": "Natural derivative order."
+        },
+        {
+          "term": "L",
+          "meaning": "Natural logarithm of 2H."
+        }
+      ],
+      "algorithm": {
+        "title": "Check signs first",
+        "kind": "Clear the logarithmic denominator",
+        "steps": [
+          {
+            "title": "Take a reciprocal",
+            "detail": "For x at least two, use the usual logarithm upper bound.",
+            "math": "\\log(1/x)\\le 1/x-1",
+            "fallback": "The reciprocal is positive."
+          },
+          {
+            "title": "Negate",
+            "detail": "Use the identity for the logarithm of a reciprocal.",
+            "math": "\\log x\\ge 1-1/x\\ge1/2",
+            "fallback": "The denominator is strictly positive."
+          },
+          {
+            "title": "Move the shift",
+            "detail": "Move one before multiplying by 40L.",
+            "math": "40(k+1)L\\le H",
+            "fallback": "The inequality direction is preserved."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.chain_log_half",
+        "BanditRLProof.PolicyGradient.chain_order_product"
+      ],
+      "source_theorems": [
+        {
+          "label": "Positive logarithm",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "1/2\\le\\log x",
+          "fallback": "The natural logarithm is at least one half on inputs at least two.",
+          "plain": "The natural logarithm is at least one half on inputs at least two.",
+          "relationship": "Use the standard upper bound at the reciprocal.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let H be a positive natural number and let k be a natural derivative order. Write L for the natural logarithm of 2H. The order condition compares the integer k with a real quotient minus one.",
+            "assumptions": "A real x at least two.",
+            "parameters": "The natural logarithm.",
+            "guarantee": "The natural logarithm is at least one half on inputs at least two.",
+            "evaluation": "Does the fact that zero is a natural number make it automatically eligible?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The estimate is deliberately coarse."
+          }
+        },
+        {
+          "label": "Shifted product",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "40(k+1)L\\le H",
+          "fallback": "An eligible order satisfies the product inequality.",
+          "plain": "An eligible order satisfies the product inequality.",
+          "relationship": "Add one and multiply by the positive denominator.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let H be a positive natural number and let k be a natural derivative order. Write L for the natural logarithm of 2H. The order condition compares the integer k with a real quotient minus one.",
+            "assumptions": "H is positive and k is at most H/(40L) minus one.",
+            "parameters": "Natural H and k.",
+            "guarantee": "An eligible order satisfies the product inequality.",
+            "evaluation": "Does the fact that zero is a natural number make it automatically eligible?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Both H and k are cast to real numbers."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "The shortest positive length",
+        "intro": "Set H equal to one.",
+        "steps": [
+          {
+            "title": "Bound the logarithm",
+            "detail": "The argument is two.",
+            "math": "\\log 2\\ge 1/2",
+            "fallback": "A rough bound suffices."
+          },
+          {
+            "title": "Use the smallest order",
+            "detail": "At k equal to zero the left side is already too large.",
+            "math": "40\\log 2\\ge20",
+            "fallback": "The right side is only one."
+          },
+          {
+            "title": "Increase the order",
+            "detail": "The product can only increase.",
+            "math": "40(k+1)\\log 2>1",
+            "fallback": "There is no eligible natural order."
+          }
+        ],
+        "takeaway": "A small chain can have a value bound even though the derivative restriction has no admissible order.",
+        "boundary": "Failure of the order test gives no conclusion about the actual size of the derivative."
+      },
+      "proof_bridge": {
+        "title": "Move from a quotient to a product",
+        "summary": "Keep the calculation in real numbers after casting H and k.",
+        "steps": [
+          {
+            "title": "Bound the argument",
+            "detail": "Positive natural H is at least one.",
+            "math": "2H\\ge 2",
+            "fallback": "The preceding logarithm estimate applies."
+          },
+          {
+            "title": "Move one to the left",
+            "detail": "The threshold includes a subtraction.",
+            "math": "k+1\\le H/(40L)",
+            "fallback": "The shift must remain."
+          },
+          {
+            "title": "Multiply",
+            "detail": "The denominator is positive.",
+            "math": "(k+1)(40L)\\le H",
+            "fallback": "This form avoids division."
+          }
+        ],
+        "boundary": "The order restriction may fail even at k equal to zero. An implication for eligible orders remains valid then."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 119 / PDF p. 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+          "sections": "Three free coordinates per policy row"
+        }
+      ]
+    },
+    {
+      "slug": "rl-chain-order-test",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 120 / PDF p. 132",
+        "pdf_page": 132,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Supporting derivative estimates for Proposition 10.1"
+      },
+      "notation": [
+        {
+          "term": "L",
+          "meaning": "Natural logarithm of 2H."
+        },
+        {
+          "term": "k",
+          "meaning": "Candidate natural order."
+        },
+        {
+          "term": "3k+2",
+          "meaning": "Power used for the numerator bound."
+        }
+      ],
+      "algorithm": {
+        "title": "Use two consequences of the product test",
+        "kind": "Test an order without rounding",
+        "steps": [
+          {
+            "title": "Test the order",
+            "detail": "The denominator is strictly positive.",
+            "math": "40(k+1)L\\le H",
+            "fallback": "This is equivalent to the printed restriction."
+          },
+          {
+            "title": "Control k",
+            "detail": "Use the lower bound of one half on L.",
+            "math": "20(k+1)\\le H",
+            "fallback": "In particular k is at most H."
+          },
+          {
+            "title": "Control the exponent",
+            "detail": "Replace 3k+2 by at most three times k+1.",
+            "math": "(3k+2)L\\le3H/40",
+            "fallback": "This leaves space for exponential decay."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.chain_order_size",
+        "BanditRLProof.PolicyGradient.chain_order_cost",
+        "BanditRLProof.PolicyGradient.chain_threshold_log_test"
+      ],
+      "source_theorems": [
+        {
+          "label": "Order size",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "k\\le H",
+          "fallback": "An eligible order is at most the length parameter.",
+          "plain": "An eligible order is at most the length parameter.",
+          "relationship": "Use the logarithm lower bound in the product inequality.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let H be positive and k a natural number. Write L = log(2H) with the natural logarithm. The order k is eligible when k is at most H/(40L) minus one in real arithmetic.",
+            "assumptions": "Positive H and eligibility.",
+            "parameters": "A natural order k.",
+            "guarantee": "An eligible order is at most the length parameter.",
+            "evaluation": "Why is an upper bound on the logarithm enough to certify eligibility?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Both sides are natural numbers here."
+          }
+        },
+        {
+          "label": "Logarithm cost",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "(3k+2)L\\le(3H/4)\\log3",
+          "fallback": "The logarithmic numerator cost uses at most three quarters of H log 3.",
+          "plain": "The logarithmic numerator cost uses at most three quarters of H log 3.",
+          "relationship": "Use the product inequality and a lower bound for the logarithm of three.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let H be positive and k a natural number. Write L = log(2H) with the natural logarithm. The order k is eligible when k is at most H/(40L) minus one in real arithmetic.",
+            "assumptions": "Positive H and eligibility.",
+            "parameters": "A natural order k.",
+            "guarantee": "The logarithmic numerator cost uses at most three quarters of H log 3.",
+            "evaluation": "Why is an upper bound on the logarithm enough to certify eligibility?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No integer division occurs."
+          }
+        },
+        {
+          "label": "Exact test",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "k\\le \\frac{H}{40L}-1\\Leftrightarrow 40(k+1)L\\le H",
+          "fallback": "The quotient and product tests are equivalent.",
+          "plain": "The quotient and product tests are equivalent.",
+          "relationship": "Clear the positive denominator in both directions.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let H be positive and k a natural number. Write L = log(2H) with the natural logarithm. The order k is eligible when k is at most H/(40L) minus one in real arithmetic.",
+            "assumptions": "H is a positive natural number.",
+            "parameters": "Any natural order k.",
+            "guarantee": "The quotient and product tests are equivalent.",
+            "evaluation": "Why is an upper bound on the logarithm enough to certify eligibility?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This tests eligibility without rounding a real bound."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A length with a fractional quarter",
+        "intro": "Set H equal to 4097. This length is large enough for a short certificate of several orders.",
+        "steps": [
+          {
+            "title": "Compare powers",
+            "detail": "The argument of the logarithm is 8194.",
+            "math": "8194\\le2^{14}",
+            "fallback": "Use monotonicity."
+          },
+          {
+            "title": "Estimate the logarithm",
+            "detail": "The logarithm of two is at most one.",
+            "math": "\\log(8194)\\le14",
+            "fallback": "This upper estimate suffices."
+          },
+          {
+            "title": "Check order six",
+            "detail": "Use seven in the shifted product.",
+            "math": "7\\cdot40\\cdot14=3920\\le4097",
+            "fallback": "Orders zero through six satisfy the test."
+          }
+        ],
+        "takeaway": "The result certifies at least seven different natural orders.",
+        "boundary": "The estimate does not claim that order six is the maximum. One quarter of 4097 is 1024.25 in real arithmetic."
+      },
+      "proof_bridge": {
+        "title": "Reserve enough of the negative exponent",
+        "summary": "The numerator power has logarithm (3k+2)L. Compare this cost with three quarters of H log 3.",
+        "steps": [
+          {
+            "title": "Use the shifted product",
+            "detail": "Multiply by three and divide by forty.",
+            "math": "3(k+1)L\\le3H/40",
+            "fallback": "This bounds the larger coefficient."
+          },
+          {
+            "title": "Use a lower estimate",
+            "detail": "The logarithm of three is also at least one half.",
+            "math": "\\log3\\ge1/2",
+            "fallback": "The right side of the target has ample room."
+          },
+          {
+            "title": "Compare the costs",
+            "detail": "Use positive H to combine both inequalities.",
+            "math": "(3k+2)L\\le(3H/4)\\log3",
+            "fallback": "One quarter remains in the exponent."
+          }
+        ],
+        "boundary": "Passing the test at one order also certifies all smaller natural orders. This does not determine the largest eligible order."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 119 / PDF p. 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+          "sections": "Three free coordinates per policy row"
+        }
+      ]
+    },
+    {
+      "slug": "rl-chain-threshold",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 120 / PDF p. 132",
+        "pdf_page": 132,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Supporting derivative estimates for Proposition 10.1"
+      },
+      "notation": [
+        {
+          "term": "M",
+          "meaning": "H+1."
+        },
+        {
+          "term": "Uₖ",
+          "meaning": "Scalar upper bound at the starting state."
+        },
+        {
+          "term": "L",
+          "meaning": "Natural logarithm of 2H."
+        },
+        {
+          "term": "R",
+          "meaning": "The positive real power (1/3) raised to H/4."
+        }
+      ],
+      "algorithm": {
+        "title": "Choose a positive upper estimate",
+        "kind": "Retain one quarter of the exponent",
+        "steps": [
+          {
+            "title": "Bound the square",
+            "detail": "Use M at most 2H.",
+            "math": "M^2\\le(2H)^2",
+            "fallback": "This accounts for the extra exponent two."
+          },
+          {
+            "title": "Bound the kth power",
+            "detail": "Use k at most H and positive H.",
+            "math": "4Mk\\le(2H)^3",
+            "fallback": "The total numerator exponent is 3k+2."
+          },
+          {
+            "title": "Apply the cost estimate",
+            "detail": "Take logs of the positive surrogate and compare.",
+            "math": "U_k\\le(1/3)^{H/4}",
+            "fallback": "The desired real power follows."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.chain_cost_power",
+        "BanditRLProof.PolicyGradient.chain_cost_exponential",
+        "BanditRLProof.PolicyGradient.chain_threshold_decay"
+      ],
+      "source_theorems": [
+        {
+          "label": "Positive surrogate",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "U_k\\le (2H)^{3k+2}/3^H",
+          "fallback": "A positive power of 2H controls the growth factor.",
+          "plain": "A positive power of 2H controls the growth factor.",
+          "relationship": "Use H+1 at most 2H and k at most H.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take positive natural H and a natural order k. Set M = H+1 and write Uₖ = (M²/3ᴴ)(4Mk)ᵏ for the scalar bound. The intermediate numerator uses a natural power. The final exponent H/4 is real.",
+            "assumptions": "Positive H and k at most H.",
+            "parameters": "Natural H and k.",
+            "guarantee": "A positive power of 2H controls the growth factor.",
+            "evaluation": "Why replace the growth factor before taking logarithms at order zero?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This also works at k equal to zero."
+          }
+        },
+        {
+          "label": "Exponent comparison",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "(2H)^{3k+2}/3^H\\le (1/3)^{H/4}",
+          "fallback": "The positive surrogate is at most the desired real power.",
+          "plain": "The positive surrogate is at most the desired real power.",
+          "relationship": "Compare logarithms using the order cost inequality.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take positive natural H and a natural order k. Set M = H+1 and write Uₖ = (M²/3ᴴ)(4Mk)ᵏ for the scalar bound. The intermediate numerator uses a natural power. The final exponent H/4 is real.",
+            "assumptions": "H is positive and k satisfies the real threshold.",
+            "parameters": "Natural k.",
+            "guarantee": "The positive surrogate is at most the desired real power.",
+            "evaluation": "Why replace the growth factor before taking logarithms at order zero?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The exponent uses real division."
+          }
+        },
+        {
+          "label": "Decay estimate",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "U_k\\le (1/3)^{H/4}",
+          "fallback": "The original scalar upper estimate has the required decay at eligible orders.",
+          "plain": "The original scalar upper estimate has the required decay at eligible orders.",
+          "relationship": "Apply the positive surrogate and exponent comparison in sequence.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take positive natural H and a natural order k. Set M = H+1 and write Uₖ = (M²/3ᴴ)(4Mk)ᵏ for the scalar bound. The intermediate numerator uses a natural power. The final exponent H/4 is real.",
+            "assumptions": "Positive H and order at most the real quotient H/(40L) minus one.",
+            "parameters": "A natural order k.",
+            "guarantee": "The original scalar upper estimate has the required decay at eligible orders.",
+            "evaluation": "Why replace the growth factor before taking logarithms at order zero?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The operator norm estimate is a separate input."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Positive powers at order zero",
+        "intro": "Use H equal to 4097. The product test certifies order zero for this length.",
+        "steps": [
+          {
+            "title": "Start at order zero",
+            "detail": "The natural power convention includes the case of a zero base.",
+            "math": "(4M\\cdot0)^0=1",
+            "fallback": "The original prefactor remains."
+          },
+          {
+            "title": "Use the positive surrogate",
+            "detail": "The exponent of 2H is two.",
+            "math": "U_0\\le(2H)^2/3^H",
+            "fallback": "No logarithm of a zero base is required."
+          },
+          {
+            "title": "Read the exponent",
+            "detail": "Cast H before dividing.",
+            "math": "4097/4=1024.25",
+            "fallback": "The final real exponent retains a quarter."
+          }
+        ],
+        "takeaway": "The same argument works at higher eligible orders.",
+        "boundary": "Powers of integer order and real exponentiation are separate operations in the formal proof."
+      },
+      "proof_bridge": {
+        "title": "Subtract logarithms",
+        "summary": "The surrogate numerator and denominator are strictly positive since H is at least one.",
+        "steps": [
+          {
+            "title": "Take the logarithm",
+            "detail": "Write the quotient in additive form.",
+            "math": "(3k+2)L-H\\log3",
+            "fallback": "The denominator supplies the negative term."
+          },
+          {
+            "title": "Bound the positive part",
+            "detail": "Apply the order cost inequality.",
+            "math": "(3k+2)L\\le(3H/4)\\log3",
+            "fallback": "This is where the eligibility condition is used."
+          },
+          {
+            "title": "Exponentiate",
+            "detail": "Use monotonicity of the exponential.",
+            "math": "U_k\\le(1/3)^{H/4}",
+            "fallback": "The exponent is a real number."
+          }
+        ],
+        "boundary": "This is a scalar inequality. A derivative estimate requires the separate bound on the initial value of the sensitivity profile."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 119 / PDF p. 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+          "sections": "Three free coordinates per policy row"
+        }
+      ]
     }
   ]
 }

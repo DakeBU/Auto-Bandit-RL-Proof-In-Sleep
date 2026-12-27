@@ -51235,6 +51235,151 @@
       "dependencies": [
         "BanditRLProof.PolicyGradient.chain_derivative_profile"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_log_half",
+      "title": "Positive logarithm",
+      "chapter": "rl-chain-log-budget",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The natural logarithm is at least one half on inputs at least two.",
+      "math": "1/2\\le\\log x",
+      "intuition": "Use the standard upper bound at the reciprocal.",
+      "why": "The logarithm is positive and bounded below by one half. Move the minus one across the inequality before multiplying by the denominator. This also explains why small H can admit no order at all.",
+      "position": "Positive logarithm",
+      "proof_idea": "Use the standard upper bound at the reciprocal.",
+      "lean_notes": "The estimate is deliberately coarse.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_order_product",
+      "title": "Shifted product",
+      "chapter": "rl-chain-log-budget",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "An eligible order satisfies the product inequality.",
+      "math": "40(k+1)L\\le H",
+      "intuition": "Add one and multiply by the positive denominator.",
+      "why": "The logarithm is positive and bounded below by one half. Move the minus one across the inequality before multiplying by the denominator. This also explains why small H can admit no order at all.",
+      "position": "Shifted product",
+      "proof_idea": "Add one and multiply by the positive denominator.",
+      "lean_notes": "Both H and k are cast to real numbers.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chain_log_half"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_order_size",
+      "title": "Order size",
+      "chapter": "rl-chain-order-test",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "An eligible order is at most the length parameter.",
+      "math": "k\\le H",
+      "intuition": "Use the logarithm lower bound in the product inequality.",
+      "why": "The product test is equivalent to the original condition. It also bounds k by H and controls the logarithmic cost of a power with exponent 3k+2.",
+      "position": "Order size",
+      "proof_idea": "Use the logarithm lower bound in the product inequality.",
+      "lean_notes": "Both sides are natural numbers here.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chain_order_product",
+        "BanditRLProof.PolicyGradient.chain_log_half"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_order_cost",
+      "title": "Logarithm cost",
+      "chapter": "rl-chain-order-test",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The logarithmic numerator cost uses at most three quarters of H log 3.",
+      "math": "(3k+2)L\\le(3H/4)\\log3",
+      "intuition": "Use the product inequality and a lower bound for the logarithm of three.",
+      "why": "The product test is equivalent to the original condition. It also bounds k by H and controls the logarithmic cost of a power with exponent 3k+2.",
+      "position": "Logarithm cost",
+      "proof_idea": "Use the product inequality and a lower bound for the logarithm of three.",
+      "lean_notes": "No integer division occurs.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chain_order_product",
+        "BanditRLProof.PolicyGradient.chain_log_half"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_threshold_log_test",
+      "title": "Exact test",
+      "chapter": "rl-chain-order-test",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The quotient and product tests are equivalent.",
+      "math": "k\\le \\frac{H}{40L}-1\\Leftrightarrow 40(k+1)L\\le H",
+      "intuition": "Clear the positive denominator in both directions.",
+      "why": "The product test is equivalent to the original condition. It also bounds k by H and controls the logarithmic cost of a power with exponent 3k+2.",
+      "position": "Exact test",
+      "proof_idea": "Clear the positive denominator in both directions.",
+      "lean_notes": "This tests eligibility without rounding a real bound.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chain_order_product",
+        "BanditRLProof.PolicyGradient.chain_log_half"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_cost_power",
+      "title": "Positive surrogate",
+      "chapter": "rl-chain-threshold",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A positive power of 2H controls the growth factor.",
+      "math": "U_k\\le (2H)^{3k+2}/3^H",
+      "intuition": "Use H+1 at most 2H and k at most H.",
+      "why": "First replace the growth factor by a positive power of 2H. The logarithmic cost estimate then leaves at least H log 3 divided by four in the negative exponent.",
+      "position": "Positive surrogate",
+      "proof_idea": "Use H+1 at most 2H and k at most H.",
+      "lean_notes": "This also works at k equal to zero.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_cost_exponential",
+      "title": "Exponent comparison",
+      "chapter": "rl-chain-threshold",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The positive surrogate is at most the desired real power.",
+      "math": "(2H)^{3k+2}/3^H\\le (1/3)^{H/4}",
+      "intuition": "Compare logarithms using the order cost inequality.",
+      "why": "First replace the growth factor by a positive power of 2H. The logarithmic cost estimate then leaves at least H log 3 divided by four in the negative exponent.",
+      "position": "Exponent comparison",
+      "proof_idea": "Compare logarithms using the order cost inequality.",
+      "lean_notes": "The exponent uses real division.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chain_order_cost"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_threshold_decay",
+      "title": "Decay estimate",
+      "chapter": "rl-chain-threshold",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The original scalar upper estimate has the required decay at eligible orders.",
+      "math": "U_k\\le (1/3)^{H/4}",
+      "intuition": "Apply the positive surrogate and exponent comparison in sequence.",
+      "why": "First replace the growth factor by a positive power of 2H. The logarithmic cost estimate then leaves at least H log 3 divided by four in the negative exponent.",
+      "position": "Decay estimate",
+      "proof_idea": "Apply the positive surrogate and exponent comparison in sequence.",
+      "lean_notes": "The operator norm estimate is a separate input.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chain_order_size",
+        "BanditRLProof.PolicyGradient.chain_cost_power",
+        "BanditRLProof.PolicyGradient.chain_cost_exponential"
+      ]
     }
   ]
 }

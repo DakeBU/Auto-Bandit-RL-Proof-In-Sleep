@@ -894,3 +894,6 @@ import Tests.ChainRecursion
 import Tests.ChainScale
 import Tests.ChainForcing
 import Tests.ChainDerivativeProfile
+import Tests.ChainLogBudget
+import Tests.ChainOrderTest
+import Tests.ChainThreshold

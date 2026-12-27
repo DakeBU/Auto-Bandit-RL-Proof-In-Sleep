@@ -1507,3 +1507,6 @@ import BanditRLProof.RL.ChainRecursion
 import BanditRLProof.RL.ChainScale
 import BanditRLProof.RL.ChainForcing
 import BanditRLProof.RL.ChainDerivativeProfile
+import BanditRLProof.RL.ChainLogBudget
+import BanditRLProof.RL.ChainOrderTest
+import BanditRLProof.RL.ChainThreshold
