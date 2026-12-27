@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "A rate derived from the recommendation in Remark 4.34, printed p. 48 / PDF p. 60",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=60"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Use a finite family of proper convex losses with global supports on the box. On coordinate i assume that every support there has absolute value at most a fixed nonnegative cap.",
+    "A cap must dominate every global support in the specified coordinate on the whole box."
+  ],
+  "representation": [
+    "The coordinate caps and the formula for the numerical rate are extra ingredients in this illustration. The remark itself does not state this rate.",
+    "The deterministic theorem uses the actual response to the realized losses."
+  ],
+  "signatures": {
+    "BanditRL.OnlineAdaGrad.coordinate_energy_cap": {
+      "header": "theorem coordinate_energy_cap (y : ℕ → ℝ) (T : ℕ) (G : ℝ) (hG : 0 ≤ G)\n    (hy : ∀ t < T, |y t| ≤ G) :\n    Real.sqrt (∑ t ∈ range T, (y t)^2) ≤ G * Real.sqrt (T : ℝ)",
+      "sha256": "b5188d93344658e210f5b640fe1af3855f2a844018e825ae8380d7a40d407b41"
+    },
+    "BanditRL.OnlineAdaGrad.box_tape_bound": {
+      "header": "theorem box_tape_bound {ι : Type*} [Fintype ι] (a b : ι → ℝ)\n    (x₁ : EuclideanSpace ℝ ι) (hx : ∀ i, x₁ i ∈ Icc (a i) (b i))\n    {N : ℕ} [NeZero N] (f : EuclideanSpace ℝ ι → Fin N → ℝ)\n    (hs : ∀ j, SourceProper (fun z => (f z j : EReal)) ∧\n      ∀ z : EuclideanSpace ℝ ι, (∀ i, z i ∈ Icc (a i) (b i)) →\n        (SourceSubdifferential (fun w => (f w j : EReal)) z).Nonempty)\n    (hc : ∀ j, IsConvexExtended (fun z => (f z j : EReal)))\n    (G : ι → ℝ) (hG : ∀ i, 0 ≤ G i)\n    (hb : ∀ j, ∀ z : EuclideanSpace ℝ ι, (∀ i, z i ∈ Icc (a i) (b i)) →\n      ∀ g ∈ SourceSubdifferential (fun w => (f w j : EReal)) z, ∀ i, |g i| ≤ G i)\n    {T : ℕ} (ω : Fin T → Fin N) (u : EuclideanSpace ℝ ι) (hu : ∀ i, u i ∈ Icc (a i) (b i)) :\n    boxTapeRegret a b x₁ f ω u ≤\n      Real.sqrt 2 * (∑ i, (b i - a i) * G i) * Real.sqrt (T : ℝ)",
+      "sha256": "d6507ff57cbc864781b5ce7b945a0317023daa480e8457de3619c136045b7b2a"
+    },
+    "BanditRL.OnlineAdaGrad.sample_box_rate": {
+      "header": "theorem sample_box_rate {ι : Type*} [Fintype ι] (a b : ι → ℝ)\n    (x₁ : EuclideanSpace ℝ ι) (hx : ∀ i, x₁ i ∈ Icc (a i) (b i))\n    {N : ℕ} [NeZero N] (f : EuclideanSpace ℝ ι → Fin N → ℝ)\n    (hs : ∀ j, SourceProper (fun z => (f z j : EReal)) ∧\n      ∀ z : EuclideanSpace ℝ ι, (∀ i, z i ∈ Icc (a i) (b i)) →\n        (SourceSubdifferential (fun w => (f w j : EReal)) z).Nonempty)\n    (hf : Measurable (fun z : EuclideanSpace ℝ ι × Fin N => f z.1 z.2))\n    (hc : ∀ j, IsConvexExtended (fun z => (f z j : EReal)))\n    (G : ι → ℝ) (hG : ∀ i, 0 ≤ G i)\n    (hb : ∀ j, ∀ z : EuclideanSpace ℝ ι, (∀ i, z i ∈ Icc (a i) (b i)) →\n      ∀ g ∈ SourceSubdifferential (fun w => (f w j : EReal)) z, ∀ i, |g i| ≤ G i)\n    (u : EuclideanSpace ℝ ι) (hu : ∀ i, u i ∈ Icc (a i) (b i))\n    {T : ℕ} (ht : 0 < T) :\n    boxExpectedGap a b x₁ f T u ≤\n      Real.sqrt 2 * (∑ i, (b i - a i) * G i) / Real.sqrt (T : ℝ)",
+      "sha256": "ed723ecd77fcb4d1878eb6ebd4a43b96c9f9b2320d07dd2eb4ee1222696de6ff"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineBoxSamplingRate.lean": "71148f6e6f1851579c450b74408432700b0d290b46270a56cc309ed14b4e2042"
+  },
+  "blind_packet_sha256": "1d49e92925863aa3d38e2d3b9076010e0e01e11baafaf232aa10ee052508eac6",
+  "packet_digests": [
+    "1d49e92925863aa3d38e2d3b9076010e0e01e11baafaf232aa10ee052508eac6"
+  ],
+  "reviewed_statement": "theorem coordinate_energy_cap (y : ℕ → ℝ) (T : ℕ) (G : ℝ) (hG : 0 ≤ G)\n    (hy : ∀ t < T, |y t| ≤ G) :\n    Real.sqrt (∑ t ∈ range T, (y t)^2) ≤ G * Real.sqrt (T : ℝ)\n\ntheorem box_tape_bound {ι : Type*} [Fintype ι] (a b : ι → ℝ)\n    (x₁ : EuclideanSpace ℝ ι) (hx : ∀ i, x₁ i ∈ Icc (a i) (b i))\n    {N : ℕ} [NeZero N] (f : EuclideanSpace ℝ ι → Fin N → ℝ)\n    (hs : ∀ j, SourceProper (fun z => (f z j : EReal)) ∧\n      ∀ z : EuclideanSpace ℝ ι, (∀ i, z i ∈ Icc (a i) (b i)) →\n        (SourceSubdifferential (fun w => (f w j : EReal)) z).Nonempty)\n    (hc : ∀ j, IsConvexExtended (fun z => (f z j : EReal)))\n    (G : ι → ℝ) (hG : ∀ i, 0 ≤ G i)\n    (hb : ∀ j, ∀ z : EuclideanSpace ℝ ι, (∀ i, z i ∈ Icc (a i) (b i)) →\n      ∀ g ∈ SourceSubdifferential (fun w => (f w j : EReal)) z, ∀ i, |g i| ≤ G i)\n    {T : ℕ} (ω : Fin T → Fin N) (u : EuclideanSpace ℝ ι) (hu : ∀ i, u i ∈ Icc (a i) (b i)) :\n    boxTapeRegret a b x₁ f ω u ≤\n      Real.sqrt 2 * (∑ i, (b i - a i) * G i) * Real.sqrt (T : ℝ)\n\ntheorem sample_box_rate {ι : Type*} [Fintype ι] (a b : ι → ℝ)\n    (x₁ : EuclideanSpace ℝ ι) (hx : ∀ i, x₁ i ∈ Icc (a i) (b i))\n    {N : ℕ} [NeZero N] (f : EuclideanSpace ℝ ι → Fin N → ℝ)\n    (hs : ∀ j, SourceProper (fun z => (f z j : EReal)) ∧\n      ∀ z : EuclideanSpace ℝ ι, (∀ i, z i ∈ Icc (a i) (b i)) →\n        (SourceSubdifferential (fun w => (f w j : EReal)) z).Nonempty)\n    (hf : Measurable (fun z : EuclideanSpace ℝ ι × Fin N => f z.1 z.2))\n    (hc : ∀ j, IsConvexExtended (fun z => (f z j : EReal)))\n    (G : ι → ℝ) (hG : ∀ i, 0 ≤ G i)\n    (hb : ∀ j, ∀ z : EuclideanSpace ℝ ι, (∀ i, z i ∈ Icc (a i) (b i)) →\n      ∀ g ∈ SourceSubdifferential (fun w => (f w j : EReal)) z, ∀ i, |g i| ≤ G i)\n    (u : EuclideanSpace ℝ ι) (hu : ∀ i, u i ∈ Icc (a i) (b i))\n    {T : ℕ} (ht : 0 < T) :\n    boxExpectedGap a b x₁ f T u ≤\n      Real.sqrt 2 * (∑ i, (b i - a i) * G i) / Real.sqrt (T : ℝ)",
+  "correspondence": "The upper estimate does not force a signed gap to be nonnegative."
+}

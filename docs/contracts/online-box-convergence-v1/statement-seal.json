@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "A convergence conclusion for the averaged output, printed p. 48 / PDF p. 60",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=60"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Fix the loss family, the initial point, the box and support caps across all horizons. The expected empirical gap compares the mean objective at the average play to a reference value.",
+    "The lower comparison only uses a bound on the reference value. The limit also needs a feasible reference."
+  ],
+  "representation": [
+    "The conclusion involves expected objective values. It leaves the last decision, the convergence of vectors and almost-sure behavior open.",
+    "Every expectation is a real number computed under its own finite product law."
+  ],
+  "signatures": {
+    "BanditRL.OnlineAdaGrad.sample_box_min_nonneg": {
+      "header": "theorem sample_box_min_nonneg {ι : Type*} [Fintype ι] (a b : ι → ℝ)\n    (x₁ : EuclideanSpace ℝ ι) (hx : ∀ i, x₁ i ∈ Icc (a i) (b i))\n    {N : ℕ} [NeZero N] (f : EuclideanSpace ℝ ι → Fin N → ℝ)\n    (u : EuclideanSpace ℝ ι)\n    (hm : ∀ z : EuclideanSpace ℝ ι, (∀ i, z i ∈ Icc (a i) (b i)) →\n      empirical f u ≤ empirical f z)\n    {T : ℕ} (ht : 0 < T) :\n    0 ≤ boxExpectedGap a b x₁ f T u",
+      "sha256": "a47e16431821008e2cb72181c4dd4ee503e505f37e82e4220a385a60cbbba96d"
+    },
+    "BanditRL.OnlineAdaGrad.sample_box_converges": {
+      "header": "theorem sample_box_converges {ι : Type*} [Fintype ι] (a b : ι → ℝ)\n    (x₁ : EuclideanSpace ℝ ι) (hx : ∀ i, x₁ i ∈ Icc (a i) (b i))\n    {N : ℕ} [NeZero N] (f : EuclideanSpace ℝ ι → Fin N → ℝ)\n    (hs : ∀ j, SourceProper (fun z => (f z j : EReal)) ∧\n      ∀ z : EuclideanSpace ℝ ι, (∀ i, z i ∈ Icc (a i) (b i)) →\n        (SourceSubdifferential (fun w => (f w j : EReal)) z).Nonempty)\n    (hf : Measurable (fun z : EuclideanSpace ℝ ι × Fin N => f z.1 z.2))\n    (hc : ∀ j, IsConvexExtended (fun z => (f z j : EReal)))\n    (G : ι → ℝ) (hG : ∀ i, 0 ≤ G i)\n    (hb : ∀ j, ∀ z : EuclideanSpace ℝ ι, (∀ i, z i ∈ Icc (a i) (b i)) →\n      ∀ g ∈ SourceSubdifferential (fun w => (f w j : EReal)) z, ∀ i, |g i| ≤ G i)\n    (u : EuclideanSpace ℝ ι) (hu : ∀ i, u i ∈ Icc (a i) (b i))\n    (hm : ∀ z : EuclideanSpace ℝ ι, (∀ i, z i ∈ Icc (a i) (b i)) →\n      empirical f u ≤ empirical f z) :\n    Tendsto (fun T => boxExpectedGap a b x₁ f T u) atTop (nhds 0)",
+      "sha256": "33bcedefc104e2eb62291785750752f27e10484ca039931768e0df2ea5d7b95b"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineBoxConvergence.lean": "4531b0302b4659176a80455049e56248cb97cffa192f9f5121af76309fcc6cfe"
+  },
+  "blind_packet_sha256": "1d49e92925863aa3d38e2d3b9076010e0e01e11baafaf232aa10ee052508eac6",
+  "packet_digests": [
+    "1d49e92925863aa3d38e2d3b9076010e0e01e11baafaf232aa10ee052508eac6"
+  ],
+  "reviewed_statement": "theorem sample_box_min_nonneg {ι : Type*} [Fintype ι] (a b : ι → ℝ)\n    (x₁ : EuclideanSpace ℝ ι) (hx : ∀ i, x₁ i ∈ Icc (a i) (b i))\n    {N : ℕ} [NeZero N] (f : EuclideanSpace ℝ ι → Fin N → ℝ)\n    (u : EuclideanSpace ℝ ι)\n    (hm : ∀ z : EuclideanSpace ℝ ι, (∀ i, z i ∈ Icc (a i) (b i)) →\n      empirical f u ≤ empirical f z)\n    {T : ℕ} (ht : 0 < T) :\n    0 ≤ boxExpectedGap a b x₁ f T u\n\ntheorem sample_box_converges {ι : Type*} [Fintype ι] (a b : ι → ℝ)\n    (x₁ : EuclideanSpace ℝ ι) (hx : ∀ i, x₁ i ∈ Icc (a i) (b i))\n    {N : ℕ} [NeZero N] (f : EuclideanSpace ℝ ι → Fin N → ℝ)\n    (hs : ∀ j, SourceProper (fun z => (f z j : EReal)) ∧\n      ∀ z : EuclideanSpace ℝ ι, (∀ i, z i ∈ Icc (a i) (b i)) →\n        (SourceSubdifferential (fun w => (f w j : EReal)) z).Nonempty)\n    (hf : Measurable (fun z : EuclideanSpace ℝ ι × Fin N => f z.1 z.2))\n    (hc : ∀ j, IsConvexExtended (fun z => (f z j : EReal)))\n    (G : ι → ℝ) (hG : ∀ i, 0 ≤ G i)\n    (hb : ∀ j, ∀ z : EuclideanSpace ℝ ι, (∀ i, z i ∈ Icc (a i) (b i)) →\n      ∀ g ∈ SourceSubdifferential (fun w => (f w j : EReal)) z, ∀ i, |g i| ≤ G i)\n    (u : EuclideanSpace ℝ ι) (hu : ∀ i, u i ∈ Icc (a i) (b i))\n    (hm : ∀ z : EuclideanSpace ℝ ι, (∀ i, z i ∈ Icc (a i) (b i)) →\n      empirical f u ≤ empirical f z) :\n    Tendsto (fun T => boxExpectedGap a b x₁ f T u) atTop (nhds 0)",
+  "correspondence": "No necessity statement about other stochastic methods follows from this construction."
+}

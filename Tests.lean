@@ -832,3 +832,7 @@ import Tests.OnlineCoordinateNorm
 import Tests.OnlineCoordinateEndpoint
 import Tests.OnlineFiniteConjugate
 import Tests.OnlineConjugateDual
+import Tests.OnlineBoxSample
+import Tests.OnlineBoxEmpirical
+import Tests.OnlineBoxSamplingRate
+import Tests.OnlineBoxConvergence

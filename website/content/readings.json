@@ -132646,6 +132646,778 @@
           "sections": "After the unit-ball calculation"
         }
       ]
+    },
+    {
+      "slug": "online-box-sample",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 48 / PDF p. 60",
+        "pdf_page": 60,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=60",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "A derived illustration of Remark 4.34"
+      },
+      "notation": [
+        {
+          "term": "D",
+          "meaning": "Product of the coordinate intervals."
+        },
+        {
+          "term": "j_t",
+          "meaning": "Sample index observed after playing at time t."
+        },
+        {
+          "term": "X_t",
+          "meaning": "Point played before the update on round t."
+        },
+        {
+          "term": "T",
+          "meaning": "Number of sample indices."
+        }
+      ],
+      "algorithm": {
+        "title": "Read a stream in order",
+        "kind": "Predictable box decisions",
+        "steps": [
+          {
+            "title": "Initialize inside the box",
+            "detail": "Choose a feasible point before observing any samples.",
+            "math": "X_0=x_1\\in D",
+            "fallback": "The first play is the given point."
+          },
+          {
+            "title": "Play before observing",
+            "detail": "Compute the next support only after choosing the point for the current loss.",
+            "math": "X_t=A_t(j_0,\\ldots,j_{t-1})",
+            "fallback": "Only earlier observations enter the decision."
+          },
+          {
+            "title": "Average the played points",
+            "detail": "Use equal weights for exactly the points that incurred sample losses.",
+            "math": "\\bar X_T=T^{-1}\\sum_{t=0}^{T-1}X_t",
+            "fallback": "The point after the final update is excluded."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineAdaGrad.box_as_domain",
+        "BanditRL.OnlineAdaGrad.sample_box_prefix",
+        "BanditRL.OnlineAdaGrad.sample_box_feasible",
+        "BanditRL.OnlineAdaGrad.sample_box_average"
+      ],
+      "source_theorems": [
+        {
+          "label": "A box as a domain",
+          "pages": "printed 48 / PDF 60",
+          "pdf_page": 60,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=60",
+          "math": "\\begin{gathered}x_1\\in D\\ \\Longrightarrow\\ D\\ne\\varnothing,\\\\ D\\text{ is closed and convex}\\end{gathered}",
+          "fallback": "The existing domain structure has exactly the coordinate constraints as its carrier.",
+          "plain": "The existing domain structure has exactly the coordinate constraints as its carrier.",
+          "relationship": "Use coordinate projections, interval convexity and the initial point.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a finite nonempty family of real losses on Euclidean space. A sample stream specifies one member per round. The coordinate learner starts inside a product of closed intervals.",
+            "assumptions": "Start with a feasible point.",
+            "parameters": "Use finitely many real coordinates.",
+            "guarantee": "The existing domain structure has exactly the coordinate constraints as its carrier.",
+            "evaluation": "Compare two streams that share their first index and differ on the second."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Singleton intervals are allowed."
+          }
+        },
+        {
+          "label": "Strict-prefix dependence",
+          "pages": "printed 48 / PDF 60",
+          "pdf_page": 60,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=60",
+          "math": "\\omega_{<t}=\\omega'_{<t}\\ \\Longrightarrow\\ X_t(\\omega)=X_t(\\omega')",
+          "fallback": "Streams with identical past indices give the same current play.",
+          "plain": "Streams with identical past indices give the same current play.",
+          "relationship": "Apply the prefix lemma to the sampled loss streams.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a finite nonempty family of real losses on Euclidean space. A sample stream specifies one member per round. The coordinate learner starts inside a product of closed intervals.",
+            "assumptions": "Use the same initial point and deterministic policy.",
+            "parameters": "Time may equal the stream length.",
+            "guarantee": "Streams with identical past indices give the same current play.",
+            "evaluation": "Compare two streams that share their first index and differ on the second."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The family of losses remains fixed."
+          }
+        },
+        {
+          "label": "Feasible plays",
+          "pages": "printed 48 / PDF 60",
+          "pdf_page": 60,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=60",
+          "math": "a_i\\le X_{s,i}\\le b_i",
+          "fallback": "All coordinates remain in their intervals.",
+          "plain": "All coordinates remain in their intervals.",
+          "relationship": "Apply feasibility of the original path to the induced support sequence.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a finite nonempty family of real losses on Euclidean space. A sample stream specifies one member per round. The coordinate learner starts inside a product of closed intervals.",
+            "assumptions": "Start inside the box.",
+            "parameters": "The time and coordinate are arbitrary.",
+            "guarantee": "All coordinates remain in their intervals.",
+            "evaluation": "Compare two streams that share their first index and differ on the second."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The total stream uses index zero after its given length."
+          }
+        },
+        {
+          "label": "Feasible average",
+          "pages": "printed 48 / PDF 60",
+          "pdf_page": 60,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=60",
+          "math": "\\bar X_T\\in D",
+          "fallback": "A positive number of played points has a feasible mean.",
+          "plain": "A positive number of played points has a feasible mean.",
+          "relationship": "Use unit weights in the convex domain.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a finite nonempty family of real losses on Euclidean space. A sample stream specifies one member per round. The coordinate learner starts inside a product of closed intervals.",
+            "assumptions": "Start inside the box with a positive horizon.",
+            "parameters": "Average the decisions before their updates.",
+            "guarantee": "A positive number of played points has a feasible mean.",
+            "evaluation": "Compare two streams that share their first index and differ on the second."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No sampling law is needed here."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two streams with a shared beginning",
+        "intro": "Take the interval from negative one to one, start at zero and use two possible sample losses.",
+        "steps": [
+          {
+            "title": "Change the second index",
+            "detail": "Two length-two streams agree on their first observation.",
+            "math": "\\omega=(0,0),\\qquad\\omega'=(0,1)",
+            "fallback": "The second stream switches losses on the second round."
+          },
+          {
+            "title": "Compare the second play",
+            "detail": "Both learners used the first loss once and have yet to observe the second one.",
+            "math": "X_1(\\omega)=X_1(\\omega')",
+            "fallback": "The second play agrees."
+          },
+          {
+            "title": "Take the mean",
+            "detail": "Both the initial and second plays coincide. The two averages are therefore identical.",
+            "math": "\\bar X_2=(X_0+X_1)/2",
+            "fallback": "The second observation could still change the next point."
+          }
+        ],
+        "takeaway": "A common past fixes the point even when the feedback about to arrive differs.",
+        "boundary": "A coordinate with zero width is fixed at its sole feasible value throughout."
+      },
+      "proof_bridge": {
+        "title": "From intervals to a feasible average",
+        "summary": "Apply the strict-prefix result for the actual box response, then the convexity of the domain.",
+        "steps": [
+          {
+            "title": "Obtain a closed convex set",
+            "detail": "Each coordinate constraint is an inverse image of a closed interval under a continuous projection.",
+            "math": "D=\\bigcap_i\\{x:a_i\\le x_i\\le b_i\\}",
+            "fallback": "The initial point witnesses nonemptiness."
+          },
+          {
+            "title": "Match past losses",
+            "detail": "The same sampled indices give equal loss functions on earlier rounds.",
+            "math": "j_s=j'_s\\ (s<t)\\ \\Longrightarrow\\ X_t=X'_t",
+            "fallback": "Use the same canonical selector in both runs."
+          },
+          {
+            "title": "Keep the mean feasible",
+            "detail": "Clipping keeps all the played points in the box. Every nonempty arithmetic mean stays in it.",
+            "math": "T>0\\ \\Longrightarrow\\ \\bar X_T\\in D",
+            "fallback": "The result holds separately on every stream."
+          }
+        ],
+        "boundary": "The finite streams and the specific support policy are choices for this illustration. The source remark recommends a conversion."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 46 / PDF p. 58",
+          "pdf_page": 58,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=58",
+          "sections": "The box algorithm"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 24 / PDF p. 36",
+          "pdf_page": 36,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=36",
+          "sections": "Online-to-batch conversion"
+        }
+      ]
+    },
+    {
+      "slug": "online-box-empirical",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 48 / PDF p. 60",
+        "pdf_page": 60,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=60",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Uniform sampling and Theorem 3.1"
+      },
+      "notation": [
+        {
+          "term": "F",
+          "meaning": "The arithmetic mean of the N losses."
+        },
+        {
+          "term": "R_T",
+          "meaning": "Sum of observed loss differences against one fixed comparator u."
+        },
+        {
+          "term": "P",
+          "meaning": "Uniform product law on length T streams."
+        },
+        {
+          "term": "\\Delta_T",
+          "meaning": "Expected objective at the average minus the objective at u."
+        }
+      ],
+      "algorithm": {
+        "title": "Match the two objectives",
+        "kind": "Expected empirical gap",
+        "steps": [
+          {
+            "title": "Compare on a common index",
+            "detail": "The learner and comparator incur losses from the same observation on each round.",
+            "math": "R_T=\\sum_{t<T}\\big(f_{j_t}(X_t)-f_{j_t}(u)\\big)",
+            "fallback": "The difference uses T matched pairs."
+          },
+          {
+            "title": "Condition on the past",
+            "detail": "Given past observations, the current decision is fixed and the current index is still uniform.",
+            "math": "\\mathbb E[f_{j_t}(X_t)\\mid j_{<t}]=F(X_t)",
+            "fallback": "The conditional mean equals the full finite objective."
+          },
+          {
+            "title": "Apply the conversion",
+            "detail": "Unit weights in Theorem 3.1 give a bound on the expected objective at the average.",
+            "math": "\\Delta_T=\\mathbb E F(\\bar X_T)-F(u)\\le\\mathbb E R_T/T",
+            "fallback": "The horizon must be positive."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineAdaGrad.box_tape_cost",
+        "BanditRL.OnlineAdaGrad.sample_box_conversion"
+      ],
+      "source_theorems": [
+        {
+          "label": "Matched costs",
+          "pages": "printed 48 / PDF 60",
+          "pdf_page": 60,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=60",
+          "math": "R_T=\\sum_{t<T}\\big(f_{j_t}(X_t)-f_{j_t}(u)\\big)",
+          "fallback": "The sampled regret is a sum of T matched differences.",
+          "plain": "The sampled regret is a sum of T matched differences.",
+          "relationship": "Expand each unit-weight loss and subtract term by term.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take a fixed family of N real losses. Draw one index per round independently and uniformly with replacement. The output is the arithmetic mean of the pre-update decisions.",
+            "assumptions": "Use one fixed finite loss family.",
+            "parameters": "The streams are arbitrary here.",
+            "guarantee": "The sampled regret is a sum of T matched differences.",
+            "evaluation": "Compute the observed loss difference and full objective gap of a decision that sees the current sample."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The empty sum is also defined."
+          }
+        },
+        {
+          "label": "Uniform expected comparison",
+          "pages": "printed 48 / PDF 60",
+          "pdf_page": 60,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=60",
+          "math": "\\mathbb E F(\\bar X_T)-F(u)\\le \\mathbb E R_T/T",
+          "fallback": "The expected empirical gap is controlled by the expected online regret per round.",
+          "plain": "The expected empirical gap is controlled by the expected online regret per round.",
+          "relationship": "Combine the prefix rule, the uniform law and Theorem 3.1.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take a fixed family of N real losses. Draw one index per round independently and uniformly with replacement. The output is the arithmetic mean of the pre-update decisions.",
+            "assumptions": "Use a feasible start and comparator, jointly measurable costs, proper extended losses and global supports throughout the box.",
+            "parameters": "The horizon and family size are positive. Sampling is independent and uniform with replacement.",
+            "guarantee": "The expected empirical gap is controlled by the expected online regret per round.",
+            "evaluation": "Compute the observed loss difference and full objective gap of a decision that sees the current sample."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "There is no claim about a separate population distribution."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "What if a decision sees the current sample?",
+        "intro": "Let the losses be x and negative x over two on the interval from negative one to one. Their mean is x over four. Compare to negative one.",
+        "steps": [
+          {
+            "title": "Use the forbidden information",
+            "detail": "Pick a minimizer of the loss just drawn, changing the point with the current index.",
+            "math": "x(0)=-1,\\qquad x(1)=1",
+            "fallback": "Both choices are feasible and the rule sees the sample."
+          },
+          {
+            "title": "Evaluate the observed losses",
+            "detail": "The observed differences from the comparator are zero and negative one.",
+            "math": "\\mathbb E[f_j(x(j))-f_j(-1)]=-1/2",
+            "fallback": "The average observed difference is negative."
+          },
+          {
+            "title": "Check the full mean",
+            "detail": "The two output points have opposite objective values. Their mean objective is zero.",
+            "math": "\\mathbb E F(x(j))-F(-1)=1/4",
+            "fallback": "The desired comparison fails for this rule."
+          }
+        ],
+        "takeaway": "The timing requirement matters even for affine costs and a single observation.",
+        "boundary": "The rule in the calculation is deliberately anticipatory. It is separate from the actual AdaGrad learner."
+      },
+      "proof_bridge": {
+        "title": "Connect the stream to Theorem 3.1",
+        "summary": "Build a measurable map from the past alone and express the right-hand side using the same costs as the box theorem.",
+        "steps": [
+          {
+            "title": "Complete a prefix",
+            "detail": "Fill future indices with zero. The played point is unchanged by this completion.",
+            "math": "X_t(\\omega)=X_t(\\omega_{<t},0,\\ldots,0)",
+            "fallback": "A function of the finite past is measurable."
+          },
+          {
+            "title": "Match the sampling law",
+            "detail": "The coordinate evaluations under a product of uniform laws are independent with identical marginals.",
+            "math": "\\Pr(j_t=k)=1/N",
+            "fallback": "The seed for this deterministic learner is constant."
+          },
+          {
+            "title": "Identify each integral",
+            "detail": "Integrating over a uniform index gives the empirical mean. All quantities on finite streams are integrable.",
+            "math": "F(x)=N^{-1}\\sum_{j=0}^{N-1} f_j(x)",
+            "fallback": "Use properness and global supports on the box for the conversion."
+          }
+        ],
+        "boundary": "The claim concerns the uniform mean on this fixed list. A new test distribution or a pass without replacement is outside the result."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 24 / PDF p. 36",
+          "pdf_page": 36,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=36",
+          "sections": "The conversion theorem"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 46 / PDF p. 58",
+          "pdf_page": 58,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=58",
+          "sections": "The online update"
+        }
+      ]
+    },
+    {
+      "slug": "online-box-sampling-rate",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 48 / PDF p. 60",
+        "pdf_page": 60,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=60",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "A rate derived from the recommendation in Remark 4.34"
+      },
+      "notation": [
+        {
+          "term": "L_i",
+          "meaning": "Width of interval i."
+        },
+        {
+          "term": "G_i",
+          "meaning": "Cap for the magnitude of each admissible support on coordinate i."
+        },
+        {
+          "term": "g_{t,i}",
+          "meaning": "Selected support component after playing on round t."
+        },
+        {
+          "term": "C",
+          "meaning": "The sum of width times cap, multiplied by the square root of two."
+        }
+      ],
+      "algorithm": {
+        "title": "Pass from a stream to an expectation",
+        "kind": "Sampled AdaGrad rate",
+        "steps": [
+          {
+            "title": "Cap each energy",
+            "detail": "Each square costs at most the squared cap, irrespective of the sign.",
+            "math": "\\sqrt{\\sum_{t<T} g_{t,i}^2}\\le G_i\\sqrt T",
+            "fallback": "Use the same cap on every round."
+          },
+          {
+            "title": "Use the box bound",
+            "detail": "Insert these estimates into the actual regret inequality.",
+            "math": "R_T\\le\\sqrt{2T}\\sum_i L_iG_i=C\\sqrt T",
+            "fallback": "The upper bound holds for every stream."
+          },
+          {
+            "title": "Divide by the horizon",
+            "detail": "Take expectations, apply the conversion, and divide by the number of plays.",
+            "math": "\\Delta_T\\le C/\\sqrt T",
+            "fallback": "The expected comparison needs independent draws and a positive horizon."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineAdaGrad.coordinate_energy_cap",
+        "BanditRL.OnlineAdaGrad.box_tape_bound",
+        "BanditRL.OnlineAdaGrad.sample_box_rate"
+      ],
+      "source_theorems": [
+        {
+          "label": "Cap a coordinate energy",
+          "pages": "printed 48 / PDF 60",
+          "pdf_page": 60,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=60",
+          "math": "\\sqrt{\\sum_{t<T} y_t^2}\\le G\\sqrt T",
+          "fallback": "The root sum of squares is at most the common cap times the square root of the count.",
+          "plain": "The root sum of squares is at most the common cap times the square root of the count.",
+          "relationship": "Compare each square and apply monotonicity of the square root.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a finite family of proper convex losses with global supports on the box. On coordinate i assume that every support there has absolute value at most a fixed nonnegative cap.",
+            "assumptions": "The nonnegative G bounds every absolute value before T.",
+            "parameters": "Use any finite prefix.",
+            "guarantee": "The root sum of squares is at most the common cap times the square root of the count.",
+            "evaluation": "Calculate how a long side with a small cap contributes to the final estimate."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This includes zero terms or a zero cap."
+          }
+        },
+        {
+          "label": "Pathwise sampled regret",
+          "pages": "printed 48 / PDF 60",
+          "pdf_page": 60,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=60",
+          "math": "R_T\\le\\sqrt{2T}\\sum_i (b_i-a_i)G_i",
+          "fallback": "Every sample stream satisfies the coordinate estimate.",
+          "plain": "Every sample stream satisfies the coordinate estimate.",
+          "relationship": "Use the canonical support law in Theorem 4.32 and then the scalar cap.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a finite family of proper convex losses with global supports on the box. On coordinate i assume that every support there has absolute value at most a fixed nonnegative cap.",
+            "assumptions": "Use proper convex losses with global supports on the feasible box, a feasible start and comparator and coordinate caps for all such supports.",
+            "parameters": "Include zero horizon and zero widths.",
+            "guarantee": "Every sample stream satisfies the coordinate estimate.",
+            "evaluation": "Calculate how a long side with a small cap contributes to the final estimate."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This step does not use independence."
+          }
+        },
+        {
+          "label": "Expected rate",
+          "pages": "printed 48 / PDF 60",
+          "pdf_page": 60,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=60",
+          "math": "\\Delta_T\\le\\frac{\\sqrt 2}{\\sqrt T}\\sum_i (b_i-a_i)G_i",
+          "fallback": "The expected empirical gap of the average has an inverse square-root upper bound.",
+          "plain": "The expected empirical gap of the average has an inverse square-root upper bound.",
+          "relationship": "Integrate the pathwise result and invoke the uniform conversion.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a finite family of proper convex losses with global supports on the box. On coordinate i assume that every support there has absolute value at most a fixed nonnegative cap.",
+            "assumptions": "Use the pathwise hypotheses and jointly measurable costs. Draw independent uniform indices with replacement.",
+            "parameters": "Use a positive horizon and a fixed feasible comparator.",
+            "guarantee": "The expected empirical gap of the average has an inverse square-root upper bound.",
+            "evaluation": "Calculate how a long side with a small cap contributes to the final estimate."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The comparator need not minimize the objective."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A wide quiet coordinate",
+        "intro": "Consider widths ten and one with respective caps one tenth and two. Fix a horizon of seventy-two.",
+        "steps": [
+          {
+            "title": "Charge the long side",
+            "detail": "Its small support cap offsets its width.",
+            "math": "L_1G_1=10\\cdot(1/10)=1",
+            "fallback": "This side contributes one."
+          },
+          {
+            "title": "Charge the short side",
+            "detail": "The support can be larger on the shorter interval.",
+            "math": "L_2G_2=1\\cdot 2=2",
+            "fallback": "Together the products sum to three."
+          },
+          {
+            "title": "Evaluate the bound",
+            "detail": "Multiply by the square root of two and divide by the square root of the horizon.",
+            "math": "\\Delta_{72}\\le3\\sqrt 2/\\sqrt{72}=1/2",
+            "fallback": "The estimate bounds an expectation."
+          }
+        ],
+        "takeaway": "The sum pairs each width with its own cap.",
+        "boundary": "At zero width a coordinate contributes zero even if its support cap is positive."
+      },
+      "proof_bridge": {
+        "title": "Apply the bound to the actual selected supports",
+        "summary": "Use the canonical policy on the realized sampled losses. The support assumptions certify the sequence required by the online theorem.",
+        "steps": [
+          {
+            "title": "Obtain a legal support",
+            "detail": "Each played point belongs to the box, where a global support is available.",
+            "math": "g_t\\in\\partial f_{j_t}(X_t)",
+            "fallback": "The canonical selection obeys the cap."
+          },
+          {
+            "title": "Compare coordinate terms",
+            "detail": "Multiply the energy estimate by the nonnegative width before summing.",
+            "math": "L_i\\sqrt{\\sum_{t<T}g_{t,i}^2}\\le L_iG_i\\sqrt T",
+            "fallback": "The feasible initial point ensures ordered endpoints."
+          },
+          {
+            "title": "Integrate a constant bound",
+            "detail": "The product law has total mass one. The same upper bound survives integration.",
+            "math": "\\mathbb E R_T\\le C\\sqrt T",
+            "fallback": "Normalize only after taking a positive horizon."
+          }
+        ],
+        "boundary": "The coordinate caps and the formula for the numerical rate are extra ingredients in this illustration. The remark itself does not state this rate."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 47 / PDF p. 59",
+          "pdf_page": 59,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=59",
+          "sections": "Coordinate regret"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 24 / PDF p. 36",
+          "pdf_page": 36,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=36",
+          "sections": "Conversion with equal weights"
+        }
+      ]
+    },
+    {
+      "slug": "online-box-convergence",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 48 / PDF p. 60",
+        "pdf_page": 60,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=60",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "A convergence conclusion for the averaged output"
+      },
+      "notation": [
+        {
+          "term": "u",
+          "meaning": "A fixed reference point."
+        },
+        {
+          "term": "F",
+          "meaning": "The mean over the finite loss family."
+        },
+        {
+          "term": "\\bar X_T",
+          "meaning": "The average of the first T played points."
+        },
+        {
+          "term": "\\Delta_T",
+          "meaning": "The expected objective at the average minus the reference value."
+        }
+      ],
+      "algorithm": {
+        "title": "Add the missing lower bound",
+        "kind": "Averaged objective limit",
+        "steps": [
+          {
+            "title": "Compare feasible values",
+            "detail": "Each realized average lies in the box. A minimizing comparator therefore has no larger value.",
+            "math": "F(u)\\le F(\\bar X_T(\\omega))",
+            "fallback": "The comparison holds on every stream."
+          },
+          {
+            "title": "Take expectations",
+            "detail": "A fixed comparator value integrates to itself.",
+            "math": "0\\le\\Delta_T",
+            "fallback": "The expected difference is nonnegative."
+          },
+          {
+            "title": "Use the upper rate",
+            "detail": "The cap constant is fixed as the positive horizon grows.",
+            "math": "0\\le\\Delta_T\\le C/\\sqrt T",
+            "fallback": "The two bounds tend to zero."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineAdaGrad.sample_box_min_nonneg",
+        "BanditRL.OnlineAdaGrad.sample_box_converges"
+      ],
+      "source_theorems": [
+        {
+          "label": "A nonnegative gap",
+          "pages": "printed 48 / PDF 60",
+          "pdf_page": 60,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=60",
+          "math": "\\begin{gathered}\\big(\\forall z\\in D,\\ F(u)\\le F(z)\\big)\\\\ \\Longrightarrow\\ 0\\le\\Delta_T\\end{gathered}",
+          "fallback": "The expected value cannot be smaller than a lower reference value.",
+          "plain": "The expected value cannot be smaller than a lower reference value.",
+          "relationship": "Apply feasibility of each average and integrate the comparison.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix the loss family, the initial point, the box and support caps across all horizons. The expected empirical gap compares the mean objective at the average play to a reference value.",
+            "assumptions": "Use a feasible initial point and a reference value below or equal to all feasible values.",
+            "parameters": "The horizon is positive.",
+            "guarantee": "The expected value cannot be smaller than a lower reference value.",
+            "evaluation": "Compare the signed gaps against both endpoints of an interval for a one-round learner."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Here the reference itself need not be feasible."
+          }
+        },
+        {
+          "label": "A limit at a feasible minimum",
+          "pages": "printed 48 / PDF 60",
+          "pdf_page": 60,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=60",
+          "math": "\\lim_{T\\to\\infty}\\big(\\mathbb E F(\\bar X_T)-F(u)\\big)=0",
+          "fallback": "The expected empirical gap of the averaged output tends to zero.",
+          "plain": "The expected empirical gap of the averaged output tends to zero.",
+          "relationship": "Compare it with zero and the finite-sample upper rate for every positive horizon.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix the loss family, the initial point, the box and support caps across all horizons. The expected empirical gap compares the mean objective at the average play to a reference value.",
+            "assumptions": "Use a feasible minimizer and the hypotheses of the expected rate, including fixed uniform sampling and coordinate caps.",
+            "parameters": "All data other than the horizon and its finite stream stay fixed.",
+            "guarantee": "The expected empirical gap of the averaged output tends to zero.",
+            "evaluation": "Compare the signed gaps against both endpoints of an interval for a one-round learner."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Existence of a minimizing point is an assumption."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two comparator values for the same play",
+        "intro": "Use the two losses x and negative x over two on the interval from negative one to one. The initial play is zero.",
+        "steps": [
+          {
+            "title": "Evaluate the first average",
+            "detail": "With one play the learner returns its initial point before the update.",
+            "math": "\\bar X_1=0,\\qquad F(\\bar X_1)=0",
+            "fallback": "This value is independent of the first draw."
+          },
+          {
+            "title": "Compare to the minimizer",
+            "detail": "The objective is increasing, so the left endpoint minimizes it.",
+            "math": "\\Delta_1(-1)=0-(-1/4)=1/4",
+            "fallback": "The optimality gap is positive."
+          },
+          {
+            "title": "Compare to the other endpoint",
+            "detail": "The same play beats the right endpoint.",
+            "math": "\\Delta_1(1)=0-1/4=-1/4",
+            "fallback": "Feasibility of a comparator does not imply a positive gap."
+          }
+        ],
+        "takeaway": "To get a lower bound one must control the comparator value.",
+        "boundary": "For the lower bound alone the reference can even lie outside the box if its value is no greater than every feasible value."
+      },
+      "proof_bridge": {
+        "title": "Convergence across finite sample spaces",
+        "summary": "Each horizon has its own finite product probability space. Only the resulting sequence of real expectations enters the limit argument.",
+        "steps": [
+          {
+            "title": "Use pointwise feasibility",
+            "detail": "Apply the lower comparison to each realized average and then integrate.",
+            "math": "F(u)\\le\\mathbb E F(\\bar X_T)",
+            "fallback": "A lower reference value suffices for this direction."
+          },
+          {
+            "title": "Require feasibility for the upper bound",
+            "detail": "Take a feasible minimizer so the regret theorem also applies to this reference.",
+            "math": "\\Delta_T\\le C/\\sqrt T",
+            "fallback": "All constants stay fixed as T changes."
+          },
+          {
+            "title": "Compare real sequences",
+            "detail": "Ignore the zero horizon and pass to the limit through positive integers.",
+            "math": "\\lim_{T\\to\\infty}\\Delta_T=0",
+            "fallback": "No infinite coupling of the stream laws is needed."
+          }
+        ],
+        "boundary": "The conclusion involves expected objective values. It leaves the last decision, the convergence of vectors and almost-sure behavior open."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 24 / PDF p. 36",
+          "pdf_page": 36,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=36",
+          "sections": "What is averaged"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 47 / PDF p. 59",
+          "pdf_page": 59,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=59",
+          "sections": "The online rate"
+        }
+      ]
     }
   ]
 }

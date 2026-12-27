@@ -47786,6 +47786,209 @@
         "BanditRL.OnlineConvex.conjugate_bound",
         "BanditRL.OnlineConvex.conjugate_witness"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineAdaGrad.box_as_domain",
+      "title": "A box as a domain",
+      "chapter": "online-box-sample",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The existing domain structure has exactly the coordinate constraints as its carrier.",
+      "math": "\\begin{gathered}x_1\\in D\\ \\Longrightarrow\\ D\\ne\\varnothing,\\\\ D\\text{ is closed and convex}\\end{gathered}",
+      "intuition": "Use coordinate projections, interval convexity and the initial point.",
+      "why": "The point played on a round is fixed by the preceding indices. The current sample supplies feedback for the next point. The average of the played points is feasible.",
+      "position": "A box as a domain",
+      "proof_idea": "Use coordinate projections, interval convexity and the initial point.",
+      "lean_notes": "Singleton intervals are allowed.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineAdaGrad.sample_box_prefix",
+      "title": "Strict-prefix dependence",
+      "chapter": "online-box-sample",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Streams with identical past indices give the same current play.",
+      "math": "\\omega_{<t}=\\omega'_{<t}\\ \\Longrightarrow\\ X_t(\\omega)=X_t(\\omega')",
+      "intuition": "Apply the prefix lemma to the sampled loss streams.",
+      "why": "The point played on a round is fixed by the preceding indices. The current sample supplies feedback for the next point. The average of the played points is feasible.",
+      "position": "Strict-prefix dependence",
+      "proof_idea": "Apply the prefix lemma to the sampled loss streams.",
+      "lean_notes": "The family of losses remains fixed.",
+      "dependencies": [
+        "BanditRL.OnlineAdaGrad.box_policy_prefix"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineAdaGrad.sample_box_feasible",
+      "title": "Feasible plays",
+      "chapter": "online-box-sample",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "All coordinates remain in their intervals.",
+      "math": "a_i\\le X_{s,i}\\le b_i",
+      "intuition": "Apply feasibility of the original path to the induced support sequence.",
+      "why": "The point played on a round is fixed by the preceding indices. The current sample supplies feedback for the next point. The average of the played points is feasible.",
+      "position": "Feasible plays",
+      "proof_idea": "Apply feasibility of the original path to the induced support sequence.",
+      "lean_notes": "The total stream uses index zero after its given length.",
+      "dependencies": [
+        "BanditRL.OnlineAdaGrad.box_path_feasible"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineAdaGrad.sample_box_average",
+      "title": "Feasible average",
+      "chapter": "online-box-sample",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "A positive number of played points has a feasible mean.",
+      "math": "\\bar X_T\\in D",
+      "intuition": "Use unit weights in the convex domain.",
+      "why": "The point played on a round is fixed by the preceding indices. The current sample supplies feedback for the next point. The average of the played points is feasible.",
+      "position": "Feasible average",
+      "proof_idea": "Use unit weights in the convex domain.",
+      "lean_notes": "No sampling law is needed here.",
+      "dependencies": [
+        "BanditRL.OnlineAdaGrad.box_as_domain",
+        "BanditRL.OnlineAdaGrad.sample_box_feasible"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineAdaGrad.box_tape_cost",
+      "title": "Matched costs",
+      "chapter": "online-box-empirical",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The sampled regret is a sum of T matched differences.",
+      "math": "R_T=\\sum_{t<T}\\big(f_{j_t}(X_t)-f_{j_t}(u)\\big)",
+      "intuition": "Expand each unit-weight loss and subtract term by term.",
+      "why": "Fresh observations let the online learner estimate the mean over all sample indices. A one-round calculation shows what can go wrong when a point sees its own sample.",
+      "position": "Matched costs",
+      "proof_idea": "Expand each unit-weight loss and subtract term by term.",
+      "lean_notes": "The empty sum is also defined.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineAdaGrad.sample_box_conversion",
+      "title": "Uniform expected comparison",
+      "chapter": "online-box-empirical",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The expected empirical gap is controlled by the expected online regret per round.",
+      "math": "\\mathbb E F(\\bar X_T)-F(u)\\le \\mathbb E R_T/T",
+      "intuition": "Combine the prefix rule, the uniform law and Theorem 3.1.",
+      "why": "Fresh observations let the online learner estimate the mean over all sample indices. A one-round calculation shows what can go wrong when a point sees its own sample.",
+      "position": "Uniform expected comparison",
+      "proof_idea": "Combine the prefix rule, the uniform law and Theorem 3.1.",
+      "lean_notes": "There is no claim about a separate population distribution.",
+      "dependencies": [
+        "BanditRL.OnlineAdaGrad.sample_box_prefix",
+        "BanditRL.OnlineAdaGrad.sample_box_feasible",
+        "BanditRL.OnlineAdaGrad.box_as_domain",
+        "BanditRL.OnlineAdaGrad.box_tape_cost",
+        "BanditRL.OnlineTraining.uniform_mean",
+        "BanditRL.OnlineToBatch.theorem_3_1"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineAdaGrad.coordinate_energy_cap",
+      "title": "Cap a coordinate energy",
+      "chapter": "online-box-sampling-rate",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The root sum of squares is at most the common cap times the square root of the count.",
+      "math": "\\sqrt{\\sum_{t<T} y_t^2}\\le G\\sqrt T",
+      "intuition": "Compare each square and apply monotonicity of the square root.",
+      "why": "Coordinate caps bound cumulative squared feedback on every stream. Combining the resulting regret bound with the conversion gives an explicit expected rate for the average.",
+      "position": "Cap a coordinate energy",
+      "proof_idea": "Compare each square and apply monotonicity of the square root.",
+      "lean_notes": "This includes zero terms or a zero cap.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineAdaGrad.box_tape_bound",
+      "title": "Pathwise sampled regret",
+      "chapter": "online-box-sampling-rate",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Every sample stream satisfies the coordinate estimate.",
+      "math": "R_T\\le\\sqrt{2T}\\sum_i (b_i-a_i)G_i",
+      "intuition": "Use the canonical support law in Theorem 4.32 and then the scalar cap.",
+      "why": "Coordinate caps bound cumulative squared feedback on every stream. Combining the resulting regret bound with the conversion gives an explicit expected rate for the average.",
+      "position": "Pathwise sampled regret",
+      "proof_idea": "Use the canonical support law in Theorem 4.32 and then the scalar cap.",
+      "lean_notes": "This step does not use independence.",
+      "dependencies": [
+        "BanditRL.OnlineAdaGrad.source_theorem4_32",
+        "BanditRL.OnlineAdaGrad.canonical_box_legal",
+        "BanditRL.OnlineAdaGrad.box_path_feasible",
+        "BanditRL.OnlineAdaGrad.coordinate_energy_cap"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineAdaGrad.sample_box_rate",
+      "title": "Expected rate",
+      "chapter": "online-box-sampling-rate",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The expected empirical gap of the average has an inverse square-root upper bound.",
+      "math": "\\Delta_T\\le\\frac{\\sqrt 2}{\\sqrt T}\\sum_i (b_i-a_i)G_i",
+      "intuition": "Integrate the pathwise result and invoke the uniform conversion.",
+      "why": "Coordinate caps bound cumulative squared feedback on every stream. Combining the resulting regret bound with the conversion gives an explicit expected rate for the average.",
+      "position": "Expected rate",
+      "proof_idea": "Integrate the pathwise result and invoke the uniform conversion.",
+      "lean_notes": "The comparator need not minimize the objective.",
+      "dependencies": [
+        "BanditRL.OnlineAdaGrad.sample_box_conversion",
+        "BanditRL.OnlineAdaGrad.box_tape_bound"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineAdaGrad.sample_box_min_nonneg",
+      "title": "A nonnegative gap",
+      "chapter": "online-box-convergence",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The expected value cannot be smaller than a lower reference value.",
+      "math": "\\begin{gathered}\\big(\\forall z\\in D,\\ F(u)\\le F(z)\\big)\\\\ \\Longrightarrow\\ 0\\le\\Delta_T\\end{gathered}",
+      "intuition": "Apply feasibility of each average and integrate the comparison.",
+      "why": "A minimizing comparator gives a lower bound of zero. Together with the expected rate this forces convergence of the expected value gap for the averaged decisions.",
+      "position": "A nonnegative gap",
+      "proof_idea": "Apply feasibility of each average and integrate the comparison.",
+      "lean_notes": "Here the reference itself need not be feasible.",
+      "dependencies": [
+        "BanditRL.OnlineAdaGrad.sample_box_average"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineAdaGrad.sample_box_converges",
+      "title": "A limit at a feasible minimum",
+      "chapter": "online-box-convergence",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The expected empirical gap of the averaged output tends to zero.",
+      "math": "\\lim_{T\\to\\infty}\\big(\\mathbb E F(\\bar X_T)-F(u)\\big)=0",
+      "intuition": "Compare it with zero and the finite-sample upper rate for every positive horizon.",
+      "why": "A minimizing comparator gives a lower bound of zero. Together with the expected rate this forces convergence of the expected value gap for the averaged decisions.",
+      "position": "A limit at a feasible minimum",
+      "proof_idea": "Compare it with zero and the finite-sample upper rate for every positive horizon.",
+      "lean_notes": "Existence of a minimizing point is an assumption.",
+      "dependencies": [
+        "BanditRL.OnlineAdaGrad.sample_box_rate",
+        "BanditRL.OnlineAdaGrad.sample_box_min_nonneg"
+      ]
     }
   ]
 }

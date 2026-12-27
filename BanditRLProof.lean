@@ -1445,3 +1445,7 @@ import BanditRLProof.OnlineCoordinateNorm
 import BanditRLProof.OnlineCoordinateEndpoint
 import BanditRLProof.OnlineFiniteConjugate
 import BanditRLProof.OnlineConjugateDual
+import BanditRLProof.OnlineBoxSample
+import BanditRLProof.OnlineBoxEmpirical
+import BanditRLProof.OnlineBoxSamplingRate
+import BanditRLProof.OnlineBoxConvergence
