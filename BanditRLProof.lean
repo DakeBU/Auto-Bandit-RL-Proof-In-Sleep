@@ -1422,3 +1422,6 @@ import BanditRLProof.RL.LockedValue
 import BanditRLProof.RL.LockedVisitation
 import BanditRLProof.RL.LockedDirection
 import BanditRLProof.RL.LockedImprovement
+import BanditRLProof.OnlineAxisEnergy
+import BanditRLProof.OnlineBoxDiameter
+import BanditRLProof.OnlineBallDiameter

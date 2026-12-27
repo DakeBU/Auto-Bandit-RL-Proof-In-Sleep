@@ -809,3 +809,6 @@ import Tests.LockedValue
 import Tests.LockedVisitation
 import Tests.LockedDirection
 import Tests.LockedImprovement
+import Tests.OnlineAxisEnergy
+import Tests.OnlineBoxDiameter
+import Tests.OnlineBallDiameter

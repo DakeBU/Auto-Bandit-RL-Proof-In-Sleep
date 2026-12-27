@@ -126277,7 +126277,7 @@
           },
           {
             "title": "Include the new observation",
-            "detail": "For a nonzero entry the new squared sum is strictly positive. Compute the rate only for an active coordinate.",
+            "detail": "When the current feedback component is nonzero, its square makes the running sum positive. Only then compute the rate.",
             "math": "\\eta_i=\\frac{\\sqrt2 D_i}{2\\sqrt{S_i}}",
             "fallback": "The denominator includes the current square."
           },
@@ -126325,21 +126325,21 @@
           "pdf_page": 58,
           "url": "https://arxiv.org/pdf/1912.13213v10#page=58",
           "math": "x_i^+=\\max\\{\\min\\{x_i-\\eta_i g_i,b_i\\},a_i\\}",
-          "fallback": "An active coordinate uses the clipped displacement. A zero entry stays fixed.",
-          "plain": "An active coordinate uses the clipped displacement. A zero entry stays fixed.",
+          "fallback": "If the current feedback component is zero, keep the old coordinate value for the next decision. Otherwise clip the proposed value to its interval.",
+          "plain": "If the current feedback component is zero, keep the old coordinate value for the next decision. Otherwise clip the proposed value to its interval.",
           "relationship": "Read one coordinate of the vector recursion.",
           "statement_provenance": "source-restatement",
           "contract": {
             "model": "A finite vector of coordinates with closed intervals. The initial point is feasible. The decision map takes a sequence of feedback vectors and a time. Source round one is time zero here.",
             "assumptions": "The old decision precedes the observation.",
             "parameters": "Each coordinate uses its own interval and energy.",
-            "guarantee": "An active coordinate uses the clipped displacement. A zero entry stays fixed.",
+            "guarantee": "If the current feedback component is zero, keep the old coordinate value for the next decision. Otherwise clip the proposed value to its interval.",
             "evaluation": "Which entries stay fixed when just one part of the feedback is zero?"
           },
           "local_status": {
             "status": "compiled",
             "label": "Reviewed statement",
-            "boundary": "The displayed branch is for a nonzero entry."
+            "boundary": "The displayed branch applies when the current feedback component is nonzero."
           }
         },
         {
@@ -126413,7 +126413,7 @@
           }
         ],
         "takeaway": "The idle entry does not need a quotient with a zero denominator.",
-        "boundary": "The hold rule also applies to a zero entry after earlier nonzero feedback."
+        "boundary": "A zero feedback component leaves the coordinate unchanged even after earlier nonzero feedback on that axis."
       },
       "proof_bridge": {
         "title": "Why the recursion is causal",
@@ -128231,6 +128231,611 @@
           "pdf_page": 139,
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=139",
           "sections": "The improvement comparison"
+        }
+      ]
+    },
+    {
+      "slug": "online-axis-energy",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 47 / PDF p. 59",
+        "pdf_page": 59,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=59",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Equation (4.5)"
+      },
+      "notation": [
+        {
+          "term": "Gᵢ",
+          "meaning": "Euclidean length of column i."
+        },
+        {
+          "term": "H",
+          "meaning": "Square root of all squared entries added together."
+        },
+        {
+          "term": "d",
+          "meaning": "Number of coordinates."
+        },
+        {
+          "term": "wᵢ",
+          "meaning": "Real weight assigned to column i."
+        }
+      ],
+      "algorithm": {
+        "title": "Measure the same table twice",
+        "kind": "Add the column lengths and compare that sum with the length of the whole table.",
+        "steps": [
+          {
+            "title": "Take column lengths",
+            "detail": "Fix an axis and sum its squared entries through the last round.",
+            "math": "G_i^2=\\sum_{t<T}g_{t,i}^2",
+            "fallback": "Column lengths are nonnegative."
+          },
+          {
+            "title": "Group by row",
+            "detail": "Each squared entry occurs once whether the table is read by rows or by columns.",
+            "math": "H^2=\\sum_i G_i^2",
+            "fallback": "The total energy does not depend on the order."
+          },
+          {
+            "title": "Add the column lengths",
+            "detail": "The one norm of the length vector lies between its Euclidean norm and that norm multiplied by the square root of the dimension.",
+            "math": "H\\le\\sum_iG_i\\le\\sqrt d\\,H",
+            "fallback": "Both comparisons allow zero feedback."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineAdaGrad.axis_squares",
+        "BanditRL.OnlineAdaGrad.axis_sum_dominates",
+        "BanditRL.OnlineAdaGrad.axis_weights",
+        "BanditRL.OnlineAdaGrad.source_equation4_5"
+      ],
+      "source_theorems": [
+        {
+          "label": "Total squared energy",
+          "pages": "printed 47 / PDF 59",
+          "pdf_page": 59,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=59",
+          "math": "\\sum_iG_i^2=\\sum_t\\|g_t\\|^2",
+          "fallback": "Summing by coordinates or by times gives the same energy.",
+          "plain": "Summing by coordinates or by times gives the same energy.",
+          "relationship": "Expand the Euclidean squared norm and exchange finite sums.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Write T vectors as a table with one row for each feedback time. A column collects every observed slope along one coordinate. The time prefix and coordinate set are finite.",
+            "assumptions": "Any finite prefix and finite coordinate type.",
+            "parameters": "The time index is strictly below T.",
+            "guarantee": "Summing by coordinates or by times gives the same energy.",
+            "evaluation": "Which table maximizes the ratio when the total energy is positive?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The equality uses squared column lengths."
+          }
+        },
+        {
+          "label": "Lower comparison",
+          "pages": "printed 47 / PDF 59",
+          "pdf_page": 59,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=59",
+          "math": "H\\le\\sum_iG_i",
+          "fallback": "The column sum dominates the total length.",
+          "plain": "The column sum dominates the total length.",
+          "relationship": "Square the column sum and retain the nonnegative cross terms.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Write T vectors as a table with one row for each feedback time. A column collects every observed slope along one coordinate. The time prefix and coordinate set are finite.",
+            "assumptions": "All column lengths are nonnegative.",
+            "parameters": "Empty coordinate types are allowed.",
+            "guarantee": "The column sum dominates the total length.",
+            "evaluation": "Which table maximizes the ratio when the total energy is positive?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No ratio is defined at zero energy."
+          }
+        },
+        {
+          "label": "Weighted comparison",
+          "pages": "printed 47 / PDF 59",
+          "pdf_page": 59,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=59",
+          "math": "\\sum_iw_iG_i\\le\\|w\\|_2H",
+          "fallback": "The weighted column sum is controlled by the Euclidean length of the weights.",
+          "plain": "The weighted column sum is controlled by the Euclidean length of the weights.",
+          "relationship": "Apply finite Cauchy–Schwarz and substitute the total energy.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Write T vectors as a table with one row for each feedback time. A column collects every observed slope along one coordinate. The time prefix and coordinate set are finite.",
+            "assumptions": "Use a single vector of real weights.",
+            "parameters": "The displayed left side has no absolute value.",
+            "guarantee": "The weighted column sum is controlled by the Euclidean length of the weights.",
+            "evaluation": "Which table maximizes the ratio when the total energy is positive?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The weights can be signed."
+          }
+        },
+        {
+          "label": "Equation (4.5)",
+          "pages": "printed 47 / PDF 59",
+          "pdf_page": 59,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=59",
+          "math": "H\\le\\sum_iG_i\\le\\sqrt d\\,H",
+          "fallback": "These are the two source inequalities.",
+          "plain": "These are the two source inequalities.",
+          "relationship": "Combine the lower bound with the all-ones choice of weights.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Write T vectors as a table with one row for each feedback time. A column collects every observed slope along one coordinate. The time prefix and coordinate set are finite.",
+            "assumptions": "Use the same prefix throughout.",
+            "parameters": "No nonzero assumption is needed.",
+            "guarantee": "These are the two source inequalities.",
+            "evaluation": "Which table maximizes the ratio when the total energy is positive?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The conclusion compares sizes of the same table."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two columns and two extreme patterns",
+        "intro": "Take a single observation in the plane. Choosing both columns equally large gives a different outcome from activating one column.",
+        "steps": [
+          {
+            "title": "One active column",
+            "detail": "The observed row is one followed by zero.",
+            "math": "G=(1,0),\\quad H=1",
+            "fallback": "Both sizes are one."
+          },
+          {
+            "title": "Two active columns",
+            "detail": "Give each coordinate a unit observation.",
+            "math": "G=(1,1),\\quad H=\\sqrt2",
+            "fallback": "The column sum is two."
+          },
+          {
+            "title": "Compare the extremes",
+            "detail": "The ratio of the column sum to the total length reaches its two endpoints.",
+            "math": "1\\le\\frac{G_1+G_2}{H}\\le\\sqrt2",
+            "fallback": "The ratio is used only in these nonzero examples."
+          }
+        ],
+        "takeaway": "The number of coordinates alone permits a factor of the square root of the dimension.",
+        "boundary": "For an empty prefix both sizes vanish. Keep the inequalities in product form."
+      },
+      "proof_bridge": {
+        "title": "Two inequalities for one nonnegative vector",
+        "summary": "Move from the table to its vector of column lengths. Its Euclidean norm equals the total length.",
+        "steps": [
+          {
+            "title": "Reorder the sums",
+            "detail": "Taking a square cancels each square root because the underlying energy is nonnegative.",
+            "math": "\\sum_i G_i^2=H^2",
+            "fallback": "There is no infinite sum."
+          },
+          {
+            "title": "Keep the cross terms",
+            "detail": "Every product of two column lengths is nonnegative.",
+            "math": "\\sum_iG_i^2\\le(\\sum_iG_i)^2",
+            "fallback": "Taking square roots gives the lower bound."
+          },
+          {
+            "title": "Choose the weights",
+            "detail": "Apply weighted Cauchy–Schwarz with each weight equal to one.",
+            "math": "\\sum_iG_i\\le\\sqrt d\\,H",
+            "fallback": "The upper bound is sharp for equal lengths."
+          }
+        ],
+        "boundary": "To compare regret guarantees include the domain widths as weights."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 40 / PDF p. 52",
+          "pdf_page": 52,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=52",
+          "sections": "The sharper scalar guarantee"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 46 / PDF p. 58",
+          "pdf_page": 58,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=58",
+          "sections": "Coordinate updates"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 48 / PDF p. 60",
+          "pdf_page": 60,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=60",
+          "sections": "Scaling a fixed stream"
+        }
+      ]
+    },
+    {
+      "slug": "online-box-diameter",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 47 / PDF p. 59",
+        "pdf_page": 59,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=59",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "The comparison after Theorem 4.32"
+      },
+      "notation": [
+        {
+          "term": "Dᵢ",
+          "meaning": "Length of the interval on axis i."
+        },
+        {
+          "term": "D",
+          "meaning": "Largest distance between two feasible points."
+        },
+        {
+          "term": "A",
+          "meaning": "Scalar expression after removing the shared factor."
+        },
+        {
+          "term": "B",
+          "meaning": "Coordinate expression after removing the shared factor."
+        }
+      ],
+      "algorithm": {
+        "title": "Insert the side lengths",
+        "kind": "Opposite corners realize the Euclidean length of the width vector.",
+        "steps": [
+          {
+            "title": "Measure an interval",
+            "detail": "Subtract each lower endpoint from its upper endpoint.",
+            "math": "D_i=b_i-a_i",
+            "fallback": "Intervals may be singletons."
+          },
+          {
+            "title": "Visit opposite corners",
+            "detail": "Choose the point of all upper endpoints and the point of all lower endpoints.",
+            "math": "D^2=\\sum_i D_i^2",
+            "fallback": "No feasible pair is farther apart."
+          },
+          {
+            "title": "Compare on a common stream",
+            "detail": "Weight every column length by its own width. The Euclidean length of this weight vector is the diameter.",
+            "math": "B=\\sum_iD_iG_i\\le DH=A",
+            "fallback": "The column lengths refer to the same observations."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineAdaGrad.box_euclidean_diameter",
+        "BanditRL.OnlineAdaGrad.box_width_estimate",
+        "BanditRL.OnlineAdaGrad.cube_width_estimate"
+      ],
+      "source_theorems": [
+        {
+          "label": "Opposite corners",
+          "pages": "printed 47 / PDF 59",
+          "pdf_page": 59,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=59",
+          "math": "D=\\sqrt{\\sum_i(b_i-a_i)^2}",
+          "fallback": "There is an attained maximum distance in the box.",
+          "plain": "There is an attained maximum distance in the box.",
+          "relationship": "Use the extreme corners and bound all other coordinate gaps.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take one closed interval per coordinate. Fix the same feedback vectors for both expressions. Divide the two upper bounds by their common positive factor, the square root of two.",
+            "assumptions": "Each lower endpoint is at most its upper endpoint.",
+            "parameters": "The maximum ranges over pairs of feasible points.",
+            "guarantee": "There is an attained maximum distance in the box.",
+            "evaluation": "Can a method with a smaller upper bound suffer higher actual regret?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The intervals may be degenerate."
+          }
+        },
+        {
+          "label": "Box comparison",
+          "pages": "printed 47 / PDF 59",
+          "pdf_page": 59,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=59",
+          "math": "\\sum_iD_iG_i\\le DH",
+          "fallback": "The coordinate expression is at most the scalar one.",
+          "plain": "The coordinate expression is at most the scalar one.",
+          "relationship": "Use the width vector in the weighted estimate.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Take one closed interval per coordinate. Fix the same feedback vectors for both expressions. Divide the two upper bounds by their common positive factor, the square root of two.",
+            "assumptions": "Use the actual box diameter.",
+            "parameters": "A maximum distance and the bound are obtained together.",
+            "guarantee": "The coordinate expression is at most the scalar one.",
+            "evaluation": "Can a method with a smaller upper bound suffer higher actual regret?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The two expressions must use the same stream."
+          }
+        },
+        {
+          "label": "Cube comparison",
+          "pages": "printed 47 / PDF 59",
+          "pdf_page": 59,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=59",
+          "math": "A/\\sqrt d\\le B\\le A",
+          "fallback": "A common side length gives a two-sided comparison.",
+          "plain": "A common side length gives a two-sided comparison.",
+          "relationship": "Multiply Equation (4.5) by the side and cancel the positive dimension factor.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Take one closed interval per coordinate. Fix the same feedback vectors for both expressions. Divide the two upper bounds by their common positive factor, the square root of two.",
+            "assumptions": "The coordinate type is nonempty.",
+            "parameters": "Dimension positivity is used only for its reciprocal.",
+            "guarantee": "A common side length gives a two-sided comparison.",
+            "evaluation": "Can a method with a smaller upper bound suffer higher actual regret?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The side length may vanish."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A smaller bound with larger realized regret",
+        "intro": "In the unit square start both methods at (1,1), compare with (0,1) and use the first coordinate as the linear loss twice. Both methods see the same unit slope on the first coordinate.",
+        "steps": [
+          {
+            "title": "Compute both bounds",
+            "detail": "The width on the active axis is one and the diameter is the square root of two. Restore the common factor.",
+            "math": "\\sqrt2 B=2<2\\sqrt2=\\sqrt2 A",
+            "fallback": "The coordinate bound is smaller."
+          },
+          {
+            "title": "Find the second decisions",
+            "detail": "The scalar rule reaches coordinate zero on the first axis. The coordinate rule takes a shorter step.",
+            "math": "x_{2,1}^{\\rm axis}=1-1/\\sqrt2",
+            "fallback": "Both second coordinates stay at one."
+          },
+          {
+            "title": "Add the two losses",
+            "detail": "The comparator pays zero. Both methods pay one at the first play.",
+            "math": "2-1/\\sqrt2>1",
+            "fallback": "The coordinate method pays more on this run."
+          }
+        ],
+        "takeaway": "The comparison orders the upper bounds. It cannot order the realized regrets.",
+        "boundary": "Reversing the second linear loss leaves the two upper bounds unchanged and reverses the actual regret ordering."
+      },
+      "proof_bridge": {
+        "title": "From exact diameter to the cube factor",
+        "summary": "Only the geometry of the domain and the size of the same feedback table enter the comparison.",
+        "steps": [
+          {
+            "title": "Bound every separation",
+            "detail": "Each coordinate difference is at most the interval width.",
+            "math": "|x_i-y_i|\\le D_i",
+            "fallback": "Opposite corners attain every width."
+          },
+          {
+            "title": "Apply the weighted estimate",
+            "detail": "Use Cauchy–Schwarz on the vector of widths and the vector of column lengths.",
+            "math": "B\\le\\|D_{\\rm axes}\\|_2 H",
+            "fallback": "Replace the norm by the attained diameter."
+          },
+          {
+            "title": "Give all axes one width",
+            "detail": "In positive dimension the diameter is the common side L times the square root of the dimension. Multiply Equation (4.5) by L.",
+            "math": "A/\\sqrt d\\le B\\le A",
+            "fallback": "No division by the total energy is needed."
+          }
+        ],
+        "boundary": "The calculation with actual decisions is a worked example. The formal comparison concerns upper bounds."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 40 / PDF p. 52",
+          "pdf_page": 52,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=52",
+          "sections": "The scalar step"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 46 / PDF p. 58",
+          "pdf_page": 58,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=58",
+          "sections": "The clipped decision"
+        }
+      ]
+    },
+    {
+      "slug": "online-ball-diameter",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 47 / PDF p. 59",
+        "pdf_page": 59,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=59",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "The Euclidean ball comparison"
+      },
+      "notation": [
+        {
+          "term": "c",
+          "meaning": "Center of the ball."
+        },
+        {
+          "term": "r",
+          "meaning": "Nonnegative radius."
+        },
+        {
+          "term": "eᵢ",
+          "meaning": "Unit vector along a selected coordinate."
+        },
+        {
+          "term": "D",
+          "meaning": "Full diameter and also each projected width."
+        }
+      ],
+      "algorithm": {
+        "title": "Compute a projected width",
+        "kind": "Every coordinate sees the entire diameter, so the same column sum receives the full width on each axis.",
+        "steps": [
+          {
+            "title": "Take two points",
+            "detail": "Add and subtract a vector of length r along one axis.",
+            "math": "x=c+re_i,\\quad y=c-re_i",
+            "fallback": "Both points belong to the closed ball."
+          },
+          {
+            "title": "Find their separation",
+            "detail": "All the difference is visible in one coordinate.",
+            "math": "|x_i-y_i|=2r",
+            "fallback": "Even a projection to one axis sees a full diameter."
+          },
+          {
+            "title": "Bound any other pair",
+            "detail": "A coordinate gap is no larger than the Euclidean distance, which is at most the sum of the two radii.",
+            "math": "|u_i-v_i|\\le\\|u-v\\|\\le2r",
+            "fallback": "Both maxima are attained."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineAdaGrad.closed_ball_width",
+        "BanditRL.OnlineAdaGrad.ball_width_estimate"
+      ],
+      "source_theorems": [
+        {
+          "label": "Full projected width",
+          "pages": "printed 47 / PDF 59",
+          "pdf_page": 59,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=59",
+          "math": "D_i=D=2r",
+          "fallback": "Both the axis width and the maximum Euclidean distance are attained.",
+          "plain": "Both the axis width and the maximum Euclidean distance are attained.",
+          "relationship": "Use antipodal points and the triangle inequality.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a closed Euclidean ball with arbitrary center and nonnegative radius. Choose a coordinate. The longest separation in its projection is the full diameter.",
+            "assumptions": "Take any chosen coordinate and a nonnegative radius.",
+            "parameters": "A ball with zero radius is allowed.",
+            "guarantee": "Both the axis width and the maximum Euclidean distance are attained.",
+            "evaluation": "Can coordinatewise clipping alone enforce a ball constraint?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Each maximum is asserted separately."
+          }
+        },
+        {
+          "label": "Ball comparison",
+          "pages": "printed 47 / PDF 59",
+          "pdf_page": 59,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=59",
+          "math": "B/\\sqrt d\\le A\\le B",
+          "fallback": "Using a common diameter reverses the ordering of the two expressions.",
+          "plain": "Using a common diameter reverses the ordering of the two expressions.",
+          "relationship": "Factor out the width and use the two norm bounds.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Use a closed Euclidean ball with arbitrary center and nonnegative radius. Choose a coordinate. The longest separation in its projection is the full diameter.",
+            "assumptions": "The dimension is positive and the width nonnegative.",
+            "parameters": "Use a common feedback stream.",
+            "guarantee": "Using a common diameter reverses the ordering of the two expressions.",
+            "evaluation": "Can coordinatewise clipping alone enforce a ball constraint?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No feasible updates on a ball are asserted."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Equal energy in the plane",
+        "intro": "On a unit disk each coordinate has width two. Take one feedback row with a one on each axis. Remove the shared positive factor from both expressions.",
+        "steps": [
+          {
+            "title": "Measure the table",
+            "detail": "The two column lengths are both one.",
+            "math": "G_1=G_2=1,\\quad H=\\sqrt2",
+            "fallback": "The Euclidean length of the table is the square root of two."
+          },
+          {
+            "title": "Use the full diameter once",
+            "detail": "Multiply the table length by two.",
+            "math": "A=2\\sqrt2",
+            "fallback": "This is the scalar expression."
+          },
+          {
+            "title": "Weight both columns",
+            "detail": "Multiply each column by its projected width and add.",
+            "math": "B=2+2=4",
+            "fallback": "Now the scalar expression is smaller."
+          }
+        ],
+        "takeaway": "The two formulas can differ by a factor equal to the square root of the dimension.",
+        "boundary": "The corner (1,1) belongs to the product of the two projected intervals of the unit disk but lies outside the disk."
+      },
+      "proof_bridge": {
+        "title": "How the two inequalities change roles",
+        "summary": "Let D be the common width. Replace the width weights by D times a vector of ones.",
+        "steps": [
+          {
+            "title": "Factor out the width",
+            "detail": "The weighted expression becomes a multiple of the column sum.",
+            "math": "B=D\\sum_iG_i",
+            "fallback": "The width is nonnegative."
+          },
+          {
+            "title": "Use the lower norm estimate",
+            "detail": "The sum of the column lengths dominates total length.",
+            "math": "A=DH\\le B",
+            "fallback": "The scalar expression is at most the coordinate expression."
+          },
+          {
+            "title": "Use the upper norm estimate",
+            "detail": "Take a positive dimension and multiply the second half of Equation (4.5) by the common width.",
+            "math": "B/\\sqrt d\\le A",
+            "fallback": "The multiplicative form includes width zero."
+          }
+        ],
+        "boundary": "The numerical comparison does not establish the regret guarantee of a ball-constrained AdaGrad method."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 40 / PDF p. 52",
+          "pdf_page": 52,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=52",
+          "sections": "The scalar guarantee"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 46 / PDF p. 58",
+          "pdf_page": 58,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=58",
+          "sections": "The box algorithm"
         }
       ]
     }

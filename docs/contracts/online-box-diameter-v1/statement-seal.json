@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "The comparison after Theorem 4.32, printed p. 47 / PDF p. 59",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=59"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Take one closed interval per coordinate. Fix the same feedback vectors for both expressions. Divide the two upper bounds by their common positive factor, the square root of two.",
+    "The two algorithms can play different points even under identical linear feedback."
+  ],
+  "representation": [
+    "The calculation with actual decisions is a worked example. The formal comparison concerns upper bounds.",
+    "A comparison of guarantees does not impose an order on the realized losses."
+  ],
+  "signatures": {
+    "BanditRL.OnlineAdaGrad.box_euclidean_diameter": {
+      "header": "theorem box_euclidean_diameter {ι : Type*} [Fintype ι] (a b : ι → ℝ) (hab : ∀ i, a i ≤ b i) :\n    IsGreatest {z : ℝ | ∃ x y : EuclideanSpace ℝ ι,\n      (∀ i, x i ∈ Icc (a i) (b i)) ∧ (∀ i, y i ∈ Icc (a i) (b i)) ∧ z = ‖x - y‖}\n      (Real.sqrt (∑ i, (b i - a i)^2))",
+      "sha256": "f4fe14b124650c4851c82dbe8d456db2d4ccc2adac4903d413d3f0488920ca6c"
+    },
+    "BanditRL.OnlineAdaGrad.box_width_estimate": {
+      "header": "theorem box_width_estimate {ι : Type*} [Fintype ι] (a b : ι → ℝ) (hab : ∀ i, a i ≤ b i)\n    (g : ℕ → EuclideanSpace ℝ ι) (T : ℕ) :\n    ∃ D : ℝ, IsGreatest {z : ℝ | ∃ x y : EuclideanSpace ℝ ι,\n      (∀ i, x i ∈ Icc (a i) (b i)) ∧ (∀ i, y i ∈ Icc (a i) (b i)) ∧ z = ‖x - y‖} D ∧\n      ∑ i, (b i - a i) * axisSize g T i ≤ D * Real.sqrt (∑ t ∈ range T, ‖g t‖^2)",
+      "sha256": "e364c653cd16bd42d6b707e5ab7a45aa4c4a7ef73a6a6f7cda13ba5272892573"
+    },
+    "BanditRL.OnlineAdaGrad.cube_width_estimate": {
+      "header": "theorem cube_width_estimate {ι : Type*} [Fintype ι] [Nonempty ι] (L : ℝ) (hL : 0 ≤ L)\n    (g : ℕ → EuclideanSpace ℝ ι) (T : ℕ) :\n    let D := Real.sqrt (Fintype.card ι : ℝ) * L\n    (1 / Real.sqrt (Fintype.card ι : ℝ)) * (D * Real.sqrt (∑ t ∈ range T, ‖g t‖^2)) ≤\n        ∑ i, L * axisSize g T i ∧\n    ∑ i, L * axisSize g T i ≤ D * Real.sqrt (∑ t ∈ range T, ‖g t‖^2)",
+      "sha256": "92aab6b1ddb458a76aa784425cdf48428ea62f48e0d69113784ade83cdb71d49"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineBoxDiameter.lean": "01787a83f5ceae9296ff299e2e421a930f70cf5832f1462060f80ba4254bd05f"
+  },
+  "blind_packet_sha256": "bcd5867933e4e127353dd1eff59b3e96344c586686b8ab98957a7fd069053920",
+  "packet_digests": [
+    "bcd5867933e4e127353dd1eff59b3e96344c586686b8ab98957a7fd069053920"
+  ],
+  "reviewed_statement": "theorem box_euclidean_diameter {ι : Type*} [Fintype ι] (a b : ι → ℝ) (hab : ∀ i, a i ≤ b i) :\n    IsGreatest {z : ℝ | ∃ x y : EuclideanSpace ℝ ι,\n      (∀ i, x i ∈ Icc (a i) (b i)) ∧ (∀ i, y i ∈ Icc (a i) (b i)) ∧ z = ‖x - y‖}\n      (Real.sqrt (∑ i, (b i - a i)^2))\n\ntheorem box_width_estimate {ι : Type*} [Fintype ι] (a b : ι → ℝ) (hab : ∀ i, a i ≤ b i)\n    (g : ℕ → EuclideanSpace ℝ ι) (T : ℕ) :\n    ∃ D : ℝ, IsGreatest {z : ℝ | ∃ x y : EuclideanSpace ℝ ι,\n      (∀ i, x i ∈ Icc (a i) (b i)) ∧ (∀ i, y i ∈ Icc (a i) (b i)) ∧ z = ‖x - y‖} D ∧\n      ∑ i, (b i - a i) * axisSize g T i ≤ D * Real.sqrt (∑ t ∈ range T, ‖g t‖^2)\n\ntheorem cube_width_estimate {ι : Type*} [Fintype ι] [Nonempty ι] (L : ℝ) (hL : 0 ≤ L)\n    (g : ℕ → EuclideanSpace ℝ ι) (T : ℕ) :\n    let D := Real.sqrt (Fintype.card ι : ℝ) * L\n    (1 / Real.sqrt (Fintype.card ι : ℝ)) * (D * Real.sqrt (∑ t ∈ range T, ‖g t‖^2)) ≤\n        ∑ i, L * axisSize g T i ∧\n    ∑ i, L * axisSize g T i ≤ D * Real.sqrt (∑ t ∈ range T, ‖g t‖^2)",
+  "correspondence": "The worked example does not assert a stronger formal result."
+}

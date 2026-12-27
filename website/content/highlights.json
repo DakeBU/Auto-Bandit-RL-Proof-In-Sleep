@@ -45998,13 +45998,13 @@
       "featured": true,
       "teaching_order": 2,
       "source_match": "closest-source",
-      "plain": "An active coordinate uses the clipped displacement. A zero entry stays fixed.",
+      "plain": "If the current feedback component is zero, keep the old coordinate value for the next decision. Otherwise clip the proposed value to its interval.",
       "math": "x_i^+=\\max\\{\\min\\{x_i-\\eta_i g_i,b_i\\},a_i\\}",
       "intuition": "Read one coordinate of the vector recursion.",
       "why": "A narrow coordinate should not have to use the same step as a wide one. The algorithm scales by each interval width and divides by the root of the observed squared slopes in that coordinate.",
       "position": "Coordinate update",
       "proof_idea": "Read one coordinate of the vector recursion.",
-      "lean_notes": "The displayed branch is for a nonzero entry.",
+      "lean_notes": "The displayed branch applies when the current feedback component is nonzero.",
       "dependencies": []
     },
     {
@@ -46520,6 +46520,164 @@
       "dependencies": [
         "BanditRLProof.PolicyGradient.locked_no_update",
         "BanditRLProof.PolicyGradient.locked_partition"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineAdaGrad.axis_squares",
+      "title": "Total squared energy",
+      "chapter": "online-axis-energy",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Summing by coordinates or by times gives the same energy.",
+      "math": "\\sum_iG_i^2=\\sum_t\\|g_t\\|^2",
+      "intuition": "Expand the Euclidean squared norm and exchange finite sums.",
+      "why": "Concentrating all the feedback on one axis leaves the two sizes equal. Spreading the energy evenly over all axes increases the column sum by the largest possible factor.",
+      "position": "Total squared energy",
+      "proof_idea": "Expand the Euclidean squared norm and exchange finite sums.",
+      "lean_notes": "The equality uses squared column lengths.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineAdaGrad.axis_sum_dominates",
+      "title": "Lower comparison",
+      "chapter": "online-axis-energy",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The column sum dominates the total length.",
+      "math": "H\\le\\sum_iG_i",
+      "intuition": "Square the column sum and retain the nonnegative cross terms.",
+      "why": "Concentrating all the feedback on one axis leaves the two sizes equal. Spreading the energy evenly over all axes increases the column sum by the largest possible factor.",
+      "position": "Lower comparison",
+      "proof_idea": "Square the column sum and retain the nonnegative cross terms.",
+      "lean_notes": "No ratio is defined at zero energy.",
+      "dependencies": [
+        "BanditRL.OnlineAdaGrad.axis_squares"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineAdaGrad.axis_weights",
+      "title": "Weighted comparison",
+      "chapter": "online-axis-energy",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The weighted column sum is controlled by the Euclidean length of the weights.",
+      "math": "\\sum_iw_iG_i\\le\\|w\\|_2H",
+      "intuition": "Apply finite Cauchy–Schwarz and substitute the total energy.",
+      "why": "Concentrating all the feedback on one axis leaves the two sizes equal. Spreading the energy evenly over all axes increases the column sum by the largest possible factor.",
+      "position": "Weighted comparison",
+      "proof_idea": "Apply finite Cauchy–Schwarz and substitute the total energy.",
+      "lean_notes": "The weights can be signed.",
+      "dependencies": [
+        "BanditRL.OnlineAdaGrad.axis_squares"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineAdaGrad.source_equation4_5",
+      "title": "Equation (4.5)",
+      "chapter": "online-axis-energy",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "closest-source",
+      "plain": "These are the two source inequalities.",
+      "math": "H\\le\\sum_iG_i\\le\\sqrt d\\,H",
+      "intuition": "Combine the lower bound with the all-ones choice of weights.",
+      "why": "Concentrating all the feedback on one axis leaves the two sizes equal. Spreading the energy evenly over all axes increases the column sum by the largest possible factor.",
+      "position": "Equation (4.5)",
+      "proof_idea": "Combine the lower bound with the all-ones choice of weights.",
+      "lean_notes": "The conclusion compares sizes of the same table.",
+      "dependencies": [
+        "BanditRL.OnlineAdaGrad.axis_sum_dominates",
+        "BanditRL.OnlineAdaGrad.axis_weights"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineAdaGrad.box_euclidean_diameter",
+      "title": "Opposite corners",
+      "chapter": "online-box-diameter",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "There is an attained maximum distance in the box.",
+      "math": "D=\\sqrt{\\sum_i(b_i-a_i)^2}",
+      "intuition": "Use the extreme corners and bound all other coordinate gaps.",
+      "why": "For a box the weights in the coordinate guarantee are the components of a vector whose length is exactly the diameter. Cauchy–Schwarz compares this guarantee with the scalar one.",
+      "position": "Opposite corners",
+      "proof_idea": "Use the extreme corners and bound all other coordinate gaps.",
+      "lean_notes": "The intervals may be degenerate.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineAdaGrad.box_width_estimate",
+      "title": "Box comparison",
+      "chapter": "online-box-diameter",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The coordinate expression is at most the scalar one.",
+      "math": "\\sum_iD_iG_i\\le DH",
+      "intuition": "Use the width vector in the weighted estimate.",
+      "why": "For a box the weights in the coordinate guarantee are the components of a vector whose length is exactly the diameter. Cauchy–Schwarz compares this guarantee with the scalar one.",
+      "position": "Box comparison",
+      "proof_idea": "Use the width vector in the weighted estimate.",
+      "lean_notes": "The two expressions must use the same stream.",
+      "dependencies": [
+        "BanditRL.OnlineAdaGrad.box_euclidean_diameter",
+        "BanditRL.OnlineAdaGrad.axis_weights"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineAdaGrad.cube_width_estimate",
+      "title": "Cube comparison",
+      "chapter": "online-box-diameter",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "A common side length gives a two-sided comparison.",
+      "math": "A/\\sqrt d\\le B\\le A",
+      "intuition": "Multiply Equation (4.5) by the side and cancel the positive dimension factor.",
+      "why": "For a box the weights in the coordinate guarantee are the components of a vector whose length is exactly the diameter. Cauchy–Schwarz compares this guarantee with the scalar one.",
+      "position": "Cube comparison",
+      "proof_idea": "Multiply Equation (4.5) by the side and cancel the positive dimension factor.",
+      "lean_notes": "The side length may vanish.",
+      "dependencies": [
+        "BanditRL.OnlineAdaGrad.source_equation4_5"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineAdaGrad.closed_ball_width",
+      "title": "Full projected width",
+      "chapter": "online-ball-diameter",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Both the axis width and the maximum Euclidean distance are attained.",
+      "math": "D_i=D=2r",
+      "intuition": "Use antipodal points and the triangle inequality.",
+      "why": "On a box the width vector has length equal to the diameter. On a ball all its entries equal that diameter. This difference reverses the numerical order of the two expressions.",
+      "position": "Full projected width",
+      "proof_idea": "Use antipodal points and the triangle inequality.",
+      "lean_notes": "Each maximum is asserted separately.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineAdaGrad.ball_width_estimate",
+      "title": "Ball comparison",
+      "chapter": "online-ball-diameter",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "Using a common diameter reverses the ordering of the two expressions.",
+      "math": "B/\\sqrt d\\le A\\le B",
+      "intuition": "Factor out the width and use the two norm bounds.",
+      "why": "On a box the width vector has length equal to the diameter. On a ball all its entries equal that diameter. This difference reverses the numerical order of the two expressions.",
+      "position": "Ball comparison",
+      "proof_idea": "Factor out the width and use the two norm bounds.",
+      "lean_notes": "No feasible updates on a ball are asserted.",
+      "dependencies": [
+        "BanditRL.OnlineAdaGrad.source_equation4_5"
       ]
     }
   ]
