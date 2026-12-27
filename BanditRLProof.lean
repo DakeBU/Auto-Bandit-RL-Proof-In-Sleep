@@ -1418,3 +1418,7 @@ import BanditRLProof.OnlineBoxProjection
 import BanditRLProof.OnlineBoxLinear
 import BanditRLProof.OnlineBoxRegret
 import BanditRLProof.OnlineBoxScaling
+import BanditRLProof.RL.LockedValue
+import BanditRLProof.RL.LockedVisitation
+import BanditRLProof.RL.LockedDirection
+import BanditRLProof.RL.LockedImprovement

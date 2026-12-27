@@ -46317,6 +46317,210 @@
       "proof_idea": "Use the constant function as the vector of factors.",
       "lean_notes": "This implication does not require a particular algorithm.",
       "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.locked_pay_range",
+      "title": "Bounded payoffs",
+      "chapter": "rl-locked-value",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Every reward is either zero or one.",
+      "math": "0\\le r(s,a)\\le1",
+      "intuition": "Inspect the unique paying pair.",
+      "why": "A policy can improve the return from one state while leaving the objective from another state unchanged. Both statements refer to the same process.",
+      "position": "Bounded payoffs",
+      "proof_idea": "Inspect the unique paying pair.",
+      "lean_notes": "The same reward is used at all times.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.locked_state_value",
+      "title": "The two stationary values",
+      "chapter": "rl-locked-value",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The second value equals twice the paying probability while the first always vanishes.",
+      "math": "V(0)=0,\\quad V(1)=2p",
+      "intuition": "Sum the stationary action values at the same state.",
+      "why": "A policy can improve the return from one state while leaving the objective from another state unchanged. Both statements refer to the same process.",
+      "position": "The two stationary values",
+      "proof_idea": "Sum the stationary action values at the same state.",
+      "lean_notes": "This holds for every stationary policy.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.locked_pay_range",
+        "BanditRLProof.DiscountedRL.stationary_consistency"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.locked_return",
+      "title": "The true parameter objective",
+      "chapter": "rl-locked-value",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The objective from the first state is constant over all parameter tables.",
+      "math": "J_{\\delta_0}(\\theta)=0",
+      "intuition": "Pick the starting row and evaluate its exact softmax probability.",
+      "why": "A policy can improve the return from one state while leaving the objective from another state unchanged. Both statements refer to the same process.",
+      "position": "The true parameter objective",
+      "proof_idea": "Pick the starting row and evaluate its exact softmax probability.",
+      "lean_notes": "The second row can have a nonconstant return.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.locked_state_value",
+        "BanditRLProof.PolicyGradient.initial_objective"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.locked_advantage",
+      "title": "Unequal advantages",
+      "chapter": "rl-locked-visitation",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The two actions have opposite advantages at the second state.",
+      "math": "A(1,1)=1/2,\\quad A(1,0)=-1/2",
+      "intuition": "Subtract its uniform value from the two action values.",
+      "why": "The coordinate equation in the natural-gradient argument contains a product of visitation and action probability. The two factors have different meanings.",
+      "position": "Unequal advantages",
+      "proof_idea": "Subtract its uniform value from the two action values.",
+      "lean_notes": "The uniform average is zero.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.locked_state_value"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.locked_missing_state",
+      "title": "Missing visitation",
+      "chapter": "rl-locked-visitation",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The normalized occupancy from the first start gives no weight to the second state.",
+      "math": "d(1)=0",
+      "intuition": "Compare the zero directional derivative with the component formula.",
+      "why": "The coordinate equation in the natural-gradient argument contains a product of visitation and action probability. The two factors have different meanings.",
+      "position": "Missing visitation",
+      "proof_idea": "Compare the zero directional derivative with the component formula.",
+      "lean_notes": "A full-support conditional action distribution does not imply state coverage.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.locked_return",
+        "BanditRLProof.PolicyGradient.locked_advantage",
+        "BanditRLProof.PolicyGradient.lemma_10_2"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.locked_zero_gradient",
+      "title": "A vanishing Euclidean gradient",
+      "chapter": "rl-locked-direction",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The gradient is zero at every point of the flattened parameter space.",
+      "math": "\\nabla J(v)=0",
+      "intuition": "Use the exact return identity pointwise.",
+      "why": "A matrix chosen from the current policy may depend on the parameters. At that point it still acts linearly on the gradient. This allows an exact comparison without computing its entries.",
+      "position": "A vanishing Euclidean gradient",
+      "proof_idea": "Use the exact return identity pointwise.",
+      "lean_notes": "No local approximation is involved.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.locked_return"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.locked_no_update",
+      "title": "Every linear update stays put",
+      "chapter": "rl-locked-direction",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Any real linear map of that gradient yields an unchanged table.",
+      "math": "\\theta^+=\\theta",
+      "intuition": "Apply preservation of zero and unpack the same coordinates.",
+      "why": "A matrix chosen from the current policy may depend on the parameters. At that point it still acts linearly on the gradient. This allows an exact comparison without computing its entries.",
+      "position": "Every linear update stays put",
+      "proof_idea": "Apply preservation of zero and unpack the same coordinates.",
+      "lean_notes": "The statement permits every real step size.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.locked_zero_gradient"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.locked_no_offset",
+      "title": "An impossible row offset",
+      "chapter": "rl-locked-direction",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Representing this update by scaled advantages plus a row offset would impose incompatible equations.",
+      "math": "v(1)=-1,\\quad v(1)=1",
+      "intuition": "Evaluate the proposed identity at the two actions of the unvisited row.",
+      "why": "A matrix chosen from the current policy may depend on the parameters. At that point it still acts linearly on the gradient. This allows an exact comparison without computing its entries.",
+      "position": "An impossible row offset",
+      "proof_idea": "Evaluate the proposed identity at the two actions of the unvisited row.",
+      "lean_notes": "This tests the all-state reading.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.locked_no_update",
+        "BanditRLProof.PolicyGradient.locked_advantage"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.locked_partition",
+      "title": "A positive log normalizer",
+      "chapter": "rl-locked-improvement",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The normalizer of the displayed tilt is five fourths.",
+      "math": "Z(1)=5/4",
+      "intuition": "Average the two exact exponentials with equal probabilities.",
+      "why": "The actual linear update leaves the policy at the unvisited state unchanged. Tilting the action probabilities by their advantages would move that row. Evaluating there gives a strict test of the improvement lower bound.",
+      "position": "A positive log normalizer",
+      "proof_idea": "Average the two exact exponentials with equal probabilities.",
+      "lean_notes": "The step is positive.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.locked_advantage"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.locked_policy_obstruction",
+      "title": "Two distinct probabilities",
+      "chapter": "rl-locked-improvement",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The actual update and the proposed tilt disagree on the paying probability.",
+      "math": "p_{\\rm actual}=1/2,\\quad p_{\\rm tilt}=4/5",
+      "intuition": "Use the unchanged table and normalize the proposed weight explicitly.",
+      "why": "The actual linear update leaves the policy at the unvisited state unchanged. Tilting the action probabilities by their advantages would move that row. Evaluating there gives a strict test of the improvement lower bound.",
+      "position": "Two distinct probabilities",
+      "proof_idea": "Use the unchanged table and normalize the proposed weight explicitly.",
+      "lean_notes": "This example concerns an unvisited state.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.locked_no_update",
+        "BanditRLProof.PolicyGradient.locked_partition",
+        "BanditRLProof.PolicyGradient.locked_advantage"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.locked_improvement_obstruction",
+      "title": "A strict reverse inequality",
+      "chapter": "rl-locked-improvement",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The actual improvement is strictly below the proposed lower bound for the second start law.",
+      "math": "0<\\frac{\\log(5/4)}{2\\log2}",
+      "intuition": "Evaluate the normalized log term at a point mass and subtract identical returns.",
+      "why": "The actual linear update leaves the policy at the unvisited state unchanged. Tilting the action probabilities by their advantages would move that row. Evaluating there gives a strict test of the improvement lower bound.",
+      "position": "A strict reverse inequality",
+      "proof_idea": "Evaluate the normalized log term at a point mass and subtract identical returns.",
+      "lean_notes": "No violation of the original-law guarantee in Theorem 10.8 follows.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.locked_no_update",
+        "BanditRLProof.PolicyGradient.locked_partition"
+      ]
     }
   ]
 }

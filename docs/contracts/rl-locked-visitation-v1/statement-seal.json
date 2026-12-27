@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "The missing factor, printed p. 126 / PDF p. 138",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Two isolated states with the first used for the objective. At the zero logit table both actions have probability one half in each state. The only paying pair is true and true.",
+    "Action probabilities are conditional on a state."
+  ],
+  "representation": [
+    "No statement about a row with positive visitation is contradicted by this calculation.",
+    "The second state has zero occupancy under the reference law."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.locked_advantage": {
+      "header": "theorem locked_advantage (P : Kernel (Bool × Bool) Bool) [IsMarkovKernel P]\n    (hP : ∀ x, P x = Measure.dirac x.1) (a : Bool) :\n    lockedAdv P true a = if a then 1/2 else -(1/2)",
+      "sha256": "e5650371d11d579fe49646590069573cfc8951e8e5b7445c01fea50abb6fdab2"
+    },
+    "BanditRLProof.PolicyGradient.locked_missing_state": {
+      "header": "theorem locked_missing_state (P : Kernel (Bool × Bool) Bool) [IsMarkovKernel P]\n    (hP : ∀ x, P x = Measure.dirac x.1) :\n    letI := softmax_table_markov (0 : Bool → Bool → ℝ)\n    visits (planMass P (1/2) (Measure.dirac false) (softmaxTable (0 : Bool → Bool → ℝ))) true = 0",
+      "sha256": "3336396450db20eae5358650d8eab95066a605eab36ae60deba74165e9e92d55"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/LockedVisitation.lean": "616eebe8ee09ebd0dde7087d1bbaf8c75bcb8a951f286b95b93fd79ee413182e"
+  },
+  "blind_packet_sha256": "ee8e87044c92e77ba14c9be7e7adb4da1996accb9774aaccd67eedcf2937b169",
+  "packet_digests": [
+    "ee8e87044c92e77ba14c9be7e7adb4da1996accb9774aaccd67eedcf2937b169"
+  ],
+  "reviewed_statement": "theorem locked_advantage (P : Kernel (Bool × Bool) Bool) [IsMarkovKernel P]\n    (hP : ∀ x, P x = Measure.dirac x.1) (a : Bool) :\n    lockedAdv P true a = if a then 1/2 else -(1/2)\n\ntheorem locked_missing_state (P : Kernel (Bool × Bool) Bool) [IsMarkovKernel P]\n    (hP : ∀ x, P x = Measure.dirac x.1) :\n    letI := softmax_table_markov (0 : Bool → Bool → ℝ)\n    visits (planMass P (1/2) (Measure.dirac false) (softmaxTable (0 : Bool → Bool → ℝ))) true = 0",
+  "correspondence": "The all-state step requires an additional justification."
+}

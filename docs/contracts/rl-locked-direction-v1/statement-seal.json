@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "The direction at a zero gradient, printed p. 125 / PDF p. 137",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=137"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Flatten the logit table into the Euclidean parameter space. The update applies a real linear map to the exact gradient under the start law concentrated on the first state.",
+    "Linearity at the current parameter is enough."
+  ],
+  "representation": [
+    "The comparison quantifies over real linear maps. It does not build a general Fisher operator or implement a pseudoinverse.",
+    "No free direction is added independently of the gradient."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.locked_zero_gradient": {
+      "header": "theorem locked_zero_gradient (P : Kernel (Bool × Bool) Bool) [IsMarkovKernel P]\n    (hP : ∀ x, P x = Measure.dirac x.1) (v : EuclideanSpace ℝ (Bool × Bool)) :\n    gradient (tableObjective (logitReturn P (Measure.dirac false) (1/2) lockedPay)) v = 0",
+      "sha256": "0640f9a349f1e8fed7c7c0e637893bd7d09f6518c9096ef1517aedc5a02519b7"
+    },
+    "BanditRLProof.PolicyGradient.locked_no_update": {
+      "header": "theorem locked_no_update (P : Kernel (Bool × Bool) Bool) [IsMarkovKernel P]\n    (hP : ∀ x, P x = Measure.dirac x.1)\n    (L : EuclideanSpace ℝ (Bool × Bool) →ₗ[ℝ] EuclideanSpace ℝ (Bool × Bool))\n    (η : ℝ) (θ : Bool → Bool → ℝ) :\n    preconditionedTableStep (logitReturn P (Measure.dirac false) (1/2) lockedPay) L η θ = θ",
+      "sha256": "c2cff0efbdcef8ba6071032162400c78dd107a4ac4689de73422e86e9eabf8c7"
+    },
+    "BanditRLProof.PolicyGradient.locked_no_offset": {
+      "header": "theorem locked_no_offset (P : Kernel (Bool × Bool) Bool) [IsMarkovKernel P]\n    (hP : ∀ x, P x = Measure.dirac x.1)\n    (L : EuclideanSpace ℝ (Bool × Bool) →ₗ[ℝ] EuclideanSpace ℝ (Bool × Bool)) :\n    let η := Real.log 2\n    let z := preconditionedTableStep (logitReturn P (Measure.dirac false) (1/2) lockedPay) L (Real.log 2) 0\n    ¬ ∃ v : Bool → ℝ, ∀ s a, z s a = η / (1-1/2) * lockedAdv P s a + η * v s",
+      "sha256": "b1ff3429e76f46223028f1e2494077a6f5e9b010f89007dd8b8a8afcffb9e969"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/LockedDirection.lean": "cfb8b1b5e55777343c05cbd5cba69132c6df184bae32d2707974f135178b578f"
+  },
+  "blind_packet_sha256": "ee8e87044c92e77ba14c9be7e7adb4da1996accb9774aaccd67eedcf2937b169",
+  "packet_digests": [
+    "ee8e87044c92e77ba14c9be7e7adb4da1996accb9774aaccd67eedcf2937b169"
+  ],
+  "reviewed_statement": "theorem locked_zero_gradient (P : Kernel (Bool × Bool) Bool) [IsMarkovKernel P]\n    (hP : ∀ x, P x = Measure.dirac x.1) (v : EuclideanSpace ℝ (Bool × Bool)) :\n    gradient (tableObjective (logitReturn P (Measure.dirac false) (1/2) lockedPay)) v = 0\n\ntheorem locked_no_update (P : Kernel (Bool × Bool) Bool) [IsMarkovKernel P]\n    (hP : ∀ x, P x = Measure.dirac x.1)\n    (L : EuclideanSpace ℝ (Bool × Bool) →ₗ[ℝ] EuclideanSpace ℝ (Bool × Bool))\n    (η : ℝ) (θ : Bool → Bool → ℝ) :\n    preconditionedTableStep (logitReturn P (Measure.dirac false) (1/2) lockedPay) L η θ = θ\n\ntheorem locked_no_offset (P : Kernel (Bool × Bool) Bool) [IsMarkovKernel P]\n    (hP : ∀ x, P x = Measure.dirac x.1)\n    (L : EuclideanSpace ℝ (Bool × Bool) →ₗ[ℝ] EuclideanSpace ℝ (Bool × Bool)) :\n    let η := Real.log 2\n    let z := preconditionedTableStep (logitReturn P (Measure.dirac false) (1/2) lockedPay) L (Real.log 2) 0\n    ¬ ∃ v : Bool → ℝ, ∀ s a, z s a = η / (1-1/2) * lockedAdv P s a + η * v s",
+  "correspondence": "A positive-coverage repair is separate."
+}

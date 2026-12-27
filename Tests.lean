@@ -805,3 +805,7 @@ import Tests.OnlineBoxProjection
 import Tests.OnlineBoxLinear
 import Tests.OnlineBoxRegret
 import Tests.OnlineBoxScaling
+import Tests.LockedValue
+import Tests.LockedVisitation
+import Tests.LockedDirection
+import Tests.LockedImprovement

@@ -127461,6 +127461,778 @@
           "sections": "The decision rule"
         }
       ]
+    },
+    {
+      "slug": "rl-locked-value",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 125 / PDF p. 137",
+        "pdf_page": 137,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=137",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Testing the start law"
+      },
+      "notation": [
+        {
+          "term": "P",
+          "meaning": "Transition leaving the state fixed."
+        },
+        {
+          "term": "p",
+          "meaning": "Probability of true in the second state."
+        },
+        {
+          "term": "ρ",
+          "meaning": "Point mass in the first state."
+        }
+      ],
+      "algorithm": {
+        "title": "Separate the two start states",
+        "kind": "A disconnected process makes the role of the start distribution visible.",
+        "steps": [
+          {
+            "title": "Fix the transition",
+            "detail": "Every action keeps the present state unchanged.",
+            "math": "P(s\\mid s,a)=1",
+            "fallback": "The two states never communicate."
+          },
+          {
+            "title": "Read the reward",
+            "detail": "Only the second row offers a paying action.",
+            "math": "r(s,a)={\\bf1}_{s=a=1}",
+            "fallback": "The sole positive reward is at the pair true and true."
+          },
+          {
+            "title": "Discount the payoff",
+            "detail": "A constant expected payoff p at discount one half has total return twice p.",
+            "math": "V(1)=2p",
+            "fallback": "The second state has return twice its paying probability."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.locked_pay_range",
+        "BanditRLProof.PolicyGradient.locked_state_value",
+        "BanditRLProof.PolicyGradient.locked_return"
+      ],
+      "source_theorems": [
+        {
+          "label": "Bounded payoffs",
+          "pages": "printed 125 / PDF 137",
+          "pdf_page": 137,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=137",
+          "math": "0\\le r(s,a)\\le1",
+          "fallback": "Every reward is either zero or one.",
+          "plain": "Every reward is either zero or one.",
+          "relationship": "Inspect the unique paying pair.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Two Boolean states and two Boolean actions. Every transition leaves its starting state unchanged. Only the true action in the true state earns one. The discount is one half.",
+            "assumptions": "Two states and actions.",
+            "parameters": "Time-independent rewards.",
+            "guarantee": "Every reward is either zero or one.",
+            "evaluation": "From which state can a new action change the return?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The same reward is used at all times."
+          }
+        },
+        {
+          "label": "The two stationary values",
+          "pages": "printed 125 / PDF 137",
+          "pdf_page": 137,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=137",
+          "math": "V(0)=0,\\quad V(1)=2p",
+          "fallback": "The second value equals twice the paying probability while the first always vanishes.",
+          "plain": "The second value equals twice the paying probability while the first always vanishes.",
+          "relationship": "Sum the stationary action values at the same state.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Two Boolean states and two Boolean actions. Every transition leaves its starting state unchanged. Only the true action in the true state earns one. The discount is one half.",
+            "assumptions": "Every transition preserves its state.",
+            "parameters": "The discount is one half.",
+            "guarantee": "The second value equals twice the paying probability while the first always vanishes.",
+            "evaluation": "From which state can a new action change the return?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This holds for every stationary policy."
+          }
+        },
+        {
+          "label": "The true parameter objective",
+          "pages": "printed 125 / PDF 137",
+          "pdf_page": 137,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=137",
+          "math": "J_{\\delta_0}(\\theta)=0",
+          "fallback": "The objective from the first state is constant over all parameter tables.",
+          "plain": "The objective from the first state is constant over all parameter tables.",
+          "relationship": "Pick the starting row and evaluate its exact softmax probability.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Two Boolean states and two Boolean actions. Every transition leaves its starting state unchanged. Only the true action in the true state earns one. The discount is one half.",
+            "assumptions": "Use the actual unregularized objective.",
+            "parameters": "The start law is a point mass.",
+            "guarantee": "The objective from the first state is constant over all parameter tables.",
+            "evaluation": "From which state can a new action change the return?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The second row can have a nonconstant return."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "One policy and two values",
+        "intro": "Start with equal logits on both rows.",
+        "steps": [
+          {
+            "title": "Use the first state",
+            "detail": "There is no reachable reward.",
+            "math": "V(0)=0",
+            "fallback": "The first value vanishes."
+          },
+          {
+            "title": "Use the second state",
+            "detail": "The paying probability is one half.",
+            "math": "V(1)=2(1/2)=1",
+            "fallback": "The second value equals one."
+          },
+          {
+            "title": "Change the second row",
+            "detail": "Raise its paying probability to four fifths without changing the first row.",
+            "math": "V(1)=8/5",
+            "fallback": "The first value is still zero."
+          }
+        ],
+        "takeaway": "A state can matter for one evaluation law and be invisible to another.",
+        "boundary": "The two evaluations share a policy and transition law."
+      },
+      "proof_bridge": {
+        "title": "Stay inside the discounted model",
+        "summary": "Use stationary consistency before converting back to the parameter objective.",
+        "steps": [
+          {
+            "title": "Read the action value",
+            "detail": "The next-state term always uses the current state.",
+            "math": "Q(s,a)=r(s,a)+V(s)/2",
+            "fallback": "The continuation value is common to both actions."
+          },
+          {
+            "title": "Average over actions",
+            "detail": "Move the half-value term to the left.",
+            "math": "V(s)/2=\\mathbb E_\\pi r(s,a)",
+            "fallback": "Half the current value is the expected reward."
+          },
+          {
+            "title": "Evaluate a point mass",
+            "detail": "The distribution picks out exactly one stationary value.",
+            "math": "J_{\\delta_s}(\\theta)=V^\\theta(s)",
+            "fallback": "The initial return is the selected value."
+          }
+        ],
+        "boundary": "This example isolates a possible lack of coverage in a discounted control problem."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 119 / PDF p. 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+          "sections": "Choice of the start law"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 121 / PDF p. 133",
+          "pdf_page": 133,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+          "sections": "Gradient coordinates"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 126 / PDF p. 138",
+          "pdf_page": 138,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138",
+          "sections": "The statewise identity"
+        }
+      ]
+    },
+    {
+      "slug": "rl-locked-visitation",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 126 / PDF p. 138",
+        "pdf_page": 138,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "The missing factor"
+      },
+      "notation": [
+        {
+          "term": "d",
+          "meaning": "Normalized state visitation from the first state."
+        },
+        {
+          "term": "p",
+          "meaning": "Action probability given the state."
+        },
+        {
+          "term": "A",
+          "meaning": "Action advantage at the uniform policy."
+        }
+      ],
+      "algorithm": {
+        "title": "Inspect the second state",
+        "kind": "A softmax row has positive action probabilities even if the process never visits that state.",
+        "steps": [
+          {
+            "title": "Find its value",
+            "detail": "At the uniform policy its paying probability is one half and its value is one.",
+            "math": "V(1)=1",
+            "fallback": "The second value is one."
+          },
+          {
+            "title": "Compare the actions",
+            "detail": "Both receive the same continuation value. Their immediate rewards differ by one.",
+            "math": "Q(1,1)-Q(1,0)=1",
+            "fallback": "The actions have distinct values."
+          },
+          {
+            "title": "Check reachability",
+            "detail": "The process starts in the other state and cannot leave it.",
+            "math": "d(1)=0",
+            "fallback": "No normalized visit goes to the second state."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.locked_advantage",
+        "BanditRLProof.PolicyGradient.locked_missing_state"
+      ],
+      "source_theorems": [
+        {
+          "label": "Unequal advantages",
+          "pages": "printed 126 / PDF 138",
+          "pdf_page": 138,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138",
+          "math": "A(1,1)=1/2,\\quad A(1,0)=-1/2",
+          "fallback": "The two actions have opposite advantages at the second state.",
+          "plain": "The two actions have opposite advantages at the second state.",
+          "relationship": "Subtract its uniform value from the two action values.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Two isolated states with the first used for the objective. At the zero logit table both actions have probability one half in each state. The only paying pair is true and true.",
+            "assumptions": "Both initial logits are zero.",
+            "parameters": "The second state absorbs the process.",
+            "guarantee": "The two actions have opposite advantages at the second state.",
+            "evaluation": "Can two different action advantages occur on a row with no visitation?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The uniform average is zero."
+          }
+        },
+        {
+          "label": "Missing visitation",
+          "pages": "printed 126 / PDF 138",
+          "pdf_page": 138,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138",
+          "math": "d(1)=0",
+          "fallback": "The normalized occupancy from the first start gives no weight to the second state.",
+          "plain": "The normalized occupancy from the first start gives no weight to the second state.",
+          "relationship": "Compare the zero directional derivative with the component formula.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Two isolated states with the first used for the objective. At the zero logit table both actions have probability one half in each state. The only paying pair is true and true.",
+            "assumptions": "The objective starts at false.",
+            "parameters": "The gradient component is evaluated at true and true.",
+            "guarantee": "The normalized occupancy from the first start gives no weight to the second state.",
+            "evaluation": "Can two different action advantages occur on a row with no visitation?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "A full-support conditional action distribution does not imply state coverage."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A positive row probability with zero weight",
+        "intro": "Use the true action in the second state.",
+        "steps": [
+          {
+            "title": "Compute the conditional probability",
+            "detail": "Equal logits make the paying action available.",
+            "math": "p=1/2",
+            "fallback": "The probability given the state is positive."
+          },
+          {
+            "title": "Compute its advantage",
+            "detail": "The action pays one plus half the continuation value, and the value baseline is one.",
+            "math": "A=1+1/2-1=1/2",
+            "fallback": "The paying action has positive advantage."
+          },
+          {
+            "title": "Compute the product",
+            "detail": "Multiplication by the state weight removes the entire component.",
+            "math": "d(1)pA=0",
+            "fallback": "The weighted coordinate is zero."
+          }
+        ],
+        "takeaway": "The slope vanishes even though the local advantage is nonzero.",
+        "boundary": "The missing factor is visitation of the state."
+      },
+      "proof_bridge": {
+        "title": "Recover visitation directly from the derivative",
+        "summary": "Lemma 10.2 gives an independent exact check in the shared discounted implementation.",
+        "steps": [
+          {
+            "title": "Use the constant objective",
+            "detail": "Every directional derivative for the first start is zero.",
+            "math": "\\partial_i J=0",
+            "fallback": "A constant objective has zero derivative."
+          },
+          {
+            "title": "Apply the component formula",
+            "detail": "The same derivative is the weighted advantage divided by the discount gap.",
+            "math": "\\partial_i J=2d(1)pA",
+            "fallback": "The component includes the visit probability."
+          },
+          {
+            "title": "Cancel only positive terms",
+            "detail": "Both the paying probability and its advantage at this row are positive.",
+            "math": "d(1)=0",
+            "fallback": "The state weight must vanish."
+          }
+        ],
+        "boundary": "No statement about a row with positive visitation is contradicted by this calculation."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 121 / PDF p. 133",
+          "pdf_page": 133,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+          "sections": "Component derivative"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 125 / PDF p. 137",
+          "pdf_page": 137,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=137",
+          "sections": "The natural update"
+        }
+      ]
+    },
+    {
+      "slug": "rl-locked-direction",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 125 / PDF p. 137",
+        "pdf_page": 137,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=137",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "The direction at a zero gradient"
+      },
+      "notation": [
+        {
+          "term": "J",
+          "meaning": "Objective from the first state."
+        },
+        {
+          "term": "L",
+          "meaning": "Real linear map applied at the current table."
+        },
+        {
+          "term": "η",
+          "meaning": "Step size."
+        },
+        {
+          "term": "v",
+          "meaning": "State-dependent offset."
+        }
+      ],
+      "algorithm": {
+        "title": "Check a matrix update at the current table",
+        "kind": "Every fixed linear map sends zero to zero.",
+        "steps": [
+          {
+            "title": "Compute the gradient",
+            "detail": "The entire objective vanishes from the first state for every table.",
+            "math": "\\nabla J(\\theta)=0",
+            "fallback": "Every component of the gradient is zero."
+          },
+          {
+            "title": "Transform the gradient",
+            "detail": "A matrix acts linearly on the vector inserted into it.",
+            "math": "L(0)=0",
+            "fallback": "All linear maps preserve zero."
+          },
+          {
+            "title": "Add the proposed change",
+            "detail": "Multiplying by a step size leaves the zero change unchanged.",
+            "math": "\\theta^+=\\theta",
+            "fallback": "Every logit remains fixed."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.locked_zero_gradient",
+        "BanditRLProof.PolicyGradient.locked_no_update",
+        "BanditRLProof.PolicyGradient.locked_no_offset"
+      ],
+      "source_theorems": [
+        {
+          "label": "A vanishing Euclidean gradient",
+          "pages": "printed 125 / PDF 137",
+          "pdf_page": 137,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=137",
+          "math": "\\nabla J(v)=0",
+          "fallback": "The gradient is zero at every point of the flattened parameter space.",
+          "plain": "The gradient is zero at every point of the flattened parameter space.",
+          "relationship": "Use the exact return identity pointwise.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Flatten the logit table into the Euclidean parameter space. The update applies a real linear map to the exact gradient under the start law concentrated on the first state.",
+            "assumptions": "The initial law sees only the nonpaying state.",
+            "parameters": "The parameter may be nonuniform.",
+            "guarantee": "The gradient is zero at every point of the flattened parameter space.",
+            "evaluation": "Could a different matrix recover the missing row on this example?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No local approximation is involved."
+          }
+        },
+        {
+          "label": "Every linear update stays put",
+          "pages": "printed 125 / PDF 137",
+          "pdf_page": 137,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=137",
+          "math": "\\theta^+=\\theta",
+          "fallback": "Any real linear map of that gradient yields an unchanged table.",
+          "plain": "Any real linear map of that gradient yields an unchanged table.",
+          "relationship": "Apply preservation of zero and unpack the same coordinates.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Flatten the logit table into the Euclidean parameter space. The update applies a real linear map to the exact gradient under the start law concentrated on the first state.",
+            "assumptions": "Use the gradient of the return from false.",
+            "parameters": "The linear map is evaluated at the current table.",
+            "guarantee": "Any real linear map of that gradient yields an unchanged table.",
+            "evaluation": "Could a different matrix recover the missing row on this example?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The statement permits every real step size."
+          }
+        },
+        {
+          "label": "An impossible row offset",
+          "pages": "printed 125 / PDF 137",
+          "pdf_page": 137,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=137",
+          "math": "v(1)=-1,\\quad v(1)=1",
+          "fallback": "Representing this update by scaled advantages plus a row offset would impose incompatible equations.",
+          "plain": "Representing this update by scaled advantages plus a row offset would impose incompatible equations.",
+          "relationship": "Evaluate the proposed identity at the two actions of the unvisited row.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Flatten the logit table into the Euclidean parameter space. The update applies a real linear map to the exact gradient under the start law concentrated on the first state.",
+            "assumptions": "Use the zero initial table.",
+            "parameters": "The step is log two and is strictly positive.",
+            "guarantee": "Representing this update by scaled advantages plus a row offset would impose incompatible equations.",
+            "evaluation": "Could a different matrix recover the missing row on this example?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This tests the all-state reading."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Try to fit an offset",
+        "intro": "At the zero table choose step log two and discount one half.",
+        "steps": [
+          {
+            "title": "Fit the paying action",
+            "detail": "A positive unit direction after discount scaling would need a negative offset to cancel it.",
+            "math": "1+v(1)=0",
+            "fallback": "The offset would have to be minus one."
+          },
+          {
+            "title": "Fit the other action",
+            "detail": "Its direction is the negative of the paying direction.",
+            "math": "-1+v(1)=0",
+            "fallback": "The offset would have to be one."
+          },
+          {
+            "title": "Check consistency",
+            "detail": "The two requirements concern the very same state.",
+            "math": "1\\ne-1",
+            "fallback": "No common offset exists."
+          }
+        ],
+        "takeaway": "A constant shift can preserve a policy but cannot erase unequal changes within a row.",
+        "boundary": "A stationary step of size zero would not test this claim."
+      },
+      "proof_bridge": {
+        "title": "Scope of the linear argument",
+        "summary": "A Moore–Penrose pseudoinverse at a fixed parameter is a matrix. Its action is one of the linear transformations considered here.",
+        "steps": [
+          {
+            "title": "Keep the objective fixed",
+            "detail": "The gradient is taken before selecting the step.",
+            "math": "J\\equiv0",
+            "fallback": "The original law sees no reward."
+          },
+          {
+            "title": "Use a universal map",
+            "detail": "The identity and zero maps both give the same answer here.",
+            "math": "L\\nabla J=0",
+            "fallback": "This calculation needs only linearity."
+          },
+          {
+            "title": "Compare two actions",
+            "detail": "Subtract the proposed equations within the second row. The offset disappears.",
+            "math": "0=2\\eta",
+            "fallback": "The proposed equality would force a zero step."
+          }
+        ],
+        "boundary": "The comparison quantifies over real linear maps. It does not build a general Fisher operator or implement a pseudoinverse."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 126 / PDF p. 138",
+          "pdf_page": 138,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138",
+          "sections": "The linear equation and offset"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 119 / PDF p. 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+          "sections": "The objective"
+        }
+      ]
+    },
+    {
+      "slug": "rl-locked-improvement",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 126 / PDF p. 138",
+        "pdf_page": 138,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "An evaluation law on an unvisited state"
+      },
+      "notation": [
+        {
+          "term": "ρ",
+          "meaning": "Starting law for the gradient."
+        },
+        {
+          "term": "μ",
+          "meaning": "Starting law for the improvement test."
+        },
+        {
+          "term": "Z",
+          "meaning": "Row normalization for the proposed tilt."
+        },
+        {
+          "term": "η",
+          "meaning": "Positive step log two."
+        }
+      ],
+      "algorithm": {
+        "title": "Check the proposed tilt on the second row",
+        "kind": "The two policy probabilities are one half and four fifths.",
+        "steps": [
+          {
+            "title": "Evaluate the exponents",
+            "detail": "Scaling the advantages gives log two and its negative.",
+            "math": "e^{\\log 2}=2,\\quad e^{-\\log 2}=1/2",
+            "fallback": "The weights are two and one half."
+          },
+          {
+            "title": "Normalize",
+            "detail": "Average those numbers with the initial equal probabilities.",
+            "math": "Z=(2+1/2)/2=5/4",
+            "fallback": "The normalizer exceeds one."
+          },
+          {
+            "title": "Compare the policies",
+            "detail": "The formula predicts four fifths for the paying action. The actual gradient step leaves one half.",
+            "math": "1/2\\ne4/5",
+            "fallback": "The two policy updates disagree on this row."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.locked_partition",
+        "BanditRLProof.PolicyGradient.locked_policy_obstruction",
+        "BanditRLProof.PolicyGradient.locked_improvement_obstruction"
+      ],
+      "source_theorems": [
+        {
+          "label": "A positive log normalizer",
+          "pages": "printed 126 / PDF 138",
+          "pdf_page": 138,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138",
+          "math": "Z(1)=5/4",
+          "fallback": "The normalizer of the displayed tilt is five fourths.",
+          "plain": "The normalizer of the displayed tilt is five fourths.",
+          "relationship": "Average the two exact exponentials with equal probabilities.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Start at the uniform table in the two absorbing states. Use the first state for the gradient, the second for evaluation, discount one half and step log two. The update applies any linear map to that gradient.",
+            "assumptions": "The table starts at zero.",
+            "parameters": "The two advantages are opposite halves.",
+            "guarantee": "The normalizer of the displayed tilt is five fourths.",
+            "evaluation": "Which choice of evaluation law gives a positive predicted improvement but no actual improvement?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The step is positive."
+          }
+        },
+        {
+          "label": "Two distinct probabilities",
+          "pages": "printed 126 / PDF 138",
+          "pdf_page": 138,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138",
+          "math": "p_{\\rm actual}=1/2,\\quad p_{\\rm tilt}=4/5",
+          "fallback": "The actual update and the proposed tilt disagree on the paying probability.",
+          "plain": "The actual update and the proposed tilt disagree on the paying probability.",
+          "relationship": "Use the unchanged table and normalize the proposed weight explicitly.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Start at the uniform table in the two absorbing states. Use the first state for the gradient, the second for evaluation, discount one half and step log two. The update applies any linear map to that gradient.",
+            "assumptions": "The reference law is concentrated at false.",
+            "parameters": "Evaluate the true action at true.",
+            "guarantee": "The actual update and the proposed tilt disagree on the paying probability.",
+            "evaluation": "Which choice of evaluation law gives a positive predicted improvement but no actual improvement?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This example concerns an unvisited state."
+          }
+        },
+        {
+          "label": "A strict reverse inequality",
+          "pages": "printed 126 / PDF 138",
+          "pdf_page": 138,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138",
+          "math": "0<\\frac{\\log(5/4)}{2\\log2}",
+          "fallback": "The actual improvement is strictly below the proposed lower bound for the second start law.",
+          "plain": "The actual improvement is strictly below the proposed lower bound for the second start law.",
+          "relationship": "Evaluate the normalized log term at a point mass and subtract identical returns.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Start at the uniform table in the two absorbing states. Use the first state for the gradient, the second for evaluation, discount one half and step log two. The update applies any linear map to that gradient.",
+            "assumptions": "The gradient is trained from false and the comparison starts from true.",
+            "parameters": "The discount is one half and the step is log two.",
+            "guarantee": "The actual improvement is strictly below the proposed lower bound for the second start law.",
+            "evaluation": "Which choice of evaluation law gives a positive predicted improvement but no actual improvement?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No violation of the original-law guarantee in Theorem 10.8 follows."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Test the improvement inequality",
+        "intro": "Concentrate the evaluation law on the second state.",
+        "steps": [
+          {
+            "title": "Evaluate before the step",
+            "detail": "The uniform policy has return one at this state.",
+            "math": "V^0(\\mu)=1",
+            "fallback": "The initial value is one."
+          },
+          {
+            "title": "Evaluate after the step",
+            "detail": "The actual update leaves the row unchanged, so the value remains one.",
+            "math": "V^1(\\mu)-V^0(\\mu)=0",
+            "fallback": "There is no improvement."
+          },
+          {
+            "title": "Evaluate the proposed lower bound",
+            "detail": "The normalizer exceeds one and the step is positive.",
+            "math": "\\frac{\\log(5/4)}{2\\log2}>0",
+            "fallback": "The lower bound predicts a strictly positive change."
+          }
+        ],
+        "takeaway": "The lower bound fails with this evaluation law. The logarithm of the normalizer is positive as expected.",
+        "boundary": "The original start law puts no mass on this state."
+      },
+      "proof_bridge": {
+        "title": "Separate the two comparisons",
+        "summary": "The example checks an arbitrary evaluation law in a one-step inequality.",
+        "steps": [
+          {
+            "title": "Identify what was updated",
+            "detail": "The actual gradient comes from the first state.",
+            "math": "\\rho=\\delta_0",
+            "fallback": "The objective starts at the nonpaying state."
+          },
+          {
+            "title": "Identify what was tested",
+            "detail": "The other state is allowed by the all-distributions reading.",
+            "math": "\\mu=\\delta_1",
+            "fallback": "The improvement test uses the second state."
+          },
+          {
+            "title": "Keep the original guarantee separate",
+            "detail": "All policies have the same value from the first state.",
+            "math": "V^1(\\rho)=V^0(\\rho)=0",
+            "fallback": "The original law has no loss of value."
+          }
+        ],
+        "boundary": "These are derived counterexamples to the unrestricted row and evaluation claims. They leave the original-law rate open."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 125 / PDF p. 137",
+          "pdf_page": 137,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=137",
+          "sections": "The policy formula"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 127 / PDF p. 139",
+          "pdf_page": 139,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=139",
+          "sections": "The improvement comparison"
+        }
+      ]
     }
   ]
 }
