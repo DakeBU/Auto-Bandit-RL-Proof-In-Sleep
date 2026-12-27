@@ -133418,6 +133418,770 @@
           "sections": "The online rate"
         }
       ]
+    },
+    {
+      "slug": "rl-action-kl",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 127 / PDF p. 139",
+        "pdf_page": 139,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=139",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "The comparator inside the KL sum"
+      },
+      "notation": [
+        {
+          "term": "u",
+          "meaning": "The weights in the numerator."
+        },
+        {
+          "term": "z",
+          "meaning": "Logits for the reference distribution."
+        },
+        {
+          "term": "p",
+          "meaning": "The softmax probabilities of z."
+        },
+        {
+          "term": "n",
+          "meaning": "The number of available actions."
+        }
+      ],
+      "algorithm": {
+        "title": "Read one summand at a time",
+        "kind": "Keep the comparator in the numerator.",
+        "steps": [
+          {
+            "title": "Normalize the reference scores",
+            "detail": "Divide each positive weight by the sum over actions.",
+            "math": "p_a=e^{z_a}/\\sum_b e^{z_b}",
+            "fallback": "Every reference probability is positive."
+          },
+          {
+            "title": "Weight the log ratio",
+            "detail": "Use the numerator as the coefficient outside the logarithm.",
+            "math": "u_a\\log(u_a/p_a)",
+            "fallback": "A missing comparator atom contributes zero."
+          },
+          {
+            "title": "Add over actions",
+            "detail": "Call the resulting cost D(u,p).",
+            "math": "D(u,p)=\\sum_a u_a\\log(u_a/p_a)",
+            "fallback": "This is the forward KL divergence for a probability vector u."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.actionKL_fin",
+        "BanditRLProof.PolicyGradient.actionKL_uniform",
+        "BanditRLProof.PolicyGradient.actionKL_self"
+      ],
+      "source_theorems": [
+        {
+          "label": "The finite-vector sum",
+          "pages": "printed 127 / PDF 139",
+          "pdf_page": 139,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=139",
+          "math": "D(u,p)=\\mathrm{KL}_{\\rm fin}(u,p)",
+          "fallback": "The action expression on Fin d agrees with the online entropy sum.",
+          "plain": "The action expression on Fin d agrees with the online entropy sum.",
+          "relationship": "Unfold the two definitions.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Choose a nonempty finite action set, real logits z and weights u. The denominator of each ratio is the softmax probability at that action.",
+            "assumptions": "The index type Fin d is nonempty.",
+            "parameters": "Two real vectors of length d.",
+            "guarantee": "The action expression on Fin d agrees with the online entropy sum.",
+            "evaluation": "How do uniform weights differ from weights chosen by the policy itself?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No normalization is needed for this identity."
+          }
+        },
+        {
+          "label": "The uniform barrier",
+          "pages": "printed 127 / PDF 139",
+          "pdf_page": 139,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=139",
+          "math": "D(\\mathbf1/n,p)=D_{\\rm unif}(p)",
+          "fallback": "Constant weights recover the uniform-row barrier.",
+          "plain": "Constant weights recover the uniform-row barrier.",
+          "relationship": "Use the same softmax reference in both expressions.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Choose a nonempty finite action set, real logits z and weights u. The denominator of each ratio is the softmax probability at that action.",
+            "assumptions": "At least one action is available.",
+            "parameters": "Any real logits.",
+            "guarantee": "Constant weights recover the uniform-row barrier.",
+            "evaluation": "How do uniform weights differ from weights chosen by the policy itself?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Only the numerator is uniform."
+          }
+        },
+        {
+          "label": "The reference against itself",
+          "pages": "printed 127 / PDF 139",
+          "pdf_page": 139,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=139",
+          "math": "D(p,p)=0",
+          "fallback": "The reference distribution has zero divergence from itself.",
+          "plain": "The reference distribution has zero divergence from itself.",
+          "relationship": "Cancel each positive entry before taking the logarithm.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Choose a nonempty finite action set, real logits z and weights u. The denominator of each ratio is the softmax probability at that action.",
+            "assumptions": "The same reference is used twice.",
+            "parameters": "Any finite logits.",
+            "guarantee": "The reference distribution has zero divergence from itself.",
+            "evaluation": "How do uniform weights differ from weights chosen by the policy itself?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "A softmax row has no zero reference entries."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two actions with unequal reference mass",
+        "intro": "Take logits zero and log three. Compare the policy with itself and with an even split.",
+        "steps": [
+          {
+            "title": "Normalize the pair",
+            "detail": "The two weights sum to four.",
+            "math": "p=(1/4,3/4)",
+            "fallback": "The second action gets three times the first mass."
+          },
+          {
+            "title": "Try the even split",
+            "detail": "The two ratios are two and two thirds.",
+            "math": "D((1/2,1/2),p)=\\tfrac12\\log(4/3)",
+            "fallback": "This is the uniform barrier term."
+          },
+          {
+            "title": "Copy the reference row",
+            "detail": "The two ratios now equal one.",
+            "math": "D(p,p)=0",
+            "fallback": "Neither action incurs a cost."
+          }
+        ],
+        "takeaway": "Changing u changes both the ratio and the averaging law.",
+        "boundary": "Arbitrary signed weights still define a Lean expression. They do not define a probability law."
+      },
+      "proof_bridge": {
+        "title": "Three checks on the definition",
+        "summary": "The first two results match existing sums. The third uses strict positivity.",
+        "steps": [
+          {
+            "title": "Number the actions",
+            "detail": "On a coordinate index type the two implementations have the same summands.",
+            "math": "a\\in\\{1,\\ldots,n\\}",
+            "fallback": "The finite-vector formula applies."
+          },
+          {
+            "title": "Insert a constant numerator",
+            "detail": "Choose equal weights across all coordinates.",
+            "math": "u_a=1/n",
+            "fallback": "This gives the uniform-row expression."
+          },
+          {
+            "title": "Use strict positivity",
+            "detail": "The reference probability cancels against itself.",
+            "math": "p_a/p_a=1",
+            "fallback": "Each log ratio is zero."
+          }
+        ],
+        "boundary": "The expression has a probability interpretation when the weights are nonnegative and have sum one."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 126 / PDF p. 138",
+          "pdf_page": 138,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138",
+          "sections": "The row normalizer"
+        }
+      ]
+    },
+    {
+      "slug": "rl-initial-action-kl",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 127 / PDF p. 139",
+        "pdf_page": 139,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=139",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "The initial action cost in Theorem 10.8"
+      },
+      "notation": [
+        {
+          "term": "n",
+          "meaning": "A positive count of actions."
+        },
+        {
+          "term": "u",
+          "meaning": "A probability distribution over actions."
+        },
+        {
+          "term": "p",
+          "meaning": "A positive reference row."
+        },
+        {
+          "term": "D",
+          "meaning": "Divergence from u to p."
+        }
+      ],
+      "algorithm": {
+        "title": "Budget the initial divergence",
+        "kind": "Zero logits spread the reference mass evenly.",
+        "steps": [
+          {
+            "title": "Set every logit to zero",
+            "detail": "Each exponential is one.",
+            "math": "p_a=1/n",
+            "fallback": "All actions receive the same mass."
+          },
+          {
+            "title": "Expand the cost",
+            "detail": "Factor out the common contribution on positive coordinates.",
+            "math": "D(u,p)=\\log n+\\sum_a u_a\\log u_a",
+            "fallback": "The log-count term is weighted by total mass one."
+          },
+          {
+            "title": "Check the sign",
+            "detail": "Each probability is at most one.",
+            "math": "u_a\\log u_a\\le0",
+            "fallback": "Splitting an atom lowers the divergence. The cap remains log n."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.actionKL_nonneg",
+        "BanditRLProof.PolicyGradient.actionKL_initial_identity",
+        "BanditRLProof.PolicyGradient.actionKL_initial_bound"
+      ],
+      "source_theorems": [
+        {
+          "label": "Nonnegative cost",
+          "pages": "printed 127 / PDF 139",
+          "pdf_page": 139,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=139",
+          "math": "0\\le D(u,p)",
+          "fallback": "Divergence is nonnegative for every simplex comparator and every softmax reference.",
+          "plain": "Divergence is nonnegative for every simplex comparator and every softmax reference.",
+          "relationship": "Use the difference of masses as a lower bound on each term and sum.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A comparator is a probability distribution on n actions. It may rule out any number of them. Real logits generate a strictly positive reference.",
+            "assumptions": "Weights are nonnegative and sum to one.",
+            "parameters": "A comparator and arbitrary logits.",
+            "guarantee": "Divergence is nonnegative for every simplex comparator and every softmax reference.",
+            "evaluation": "What happens to the KL sum when some comparator probabilities vanish?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "A missing numerator needs its own case."
+          }
+        },
+        {
+          "label": "Exact initial cost",
+          "pages": "printed 127 / PDF 139",
+          "pdf_page": 139,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=139",
+          "math": "D(u,\\mathbf1/n)=\\log n+\\sum_a u_a\\log u_a",
+          "fallback": "At zero logits the cost is log n minus the entropy of the comparator.",
+          "plain": "At zero logits the cost is log n minus the entropy of the comparator.",
+          "relationship": "Use the uniform softmax and separate zero terms.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A comparator is a probability distribution on n actions. It may rule out any number of them. Real logits generate a strictly positive reference.",
+            "assumptions": "The comparator lies on the simplex.",
+            "parameters": "Use zero reference logits.",
+            "guarantee": "At zero logits the cost is log n minus the entropy of the comparator.",
+            "evaluation": "What happens to the KL sum when some comparator probabilities vanish?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The comparator can be deterministic."
+          }
+        },
+        {
+          "label": "The log-count cap",
+          "pages": "printed 127 / PDF 139",
+          "pdf_page": 139,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=139",
+          "math": "D(u,\\mathbf1/n)\\le\\log n",
+          "fallback": "Every comparator pays at most the logarithm of the number of actions initially.",
+          "plain": "Every comparator pays at most the logarithm of the number of actions initially.",
+          "relationship": "Each weight is at most one.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A comparator is a probability distribution on n actions. It may rule out any number of them. Real logits generate a strictly positive reference.",
+            "assumptions": "Comparator probabilities sum to one.",
+            "parameters": "The initial logits are all zero.",
+            "guarantee": "Every comparator pays at most the logarithm of the number of actions initially.",
+            "evaluation": "What happens to the KL sum when some comparator probabilities vanish?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This is a bound for one state."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Spending the full budget",
+        "intro": "With four actions, compare three distributions to the same initial row.",
+        "steps": [
+          {
+            "title": "Put all mass on one action",
+            "detail": "Only the chosen action contributes.",
+            "math": "D=\\log4",
+            "fallback": "The upper bound is sharp."
+          },
+          {
+            "title": "Split mass on two actions",
+            "detail": "Both positive ratios equal two.",
+            "math": "D=\\log2",
+            "fallback": "The other actions contribute zero."
+          },
+          {
+            "title": "Use all four equally",
+            "detail": "Each ratio is one.",
+            "math": "D=0",
+            "fallback": "The initial policy pays nothing against itself."
+          }
+        ],
+        "takeaway": "The logarithm of the number of actions covers every comparator at initialization.",
+        "boundary": "A zero comparator entry contributes zero by the weighted convention. Expanding its logarithm as a difference would be invalid."
+      },
+      "proof_bridge": {
+        "title": "Control both ends of the cost",
+        "summary": "The lower bound also works at later logits. The upper bound uses the initial policy.",
+        "steps": [
+          {
+            "title": "Handle zero mass separately",
+            "detail": "If u vanishes at a, the linear lower bound is nonpositive.",
+            "math": "-p_a\\le0",
+            "fallback": "The weighted term there is zero."
+          },
+          {
+            "title": "Linearize the reverse ratio",
+            "detail": "At a positive entry apply log x at x equal to p divided by u.",
+            "math": "u_a-p_a\\le u_a\\log(u_a/p_a)",
+            "fallback": "The linear differences sum to zero."
+          },
+          {
+            "title": "Use the uniform formula",
+            "detail": "The sum of nonpositive entropy terms cannot increase the initial cost.",
+            "math": "D(u,\\mathbf1/n)\\le\\log n",
+            "fallback": "The cap includes deterministic choices."
+          }
+        ],
+        "boundary": "The upper bound applies at zero logits. A different reference can assign arbitrarily little mass to a chosen action."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 128 / PDF p. 140",
+          "pdf_page": 140,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=140",
+          "sections": "Where the initial cost is used"
+        }
+      ]
+    },
+    {
+      "slug": "rl-tilt-comparison",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 127 / PDF p. 139",
+        "pdf_page": 139,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=139",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "The comparator identity in the proof of Theorem 10.8"
+      },
+      "notation": [
+        {
+          "term": "p, q",
+          "meaning": "The old and new action distributions."
+        },
+        {
+          "term": "u",
+          "meaning": "The same comparator in both divergences."
+        },
+        {
+          "term": "cQ",
+          "meaning": "The signal multiplied by a real coefficient."
+        },
+        {
+          "term": "Z",
+          "meaning": "The sum of the tilted masses."
+        }
+      ],
+      "algorithm": {
+        "title": "Track the fixed numerator",
+        "kind": "Subtract the new cost from the old cost.",
+        "steps": [
+          {
+            "title": "Read the new probabilities",
+            "detail": "Use the exponential relation coordinate by coordinate.",
+            "math": "q_a=p_a e^{cQ_a}/Z",
+            "fallback": "Only the signal varies across the ratio."
+          },
+          {
+            "title": "Subtract costs",
+            "detail": "Leave u in place and change the denominator.",
+            "math": "D(u,p)-D(u,q)=\\sum_a u_a\\log(q_a/p_a)",
+            "fallback": "The new probability is on top in the final ratio."
+          },
+          {
+            "title": "Restore the common shift",
+            "detail": "A probability vector weights the shift by exactly one.",
+            "math": "c\\,\\mathbb E_u Q=D(u,p)-D(u,q)+\\log Z",
+            "fallback": "The weighted score is recovered."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.tilt_log_ratio",
+        "BanditRLProof.PolicyGradient.tilt_KL_drop",
+        "BanditRLProof.PolicyGradient.tilt_comparator_identity"
+      ],
+      "source_theorems": [
+        {
+          "label": "Ratio under a tilt",
+          "pages": "printed 127 / PDF 139",
+          "pdf_page": 139,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=139",
+          "math": "\\log(q_a/p_a)=cQ_a-\\log Z",
+          "fallback": "The log ratio equals the scaled signal minus the log normalizer.",
+          "plain": "The log ratio equals the scaled signal minus the log normalizer.",
+          "relationship": "Expand the logarithm using positivity.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Let p and q be softmax rows. An exponential tilt multiplies p by exp(cQ) and divides by a common sum Z. The comparator u is held fixed.",
+            "assumptions": "The updated probabilities are the normalized tilt.",
+            "parameters": "A real multiplier and one action.",
+            "guarantee": "The log ratio equals the scaled signal minus the log normalizer.",
+            "evaluation": "Which terms cancel when p changes to q?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The tilt is a premise about probabilities."
+          }
+        },
+        {
+          "label": "Subtract two costs",
+          "pages": "printed 127 / PDF 139",
+          "pdf_page": 139,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=139",
+          "math": "\\begin{gathered}D(u,p)-D(u,q)\\\\=\\sum_a u_a\\log(q_a/p_a)\\end{gathered}",
+          "fallback": "For nonnegative weights the common numerator drops out of the cost difference.",
+          "plain": "For nonnegative weights the common numerator drops out of the cost difference.",
+          "relationship": "Separate zero numerator entries.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let p and q be softmax rows. An exponential tilt multiplies p by exp(cQ) and divides by a common sum Z. The comparator u is held fixed.",
+            "assumptions": "Two arbitrary softmax policies and nonnegative weights.",
+            "parameters": "The same weights appear twice.",
+            "guarantee": "For nonnegative weights the common numerator drops out of the cost difference.",
+            "evaluation": "Which terms cancel when p changes to q?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The weights need not sum to one in this identity."
+          }
+        },
+        {
+          "label": "Fixed comparator",
+          "pages": "printed 127 / PDF 139",
+          "pdf_page": 139,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=139",
+          "math": "c\\,\\mathbb E_u Q=D(u,p)-D(u,q)+\\log Z",
+          "fallback": "Add log Z to the old cost minus the new cost to obtain the scaled expected signal.",
+          "plain": "Add log Z to the old cost minus the new cost to obtain the scaled expected signal.",
+          "relationship": "Substitute the tilt ratio and collect the constant.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Let p and q be softmax rows. An exponential tilt multiplies p by exp(cQ) and divides by a common sum Z. The comparator u is held fixed.",
+            "assumptions": "The comparator is a probability vector and the tilt holds.",
+            "parameters": "The multiplier may have either sign.",
+            "guarantee": "Add log Z to the old cost minus the new cost to obtain the scaled expected signal.",
+            "evaluation": "Which terms cancel when p changes to q?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This identity holds for a deterministic comparator too."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "One action chosen with certainty",
+        "intro": "Start with equal probabilities. Take Q equal to minus one and one, with c equal to log two.",
+        "steps": [
+          {
+            "title": "Reweight the old policy",
+            "detail": "The tilted weights are a quarter and one.",
+            "math": "Z=5/4,\\quad q=(1/5,4/5)",
+            "fallback": "The favored action now has probability four fifths."
+          },
+          {
+            "title": "Fix the second action",
+            "detail": "The cost falls from log two to log five fourths.",
+            "math": "D(u,p)-D(u,q)=\\log(8/5)",
+            "fallback": "The missing comparator atom contributes zero."
+          },
+          {
+            "title": "Add the normalizer",
+            "detail": "The product inside the logarithm is two.",
+            "math": "\\log(8/5)+\\log(5/4)=\\log2",
+            "fallback": "The result is the score of the chosen action times c."
+          }
+        ],
+        "takeaway": "The comparator can ignore an action that both policies still take.",
+        "boundary": "The subtraction rule survives non-unit total mass. Restoring one copy of log Z uses normalization."
+      },
+      "proof_bridge": {
+        "title": "Why the numerator disappears",
+        "summary": "Positivity of the two policies permits logarithms of their ratio. Treat the zero comparator case separately.",
+        "steps": [
+          {
+            "title": "Take the logarithm",
+            "detail": "Cancel the old probability in the tilt.",
+            "math": "\\log(q_a/p_a)=cQ_a-\\log Z",
+            "fallback": "Only one normalizing term remains."
+          },
+          {
+            "title": "Separate zero comparator weights",
+            "detail": "Both weighted costs vanish at that action.",
+            "math": "u_a=0\\ \\Rightarrow\\ 0-0=0",
+            "fallback": "There is no need to expand log zero."
+          },
+          {
+            "title": "Sum over the comparator",
+            "detail": "At positive entries expand the logarithms and use unit total mass.",
+            "math": "\\sum_a u_a\\log Z=\\log Z",
+            "fallback": "The normalizer is independent of the action."
+          }
+        ],
+        "boundary": "To apply the identity to a particular state, first show that its new probabilities follow this tilt."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 128 / PDF p. 140",
+          "pdf_page": 140,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=140",
+          "sections": "Averaging the comparator identity"
+        }
+      ]
+    },
+    {
+      "slug": "rl-tilt-gain",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 126 / PDF p. 138",
+        "pdf_page": 138,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "The action calculation for Lemma 10.7"
+      },
+      "notation": [
+        {
+          "term": "p, q",
+          "meaning": "Old and updated action probabilities."
+        },
+        {
+          "term": "Q",
+          "meaning": "A signal with old mean zero for the lower bound."
+        },
+        {
+          "term": "c",
+          "meaning": "The multiplier in the exponential tilt."
+        },
+        {
+          "term": "Z",
+          "meaning": "The normalizing sum."
+        }
+      ],
+      "algorithm": {
+        "title": "Use two different averages",
+        "kind": "The log normalizer gives a lower bound.",
+        "steps": [
+          {
+            "title": "Check the old mean",
+            "detail": "Only the old policy is used for centering.",
+            "math": "\\mathbb E_p Q=0",
+            "fallback": "The old weighted signal cancels."
+          },
+          {
+            "title": "Compute the new mean",
+            "detail": "Choose the new action distribution as comparator.",
+            "math": "c\\,\\mathbb E_q Q=D(q,p)+\\log Z",
+            "fallback": "The updated policy supplies the weights in the divergence."
+          },
+          {
+            "title": "Drop a nonnegative term",
+            "detail": "Retain the log normalizer in the lower bound.",
+            "math": "0\\le\\log Z\\le c\\,\\mathbb E_q Q",
+            "fallback": "The multiplier stays attached to the gain."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.centered_partition_ge_one",
+        "BanditRLProof.PolicyGradient.tilt_gain_exact",
+        "BanditRLProof.PolicyGradient.tilt_gain_sandwich"
+      ],
+      "source_theorems": [
+        {
+          "label": "Centered partition",
+          "pages": "printed 126 / PDF 138",
+          "pdf_page": 138,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138",
+          "math": "\\mathbb E_p Q=0\\ \\Rightarrow\\ Z\\ge1",
+          "fallback": "A centered signal makes the partition at least one.",
+          "plain": "A centered signal makes the partition at least one.",
+          "relationship": "Sum the tangent lower bounds for the exponentials.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A softmax row p is tilted to q by exp(cQ) with normalizing sum Z. The signal is centered under p for the two inequalities.",
+            "assumptions": "The signal has mean zero under the old law.",
+            "parameters": "Any real multiplier.",
+            "guarantee": "A centered signal makes the partition at least one.",
+            "evaluation": "How does the gain depend on which row supplies the average?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No updated policy is required."
+          }
+        },
+        {
+          "label": "Exact gain",
+          "pages": "printed 127 / PDF 139",
+          "pdf_page": 139,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=139",
+          "math": "c\\,\\mathbb E_q Q=D(q,p)+\\log Z",
+          "fallback": "The scaled new mean splits into divergence and a log normalizer.",
+          "plain": "The scaled new mean splits into divergence and a log normalizer.",
+          "relationship": "Use the new row as the comparator.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A softmax row p is tilted to q by exp(cQ) with normalizing sum Z. The signal is centered under p for the two inequalities.",
+            "assumptions": "The two probability rows satisfy the tilt.",
+            "parameters": "The new row averages the signal.",
+            "guarantee": "The scaled new mean splits into divergence and a log normalizer.",
+            "evaluation": "How does the gain depend on which row supplies the average?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This equality itself does not need centering."
+          }
+        },
+        {
+          "label": "Scaled gain bound",
+          "pages": "printed 127 / PDF 139",
+          "pdf_page": 139,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=139",
+          "math": "0\\le\\log Z\\le c\\,\\mathbb E_q Q",
+          "fallback": "The log normalizer lies between zero and the scaled new mean.",
+          "plain": "The log normalizer lies between zero and the scaled new mean.",
+          "relationship": "Use nonnegativity of the cost and of the log partition.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A softmax row p is tilted to q by exp(cQ) with normalizing sum Z. The signal is centered under p for the two inequalities.",
+            "assumptions": "The signal is centered and the tilt holds.",
+            "parameters": "Any real multiplier.",
+            "guarantee": "The log normalizer lies between zero and the scaled new mean.",
+            "evaluation": "How does the gain depend on which row supplies the average?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Dividing by a negative multiplier would reverse the order."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A signed signal with zero old mean",
+        "intro": "Take Q equal to minus one and one, with equal old probabilities and c equal to log two.",
+        "steps": [
+          {
+            "title": "Center the signal",
+            "detail": "The two actions contribute equal and opposite terms.",
+            "math": "\\tfrac12(-1)+\\tfrac12(1)=0",
+            "fallback": "The partition is at least one."
+          },
+          {
+            "title": "Compute the tilt",
+            "detail": "The two masses are one quarter and one before normalization.",
+            "math": "Z=5/4,\\quad q=(1/5,4/5)",
+            "fallback": "Both new probabilities remain positive."
+          },
+          {
+            "title": "Evaluate the sandwich",
+            "detail": "The updated mean is three fifths.",
+            "math": "0\\le\\log(5/4)\\le\\tfrac35\\log2",
+            "fallback": "The gap on the right is D(q,p)."
+          }
+        ],
+        "takeaway": "The excess above log Z is a divergence with the new row in the first position.",
+        "boundary": "In this equal-weight example, negating c exchanges the favored action. Only a positive multiplier lets us divide without reversing the inequality."
+      },
+      "proof_bridge": {
+        "title": "From a tangent to the gain",
+        "summary": "The centered partition uses a lower bound on exp. The other side uses the comparator identity.",
+        "steps": [
+          {
+            "title": "Apply the tangent inequality",
+            "detail": "Multiply by p and sum. The linear part vanishes.",
+            "math": "e^x\\ge1+x",
+            "fallback": "The constant terms add to one."
+          },
+          {
+            "title": "Set the comparator to q",
+            "detail": "Its cost against itself is zero.",
+            "math": "D(q,q)=0",
+            "fallback": "The old-reference cost remains."
+          },
+          {
+            "title": "Use the sign of KL",
+            "detail": "A probability law has nonnegative divergence.",
+            "math": "D(q,p)\\ge0",
+            "fallback": "Dropping this term gives the gain bound."
+          }
+        ],
+        "boundary": "A return comparison still needs the state weights and the behavior of rows without a tilt."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 127 / PDF p. 139",
+          "pdf_page": 139,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=139",
+          "sections": "The gain on the next page"
+        }
+      ]
     }
   ]
 }

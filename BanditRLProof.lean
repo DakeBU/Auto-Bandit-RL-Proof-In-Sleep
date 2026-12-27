@@ -1449,3 +1449,7 @@ import BanditRLProof.OnlineBoxSample
 import BanditRLProof.OnlineBoxEmpirical
 import BanditRLProof.OnlineBoxSamplingRate
 import BanditRLProof.OnlineBoxConvergence
+import BanditRLProof.RL.ActionKL
+import BanditRLProof.RL.InitialActionKL
+import BanditRLProof.RL.TiltComparison
+import BanditRLProof.RL.TiltGain

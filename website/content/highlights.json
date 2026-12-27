@@ -47989,6 +47989,220 @@
         "BanditRL.OnlineAdaGrad.sample_box_rate",
         "BanditRL.OnlineAdaGrad.sample_box_min_nonneg"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.actionKL_fin",
+      "title": "The finite-vector sum",
+      "chapter": "rl-action-kl",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The action expression on Fin d agrees with the online entropy sum.",
+      "math": "D(u,p)=\\mathrm{KL}_{\\rm fin}(u,p)",
+      "intuition": "Unfold the two definitions.",
+      "why": "The action cost takes its weights from the comparator. Softmax supplies a positive reference probability for every action. Two earlier formulas are special cases of this sum.",
+      "position": "The finite-vector sum",
+      "proof_idea": "Unfold the two definitions.",
+      "lean_notes": "No normalization is needed for this identity.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.actionKL_uniform",
+      "title": "The uniform barrier",
+      "chapter": "rl-action-kl",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Constant weights recover the uniform-row barrier.",
+      "math": "D(\\mathbf1/n,p)=D_{\\rm unif}(p)",
+      "intuition": "Use the same softmax reference in both expressions.",
+      "why": "The action cost takes its weights from the comparator. Softmax supplies a positive reference probability for every action. Two earlier formulas are special cases of this sum.",
+      "position": "The uniform barrier",
+      "proof_idea": "Use the same softmax reference in both expressions.",
+      "lean_notes": "Only the numerator is uniform.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.actionKL_self",
+      "title": "The reference against itself",
+      "chapter": "rl-action-kl",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The reference distribution has zero divergence from itself.",
+      "math": "D(p,p)=0",
+      "intuition": "Cancel each positive entry before taking the logarithm.",
+      "why": "The action cost takes its weights from the comparator. Softmax supplies a positive reference probability for every action. Two earlier formulas are special cases of this sum.",
+      "position": "The reference against itself",
+      "proof_idea": "Cancel each positive entry before taking the logarithm.",
+      "lean_notes": "A softmax row has no zero reference entries.",
+      "dependencies": [
+        "BanditRLProof.StochasticGradientBandit.softmaxProbability_pos"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.actionKL_nonneg",
+      "title": "Nonnegative cost",
+      "chapter": "rl-initial-action-kl",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Divergence is nonnegative for every simplex comparator and every softmax reference.",
+      "math": "0\\le D(u,p)",
+      "intuition": "Use the difference of masses as a lower bound on each term and sum.",
+      "why": "A deterministic choice pays exactly log n against a uniform policy. Splitting comparator mass can only lower this initial cost.",
+      "position": "Nonnegative cost",
+      "proof_idea": "Use the difference of masses as a lower bound on each term and sum.",
+      "lean_notes": "A missing numerator needs its own case.",
+      "dependencies": [
+        "BanditRLProof.StochasticGradientBandit.softmaxProbability_sum"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.actionKL_initial_identity",
+      "title": "Exact initial cost",
+      "chapter": "rl-initial-action-kl",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "At zero logits the cost is log n minus the entropy of the comparator.",
+      "math": "D(u,\\mathbf1/n)=\\log n+\\sum_a u_a\\log u_a",
+      "intuition": "Use the uniform softmax and separate zero terms.",
+      "why": "A deterministic choice pays exactly log n against a uniform policy. Splitting comparator mass can only lower this initial cost.",
+      "position": "Exact initial cost",
+      "proof_idea": "Use the uniform softmax and separate zero terms.",
+      "lean_notes": "The comparator can be deterministic.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.actionKL_initial_bound",
+      "title": "The log-count cap",
+      "chapter": "rl-initial-action-kl",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "Every comparator pays at most the logarithm of the number of actions initially.",
+      "math": "D(u,\\mathbf1/n)\\le\\log n",
+      "intuition": "Each weight is at most one.",
+      "why": "A deterministic choice pays exactly log n against a uniform policy. Splitting comparator mass can only lower this initial cost.",
+      "position": "The log-count cap",
+      "proof_idea": "Each weight is at most one.",
+      "lean_notes": "This is a bound for one state.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.actionKL_initial_identity"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.tilt_log_ratio",
+      "title": "Ratio under a tilt",
+      "chapter": "rl-tilt-comparison",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "The log ratio equals the scaled signal minus the log normalizer.",
+      "math": "\\log(q_a/p_a)=cQ_a-\\log Z",
+      "intuition": "Expand the logarithm using positivity.",
+      "why": "A policy tilt turns a comparator's expected score into a difference of divergences and a log normalizer. Zero comparator weights are allowed.",
+      "position": "Ratio under a tilt",
+      "proof_idea": "Expand the logarithm using positivity.",
+      "lean_notes": "The tilt is a premise about probabilities.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.row_partition_positive"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.tilt_KL_drop",
+      "title": "Subtract two costs",
+      "chapter": "rl-tilt-comparison",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "For nonnegative weights the common numerator drops out of the cost difference.",
+      "math": "\\begin{gathered}D(u,p)-D(u,q)\\\\=\\sum_a u_a\\log(q_a/p_a)\\end{gathered}",
+      "intuition": "Separate zero numerator entries.",
+      "why": "A policy tilt turns a comparator's expected score into a difference of divergences and a log normalizer. Zero comparator weights are allowed.",
+      "position": "Subtract two costs",
+      "proof_idea": "Separate zero numerator entries.",
+      "lean_notes": "The weights need not sum to one in this identity.",
+      "dependencies": [
+        "BanditRLProof.StochasticGradientBandit.softmaxProbability_pos"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.tilt_comparator_identity",
+      "title": "Fixed comparator",
+      "chapter": "rl-tilt-comparison",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "Add log Z to the old cost minus the new cost to obtain the scaled expected signal.",
+      "math": "c\\,\\mathbb E_u Q=D(u,p)-D(u,q)+\\log Z",
+      "intuition": "Substitute the tilt ratio and collect the constant.",
+      "why": "A policy tilt turns a comparator's expected score into a difference of divergences and a log normalizer. Zero comparator weights are allowed.",
+      "position": "Fixed comparator",
+      "proof_idea": "Substitute the tilt ratio and collect the constant.",
+      "lean_notes": "This identity holds for a deterministic comparator too.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.tilt_KL_drop",
+        "BanditRLProof.PolicyGradient.tilt_log_ratio"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.centered_partition_ge_one",
+      "title": "Centered partition",
+      "chapter": "rl-tilt-gain",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "A centered signal makes the partition at least one.",
+      "math": "\\mathbb E_p Q=0\\ \\Rightarrow\\ Z\\ge1",
+      "intuition": "Sum the tangent lower bounds for the exponentials.",
+      "why": "At a tilted row the scaled new mean is exactly log Z plus the divergence from the new law to the old one. A zero old mean ensures log Z is nonnegative.",
+      "position": "Centered partition",
+      "proof_idea": "Sum the tangent lower bounds for the exponentials.",
+      "lean_notes": "No updated policy is required.",
+      "dependencies": [
+        "BanditRLProof.StochasticGradientBandit.softmaxProbability_sum"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.tilt_gain_exact",
+      "title": "Exact gain",
+      "chapter": "rl-tilt-gain",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The scaled new mean splits into divergence and a log normalizer.",
+      "math": "c\\,\\mathbb E_q Q=D(q,p)+\\log Z",
+      "intuition": "Use the new row as the comparator.",
+      "why": "At a tilted row the scaled new mean is exactly log Z plus the divergence from the new law to the old one. A zero old mean ensures log Z is nonnegative.",
+      "position": "Exact gain",
+      "proof_idea": "Use the new row as the comparator.",
+      "lean_notes": "This equality itself does not need centering.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.tilt_comparator_identity",
+        "BanditRLProof.PolicyGradient.actionKL_self"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.tilt_gain_sandwich",
+      "title": "Scaled gain bound",
+      "chapter": "rl-tilt-gain",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "The log normalizer lies between zero and the scaled new mean.",
+      "math": "0\\le\\log Z\\le c\\,\\mathbb E_q Q",
+      "intuition": "Use nonnegativity of the cost and of the log partition.",
+      "why": "At a tilted row the scaled new mean is exactly log Z plus the divergence from the new law to the old one. A zero old mean ensures log Z is nonnegative.",
+      "position": "Scaled gain bound",
+      "proof_idea": "Use nonnegativity of the cost and of the log partition.",
+      "lean_notes": "Dividing by a negative multiplier would reverse the order.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.centered_partition_ge_one",
+        "BanditRLProof.PolicyGradient.tilt_gain_exact",
+        "BanditRLProof.PolicyGradient.actionKL_nonneg"
+      ]
     }
   ]
 }

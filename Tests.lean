@@ -836,3 +836,7 @@ import Tests.OnlineBoxSample
 import Tests.OnlineBoxEmpirical
 import Tests.OnlineBoxSamplingRate
 import Tests.OnlineBoxConvergence
+import Tests.ActionKL
+import Tests.InitialActionKL
+import Tests.TiltComparison
+import Tests.TiltGain

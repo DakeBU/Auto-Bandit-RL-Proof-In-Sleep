@@ -14823,6 +14823,90 @@
         "The conclusion involves expected objective values. It leaves the last decision, the convergence of vectors and almost-sure behavior open."
       ],
       "status": "compiled"
+    },
+    {
+      "slug": "rl-action-kl",
+      "title": "Which policy supplies the weights?",
+      "short_title": "Keep the comparator in the numerator.",
+      "summary": "The action cost takes its weights from the comparator. Softmax supplies a positive reference probability for every action. Two earlier formulas are special cases of this sum.",
+      "audience": "Readers connecting entropy regularization to policy updates.",
+      "completion_definition": "Translate the action sum into the finite-vector and uniform-row conventions, then compute its value at the policy itself.",
+      "learning_goals": [
+        "Normalize the reference scores.",
+        "Weight the log ratio.",
+        "Add over actions."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/ActionKL.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The expression has a probability interpretation when the weights are nonnegative and have sum one."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-initial-action-kl",
+      "title": "Why does log n appear at the start?",
+      "short_title": "Zero logits spread the reference mass evenly.",
+      "summary": "A deterministic choice pays exactly log n against a uniform policy. Splitting comparator mass can only lower this initial cost.",
+      "audience": "Readers tracing the action-count term in a convergence bound.",
+      "completion_definition": "Prove nonnegativity, compute the initial cost and obtain the uniform upper bound.",
+      "learning_goals": [
+        "Set every logit to zero.",
+        "Expand the cost.",
+        "Check the sign."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/InitialActionKL.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The upper bound applies at zero logits. A different reference can assign arbitrarily little mass to a chosen action."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-tilt-comparison",
+      "title": "What changes when the comparator stays fixed?",
+      "short_title": "Subtract the new cost from the old cost.",
+      "summary": "A policy tilt turns a comparator's expected score into a difference of divergences and a log normalizer. Zero comparator weights are allowed.",
+      "audience": "Readers preparing to sum the same comparator cost over several rounds.",
+      "completion_definition": "Prove the ratio formula, the two-row subtraction rule and the normalized comparator identity.",
+      "learning_goals": [
+        "Read the new probabilities.",
+        "Subtract costs.",
+        "Restore the common shift."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/TiltComparison.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "To apply the identity to a particular state, first show that its new probabilities follow this tilt."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-tilt-gain",
+      "title": "How large is the gain after reweighting?",
+      "short_title": "The log normalizer gives a lower bound.",
+      "summary": "At a tilted row the scaled new mean is exactly log Z plus the divergence from the new law to the old one. A zero old mean ensures log Z is nonnegative.",
+      "audience": "Readers separating a gain in one action row from the value of a new policy.",
+      "completion_definition": "Show the centered partition bound, the exact new-row identity and the two inequalities for the scaled gain.",
+      "learning_goals": [
+        "Check the old mean.",
+        "Compute the new mean.",
+        "Drop a nonnegative term."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/TiltGain.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "A return comparison still needs the state weights and the behavior of rows without a tilt."
+      ],
+      "status": "compiled"
     }
   ]
 }

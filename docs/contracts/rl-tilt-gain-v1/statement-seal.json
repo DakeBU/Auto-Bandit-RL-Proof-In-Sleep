@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "The action calculation for Lemma 10.7, printed p. 126 / PDF p. 138",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A softmax row p is tilted to q by exp(cQ) with normalizing sum Z. The signal is centered under p for the two inequalities.",
+    "Center under the old row and evaluate the gain under the new one."
+  ],
+  "representation": [
+    "A return comparison still needs the state weights and the behavior of rows without a tilt.",
+    "No division by a signed multiplier is used."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.centered_partition_ge_one": {
+      "header": "theorem centered_partition_ge_one {A : Type*} [Fintype A] [Nonempty A]\n    (z Q : A → ℝ) (c : ℝ) (hz : ∑ a, softmaxProbability z a * Q a = 0) :\n    1 ≤ rowPartition z Q c",
+      "sha256": "b0895c81d06367f4083540d6cf088816ccba9311ad5ad244a4fddc8788b5bf7f"
+    },
+    "BanditRLProof.PolicyGradient.tilt_gain_exact": {
+      "header": "theorem tilt_gain_exact {A : Type*} [Fintype A] [Nonempty A]\n    (z w Q : A → ℝ) (c : ℝ)\n    (ht : ∀ a, softmaxProbability w a =\n      softmaxProbability z a * Real.exp (c * Q a) / rowPartition z Q c) :\n    c * (∑ a, softmaxProbability w a * Q a) =\n      actionKL (softmaxProbability w) z + Real.log (rowPartition z Q c)",
+      "sha256": "d7ab9e9a920df5ec17cf82fe291e0825a9563a91bc5668d09df18c9c5334b5fb"
+    },
+    "BanditRLProof.PolicyGradient.tilt_gain_sandwich": {
+      "header": "theorem tilt_gain_sandwich {A : Type*} [Fintype A] [Nonempty A]\n    (z w Q : A → ℝ) (c : ℝ)\n    (ht : ∀ a, softmaxProbability w a =\n      softmaxProbability z a * Real.exp (c * Q a) / rowPartition z Q c)\n    (hz : ∑ a, softmaxProbability z a * Q a = 0) :\n    0 ≤ Real.log (rowPartition z Q c) ∧\n      Real.log (rowPartition z Q c) ≤ c * (∑ a, softmaxProbability w a * Q a)",
+      "sha256": "ba0506942fc37b4c36991794a5e105427d944450b927597d5cd402726ef80d0b"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/TiltGain.lean": "572d714e52fde1853b3215320a89f1632b4d82d43d71a4ea6647a50fb0773e34"
+  },
+  "blind_packet_sha256": "b658e9dbeb4be38016ba35f8687795e1cddee44a5951a5225d5a565bd5a67dac",
+  "packet_digests": [
+    "b658e9dbeb4be38016ba35f8687795e1cddee44a5951a5225d5a565bd5a67dac"
+  ],
+  "reviewed_statement": "theorem centered_partition_ge_one {A : Type*} [Fintype A] [Nonempty A]\n    (z Q : A → ℝ) (c : ℝ) (hz : ∑ a, softmaxProbability z a * Q a = 0) :\n    1 ≤ rowPartition z Q c\n\ntheorem tilt_gain_exact {A : Type*} [Fintype A] [Nonempty A]\n    (z w Q : A → ℝ) (c : ℝ)\n    (ht : ∀ a, softmaxProbability w a =\n      softmaxProbability z a * Real.exp (c * Q a) / rowPartition z Q c) :\n    c * (∑ a, softmaxProbability w a * Q a) =\n      actionKL (softmaxProbability w) z + Real.log (rowPartition z Q c)\n\ntheorem tilt_gain_sandwich {A : Type*} [Fintype A] [Nonempty A]\n    (z w Q : A → ℝ) (c : ℝ)\n    (ht : ∀ a, softmaxProbability w a =\n      softmaxProbability z a * Real.exp (c * Q a) / rowPartition z Q c)\n    (hz : ∑ a, softmaxProbability z a * Q a = 0) :\n    0 ≤ Real.log (rowPartition z Q c) ∧\n      Real.log (rowPartition z Q c) ≤ c * (∑ a, softmaxProbability w a * Q a)",
+  "correspondence": "A row calculation alone does not prove the full improvement lemma."
+}
