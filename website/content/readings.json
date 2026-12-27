@@ -145786,6 +145786,658 @@
           "sections": "Three free coordinates per policy row"
         }
       ]
+    },
+    {
+      "slug": "rl-chain-open-rows",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 120 / PDF p. 132",
+        "pdf_page": 132,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Supporting derivative estimates for Proposition 10.1"
+      },
+      "notation": [
+        {
+          "term": "S",
+          "meaning": "Tables with strict displayed entries and row sums at most one."
+        },
+        {
+          "term": "U",
+          "meaning": "Tables in S with all row sums strictly below one."
+        },
+        {
+          "term": "t",
+          "meaning": "Positive scale strictly less than one."
+        }
+      ],
+      "algorithm": {
+        "title": "Move towards positive residuals",
+        "kind": "Approach a zero residual",
+        "steps": [
+          {
+            "title": "Scale the entries",
+            "detail": "Use a positive scalar to preserve strict positivity.",
+            "math": "0<t x_{si}<1",
+            "fallback": "Every entry stays in the open interval."
+          },
+          {
+            "title": "Scale the sum",
+            "detail": "The original sum is at most one.",
+            "math": "\\sum_i t x_{si}\\le t<1",
+            "fallback": "The residual is now positive."
+          },
+          {
+            "title": "Take the limit",
+            "detail": "Let the scalar increase to one.",
+            "math": "t x\\longrightarrow x",
+            "fallback": "The strict tables approach the original table."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.chain_open_rows_open",
+        "BanditRLProof.PolicyGradient.chain_open_rows_subset",
+        "BanditRLProof.PolicyGradient.chain_shrink_rows",
+        "BanditRLProof.PolicyGradient.chain_rows_closure"
+      ],
+      "source_theorems": [
+        {
+          "label": "Open rows",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "U\\text{ is open}",
+          "fallback": "Strict entries and strict sums define an open subset.",
+          "plain": "Strict entries and strict sums define an open subset.",
+          "relationship": "Use continuity and finite intersections.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Every displayed action probability lies strictly between zero and one. A feasible row has sum at most one. An interior row has sum strictly below one, leaving a positive fourth probability.",
+            "assumptions": "Strict inequalities for all displayed entries and row sums.",
+            "parameters": "Any natural H.",
+            "guarantee": "Strict entries and strict sums define an open subset.",
+            "evaluation": "Which information is lost if the scale is set equal to zero?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Openness is in the full Euclidean space."
+          }
+        },
+        {
+          "label": "Inclusion",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "U\\subseteq S",
+          "fallback": "Every table with strict sums is feasible.",
+          "plain": "Every table with strict sums is feasible.",
+          "relationship": "Relax strict sums to weak inequalities.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Every displayed action probability lies strictly between zero and one. A feasible row has sum at most one. An interior row has sum strictly below one, leaving a positive fourth probability.",
+            "assumptions": "Strict sums in every state.",
+            "parameters": "Any natural H.",
+            "guarantee": "Every table with strict sums is feasible.",
+            "evaluation": "Which information is lost if the scale is set equal to zero?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The displayed entries stay strict."
+          }
+        },
+        {
+          "label": "Shrink",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "t x\\in U",
+          "fallback": "A positive scale below one takes every feasible table into the strict subset.",
+          "plain": "A positive scale below one takes every feasible table into the strict subset.",
+          "relationship": "Bound each scaled row sum by t.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Every displayed action probability lies strictly between zero and one. A feasible row has sum at most one. An interior row has sum strictly below one, leaving a positive fourth probability.",
+            "assumptions": "A feasible table and a scalar strictly between zero and one.",
+            "parameters": "Any natural H.",
+            "guarantee": "A positive scale below one takes every feasible table into the strict subset.",
+            "evaluation": "Which information is lost if the scale is set equal to zero?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The scale zero is excluded."
+          }
+        },
+        {
+          "label": "Approach",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "x\\in\\overline U",
+          "fallback": "Each feasible table can be approximated by strict rows.",
+          "plain": "Each feasible table can be approximated by strict rows.",
+          "relationship": "Let the scale tend to one from below.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Every displayed action probability lies strictly between zero and one. A feasible row has sum at most one. An interior row has sum strictly below one, leaving a positive fourth probability.",
+            "assumptions": "A feasible table x.",
+            "parameters": "Any natural H.",
+            "guarantee": "Each feasible table can be approximated by strict rows.",
+            "evaluation": "Which information is lost if the scale is set equal to zero?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This conclusion permits zero residuals."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Halve a boundary row",
+        "intro": "Start with displayed entries one eighth, three eighths and one half.",
+        "steps": [
+          {
+            "title": "Compute the sum",
+            "detail": "The entries use all available mass.",
+            "math": "1/8+3/8+1/2=1",
+            "fallback": "The fourth probability vanishes."
+          },
+          {
+            "title": "Halve the entries",
+            "detail": "Scale only the three explicit coordinates.",
+            "math": "(1/16,3/16,1/4)",
+            "fallback": "All three entries remain positive."
+          },
+          {
+            "title": "Recover the residual",
+            "detail": "The displayed sum is now one half.",
+            "math": "p_4=1-1/2=1/2",
+            "fallback": "The scaled row is strictly inside."
+          }
+        ],
+        "takeaway": "The same scale works for every state at once.",
+        "boundary": "A scale of zero makes every displayed entry zero and loses strict positivity."
+      },
+      "proof_bridge": {
+        "title": "Use a finite intersection",
+        "summary": "Every coordinate and every row sum is continuous. Their strict inequalities define open sets.",
+        "steps": [
+          {
+            "title": "Intersect",
+            "detail": "There are finitely many states and entries.",
+            "math": "U\\text{ is open}",
+            "fallback": "All strict conditions hold on a neighborhood."
+          },
+          {
+            "title": "Include",
+            "detail": "A strict row sum also satisfies the weak inequality.",
+            "math": "U\\subseteq S",
+            "fallback": "The interior consists of feasible tables."
+          },
+          {
+            "title": "Approach",
+            "detail": "Scale from below at any point of S.",
+            "math": "S\\subseteq\\overline U",
+            "fallback": "This suffices for the derivative argument."
+          }
+        ],
+        "boundary": "Only one inclusion in the closure is needed. The closure can contain zero displayed entries, which are excluded from the feasible set here."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 119 / PDF p. 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+          "sections": "Three free coordinates per policy row"
+        }
+      ]
+    },
+    {
+      "slug": "rl-local-derivative-agreement",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 120 / PDF p. 132",
+        "pdf_page": 132,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Supporting derivative estimates for Proposition 10.1"
+      },
+      "notation": [
+        {
+          "term": "U",
+          "meaning": "An open subset of S."
+        },
+        {
+          "term": "x",
+          "meaning": "A point approached by points in U."
+        },
+        {
+          "term": "m",
+          "meaning": "An arbitrary finite derivative order."
+        }
+      ],
+      "algorithm": {
+        "title": "Move the equality to the boundary",
+        "kind": "Transfer derivatives by continuity",
+        "steps": [
+          {
+            "title": "Fix an order",
+            "detail": "Work with one finite order at a time.",
+            "math": "m\\in\\mathbb N",
+            "fallback": "This includes order zero."
+          },
+          {
+            "title": "Use interior points",
+            "detail": "At a sufficiently close point y of U the functions agree around y.",
+            "math": "D^m f(y)=D^m g(y)",
+            "fallback": "Their derivative maps agree there."
+          },
+          {
+            "title": "Take the limit",
+            "detail": "The derivative maps are continuous at x.",
+            "math": "D^m f(x)=D^m g(x)",
+            "fallback": "Equality survives the limit."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.smooth_jet_from_dense_open"
+      ],
+      "source_theorems": [
+        {
+          "label": "Derivative agreement",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "D^m f(x)=D^m g(x)",
+          "fallback": "Two smooth functions agreeing on the nearby feasible points have identical derivatives at x.",
+          "plain": "Two smooth functions agreeing on the nearby feasible points have identical derivatives at x.",
+          "relationship": "Use neighborhood equality in U and continuity at the closure point.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let U be open inside a set S in a real normed space. Let x be in the closure of U. Two real-valued functions are smooth at x and agree on S near x.",
+            "assumptions": "Both functions are smooth at x and agree on S near x. The point x lies in the closure of an open subset U of S.",
+            "parameters": "Any natural order m.",
+            "guarantee": "Two smooth functions agreeing on the nearby feasible points have identical derivatives at x.",
+            "evaluation": "Why is agreement at x alone insufficient?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The argument applies separately at each finite order."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Approach zero from the right",
+        "intro": "Suppose a real function is smooth at zero and agrees with the identity on the positive half line.",
+        "steps": [
+          {
+            "title": "Use values",
+            "detail": "Approach zero through positive inputs.",
+            "math": "f(0)=0",
+            "fallback": "Continuity fixes the boundary value."
+          },
+          {
+            "title": "Use the first derivative",
+            "detail": "The identity has slope one on the open half line.",
+            "math": "Df(0)=1",
+            "fallback": "The boundary slope is forced."
+          },
+          {
+            "title": "Use higher derivatives",
+            "detail": "All derivatives of the identity above order one vanish.",
+            "math": "D^m f(0)=0\\quad(m\\ge2)",
+            "fallback": "Continuity gives the same result at zero."
+          }
+        ],
+        "takeaway": "The right-hand data determine every finite derivative under the stated smoothness hypothesis.",
+        "boundary": "The function given by absolute value agrees with the identity on positive inputs but is not differentiable at zero."
+      },
+      "proof_bridge": {
+        "title": "Use closure for each order separately",
+        "summary": "The neighborhoods where the two maps agree may be chosen locally before fixing points of U.",
+        "steps": [
+          {
+            "title": "Restrict the equality",
+            "detail": "Nearby points of U also belong to S.",
+            "math": "U\\subseteq S",
+            "fallback": "Agreement on the feasible set gives agreement on the open part."
+          },
+          {
+            "title": "Use a neighborhood at y",
+            "detail": "An interior point has an open neighborhood inside the region of agreement.",
+            "math": "f=g\\text{ near }y",
+            "fallback": "Local equality determines the derivative."
+          },
+          {
+            "title": "Pass to x",
+            "detail": "For each fixed order the equality holds at points accumulating at x.",
+            "math": "x\\in\\overline U",
+            "fallback": "Continuity at x completes the argument."
+          }
+        ],
+        "boundary": "The functions must be smooth at the evaluation point. A function agreeing on one side can otherwise have a corner."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 119 / PDF p. 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+          "sections": "Three free coordinates per policy row"
+        }
+      ]
+    },
+    {
+      "slug": "rl-chain-table-agreement",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 120 / PDF p. 132",
+        "pdf_page": 132,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Supporting derivative estimates for Proposition 10.1"
+      },
+      "notation": [
+        {
+          "term": "x",
+          "meaning": "The feasible table at which derivatives are compared."
+        },
+        {
+          "term": "g",
+          "meaning": "Any smooth local return representative."
+        },
+        {
+          "term": "F",
+          "meaning": "The explicitly constructed smooth objective."
+        }
+      ],
+      "algorithm": {
+        "title": "Use a policy witness near the point",
+        "kind": "Identify derivatives of the return",
+        "steps": [
+          {
+            "title": "Choose y",
+            "detail": "Take a sufficiently close feasible table.",
+            "math": "y\\in S",
+            "fallback": "Agreement is needed only locally."
+          },
+          {
+            "title": "Choose a policy",
+            "detail": "The coordinate conditions give a matching stationary policy.",
+            "math": "\\exists\\pi\\text{ matching }y",
+            "fallback": "The representative and objective both give its return."
+          },
+          {
+            "title": "Transfer equality",
+            "detail": "Use the open strict-sum subset to pass to the boundary.",
+            "math": "D^m g(x)=D^m F(x)",
+            "fallback": "This holds for every finite order."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.chain_table_derivative_unique",
+        "BanditRLProof.PolicyGradient.chain_return_derivative_unique"
+      ],
+      "source_theorems": [
+        {
+          "label": "Objective agreement",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "D^m g(x)=D^m F(x)",
+          "fallback": "A smooth function agreeing locally with the objective on feasible tables has the same derivatives.",
+          "plain": "A smooth function agreeing locally with the objective on feasible tables has the same derivatives.",
+          "relationship": "Use openness, closure and smoothness at the table.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take a positive chain length parameter. All four actions at zero go to state one and all actions self-loop at the last state. Only the first action there earns a unit. A feasible table x can have a zero residual probability.",
+            "assumptions": "Positive H, a feasible table x, smoothness at x and equality on nearby feasible tables.",
+            "parameters": "An arbitrary natural order m.",
+            "guarantee": "A smooth function agreeing locally with the objective on feasible tables has the same derivatives.",
+            "evaluation": "Why does the proof need matching policies at nearby feasible tables?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This concerns every finite order."
+          }
+        },
+        {
+          "label": "Return agreement",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "D^m g(x)=D^m F(x)",
+          "fallback": "Agreement with actual matching policy returns also fixes every derivative.",
+          "plain": "Agreement with actual matching policy returns also fixes every derivative.",
+          "relationship": "Obtain a policy witness for each nearby feasible input.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take a positive chain length parameter. All four actions at zero go to state one and all actions self-loop at the last state. Only the first action there earns a unit. A feasible table x can have a zero residual probability.",
+            "assumptions": "The completed chain with positive H and a smooth representative of every matching return on nearby feasible tables.",
+            "parameters": "Any natural order at the chosen feasible table.",
+            "guarantee": "Agreement with actual matching policy returns also fixes every derivative.",
+            "evaluation": "Why does the proof need matching policies at nearby feasible tables?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No first-coordinate quarter threshold is required for equality."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "The sixth derivative on a short chain",
+        "intro": "Set H to four and use rows with residual zero and three strictly positive displayed entries.",
+        "steps": [
+          {
+            "title": "Check feasibility",
+            "detail": "Use the three coordinates from the earlier example.",
+            "math": "1/8+3/8+1/2=1",
+            "fallback": "This is a boundary table."
+          },
+          {
+            "title": "Take smooth representatives",
+            "detail": "Assume both agree on nearby feasible tables.",
+            "math": "g(y)=F(y)\\quad(y\\in S\\text{ near }x)",
+            "fallback": "Values at interior points also agree."
+          },
+          {
+            "title": "Read order six",
+            "detail": "The derivative comparison has no order restriction.",
+            "math": "D^6g(x)=D^6F(x)",
+            "fallback": "Even this derivative is determined."
+          }
+        ],
+        "takeaway": "Uniqueness at a given order does not require a decay estimate at that order.",
+        "boundary": "For H equal to four no order is eligible for the exponential estimate. The sixth-order equality is still meaningful."
+      },
+      "proof_bridge": {
+        "title": "Discharge the assumptions of the local lemma",
+        "summary": "Use feasibility twice, first to approach the point and then to identify the values.",
+        "steps": [
+          {
+            "title": "Reach x",
+            "detail": "Every feasible table is a limit of strict tables.",
+            "math": "x\\in\\overline U",
+            "fallback": "The closure hypothesis holds."
+          },
+          {
+            "title": "Match the two values",
+            "detail": "Both formulas agree with an actual stationary return.",
+            "math": "g(y)=V^\\pi(s_0)=F(y)",
+            "fallback": "This gives local equality on feasible rows."
+          },
+          {
+            "title": "Identify the maps",
+            "detail": "Use smoothness at the selected table.",
+            "math": "D^m g(x)=D^m F(x)",
+            "fallback": "Taking norms is only needed later."
+          }
+        ],
+        "boundary": "The argument uses agreement on nearby feasible parameters. Two functions that agree only at the selected table may have different derivatives."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 119 / PDF p. 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+          "sections": "Three free coordinates per policy row"
+        }
+      ]
+    },
+    {
+      "slug": "rl-chain-return-decay",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 120 / PDF p. 132",
+        "pdf_page": 132,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Supporting derivative estimates for Proposition 10.1"
+      },
+      "notation": [
+        {
+          "term": "k",
+          "meaning": "A natural derivative order, including zero."
+        },
+        {
+          "term": "H",
+          "meaning": "The positive integer controlling the length of the chain."
+        },
+        {
+          "term": "g",
+          "meaning": "A smooth local representative of the stationary return."
+        }
+      ],
+      "algorithm": {
+        "title": "Compare the maps before using a norm",
+        "kind": "Transfer the decay estimate",
+        "steps": [
+          {
+            "title": "Fix the order",
+            "detail": "Retain the offset before clearing the positive denominator.",
+            "math": "40(k+1)\\log(2H)\\le H",
+            "fallback": "This is equivalent to the stated cutoff for positive integer H."
+          },
+          {
+            "title": "Identify the derivative",
+            "detail": "Use equality of nearby feasible returns.",
+            "math": "D^k g(x)=D^k F(x)",
+            "fallback": "F denotes the chosen chain objective."
+          },
+          {
+            "title": "Apply the estimate",
+            "detail": "Take the norm of the same multilinear map.",
+            "math": "\\|D^k g(x)\\|\\le (1/3)^{H/4}",
+            "fallback": "The exponent is real."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.chain_return_derivative_decay"
+      ],
+      "source_theorems": [
+        {
+          "label": "Decay for any smooth representative",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "\\|D^k g(x)\\|\\le (1/3)^{H/4}",
+          "fallback": "The operator norm estimate holds for any smooth representative of nearby matching returns.",
+          "plain": "The operator norm estimate holds for any smooth representative of nearby matching returns.",
+          "relationship": "Rewrite the derivative by the return identity and apply the objective estimate.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Keep the completed chain with positive H and the first coordinate of every feasible row strictly below a quarter. Let g be smooth at x and equal to the actual return of every matching stationary policy on nearby feasible tables.",
+            "assumptions": "Positive H, the completed chain, a feasible x with all first coordinates strictly below one quarter, smoothness at x and local agreement with every matching stationary return.",
+            "parameters": "A natural k with k at most H divided by forty times the natural logarithm of twice H, minus one.",
+            "guarantee": "The operator norm estimate holds for any smooth representative of nearby matching returns.",
+            "evaluation": "How can we check the last allowed order without rounding the logarithmic cutoff?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Use the full order window, including zero when it is eligible."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "The last eligible order when H equals 4097",
+        "intro": "Use the same row at each state. A transition kernel realizes the deterministic chain and a matching stationary policy realizes this table.",
+        "steps": [
+          {
+            "title": "Check the row",
+            "detail": "The first action has probability below one quarter.",
+            "math": "(1/8,3/8,1/2,0)",
+            "fallback": "The last probability vanishes."
+          },
+          {
+            "title": "Include ten",
+            "detail": "Use the strict upper bound of 9.1 on the natural logarithm of 8194.",
+            "math": "440\\log(8194)<4004<4097",
+            "fallback": "This also admits the lower orders."
+          },
+          {
+            "title": "Exclude eleven",
+            "detail": "Use the strict lower bound of nine.",
+            "math": "480\\log(8194)>4320>4097",
+            "fallback": "Higher orders are outside the window."
+          }
+        ],
+        "takeaway": "For every order from zero through ten the exponent is 4097 divided by four, exactly 1024.25. The same transition kernel, table and matching policy give the value comparison.",
+        "boundary": "The exponent is real. Rounding it down to 1024 would weaken the bound. A zero residual action is feasible, while a first coordinate equal to one quarter falls outside the strict hypothesis."
+      },
+      "proof_bridge": {
+        "title": "Separate uniqueness from the numerical cutoff",
+        "summary": "Use the derivative identity first and invoke the objective estimate only after checking the order.",
+        "steps": [
+          {
+            "title": "Check local agreement",
+            "detail": "Use the actual return for every matching policy on nearby feasible rows.",
+            "math": "g(y)=V^\\pi(s_0)",
+            "fallback": "This determines the derivatives at x."
+          },
+          {
+            "title": "Use the chosen objective",
+            "detail": "The derivative maps agree at the selected point.",
+            "math": "\\|D^k g(x)\\|=\\|D^k F(x)\\|",
+            "fallback": "The conclusion holds for all natural k."
+          },
+          {
+            "title": "Bound the common norm",
+            "detail": "Use the first-coordinate hypothesis and the order restriction.",
+            "math": "\\|D^k F(x)\\|\\le (1/3)^{H/4}",
+            "fallback": "The restriction enters in this last step."
+          }
+        ],
+        "boundary": "At larger orders equality of derivatives still holds. The estimate here makes no assertion of decay at those orders."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 119 / PDF p. 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+          "sections": "Three free coordinates per policy row"
+        }
+      ]
     }
   ]
 }

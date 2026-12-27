@@ -1513,3 +1513,7 @@ import BanditRLProof.RL.ChainThreshold
 import BanditRLProof.RL.ChainTable
 import BanditRLProof.RL.ChainObstruction
 import BanditRLProof.RL.ChainJoint
+import BanditRLProof.RL.ChainOpenRows
+import BanditRLProof.RL.LocalDerivativeAgreement
+import BanditRLProof.RL.ChainTableAgreement
+import BanditRLProof.RL.ChainReturnDecay

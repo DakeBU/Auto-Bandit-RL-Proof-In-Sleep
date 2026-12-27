@@ -51536,6 +51536,155 @@
         "BanditRLProof.PolicyGradient.chain_objective_decay",
         "BanditRLProof.PolicyGradient.chain_objective_shortfall"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_open_rows_open",
+      "title": "Open rows",
+      "chapter": "rl-chain-open-rows",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Strict entries and strict sums define an open subset.",
+      "math": "U\\text{ is open}",
+      "intuition": "Use continuity and finite intersections.",
+      "why": "Multiplying the displayed entries by the same positive scalar below one keeps them positive and makes every row sum strict. Letting the scalar approach one recovers the original table.",
+      "position": "Open rows",
+      "proof_idea": "Use continuity and finite intersections.",
+      "lean_notes": "Openness is in the full Euclidean space.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_open_rows_subset",
+      "title": "Inclusion",
+      "chapter": "rl-chain-open-rows",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Every table with strict sums is feasible.",
+      "math": "U\\subseteq S",
+      "intuition": "Relax strict sums to weak inequalities.",
+      "why": "Multiplying the displayed entries by the same positive scalar below one keeps them positive and makes every row sum strict. Letting the scalar approach one recovers the original table.",
+      "position": "Inclusion",
+      "proof_idea": "Relax strict sums to weak inequalities.",
+      "lean_notes": "The displayed entries stay strict.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chain_open_rows_open"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_shrink_rows",
+      "title": "Shrink",
+      "chapter": "rl-chain-open-rows",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "A positive scale below one takes every feasible table into the strict subset.",
+      "math": "t x\\in U",
+      "intuition": "Bound each scaled row sum by t.",
+      "why": "Multiplying the displayed entries by the same positive scalar below one keeps them positive and makes every row sum strict. Letting the scalar approach one recovers the original table.",
+      "position": "Shrink",
+      "proof_idea": "Bound each scaled row sum by t.",
+      "lean_notes": "The scale zero is excluded.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chain_open_rows_subset"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_rows_closure",
+      "title": "Approach",
+      "chapter": "rl-chain-open-rows",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "Each feasible table can be approximated by strict rows.",
+      "math": "x\\in\\overline U",
+      "intuition": "Let the scale tend to one from below.",
+      "why": "Multiplying the displayed entries by the same positive scalar below one keeps them positive and makes every row sum strict. Letting the scalar approach one recovers the original table.",
+      "position": "Approach",
+      "proof_idea": "Let the scale tend to one from below.",
+      "lean_notes": "This conclusion permits zero residuals.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chain_shrink_rows"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.smooth_jet_from_dense_open",
+      "title": "Derivative agreement",
+      "chapter": "rl-local-derivative-agreement",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Two smooth functions agreeing on the nearby feasible points have identical derivatives at x.",
+      "math": "D^m f(x)=D^m g(x)",
+      "intuition": "Use neighborhood equality in U and continuity at the closure point.",
+      "why": "For a fixed finite order, equality on a neighborhood inside U identifies both derivative maps there. Continuity brings that equality to x. The same argument works at every finite order.",
+      "position": "Derivative agreement",
+      "proof_idea": "Use neighborhood equality in U and continuity at the closure point.",
+      "lean_notes": "The argument applies separately at each finite order.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chain_rows_closure"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_table_derivative_unique",
+      "title": "Objective agreement",
+      "chapter": "rl-chain-table-agreement",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A smooth function agreeing locally with the objective on feasible tables has the same derivatives.",
+      "math": "D^m g(x)=D^m F(x)",
+      "intuition": "Use openness, closure and smoothness at the table.",
+      "why": "A smooth representative can be compared directly with the chosen objective or with the return under each matching stationary policy. Existence of a matching policy at every nearby feasible table connects the two formulations.",
+      "position": "Objective agreement",
+      "proof_idea": "Use openness, closure and smoothness at the table.",
+      "lean_notes": "This concerns every finite order.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.smooth_jet_from_dense_open",
+        "BanditRLProof.PolicyGradient.chain_rows_closure",
+        "BanditRLProof.PolicyGradient.chain_open_rows_open",
+        "BanditRLProof.PolicyGradient.chain_open_rows_subset",
+        "BanditRLProof.PolicyGradient.chain_objective_local"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_return_derivative_unique",
+      "title": "Return agreement",
+      "chapter": "rl-chain-table-agreement",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Agreement with actual matching policy returns also fixes every derivative.",
+      "math": "D^m g(x)=D^m F(x)",
+      "intuition": "Obtain a policy witness for each nearby feasible input.",
+      "why": "A smooth representative can be compared directly with the chosen objective or with the return under each matching stationary policy. Existence of a matching policy at every nearby feasible table connects the two formulations.",
+      "position": "Return agreement",
+      "proof_idea": "Obtain a policy witness for each nearby feasible input.",
+      "lean_notes": "No first-coordinate quarter threshold is required for equality.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chain_table_derivative_unique",
+        "BanditRLProof.PolicyGradient.chain_table_realized",
+        "BanditRLProof.PolicyGradient.chain_table_return"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_return_derivative_decay",
+      "title": "Decay for any smooth representative",
+      "chapter": "rl-chain-return-decay",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The operator norm estimate holds for any smooth representative of nearby matching returns.",
+      "math": "\\|D^k g(x)\\|\\le (1/3)^{H/4}",
+      "intuition": "Rewrite the derivative by the return identity and apply the objective estimate.",
+      "why": "Equality of derivatives transfers the operator norm bound to g. A concrete table with zero residual probability shows how one transition kernel and one stationary policy witness all the eligible orders simultaneously.",
+      "position": "Decay for any smooth representative",
+      "proof_idea": "Rewrite the derivative by the return identity and apply the objective estimate.",
+      "lean_notes": "Use the full order window, including zero when it is eligible.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chain_return_derivative_unique",
+        "BanditRLProof.PolicyGradient.chain_objective_decay"
+      ]
     }
   ]
 }

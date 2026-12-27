@@ -900,3 +900,7 @@ import Tests.ChainThreshold
 import Tests.ChainTable
 import Tests.ChainObstruction
 import Tests.ChainJoint
+import Tests.ChainOpenRows
+import Tests.LocalDerivativeAgreement
+import Tests.ChainTableAgreement
+import Tests.ChainReturnDecay

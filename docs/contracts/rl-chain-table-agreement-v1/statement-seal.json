@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Supporting derivative estimates for Proposition 10.1, printed p. 120 / PDF p. 132",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Take a positive chain length parameter. All four actions at zero go to state one and all actions self-loop at the last state. Only the first action there earns a unit. A feasible table x can have a zero residual probability.",
+    "Smoothness at x and equality with every matching stationary return are local requirements."
+  ],
+  "representation": [
+    "The argument uses agreement on nearby feasible parameters. Two functions that agree only at the selected table may have different derivatives.",
+    "Equality means equality of the full iterated Fréchet derivatives."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.chain_table_derivative_unique": {
+      "header": "theorem chain_table_derivative_unique (H : ℕ) (h : 1 ≤ H)\n    (x : EuclideanSpace ℝ (Fin (H+2) × Fin 3)) (hx : x ∈ chainTableSet H)\n    (g : EuclideanSpace ℝ (Fin (H+2) × Fin 3) → ℝ) (hg : ContDiffAt ℝ ∞ g x)\n    (he : ∀ᶠ y in 𝓝 x, y ∈ chainTableSet H → g y = chainObjective H y) (m : ℕ) :\n    iteratedFDeriv ℝ m g x = iteratedFDeriv ℝ m (chainObjective H) x",
+      "sha256": "ccc67fa2723a95a93687a5ae6f397c76c60c94b336c5582d838ef1071240f1da"
+    },
+    "BanditRLProof.PolicyGradient.chain_return_derivative_unique": {
+      "header": "theorem chain_return_derivative_unique (H : ℕ) (h : 1 ≤ H)\n    (P : Kernel (Fin (H+2) × Fin 4) (Fin (H+2))) [IsMarkovKernel P]\n    (hP : ∀ t, P t = Measure.dirac (chainMove H t))\n    (x : EuclideanSpace ℝ (Fin (H+2) × Fin 3)) (hx : x ∈ chainTableSet H)\n    (g : EuclideanSpace ℝ (Fin (H+2) × Fin 3) → ℝ) (hg : ContDiffAt ℝ ∞ g x)\n    (hy : ∀ᶠ y in 𝓝 x, y ∈ chainTableSet H → ∀ (π : Kernel (Fin (H+2)) (Fin 4)) [IsMarkovKernel π],\n      (∀ s (i : Fin 3), (π s).real {i.castSucc} = y (s,i)) → g y = stateValue P π\n        (chainPayoff H (fun a : Fin 4 => if a = 0 then (1:ℝ) else 0)) (chainDiscount H) (chainIndex H 0)) (m : ℕ) :\n    iteratedFDeriv ℝ m g x = iteratedFDeriv ℝ m (chainObjective H) x",
+      "sha256": "d8d8abf61ec9c095c87553a5aa7fbc3c22a9ac5e2384300a8cbd8e7ee467658e"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ChainTableAgreement.lean": "f49e6295cfe178de8de06cf163e0874dd97f026217a28c14063318f01b08ecfb"
+  },
+  "blind_packet_sha256": "d6a20ed2c3400807854a6b8851886376dd3eb342ea9a32df9bc58c8a2f7e14a8",
+  "packet_digests": [
+    "d6a20ed2c3400807854a6b8851886376dd3eb342ea9a32df9bc58c8a2f7e14a8"
+  ],
+  "reviewed_statement": "theorem chain_table_derivative_unique (H : ℕ) (h : 1 ≤ H)\n    (x : EuclideanSpace ℝ (Fin (H+2) × Fin 3)) (hx : x ∈ chainTableSet H)\n    (g : EuclideanSpace ℝ (Fin (H+2) × Fin 3) → ℝ) (hg : ContDiffAt ℝ ∞ g x)\n    (he : ∀ᶠ y in 𝓝 x, y ∈ chainTableSet H → g y = chainObjective H y) (m : ℕ) :\n    iteratedFDeriv ℝ m g x = iteratedFDeriv ℝ m (chainObjective H) x\n\ntheorem chain_return_derivative_unique (H : ℕ) (h : 1 ≤ H)\n    (P : Kernel (Fin (H+2) × Fin 4) (Fin (H+2))) [IsMarkovKernel P]\n    (hP : ∀ t, P t = Measure.dirac (chainMove H t))\n    (x : EuclideanSpace ℝ (Fin (H+2) × Fin 3)) (hx : x ∈ chainTableSet H)\n    (g : EuclideanSpace ℝ (Fin (H+2) × Fin 3) → ℝ) (hg : ContDiffAt ℝ ∞ g x)\n    (hy : ∀ᶠ y in 𝓝 x, y ∈ chainTableSet H → ∀ (π : Kernel (Fin (H+2)) (Fin 4)) [IsMarkovKernel π],\n      (∀ s (i : Fin 3), (π s).real {i.castSucc} = y (s,i)) → g y = stateValue P π\n        (chainPayoff H (fun a : Fin 4 => if a = 0 then (1:ℝ) else 0)) (chainDiscount H) (chainIndex H 0)) (m : ℕ) :\n    iteratedFDeriv ℝ m g x = iteratedFDeriv ℝ m (chainObjective H) x",
+  "correspondence": "All smooth local representatives of the same nearby returns determine the same derivatives here."
+}
