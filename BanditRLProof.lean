@@ -807,3 +807,16 @@ import BanditRLProof.OnlineWeightedPotential
 import BanditRLProof.OnlineUnboundedOGD
 import BanditRLProof.ConfidenceIntervals
 import BanditRLProof.OnlineGammaSimplex
+import BanditRLProof.OnlineGammaSourceInterfaces
+import BanditRLProof.OnlineGammaRatios
+import BanditRLProof.OnlineGammaDigammaStrict
+import BanditRLProof.OnlineGammaReciprocalBounds
+import BanditRLProof.OnlineGammaDigammaBounds
+import BanditRLProof.OnlineGammaBatir
+import BanditRLProof.OnlineGammaDimensionBounds
+import BanditRLProof.OnlineGammaLogDimensionBounds
+import BanditRLProof.OnlineKTWealthBasic
+import BanditRLProof.OnlineKTInterpolation
+import BanditRLProof.OnlineKTExponentialLower
+import BanditRLProof.OnlineKTWealthLower
+import BanditRLProof.OnlineKTWealth
