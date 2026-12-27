@@ -4646,6 +4646,33 @@ class BookRegistryTests(unittest.TestCase):
                 self.assertEqual([chapter], nodes[key]["chapters"])
                 self.assertEqual(["online-learning"], nodes[key]["books"])
 
+    def test_reflecting_chain_weighted_recurrence_comparison_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-chain-discount", (
+                "chain_discount_range", "chain_discount_cost", "chain_weight_positive",
+                "chainDiscount", "chainWeight",
+            )),
+            ("rl-chain-comparison", (
+                "chain_weight_reflect", "chain_weight_interior", "chain_comparison",
+            )),
+            ("rl-chain-profile", (
+                "chain_value_profile", "chain_value_upper",
+            )),
+            ("rl-forward-chain", (
+                "chain_forward_return", "chain_discount_lower", "chain_forward_lower",
+                "chain_recurrence_gap",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.PolicyGradient." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
     def test_sleeping_kt_and_policy_comparisons_have_distinct_owners(self):
         registry = self.registry(verified=True)
         nodes = membership_index(registry)

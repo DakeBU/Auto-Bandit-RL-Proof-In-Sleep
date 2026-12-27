@@ -866,3 +866,7 @@ import Tests.OnlineSigmoidChange
 import Tests.OnlineLogMargin
 import Tests.OnlineLogMarginAxis
 import Tests.OnlineLogisticModulus
+import Tests.ChainDiscount
+import Tests.ChainComparison
+import Tests.ChainProfile
+import Tests.ForwardChain

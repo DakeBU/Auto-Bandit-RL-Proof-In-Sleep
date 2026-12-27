@@ -1479,3 +1479,7 @@ import BanditRLProof.OnlineSigmoidChange
 import BanditRLProof.OnlineLogMargin
 import BanditRLProof.OnlineLogMarginAxis
 import BanditRLProof.OnlineLogisticModulus
+import BanditRLProof.RL.ChainDiscount
+import BanditRLProof.RL.ChainComparison
+import BanditRLProof.RL.ChainProfile
+import BanditRLProof.RL.ForwardChain

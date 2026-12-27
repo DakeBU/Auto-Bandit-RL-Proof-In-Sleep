@@ -139288,6 +139288,782 @@
           "sections": "Smoothness in a norm"
         }
       ]
+    },
+    {
+      "slug": "rl-chain-discount",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 120 / PDF p. 132",
+        "pdf_page": 132,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Figure 10.1, discount and reflecting endpoint"
+      },
+      "notation": [
+        {
+          "term": "H",
+          "meaning": "Number of interior states."
+        },
+        {
+          "term": "c",
+          "meaning": "Discount between zero and one, excluding one."
+        },
+        {
+          "term": "i",
+          "meaning": "A nonnegative state index."
+        },
+        {
+          "term": "W",
+          "meaning": "A positive weight for comparison."
+        }
+      ],
+      "algorithm": {
+        "title": "Choose a profile",
+        "kind": "The first transition",
+        "steps": [
+          {
+            "title": "Fix the discount",
+            "detail": "The denominator is one larger than the numerator.",
+            "math": "c=H/(H+1)",
+            "fallback": "The discount is less than one."
+          },
+          {
+            "title": "Measure the gap",
+            "detail": "The reciprocal of the discount gap sets the return scale.",
+            "math": "(1-c)(H+1)=1",
+            "fallback": "A unit stream is worth H plus one."
+          },
+          {
+            "title": "Shift the geometric term",
+            "detail": "Add the same constant at every index.",
+            "math": "W_i=2H+3^i",
+            "fallback": "All the weights stay positive."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.chain_discount_range",
+        "BanditRLProof.PolicyGradient.chain_discount_cost",
+        "BanditRLProof.PolicyGradient.chain_weight_positive"
+      ],
+      "source_theorems": [
+        {
+          "label": "Discount interval",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "0\\le c<1",
+          "fallback": "Place the discount in its permitted interval.",
+          "plain": "Place the discount in its permitted interval.",
+          "relationship": "Divide by the positive denominator.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The figure has states numbered 0 through H+1. Write c for the discount H/(H+1). We will compare values to a positive weight W depending on the index.",
+            "assumptions": "A natural number of interior states.",
+            "parameters": "Any H.",
+            "guarantee": "Place the discount in its permitted interval.",
+            "evaluation": "What goes wrong with the weight 3 to the power i at the left endpoint?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "At zero length the discount vanishes."
+          }
+        },
+        {
+          "label": "Return scale",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "(1-c)(H+1)=1",
+          "fallback": "Compute the reciprocal scale exactly.",
+          "plain": "Compute the reciprocal scale exactly.",
+          "relationship": "Multiply through by H plus one.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The figure has states numbered 0 through H+1. Write c for the discount H/(H+1). We will compare values to a positive weight W depending on the index.",
+            "assumptions": "The chosen discount.",
+            "parameters": "Any H.",
+            "guarantee": "Compute the reciprocal scale exactly.",
+            "evaluation": "What goes wrong with the weight 3 to the power i at the left endpoint?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This identity does not need positive length."
+          }
+        },
+        {
+          "label": "Positive profile",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "0<W_i",
+          "fallback": "The comparison weight stays positive everywhere.",
+          "plain": "The comparison weight stays positive everywhere.",
+          "relationship": "The geometric term is always positive.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The figure has states numbered 0 through H+1. Write c for the discount H/(H+1). We will compare values to a positive weight W depending on the index.",
+            "assumptions": "Natural indices.",
+            "parameters": "Any H and i.",
+            "guarantee": "The comparison weight stays positive everywhere.",
+            "evaluation": "What goes wrong with the weight 3 to the power i at the left endpoint?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The index need not be a state of this particular chain."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Four interior states",
+        "intro": "Here H is four and the first transition advances from 0 to 1.",
+        "steps": [
+          {
+            "title": "Check the unshifted profile",
+            "detail": "The discounted next weight exceeds the starting weight.",
+            "math": "(4/5)\\,3=12/5>1",
+            "fallback": "The raw powers fail."
+          },
+          {
+            "title": "Shift both weights",
+            "detail": "Add eight at every state.",
+            "math": "W_0=9,\\quad W_1=11",
+            "fallback": "The gap between the weights is still two."
+          },
+          {
+            "title": "Discount the next weight",
+            "detail": "The shifted value now fits below nine.",
+            "math": "(4/5)\\,11=44/5<9",
+            "fallback": "The slack is one fifth."
+          }
+        ],
+        "takeaway": "The discount acts on the constant shift as well as on the geometric term.",
+        "boundary": "The geometric part by itself already works in the interior."
+      },
+      "proof_bridge": {
+        "title": "Keep the two parts of the weight separate",
+        "summary": "At the boundary compare the constant loss under discount to the growth of the geometric term.",
+        "steps": [
+          {
+            "title": "Constant contribution",
+            "detail": "The discount removes part of the shift.",
+            "math": "2H(1-c)=2H/(H+1)",
+            "fallback": "The constant creates slack."
+          },
+          {
+            "title": "Geometric contribution",
+            "detail": "Moving one step changes one to three.",
+            "math": "1-3c=(1-2H)/(H+1)",
+            "fallback": "This term alone can be negative."
+          },
+          {
+            "title": "Add them",
+            "detail": "The two H-dependent terms cancel.",
+            "math": "W_0-cW_1=1/(H+1)",
+            "fallback": "The full difference is positive."
+          }
+        ],
+        "boundary": "These are scalar quantities. The value equation at a boundary must still follow from the chosen transition law."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 119 / PDF p. 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+          "sections": "Discount and direct coordinates"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 128 / PDF p. 140",
+          "pdf_page": 140,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=140",
+          "sections": "Bibliographic notes"
+        }
+      ]
+    },
+    {
+      "slug": "rl-chain-comparison",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 120 / PDF p. 132",
+        "pdf_page": 132,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Figure 10.1, scalar comparison for neighboring values"
+      },
+      "notation": [
+        {
+          "term": "B",
+          "meaning": "A nonnegative scale."
+        },
+        {
+          "term": "Mᵢ",
+          "meaning": "The average of the two neighboring values."
+        },
+        {
+          "term": "pᵢ",
+          "meaning": "Weight on the right neighbor, from zero to one quarter."
+        },
+        {
+          "term": "Yᵢ",
+          "meaning": "The excess of X over the scaled profile."
+        }
+      ],
+      "algorithm": {
+        "title": "Compare neighbor averages",
+        "kind": "A maximum principle",
+        "steps": [
+          {
+            "title": "Check the first move",
+            "detail": "The first step has only one successor.",
+            "math": "cW_1\\le W_0",
+            "fallback": "The shift protects the reflecting boundary."
+          },
+          {
+            "title": "Check an interior point",
+            "detail": "The constant term cancels in the average.",
+            "math": "M_i(W)-W_i=(8p_i-2)3^{i-1}",
+            "fallback": "The difference is nonpositive."
+          },
+          {
+            "title": "Spend the available slack",
+            "detail": "Allow this additive term in the interior recurrence.",
+            "math": "X_i\\le(1-c)BW_i+cM_i(X)",
+            "fallback": "Any smaller right side also works."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.chain_weight_reflect",
+        "BanditRLProof.PolicyGradient.chain_weight_interior",
+        "BanditRLProof.PolicyGradient.chain_comparison"
+      ],
+      "source_theorems": [
+        {
+          "label": "Left step",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "cW_1\\le W_0",
+          "fallback": "The first step respects the shifted profile.",
+          "plain": "The first step respects the shifted profile.",
+          "relationship": "Multiply by H plus one and simplify.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Consider a scalar sequence X on the finite chain. Write Wᵢ = 2H+3ⁱ, c = H/(H+1) and Mᵢ(X) for the weighted neighbor average with probability pᵢ to the right.",
+            "assumptions": "A nonnegative integer H.",
+            "parameters": "The two leftmost indices.",
+            "guarantee": "The first step respects the shifted profile.",
+            "evaluation": "Which endpoint must have a prescribed cap, and why can a positive excess never maximize elsewhere?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This step uses the special endpoint transition."
+          }
+        },
+        {
+          "label": "Interior step",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "pW_{j+2}+(1-p)W_j\\le W_{j+1}",
+          "fallback": "Bound one neighbor combination.",
+          "plain": "Bound one neighbor combination.",
+          "relationship": "Only the coefficient of the geometric term matters.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Consider a scalar sequence X on the finite chain. Write Wᵢ = 2H+3ⁱ, c = H/(H+1) and Mᵢ(X) for the weighted neighbor average with probability pᵢ to the right.",
+            "assumptions": "A real number p at most one quarter.",
+            "parameters": "A natural index j and a length H.",
+            "guarantee": "Bound one neighbor combination.",
+            "evaluation": "Which endpoint must have a prescribed cap, and why can a positive excess never maximize elsewhere?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This algebraic inequality only needs the upper restriction on p."
+          }
+        },
+        {
+          "label": "Comparison",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "X_i\\le BW_i\\quad(0\\le i\\le H+1)",
+          "fallback": "Control all entries of the inhomogeneous recurrence.",
+          "plain": "Control all entries of the inhomogeneous recurrence.",
+          "relationship": "Compare the maximal excess with its own discounted value.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Consider a scalar sequence X on the finite chain. Write Wᵢ = 2H+3ⁱ, c = H/(H+1) and Mᵢ(X) for the weighted neighbor average with probability pᵢ to the right.",
+            "assumptions": "A nonnegative scale, interior probabilities in the closed quarter interval, the stated bounds on the left and interior steps, and a terminal cap.",
+            "parameters": "Any bounded index of this chain.",
+            "guarantee": "Control all entries of the inhomogeneous recurrence.",
+            "evaluation": "Which endpoint must have a prescribed cap, and why can a positive excess never maximize elsewhere?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The argument allows signed sequences and an empty interior."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "At the threshold and above it",
+        "intro": "For H = 4 the first three weights are 9, 11 and 17.",
+        "steps": [
+          {
+            "title": "Use a quarter",
+            "detail": "Take one quarter of the larger neighbor.",
+            "math": "17/4+3\\cdot9/4=11",
+            "fallback": "The weighted average is exactly the center weight."
+          },
+          {
+            "title": "Increase the probability",
+            "detail": "Give the larger neighbor one third.",
+            "math": "17/3+2\\cdot9/3=35/3",
+            "fallback": "This exceeds eleven."
+          },
+          {
+            "title": "Compare",
+            "detail": "The excess is strictly positive.",
+            "math": "35/3-11=2/3",
+            "fallback": "The interior inequality has failed."
+          }
+        ],
+        "takeaway": "The quarter threshold for the weight calculation includes equality.",
+        "boundary": "Failure of this weight above one quarter does not rule out a different estimate."
+      },
+      "proof_bridge": {
+        "title": "Use a maximum of the excess",
+        "summary": "Let Y be X minus B times W. Its maximum over the finite set of indices exists.",
+        "steps": [
+          {
+            "title": "Control the left endpoint",
+            "detail": "Require the left forcing term to be at most B times the slack in the first step.",
+            "math": "Y_0\\le cY_1",
+            "fallback": "Subtracting the scaled profile leaves only the discounted next excess."
+          },
+          {
+            "title": "Control the interior",
+            "detail": "Nonnegative neighbor weights sum to one.",
+            "math": "Y_i\\le cM_i(Y)\\le c\\max_j Y_j",
+            "fallback": "The same upper bound works throughout the interior."
+          },
+          {
+            "title": "Eliminate a positive maximum",
+            "detail": "The terminal excess is nonpositive. Elsewhere a positive maximum m would satisfy incompatible inequalities.",
+            "math": "0<m\\le cm<m",
+            "fallback": "The maximum must be at most zero."
+          }
+        ],
+        "boundary": "The comparison assumes a terminal bound. At the left endpoint the allowance is at most the generic interior expression."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 119 / PDF p. 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+          "sections": "Discount choice"
+        }
+      ]
+    },
+    {
+      "slug": "rl-chain-profile",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 120 / PDF p. 132",
+        "pdf_page": 132,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Figure 10.1, the small discounted value at the starting point"
+      },
+      "notation": [
+        {
+          "term": "V",
+          "meaning": "A sequence solving the candidate recurrence."
+        },
+        {
+          "term": "B",
+          "meaning": "The scale set by the terminal cap."
+        },
+        {
+          "term": "W",
+          "meaning": "The weight with a constant shift."
+        }
+      ],
+      "algorithm": {
+        "title": "Fit the terminal value",
+        "kind": "A profile for all states",
+        "steps": [
+          {
+            "title": "Choose the scale",
+            "detail": "Use the highest power of three in the weight.",
+            "math": "B=(H+1)/3^{H+1}",
+            "fallback": "Multiplying by the terminal power gives H plus one."
+          },
+          {
+            "title": "Check the terminal point",
+            "detail": "The shift can only increase the available cap.",
+            "math": "V_{H+1}\\le H+1\\le BW_{H+1}",
+            "fallback": "The profile dominates the terminal value."
+          },
+          {
+            "title": "Apply the comparison",
+            "detail": "The left and interior recurrences have no extra term.",
+            "math": "V_i\\le B(2H+3^i)",
+            "fallback": "Every index through H plus one is bounded."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.chain_value_profile",
+        "BanditRLProof.PolicyGradient.chain_value_upper"
+      ],
+      "source_theorems": [
+        {
+          "label": "Whole profile",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "V_i\\le\\frac{(H+1)W_i}{3^{H+1}}",
+          "fallback": "Bound the candidate sequence at all indices.",
+          "plain": "Bound the candidate sequence at all indices.",
+          "relationship": "The weight has nonnegative slack at nonterminal points.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Consider a candidate V with no immediate reward at nonterminal points. It satisfies V₀ = c V₁ and Vᵢ = c Mᵢ(V) on the interior, where c = H/(H+1) and 0 ≤ pᵢ ≤ 1/4. The terminal value is at most H+1.",
+            "assumptions": "The exact candidate equations, forward probabilities in the quarter interval and terminal value at most H plus one.",
+            "parameters": "Any index up to H plus one.",
+            "guarantee": "Bound the candidate sequence at all indices.",
+            "evaluation": "How is the factor of three in the denominator affected by the first forced step?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The comparison only needs an upper cap at the terminal state."
+          }
+        },
+        {
+          "label": "Starting point",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "V_0\\le(H+1)^2/3^H",
+          "fallback": "Extract the small initial value estimate.",
+          "plain": "Extract the small initial value estimate.",
+          "relationship": "Evaluate the previous result at zero.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Consider a candidate V with no immediate reward at nonterminal points. It satisfies V₀ = c V₁ and Vᵢ = c Mᵢ(V) on the interior, where c = H/(H+1) and 0 ≤ pᵢ ≤ 1/4. The terminal value is at most H+1.",
+            "assumptions": "The same candidate recurrence and cap.",
+            "parameters": "A natural length.",
+            "guarantee": "Extract the small initial value estimate.",
+            "evaluation": "How is the factor of three in the denominator affected by the first forced step?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The simplified upper bound is looser than the full starting profile."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A chain with one interior state",
+        "intro": "Take H = 1, a forward probability of one quarter and terminal value 2.",
+        "steps": [
+          {
+            "title": "Initial transition",
+            "detail": "The discount is one half.",
+            "math": "V_0=V_1/2",
+            "fallback": "The first value is half the second."
+          },
+          {
+            "title": "Interior equation",
+            "detail": "The right neighbor contributes a quarter after discount.",
+            "math": "V_1=1/4+3V_0/8",
+            "fallback": "Substitute the initial equation."
+          },
+          {
+            "title": "Solve",
+            "detail": "Eliminate the return from state 1.",
+            "math": "V_0=2/13,\\qquad V_1=4/13",
+            "fallback": "The first value is below the profile cap of two thirds."
+          }
+        ],
+        "takeaway": "The upper estimate can be loose for a short chain.",
+        "boundary": "The gap estimate is useful for sufficiently large H."
+      },
+      "proof_bridge": {
+        "title": "Evaluate the profile at the start",
+        "summary": "There is one more power of three in the terminal scale than in the final bound.",
+        "steps": [
+          {
+            "title": "Substitute zero",
+            "detail": "Only the constant and one remain in the numerator weight.",
+            "math": "V_0\\le\\frac{(H+1)(2H+1)}{3^{H+1}}",
+            "fallback": "The full width of the chain appears in the denominator."
+          },
+          {
+            "title": "Simplify",
+            "detail": "Upper bound the starting weight.",
+            "math": "2H+1\\le3(H+1)",
+            "fallback": "This introduces one factor of three."
+          },
+          {
+            "title": "Cancel",
+            "detail": "A single power cancels.",
+            "math": "V_0\\le(H+1)^2/3^H",
+            "fallback": "Exponential decay is visible in the simplified estimate."
+          }
+        ],
+        "boundary": "A small discounted value does not exclude eventual arrival with probability one. The arrival time matters."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 119 / PDF p. 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+          "sections": "The starting state"
+        }
+      ]
+    },
+    {
+      "slug": "rl-forward-chain",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 120 / PDF p. 132",
+        "pdf_page": 132,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Figure 10.1 and the value comparison in Proposition 10.1"
+      },
+      "notation": [
+        {
+          "term": "D",
+          "meaning": "The comparison sequence."
+        },
+        {
+          "term": "V",
+          "meaning": "The candidate satisfying the biased neighbor recurrence."
+        },
+        {
+          "term": "J",
+          "meaning": "An upper bound on the comparison value at zero."
+        },
+        {
+          "term": "c",
+          "meaning": "The discount H divided by H plus one."
+        }
+      ],
+      "algorithm": {
+        "title": "Count the transitions",
+        "kind": "A lower bound on the gap",
+        "steps": [
+          {
+            "title": "Set the boundary",
+            "detail": "A unit stream at the endpoint gives the reciprocal discount gap.",
+            "math": "D_{H+1}=H+1",
+            "fallback": "The first unit is included there."
+          },
+          {
+            "title": "Move one step",
+            "detail": "Earlier points earn nothing immediately.",
+            "math": "D_i=cD_{i+1}",
+            "fallback": "Each earlier step contributes one discount."
+          },
+          {
+            "title": "Iterate",
+            "detail": "There are H interior points and one initial step.",
+            "math": "D_0=c^{H+1}(H+1)",
+            "fallback": "Use H plus one discounts."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.chain_forward_return",
+        "BanditRLProof.PolicyGradient.chain_discount_lower",
+        "BanditRLProof.PolicyGradient.chain_forward_lower",
+        "BanditRLProof.PolicyGradient.chain_recurrence_gap"
+      ],
+      "source_theorems": [
+        {
+          "label": "Exact return",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "D_0=c^{H+1}(H+1)",
+          "fallback": "Count the steps before the first reward.",
+          "plain": "Count the steps before the first reward.",
+          "relationship": "Unroll the recurrence one index at a time.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Suppose H is positive, c = H/(H+1) and D is the value sequence for a comparison that moves right until H+1, then stays there earning one per step. Let J be any upper bound on D₀.",
+            "assumptions": "A forward recurrence through H and terminal value H plus one.",
+            "parameters": "Any natural H.",
+            "guarantee": "Count the steps before the first reward.",
+            "evaluation": "Why can the comparison use an upper bound J on the forward path's return?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The exponent includes the forced initial move."
+          }
+        },
+        {
+          "label": "Surviving discount",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "1/8\\le c^{H+1}",
+          "fallback": "At least one eighth of the terminal value survives discounting.",
+          "plain": "At least one eighth of the terminal value survives discounting.",
+          "relationship": "Compare the reciprocal power to twice Euler's number.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Suppose H is positive, c = H/(H+1) and D is the value sequence for a comparison that moves right until H+1, then stays there earning one per step. Let J be any upper bound on D₀.",
+            "assumptions": "H is at least one.",
+            "parameters": "An integer length.",
+            "guarantee": "At least one eighth of the terminal value survives discounting.",
+            "evaluation": "Why can the comparison use an upper bound J on the forward path's return?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The zero-length case would fail."
+          }
+        },
+        {
+          "label": "Comparison value",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "(H+1)/8\\le D_0",
+          "fallback": "Give a uniform lower estimate for the forward return.",
+          "plain": "Give a uniform lower estimate for the forward return.",
+          "relationship": "Multiply by the terminal value.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Suppose H is positive, c = H/(H+1) and D is the value sequence for a comparison that moves right until H+1, then stays there earning one per step. Let J be any upper bound on D₀.",
+            "assumptions": "Positive length and the forward recurrence.",
+            "parameters": "A comparison sequence D.",
+            "guarantee": "Give a uniform lower estimate for the forward return.",
+            "evaluation": "Why can the comparison use an upper bound J on the forward path's return?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The estimate is conservative."
+          }
+        },
+        {
+          "label": "Numerical gap",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "J-V_0\\ge (H+1)/8-(H+1)^2/3^H",
+          "fallback": "Subtract the candidate upper bound from the comparison lower bound.",
+          "plain": "Subtract the candidate upper bound from the comparison lower bound.",
+          "relationship": "Use transitivity for the comparator and antitonicity in the subtracted term.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Suppose H is positive, c = H/(H+1) and D is the value sequence for a comparison that moves right until H+1, then stays there earning one per step. Let J be any upper bound on D₀.",
+            "assumptions": "Positive length, forward and candidate recurrences with their stated terminal conditions, and J at least D at zero.",
+            "parameters": "A scalar benchmark J.",
+            "guarantee": "Subtract the candidate upper bound from the comparison lower bound.",
+            "evaluation": "Why can the comparison use an upper bound J on the forward path's return?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The bound can be negative at short lengths."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Four interior points",
+        "intro": "Choose H = 4, c = 4/5. For a simple witness every interior state of the candidate moves left.",
+        "steps": [
+          {
+            "title": "Compare the paths",
+            "detail": "The deterministic right path reaches the terminal in five moves.",
+            "math": "D_0=5(4/5)^5=1024/625",
+            "fallback": "The candidate stays in the first two states and earns zero."
+          },
+          {
+            "title": "Use the estimates",
+            "detail": "The comparison lower estimate and candidate upper estimate are both conservative.",
+            "math": "D_0\\ge5/8,\\quad V_0\\le25/81",
+            "fallback": "These are the two terms in the gap estimate."
+          },
+          {
+            "title": "Subtract",
+            "detail": "The difference is already positive for this length.",
+            "math": "5/8-25/81=205/648",
+            "fallback": "The true gap in this example is larger."
+          }
+        ],
+        "takeaway": "The gap estimate follows for any J at least D₀, including equality.",
+        "boundary": "A probability of zero is allowed by this scalar extension. The source's direct coordinates are strictly positive."
+      },
+      "proof_bridge": {
+        "title": "Bound the discount power from below",
+        "summary": "Use the reciprocal to obtain an upper estimate from the ordinary exponential.",
+        "steps": [
+          {
+            "title": "Separate the final factor",
+            "detail": "The reciprocal is one plus one over H.",
+            "math": "c^{-(H+1)}=(1+1/H)^H(1+1/H)",
+            "fallback": "H is positive."
+          },
+          {
+            "title": "Estimate each part",
+            "detail": "The first factor is at most Euler's number. The second is at most two.",
+            "math": "c^{-(H+1)}\\le 2e<8",
+            "fallback": "Inverting gives a lower bound of one eighth."
+          },
+          {
+            "title": "Use the comparator",
+            "detail": "The ordering J at least D₀ lets us replace the first term.",
+            "math": "J-V_0\\ge\\frac{H+1}{8}-\\frac{(H+1)^2}{3^H}",
+            "fallback": "Subtract the upper estimate for V at zero."
+          }
+        ],
+        "boundary": "The result assumes the recurrences and J at least as large as the always-forward value. It leaves the kernel connection and higher derivatives open."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 119 / PDF p. 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+          "sections": "The discount parameter"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 128 / PDF p. 140",
+          "pdf_page": 140,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=140",
+          "sections": "Source notes"
+        }
+      ]
     }
   ]
 }

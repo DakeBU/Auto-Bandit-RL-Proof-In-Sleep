@@ -49614,6 +49614,229 @@
         "BanditRL.OnlineTraining.problem_4_4",
         "BanditRL.OnlineTraining.logisticLoss"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_discount_range",
+      "title": "Discount interval",
+      "chapter": "rl-chain-discount",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Place the discount in its permitted interval.",
+      "math": "0\\le c<1",
+      "intuition": "Divide by the positive denominator.",
+      "why": "A factor of three between neighboring states controls a walk biased to the left. A forced move to the right from state zero requires a correction at the boundary.",
+      "position": "Discount interval",
+      "proof_idea": "Divide by the positive denominator.",
+      "lean_notes": "At zero length the discount vanishes.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chainDiscount"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_discount_cost",
+      "title": "Return scale",
+      "chapter": "rl-chain-discount",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Compute the reciprocal scale exactly.",
+      "math": "(1-c)(H+1)=1",
+      "intuition": "Multiply through by H plus one.",
+      "why": "A factor of three between neighboring states controls a walk biased to the left. A forced move to the right from state zero requires a correction at the boundary.",
+      "position": "Return scale",
+      "proof_idea": "Multiply through by H plus one.",
+      "lean_notes": "This identity does not need positive length.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chainDiscount"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_weight_positive",
+      "title": "Positive profile",
+      "chapter": "rl-chain-discount",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The comparison weight stays positive everywhere.",
+      "math": "0<W_i",
+      "intuition": "The geometric term is always positive.",
+      "why": "A factor of three between neighboring states controls a walk biased to the left. A forced move to the right from state zero requires a correction at the boundary.",
+      "position": "Positive profile",
+      "proof_idea": "The geometric term is always positive.",
+      "lean_notes": "The index need not be a state of this particular chain.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chainWeight"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_weight_reflect",
+      "title": "Left step",
+      "chapter": "rl-chain-comparison",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The first step respects the shifted profile.",
+      "math": "cW_1\\le W_0",
+      "intuition": "Multiply by H plus one and simplify.",
+      "why": "A candidate may include an extra term at each step. As long as it stays within a specified allowance, a maximum argument still bounds every coordinate by a scaled profile.",
+      "position": "Left step",
+      "proof_idea": "Multiply by H plus one and simplify.",
+      "lean_notes": "This step uses the special endpoint transition.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chainDiscount",
+        "BanditRLProof.PolicyGradient.chainWeight"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_weight_interior",
+      "title": "Interior step",
+      "chapter": "rl-chain-comparison",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Bound one neighbor combination.",
+      "math": "pW_{j+2}+(1-p)W_j\\le W_{j+1}",
+      "intuition": "Only the coefficient of the geometric term matters.",
+      "why": "A candidate may include an extra term at each step. As long as it stays within a specified allowance, a maximum argument still bounds every coordinate by a scaled profile.",
+      "position": "Interior step",
+      "proof_idea": "Only the coefficient of the geometric term matters.",
+      "lean_notes": "This algebraic inequality only needs the upper restriction on p.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chainWeight"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_comparison",
+      "title": "Comparison",
+      "chapter": "rl-chain-comparison",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Control all entries of the inhomogeneous recurrence.",
+      "math": "X_i\\le BW_i\\quad(0\\le i\\le H+1)",
+      "intuition": "Compare the maximal excess with its own discounted value.",
+      "why": "A candidate may include an extra term at each step. As long as it stays within a specified allowance, a maximum argument still bounds every coordinate by a scaled profile.",
+      "position": "Comparison",
+      "proof_idea": "Compare the maximal excess with its own discounted value.",
+      "lean_notes": "The argument allows signed sequences and an empty interior.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chain_discount_range",
+        "BanditRLProof.PolicyGradient.chain_weight_interior"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_value_profile",
+      "title": "Whole profile",
+      "chapter": "rl-chain-profile",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Bound the candidate sequence at all indices.",
+      "math": "V_i\\le\\frac{(H+1)W_i}{3^{H+1}}",
+      "intuition": "The weight has nonnegative slack at nonterminal points.",
+      "why": "Use the terminal cap to determine the scale of the positive weight. The same comparison bounds each intermediate value, with a particularly small estimate at the starting point.",
+      "position": "Whole profile",
+      "proof_idea": "The weight has nonnegative slack at nonterminal points.",
+      "lean_notes": "The comparison only needs an upper cap at the terminal state.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chain_comparison",
+        "BanditRLProof.PolicyGradient.chain_weight_reflect",
+        "BanditRLProof.PolicyGradient.chain_weight_positive",
+        "BanditRLProof.PolicyGradient.chain_discount_range"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_value_upper",
+      "title": "Starting point",
+      "chapter": "rl-chain-profile",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Extract the small initial value estimate.",
+      "math": "V_0\\le(H+1)^2/3^H",
+      "intuition": "Evaluate the previous result at zero.",
+      "why": "Use the terminal cap to determine the scale of the positive weight. The same comparison bounds each intermediate value, with a particularly small estimate at the starting point.",
+      "position": "Starting point",
+      "proof_idea": "Evaluate the previous result at zero.",
+      "lean_notes": "The simplified upper bound is looser than the full starting profile.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chain_value_profile"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_forward_return",
+      "title": "Exact return",
+      "chapter": "rl-forward-chain",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Count the steps before the first reward.",
+      "math": "D_0=c^{H+1}(H+1)",
+      "intuition": "Unroll the recurrence one index at a time.",
+      "why": "The first reward comes after H+1 transitions. A uniform lower bound on the surviving discount and an upper bound on the candidate value give the gap by subtraction.",
+      "position": "Exact return",
+      "proof_idea": "Unroll the recurrence one index at a time.",
+      "lean_notes": "The exponent includes the forced initial move.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chainDiscount"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_discount_lower",
+      "title": "Surviving discount",
+      "chapter": "rl-forward-chain",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "At least one eighth of the terminal value survives discounting.",
+      "math": "1/8\\le c^{H+1}",
+      "intuition": "Compare the reciprocal power to twice Euler's number.",
+      "why": "The first reward comes after H+1 transitions. A uniform lower bound on the surviving discount and an upper bound on the candidate value give the gap by subtraction.",
+      "position": "Surviving discount",
+      "proof_idea": "Compare the reciprocal power to twice Euler's number.",
+      "lean_notes": "The zero-length case would fail.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chainDiscount"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_forward_lower",
+      "title": "Comparison value",
+      "chapter": "rl-forward-chain",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Give a uniform lower estimate for the forward return.",
+      "math": "(H+1)/8\\le D_0",
+      "intuition": "Multiply by the terminal value.",
+      "why": "The first reward comes after H+1 transitions. A uniform lower bound on the surviving discount and an upper bound on the candidate value give the gap by subtraction.",
+      "position": "Comparison value",
+      "proof_idea": "Multiply by the terminal value.",
+      "lean_notes": "The estimate is conservative.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chain_forward_return",
+        "BanditRLProof.PolicyGradient.chain_discount_lower"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_recurrence_gap",
+      "title": "Numerical gap",
+      "chapter": "rl-forward-chain",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "Subtract the candidate upper bound from the comparison lower bound.",
+      "math": "J-V_0\\ge (H+1)/8-(H+1)^2/3^H",
+      "intuition": "Use transitivity for the comparator and antitonicity in the subtracted term.",
+      "why": "The first reward comes after H+1 transitions. A uniform lower bound on the surviving discount and an upper bound on the candidate value give the gap by subtraction.",
+      "position": "Numerical gap",
+      "proof_idea": "Use transitivity for the comparator and antitonicity in the subtracted term.",
+      "lean_notes": "The bound can be negative at short lengths.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chain_forward_lower",
+        "BanditRLProof.PolicyGradient.chain_value_upper"
+      ]
     }
   ]
 }

@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Figure 10.1 and the value comparison in Proposition 10.1, printed p. 120 / PDF p. 132",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Suppose H is positive, c = H/(H+1) and D is the value sequence for a comparison that moves right until H+1, then stays there earning one per step. Let J be any upper bound on D₀.",
+    "The comparison return is only a lower witness for J."
+  ],
+  "representation": [
+    "The result assumes the recurrences and J at least as large as the always-forward value. It leaves the kernel connection and higher derivatives open.",
+    "The terminal equation for D is exact while V needs only an upper cap."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.chain_forward_return": {
+      "header": "theorem chain_forward_return (H : ℕ) (D : ℕ → ℝ)\n    (hd : ∀ i ≤ H, D i = chainDiscount H * D (i+1))\n    (ht : D (H+1) = (H:ℝ)+1) :\n    D 0 = chainDiscount H ^ (H+1) * ((H:ℝ)+1)",
+      "sha256": "e9f19417da6017e417988621ac034148e78fc05d2cf71e82b32c100b4eec06cc"
+    },
+    "BanditRLProof.PolicyGradient.chain_discount_lower": {
+      "header": "theorem chain_discount_lower (H : ℕ) (h : 1 ≤ H) :\n    (1:ℝ) / 8 ≤ chainDiscount H ^ (H+1)",
+      "sha256": "fb253670b86dd209bc561fa40f7cd0177dd5027fb1e040fdb90c8e9bf45680ee"
+    },
+    "BanditRLProof.PolicyGradient.chain_forward_lower": {
+      "header": "theorem chain_forward_lower (H : ℕ) (h : 1 ≤ H) (D : ℕ → ℝ)\n    (hd : ∀ i ≤ H, D i = chainDiscount H * D (i+1))\n    (ht : D (H+1) = (H:ℝ)+1) :\n    ((H:ℝ)+1)/8 ≤ D 0",
+      "sha256": "e7860176c7cd917ff6fe939a44be4d344565b894ddad1cbfa076f6527624bfc2"
+    },
+    "BanditRLProof.PolicyGradient.chain_recurrence_gap": {
+      "header": "theorem chain_recurrence_gap (H : ℕ) (h : 1 ≤ H) (p V D : ℕ → ℝ) (J : ℝ)\n    (hp : ∀ j < H, p (j+1) ∈ Set.Icc (0:ℝ) (1/4))\n    (hl : V 0 = chainDiscount H * V 1)\n    (hi : ∀ j < H, V (j+1) = chainDiscount H * (p (j+1) * V (j+2) + (1-p (j+1)) * V j))\n    (ht : V (H+1) ≤ (H:ℝ)+1)\n    (hd : ∀ i ≤ H, D i = chainDiscount H * D (i+1))\n    (he : D (H+1) = (H:ℝ)+1)\n    (hj : D 0 ≤ J) :\n    ((H:ℝ)+1)/8 - ((H:ℝ)+1)^2/3^H ≤ J - V 0",
+      "sha256": "9ad969b28ff2196193944188705c45ee3f207492c35f9c9da6904cae169b38ed"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ForwardChain.lean": "6a2e2466be643b0a25b3a02658441f8e6529949bcc1511f1e885f2471963ff35"
+  },
+  "blind_packet_sha256": "becd34ffae91385347c1b6ddfd0096384bdc01cc1ab033f7acaf1eb096ca5819",
+  "packet_digests": [
+    "becd34ffae91385347c1b6ddfd0096384bdc01cc1ab033f7acaf1eb096ca5819"
+  ],
+  "reviewed_statement": "theorem chain_forward_return (H : ℕ) (D : ℕ → ℝ)\n    (hd : ∀ i ≤ H, D i = chainDiscount H * D (i+1))\n    (ht : D (H+1) = (H:ℝ)+1) :\n    D 0 = chainDiscount H ^ (H+1) * ((H:ℝ)+1)\n\ntheorem chain_discount_lower (H : ℕ) (h : 1 ≤ H) :\n    (1:ℝ) / 8 ≤ chainDiscount H ^ (H+1)\n\ntheorem chain_forward_lower (H : ℕ) (h : 1 ≤ H) (D : ℕ → ℝ)\n    (hd : ∀ i ≤ H, D i = chainDiscount H * D (i+1))\n    (ht : D (H+1) = (H:ℝ)+1) :\n    ((H:ℝ)+1)/8 ≤ D 0\n\ntheorem chain_recurrence_gap (H : ℕ) (h : 1 ≤ H) (p V D : ℕ → ℝ) (J : ℝ)\n    (hp : ∀ j < H, p (j+1) ∈ Set.Icc (0:ℝ) (1/4))\n    (hl : V 0 = chainDiscount H * V 1)\n    (hi : ∀ j < H, V (j+1) = chainDiscount H * (p (j+1) * V (j+2) + (1-p (j+1)) * V j))\n    (ht : V (H+1) ≤ (H:ℝ)+1)\n    (hd : ∀ i ≤ H, D i = chainDiscount H * D (i+1))\n    (he : D (H+1) = (H:ℝ)+1)\n    (hj : D 0 ≤ J) :\n    ((H:ℝ)+1)/8 - ((H:ℝ)+1)^2/3^H ≤ J - V 0",
+  "correspondence": "This is the numerical part of the value comparison and leaves Proposition 10.1 open."
+}
