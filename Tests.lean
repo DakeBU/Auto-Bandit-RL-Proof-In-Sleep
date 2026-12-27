@@ -197,6 +197,7 @@ import Tests.OnlineStrongMonotonicityCanary
 import Tests.OnlineEntropyL1Canary
 import Tests.OnlineEntropyKLBoundaryCanary
 import Tests.OnlineKTPotentialCanary
+import Tests.OnlineKTWealthCanary
 import Tests.OnlineAdaptivePotentialCanary
 import Tests.OnlineAdaptiveOSDCanary
 import Tests.OnlineGammaEstimatesCanary
@@ -205,3 +206,4 @@ import Tests.OnlineUnboundedOGDCanary
 import Tests.ConfidenceIntervalsCanary
 import Tests.OnlineGammaSimplexCanary
 import Tests.OnlineConvexSimplexMaximumCanary
+import Tests.OnlineGammaPropertiesCanary
