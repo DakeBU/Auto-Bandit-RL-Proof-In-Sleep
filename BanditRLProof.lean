@@ -1402,3 +1402,7 @@ import BanditRLProof.OnlineFixedOracle
 import BanditRLProof.RL.TableVector
 import BanditRLProof.RL.TableDerivative
 import BanditRLProof.RL.TableAscent
+import BanditRLProof.RL.MismatchProbability
+import BanditRLProof.RL.UniformBarrierGap
+import BanditRLProof.RL.BarrierStepCount
+import BanditRLProof.RL.BarrierTuning

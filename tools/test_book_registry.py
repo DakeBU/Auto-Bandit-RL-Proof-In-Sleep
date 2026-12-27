@@ -4092,6 +4092,32 @@ class BookRegistryTests(unittest.TestCase):
                 self.assertEqual([chapter], nodes[key]["chapters"])
                 self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
 
+    def test_barrier_weight_initial_gap_and_iteration_budget_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-mismatch-probability", (
+                "mismatch_unit", "occupancy_mismatch_unit",
+            )),
+            ("rl-uniform-barrier-gap", (
+                "logit_return_bounds", "uniform_penalty_zero", "uniform_barrier_gap",
+            )),
+            ("rl-barrier-step-count", (
+                "barrier_stationarity_steps", "barrier_beta_cost", "barrier_step_envelope",
+            )),
+            ("rl-barrier-tuning", (
+                "tuned_barrier_identity", "tuned_barrier_size", "barrier_iteration_budget",
+                "barrierWeight",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.PolicyGradient." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
     def test_sleeping_kt_and_policy_comparisons_have_distinct_owners(self):
         registry = self.registry(verified=True)
         nodes = membership_index(registry)

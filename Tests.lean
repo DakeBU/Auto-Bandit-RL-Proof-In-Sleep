@@ -789,3 +789,7 @@ import Tests.OnlineFixedOracle
 import Tests.TableVector
 import Tests.TableDerivative
 import Tests.TableAscent
+import Tests.MismatchProbability
+import Tests.UniformBarrierGap
+import Tests.BarrierStepCount
+import Tests.BarrierTuning

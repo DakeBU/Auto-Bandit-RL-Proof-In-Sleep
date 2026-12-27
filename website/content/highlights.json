@@ -45440,6 +45440,203 @@
       "dependencies": [
         "BanditRLProof.PolicyGradient.tabular_ascent_witness"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.mismatch_unit",
+      "title": "Normalized ratio floor",
+      "chapter": "rl-mismatch-probability",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The largest covered probability ratio is at least one.",
+      "math": "1\\le\\max_s|d(s)/m(s)|",
+      "intuition": "Use the pointwise characterization at the maximum itself and sum over the support.",
+      "why": "If every target mass were strictly smaller than the same fraction of the reference mass, the total target mass would be below one. Normalization rules this out.",
+      "position": "Normalized ratio floor",
+      "proof_idea": "Use the pointwise characterization at the maximum itself and sum over the support.",
+      "lean_notes": "Shared zeros are assigned zero.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.finite_mismatch"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.occupancy_mismatch_unit",
+      "title": "The visitation ratio",
+      "chapter": "rl-mismatch-probability",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The same floor holds for the state visitation of a stationary comparator.",
+      "math": "M(\\mu,d_\\rho^\\sigma)\\ge1",
+      "intuition": "Use total discounted flow and sum out the action before applying the ratio floor.",
+      "why": "If every target mass were strictly smaller than the same fraction of the reference mass, the total target mass would be below one. Normalization rules this out.",
+      "position": "The visitation ratio",
+      "proof_idea": "Use total discounted flow and sum out the action before applying the ratio floor.",
+      "lean_notes": "The comparator need not be optimal here.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.mismatch_unit",
+        "BanditRLProof.DiscountedRL.average_flow"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.logit_return_bounds",
+      "title": "Return interval",
+      "chapter": "rl-uniform-barrier-gap",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The ordinary softmax return lies in the discounted reward interval.",
+      "math": "0\\le J(\\theta)\\le H",
+      "intuition": "Integrate the pathwise bounds with the training and policy laws.",
+      "why": "At any uniform policy all row divergences vanish. Every later penalty is nonnegative before subtraction. The improvement can therefore be no larger than the ceiling for an ordinary return.",
+      "position": "Return interval",
+      "proof_idea": "Integrate the pathwise bounds with the training and policy laws.",
+      "lean_notes": "The bound also covers zero discount.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.pathReturn_bounds",
+        "BanditRLProof.DiscountedRL.pathReturn_integrable"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.uniform_penalty_zero",
+      "title": "Cancellation at every uniform row",
+      "chapter": "rl-uniform-barrier-gap",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The normalized penalty is exactly zero at a uniform start.",
+      "math": "L(\\theta_0)=J(\\theta_0)",
+      "intuition": "Each ratio in every row divergence is one.",
+      "why": "At any uniform policy all row divergences vanish. Every later penalty is nonnegative before subtraction. The improvement can therefore be no larger than the ceiling for an ordinary return.",
+      "position": "Cancellation at every uniform row",
+      "proof_idea": "Each ratio in every row divergence is one.",
+      "lean_notes": "The start need not be the zero table.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.barrier_average"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.uniform_barrier_gap",
+      "title": "A global improvement bound",
+      "chapter": "rl-uniform-barrier-gap",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "The barrier objective can improve by at most the return ceiling.",
+      "math": "L(z)-L(\\theta_0)\\le H",
+      "intuition": "Use nonnegativity at the uniform start and the upper bound for each candidate.",
+      "why": "At any uniform policy all row divergences vanish. Every later penalty is nonnegative before subtraction. The improvement can therefore be no larger than the ceiling for an ordinary return.",
+      "position": "A global improvement bound",
+      "proof_idea": "Use nonnegativity at the uniform start and the upper bound for each candidate.",
+      "lean_notes": "This bounds the supremum gap without a maximizer.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.logit_return_bounds",
+        "BanditRLProof.PolicyGradient.uniform_penalty_zero",
+        "BanditRLProof.PolicyGradient.barrier_bounds"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.barrier_stationarity_steps",
+      "title": "Cost at the stationarity threshold",
+      "chapter": "rl-barrier-step-count",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The reciprocal squared threshold gives this exact identity.",
+      "math": "H=8\\beta n^2m^2/(\\delta\\kappa^2)",
+      "intuition": "Substitute the norm tolerance and clear positive denominators.",
+      "why": "The upper bound on the smoothness coefficient has a return term and a penalty term. Dividing by the squared stationarity tolerance scales them differently.",
+      "position": "Cost at the stationarity threshold",
+      "proof_idea": "Substitute the norm tolerance and clear positive denominators.",
+      "lean_notes": "Only the nonzero denominators are needed algebraically.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.barrier_beta_cost",
+      "title": "Two contributions",
+      "chapter": "rl-barrier-step-count",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The return part and penalty part have different denominators.",
+      "math": "H\\le H_1+H_2",
+      "intuition": "Replace β by its assumed upper bound, relax the numerator γ and expand.",
+      "why": "The upper bound on the smoothness coefficient has a return term and a penalty term. Dividing by the squared stationarity tolerance scales them differently.",
+      "position": "Two contributions",
+      "proof_idea": "Replace β by its assumed upper bound, relax the numerator γ and expand.",
+      "lean_notes": "The inequality does not establish smoothness.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.barrier_step_envelope",
+      "title": "A common denominator",
+      "chapter": "rl-barrier-step-count",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "Both contributions fit the same denominator when the weight is at most one.",
+      "math": "H\\le\\frac{80n^2m^2}{\\delta^4\\kappa^2}",
+      "intuition": "The inequality δ cubed times κ at most n bounds the second term by another sixteen copies of the common factor.",
+      "why": "The upper bound on the smoothness coefficient has a return term and a penalty term. Dividing by the squared stationarity tolerance scales them differently.",
+      "position": "A common denominator",
+      "proof_idea": "The inequality δ cubed times κ at most n bounds the second term by another sixteen copies of the common factor.",
+      "lean_notes": "The coefficient eighty is sufficient.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.barrier_beta_cost"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.tuned_barrier_identity",
+      "title": "Weight and error",
+      "chapter": "rl-barrier-tuning",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The selected positive weight realizes the prescribed error exactly.",
+      "math": "K>0,\\qquad 2KM/\\delta=\\varepsilon",
+      "intuition": "Use positivity of the discount gap and mismatch to cancel the common factors.",
+      "why": "Solve the performance comparison for the desired error. The resulting weight is small enough to combine the two cost terms. Its inverse square contributes the last factor four.",
+      "position": "Weight and error",
+      "proof_idea": "Use positivity of the discount gap and mismatch to cancel the common factors.",
+      "lean_notes": "No small-error condition is needed for the identity.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.tuned_barrier_size",
+      "title": "A small barrier weight",
+      "chapter": "rl-barrier-tuning",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The selected coefficient meets the small-weight condition.",
+      "math": "K\\le1/2",
+      "intuition": "Bound the numerator by one and the denominator from below by two.",
+      "why": "Solve the performance comparison for the desired error. The resulting weight is small enough to combine the two cost terms. Its inverse square contributes the last factor four.",
+      "position": "A small barrier weight",
+      "proof_idea": "Bound the numerator by one and the denominator from below by two.",
+      "lean_notes": "This sharpens the sufficient upper bound one used in the proof.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.barrier_iteration_budget",
+      "title": "The scalar budget",
+      "chapter": "rl-barrier-tuning",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The expression for the stationarity horizon is bounded by the printed budget.",
+      "math": "H\\le\\frac{320n^2m^2M^2}{\\delta^6\\varepsilon^2}",
+      "intuition": "Apply the common-denominator inequality and substitute the weight.",
+      "why": "Solve the performance comparison for the desired error. The resulting weight is small enough to combine the two cost terms. Its inverse square contributes the last factor four.",
+      "position": "The scalar budget",
+      "proof_idea": "Apply the common-denominator inequality and substitute the weight.",
+      "lean_notes": "The bound still needs the actual smooth ascent and performance arguments.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.barrier_stationarity_steps",
+        "BanditRLProof.PolicyGradient.barrier_step_envelope",
+        "BanditRLProof.PolicyGradient.tuned_barrier_identity",
+        "BanditRLProof.PolicyGradient.tuned_barrier_size"
+      ]
     }
   ]
 }

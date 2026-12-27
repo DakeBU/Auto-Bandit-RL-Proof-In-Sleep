@@ -124261,6 +124261,778 @@
           "sections": "Smoothness in Corollary 10.5"
         }
       ]
+    },
+    {
+      "slug": "rl-mismatch-probability",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 124 / PDF p. 136",
+        "pdf_page": 136,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=136",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Corollary 10.5, the ratio lower bound"
+      },
+      "notation": [
+        {
+          "term": "m",
+          "meaning": "Training mass by state."
+        },
+        {
+          "term": "d",
+          "meaning": "Target state mass."
+        },
+        {
+          "term": "M",
+          "meaning": "Largest absolute target to training ratio."
+        },
+        {
+          "term": "\\rho",
+          "meaning": "Initial evaluation law."
+        }
+      ],
+      "algorithm": {
+        "title": "Sum the coordinate inequalities",
+        "kind": "Two probability masses",
+        "steps": [
+          {
+            "title": "Check coverage",
+            "detail": "Exclude a target mass at a state missed by the reference.",
+            "math": "m(s)=0\\Rightarrow d(s)=0",
+            "fallback": "Zero reference mass implies zero target mass."
+          },
+          {
+            "title": "Use the same factor at every state",
+            "detail": "At a positive reference mass multiply the ratio inequality through. At a common zero the result holds directly.",
+            "math": "d(s)\\le M m(s)",
+            "fallback": "Target mass is at most M times reference mass."
+          },
+          {
+            "title": "Sum over states",
+            "detail": "Both distributions are normalized.",
+            "math": "1\\le M\\cdot1",
+            "fallback": "The maximum ratio cannot be smaller than one."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.mismatch_unit",
+        "BanditRLProof.PolicyGradient.occupancy_mismatch_unit"
+      ],
+      "source_theorems": [
+        {
+          "label": "Normalized ratio floor",
+          "pages": "printed 124 / PDF 136",
+          "pdf_page": 136,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=136",
+          "math": "1\\le\\max_s|d(s)/m(s)|",
+          "fallback": "The largest covered probability ratio is at least one.",
+          "plain": "The largest covered probability ratio is at least one.",
+          "relationship": "Use the pointwise characterization at the maximum itself and sum over the support.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The reference and target are nonnegative probability masses on a nonempty finite set. A state of zero reference mass must have zero target mass. Apply this to normalized discounted visitation under an arbitrary stationary policy.",
+            "assumptions": "Both masses are nonnegative and have total one. The target is covered.",
+            "parameters": "Finite nonempty index set.",
+            "guarantee": "The largest covered probability ratio is at least one.",
+            "evaluation": "Test equal concentrated distributions, a ratio of two and disjoint support."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Shared zeros are assigned zero."
+          }
+        },
+        {
+          "label": "The visitation ratio",
+          "pages": "printed 124 / PDF 136",
+          "pdf_page": 136,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=136",
+          "math": "M(\\mu,d_\\rho^\\sigma)\\ge1",
+          "fallback": "The same floor holds for the state visitation of a stationary comparator.",
+          "plain": "The same floor holds for the state visitation of a stationary comparator.",
+          "relationship": "Use total discounted flow and sum out the action before applying the ratio floor.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "The reference and target are nonnegative probability masses on a nonempty finite set. A state of zero reference mass must have zero target mass. Apply this to normalized discounted visitation under an arbitrary stationary policy.",
+            "assumptions": "Probability training and evaluation laws, Markov comparator and coverage.",
+            "parameters": "Discount from zero inclusive to one exclusive.",
+            "guarantee": "The same floor holds for the state visitation of a stationary comparator.",
+            "evaluation": "Test equal concentrated distributions, a ratio of two and disjoint support."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The comparator need not be optimal here."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two states show the role of coverage",
+        "intro": "Use a target concentrated at the first state and vary only the reference.",
+        "steps": [
+          {
+            "title": "Identical weights",
+            "detail": "The second state is a common zero. It contributes a zero quotient.",
+            "math": "m=d=(1,0),\\quad M=1",
+            "fallback": "Equal masses give equality."
+          },
+          {
+            "title": "Split the reference",
+            "detail": "The first state now carries only half the training mass.",
+            "math": "m=(1/2,1/2),\\quad M=2",
+            "fallback": "The first ratio doubles."
+          },
+          {
+            "title": "Miss the target",
+            "detail": "The first quotient is undefined in ordinary arithmetic. Totalized division would give zero here.",
+            "math": "m=(0,1),\\quad d=(1,0)",
+            "fallback": "These disjoint supports violate coverage."
+          }
+        ],
+        "takeaway": "The third comparison is excluded from the finite covered ratio argument.",
+        "boundary": "A finite value returned by a division convention does not establish coverage."
+      },
+      "proof_bridge": {
+        "title": "Why the target is a probability mass",
+        "summary": "Use the discounted state-action distribution D of the comparator begun under the evaluation law.",
+        "steps": [
+          {
+            "title": "Use normalized flow",
+            "detail": "The mass identity already includes the factor one minus the discount.",
+            "math": "\\sum_{s,a}D(s,a)=1",
+            "fallback": "The discounted mass is normalized."
+          },
+          {
+            "title": "Sum out the action",
+            "detail": "Nonnegative entries give a nonnegative marginal at each state.",
+            "math": "d(s)=\\sum_a D(s,a)",
+            "fallback": "The state weight comes from the comparator."
+          },
+          {
+            "title": "Compare with the training law",
+            "detail": "The reference is the initial training distribution.",
+            "math": "m(s)=\\mu(\\{s\\})",
+            "fallback": "Use the training probability of the singleton state."
+          }
+        ],
+        "boundary": "The lower bound alone gives no upper bound on the mismatch."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 123 / PDF p. 135",
+          "pdf_page": 135,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=135",
+          "sections": "Definition of mismatch"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 122 / PDF p. 134",
+          "pdf_page": 134,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=134",
+          "sections": "Training and evaluation laws"
+        }
+      ]
+    },
+    {
+      "slug": "rl-uniform-barrier-gap",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 124 / PDF p. 136",
+        "pdf_page": 136,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=136",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Corollary 10.5, initial improvement"
+      },
+      "notation": [
+        {
+          "term": "J",
+          "meaning": "Return from the training law."
+        },
+        {
+          "term": "L",
+          "meaning": "Regularized objective."
+        },
+        {
+          "term": "H",
+          "meaning": "Discounted return ceiling."
+        },
+        {
+          "term": "U",
+          "meaning": "Uniform action law."
+        }
+      ],
+      "algorithm": {
+        "title": "Compare two objective values",
+        "kind": "The initial objective gap",
+        "steps": [
+          {
+            "title": "Bound the unregularized return",
+            "detail": "A stage reward lies between zero and one. Discounted sums and their expectations preserve the interval.",
+            "math": "0\\le J(z)\\le H=1/(1-\\gamma)",
+            "fallback": "Returns lie between zero and the geometric sum."
+          },
+          {
+            "title": "Start with a uniform policy",
+            "detail": "All row log ratios are zero at the starting table.",
+            "math": "L(\\theta_0)=J(\\theta_0)",
+            "fallback": "The initial penalty vanishes."
+          },
+          {
+            "title": "Use the penalty sign",
+            "detail": "At every later table, subtracting nonnegative divergence can only decrease the objective.",
+            "math": "L(z)\\le J(z)",
+            "fallback": "The penalized objective is bounded by the ordinary return."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.logit_return_bounds",
+        "BanditRLProof.PolicyGradient.uniform_penalty_zero",
+        "BanditRLProof.PolicyGradient.uniform_barrier_gap"
+      ],
+      "source_theorems": [
+        {
+          "label": "Return interval",
+          "pages": "printed 124 / PDF 136",
+          "pdf_page": 136,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=136",
+          "math": "0\\le J(\\theta)\\le H",
+          "fallback": "The ordinary softmax return lies in the discounted reward interval.",
+          "plain": "The ordinary softmax return lies in the discounted reward interval.",
+          "relationship": "Integrate the pathwise bounds with the training and policy laws.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use finite discounted dynamics with rewards in the unit interval. The training distribution is a probability law. For the improvement bound take a nonnegative barrier weight and an initial policy uniform at every state.",
+            "assumptions": "Rewards in the unit interval and discount below one.",
+            "parameters": "Any logit table, nonnegative discount and a probability start.",
+            "guarantee": "The ordinary softmax return lies in the discounted reward interval.",
+            "evaluation": "Test shifted logits, a negative coefficient at exact uniformity and endpoint rewards."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The bound also covers zero discount."
+          }
+        },
+        {
+          "label": "Cancellation at every uniform row",
+          "pages": "printed 124 / PDF 136",
+          "pdf_page": 136,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=136",
+          "math": "L(\\theta_0)=J(\\theta_0)",
+          "fallback": "The normalized penalty is exactly zero at a uniform start.",
+          "plain": "The normalized penalty is exactly zero at a uniform start.",
+          "relationship": "Each ratio in every row divergence is one.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use finite discounted dynamics with rewards in the unit interval. The training distribution is a probability law. For the improvement bound take a nonnegative barrier weight and an initial policy uniform at every state.",
+            "assumptions": "Every action probability equals the reciprocal of the action count.",
+            "parameters": "Any real coefficient and any real table objective.",
+            "guarantee": "The normalized penalty is exactly zero at a uniform start.",
+            "evaluation": "Test shifted logits, a negative coefficient at exact uniformity and endpoint rewards."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The start need not be the zero table."
+          }
+        },
+        {
+          "label": "A global improvement bound",
+          "pages": "printed 124 / PDF 136",
+          "pdf_page": 136,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=136",
+          "math": "L(z)-L(\\theta_0)\\le H",
+          "fallback": "The barrier objective can improve by at most the return ceiling.",
+          "plain": "The barrier objective can improve by at most the return ceiling.",
+          "relationship": "Use nonnegativity at the uniform start and the upper bound for each candidate.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Use finite discounted dynamics with rewards in the unit interval. The training distribution is a probability law. For the improvement bound take a nonnegative barrier weight and an initial policy uniform at every state.",
+            "assumptions": "The barrier coefficient is nonnegative and the initial policy is uniform.",
+            "parameters": "Any comparison table for the same objective.",
+            "guarantee": "The barrier objective can improve by at most the return ceiling.",
+            "evaluation": "Test shifted logits, a negative coefficient at exact uniformity and endpoint rewards."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This bounds the supremum gap without a maximizer."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Uniform logits need not be zero",
+        "intro": "Use two actions with both logits equal to three in every row.",
+        "steps": [
+          {
+            "title": "Evaluate softmax",
+            "detail": "The common exponential cancels in the probability.",
+            "math": "e^3/(e^3+e^3)=1/2",
+            "fallback": "Both probabilities are one half."
+          },
+          {
+            "title": "Evaluate a log ratio",
+            "detail": "The two distributions agree on each action.",
+            "math": "\\log((1/2)/(1/2))=0",
+            "fallback": "The log ratio is zero."
+          },
+          {
+            "title": "Sum over the actions",
+            "detail": "Every weighted contribution is zero.",
+            "math": "D_{\\rm KL}(U\\|U)=0",
+            "fallback": "The divergence from the uniform law is zero."
+          }
+        ],
+        "takeaway": "A common logit shift changes the parameters without changing their action probabilities.",
+        "boundary": "The exact cancellation at this start works even for negative weight. The global upper bound uses a nonnegative weight."
+      },
+      "proof_bridge": {
+        "title": "Why a ceiling suffices",
+        "summary": "Evaluate the worst possible improvement by separate upper and lower bounds.",
+        "steps": [
+          {
+            "title": "At the start",
+            "detail": "Cancellation leaves an expectation of nonnegative discounted returns.",
+            "math": "L(\\theta_0)\\ge0",
+            "fallback": "The initial objective is nonnegative."
+          },
+          {
+            "title": "At a candidate",
+            "detail": "The objective cannot exceed the largest discounted return.",
+            "math": "L(z)\\le H",
+            "fallback": "Every candidate lies under the same ceiling."
+          },
+          {
+            "title": "Subtract the initial value",
+            "detail": "This bound is uniform over all candidates, so the supremum need not be achieved.",
+            "math": "L(z)-L(\\theta_0)\\le H",
+            "fallback": "Improvement is at most the return ceiling."
+          }
+        ],
+        "boundary": "An arbitrary nonuniform starting table can have negative regularized value."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 122 / PDF p. 134",
+          "pdf_page": 134,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=134",
+          "sections": "The normalized objective"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 123 / PDF p. 135",
+          "pdf_page": 135,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=135",
+          "sections": "The role of smoothness"
+        }
+      ]
+    },
+    {
+      "slug": "rl-barrier-step-count",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 124 / PDF p. 136",
+        "pdf_page": 136,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=136",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Corollary 10.5, bounding the step count"
+      },
+      "notation": [
+        {
+          "term": "n",
+          "meaning": "State count."
+        },
+        {
+          "term": "m",
+          "meaning": "Action count."
+        },
+        {
+          "term": "\\delta",
+          "meaning": "One minus the discount."
+        },
+        {
+          "term": "\\kappa",
+          "meaning": "Positive barrier coefficient."
+        }
+      ],
+      "algorithm": {
+        "title": "Compute the cost of a tolerance",
+        "kind": "From a gradient tolerance to the coefficient eighty",
+        "steps": [
+          {
+            "title": "Read the target norm",
+            "detail": "Use the Euclidean stationarity threshold from Theorem 10.4.",
+            "math": "\\tau=\\kappa/(2nm)",
+            "fallback": "Divide the weight by twice the number of entries."
+          },
+          {
+            "title": "Include the objective gap",
+            "detail": "The ascent estimate uses a gap no larger than the geometric return ceiling.",
+            "math": "H=2\\beta/(\\delta\\tau^2)",
+            "fallback": "Divide twice the scaled smoothness by the squared tolerance."
+          },
+          {
+            "title": "Clear the nested fraction",
+            "detail": "Squaring the factor two in the denominator contributes a factor four.",
+            "math": "H=\\frac{8\\beta n^2m^2}{\\delta\\kappa^2}",
+            "fallback": "The leading factor is eight."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.barrier_stationarity_steps",
+        "BanditRLProof.PolicyGradient.barrier_beta_cost",
+        "BanditRLProof.PolicyGradient.barrier_step_envelope"
+      ],
+      "source_theorems": [
+        {
+          "label": "Cost at the stationarity threshold",
+          "pages": "printed 124 / PDF 136",
+          "pdf_page": 136,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=136",
+          "math": "H=8\\beta n^2m^2/(\\delta\\kappa^2)",
+          "fallback": "The reciprocal squared threshold gives this exact identity.",
+          "plain": "The reciprocal squared threshold gives this exact identity.",
+          "relationship": "Substitute the norm tolerance and clear positive denominators.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Write n and m for the state and action counts, δ for one minus the discount, and κ for the positive barrier coefficient. Evaluate the scalar expression obtained from the smooth ascent bound.",
+            "assumptions": "Positive weight and positive count parameters.",
+            "parameters": "The discount gap is positive.",
+            "guarantee": "The reciprocal squared threshold gives this exact identity.",
+            "evaluation": "Evaluate the singleton case, the small-weight endpoint and failure outside the assumed coefficient bound."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Only the nonzero denominators are needed algebraically."
+          }
+        },
+        {
+          "label": "Two contributions",
+          "pages": "printed 124 / PDF 136",
+          "pdf_page": 136,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=136",
+          "math": "H\\le H_1+H_2",
+          "fallback": "The return part and penalty part have different denominators.",
+          "plain": "The return part and penalty part have different denominators.",
+          "relationship": "Replace β by its assumed upper bound, relax the numerator γ and expand.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Write n and m for the state and action counts, δ for one minus the discount, and κ for the positive barrier coefficient. Evaluate the scalar expression obtained from the smooth ascent bound.",
+            "assumptions": "Nonnegative discount below one and the stated smoothness upper bound.",
+            "parameters": "At least one state and positive action count.",
+            "guarantee": "The return part and penalty part have different denominators.",
+            "evaluation": "Evaluate the singleton case, the small-weight endpoint and failure outside the assumed coefficient bound."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The inequality does not establish smoothness."
+          }
+        },
+        {
+          "label": "A common denominator",
+          "pages": "printed 124 / PDF 136",
+          "pdf_page": 136,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=136",
+          "math": "H\\le\\frac{80n^2m^2}{\\delta^4\\kappa^2}",
+          "fallback": "Both contributions fit the same denominator when the weight is at most one.",
+          "plain": "Both contributions fit the same denominator when the weight is at most one.",
+          "relationship": "The inequality δ cubed times κ at most n bounds the second term by another sixteen copies of the common factor.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Write n and m for the state and action counts, δ for one minus the discount, and κ for the positive barrier coefficient. Evaluate the scalar expression obtained from the smooth ascent bound.",
+            "assumptions": "The positive barrier weight is at most one.",
+            "parameters": "The discount gap is at most one and n is at least one.",
+            "guarantee": "Both contributions fit the same denominator when the weight is at most one.",
+            "evaluation": "Evaluate the singleton case, the small-weight endpoint and failure outside the assumed coefficient bound."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The coefficient eighty is sufficient."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "One state and one action",
+        "intro": "Only the scalar bound is being evaluated. Take zero discount, weight one half and smoothness parameter one.",
+        "steps": [
+          {
+            "title": "Evaluate the tolerance",
+            "detail": "The two counts are one.",
+            "math": "\\tau=1/4",
+            "fallback": "The tolerance is one quarter."
+          },
+          {
+            "title": "Compute the exact cost",
+            "detail": "The return ceiling is one.",
+            "math": "H=2/(1/4)^2=32",
+            "fallback": "The scalar expression equals thirty-two."
+          },
+          {
+            "title": "Compare the relaxed expression",
+            "detail": "Replacing the two terms by a common coefficient gives a larger sufficient budget.",
+            "math": "80/(1/2)^2=320",
+            "fallback": "The relaxed expression is three hundred twenty."
+          }
+        ],
+        "takeaway": "The last bound can be conservative even when the threshold arithmetic is exact.",
+        "boundary": "This calculation by itself gives no necessary minimum iteration count."
+      },
+      "proof_bridge": {
+        "title": "Where the factors sixty-four and sixteen come from",
+        "summary": "Use the assumed upper bound on β and the fact that the discount is below one.",
+        "steps": [
+          {
+            "title": "Separate the two parts",
+            "detail": "Upper-bound the factor γ in the return part by one.",
+            "math": "\\beta\\le 8/\\delta^3+2\\kappa/n",
+            "fallback": "There is one return term and one penalty term."
+          },
+          {
+            "title": "Scale the return part",
+            "detail": "Multiplication by the common factor gives the term with a fourth power of the discount gap.",
+            "math": "H_1=\\frac{64n^2m^2}{\\delta^4\\kappa^2}",
+            "fallback": "The return part has coefficient sixty-four."
+          },
+          {
+            "title": "Scale the penalty part",
+            "detail": "One state-count factor and one barrier weight cancel here.",
+            "math": "H_2=\\frac{16nm^2}{\\delta\\kappa}",
+            "fallback": "The penalty part has coefficient sixteen."
+          }
+        ],
+        "boundary": "The scalar calculation can be performed for a nonpositive β, but an ascent step of size one over β requires positive smoothness."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 122 / PDF p. 134",
+          "pdf_page": 134,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=134",
+          "sections": "The stationary threshold"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 123 / PDF p. 135",
+          "pdf_page": 135,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=135",
+          "sections": "The assumed smoothness bound"
+        }
+      ]
+    },
+    {
+      "slug": "rl-barrier-tuning",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 124 / PDF p. 136",
+        "pdf_page": 136,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=136",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Corollary 10.5, the choice of weight"
+      },
+      "notation": [
+        {
+          "term": "\\delta",
+          "meaning": "Positive discount gap."
+        },
+        {
+          "term": "M",
+          "meaning": "Covered mismatch coefficient."
+        },
+        {
+          "term": "\\varepsilon",
+          "meaning": "Target error."
+        },
+        {
+          "term": "K",
+          "meaning": "Selected barrier weight."
+        }
+      ],
+      "algorithm": {
+        "title": "Solve for the weight",
+        "kind": "The factor three hundred twenty",
+        "steps": [
+          {
+            "title": "Read the comparison error",
+            "detail": "Theorem 10.4 multiplies twice the weight by mismatch over the discount gap.",
+            "math": "E=2KM/\\delta",
+            "fallback": "The error is linear in the weight."
+          },
+          {
+            "title": "Match the prescribed error",
+            "detail": "Solve this identity for K using positive M.",
+            "math": "K=\\varepsilon\\delta/(2M)",
+            "fallback": "Choose the weight proportional to the target error."
+          },
+          {
+            "title": "Bound the size",
+            "detail": "The error times the gap is at most one and M is at least one.",
+            "math": "0<K\\le1/2",
+            "fallback": "The chosen weight is positive and at most one half."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.tuned_barrier_identity",
+        "BanditRLProof.PolicyGradient.tuned_barrier_size",
+        "BanditRLProof.PolicyGradient.barrier_iteration_budget"
+      ],
+      "source_theorems": [
+        {
+          "label": "Weight and error",
+          "pages": "printed 124 / PDF 136",
+          "pdf_page": 136,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=136",
+          "math": "K>0,\\qquad 2KM/\\delta=\\varepsilon",
+          "fallback": "The selected positive weight realizes the prescribed error exactly.",
+          "plain": "The selected positive weight realizes the prescribed error exactly.",
+          "relationship": "Use positivity of the discount gap and mismatch to cancel the common factors.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a positive target error ε, a mismatch M of at least one and a discount gap δ equal to one minus γ. The scalar budget uses the nontrivial error range up to the return ceiling.",
+            "assumptions": "Positive tolerance, positive discount gap and mismatch at least one.",
+            "parameters": "Any such target accuracy.",
+            "guarantee": "The selected positive weight realizes the prescribed error exactly.",
+            "evaluation": "Check the maximal meaningful error and a mismatch of two."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No small-error condition is needed for the identity."
+          }
+        },
+        {
+          "label": "A small barrier weight",
+          "pages": "printed 124 / PDF 136",
+          "pdf_page": 136,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=136",
+          "math": "K\\le1/2",
+          "fallback": "The selected coefficient meets the small-weight condition.",
+          "plain": "The selected coefficient meets the small-weight condition.",
+          "relationship": "Bound the numerator by one and the denominator from below by two.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a positive target error ε, a mismatch M of at least one and a discount gap δ equal to one minus γ. The scalar budget uses the nontrivial error range up to the return ceiling.",
+            "assumptions": "The target error is at most the return ceiling.",
+            "parameters": "Mismatch at least one.",
+            "guarantee": "The selected coefficient meets the small-weight condition.",
+            "evaluation": "Check the maximal meaningful error and a mismatch of two."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This sharpens the sufficient upper bound one used in the proof."
+          }
+        },
+        {
+          "label": "The scalar budget",
+          "pages": "printed 124 / PDF 136",
+          "pdf_page": 136,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=136",
+          "math": "H\\le\\frac{320n^2m^2M^2}{\\delta^6\\varepsilon^2}",
+          "fallback": "The expression for the stationarity horizon is bounded by the printed budget.",
+          "plain": "The expression for the stationarity horizon is bounded by the printed budget.",
+          "relationship": "Apply the common-denominator inequality and substitute the weight.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a positive target error ε, a mismatch M of at least one and a discount gap δ equal to one minus γ. The scalar budget uses the nontrivial error range up to the return ceiling.",
+            "assumptions": "The assumed smoothness bound and the nontrivial positive tolerance regime.",
+            "parameters": "State count n at least one and action count m positive.",
+            "guarantee": "The expression for the stationarity horizon is bounded by the printed budget.",
+            "evaluation": "Check the maximal meaningful error and a mismatch of two."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The bound still needs the actual smooth ascent and performance arguments."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A mismatch of two",
+        "intro": "Take the discount and discount gap both equal to one half. Ask for error one and set M to two.",
+        "steps": [
+          {
+            "title": "Find the coefficient",
+            "detail": "The numerator is one half and the denominator is four.",
+            "math": "K=1/8",
+            "fallback": "The selected barrier weight is one eighth."
+          },
+          {
+            "title": "Recover the target",
+            "detail": "Use the same mismatch in the value comparison.",
+            "math": "2(1/8)2/(1/2)=1",
+            "fallback": "The substitution gives error one exactly."
+          },
+          {
+            "title": "Compare full overlap",
+            "detail": "At mismatch one, the weight may be twice as large.",
+            "math": "K=1/4",
+            "fallback": "The weight becomes one quarter."
+          }
+        ],
+        "takeaway": "Doubling the mismatch halves the weight and multiplies the inverse-square budget by four.",
+        "boundary": "The coefficient uses the chosen evaluation distribution and comparator."
+      },
+      "proof_bridge": {
+        "title": "Why the discount gap has power six",
+        "summary": "Begin with the common-denominator bound for the threshold cost H.",
+        "steps": [
+          {
+            "title": "Start before tuning",
+            "detail": "This expression has the fourth power of the discount gap.",
+            "math": "H\\le\\frac{80n^2m^2}{\\delta^4 K^2}",
+            "fallback": "Use the bound with coefficient eighty."
+          },
+          {
+            "title": "Invert the squared weight",
+            "detail": "The substitution supplies two further powers of the gap in the denominator.",
+            "math": "K^{-2}=\\frac{4M^2}{\\varepsilon^2\\delta^2}",
+            "fallback": "The factor four comes from squaring two."
+          },
+          {
+            "title": "Multiply the factors",
+            "detail": "The sufficient scalar budget keeps the dimensions, mismatch and inverse accuracy squared.",
+            "math": "H\\le\\frac{320n^2m^2M^2}{\\delta^6\\varepsilon^2}",
+            "fallback": "The discount gap has power six."
+          }
+        ],
+        "boundary": "An upper bound on the scalar cost does not assert that the actual objective is smooth or that a particular policy has been computed."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 122 / PDF p. 134",
+          "pdf_page": 134,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=134",
+          "sections": "Value comparison"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 123 / PDF p. 135",
+          "pdf_page": 135,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=135",
+          "sections": "The distribution ratio"
+        }
+      ]
     }
   ]
 }
