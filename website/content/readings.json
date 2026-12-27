@@ -130493,6 +130493,607 @@
           "sections": "The state weighting"
         }
       ]
+    },
+    {
+      "slug": "rl-natural-inputs",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 125 / PDF p. 137",
+        "pdf_page": 137,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=137",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Inputs to the natural gradient"
+      },
+      "notation": [
+        {
+          "term": "d",
+          "meaning": "Normalized state visitation."
+        },
+        {
+          "term": "R",
+          "meaning": "Action advantage divided by the discount gap."
+        },
+        {
+          "term": "G",
+          "meaning": "The Moore–Penrose inverse of a linear map."
+        }
+      ],
+      "algorithm": {
+        "title": "Prepare the linear equation",
+        "kind": "One normalization goes into visitation and its reciprocal scales advantage.",
+        "steps": [
+          {
+            "title": "Marginalize the occupancy",
+            "detail": "Sum normalized state-action masses over actions.",
+            "math": "d_s=\\sum_a d_{sa}",
+            "fallback": "The state marginal counts all actions."
+          },
+          {
+            "title": "Keep the return scale",
+            "detail": "Use the reciprocal of the factor in normalized visitation.",
+            "math": "R_{sa}=A_{sa}/(1-\\gamma)",
+            "fallback": "Divide advantage by one minus the discount."
+          },
+          {
+            "title": "Choose the inverse",
+            "detail": "Use the unique map satisfying both sandwich identities and both symmetry requirements.",
+            "math": "G=F^\\dagger",
+            "fallback": "The inverse is defined even for singular operators."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.penrose_inverse_spec",
+        "BanditRLProof.PolicyGradient.policy_visits_law",
+        "BanditRLProof.PolicyGradient.discounted_advantage_center"
+      ],
+      "source_theorems": [
+        {
+          "label": "An inverse with four identities",
+          "pages": "printed 125 / PDF 137",
+          "pdf_page": 137,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=137",
+          "math": "FGF=F,\\quad GFG=G",
+          "fallback": "The chosen map satisfies the two sandwich equations and both products are self-adjoint.",
+          "plain": "The chosen map satisfies the two sandwich equations and both products are self-adjoint.",
+          "relationship": "Select the witness of unique existence.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "In a finite discounted model take the same policy and initial law throughout. The reward is between zero and one, and the discount belongs to [0,1).",
+            "assumptions": "The inner-product space is real and finite-dimensional.",
+            "parameters": "F is any endomorphism.",
+            "guarantee": "The chosen map satisfies the two sandwich equations and both products are self-adjoint.",
+            "evaluation": "Which quantity is normalized before forming the information matrix?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The linear map can have a kernel."
+          }
+        },
+        {
+          "label": "The visitation law",
+          "pages": "printed 125 / PDF 137",
+          "pdf_page": 137,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=137",
+          "math": "d_s\\ge0,\\qquad\\sum_s d_s=1",
+          "fallback": "The state weights are a probability distribution.",
+          "plain": "The state weights are a probability distribution.",
+          "relationship": "Sum the normalized discounted flow over actions.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "In a finite discounted model take the same policy and initial law throughout. The reward is between zero and one, and the discount belongs to [0,1).",
+            "assumptions": "The start is a probability law and the discount is in [0,1).",
+            "parameters": "Use the current softmax table.",
+            "guarantee": "The state weights are a probability distribution.",
+            "evaluation": "Which quantity is normalized before forming the information matrix?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The distribution can have zero entries."
+          }
+        },
+        {
+          "label": "The centered reference",
+          "pages": "printed 125 / PDF 137",
+          "pdf_page": 137,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=137",
+          "math": "\\sum_a p_{sa}R_{sa}=0",
+          "fallback": "The scaled advantage has zero mean in every row.",
+          "plain": "The scaled advantage has zero mean in every row.",
+          "relationship": "Factor out the reciprocal discount gap from the advantage identity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "In a finite discounted model take the same policy and initial law throughout. The reward is between zero and one, and the discount belongs to [0,1).",
+            "assumptions": "Assume rewards in [0,1] and a discount in [0,1).",
+            "parameters": "The policy used in both terms is the same.",
+            "guarantee": "The scaled advantage has zero mean in every row.",
+            "evaluation": "Which quantity is normalized before forming the information matrix?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No state mass is canceled."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two states with no transitions between them",
+        "intro": "The discount is one half. A policy chooses its two actions uniformly. Only one state has a paying action.",
+        "steps": [
+          {
+            "title": "Start away from the reward",
+            "detail": "The initial state keeps all the probability mass.",
+            "math": "d=(1,0)",
+            "fallback": "The other row is unvisited."
+          },
+          {
+            "title": "Consider the paying state",
+            "detail": "Here the advantages are plus and minus one half.",
+            "math": "A=(1/2,-1/2)",
+            "fallback": "The two actions have opposite advantages."
+          },
+          {
+            "title": "Scale the row",
+            "detail": "The gap is one half.",
+            "math": "R=(1,-1)",
+            "fallback": "The average of the scaled entries is zero."
+          }
+        ],
+        "takeaway": "A meaningful advantage can exist at a state the initial law never visits.",
+        "boundary": "The centered row identity holds independently of the initial distribution."
+      },
+      "proof_bridge": {
+        "title": "Check each input",
+        "summary": "Each part of the calculation uses an earlier result with its own hypotheses.",
+        "steps": [
+          {
+            "title": "Use the discounted flow",
+            "detail": "The total state-action mass equals one.",
+            "math": "\\sum_{s,a}d_{sa}=1",
+            "fallback": "The marginal also has unit mass."
+          },
+          {
+            "title": "Use advantage centering",
+            "detail": "The conditional policy average vanishes.",
+            "math": "\\sum_a p_{sa}A_{sa}=0",
+            "fallback": "The original row is centered."
+          },
+          {
+            "title": "Take the common factor outside",
+            "detail": "The discount does not depend on the action.",
+            "math": "\\sum_a p_{sa}R_{sa}=0",
+            "fallback": "Scaling preserves a zero mean."
+          }
+        ],
+        "boundary": "An initial law can miss states even when the policy gives every action positive probability."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 119 / PDF p. 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+          "sections": "The state distribution"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 126 / PDF p. 138",
+          "pdf_page": 138,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138",
+          "sections": "Centering in the proof"
+        }
+      ]
+    },
+    {
+      "slug": "rl-natural-consistency",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 126 / PDF p. 138",
+        "pdf_page": 138,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "The range condition"
+      },
+      "notation": [
+        {
+          "term": "g",
+          "meaning": "Euclidean return gradient."
+        },
+        {
+          "term": "F",
+          "meaning": "Fisher operator with the actual state visitation."
+        },
+        {
+          "term": "R",
+          "meaning": "Scaled advantage table."
+        }
+      ],
+      "algorithm": {
+        "title": "Match the two sides",
+        "kind": "The scaled advantage maps to the actual gradient.",
+        "steps": [
+          {
+            "title": "Differentiate the return",
+            "detail": "Read the coordinate derivative along one logit.",
+            "math": "g_{sa}=d_s p_{sa}R_{sa}",
+            "fallback": "The state and action weights both appear."
+          },
+          {
+            "title": "Apply the Fisher operator",
+            "detail": "Subtract the policy mean in each row.",
+            "math": "(FR)_{sa}=d_s p_{sa}(R_{sa}-\\bar R_s)",
+            "fallback": "The Fisher action centers before weighting."
+          },
+          {
+            "title": "Use the mean",
+            "detail": "The scaled advantage is already centered.",
+            "math": "FR=g",
+            "fallback": "Every coordinate agrees."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.vector_return_differentiable",
+        "BanditRLProof.PolicyGradient.vector_return_coordinate",
+        "BanditRLProof.PolicyGradient.fisher_consistency"
+      ],
+      "source_theorems": [
+        {
+          "label": "A differentiable objective",
+          "pages": "printed 126 / PDF 138",
+          "pdf_page": 138,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138",
+          "math": "\\widetilde J\\text{ is differentiable at }x_\\theta",
+          "fallback": "The return has an actual Euclidean differential at every parameter table.",
+          "plain": "The return has an actual Euclidean differential at every parameter table.",
+          "relationship": "Compose the return differential with the coordinate unpacking map.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the Euclidean gradient of the unnormalized discounted return. The information operator averages score outer products under the same initial law and policy.",
+            "assumptions": "The discount belongs to [0,1).",
+            "parameters": "The logits are arbitrary finite reals.",
+            "guarantee": "The return has an actual Euclidean differential at every parameter table.",
+            "evaluation": "Can the Fisher equation still be consistent on an unvisited row?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The start is a probability and rewards are in the unit interval."
+          }
+        },
+        {
+          "label": "The gradient entry",
+          "pages": "printed 126 / PDF 138",
+          "pdf_page": 138,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138",
+          "math": "g_{sa}=d_s p_{sa}R_{sa}",
+          "fallback": "The Euclidean gradient agrees with the component derivative of Lemma 10.2.",
+          "plain": "The Euclidean gradient agrees with the component derivative of Lemma 10.2.",
+          "relationship": "Use the coordinate line and collect the discount factor.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the Euclidean gradient of the unnormalized discounted return. The information operator averages score outer products under the same initial law and policy.",
+            "assumptions": "Use the same transition, reward, start and discount.",
+            "parameters": "Select any state and action.",
+            "guarantee": "The Euclidean gradient agrees with the component derivative of Lemma 10.2.",
+            "evaluation": "Can the Fisher equation still be consistent on an unvisited row?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The return omits the normalizing factor on visitation."
+          }
+        },
+        {
+          "label": "A solution even with missing rows",
+          "pages": "printed 126 / PDF 138",
+          "pdf_page": 138,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138",
+          "math": "FR=g",
+          "fallback": "The scaled advantage is an exact preimage of the gradient.",
+          "plain": "The scaled advantage is an exact preimage of the gradient.",
+          "relationship": "Center the reference row and compare components.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the Euclidean gradient of the unnormalized discounted return. The information operator averages score outer products under the same initial law and policy.",
+            "assumptions": "The softmax probabilities are those of the current policy.",
+            "parameters": "F uses normalized discounted visits from the objective law.",
+            "guarantee": "The scaled advantage is an exact preimage of the gradient.",
+            "evaluation": "Can the Fisher equation still be consistent on an unvisited row?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This calculation permits zero visitation."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Start from a different state",
+        "intro": "Two absorbing states share the same uniform softmax policy. Only the second row offers a reward.",
+        "steps": [
+          {
+            "title": "Start in the first state",
+            "detail": "The paying state has zero weight.",
+            "math": "g_{2,a}=0",
+            "fallback": "The paying row contributes no gradient."
+          },
+          {
+            "title": "Keep the reference fixed",
+            "detail": "The scaled advantages there are still one and minus one.",
+            "math": "(FR)_{2,a}=0",
+            "fallback": "The same factor kills the output of F."
+          },
+          {
+            "title": "Start in the second state",
+            "detail": "Now the positive scaled entry has weight one half after the action probability.",
+            "math": "g_{2,+}=1/2",
+            "fallback": "The paying action has a positive derivative."
+          }
+        ],
+        "takeaway": "The initial law changes both the matrix and the gradient. A single advantage table can solve both equations.",
+        "boundary": "Changing the starting law on just one side would invalidate this calculation."
+      },
+      "proof_bridge": {
+        "title": "Identify the true gradient",
+        "summary": "The derivative is obtained for the underlying control problem before comparing its coordinates.",
+        "steps": [
+          {
+            "title": "Use the return differential",
+            "detail": "The supported score expression supplies a derivative at the table.",
+            "math": "J(\\theta)=V^{\\pi_\\theta}(\\rho)",
+            "fallback": "The objective is the actual discounted return."
+          },
+          {
+            "title": "Move to pair coordinates",
+            "detail": "Apply the gradient conversion to the coordinate line.",
+            "math": "g_{sa}=\\partial_{sa}J(\\theta)",
+            "fallback": "Each Euclidean entry is a scalar partial derivative."
+          },
+          {
+            "title": "Recover the range condition",
+            "detail": "The centered reference maps to the computed derivative.",
+            "math": "g\\in\\operatorname{range}F",
+            "fallback": "An explicit preimage proves consistency."
+          }
+        ],
+        "boundary": "Existence of one solution does not identify the shortest one."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 121 / PDF p. 133",
+          "pdf_page": 133,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+          "sections": "The return derivative"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 125 / PDF p. 137",
+          "pdf_page": 137,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=137",
+          "sections": "The Fisher matrix"
+        }
+      ]
+    },
+    {
+      "slug": "rl-natural-step",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 125 / PDF p. 137",
+        "pdf_page": 137,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=137",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Equation (10.7)"
+      },
+      "notation": [
+        {
+          "term": "v",
+          "meaning": "Selected natural direction."
+        },
+        {
+          "term": "G",
+          "meaning": "Any map satisfying the four Penrose identities for F."
+        },
+        {
+          "term": "η",
+          "meaning": "Scalar step size."
+        }
+      ],
+      "algorithm": {
+        "title": "Form the step",
+        "kind": "The gradient determines one shortest parameter direction.",
+        "steps": [
+          {
+            "title": "Apply the inverse",
+            "detail": "Use the information matrix at the current logits.",
+            "math": "v=F^\\dagger g",
+            "fallback": "The inverse selects a parameter direction."
+          },
+          {
+            "title": "Test the result",
+            "detail": "The data admit an exact fit.",
+            "math": "Fv=g",
+            "fallback": "The chosen direction reproduces the gradient."
+          },
+          {
+            "title": "Update the logits",
+            "detail": "Add the scaled direction to the old table.",
+            "math": "\\theta^+=\\theta+\\eta v",
+            "fallback": "The policy changes through the new logits."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.natural_direction_fit",
+        "BanditRLProof.PolicyGradient.natural_direction_minimum",
+        "BanditRLProof.PolicyGradient.equation_10_7",
+        "BanditRLProof.PolicyGradient.natural_step_coordinate"
+      ],
+      "source_theorems": [
+        {
+          "label": "The selected direction is exact",
+          "pages": "printed 126 / PDF 138",
+          "pdf_page": 138,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138",
+          "math": "Fv=g",
+          "fallback": "The natural direction reproduces the true return gradient.",
+          "plain": "The natural direction reproduces the true return gradient.",
+          "relationship": "Use the scaled advantage to supply consistency.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At the current logits take the Moore–Penrose inverse of the true Fisher operator and apply it to the Euclidean return gradient. The additive rate is a real scalar.",
+            "assumptions": "The starting law is a probability measure, rewards lie in [0,1] and the discount lies in [0,1).",
+            "parameters": "The policy is the current softmax table.",
+            "guarantee": "The natural direction reproduces the true return gradient.",
+            "evaluation": "What prevents a nonzero reference advantage from moving an unvisited state?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Singular matrices are allowed."
+          }
+        },
+        {
+          "label": "The unique shortest fit",
+          "pages": "printed 126 / PDF 138",
+          "pdf_page": 138,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138",
+          "math": "Fw=g\\implies\\|v\\|\\le\\|w\\|",
+          "fallback": "Equality holds precisely when w equals v.",
+          "plain": "Equality holds precisely when w equals v.",
+          "relationship": "Use orthogonality of the selected vector to the kernel.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At the current logits take the Moore–Penrose inverse of the true Fisher operator and apply it to the Euclidean return gradient. The additive rate is a real scalar.",
+            "assumptions": "The comparison is algebraic once a fit is supplied.",
+            "parameters": "The norm is Euclidean.",
+            "guarantee": "Equality holds precisely when w equals v.",
+            "evaluation": "What prevents a nonzero reference advantage from moving an unvisited state?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "An exact competing solution is required."
+          }
+        },
+        {
+          "label": "Natural policy gradient step",
+          "pages": "printed 125 / PDF 137",
+          "pdf_page": 137,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=137",
+          "math": "\\theta^+=\\theta+\\eta F^\\dagger g",
+          "fallback": "The updated table is exactly the inverse action followed by an additive step.",
+          "plain": "The updated table is exactly the inverse action followed by an additive step.",
+          "relationship": "Uniqueness identifies every inverse satisfying the four conditions.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "At the current logits take the Moore–Penrose inverse of the true Fisher operator and apply it to the Euclidean return gradient. The additive rate is a real scalar.",
+            "assumptions": "Use a Moore–Penrose inverse of the Fisher operator at the current point.",
+            "parameters": "The algebraic identity allows any real rate.",
+            "guarantee": "The updated table is exactly the inverse action followed by an additive step.",
+            "evaluation": "What prevents a nonzero reference advantage from moving an unvisited state?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The same initial law supplies the visitation and the gradient."
+          }
+        },
+        {
+          "label": "Logit coordinates",
+          "pages": "printed 125 / PDF 137",
+          "pdf_page": 137,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=137",
+          "math": "\\theta^+_{sa}=\\theta_{sa}+\\eta v_{sa}",
+          "fallback": "Read one entry of the vector update.",
+          "plain": "Read one entry of the vector update.",
+          "relationship": "Unpack the shared transformed table step.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At the current logits take the Moore–Penrose inverse of the true Fisher operator and apply it to the Euclidean return gradient. The additive rate is a real scalar.",
+            "assumptions": "The selected direction is the inverse times the gradient.",
+            "parameters": "The current table fixes both objects.",
+            "guarantee": "Read one entry of the vector update.",
+            "evaluation": "What prevents a nonzero reference advantage from moving an unvisited state?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This is a parameter coordinate before applying softmax."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "An exact fit that is too long",
+        "intro": "Start in the nonpaying absorbing state of the two-row example.",
+        "steps": [
+          {
+            "title": "Read the data",
+            "detail": "The objective is constant.",
+            "math": "g=0",
+            "fallback": "There is no gradient."
+          },
+          {
+            "title": "Test the reference",
+            "detail": "Its unseen row has entries one and minus one.",
+            "math": "FR=0,\\qquad R\\ne0",
+            "fallback": "The reference is a nonzero null vector."
+          },
+          {
+            "title": "Select the minimum",
+            "detail": "A linear inverse maps zero to zero.",
+            "math": "v=0,\\qquad\\|v\\|<\\|R\\|",
+            "fallback": "No logit changes."
+          }
+        ],
+        "takeaway": "Finding one solution of the score system is insufficient to determine the update.",
+        "boundary": "The update identity permits a zero rate. A claim of strict improvement would require other assumptions."
+      },
+      "proof_bridge": {
+        "title": "Use consistency and uniqueness separately",
+        "summary": "Consistency makes the pseudoinverse output an exact fit. Uniqueness of the operator makes the step independent of its construction.",
+        "steps": [
+          {
+            "title": "Supply an exact fit",
+            "detail": "Use the scaled advantage only to witness consistency.",
+            "math": "FR=g",
+            "fallback": "The data are in the range."
+          },
+          {
+            "title": "Compare lengths",
+            "detail": "For every solution w the squared excess is the norm of the difference squared.",
+            "math": "\\|w\\|^2-\\|v\\|^2=\\|w-v\\|^2",
+            "fallback": "No different exact fit has the same norm."
+          },
+          {
+            "title": "Replace the inverse",
+            "detail": "Every map satisfying all four conditions is the chosen inverse.",
+            "math": "G=F^\\dagger",
+            "fallback": "The update does not depend on the construction."
+          }
+        ],
+        "boundary": "The induced policy formula requires a separate argument about rows with positive visitation."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 126 / PDF p. 138",
+          "pdf_page": 138,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138",
+          "sections": "The minimum-norm solution"
+        }
+      ]
     }
   ]
 }

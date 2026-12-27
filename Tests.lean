@@ -821,3 +821,6 @@ import Tests.PenroseExistence
 import Tests.VectorPolicy
 import Tests.FisherAction
 import Tests.FisherKernel
+import Tests.NaturalInputs
+import Tests.NaturalConsistency
+import Tests.NaturalStep

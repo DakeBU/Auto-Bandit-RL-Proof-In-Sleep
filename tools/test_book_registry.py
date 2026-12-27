@@ -4334,6 +4334,30 @@ class BookRegistryTests(unittest.TestCase):
                 self.assertEqual([chapter], nodes[key]["chapters"])
                 self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
 
+    def test_natural_step_and_consistent_return_score_system_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-natural-inputs", (
+                "penrose_inverse_spec", "policy_visits_law", "discounted_advantage_center",
+                "penroseInverse", "policyVisits", "discountedAdvantage",
+            )),
+            ("rl-natural-consistency", (
+                "vector_return_differentiable", "vector_return_coordinate", "fisher_consistency",
+            )),
+            ("rl-natural-step", (
+                "natural_direction_fit", "natural_direction_minimum", "equation_10_7",
+                "natural_step_coordinate", "naturalDirection", "naturalStep",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.PolicyGradient." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
     def test_sleeping_kt_and_policy_comparisons_have_distinct_owners(self):
         registry = self.registry(verified=True)
         nodes = membership_index(registry)

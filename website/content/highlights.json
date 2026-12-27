@@ -47136,6 +47136,195 @@
         "BanditRLProof.PolicyGradient.fisher_action",
         "BanditRLProof.StochasticGradientBandit.softmaxProbability_pos"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.penrose_inverse_spec",
+      "title": "An inverse with four identities",
+      "chapter": "rl-natural-inputs",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The chosen map satisfies the two sandwich equations and both products are self-adjoint.",
+      "math": "FGF=F,\\quad GFG=G",
+      "intuition": "Select the witness of unique existence.",
+      "why": "Discounted visitation is a probability distribution. The return uses the full discounted sum. Dividing the advantage by the discount gap reconciles the two conventions.",
+      "position": "An inverse with four identities",
+      "proof_idea": "Select the witness of unique existence.",
+      "lean_notes": "The linear map can have a kernel.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.penrose_exists"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.policy_visits_law",
+      "title": "The visitation law",
+      "chapter": "rl-natural-inputs",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The state weights are a probability distribution.",
+      "math": "d_s\\ge0,\\qquad\\sum_s d_s=1",
+      "intuition": "Sum the normalized discounted flow over actions.",
+      "why": "Discounted visitation is a probability distribution. The return uses the full discounted sum. Dividing the advantage by the discount gap reconciles the two conventions.",
+      "position": "The visitation law",
+      "proof_idea": "Sum the normalized discounted flow over actions.",
+      "lean_notes": "The distribution can have zero entries.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.average_flow"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.discounted_advantage_center",
+      "title": "The centered reference",
+      "chapter": "rl-natural-inputs",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The scaled advantage has zero mean in every row.",
+      "math": "\\sum_a p_{sa}R_{sa}=0",
+      "intuition": "Factor out the reciprocal discount gap from the advantage identity.",
+      "why": "Discounted visitation is a probability distribution. The return uses the full discounted sum. Dividing the advantage by the discount gap reconciles the two conventions.",
+      "position": "The centered reference",
+      "proof_idea": "Factor out the reciprocal discount gap from the advantage identity.",
+      "lean_notes": "No state mass is canceled.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.advantage_center",
+        "BanditRLProof.PolicyGradient.softmax_table_mass"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.vector_return_differentiable",
+      "title": "A differentiable objective",
+      "chapter": "rl-natural-consistency",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The return has an actual Euclidean differential at every parameter table.",
+      "math": "\\widetilde J\\text{ is differentiable at }x_\\theta",
+      "intuition": "Compose the return differential with the coordinate unpacking map.",
+      "why": "Each component of the gradient is visitation times action probability times scaled advantage. Applying the Fisher operator to that scaled advantage produces exactly the same expression.",
+      "position": "A differentiable objective",
+      "proof_idea": "Compose the return differential with the coordinate unpacking map.",
+      "lean_notes": "The start is a probability and rewards are in the unit interval.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.table_objective_differentiable",
+        "BanditRLProof.PolicyGradient.score_advantage_derivative",
+        "BanditRLProof.PolicyGradient.logit_entry"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.vector_return_coordinate",
+      "title": "The gradient entry",
+      "chapter": "rl-natural-consistency",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The Euclidean gradient agrees with the component derivative of Lemma 10.2.",
+      "math": "g_{sa}=d_s p_{sa}R_{sa}",
+      "intuition": "Use the coordinate line and collect the discount factor.",
+      "why": "Each component of the gradient is visitation times action probability times scaled advantage. Applying the Fisher operator to that scaled advantage produces exactly the same expression.",
+      "position": "The gradient entry",
+      "proof_idea": "Use the coordinate line and collect the discount factor.",
+      "lean_notes": "The return omits the normalizing factor on visitation.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.vector_return_differentiable",
+        "BanditRLProof.PolicyGradient.gradient_table_vector",
+        "BanditRLProof.PolicyGradient.lemma_10_2"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.fisher_consistency",
+      "title": "A solution even with missing rows",
+      "chapter": "rl-natural-consistency",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The scaled advantage is an exact preimage of the gradient.",
+      "math": "FR=g",
+      "intuition": "Center the reference row and compare components.",
+      "why": "Each component of the gradient is visitation times action probability times scaled advantage. Applying the Fisher operator to that scaled advantage produces exactly the same expression.",
+      "position": "A solution even with missing rows",
+      "proof_idea": "Center the reference row and compare components.",
+      "lean_notes": "This calculation permits zero visitation.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.fisher_action",
+        "BanditRLProof.PolicyGradient.discounted_advantage_center",
+        "BanditRLProof.PolicyGradient.vector_return_coordinate"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.natural_direction_fit",
+      "title": "The selected direction is exact",
+      "chapter": "rl-natural-step",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The natural direction reproduces the true return gradient.",
+      "math": "Fv=g",
+      "intuition": "Use the scaled advantage to supply consistency.",
+      "why": "The selected vector solves the score system and has minimum Euclidean norm. A different solution can produce a different parameter update.",
+      "position": "The selected direction is exact",
+      "proof_idea": "Use the scaled advantage to supply consistency.",
+      "lean_notes": "Singular matrices are allowed.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.fisher_consistency",
+        "BanditRLProof.PolicyGradient.penrose_solution",
+        "BanditRLProof.PolicyGradient.penrose_inverse_spec"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.natural_direction_minimum",
+      "title": "The unique shortest fit",
+      "chapter": "rl-natural-step",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Equality holds precisely when w equals v.",
+      "math": "Fw=g\\implies\\|v\\|\\le\\|w\\|",
+      "intuition": "Use orthogonality of the selected vector to the kernel.",
+      "why": "The selected vector solves the score system and has minimum Euclidean norm. A different solution can produce a different parameter update.",
+      "position": "The unique shortest fit",
+      "proof_idea": "Use orthogonality of the selected vector to the kernel.",
+      "lean_notes": "An exact competing solution is required.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.penrose_minimum",
+        "BanditRLProof.PolicyGradient.penrose_inverse_spec"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.equation_10_7",
+      "title": "Natural policy gradient step",
+      "chapter": "rl-natural-step",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "The updated table is exactly the inverse action followed by an additive step.",
+      "math": "\\theta^+=\\theta+\\eta F^\\dagger g",
+      "intuition": "Uniqueness identifies every inverse satisfying the four conditions.",
+      "why": "The selected vector solves the score system and has minimum Euclidean norm. A different solution can produce a different parameter update.",
+      "position": "Natural policy gradient step",
+      "proof_idea": "Uniqueness identifies every inverse satisfying the four conditions.",
+      "lean_notes": "The same initial law supplies the visitation and the gradient.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.penrose_unique",
+        "BanditRLProof.PolicyGradient.penrose_inverse_spec"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.natural_step_coordinate",
+      "title": "Logit coordinates",
+      "chapter": "rl-natural-step",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "Read one entry of the vector update.",
+      "math": "\\theta^+_{sa}=\\theta_{sa}+\\eta v_{sa}",
+      "intuition": "Unpack the shared transformed table step.",
+      "why": "The selected vector solves the score system and has minimum Euclidean norm. A different solution can produce a different parameter update.",
+      "position": "Logit coordinates",
+      "proof_idea": "Unpack the shared transformed table step.",
+      "lean_notes": "This is a parameter coordinate before applying softmax.",
+      "dependencies": []
     }
   ]
 }

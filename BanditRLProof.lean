@@ -1434,3 +1434,6 @@ import BanditRLProof.RL.PenroseExistence
 import BanditRLProof.RL.VectorPolicy
 import BanditRLProof.RL.FisherAction
 import BanditRLProof.RL.FisherKernel
+import BanditRLProof.RL.NaturalInputs
+import BanditRLProof.RL.NaturalConsistency
+import BanditRLProof.RL.NaturalStep
