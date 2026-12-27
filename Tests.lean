@@ -824,3 +824,7 @@ import Tests.FisherKernel
 import Tests.NaturalInputs
 import Tests.NaturalConsistency
 import Tests.NaturalStep
+import Tests.RowTilt
+import Tests.NaturalRows
+import Tests.NaturalTilt
+import Tests.CoveredIteration

@@ -1437,3 +1437,7 @@ import BanditRLProof.RL.FisherKernel
 import BanditRLProof.RL.NaturalInputs
 import BanditRLProof.RL.NaturalConsistency
 import BanditRLProof.RL.NaturalStep
+import BanditRLProof.RL.RowTilt
+import BanditRLProof.RL.NaturalRows
+import BanditRLProof.RL.NaturalTilt
+import BanditRLProof.RL.CoveredIteration

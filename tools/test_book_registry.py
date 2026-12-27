@@ -4358,6 +4358,32 @@ class BookRegistryTests(unittest.TestCase):
                 self.assertEqual([chapter], nodes[key]["chapters"])
                 self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
 
+    def test_supported_natural_tilt_and_actual_zero_row_obstruction_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-row-tilt", (
+                "row_partition_positive", "partition_as_ratio", "probability_tilt",
+            )),
+            ("rl-natural-rows", (
+                "natural_direction_supported", "natural_direction_unvisited", "natural_step_unvisited",
+            )),
+            ("rl-natural-tilt", (
+                "natural_step_supported", "natural_policy_supported",
+            )),
+            ("rl-covered-iteration", (
+                "lemma_10_6_covered", "lemma_10_6_full_start", "locked_natural_offset",
+                "locked_natural_policy",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.PolicyGradient." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
     def test_sleeping_kt_and_policy_comparisons_have_distinct_owners(self):
         registry = self.registry(verified=True)
         nodes = membership_index(registry)

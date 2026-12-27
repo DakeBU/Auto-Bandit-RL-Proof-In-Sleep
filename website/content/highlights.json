@@ -47325,6 +47325,231 @@
       "proof_idea": "Unpack the shared transformed table step.",
       "lean_notes": "This is a parameter coordinate before applying softmax.",
       "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.row_partition_positive",
+      "title": "Positive normalizer",
+      "chapter": "rl-row-tilt",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A nonempty sum of positive tilted masses is positive.",
+      "math": "Z>0",
+      "intuition": "Use positivity of probabilities and exponentials.",
+      "why": "The partition function for an exponential tilt is positive. A common translation multiplies every term in the denominator by the same factor as in the numerator.",
+      "position": "Positive normalizer",
+      "proof_idea": "Use positivity of probabilities and exponentials.",
+      "lean_notes": "No sign restriction is needed on the coefficient.",
+      "dependencies": [
+        "BanditRLProof.StochasticGradientBandit.softmaxProbability_pos"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.partition_as_ratio",
+      "title": "Factor the denominator",
+      "chapter": "rl-row-tilt",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The new denominator is the old one times the partition function and the common factor.",
+      "math": "H(z+cQ+t)=H(z)Z e^t",
+      "intuition": "Distribute the products across the finite sum.",
+      "why": "The partition function for an exponential tilt is positive. A common translation multiplies every term in the denominator by the same factor as in the numerator.",
+      "position": "Factor the denominator",
+      "proof_idea": "Distribute the products across the finite sum.",
+      "lean_notes": "The shift is identical on all actions.",
+      "dependencies": [
+        "BanditRLProof.StochasticGradientBandit.softmaxDenominator_pos"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.probability_tilt",
+      "title": "Exponential tilt",
+      "chapter": "rl-row-tilt",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The new action mass is the normalized tilted mass under the old row.",
+      "math": "p'_a=p_a e^{cQ_a}/Z",
+      "intuition": "Cancel the exponential of the constant shift.",
+      "why": "The partition function for an exponential tilt is positive. A common translation multiplies every term in the denominator by the same factor as in the numerator.",
+      "position": "Exponential tilt",
+      "proof_idea": "Cancel the exponential of the constant shift.",
+      "lean_notes": "This is an identity for a single row.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.partition_as_ratio"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.natural_direction_supported",
+      "title": "Positive visitation",
+      "chapter": "rl-natural-rows",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A visited row has the asserted offset given by its policy-weighted mean.",
+      "math": "v_{sa}=R_{sa}+\\bar v_s",
+      "intuition": "Cancel a strictly positive state-action mass in the exact fit.",
+      "why": "At a visited state the centered direction equals the scaled advantage. At a zero-weight state the minimum-norm rule leaves every logit unchanged.",
+      "position": "Positive visitation",
+      "proof_idea": "Cancel a strictly positive state-action mass in the exact fit.",
+      "lean_notes": "This step needs positive visitation at this state.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.natural_direction_fit",
+        "BanditRLProof.PolicyGradient.vector_return_coordinate",
+        "BanditRLProof.PolicyGradient.fisher_action"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.natural_direction_unvisited",
+      "title": "Zero visitation",
+      "chapter": "rl-natural-rows",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The selected direction has no component in a zero-weight row.",
+      "math": "d_s=0\\implies v_{sa}=0",
+      "intuition": "Pair the inverse output with each invisible unit coordinate.",
+      "why": "At a visited state the centered direction equals the scaled advantage. At a zero-weight state the minimum-norm rule leaves every logit unchanged.",
+      "position": "Zero visitation",
+      "proof_idea": "Pair the inverse output with each invisible unit coordinate.",
+      "lean_notes": "An arbitrary exact fit need not vanish there.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.fisher_kernel_iff",
+        "BanditRLProof.PolicyGradient.penrose_inverse_spec",
+        "BanditRLProof.PolicyGradient.penrose_kernel"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.natural_step_unvisited",
+      "title": "Unchanged missing row",
+      "chapter": "rl-natural-rows",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The missing state keeps its logits and its action law.",
+      "math": "\\theta^+_s=\\theta_s,\\qquad p'_s=p_s",
+      "intuition": "The update adds a multiple of the zero direction.",
+      "why": "At a visited state the centered direction equals the scaled advantage. At a zero-weight state the minimum-norm rule leaves every logit unchanged.",
+      "position": "Unchanged missing row",
+      "proof_idea": "The update adds a multiple of the zero direction.",
+      "lean_notes": "No positive-rate assumption is needed.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.natural_direction_unvisited",
+        "BanditRLProof.PolicyGradient.natural_step_coordinate"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.natural_step_supported",
+      "title": "The two coefficients",
+      "chapter": "rl-natural-tilt",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The update separates scaled advantage and the row mean of the chosen direction.",
+      "math": "\\theta'_{sa}=\\theta_{sa}+cA_{sa}+\\eta\\bar v_s",
+      "intuition": "Expand the natural step at a positively visited state.",
+      "why": "The advantage is multiplied by the rate divided by the discount gap. The row offset is multiplied only by the rate. Applying softmax removes this offset.",
+      "position": "The two coefficients",
+      "proof_idea": "Expand the natural step at a positively visited state.",
+      "lean_notes": "The offset is independent of the action.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.natural_direction_supported",
+        "BanditRLProof.PolicyGradient.natural_step_coordinate"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.natural_policy_supported",
+      "title": "A supported tilt",
+      "chapter": "rl-natural-tilt",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The actual action probability equals the normalized exponential tilt.",
+      "math": "p'_{sa}=p_{sa}e^{cA_{sa}}/Z_s",
+      "intuition": "Use equality of the entire logit row and cancel its common translation.",
+      "why": "The advantage is multiplied by the rate divided by the discount gap. The row offset is multiplied only by the rate. Applying softmax removes this offset.",
+      "position": "A supported tilt",
+      "proof_idea": "Use equality of the entire logit row and cancel its common translation.",
+      "lean_notes": "A zero-weight state is outside this statement.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.natural_step_supported",
+        "BanditRLProof.PolicyGradient.probability_tilt"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.lemma_10_6_covered",
+      "title": "The corrected all-state statement",
+      "chapter": "rl-covered-iteration",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "One offset per state gives the parameter update and the probability formula holds for every action.",
+      "math": "d_s>0\\ \\forall s\\implies p'_{sa}=p_{sa}e^{cA_{sa}}/Z_s",
+      "intuition": "Choose the policy mean of each selected row and apply the supported identities.",
+      "why": "Positive visitation in all states gives a single offset function and the normalized tilt everywhere. A self-loop process shows why an arbitrary start need not give either global conclusion.",
+      "position": "The corrected all-state statement",
+      "proof_idea": "Choose the policy mean of each selected row and apply the supported identities.",
+      "lean_notes": "This is the coverage-qualified form of Lemma 10.6.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.natural_step_supported",
+        "BanditRLProof.PolicyGradient.natural_policy_supported"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.lemma_10_6_full_start",
+      "title": "Full support suffices",
+      "chapter": "rl-covered-iteration",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "A positive initial probability at every state supplies the required coverage.",
+      "math": "d_s\\ge(1-\\gamma)\\rho_s>0",
+      "intuition": "Use the lower bound from the initial visit.",
+      "why": "Positive visitation in all states gives a single offset function and the normalized tilt everywhere. A self-loop process shows why an arbitrary start need not give either global conclusion.",
+      "position": "Full support suffices",
+      "proof_idea": "Use the lower bound from the initial visit.",
+      "lean_notes": "This condition need not be necessary.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.lemma_10_6_covered",
+        "BanditRLProof.PolicyGradient.visit_positive"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.locked_natural_offset",
+      "title": "No common offset",
+      "chapter": "rl-covered-iteration",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The untouched row has no offset that fits both actions.",
+      "math": "\\nexists b\\quad(1+b=0=-1+b)",
+      "intuition": "Evaluate the actual step on the two-state kernel.",
+      "why": "Positive visitation in all states gives a single offset function and the normalized tilt everywhere. A self-loop process shows why an arbitrary start need not give either global conclusion.",
+      "position": "No common offset",
+      "proof_idea": "Evaluate the actual step on the two-state kernel.",
+      "lean_notes": "The rate is nonzero and the two advantages differ.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.locked_no_offset"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.locked_natural_policy",
+      "title": "A different action law",
+      "chapter": "rl-covered-iteration",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The actual paying action keeps probability one half while the tilt gives four fifths.",
+      "math": "p'_{2,+}=1/2\\ne4/5=p^{\\rm tilt}_{2,+}",
+      "intuition": "Instantiate the obstruction with the true Fisher pseudoinverse.",
+      "why": "Positive visitation in all states gives a single offset function and the normalized tilt everywhere. A self-loop process shows why an arbitrary start need not give either global conclusion.",
+      "position": "A different action law",
+      "proof_idea": "Instantiate the obstruction with the true Fisher pseudoinverse.",
+      "lean_notes": "The contradiction concerns the unrestricted extension to every state.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.locked_policy_obstruction"
+      ]
     }
   ]
 }

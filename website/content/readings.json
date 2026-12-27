@@ -131094,6 +131094,778 @@
           "sections": "The minimum-norm solution"
         }
       ]
+    },
+    {
+      "slug": "rl-row-tilt",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 125 / PDF p. 137",
+        "pdf_page": 137,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=137",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Translation and reweighting"
+      },
+      "notation": [
+        {
+          "term": "z",
+          "meaning": "The original row of logits."
+        },
+        {
+          "term": "Q",
+          "meaning": "An action-dependent signal."
+        },
+        {
+          "term": "c",
+          "meaning": "A real multiplier for that signal."
+        },
+        {
+          "term": "t",
+          "meaning": "A common logit shift."
+        }
+      ],
+      "algorithm": {
+        "title": "Normalize in three steps",
+        "kind": "Only differences between actions survive normalization.",
+        "steps": [
+          {
+            "title": "Exponentiate the change",
+            "detail": "The signal and shift multiply the original weight.",
+            "math": "e^{z_a+cQ_a+t}=e^{z_a}e^{cQ_a}e^t",
+            "fallback": "The last factor is the same for every action."
+          },
+          {
+            "title": "Average under the old policy",
+            "detail": "Normalize the signal factors using the old probabilities.",
+            "math": "Z=\\sum_a p_a e^{cQ_a}",
+            "fallback": "Each summand is positive."
+          },
+          {
+            "title": "Form the new row",
+            "detail": "Divide each tilted probability by the same Z.",
+            "math": "p'_a=p_a e^{cQ_a}/Z",
+            "fallback": "The common shift leaves no factor behind."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.row_partition_positive",
+        "BanditRLProof.PolicyGradient.partition_as_ratio",
+        "BanditRLProof.PolicyGradient.probability_tilt"
+      ],
+      "source_theorems": [
+        {
+          "label": "Positive normalizer",
+          "pages": "printed 125 / PDF 137",
+          "pdf_page": 137,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=137",
+          "math": "Z>0",
+          "fallback": "A nonempty sum of positive tilted masses is positive.",
+          "plain": "A nonempty sum of positive tilted masses is positive.",
+          "relationship": "Use positivity of probabilities and exponentials.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "On a finite nonempty action set add a multiple of a signal and a constant to each logit. Take a fresh softmax of the shifted row.",
+            "assumptions": "At least one action is available.",
+            "parameters": "The signal values and coefficient are real.",
+            "guarantee": "A nonempty sum of positive tilted masses is positive.",
+            "evaluation": "What is the denominator when the unnormalized action weights change?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No sign restriction is needed on the coefficient."
+          }
+        },
+        {
+          "label": "Factor the denominator",
+          "pages": "printed 125 / PDF 137",
+          "pdf_page": 137,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=137",
+          "math": "H(z+cQ+t)=H(z)Z e^t",
+          "fallback": "The new denominator is the old one times the partition function and the common factor.",
+          "plain": "The new denominator is the old one times the partition function and the common factor.",
+          "relationship": "Distribute the products across the finite sum.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "On a finite nonempty action set add a multiple of a signal and a constant to each logit. Take a fresh softmax of the shifted row.",
+            "assumptions": "The weights come from the original softmax.",
+            "parameters": "The translation can have either sign.",
+            "guarantee": "The new denominator is the old one times the partition function and the common factor.",
+            "evaluation": "What is the denominator when the unnormalized action weights change?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The shift is identical on all actions."
+          }
+        },
+        {
+          "label": "Exponential tilt",
+          "pages": "printed 125 / PDF 137",
+          "pdf_page": 137,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=137",
+          "math": "p'_a=p_a e^{cQ_a}/Z",
+          "fallback": "The new action mass is the normalized tilted mass under the old row.",
+          "plain": "The new action mass is the normalized tilted mass under the old row.",
+          "relationship": "Cancel the exponential of the constant shift.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "On a finite nonempty action set add a multiple of a signal and a constant to each logit. Take a fresh softmax of the shifted row.",
+            "assumptions": "The policy is softmax before and after the shift.",
+            "parameters": "The chosen action is arbitrary.",
+            "guarantee": "The new action mass is the normalized tilted mass under the old row.",
+            "evaluation": "What is the denominator when the unnormalized action weights change?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This is an identity for a single row."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two actions, one common translation",
+        "intro": "Take equal probabilities and signal factors two and one half.",
+        "steps": [
+          {
+            "title": "Average the factors",
+            "detail": "Both actions have probability one half.",
+            "math": "Z=(2+1/2)/2=5/4",
+            "fallback": "The average weight is five quarters."
+          },
+          {
+            "title": "Take the first ratio",
+            "detail": "The first action has unnormalized mass one.",
+            "math": "p'_1=1/(5/4)=4/5",
+            "fallback": "The first probability is four fifths."
+          },
+          {
+            "title": "Move both logits",
+            "detail": "Any common translation preserves the ratio.",
+            "math": "e^t/e^t=1",
+            "fallback": "The probability stays at four fifths."
+          }
+        ],
+        "takeaway": "An action-independent offset changes the logits without affecting their normalized law.",
+        "boundary": "The normalizer remains positive at zero and negative rates."
+      },
+      "proof_bridge": {
+        "title": "Factor the sum of exponentials",
+        "summary": "Let H denote the ordinary softmax denominator for the old logits.",
+        "steps": [
+          {
+            "title": "Use a positive term",
+            "detail": "At least one action exists.",
+            "math": "Z>0",
+            "fallback": "Division by Z is valid."
+          },
+          {
+            "title": "Extract the common factors",
+            "detail": "The old denominator converts old probabilities back into weights.",
+            "math": "H(z+cQ+t)=H(z)Ze^t",
+            "fallback": "The new denominator factors exactly."
+          },
+          {
+            "title": "Cancel the translation",
+            "detail": "Both numerator and denominator contain the same positive exponential.",
+            "math": "\\frac{e^{z_a+cQ_a+t}}{H(z)Ze^t}=\\frac{p_a e^{cQ_a}}{Z}",
+            "fallback": "Only relative signal weights remain."
+          }
+        ],
+        "boundary": "A valid softmax identity alone does not establish that a particular gradient has this form."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 126 / PDF p. 138",
+          "pdf_page": 138,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138",
+          "sections": "The common offset"
+        }
+      ]
+    },
+    {
+      "slug": "rl-natural-rows",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 126 / PDF p. 138",
+        "pdf_page": 138,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "The role of visitation"
+      },
+      "notation": [
+        {
+          "term": "v",
+          "meaning": "The direction selected by the Moore–Penrose pseudoinverse."
+        },
+        {
+          "term": "R",
+          "meaning": "Advantage scaled by the reciprocal discount gap."
+        },
+        {
+          "term": "d",
+          "meaning": "State visitation."
+        },
+        {
+          "term": "p",
+          "meaning": "Current action probabilities."
+        }
+      ],
+      "algorithm": {
+        "title": "Inspect one row",
+        "kind": "The minimum-norm direction vanishes on missing rows.",
+        "steps": [
+          {
+            "title": "Compare the two sides",
+            "detail": "The data and the Fisher action have a common weight.",
+            "math": "d_s p_{sa}(v_{sa}-\\bar v_s)=d_s p_{sa}R_{sa}",
+            "fallback": "Visitation and action probability both appear."
+          },
+          {
+            "title": "Keep positive states",
+            "detail": "If the weight is positive, the centered direction is fixed.",
+            "math": "v_{sa}=R_{sa}+\\bar v_s",
+            "fallback": "The remaining offset depends on the state."
+          },
+          {
+            "title": "Consider missing states",
+            "detail": "The equation alone says nothing about these entries.",
+            "math": "d_s=0\\implies 0=0",
+            "fallback": "Use the minimum-norm property here."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.natural_direction_supported",
+        "BanditRLProof.PolicyGradient.natural_direction_unvisited",
+        "BanditRLProof.PolicyGradient.natural_step_unvisited"
+      ],
+      "source_theorems": [
+        {
+          "label": "Positive visitation",
+          "pages": "printed 126 / PDF 138",
+          "pdf_page": 138,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138",
+          "math": "v_{sa}=R_{sa}+\\bar v_s",
+          "fallback": "A visited row has the asserted offset given by its policy-weighted mean.",
+          "plain": "A visited row has the asserted offset given by its policy-weighted mean.",
+          "relationship": "Cancel a strictly positive state-action mass in the exact fit.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The chosen direction is the Moore–Penrose inverse times the return gradient. A state weight d is its normalized discounted visitation under the same start and policy.",
+            "assumptions": "Assume a probability start, rewards in [0,1] and a discount in [0,1).",
+            "parameters": "Choose a state with positive visitation.",
+            "guarantee": "A visited row has the asserted offset given by its policy-weighted mean.",
+            "evaluation": "Which factor blocks cancellation when the action probability is positive?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This step needs positive visitation at this state."
+          }
+        },
+        {
+          "label": "Zero visitation",
+          "pages": "printed 126 / PDF 138",
+          "pdf_page": 138,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138",
+          "math": "d_s=0\\implies v_{sa}=0",
+          "fallback": "The selected direction has no component in a zero-weight row.",
+          "plain": "The selected direction has no component in a zero-weight row.",
+          "relationship": "Pair the inverse output with each invisible unit coordinate.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The chosen direction is the Moore–Penrose inverse times the return gradient. A state weight d is its normalized discounted visitation under the same start and policy.",
+            "assumptions": "The row has zero weight.",
+            "parameters": "The assertion is algebraic once the weight vanishes.",
+            "guarantee": "The selected direction has no component in a zero-weight row.",
+            "evaluation": "Which factor blocks cancellation when the action probability is positive?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "An arbitrary exact fit need not vanish there."
+          }
+        },
+        {
+          "label": "Unchanged missing row",
+          "pages": "printed 126 / PDF 138",
+          "pdf_page": 138,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138",
+          "math": "\\theta^+_s=\\theta_s,\\qquad p'_s=p_s",
+          "fallback": "The missing state keeps its logits and its action law.",
+          "plain": "The missing state keeps its logits and its action law.",
+          "relationship": "The update adds a multiple of the zero direction.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The chosen direction is the Moore–Penrose inverse times the return gradient. A state weight d is its normalized discounted visitation under the same start and policy.",
+            "assumptions": "The state weight is zero.",
+            "parameters": "The step can be any real number.",
+            "guarantee": "The missing state keeps its logits and its action law.",
+            "evaluation": "Which factor blocks cancellation when the action probability is positive?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No positive-rate assumption is needed."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two equalities with different implications",
+        "intro": "For two equally likely actions, suppose the scaled advantages are one and minus one.",
+        "steps": [
+          {
+            "title": "Visit the state",
+            "detail": "Cancel the positive common weight.",
+            "math": "v_{s,1}-v_{s,2}=2",
+            "fallback": "The component difference is fixed."
+          },
+          {
+            "title": "Remove visitation",
+            "detail": "The same two equations now have zero left and right sides.",
+            "math": "0\\cdot(v_{sa}-\\bar v_s)=0",
+            "fallback": "The equations allow every pair."
+          },
+          {
+            "title": "Take the minimum",
+            "detail": "Invisible coordinates only add squared length.",
+            "math": "v_s=(0,0)",
+            "fallback": "The inverse sets both to zero."
+          }
+        ],
+        "takeaway": "Orthogonality settles the zero row because the scalar equation leaves it free.",
+        "boundary": "The action probabilities can be strictly positive in a state that has zero visitation."
+      },
+      "proof_bridge": {
+        "title": "Test each invisible coordinate",
+        "summary": "Take a vector with one unit entry on a missing row.",
+        "steps": [
+          {
+            "title": "Locate the unit",
+            "detail": "Every other row of the vector is zero.",
+            "math": "e=e_{sa}",
+            "fallback": "The unit changes just the selected coordinate."
+          },
+          {
+            "title": "Apply the kernel characterization",
+            "detail": "The only potentially nonconstant row has zero weight.",
+            "math": "Fe=0",
+            "fallback": "The unit is in the kernel."
+          },
+          {
+            "title": "Pair with the chosen direction",
+            "detail": "The inverse output is perpendicular to this kernel vector.",
+            "math": "v_{sa}=\\langle v,e_{sa}\\rangle=0",
+            "fallback": "Every entry of this row vanishes."
+          }
+        ],
+        "boundary": "The minimum-norm solution vanishes on unvisited rows. Other exact solutions can also vanish there, but the equation alone leaves those rows free."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 125 / PDF p. 137",
+          "pdf_page": 137,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=137",
+          "sections": "The definition of the step"
+        }
+      ]
+    },
+    {
+      "slug": "rl-natural-tilt",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 125 / PDF p. 137",
+        "pdf_page": 137,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=137",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "The visited-state update"
+      },
+      "notation": [
+        {
+          "term": "A",
+          "meaning": "Advantage on the selected row."
+        },
+        {
+          "term": "b",
+          "meaning": "Policy mean of the selected inverse direction."
+        },
+        {
+          "term": "c",
+          "meaning": "Rate divided by one minus the discount."
+        },
+        {
+          "term": "Z",
+          "meaning": "Policy average of the exponential factors."
+        }
+      ],
+      "algorithm": {
+        "title": "Update one visited state",
+        "kind": "Separate the discount scale and the common translation.",
+        "steps": [
+          {
+            "title": "Read the direction",
+            "detail": "Only the advantage has the reciprocal discount gap.",
+            "math": "v_a=A_a/(1-\\gamma)+b",
+            "fallback": "The shift b is common to the row."
+          },
+          {
+            "title": "Apply the rate",
+            "detail": "Scale both terms by the same step size.",
+            "math": "\\theta'_a=\\theta_a+cA_a+\\eta b",
+            "fallback": "The common shift in the logits is the rate times b."
+          },
+          {
+            "title": "Normalize the row",
+            "detail": "A shared translation cancels.",
+            "math": "p'_a=p_a e^{cA_a}/Z",
+            "fallback": "The action-dependent tilt survives."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.natural_step_supported",
+        "BanditRLProof.PolicyGradient.natural_policy_supported"
+      ],
+      "source_theorems": [
+        {
+          "label": "The two coefficients",
+          "pages": "printed 125 / PDF 137",
+          "pdf_page": 137,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=137",
+          "math": "\\theta'_{sa}=\\theta_{sa}+cA_{sa}+\\eta\\bar v_s",
+          "fallback": "The update separates scaled advantage and the row mean of the chosen direction.",
+          "plain": "The update separates scaled advantage and the row mean of the chosen direction.",
+          "relationship": "Expand the natural step at a positively visited state.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a state with strictly positive normalized visitation at the current logits. Use the same policy to compute advantage, action weights and the mean of the inverse direction.",
+            "assumptions": "The state has strictly positive discounted visitation under the current table.",
+            "parameters": "The rate is real and the discount belongs to [0,1).",
+            "guarantee": "The update separates scaled advantage and the row mean of the chosen direction.",
+            "evaluation": "Why does the offset have a different coefficient from the unscaled advantage?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The offset is independent of the action."
+          }
+        },
+        {
+          "label": "A supported tilt",
+          "pages": "printed 125 / PDF 137",
+          "pdf_page": 137,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=137",
+          "math": "p'_{sa}=p_{sa}e^{cA_{sa}}/Z_s",
+          "fallback": "The actual action probability equals the normalized exponential tilt.",
+          "plain": "The actual action probability equals the normalized exponential tilt.",
+          "relationship": "Use equality of the entire logit row and cancel its common translation.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a state with strictly positive normalized visitation at the current logits. Use the same policy to compute advantage, action weights and the mean of the inverse direction.",
+            "assumptions": "Use a probability start, rewards in [0,1], a discount in [0,1) and positive visitation at this state.",
+            "parameters": "The denominator uses all actions in that row.",
+            "guarantee": "The actual action probability equals the normalized exponential tilt.",
+            "evaluation": "Why does the offset have a different coefficient from the unscaled advantage?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "A zero-weight state is outside this statement."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Train from the paying state",
+        "intro": "Use two equally likely actions with advantages plus and minus one half and a discount of one half.",
+        "steps": [
+          {
+            "title": "Choose the rate",
+            "detail": "Let the rate be the natural logarithm of two.",
+            "math": "c=2\\log 2",
+            "fallback": "The advantage multiplier is twice the rate."
+          },
+          {
+            "title": "Evaluate the factors",
+            "detail": "The two exponents have opposite signs.",
+            "math": "(e^{c/2},e^{-c/2})=(2,1/2)",
+            "fallback": "The first action receives four times the second weight."
+          },
+          {
+            "title": "Normalize the paying action",
+            "detail": "Its unnormalized probability is one.",
+            "math": "p'_+=1/(5/4)=4/5",
+            "fallback": "The actual trained probability is four fifths."
+          }
+        ],
+        "takeaway": "The identity describes the new policy for each covered row.",
+        "boundary": "The algebraic formula allows negative rates. Performance improvement is a separate question."
+      },
+      "proof_bridge": {
+        "title": "From parameters to probabilities",
+        "summary": "The row equality must hold for all its actions before normalizing.",
+        "steps": [
+          {
+            "title": "Fix the state",
+            "detail": "Check the nonzero state factor once.",
+            "math": "d_s>0",
+            "fallback": "All its actions have positive softmax probability."
+          },
+          {
+            "title": "Collect all logits",
+            "detail": "The same constant is added to each entry.",
+            "math": "t=\\eta\\bar v_s",
+            "fallback": "No action dependence remains in t."
+          },
+          {
+            "title": "Substitute the row",
+            "detail": "Apply the general shift and tilt calculation.",
+            "math": "Z_s=\\sum_b p_{sb}e^{cA_{sb}}",
+            "fallback": "The denominator uses the old policy and current advantage."
+          }
+        ],
+        "boundary": "Positive visitation is a condition on the current state and policy."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 126 / PDF p. 138",
+          "pdf_page": 138,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138",
+          "sections": "The support condition"
+        }
+      ]
+    },
+    {
+      "slug": "rl-covered-iteration",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 125 / PDF p. 137",
+        "pdf_page": 137,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=137",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Lemma 10.6 with coverage"
+      },
+      "notation": [
+        {
+          "term": "ρ",
+          "meaning": "Initial probability distribution."
+        },
+        {
+          "term": "d",
+          "meaning": "Current discounted state visitation."
+        },
+        {
+          "term": "b",
+          "meaning": "One common offset per state."
+        },
+        {
+          "term": "Z",
+          "meaning": "Exponential normalizer."
+        }
+      ],
+      "algorithm": {
+        "title": "Check all the states",
+        "kind": "A sufficient condition and a counterexample to omitting it.",
+        "steps": [
+          {
+            "title": "Use the state marginal",
+            "detail": "Verify positive visitation before applying the row argument everywhere.",
+            "math": "\\forall s,\\quad d_s>0",
+            "fallback": "Every row is covered."
+          },
+          {
+            "title": "Choose the offsets",
+            "detail": "Use each row mean of the same inverse direction.",
+            "math": "b_s=\\sum_a p_{sa}v_{sa}",
+            "fallback": "A single function supplies all row constants."
+          },
+          {
+            "title": "Apply the tilt",
+            "detail": "Normalize the row after removing its constant.",
+            "math": "p'_{sa}=p_{sa}e^{\\eta A_{sa}/(1-\\gamma)}/Z_s",
+            "fallback": "The formula holds simultaneously across the table."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.lemma_10_6_covered",
+        "BanditRLProof.PolicyGradient.lemma_10_6_full_start",
+        "BanditRLProof.PolicyGradient.locked_natural_offset",
+        "BanditRLProof.PolicyGradient.locked_natural_policy"
+      ],
+      "source_theorems": [
+        {
+          "label": "The corrected all-state statement",
+          "pages": "printed 125 / PDF 137",
+          "pdf_page": 137,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=137",
+          "math": "d_s>0\\ \\forall s\\implies p'_{sa}=p_{sa}e^{cA_{sa}}/Z_s",
+          "fallback": "One offset per state gives the parameter update and the probability formula holds for every action.",
+          "plain": "One offset per state gives the parameter update and the probability formula holds for every action.",
+          "relationship": "Choose the policy mean of each selected row and apply the supported identities.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a finite discounted control problem with rewards in [0,1]. Apply the Moore–Penrose pseudoinverse of the Fisher operator under the starting law to the true return gradient.",
+            "assumptions": "The current state visitation is positive everywhere.",
+            "parameters": "The advantage multiplier c equals the rate divided by the discount gap.",
+            "guarantee": "One offset per state gives the parameter update and the probability formula holds for every action.",
+            "evaluation": "Can an unvisited row change just because its actions have unequal advantages?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This is the coverage-qualified form of Lemma 10.6."
+          }
+        },
+        {
+          "label": "Full support suffices",
+          "pages": "printed 125 / PDF 137",
+          "pdf_page": 137,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=137",
+          "math": "d_s\\ge(1-\\gamma)\\rho_s>0",
+          "fallback": "A positive initial probability at every state supplies the required coverage.",
+          "plain": "A positive initial probability at every state supplies the required coverage.",
+          "relationship": "Use the lower bound from the initial visit.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a finite discounted control problem with rewards in [0,1]. Apply the Moore–Penrose pseudoinverse of the Fisher operator under the starting law to the true return gradient.",
+            "assumptions": "Every state has positive initial probability.",
+            "parameters": "The discount is below one.",
+            "guarantee": "A positive initial probability at every state supplies the required coverage.",
+            "evaluation": "Can an unvisited row change just because its actions have unequal advantages?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This condition need not be necessary."
+          }
+        },
+        {
+          "label": "No common offset",
+          "pages": "printed 125 / PDF 137",
+          "pdf_page": 137,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=137",
+          "math": "\\nexists b\\quad(1+b=0=-1+b)",
+          "fallback": "The untouched row has no offset that fits both actions.",
+          "plain": "The untouched row has no offset that fits both actions.",
+          "relationship": "Evaluate the actual step on the two-state kernel.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a finite discounted control problem with rewards in [0,1]. Apply the Moore–Penrose pseudoinverse of the Fisher operator under the starting law to the true return gradient.",
+            "assumptions": "Both states are absorbing and the start is the nonpaying state.",
+            "parameters": "Use discount one half and rate log two.",
+            "guarantee": "The untouched row has no offset that fits both actions.",
+            "evaluation": "Can an unvisited row change just because its actions have unequal advantages?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The rate is nonzero and the two advantages differ."
+          }
+        },
+        {
+          "label": "A different action law",
+          "pages": "printed 125 / PDF 137",
+          "pdf_page": 137,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=137",
+          "math": "p'_{2,+}=1/2\\ne4/5=p^{\\rm tilt}_{2,+}",
+          "fallback": "The actual paying action keeps probability one half while the tilt gives four fifths.",
+          "plain": "The actual paying action keeps probability one half while the tilt gives four fifths.",
+          "relationship": "Instantiate the obstruction with the true Fisher pseudoinverse.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a finite discounted control problem with rewards in [0,1]. Apply the Moore–Penrose pseudoinverse of the Fisher operator under the starting law to the true return gradient.",
+            "assumptions": "The initial logits are all zero and the paying state is unreachable.",
+            "parameters": "All parameters and rewards are shared by the comparison.",
+            "guarantee": "The actual paying action keeps probability one half while the tilt gives four fifths.",
+            "evaluation": "Can an unvisited row change just because its actions have unequal advantages?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The contradiction concerns the unrestricted extension to every state."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Change only the initial state",
+        "intro": "Use two self-loops. The first state never pays and the second pays one on the true action. Take discount one half and rate log two at the zero table.",
+        "steps": [
+          {
+            "title": "Train from the first state",
+            "detail": "The second state receives zero visitation.",
+            "math": "p'_{2,+}=1/2",
+            "fallback": "The true update leaves this row unchanged."
+          },
+          {
+            "title": "Apply the unrestricted formula",
+            "detail": "The unvisited advantages are plus and minus one half.",
+            "math": "Z_2=5/4,\\quad p^{\\rm tilt}_{2,+}=4/5",
+            "fallback": "The predicted probability differs from the actual one."
+          },
+          {
+            "title": "Train from the second state",
+            "detail": "The same kernel now has positive visitation on the paying row.",
+            "math": "p'_{2,+}=4/5",
+            "fallback": "The actual update now agrees with the tilt."
+          }
+        ],
+        "takeaway": "The counterexample uses an inverse-weighted gradient in both experiments.",
+        "boundary": "The statement concerns one step at the current policy. It does not establish a rate of convergence."
+      },
+      "proof_bridge": {
+        "title": "Prove sufficiency and test the missing case",
+        "summary": "The visit at time zero alone can supply a useful lower bound.",
+        "steps": [
+          {
+            "title": "Keep the first contribution",
+            "detail": "All discounted occupancy terms are nonnegative.",
+            "math": "d_s\\ge(1-\\gamma)\\rho_s",
+            "fallback": "An initially supported state is visited."
+          },
+          {
+            "title": "Use a full-support start",
+            "detail": "The discount gap is positive.",
+            "math": "\\rho_s>0\\implies d_s>0",
+            "fallback": "This gives both global identities."
+          },
+          {
+            "title": "Try to fit one offset",
+            "detail": "On the untouched row two opposite scaled advantages would require different shifts.",
+            "math": "1+b=0,\\quad -1+b=0",
+            "fallback": "No single row constant satisfies both equations."
+          }
+        ],
+        "boundary": "A full-support initial law suffices. A positive visit can also come from a later transition."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 126 / PDF p. 138",
+          "pdf_page": 138,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138",
+          "sections": "The factor removed in the proof"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 119 / PDF p. 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+          "sections": "The time-zero contribution"
+        }
+      ]
     }
   ]
 }
