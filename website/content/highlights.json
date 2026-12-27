@@ -51082,6 +51082,159 @@
         "BanditRLProof.PolicyGradient.coordinate_iter_product",
         "BanditRLProof.PolicyGradient.complementary_iter_product"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_weight_neighbors",
+      "title": "Neighbor weights",
+      "chapter": "rl-chain-scale",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The two neighboring weights are bounded by four times the central one.",
+      "math": "W_{i+1}+W_{i-1}\\le4W_i",
+      "intuition": "Expand the shifted powers of three.",
+      "why": "The sum of the two neighboring weights is at most four times the central weight. Multiplying the current scale by 4Mk makes its discounted difference large enough to cover terms from the previous order.",
+      "position": "Neighbor weights",
+      "proof_idea": "Expand the shifted powers of three.",
+      "lean_notes": "This arithmetic does not require a policy.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chain_weight_positive"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_scale_nonneg",
+      "title": "Nonnegative scale",
+      "chapter": "rl-chain-scale",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Every coefficient is nonnegative.",
+      "math": "A_m\\ge0",
+      "intuition": "Use nonnegative factors and a positive denominator.",
+      "why": "The sum of the two neighboring weights is at most four times the central weight. Multiplying the current scale by 4Mk makes its discounted difference large enough to cover terms from the previous order.",
+      "position": "Nonnegative scale",
+      "proof_idea": "Use nonnegative factors and a positive denominator.",
+      "lean_notes": "The coefficient can be zero outside the induction range.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_scale_step",
+      "title": "Scale step",
+      "chapter": "rl-chain-scale",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The discount gap times the new scale equals four times k times the old scale.",
+      "math": "(1-c)A_{m+1}=4kA_m",
+      "intuition": "Use the reciprocal of the terminal index for the gap.",
+      "why": "The sum of the two neighboring weights is at most four times the central weight. Multiplying the current scale by 4Mk makes its discounted difference large enough to cover terms from the previous order.",
+      "position": "Scale step",
+      "proof_idea": "Use the reciprocal of the terminal index for the gap.",
+      "lean_notes": "The same k occurs on both sides.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chain_discount_cost"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_scale_terminal",
+      "title": "Terminal capacity",
+      "chapter": "rl-chain-scale",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The scaled final weight covers the uniform terminal estimate.",
+      "math": "M\\le A_m W_M",
+      "intuition": "Keep the exponential part of the weight and use a multiplier at least one.",
+      "why": "The sum of the two neighboring weights is at most four times the central weight. Multiplying the current scale by 4Mk makes its discounted difference large enough to cover terms from the previous order.",
+      "position": "Terminal capacity",
+      "proof_idea": "Keep the exponential part of the weight and use a multiplier at least one.",
+      "lean_notes": "Positive k is required.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chain_scale_nonneg",
+        "BanditRLProof.PolicyGradient.chain_weight_positive"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_scale_left",
+      "title": "Reflected start",
+      "chapter": "rl-chain-forcing",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The scaled weight still satisfies the reflected start inequality.",
+      "math": "c A_m W_1\\le A_m W_0",
+      "intuition": "Multiply by the nonnegative scale.",
+      "why": "The reflected start is handled by a single weighted inequality. At an interior position the extra terms from one lower derivative order fit inside the part of the next scaled weight left by the discount.",
+      "position": "Reflected start",
+      "proof_idea": "Multiply by the nonnegative scale.",
+      "lean_notes": "The statement holds even for a zero scale.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chain_weight_reflect",
+        "BanditRLProof.PolicyGradient.chain_scale_nonneg"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_scale_forcing",
+      "title": "Previous-order contribution",
+      "chapter": "rl-chain-forcing",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The discounted lower-order contribution fits the gap at the next order.",
+      "math": "c(m+1)(a+b)\\le (1-c) A_{m+1}W_i",
+      "intuition": "Control both neighbors and use the scale step.",
+      "why": "The reflected start is handled by a single weighted inequality. At an interior position the extra terms from one lower derivative order fit inside the part of the next scaled weight left by the discount.",
+      "position": "Previous-order contribution",
+      "proof_idea": "Control both neighbors and use the scale step.",
+      "lean_notes": "The inputs a and b may have either sign.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chain_weight_neighbors",
+        "BanditRLProof.PolicyGradient.chain_scale_nonneg",
+        "BanditRLProof.PolicyGradient.chain_scale_step"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_derivative_profile",
+      "title": "Uniform profile",
+      "chapter": "rl-chain-derivative-profile",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "For each order through k the scaled weight bounds the norm at every position.",
+      "math": "D_m(i)\\le A_mW_i",
+      "intuition": "Induct on m and apply the spatial comparison to the full next-order sequence.",
+      "why": "At each order the finite spatial comparison controls all positions at once. At the final order the weight at zero simplifies to an explicit upper bound. A separate restriction on k is needed for an exponential rate.",
+      "position": "Uniform profile",
+      "proof_idea": "Induct on m and apply the spatial comparison to the full next-order sequence.",
+      "lean_notes": "Use the same k at every step.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chain_comparison",
+        "BanditRLProof.PolicyGradient.chain_scale_terminal",
+        "BanditRLProof.PolicyGradient.chain_scale_left",
+        "BanditRLProof.PolicyGradient.chain_scale_forcing",
+        "BanditRLProof.PolicyGradient.chain_sensitivity_base",
+        "BanditRLProof.PolicyGradient.chain_sensitivity_middle",
+        "BanditRLProof.PolicyGradient.chain_sensitivity_left",
+        "BanditRLProof.PolicyGradient.chain_sensitivity_terminal"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_derivative_start",
+      "title": "Initial estimate",
+      "chapter": "rl-chain-derivative-profile",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The starting norm is at most the base factor times the kth power of 4Mk.",
+      "math": "D_k(0)\\le (M^2/3^H)(4Mk)^k",
+      "intuition": "Read the uniform estimate at zero and simplify the initial weight.",
+      "why": "At each order the finite spatial comparison controls all positions at once. At the final order the weight at zero simplifies to an explicit upper bound. A separate restriction on k is needed for an exponential rate.",
+      "position": "Initial estimate",
+      "proof_idea": "Read the uniform estimate at zero and simplify the initial weight.",
+      "lean_notes": "The order-dependent factor is retained.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chain_derivative_profile"
+      ]
     }
   ]
 }

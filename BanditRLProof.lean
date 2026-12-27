@@ -1504,3 +1504,6 @@ import BanditRLProof.RL.ChainLeibniz
 import BanditRLProof.RL.LocalDerivativeNorm
 import BanditRLProof.RL.ChainSensitivity
 import BanditRLProof.RL.ChainRecursion
+import BanditRLProof.RL.ChainScale
+import BanditRLProof.RL.ChainForcing
+import BanditRLProof.RL.ChainDerivativeProfile

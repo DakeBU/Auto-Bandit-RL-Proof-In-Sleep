@@ -144151,6 +144151,555 @@
           "sections": "Three free coordinates per policy row"
         }
       ]
+    },
+    {
+      "slug": "rl-chain-scale",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 120 / PDF p. 132",
+        "pdf_page": 132,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Supporting derivative estimates for Proposition 10.1"
+      },
+      "notation": [
+        {
+          "term": "Wᵢ",
+          "meaning": "Spatial weight 2H plus three to the power i."
+        },
+        {
+          "term": "M",
+          "meaning": "Terminal index H+1."
+        },
+        {
+          "term": "k",
+          "meaning": "Fixed target order."
+        },
+        {
+          "term": "Aₘ",
+          "meaning": "Coefficient at order m."
+        }
+      ],
+      "algorithm": {
+        "title": "Match the discount gap",
+        "kind": "Choose a scale for each order",
+        "steps": [
+          {
+            "title": "Start at order zero",
+            "detail": "Use the coefficient from the value estimate.",
+            "math": "A_0=M/3^M",
+            "fallback": "This scale does not depend on k."
+          },
+          {
+            "title": "Count neighbors",
+            "detail": "The two shifted powers of three are controlled together.",
+            "math": "W_{i+1}+W_{i-1}\\le 4W_i",
+            "fallback": "Here i is at least one."
+          },
+          {
+            "title": "Choose the next coefficient",
+            "detail": "The discount gap is the reciprocal of M.",
+            "math": "(1-c)A_{m+1}=4kA_m",
+            "fallback": "Each step multiplies the scale by 4Mk."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.chain_weight_neighbors",
+        "BanditRLProof.PolicyGradient.chain_scale_nonneg",
+        "BanditRLProof.PolicyGradient.chain_scale_step",
+        "BanditRLProof.PolicyGradient.chain_scale_terminal"
+      ],
+      "source_theorems": [
+        {
+          "label": "Neighbor weights",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "W_{i+1}+W_{i-1}\\le4W_i",
+          "fallback": "The two neighboring weights are bounded by four times the central one.",
+          "plain": "The two neighboring weights are bounded by four times the central one.",
+          "relationship": "Expand the shifted powers of three.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix the target order k. Write M = H+1, c = H/M and Wᵢ = 2H+3ⁱ. At order m use the coefficient Aₘ = (M/3ᴹ)(4Mk)ᵐ. This coefficient multiplies the same spatial weight at every order.",
+            "assumptions": "The central index is j+1.",
+            "parameters": "Any natural H and j.",
+            "guarantee": "The two neighboring weights are bounded by four times the central one.",
+            "evaluation": "Why is the factor M needed in addition to the neighbor constant and the derivative order?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This arithmetic does not require a policy."
+          }
+        },
+        {
+          "label": "Nonnegative scale",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "A_m\\ge0",
+          "fallback": "Every coefficient is nonnegative.",
+          "plain": "Every coefficient is nonnegative.",
+          "relationship": "Use nonnegative factors and a positive denominator.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix the target order k. Write M = H+1, c = H/M and Wᵢ = 2H+3ⁱ. At order m use the coefficient Aₘ = (M/3ᴹ)(4Mk)ᵐ. This coefficient multiplies the same spatial weight at every order.",
+            "assumptions": "Natural H, k and m.",
+            "parameters": "Any order m.",
+            "guarantee": "Every coefficient is nonnegative.",
+            "evaluation": "Why is the factor M needed in addition to the neighbor constant and the derivative order?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The coefficient can be zero outside the induction range."
+          }
+        },
+        {
+          "label": "Scale step",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "(1-c)A_{m+1}=4kA_m",
+          "fallback": "The discount gap times the new scale equals four times k times the old scale.",
+          "plain": "The discount gap times the new scale equals four times k times the old scale.",
+          "relationship": "Use the reciprocal of the terminal index for the gap.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix the target order k. Write M = H+1, c = H/M and Wᵢ = 2H+3ⁱ. At order m use the coefficient Aₘ = (M/3ᴹ)(4Mk)ᵐ. This coefficient multiplies the same spatial weight at every order.",
+            "assumptions": "The specified chain discount.",
+            "parameters": "Natural H, k and m.",
+            "guarantee": "The discount gap times the new scale equals four times k times the old scale.",
+            "evaluation": "Why is the factor M needed in addition to the neighbor constant and the derivative order?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The same k occurs on both sides."
+          }
+        },
+        {
+          "label": "Terminal capacity",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "M\\le A_m W_M",
+          "fallback": "The scaled final weight covers the uniform terminal estimate.",
+          "plain": "The scaled final weight covers the uniform terminal estimate.",
+          "relationship": "Keep the exponential part of the weight and use a multiplier at least one.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix the target order k. Write M = H+1, c = H/M and Wᵢ = 2H+3ⁱ. At order m use the coefficient Aₘ = (M/3ᴹ)(4Mk)ᵐ. This coefficient multiplies the same spatial weight at every order.",
+            "assumptions": "Target order at least one.",
+            "parameters": "Any natural H and m.",
+            "guarantee": "The scaled final weight covers the uniform terminal estimate.",
+            "evaluation": "Why is the factor M needed in addition to the neighbor constant and the derivative order?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Positive k is required."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Keep the final order fixed",
+        "intro": "At H equal to one the discount is one half. Compare different choices of k.",
+        "steps": [
+          {
+            "title": "Start",
+            "detail": "Both choices have the same initial scale.",
+            "math": "A_0=2/9",
+            "fallback": "The base comparison is unchanged."
+          },
+          {
+            "title": "Target one derivative",
+            "detail": "The multiplier is eight when k equals one.",
+            "math": "A_1=16/9",
+            "fallback": "This is the final coefficient for k equal to one."
+          },
+          {
+            "title": "Target two derivatives",
+            "detail": "With k equal to two the multiplier is sixteen at both steps.",
+            "math": "A_2=(2/9)16^2=512/9",
+            "fallback": "Both steps use the new target order."
+          }
+        ],
+        "takeaway": "Changing the target order changes the earlier positive-order coefficients too.",
+        "boundary": "At k equal to zero only the zeroth order belongs to the eventual profile. Then the power at zero is one."
+      },
+      "proof_bridge": {
+        "title": "Check the constant and terminal factors",
+        "summary": "The weight at the terminal position includes the power that cancels the denominator of the scale.",
+        "steps": [
+          {
+            "title": "Check signs",
+            "detail": "All terms in the scale are nonnegative.",
+            "math": "A_m\\ge0",
+            "fallback": "Multiplication preserves upper bounds."
+          },
+          {
+            "title": "Use the final weight",
+            "detail": "At position M the exponential part is already sufficient.",
+            "math": "W_M\\ge 3^M",
+            "fallback": "The extra shift only increases the weight."
+          },
+          {
+            "title": "Handle positive k",
+            "detail": "The multiplier is at least one when k is positive.",
+            "math": "A_m W_M\\ge M",
+            "fallback": "This also holds at order zero."
+          }
+        ],
+        "boundary": "The terminal lower estimate for the scaled weight uses k at least one. The order-zero case has a separate starting argument."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 119 / PDF p. 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+          "sections": "Three free coordinates per policy row"
+        }
+      ]
+    },
+    {
+      "slug": "rl-chain-forcing",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 120 / PDF p. 132",
+        "pdf_page": 132,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Supporting derivative estimates for Proposition 10.1"
+      },
+      "notation": [
+        {
+          "term": "a, b",
+          "meaning": "Upper-bounded quantities at the two adjacent positions."
+        },
+        {
+          "term": "Aₘ",
+          "meaning": "Scale at the previous order."
+        },
+        {
+          "term": "Wᵢ",
+          "meaning": "Weight at the central position."
+        },
+        {
+          "term": "c",
+          "meaning": "The chain discount."
+        }
+      ],
+      "algorithm": {
+        "title": "Control two kinds of positions",
+        "kind": "Control the lower-order terms",
+        "steps": [
+          {
+            "title": "Start",
+            "detail": "Use the original shifted-weight inequality.",
+            "math": "c A_m W_1\\le A_m W_0",
+            "fallback": "No contribution from a weight derivative appears here."
+          },
+          {
+            "title": "Interior",
+            "detail": "Apply the two neighbor bounds before removing the discount.",
+            "math": "a+b\\le4 A_m W_i",
+            "fallback": "The right side is nonnegative."
+          },
+          {
+            "title": "Increase the order",
+            "detail": "Use the fixed target k and the scale step.",
+            "math": "4kA_m=(1-c)A_{m+1}",
+            "fallback": "The extra source term fits the available difference."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.chain_scale_left",
+        "BanditRLProof.PolicyGradient.chain_scale_forcing"
+      ],
+      "source_theorems": [
+        {
+          "label": "Reflected start",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "c A_m W_1\\le A_m W_0",
+          "fallback": "The scaled weight still satisfies the reflected start inequality.",
+          "plain": "The scaled weight still satisfies the reflected start inequality.",
+          "relationship": "Multiply by the nonnegative scale.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Write c = H/(H+1), Wᵢ = 2H+3ⁱ and Aₘ = (H+1)[4(H+1)k]ᵐ/3ᴴ⁺¹. Let a and b be real numbers bounded above by the scaled weights at the right and left neighbors of i.",
+            "assumptions": "The specified weight and discount.",
+            "parameters": "Any natural H, k and m.",
+            "guarantee": "The scaled weight still satisfies the reflected start inequality.",
+            "evaluation": "Where does the condition m+1 at most k enter the estimate?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The statement holds even for a zero scale."
+          }
+        },
+        {
+          "label": "Previous-order contribution",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "c(m+1)(a+b)\\le (1-c) A_{m+1}W_i",
+          "fallback": "The discounted lower-order contribution fits the gap at the next order.",
+          "plain": "The discounted lower-order contribution fits the gap at the next order.",
+          "relationship": "Control both neighbors and use the scale step.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Write c = H/(H+1), Wᵢ = 2H+3ⁱ and Aₘ = (H+1)[4(H+1)k]ᵐ/3ᴴ⁺¹. Let a and b be real numbers bounded above by the scaled weights at the right and left neighbors of i.",
+            "assumptions": "Both inputs obey their respective neighbor caps and m+1 is at most k.",
+            "parameters": "The central index i equals j+1.",
+            "guarantee": "The discounted lower-order contribution fits the gap at the next order.",
+            "evaluation": "Where does the condition m+1 at most k enter the estimate?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The inputs a and b may have either sign."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Check the largest permitted inputs",
+        "intro": "Let H and k equal one, let m equal zero and choose the central position one.",
+        "steps": [
+          {
+            "title": "Compute the two caps",
+            "detail": "The initial scale is two ninths.",
+            "math": "a=22/9,\\quad b=2/3",
+            "fallback": "These are the right and left endpoint caps."
+          },
+          {
+            "title": "Calculate the contribution",
+            "detail": "Multiply their sum by the discount of one half.",
+            "math": "c(a+b)=14/9",
+            "fallback": "The derivative factor is one."
+          },
+          {
+            "title": "Compare",
+            "detail": "The center weight is five.",
+            "math": "(1-c)A_1 W_1=40/9",
+            "fallback": "The upper bound exceeds the actual contribution."
+          }
+        ],
+        "takeaway": "Even when both neighboring inputs attain their own caps, the final estimate can be strict.",
+        "boundary": "For a negative sum, dropping the discount before bounding the sum could change the inequality in the wrong direction."
+      },
+      "proof_bridge": {
+        "title": "Keep nonnegative multipliers in order",
+        "summary": "First use the two given upper bounds with the full factor c(m+1) in place.",
+        "steps": [
+          {
+            "title": "Insert the caps",
+            "detail": "Each substituted upper bound is nonnegative.",
+            "math": "a+b\\le A_m(W_{i+1}+W_{i-1})",
+            "fallback": "The original inputs can have either sign."
+          },
+          {
+            "title": "Bound the coefficient",
+            "detail": "Now combine c at most one with the order restriction.",
+            "math": "c(m+1)\\le k",
+            "fallback": "Only a nonnegative upper estimate is multiplied here."
+          },
+          {
+            "title": "Use the scale identity",
+            "detail": "The right side can be rewritten at order m+1.",
+            "math": "4k A_m W_i=(1-c) A_{m+1}W_i",
+            "fallback": "This is the allowance in the next comparison."
+          }
+        ],
+        "boundary": "The helper permits signed inputs. The actual derivative norms are nonnegative."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 119 / PDF p. 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+          "sections": "Three free coordinates per policy row"
+        }
+      ]
+    },
+    {
+      "slug": "rl-chain-derivative-profile",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 120 / PDF p. 132",
+        "pdf_page": 132,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Supporting derivative estimates for Proposition 10.1"
+      },
+      "notation": [
+        {
+          "term": "Dₘ(i)",
+          "meaning": "Norm at derivative order m and position i."
+        },
+        {
+          "term": "Aₘ",
+          "meaning": "Scale using the fixed target order k."
+        },
+        {
+          "term": "Wᵢ",
+          "meaning": "Position weight."
+        },
+        {
+          "term": "M",
+          "meaning": "H+1."
+        }
+      ],
+      "algorithm": {
+        "title": "Induct across complete profiles",
+        "kind": "Compare all positions at each order",
+        "steps": [
+          {
+            "title": "Initialize",
+            "detail": "The order-zero bound covers the extended values.",
+            "math": "D_0(i)\\le A_0 W_i",
+            "fallback": "The base includes both endpoints."
+          },
+          {
+            "title": "Increase the order",
+            "detail": "Use the previous profile at each of the two neighbors.",
+            "math": "D_{m+1}(i)\\le A_{m+1}W_i",
+            "fallback": "The scalar maximum comparison handles the same-order neighbors."
+          },
+          {
+            "title": "Specialize",
+            "detail": "Set m equal to k and i equal to zero.",
+            "math": "D_k(0)\\le A_k(2H+1)",
+            "fallback": "This gives the bound at the requested state."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.chain_derivative_profile",
+        "BanditRLProof.PolicyGradient.chain_derivative_start"
+      ],
+      "source_theorems": [
+        {
+          "label": "Uniform profile",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "D_m(i)\\le A_mW_i",
+          "fallback": "For each order through k the scaled weight bounds the norm at every position.",
+          "plain": "For each order through k the scaled weight bounds the norm at every position.",
+          "relationship": "Induct on m and apply the spatial comparison to the full next-order sequence.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the chosen extension on the open strip with positive H. Each interior first probability is at most one quarter. Fix a target order k and write M = H+1. Set Wᵢ = 2H+3ⁱ and Aₘ = (M/3ᴹ)(4Mk)ᵐ.",
+            "assumptions": "Positive H on the strip. Interior first probabilities are at most one quarter.",
+            "parameters": "Every m at most k and every position through M.",
+            "guarantee": "For each order through k the scaled weight bounds the norm at every position.",
+            "evaluation": "Why must the induction hypothesis hold at every position instead of just at position zero?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Use the same k at every step."
+          }
+        },
+        {
+          "label": "Initial estimate",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "D_k(0)\\le (M^2/3^H)(4Mk)^k",
+          "fallback": "The starting norm is at most the base factor times the kth power of 4Mk.",
+          "plain": "The starting norm is at most the base factor times the kth power of 4Mk.",
+          "relationship": "Read the uniform estimate at zero and simplify the initial weight.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the chosen extension on the open strip with positive H. Each interior first probability is at most one quarter. Fix a target order k and write M = H+1. Set Wᵢ = 2H+3ⁱ and Aₘ = (M/3ᴹ)(4Mk)ᵐ.",
+            "assumptions": "Positive H on the strip with the interior quarter bound.",
+            "parameters": "Any target order k, including zero.",
+            "guarantee": "The starting norm is at most the base factor times the kth power of 4Mk.",
+            "evaluation": "Why must the induction hypothesis hold at every position instead of just at position zero?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The order-dependent factor is retained."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Three target orders at H equal to four",
+        "intro": "Write Uₖ for the simplified upper bound on the starting norm. Each target uses its own scale family.",
+        "steps": [
+          {
+            "title": "Order zero",
+            "detail": "The exponent zero gives a unit power.",
+            "math": "U_0=25/81",
+            "fallback": "The base term is independent of a positive target."
+          },
+          {
+            "title": "Order one",
+            "detail": "Multiply the base by twenty.",
+            "math": "U_1=500/81",
+            "fallback": "The resulting upper bound can exceed one."
+          },
+          {
+            "title": "Order two",
+            "detail": "The multiplier is now forty at each of the two steps.",
+            "math": "U_2=40000/81",
+            "fallback": "The factor is forty squared."
+          }
+        ],
+        "takeaway": "The arithmetic bound alone does not decrease with derivative order.",
+        "boundary": "These are upper bounds for the chosen extension. The later order restriction has yet to be imposed."
+      },
+      "proof_bridge": {
+        "title": "Compare in space after increasing the order",
+        "summary": "Use the actual derivative recurrence. The upper estimates for the preceding order control its two additional terms.",
+        "steps": [
+          {
+            "title": "Handle the last position",
+            "detail": "At a positive order use the terminal derivative bound.",
+            "math": "D_{m+1}(M)\\le M\\le A_{m+1} W_M",
+            "fallback": "The target order is positive at this step."
+          },
+          {
+            "title": "Invoke the comparison",
+            "detail": "Use the reflected start and the interior estimate with the bounded source term.",
+            "math": "D_{m+1}(i)\\le A_{m+1}W_i",
+            "fallback": "A single spatial comparison closes the step."
+          },
+          {
+            "title": "Simplify the initial weight",
+            "detail": "Replace the initial weight by an upper bound.",
+            "math": "2H+1\\le 3(H+1)",
+            "fallback": "One power of three cancels."
+          }
+        ],
+        "boundary": "Large k can make this bound uninformative. The order threshold and exponential decay need an additional estimate."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 119 / PDF p. 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+          "sections": "Three free coordinates per policy row"
+        }
+      ]
     }
   ]
 }

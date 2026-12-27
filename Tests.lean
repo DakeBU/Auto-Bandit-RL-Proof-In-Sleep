@@ -891,3 +891,6 @@ import Tests.ChainLeibniz
 import Tests.LocalDerivativeNorm
 import Tests.ChainSensitivity
 import Tests.ChainRecursion
+import Tests.ChainScale
+import Tests.ChainForcing
+import Tests.ChainDerivativeProfile

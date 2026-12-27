@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Supporting derivative estimates for Proposition 10.1, printed p. 120 / PDF p. 132",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Fix the target order k. Write M = H+1, c = H/M and Wᵢ = 2H+3ⁱ. At order m use the coefficient Aₘ = (M/3ᴹ)(4Mk)ᵐ. This coefficient multiplies the same spatial weight at every order.",
+    "The scale identities use natural H, k and m. The terminal comparison assumes a positive target order."
+  ],
+  "representation": [
+    "The terminal lower estimate for the scaled weight uses k at least one. The order-zero case has a separate starting argument.",
+    "The target order is fixed across an entire induction."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.chain_weight_neighbors": {
+      "header": "theorem chain_weight_neighbors (H j : ℕ) :\n    chainWeight H (j+2) + chainWeight H j ≤ 4 * chainWeight H (j+1)",
+      "sha256": "147b800dc65df134485006165dbb7f1c84c19f7d66cf37597d16497afcb935b7"
+    },
+    "BanditRLProof.PolicyGradient.chain_scale_nonneg": {
+      "header": "theorem chain_scale_nonneg (H k m : ℕ) :\n    0 ≤ chainScale H k m",
+      "sha256": "f7fe01635ace697ef3864d0fb3ef57f3b127c9530aec7711a94654782176c81b"
+    },
+    "BanditRLProof.PolicyGradient.chain_scale_step": {
+      "header": "theorem chain_scale_step (H k m : ℕ) :\n    (1-chainDiscount H) * chainScale H k (m+1) = 4 * (k:ℝ) * chainScale H k m",
+      "sha256": "0843e0699bf43f9a4883474f1f6d079d3c3348fec45ccdbabbfde7f5705d15e8"
+    },
+    "BanditRLProof.PolicyGradient.chain_scale_terminal": {
+      "header": "theorem chain_scale_terminal (H k m : ℕ) (hk : 1 ≤ k) :\n    (H:ℝ)+1 ≤ chainScale H k m * chainWeight H (H+1)",
+      "sha256": "e738cb579185218b96e52e83cb98ab5007b27f93072b5d47689c105fe9f9a67b"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ChainScale.lean": "b020f659e0ed6bba978a13de65f6813b2839e67ea2771057f7a7125e09912dee"
+  },
+  "blind_packet_sha256": "3c07a3b15d69ef5fd50b299c7474875afeee5c61ce1793d9483d152c6de60ea9",
+  "packet_digests": [
+    "3c07a3b15d69ef5fd50b299c7474875afeee5c61ce1793d9483d152c6de60ea9"
+  ],
+  "reviewed_statement": "theorem chain_weight_neighbors (H j : ℕ) :\n    chainWeight H (j+2) + chainWeight H j ≤ 4 * chainWeight H (j+1)\n\ntheorem chain_scale_nonneg (H k m : ℕ) :\n    0 ≤ chainScale H k m\n\ntheorem chain_scale_step (H k m : ℕ) :\n    (1-chainDiscount H) * chainScale H k (m+1) = 4 * (k:ℝ) * chainScale H k m\n\ntheorem chain_scale_terminal (H k m : ℕ) (hk : 1 ≤ k) :\n    (H:ℝ)+1 ≤ chainScale H k m * chainWeight H (H+1)",
+  "correspondence": "These are numerical inequalities for a family of coefficients."
+}

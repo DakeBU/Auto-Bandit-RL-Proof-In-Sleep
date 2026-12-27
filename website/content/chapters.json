@@ -15978,6 +15978,69 @@
         "The local inequality still contains derivatives of the same order at neighboring positions. A comparison argument must handle those terms."
       ],
       "status": "compiled"
+    },
+    {
+      "slug": "rl-chain-scale",
+      "title": "How large must the next scale be?",
+      "short_title": "Choose a scale for each order",
+      "summary": "The sum of the two neighboring weights is at most four times the central weight. Multiplying the current scale by 4Mk makes its discounted difference large enough to cover terms from the previous order.",
+      "audience": "Readers checking the constants in the derivative comparison.",
+      "completion_definition": "Verify the scale identity and explain how the terminal weight supplies a bound of at least H+1.",
+      "learning_goals": [
+        "Bound adjacent weights.",
+        "Compute the discount gap exactly.",
+        "Cover the last position when k is positive."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/ChainScale.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The terminal lower estimate for the scaled weight uses k at least one. The order-zero case has a separate starting argument."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-chain-forcing",
+      "title": "How is the previous order absorbed?",
+      "short_title": "Control the lower-order terms",
+      "summary": "The reflected start is handled by a single weighted inequality. At an interior position the extra terms from one lower derivative order fit inside the part of the next scaled weight left by the discount.",
+      "audience": "Readers checking the step from a local bound to a comparison across positions.",
+      "completion_definition": "Bound the discounted lower-order contribution by the discount gap times the next scaled central weight.",
+      "learning_goals": [
+        "Handle the forced left endpoint.",
+        "Use upper bounds at both adjacent positions.",
+        "Pay for the factor m+1 using the fixed order k."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/ChainForcing.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The helper permits signed inputs. The actual derivative norms are nonnegative."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-chain-derivative-profile",
+      "title": "How do local estimates control the start?",
+      "short_title": "Compare all positions at each order",
+      "summary": "At each order the finite spatial comparison controls all positions at once. At the final order the weight at zero simplifies to an explicit upper bound. A separate restriction on k is needed for an exponential rate.",
+      "audience": "Readers following induction when the recurrence involves the same order at neighboring states.",
+      "completion_definition": "Produce the initial-state operator norm estimate at order k and keep its growth factor explicit.",
+      "learning_goals": [
+        "Use the value profile at order zero.",
+        "Check the start, interior and terminal conditions at the next order.",
+        "Specialize the simultaneous estimate to the starting state."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/ChainDerivativeProfile.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "Large k can make this bound uninformative. The order threshold and exponential decay need an additional estimate."
+      ],
+      "status": "compiled"
     }
   ]
 }
