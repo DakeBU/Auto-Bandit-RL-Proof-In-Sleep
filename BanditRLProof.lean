@@ -1475,3 +1475,7 @@ import BanditRLProof.OnlineLossCharges
 import BanditRLProof.OnlineCurvedCost
 import BanditRLProof.OnlineCurvedEnergy
 import BanditRLProof.OnlineCurvedLogarithm
+import BanditRLProof.OnlineSigmoidChange
+import BanditRLProof.OnlineLogMargin
+import BanditRLProof.OnlineLogMarginAxis
+import BanditRLProof.OnlineLogisticModulus

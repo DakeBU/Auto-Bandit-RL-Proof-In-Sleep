@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Problem 4.4, from the scalar loss to the gradient, printed p. 49 / PDF p. 61",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=61"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Fix a vector v in a finite-dimensional real inner product space. Let F(w) = log(1+exp(⟨v,w⟩)).",
+    "Use one fixed vector throughout the comparison."
+  ],
+  "representation": [
+    "This bound concerns gradient differences. The size of the gradient itself need not be bounded by a quarter.",
+    "The whole space supplies an open differentiable neighborhood."
+  ],
+  "signatures": {
+    "BanditRL.OnlineTraining.log_sum_exp_slope": {
+      "header": "theorem log_sum_exp_slope (x : ℝ) :\n    HasDerivAt (fun r : ℝ => Real.log (1 + Real.exp r)) (Real.sigmoid x) x",
+      "sha256": "1a3b92a511a1b9c4bcd55edb75bf5348f03db35b6f3bf1a72ca8a4f547c06706"
+    },
+    "BanditRL.OnlineTraining.log_margin_gradient": {
+      "header": "theorem log_margin_gradient {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (v : E) (x : E) :\n    HasGradientAt (fun w : E => Real.log (1 + Real.exp (inner ℝ v w)))\n      (Real.sigmoid (inner ℝ v x) • v) x",
+      "sha256": "f60b1062c3a44b401605121f516ed9539b1bb47ffa18a60a5721af74197a5ac9"
+    },
+    "BanditRL.OnlineTraining.log_margin_change": {
+      "header": "theorem log_margin_change {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (v : E) (x y : E) :\n    ‖gradient (fun w : E => Real.log (1 + Real.exp (inner ℝ v w))) x -\n      gradient (fun w : E => Real.log (1 + Real.exp (inner ℝ v w))) y‖ ≤\n        (‖v‖^2 / 4) * ‖x-y‖",
+      "sha256": "f77d22f2c9fc8d97e11cb165e300149b30cbe71fd2a304a7047947046e3808f3"
+    },
+    "BanditRL.OnlineTraining.log_margin_upper": {
+      "header": "theorem log_margin_upper {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (v : E) (s : ℝ) (hs : (‖v‖^2 / 4) ≤ s) :\n    smoothRelative (fun w : E => ‖w‖)\n      (fun w : E => Real.log (1 + Real.exp (inner ℝ v w))) univ s",
+      "sha256": "2951a1f717a7c0c0f56a1e655024947786788aed94b9639927161b5bf9c62e2b"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineLogMargin.lean": "eb276b2795343fb7e7561f337c7a0c66c8dbe2435f637fd0d8231bf22c2bd3b1"
+  },
+  "blind_packet_sha256": "b92a3b0fd6e4262f5fc45eaceb445ebb58399f873c4b811a5122a839a5296e33",
+  "packet_digests": [
+    "b92a3b0fd6e4262f5fc45eaceb445ebb58399f873c4b811a5122a839a5296e33"
+  ],
+  "reviewed_statement": "theorem log_sum_exp_slope (x : ℝ) :\n    HasDerivAt (fun r : ℝ => Real.log (1 + Real.exp r)) (Real.sigmoid x) x\n\ntheorem log_margin_gradient {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (v : E) (x : E) :\n    HasGradientAt (fun w : E => Real.log (1 + Real.exp (inner ℝ v w)))\n      (Real.sigmoid (inner ℝ v x) • v) x\n\ntheorem log_margin_change {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (v : E) (x y : E) :\n    ‖gradient (fun w : E => Real.log (1 + Real.exp (inner ℝ v w))) x -\n      gradient (fun w : E => Real.log (1 + Real.exp (inner ℝ v w))) y‖ ≤\n        (‖v‖^2 / 4) * ‖x-y‖\n\ntheorem log_margin_upper {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (v : E) (s : ℝ) (hs : (‖v‖^2 / 4) ≤ s) :\n    smoothRelative (fun w : E => ‖w‖)\n      (fun w : E => Real.log (1 + Real.exp (inner ℝ v w))) univ s",
+  "correspondence": "A single scalar estimate and two linear factors give the squared norm."
+}

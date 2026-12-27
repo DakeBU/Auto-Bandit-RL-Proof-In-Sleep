@@ -49398,6 +49398,222 @@
         "BanditRL.OnlineSubgradientPolicy.problem_4_3",
         "BanditRL.OnlineSubgradientPolicy.curved_log_order"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.sigmoid_quarter",
+      "title": "Derivative bound",
+      "chapter": "online-sigmoid-change",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Bound the absolute value of the derivative.",
+      "math": "|\\sigma'(r)|\\le 1/4",
+      "intuition": "Subtract a square from the peak value.",
+      "why": "At a perfectly balanced margin, the sigmoid changes fastest. Completing a square locates the maximum and gives a global bound on the change between any two margins.",
+      "position": "Derivative bound",
+      "proof_idea": "Subtract a square from the peak value.",
+      "lean_notes": "The bound holds on the whole line.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.sigmoid_slope_peak",
+      "title": "Peak",
+      "chapter": "online-sigmoid-change",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Identify the unique peak.",
+      "math": "\\sigma'(r)=1/4\\iff r=0",
+      "intuition": "Use injectivity at the midpoint.",
+      "why": "At a perfectly balanced margin, the sigmoid changes fastest. Completing a square locates the maximum and gives a global bound on the change between any two margins.",
+      "position": "Peak",
+      "proof_idea": "Use injectivity at the midpoint.",
+      "lean_notes": "The peak refers to the derivative.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.sigmoid_change",
+      "title": "Two margins",
+      "chapter": "online-sigmoid-change",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Control the change in the scalar factor.",
+      "math": "|\\sigma(r)-\\sigma(s)|\\le |r-s|/4",
+      "intuition": "Apply the derivative bound along the connecting segment.",
+      "why": "At a perfectly balanced margin, the sigmoid changes fastest. Completing a square locates the maximum and gives a global bound on the change between any two margins.",
+      "position": "Two margins",
+      "proof_idea": "Apply the derivative bound along the connecting segment.",
+      "lean_notes": "Equal arguments give zero on both sides.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.sigmoid_quarter"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.log_sum_exp_slope",
+      "title": "Scalar derivative",
+      "chapter": "online-log-margin",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Differentiate the scalar outer loss.",
+      "math": "(\\log(1+e^r))'=\\sigma(r)",
+      "intuition": "Its logarithm has a strictly positive argument.",
+      "why": "Moving the input changes a scalar margin. The gradient multiplies a scalar by the same feature again. Keeping track of both operations gives a squared norm.",
+      "position": "Scalar derivative",
+      "proof_idea": "Its logarithm has a strictly positive argument.",
+      "lean_notes": "Every finite input is allowed.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.log_margin_gradient",
+      "title": "Gradient",
+      "chapter": "online-log-margin",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Identify the gradient as a multiple of v.",
+      "math": "\\nabla F(x)=\\sigma(\\langle v,x\\rangle)v",
+      "intuition": "Compose with the inner product functional.",
+      "why": "Moving the input changes a scalar margin. The gradient multiplies a scalar by the same feature again. Keeping track of both operations gives a squared norm.",
+      "position": "Gradient",
+      "proof_idea": "Compose with the inner product functional.",
+      "lean_notes": "This uses the Euclidean identification with the dual.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.log_sum_exp_slope"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.log_margin_change",
+      "title": "Gradient difference",
+      "chapter": "online-log-margin",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Bound the change at two points a distance d apart.",
+      "math": "\\|\\nabla F(x)-\\nabla F(y)\\|\\le\\tfrac14\\|v\\|^2d",
+      "intuition": "Factor out the common feature and apply the scalar estimate.",
+      "why": "Moving the input changes a scalar margin. The gradient multiplies a scalar by the same feature again. Keeping track of both operations gives a squared norm.",
+      "position": "Gradient difference",
+      "proof_idea": "Factor out the common feature and apply the scalar estimate.",
+      "lean_notes": "There is no upper bound on the feature norm here.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.sigmoid_change",
+        "BanditRL.OnlineTraining.log_margin_gradient"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.log_margin_upper",
+      "title": "Sufficient modulus",
+      "chapter": "online-log-margin",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "Obtain the source smoothness inequality with parameter s.",
+      "math": "s\\ge\\|v\\|^2/4\\Rightarrow\\mathrm{Smooth}(F,s)",
+      "intuition": "Transfer the gradient bound using the shared equivalence.",
+      "why": "Moving the input changes a scalar margin. The gradient multiplies a scalar by the same feature again. Keeping track of both operations gives a squared norm.",
+      "position": "Sufficient modulus",
+      "proof_idea": "Transfer the gradient bound using the shared equivalence.",
+      "lean_notes": "A larger parameter is also sufficient.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.log_margin_gradient",
+        "BanditRL.OnlineTraining.log_margin_change",
+        "BanditRLProof.PolicyGradient.smooth_equiv"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.log_margin_axis",
+      "title": "Feature line",
+      "chapter": "online-log-margin-axis",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Restrict the smooth gradient inequality to one direction.",
+      "math": "|\\sigma(ta)-\\sigma(ua)|\\le s|t-u|",
+      "intuition": "Cancel the positive norm or handle zero directly.",
+      "why": "Testing the gradient along the line spanned by the feature turns the lower bound into a one-dimensional derivative calculation. The zero feature has its own argument.",
+      "position": "Feature line",
+      "proof_idea": "Cancel the positive norm or handle zero directly.",
+      "lean_notes": "The scaled argument uses the squared norm.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.log_margin_gradient",
+        "BanditRLProof.PolicyGradient.smooth_equiv"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.log_margin_modulus",
+      "title": "Exact threshold",
+      "chapter": "online-log-margin-axis",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Characterize all admissible constants.",
+      "math": "\\mathrm{Smooth}(F,s)\\iff \\|v\\|^2/4\\le s",
+      "intuition": "Use the derivative at zero in one direction and the global upper estimate in the other.",
+      "why": "Testing the gradient along the line spanned by the feature turns the lower bound into a one-dimensional derivative calculation. The zero feature has its own argument.",
+      "position": "Exact threshold",
+      "proof_idea": "Use the derivative at zero in one direction and the global upper estimate in the other.",
+      "lean_notes": "The nonnegative convention remains explicit even in dimension zero.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.log_margin_axis",
+        "BanditRL.OnlineTraining.log_margin_upper"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.logistic_signed_modulus",
+      "title": "Signed threshold",
+      "chapter": "online-logistic-modulus",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Identify the exact modulus with the original sign convention.",
+      "math": "\\mathrm{Smooth}(L,s)\\iff \\|z\\|^2/4\\le s",
+      "intuition": "Treat the two labels separately.",
+      "why": "Both label choices give the same feature length after the sign is absorbed. Applying the exact threshold proves the requested bound and gives a sharper one for shorter features.",
+      "position": "Signed threshold",
+      "proof_idea": "Treat the two labels separately.",
+      "lean_notes": "This stronger statement is independent of the radius restriction.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.log_margin_modulus"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.problem_4_4",
+      "title": "Problem 4.4",
+      "chapter": "online-logistic-modulus",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "Prove one-quarter smoothness of the logistic loss.",
+      "math": "\\|z\\|\\le 1\\Rightarrow\\mathrm{Smooth}(L,1/4)",
+      "intuition": "Square the length bound and use the signed threshold.",
+      "why": "Both label choices give the same feature length after the sign is absorbed. Applying the exact threshold proves the requested bound and gives a sharper one for shorter features.",
+      "position": "Problem 4.4",
+      "proof_idea": "Square the length bound and use the signed threshold.",
+      "lean_notes": "The feature is restricted, the input is free.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.logistic_signed_modulus"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineTraining.logistic_sample_smooth",
+      "title": "Indexed sample",
+      "chapter": "online-logistic-modulus",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Apply the exercise to the existing training loss at one index.",
+      "math": "\\mathrm{Smooth}(L_i,1/4)",
+      "intuition": "Specialize the feature and label at that index.",
+      "why": "Both label choices give the same feature length after the sign is absorbed. Applying the exact threshold proves the requested bound and gives a sharper one for shorter features.",
+      "position": "Indexed sample",
+      "proof_idea": "Specialize the feature and label at that index.",
+      "lean_notes": "The result presumes a chosen index, so an empty sample admits no such choice.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.problem_4_4",
+        "BanditRL.OnlineTraining.logisticLoss"
+      ]
     }
   ]
 }

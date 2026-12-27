@@ -138528,6 +138528,766 @@
           "sections": "Comparator normalization"
         }
       ]
+    },
+    {
+      "slug": "online-sigmoid-change",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 49 / PDF p. 61",
+        "pdf_page": 61,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=61",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Problem 4.4, the scalar factor"
+      },
+      "notation": [
+        {
+          "term": "r",
+          "meaning": "A real margin."
+        },
+        {
+          "term": "σ",
+          "meaning": "The sigmoid function."
+        },
+        {
+          "term": "p",
+          "meaning": "The value of σ at r."
+        }
+      ],
+      "algorithm": {
+        "title": "Locate the maximum",
+        "kind": "The slope of the sigmoid",
+        "steps": [
+          {
+            "title": "Evaluate the sigmoid",
+            "detail": "The denominator strictly exceeds one.",
+            "math": "p=(1+e^{-r})^{-1}",
+            "fallback": "The output is between zero and one."
+          },
+          {
+            "title": "Differentiate",
+            "detail": "Write the derivative using only the output.",
+            "math": "\\sigma'(r)=p(1-p)",
+            "fallback": "Multiply the output by its complement."
+          },
+          {
+            "title": "Complete the square",
+            "detail": "The squared deviation is smallest at the midpoint.",
+            "math": "\\sigma'(r)=\\tfrac14-(p-\\tfrac12)^2",
+            "fallback": "The peak occurs when the output is one half."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineTraining.sigmoid_quarter",
+        "BanditRL.OnlineTraining.sigmoid_slope_peak",
+        "BanditRL.OnlineTraining.sigmoid_change"
+      ],
+      "source_theorems": [
+        {
+          "label": "Derivative bound",
+          "pages": "printed 49 / PDF 61",
+          "pdf_page": 61,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=61",
+          "math": "|\\sigma'(r)|\\le 1/4",
+          "fallback": "Bound the absolute value of the derivative.",
+          "plain": "Bound the absolute value of the derivative.",
+          "relationship": "Subtract a square from the peak value.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let σ be the real sigmoid. Its argument r is a scalar margin. We first work on the entire real line.",
+            "assumptions": "The standard real sigmoid.",
+            "parameters": "Every real argument.",
+            "guarantee": "Bound the absolute value of the derivative.",
+            "evaluation": "Which slope is being bounded, and where does it attain its maximum?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The bound holds on the whole line."
+          }
+        },
+        {
+          "label": "Peak",
+          "pages": "printed 49 / PDF 61",
+          "pdf_page": 61,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=61",
+          "math": "\\sigma'(r)=1/4\\iff r=0",
+          "fallback": "Identify the unique peak.",
+          "plain": "Identify the unique peak.",
+          "relationship": "Use injectivity at the midpoint.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let σ be the real sigmoid. Its argument r is a scalar margin. We first work on the entire real line.",
+            "assumptions": "Use the same sigmoid.",
+            "parameters": "The candidate margin.",
+            "guarantee": "Identify the unique peak.",
+            "evaluation": "Which slope is being bounded, and where does it attain its maximum?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The peak refers to the derivative."
+          }
+        },
+        {
+          "label": "Two margins",
+          "pages": "printed 49 / PDF 61",
+          "pdf_page": 61,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=61",
+          "math": "|\\sigma(r)-\\sigma(s)|\\le |r-s|/4",
+          "fallback": "Control the change in the scalar factor.",
+          "plain": "Control the change in the scalar factor.",
+          "relationship": "Apply the derivative bound along the connecting segment.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let σ be the real sigmoid. Its argument r is a scalar margin. We first work on the entire real line.",
+            "assumptions": "Real scalar inputs.",
+            "parameters": "Any two margins.",
+            "guarantee": "Control the change in the scalar factor.",
+            "evaluation": "Which slope is being bounded, and where does it attain its maximum?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Equal arguments give zero on both sides."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Three margins around zero",
+        "intro": "Use the logarithm of three so that the sigmoid values are rational.",
+        "steps": [
+          {
+            "title": "At the center",
+            "detail": "The exponential is one.",
+            "math": "\\sigma(0)=\\tfrac12",
+            "fallback": "The slope is one quarter."
+          },
+          {
+            "title": "On the right",
+            "detail": "The denominator is four thirds.",
+            "math": "\\sigma(\\log 3)=\\tfrac34",
+            "fallback": "The right value is three quarters."
+          },
+          {
+            "title": "Compare both sides",
+            "detail": "Reflection swaps the output with its complement.",
+            "math": "\\sigma'(\\pm\\log 3)=\\tfrac3{16}",
+            "fallback": "Both outer slopes equal three sixteenths."
+          }
+        ],
+        "takeaway": "The derivative falls below its maximum on either side of zero.",
+        "boundary": "The values of the sigmoid itself can exceed one quarter."
+      },
+      "proof_bridge": {
+        "title": "Pass from derivatives to changes",
+        "summary": "Apply the mean value inequality on the real line.",
+        "steps": [
+          {
+            "title": "Check the sign",
+            "detail": "The two factors are nonnegative.",
+            "math": "0\\le p(1-p)",
+            "fallback": "Taking an absolute value preserves this product."
+          },
+          {
+            "title": "Use injectivity",
+            "detail": "The midpoint output has only one preimage.",
+            "math": "p=\\tfrac12\\iff r=0",
+            "fallback": "Only zero gives the peak derivative."
+          },
+          {
+            "title": "Bound the change",
+            "detail": "Use the same derivative bound throughout the segment.",
+            "math": "|\\sigma(r)-\\sigma(s)|\\le |r-s|/4",
+            "fallback": "One quarter times the input distance bounds the output distance."
+          }
+        ],
+        "boundary": "A derivative reaching the limit at one point does not imply that a pair of distinct points has a secant slope of one quarter."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 42 / PDF p. 54",
+          "pdf_page": 54,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=54",
+          "sections": "Smoothness in a norm"
+        }
+      ]
+    },
+    {
+      "slug": "online-log-margin",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 49 / PDF p. 61",
+        "pdf_page": 61,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=61",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Problem 4.4, from the scalar loss to the gradient"
+      },
+      "notation": [
+        {
+          "term": "v",
+          "meaning": "A fixed feature with the sign absorbed."
+        },
+        {
+          "term": "r",
+          "meaning": "The scalar inner product with v."
+        },
+        {
+          "term": "F",
+          "meaning": "The loss as a function of the input."
+        },
+        {
+          "term": "s",
+          "meaning": "A candidate smoothness parameter."
+        }
+      ],
+      "algorithm": {
+        "title": "Differentiate and compare",
+        "kind": "The gradient of a logistic loss",
+        "steps": [
+          {
+            "title": "Differentiate the outer function",
+            "detail": "The exponential cancels part of the logarithmic derivative.",
+            "math": "\\frac{d}{dr}\\log(1+e^r)=\\sigma(r)",
+            "fallback": "The outer derivative is the sigmoid."
+          },
+          {
+            "title": "Recover the vector",
+            "detail": "The gradient of the linear margin is v.",
+            "math": "\\nabla F(w)=\\sigma(\\langle v,w\\rangle)v",
+            "fallback": "Scale the fixed vector by the sigmoid."
+          },
+          {
+            "title": "Bound the margin change",
+            "detail": "Apply Cauchy–Schwarz to a displacement h.",
+            "math": "|\\langle v,h\\rangle|\\le\\|v\\|\\|h\\|",
+            "fallback": "This gives the first feature norm."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineTraining.log_sum_exp_slope",
+        "BanditRL.OnlineTraining.log_margin_gradient",
+        "BanditRL.OnlineTraining.log_margin_change",
+        "BanditRL.OnlineTraining.log_margin_upper"
+      ],
+      "source_theorems": [
+        {
+          "label": "Scalar derivative",
+          "pages": "printed 49 / PDF 61",
+          "pdf_page": 61,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=61",
+          "math": "(\\log(1+e^r))'=\\sigma(r)",
+          "fallback": "Differentiate the scalar outer loss.",
+          "plain": "Differentiate the scalar outer loss.",
+          "relationship": "Its logarithm has a strictly positive argument.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a vector v in a finite-dimensional real inner product space. Let F(w) = log(1+exp(⟨v,w⟩)).",
+            "assumptions": "Real inputs.",
+            "parameters": "One margin.",
+            "guarantee": "Differentiate the scalar outer loss.",
+            "evaluation": "How does doubling the feature change the available gradient bound?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Every finite input is allowed."
+          }
+        },
+        {
+          "label": "Gradient",
+          "pages": "printed 49 / PDF 61",
+          "pdf_page": 61,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=61",
+          "math": "\\nabla F(x)=\\sigma(\\langle v,x\\rangle)v",
+          "fallback": "Identify the gradient as a multiple of v.",
+          "plain": "Identify the gradient as a multiple of v.",
+          "relationship": "Compose with the inner product functional.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a vector v in a finite-dimensional real inner product space. Let F(w) = log(1+exp(⟨v,w⟩)).",
+            "assumptions": "A finite-dimensional real inner product space.",
+            "parameters": "A feature and a point.",
+            "guarantee": "Identify the gradient as a multiple of v.",
+            "evaluation": "How does doubling the feature change the available gradient bound?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This uses the Euclidean identification with the dual."
+          }
+        },
+        {
+          "label": "Gradient difference",
+          "pages": "printed 49 / PDF 61",
+          "pdf_page": 61,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=61",
+          "math": "\\|\\nabla F(x)-\\nabla F(y)\\|\\le\\tfrac14\\|v\\|^2d",
+          "fallback": "Bound the change at two points a distance d apart.",
+          "plain": "Bound the change at two points a distance d apart.",
+          "relationship": "Factor out the common feature and apply the scalar estimate.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a vector v in a finite-dimensional real inner product space. Let F(w) = log(1+exp(⟨v,w⟩)).",
+            "assumptions": "A fixed real feature.",
+            "parameters": "Two arbitrary points.",
+            "guarantee": "Bound the change at two points a distance d apart.",
+            "evaluation": "How does doubling the feature change the available gradient bound?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "There is no upper bound on the feature norm here."
+          }
+        },
+        {
+          "label": "Sufficient modulus",
+          "pages": "printed 49 / PDF 61",
+          "pdf_page": 61,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=61",
+          "math": "s\\ge\\|v\\|^2/4\\Rightarrow\\mathrm{Smooth}(F,s)",
+          "fallback": "Obtain the source smoothness inequality with parameter s.",
+          "plain": "Obtain the source smoothness inequality with parameter s.",
+          "relationship": "Transfer the gradient bound using the shared equivalence.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a vector v in a finite-dimensional real inner product space. Let F(w) = log(1+exp(⟨v,w⟩)).",
+            "assumptions": "Use the Euclidean norm on the whole space.",
+            "parameters": "Any s above or at the threshold.",
+            "guarantee": "Obtain the source smoothness inequality with parameter s.",
+            "evaluation": "How does doubling the feature change the available gradient bound?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "A larger parameter is also sufficient."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A scalar feature of length two",
+        "intro": "Take the one-dimensional feature 2 and inspect the origin.",
+        "steps": [
+          {
+            "title": "Compute the margin",
+            "detail": "The input is zero.",
+            "math": "r=2\\cdot 0=0",
+            "fallback": "The sigmoid is one half."
+          },
+          {
+            "title": "Recover the gradient",
+            "detail": "Multiply the output by two.",
+            "math": "F'(0)=2\\sigma(0)=1",
+            "fallback": "The gradient at zero is one."
+          },
+          {
+            "title": "Move three units",
+            "detail": "Compare inputs −1 and 2.",
+            "math": "|F'(2)-F'(-1)|\\le 2^2\\cdot3/4=3",
+            "fallback": "The gradient change is at most three."
+          }
+        ],
+        "takeaway": "The available smoothness parameter is one, four times the bound for a unit feature.",
+        "boundary": "Length two lies outside the unit ball in the exercise."
+      },
+      "proof_bridge": {
+        "title": "Apply the scalar estimate before multiplying",
+        "summary": "Write d for the distance between the inputs and a and b for their respective margins.",
+        "steps": [
+          {
+            "title": "Control the margins",
+            "detail": "Use linearity and Cauchy–Schwarz.",
+            "math": "|a-b|\\le \\|v\\|d",
+            "fallback": "The first factor comes from the margin."
+          },
+          {
+            "title": "Control the sigmoid",
+            "detail": "Use the global quarter estimate.",
+            "math": "|\\sigma(a)-\\sigma(b)|\\le \\|v\\|d/4",
+            "fallback": "Only the scalar factor is bounded so far."
+          },
+          {
+            "title": "Take the vector norm",
+            "detail": "The scalar difference multiplies v.",
+            "math": "\\|\\nabla F(x)-\\nabla F(y)\\|\\le\\|v\\|^2d/4",
+            "fallback": "A second feature norm appears."
+          }
+        ],
+        "boundary": "This bound concerns gradient differences. The size of the gradient itself need not be bounded by a quarter."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 42 / PDF p. 54",
+          "pdf_page": 54,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=54",
+          "sections": "Smoothness in a norm"
+        }
+      ]
+    },
+    {
+      "slug": "online-log-margin-axis",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 49 / PDF p. 61",
+        "pdf_page": 61,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=61",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Problem 4.4, a sharpness argument beyond the requested bound"
+      },
+      "notation": [
+        {
+          "term": "a",
+          "meaning": "The squared norm of the feature."
+        },
+        {
+          "term": "s",
+          "meaning": "A global nonnegative smoothness parameter."
+        },
+        {
+          "term": "t, u",
+          "meaning": "Coefficients along the feature line."
+        },
+        {
+          "term": "q",
+          "meaning": "The sigmoid with its argument scaled by a."
+        }
+      ],
+      "algorithm": {
+        "title": "Restrict to a line",
+        "kind": "The least gradient modulus",
+        "steps": [
+          {
+            "title": "Choose points",
+            "detail": "Take scalar multiples of the feature itself.",
+            "math": "x=tv,\\qquad y=uv",
+            "fallback": "Their distance is the coefficient gap times the feature norm."
+          },
+          {
+            "title": "Find their margins",
+            "detail": "Each inner product contains two copies of v.",
+            "math": "\\langle v,tv\\rangle=ta",
+            "fallback": "Scaling t by the squared norm gives the margin."
+          },
+          {
+            "title": "Compare along the line",
+            "detail": "If the feature is nonzero, cancel its norm on both sides.",
+            "math": "|\\sigma(at)-\\sigma(au)|\\le s|t-u|",
+            "fallback": "A scalar Lipschitz bound remains."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineTraining.log_margin_axis",
+        "BanditRL.OnlineTraining.log_margin_modulus"
+      ],
+      "source_theorems": [
+        {
+          "label": "Feature line",
+          "pages": "printed 49 / PDF 61",
+          "pdf_page": 61,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=61",
+          "math": "|\\sigma(ta)-\\sigma(ua)|\\le s|t-u|",
+          "fallback": "Restrict the smooth gradient inequality to one direction.",
+          "plain": "Restrict the smooth gradient inequality to one direction.",
+          "relationship": "Cancel the positive norm or handle zero directly.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix v and put a = ‖v‖². A global parameter s for the smoothness of F(w) = log(1+exp(⟨v,w⟩)) controls pairs of points along every line.",
+            "assumptions": "Global smoothness for the given vector.",
+            "parameters": "Any pair of real coefficients.",
+            "guarantee": "Restrict the smooth gradient inequality to one direction.",
+            "evaluation": "Which two factors cancel when one restricts the smoothness inequality to the feature line?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The scaled argument uses the squared norm."
+          }
+        },
+        {
+          "label": "Exact threshold",
+          "pages": "printed 49 / PDF 61",
+          "pdf_page": 61,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=61",
+          "math": "\\mathrm{Smooth}(F,s)\\iff \\|v\\|^2/4\\le s",
+          "fallback": "Characterize all admissible constants.",
+          "plain": "Characterize all admissible constants.",
+          "relationship": "Use the derivative at zero in one direction and the global upper estimate in the other.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix v and put a = ‖v‖². A global parameter s for the smoothness of F(w) = log(1+exp(⟨v,w⟩)) controls pairs of points along every line.",
+            "assumptions": "An arbitrary fixed vector.",
+            "parameters": "An arbitrary real candidate parameter.",
+            "guarantee": "Characterize all admissible constants.",
+            "evaluation": "Which two factors cancel when one restricts the smoothness inequality to the feature line?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The nonnegative convention remains explicit even in dimension zero."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "The feature of length two revisited",
+        "intro": "Suppose someone proposes a constant of one half.",
+        "steps": [
+          {
+            "title": "Square the length",
+            "detail": "The rescaling of the argument is four.",
+            "math": "q(t)=\\sigma(4t)",
+            "fallback": "Use the sigmoid at four times t."
+          },
+          {
+            "title": "Differentiate",
+            "detail": "The inner derivative contributes a factor of four.",
+            "math": "q'(0)=4\\sigma'(0)=1",
+            "fallback": "The derivative at zero equals one."
+          },
+          {
+            "title": "Compare",
+            "detail": "Every valid Lipschitz bound controls the derivative.",
+            "math": "s\\ge 1>1/2",
+            "fallback": "The proposed constant is too small."
+          }
+        ],
+        "takeaway": "Together with the upper bound this pins down the least constant at one.",
+        "boundary": "When v vanishes the input line is a single point. Both the gradient and the lower threshold then vanish."
+      },
+      "proof_bridge": {
+        "title": "Recover the converse by taking a limit",
+        "summary": "A differentiable scalar function cannot have a derivative larger in magnitude than its Lipschitz constant.",
+        "steps": [
+          {
+            "title": "Measure a change",
+            "detail": "Anchor one coefficient at zero.",
+            "math": "|q(t)-q(0)|\\le s|t|",
+            "fallback": "Use the line estimate with u equal to zero."
+          },
+          {
+            "title": "Bound the derivative",
+            "detail": "Take the limit of difference quotients at zero.",
+            "math": "|q'(0)|\\le s",
+            "fallback": "The inequality persists at the tangent."
+          },
+          {
+            "title": "Match the bound",
+            "detail": "The derivative at the origin is nonnegative.",
+            "math": "a/4=|q'(0)|\\le s",
+            "fallback": "The sufficient parameter is the least allowed one."
+          }
+        ],
+        "boundary": "Sharpness follows from a derivative at zero. The proof makes no claim that two different inputs attain the best ratio."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 42 / PDF p. 54",
+          "pdf_page": 54,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=54",
+          "sections": "Smoothness in a norm"
+        }
+      ]
+    },
+    {
+      "slug": "online-logistic-modulus",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 49 / PDF p. 61",
+        "pdf_page": 61,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=61",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Problem 4.4, smoothness of the signed logistic loss"
+      },
+      "notation": [
+        {
+          "term": "z",
+          "meaning": "The feature vector of one example."
+        },
+        {
+          "term": "y",
+          "meaning": "A label of minus one or one."
+        },
+        {
+          "term": "v",
+          "meaning": "The vector −yz."
+        },
+        {
+          "term": "i",
+          "meaning": "A selected example index."
+        }
+      ],
+      "algorithm": {
+        "title": "Put back the label",
+        "kind": "The quarter bound for one example",
+        "steps": [
+          {
+            "title": "Absorb the sign",
+            "detail": "Put the negative sign and the label into the vector.",
+            "math": "\\langle -yz,w\\rangle=-y\\langle z,w\\rangle",
+            "fallback": "The margin has the correct sign."
+          },
+          {
+            "title": "Use the label set",
+            "detail": "Each permitted label has magnitude one.",
+            "math": "\\|-yz\\|=\\|z\\|",
+            "fallback": "The length is unchanged."
+          },
+          {
+            "title": "Use the radius",
+            "detail": "Apply the feature length bound only now.",
+            "math": "\\|z\\|^2/4\\le 1/4",
+            "fallback": "The same quarter applies to all permitted examples."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineTraining.logistic_signed_modulus",
+        "BanditRL.OnlineTraining.problem_4_4",
+        "BanditRL.OnlineTraining.logistic_sample_smooth"
+      ],
+      "source_theorems": [
+        {
+          "label": "Signed threshold",
+          "pages": "printed 49 / PDF 61",
+          "pdf_page": 61,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=61",
+          "math": "\\mathrm{Smooth}(L,s)\\iff \\|z\\|^2/4\\le s",
+          "fallback": "Identify the exact modulus with the original sign convention.",
+          "plain": "Identify the exact modulus with the original sign convention.",
+          "relationship": "Treat the two labels separately.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For one feature z and one label y equal to −1 or 1, the loss is L(w) = log(1+exp(−y⟨z,w⟩)). The exercise restricts the feature to the closed unit ball.",
+            "assumptions": "A label equal to either sign.",
+            "parameters": "A feature and a proposed modulus.",
+            "guarantee": "Identify the exact modulus with the original sign convention.",
+            "evaluation": "Which assumptions are needed on other entries of the training set?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This stronger statement is independent of the radius restriction."
+          }
+        },
+        {
+          "label": "Problem 4.4",
+          "pages": "printed 49 / PDF 61",
+          "pdf_page": 61,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=61",
+          "math": "\\|z\\|\\le 1\\Rightarrow\\mathrm{Smooth}(L,1/4)",
+          "fallback": "Prove one-quarter smoothness of the logistic loss.",
+          "plain": "Prove one-quarter smoothness of the logistic loss.",
+          "relationship": "Square the length bound and use the signed threshold.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "For one feature z and one label y equal to −1 or 1, the loss is L(w) = log(1+exp(−y⟨z,w⟩)). The exercise restricts the feature to the closed unit ball.",
+            "assumptions": "Euclidean geometry, either sign and a feature in the unit ball.",
+            "parameters": "One fixed labeled example.",
+            "guarantee": "Prove one-quarter smoothness of the logistic loss.",
+            "evaluation": "Which assumptions are needed on other entries of the training set?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The feature is restricted, the input is free."
+          }
+        },
+        {
+          "label": "Indexed sample",
+          "pages": "printed 49 / PDF 61",
+          "pdf_page": 61,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=61",
+          "math": "\\mathrm{Smooth}(L_i,1/4)",
+          "fallback": "Apply the exercise to the existing training loss at one index.",
+          "plain": "Apply the exercise to the existing training loss at one index.",
+          "relationship": "Specialize the feature and label at that index.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For one feature z and one label y equal to −1 or 1, the loss is L(w) = log(1+exp(−y⟨z,w⟩)). The exercise restricts the feature to the closed unit ball.",
+            "assumptions": "The hypotheses concern only the selected entry.",
+            "parameters": "A finite dataset and an index.",
+            "guarantee": "Apply the exercise to the existing training loss at one index.",
+            "evaluation": "Which assumptions are needed on other entries of the training set?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The result presumes a chosen index, so an empty sample admits no such choice."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A half-length feature",
+        "intro": "Take the scalar feature z = +1/2 and compare the two labels at the origin.",
+        "steps": [
+          {
+            "title": "Negative label",
+            "detail": "The margin points in the positive direction.",
+            "math": "y=-1,\\quad L'(0)=1/4",
+            "fallback": "The gradient is positive."
+          },
+          {
+            "title": "Positive label",
+            "detail": "Reversing the sign reverses the gradient at zero.",
+            "math": "y=1,\\quad L'(0)=-1/4",
+            "fallback": "The gradient is negative."
+          },
+          {
+            "title": "Compare smoothness",
+            "detail": "Both examples have length one half.",
+            "math": "s_{\\min}=(1/2)^2/4=1/16",
+            "fallback": "Both least constants equal one sixteenth."
+          }
+        ],
+        "takeaway": "The direction of the gradient can change while its global Lipschitz constant stays fixed.",
+        "boundary": "If the label were 2 on a unit feature, the effective length would be 2 and the least parameter would be 1."
+      },
+      "proof_bridge": {
+        "title": "Read the indexed theorem one row at a time",
+        "summary": "The indexed training loss evaluates the same expression at the chosen feature and label.",
+        "steps": [
+          {
+            "title": "Select a row",
+            "detail": "Fix the index before applying the inequality.",
+            "math": "(z,y)=(z_i,y_i)",
+            "fallback": "Only the chosen example enters the loss."
+          },
+          {
+            "title": "Check that row",
+            "detail": "Use the radius and the label set for this index.",
+            "math": "\\|z_i\\|\\le 1,\\quad y_i\\in\\{-1,1\\}",
+            "fallback": "No other row needs to be checked."
+          },
+          {
+            "title": "Apply the result",
+            "detail": "The same bound holds on the whole input space.",
+            "math": "\\|\\nabla L_i(x)-\\nabla L_i(w)\\|\\le\\|x-w\\|/4",
+            "fallback": "The input points are unrestricted."
+          }
+        ],
+        "boundary": "The indexed result controls a single loss. It supplies no estimate here for a regularization term or an entire training objective."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 42 / PDF p. 54",
+          "pdf_page": 54,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=54",
+          "sections": "Smoothness in a norm"
+        }
+      ]
     }
   ]
 }

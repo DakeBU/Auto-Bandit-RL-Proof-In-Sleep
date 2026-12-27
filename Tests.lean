@@ -862,3 +862,7 @@ import Tests.OnlineLossCharges
 import Tests.OnlineCurvedCost
 import Tests.OnlineCurvedEnergy
 import Tests.OnlineCurvedLogarithm
+import Tests.OnlineSigmoidChange
+import Tests.OnlineLogMargin
+import Tests.OnlineLogMarginAxis
+import Tests.OnlineLogisticModulus
