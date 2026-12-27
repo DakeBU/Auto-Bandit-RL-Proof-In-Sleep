@@ -1376,3 +1376,7 @@ import BanditRLProof.OnlineSelfBounded
 import BanditRLProof.OnlineSelfRestriction
 import BanditRLProof.OnlineSelfFloor
 import BanditRLProof.OnlineSelfEnergy
+import BanditRLProof.OnlineSmallRoot
+import BanditRLProof.OnlineSmallImplicit
+import BanditRLProof.OnlinePlayedEnergy
+import BanditRLProof.OnlineSmallRegret

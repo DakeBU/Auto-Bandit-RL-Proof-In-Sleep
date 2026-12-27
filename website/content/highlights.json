@@ -44318,6 +44318,133 @@
         "BanditRL.OnlineSmallLoss.self_lower",
         "BanditRL.OnlineConvex.euclidean_dual"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSmallLoss.root_barrier",
+      "title": "First comparison",
+      "chapter": "online-small-root",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "The unknown is at most the center plus the remaining root.",
+      "math": "x\\le a/2+c+\\sqrt{a^2/4+b+ac}",
+      "intuition": "Treat the negative-difference case separately before squaring.",
+      "why": "If the left total exceeds the comparator, squaring is safe after subtraction. Completing the square gives the first bound and separating the root gives the second.",
+      "position": "First comparison",
+      "proof_idea": "Treat the negative-difference case separately before squaring.",
+      "lean_notes": "The offset b belongs under the original root.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineSmallLoss.root_relax",
+      "title": "Second comparison",
+      "chapter": "online-small-root",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The first bound is at most the simplified expression.",
+      "math": "a/2+c+r\\le a+c+\\sqrt{b+ac}",
+      "intuition": "Separate the contribution from a squared over four.",
+      "why": "If the left total exceeds the comparator, squaring is safe after subtraction. Completing the square gives the first bound and separating the root gives the second.",
+      "position": "Second comparison",
+      "proof_idea": "Separate the contribution from a squared over four.",
+      "lean_notes": "Here r is the square root of a²/4 plus b plus ac.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineSmallLoss.implicit_regret",
+      "title": "Eliminate the played total",
+      "chapter": "online-small-implicit",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "An implicit bound by twice D times the square root of sX yields the explicit comparator estimate.",
+      "math": "X-C\\le4sD^2+2D\\sqrt{sC}",
+      "intuition": "Take a equal to four times s times D squared.",
+      "why": "The implicit estimate places the learner's cost under the square root. A specific choice of coefficient shifts the root to the comparator's cost.",
+      "position": "Eliminate the played total",
+      "proof_idea": "Take a equal to four times s times D squared.",
+      "lean_notes": "The comparison remains valid when the learner does better.",
+      "dependencies": [
+        "BanditRL.OnlineSmallLoss.root_barrier",
+        "BanditRL.OnlineSmallLoss.root_relax"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSmallLoss.played_energy",
+      "title": "Accumulate the played energy",
+      "chapter": "online-played-energy",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Realized feedback energy is at most twice s times cumulative played cost.",
+      "math": "G_T\\le2sX",
+      "intuition": "Sum the cap at feasible outputs.",
+      "why": "Include the current feedback in the denominator and skip a zero feedback. Summing the pointwise estimates controls the precise energy in the earlier regret theorem.",
+      "position": "Accumulate the played energy",
+      "proof_idea": "Sum the cap at feasible outputs.",
+      "lean_notes": "The energy comparison alone needs no diameter estimate or global convexity.",
+      "dependencies": [
+        "BanditRL.OnlineSmallLoss.self_energy",
+        "BanditRL.OnlineAdaptiveOSD.energy_eq_sum",
+        "BanditRL.OnlineAdaptiveOSD.output_mem"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSmallLoss.implicit_played",
+      "title": "Obtain implicit regret",
+      "chapter": "online-played-energy",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "Regret is controlled by a root of the learner's cumulative cost.",
+      "math": "X-C\\le2D\\sqrt{sX}",
+      "intuition": "Substitute the energy into the adaptive regret theorem.",
+      "why": "Include the current feedback in the denominator and skip a zero feedback. Summing the pointwise estimates controls the precise energy in the earlier regret theorem.",
+      "position": "Obtain implicit regret",
+      "proof_idea": "Substitute the energy into the adaptive regret theorem.",
+      "lean_notes": "Also require epigraph convexity and a nonnegative diameter bound.",
+      "dependencies": [
+        "BanditRL.OnlineSmallLoss.played_energy",
+        "BanditRL.OnlineAdaptiveOSD.source_theorem4_14"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSmallLoss.adaptive_small_loss",
+      "title": "Adaptive comparator bound",
+      "chapter": "online-small-regret",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "The learner pays at most the comparator cost plus the explicit regret estimate.",
+      "math": "X-C\\le4sD^2+2D\\sqrt{sC}",
+      "intuition": "Use the scalar lemma on the implicit estimate.",
+      "why": "The comparator's cumulative cost governs the variable term in regret. A single comparator with zero loss throughout yields a constant bound on the learner's total cost.",
+      "position": "Adaptive comparator bound",
+      "proof_idea": "Use the scalar lemma on the implicit estimate.",
+      "lean_notes": "The scale s is nonnegative and D may be a nonnegative distance cap.",
+      "dependencies": [
+        "BanditRL.OnlineSmallLoss.implicit_played",
+        "BanditRL.OnlineSmallLoss.implicit_regret"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSmallLoss.adaptive_zero_loss",
+      "title": "Common zero-loss comparator",
+      "chapter": "online-small-regret",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "Total played cost is bounded independently of the horizon.",
+      "math": "X\\le4sD^2",
+      "intuition": "Set every summand in the same comparator's cost to zero.",
+      "why": "The comparator's cumulative cost governs the variable term in regret. A single comparator with zero loss throughout yields a constant bound on the learner's total cost.",
+      "position": "Common zero-loss comparator",
+      "proof_idea": "Set every summand in the same comparator's cost to zero.",
+      "lean_notes": "There is no assumption that the learner attains this cost.",
+      "dependencies": [
+        "BanditRL.OnlineSmallLoss.adaptive_small_loss"
+      ]
     }
   ]
 }

@@ -119447,6 +119447,698 @@
           "sections": "Adaptive loss estimates"
         }
       ]
+    },
+    {
+      "slug": "online-small-root",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 45 / PDF p. 57",
+        "pdf_page": 57,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=57",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Lemma 4.29, both inequalities"
+      },
+      "notation": [
+        {
+          "term": "x",
+          "meaning": "Nonnegative unknown total."
+        },
+        {
+          "term": "c",
+          "meaning": "Nonnegative comparison total."
+        },
+        {
+          "term": "a, b",
+          "meaning": "Nonnegative slope and offset inside the root."
+        },
+        {
+          "term": "r",
+          "meaning": "Square root of a²/4 plus b plus ac."
+        }
+      ],
+      "algorithm": {
+        "title": "Split before squaring",
+        "kind": "A scalar comparison",
+        "steps": [
+          {
+            "title": "Read the hypothesis",
+            "detail": "The root covers the entire affine expression.",
+            "math": "x-\\sqrt{ax+b}\\le c",
+            "fallback": "The expression b lies inside the root."
+          },
+          {
+            "title": "Discard the easy case",
+            "detail": "If x is at most c the claimed upper bound holds directly. Otherwise both sides below are nonnegative.",
+            "math": "0<x-c\\le\\sqrt{ax+b}",
+            "fallback": "A positive difference can be squared safely."
+          },
+          {
+            "title": "Complete the square",
+            "detail": "Subtract the linear term and add the square of half its coefficient.",
+            "math": "(x-c-a/2)^2\\le a^2/4+b+ac",
+            "fallback": "The unknown appears only on the left."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineSmallLoss.root_barrier",
+        "BanditRL.OnlineSmallLoss.root_relax"
+      ],
+      "source_theorems": [
+        {
+          "label": "First comparison",
+          "pages": "printed 45 / PDF 57",
+          "pdf_page": 57,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=57",
+          "math": "x\\le a/2+c+\\sqrt{a^2/4+b+ac}",
+          "fallback": "The unknown is at most the center plus the remaining root.",
+          "plain": "The unknown is at most the center plus the remaining root.",
+          "relationship": "Treat the negative-difference case separately before squaring.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Four nonnegative real numbers. The quantity to bound appears both outside a square root and inside it.",
+            "assumptions": "All four numbers nonnegative with the implicit inequality.",
+            "parameters": "Any admissible a, b, c and x.",
+            "guarantee": "The unknown is at most the center plus the remaining root.",
+            "evaluation": "Check both comparisons with a nonzero offset and explain why squaring too early fails."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The offset b belongs under the original root."
+          }
+        },
+        {
+          "label": "Second comparison",
+          "pages": "printed 45 / PDF 57",
+          "pdf_page": 57,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=57",
+          "math": "a/2+c+r\\le a+c+\\sqrt{b+ac}",
+          "fallback": "The first bound is at most the simplified expression.",
+          "plain": "The first bound is at most the simplified expression.",
+          "relationship": "Separate the contribution from a squared over four.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Four nonnegative real numbers. The quantity to bound appears both outside a square root and inside it.",
+            "assumptions": "Three nonnegative coefficients.",
+            "parameters": "All a, b and c.",
+            "guarantee": "The first bound is at most the simplified expression.",
+            "evaluation": "Check both comparisons with a nonzero offset and explain why squaring too early fails."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Here r is the square root of a²/4 plus b plus ac."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "When squaring loses a valid case",
+        "intro": "Take both coefficients to be zero and the comparator to be ten.",
+        "steps": [
+          {
+            "title": "Choose a smaller total",
+            "detail": "Seven satisfies the original hypothesis.",
+            "math": "7-\\sqrt0\\le10",
+            "fallback": "The hypothesis is true."
+          },
+          {
+            "title": "Test the squared comparison",
+            "detail": "The difference is negative. Squaring it would demand a false conclusion.",
+            "math": "(7-10)^2=9>0",
+            "fallback": "The incorrect comparison would read nine at most zero."
+          },
+          {
+            "title": "Use the easy case",
+            "detail": "The answer follows without squaring.",
+            "math": "7\\le10",
+            "fallback": "The original comparison is enough."
+          }
+        ],
+        "takeaway": "A negative difference already satisfies the desired estimate.",
+        "boundary": "All four inputs are nonnegative. The difference x minus c need not be."
+      },
+      "proof_bridge": {
+        "title": "Keep both bounds",
+        "summary": "Write r for the root remaining after completion. Then separate a squared term from its nonnegative remainder.",
+        "steps": [
+          {
+            "title": "Take the upper root",
+            "detail": "The square comparison controls either sign of the shifted unknown.",
+            "math": "x\\le a/2+c+r",
+            "fallback": "Add back the center."
+          },
+          {
+            "title": "Separate the remainder",
+            "detail": "Subadditivity and nonnegativity of a give a simpler estimate.",
+            "math": "r\\le a/2+\\sqrt{b+ac}",
+            "fallback": "The square root of a squared over four equals half a."
+          },
+          {
+            "title": "Collect the halves",
+            "detail": "Their sum is exactly a.",
+            "math": "x\\le a+c+\\sqrt{b+ac}",
+            "fallback": "This is the relaxed upper bound."
+          }
+        ],
+        "boundary": "The book gives the inequalities as an exercise. The case split and completion of the square supply a proof."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 44 / PDF p. 56",
+          "pdf_page": 56,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=56",
+          "sections": "The fixed-step alternative"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 40 / PDF p. 52",
+          "pdf_page": 52,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=52",
+          "sections": "Adaptive regret"
+        }
+      ]
+    },
+    {
+      "slug": "online-small-implicit",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 45 / PDF p. 57",
+        "pdf_page": 57,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=57",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Specializing Lemma 4.29 to the loss totals"
+      },
+      "notation": [
+        {
+          "term": "X",
+          "meaning": "Cumulative played loss."
+        },
+        {
+          "term": "C",
+          "meaning": "Cost of one fixed comparator."
+        },
+        {
+          "term": "s",
+          "meaning": "Nonnegative self-bound parameter."
+        },
+        {
+          "term": "D",
+          "meaning": "Nonnegative distance cap."
+        }
+      ],
+      "algorithm": {
+        "title": "Fit the scalar inequality",
+        "kind": "Solve for regret",
+        "steps": [
+          {
+            "title": "Start with played loss",
+            "detail": "The unknown occurs twice.",
+            "math": "X-C\\le2D\\sqrt{sX}",
+            "fallback": "The root still depends on X."
+          },
+          {
+            "title": "Choose the coefficient",
+            "detail": "Set the additive term under the original root to zero.",
+            "math": "a=4sD^2,\\quad b=0",
+            "fallback": "The coefficient is four times s times D squared."
+          },
+          {
+            "title": "Identify the root",
+            "detail": "Nonnegativity of D gives the required factorization.",
+            "math": "\\sqrt{aX}=2D\\sqrt{sX}",
+            "fallback": "The implicit expression fits Lemma 4.29."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineSmallLoss.implicit_regret"
+      ],
+      "source_theorems": [
+        {
+          "label": "Eliminate the played total",
+          "pages": "printed 45 / PDF 57",
+          "pdf_page": 57,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=57",
+          "math": "X-C\\le4sD^2+2D\\sqrt{sC}",
+          "fallback": "An implicit bound by twice D times the square root of sX yields the explicit comparator estimate.",
+          "plain": "An implicit bound by twice D times the square root of sX yields the explicit comparator estimate.",
+          "relationship": "Take a equal to four times s times D squared.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Nonnegative learner and comparator totals with a nonnegative scale and distance bound.",
+            "assumptions": "Nonnegative inputs and the implicit comparison.",
+            "parameters": "All D, s, X and C.",
+            "guarantee": "An implicit bound by twice D times the square root of sX yields the explicit comparator estimate.",
+            "evaluation": "Set the comparator cost to zero and identify the largest allowed learner cost when D and s are one."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The comparison remains valid when the learner does better."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A zero-cost comparator",
+        "intro": "Take D and s equal to one. Then a is four.",
+        "steps": [
+          {
+            "title": "Set the comparator cost",
+            "detail": "Use a comparator that never incurs cost.",
+            "math": "C=0",
+            "fallback": "Only the learner's total remains."
+          },
+          {
+            "title": "Find equality",
+            "detail": "The implicit bound permits a played total of four.",
+            "math": "4=2\\sqrt4",
+            "fallback": "Equality holds at four."
+          },
+          {
+            "title": "Try a larger value",
+            "detail": "Nine violates the implicit premise.",
+            "math": "9>2\\sqrt9",
+            "fallback": "The right side equals six."
+          }
+        ],
+        "takeaway": "Four is the sharp ceiling in this scalar example.",
+        "boundary": "Scalar equality alone does not produce a projected run attaining the ceiling."
+      },
+      "proof_bridge": {
+        "title": "Read the explicit comparison",
+        "summary": "Use the two scalar results in order. Keep C on both sides until the final subtraction.",
+        "steps": [
+          {
+            "title": "Apply the first bound",
+            "detail": "The offset vanishes.",
+            "math": "X\\le a/2+C+\\sqrt{a^2/4+aC}",
+            "fallback": "The remaining radical depends on C."
+          },
+          {
+            "title": "Relax",
+            "detail": "Add the two halves of a.",
+            "math": "X\\le a+C+\\sqrt{aC}",
+            "fallback": "The root no longer contains X."
+          },
+          {
+            "title": "Subtract the comparator",
+            "detail": "Expand the same coefficient under the remaining root.",
+            "math": "X-C\\le4sD^2+2D\\sqrt{sC}",
+            "fallback": "The comparator determines the variable term."
+          }
+        ],
+        "boundary": "The derivation does not divide by s, D or C, so all three zero cases are included."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 40 / PDF p. 52",
+          "pdf_page": 52,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=52",
+          "sections": "Adaptive regret"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 43 / PDF p. 55",
+          "pdf_page": 55,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=55",
+          "sections": "Self-boundedness"
+        }
+      ]
+    },
+    {
+      "slug": "online-played-energy",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 45 / PDF p. 57",
+        "pdf_page": 57,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=57",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "The implicit estimate before Lemma 4.29"
+      },
+      "notation": [
+        {
+          "term": "G_t",
+          "meaning": "Total squared feedback through the current round."
+        },
+        {
+          "term": "X",
+          "meaning": "Cumulative played loss."
+        },
+        {
+          "term": "C",
+          "meaning": "Loss of a fixed comparator."
+        },
+        {
+          "term": "D",
+          "meaning": "Upper bound on distances in V."
+        }
+      ],
+      "algorithm": {
+        "title": "Update with the current energy",
+        "kind": "Energy along the run",
+        "steps": [
+          {
+            "title": "Observe a legal slope",
+            "detail": "Play the current point and use a supporting slope of the revealed loss.",
+            "math": "g_t\\in\\partial f_t(x_t)",
+            "fallback": "The slope is checked at the current prediction."
+          },
+          {
+            "title": "Add its square",
+            "detail": "Start with zero energy. Include the current contribution now.",
+            "math": "G_t=G_{t-1}+\\|g_t\\|^2",
+            "fallback": "Energy includes the current round."
+          },
+          {
+            "title": "Project or stay",
+            "detail": "For a nonzero slope use the step below and project the new point. Otherwise keep the old point.",
+            "math": "\\eta_t=D/\\sqrt{2G_t}",
+            "fallback": "Division is used only for a nonzero feedback."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineSmallLoss.played_energy",
+        "BanditRL.OnlineSmallLoss.implicit_played"
+      ],
+      "source_theorems": [
+        {
+          "label": "Accumulate the played energy",
+          "pages": "printed 45 / PDF 57",
+          "pdf_page": 57,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=57",
+          "math": "G_T\\le2sX",
+          "fallback": "Realized feedback energy is at most twice s times cumulative played cost.",
+          "plain": "Realized feedback energy is at most twice s times cumulative played cost.",
+          "relationship": "Sum the cap at feasible outputs.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite-dimensional real inner product space, a closed nonempty convex domain, globally nonnegative losses and supports that are legal at the played points.",
+            "assumptions": "Nonnegative self-bounded losses, nonnegative s and legal feedback.",
+            "parameters": "Any horizon and real update parameter D.",
+            "guarantee": "Realized feedback energy is at most twice s times cumulative played cost.",
+            "evaluation": "Compute the first energy, step size and next prediction for a square loss on the unit interval."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The energy comparison alone needs no diameter estimate or global convexity."
+          }
+        },
+        {
+          "label": "Obtain implicit regret",
+          "pages": "printed 45 / PDF 57",
+          "pdf_page": 57,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=57",
+          "math": "X-C\\le2D\\sqrt{sX}",
+          "fallback": "Regret is controlled by a root of the learner's cumulative cost.",
+          "plain": "Regret is controlled by a root of the learner's cumulative cost.",
+          "relationship": "Substitute the energy into the adaptive regret theorem.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A finite-dimensional real inner product space, a closed nonempty convex domain, globally nonnegative losses and supports that are legal at the played points.",
+            "assumptions": "Convex losses with the previous hypotheses and distance bound.",
+            "parameters": "Every feasible comparator.",
+            "guarantee": "Regret is controlled by a root of the learner's cumulative cost.",
+            "evaluation": "Compute the first energy, step size and next prediction for a square loss on the unit interval."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Also require epigraph convexity and a nonnegative diameter bound."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A first update with no history",
+        "intro": "Start at one and use the square function on the interval from zero to one, with D equal to one.",
+        "steps": [
+          {
+            "title": "Evaluate the support",
+            "detail": "The current slope is twice the point.",
+            "math": "g_1=2,\\quad G_1=4",
+            "fallback": "Even the first nonzero update has positive energy."
+          },
+          {
+            "title": "Choose the step",
+            "detail": "The current energy makes the denominator nonzero.",
+            "math": "\\eta_1=1/\\sqrt8",
+            "fallback": "The first step size is one over the square root of eight."
+          },
+          {
+            "title": "Project the candidate",
+            "detail": "The resulting candidate is already feasible.",
+            "math": "x_2=1-1/\\sqrt2",
+            "fallback": "The projection leaves the point unchanged."
+          }
+        ],
+        "takeaway": "The first update would be undefined if the denominator included only earlier feedback.",
+        "boundary": "Starting at zero on this loss gives zero feedback and the process stays there at every time."
+      },
+      "proof_bridge": {
+        "title": "Use exactly the energy already in the regret theorem",
+        "summary": "Feasibility supplies the domain condition and legality supplies set membership. Sum first and apply the adaptive theorem second.",
+        "steps": [
+          {
+            "title": "Charge each slope",
+            "detail": "Use the nonnegative-cost estimate with the selected slope.",
+            "math": "\\|g_t\\|^2\\le2s f_t(x_t)",
+            "fallback": "Every realized squared norm is covered."
+          },
+          {
+            "title": "Sum the charges",
+            "detail": "The recursion accumulates exactly these terms.",
+            "math": "G_T\\le2sX",
+            "fallback": "The whole energy is paid by the played loss."
+          },
+          {
+            "title": "Apply Theorem 4.14",
+            "detail": "Bound regret by the energy and substitute.",
+            "math": "X-C\\le D\\sqrt{2G_T}\\le2D\\sqrt{sX}",
+            "fallback": "The resulting inequality is implicit."
+          }
+        ],
+        "boundary": "The estimate uses only the regret part of Theorem 4.14. It makes no claim about attainment of an optimized positive step."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 20 / PDF p. 32",
+          "pdf_page": 32,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=32",
+          "sections": "Projected subgradient descent"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 40 / PDF p. 52",
+          "pdf_page": 52,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=52",
+          "sections": "The adaptive bound"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 43 / PDF p. 55",
+          "pdf_page": 55,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=55",
+          "sections": "Definition 4.26"
+        }
+      ]
+    },
+    {
+      "slug": "online-small-regret",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 45 / PDF p. 57",
+        "pdf_page": 57,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=57",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem 4.30 and the zero-loss comparator"
+      },
+      "notation": [
+        {
+          "term": "s",
+          "meaning": "Common nonnegative self-bound parameter."
+        },
+        {
+          "term": "D",
+          "meaning": "Nonnegative upper bound on feasible distances."
+        },
+        {
+          "term": "X",
+          "meaning": "Sum of the learner's costs."
+        },
+        {
+          "term": "C",
+          "meaning": "Cost of one feasible comparator."
+        }
+      ],
+      "algorithm": {
+        "title": "Evaluate any comparator after the run",
+        "kind": "Adaptive small-loss regret",
+        "steps": [
+          {
+            "title": "Fix a feasible comparator",
+            "detail": "Use the same point u at all times.",
+            "math": "C=\\sum_{t=1}^T f_t(u)",
+            "fallback": "The comparator cost is a sum on a fixed point."
+          },
+          {
+            "title": "Compute the played total",
+            "detail": "Evaluate each loss before updating the prediction.",
+            "math": "X=\\sum_{t=1}^T f_t(x_t)",
+            "fallback": "The learner pays the costs at the played points."
+          },
+          {
+            "title": "Compare the totals",
+            "detail": "The policy never needs to know C.",
+            "math": "X-C\\le4sD^2+2D\\sqrt{sC}",
+            "fallback": "The variable term grows with the square root of C."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineSmallLoss.adaptive_small_loss",
+        "BanditRL.OnlineSmallLoss.adaptive_zero_loss"
+      ],
+      "source_theorems": [
+        {
+          "label": "Adaptive comparator bound",
+          "pages": "printed 45 / PDF 57",
+          "pdf_page": 57,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=57",
+          "math": "X-C\\le4sD^2+2D\\sqrt{sC}",
+          "fallback": "The learner pays at most the comparator cost plus the explicit regret estimate.",
+          "plain": "The learner pays at most the comparator cost plus the explicit regret estimate.",
+          "relationship": "Use the scalar lemma on the implicit estimate.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Nonnegative convex extended losses on the ambient space with a common Euclidean self-bound on the feasible set. The learner uses the adaptive projected update.",
+            "assumptions": "Convex nonnegative losses with a common self-bound, legal projected feedback.",
+            "parameters": "Every initial feasible point, horizon and comparator.",
+            "guarantee": "The learner pays at most the comparator cost plus the explicit regret estimate.",
+            "evaluation": "Compare the same square-loss run against zero and one, and calculate which result is uniform in the horizon."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The scale s is nonnegative and D may be a nonnegative distance cap."
+          }
+        },
+        {
+          "label": "Common zero-loss comparator",
+          "pages": "printed 45 / PDF 57",
+          "pdf_page": 57,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=57",
+          "math": "X\\le4sD^2",
+          "fallback": "Total played cost is bounded independently of the horizon.",
+          "plain": "Total played cost is bounded independently of the horizon.",
+          "relationship": "Set every summand in the same comparator's cost to zero.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Nonnegative convex extended losses on the ambient space with a common Euclidean self-bound on the feasible set. The learner uses the adaptive projected update.",
+            "assumptions": "One comparator incurs zero loss in every round.",
+            "parameters": "Every legal run and horizon.",
+            "guarantee": "Total played cost is bounded independently of the horizon.",
+            "evaluation": "Compare the same square-loss run against zero and one, and calculate which result is uniform in the horizon."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "There is no assumption that the learner attains this cost."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two comparators, one trajectory",
+        "intro": "On the unit interval let each loss be the square function, with initial point one. Here D is one and s is two.",
+        "steps": [
+          {
+            "title": "Compare with one",
+            "detail": "The cost is one at every round.",
+            "math": "X-T\\le8+2\\sqrt{2T}",
+            "fallback": "This comparator gives a time-dependent regret bound."
+          },
+          {
+            "title": "Compare with zero",
+            "detail": "This point pays zero throughout.",
+            "math": "C=0\\quad\\Longrightarrow\\quad X\\le8",
+            "fallback": "The same learner now has a constant upper bound on total cost."
+          },
+          {
+            "title": "Read the average",
+            "detail": "Divide the constant estimate by any positive horizon.",
+            "math": "X/T\\le8/T",
+            "fallback": "The average tends to zero."
+          }
+        ],
+        "takeaway": "Choosing the better comparator for analysis does not alter the algorithm.",
+        "boundary": "A different zero-loss point at each time need not supply one common comparator."
+      },
+      "proof_bridge": {
+        "title": "Eliminate X from the right side",
+        "summary": "Feasible predictions and comparator points have finite values. Global nonnegativity makes the two real sums nonnegative.",
+        "steps": [
+          {
+            "title": "Rearrange the finite sum",
+            "detail": "Split the sum of differences exactly.",
+            "math": "R_T=X-C",
+            "fallback": "The cumulative regret is the difference of the two totals."
+          },
+          {
+            "title": "Invoke the root comparison",
+            "detail": "Use the implicit estimate and the scalar calculation.",
+            "math": "R_T\\le4sD^2+2D\\sqrt{sC}",
+            "fallback": "The played total disappears from the right side."
+          },
+          {
+            "title": "Specialize to zero comparator loss",
+            "detail": "When every term of C vanishes, regret equals X.",
+            "math": "X\\le4sD^2",
+            "fallback": "The constant depends only on s and D."
+          }
+        ],
+        "boundary": "A general square-root rate in time needs a bound on the growth of C. The displayed result also holds at zero horizon."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 40 / PDF p. 52",
+          "pdf_page": 52,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=52",
+          "sections": "Earlier adaptive estimate"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 43 / PDF p. 55",
+          "pdf_page": 55,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=55",
+          "sections": "Self-bound definition"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 44 / PDF p. 56",
+          "pdf_page": 56,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=56",
+          "sections": "Fixed and tuned steps"
+        }
+      ]
     }
   ]
 }

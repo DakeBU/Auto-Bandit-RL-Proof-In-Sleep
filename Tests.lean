@@ -763,3 +763,7 @@ import Tests.OnlineSelfBounded
 import Tests.OnlineSelfRestriction
 import Tests.OnlineSelfFloor
 import Tests.OnlineSelfEnergy
+import Tests.OnlineSmallRoot
+import Tests.OnlineSmallImplicit
+import Tests.OnlinePlayedEnergy
+import Tests.OnlineSmallRegret

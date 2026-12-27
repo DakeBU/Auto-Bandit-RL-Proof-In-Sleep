@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Theorem 4.30 and the zero-loss comparator, printed p. 45 / PDF p. 57",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=57"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Nonnegative convex extended losses on the ambient space with a common Euclidean self-bound on the feasible set. The learner uses the adaptive projected update.",
+    "The comparator is feasible, fixed across rounds and absent from the update."
+  ],
+  "representation": [
+    "A general square-root rate in time needs a bound on the growth of C. The displayed result also holds at zero horizon.",
+    "Convert extended losses to real values at feasible points. Permit a nonnegative distance upper bound."
+  ],
+  "signatures": {
+    "BanditRL.OnlineSmallLoss.adaptive_small_loss": {
+      "header": "theorem adaptive_small_loss {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (D : ℝ) (hD : 0 ≤ D) (s : ℝ) (hs : 0 ≤ s)\n    (loss : ℕ → E → EReal) (x₁ : E) (p : SupportPolicy (E := E))\n    (hx : x₁ ∈ V.carrier) (T : ℕ)\n    (hc : ∀ t < T, IsConvexExtended (loss t))\n    (hn : ∀ t < T, ∀ y, 0 ≤ loss t y)\n    (hf : ∀ t < T, SelfBoundedOn (fun z => ‖z‖) (loss t) V.carrier s)\n    (hg : LegalFeedback V (Real.sqrt 2 / 2) D loss x₁ p T)\n    (hd : ∀ x ∈ V.carrier, ∀ y ∈ V.carrier, ‖x - y‖ ≤ D)\n    (u : E) (hu : u ∈ V.carrier) :\n    regret V (Real.sqrt 2 / 2) D loss x₁ p u T ≤\n      4*s*D^2 + 2*D*Real.sqrt (s*(∑ t ∈ range T, (loss t u).toReal))",
+      "sha256": "b2394d125415d88215e5a668d877eadbd14765ca44d13dce6fb8cf806f822347"
+    },
+    "BanditRL.OnlineSmallLoss.adaptive_zero_loss": {
+      "header": "theorem adaptive_zero_loss {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (D : ℝ) (hD : 0 ≤ D) (s : ℝ) (hs : 0 ≤ s)\n    (loss : ℕ → E → EReal) (x₁ : E) (p : SupportPolicy (E := E))\n    (hx : x₁ ∈ V.carrier) (T : ℕ)\n    (hc : ∀ t < T, IsConvexExtended (loss t))\n    (hn : ∀ t < T, ∀ y, 0 ≤ loss t y)\n    (hf : ∀ t < T, SelfBoundedOn (fun z => ‖z‖) (loss t) V.carrier s)\n    (hg : LegalFeedback V (Real.sqrt 2 / 2) D loss x₁ p T)\n    (hd : ∀ x ∈ V.carrier, ∀ y ∈ V.carrier, ‖x - y‖ ≤ D)\n    (u : E) (hu : u ∈ V.carrier) (hz : ∀ t < T, loss t u = 0) :\n    (∑ t ∈ range T, (loss t (output V (Real.sqrt 2 / 2) D loss x₁ p t)).toReal) ≤ 4*s*D^2",
+      "sha256": "5dd713a1e0ed9b985629e028f75676a7b03574db818108fbff66a925fe43671f"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineSmallRegret.lean": "ab91bb8d804d79cb618f7964cad7c094b529a2f1e977f3fc24eea298a78ba76f"
+  },
+  "blind_packet_sha256": "2f8844c232bde7c68ae61b3f91f2b1282e7b4ccc617daab5027ed890d49b6157",
+  "packet_digests": [
+    "2f8844c232bde7c68ae61b3f91f2b1282e7b4ccc617daab5027ed890d49b6157"
+  ],
+  "reviewed_statement": "theorem adaptive_small_loss {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (D : ℝ) (hD : 0 ≤ D) (s : ℝ) (hs : 0 ≤ s)\n    (loss : ℕ → E → EReal) (x₁ : E) (p : SupportPolicy (E := E))\n    (hx : x₁ ∈ V.carrier) (T : ℕ)\n    (hc : ∀ t < T, IsConvexExtended (loss t))\n    (hn : ∀ t < T, ∀ y, 0 ≤ loss t y)\n    (hf : ∀ t < T, SelfBoundedOn (fun z => ‖z‖) (loss t) V.carrier s)\n    (hg : LegalFeedback V (Real.sqrt 2 / 2) D loss x₁ p T)\n    (hd : ∀ x ∈ V.carrier, ∀ y ∈ V.carrier, ‖x - y‖ ≤ D)\n    (u : E) (hu : u ∈ V.carrier) :\n    regret V (Real.sqrt 2 / 2) D loss x₁ p u T ≤\n      4*s*D^2 + 2*D*Real.sqrt (s*(∑ t ∈ range T, (loss t u).toReal))\n\ntheorem adaptive_zero_loss {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (D : ℝ) (hD : 0 ≤ D) (s : ℝ) (hs : 0 ≤ s)\n    (loss : ℕ → E → EReal) (x₁ : E) (p : SupportPolicy (E := E))\n    (hx : x₁ ∈ V.carrier) (T : ℕ)\n    (hc : ∀ t < T, IsConvexExtended (loss t))\n    (hn : ∀ t < T, ∀ y, 0 ≤ loss t y)\n    (hf : ∀ t < T, SelfBoundedOn (fun z => ‖z‖) (loss t) V.carrier s)\n    (hg : LegalFeedback V (Real.sqrt 2 / 2) D loss x₁ p T)\n    (hd : ∀ x ∈ V.carrier, ∀ y ∈ V.carrier, ‖x - y‖ ≤ D)\n    (u : E) (hu : u ∈ V.carrier) (hz : ∀ t < T, loss t u = 0) :\n    (∑ t ∈ range T, (loss t (output V (Real.sqrt 2 / 2) D loss x₁ p t)).toReal) ≤ 4*s*D^2",
+  "correspondence": "The zero-loss comparator is common across time and a time rate requires control of cumulative comparator loss."
+}
