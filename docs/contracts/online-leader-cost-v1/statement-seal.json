@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "The squared-loss strategy of Example 4.11, printed p. 38 / PDF p. 50",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=50"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "The observations lie in the unit interval. Apply projected subgradient descent to squared loss with step 1/(2j) on round j, starting at j equal to one.",
+    "After t observations the next guess is the state used to replay all t losses."
+  ],
+  "representation": [
+    "A real starting input is allowed in the algebra. A legal first guess must belong to the unit interval.",
+    "Time starts at zero for stored states and one for source rounds."
+  ],
+  "signatures": {
+    "BanditRL.OnlineSubgradientPolicy.guess_leader_cost": {
+      "header": "theorem guess_leader_cost (y : ℕ → ℝ) (x₁ : ℝ)\n    (t : ℕ) (hy : ∀ i < t, y i ∈ Icc (0:ℝ) 1) (u : ℝ) :\n    (∑ i ∈ range t, (u - y i)^2) =\n      (∑ i ∈ range t, (output unitInterval guessSchedule (squareStream y) x₁ observedSlope t - y i)^2) +\n        t * (u - output unitInterval guessSchedule (squareStream y) x₁ observedSlope t)^2",
+      "sha256": "c484ba2e4f78301d8b54fd4d4129a69a1d0bb8a91332003001c92e4a305d000c"
+    },
+    "BanditRL.OnlineSubgradientPolicy.guess_leader_characterization": {
+      "header": "theorem guess_leader_characterization (y : ℕ → ℝ) (x₁ : ℝ)\n    (t : ℕ) (hy : ∀ i < t, y i ∈ Icc (0:ℝ) 1) (u : ℝ) :\n    (u ∈ Icc (0:ℝ) 1 ∧ ∀ v ∈ Icc (0:ℝ) 1,\n      (∑ i ∈ range t, (u - y i)^2) ≤ (∑ i ∈ range t, (v - y i)^2)) ↔\n    u ∈ Icc (0:ℝ) 1 ∧ (t = 0 ∨ u = output unitInterval guessSchedule (squareStream y) x₁ observedSlope t)",
+      "sha256": "8dd07400b4c2611a359b078fe8a03ce9b52895b9ca3842da983c3f3689cff284"
+    },
+    "BanditRL.OnlineSubgradientPolicy.guess_leader_state": {
+      "header": "theorem guess_leader_state (y : ℕ → ℝ) (x₁ : ℝ)\n    (t : ℕ) (hy : ∀ i < t, y i ∈ Icc (0:ℝ) 1) :\n    ftlState x₁ y t = (t, output unitInterval guessSchedule (squareStream y) x₁ observedSlope t)",
+      "sha256": "0e35c861079291ede85fb710372e06c76f736c6e5840df5e279b93af41f8dad7"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineLeaderCost.lean": "e45107b78756b242205e8bc9afc6e90ba4c9d95c8c9ad3b871c80767786d7d9b"
+  },
+  "blind_packet_sha256": "cc173a581e11108ec07660a8f5172323c9cb492b4710a19bff190343c90cbe76",
+  "packet_digests": [
+    "cc173a581e11108ec07660a8f5172323c9cb492b4710a19bff190343c90cbe76"
+  ],
+  "reviewed_statement": "theorem guess_leader_cost (y : ℕ → ℝ) (x₁ : ℝ)\n    (t : ℕ) (hy : ∀ i < t, y i ∈ Icc (0:ℝ) 1) (u : ℝ) :\n    (∑ i ∈ range t, (u - y i)^2) =\n      (∑ i ∈ range t, (output unitInterval guessSchedule (squareStream y) x₁ observedSlope t - y i)^2) +\n        t * (u - output unitInterval guessSchedule (squareStream y) x₁ observedSlope t)^2\n\ntheorem guess_leader_characterization (y : ℕ → ℝ) (x₁ : ℝ)\n    (t : ℕ) (hy : ∀ i < t, y i ∈ Icc (0:ℝ) 1) (u : ℝ) :\n    (u ∈ Icc (0:ℝ) 1 ∧ ∀ v ∈ Icc (0:ℝ) 1,\n      (∑ i ∈ range t, (u - y i)^2) ≤ (∑ i ∈ range t, (v - y i)^2)) ↔\n    u ∈ Icc (0:ℝ) 1 ∧ (t = 0 ∨ u = output unitInterval guessSchedule (squareStream y) x₁ observedSlope t)\n\ntheorem guess_leader_state (y : ℕ → ℝ) (x₁ : ℝ)\n    (t : ℕ) (hy : ∀ i < t, y i ∈ Icc (0:ℝ) 1) :\n    ftlState x₁ y t = (t, output unitInterval guessSchedule (squareStream y) x₁ observedSlope t)",
+  "correspondence": "The tie is part of the exercise."
+}

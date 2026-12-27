@@ -134182,6 +134182,420 @@
           "sections": "The gain on the next page"
         }
       ]
+    },
+    {
+      "slug": "online-leader-cost",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 38 / PDF p. 50",
+        "pdf_page": 50,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "The squared-loss strategy of Example 4.11"
+      },
+      "notation": [
+        {
+          "term": "t",
+          "meaning": "The number of observations already received."
+        },
+        {
+          "term": "x",
+          "meaning": "The next prediction after these observations."
+        },
+        {
+          "term": "u",
+          "meaning": "One constant guess used to replay the prefix."
+        },
+        {
+          "term": "L",
+          "meaning": "The sum of the squared losses of a fixed guess."
+        }
+      ],
+      "algorithm": {
+        "title": "Compare guesses on a fixed prefix",
+        "kind": "One square measures the whole difference.",
+        "steps": [
+          {
+            "title": "Take the actual step",
+            "detail": "The two in the derivative cancels the two in the denominator.",
+            "math": "x_{j+1}=\\Pi_{[0,1]}(x_j+(y_j-x_j)/j)",
+            "fallback": "Here j counts rounds from one."
+          },
+          {
+            "title": "Read the resulting state",
+            "detail": "For a nonempty prefix it is the mean of the observations.",
+            "math": "x=\\tfrac1t\\sum_{i=1}^t y_i",
+            "fallback": "The first step replaces the initial input."
+          },
+          {
+            "title": "Replay the prefix",
+            "detail": "Use one candidate for every loss in the sum.",
+            "math": "L_t(u)-L_t(x)=t(u-x)^2",
+            "fallback": "The coefficient vanishes only for an empty prefix."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineSubgradientPolicy.guess_leader_cost",
+        "BanditRL.OnlineSubgradientPolicy.guess_leader_characterization",
+        "BanditRL.OnlineSubgradientPolicy.guess_leader_state"
+      ],
+      "source_theorems": [
+        {
+          "label": "Fixed-guess cost",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "L_t(u)=L_t(x)+t(u-x)^2",
+          "fallback": "The entire excess cost is the length times the squared distance to the current state.",
+          "plain": "The entire excess cost is the length times the squared distance to the current state.",
+          "relationship": "Use the projected mean identity for a positive prefix.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The observations lie in the unit interval. Apply projected subgradient descent to squared loss with step 1/(2j) on round j, starting at j equal to one.",
+            "assumptions": "The observed prefix is in the interval.",
+            "parameters": "The initial input and candidate are arbitrary reals.",
+            "guarantee": "The entire excess cost is the length times the squared distance to the current state.",
+            "evaluation": "Why does a single legal observation remove the initial tie?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The same state is used in every loss term."
+          }
+        },
+        {
+          "label": "Every minimizing guess",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "\\begin{gathered}u\\in\\arg\\min_{[0,1]}L_t\\\\\\iff u\\in[0,1]\\land(t=0\\lor u=x)\\end{gathered}",
+          "fallback": "At zero length every feasible guess minimizes loss. At positive length the only leader is x.",
+          "plain": "At zero length every feasible guess minimizes loss. At positive length the only leader is x.",
+          "relationship": "Use feasibility and uniqueness of the empirical mean.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The observations lie in the unit interval. Apply projected subgradient descent to squared loss with step 1/(2j) on round j, starting at j equal to one.",
+            "assumptions": "The prefix contains legal observations.",
+            "parameters": "The candidate is a real number.",
+            "guarantee": "At zero length every feasible guess minimizes loss. At positive length the only leader is x.",
+            "evaluation": "Why does a single legal observation remove the initial tie?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Uniqueness requires a positive length."
+          }
+        },
+        {
+          "label": "Recursive state",
+          "pages": "printed 38 / PDF 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "math": "S_t=(t,x)",
+          "fallback": "With a shared initial input the running leader stores the count and the projected state.",
+          "plain": "With a shared initial input the running leader stores the count and the projected state.",
+          "relationship": "Match each component with the known running mean.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The observations lie in the unit interval. Apply projected subgradient descent to squared loss with step 1/(2j) on round j, starting at j equal to one.",
+            "assumptions": "All earlier observations are in the interval.",
+            "parameters": "Use the same initial input for both recursions.",
+            "guarantee": "With a shared initial input the running leader stores the count and the projected state.",
+            "evaluation": "Why does a single legal observation remove the initial tie?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "An out-of-range first input is only an algebraic case."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two observations and one fixed guess",
+        "intro": "Observe zero and then one. Compare the final mean to a constant guess of three quarters.",
+        "steps": [
+          {
+            "title": "Compute the state",
+            "detail": "Two observations leave a count of two and a mean of a half.",
+            "math": "(t,x)=(2,1/2)",
+            "fallback": "These are the two entries of the leader state."
+          },
+          {
+            "title": "Score the mean",
+            "detail": "Each squared error is a quarter.",
+            "math": "L_2(1/2)=1/2",
+            "fallback": "Both observations use the same guess."
+          },
+          {
+            "title": "Score the competitor",
+            "detail": "The errors now have magnitudes three quarters and one quarter.",
+            "math": "L_2(3/4)-L_2(1/2)=1/8",
+            "fallback": "Twice the square of one quarter gives the same result."
+          }
+        ],
+        "takeaway": "A positive prefix has one minimizing guess because the excess is a positive multiple of a square.",
+        "boundary": "The replay cost here uses one fixed guess. The strategy may have used different guesses during the actual rounds."
+      },
+      "proof_bridge": {
+        "title": "Use the mean twice",
+        "summary": "The projected and recursive strategies each give the same mean at a positive prefix.",
+        "steps": [
+          {
+            "title": "Remove the empty case",
+            "detail": "An empty sum has no preference between guesses.",
+            "math": "L_0(u)=0",
+            "fallback": "Every feasible initial guess is a leader."
+          },
+          {
+            "title": "Complete the square",
+            "detail": "The residuals around the mean add to zero.",
+            "math": "\\sum_{i=1}^t(x-y_i)=0",
+            "fallback": "The cross term disappears."
+          },
+          {
+            "title": "Keep the observation count",
+            "detail": "The running mean update stores both sufficient statistics.",
+            "math": "(t,x)\\mapsto(t+1,x+(y-x)/(t+1))",
+            "fallback": "This reproduces the next projected state."
+          }
+        ],
+        "boundary": "A real starting input is allowed in the algebra. A legal first guess must belong to the unit interval."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 1 / PDF p. 13",
+          "pdf_page": 13,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=13",
+          "sections": "The guessing game"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 3 / PDF p. 15",
+          "pdf_page": 15,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=15",
+          "sections": "Choosing a leader"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 49 / PDF p. 61",
+          "pdf_page": 61,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=61",
+          "sections": "The exercise"
+        }
+      ]
+    },
+    {
+      "slug": "online-leader-path",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 49 / PDF p. 61",
+        "pdf_page": 61,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=61",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Problem 4.1"
+      },
+      "notation": [
+        {
+          "term": "T",
+          "meaning": "The number of observed outcomes."
+        },
+        {
+          "term": "t",
+          "meaning": "A prefix length from zero to T."
+        },
+        {
+          "term": "x",
+          "meaning": "The projected prediction after t observations."
+        },
+        {
+          "term": "p",
+          "meaning": "A sequence choosing a minimizer at each prefix."
+        }
+      ],
+      "algorithm": {
+        "title": "Match the decisions in order",
+        "kind": "The first tie settles the entire path.",
+        "steps": [
+          {
+            "title": "Set the initial choice",
+            "detail": "At zero observations the loss sum is empty.",
+            "math": "x_0=p_0=0",
+            "fallback": "The exercise fixes one of many minimizing choices."
+          },
+          {
+            "title": "Compare the later predictions",
+            "detail": "The preceding observations determine a unique mean.",
+            "math": "t>0\\ \\Longrightarrow\\ x_t=p_t",
+            "fallback": "This follows for every feasible leader."
+          },
+          {
+            "title": "Include the last state",
+            "detail": "The comparison also holds after all observations have arrived.",
+            "math": "0\\le t\\le T",
+            "fallback": "State T would predict the next round."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineSubgradientPolicy.guess_matches_leader_iff",
+        "BanditRL.OnlineSubgradientPolicy.problem_4_1",
+        "BanditRL.OnlineSubgradientPolicy.guess_leader_forced"
+      ],
+      "source_theorems": [
+        {
+          "label": "Dependence on the tie",
+          "pages": "printed 49 / PDF 61",
+          "pdf_page": 61,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=61",
+          "math": "x_t=f_b(t)\\iff(t=0\\Rightarrow x_0=b)",
+          "fallback": "The starts must agree exactly when we compare at the empty prefix.",
+          "plain": "The starts must agree exactly when we compare at the empty prefix.",
+          "relationship": "Split on the number of observations.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Both strategies see the same outcomes in the unit interval. The projected method takes steps 1/(2j) with the squared-loss derivative. A leader minimizes total loss over the strict past.",
+            "assumptions": "All outcomes before t are feasible.",
+            "parameters": "Any two starting values.",
+            "guarantee": "The starts must agree exactly when we compare at the empty prefix.",
+            "evaluation": "What changes if the leader starts from a half instead?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "These auxiliary starts need not both be legal."
+          }
+        },
+        {
+          "label": "Problem 4.1",
+          "pages": "printed 49 / PDF 61",
+          "pdf_page": 61,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=61",
+          "math": "x_t=f_0(t)\\in\\arg\\min_{[0,1]}L_t",
+          "fallback": "The actual zero-start strategy is a feasible leader at every prefix through T.",
+          "plain": "The actual zero-start strategy is a feasible leader at every prefix through T.",
+          "relationship": "Match the zero tie and apply the minimizer characterization.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Both strategies see the same outcomes in the unit interval. The projected method takes steps 1/(2j) with the squared-loss derivative. A leader minimizes total loss over the strict past.",
+            "assumptions": "The first T observations are in the interval. Both starts are zero.",
+            "parameters": "Every length from zero through T.",
+            "guarantee": "The actual zero-start strategy is a feasible leader at every prefix through T.",
+            "evaluation": "What changes if the leader starts from a half instead?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The terminal state is the prediction after T observations."
+          }
+        },
+        {
+          "label": "Any leader with the zero tie",
+          "pages": "printed 49 / PDF 61",
+          "pdf_page": 61,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=61",
+          "math": "p_0=0\\ \\Longrightarrow\\ p_t=x_t",
+          "fallback": "Every feasible minimizing path with first choice zero agrees through the horizon.",
+          "plain": "Every feasible minimizing path with first choice zero agrees through the horizon.",
+          "relationship": "At each positive prefix the minimizing choice is unique.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Both strategies see the same outcomes in the unit interval. The projected method takes steps 1/(2j) with the squared-loss derivative. A leader minimizes total loss over the strict past.",
+            "assumptions": "Every p at length t through T is a feasible minimizer. The observed prefix is legal.",
+            "parameters": "An arbitrary selection with initial zero.",
+            "guarantee": "Every feasible minimizing path with first choice zero agrees through the horizon.",
+            "evaluation": "What changes if the leader starts from a half instead?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The implication assumes prefix minimization at every index considered."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Different starts on the same stream",
+        "intro": "The two outcomes are one and zero. Compare a zero start with a half start.",
+        "steps": [
+          {
+            "title": "Before observing anything",
+            "detail": "The leaders disagree on the empty prefix.",
+            "math": "x_0=0,\\quad p_0=1/2",
+            "fallback": "Both choices are feasible."
+          },
+          {
+            "title": "After observing one",
+            "detail": "Both choose the only outcome seen so far.",
+            "math": "x_1=p_1=1",
+            "fallback": "The initial disagreement has disappeared."
+          },
+          {
+            "title": "After observing zero",
+            "detail": "Both use the two-point mean.",
+            "math": "x_2=p_2=1/2",
+            "fallback": "Changing a future outcome cannot affect this prediction."
+          }
+        ],
+        "takeaway": "Matching the first choice is necessary for equality at all prefixes.",
+        "boundary": "There are T charged losses even though the path contains T plus one states."
+      },
+      "proof_bridge": {
+        "title": "Argue in both directions",
+        "summary": "First check the strategy chosen by the exercise. Then allow any minimizing selection.",
+        "steps": [
+          {
+            "title": "Identify the only possible mismatch",
+            "detail": "A positive prefix gives the same mean for either start.",
+            "math": "x_t=f_b(t)\\iff(t=0\\Rightarrow x_0=b)",
+            "fallback": "Here f uses initial choice b."
+          },
+          {
+            "title": "Use the zero tie",
+            "detail": "The projected state is feasible and minimizes the prefix loss.",
+            "math": "L_t(x_t)\\le L_t(v)",
+            "fallback": "This holds for every feasible v."
+          },
+          {
+            "title": "Reverse the argument",
+            "detail": "For a positive prefix any two leaders coincide.",
+            "math": "t(p_t-x_t)^2=0",
+            "fallback": "The separate zero condition handles the empty prefix."
+          }
+        ],
+        "boundary": "The conclusion is specific to this loss, feedback rule and schedule. A different first tie can change the first prediction."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 3 / PDF p. 15",
+          "pdf_page": 15,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=15",
+          "sections": "The first tie"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 11 / PDF p. 23",
+          "pdf_page": 23,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=23",
+          "sections": "The prefix minimum"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 38 / PDF p. 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "sections": "The steps in Example 4.11"
+        }
+      ]
     }
   ]
 }

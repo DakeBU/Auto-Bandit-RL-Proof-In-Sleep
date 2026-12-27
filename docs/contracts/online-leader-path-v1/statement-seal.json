@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Problem 4.1, printed p. 49 / PDF p. 61",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=61"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Both strategies see the same outcomes in the unit interval. The projected method takes steps 1/(2j) with the squared-loss derivative. A leader minimizes total loss over the strict past.",
+    "Only observations strictly before the prediction enter the prefix objective."
+  ],
+  "representation": [
+    "The conclusion is specific to this loss, feedback rule and schedule. A different first tie can change the first prediction.",
+    "The first choice is explicit for both strategies."
+  ],
+  "signatures": {
+    "BanditRL.OnlineSubgradientPolicy.guess_matches_leader_iff": {
+      "header": "theorem guess_matches_leader_iff (y : ℕ → ℝ) (x₁ u : ℝ)\n    (t : ℕ) (hy : ∀ i < t, y i ∈ Icc (0:ℝ) 1) :\n    output unitInterval guessSchedule (squareStream y) x₁ observedSlope t = ftlPredict u y t ↔\n      (t = 0 → x₁ = u)",
+      "sha256": "3d61f6b4b2cde559b91a906bba8bbcbf65b8ee2253e1f0df3f8773e078f327e0"
+    },
+    "BanditRL.OnlineSubgradientPolicy.problem_4_1": {
+      "header": "theorem problem_4_1 (y : ℕ → ℝ) (T : ℕ) (hy : ∀ i < T, y i ∈ Icc (0:ℝ) 1) :\n    ∀ t ≤ T, output unitInterval guessSchedule (squareStream y) 0 observedSlope t = ftlPredict 0 y t ∧\n      output unitInterval guessSchedule (squareStream y) 0 observedSlope t ∈ Icc (0:ℝ) 1 ∧\n      ∀ v ∈ Icc (0:ℝ) 1,\n        (∑ i ∈ range t, (output unitInterval guessSchedule (squareStream y) 0 observedSlope t - y i)^2) ≤ (∑ i ∈ range t, (v - y i)^2)",
+      "sha256": "2d599d572fa3202bc0477b2bc22dcbcf99d2d4f2d22a3972b240dfccb9774dcd"
+    },
+    "BanditRL.OnlineSubgradientPolicy.guess_leader_forced": {
+      "header": "theorem guess_leader_forced (y : ℕ → ℝ) (T : ℕ) (hy : ∀ i < T, y i ∈ Icc (0:ℝ) 1)\n    (p : ℕ → ℝ) (hzero : p 0 = 0)\n    (hmin : ∀ t ≤ T, p t ∈ Icc (0:ℝ) 1 ∧ ∀ v ∈ Icc (0:ℝ) 1,\n      (∑ i ∈ range t, (p t - y i)^2) ≤ (∑ i ∈ range t, (v - y i)^2)) :\n    ∀ t ≤ T, p t = output unitInterval guessSchedule (squareStream y) 0 observedSlope t",
+      "sha256": "59888540ffe6ec1734ef34e832fdca0e241a59a72d055901ea58159f27b66534"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineLeaderPath.lean": "056134bda765a909a6912e31d6637e7315fc8f93bd36c37033fc5c948ccf9c92"
+  },
+  "blind_packet_sha256": "cc173a581e11108ec07660a8f5172323c9cb492b4710a19bff190343c90cbe76",
+  "packet_digests": [
+    "cc173a581e11108ec07660a8f5172323c9cb492b4710a19bff190343c90cbe76"
+  ],
+  "reviewed_statement": "theorem guess_matches_leader_iff (y : ℕ → ℝ) (x₁ u : ℝ)\n    (t : ℕ) (hy : ∀ i < t, y i ∈ Icc (0:ℝ) 1) :\n    output unitInterval guessSchedule (squareStream y) x₁ observedSlope t = ftlPredict u y t ↔\n      (t = 0 → x₁ = u)\n\ntheorem problem_4_1 (y : ℕ → ℝ) (T : ℕ) (hy : ∀ i < T, y i ∈ Icc (0:ℝ) 1) :\n    ∀ t ≤ T, output unitInterval guessSchedule (squareStream y) 0 observedSlope t = ftlPredict 0 y t ∧\n      output unitInterval guessSchedule (squareStream y) 0 observedSlope t ∈ Icc (0:ℝ) 1 ∧\n      ∀ v ∈ Icc (0:ℝ) 1,\n        (∑ i ∈ range t, (output unitInterval guessSchedule (squareStream y) 0 observedSlope t - y i)^2) ≤ (∑ i ∈ range t, (v - y i)^2)\n\ntheorem guess_leader_forced (y : ℕ → ℝ) (T : ℕ) (hy : ∀ i < T, y i ∈ Icc (0:ℝ) 1)\n    (p : ℕ → ℝ) (hzero : p 0 = 0)\n    (hmin : ∀ t ≤ T, p t ∈ Icc (0:ℝ) 1 ∧ ∀ v ∈ Icc (0:ℝ) 1,\n      (∑ i ∈ range t, (p t - y i)^2) ≤ (∑ i ∈ range t, (v - y i)^2)) :\n    ∀ t ≤ T, p t = output unitInterval guessSchedule (squareStream y) 0 observedSlope t",
+  "correspondence": "This is a solution of the exercise."
+}

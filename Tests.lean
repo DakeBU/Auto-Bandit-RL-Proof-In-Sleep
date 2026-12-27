@@ -840,3 +840,5 @@ import Tests.ActionKL
 import Tests.InitialActionKL
 import Tests.TiltComparison
 import Tests.TiltGain
+import Tests.OnlineLeaderCost
+import Tests.OnlineLeaderPath

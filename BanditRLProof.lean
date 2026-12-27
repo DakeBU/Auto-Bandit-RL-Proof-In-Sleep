@@ -1453,3 +1453,5 @@ import BanditRLProof.RL.ActionKL
 import BanditRLProof.RL.InitialActionKL
 import BanditRLProof.RL.TiltComparison
 import BanditRLProof.RL.TiltGain
+import BanditRLProof.OnlineLeaderCost
+import BanditRLProof.OnlineLeaderPath

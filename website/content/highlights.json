@@ -48203,6 +48203,119 @@
         "BanditRLProof.PolicyGradient.tilt_gain_exact",
         "BanditRLProof.PolicyGradient.actionKL_nonneg"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSubgradientPolicy.guess_leader_cost",
+      "title": "Fixed-guess cost",
+      "chapter": "online-leader-cost",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The entire excess cost is the length times the squared distance to the current state.",
+      "math": "L_t(u)=L_t(x)+t(u-x)^2",
+      "intuition": "Use the projected mean identity for a positive prefix.",
+      "why": "After t observations the projected strategy has a state x. Replaying the same past with any fixed guess u costs exactly t times the squared distance to x more than replaying it with x.",
+      "position": "Fixed-guess cost",
+      "proof_idea": "Use the projected mean identity for a positive prefix.",
+      "lean_notes": "The same state is used in every loss term.",
+      "dependencies": [
+        "BanditRL.OnlineSubgradientPolicy.guess_is_mean",
+        "BanditRL.OnlineLearning.empiricalMean_decomposition"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSubgradientPolicy.guess_leader_characterization",
+      "title": "Every minimizing guess",
+      "chapter": "online-leader-cost",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "At zero length every feasible guess minimizes loss. At positive length the only leader is x.",
+      "math": "\\begin{gathered}u\\in\\arg\\min_{[0,1]}L_t\\\\\\iff u\\in[0,1]\\land(t=0\\lor u=x)\\end{gathered}",
+      "intuition": "Use feasibility and uniqueness of the empirical mean.",
+      "why": "After t observations the projected strategy has a state x. Replaying the same past with any fixed guess u costs exactly t times the squared distance to x more than replaying it with x.",
+      "position": "Every minimizing guess",
+      "proof_idea": "Use feasibility and uniqueness of the empirical mean.",
+      "lean_notes": "Uniqueness requires a positive length.",
+      "dependencies": [
+        "BanditRL.OnlineSubgradientPolicy.guess_is_mean",
+        "BanditRL.OnlineLearning.empiricalMean_unique"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSubgradientPolicy.guess_leader_state",
+      "title": "Recursive state",
+      "chapter": "online-leader-cost",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "With a shared initial input the running leader stores the count and the projected state.",
+      "math": "S_t=(t,x)",
+      "intuition": "Match each component with the known running mean.",
+      "why": "After t observations the projected strategy has a state x. Replaying the same past with any fixed guess u costs exactly t times the squared distance to x more than replaying it with x.",
+      "position": "Recursive state",
+      "proof_idea": "Match each component with the known running mean.",
+      "lean_notes": "An out-of-range first input is only an algebraic case.",
+      "dependencies": [
+        "BanditRL.OnlineSubgradientPolicy.guess_is_mean",
+        "BanditRL.OnlineLearning.ftlState_eq_predict"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSubgradientPolicy.guess_matches_leader_iff",
+      "title": "Dependence on the tie",
+      "chapter": "online-leader-path",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The starts must agree exactly when we compare at the empty prefix.",
+      "math": "x_t=f_b(t)\\iff(t=0\\Rightarrow x_0=b)",
+      "intuition": "Split on the number of observations.",
+      "why": "Starting from zero, the projected predictions equal the zero-start leader at every prefix. Any feasible minimizing sequence with the same initial choice must agree with them.",
+      "position": "Dependence on the tie",
+      "proof_idea": "Split on the number of observations.",
+      "lean_notes": "These auxiliary starts need not both be legal.",
+      "dependencies": [
+        "BanditRL.OnlineSubgradientPolicy.guess_is_mean"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSubgradientPolicy.problem_4_1",
+      "title": "Problem 4.1",
+      "chapter": "online-leader-path",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The actual zero-start strategy is a feasible leader at every prefix through T.",
+      "math": "x_t=f_0(t)\\in\\arg\\min_{[0,1]}L_t",
+      "intuition": "Match the zero tie and apply the minimizer characterization.",
+      "why": "Starting from zero, the projected predictions equal the zero-start leader at every prefix. Any feasible minimizing sequence with the same initial choice must agree with them.",
+      "position": "Problem 4.1",
+      "proof_idea": "Match the zero tie and apply the minimizer characterization.",
+      "lean_notes": "The terminal state is the prediction after T observations.",
+      "dependencies": [
+        "BanditRL.OnlineSubgradientPolicy.guess_matches_leader_iff",
+        "BanditRL.OnlineSubgradientPolicy.guess_leader_characterization",
+        "BanditRL.OnlineLearning.ftlPredict_mem"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSubgradientPolicy.guess_leader_forced",
+      "title": "Any leader with the zero tie",
+      "chapter": "online-leader-path",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Every feasible minimizing path with first choice zero agrees through the horizon.",
+      "math": "p_0=0\\ \\Longrightarrow\\ p_t=x_t",
+      "intuition": "At each positive prefix the minimizing choice is unique.",
+      "why": "Starting from zero, the projected predictions equal the zero-start leader at every prefix. Any feasible minimizing sequence with the same initial choice must agree with them.",
+      "position": "Any leader with the zero tie",
+      "proof_idea": "At each positive prefix the minimizing choice is unique.",
+      "lean_notes": "The implication assumes prefix minimization at every index considered.",
+      "dependencies": [
+        "BanditRL.OnlineSubgradientPolicy.guess_leader_characterization"
+      ]
     }
   ]
 }
