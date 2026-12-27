@@ -90,7 +90,7 @@ def uses_in_source(key, decls, source_url):
         number, line = matches[0]
         link = escape(source_url(decl['file'], number))
         uses.append(f'<details class="pf-call"><summary>Where is this lemma used?</summary>'
-                    f'<a href="#{parent}">{step.title}</a> · <a href="{link}">Source line {number}</a>'
+                    f'<a href="#{parent}">{step.title}</a> · <a data-proof-call="{parent}/{key}" href="{link}">Source line {number}</a>'
                     f'<pre class="lean-code" tabindex="0"><code>{escape(line)}</code></pre></details>')
     return ''.join(uses)
 

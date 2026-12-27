@@ -10,6 +10,26 @@ from website.scripts.proof_paths import ROUTES, STEPS
 
 
 class RetrievalTest(unittest.TestCase):
+    def test_source_line_links_are_separate_and_pinned(self):
+        from website.scripts import check_site, proof_finder
+        decls = {d['full_name']: d for m in br.MODULES
+                 for d in br.scan_module(br.ROOT / 'BanditRLProof' / (m.replace('.', '/') + '.lean'))['declarations']}
+        commit = 'a' * 40
+        def link(path, line):
+            return f'{check_site.GITHUB_REPO}/blob/{commit}/{path}#L{line}'
+        collector = check_site.LinkCollector()
+        for key in STEPS:
+            collector.feed(proof_finder.uses_in_source(key, decls, link))
+        calls = collector.proof_calls
+        self.assertEqual(collector.source_links, [])
+        self.assertEqual(len(calls), 11)
+        self.assertEqual(check_site.check_proof_calls(calls, commit), [])
+        self.assertTrue(check_site.check_proof_calls(calls[:-1], commit))
+        self.assertTrue(check_site.check_proof_calls(calls, 'b' * 40))
+        key, url = calls[0]
+        wrong_line = url.split('#')[0] + '#L1'
+        self.assertTrue(check_site.check_proof_calls([(key, wrong_line)] + calls[1:], commit))
+
     def test_catalog_and_graph(self):
         catalog, prompts, answers, families = br.load()
         graph = json.loads(br.GRAPH.read_bytes())

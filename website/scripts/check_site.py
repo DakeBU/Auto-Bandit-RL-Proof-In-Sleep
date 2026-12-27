@@ -54,6 +54,7 @@ class LinkCollector(HTMLParser):
         self.mathjax_count = 0
         self.source_link_count = 0
         self.source_links: list[str] = []
+        self.proof_calls: list[tuple[str, str]] = []
         self.benchmark_source_links: list[dict[str, str]] = []
         self.site_sidebar_count = 0
         self.nav_group_count = 0
@@ -239,6 +240,8 @@ class LinkCollector(HTMLParser):
         ):
             if any(key.startswith("data-benchmark-") for key in values):
                 self.benchmark_source_links.append(values)
+            elif 'data-proof-call' in values:
+                self.proof_calls.append((values['data-proof-call'], values['href']))
             else:
                 self.source_link_count += 1
                 self.source_links.append(values["href"])
@@ -268,6 +271,35 @@ def parse_pages(output: Path) -> dict[Path, LinkCollector]:
 def is_external(value: str) -> bool:
     split = urlsplit(value)
     return split.scheme in {"http", "https", "mailto", "tel", "data", "javascript"} or value.startswith("//")
+
+
+def check_proof_calls(calls: list[tuple[str, str]], commit: str) -> list[str]:
+    """Check proof-body line links separately from the one header link per declaration."""
+    try:
+        from .proof_paths import MODULES, STEPS
+        from .build_site import scan_module
+    except ImportError:
+        from proof_paths import MODULES, STEPS
+        from build_site import scan_module
+    expected = {f'{key}/{p}' for key, s in STEPS.items() for p in s.uses}
+    if len(calls) != len(expected) or {key for key, _ in calls} != expected:
+        return ['proof-finder: missing, duplicate or unknown call sites']
+    declarations = {d['full_name']: d for m in MODULES
+                    for d in scan_module(ROOT / 'BanditRLProof' / (m.replace('.', '/') + '.lean'))['declarations']}
+    errors = []
+    for key, url in calls:
+        consumer, premise = key.split('/')
+        decl = declarations[STEPS[consumer].full_name]
+        prefix = f"{GITHUB_REPO}/blob/{commit}/{decl['file']}#L"
+        match = re.fullmatch(re.escape(prefix) + r'([1-9]\d*)', url)
+        line = int(match[1]) if match else 0
+        lines = (ROOT / decl['file']).read_text(encoding='utf-8').splitlines()
+        name = STEPS[premise].name.rsplit('.', 1)[-1]
+        if not (decl['line'] < line <= len(lines)
+                and all(not s or s[0].isspace() for s in lines[decl['line']:line])
+                and re.search(r'\b' + re.escape(name) + r'\b', lines[line - 1].split('--')[0])):
+            errors.append('proof-finder: invalid commit, file, theorem or premise at ' + key)
+    return errors
 
 
 def check_internal_links(output: Path, pages: dict[Path, LinkCollector]) -> list[str]:
@@ -2152,6 +2184,7 @@ def main() -> int:
 
     totals = Counter()
     source_links: list[str] = []
+    proof_calls: list[tuple[str, str]] = []
     try:
         from .banditrlbench import load as load_benchmark
     except ImportError:
@@ -2164,6 +2197,9 @@ def main() -> int:
         totals["mathjax"] += collector.mathjax_count
         totals["source_links"] += collector.source_link_count
         source_links.extend(collector.source_links)
+        if collector.proof_calls and page.relative_to(output).as_posix() != 'proof-finder/index.html':
+            errors.append('proof call link outside the proof finder')
+        proof_calls.extend(collector.proof_calls)
         errors.extend(check_benchmark_source_bindings(collector, page.relative_to(output).as_posix(), benchmark_cores))
     if totals["mermaid"] < 7:
         errors.append(f"expected at least 7 rendered Mermaid blocks, found {totals['mermaid']}")
@@ -2310,6 +2346,7 @@ def main() -> int:
     if expected_public_base_url:
         source_commit = manifest.get("source_commit", "")
         expected_source_prefix = f"{GITHUB_REPO}/blob/{source_commit}/BanditRLProof"
+        errors.extend(check_proof_calls(proof_calls, source_commit))
         redirected = [value for value in source_links if "/source-access/" in value]
         unpinned = [
             value for value in source_links
