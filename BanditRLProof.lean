@@ -1524,3 +1524,6 @@ import BanditRLProof.OnlineFairWalk
 import BanditRLProof.OnlineSignTape
 import BanditRLProof.OnlineEndpointRegret
 import BanditRLProof.OnlineLinearLower
+import BanditRLProof.OnlineSeedPolicy
+import BanditRLProof.OnlineMeanRegret
+import BanditRLProof.OnlineSeedLower

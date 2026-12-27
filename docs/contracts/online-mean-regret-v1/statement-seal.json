@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Remark 5.3, the expected regret identity, printed p. 51 / PDF p. 63",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=63"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Fix the vector sequence and a comparator y. At each time the earlier vectors give a deterministic history. Assume integrability of the action section for every such history.",
+    "The feasibility result uses pointwise-in-history almost sure feasibility."
+  ],
+  "representation": [
+    "Maximizing over comparators separately for every seed is a different operation.",
+    "The cost identity requires a probability measure and integrable sections."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLower.seeded_linear_legal": {
+      "header": "theorem seeded_linear_legal {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) (V : Domain (E := E))\n    (A : Ω → LinearPolicy (E := E)) (ha : ∀ t u, ∀ᵐ ω ∂μ, A ω t u ∈ V.carrier)\n    (g : ℕ → E) (n : ℕ) :\n    ∀ᵐ ω ∂μ, ∀ t < n, linearRun (A ω) g t ∈ V.carrier",
+      "sha256": "618dbbd7ce55fbedf2f309127a482293be697b57878142ec7fce380cc7296181"
+    },
+    "BanditRL.OnlineLower.seeded_linear_integrable": {
+      "header": "theorem seeded_linear_integrable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ] (A : Ω → LinearPolicy (E := E))\n    (hi : ∀ t u, Integrable (fun ω => A ω t u) μ) (g : ℕ → E) (n : ℕ) (y : E) :\n    Integrable (fun ω => linearCost (A ω) g y n) μ",
+      "sha256": "ab4357284ed0b006847ba72344f33d2b98395e030be0bc118973a77693c3e652"
+    },
+    "BanditRL.OnlineLower.seeded_mean_cost": {
+      "header": "theorem seeded_mean_cost {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ] (A : Ω → LinearPolicy (E := E))\n    (hi : ∀ t u, Integrable (fun ω => A ω t u) μ) (g : ℕ → E) (n : ℕ) (y : E) :\n    (∫ ω, linearCost (A ω) g y n ∂μ) = linearCost (meanLinearPolicy μ A) g y n",
+      "sha256": "5645e8aa420fe9e08fc769ae4c9756ddd6321d1c748750389b5a10a6a8a24f34"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineMeanRegret.lean": "db6cbfa78f2c9c4ccfd1724457681753150b79c1381f55fc55530766c08e847f"
+  },
+  "blind_packet_sha256": "d9f2cf7a7e8c50cc765d3310457cb7453deab1582ebb4694258700e35da4d522",
+  "packet_digests": [
+    "d9f2cf7a7e8c50cc765d3310457cb7453deab1582ebb4694258700e35da4d522"
+  ],
+  "reviewed_statement": "theorem seeded_linear_legal {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) (V : Domain (E := E))\n    (A : Ω → LinearPolicy (E := E)) (ha : ∀ t u, ∀ᵐ ω ∂μ, A ω t u ∈ V.carrier)\n    (g : ℕ → E) (n : ℕ) :\n    ∀ᵐ ω ∂μ, ∀ t < n, linearRun (A ω) g t ∈ V.carrier\n\ntheorem seeded_linear_integrable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ] (A : Ω → LinearPolicy (E := E))\n    (hi : ∀ t u, Integrable (fun ω => A ω t u) μ) (g : ℕ → E) (n : ℕ) (y : E) :\n    Integrable (fun ω => linearCost (A ω) g y n) μ\n\ntheorem seeded_mean_cost {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ] (A : Ω → LinearPolicy (E := E))\n    (hi : ∀ t u, Integrable (fun ω => A ω t u) μ) (g : ℕ → E) (n : ℕ) (y : E) :\n    (∫ ω, linearCost (A ω) g y n ∂μ) = linearCost (meanLinearPolicy μ A) g y n",
+  "correspondence": "At a fixed comparator the mean-policy regret equals the expected seeded regret for linear losses."
+}

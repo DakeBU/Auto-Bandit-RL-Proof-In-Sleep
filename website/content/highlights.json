@@ -52203,6 +52203,135 @@
       "dependencies": [
         "BanditRL.OnlineLower.signed_olo_lower"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.mean_linear_run",
+      "title": "Evaluate the mean rule",
+      "chapter": "online-seed-policy",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Running the mean rule on a fixed input gives the integral of the corresponding seeded action.",
+      "math": "\\bar x_t=\\int x_t\\,d\\mu",
+      "intuition": "Unfold the rule and use the same strict history.",
+      "why": "Bounded feasible outputs provide an integrable envelope. Averaging separately at each input history keeps the causal order intact.",
+      "position": "Evaluate the mean rule",
+      "proof_idea": "Unfold the rule and use the same strict history.",
+      "lean_notes": "This is a definitional equality for the integral operation.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.policy_seed_integrable",
+      "title": "Action integrability",
+      "chapter": "online-seed-policy",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The action as a function of the seed is integrable at every fixed history.",
+      "math": "\\int\\|A_\\omega(t,h)\\|\\,d\\mu<\\infty",
+      "intuition": "Use the almost sure bound by a constant and almost everywhere strong measurability.",
+      "why": "Bounded feasible outputs provide an integrable envelope. Averaging separately at each input history keeps the causal order intact.",
+      "position": "Action integrability",
+      "proof_idea": "Use the almost sure bound by a constant and almost everywhere strong measurability.",
+      "lean_notes": "No measurability in the history variable is required.",
+      "dependencies": [
+        "BanditRL.OnlineLower.mean_linear_run"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.seeded_linear_legal",
+      "title": "One legal run",
+      "chapter": "online-mean-regret",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Almost every seed gives a legal run through the fixed horizon.",
+      "math": "\\Pr[\\forall t<n, x_t\\in V]=1",
+      "intuition": "Intersect the full-measure events for the histories on this sequence.",
+      "why": "The loss at each round is a linear functional of the chosen point. Passing that functional through the integral and summing finitely many times gives the mean-rule identity.",
+      "position": "One legal run",
+      "proof_idea": "Intersect the full-measure events for the histories on this sequence.",
+      "lean_notes": "A common event over all possible histories is unnecessary.",
+      "dependencies": [
+        "BanditRL.OnlineLower.mean_linear_run"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.seeded_linear_integrable",
+      "title": "Integrable regret",
+      "chapter": "online-mean-regret",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Total linear regret is integrable under the given law.",
+      "math": "E|R_\\omega(y)|<\\infty",
+      "intuition": "Use fixed continuous linear functionals, finite sums and an integrable constant.",
+      "why": "The loss at each round is a linear functional of the chosen point. Passing that functional through the integral and summing finitely many times gives the mean-rule identity.",
+      "position": "Integrable regret",
+      "proof_idea": "Use fixed continuous linear functionals, finite sums and an integrable constant.",
+      "lean_notes": "Feasibility is separate from this step.",
+      "dependencies": [
+        "BanditRL.OnlineLower.policy_seed_integrable"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.seeded_mean_cost",
+      "title": "Mean identity",
+      "chapter": "online-mean-regret",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The mean rule has exactly the expected regret of the seeded rule against the same fixed comparator.",
+      "math": "E R_\\omega(y)=R_{\\bar A}(y)",
+      "intuition": "Move the finite sum and inner products through the integral.",
+      "why": "The loss at each round is a linear functional of the chosen point. Passing that functional through the integral and summing finitely many times gives the mean-rule identity.",
+      "position": "Mean identity",
+      "proof_idea": "Move the finite sum and inner products through the integral.",
+      "lean_notes": "The comparator and vectors cannot change with the seed.",
+      "dependencies": [
+        "BanditRL.OnlineLower.mean_linear_run",
+        "BanditRL.OnlineLower.seeded_linear_integrable"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.seeded_lower_integrable",
+      "title": "Integrable rule",
+      "chapter": "online-seed-lower",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Integrable action sections already give a norm-L sequence and feasible comparator with the expected lower bound.",
+      "math": "\\exists g,y,\\quad E R_\\omega(y)\\ge B",
+      "intuition": "Use the signed construction for the mean policy and transfer the cost.",
+      "why": "The mean rule has no internal randomness. Use its deterministic witness and transfer the resulting regret back through the expected regret identity.",
+      "position": "Integrable rule",
+      "proof_idea": "Use the signed construction for the mean policy and transfer the cost.",
+      "lean_notes": "Feasibility of the seeded actions is not needed in this auxiliary form.",
+      "dependencies": [
+        "BanditRL.OnlineLower.signed_olo_lower",
+        "BanditRL.OnlineLower.seeded_linear_integrable",
+        "BanditRL.OnlineLower.seeded_mean_cost"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.remark_5_3",
+      "title": "Remark 5.3",
+      "chapter": "online-seed-lower",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "A single sequence and comparator give the lower bound in expectation and almost surely feasible play on that sequence.",
+      "math": "E R_\\omega(y)\\ge\\sqrt{2}LD\\sqrt n/4",
+      "intuition": "Derive integrability from boundedness, then specialize the legal-run property to the witness.",
+      "why": "The mean rule has no internal randomness. Use its deterministic witness and transfer the resulting regret back through the expected regret identity.",
+      "position": "Remark 5.3",
+      "proof_idea": "Derive integrability from boundedness, then specialize the legal-run property to the witness.",
+      "lean_notes": "The witness can depend on the distribution and rule, and is fixed before seeing the realized seed.",
+      "dependencies": [
+        "BanditRL.OnlineLower.seeded_lower_integrable",
+        "BanditRL.OnlineLower.policy_seed_integrable",
+        "BanditRL.OnlineLower.seeded_linear_legal"
+      ]
     }
   ]
 }

@@ -911,3 +911,6 @@ import Tests.OnlineFairWalk
 import Tests.OnlineSignTape
 import Tests.OnlineEndpointRegret
 import Tests.OnlineLinearLower
+import Tests.OnlineSeedPolicy
+import Tests.OnlineMeanRegret
+import Tests.OnlineSeedLower

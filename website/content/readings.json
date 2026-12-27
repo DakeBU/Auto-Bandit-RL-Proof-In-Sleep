@@ -147967,6 +147967,523 @@
           "sections": "The proof and its two remarks"
         }
       ]
+    },
+    {
+      "slug": "online-seed-policy",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 51 / PDF p. 63",
+        "pdf_page": 63,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=63",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Remark 5.3, averaging a rule at a fixed history"
+      },
+      "notation": [
+        {
+          "term": "ω",
+          "meaning": "The internal random seed."
+        },
+        {
+          "term": "h",
+          "meaning": "One history of preceding loss vectors."
+        },
+        {
+          "term": "Aω",
+          "meaning": "The deterministic rule selected by that seed."
+        }
+      ],
+      "algorithm": {
+        "title": "Build an average rule",
+        "kind": "Average at a fixed history",
+        "steps": [
+          {
+            "title": "Fix the input",
+            "detail": "Keep the time and its history unchanged.",
+            "math": "h=(g_0,\\ldots,g_{t-1})",
+            "fallback": "Only the seed varies."
+          },
+          {
+            "title": "Find an envelope",
+            "detail": "Use the bounded domain.",
+            "math": "\\|A_\\omega(t,h)\\|\\le C",
+            "fallback": "The inequality holds almost surely at this history."
+          },
+          {
+            "title": "Integrate",
+            "detail": "Define the deterministic output.",
+            "math": "\\bar A(t,h)=\\int A_\\omega(t,h)\\,d\\mu",
+            "fallback": "The uniform envelope is integrable under the probability law."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLower.mean_linear_run",
+        "BanditRL.OnlineLower.policy_seed_integrable"
+      ],
+      "source_theorems": [
+        {
+          "label": "Evaluate the mean rule",
+          "pages": "printed 51 / PDF 63",
+          "pdf_page": 63,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=63",
+          "math": "\\bar x_t=\\int x_t\\,d\\mu",
+          "fallback": "Running the mean rule on a fixed input gives the integral of the corresponding seeded action.",
+          "plain": "Running the mean rule on a fixed input gives the integral of the corresponding seeded action.",
+          "relationship": "Unfold the rule and use the same strict history.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "One seed may determine every subsequent choice. For each time and each fixed strict history, take the integral of the action over the seed law. The resulting rule is deterministic.",
+            "assumptions": "A measure and a family of history-indexed policies.",
+            "parameters": "Any fixed vector sequence and time.",
+            "guarantee": "Running the mean rule on a fixed input gives the integral of the corresponding seeded action.",
+            "evaluation": "Why can two choices made on different rounds share a seed?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This is a definitional equality for the integral operation."
+          }
+        },
+        {
+          "label": "Action integrability",
+          "pages": "printed 51 / PDF 63",
+          "pdf_page": 63,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=63",
+          "math": "\\int\\|A_\\omega(t,h)\\|\\,d\\mu<\\infty",
+          "fallback": "The action as a function of the seed is integrable at every fixed history.",
+          "plain": "The action as a function of the seed is integrable at every fixed history.",
+          "relationship": "Use the almost sure bound by a constant and almost everywhere strong measurability.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "One seed may determine every subsequent choice. For each time and each fixed strict history, take the integral of the action over the seed law. The resulting rule is deterministic.",
+            "assumptions": "Probability measure, bounded finite-dimensional domain, almost everywhere strongly measurable and almost surely feasible sections.",
+            "parameters": "Each fixed time t and history h.",
+            "guarantee": "The action as a function of the seed is integrable at every fixed history.",
+            "evaluation": "Why can two choices made on different rounds share a seed?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No measurability in the history variable is required."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "One seed for all rounds",
+        "intro": "On the interval from two to five let a single bit choose between two constant policies.",
+        "steps": [
+          {
+            "title": "Left seed",
+            "detail": "The first policy always plays two.",
+            "math": "A_0(t,h)=2",
+            "fallback": "This holds for all histories."
+          },
+          {
+            "title": "Right seed",
+            "detail": "The other always plays five.",
+            "math": "A_1(t,h)=5",
+            "fallback": "The same bit persists across rounds."
+          },
+          {
+            "title": "Average",
+            "detail": "Let the two choices be equally likely.",
+            "math": "\\bar A(t,h)=(2+5)/2=7/2",
+            "fallback": "Changing the seed law can change this mean."
+          }
+        ],
+        "takeaway": "The learner can have perfectly correlated actions over time.",
+        "boundary": "The null set for feasibility may depend on the chosen history."
+      },
+      "proof_bridge": {
+        "title": "Distinguish evaluation and integration",
+        "summary": "The mean evaluation is definitional. The later expectation identity uses integrability.",
+        "steps": [
+          {
+            "title": "Hold a sequence fixed",
+            "detail": "At time t it gives one strict history.",
+            "math": "h_t=(g_i)_{i<t}",
+            "fallback": "There is no random choice of history here."
+          },
+          {
+            "title": "Evaluate the rule",
+            "detail": "Use the same history for all seeds.",
+            "math": "\\bar x_t=\\int x_t(\\omega)\\,d\\mu",
+            "fallback": "This unpacks the definition."
+          },
+          {
+            "title": "Check integrability",
+            "detail": "Bound the norm almost everywhere.",
+            "math": "\\int \\|x_t\\|\\,d\\mu\\le C",
+            "fallback": "Use measurability and the probability law."
+          }
+        ],
+        "boundary": "The action must have the stated measurability at each fixed history. Independence between rounds is unnecessary."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 50 / PDF p. 62",
+          "pdf_page": 62,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=62",
+          "sections": "The bounded online linear problem"
+        }
+      ]
+    },
+    {
+      "slug": "online-mean-regret",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 51 / PDF p. 63",
+        "pdf_page": 63,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=63",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Remark 5.3, the expected regret identity"
+      },
+      "notation": [
+        {
+          "term": "g",
+          "meaning": "One fixed loss-vector sequence."
+        },
+        {
+          "term": "y",
+          "meaning": "One fixed comparator."
+        },
+        {
+          "term": "Rω",
+          "meaning": "The total regret of the policy selected by ω."
+        }
+      ],
+      "algorithm": {
+        "title": "Apply linearity at a single time",
+        "kind": "Expected regret at one comparator",
+        "steps": [
+          {
+            "title": "Read the earlier vectors",
+            "detail": "Use the same history for each seed.",
+            "math": "h_t=g_{<t}",
+            "fallback": "The current vector is fixed too."
+          },
+          {
+            "title": "Use the linear cost",
+            "detail": "Move a fixed inner product through the integral.",
+            "math": "E\\langle g_t,x_t\\rangle=\\langle g_t,E x_t\\rangle",
+            "fallback": "Each action section is integrable."
+          },
+          {
+            "title": "Subtract the comparator",
+            "detail": "Its loss does not depend on the seed.",
+            "math": "E R_\\omega(y)=R_{\\bar A}(y)",
+            "fallback": "The horizon is finite."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLower.seeded_linear_legal",
+        "BanditRL.OnlineLower.seeded_linear_integrable",
+        "BanditRL.OnlineLower.seeded_mean_cost"
+      ],
+      "source_theorems": [
+        {
+          "label": "One legal run",
+          "pages": "printed 51 / PDF 63",
+          "pdf_page": 63,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=63",
+          "math": "\\Pr[\\forall t<n, x_t\\in V]=1",
+          "fallback": "Almost every seed gives a legal run through the fixed horizon.",
+          "plain": "Almost every seed gives a legal run through the fixed horizon.",
+          "relationship": "Intersect the full-measure events for the histories on this sequence.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix the vector sequence and a comparator y. At each time the earlier vectors give a deterministic history. Assume integrability of the action section for every such history.",
+            "assumptions": "For each fixed history the output is almost surely feasible.",
+            "parameters": "An arbitrary fixed sequence and finite horizon.",
+            "guarantee": "Almost every seed gives a legal run through the fixed horizon.",
+            "evaluation": "Does the calculation require a different comparator for each seed?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "A common event over all possible histories is unnecessary."
+          }
+        },
+        {
+          "label": "Integrable regret",
+          "pages": "printed 51 / PDF 63",
+          "pdf_page": 63,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=63",
+          "math": "E|R_\\omega(y)|<\\infty",
+          "fallback": "Total linear regret is integrable under the given law.",
+          "plain": "Total linear regret is integrable under the given law.",
+          "relationship": "Use fixed continuous linear functionals, finite sums and an integrable constant.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix the vector sequence and a comparator y. At each time the earlier vectors give a deterministic history. Assume integrability of the action section for every such history.",
+            "assumptions": "Integrable action sections under a probability law in finite dimensions.",
+            "parameters": "A fixed input sequence, horizon and comparator y.",
+            "guarantee": "Total linear regret is integrable under the given law.",
+            "evaluation": "Does the calculation require a different comparator for each seed?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Feasibility is separate from this step."
+          }
+        },
+        {
+          "label": "Mean identity",
+          "pages": "printed 51 / PDF 63",
+          "pdf_page": 63,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=63",
+          "math": "E R_\\omega(y)=R_{\\bar A}(y)",
+          "fallback": "The mean rule has exactly the expected regret of the seeded rule against the same fixed comparator.",
+          "plain": "The mean rule has exactly the expected regret of the seeded rule against the same fixed comparator.",
+          "relationship": "Move the finite sum and inner products through the integral.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix the vector sequence and a comparator y. At each time the earlier vectors give a deterministic history. Assume integrability of the action section for every such history.",
+            "assumptions": "A probability law and an integrable action section at every history in finite dimensions.",
+            "parameters": "Any fixed sequence, natural horizon and comparator.",
+            "guarantee": "The mean rule has exactly the expected regret of the seeded rule against the same fixed comparator.",
+            "evaluation": "Does the calculation require a different comparator for each seed?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The comparator and vectors cannot change with the seed."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two positive unit vectors",
+        "intro": "Use a fair choice between the two constant endpoint rules and compare with two.",
+        "steps": [
+          {
+            "title": "Left seed",
+            "detail": "Both decisions equal the comparator.",
+            "math": "R_0(2)=0",
+            "fallback": "The regret vanishes."
+          },
+          {
+            "title": "Right seed",
+            "detail": "Both decisions exceed it by three.",
+            "math": "R_1(2)=6",
+            "fallback": "There are two rounds."
+          },
+          {
+            "title": "Mean rule",
+            "detail": "The average decision exceeds two by three halves.",
+            "math": "2(7/2-2)=(0+6)/2=3",
+            "fallback": "Both computations give three."
+          }
+        ],
+        "takeaway": "The equality concerns expected regret at the selected comparator.",
+        "boundary": "For an empty horizon both sums vanish under either rule."
+      },
+      "proof_bridge": {
+        "title": "Combine a finite set of events",
+        "summary": "Almost sure feasibility and the cost calculation have distinct roles.",
+        "steps": [
+          {
+            "title": "Collect histories",
+            "detail": "Only the histories visited on this fixed sequence enter.",
+            "math": "0\\le t<n",
+            "fallback": "The intersection of these full-measure events has full measure."
+          },
+          {
+            "title": "Check each loss",
+            "detail": "An integrable action can be paired with a fixed vector.",
+            "math": "|\\langle g,x\\rangle|\\le\\|g\\|\\|x\\|",
+            "fallback": "This controls the loss."
+          },
+          {
+            "title": "Use the finite sum",
+            "detail": "Integrate each term.",
+            "math": "E\\sum_t r_t=\\sum_t E r_t",
+            "fallback": "Subtracting a constant uses total probability one."
+          }
+        ],
+        "boundary": "Maximizing over comparators separately for every seed is a different operation."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 50 / PDF p. 62",
+          "pdf_page": 62,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=62",
+          "sections": "The bounded online linear problem"
+        }
+      ]
+    },
+    {
+      "slug": "online-seed-lower",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 51 / PDF p. 63",
+        "pdf_page": 63,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=63",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Remark 5.3, a common witness under internal randomization"
+      },
+      "notation": [
+        {
+          "term": "μ",
+          "meaning": "The law of the internal seed."
+        },
+        {
+          "term": "D",
+          "meaning": "Positive diameter of the feasible set."
+        },
+        {
+          "term": "L",
+          "meaning": "The nonnegative norm budget."
+        },
+        {
+          "term": "B",
+          "meaning": "The deterministic lower bound at the chosen horizon."
+        }
+      ],
+      "algorithm": {
+        "title": "Select a witness in the right order",
+        "kind": "A common adverse sequence",
+        "steps": [
+          {
+            "title": "Average the decisions",
+            "detail": "Fix the law and define a deterministic rule.",
+            "math": "\\bar x_t=E_\\mu x_t",
+            "fallback": "The realized seed is still unknown."
+          },
+          {
+            "title": "Select a sequence",
+            "detail": "Use the auxiliary signed construction.",
+            "math": "\\|g_t\\|=L,\\quad y\\in V",
+            "fallback": "The chosen sequence and comparator are common to all seeds."
+          },
+          {
+            "title": "Transfer the inequality",
+            "detail": "Identify the regret of the mean rule.",
+            "math": "E_\\mu R_\\omega(y)\\ge B",
+            "fallback": "The conclusion depends on the law through the choice of witness."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLower.seeded_lower_integrable",
+        "BanditRL.OnlineLower.remark_5_3"
+      ],
+      "source_theorems": [
+        {
+          "label": "Integrable rule",
+          "pages": "printed 51 / PDF 63",
+          "pdf_page": 63,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=63",
+          "math": "\\exists g,y,\\quad E R_\\omega(y)\\ge B",
+          "fallback": "Integrable action sections already give a norm-L sequence and feasible comparator with the expected lower bound.",
+          "plain": "Integrable action sections already give a norm-L sequence and feasible comparator with the expected lower bound.",
+          "relationship": "Use the signed construction for the mean policy and transfer the cost.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a seed law and a family of deterministic rules on strict histories. Their actions are measurable and feasible almost surely at each fixed history in a nonempty bounded closed convex domain of positive diameter D in finite dimensions.",
+            "assumptions": "A bounded domain of positive diameter in finite dimensions and integrable sections under the seed law.",
+            "parameters": "Any natural horizon and nonnegative L.",
+            "guarantee": "Integrable action sections already give a norm-L sequence and feasible comparator with the expected lower bound.",
+            "evaluation": "Can a single realized seed have regret below the expected lower bound?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Feasibility of the seeded actions is not needed in this auxiliary form."
+          }
+        },
+        {
+          "label": "Remark 5.3",
+          "pages": "printed 51 / PDF 63",
+          "pdf_page": 63,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=63",
+          "math": "E R_\\omega(y)\\ge\\sqrt{2}LD\\sqrt n/4",
+          "fallback": "A single sequence and comparator give the lower bound in expectation and almost surely feasible play on that sequence.",
+          "plain": "A single sequence and comparator give the lower bound in expectation and almost surely feasible play on that sequence.",
+          "relationship": "Derive integrability from boundedness, then specialize the legal-run property to the witness.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Fix a seed law and a family of deterministic rules on strict histories. Their actions are measurable and feasible almost surely at each fixed history in a nonempty bounded closed convex domain of positive diameter D in finite dimensions.",
+            "assumptions": "A finite-dimensional bounded closed convex domain of positive diameter, a probability law, and measurable almost surely feasible sections at every fixed strict history.",
+            "parameters": "A nonnegative L and a finite horizon n.",
+            "guarantee": "A single sequence and comparator give the lower bound in expectation and almost surely feasible play on that sequence.",
+            "evaluation": "Can a single realized seed have regret below the expected lower bound?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The witness can depend on the distribution and rule, and is fixed before seeing the realized seed."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A distribution that puts more weight on two",
+        "intro": "Choose the left endpoint two with probability three quarters and the right endpoint five otherwise. Keep the choice over both rounds.",
+        "steps": [
+          {
+            "title": "Average the two policies",
+            "detail": "The mean action is closer to two.",
+            "math": "(3\\cdot2+5)/4=11/4",
+            "fallback": "Use two positive unit vectors."
+          },
+          {
+            "title": "Compare with two",
+            "detail": "One seed incurs no regret and the other incurs six.",
+            "math": "(3\\cdot0+6)/4=3/2",
+            "fallback": "The expected lower bound holds with equality for this pair."
+          },
+          {
+            "title": "Change the law",
+            "detail": "If the left endpoint is certain, the same positive pair gives zero regret against two.",
+            "math": "2(2-2)=0",
+            "fallback": "A negative pair against five instead gives six."
+          }
+        ],
+        "takeaway": "Choose a witness for each law before observing which seed was drawn.",
+        "boundary": "An expected lower bound does not force the bound on each realization."
+      },
+      "proof_bridge": {
+        "title": "Separate the two levels of assumptions",
+        "summary": "The auxiliary deterministic construction accepts any rule on strict histories.",
+        "steps": [
+          {
+            "title": "Use an arbitrary mean rule",
+            "detail": "It has a signed witness.",
+            "math": "R_{\\bar A}(y)\\ge B",
+            "fallback": "Feasibility of the mean action is not needed for this step."
+          },
+          {
+            "title": "Establish integrability",
+            "detail": "Use boundedness and measurable feasible sections.",
+            "math": "E|R_\\omega(y)|<\\infty",
+            "fallback": "The fixed input gives an almost surely feasible run."
+          },
+          {
+            "title": "Conclude in expectation",
+            "detail": "Keep the same witness.",
+            "math": "B=\\sqrt{2}LD\\sqrt n/4",
+            "fallback": "This is the coefficient from Theorem 5.1."
+          }
+        ],
+        "boundary": "This gives neither a lower bound for each seed nor a probability tail estimate."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 50 / PDF p. 62",
+          "pdf_page": 62,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=62",
+          "sections": "The bounded online linear problem"
+        }
+      ]
     }
   ]
 }

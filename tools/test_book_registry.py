@@ -82,6 +82,7 @@ ONLINE_LEARNING_ROUTES = {
     "online-sigmoid-change", "online-log-margin", "online-log-margin-axis", "online-logistic-modulus",
     "online-sign-cube", "online-walk-slope", "online-walk-recurrence", "online-fair-walk",
     "online-sign-tape", "online-endpoint-regret", "online-linear-lower",
+    "online-seed-policy", "online-mean-regret", "online-seed-lower",
     "online-kt-coordinate", "online-linearization", "online-lipschitz",
     "online-magnitude-direction", "online-kt-counterexample", "online-kt-rate", "online-minorant", "online-mixed", "online-quantile", "online-betting-reduction", "online-kt-advice", "online-paced-betting", "online-paced-oco", "online-ray-reduction", "online-sleeping-reduction", "online-skipping-kt", "online-sleeping-kt", "online-countable-kt", "online-normal-cone", "online-ogd", "online-optimal-step",
     "online-optimality", "online-osd", "online-osd-policy", "online-support-growth", "online-strong-monotonicity", "online-strong-attainment",
@@ -4965,6 +4966,28 @@ class BookRegistryTests(unittest.TestCase):
             ("online-linear-lower", (
                 "bounded_diameter_pair", "diameter_unit_direction", "signed_olo_lower",
                 "theorem_5_1",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineLower." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_seeded_linear_regret_expectation_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-seed-policy", (
+                "mean_linear_run", "policy_seed_integrable", "meanLinearPolicy",
+            )),
+            ("online-mean-regret", (
+                "seeded_linear_legal", "seeded_linear_integrable", "seeded_mean_cost",
+            )),
+            ("online-seed-lower", (
+                "seeded_lower_integrable", "remark_5_3",
             )),
         ):
             chapter = "teaching:" + slug
