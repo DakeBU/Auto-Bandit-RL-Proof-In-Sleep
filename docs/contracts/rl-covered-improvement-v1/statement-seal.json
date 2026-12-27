@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Covered starts and a counterexample for Lemma 10.7, printed p. 126 / PDF p. 138",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Work with finite logits, a positive rate and the actual natural update. The training start is ρ and the discount gap is δ. Compare the ordinary log term to the unnormalized change in return.",
+    "The same-start conclusion uses only the immediate visitation contribution."
+  ],
+  "representation": [
+    "The example refutes an unrestricted lower bound. It does not refute convergence from the training law.",
+    "The single-state conclusion supplies a weighted-sum route for the comparator distribution."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.lemma_10_7_same_start": {
+      "header": "theorem lemma_10_7_same_start {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    [DecidableEq S] [DecidableEq A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) [IsProbabilityMeasure ρ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (η : ℝ) (hη : 0 < η) (θ : S → A → ℝ) :\n    0 ≤ (1-γ) / η * (∑ s, ρ.real {s} * naturalLogZ P γ r η θ s) ∧\n      (1-γ) / η * (∑ s, ρ.real {s} * naturalLogZ P γ r η θ s) ≤\n        logitReturn P ρ γ r (naturalStep P ρ γ r η θ) - logitReturn P ρ γ r θ",
+      "sha256": "07ac2e1336e0372ad5e55d0fd14f15fda3d998b8c1c476438215cbbb5c948160"
+    },
+    "BanditRLProof.PolicyGradient.natural_state_gain": {
+      "header": "theorem natural_state_gain {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    [DecidableEq S] [DecidableEq A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) [IsProbabilityMeasure ρ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (η : ℝ) (hη : 0 < η) (θ : S → A → ℝ)\n    (s : S) (hs : 0 < policyVisits P ρ γ θ s) :\n    letI := softmax_table_markov θ\n    letI := softmax_table_markov (naturalStep P ρ γ r η θ)\n    (1-γ) / η * naturalLogZ P γ r η θ s ≤\n      stateValue P (softmaxTable (naturalStep P ρ γ r η θ)) r γ s -\n        stateValue P (softmaxTable θ) r γ s",
+      "sha256": "a71741ec6acc918f7b2a14a42a6fcb209a2ed5dcbca3bd97c67721089cd40d58"
+    },
+    "BanditRLProof.PolicyGradient.locked_actual_gain_failure": {
+      "header": "theorem locked_actual_gain_failure (P : Kernel (Bool × Bool) Bool) [IsMarkovKernel P]\n    (hP : ∀ x, P x = Measure.dirac x.1) :\n    let η := Real.log 2\n    let μ := Measure.dirac true\n    let w := naturalStep P (Measure.dirac false) (1/2) lockedPay η 0\n    logitReturn P μ (1/2) lockedPay w - logitReturn P μ (1/2) lockedPay 0 <\n      (1-1/2) / η * (∑ s, μ.real {s} * naturalLogZ P (1/2) lockedPay η 0 s)",
+      "sha256": "d520325eeff338a12bdddb06372086c5750ebfb284262a741a12401c0b3490ee"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/CoveredImprovement.lean": "c1981226137f8ba1dcab2a69336d3744cbfe595c36d9c55d5bbb78063a61fef4"
+  },
+  "blind_packet_sha256": "f7f534a7a331d8dbf10ad67d8cfe0cab77aff7db9785a9087ed34d1992675b8b",
+  "packet_digests": [
+    "f7f534a7a331d8dbf10ad67d8cfe0cab77aff7db9785a9087ed34d1992675b8b"
+  ],
+  "reviewed_statement": "theorem lemma_10_7_same_start {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    [DecidableEq S] [DecidableEq A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) [IsProbabilityMeasure ρ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (η : ℝ) (hη : 0 < η) (θ : S → A → ℝ) :\n    0 ≤ (1-γ) / η * (∑ s, ρ.real {s} * naturalLogZ P γ r η θ s) ∧\n      (1-γ) / η * (∑ s, ρ.real {s} * naturalLogZ P γ r η θ s) ≤\n        logitReturn P ρ γ r (naturalStep P ρ γ r η θ) - logitReturn P ρ γ r θ\n\ntheorem natural_state_gain {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    [DecidableEq S] [DecidableEq A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) [IsProbabilityMeasure ρ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (η : ℝ) (hη : 0 < η) (θ : S → A → ℝ)\n    (s : S) (hs : 0 < policyVisits P ρ γ θ s) :\n    letI := softmax_table_markov θ\n    letI := softmax_table_markov (naturalStep P ρ γ r η θ)\n    (1-γ) / η * naturalLogZ P γ r η θ s ≤\n      stateValue P (softmaxTable (naturalStep P ρ γ r η θ)) r γ s -\n        stateValue P (softmaxTable θ) r γ s\n\ntheorem locked_actual_gain_failure (P : Kernel (Bool × Bool) Bool) [IsMarkovKernel P]\n    (hP : ∀ x, P x = Measure.dirac x.1) :\n    let η := Real.log 2\n    let μ := Measure.dirac true\n    let w := naturalStep P (Measure.dirac false) (1/2) lockedPay η 0\n    logitReturn P μ (1/2) lockedPay w - logitReturn P μ (1/2) lockedPay 0 <\n      (1-1/2) / η * (∑ s, μ.real {s} * naturalLogZ P (1/2) lockedPay η 0 s)",
+  "correspondence": "This repairs the improvement lemma without changing its coefficient."
+}

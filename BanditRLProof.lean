@@ -1458,3 +1458,7 @@ import BanditRLProof.OnlineLeaderPath
 import BanditRLProof.RL.VisitedSuccessor
 import BanditRLProof.RL.ClosedVisitFlow
 import BanditRLProof.RL.ComparatorVisits
+import BanditRLProof.RL.NaturalLogPartition
+import BanditRLProof.RL.NaturalGainAverage
+import BanditRLProof.RL.NaturalImprovement
+import BanditRLProof.RL.CoveredImprovement

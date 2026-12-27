@@ -845,3 +845,7 @@ import Tests.OnlineLeaderPath
 import Tests.VisitedSuccessor
 import Tests.ClosedVisitFlow
 import Tests.ComparatorVisits
+import Tests.NaturalLogPartition
+import Tests.NaturalGainAverage
+import Tests.NaturalImprovement
+import Tests.CoveredImprovement

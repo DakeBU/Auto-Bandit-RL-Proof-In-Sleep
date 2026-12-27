@@ -48498,6 +48498,236 @@
       "dependencies": [
         "BanditRLProof.PolicyGradient.comparator_visits_supported"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.natural_log_nonneg",
+      "title": "Nonnegative log partition",
+      "chapter": "rl-natural-log-partition",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "The ordinary log normalizer is nonnegative even for a signed coefficient.",
+      "math": "0\\le L_s",
+      "intuition": "Use advantage centering and the single-row partition bound.",
+      "why": "Three different averages appear in the performance calculation. Separating them makes clear why a log term at an unvisited training state can be misleading.",
+      "position": "Nonnegative log partition",
+      "proof_idea": "Use advantage centering and the single-row partition bound.",
+      "lean_notes": "This statement requires no visit at the state.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.advantage_center",
+        "BanditRLProof.PolicyGradient.centered_partition_ge_one"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.visited_log_nonneg",
+      "title": "Retained log term",
+      "chapter": "rl-natural-log-partition",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The restricted term is nonnegative at every state.",
+      "math": "0\\le M_s",
+      "intuition": "Select the ordinary term or zero.",
+      "why": "Three different averages appear in the performance calculation. Separating them makes clear why a log term at an unvisited training state can be misleading.",
+      "position": "Retained log term",
+      "proof_idea": "Select the ordinary term or zero.",
+      "lean_notes": "The training weights only determine whether to retain a term.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.natural_log_nonneg"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.return_difference_rows",
+      "title": "Performance difference",
+      "chapter": "rl-natural-log-partition",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "The change in return is the new visitation average of the new mean old advantage divided by the discount gap.",
+      "math": "\\delta\\Delta_\\mu=\\sum_s d^{\\pi'}_\\mu(s)B_s",
+      "intuition": "Use the stationary performance difference and factor its pair mass.",
+      "why": "Three different averages appear in the performance calculation. Separating them makes clear why a log term at an unvisited training state can be misleading.",
+      "position": "Performance difference",
+      "proof_idea": "Use the stationary performance difference and factor its pair mass.",
+      "lean_notes": "The evaluation start must be the same in both returns.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.initial_objective",
+        "BanditRLProof.DiscountedRL.stationary_difference",
+        "BanditRLProof.PolicyGradient.discounted_factor"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.natural_row_gain",
+      "title": "Each scaled row",
+      "chapter": "rl-natural-gain-average",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The retained term is at most the scaled new mean advantage.",
+      "math": "M_s\\le(\\eta/\\delta)B_s",
+      "intuition": "Use the tilt on a visited row and the fixed policy on a missed row.",
+      "why": "At every training-visited state a tilt bounds the scaled mean advantage. At a missed state the policy stays fixed. Both cases give a bound on the retained log sum under new evaluation visits.",
+      "position": "Each scaled row",
+      "proof_idea": "Use the tilt on a visited row and the fixed policy on a missed row.",
+      "lean_notes": "The coefficient may have either sign.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.natural_policy_supported",
+        "BanditRLProof.PolicyGradient.natural_step_unvisited",
+        "BanditRLProof.PolicyGradient.tilt_gain_sandwich",
+        "BanditRLProof.PolicyGradient.advantage_center"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.natural_occupancy_gain",
+      "title": "Updated visits",
+      "chapter": "rl-natural-gain-average",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The new visitation average of the retained term is bounded by the step times the return change.",
+      "math": "\\mathbb E_{d'}M\\le\\eta\\Delta_\\mu",
+      "intuition": "Sum row inequalities and substitute the return difference.",
+      "why": "At every training-visited state a tilt bounds the scaled mean advantage. At a missed state the policy stays fixed. Both cases give a bound on the retained log sum under new evaluation visits.",
+      "position": "Updated visits",
+      "proof_idea": "Sum row inequalities and substitute the return difference.",
+      "lean_notes": "The visitation in this average belongs to the new policy.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.natural_row_gain",
+        "BanditRLProof.PolicyGradient.return_difference_rows",
+        "BanditRLProof.PolicyGradient.policy_visits_law"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.visit_log_comparison",
+      "title": "Time-zero comparison",
+      "chapter": "rl-natural-gain-average",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The immediate contribution bounds the visitation average from below.",
+      "math": "\\delta\\mathbb E_\\mu M\\le\\mathbb E_{d^w_\\mu}M",
+      "intuition": "Multiply the state lower bound by the nonnegative retained term.",
+      "why": "At every training-visited state a tilt bounds the scaled mean advantage. At a missed state the policy stays fixed. Both cases give a bound on the retained log sum under new evaluation visits.",
+      "position": "Time-zero comparison",
+      "proof_idea": "Multiply the state lower bound by the nonnegative retained term.",
+      "lean_notes": "Any candidate table w can provide the visitation weights.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.visit_lower",
+        "BanditRLProof.PolicyGradient.visited_log_nonneg"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.visited_improvement",
+      "title": "An all-start bound",
+      "chapter": "rl-natural-improvement",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The improvement is at least the nonnegative retained log average times the stated coefficient.",
+      "math": "0\\le(\\delta/\\eta)\\mathbb E_\\mu M\\le\\Delta_\\mu",
+      "intuition": "Divide the two scaled estimates by a positive rate.",
+      "why": "The lower bound with a log term restricted to training-visited states is valid for all starts. If training visits every positive evaluation atom, the ordinary log term gives the same bound.",
+      "position": "An all-start bound",
+      "proof_idea": "Divide the two scaled estimates by a positive rate.",
+      "lean_notes": "Only training-visited states contribute to this lower bound.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.natural_occupancy_gain",
+        "BanditRLProof.PolicyGradient.visit_log_comparison",
+        "BanditRLProof.PolicyGradient.visited_log_nonneg"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.natural_monotone",
+      "title": "Monotonicity",
+      "chapter": "rl-natural-improvement",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The updated policy never lowers the return for any evaluation start.",
+      "math": "J_\\mu(\\theta)\\le J_\\mu(\\theta')",
+      "intuition": "The retained lower bound is nonnegative.",
+      "why": "The lower bound with a log term restricted to training-visited states is valid for all starts. If training visits every positive evaluation atom, the ordinary log term gives the same bound.",
+      "position": "Monotonicity",
+      "proof_idea": "The retained lower bound is nonnegative.",
+      "lean_notes": "Equality is possible at a missing or stationary row.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.visited_improvement"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.lemma_10_7_supported",
+      "title": "Lemma 10.7 under coverage",
+      "chapter": "rl-natural-improvement",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The original log-partition inequality holds if all positive evaluation atoms are visited in training.",
+      "math": "0\\le(\\delta/\\eta)\\mathbb E_\\mu L\\le\\Delta_\\mu",
+      "intuition": "Match the ordinary and retained summands after multiplying by evaluation mass.",
+      "why": "The lower bound with a log term restricted to training-visited states is valid for all starts. If training visits every positive evaluation atom, the ordinary log term gives the same bound.",
+      "position": "Lemma 10.7 under coverage",
+      "proof_idea": "Match the ordinary and retained summands after multiplying by evaluation mass.",
+      "lean_notes": "This supplies the missing coverage premise of the printed result.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.visited_improvement"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.lemma_10_7_same_start",
+      "title": "The training law",
+      "chapter": "rl-covered-improvement",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The full lower bound always holds from the training distribution.",
+      "math": "0\\le(\\delta/\\eta)\\mathbb E_\\rho L\\le\\Delta_\\rho",
+      "intuition": "Time zero supplies exactly the coverage needed for the training atoms.",
+      "why": "The original log expression works from the training law and from every point it visits. A separate absorbing state gives a strict failure when the original expression is used without a support condition.",
+      "position": "The training law",
+      "proof_idea": "Time zero supplies exactly the coverage needed for the training atoms.",
+      "lean_notes": "The start may have zero mass at other states.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.lemma_10_7_supported",
+        "BanditRLProof.PolicyGradient.visit_positive"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.natural_state_gain",
+      "title": "One covered state",
+      "chapter": "rl-covered-improvement",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "A state visited by the old training policy has the pointwise improvement bound.",
+      "math": "(\\delta/\\eta)L_s\\le V'(s)-V(s)",
+      "intuition": "Apply the retained inequality to a point mass and evaluate its sum.",
+      "why": "The original log expression works from the training law and from every point it visits. A separate absorbing state gives a strict failure when the original expression is used without a support condition.",
+      "position": "One covered state",
+      "proof_idea": "Apply the retained inequality to a point mass and evaluate its sum.",
+      "lean_notes": "The visited state need not be an initial atom.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.visited_improvement",
+        "BanditRLProof.PolicyGradient.start_at_point",
+        "BanditRLProof.PolicyGradient.initial_objective"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.locked_actual_gain_failure",
+      "title": "A strict violation",
+      "chapter": "rl-covered-improvement",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "A separate absorbing evaluation state violates the unrestricted lower bound.",
+      "math": "\\Delta_1=0<\\log(5/4)/(2\\log2)",
+      "intuition": "Apply the general zero-gradient obstruction to the actual pseudoinverse.",
+      "why": "The original log expression works from the training law and from every point it visits. A separate absorbing state gives a strict failure when the original expression is used without a support condition.",
+      "position": "A strict violation",
+      "proof_idea": "Apply the general zero-gradient obstruction to the actual pseudoinverse.",
+      "lean_notes": "The policies are unchanged and the monotonicity claim still holds.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.locked_improvement_obstruction"
+      ]
     }
   ]
 }

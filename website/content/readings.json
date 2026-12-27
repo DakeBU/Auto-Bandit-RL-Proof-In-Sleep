@@ -135217,6 +135217,802 @@
           "sections": "Using the comparator distribution"
         }
       ]
+    },
+    {
+      "slug": "rl-natural-log-partition",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 126 / PDF p. 138",
+        "pdf_page": 138,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "The row terms in Lemma 10.7"
+      },
+      "notation": [
+        {
+          "term": "L",
+          "meaning": "The log of the old row's exponential normalizer."
+        },
+        {
+          "term": "B",
+          "meaning": "Mean old advantage under a candidate action row."
+        },
+        {
+          "term": "d",
+          "meaning": "State visitation normalized by one minus the discount."
+        },
+        {
+          "term": "M",
+          "meaning": "The log term retained only at visited training rows."
+        }
+      ],
+      "algorithm": {
+        "title": "Keep track of the averaging law",
+        "kind": "The old row centers the signal. The new row evaluates it.",
+        "steps": [
+          {
+            "title": "Compute the old log normalizer",
+            "detail": "Exponentiate the old advantages scaled by η over the discount gap δ.",
+            "math": "L_s=\\log\\mathbb E_{\\pi_s}e^{\\eta A_s/\\delta}",
+            "fallback": "Here δ equals one minus the discount."
+          },
+          {
+            "title": "Retain visited terms",
+            "detail": "Use the old policy and training start to decide which terms survive.",
+            "math": "M_s=\\mathbf1\\{d^\\pi_\\rho(s)>0\\}L_s",
+            "fallback": "The selection uses the policy before the step."
+          },
+          {
+            "title": "Compare a candidate policy",
+            "detail": "Average the old advantage with the new action probabilities.",
+            "math": "B_s=\\mathbb E_{\\pi'_s}A_s",
+            "fallback": "The state weights then use the new policy from μ."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.natural_log_nonneg",
+        "BanditRLProof.PolicyGradient.visited_log_nonneg",
+        "BanditRLProof.PolicyGradient.return_difference_rows"
+      ],
+      "source_theorems": [
+        {
+          "label": "Nonnegative log partition",
+          "pages": "printed 126 / PDF 138",
+          "pdf_page": 138,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138",
+          "math": "0\\le L_s",
+          "fallback": "The ordinary log normalizer is nonnegative even for a signed coefficient.",
+          "plain": "The ordinary log normalizer is nonnegative even for a signed coefficient.",
+          "relationship": "Use advantage centering and the single-row partition bound.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A finite softmax policy has old logits θ. Use a discount below one, rewards in the unit interval and the old action advantages. Let ρ train the step and let μ evaluate it.",
+            "assumptions": "Use the old policy and its own advantages.",
+            "parameters": "Any finite logits, real step and state.",
+            "guarantee": "The ordinary log normalizer is nonnegative even for a signed coefficient.",
+            "evaluation": "Where does the old visitation enter the log lower bound?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This statement requires no visit at the state."
+          }
+        },
+        {
+          "label": "Retained log term",
+          "pages": "printed 126 / PDF 138",
+          "pdf_page": 138,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138",
+          "math": "0\\le M_s",
+          "fallback": "The restricted term is nonnegative at every state.",
+          "plain": "The restricted term is nonnegative at every state.",
+          "relationship": "Select the ordinary term or zero.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite softmax policy has old logits θ. Use a discount below one, rewards in the unit interval and the old action advantages. Let ρ train the step and let μ evaluate it.",
+            "assumptions": "Rewards lie in the unit interval.",
+            "parameters": "Real step, training measure and old logits.",
+            "guarantee": "The restricted term is nonnegative at every state.",
+            "evaluation": "Where does the old visitation enter the log lower bound?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The training weights only determine whether to retain a term."
+          }
+        },
+        {
+          "label": "Performance difference",
+          "pages": "printed 126 / PDF 138",
+          "pdf_page": 138,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138",
+          "math": "\\delta\\Delta_\\mu=\\sum_s d^{\\pi'}_\\mu(s)B_s",
+          "fallback": "The change in return is the new visitation average of the new mean old advantage divided by the discount gap.",
+          "plain": "The change in return is the new visitation average of the new mean old advantage divided by the discount gap.",
+          "relationship": "Use the stationary performance difference and factor its pair mass.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A finite softmax policy has old logits θ. Use a discount below one, rewards in the unit interval and the old action advantages. Let ρ train the step and let μ evaluate it.",
+            "assumptions": "Use a probability evaluation start and two softmax tables.",
+            "parameters": "Any old and candidate logits.",
+            "guarantee": "The change in return is the new visitation average of the new mean old advantage divided by the discount gap.",
+            "evaluation": "Where does the old visitation enter the log lower bound?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The evaluation start must be the same in both returns."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "An attractive but unreachable action",
+        "intro": "Use two self-loop states, train at zero and examine state one. Only the second action at state one pays one. Begin with both actions equally likely.",
+        "steps": [
+          {
+            "title": "Look at state one",
+            "detail": "The old action advantages are opposites.",
+            "math": "A_1=(-1/2,1/2)",
+            "fallback": "Use a discount of one half."
+          },
+          {
+            "title": "Compute the normalizer",
+            "detail": "With step log two the action multipliers are one half and two.",
+            "math": "L_1=\\log(5/4)>0",
+            "fallback": "The initial action distribution weights them equally."
+          },
+          {
+            "title": "Check training visits",
+            "detail": "The process stays at zero under either action.",
+            "math": "d^\\pi_\\rho(1)=0,\\quad M_1=0",
+            "fallback": "The positive log term drops out."
+          }
+        ],
+        "takeaway": "The log normalizer describes a hypothetical tilt until the row update is established.",
+        "boundary": "The return calculation below is valid for an arbitrary candidate. It has no sign conclusion on its own."
+      },
+      "proof_bridge": {
+        "title": "Move from pairs to states",
+        "summary": "The performance difference uses old advantages and occupancy of the candidate policy.",
+        "steps": [
+          {
+            "title": "Center the old advantage",
+            "detail": "Its mean under the same policy is zero.",
+            "math": "\\mathbb E_{\\pi_s}A_s=0",
+            "fallback": "The log of the tilted mass is nonnegative."
+          },
+          {
+            "title": "Factor the candidate occupancy",
+            "detail": "A pair mass is the state mass times its conditional action probability.",
+            "math": "d^{\\pi'}_\\mu(s,a)=d^{\\pi'}_\\mu(s)\\pi'_s(a)",
+            "fallback": "Factor the state term out of the action sum."
+          },
+          {
+            "title": "Restore the return scale",
+            "detail": "Undo the normalization of discounted visitation.",
+            "math": "\\Delta_\\mu=\\delta^{-1}\\sum_s d^{\\pi'}_\\mu(s)B_s",
+            "fallback": "This is the unnormalized return difference."
+          }
+        ],
+        "boundary": "The ordinary log term can be positive even if training never reaches the state."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 119 / PDF p. 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+          "sections": "Start distributions"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 127 / PDF p. 139",
+          "pdf_page": 139,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=139",
+          "sections": "Averaging the change"
+        }
+      ]
+    },
+    {
+      "slug": "rl-natural-gain-average",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 127 / PDF p. 139",
+        "pdf_page": 139,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=139",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "The action average and time-zero term in Lemma 10.7"
+      },
+      "notation": [
+        {
+          "term": "M",
+          "meaning": "The old log normalizer on visited training rows, zero elsewhere."
+        },
+        {
+          "term": "B",
+          "meaning": "The new policy mean of the old advantage."
+        },
+        {
+          "term": "d′",
+          "meaning": "Updated state visits from the evaluation start."
+        },
+        {
+          "term": "δ",
+          "meaning": "One minus the discount."
+        }
+      ],
+      "algorithm": {
+        "title": "Combine the two row cases",
+        "kind": "Weight by visits after the update.",
+        "steps": [
+          {
+            "title": "Use the tilt where it holds",
+            "detail": "For a visited training row, apply the exact probability identity.",
+            "math": "M_s\\le(\\eta/\\delta)B_s",
+            "fallback": "The nonnegative divergence gives the inequality."
+          },
+          {
+            "title": "Use the unchanged policy elsewhere",
+            "detail": "At a missing row the update leaves the old probabilities in place.",
+            "math": "M_s=B_s=0",
+            "fallback": "The old advantage is centered."
+          },
+          {
+            "title": "Weight by new evaluation visits",
+            "detail": "Multiply by nonnegative mass and sum.",
+            "math": "\\sum_s d'_sM_s\\le\\eta\\Delta_\\mu",
+            "fallback": "The discount normalization matches the performance formula."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.natural_row_gain",
+        "BanditRLProof.PolicyGradient.natural_occupancy_gain",
+        "BanditRLProof.PolicyGradient.visit_log_comparison"
+      ],
+      "source_theorems": [
+        {
+          "label": "Each scaled row",
+          "pages": "printed 127 / PDF 139",
+          "pdf_page": 139,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=139",
+          "math": "M_s\\le(\\eta/\\delta)B_s",
+          "fallback": "The retained term is at most the scaled new mean advantage.",
+          "plain": "The retained term is at most the scaled new mean advantage.",
+          "relationship": "Use the tilt on a visited row and the fixed policy on a missed row.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The step is the genuine natural policy update trained from ρ. Write δ for one minus the discount. A separate probability μ is used to measure the return difference.",
+            "assumptions": "The update uses the same training law for the gradient and Fisher operator.",
+            "parameters": "Any real step and state.",
+            "guarantee": "The retained term is at most the scaled new mean advantage.",
+            "evaluation": "Can this calculation use a real step of either sign?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The coefficient may have either sign."
+          }
+        },
+        {
+          "label": "Updated visits",
+          "pages": "printed 127 / PDF 139",
+          "pdf_page": 139,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=139",
+          "math": "\\mathbb E_{d'}M\\le\\eta\\Delta_\\mu",
+          "fallback": "The new visitation average of the retained term is bounded by the step times the return change.",
+          "plain": "The new visitation average of the retained term is bounded by the step times the return change.",
+          "relationship": "Sum row inequalities and substitute the return difference.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The step is the genuine natural policy update trained from ρ. Write δ for one minus the discount. A separate probability μ is used to measure the return difference.",
+            "assumptions": "Training and evaluation laws are probabilities.",
+            "parameters": "The same evaluation law supplies both returns.",
+            "guarantee": "The new visitation average of the retained term is bounded by the step times the return change.",
+            "evaluation": "Can this calculation use a real step of either sign?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The visitation in this average belongs to the new policy."
+          }
+        },
+        {
+          "label": "Time-zero comparison",
+          "pages": "printed 127 / PDF 139",
+          "pdf_page": 139,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=139",
+          "math": "\\delta\\mathbb E_\\mu M\\le\\mathbb E_{d^w_\\mu}M",
+          "fallback": "The immediate contribution bounds the visitation average from below.",
+          "plain": "The immediate contribution bounds the visitation average from below.",
+          "relationship": "Multiply the state lower bound by the nonnegative retained term.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The step is the genuine natural policy update trained from ρ. Write δ for one minus the discount. A separate probability μ is used to measure the return difference.",
+            "assumptions": "The evaluation law is a probability.",
+            "parameters": "Any table w and real step.",
+            "guarantee": "The immediate contribution bounds the visitation average from below.",
+            "evaluation": "Can this calculation use a real step of either sign?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Any candidate table w can provide the visitation weights."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Why the selection of states matters",
+        "intro": "Suppose evaluation starts at a single training-missed absorbing state.",
+        "steps": [
+          {
+            "title": "The state is never left",
+            "detail": "All evaluation visits concentrate there.",
+            "math": "d'_s=1",
+            "fallback": "The state is always observed during evaluation."
+          },
+          {
+            "title": "The row is unchanged",
+            "detail": "The training gradient and chosen update vanish on this row.",
+            "math": "B_s=0",
+            "fallback": "Its new mean old advantage is zero."
+          },
+          {
+            "title": "Compare retained quantities",
+            "detail": "No positive term is assigned to this state.",
+            "math": "M_s=0\\le\\eta\\Delta_\\mu=0",
+            "fallback": "The inequality holds with equality."
+          }
+        ],
+        "takeaway": "An evaluation trajectory can spend all its time in a state that receives no update.",
+        "boundary": "Being missed during training only fixes that row. Future states of a nonabsorbing process may still yield gains."
+      },
+      "proof_bridge": {
+        "title": "Start from the full visitation average",
+        "summary": "The first time step gives a second lower bound because every retained term is nonnegative.",
+        "steps": [
+          {
+            "title": "Use the initial visit",
+            "detail": "The normalized time-zero weight is δ times the evaluation mass.",
+            "math": "d'_s\\ge\\delta\\mu_s",
+            "fallback": "Future visits can only add mass."
+          },
+          {
+            "title": "Multiply by a nonnegative term",
+            "detail": "The retained log function preserves this order.",
+            "math": "d'_sM_s\\ge\\delta\\mu_sM_s",
+            "fallback": "This step does not use the sign of η."
+          },
+          {
+            "title": "Sum over the states",
+            "detail": "Combine the visitation lower bound and the row upper bound.",
+            "math": "\\delta\\mathbb E_\\mu M\\le\\eta\\Delta_\\mu",
+            "fallback": "Only now is the sign of the step needed for division."
+          }
+        ],
+        "boundary": "A zero step leaves the policy unchanged. A negative step gives no ascent guarantee. Keep the rate on the change until its sign is known."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 125 / PDF p. 137",
+          "pdf_page": 137,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=137",
+          "sections": "The actual parameter update"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 126 / PDF p. 138",
+          "pdf_page": 138,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138",
+          "sections": "The ordinary log term"
+        }
+      ]
+    },
+    {
+      "slug": "rl-natural-improvement",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 126 / PDF p. 138",
+        "pdf_page": 138,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Lemma 10.7 with the visitation condition made explicit"
+      },
+      "notation": [
+        {
+          "term": "M",
+          "meaning": "The log normalizer kept only on visited training states."
+        },
+        {
+          "term": "L",
+          "meaning": "The original log normalizer at all states."
+        },
+        {
+          "term": "Δ",
+          "meaning": "The unnormalized new return minus the old return."
+        },
+        {
+          "term": "δ",
+          "meaning": "The positive discount gap."
+        }
+      ],
+      "algorithm": {
+        "title": "Decide which inequality is available",
+        "kind": "Monotonicity holds for every evaluation law.",
+        "steps": [
+          {
+            "title": "Start with the retained sum",
+            "detail": "Only positive training visits license the tilt.",
+            "math": "0\\le\\delta\\mathbb E_\\mu M",
+            "fallback": "The retained terms are nonnegative."
+          },
+          {
+            "title": "Divide by the step",
+            "detail": "The step size is strictly positive.",
+            "math": "(\\delta/\\eta)\\mathbb E_\\mu M\\le\\Delta_\\mu",
+            "fallback": "Every evaluation start has a nonnegative return change."
+          },
+          {
+            "title": "Check the evaluation atoms",
+            "detail": "On each positive atom ask whether training visits its state.",
+            "math": "\\mu_s>0\\Rightarrow d^\\pi_\\rho(s)>0",
+            "fallback": "If so, the weighted sums of M and L are equal."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.visited_improvement",
+        "BanditRLProof.PolicyGradient.natural_monotone",
+        "BanditRLProof.PolicyGradient.lemma_10_7_supported"
+      ],
+      "source_theorems": [
+        {
+          "label": "An all-start bound",
+          "pages": "printed 126 / PDF 138",
+          "pdf_page": 138,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138",
+          "math": "0\\le(\\delta/\\eta)\\mathbb E_\\mu M\\le\\Delta_\\mu",
+          "fallback": "The improvement is at least the nonnegative retained log average times the stated coefficient.",
+          "plain": "The improvement is at least the nonnegative retained log average times the stated coefficient.",
+          "relationship": "Divide the two scaled estimates by a positive rate.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Apply the Moore–Penrose natural update with positive step η, trained from a probability law ρ. Evaluate both policies from the same probability law μ. Write δ for the discount gap.",
+            "assumptions": "Both starts are probability laws. The rate is positive.",
+            "parameters": "Arbitrary training and evaluation starts.",
+            "guarantee": "The improvement is at least the nonnegative retained log average times the stated coefficient.",
+            "evaluation": "Which conclusion survives if training does not cover a state seen in evaluation?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Only training-visited states contribute to this lower bound."
+          }
+        },
+        {
+          "label": "Monotonicity",
+          "pages": "printed 126 / PDF 138",
+          "pdf_page": 138,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138",
+          "math": "J_\\mu(\\theta)\\le J_\\mu(\\theta')",
+          "fallback": "The updated policy never lowers the return for any evaluation start.",
+          "plain": "The updated policy never lowers the return for any evaluation start.",
+          "relationship": "The retained lower bound is nonnegative.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Apply the Moore–Penrose natural update with positive step η, trained from a probability law ρ. Evaluate both policies from the same probability law μ. Write δ for the discount gap.",
+            "assumptions": "Use a positive rate and the true inverse step.",
+            "parameters": "Any evaluation probability.",
+            "guarantee": "The updated policy never lowers the return for any evaluation start.",
+            "evaluation": "Which conclusion survives if training does not cover a state seen in evaluation?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Equality is possible at a missing or stationary row."
+          }
+        },
+        {
+          "label": "Lemma 10.7 under coverage",
+          "pages": "printed 126 / PDF 138",
+          "pdf_page": 138,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138",
+          "math": "0\\le(\\delta/\\eta)\\mathbb E_\\mu L\\le\\Delta_\\mu",
+          "fallback": "The original log-partition inequality holds if all positive evaluation atoms are visited in training.",
+          "plain": "The original log-partition inequality holds if all positive evaluation atoms are visited in training.",
+          "relationship": "Match the ordinary and retained summands after multiplying by evaluation mass.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Apply the Moore–Penrose natural update with positive step η, trained from a probability law ρ. Evaluate both policies from the same probability law μ. Write δ for the discount gap.",
+            "assumptions": "The step is positive. Every positive evaluation atom has positive old training visitation.",
+            "parameters": "The evaluation law may differ from the training law.",
+            "guarantee": "The original log-partition inequality holds if all positive evaluation atoms are visited in training.",
+            "evaluation": "Which conclusion survives if training does not cover a state seen in evaluation?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This supplies the missing coverage premise of the printed result."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Training reaches a state after time zero",
+        "intro": "Start at zero and swap between zero and one after every action. Evaluate at state one with discount one half.",
+        "steps": [
+          {
+            "title": "Check the initial supports",
+            "detail": "Training starts with zero mass at the evaluation point.",
+            "math": "\\rho_1=0,\\quad\\mu_1=1",
+            "fallback": "The initial distributions have disjoint support."
+          },
+          {
+            "title": "Check discounted visits",
+            "detail": "Time one already contributes a quarter at state one.",
+            "math": "d^\\pi_\\rho(1)\\ge(1/2)(1/2)",
+            "fallback": "The evaluation atom is covered."
+          },
+          {
+            "title": "Use the full log sum",
+            "detail": "At a point start the average is one value.",
+            "math": "\\Delta_\\mu\\ge L_1/(2\\eta)",
+            "fallback": "Positive later visitation suffices."
+          }
+        ],
+        "takeaway": "Testing only the initial training mass would miss this covered case.",
+        "boundary": "A self-loop at zero would remove this route to one. The restricted bound would still hold."
+      },
+      "proof_bridge": {
+        "title": "What the support condition does",
+        "summary": "The two inequalities are combined first. Coverage is used only to identify the sums.",
+        "steps": [
+          {
+            "title": "Combine the scaled bounds",
+            "detail": "Lower bound the updated visitation sum by its time-zero contribution.",
+            "math": "\\delta\\mathbb E_\\mu M\\le\\eta\\Delta_\\mu",
+            "fallback": "The middle visitation average drops out."
+          },
+          {
+            "title": "Keep the sign",
+            "detail": "Use nonnegativity of M and positivity of the rate and discount gap.",
+            "math": "\\Delta_\\mu\\ge0",
+            "fallback": "This uses no support comparison between the starts."
+          },
+          {
+            "title": "Replace the retained term",
+            "detail": "A zero evaluation atom cancels both summands. At positive atoms coverage gives equality.",
+            "math": "\\mu_s M_s=\\mu_s L_s",
+            "fallback": "Summing recovers the ordinary expression."
+          }
+        ],
+        "boundary": "Coverage is a sufficient condition. A particular uncovered law may also satisfy the full estimate if other gains compensate."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 119 / PDF p. 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+          "sections": "Initial visitation"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 127 / PDF p. 139",
+          "pdf_page": 139,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=139",
+          "sections": "The action and state comparison"
+        }
+      ]
+    },
+    {
+      "slug": "rl-covered-improvement",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 126 / PDF p. 138",
+        "pdf_page": 138,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Covered starts and a counterexample for Lemma 10.7"
+      },
+      "notation": [
+        {
+          "term": "ρ",
+          "meaning": "Training start distribution."
+        },
+        {
+          "term": "L",
+          "meaning": "Ordinary log normalizer from the old policy."
+        },
+        {
+          "term": "s",
+          "meaning": "A state used as a point evaluation start."
+        },
+        {
+          "term": "Δ",
+          "meaning": "Change in the expected discounted return."
+        }
+      ],
+      "algorithm": {
+        "title": "Check a proposed evaluation start",
+        "kind": "The training start always qualifies.",
+        "steps": [
+          {
+            "title": "Evaluate from the training law",
+            "detail": "The initial term in the occupancy covers every positive atom.",
+            "math": "d^\\pi_\\rho(s)\\ge\\delta\\rho_s",
+            "fallback": "No full support over the whole state space is needed."
+          },
+          {
+            "title": "Evaluate at a single visited state",
+            "detail": "Use a point mass and the retained bound.",
+            "math": "(\\delta/\\eta)L_s\\le V'(s)-V(s)",
+            "fallback": "The retained term is the original term at that point."
+          },
+          {
+            "title": "Try an uncovered state",
+            "detail": "A positive ordinary log term may coexist with an unchanged policy.",
+            "math": "L_s>0,\\quad\\Delta_s=0",
+            "fallback": "A self-loop can prevent any later gains."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.lemma_10_7_same_start",
+        "BanditRLProof.PolicyGradient.natural_state_gain",
+        "BanditRLProof.PolicyGradient.locked_actual_gain_failure"
+      ],
+      "source_theorems": [
+        {
+          "label": "The training law",
+          "pages": "printed 126 / PDF 138",
+          "pdf_page": 138,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138",
+          "math": "0\\le(\\delta/\\eta)\\mathbb E_\\rho L\\le\\Delta_\\rho",
+          "fallback": "The full lower bound always holds from the training distribution.",
+          "plain": "The full lower bound always holds from the training distribution.",
+          "relationship": "Time zero supplies exactly the coverage needed for the training atoms.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Work with finite logits, a positive rate and the actual natural update. The training start is ρ and the discount gap is δ. Compare the ordinary log term to the unnormalized change in return.",
+            "assumptions": "Use a positive rate and the same start in training and evaluation.",
+            "parameters": "Any initial probability distribution.",
+            "guarantee": "The full lower bound always holds from the training distribution.",
+            "evaluation": "How can a policy be monotone while violating a positive lower bound?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The start may have zero mass at other states."
+          }
+        },
+        {
+          "label": "One covered state",
+          "pages": "printed 126 / PDF 138",
+          "pdf_page": 138,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138",
+          "math": "(\\delta/\\eta)L_s\\le V'(s)-V(s)",
+          "fallback": "A state visited by the old training policy has the pointwise improvement bound.",
+          "plain": "A state visited by the old training policy has the pointwise improvement bound.",
+          "relationship": "Apply the retained inequality to a point mass and evaluate its sum.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Work with finite logits, a positive rate and the actual natural update. The training start is ρ and the discount gap is δ. Compare the ordinary log term to the unnormalized change in return.",
+            "assumptions": "The step is positive and this state has positive training visits.",
+            "parameters": "A single evaluation state.",
+            "guarantee": "A state visited by the old training policy has the pointwise improvement bound.",
+            "evaluation": "How can a policy be monotone while violating a positive lower bound?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The visited state need not be an initial atom."
+          }
+        },
+        {
+          "label": "A strict violation",
+          "pages": "printed 126 / PDF 138",
+          "pdf_page": 138,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138",
+          "math": "\\Delta_1=0<\\log(5/4)/(2\\log2)",
+          "fallback": "A separate absorbing evaluation state violates the unrestricted lower bound.",
+          "plain": "A separate absorbing evaluation state violates the unrestricted lower bound.",
+          "relationship": "Apply the general zero-gradient obstruction to the actual pseudoinverse.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Work with finite logits, a positive rate and the actual natural update. The training start is ρ and the discount gap is δ. Compare the ordinary log term to the unnormalized change in return.",
+            "assumptions": "Two Boolean self-loops, zero logits and reward one only at the true pair.",
+            "parameters": "Train at false, evaluate at true, discount one half and step log two.",
+            "guarantee": "A separate absorbing evaluation state violates the unrestricted lower bound.",
+            "evaluation": "How can a policy be monotone while violating a positive lower bound?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The policies are unchanged and the monotonicity claim still holds."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two self-loops contradict the unrestricted reading",
+        "intro": "Give reward one only at state one and action one. Use zero logits, training at zero, evaluation at one, discount one half and step log two.",
+        "steps": [
+          {
+            "title": "Check the actual update",
+            "detail": "Training always sees zero reward. Its gradient and inverse direction vanish.",
+            "math": "\\theta'=\\theta=0",
+            "fallback": "Evaluation also uses the unchanged policy."
+          },
+          {
+            "title": "Compute the ordinary term",
+            "detail": "At state one the two old advantages are plus and minus one half.",
+            "math": "L_1=\\log(5/4)",
+            "fallback": "The hypothetical tilt has a positive log normalizer."
+          },
+          {
+            "title": "Compare the numbers",
+            "detail": "The actual return difference is zero.",
+            "math": "0<\\frac{\\log(5/4)}{2\\log2}",
+            "fallback": "The proposed lower bound exceeds the gain."
+          }
+        ],
+        "takeaway": "The retained bound gives zero in this example, as does the actual gain.",
+        "boundary": "An unvisited state need not always cause failure. This example establishes that failure is possible."
+      },
+      "proof_bridge": {
+        "title": "From probability laws to individual states",
+        "summary": "Specialization and a concrete counterexample give the scope of the useful bound.",
+        "steps": [
+          {
+            "title": "Use the training start",
+            "detail": "A positive initial atom gives a positive old visit immediately.",
+            "math": "\\rho_s>0\\Rightarrow d^\\pi_\\rho(s)>0",
+            "fallback": "Each weighted term can use the original normalizer."
+          },
+          {
+            "title": "Collapse a point average",
+            "detail": "The value of a state function under a point mass is its value at the point.",
+            "math": "\\mathbb E_{\\delta_s}M=M_s",
+            "fallback": "At a visited state this is L."
+          },
+          {
+            "title": "Instantiate the obstruction",
+            "detail": "Use the true Moore–Penrose operator in the self-loop calculation.",
+            "math": "F^\\dagger0=0",
+            "fallback": "The original positive term is unattainable in this process."
+          }
+        ],
+        "boundary": "The example refutes an unrestricted lower bound. It does not refute convergence from the training law."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 119 / PDF p. 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+          "sections": "How the return is measured"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 128 / PDF p. 140",
+          "pdf_page": 140,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=140",
+          "sections": "The comparator start"
+        }
+      ]
     }
   ]
 }

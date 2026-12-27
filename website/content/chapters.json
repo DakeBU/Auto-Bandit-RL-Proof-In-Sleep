@@ -15012,6 +15012,90 @@
         "This is a statement about positive mass. It supplies neither a uniform probability lower bound nor a return estimate."
       ],
       "status": "compiled"
+    },
+    {
+      "slug": "rl-natural-log-partition",
+      "title": "Which policy and start determine each weight?",
+      "short_title": "The old row centers the signal. The new row evaluates it.",
+      "summary": "Three different averages appear in the performance calculation. Separating them makes clear why a log term at an unvisited training state can be misleading.",
+      "audience": "Readers following the change of measure in the improvement proof.",
+      "completion_definition": "Show that both log terms are nonnegative and express the difference of returns using new-policy visits.",
+      "learning_goals": [
+        "Compute the old log normalizer.",
+        "Retain visited terms.",
+        "Compare a candidate policy."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/NaturalLogPartition.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The ordinary log term can be positive even if training never reaches the state."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-natural-gain-average",
+      "title": "How do row gains add up?",
+      "short_title": "Weight by visits after the update.",
+      "summary": "At every training-visited state a tilt bounds the scaled mean advantage. At a missed state the policy stays fixed. Both cases give a bound on the retained log sum under new evaluation visits.",
+      "audience": "Readers checking each inequality before dividing by the step size.",
+      "completion_definition": "Establish the row bound, its average under updated visits and the time-zero comparison.",
+      "learning_goals": [
+        "Use the tilt where it holds.",
+        "Use the unchanged policy elsewhere.",
+        "Weight by new evaluation visits."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/NaturalGainAverage.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "A zero step leaves the policy unchanged. A negative step gives no ascent guarantee. Keep the rate on the change until its sign is known."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-natural-improvement",
+      "title": "Does improvement hold from every start?",
+      "short_title": "Monotonicity holds for every evaluation law.",
+      "summary": "The lower bound with a log term restricted to training-visited states is valid for all starts. If training visits every positive evaluation atom, the ordinary log term gives the same bound.",
+      "audience": "Readers checking the quantifier over evaluation starts in Lemma 10.7.",
+      "completion_definition": "Prove the restricted lower bound and nondecrease for any evaluation law, then recover the full expression on covered starts.",
+      "learning_goals": [
+        "Start with the retained sum.",
+        "Divide by the step.",
+        "Check the evaluation atoms."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/NaturalImprovement.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "Coverage is a sufficient condition. A particular uncovered law may also satisfy the full estimate if other gains compensate."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-covered-improvement",
+      "title": "Which starts keep the full log bound?",
+      "short_title": "The training start always qualifies.",
+      "summary": "The original log expression works from the training law and from every point it visits. A separate absorbing state gives a strict failure when the original expression is used without a support condition.",
+      "audience": "Readers preparing to apply the improvement estimate in Theorem 10.8.",
+      "completion_definition": "Prove the same-start and visited-state estimates and instantiate a two-state obstruction for the exact inverse step.",
+      "learning_goals": [
+        "Evaluate from the training law.",
+        "Evaluate at a single visited state.",
+        "Try an uncovered state."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/CoveredImprovement.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The example refutes an unrestricted lower bound. It does not refute convergence from the training law."
+      ],
+      "status": "compiled"
     }
   ]
 }
