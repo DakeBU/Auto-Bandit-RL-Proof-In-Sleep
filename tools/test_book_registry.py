@@ -74,6 +74,7 @@ ONLINE_LEARNING_ROUTES = {
     "online-box-path", "online-box-response", "online-box-projection", "online-box-linear", "online-box-regret", "online-box-scaling",
     "online-axis-energy", "online-box-diameter", "online-ball-diameter",
     "online-matrix-norm", "online-matrix-scores", "online-matrix-dual",
+    "online-coordinate-norm", "online-coordinate-endpoint", "online-finite-conjugate", "online-conjugate-dual",
     "online-kt-coordinate", "online-linearization", "online-lipschitz",
     "online-magnitude-direction", "online-kt-counterexample", "online-kt-rate", "online-minorant", "online-mixed", "online-quantile", "online-betting-reduction", "online-kt-advice", "online-paced-betting", "online-paced-oco", "online-ray-reduction", "online-sleeping-reduction", "online-skipping-kt", "online-sleeping-kt", "online-countable-kt", "online-normal-cone", "online-ogd", "online-optimal-step",
     "online-optimality", "online-osd", "online-osd-policy", "online-support-growth", "online-strong-monotonicity", "online-strong-attainment",
@@ -4383,6 +4384,32 @@ class BookRegistryTests(unittest.TestCase):
                 self.assertIn(key, by_id[chapter])
                 self.assertEqual([chapter], nodes[key]["chapters"])
                 self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
+    def test_coordinate_lp_dual_and_maximum_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-coordinate-norm", (
+                "coordinate_norm_law", "coordinate_norm_formula", "coordinate_one",
+                "coordinate_maximum", "coordLp",
+            )),
+            ("online-coordinate-endpoint", (
+                "coordinate_endpoint_bound", "coordinate_one_witness", "coordinate_top_witness",
+            )),
+            ("online-finite-conjugate", (
+                "finite_conjugate_bound", "finite_conjugate_unit", "finite_conjugate_witness",
+            )),
+            ("online-conjugate-dual", (
+                "conjugate_bound", "conjugate_witness", "source_example4_18",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineConvex." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
 
     def test_sleeping_kt_and_policy_comparisons_have_distinct_owners(self):
         registry = self.registry(verified=True)

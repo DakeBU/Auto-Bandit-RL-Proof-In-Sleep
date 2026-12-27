@@ -47550,6 +47550,242 @@
       "dependencies": [
         "BanditRLProof.PolicyGradient.locked_policy_obstruction"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.coordinate_norm_law",
+      "title": "The coordinate norm law",
+      "chapter": "online-coordinate-norm",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "The four norm axioms hold for every admissible p.",
+      "math": "p\\ge 1\\ \\Longrightarrow\\ x\\mapsto\\|x\\|_p\\ \\text{is a norm}",
+      "intuition": "Carry the product norm back via identical coordinates.",
+      "why": "Changing p can change the budget. A sum of magnitudes, a Euclidean length and a largest magnitude can give three different sizes to the same point.",
+      "position": "The coordinate norm law",
+      "proof_idea": "Carry the product norm back via identical coordinates.",
+      "lean_notes": "The ambient inner product stays fixed.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.coordinate_norm_formula",
+      "title": "The finite formula",
+      "chapter": "online-coordinate-norm",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The reciprocal power of the sum gives the size.",
+      "math": "\\|x\\|_p=\\left(\\sum_i |x_i|^p\\right)^{1/p}",
+      "intuition": "Expand the product norm at a positive finite exponent.",
+      "why": "Changing p can change the budget. A sum of magnitudes, a Euclidean length and a largest magnitude can give three different sizes to the same point.",
+      "position": "The finite formula",
+      "proof_idea": "Expand the product norm at a positive finite exponent.",
+      "lean_notes": "Infinity has a separate formula.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.coordinate_one",
+      "title": "The one-norm",
+      "chapter": "online-coordinate-norm",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "All coordinate magnitudes add.",
+      "math": "\\|x\\|_1=\\sum_i |x_i|",
+      "intuition": "Use the one-norm formula for a finite product.",
+      "why": "Changing p can change the budget. A sum of magnitudes, a Euclidean length and a largest magnitude can give three different sizes to the same point.",
+      "position": "The one-norm",
+      "proof_idea": "Use the one-norm formula for a finite product.",
+      "lean_notes": "The empty sum is zero.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.coordinate_maximum",
+      "title": "An attained largest magnitude",
+      "chapter": "online-coordinate-norm",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "closest-source",
+      "plain": "Some entry has the largest absolute value, equal to the infinity norm.",
+      "math": "\\|x\\|_\\infty=\\max_i |x_i|",
+      "intuition": "Use finiteness to choose an index and compare both ways.",
+      "why": "Changing p can change the budget. A sum of magnitudes, a Euclidean length and a largest magnitude can give three different sizes to the same point.",
+      "position": "An attained largest magnitude",
+      "proof_idea": "Use finiteness to choose an index and compare both ways.",
+      "lean_notes": "An empty set has no maximizing index.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.coordinate_endpoint_bound",
+      "title": "An endpoint inequality",
+      "chapter": "online-coordinate-endpoint",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The signed pairing is bounded by the two endpoint norms.",
+      "math": "u^\\top x\\le\\|u\\|_\\infty\\|x\\|_1",
+      "intuition": "Bound each coefficient and sum using the one-norm.",
+      "why": "On the one ball a coordinate of largest coefficient magnitude can use the entire budget. On the infinity ball every coordinate can reach its own cap.",
+      "position": "An endpoint inequality",
+      "proof_idea": "Bound each coefficient and sum using the one-norm.",
+      "lean_notes": "Feasibility is unnecessary for this estimate.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.coordinate_one"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.coordinate_one_witness",
+      "title": "A point on the one ball",
+      "chapter": "online-coordinate-endpoint",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "A single signed coordinate suffices in positive dimension.",
+      "math": "\\exists x,\\quad \\|x\\|_1\\le1,\\quad u^\\top x=\\|u\\|_\\infty",
+      "intuition": "Choose a coefficient of largest absolute value or use zero on the empty set.",
+      "why": "On the one ball a coordinate of largest coefficient magnitude can use the entire budget. On the infinity ball every coordinate can reach its own cap.",
+      "position": "A point on the one ball",
+      "proof_idea": "Choose a coefficient of largest absolute value or use zero on the empty set.",
+      "lean_notes": "A tie needs only one selected index.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.coordinate_norm_law",
+        "BanditRL.OnlineConvex.coordinate_one",
+        "BanditRL.OnlineConvex.coordinate_maximum"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.coordinate_top_witness",
+      "title": "A point on the infinity ball",
+      "chapter": "online-coordinate-endpoint",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "A sign choice at every coordinate realizes the sum.",
+      "math": "\\exists x,\\quad \\|x\\|_\\infty\\le1,\\quad u^\\top x=\\|u\\|_1",
+      "intuition": "At a zero coefficient either sign contributes zero.",
+      "why": "On the one ball a coordinate of largest coefficient magnitude can use the entire budget. On the infinity ball every coordinate can reach its own cap.",
+      "position": "A point on the infinity ball",
+      "proof_idea": "At a zero coefficient either sign contributes zero.",
+      "lean_notes": "There is no need for a distinguished coordinate.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.coordinate_norm_law",
+        "BanditRL.OnlineConvex.coordinate_one",
+        "BanditRL.OnlineConvex.coordinate_maximum"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.finite_conjugate_bound",
+      "title": "The finite bound",
+      "chapter": "online-finite-conjugate",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Hölder bounds every real signed score.",
+      "math": "u^\\top x\\le\\|u\\|_q\\|x\\|_p",
+      "intuition": "Convert both finite norms to the coordinate power formula and apply the inequality.",
+      "why": "One identity makes every unit of the power budget contribute the same amount to a normalized score. This yields an explicit maximizing point.",
+      "position": "The finite bound",
+      "proof_idea": "Convert both finite norms to the coordinate power formula and apply the inequality.",
+      "lean_notes": "The vectors can have either sign.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.coordinate_norm_formula"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.finite_conjugate_unit",
+      "title": "The unit equality case",
+      "chapter": "online-finite-conjugate",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "A unit coefficient has a unit maximizing point.",
+      "math": "\\|u\\|_q=1\\ \\Rightarrow\\ \\exists x,\\ \\|x\\|_p=u^\\top x=1",
+      "intuition": "Match signs and use the identity for the product of the two exponents.",
+      "why": "One identity makes every unit of the power budget contribute the same amount to a normalized score. This yields an explicit maximizing point.",
+      "position": "The unit equality case",
+      "proof_idea": "Match signs and use the identity for the product of the two exponents.",
+      "lean_notes": "Zero coordinates contribute zero on both sides.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.coordinate_norm_formula"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.finite_conjugate_witness",
+      "title": "An arbitrary coefficient",
+      "chapter": "online-finite-conjugate",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "A feasible point attains the q-norm.",
+      "math": "\\exists x,\\quad \\|x\\|_p\\le1,\\quad u^\\top x=\\|u\\|_q",
+      "intuition": "Normalize the nonzero coefficient and restore its scale using linearity.",
+      "why": "One identity makes every unit of the power budget contribute the same amount to a normalized score. This yields an explicit maximizing point.",
+      "position": "An arbitrary coefficient",
+      "proof_idea": "Normalize the nonzero coefficient and restore its scale using linearity.",
+      "lean_notes": "For zero take the origin directly.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.coordinate_norm_law",
+        "BanditRL.OnlineConvex.finite_conjugate_unit"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.conjugate_bound",
+      "title": "The conjugate inequality",
+      "chapter": "online-conjugate-dual",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A single estimate includes both endpoint orders.",
+      "math": "u^\\top x\\le\\|u\\|_q\\|x\\|_p",
+      "intuition": "Use symmetry at the reverse endpoint and Hölder for finite pairs.",
+      "why": "The largest feasible signed score is the conjugate norm. The upper bound and a matching point also identify the supremum used in the library.",
+      "position": "The conjugate inequality",
+      "proof_idea": "Use symmetry at the reverse endpoint and Hölder for finite pairs.",
+      "lean_notes": "No division by the size of a vector occurs.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.coordinate_endpoint_bound",
+        "BanditRL.OnlineConvex.finite_conjugate_bound"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.conjugate_witness",
+      "title": "A sharp feasible score",
+      "chapter": "online-conjugate-dual",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Some point attains the exact bound.",
+      "math": "\\exists x\\in B_p,\\quad u^\\top x=\\|u\\|_q",
+      "intuition": "Split according to which exponent is infinite or whether both are finite.",
+      "why": "The largest feasible signed score is the conjugate norm. The upper bound and a matching point also identify the supremum used in the library.",
+      "position": "A sharp feasible score",
+      "proof_idea": "Split according to which exponent is infinite or whether both are finite.",
+      "lean_notes": "The selected point need only lie in the closed ball.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.coordinate_one_witness",
+        "BanditRL.OnlineConvex.coordinate_top_witness",
+        "BanditRL.OnlineConvex.finite_conjugate_witness"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.source_example4_18",
+      "title": "Example 4.18",
+      "chapter": "online-conjugate-dual",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "The signed support is the conjugate norm and is a maximum.",
+      "math": "\\|u\\|_{p,*}=\\max_{\\|x\\|_p\\le1}u^\\top x=\\|u\\|_q",
+      "intuition": "Prove greatestness in the image of the ball and identify its supremum.",
+      "why": "The largest feasible signed score is the conjugate norm. The upper bound and a matching point also identify the supremum used in the library.",
+      "position": "Example 4.18",
+      "proof_idea": "Prove greatestness in the image of the ball and identify its supremum.",
+      "lean_notes": "The reverse endpoint and dimension zero extend the printed cases.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.coordinate_norm_law",
+        "BanditRL.OnlineConvex.conjugate_bound",
+        "BanditRL.OnlineConvex.conjugate_witness"
+      ]
     }
   ]
 }

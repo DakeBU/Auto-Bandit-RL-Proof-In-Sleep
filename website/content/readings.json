@@ -131866,6 +131866,786 @@
           "sections": "The time-zero contribution"
         }
       ]
+    },
+    {
+      "slug": "online-coordinate-norm",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 41 / PDF p. 53",
+        "pdf_page": 53,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=53",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Example 4.18 and coordinate norms"
+      },
+      "notation": [
+        {
+          "term": "x",
+          "meaning": "A real vector on finitely many coordinates."
+        },
+        {
+          "term": "p",
+          "meaning": "An exponent from one through infinity."
+        },
+        {
+          "term": "\\|x\\|_p",
+          "meaning": "The product norm of the unchanged coordinates."
+        }
+      ],
+      "algorithm": {
+        "title": "Measure the same vector",
+        "kind": "Coordinate norms",
+        "steps": [
+          {
+            "title": "Choose a budget",
+            "detail": "Absolute values charge a coordinate of either sign equally.",
+            "math": "\\|x\\|_1=\\sum_i|x_i|",
+            "fallback": "Sum all magnitudes."
+          },
+          {
+            "title": "Raise the cost of a large entry",
+            "detail": "For finite p, raise magnitudes to p and take the reciprocal power of the sum.",
+            "math": "\\|x\\|_p=\\left(\\sum_i|x_i|^p\\right)^{1/p}",
+            "fallback": "Use the power formula only at finite exponents."
+          },
+          {
+            "title": "Read the largest magnitude",
+            "detail": "On nonempty coordinates infinity measures the largest absolute entry.",
+            "math": "\\|x\\|_\\infty=\\max_i|x_i|",
+            "fallback": "At least one entry has exactly this magnitude."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.coordinate_norm_law",
+        "BanditRL.OnlineConvex.coordinate_norm_formula",
+        "BanditRL.OnlineConvex.coordinate_one",
+        "BanditRL.OnlineConvex.coordinate_maximum"
+      ],
+      "source_theorems": [
+        {
+          "label": "The coordinate norm law",
+          "pages": "printed 41 / PDF 53",
+          "pdf_page": 53,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=53",
+          "math": "p\\ge 1\\ \\Longrightarrow\\ x\\mapsto\\|x\\|_p\\ \\text{is a norm}",
+          "fallback": "The four norm axioms hold for every admissible p.",
+          "plain": "The four norm axioms hold for every admissible p.",
+          "relationship": "Carry the product norm back via identical coordinates.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Keep a single finite real vector space. Use the p norm on the same coordinates while retaining the ordinary dot product for linear scores.",
+            "assumptions": "Take an exponent at least one.",
+            "parameters": "The real coordinate set is finite.",
+            "guarantee": "The four norm axioms hold for every admissible p.",
+            "evaluation": "Calculate three sizes of a signed vector and explain which formula requires an index."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The ambient inner product stays fixed."
+          }
+        },
+        {
+          "label": "The finite formula",
+          "pages": "printed 41 / PDF 53",
+          "pdf_page": 53,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=53",
+          "math": "\\|x\\|_p=\\left(\\sum_i |x_i|^p\\right)^{1/p}",
+          "fallback": "The reciprocal power of the sum gives the size.",
+          "plain": "The reciprocal power of the sum gives the size.",
+          "relationship": "Expand the product norm at a positive finite exponent.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Keep a single finite real vector space. Use the p norm on the same coordinates while retaining the ordinary dot product for linear scores.",
+            "assumptions": "Use a finite exponent at least one.",
+            "parameters": "All entries are real.",
+            "guarantee": "The reciprocal power of the sum gives the size.",
+            "evaluation": "Calculate three sizes of a signed vector and explain which formula requires an index."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Infinity has a separate formula."
+          }
+        },
+        {
+          "label": "The one-norm",
+          "pages": "printed 41 / PDF 53",
+          "pdf_page": 53,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=53",
+          "math": "\\|x\\|_1=\\sum_i |x_i|",
+          "fallback": "All coordinate magnitudes add.",
+          "plain": "All coordinate magnitudes add.",
+          "relationship": "Use the one-norm formula for a finite product.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Keep a single finite real vector space. Use the p norm on the same coordinates while retaining the ordinary dot product for linear scores.",
+            "assumptions": "Specialize the exponent to one.",
+            "parameters": "The vector is arbitrary.",
+            "guarantee": "All coordinate magnitudes add.",
+            "evaluation": "Calculate three sizes of a signed vector and explain which formula requires an index."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The empty sum is zero."
+          }
+        },
+        {
+          "label": "An attained largest magnitude",
+          "pages": "printed 41 / PDF 53",
+          "pdf_page": 53,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=53",
+          "math": "\\|x\\|_\\infty=\\max_i |x_i|",
+          "fallback": "Some entry has the largest absolute value, equal to the infinity norm.",
+          "plain": "Some entry has the largest absolute value, equal to the infinity norm.",
+          "relationship": "Use finiteness to choose an index and compare both ways.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Keep a single finite real vector space. Use the p norm on the same coordinates while retaining the ordinary dot product for linear scores.",
+            "assumptions": "Require at least one coordinate.",
+            "parameters": "Use the exponent infinity.",
+            "guarantee": "Some entry has the largest absolute value, equal to the infinity norm.",
+            "evaluation": "Calculate three sizes of a signed vector and explain which formula requires an index."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "An empty set has no maximizing index."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "The point with coordinates −3 and 1",
+        "intro": "Evaluate the three budgets directly.",
+        "steps": [
+          {
+            "title": "Sum the costs",
+            "detail": "The two magnitudes contribute separately.",
+            "math": "\\|(-3,1)\\|_1=3+1=4",
+            "fallback": "The one-norm is four."
+          },
+          {
+            "title": "Use the length",
+            "detail": "The sum of squares is ten.",
+            "math": "\\|(-3,1)\\|_2=\\sqrt{10}",
+            "fallback": "The two-norm is the square root of ten."
+          },
+          {
+            "title": "Use the cap",
+            "detail": "The first coordinate has larger magnitude despite its negative sign.",
+            "math": "\\|(-3,1)\\|_\\infty=3",
+            "fallback": "The infinity norm is three."
+          }
+        ],
+        "takeaway": "Changing p can change the feasible set while the linear score stays fixed.",
+        "boundary": "In dimension zero the only vector has norm zero, and no coordinate is available to realize that value."
+      },
+      "proof_bridge": {
+        "title": "Transporting the norm law",
+        "summary": "The finite product space supplies the norm structure. Evaluating the coordinates recovers the elementary formulas.",
+        "steps": [
+          {
+            "title": "Keep the entries",
+            "detail": "Reinterpret the Euclidean coordinate function in the product space at p.",
+            "math": "(T_px)_i=x_i",
+            "fallback": "The point and its image agree at every index."
+          },
+          {
+            "title": "Transfer the norm axioms",
+            "detail": "Addition and scaling hold coordinate by coordinate. A zero image forces every entry to vanish.",
+            "math": "\\|a x\\|_p=|a|\\,\\|x\\|_p",
+            "fallback": "The norm law transfers to the original vector space."
+          },
+          {
+            "title": "Identify the supremum",
+            "detail": "Choose a coordinate of largest absolute value on a finite nonempty set. Its magnitude bounds the supremum and is bounded by it.",
+            "math": "|x_j|=\\sup_i |x_i|",
+            "fallback": "The selected coordinate realizes the infinity norm."
+          }
+        ],
+        "boundary": "The largest-coordinate formula assumes at least one coordinate. The norm itself also covers dimension zero."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 42 / PDF p. 54",
+          "pdf_page": 54,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=54",
+          "sections": "The dual inequality"
+        }
+      ]
+    },
+    {
+      "slug": "online-coordinate-endpoint",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 41 / PDF p. 53",
+        "pdf_page": 53,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=53",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Example 4.18 at one and infinity"
+      },
+      "notation": [
+        {
+          "term": "u",
+          "meaning": "Coefficients in the signed objective."
+        },
+        {
+          "term": "x",
+          "meaning": "A feasible choice of coordinates."
+        },
+        {
+          "term": "j",
+          "meaning": "An index of largest coefficient magnitude when the set is nonempty."
+        }
+      ],
+      "algorithm": {
+        "title": "Spend the endpoint budget",
+        "kind": "Endpoint witnesses",
+        "steps": [
+          {
+            "title": "Bound each contribution",
+            "detail": "Multiply the largest coefficient magnitude by the absolute cost of a coordinate.",
+            "math": "u_i x_i\\le\\|u\\|_\\infty |x_i|",
+            "fallback": "The bound also holds for negative contributions."
+          },
+          {
+            "title": "Spend a shared unit",
+            "detail": "On the one ball choose a coefficient of largest absolute value. Use one signed unit there to make the contribution nonnegative.",
+            "math": "x=\\pm e_j,\\qquad u_jx_j=|u_j|",
+            "fallback": "One unit reaches the largest magnitude."
+          },
+          {
+            "title": "Spend separate units",
+            "detail": "On the infinity ball choose the sign of each entry to make its contribution nonnegative.",
+            "math": "u_i x_i=|u_i|",
+            "fallback": "The total score is the sum of all magnitudes."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.coordinate_endpoint_bound",
+        "BanditRL.OnlineConvex.coordinate_one_witness",
+        "BanditRL.OnlineConvex.coordinate_top_witness"
+      ],
+      "source_theorems": [
+        {
+          "label": "An endpoint inequality",
+          "pages": "printed 41 / PDF 53",
+          "pdf_page": 53,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=53",
+          "math": "u^\\top x\\le\\|u\\|_\\infty\\|x\\|_1",
+          "fallback": "The signed pairing is bounded by the two endpoint norms.",
+          "plain": "The signed pairing is bounded by the two endpoint norms.",
+          "relationship": "Bound each coefficient and sum using the one-norm.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Maximize a real linear score over the one ball or the infinity ball of a finite coordinate space.",
+            "assumptions": "Use real vectors on the same coordinates.",
+            "parameters": "The coefficient carries the infinity norm.",
+            "guarantee": "The signed pairing is bounded by the two endpoint norms.",
+            "evaluation": "Try both signs at a coefficient of largest absolute value and compare a one-ball solution with an infinity-ball solution."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Feasibility is unnecessary for this estimate."
+          }
+        },
+        {
+          "label": "A point on the one ball",
+          "pages": "printed 41 / PDF 53",
+          "pdf_page": 53,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=53",
+          "math": "\\exists x,\\quad \\|x\\|_1\\le1,\\quad u^\\top x=\\|u\\|_\\infty",
+          "fallback": "A single signed coordinate suffices in positive dimension.",
+          "plain": "A single signed coordinate suffices in positive dimension.",
+          "relationship": "Choose a coefficient of largest absolute value or use zero on the empty set.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Maximize a real linear score over the one ball or the infinity ball of a finite coordinate space.",
+            "assumptions": "Use a closed one ball.",
+            "parameters": "The coefficient can vanish.",
+            "guarantee": "A single signed coordinate suffices in positive dimension.",
+            "evaluation": "Try both signs at a coefficient of largest absolute value and compare a one-ball solution with an infinity-ball solution."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "A tie needs only one selected index."
+          }
+        },
+        {
+          "label": "A point on the infinity ball",
+          "pages": "printed 41 / PDF 53",
+          "pdf_page": 53,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=53",
+          "math": "\\exists x,\\quad \\|x\\|_\\infty\\le1,\\quad u^\\top x=\\|u\\|_1",
+          "fallback": "A sign choice at every coordinate realizes the sum.",
+          "plain": "A sign choice at every coordinate realizes the sum.",
+          "relationship": "At a zero coefficient either sign contributes zero.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Maximize a real linear score over the one ball or the infinity ball of a finite coordinate space.",
+            "assumptions": "Use a closed infinity ball.",
+            "parameters": "The index set may be empty.",
+            "guarantee": "A sign choice at every coordinate realizes the sum.",
+            "evaluation": "Try both signs at a coefficient of largest absolute value and compare a one-ball solution with an infinity-ball solution."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "There is no need for a distinguished coordinate."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A coefficient with a negative leading entry",
+        "intro": "Keep u equal to (−3,1). Only the feasible set changes.",
+        "steps": [
+          {
+            "title": "Check the sign",
+            "detail": "A positive unit on the first coordinate spends all the one-norm budget but scores below zero.",
+            "math": "(-3,1)^\\top(1,0)=-3",
+            "fallback": "The signed score is negative three."
+          },
+          {
+            "title": "Reverse that unit",
+            "detail": "A negative unit now receives the largest possible score on the one ball.",
+            "math": "(-3,1)^\\top(-1,0)=3",
+            "fallback": "This attains three."
+          },
+          {
+            "title": "Use both coordinates",
+            "detail": "On the infinity ball the second coordinate can also contribute one.",
+            "math": "(-3,1)^\\top(-1,1)=4",
+            "fallback": "The new point scores four and its one-norm is two."
+          }
+        ],
+        "takeaway": "The one ball rewards concentration. The infinity ball allows all signs to contribute at once.",
+        "boundary": "If all coefficients vanish, even the origin attains the maximum. It also handles the empty coordinate set."
+      },
+      "proof_bridge": {
+        "title": "Pair the endpoint bound with two witnesses",
+        "summary": "The same upper estimate works in reverse order after exchanging the two real vectors.",
+        "steps": [
+          {
+            "title": "Sum the coordinate bounds",
+            "detail": "Factor out the uniform bound on every coefficient.",
+            "math": "u^\\top x\\le\\|u\\|_\\infty\\|x\\|_1",
+            "fallback": "On the one ball this is at most the largest coefficient magnitude."
+          },
+          {
+            "title": "Exchange the vectors",
+            "detail": "The real inner product is symmetric.",
+            "math": "u^\\top x\\le\\|u\\|_1\\|x\\|_\\infty",
+            "fallback": "On the infinity ball the sum of magnitudes bounds the score."
+          },
+          {
+            "title": "Reach both bounds",
+            "detail": "The one-coordinate and all-sign choices meet the corresponding upper estimates.",
+            "math": "\\max_{\\|x\\|_\\infty\\le1}u^\\top x=\\|u\\|_1",
+            "fallback": "The reversed endpoint also has a genuine maximum."
+          }
+        ],
+        "boundary": "The witnesses provide existence. Ties can lead to several different maximizers."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 42 / PDF p. 54",
+          "pdf_page": 54,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=54",
+          "sections": "Duality for a general radius"
+        }
+      ]
+    },
+    {
+      "slug": "online-finite-conjugate",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 41 / PDF p. 53",
+        "pdf_page": 53,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=53",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "A finite-power proof of Example 4.18"
+      },
+      "notation": [
+        {
+          "term": "p",
+          "meaning": "Finite exponent of the constraint."
+        },
+        {
+          "term": "q",
+          "meaning": "Finite exponent of the coefficient norm."
+        },
+        {
+          "term": "r",
+          "meaning": "The q-norm of the coefficient u."
+        },
+        {
+          "term": "v",
+          "meaning": "The coefficient divided by r when r is positive."
+        }
+      ],
+      "algorithm": {
+        "title": "Turn a unit coefficient into a unit point",
+        "kind": "Finite conjugates",
+        "steps": [
+          {
+            "title": "Normalize the coefficient",
+            "detail": "Set aside the zero case before division. Each remaining coefficient vector has positive norm.",
+            "math": "v=u/r,\\qquad \\sum_i|v_i|^q=1",
+            "fallback": "The normalized q-power sum is one."
+          },
+          {
+            "title": "Choose the magnitude",
+            "detail": "Give the point the same signs as v and raise magnitudes to q minus one.",
+            "math": "|x_i|=|v_i|^{q-1},\\qquad v_i x_i\\ge0",
+            "fallback": "At a zero entry use zero."
+          },
+          {
+            "title": "Check the budget and the score",
+            "detail": "Conjugacy equates each term in the budget with its contribution to the normalized objective.",
+            "math": "|x_i|^p=|v_i|^q=v_i x_i",
+            "fallback": "Both sums are one. Restoring the scale gives score r."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.finite_conjugate_bound",
+        "BanditRL.OnlineConvex.finite_conjugate_unit",
+        "BanditRL.OnlineConvex.finite_conjugate_witness"
+      ],
+      "source_theorems": [
+        {
+          "label": "The finite bound",
+          "pages": "printed 41 / PDF 53",
+          "pdf_page": 53,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=53",
+          "math": "u^\\top x\\le\\|u\\|_q\\|x\\|_p",
+          "fallback": "Hölder bounds every real signed score.",
+          "plain": "Hölder bounds every real signed score.",
+          "relationship": "Convert both finite norms to the coordinate power formula and apply the inequality.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take a pair of finite conjugate exponents. The test vector is measured at p and the coefficients at q.",
+            "assumptions": "Both conjugate exponents are finite.",
+            "parameters": "The p slot belongs to the point.",
+            "guarantee": "Hölder bounds every real signed score.",
+            "evaluation": "For p equal to three halves, derive the signed square from the conjugate exponent."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The vectors can have either sign."
+          }
+        },
+        {
+          "label": "The unit equality case",
+          "pages": "printed 41 / PDF 53",
+          "pdf_page": 53,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=53",
+          "math": "\\|u\\|_q=1\\ \\Rightarrow\\ \\exists x,\\ \\|x\\|_p=u^\\top x=1",
+          "fallback": "A unit coefficient has a unit maximizing point.",
+          "plain": "A unit coefficient has a unit maximizing point.",
+          "relationship": "Match signs and use the identity for the product of the two exponents.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take a pair of finite conjugate exponents. The test vector is measured at p and the coefficients at q.",
+            "assumptions": "Assume unit q-norm and finite conjugate exponents.",
+            "parameters": "The point is on the unit sphere.",
+            "guarantee": "A unit coefficient has a unit maximizing point.",
+            "evaluation": "For p equal to three halves, derive the signed square from the conjugate exponent."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Zero coordinates contribute zero on both sides."
+          }
+        },
+        {
+          "label": "An arbitrary coefficient",
+          "pages": "printed 41 / PDF 53",
+          "pdf_page": 53,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=53",
+          "math": "\\exists x,\\quad \\|x\\|_p\\le1,\\quad u^\\top x=\\|u\\|_q",
+          "fallback": "A feasible point attains the q-norm.",
+          "plain": "A feasible point attains the q-norm.",
+          "relationship": "Normalize the nonzero coefficient and restore its scale using linearity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take a pair of finite conjugate exponents. The test vector is measured at p and the coefficients at q.",
+            "assumptions": "Take finite conjugate exponents.",
+            "parameters": "The closed ball contains the origin.",
+            "guarantee": "A feasible point attains the q-norm.",
+            "evaluation": "For p equal to three halves, derive the signed square from the conjugate exponent."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "For zero take the origin directly."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Why a square appears at three halves",
+        "intro": "Take p equal to three halves and u equal to (−2,1). The conjugate exponent is three.",
+        "steps": [
+          {
+            "title": "Compute the coefficient size",
+            "detail": "Add the cubes of the magnitudes before taking the cube root.",
+            "math": "r=\\sqrt[3]{8+1}=\\sqrt[3]{9}",
+            "fallback": "The cube of r is nine."
+          },
+          {
+            "title": "Use a signed square",
+            "detail": "Squaring the magnitudes after normalization gives a unit point once the signs are restored.",
+            "math": "x=(-4,1)/r^2,\\quad \\|x\\|_{3/2}^{3/2}=9/r^3=1",
+            "fallback": "The two charges are eight ninths and one ninth."
+          },
+          {
+            "title": "Evaluate the original score",
+            "detail": "The unnormalized coefficients give a factor of r back.",
+            "math": "u^\\top x=(8+1)/r^2=r",
+            "fallback": "The point reaches the upper bound."
+          }
+        ],
+        "takeaway": "The exponent q minus one follows from matching each contribution to its p-power cost.",
+        "boundary": "For the zero coefficient the origin is feasible and the score is already zero."
+      },
+      "proof_bridge": {
+        "title": "From the Hölder bound to attainment",
+        "summary": "A sharp upper bound has two parts. First rule out larger scores, then exhibit one point with equality.",
+        "steps": [
+          {
+            "title": "Bound any signed score",
+            "detail": "Hölder's inequality uses conjugate powers in opposite slots.",
+            "math": "u^\\top x\\le\\|u\\|_q\\|x\\|_p",
+            "fallback": "Every unit-ball score is at most the coefficient norm."
+          },
+          {
+            "title": "Match exponents",
+            "detail": "Both finite exponents exceed one. Apply the real power product identity to nonnegative magnitudes.",
+            "math": "(q-1)p=q",
+            "fallback": "This turns the p-power cost into a q-power."
+          },
+          {
+            "title": "Undo the normalization",
+            "detail": "Scale just the coefficient in the pairing so the point stays feasible.",
+            "math": "u^\\top x=r\\,v^\\top x=r",
+            "fallback": "A nonzero coefficient has a unit maximizer."
+          }
+        ],
+        "boundary": "This argument uses finite conjugate powers. The endpoint witnesses have their own construction."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 42 / PDF p. 54",
+          "pdf_page": 54,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=54",
+          "sections": "Dual norms in a linear estimate"
+        }
+      ]
+    },
+    {
+      "slug": "online-conjugate-dual",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 41 / PDF p. 53",
+        "pdf_page": 53,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=53",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Example 4.18 and the signed maximum"
+      },
+      "notation": [
+        {
+          "term": "p",
+          "meaning": "Exponent of the feasible ball."
+        },
+        {
+          "term": "q",
+          "meaning": "Conjugate exponent of the objective norm."
+        },
+        {
+          "term": "u",
+          "meaning": "The fixed coefficient vector."
+        },
+        {
+          "term": "B_p",
+          "meaning": "The closed unit ball for p."
+        }
+      ],
+      "algorithm": {
+        "title": "Evaluate a dual norm",
+        "kind": "Conjugate dual norms",
+        "steps": [
+          {
+            "title": "Choose the opposite exponent",
+            "detail": "A finite interior pair uses reciprocal powers. One and infinity occur together.",
+            "math": "p^{-1}+q^{-1}=1",
+            "fallback": "The reciprocal of infinity is zero."
+          },
+          {
+            "title": "Bound the score",
+            "detail": "A feasible point has p-norm at most one, so the conjugate bound controls the objective.",
+            "math": "x\\in B_p\\ \\Longrightarrow\\ u^\\top x\\le\\|u\\|_q",
+            "fallback": "No feasible point beats the q-norm."
+          },
+          {
+            "title": "Show equality",
+            "detail": "Select the appropriate endpoint or finite-power witness.",
+            "math": "\\exists x\\in B_p,\\quad u^\\top x=\\|u\\|_q",
+            "fallback": "At least one feasible point reaches the bound."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.conjugate_bound",
+        "BanditRL.OnlineConvex.conjugate_witness",
+        "BanditRL.OnlineConvex.source_example4_18"
+      ],
+      "source_theorems": [
+        {
+          "label": "The conjugate inequality",
+          "pages": "printed 41 / PDF 53",
+          "pdf_page": 53,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=53",
+          "math": "u^\\top x\\le\\|u\\|_q\\|x\\|_p",
+          "fallback": "A single estimate includes both endpoint orders.",
+          "plain": "A single estimate includes both endpoint orders.",
+          "relationship": "Use symmetry at the reverse endpoint and Hölder for finite pairs.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the same real dot product and the closed unit ball in Definition 4.15. Let extended exponents satisfy reciprocal conjugacy with the reciprocal of infinity equal to zero.",
+            "assumptions": "The two nonnegative extended reciprocals sum to one.",
+            "parameters": "The vectors are arbitrary.",
+            "guarantee": "A single estimate includes both endpoint orders.",
+            "evaluation": "Pick the conjugate exponent, locate an attaining point and explain why the supremum is attained."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No division by the size of a vector occurs."
+          }
+        },
+        {
+          "label": "A sharp feasible score",
+          "pages": "printed 41 / PDF 53",
+          "pdf_page": 53,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=53",
+          "math": "\\exists x\\in B_p,\\quad u^\\top x=\\|u\\|_q",
+          "fallback": "Some point attains the exact bound.",
+          "plain": "Some point attains the exact bound.",
+          "relationship": "Split according to which exponent is infinite or whether both are finite.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the same real dot product and the closed unit ball in Definition 4.15. Let extended exponents satisfy reciprocal conjugacy with the reciprocal of infinity equal to zero.",
+            "assumptions": "Use reciprocal conjugacy.",
+            "parameters": "The coefficient may be zero.",
+            "guarantee": "Some point attains the exact bound.",
+            "evaluation": "Pick the conjugate exponent, locate an attaining point and explain why the supremum is attained."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The selected point need only lie in the closed ball."
+          }
+        },
+        {
+          "label": "Example 4.18",
+          "pages": "printed 41 / PDF 53",
+          "pdf_page": 53,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=53",
+          "math": "\\|u\\|_{p,*}=\\max_{\\|x\\|_p\\le1}u^\\top x=\\|u\\|_q",
+          "fallback": "The signed support is the conjugate norm and is a maximum.",
+          "plain": "The signed support is the conjugate norm and is a maximum.",
+          "relationship": "Prove greatestness in the image of the ball and identify its supremum.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Use the same real dot product and the closed unit ball in Definition 4.15. Let extended exponents satisfy reciprocal conjugacy with the reciprocal of infinity equal to zero.",
+            "assumptions": "The exponents are conjugate and the coordinates real.",
+            "parameters": "Use any finite number of coordinates.",
+            "guarantee": "The signed support is the conjugate norm and is a maximum.",
+            "evaluation": "Pick the conjugate exponent, locate an attaining point and explain why the supremum is attained."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The reverse endpoint and dimension zero extend the printed cases."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Three constraints on the same objective",
+        "intro": "For u equal to (−3,1), read the optimum directly from the conjugate exponent.",
+        "steps": [
+          {
+            "title": "One ball",
+            "detail": "A single signed unit on the leading coordinate gives the infinity norm.",
+            "math": "p=1,\\quad q=\\infty,\\quad \\max u^\\top x=3",
+            "fallback": "The feasible points share a total budget."
+          },
+          {
+            "title": "Euclidean ball",
+            "detail": "Divide the coefficient by its length to reach the Euclidean bound.",
+            "math": "p=q=2,\\quad \\max u^\\top x=\\sqrt{10}",
+            "fallback": "The exponent two is its own conjugate."
+          },
+          {
+            "title": "Infinity ball",
+            "detail": "The point with entries negative one and one reaches the one-norm.",
+            "math": "p=\\infty,\\quad q=1,\\quad \\max u^\\top x=4",
+            "fallback": "Each coordinate can use its own unit."
+          }
+        ],
+        "takeaway": "The coefficient is unchanged. The new constraint selects the norm that evaluates the maximum.",
+        "boundary": "A zero coefficient gives score zero everywhere. In dimension zero the feasible set consists only of the origin."
+      },
+      "proof_bridge": {
+        "title": "A maximum and a supremum",
+        "summary": "Treat all attainable scores as one set. Membership of the proposed maximum is the step that turns an upper bound into equality.",
+        "steps": [
+          {
+            "title": "Define the image",
+            "detail": "Map the closed ball through the signed score.",
+            "math": "S=\\{u^\\top x\\mid \\|x\\|_p\\le1\\}",
+            "fallback": "Every member has a feasible preimage."
+          },
+          {
+            "title": "Prove greatestness",
+            "detail": "Combine the witness with the bound for every point.",
+            "math": "\\|u\\|_q\\in S,\\qquad \\forall s\\in S,\\ s\\le\\|u\\|_q",
+            "fallback": "The proposed value belongs to the set and dominates it."
+          },
+          {
+            "title": "Read off the dual",
+            "detail": "A greatest element equals the supremum of the same set.",
+            "math": "\\sup S=\\max S=\\|u\\|_q",
+            "fallback": "The library support and the printed maximum agree."
+          }
+        ],
+        "boundary": "The printed example leaves its proof to the reader. The reverse endpoint and the empty coordinate set are extensions."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 42 / PDF p. 54",
+          "pdf_page": 54,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=54",
+          "sections": "After the unit-ball calculation"
+        }
+      ]
     }
   ]
 }

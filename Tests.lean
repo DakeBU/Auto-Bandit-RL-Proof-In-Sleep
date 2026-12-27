@@ -828,3 +828,7 @@ import Tests.RowTilt
 import Tests.NaturalRows
 import Tests.NaturalTilt
 import Tests.CoveredIteration
+import Tests.OnlineCoordinateNorm
+import Tests.OnlineCoordinateEndpoint
+import Tests.OnlineFiniteConjugate
+import Tests.OnlineConjugateDual

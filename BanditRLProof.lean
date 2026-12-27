@@ -1441,3 +1441,7 @@ import BanditRLProof.RL.RowTilt
 import BanditRLProof.RL.NaturalRows
 import BanditRLProof.RL.NaturalTilt
 import BanditRLProof.RL.CoveredIteration
+import BanditRLProof.OnlineCoordinateNorm
+import BanditRLProof.OnlineCoordinateEndpoint
+import BanditRLProof.OnlineFiniteConjugate
+import BanditRLProof.OnlineConjugateDual
