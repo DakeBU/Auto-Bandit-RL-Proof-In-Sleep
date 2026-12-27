@@ -50136,6 +50136,272 @@
         "BanditRLProof.PolicyGradient.chain_payoff_range",
         "BanditRLProof.PolicyGradient.state_ceiling"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.direct_free",
+      "title": "Free entries",
+      "chapter": "rl-direct-row",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Completion preserves every free coordinate.",
+      "math": "R_i=z_i\\quad(i<3)",
+      "intuition": "Include the first three indices into the four-action set.",
+      "why": "A row always sums to one after completion. A separate inequality is needed to prevent the last action from receiving a negative number.",
+      "position": "Free entries",
+      "proof_idea": "Include the first three indices into the four-action set.",
+      "lean_notes": "The entries can be signed here.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.directRow"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.direct_residual",
+      "title": "Residual",
+      "chapter": "rl-direct-row",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Evaluate the last entry.",
+      "math": "R_3=1-\\sum_i z_i",
+      "intuition": "Use the last-index branch.",
+      "why": "A row always sums to one after completion. A separate inequality is needed to prevent the last action from receiving a negative number.",
+      "position": "Residual",
+      "proof_idea": "Use the last-index branch.",
+      "lean_notes": "Its sign needs checking.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.directRow"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.direct_sum",
+      "title": "Total one",
+      "chapter": "rl-direct-row",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The sum is always one.",
+      "math": "\\sum_aR_a=1",
+      "intuition": "Add the residual back to the input sum.",
+      "why": "A row always sums to one after completion. A separate inequality is needed to prevent the last action from receiving a negative number.",
+      "position": "Total one",
+      "proof_idea": "Add the residual back to the input sum.",
+      "lean_notes": "A signed vector can satisfy this identity.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.direct_residual",
+        "BanditRLProof.PolicyGradient.direct_free"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.direct_valid",
+      "title": "Exact domain",
+      "chapter": "rl-direct-row",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "Characterize the feasible triples.",
+      "math": "R\\in\\Delta_4\\iff z\\ge0,\\ \\sum_i z_i\\le1",
+      "intuition": "Test the three free entries and the residual.",
+      "why": "A row always sums to one after completion. A separate inequality is needed to prevent the last action from receiving a negative number.",
+      "position": "Exact domain",
+      "proof_idea": "Test the three free entries and the residual.",
+      "lean_notes": "Rows with zero entries are included.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.direct_sum",
+        "BanditRLProof.PolicyGradient.direct_residual",
+        "BanditRLProof.PolicyGradient.direct_free"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.direct_unique",
+      "title": "Unique completion",
+      "chapter": "rl-direct-residual",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A probability row with the prescribed entries must equal the completion.",
+      "math": "(p_0,p_1,p_2)=z\\Rightarrow p=R(z)",
+      "intuition": "Its residual is determined by total mass.",
+      "why": "Normalization forces the last entry of a probability row. Bounds on the three numbers separately leave room for a negative residual.",
+      "position": "Unique completion",
+      "proof_idea": "Its residual is determined by total mass.",
+      "lean_notes": "The first three entries are indexed zero through two.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.direct_residual",
+        "BanditRLProof.PolicyGradient.direct_free"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.direct_recover",
+      "title": "Row recovery",
+      "chapter": "rl-direct-residual",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Recover a given probability vector.",
+      "math": "R(p_0,p_1,p_2)=p",
+      "intuition": "Apply uniqueness to its own coordinates.",
+      "why": "Normalization forces the last entry of a probability row. Bounds on the three numbers separately leave room for a negative residual.",
+      "position": "Row recovery",
+      "proof_idea": "Apply uniqueness to its own coordinates.",
+      "lean_notes": "No positivity beyond simplex membership is required.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.direct_unique"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.direct_injective",
+      "title": "Injectivity",
+      "chapter": "rl-direct-residual",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Equal outputs force equal inputs.",
+      "math": "R(z)=R(w)\\Rightarrow z=w",
+      "intuition": "Read off the first three entries.",
+      "why": "Normalization forces the last entry of a probability row. Bounds on the three numbers separately leave room for a negative residual.",
+      "position": "Injectivity",
+      "proof_idea": "Read off the first three entries.",
+      "lean_notes": "This holds even on signed triples.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.direct_free"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.direct_small_counter",
+      "title": "Box witness",
+      "chapter": "rl-direct-residual",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "Exhibit failure of the coordinate-only test.",
+      "math": "z=(1/8,1/2,1/2),\\quad R_3=-1/8",
+      "intuition": "The three free entries add to more than one.",
+      "why": "Normalization forces the last entry of a probability row. Bounds on the three numbers separately leave room for a negative residual.",
+      "position": "Box witness",
+      "proof_idea": "The three free entries add to more than one.",
+      "lean_notes": "The claim being tested omits the policy condition.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.direct_valid"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.direct_kernel_markov",
+      "title": "Markov law",
+      "chapter": "rl-direct-kernel",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Each state maps to a probability measure.",
+      "math": "K(s,\\{0,1,2,3\\})=1",
+      "intuition": "Use the simplex-to-mass-function construction.",
+      "why": "Complete the row, reuse the library's probability mass function construction and turn the resulting measure at each state into a kernel. Its singleton masses recover the coordinates.",
+      "position": "Markov law",
+      "proof_idea": "Use the simplex-to-mass-function construction.",
+      "lean_notes": "The table is feasible everywhere.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.directKernel",
+        "BanditRLProof.Causal.allocationOfWeights"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.direct_kernel_mass",
+      "title": "Exact masses",
+      "chapter": "rl-direct-kernel",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Recover the real mass at any action.",
+      "math": "K(s,\\{a\\})=R_a(z(s))",
+      "intuition": "Use the singleton formula for a probability mass function.",
+      "why": "Complete the row, reuse the library's probability mass function construction and turn the resulting measure at each state into a kernel. Its singleton masses recover the coordinates.",
+      "position": "Exact masses",
+      "proof_idea": "Use the singleton formula for a probability mass function.",
+      "lean_notes": "Zero entries remain zero.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.directKernel",
+        "BanditRLProof.Causal.allocationOfWeights_mass"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.direct_first_mass",
+      "title": "First probability",
+      "chapter": "rl-direct-kernel",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Get the first probability in its original coordinates.",
+      "math": "K(s,\\{0\\})=z_0(s)",
+      "intuition": "The first action is a free index.",
+      "why": "Complete the row, reuse the library's probability mass function construction and turn the resulting measure at each state into a kernel. Its singleton masses recover the coordinates.",
+      "position": "First probability",
+      "proof_idea": "The first action is a free index.",
+      "lean_notes": "It may have probability zero.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.direct_kernel_mass",
+        "BanditRLProof.PolicyGradient.direct_free"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.direct_kernel_criterion",
+      "title": "Realization test",
+      "chapter": "rl-direct-recovery",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A realizing kernel exists exactly for rowwise feasible inputs.",
+      "math": "\\begin{gathered}\\exists\\,\\pi\\text{ realizing }z\\\\\\iff\\forall s,\\ z(s)\\ge0,\\ \\sum_i z_i(s)\\le1\\end{gathered}",
+      "intuition": "Recover a probability row from a kernel or construct the kernel from the feasible rows.",
+      "why": "A policy can realize a prescribed table exactly when every row is feasible. Conversely every policy supplies such a table by restriction to its first three singleton events.",
+      "position": "Realization test",
+      "proof_idea": "Recover a probability row from a kernel or construct the kernel from the feasible rows.",
+      "lean_notes": "The right side is required at every state.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.direct_valid",
+        "BanditRLProof.PolicyGradient.direct_unique",
+        "BanditRLProof.PolicyGradient.direct_kernel_markov",
+        "BanditRLProof.PolicyGradient.direct_kernel_mass",
+        "BanditRLProof.PolicyGradient.direct_free"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.direct_kernel_recover",
+      "title": "Recover a policy",
+      "chapter": "rl-direct-recovery",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Represent every such four-action Markov policy.",
+      "math": "\\exists\\,z,\\ K(z)=\\pi",
+      "intuition": "Recover singleton events and use measure extensionality.",
+      "why": "A policy can realize a prescribed table exactly when every row is feasible. Conversely every policy supplies such a table by restriction to its first three singleton events.",
+      "position": "Recover a policy",
+      "proof_idea": "Recover singleton events and use measure extensionality.",
+      "lean_notes": "Only legal tables enter K.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.direct_recover",
+        "BanditRLProof.PolicyGradient.direct_kernel_markov",
+        "BanditRLProof.PolicyGradient.direct_kernel_mass"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.direct_kernel_injective",
+      "title": "Unique coordinates",
+      "chapter": "rl-direct-recovery",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Two feasible tables giving equal kernels agree.",
+      "math": "K(z)=K(w)\\Rightarrow z=w",
+      "intuition": "Use their exact masses and row injectivity.",
+      "why": "A policy can realize a prescribed table exactly when every row is feasible. Conversely every policy supplies such a table by restriction to its first three singleton events.",
+      "position": "Unique coordinates",
+      "proof_idea": "Use their exact masses and row injectivity.",
+      "lean_notes": "If some states are never visited, agreement on the visited states alone need not determine the kernel.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.direct_kernel_mass",
+        "BanditRLProof.PolicyGradient.direct_injective"
+      ]
     }
   ]
 }

@@ -875,3 +875,7 @@ import Tests.ChainRealization
 import Tests.ChainBalance
 import Tests.ChainEndpoint
 import Tests.ChainWitness
+import Tests.DirectRow
+import Tests.DirectResidual
+import Tests.DirectKernel
+import Tests.DirectRecovery

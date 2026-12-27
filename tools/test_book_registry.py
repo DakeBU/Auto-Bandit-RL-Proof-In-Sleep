@@ -4703,6 +4703,34 @@ class BookRegistryTests(unittest.TestCase):
                 self.assertEqual([chapter], nodes[key]["chapters"])
                 self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
 
+    def test_direct_action_rows_and_markov_realizability_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-direct-row", (
+                "direct_free", "direct_residual", "direct_sum",
+                "direct_valid", "directRow",
+            )),
+            ("rl-direct-residual", (
+                "direct_unique", "direct_recover", "direct_injective",
+                "direct_small_counter",
+            )),
+            ("rl-direct-kernel", (
+                "direct_kernel_markov", "direct_kernel_mass", "direct_first_mass",
+                "directKernel",
+            )),
+            ("rl-direct-recovery", (
+                "direct_kernel_criterion", "direct_kernel_recover", "direct_kernel_injective",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.PolicyGradient." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
     def test_sleeping_kt_and_policy_comparisons_have_distinct_owners(self):
         registry = self.registry(verified=True)
         nodes = membership_index(registry)

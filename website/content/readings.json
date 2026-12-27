@@ -141067,6 +141067,802 @@
           "sections": "Bellman consistency"
         }
       ]
+    },
+    {
+      "slug": "rl-direct-row",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 119 / PDF p. 131",
+        "pdf_page": 131,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section 10.1, the direct parameterization"
+      },
+      "notation": [
+        {
+          "term": "z",
+          "meaning": "The three free coordinates."
+        },
+        {
+          "term": "R(z)",
+          "meaning": "The row completed with the fourth entry."
+        },
+        {
+          "term": "Δ₄",
+          "meaning": "Probability distributions on four actions."
+        }
+      ],
+      "algorithm": {
+        "title": "Complete a row",
+        "kind": "The residual probability",
+        "steps": [
+          {
+            "title": "Copy three entries",
+            "detail": "Retain the supplied real numbers.",
+            "math": "R_i=z_i\\quad(i=0,1,2)",
+            "fallback": "These are the first three action entries."
+          },
+          {
+            "title": "Set the residual",
+            "detail": "Put the remaining mass on the fourth action.",
+            "math": "R_3=1-\\sum_{i=0}^2 z_i",
+            "fallback": "The residual may have either sign before validation."
+          },
+          {
+            "title": "Sum",
+            "detail": "The input sum cancels.",
+            "math": "\\sum_{a=0}^3 R_a=1",
+            "fallback": "This identity holds for every triple."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.direct_free",
+        "BanditRLProof.PolicyGradient.direct_residual",
+        "BanditRLProof.PolicyGradient.direct_sum",
+        "BanditRLProof.PolicyGradient.direct_valid"
+      ],
+      "source_theorems": [
+        {
+          "label": "Free entries",
+          "pages": "printed 119 / PDF 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+          "math": "R_i=z_i\\quad(i<3)",
+          "fallback": "Completion preserves every free coordinate.",
+          "plain": "Completion preserves every free coordinate.",
+          "relationship": "Include the first three indices into the four-action set.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A row z has three real entries. Write R(z) for its completion to four entries using the residual in the last place. Lean numbers the actions from zero to three.",
+            "assumptions": "Any real triple.",
+            "parameters": "A free coordinate.",
+            "guarantee": "Completion preserves every free coordinate.",
+            "evaluation": "What happens when the first three entries sum to exactly one?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The entries can be signed here."
+          }
+        },
+        {
+          "label": "Residual",
+          "pages": "printed 119 / PDF 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+          "math": "R_3=1-\\sum_i z_i",
+          "fallback": "Evaluate the last entry.",
+          "plain": "Evaluate the last entry.",
+          "relationship": "Use the last-index branch.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A row z has three real entries. Write R(z) for its completion to four entries using the residual in the last place. Lean numbers the actions from zero to three.",
+            "assumptions": "Any real triple.",
+            "parameters": "The fourth action.",
+            "guarantee": "Evaluate the last entry.",
+            "evaluation": "What happens when the first three entries sum to exactly one?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Its sign needs checking."
+          }
+        },
+        {
+          "label": "Total one",
+          "pages": "printed 119 / PDF 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+          "math": "\\sum_aR_a=1",
+          "fallback": "The sum is always one.",
+          "plain": "The sum is always one.",
+          "relationship": "Add the residual back to the input sum.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A row z has three real entries. Write R(z) for its completion to four entries using the residual in the last place. Lean numbers the actions from zero to three.",
+            "assumptions": "No coordinate restrictions.",
+            "parameters": "Any row.",
+            "guarantee": "The sum is always one.",
+            "evaluation": "What happens when the first three entries sum to exactly one?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "A signed vector can satisfy this identity."
+          }
+        },
+        {
+          "label": "Exact domain",
+          "pages": "printed 119 / PDF 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+          "math": "R\\in\\Delta_4\\iff z\\ge0,\\ \\sum_i z_i\\le1",
+          "fallback": "Characterize the feasible triples.",
+          "plain": "Characterize the feasible triples.",
+          "relationship": "Test the three free entries and the residual.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A row z has three real entries. Write R(z) for its completion to four entries using the residual in the last place. Lean numbers the actions from zero to three.",
+            "assumptions": "Componentwise order on the triple.",
+            "parameters": "An arbitrary proposed row.",
+            "guarantee": "Characterize the feasible triples.",
+            "evaluation": "What happens when the first three entries sum to exactly one?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Rows with zero entries are included."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Exactly enough mass",
+        "intro": "Take the triple consisting of one quarter, one quarter and one half.",
+        "steps": [
+          {
+            "title": "Check the entries",
+            "detail": "Every stored entry is nonnegative.",
+            "math": "z=(1/4,1/4,1/2)",
+            "fallback": "Each is allowed individually."
+          },
+          {
+            "title": "Add",
+            "detail": "The three entries account for the whole unit.",
+            "math": "1/4+1/4+1/2=1",
+            "fallback": "No mass remains."
+          },
+          {
+            "title": "Complete",
+            "detail": "The last action has zero probability.",
+            "math": "R(z)=(1/4,1/4,1/2,0)",
+            "fallback": "This is a legal boundary distribution."
+          }
+        ],
+        "takeaway": "Equality in the sum constraint is allowed for a probability row.",
+        "boundary": "This example checks feasibility only. Its first entry equals one quarter."
+      },
+      "proof_bridge": {
+        "title": "Test all coordinates",
+        "summary": "The total is already correct. Test nonnegativity separately on the two parts of the row.",
+        "steps": [
+          {
+            "title": "First three",
+            "detail": "They are the input entries themselves.",
+            "math": "0\\le z_i\\quad(i<3)",
+            "fallback": "The free coordinates must be nonnegative."
+          },
+          {
+            "title": "Fourth action",
+            "detail": "Rearrange the last inequality.",
+            "math": "0\\le1-\\sum_i z_i\\iff \\sum_i z_i\\le1",
+            "fallback": "There is one joint constraint."
+          },
+          {
+            "title": "Combine",
+            "detail": "Every entry is nonnegative and their sum equals one.",
+            "math": "R(z)\\in\\Delta_4",
+            "fallback": "These checks are also sufficient."
+          }
+        ],
+        "boundary": "The algebraic formula is defined on all triples. The construction of a policy is restricted to feasible triples."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 120 / PDF p. 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "sections": "The coordinate restrictions"
+        }
+      ]
+    },
+    {
+      "slug": "rl-direct-residual",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 119 / PDF p. 131",
+        "pdf_page": 131,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section 10.1, recovering the free probabilities"
+      },
+      "notation": [
+        {
+          "term": "p",
+          "meaning": "A given probability vector."
+        },
+        {
+          "term": "z",
+          "meaning": "A real triple or the first three entries of p."
+        },
+        {
+          "term": "R",
+          "meaning": "Completion by subtraction."
+        }
+      ],
+      "algorithm": {
+        "title": "Reconstruct a distribution",
+        "kind": "Uniqueness and a signed example",
+        "steps": [
+          {
+            "title": "Read",
+            "detail": "Extract the first three entries.",
+            "math": "z=(p_0,p_1,p_2)",
+            "fallback": "The data retain all but the residual."
+          },
+          {
+            "title": "Use normalization",
+            "detail": "There is exactly one possible fourth probability.",
+            "math": "p_3=1-z_0-z_1-z_2",
+            "fallback": "It is determined by the other entries."
+          },
+          {
+            "title": "Recover",
+            "detail": "The original row is obtained exactly.",
+            "math": "R(z)=p",
+            "fallback": "No mass has been lost."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.direct_unique",
+        "BanditRLProof.PolicyGradient.direct_recover",
+        "BanditRLProof.PolicyGradient.direct_injective",
+        "BanditRLProof.PolicyGradient.direct_small_counter"
+      ],
+      "source_theorems": [
+        {
+          "label": "Unique completion",
+          "pages": "printed 119 / PDF 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+          "math": "(p_0,p_1,p_2)=z\\Rightarrow p=R(z)",
+          "fallback": "A probability row with the prescribed entries must equal the completion.",
+          "plain": "A probability row with the prescribed entries must equal the completion.",
+          "relationship": "Its residual is determined by total mass.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let p be a probability law on the four actions. Extract its first three probabilities z and form R(z). We also examine triples supplied without a probability law.",
+            "assumptions": "A probability vector matching the supplied triple.",
+            "parameters": "One row.",
+            "guarantee": "A probability row with the prescribed entries must equal the completion.",
+            "evaluation": "Can three positive numbers below one, the first below a quarter, leave a negative remainder?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The first three entries are indexed zero through two."
+          }
+        },
+        {
+          "label": "Row recovery",
+          "pages": "printed 119 / PDF 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+          "math": "R(p_0,p_1,p_2)=p",
+          "fallback": "Recover a given probability vector.",
+          "plain": "Recover a given probability vector.",
+          "relationship": "Apply uniqueness to its own coordinates.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let p be a probability law on the four actions. Extract its first three probabilities z and form R(z). We also examine triples supplied without a probability law.",
+            "assumptions": "A probability row.",
+            "parameters": "Its first three entries.",
+            "guarantee": "Recover a given probability vector.",
+            "evaluation": "Can three positive numbers below one, the first below a quarter, leave a negative remainder?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No positivity beyond simplex membership is required."
+          }
+        },
+        {
+          "label": "Injectivity",
+          "pages": "printed 119 / PDF 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+          "math": "R(z)=R(w)\\Rightarrow z=w",
+          "fallback": "Equal outputs force equal inputs.",
+          "plain": "Equal outputs force equal inputs.",
+          "relationship": "Read off the first three entries.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let p be a probability law on the four actions. Extract its first three probabilities z and form R(z). We also examine triples supplied without a probability law.",
+            "assumptions": "Two arbitrary real triples.",
+            "parameters": "Equal completed rows.",
+            "guarantee": "Equal outputs force equal inputs.",
+            "evaluation": "Can three positive numbers below one, the first below a quarter, leave a negative remainder?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This holds even on signed triples."
+          }
+        },
+        {
+          "label": "Box witness",
+          "pages": "printed 119 / PDF 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+          "math": "z=(1/8,1/2,1/2),\\quad R_3=-1/8",
+          "fallback": "Exhibit failure of the coordinate-only test.",
+          "plain": "Exhibit failure of the coordinate-only test.",
+          "relationship": "The three free entries add to more than one.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let p be a probability law on the four actions. Extract its first three probabilities z and form R(z). We also examine triples supplied without a probability law.",
+            "assumptions": "Strict coordinate bounds and first entry below a quarter.",
+            "parameters": "One explicit row.",
+            "guarantee": "Exhibit failure of the coordinate-only test.",
+            "evaluation": "Can three positive numbers below one, the first below a quarter, leave a negative remainder?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The claim being tested omits the policy condition."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A strict box can still fail",
+        "intro": "Try one eighth followed by two halves.",
+        "steps": [
+          {
+            "title": "Inspect the box",
+            "detail": "All three entries are strictly between zero and one.",
+            "math": "0<1/8<1/4,\\quad 0<1/2<1",
+            "fallback": "The first entry also satisfies the special restriction."
+          },
+          {
+            "title": "Add the three",
+            "detail": "Their sum exceeds the unit mass.",
+            "math": "1/8+1/2+1/2=9/8",
+            "fallback": "The entries cannot all be probabilities in one row."
+          },
+          {
+            "title": "Check the last coordinate",
+            "detail": "Completion still enforces a total of one.",
+            "math": "R_3=1-9/8=-1/8",
+            "fallback": "The last entry is negative."
+          }
+        ],
+        "takeaway": "Check row feasibility before interpreting a triple as a policy.",
+        "boundary": "The example is only a counterexample to treating the box as sufficient."
+      },
+      "proof_bridge": {
+        "title": "Why the three coordinates are unique",
+        "summary": "Two triples cannot complete to the same row unless their corresponding entries agree.",
+        "steps": [
+          {
+            "title": "Assume equal completions",
+            "detail": "Start with arbitrary real triples.",
+            "math": "R(z)=R(w)",
+            "fallback": "No probability premise is needed for this implication."
+          },
+          {
+            "title": "Read the free indices",
+            "detail": "Evaluate both rows at an earlier action.",
+            "math": "z_i=R_i(z)=R_i(w)=w_i",
+            "fallback": "Every input coordinate agrees."
+          },
+          {
+            "title": "Conclude",
+            "detail": "Pointwise equality gives equality of functions.",
+            "math": "z=w",
+            "fallback": "The map is injective."
+          }
+        ],
+        "boundary": "An infeasible row is outside the proposition's policy domain. This witness only concerns sufficiency of the isolated coordinate bounds."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 120 / PDF p. 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "sections": "Restrictions on the first action"
+        }
+      ]
+    },
+    {
+      "slug": "rl-direct-kernel",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 119 / PDF p. 131",
+        "pdf_page": 131,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section 10.1, direct coordinates as a policy law"
+      },
+      "notation": [
+        {
+          "term": "s",
+          "meaning": "An input state."
+        },
+        {
+          "term": "z(s)",
+          "meaning": "The three probabilities supplied at that state."
+        },
+        {
+          "term": "K",
+          "meaning": "The constructed action kernel."
+        }
+      ],
+      "algorithm": {
+        "title": "Build each probability row",
+        "kind": "A probability law at every state",
+        "steps": [
+          {
+            "title": "Check feasibility",
+            "detail": "Use the previous row criterion.",
+            "math": "R(z(s))\\in\\Delta_4",
+            "fallback": "Every completed row is a probability vector."
+          },
+          {
+            "title": "Use the mass constructor",
+            "detail": "Assign the entries of this vector to the four outcomes.",
+            "math": "p_s(a)=R_a(z(s))",
+            "fallback": "The shared construction preserves real masses."
+          },
+          {
+            "title": "Assemble",
+            "detail": "Use this probability measure at input s.",
+            "math": "K(s,\\{a\\})=p_s(a)",
+            "fallback": "Countability and measurable singletons provide the required measurability."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.direct_kernel_markov",
+        "BanditRLProof.PolicyGradient.direct_kernel_mass",
+        "BanditRLProof.PolicyGradient.direct_first_mass"
+      ],
+      "source_theorems": [
+        {
+          "label": "Markov law",
+          "pages": "printed 119 / PDF 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+          "math": "K(s,\\{0,1,2,3\\})=1",
+          "fallback": "Each state maps to a probability measure.",
+          "plain": "Each state maps to a probability measure.",
+          "relationship": "Use the simplex-to-mass-function construction.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let S be a countable measurable state space with measurable singletons. At every state s the supplied triple z(s) completes to a member of the four-action simplex.",
+            "assumptions": "Countable measurable states with measurable singletons.",
+            "parameters": "A feasible table.",
+            "guarantee": "Each state maps to a probability measure.",
+            "evaluation": "What is the fourth singleton mass if every free coordinate is one eighth?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The table is feasible everywhere."
+          }
+        },
+        {
+          "label": "Exact masses",
+          "pages": "printed 119 / PDF 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+          "math": "K(s,\\{a\\})=R_a(z(s))",
+          "fallback": "Recover the real mass at any action.",
+          "plain": "Recover the real mass at any action.",
+          "relationship": "Use the singleton formula for a probability mass function.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let S be a countable measurable state space with measurable singletons. At every state s the supplied triple z(s) completes to a member of the four-action simplex.",
+            "assumptions": "A feasible table on the given state space.",
+            "parameters": "A state and an action.",
+            "guarantee": "Recover the real mass at any action.",
+            "evaluation": "What is the fourth singleton mass if every free coordinate is one eighth?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Zero entries remain zero."
+          }
+        },
+        {
+          "label": "First probability",
+          "pages": "printed 119 / PDF 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+          "math": "K(s,\\{0\\})=z_0(s)",
+          "fallback": "Get the first probability in its original coordinates.",
+          "plain": "Get the first probability in its original coordinates.",
+          "relationship": "The first action is a free index.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let S be a countable measurable state space with measurable singletons. At every state s the supplied triple z(s) completes to a member of the four-action simplex.",
+            "assumptions": "The same feasible table.",
+            "parameters": "Any state.",
+            "guarantee": "Get the first probability in its original coordinates.",
+            "evaluation": "What is the fourth singleton mass if every free coordinate is one eighth?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "It may have probability zero."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "An asymmetric row",
+        "intro": "Choose all three free entries equal to one eighth.",
+        "steps": [
+          {
+            "title": "Total supplied",
+            "detail": "Three entries are already assigned.",
+            "math": "3\\cdot1/8=3/8",
+            "fallback": "They use three eighths of the mass."
+          },
+          {
+            "title": "Fourth entry",
+            "detail": "Allocate the unused mass.",
+            "math": "1-3/8=5/8",
+            "fallback": "The fourth action is the most probable."
+          },
+          {
+            "title": "First event",
+            "detail": "Read the first action back from the measure.",
+            "math": "K(s,\\{0\\})=1/8",
+            "fallback": "It remains exactly one eighth."
+          }
+        ],
+        "takeaway": "Each free value survives the conversion to a measure.",
+        "boundary": "If all three entries are zero, every action draw gives the fourth action."
+      },
+      "proof_bridge": {
+        "title": "Follow one singleton",
+        "summary": "Starting from the completed real row, trace action a through the probability mass function and its associated measure.",
+        "steps": [
+          {
+            "title": "Create a probability",
+            "detail": "The four masses sum to one.",
+            "math": "\\sum_a p_s(a)=1",
+            "fallback": "The induced measure is a probability."
+          },
+          {
+            "title": "Evaluate a singleton",
+            "detail": "The measure of the singleton is its mass.",
+            "math": "K_s(\\{a\\})=R_a(z(s))",
+            "fallback": "The measure has exactly the specified row."
+          },
+          {
+            "title": "Select the first index",
+            "detail": "It belongs to the free coordinates.",
+            "math": "K_s(\\{0\\})=z_0(s)",
+            "fallback": "This is the forward probability in the chain interior."
+          }
+        ],
+        "boundary": "The kernel API requires a feasibility proof for every row, including rows at states that may never be visited."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 4 / PDF p. 16",
+          "pdf_page": 16,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=16",
+          "sections": "Stationary policy measures"
+        }
+      ]
+    },
+    {
+      "slug": "rl-direct-recovery",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 119 / PDF p. 131",
+        "pdf_page": 131,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Section 10.1, existence and uniqueness of policy coordinates"
+      },
+      "notation": [
+        {
+          "term": "π",
+          "meaning": "A given four-action Markov kernel."
+        },
+        {
+          "term": "K(z)",
+          "meaning": "The kernel induced by a feasible table."
+        },
+        {
+          "term": "zᵢ(s)",
+          "meaning": "The free coordinate for state s and action i."
+        }
+      ],
+      "algorithm": {
+        "title": "Recover the table",
+        "kind": "Recovering every policy",
+        "steps": [
+          {
+            "title": "Extract masses",
+            "detail": "Use the first three singleton events.",
+            "math": "z_i(s)=\\pi(s,\\{i\\})\\quad(i<3)",
+            "fallback": "The numbers are nonnegative."
+          },
+          {
+            "title": "Check the sum",
+            "detail": "The three disjoint events use at most unit mass.",
+            "math": "\\sum_{i=0}^2z_i(s)\\le1",
+            "fallback": "The extracted row is feasible."
+          },
+          {
+            "title": "Reconstruct",
+            "detail": "The remaining action gets the unused mass.",
+            "math": "K(z)(s,\\{3\\})=\\pi(s,\\{3\\})",
+            "fallback": "All four singleton events are recovered."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.direct_kernel_criterion",
+        "BanditRLProof.PolicyGradient.direct_kernel_recover",
+        "BanditRLProof.PolicyGradient.direct_kernel_injective"
+      ],
+      "source_theorems": [
+        {
+          "label": "Realization test",
+          "pages": "printed 119 / PDF 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+          "math": "\\begin{gathered}\\exists\\,\\pi\\text{ realizing }z\\\\\\iff\\forall s,\\ z(s)\\ge0,\\ \\sum_i z_i(s)\\le1\\end{gathered}",
+          "fallback": "A realizing kernel exists exactly for rowwise feasible inputs.",
+          "plain": "A realizing kernel exists exactly for rowwise feasible inputs.",
+          "relationship": "Recover a probability row from a kernel or construct the kernel from the feasible rows.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A table of free coordinates assigns three real numbers to each state. A four-action policy is a Markov kernel on the same countable measurable state space with measurable singletons.",
+            "assumptions": "A countable measurable state space with measurable singletons.",
+            "parameters": "An arbitrary table.",
+            "guarantee": "A realizing kernel exists exactly for rowwise feasible inputs.",
+            "evaluation": "Do the three free probabilities still determine a row when the fourth action is chosen with certainty?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The right side is required at every state."
+          }
+        },
+        {
+          "label": "Recover a policy",
+          "pages": "printed 119 / PDF 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+          "math": "\\exists\\,z,\\ K(z)=\\pi",
+          "fallback": "Represent every such four-action Markov policy.",
+          "plain": "Represent every such four-action Markov policy.",
+          "relationship": "Recover singleton events and use measure extensionality.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A table of free coordinates assigns three real numbers to each state. A four-action policy is a Markov kernel on the same countable measurable state space with measurable singletons.",
+            "assumptions": "A Markov action kernel on the given state space.",
+            "parameters": "Its first three singleton probabilities.",
+            "guarantee": "Represent every such four-action Markov policy.",
+            "evaluation": "Do the three free probabilities still determine a row when the fourth action is chosen with certainty?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Only legal tables enter K."
+          }
+        },
+        {
+          "label": "Unique coordinates",
+          "pages": "printed 119 / PDF 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+          "math": "K(z)=K(w)\\Rightarrow z=w",
+          "fallback": "Two feasible tables giving equal kernels agree.",
+          "plain": "Two feasible tables giving equal kernels agree.",
+          "relationship": "Use their exact masses and row injectivity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A table of free coordinates assigns three real numbers to each state. A four-action policy is a Markov kernel on the same countable measurable state space with measurable singletons.",
+            "assumptions": "Two legal tables defining identical kernels.",
+            "parameters": "Every state and free coordinate.",
+            "guarantee": "Two feasible tables giving equal kernels agree.",
+            "evaluation": "Do the three free probabilities still determine a row when the fourth action is chosen with certainty?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "If some states are never visited, agreement on the visited states alone need not determine the kernel."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Always choose the fourth action",
+        "intro": "Use a deterministic policy at a state s.",
+        "steps": [
+          {
+            "title": "Observe",
+            "detail": "The fourth action has full mass.",
+            "math": "\\pi(s,\\{3\\})=1",
+            "fallback": "No other action can have positive mass."
+          },
+          {
+            "title": "Store",
+            "detail": "Each free coordinate is zero.",
+            "math": "z(s)=(0,0,0)",
+            "fallback": "The zero triple represents a legal row."
+          },
+          {
+            "title": "Rebuild",
+            "detail": "The residual restores the point mass.",
+            "math": "R(z(s))=(0,0,0,1)",
+            "fallback": "The recovered policy again chooses the fourth action."
+          }
+        ],
+        "takeaway": "This boundary case requires no approximation.",
+        "boundary": "A negative entry or a row sum strictly above one would prevent realization."
+      },
+      "proof_bridge": {
+        "title": "Use singleton extensionality twice",
+        "summary": "Kernel equality can be proved one state at a time. The action space has exactly four points.",
+        "steps": [
+          {
+            "title": "Compare measures",
+            "detail": "Reconstruction gives equality on every singleton.",
+            "math": "K(z)_s(\\{a\\})=\\pi_s(\\{a\\})",
+            "fallback": "This determines the whole action measure."
+          },
+          {
+            "title": "Compare kernels",
+            "detail": "The measures agree at every state.",
+            "math": "K(z)=\\pi",
+            "fallback": "No reachability condition enters the argument."
+          },
+          {
+            "title": "Recover uniqueness",
+            "detail": "Extract the same three probabilities from equal kernels.",
+            "math": "K(z)=K(w)\\Rightarrow z=w",
+            "fallback": "Every state and every free entry agrees."
+          }
+        ],
+        "boundary": "The result is for a fixed labeling of four actions. It does not identify policies by agreement along a particular trajectory."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 4 / PDF p. 16",
+          "pdf_page": 16,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=16",
+          "sections": "Stationary policies"
+        }
+      ]
     }
   ]
 }

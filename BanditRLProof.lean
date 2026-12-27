@@ -1488,3 +1488,7 @@ import BanditRLProof.RL.ChainRealization
 import BanditRLProof.RL.ChainBalance
 import BanditRLProof.RL.ChainEndpoint
 import BanditRLProof.RL.ChainWitness
+import BanditRLProof.RL.DirectRow
+import BanditRLProof.RL.DirectResidual
+import BanditRLProof.RL.DirectKernel
+import BanditRLProof.RL.DirectRecovery
