@@ -46679,6 +46679,153 @@
       "dependencies": [
         "BanditRL.OnlineAdaGrad.source_equation4_5"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.quadratic_norm_law",
+      "title": "The quadratic norm law",
+      "chapter": "online-matrix-norm",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "The OFUL matrix size satisfies the real norm axioms.",
+      "math": "p(x)=\\sqrt{x^\\top A x}",
+      "intuition": "Use the squared identity, scalar multiplication and the triangle inequality.",
+      "why": "The matrix supplies a size on each vector. Check all four norm axioms before talking about the dual unit ball. Then obtain a positive square root from the original matrix assumption.",
+      "position": "The quadratic norm law",
+      "proof_idea": "Use the squared identity, scalar multiplication and the triangle inequality.",
+      "lean_notes": "The ambient pairing remains Euclidean.",
+      "dependencies": [
+        "BanditRLProof.OFUL.matrixNorm_sq",
+        "BanditRLProof.OFUL.matrixNorm_add_le"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.positive_square_factor",
+      "title": "A positive square factor",
+      "chapter": "online-matrix-norm",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Every allowed matrix has a positive definite square factor.",
+      "math": "\\exists S\\succ0,\\ S^2=A",
+      "intuition": "Apply the library positive square root to the matrix.",
+      "why": "The matrix supplies a size on each vector. Check all four norm axioms before talking about the dual unit ball. Then obtain a positive square root from the original matrix assumption.",
+      "position": "A positive square factor",
+      "proof_idea": "Apply the library positive square root to the matrix.",
+      "lean_notes": "Existence suffices for the change of variables.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.square_push_norm",
+      "title": "The point transformation",
+      "chapter": "online-matrix-scores",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The original size is the Euclidean length after multiplying by the square factor.",
+      "math": "p(x)=\\|Sx\\|_2",
+      "intuition": "Expand the squared norm and use symmetry.",
+      "why": "The map from the ellipsoid to the Euclidean unit ball is onto. A corresponding transformation of the coefficient preserves each signed value, so no candidate is lost.",
+      "position": "The point transformation",
+      "proof_idea": "Expand the squared norm and use symmetry.",
+      "lean_notes": "The matrix associated with p is the square of S.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.positive_square_factor"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.square_pull_norm",
+      "title": "The coefficient transformation",
+      "chapter": "online-matrix-scores",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The inverse quadratic size is the length of the transformed functional.",
+      "math": "q(u)=\\|S^{-1}u\\|_2",
+      "intuition": "Use the norm identity with the inverse factor.",
+      "why": "The map from the ellipsoid to the Euclidean unit ball is onto. A corresponding transformation of the coefficient preserves each signed value, so no candidate is lost.",
+      "position": "The coefficient transformation",
+      "proof_idea": "Use the norm identity with the inverse factor.",
+      "lean_notes": "The inverse remains symmetric positive definite.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.square_push_norm"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.square_push_pairing",
+      "title": "A signed pairing identity",
+      "chapter": "online-matrix-scores",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Every signed objective value is preserved.",
+      "math": "u^\\top x=(S^{-1}u)^\\top Sx",
+      "intuition": "Move the symmetric factor and apply inverse cancellation.",
+      "why": "The map from the ellipsoid to the Euclidean unit ball is onto. A corresponding transformation of the coefficient preserves each signed value, so no candidate is lost.",
+      "position": "A signed pairing identity",
+      "proof_idea": "Move the symmetric factor and apply inverse cancellation.",
+      "lean_notes": "An equality of absolute values alone would be weaker.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.quadratic_unit_scores",
+      "title": "All feasible scores",
+      "chapter": "online-matrix-scores",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The two closed unit balls give the same sets of scores for corresponding coefficients.",
+      "math": "\\{u^\\top x\\}=\\{v^\\top y\\}",
+      "intuition": "Provide a witness for each direction of inclusion.",
+      "why": "The map from the ellipsoid to the Euclidean unit ball is onto. A corresponding transformation of the coefficient preserves each signed value, so no candidate is lost.",
+      "position": "All feasible scores",
+      "proof_idea": "Provide a witness for each direction of inclusion.",
+      "lean_notes": "The set equality includes all nonmaximizing values.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.square_push_norm",
+        "BanditRL.OnlineConvex.square_push_pairing"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.example4_19",
+      "title": "Example 4.19",
+      "chapter": "online-matrix-dual",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "The dual norm uses the inverse matrix.",
+      "math": "p_*(u)=\\sqrt{u^\\top A^{-1}u}",
+      "intuition": "Use the score set equality, the Euclidean dual, and the inverse size formula.",
+      "why": "After the change of variables the Euclidean dual gives the length of the transformed functional. The inverse quadratic form recovers exactly that length, and a maximizing point exists in the original unit ball.",
+      "position": "Example 4.19",
+      "proof_idea": "Use the score set equality, the Euclidean dual, and the inverse size formula.",
+      "lean_notes": "Only the original positive definite matrix is supplied.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.positive_square_factor",
+        "BanditRL.OnlineConvex.quadratic_unit_scores",
+        "BanditRL.OnlineConvex.euclidean_dual",
+        "BanditRL.OnlineConvex.square_pull_norm"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.quadratic_dual_max",
+      "title": "An attained maximum",
+      "chapter": "online-matrix-dual",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The inverse quadratic size is a genuine maximum over the original ball.",
+      "math": "\\max_{p(x)\\le1}u^\\top x=p_*(u)",
+      "intuition": "Use the existing attained-support lemma with the proven norm law.",
+      "why": "After the change of variables the Euclidean dual gives the length of the transformed functional. The inverse quadratic form recovers exactly that length, and a maximizing point exists in the original unit ball.",
+      "position": "An attained maximum",
+      "proof_idea": "Use the existing attained-support lemma with the proven norm law.",
+      "lean_notes": "The coefficient may be zero.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.quadratic_norm_law",
+        "BanditRL.OnlineConvex.dual_bounds",
+        "BanditRL.OnlineConvex.example4_19"
+      ]
     }
   ]
 }

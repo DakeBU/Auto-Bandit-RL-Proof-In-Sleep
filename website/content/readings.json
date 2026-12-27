@@ -128838,6 +128838,551 @@
           "sections": "The box algorithm"
         }
       ]
+    },
+    {
+      "slug": "online-matrix-norm",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 41 / PDF p. 53",
+        "pdf_page": 53,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=53",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Example 4.19 and the matrix norm"
+      },
+      "notation": [
+        {
+          "term": "A",
+          "meaning": "Real symmetric positive definite matrix."
+        },
+        {
+          "term": "p",
+          "meaning": "Square root of the quadratic form."
+        },
+        {
+          "term": "S",
+          "meaning": "Positive definite square root of A."
+        }
+      ],
+      "algorithm": {
+        "title": "Build the unit ball",
+        "kind": "Positive definiteness rules out null directions, and the quadratic form scales by the square of a scalar.",
+        "steps": [
+          {
+            "title": "Measure a vector",
+            "detail": "Apply A to x before forming the usual dot product.",
+            "math": "p(x)=\\sqrt{x^\\top A x}",
+            "fallback": "Nonzero vectors give a positive value."
+          },
+          {
+            "title": "Scale its length",
+            "detail": "A scalar enters the quadratic form twice. Taking the square root removes its sign.",
+            "math": "p(tx)=|t|p(x)",
+            "fallback": "The absolute value also covers negative scalars."
+          },
+          {
+            "title": "Take a positive factor",
+            "detail": "A symmetric positive definite square root is available for every allowed matrix.",
+            "math": "S^2=A,\\quad S\\succ0",
+            "fallback": "The caller need only supply A."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.quadratic_norm_law",
+        "BanditRL.OnlineConvex.positive_square_factor"
+      ],
+      "source_theorems": [
+        {
+          "label": "The quadratic norm law",
+          "pages": "printed 41 / PDF 53",
+          "pdf_page": 53,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=53",
+          "math": "p(x)=\\sqrt{x^\\top A x}",
+          "fallback": "The OFUL matrix size satisfies the real norm axioms.",
+          "plain": "The OFUL matrix size satisfies the real norm axioms.",
+          "relationship": "Use the squared identity, scalar multiplication and the triangle inequality.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Use a real symmetric positive definite matrix on finitely many coordinates. Evaluate the existing OFUL matrix size on Euclidean vectors by using their coordinate functions.",
+            "assumptions": "Assume the real matrix is symmetric positive definite.",
+            "parameters": "The coordinate type is finite.",
+            "guarantee": "The OFUL matrix size satisfies the real norm axioms.",
+            "evaluation": "What can fail if zero eigenvalues are admitted?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The ambient pairing remains Euclidean."
+          }
+        },
+        {
+          "label": "A positive square factor",
+          "pages": "printed 41 / PDF 53",
+          "pdf_page": 53,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=53",
+          "math": "\\exists S\\succ0,\\ S^2=A",
+          "fallback": "Every allowed matrix has a positive definite square factor.",
+          "plain": "Every allowed matrix has a positive definite square factor.",
+          "relationship": "Apply the library positive square root to the matrix.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a real symmetric positive definite matrix on finitely many coordinates. Evaluate the existing OFUL matrix size on Euclidean vectors by using their coordinate functions.",
+            "assumptions": "Start with a positive definite real matrix.",
+            "parameters": "No square factor is supplied in advance.",
+            "guarantee": "Every allowed matrix has a positive definite square factor.",
+            "evaluation": "What can fail if zero eigenvalues are admitted?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Existence suffices for the change of variables."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A diagonal ellipse",
+        "intro": "Scale the first coordinate by two and the second by three.",
+        "steps": [
+          {
+            "title": "Write the matrix",
+            "detail": "Squaring those scale factors gives the diagonal entries.",
+            "math": "A=\\operatorname{diag}(4,9)",
+            "fallback": "The two positive entries ensure positive definiteness."
+          },
+          {
+            "title": "Check each intercept",
+            "detail": "Points on the coordinate axes have simple lengths.",
+            "math": "p(1/2,0)=p(0,1/3)=1",
+            "fallback": "Both points lie on the boundary."
+          },
+          {
+            "title": "Recover the factor",
+            "detail": "The positive diagonal square root returns the original scales.",
+            "math": "S=\\operatorname{diag}(2,3)",
+            "fallback": "The square factor expands the ellipse to a disk."
+          }
+        ],
+        "takeaway": "The same Euclidean carrier can be used to study different unit balls.",
+        "boundary": "With a zero diagonal entry the direction along that axis could have zero size despite being nonzero."
+      },
+      "proof_bridge": {
+        "title": "The four norm laws",
+        "summary": "Use the existing quadratic size and the existing norm predicate from two parts of the shared library.",
+        "steps": [
+          {
+            "title": "Separate zero",
+            "detail": "The square root is nonnegative. Its square is positive on every nonzero vector.",
+            "math": "p(x)=0\\iff x=0",
+            "fallback": "This uses strict positive definiteness."
+          },
+          {
+            "title": "Combine the norm laws",
+            "detail": "The OFUL triangle inequality gives the remaining estimate after homogeneity.",
+            "math": "p(x+y)\\le p(x)+p(y)",
+            "fallback": "All four parts use the same size function."
+          },
+          {
+            "title": "Produce a positive root",
+            "detail": "The positive matrix square root remains positive definite.",
+            "math": "S\\succ0,\\quad S^2=A",
+            "fallback": "The inverse transformation is available."
+          }
+        ],
+        "boundary": "The real positive definite hypothesis includes symmetry. Strict positivity of the quadratic values alone would allow other matrices."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 42 / PDF p. 54",
+          "pdf_page": 54,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=54",
+          "sections": "Using the dual norm"
+        }
+      ]
+    },
+    {
+      "slug": "online-matrix-scores",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 41 / PDF p. 53",
+        "pdf_page": 53,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=53",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "The change of variables in Example 4.19"
+      },
+      "notation": [
+        {
+          "term": "p",
+          "meaning": "Norm associated with A."
+        },
+        {
+          "term": "q",
+          "meaning": "Norm associated with its inverse."
+        },
+        {
+          "term": "y",
+          "meaning": "Image of x under S."
+        },
+        {
+          "term": "v",
+          "meaning": "Image of u under the inverse of S."
+        }
+      ],
+      "algorithm": {
+        "title": "Transform both arguments",
+        "kind": "Move the point forward and the coefficient backward to keep the signed objective unchanged.",
+        "steps": [
+          {
+            "title": "Change the point",
+            "detail": "The length of the image equals the quadratic size before transformation.",
+            "math": "y=Sx,\\quad \\|y\\|_2=p(x)",
+            "fallback": "Feasibility is preserved."
+          },
+          {
+            "title": "Change the coefficient",
+            "detail": "Apply the inverse of the symmetric factor to u.",
+            "math": "v=S^{-1}u",
+            "fallback": "The inverse matrix norm of u is the Euclidean length of v."
+          },
+          {
+            "title": "Preserve the pairing",
+            "detail": "Move the symmetric factor across the dot product and cancel it with its inverse.",
+            "math": "v^\\top y=u^\\top x",
+            "fallback": "Both negative and positive scores are preserved."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.square_push_norm",
+        "BanditRL.OnlineConvex.square_pull_norm",
+        "BanditRL.OnlineConvex.square_push_pairing",
+        "BanditRL.OnlineConvex.quadratic_unit_scores"
+      ],
+      "source_theorems": [
+        {
+          "label": "The point transformation",
+          "pages": "printed 41 / PDF 53",
+          "pdf_page": 53,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=53",
+          "math": "p(x)=\\|Sx\\|_2",
+          "fallback": "The original size is the Euclidean length after multiplying by the square factor.",
+          "plain": "The original size is the Euclidean length after multiplying by the square factor.",
+          "relationship": "Expand the squared norm and use symmetry.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Choose a real symmetric positive definite factor S with square A. Transform a point x to y = Sx. The functional uses the ordinary Euclidean pairing with a vector u.",
+            "assumptions": "Use a symmetric positive definite square factor.",
+            "parameters": "The point is arbitrary.",
+            "guarantee": "The original size is the Euclidean length after multiplying by the square factor.",
+            "evaluation": "Does every score on the new ball come from a feasible point of the original ball?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The matrix associated with p is the square of S."
+          }
+        },
+        {
+          "label": "The coefficient transformation",
+          "pages": "printed 41 / PDF 53",
+          "pdf_page": 53,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=53",
+          "math": "q(u)=\\|S^{-1}u\\|_2",
+          "fallback": "The inverse quadratic size is the length of the transformed functional.",
+          "plain": "The inverse quadratic size is the length of the transformed functional.",
+          "relationship": "Use the norm identity with the inverse factor.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Choose a real symmetric positive definite factor S with square A. Transform a point x to y = Sx. The functional uses the ordinary Euclidean pairing with a vector u.",
+            "assumptions": "The factor is invertible by positive definiteness.",
+            "parameters": "The coefficient can be zero.",
+            "guarantee": "The inverse quadratic size is the length of the transformed functional.",
+            "evaluation": "Does every score on the new ball come from a feasible point of the original ball?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The inverse remains symmetric positive definite."
+          }
+        },
+        {
+          "label": "A signed pairing identity",
+          "pages": "printed 41 / PDF 53",
+          "pdf_page": 53,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=53",
+          "math": "u^\\top x=(S^{-1}u)^\\top Sx",
+          "fallback": "Every signed objective value is preserved.",
+          "plain": "Every signed objective value is preserved.",
+          "relationship": "Move the symmetric factor and apply inverse cancellation.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Choose a real symmetric positive definite factor S with square A. Transform a point x to y = Sx. The functional uses the ordinary Euclidean pairing with a vector u.",
+            "assumptions": "Use the same square factor on both sides.",
+            "parameters": "Both vectors are unrestricted.",
+            "guarantee": "Every signed objective value is preserved.",
+            "evaluation": "Does every score on the new ball come from a feasible point of the original ball?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "An equality of absolute values alone would be weaker."
+          }
+        },
+        {
+          "label": "All feasible scores",
+          "pages": "printed 41 / PDF 53",
+          "pdf_page": 53,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=53",
+          "math": "\\{u^\\top x\\}=\\{v^\\top y\\}",
+          "fallback": "The two closed unit balls give the same sets of scores for corresponding coefficients.",
+          "plain": "The two closed unit balls give the same sets of scores for corresponding coefficients.",
+          "relationship": "Provide a witness for each direction of inclusion.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Choose a real symmetric positive definite factor S with square A. Transform a point x to y = Sx. The functional uses the ordinary Euclidean pairing with a vector u.",
+            "assumptions": "The square of S is the original matrix A.",
+            "parameters": "Each set is restricted to its own closed unit ball.",
+            "guarantee": "The two closed unit balls give the same sets of scores for corresponding coefficients.",
+            "evaluation": "Does every score on the new ball come from a feasible point of the original ball?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The set equality includes all nonmaximizing values."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A negative objective value",
+        "intro": "Take a diagonal factor with entries two and three, coefficient (2,3), and the left intercept of the ellipse.",
+        "steps": [
+          {
+            "title": "Choose the point",
+            "detail": "Use a negative first coordinate and zero second coordinate.",
+            "math": "x=(-1/2,0)",
+            "fallback": "The signed score is negative one."
+          },
+          {
+            "title": "Map to the disk",
+            "detail": "Scale the point by the diagonal entries and divide the coefficient by those entries.",
+            "math": "y=(-1,0),\\quad v=(1,1)",
+            "fallback": "The image is a feasible point on the unit circle."
+          },
+          {
+            "title": "Check the sign",
+            "detail": "Taking the dot product after transformation returns the same value.",
+            "math": "v^\\top y=-1",
+            "fallback": "A magnitude-only comparison would lose this information."
+          }
+        ],
+        "takeaway": "Even the nonmaximizing scores agree under the change of variables.",
+        "boundary": "The forward map alone establishes only one inclusion between score sets."
+      },
+      "proof_bridge": {
+        "title": "Both directions of the image equality",
+        "summary": "Keep a feasible point as a witness in each direction.",
+        "steps": [
+          {
+            "title": "Start in the old ball",
+            "detail": "Transform any point of matrix size at most one.",
+            "math": "p(x)\\le1\\implies\\|Sx\\|_2\\le1",
+            "fallback": "Its transformed score agrees."
+          },
+          {
+            "title": "Start in the new ball",
+            "detail": "The inverse map returns a feasible original point.",
+            "math": "x=S^{-1}y,\\quad Sx=y",
+            "fallback": "The given transformed point is recovered exactly."
+          },
+          {
+            "title": "Identify the sets",
+            "detail": "Both inclusions hold for arbitrary signed scores.",
+            "math": "\\{u^\\top x\\}=\\{v^\\top y\\}",
+            "fallback": "Each set uses its corresponding closed unit ball."
+          }
+        ],
+        "boundary": "Symmetry is what allows the same factor to move across the pairing. A general nonsymmetric transformation needs its transpose."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 42 / PDF p. 54",
+          "pdf_page": 54,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=54",
+          "sections": "The role of a dual bound"
+        }
+      ]
+    },
+    {
+      "slug": "online-matrix-dual",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 41 / PDF p. 53",
+        "pdf_page": 53,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=53",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Example 4.19 and its attained maximum"
+      },
+      "notation": [
+        {
+          "term": "p",
+          "meaning": "Original quadratic size."
+        },
+        {
+          "term": "p∗",
+          "meaning": "Signed dual of p."
+        },
+        {
+          "term": "u",
+          "meaning": "Coefficient of the linear functional."
+        },
+        {
+          "term": "A⁻¹",
+          "meaning": "Inverse of the original matrix."
+        }
+      ],
+      "algorithm": {
+        "title": "Compute the dual value",
+        "kind": "The maximum value is the size obtained with the inverse matrix.",
+        "steps": [
+          {
+            "title": "Write the support",
+            "detail": "Maximize the ordinary linear functional on the closed matrix unit ball.",
+            "math": "p_*(u)=\\max_{p(x)\\le1} u^\\top x",
+            "fallback": "A maximizing point exists."
+          },
+          {
+            "title": "Evaluate on the ordinary ball",
+            "detail": "Every attainable score remains available after the change of variables. Use the Euclidean dual formula.",
+            "math": "p_*(u)=\\|S^{-1}u\\|_2",
+            "fallback": "Here S is a positive square root of A."
+          },
+          {
+            "title": "Eliminate the factor",
+            "detail": "Express the length through the inverse quadratic form.",
+            "math": "p_*(u)=\\sqrt{u^\\top A^{-1}u}",
+            "fallback": "The final formula needs only the original matrix."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.example4_19",
+        "BanditRL.OnlineConvex.quadratic_dual_max"
+      ],
+      "source_theorems": [
+        {
+          "label": "Example 4.19",
+          "pages": "printed 41 / PDF 53",
+          "pdf_page": 53,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=53",
+          "math": "p_*(u)=\\sqrt{u^\\top A^{-1}u}",
+          "fallback": "The dual norm uses the inverse matrix.",
+          "plain": "The dual norm uses the inverse matrix.",
+          "relationship": "Use the score set equality, the Euclidean dual, and the inverse size formula.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Start with any finite real Euclidean space, any symmetric positive definite matrix and any coefficient u. Evaluate the signed support of its closed matrix unit ball.",
+            "assumptions": "The real matrix is symmetric positive definite.",
+            "parameters": "The dual is evaluated at an arbitrary coefficient.",
+            "guarantee": "The dual norm uses the inverse matrix.",
+            "evaluation": "How do the coefficient and the maximizing point change under a diagonal rescaling?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Only the original positive definite matrix is supplied."
+          }
+        },
+        {
+          "label": "An attained maximum",
+          "pages": "printed 41 / PDF 53",
+          "pdf_page": 53,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=53",
+          "math": "\\max_{p(x)\\le1}u^\\top x=p_*(u)",
+          "fallback": "The inverse quadratic size is a genuine maximum over the original ball.",
+          "plain": "The inverse quadratic size is a genuine maximum over the original ball.",
+          "relationship": "Use the existing attained-support lemma with the proven norm law.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Start with any finite real Euclidean space, any symmetric positive definite matrix and any coefficient u. Evaluate the signed support of its closed matrix unit ball.",
+            "assumptions": "Use the closed unit ball of the original norm.",
+            "parameters": "The real value is attained by some feasible point.",
+            "guarantee": "The inverse quadratic size is a genuine maximum over the original ball.",
+            "evaluation": "How do the coefficient and the maximizing point change under a diagonal rescaling?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The coefficient may be zero."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A maximizing point in the ellipse",
+        "intro": "Use diagonal entries four and nine and coefficient (2,3).",
+        "steps": [
+          {
+            "title": "Change the coefficient",
+            "detail": "Divide by two and three respectively.",
+            "math": "v=(1,1)",
+            "fallback": "The transformed direction has length equal to the square root of two."
+          },
+          {
+            "title": "Choose a Euclidean maximizer",
+            "detail": "Normalize this nonzero vector.",
+            "math": "y=(1,1)/\\sqrt2",
+            "fallback": "This point belongs to the unit circle."
+          },
+          {
+            "title": "Return to the ellipse",
+            "detail": "Divide the two coordinates again by the two diagonal scale factors.",
+            "math": "x=(1/2,1/3)/\\sqrt2",
+            "fallback": "The original size is one and the objective is the square root of two."
+          }
+        ],
+        "takeaway": "The coefficient is measured with the inverse matrix, while feasible points use the original matrix.",
+        "boundary": "At coefficient zero every feasible point gives zero. No normalization of the zero vector is required."
+      },
+      "proof_bridge": {
+        "title": "How a supremum becomes a maximum",
+        "summary": "The dual definition uses a real supremum. The finite-dimensional norm argument supplies an actual feasible witness.",
+        "steps": [
+          {
+            "title": "Replace the set",
+            "detail": "Use the equality of all attainable scores for the square factor.",
+            "math": "p_*(u)=\\sup_{\\|y\\|_2\\le1} v^\\top y",
+            "fallback": "The support value is unchanged."
+          },
+          {
+            "title": "Use Example 4.17",
+            "detail": "The Euclidean norm equals its own dual.",
+            "math": "\\sup_{\\|y\\|_2\\le1} v^\\top y=\\|v\\|_2",
+            "fallback": "Apply the result including zero."
+          },
+          {
+            "title": "Recover a maximizer",
+            "detail": "Use the original norm law and its attained dual bound.",
+            "math": "p(x)\\le1,\\quad u^\\top x=p_*(u)",
+            "fallback": "This is a witness on the original ellipsoid."
+          }
+        ],
+        "boundary": "The formula makes no assertion of a unique maximizer. A zero functional always allows ties if there are distinct feasible points."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 42 / PDF p. 54",
+          "pdf_page": 54,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=54",
+          "sections": "The next dual estimate"
+        }
+      ]
     }
   ]
 }

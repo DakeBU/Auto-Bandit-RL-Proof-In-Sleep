@@ -812,3 +812,6 @@ import Tests.LockedImprovement
 import Tests.OnlineAxisEnergy
 import Tests.OnlineBoxDiameter
 import Tests.OnlineBallDiameter
+import Tests.OnlineMatrixNorm
+import Tests.OnlineMatrixScores
+import Tests.OnlineMatrixDual

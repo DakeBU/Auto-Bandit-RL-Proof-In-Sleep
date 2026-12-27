@@ -1425,3 +1425,6 @@ import BanditRLProof.RL.LockedImprovement
 import BanditRLProof.OnlineAxisEnergy
 import BanditRLProof.OnlineBoxDiameter
 import BanditRLProof.OnlineBallDiameter
+import BanditRLProof.OnlineMatrixNorm
+import BanditRLProof.OnlineMatrixScores
+import BanditRLProof.OnlineMatrixDual

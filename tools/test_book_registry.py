@@ -73,6 +73,7 @@ ONLINE_LEARNING_ROUTES = {
     "online-fixed-played", "online-fixed-absorb", "online-oracle-cap", "online-fixed-oracle",
     "online-box-path", "online-box-response", "online-box-projection", "online-box-linear", "online-box-regret", "online-box-scaling",
     "online-axis-energy", "online-box-diameter", "online-ball-diameter",
+    "online-matrix-norm", "online-matrix-scores", "online-matrix-dual",
     "online-kt-coordinate", "online-linearization", "online-lipschitz",
     "online-magnitude-direction", "online-kt-counterexample", "online-kt-rate", "online-minorant", "online-mixed", "online-quantile", "online-betting-reduction", "online-kt-advice", "online-paced-betting", "online-paced-oco", "online-ray-reduction", "online-sleeping-reduction", "online-skipping-kt", "online-sleeping-kt", "online-countable-kt", "online-normal-cone", "online-ogd", "online-optimal-step",
     "online-optimality", "online-osd", "online-osd-policy", "online-support-growth", "online-strong-monotonicity", "online-strong-attainment",
@@ -4259,6 +4260,29 @@ class BookRegistryTests(unittest.TestCase):
             chapter = "teaching:" + slug
             for name in names:
                 key = "declaration:BanditRL.OnlineAdaGrad." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_quadratic_dual_and_signed_maximum_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-matrix-norm", (
+                "quadratic_norm_law", "positive_square_factor",
+            )),
+            ("online-matrix-scores", (
+                "square_push_norm", "square_pull_norm", "square_push_pairing",
+                "quadratic_unit_scores",
+            )),
+            ("online-matrix-dual", (
+                "example4_19", "quadratic_dual_max",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineConvex." + name
                 self.assertIn(key, by_id[chapter])
                 self.assertEqual([chapter], nodes[key]["chapters"])
                 self.assertEqual(["online-learning"], nodes[key]["books"])
